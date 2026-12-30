@@ -1,4 +1,4 @@
-// Source exposure: mixed (the pinned image listing, its run-time type information and its reflection data; community declarations; CrashLogger PDB names; through hkReferencedObject_af3a50.h, hkpWorld_b5ded0.h and hkpCharacterProxy_b9f720.h, the sources named there, with sibling decompilation code).
+// Source exposure: mixed (the pinned image listing, its run-time type information and its reflection data; community declarations; CrashLogger PDB names; sibling symbol map names; through hkReferencedObject_af3a50.h, hkpWorld_b5ded0.h and hkpCharacterProxy_b9f720.h, the sources named there, with sibling decompilation code).
 // Code origin: original reconstruction from the pinned image listing; the classes and the helpers of the stack allocator and of the local array follow the merged bshavok/hkpWorld_b5ded0.h, which follows bshavok/hkpCharacterProxy_b9f720.h and bshavok/bhkCharRigidBodyController_109b640.h.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // hkpWorldObject, hkpShapePhantom, hkpWorld: EXE_RTTI STANDIN; declared again because no merged header has the phantom, the dispatcher and broadPhaseQuerySize of the world together
@@ -14,6 +14,11 @@
 // a_ptr, a_numBytes, a_block, a_count, a_capacity, a_phantom, a_pairs, a_numPairs, next, block, aligned: GUESS(low)
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_00920000_o2.cpp:13608 (the array helpers from line 13799 are what hkpCharacterProxy_b9f720.h follows; not opened for this unit; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141520000_8_o2.cpp:213 resembles GetStackAllocator (reported by the origin check, not opened; nothing was adapted from it; CC0-1.0)
+// VertexIndexBuffer, Free, state, unk04, unk10, unk14, size, numVertices, vertices, indices: GUESS(low) STANDIN; as in the merged bshavok/IndexedVertex_b3b540.h
+// queueOperation, BaseOperation: SYMBOLS(tesv-2013-map); as in the merged bshavok/hkpWorld_b54b70.h
+// criticalOperationsLockCountForPhantoms: CRASHLOGGER_PDB(59818@2026.10.24)
+// phantoms, simulation, boundingVolumeData, RemoveObjectBatch, a_removeObjectList, a_delPairsOut: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// RemoveEntityBatch, RemovePhantomBatch, Functionb5e890, LockCriticalOperations, AreCriticalOperationsLocked, a_entities, a_numEntities, a_phantoms, a_numPhantoms, a_entity, a_operation, unk018, unk88, unk1A8: GUESS(low)
 // pendingOperationsCount, pendingBodyOperationsCount: CRASHLOGGER_PDB(59818@2026.10.24)
 // ExecutePendingOperations, ExecutePendingBodyOperations: GUESS(low); each named after the count that is tested before the call; other merged views of the world have the two names the other way round
 // UnlockCriticalOperations, collisionInput, criticalOperationsLockCount, blockExecutingPendingOperations, pendingOperationQueueCount, hkpProcessCollisionInput, unk0D0, unk0FC, unk101, unk114: as in the merged bshavok/hkpWorld_b65f20.h and hkpWorld_b59800.h, labelled there
@@ -31,6 +36,10 @@ class hkpShape;
 class hkMotionState;
 class hkpShapeModifier;
 class hkpWorld;
+class hkpBroadPhaseHandle;
+class hkpEntity;
+class hkpPhantom;
+class hkpSimulation;
 struct hkpProcessCollisionInput;
 struct hkAabbUint32;
 template <class T>
@@ -39,6 +48,12 @@ class hkArrayBase;
 namespace hkWorldOperation
 {
     enum class Result;
+
+    // What every queued operation starts with.
+    struct BaseOperation
+    {
+        std::uint8_t type;  // 00
+    };
 }
 
 // The allocator that every thread has for memory that is freed in reverse order.
@@ -166,7 +181,7 @@ public:
 };
 static_assert(sizeof(hkpBroadPhaseHandlePair) == 0x10, "hkpBroadPhaseHandlePair size");
 
-// Finds the pairs of objects whose boxes overlap; the slots behind RemoveObject are left out.
+// Finds the pairs of objects whose boxes overlap; the slots behind RemoveObjectBatch are left out.
 class hkpBroadPhase : public hkReferencedObject
 {
 public:
@@ -182,6 +197,7 @@ public:
     virtual void AddObject1(hkpBroadPhaseHandle* a_object, const hkAabbUint32& a_aabb, hkArray<hkpBroadPhaseHandlePair>& a_pairsOut) = 0;                                  // 06
     virtual void AddObjectBatch(const hkArrayBase<hkpBroadPhaseHandle*>& a_addObjectList, const hkArrayBase<hkAabb>& a_addAabbList, hkArray<hkpBroadPhaseHandlePair>& a_newPairs) = 0;  // 07
     virtual void RemoveObject(hkpBroadPhaseHandle* a_object, hkArray<hkpBroadPhaseHandlePair>& a_pairsOut) = 0;                                                            // 08
+    virtual void RemoveObjectBatch(const hkArray<hkpBroadPhaseHandle*>& a_removeObjectList, hkArray<hkpBroadPhaseHandlePair>& a_delPairsOut) = 0;                            // 09
 };
 
 // A shape at a place in the world.
@@ -206,6 +222,24 @@ public:
 };
 static_assert(offsetof(hkpCollidable, broadPhaseHandle) == 0x24, "hkpCollidable::broadPhaseHandle offset");
 
+// The boxes of the parts of a shape, under the name that the merged bshavok/IndexedVertex_b3b540.h gives the function that
+// frees them; declared again because that header cannot be included beside this one.
+class VertexIndexBuffer
+{
+public:
+    void Free();  // callee at 0xb3b540
+
+    std::uint32_t state;        // 00
+    std::uint8_t  unk04[0xC];   // 04
+    std::uint32_t unk10;        // 10
+    std::uint8_t  unk14[0xC];   // 14
+    std::uint16_t size;         // 20
+    std::uint16_t numVertices;  // 22
+    void*         vertices;     // 28
+    void*         indices;      // 30
+};
+static_assert(sizeof(VertexIndexBuffer) == 0x38, "VertexIndexBuffer size");
+
 // Something with a shape that can be in the world.
 class hkpWorldObject : public hkReferencedObject
 {
@@ -219,8 +253,9 @@ public:
 
     hkpWorld*     world;        // 10
     std::uint64_t userData;     // 18
-    hkpCollidable collidable;   // 20
-    std::uint8_t  unk50[0x80];  // 50
+    hkpCollidable      collidable;          // 20
+    VertexIndexBuffer  boundingVolumeData;  // 50
+    std::uint8_t       unk88[0x48];         // 88
 };
 static_assert(sizeof(hkpWorldObject) == 0xD0, "hkpWorldObject size");
 
@@ -259,9 +294,20 @@ public:
     void ExecutePendingOperations();      // callee at 0xb5c3e0
     void ExecutePendingBodyOperations();  // callee at 0xb5c400
 
+    // Enters the critical part.
+    void LockCriticalOperations() { ++criticalOperationsLockCount; }
+    // Whether changes have to be put off for now.
+    bool AreCriticalOperationsLocked() const { return criticalOperationsLockCount + criticalOperationsLockCountForPhantoms != 0; }
+
+    void queueOperation(const hkWorldOperation::BaseOperation& a_operation);       // callee at 0xb5c280
+    void RemoveEntityBatch(hkpEntity** a_entities, std::int32_t a_numEntities);    // compared: 0xb55500
+    void RemovePhantomBatch(hkpPhantom** a_phantoms, std::int32_t a_numPhantoms);  // compared: 0xb56780
+    void Functionb5e890(hkpEntity* a_entity);                                      // callee at 0xb5e890
+
     void Functionb5e5d0(hkpShapePhantom* a_phantom);  // compared: 0xb5e5d0
 
-    std::uint8_t                  unk010[0x78];          // 010
+    hkpSimulation*                simulation;            // 010
+    std::uint8_t                  unk018[0x70];          // 018
     hkpBroadPhase*                broadPhase;            // 088
     std::uint8_t                  unk090[0x10];          // 090
     hkpTypedBroadPhaseDispatcher* broadPhaseDispatcher;  // 0A0
@@ -271,11 +317,13 @@ public:
     std::int32_t                  pendingOperationsCount;           // 0F0
     std::int32_t                  pendingBodyOperationsCount;       // 0F4
     std::int32_t                  criticalOperationsLockCount;      // 0F8
-    std::uint8_t                  unk0FC[0x4];                      // 0FC
+    std::int32_t                  criticalOperationsLockCountForPhantoms;  // 0FC
     hkBool                        blockExecutingPendingOperations;  // 100
     std::uint8_t                  unk101[0xF];                      // 101
     std::int32_t                  pendingOperationQueueCount;       // 110
-    std::uint8_t                  unk114[0x304];                    // 114
+    std::uint8_t                  unk114[0x84];                     // 114
+    hkArray<hkpPhantom*>          phantoms;                         // 198
+    std::uint8_t                  unk1A8[0x270];                    // 1A8
     std::int32_t                  broadPhaseQuerySize;   // 418
     std::uint8_t                  unk41C[0x14];          // 41C
 };
