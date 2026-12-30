@@ -2857,16 +2857,16 @@
     "size": 109
    }
   },
-  "0xdcaa70": {
+  "0x10ec130": {
    "crashlogger": {
     "label": "CRASHLOGGER_PDB(59818@2026.10.24)",
-    "size": 2159
+    "size": 582
    }
   },
-  "0xdcb6b0": {
+  "0x10ec3b0": {
    "crashlogger": {
     "label": "CRASHLOGGER_PDB(59818@2026.10.24)",
-    "size": 1471
+    "size": 115
    }
   },
   "0xdcd230": {
