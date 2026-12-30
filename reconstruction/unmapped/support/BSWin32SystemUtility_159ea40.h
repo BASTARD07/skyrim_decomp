@@ -8,7 +8,7 @@
 #include <cstddef>
 #include <cstdint>
 
-#include "bsinput/BSWin32SystemUtility_159e950.h"
+#include "../../bsinput/BSWin32SystemUtility_159e950.h"
 
 template <std::size_t N>
 struct SteamAppsVTag
