@@ -1,0 +1,203 @@
+{
+  "build": {
+    "added_flags": [
+      "/showIncludes"
+    ],
+    "claim": "Build facts are self-reported by each compile host (tools/verifier/unit_build.py build record). tools/check.py verifies only that they are present and consistent with the runs and the translation unit.",
+    "cleared_environment": [
+      "CL",
+      "EXTERNAL_INCLUDE",
+      "INCLUDE",
+      "LIB",
+      "LIBPATH",
+      "_CL_"
+    ],
+    "hosts": {
+      "homelab-wine": {
+        "command_flags": [
+          "/nologo",
+          "/c",
+          "/O2",
+          "/MD",
+          "/GS-",
+          "/EHsc",
+          "/GR",
+          "/fp:precise",
+          "/Gy",
+          "/I",
+          "reconstruction",
+          "/showIncludes"
+        ],
+        "object_sha256": "6c7fee667fa99dd3cb75212b547edd5743299f8dae07ebc4c91aed2d4ec07480",
+        "opened_equals_closure": true,
+        "repository_files_opened": [
+          "reconstruction/bscore/AutoMemContext.h",
+          "reconstruction/bsscript/NativeFunction0_a0b4c0.cpp",
+          "reconstruction/bsscript/NativeFunction0_a0b4c0.h",
+          "reconstruction/bsscript/NativeFunctionBase_a0b3b0.h"
+        ]
+      }
+    }
+  },
+  "ci_confirmation": {
+    "base_sha": "c7f68afd4e23b5ed9ed8118c0e4c85c866f8e6ac",
+    "build_id": "sse-steam-1-7-104",
+    "compiler_pins_sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf",
+    "conclusion": "success",
+    "event": "pull_request",
+    "first_host": {
+      "host_id": "homelab-wine",
+      "loader": "wine",
+      "machine": "homelab-podman",
+      "os": "linux"
+    },
+    "head_sha": "1e19f708f0a9680c5086750359aed8dbcb67cdb6",
+    "host_id": "github-windows-native",
+    "job": "hash",
+    "kind": "pr-check-hash",
+    "layout_sha256": "18d00dfa067a938640dd7357d2f01c9347ce807dfa03422c38eacc427b73ad06",
+    "loader": "native",
+    "machine": "github-hosted-windows",
+    "map_status": "pass",
+    "normalized_sha256": "d76f99d8081825778e4e2b122fbcc52e5ce75c98e3168b0ad076477a63b3b1d4",
+    "os": "windows",
+    "recipe_sha256": "1698d9007b615136ca0b49cc9429352698c68e3ff6b29a322f01b867d3d843d2",
+    "result": "hash-match",
+    "run_attempt": 1,
+    "run_id": 52748019034,
+    "rva": "0xa0b4c0",
+    "schema": 2,
+    "source_sha256": "dd53306e5a02b80261dca435c73fee0b95d61d2df648d363505faf318b055232",
+    "status": "pass",
+    "symbols": [
+      "??0?$NativeFunction0@VActor@@_N@BSScript@@QEAA@PEBD0PEAXAEBV?$BSTSmartPointer@VIVirtualMachine@BSScript@@@1@@Z"
+    ],
+    "target": {
+      "extraction": "linked-reference-inference",
+      "layout_sha256": "18d00dfa067a938640dd7357d2f01c9347ce807dfa03422c38eacc427b73ad06",
+      "normalized_sha256": "d76f99d8081825778e4e2b122fbcc52e5ce75c98e3168b0ad076477a63b3b1d4",
+      "rva": 10532032,
+      "size": 122
+    },
+    "toolset": "MATCH",
+    "unit": "reconstruction/bsscript/NativeFunction0_a0b4c0.cpp",
+    "workflow": ".github/workflows/pr-check.yml"
+  },
+  "drafter_model": "claude-opus-5-6; the first authors of the repaired units are named above",
+  "function_id": "sse-steam-1-7-104-0xa0b4c0",
+  "match_record_schema": 2,
+  "notes": [
+    "Second host: the pr-check hash job (target-hash commitments, no game bytes in CI); the first host's comparator report is verbatim."
+  ],
+  "recipe": {
+    "path": "reconstruction/recipes/msvc-19.16.27054-o2-reconstruction.json",
+    "sha256": "1698d9007b615136ca0b49cc9429352698c68e3ff6b29a322f01b867d3d843d2"
+  },
+  "reproduction": "Compile with the pinned recipe and compare with tools/verifier/attempt on a registered first host; the second host is the pr-check.yml hash job of the recorded run, which compiles the same source and checks the published target hashes.",
+  "runs": [
+    {
+      "compared_on": "homelab-wine",
+      "compiled_on": "homelab-wine",
+      "report": {
+        "acceptance": "not-evaluated",
+        "candidate": {
+          "code_section_sha256": "fd9be2e18b353a05dd2258fb920e550b350d3cbc7b9451e7d97ba6aab6966bb7",
+          "code_sections": 1,
+          "object_sha256": "6c7fee667fa99dd3cb75212b547edd5743299f8dae07ebc4c91aed2d4ec07480"
+        },
+        "comparator": {
+          "source_sha256": "6bf71d89b21ea1da2659302269501becec45984942f017f52a1b71d339d08e46",
+          "version": "0.6.1-runtime"
+        },
+        "contract_version": 2,
+        "coverage": {
+          "aliases_declared": [],
+          "code_bytes_by_reference": 16,
+          "code_bytes_exact": 106,
+          "code_bytes_total": 122,
+          "eh": {
+            "bytes": 12,
+            "handlers": {},
+            "int_fields": 0,
+            "ref_fields": 0,
+            "structures": {},
+            "type_names_compared": 0
+          },
+          "funclet_bytes_by_reference": 0,
+          "funclet_bytes_exact": 0,
+          "funclet_bytes_total": 0,
+          "funclet_end_evidence": {},
+          "funclet_ranges": [],
+          "funclet_sections": 0,
+          "relocations_by_type": {
+            "REL32": 3,
+            "SECREL": 1
+          },
+          "self_rva_fields": 0,
+          "unwind": "covered",
+          "unwind_bytes_exact": 12,
+          "unwind_chained_entries": 0,
+          "unwind_entries": 1
+        },
+        "detail": "all contract v2 checks passed",
+        "function": {
+          "build_id": "sse-steam-1-7-104",
+          "rva": 10532032,
+          "size": 122,
+          "symbol": "??0?$NativeFunction0@VActor@@_N@BSScript@@QEAA@PEBD0PEAXAEBV?$BSTSmartPointer@VIVirtualMachine@BSScript@@@1@@Z"
+        },
+        "reason": "all-checks-passed",
+        "recipe": {
+          "compiler_binary_sha256": "5d118b3d66dd574616ea5be3b74d20793a4f37a0fa067cf09c52388a8c492e7e",
+          "compiler_version": "19.16.27054 for x64 (toolset dir 14.16.27023, VS 2017 15.9.85 manifest)",
+          "flags": [
+            "/nologo",
+            "/c",
+            "/O2",
+            "/MD",
+            "/GS-",
+            "/EHsc",
+            "/GR",
+            "/fp:precise",
+            "/Gy",
+            "/I",
+            "reconstruction"
+          ],
+          "recipe_sha256": "1698d9007b615136ca0b49cc9429352698c68e3ff6b29a322f01b867d3d843d2"
+        },
+        "report_schema": 1,
+        "result": "pass",
+        "source": {
+          "path": "reconstruction/bsscript/NativeFunction0_a0b4c0.cpp",
+          "source_revision": "dd53306e5a02b80261dca435c73fee0b95d61d2df648d363505faf318b055232"
+        },
+        "symbol_map_sha256": "780f6a49b6a515d4ab64a828fba7b6a3d7f09c9749b2a5ad855b0962c62e7e82",
+        "target": {
+          "expected_image_sha256": "846efccf0c1374d71f892907f46549560f2fcb0a75cb87a3eed438baa0f1402f",
+          "image_sha256": "846efccf0c1374d71f892907f46549560f2fcb0a75cb87a3eed438baa0f1402f"
+        },
+        "task_id": "sse-steam-1-7-104-0xa0b4c0"
+      }
+    }
+  ],
+  "source": {
+    "compiled": "reconstruction/bsscript/NativeFunction0_a0b4c0.cpp",
+    "digest": "dd53306e5a02b80261dca435c73fee0b95d61d2df648d363505faf318b055232",
+    "digest_method": "tu-sha256-v2",
+    "translation_unit": [
+      "reconstruction/bscore/AutoMemContext.h",
+      "reconstruction/bsscript/NativeFunction0_a0b4c0.cpp",
+      "reconstruction/bsscript/NativeFunction0_a0b4c0.h",
+      "reconstruction/bsscript/NativeFunctionBase_a0b3b0.h"
+    ]
+  },
+  "submitter": "nathanhikarov",
+  "symbol_map": {
+    "path": "reports/sse-steam-1-7-104/unit-symbols/780f6a49b6a515d4ab64a828fba7b6a3d7f09c9749b2a5ad855b0962c62e7e82.json",
+    "sha256": "780f6a49b6a515d4ab64a828fba7b6a3d7f09c9749b2a5ad855b0962c62e7e82"
+  },
+  "toolchain_pin": {
+    "path": "tools/verifier/pinned.sha256",
+    "sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf"
+  }
+}
