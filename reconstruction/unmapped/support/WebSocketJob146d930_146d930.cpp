@@ -19,12 +19,10 @@ bnet::AsyncOperationProxy WebSocketJob146d930::Function146d930(const FrameBytes1
             constexpr int kLevel = 0;
             if (!LogFilter_128c360(gLogChannel_20d5020, kLevel)) {
                 if (LogConsoleEn_128c380() && LogVerbosity_128c340(gLogChannel_20d5020) <= kLevel) {
-                    const std::uint64_t listener = id;
-                    Obj12f8170::Function12f8170(kLevel, g_text1b1cf10, Function146d190(static_cast<unsigned char>(a_kind)), a_payload.length, listener);
+                    Obj12f8170::Function12f8170(kLevel, g_text1b1cf10, Function146d190(static_cast<unsigned char>(a_kind)), a_payload.length, GetId());
                 }
                 if (LogSinkEn_128c1a0(kLevel, gLogChannel_20d5020)) {
-                    const std::uint64_t listener = id;
-                    Obj12f81e0::Function12f81e0(kLevel, g_text1b1cf10, Function146d190(static_cast<unsigned char>(a_kind)), a_payload.length, listener);
+                    Obj12f81e0::Function12f81e0(kLevel, g_text1b1cf10, Function146d190(static_cast<unsigned char>(a_kind)), a_payload.length, GetId());
                 }
             }
             return sender->Slot01(a_payload, a_kind, a_queue, a_callback);

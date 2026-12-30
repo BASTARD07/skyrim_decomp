@@ -12,8 +12,8 @@ namespace
     constexpr std::uint32_t kLoadState = 4;  // guess: what the main loop does next
 }
 
-// Loads the save. After the first button the game first takes the names of the save as its own and resets itself; when the
-// manager's flag is set, it only forgets the names and resets.
+// guess: loads the save. On a yes the game first takes the names of the save as its own and resets itself; when the manager's
+// flag is set, it only forgets the names and resets.
 void LoadGameDifferentLoadOrderCallBack::Run(Message a_msg)
 {
     if (a_msg == Message::kUnk1) {
