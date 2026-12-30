@@ -1,4 +1,4 @@
-// Source exposure: mixed (the pinned image listing; community declarations; run-time type information, CrashLogger PDB names and layouts through the included headers).
+// Source exposure: mixed (the pinned image listing; community declarations; the public Fallout 4 sibling decompilation; run-time type information, CrashLogger PDB names and layouts through the included headers).
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // hkbStateMachine, StateInfo: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views, only what the function uses is typed
