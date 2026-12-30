@@ -5,7 +5,7 @@
 // Adapted bodies: none
 // CombatBehaviorFallbackToRanged: EXE_RTTI STANDIN; the merged CombatBehaviorSavedData.h has the class too, with its saving and loading only
 // CombatBehaviorFallbackToRanged::Enter, CombatBehaviorFallbackToRanged::Update: from the merged CombatBehaviorSavedData.h, labelled there
-// CombatBehaviorFallbackToRanged::path, CombatBehaviorFallbackToRanged::checkPathTimer: GUESS(low); as in the merged CombatBehaviorBackoff_885810.h
+// CombatBehaviorFallbackToRanged::path, CombatBehaviorFallbackToRanged::checkPathTimer: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); as in the merged CombatBehaviorBackoff_885810.h
 // fCombatFallbackMaxAngle: OBSERVED; the setting's own name in the image
 // g_float17e2820: GUESS(low); as in the merged bsscript/Actor_a02ca0.h
 #pragma once

@@ -5,7 +5,7 @@
 // Adapted bodies: none
 // BGSProcedureOrbit, BGSProcedureOrbitExecState: EXE_RTTI STANDIN; declared again because the merged headers of these classes have no base classes
 // kProcedureOrbitParamTypes: SYMBOLS(tesv-2013-map); as in the merged unmapped/support/BGSProcedureParamInfo_83da0.h
-// ProcessLow: GUESS(low); the method with the same steps is called so in the merged BGSProcedureHover_4751f0.h. The merged BGSProcedureOrbit_477f70.h calls this function Function4786a0
+// ProcessLow: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); as in the merged BGSProcedureHover_4751f0.h. The merged BGSProcedureOrbit_477f70.h calls this function Function4786a0
 // GetFloatParam, a_context, a_index, a_default, Function673b40, a_actor, Function1d6e40, a_least, a_most, unk18: GUESS(low)
 // pTargetLocation, spPathRequest: GUESS(low); as in the merged BGSProcedureHover_4751f0.h
 #pragma once
