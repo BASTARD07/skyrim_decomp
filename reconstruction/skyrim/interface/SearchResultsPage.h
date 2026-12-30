@@ -2,7 +2,8 @@
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
 // SearchResultsPage: EXE_RTTI
-// Kind, kKind_Tile, kKind_ScrollingList, kKind_InfiniteList, kKind_Arrow, Draw, Tick, HitTest, Press, SelectNextColumn, list, unk70, unk71, request, contents, RefreshResults, Function1615970, a_text, a_items, a_mode, a_index, unk98, query, unkB0, mode, index: GUESS(low)
+// Kind, kKind_Tile, kKind_ScrollingList, kKind_InfiniteList, kKind_Arrow, Draw, Tick, HitTest, Press, SelectNextColumn, list, unk70, unk71, request, contents, RefreshResults, Refresh, text, Function1615970, a_text, a_items, a_mode, a_index, unk98, query, unkB0, mode, index: GUESS(low)
+// BSString: from bscore/BSString_60b4f0.h, labelled there
 #pragma once
 
 #include <cstddef>
@@ -13,6 +14,7 @@
 #include "InfiniteList.h"
 #include "UI_Manager.h"
 #include "UI_Text.h"
+#include "bscore/BSString_60b4f0.h"
 
 class CreationsRequest;
 
@@ -38,6 +40,7 @@ public:
     void SelectNextColumn();  // callee at 0x1613ba0
 
     void RefreshResults(int a_mode, int a_index);
+    void Refresh();  // compared: 0x16157d0
     void Function1615970(const char* a_text, const std::vector<CreationInfo*>& a_items);  // callee at 0x1615970
 
     InfiniteList*              list;      // 68
@@ -47,7 +50,8 @@ public:
     std::vector<CreationInfo*> contents;  // 80
     std::uint64_t              unk98[2];  // 98
     UI_Text*                   query;     // A8
-    std::uint64_t              unkB0[3];  // B0
+    std::uint64_t              unkB0;     // B0
+    BSString                   text;      // B8
     int                        mode;      // C8
     int                        index;     // CC
 };

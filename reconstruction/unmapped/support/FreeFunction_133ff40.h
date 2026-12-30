@@ -10,7 +10,7 @@
 extern std::uint32_t g_logChannel20d5040;  // data at 0x20d5040
 extern const char    kStrLogFmt1af0d20[];  // data at 0x1af0d20
 
-std::uint64_t Callee1341550();                                                              // callee at 0x1341550
+std::uint64_t Callee1341550(std::int32_t a_param1, std::int32_t a_param2);                  // callee at 0x1341550
 std::uint64_t Callee1341ed0(std::int32_t a_param1, std::int32_t a_param2, void* a_param3);  // callee at 0x1341ed0
 bool          LogFilter_128c360(std::uint32_t a_channel, std::int32_t a_level);             // callee at 0x128c360
 bool          LogConsoleEn_128c380();                                                       // callee at 0x128c380
