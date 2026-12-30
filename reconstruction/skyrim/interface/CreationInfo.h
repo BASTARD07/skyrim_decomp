@@ -2,7 +2,8 @@
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
 // MarketplaceEvent, MarketplaceEvent::MARKETPLACE_EVENT_TYPE, MarketplaceEvent::MARKETPLACE_REQUEST_RESULT, MarketplaceEvent::MarketplaceEventDetail: EXE_RTTI; the names only, out of the names of bound functions
-// CreationInfo, HasId, a_id, unk00, contentId, unk90, unkB0, unkB8, unkD9, unkDA, unkDE, unkDF, unkE1, unkE2, unkE5, unkE6, unk100, unk108, unk110, kNotSet, content, contents, kEvent_2, kEvent_5, kEvent_36, kEvent_3A, kEvent_3B, kEvent_CollectionDeleted, kResult_Success, id, names: GUESS(low)
+// CollectionInfo_5902a0: from MarketplaceContentCollection_5902a0.h, labelled there
+// CreationInfo, HasId, a_id, unk00, contentId, unk90, unkB0, unkB8, unkD9, unkDA, unkDE, unkDF, unkE1, unkE2, unkE5, unkE6, unk100, unk108, unk110, kNotSet, content, contents, kEvent_2, kEvent_5, kEvent_36, kEvent_37, collection, collections, kEvent_3A, kEvent_3B, kEvent_CollectionDeleted, kResult_Success, id, names: GUESS(low)
 #pragma once
 
 #include <cstddef>
@@ -50,6 +51,8 @@ static_assert(sizeof(CreationInfo) == 0x170, "CreationInfo size");
 
 // Guess from the names: what the online store tells the menu. It stands here because all its users need the content too.
 // The merged BoundEvent_1226f0.h declares the same types without members.
+class CollectionInfo_5902a0;
+
 namespace MarketplaceEvent
 {
     // Only the kinds used here are listed. Their names are guesses from what the menu does with them.
@@ -58,6 +61,7 @@ namespace MarketplaceEvent
         kEvent_2 = 0x02,
         kEvent_5 = 0x05,
         kEvent_36 = 0x36,
+        kEvent_37 = 0x37,
         kEvent_3A = 0x3A,
         kEvent_3B = 0x3B,
         kEvent_CollectionDeleted = 0x3C
@@ -75,6 +79,8 @@ namespace MarketplaceEvent
         const CreationInfo*         content;   // 00
         std::vector<std::string>*   names;     // 00
         std::vector<CreationInfo*>* contents;  // 00
+        const CollectionInfo_5902a0*        collection;   // 00
+        std::vector<CollectionInfo_5902a0>* collections;  // 00
     };
     static_assert(sizeof(MarketplaceEventDetail) == 0x08, "one pointer");
 }

@@ -23,6 +23,9 @@ template <class T>
 class CountedReference
 {
 public:
+    // Starts without an object.
+    CountedReference() : pObject(nullptr) {}
+
     // Takes one more reference to the other pointer's object.
     CountedReference(const CountedReference& arOther) : pObject(arOther.pObject)
     {
