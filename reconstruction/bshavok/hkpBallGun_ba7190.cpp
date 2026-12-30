@@ -37,7 +37,7 @@ void hkpBallGun::fireGun(hkpWorld* a_world, const hkTransform& a_transform)
     info.angularDamping = 0.4f;
 
     ShotHit hit;
-    if (CastRay(a_world, start, bulletRadius, end, hit) == 0) {
+    if (CastSphere(a_world, start, bulletRadius, end, hit) == 0) {
         FreeFunction_ba6de0::GetLaunchVelocity(info.position, hit.position, a_world->gravity, bulletVelocity, info.linearVelocity);
     } else {
         info.linearVelocity.quad = _mm_mul_ps(_mm_set1_ps(bulletVelocity), forward.quad);  // straight ahead at the speed of the gun

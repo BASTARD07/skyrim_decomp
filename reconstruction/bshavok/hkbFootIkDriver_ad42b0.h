@@ -11,7 +11,7 @@
 // hkbFootIkDriverInfo and its members, hkaSkeleton, hkVector4, hkArray, hkBool, hkReferencedObject: from the included header, labelled there
 // hkaFootPlacementIkSolver: EXE_RTTI STANDIN; as in bshavok/hkaFootPlacementIkSolver_a9dd40.h
 // hipIndex, kneeIndex, ankleIndex, kneeAxisLS, footEndLS, originalGroundHeightMS, footPlantedAnkleHeightMS, footRaisedAnkleHeightMS, maxAnkleHeightMS, minAnkleHeightMS, raycastDistanceUp, raycastDistanceDown: OBSERVED; the names merged headers record from the image's reflection data for the values that are copied here
-// Setup, skeleton, worldUpDirectionWS, modelUpDirectionMS, cosineMaxKneeAngle, cosineMinKneeAngle, keepSourceFootEndAboveGround: GUESS(low); named after the values that are copied into them
+// Setup, skeleton, worldUpDirectionWS, modelUpDirectionMS, cosineMaxKneeAngle, cosineMinKneeAngle, unk74: GUESS(low); named after the values that are copied into them
 // hkaFootPlacementIkSolver::setup, a_setup, unk90, unkA0, unkB0, unkB4, unkC0, unkD0, unkE0: GUESS(low); offsets from the listing
 #pragma once
 
@@ -50,7 +50,7 @@ public:
         float              cosineMinKneeAngle;            // 68
         float              raycastDistanceUp;             // 6C
         float              raycastDistanceDown;           // 70
-        hkBool             keepSourceFootEndAboveGround;  // 74
+        hkBool             unk74;                         // 74
     };
 
     explicit hkaFootPlacementIkSolver(const Setup& a_setup);
