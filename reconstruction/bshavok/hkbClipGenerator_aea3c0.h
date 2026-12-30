@@ -6,7 +6,8 @@
 // hkaMirroredSkeleton: EXE_RTTI STANDIN; declared again because the merged bshavok/hkbCharacterSetup_affeb0.h is over another hkReferencedObject
 // originalSkeletonName, animation: OBSERVED; the member names in the image's reflection data
 // mapper: CRASHLOGGER_PDB(59818@2026.10.24)
-// mirrorExtractedMotion, a_motion, kFlagMirrored, kFlagNoMotion, kFlagContinueMotionAtEnd: GUESS(low)
+// mirrorExtractedMotion: CRASHLOGGER_PDB(59818@2026.10.24)
+// a_motion, kFlagMirrored, kFlagNoMotion, kFlagContinueMotionAtEnd: GUESS(low)
 // kModePingPong: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 #pragma once
 

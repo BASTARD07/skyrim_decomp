@@ -1,8 +1,9 @@
 // Source exposure: mixed (the pinned image listing and its run-time type information; CrashLogger PDB names; CommonLibSSE-NG declarations through the included headers; sibling decompilation code through the sort header).
-// Code origin: original reconstruction from the pinned image listing.
+// Code origin: original reconstruction from the pinned image listing; the sort comes from the merged header named below, adapted there from the sibling body cited here.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Recipe: reconstruction/recipes/msvc-19.00.23918-o2-noeh-root-includes.json
 // 0xb81280 hkpEndOfStepCallbackUtil::PostSimulationCallback
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141ab0000_b_o2.cpp:1012 hkAlgorithm::quickSortRecursive (CC0-1.0)
 // Adapted bodies: hkAlgorithm::quickSortRecursive through bshavok/hkDefaultMemoryTracker_abde70.h.
 #include "hkpEndOfStepCallbackUtil_b81280.h"
 
@@ -15,6 +16,7 @@ void hkpEndOfStepCallbackUtil::PostSimulationCallback(hkpWorld*)
 
     if (unk1C) {
         if (unk30._size > 1) {
+            // callee at 0xb814a0, merged in FreeFunction_b814a0.cpp with type names of its own
             hkAlgorithm::quickSortRecursive(unk30._data, 0, unk30._size - 1, PairOrder_b81280());
         }
         mergeCollisions(unk30, unk20);

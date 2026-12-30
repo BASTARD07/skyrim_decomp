@@ -1,4 +1,4 @@
-// Source exposure: mixed (the pinned image listing and its run-time type information; CommonLibSSE-NG declarations and CrashLogger PDB names through the included headers).
+// Source exposure: mixed (the pinned image listing and its run-time type information; CommonLibSSE-NG declarations and CrashLogger PDB names through the included headers; sibling decompilation code through the included headers).
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Recipe: reconstruction/recipes/msvc-19.00.23918-o2-noeh-root-includes.json
@@ -18,6 +18,7 @@ void hkbClipGenerator::computeMotion(const hkbContext& a_context, float a_beginL
     hkQsTransform& a_motion) const
 {
     hkaAnimationBinding* const clipBinding = animationControl->binding;
+    // The choice is between two counted pointers; the binding keeps the animation alive after the temporary is gone.
     hkaAnimation* const        animation = (clipBinding ? clipBinding->animation : hkRefPtr<hkaAnimation>(nullptr))._ptr;
 
     if (animation && !(flags & kFlagNoMotion) && animation->extractedMotion._ptr && (!atEnd || (flags & kFlagContinueMotionAtEnd))) {
@@ -31,7 +32,7 @@ void hkbClipGenerator::computeMotion(const hkbContext& a_context, float a_beginL
         }
         if (flags & kFlagMirrored) {
             hkbCharacterSetup* const         setup = a_context.character->setup;
-            const hkaMirroredSkeleton* const mirrored = setup->getMirroredSkeleton();
+            const hkaMirroredSkeleton* const mirrored = setup->GetMirroredSkeleton();
             mirrored->mirrorExtractedMotion(a_motion);
         }
     } else {

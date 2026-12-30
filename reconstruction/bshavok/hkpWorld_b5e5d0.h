@@ -14,7 +14,9 @@
 // a_ptr, a_numBytes, a_block, a_count, a_capacity, a_phantom, a_pairs, a_numPairs, next, block, aligned: GUESS(low)
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_00920000_o2.cpp:13608 (the array helpers from line 13799 are what hkpCharacterProxy_b9f720.h follows; not opened for this unit; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141520000_8_o2.cpp:213 resembles GetStackAllocator (reported by the origin check, not opened; nothing was adapted from it; CC0-1.0)
-// UnlockCriticalOperations, ExecutePendingBodyOperations, ExecutePendingOperations, collisionInput, pendingBodyOperations, pendingOperations, criticalOperationsLockCount, blockExecutingPendingOperations, pendingOperationQueueCount, hkpProcessCollisionInput, unk0D0, unk0FC, unk101, unk114: as in the merged bshavok/hkpWorld_b65f20.h and hkpWorld_b59800.h, labelled there
+// pendingOperationsCount, pendingBodyOperationsCount: CRASHLOGGER_PDB(59818@2026.10.24)
+// ExecutePendingOperations, ExecutePendingBodyOperations: GUESS(low); each named after the count that is tested before the call; other merged views of the world have the two names the other way round
+// UnlockCriticalOperations, collisionInput, criticalOperationsLockCount, blockExecutingPendingOperations, pendingOperationQueueCount, hkpProcessCollisionInput, unk0D0, unk0FC, unk101, unk114: as in the merged bshavok/hkpWorld_b65f20.h and hkpWorld_b59800.h, labelled there
 // Adapted bodies: UnlockCriticalOperations follows the merged bshavok/hkpWorld_b65f20.h; the hkLocalArray constructor and destructor, FastAlloc, FastFree, GetStackAllocator, GetBlockSize and FreeStack follow the helpers in the merged headers named above.
 #pragma once
 
@@ -244,18 +246,18 @@ public:
     {
         if (--criticalOperationsLockCount == 0) {
             if (!blockExecutingPendingOperations) {
-                if (pendingBodyOperations) {
-                    ExecutePendingBodyOperations();
-                }
-                if (pendingOperationQueueCount == 1 && pendingOperations) {
+                if (pendingOperationsCount) {
                     ExecutePendingOperations();
+                }
+                if (pendingOperationQueueCount == 1 && pendingBodyOperationsCount) {
+                    ExecutePendingBodyOperations();
                 }
             }
         }
     }
 
-    void ExecutePendingBodyOperations();  // callee at 0xb5c3e0
-    void ExecutePendingOperations();      // callee at 0xb5c400
+    void ExecutePendingOperations();      // callee at 0xb5c3e0
+    void ExecutePendingBodyOperations();  // callee at 0xb5c400
 
     void Functionb5e5d0(hkpShapePhantom* a_phantom);  // compared: 0xb5e5d0
 
@@ -266,8 +268,8 @@ public:
     std::uint8_t                  unk0A8[0x20];          // 0A8
     hkpProcessCollisionInput*     collisionInput;        // 0C8
     std::uint8_t                  unk0D0[0x20];          // 0D0
-    std::int32_t                  pendingBodyOperations;            // 0F0
-    std::int32_t                  pendingOperations;                // 0F4
+    std::int32_t                  pendingOperationsCount;           // 0F0
+    std::int32_t                  pendingBodyOperationsCount;       // 0F4
     std::int32_t                  criticalOperationsLockCount;      // 0F8
     std::uint8_t                  unk0FC[0x4];                      // 0FC
     hkBool                        blockExecutingPendingOperations;  // 100

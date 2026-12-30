@@ -9,14 +9,11 @@
 // The value that the four check bytes of an entry hold when its bytes are in the order of this machine.
 constexpr std::uint32_t kEndianCheck = 0x103;
 
-void hkpSaveContactPointsUtil::loadContactPoints(const Input& a_input, const Island& a_island, hkpWorld* a_world, EntitySelector* a_selector)
+void hkpSaveContactPointsUtil::loadContactPoints(const Input& a_input, Island& a_island, hkpWorld* a_world, EntitySelector* a_selector)
 {
-    // The merged declaration takes the island as constant; entries that were loaded are taken out of it here.
-    hkpPhysicsSystemWithContacts& system = const_cast<Island&>(a_island);
-
     ++a_world->criticalOperationsLockCount;
-    for (int i = system.contacts._size - 1; i >= 0; --i) {
-        hkpSerializedAgentNnEntry* entry = static_cast<hkpSerializedAgentNnEntry*>(system.contacts._data[i]);
+    for (int i = a_island.contacts._size - 1; i >= 0; --i) {
+        hkpSerializedAgentNnEntry* entry = static_cast<hkpSerializedAgentNnEntry*>(a_island.contacts._data[i]);
         hkpEntity* bodyA;
         hkpEntity* bodyB;
         if (entry->useEntityIds) {
@@ -26,7 +23,7 @@ void hkpSaveContactPointsUtil::loadContactPoints(const Input& a_input, const Isl
             bodyA = static_cast<hkpEntity*>(entry->bodyA);
             bodyB = static_cast<hkpEntity*>(entry->bodyB);
         }
-        if (bodyA && bodyB && (a_selector->shouldSave(bodyA) || a_selector->shouldSave(bodyB))) {
+        if (bodyA && bodyB && (a_selector->isSelected(bodyA) || a_selector->isSelected(bodyB))) {
             AgentEntry* agent = FindAgent(&bodyA->collidable, &bodyB->collidable);
             if (agent) {
                 if (*reinterpret_cast<std::uint32_t*>(entry->endianCheckBuffer) != kEndianCheck) {
@@ -35,8 +32,8 @@ void hkpSaveContactPointsUtil::loadContactPoints(const Input& a_input, const Isl
                 hkpProcessCollisionInput* input = a_world->collisionInput;
                 const std::int32_t        loaded = loadContactPoint(a_input, entry, bodyA, bodyB, input, agent);
                 if (a_input.removeLoadedEntries && loaded) {
-                    system.contacts._data[i]->removeReference();
-                    RemoveAt(system.contacts, i);
+                    a_island.contacts._data[i]->removeReference();
+                    RemoveAt(a_island.contacts, i);
                 }
             }
         }

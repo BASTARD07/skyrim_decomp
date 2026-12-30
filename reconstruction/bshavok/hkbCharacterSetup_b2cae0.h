@@ -13,8 +13,8 @@
 // hkString::strCmp: CRASHLOGGER_PDB(59818@2026.10.24)
 // g_class32612d0, g_class3270100, name, namedVariants, numNamedVariants, unk10, typeName, prevObject, a_lhs, a_rhs, skeleton, strings, count, filename, container, mapper, i: GUESS(low)
 // hkbAssetLoader, Load, GetText: from hkbAssetLoader_b2c290.h, labelled there
-// hkbCharacterData::scale: CRASHLOGGER_PDB(59818@2026.10.24)
-// unkA0, mapExtractedMotion, getMirroredSkeleton, a_motion, a_motionOut: GUESS(low)
+// hkbCharacterData::scale, GetMirroredSkeleton: CRASHLOGGER_PDB(59818@2026.10.24)
+// unkA0, mapExtractedMotion, a_motion, a_motionOut: GUESS(low)
 // hkaMirroredSkeleton: EXE_RTTI
 #pragma once
 
@@ -91,7 +91,7 @@ public:
 class hkbCharacterSetup : public hkReferencedObject
 {
 public:
-    hkaMirroredSkeleton* getMirroredSkeleton();  // callee at 0xaffeb0
+    hkaMirroredSkeleton* GetMirroredSkeleton();  // callee at 0xaffeb0
 
     static void LoadRetargetingMappers(hkbCharacterSetup* a_setup, hkbAssetLoader& a_loader, const char* a_folder);  // compared: 0xb2cae0
 

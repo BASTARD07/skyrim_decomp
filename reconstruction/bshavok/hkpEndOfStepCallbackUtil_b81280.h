@@ -61,7 +61,7 @@ public:
     void fireCallbacks(void* a_info, std::int32_t a_source);  // callee at 0xb81110
 };
 
-// The order of the added contacts; only the sort calls it.
+// The order of the added contacts; only the sort calls it. Its body is merged with the sort in FreeFunction_b814a0.
 struct PairOrder_b81280
 {
     bool operator()(const Element20_b5c710& a_left, const Element20_b5c710& a_right) const;

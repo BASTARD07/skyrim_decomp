@@ -9,7 +9,7 @@
 // g_vector19ba680, g_signBits1864da0, kMaxCoordinate, boxes, first, second, outside, divisor, YZ, SetNegated, SetWithOne, SetReciprocal, Scale, estimate, a_y, a_out, a_value, a_vector, a_factor: GUESS(low)
 // InsertPair, a_nodes, a_index, a_low, a_high, a_lower, a_upper: GUESS(low); pair of endpoints
 // BeginOverlapCheckMarker, EndOverlapCheckMarker, BeginOverlap, EndOverlap: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0)
-// SetBitsBasedOnXInterval: GUESS(low); the FNV sibling spells it hkp3AxisSweep_setBitsBasedOnXInterval
+// SetBitsBasedOnXInterval: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0); spelled there hkp3AxisSweep_setBitsBasedOnXInterval
 // a_numNodes, a_x, a_queryNode, a_queryIndex, a_bits: GUESS(low)
 // a_markers, a_node, a_nodeIndex, a_other, minYZ, maxYZ: GUESS(low); a_pairsOut has its label above, among the names from the community headers
 // ShiftNodes, a_nodes, a_numNodes, a_inserted: GUESS(low)
