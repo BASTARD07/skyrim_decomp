@@ -4,7 +4,7 @@
 // GASGlobalObject: EXE_RTTI STANDIN
 // GFxMovieRoot, GFxMovieRoot::flags, GFxSprite: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views
 // GetMovieRoot, SetFlagBit, Slot00 to Slot14, unk0000: GUESS(low); GetMovieRoot is the name of the merged GFxASCharacter_d37060.h
-// kGfxExtensions, kNoInvisibleAdvance, kContinueAnimation, kNoInvisibleAdvanceBit, kContinueAnimationBit: OBSERVED; after the built-in names at these places of the table that the merged GASStringBuiltinManager_d77bb0.cpp reads
+// kBuiltin71, kBuiltin72, kBuiltin73, kFlagBit11, kFlagBit21: GUESS(low); built-in table indices and movie flag bit positions
 // kExtensionsOn, kExtensionsOff, kVersionNameLength, kVersionTextLength, globalContext, g_versionName1a291b8, g_versionText1a291b0: GUESS(low)
 // a_env, a_name, a_value, a_flags, a_bit, a_set, names, version, value, root: GUESS(low)
 // GASObject, GASObjectInterface, GASEnvironment, GASGlobalContext, GASString, GASValue, GASPropFlags: from GASValue.h, labelled there
@@ -16,8 +16,8 @@
 class GFxMovieRoot
 {
 public:
-    static constexpr std::uint32_t kNoInvisibleAdvanceBit = 11;
-    static constexpr std::uint32_t kContinueAnimationBit = 21;
+    static constexpr std::uint32_t kFlagBit11 = 11;
+    static constexpr std::uint32_t kFlagBit21 = 21;
 
     void SetFlagBit(std::uint32_t a_bit, bool a_set)
     {
@@ -65,10 +65,10 @@ public:
 class GASGlobalObject : public GASObject
 {
 public:
-    // Members with these names change how the movie runs; they are given by their place in the table of built-in names.
-    static constexpr std::size_t kGfxExtensions = 71;
-    static constexpr std::size_t kNoInvisibleAdvance = 72;
-    static constexpr std::size_t kContinueAnimation = 73;
+    // Built-in table indices for global script options checked by SetMember.
+    static constexpr std::size_t kBuiltin71 = 71;
+    static constexpr std::size_t kBuiltin72 = 72;
+    static constexpr std::size_t kBuiltin73 = 73;
 
     // The states of GASGlobalContext::extensions.
     static constexpr std::uint8_t kExtensionsOn = 1;

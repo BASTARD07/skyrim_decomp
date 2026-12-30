@@ -11,7 +11,7 @@
 bool GASGlobalObject::SetMember(GASEnvironment* a_env, const GASString& a_name, const GASValue& a_value, const GASPropFlags& a_flags)
 {
     const GASGlobalContext* const names = a_env->stringContext.globalContext;
-    if (a_name.node == names->GetBuiltin(kGfxExtensions).node) {
+    if (a_name.node == names->GetBuiltin(kBuiltin71).node) {
         globalContext->extensions = a_value.ToBool(a_env) ? kExtensionsOn : kExtensionsOff;
         if (globalContext->extensions == kExtensionsOn) {
             const GASString version = globalContext->stringManager->CreateConstString(g_versionText1a291b0, kVersionTextLength);
@@ -24,13 +24,13 @@ bool GASGlobalObject::SetMember(GASEnvironment* a_env, const GASString& a_name, 
         return GASObject::SetMember(a_env, a_name, GASValue(GASValue::kUnset), a_flags);
     }
     if (globalContext->extensions == kExtensionsOn) {
-        if (a_name.node == names->GetBuiltin(kNoInvisibleAdvance).node) {
+        if (a_name.node == names->GetBuiltin(kBuiltin72).node) {
             if (GFxMovieRoot* const root = a_env->sprite->GetMovieRoot()) {
-                root->SetFlagBit(GFxMovieRoot::kNoInvisibleAdvanceBit, a_value.ToBool(a_env));
+                root->SetFlagBit(GFxMovieRoot::kFlagBit11, a_value.ToBool(a_env));
             }
-        } else if (a_name.node == names->GetBuiltin(kContinueAnimation).node) {
+        } else if (a_name.node == names->GetBuiltin(kBuiltin73).node) {
             if (GFxMovieRoot* const root = a_env->sprite->GetMovieRoot()) {
-                root->SetFlagBit(GFxMovieRoot::kContinueAnimationBit, a_value.ToBool(a_env));
+                root->SetFlagBit(GFxMovieRoot::kFlagBit21, a_value.ToBool(a_env));
             }
         }
     }

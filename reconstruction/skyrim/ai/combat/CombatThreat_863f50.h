@@ -6,7 +6,7 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141db0000_6_o2.cpp:351 (similar body: IsKindOf, through the merged gamebryo/nimain/NiAVObject_276de0.h; CC0-1.0)
 // CombatThreat, formid, handle: CRASHLOGGER_PDB(59818@2026.10.24); the merged unmapped/support/CombatThreat_863620.h has the same view
 // UpdateCachedLinearVelocity, cachedLinearVelocity: GUESS(low); Fallout 4 sibling declares them elsewhere rather than on CombatThreat
-// Projectile, IsMissileProjectile, IsGrenadeProjectile, IsFlameProjectile, shooter, hkpRigidBody, bhkWorldObject, bhkCollisionObject, sceneObject, flags, body, GetCollisionObject, NiObject, DeleteThis, GetRTTI, NiRTTI, baseRTTI, name, referencedObject: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views
+// Projectile, IsMissileProjectile, IsGrenadeProjectile, IsFlameProjectile, shooter, hkpRigidBody, bhkWorldObject, bhkCollisionObject, sceneObject, flags, body, NiAVObject, GetCollisionObject, NiObject, DeleteThis, GetRTTI, NiRTTI, baseRTTI, name, referencedObject: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views
 // hkpRigidBody::linearVelocity: GUESS(low); direct member here, in CommonLibSSE-NG a member of hkpMotion inside hkpRigidBody
 // NiObject::refCount, CombatThreat::refCount, CombatThreat::DeleteThis: GUESS(low)
 // NiRTTI_bhkRigidBody: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the record's name string is the class name
@@ -32,22 +32,22 @@ extern const NiPoint3 g_zeroPoint331c458;       // data at 0x331c458
 
 constexpr float kHavokToGame = 69.99125f;  // game units in one unit of the physics world
 
-// The lowest lane as a scalar, spread over all lanes first as bhkCharacterController_1066c60.h does.
+// Reads lane 0 as a scalar via the Havok hkSimdReal broadcast-and-store helper adapted from bshavok/bhkCharacterController_1066c60.h.
 inline float GetReal(const __m128& a_vector)
 {
     float real;
-    // the vector is a packed four-lane value
+    // Havok hkSimdReal holds a scalar replicated across all four lanes before scalar extraction
     _mm_store_ss(&real, _mm_shuffle_ps(a_vector, a_vector, _MM_SHUFFLE(0, 0, 0, 0)));
     return real;
 }
 
-// Stores a physics vector as a point in game units.
+// Stores a physics vector as a point in game units (adapted from bshavok/bhkCharacterController_1066c60.h).
 inline void ToNiPoint3(const hkVector4& a_vector, NiPoint3& a_point)
 {
     a_point.x = GetReal(a_vector.quad) * kHavokToGame;
-    // the second lane holds the y part
+    // select the y lane
     a_point.y = GetReal(_mm_shuffle_ps(a_vector.quad, a_vector.quad, _MM_SHUFFLE(1, 1, 1, 1))) * kHavokToGame;
-    // the third lane holds the z part
+    // select the z lane
     a_point.z = GetReal(_mm_shuffle_ps(a_vector.quad, a_vector.quad, _MM_SHUFFLE(2, 2, 2, 2))) * kHavokToGame;
 }
 
