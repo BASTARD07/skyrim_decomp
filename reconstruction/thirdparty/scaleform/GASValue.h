@@ -2,7 +2,7 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Code origin: original reconstruction from the pinned image listing; the values, objects and contexts of the script engine for the Scaleform units in this folder
 // GRefCountBaseGC, refCount, GASGlobalContext, stringManager, heap, globalObject, GASStringContext, globalContext, version: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// GASObjectInterface, GASObjectInterface_01, GASObjectInterface_04, GASObjectInterface_05: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// GASObjectInterface, GASObjectInterface_01, GASObjectInterface_05: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // GASObjectInterface_06, GASObjectInterface_07, GASObjectInterface_08, GASObjectInterface_09, GASObjectInterface_0A: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // GASObjectInterface_0C, Set__proto__, GASObjectInterface_0E, GASObjectInterface_0F, GASObjectInterface_10, GASObjectInterface_11: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // GASObjectInterface_12, GASObjectInterface_13, GASObjectInterface_14, __proto__, GASObject, GASEnvironment, IsVerboseActionErrors: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
@@ -11,9 +11,9 @@
 // GASValue, DropRefs, ToBool: CRASHLOGGER_PDB(59818@2026.10.24)
 // kCountMask, kAddRefMask, ReleaseInternal, AddRef, Release, kInteger, kUnset, kFirstCounted, SetInteger, ToNumber, type: GUESS(low)
 // intValue, numberValue, stringNode, objectValue, localFrame, functionFlags, kBuiltinCount, GetBuiltin, builtins, kLastCaseless: GUESS(low)
-// IsSame, GASPropFlags, bits, SetMember, FindMember, stringContext: GUESS(low)
+// IsSame, GASPropFlags, bits, SetMember, GetMember, FindMember, stringContext: GUESS(low)
 // GASObjectInterface::GetScriptObjectType, kMovieClip: GUESS(low)
-// GASObjectMember, GASObjectMemberEntry, GASObjectMemberTableData, GASObjectMemberTable, GASObjectFunctionReference, GASWatchTable, GASWatchFunction, GASWatchData, GASScriptCall, InvokeWatchHandlers, propertyFlags, resolver, watchTable, AssignFrom, SetAsObject: GUESS(low)
+// GASObjectMember, GASObjectMemberEntry, GASObjectMemberTableData, GASObjectMemberTable, GASObjectFunctionReference, kWeakFrame, kWeakFunction, Init, SetLocalFrame, localFrame, GASMemberKey, FindMemberIndexSensitive, FindMemberIndexInsensitive, FindWatchData, AssignFunctionValue, AssignResolveValue, GASWatchTable, GASWatchFunction, FunctionSlot09, Invoke, GASWatchData, GASScriptCall, InvokeWatchHandlers, propertyFlags, resolver, watchTable, members, stack, AssignFrom, SetAsObject: GUESS(low)
 #pragma once
 
 #include "GASStringNode_d0aa20.h"
@@ -92,6 +92,7 @@ public:
     void   SetAsObject(GASObject* a_object);       // callee at 0xd0d6d0
 
     std::uint8_t type;          // 00
+    // Only a member value carries property flags; GASObjectMember sets and copies this byte.
     std::uint8_t propertyFlags; // 01
     union
     {
@@ -105,22 +106,31 @@ public:
 };
 static_assert(sizeof(GASValue) == 0x20, "GASValue size");
 
-// A function together with the frame it was made in.
+// A function together with the frame it was made in; a flag for each says that it is not counted.
 struct GASObjectFunctionReference
 {
-    GASObjectFunctionReference(GASObject* a_function = nullptr);
-    void Init(GASObject* a_function, std::uint8_t a_flags = 0);
+    static constexpr std::uint8_t kWeakFrame = 1;
+    static constexpr std::uint8_t kWeakFunction = 2;
 
-    GASObject*   function;  // 00
-    GASObject*   scope;     // 08
-    std::uint8_t flags;     // 10
+    GASObjectFunctionReference(GASObject* a_function = nullptr);
+    GASObjectFunctionReference(const GASObjectFunctionReference& a_other);
+    ~GASObjectFunctionReference();
+    void Init(GASObject* a_function, std::uint8_t a_flags = 0);
+    void operator=(const GASObjectFunctionReference& a_other);  // callee at 0xd16820
+    void SetLocalFrame(GASObject* a_frame, bool a_weak);         // callee at 0xd17890
+
+    GASObject*   function;    // 00
+    GASObject*   localFrame;  // 08
+    std::uint8_t flags;       // 10
 };
 static_assert(sizeof(GASObjectFunctionReference) == 0x18, "GASObjectFunctionReference size");
 
 // The value and flags of one member.
 struct GASObjectMember
 {
+    // A member starts with no property flags.
     GASObjectMember() { value.propertyFlags = 0; }
+    // Copies the value together with its property flags.
     GASObjectMember& operator=(const GASObjectMember& a_source)
     {
         value = a_source.value;
@@ -289,19 +299,48 @@ static_assert(offsetof(GASObject, resolver) == 0x40, "GASObject::resolver offset
 static_assert(offsetof(GASObject, watchTable) == 0x58, "GASObject::watchTable offset");
 static_assert(sizeof(GASObject) == 0x68, "GASObject size");
 
+// Makes a reference to a_function and counts it.
 inline GASObjectFunctionReference::GASObjectFunctionReference(GASObject* a_function)
 {
     Init(a_function);
 }
 
+// Shares the function and the frame of another reference.
+inline GASObjectFunctionReference::GASObjectFunctionReference(const GASObjectFunctionReference& a_other)
+{
+    flags = 0;
+    function = a_other.function;
+    if (function != nullptr) {
+        function->AddRef();
+    }
+    localFrame = nullptr;
+    if (a_other.localFrame != nullptr) {
+        SetLocalFrame(a_other.localFrame, a_other.flags & kWeakFrame);
+    }
+}
+
+// Gives back the function and its frame.
+inline GASObjectFunctionReference::~GASObjectFunctionReference()
+{
+    if ((flags & kWeakFunction) == 0 && function != nullptr) {
+        function->Release();
+    }
+    function = nullptr;
+    if ((flags & kWeakFrame) == 0 && localFrame != nullptr) {
+        localFrame->Release();
+    }
+    localFrame = nullptr;
+}
+
+// Stores a function and the flags of its ownership; an owned function is counted.
 inline void GASObjectFunctionReference::Init(GASObject* a_function, std::uint8_t a_flags)
 {
     flags = a_flags;
     function = a_function;
-    if (!(a_flags & 2) && function != nullptr) {
+    if (!(a_flags & kWeakFunction) && function != nullptr) {
         function->AddRef();
     }
-    scope = nullptr;
+    localFrame = nullptr;
 }
 
 class GASScriptCall;
