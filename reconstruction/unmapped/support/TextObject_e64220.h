@@ -11,7 +11,6 @@
 #include <cstdint>
 #include <cstring>
 
-// The object of the merged Owner_e64100, whose destructor is a function of its own there. This is the function that also frees it.
 // The buffer at 80: a block, its size and its capacity; empty at first.
 struct Buffer80_e64220
 {
@@ -33,6 +32,7 @@ struct Value98_e64220
 };
 static_assert(sizeof(Value98_e64220) == 0x10, "Value98_e64220 size");
 
+// The object of the merged Owner_e64100, whose destructor is a function of its own there. This is the function that also frees it.
 class TextObject_e64220
 {
 public:

@@ -3,7 +3,7 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // PathingRequestLOS: EXE_RTTI STANDIN; partial view of the class, the compared function is slot 4 of its vftable
 // PathingRequest, BSPathingStreamRead: EXE_RTTI STANDIN
-// ReadFloat: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); the name as main labels it, sibling file not opened
+// ReadFloat: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); the name as other merged units label it, sibling file not opened
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_142510000_9_o2.cpp:218 resembles ReadPoint (found by the origin check; not opened; nothing was adapted from it; CC0-1.0)
 // PathingRequestLOS::Read, PathingRequestLOS::unk100, PathingRequestLOS::unk108, PathingRequestLOS::unk120, PathingRequestLOS::unk12C, PathingRequestLOS::unk130, PathingRequest::Read, PathingRequest::Slot01, PathingRequest::Slot02, PathingRequest::Slot03, PathingRequest::unk08, ReadUInt32, ReadPoint, a_stream, a_point, count, i: GUESS(low)
 // Element4f8520, BSTArray: declared and labelled in the included header
