@@ -3,6 +3,7 @@
 // SPDX-License-Identifier: CC0-1.0
 // String_cfdd30::AppendString, String_cfdd30::operator=, AppendString, AllocDataCopy2, AllocDataCopy1, AllocData, operator=, ToCStr, DataDesc, GetSize, Release, GetData, SetData, GetHeap, GetAllocHeap: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); body and declarations adapted from the file named in the .cpp; where the sibling only has an address, the name is chosen here
 // StringHeap_cfdd30, String_cfdd30, StringBuffer_cfdd30, g_nullData_cfdd30, GetEncodeStringSize_d05ac0, EncodeString_d05150, g_stringHeap_cfdd30, HeapKind, kGlobal, kLocal, kDynamic, kKindMask, size, refCount, data, bits, heap, a_text, a_length: GUESS(low); a string and its append
+// InsertCharAtcfee30, a_char, a_index: GUESS(low)
 // g_emptyText_cfdd30: GUESS(low) STANDIN; text that is not recovered here
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1422a0000_a_f4.cpp resembles DataDesc::GetSize (found by a similarity scan after drafting; that file was not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_142290000_7_o2.cpp resembles DataDesc::Release (found by a similarity scan after drafting; that file was not opened while drafting; nothing was adapted from it; CC0-1.0)
@@ -84,6 +85,10 @@ public:
     };
 
     void AppendString(const char* a_text, std::size_t a_length);
+
+    // Puts one character in front of the character at an index and returns how many bytes it takes.
+    std::int64_t InsertCharAtcfee30(std::uint32_t a_char, std::int64_t a_index);  // compared: 0xcfee30
+
     void operator=(const StringBuffer_cfdd30& a_source);
     void operator=(const wchar_t* a_text);
 

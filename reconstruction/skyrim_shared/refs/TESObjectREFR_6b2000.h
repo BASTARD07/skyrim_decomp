@@ -32,7 +32,7 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140d60000_d_f4.cpp:127 resembles ActorState::GetWeaponState (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140020000_8_f4.cpp:295 resembles TESForm::IsDisabled (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // BaseFormComponent, InitializeDataComponent, ClearDataComponent, CopyComponent: from declarations/BaseFormComponent.h; BSTEventSink, BSTEventSource, BSEventNotifyControl: from bscore/BSTEventSink.h; BSSimpleList: from bscore/BSSimpleList_3033e0.h; BSHandleRefObject, BSPointerHandle, the handle managers: from skyrim_shared/refs/BSPointerHandle_7ec1f0.h; NiPoint3: from gamebryo/nimain/NiPoint3_7fe600.h; BSTSmartPointer: from bscore/BSTSmartPointer_73cb60.h; BSReadWriteLock, BSSpinLock, MemoryManager: from their headers in bscore; labelled there
-// FormType, FormType::Light, FormType::Static, FormType::NPC, FormType::Projectile, FormType::SoulGem, FormType::ActorCharacter, TESForm, TESForm::AddChange, TESForm::AsReference2, TESForm::GetFormType, TESForm::sourceFiles, TESForm::formFlags, TESForm::formID, TESForm::inGameFormFlags, TESForm::formType, a_changeFlags: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial view
+// FormType, FormType::Light, FormType::Static, FormType::NPC, FormType::Projectile, FormType::SoulGem, FormType::ActorCharacter, FormType::Explosion, TESForm, TESForm::AddChange, TESForm::AsReference2, TESForm::GetFormType, TESForm::sourceFiles, TESForm::formFlags, TESForm::formID, TESForm::inGameFormFlags, TESForm::formType, a_changeFlags: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial view
 // TESObject, TESObject::Unk_3B, TESObject::IsBoundAnimObject, TESObject::GetWaterType, TESObject::IsAutoCalc, TESObject::SetAutoCalc, TESObject::Clone3D, TESObject::UnClone3D, TESObject::IsMarker, a_autoCalc, a_arg3, TESBoundObject, TESBoundObject::BOUND_DATA, BOUND_DATA::boundMin, BOUND_DATA::boundMax, TESBoundObject::boundData, NiNPShortPoint3, NiNPShortPoint3::x, NiNPShortPoint3::y, NiNPShortPoint3::z, TESBoundAnimObject: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial view
 // BSExtraData, BSExtraData::next, ExtraDataType, ExtraDataType::kUsedMarkers, ExtraDataType::kHeadingTarget, ExtraDataType::kReservedMarkers, BaseExtraList, BaseExtraList::PresenceBitfield, BaseExtraList::data, BaseExtraList::presence, ExtraDataList, ExtraDataList::ExtraDataList, ExtraDataList::GetByType, ExtraDataList::Add, ExtraDataList::Remove, ExtraDataList::GetSoulLevel, ExtraDataList::_extraData, ExtraDataList::_lock, SOUL_LEVEL, SOUL_LEVEL::kNone, a_type: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial view
 // OBJ_REFR, OBJ_REFR::objectReference, OBJ_REFR::angle, OBJ_REFR::location, IAnimationGraphManagerHolder, IAnimationGraphManagerHolder::PostCreateAnimationGraphManager, a_animGraphMgr, BSAnimationGraphManager, BSAnimationGraphEvent, TESObjectREFR, TESObjectREFR::ProcessEvent, TESObjectREFR::HasKeywordHelper, TESObjectREFR::PauseCurrentDialogue, TESObjectREFR::GetMagicCaster, TESObjectREFR::Set3D, a_object, a_queue3DTasks, TESObjectREFR::Get3D1, TESObjectREFR::Get3D2, TESObjectREFR::GetBiped1, TESObjectREFR::GetBiped2, TESObjectREFR::GetCurrent3D: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial view
@@ -56,7 +56,7 @@
 // TESObjectREFR::UpdateEnableStateChildrenFlagsRecursive, TESObjectREFR::GetEndDistanceCap, TESObjectREFR::GetRadius, TESObjectREFR::HasRadiusOverride, TESObjectREFR::SetMarkerReserved, TESObjectREFR::GetTESModel, TESObjectREFR::GetVisibleDistant, TESObjectREFR::HasFormFlag, TESObjectREFR::GetScale, TESObjectREFR::IsPerch, TESObjectREFR::GetWorldLocation, TESObjectREFR::GetLinkedRef, aiMarkerIndex, apActor, abVal, abAllowOverwriting: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // Actor::PutActorInChairBedQuick, Actor::GetProcessLevel, Actor::InitializeChairBedQuickAnim, Actor::InitializeChairBedQuickPosition, QUICK_FURN_INIT, PositionSucceeded, apFurniture, auiIndex, Actor::ShouldEscortPlayerToRef, Actor::IsEscortingPlayer, arMarker, Actor::WantsBlocking, Actor::SetMountDismount, abMountDismount, Actor::FindHorsetoRideOnLoad, Actor::GetCurrentPackage, Actor::GetActorHandle, PlayerCharacter::IsSleepingorResting, AIProcess::ChangePackage, AIProcess::SetPackageDoneOnce: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // TESObjectREFR::RemoveAddonNodes: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0)
-// TESForm::IsPersistent, TESObjectREFR::GetReferenceName, TESObjectREFR::GetInventoryChanges, Actor::GetClass: COMMUNITY(meh321/AddressLibraryDatabase@0379cb6, permission)
+// TESForm::IsPersistent, TESObjectREFR::GetWorldSpace, TESObjectREFR::GetReferenceName, TESObjectREFR::GetInventoryChanges, Actor::GetClass: COMMUNITY(meh321/AddressLibraryDatabase@0379cb6, permission)
 // ActorState::Function11d6ac0: GUESS(low); the name in the merged skyrim_shared/actors/ActorState_11d6ac0.h
 // AIProcess::GetTarget, AIProcess::SetMovementSpeed, AIProcess::Function721780, AIProcess::Function723430, AIProcess::Function7235e0, FilterInfo690be0, FilterInfo690be0::value, FilterInfo690be0::GetGroup, FilterInfo690be0::kGroupShift, Actor::Function6a5bc0, Actor::Function6af250, Actor::Function6b5f30, Actor::Function6cba10, Actor::Function6d3720, Character::Function6754b0, Character::Function6c7e50, PlayerCharacter::Function7517d0, PlayerCharacter::Function755640: GUESS(low); the callees as other merged units name them
 // ExtraDataList::Function165790, ExtraDataList::Function165910, ExtraDataList::Function167c20, ExtraDataList::Function1680a0, ExtraDataList::Function1692e0, TESBoundObject::Function19ce40, TESObjectREFR::Function2e4920, TESObjectREFR::Function2e4d50, TESObjectREFR::Function345aa0, TESObjectREFR::Function345c50, TESObjectREFR::GetEnableStateChildren, TESObjectREFR::AsActor, TESForm::kPersistentBit, TESForm::kDisabledBit, TESObjectREFR::kRadiusOverrideBit, ActorState::IsSittingDownOrUp: GUESS(low)
@@ -113,6 +113,7 @@ class TESObjectREFR;
 class TESPackage;
 class TESRace;
 class TESWaterForm;
+class TESWorldSpace;
 class BSTransformDeltaEvent;
 class bhkCharacterMoveFinishEvent;
 class bhkWorld;
@@ -149,7 +150,8 @@ enum class FormType : std::uint8_t
     NPC = 0x2B,
     Projectile = 0x32,
     SoulGem = 0x34,
-    ActorCharacter = 0x3E
+    ActorCharacter = 0x3E,
+    Explosion = 0x57
 };
 
 // The base of every form.
@@ -425,6 +427,7 @@ public:
 
     bool                           GetVisibleDistant() const;                                          // callee at 0x2e49c0
     void                           Function2e4920(bool a_flagOn);
+    TESWorldSpace*                 GetWorldSpace() const;                                              // callee at 0x2f3e00
     float                          GetScale2e6f30() const;                                             // callee at 0x2e6f30; the merged GetScale of TESObjectREFR.h, which also counts the scale of a person's base form
     void                           SetScale(float a_value);                                            // callee at 0x2e6f80
     TESModel*                      GetTESModel() const;                                                // callee at 0x2eebe0
