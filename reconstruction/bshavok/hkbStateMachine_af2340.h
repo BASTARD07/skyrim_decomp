@@ -4,7 +4,7 @@
 // hkbStateMachine, hkbStateMachine::StateInfo, TransitionInfoArray, hkError: EXE_RTTI
 // transitions, name, stateId, probability, enable, TransitionInfo, triggerInterval, initiateInterval, transition, condition, eventId, toStateId, fromNestedStateId, toNestedStateId, priority, flags: OBSERVED; names, offsets and kinds as in the class descriptions in the image, and as in bshavok/hkbStateMachine_af3a50.h
 // TimeInterval, enterEventId, exitEventId, enterTime, exitTime: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); as in bshavok/hkbStateMachine_af3a50.h
-// Message: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// hkError::Message: GUESS(low); as in the merged bshavok/FreeFunction_aa7040.h
 // kUseTriggerInterval, kUseInitiateInterval, g_hkError: GUESS(low); hkError as in the merged FreeFunction_aa7040.h, which brings another hkReferencedObject
 // hkStringBuf, InlineCharArray, hkContainerTempAllocator, Allocator, s_alloc, getAllocator, ReserveExactly, GetText, kInlineCapacity: GUESS(low); hkStringBuf::Printf as in the merged hkStringBuf_c01e80.h
 // a_array, a_size, a_text, a_format, a_message, a_id, a_description, a_file, a_line, a_storage, data, storage, unk30, unk58: GUESS(low)
