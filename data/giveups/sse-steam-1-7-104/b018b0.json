@@ -18,6 +18,20 @@
       "best_code": {
         "kind": "none"
       }
+    },
+    {
+      "category": "other",
+      "tried": [
+        "the flag set to true, copied, in an if"
+      ],
+      "still_differs": "it matches only when the flag is combined with a constant that decides the result",
+      "suspected_cause": "the method that passes the flag on",
+      "model": "claude-sonnet-5-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
     }
   ]
 }

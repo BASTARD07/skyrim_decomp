@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/d7eecb26b447588ca9d25f86ef40bcaccdb3c1be907414c50db6aadddaa49093.json",
+  "versions": [
+    {
+      "sha256": "d7eecb26b447588ca9d25f86ef40bcaccdb3c1be907414c50db6aadddaa49093",
+      "base": null,
+      "added": [
+        "__real@3f800000",
+        "?Update@BSSynchronizedClipGenerator@@UEAAXAEBVhkbContext@@M@Z",
+        "?g_animationClipLoader325bb90@@3PEAVIAnimationClipLoaderSingleton@@EA",
+        "?activateClipGenerator@BSSynchronizedClipGenerator@@QEAAXAEBVhkbContext@@AEAVhkbClipGenerator@@@Z",
+        "?Functionbb1750@BSSynchronizedClipGenerator@@QEAAXHAEAVhkbEventQueue@@@Z",
+        "?NearlyEqual@hkQsTransform_aa8470@@QEBA?AUhkBool@@AEBUhkQsTransform@@M@Z",
+        "?g_absMask@@3T__m128@@B"
+      ]
+    }
+  ]
+}
