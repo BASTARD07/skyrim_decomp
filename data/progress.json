@@ -125812,7 +125812,14 @@
 {"id":"sse-steam-1-7-104-0x760600","build_id":"sse-steam-1-7-104","rva":7734784,"size":475,"status":"matched","name":"PlayerCharacter::Function760600","name_origin":"GUESS","name_source":"@a4e2287c","owner":"claim-time","evidence":"reports/sse-steam-1-7-104/0x760600.json","report":"reports/sse-steam-1-7-104/0x760600.json"},
 {"id":"sse-steam-1-7-104-0x13ded90","build_id":"sse-steam-1-7-104","rva":20835728,"size":450,"status":"matched","name":"Function13ded90","name_origin":"GUESS","name_source":"@b8ef8e45","owner":"claim-time","evidence":"reports/sse-steam-1-7-104/0x13ded90.json","report":"reports/sse-steam-1-7-104/0x13ded90.json"},
 {"id":"sse-steam-1-7-104-0x132afc0","build_id":"sse-steam-1-7-104","rva":20099008,"size":318,"status":"matched","name":"Function132afc0","name_origin":"GUESS","name_source":"@b8ef8e45","owner":"claim-time","evidence":"reports/sse-steam-1-7-104/0x132afc0.json","report":"reports/sse-steam-1-7-104/0x132afc0.json"},
-{"id":"sse-steam-1-7-104-0xdf1160","build_id":"sse-steam-1-7-104","rva":14618976,"size":545,"status":"matched","name":"Functiondf1160","name_origin":"GUESS","name_source":"@b8ef8e45","owner":"claim-time","evidence":"reports/sse-steam-1-7-104/0xdf1160.json","report":"reports/sse-steam-1-7-104/0xdf1160.json"}
+{"id":"sse-steam-1-7-104-0xdf1160","build_id":"sse-steam-1-7-104","rva":14618976,"size":545,"status":"matched","name":"Functiondf1160","name_origin":"GUESS","name_source":"@b8ef8e45","owner":"claim-time","evidence":"reports/sse-steam-1-7-104/0xdf1160.json","report":"reports/sse-steam-1-7-104/0xdf1160.json"},
+{"id":"sse-steam-1-7-104-0x439830","build_id":"sse-steam-1-7-104","rva":4429872,"size":311,"status":"matched","name":"BSFaceGenNiNode::Function439830","name_origin":"GUESS","name_source":"@a4e2287c","owner":"claim-time","evidence":"reports/sse-steam-1-7-104/0x439830.json","report":"reports/sse-steam-1-7-104/0x439830.json"},
+{"id":"sse-steam-1-7-104-0x4ea290","build_id":"sse-steam-1-7-104","rva":5153424,"size":417,"status":"matched","name":"Function4ea290","name_origin":"GUESS","name_source":"@b8ef8e45","owner":"claim-time","evidence":"reports/sse-steam-1-7-104/0x4ea290.json","report":"reports/sse-steam-1-7-104/0x4ea290.json"},
+{"id":"sse-steam-1-7-104-0x538c40","build_id":"sse-steam-1-7-104","rva":5475392,"size":290,"status":"matched","name":"BGSStoryManagerQuestNode::Function538c40","name_origin":"GUESS","name_source":"@a4e2287c","owner":"claim-time","evidence":"reports/sse-steam-1-7-104/0x538c40.json","report":"reports/sse-steam-1-7-104/0x538c40.json"},
+{"id":"sse-steam-1-7-104-0x548290","build_id":"sse-steam-1-7-104","rva":5538448,"size":299,"status":"matched","name":"Function548290","name_origin":"GUESS","name_source":"@b8ef8e45","owner":"claim-time","evidence":"reports/sse-steam-1-7-104/0x548290.json","report":"reports/sse-steam-1-7-104/0x548290.json"},
+{"id":"sse-steam-1-7-104-0x821ec0","build_id":"sse-steam-1-7-104","rva":8527552,"size":421,"status":"matched","name":"Function821ec0","name_origin":"GUESS","name_source":"@b8ef8e45","owner":"claim-time","evidence":"reports/sse-steam-1-7-104/0x821ec0.json","report":"reports/sse-steam-1-7-104/0x821ec0.json"},
+{"id":"sse-steam-1-7-104-0x9abaf0","build_id":"sse-steam-1-7-104","rva":10140400,"size":434,"status":"matched","name":"Function9abaf0","name_origin":"GUESS","name_source":"@b8ef8e45","owner":"claim-time","evidence":"reports/sse-steam-1-7-104/0x9abaf0.json","report":"reports/sse-steam-1-7-104/0x9abaf0.json"},
+{"id":"sse-steam-1-7-104-0x14b0890","build_id":"sse-steam-1-7-104","rva":21694608,"size":392,"status":"matched","name":"Function14b0890","name_origin":"GUESS","name_source":"@b8ef8e45","owner":"claim-time","evidence":"reports/sse-steam-1-7-104/0x14b0890.json","report":"reports/sse-steam-1-7-104/0x14b0890.json"}
   ],
   "milestones": [
     {
@@ -125854,7 +125861,7 @@
     "notes": "Inventory and exclusions have not been established. No completion percentage is meaningful yet."
   },
   "target_build_id": "sse-steam-1-7-104",
-  "updated_at": "2026-12-30T23:04:57Z",
+  "updated_at": "2026-12-30T23:06:09Z",
   "work_items": [
     {
       "id": "pin-target",

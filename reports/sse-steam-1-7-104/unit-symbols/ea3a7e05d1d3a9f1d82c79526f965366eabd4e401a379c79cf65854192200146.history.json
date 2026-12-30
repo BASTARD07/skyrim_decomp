@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/ea3a7e05d1d3a9f1d82c79526f965366eabd4e401a379c79cf65854192200146.json",
+  "versions": [
+    {
+      "sha256": "ea3a7e05d1d3a9f1d82c79526f965366eabd4e401a379c79cf65854192200146",
+      "base": null,
+      "added": [
+        "?CanCrossEdge@NavmeshSearchClosePointFilters@@QEBA_NAEBUNavmeshSearchTraversalData@@AEAM@Z",
+        "?Function11deea0@BSNavmesh@@QEBAPEAVBSNavmeshInfo@@XZ",
+        "?CanActorOpenClosedDoorsOnNavmeshTriangle@@YA_NAEAVBSNavmesh@@GAEBV?$BSTSmartPointer@VBSPathingLockData@@@@AEAM@Z"
+      ]
+    }
+  ]
+}
