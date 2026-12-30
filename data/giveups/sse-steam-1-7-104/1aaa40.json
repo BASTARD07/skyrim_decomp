@@ -40,6 +40,22 @@
       "best_code": {
         "kind": "none"
       }
+    },
+    {
+      "category": "register-schedule",
+      "tried": [
+        "about 24 forms"
+      ],
+      "still_differs": "the update data is one stack slot lower; about 3% of the instructions",
+      "suspected_cause": "a further local",
+      "best_similarity": 97.0,
+      "similarity_basis": "share of equal instructions in a local variant checker",
+      "model": "claude-code",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
     }
   ]
 }

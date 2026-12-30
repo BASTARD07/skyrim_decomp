@@ -13,7 +13,7 @@
       "_CL_"
     ],
     "hosts": {
-      "homelab-wine": {
+      "mac-wine": {
         "command_flags": [
           "/nologo",
           "/c",
@@ -27,9 +27,10 @@
           "/Ireconstruction",
           "/showIncludes"
         ],
-        "object_sha256": "d661c095f5cbd6bb14b641137e16ebd92a1ed1eb185b0177a8690a32377534b8",
+        "object_sha256": "ec0b161e083e90a35b8e604fa9bc30a83505af934f0ddcab12e6e78c6f5119c7",
         "opened_equals_closure": true,
         "repository_files_opened": [
+          "reconstruction/bscore/BSSpinLock.h",
           "reconstruction/bscore/BSTArray_301750.h",
           "reconstruction/bscore/BSTSmartPointer.h",
           "reconstruction/declarations/BSTEventSink.h",
@@ -53,18 +54,18 @@
     }
   },
   "ci_confirmation": {
-    "base_sha": "90e77c364b30ea3be06dc60f763c839e44dfeb0a",
+    "base_sha": "37eb988b1de09c426fc2919fac03ba799993ced7",
     "build_id": "sse-steam-1-7-104",
     "compiler_pins_sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf",
     "conclusion": "success",
     "event": "pull_request",
     "first_host": {
-      "host_id": "homelab-wine",
+      "host_id": "mac-wine",
       "loader": "wine",
-      "machine": "homelab-podman",
-      "os": "linux"
+      "machine": "maintainer-mac",
+      "os": "macos"
     },
-    "head_sha": "79550839b7516bffdf35d3185600f8b16f064a9c",
+    "head_sha": "e6338a04df68463b94602896f2e963f0fe243b0b",
     "host_id": "github-windows-native",
     "job": "hash",
     "kind": "pr-check-hash",
@@ -77,10 +78,10 @@
     "recipe_sha256": "b1119bb6d7e96bcd776dd4e4ac598fb74441d25e055ecd1c733a71482655bcfc",
     "result": "hash-match",
     "run_attempt": 1,
-    "run_id": 52707130325,
+    "run_id": 52812527111,
     "rva": "0x8f95b0",
     "schema": 2,
-    "source_sha256": "7490523ea315c6a89d3aecac2677eaafb8336780d270ad33fbce3d0affbb1e83",
+    "source_sha256": "6426d39d4da12bdb8ec6d2e245e7deefb2e685eadeffd009b9951029cd809d34",
     "status": "pass",
     "symbols": [
       "?StartFurnitureMode@PlayerCamera@@QEAAXPEBVTESFurniture@@@Z"
@@ -109,14 +110,14 @@
   "reproduction": "Compile with the pinned recipe and compare with tools/verifier/attempt on a registered first host; the second host is the pr-check.yml hash job of the recorded run, which compiles the same source and checks the published target hashes.",
   "runs": [
     {
-      "compared_on": "homelab-wine",
-      "compiled_on": "homelab-wine",
+      "compared_on": "mac-wine",
+      "compiled_on": "mac-wine",
       "report": {
         "acceptance": "not-evaluated",
         "candidate": {
           "code_section_sha256": "ab6dd0cc63f67fa6a1303c5c537f0aa009b7319e508e08fa070b3103e413ed7d",
           "code_sections": 1,
-          "object_sha256": "d661c095f5cbd6bb14b641137e16ebd92a1ed1eb185b0177a8690a32377534b8"
+          "object_sha256": "ec0b161e083e90a35b8e604fa9bc30a83505af934f0ddcab12e6e78c6f5119c7"
         },
         "comparator": {
           "source_sha256": "6bf71d89b21ea1da2659302269501becec45984942f017f52a1b71d339d08e46",
@@ -180,7 +181,7 @@
         "result": "pass",
         "source": {
           "path": "reconstruction/skyrim/camera/PlayerCamera_8f95b0.cpp",
-          "source_revision": "7490523ea315c6a89d3aecac2677eaafb8336780d270ad33fbce3d0affbb1e83"
+          "source_revision": "6426d39d4da12bdb8ec6d2e245e7deefb2e685eadeffd009b9951029cd809d34"
         },
         "symbol_map_sha256": "b5b093a94861d553ecf4faaadf1300d4945fbab4aa135582594fd0af038b2e98",
         "target": {
@@ -193,9 +194,10 @@
   ],
   "source": {
     "compiled": "reconstruction/skyrim/camera/PlayerCamera_8f95b0.cpp",
-    "digest": "7490523ea315c6a89d3aecac2677eaafb8336780d270ad33fbce3d0affbb1e83",
+    "digest": "6426d39d4da12bdb8ec6d2e245e7deefb2e685eadeffd009b9951029cd809d34",
     "digest_method": "tu-sha256-v2",
     "translation_unit": [
+      "reconstruction/bscore/BSSpinLock.h",
       "reconstruction/bscore/BSTArray_301750.h",
       "reconstruction/bscore/BSTSmartPointer.h",
       "reconstruction/declarations/BSTEventSink.h",

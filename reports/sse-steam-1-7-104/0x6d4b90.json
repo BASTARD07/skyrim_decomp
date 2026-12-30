@@ -13,7 +13,7 @@
       "_CL_"
     ],
     "hosts": {
-      "homelab-wine": {
+      "mac-wine": {
         "command_flags": [
           "/nologo",
           "/c",
@@ -27,11 +27,12 @@
           "/Ireconstruction",
           "/showIncludes"
         ],
-        "object_sha256": "74c4c3344af2fdcf5e1259c8f51af8131c26209cd260e7b5d60f0675353430f5",
+        "object_sha256": "ec2b452c3b1d9241ef42f118637c8c138ce9aed3482ec8b21f34d49670ce99e3",
         "opened_equals_closure": true,
         "repository_files_opened": [
           "reconstruction/bscore/AutoMemContext.h",
           "reconstruction/bscore/BSFixedString.h",
+          "reconstruction/bscore/BSSpinLock.h",
           "reconstruction/bscore/BSTArray_301750.h",
           "reconstruction/bscore/BSTSmartPointer.h",
           "reconstruction/bscore/MemoryManager.h",
@@ -61,18 +62,18 @@
     }
   },
   "ci_confirmation": {
-    "base_sha": "90e77c364b30ea3be06dc60f763c839e44dfeb0a",
+    "base_sha": "37eb988b1de09c426fc2919fac03ba799993ced7",
     "build_id": "sse-steam-1-7-104",
     "compiler_pins_sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf",
     "conclusion": "success",
     "event": "pull_request",
     "first_host": {
-      "host_id": "homelab-wine",
+      "host_id": "mac-wine",
       "loader": "wine",
-      "machine": "homelab-podman",
-      "os": "linux"
+      "machine": "maintainer-mac",
+      "os": "macos"
     },
-    "head_sha": "79550839b7516bffdf35d3185600f8b16f064a9c",
+    "head_sha": "e6338a04df68463b94602896f2e963f0fe243b0b",
     "host_id": "github-windows-native",
     "job": "hash",
     "kind": "pr-check-hash",
@@ -85,10 +86,10 @@
     "recipe_sha256": "b1119bb6d7e96bcd776dd4e4ac598fb74441d25e055ecd1c733a71482655bcfc",
     "result": "hash-match",
     "run_attempt": 1,
-    "run_id": 52707130325,
+    "run_id": 52812527111,
     "rva": "0x6d4b90",
     "schema": 2,
-    "source_sha256": "2c30d60ae1587730611ef2881c5880fdab600dfb01220119f118033ea7e7c5c2",
+    "source_sha256": "af0e98c36ee7832d554473a8743523d957adc09491c1a8fca2bd564fc7b6826f",
     "status": "pass",
     "symbols": [
       "?GetMagicCaster@Actor_6d4b90@@UEAAPEAVMagicCaster@@W4CastingSource@MagicSystem@@@Z"
@@ -117,14 +118,14 @@
   "reproduction": "Compile with the pinned recipe and compare with tools/verifier/attempt on a registered first host; the second host is the pr-check.yml hash job of the recorded run, which compiles the same source and checks the published target hashes.",
   "runs": [
     {
-      "compared_on": "homelab-wine",
-      "compiled_on": "homelab-wine",
+      "compared_on": "mac-wine",
+      "compiled_on": "mac-wine",
       "report": {
         "acceptance": "not-evaluated",
         "candidate": {
           "code_section_sha256": "0f4b41329438d6178ce92ed605e5fc13f3f9a3a6e48e0152e235a8ee11e6bf0a",
           "code_sections": 3,
-          "object_sha256": "74c4c3344af2fdcf5e1259c8f51af8131c26209cd260e7b5d60f0675353430f5"
+          "object_sha256": "ec2b452c3b1d9241ef42f118637c8c138ce9aed3482ec8b21f34d49670ce99e3"
         },
         "comparator": {
           "source_sha256": "6bf71d89b21ea1da2659302269501becec45984942f017f52a1b71d339d08e46",
@@ -208,7 +209,7 @@
         "result": "pass",
         "source": {
           "path": "reconstruction/skyrim_shared/actors/Actor_6d4b90.cpp",
-          "source_revision": "2c30d60ae1587730611ef2881c5880fdab600dfb01220119f118033ea7e7c5c2"
+          "source_revision": "af0e98c36ee7832d554473a8743523d957adc09491c1a8fca2bd564fc7b6826f"
         },
         "symbol_map_sha256": "6696532191dba9e348d869a09226bf32faa54bbbc53c8c75fadcb8d870f15bd3",
         "target": {
@@ -221,11 +222,12 @@
   ],
   "source": {
     "compiled": "reconstruction/skyrim_shared/actors/Actor_6d4b90.cpp",
-    "digest": "2c30d60ae1587730611ef2881c5880fdab600dfb01220119f118033ea7e7c5c2",
+    "digest": "af0e98c36ee7832d554473a8743523d957adc09491c1a8fca2bd564fc7b6826f",
     "digest_method": "tu-sha256-v2",
     "translation_unit": [
       "reconstruction/bscore/AutoMemContext.h",
       "reconstruction/bscore/BSFixedString.h",
+      "reconstruction/bscore/BSSpinLock.h",
       "reconstruction/bscore/BSTArray_301750.h",
       "reconstruction/bscore/BSTSmartPointer.h",
       "reconstruction/bscore/MemoryManager.h",

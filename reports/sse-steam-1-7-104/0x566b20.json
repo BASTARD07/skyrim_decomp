@@ -13,7 +13,7 @@
       "_CL_"
     ],
     "hosts": {
-      "homelab-wine": {
+      "mac-wine": {
         "command_flags": [
           "/nologo",
           "/c",
@@ -28,9 +28,10 @@
           "reconstruction",
           "/showIncludes"
         ],
-        "object_sha256": "95d3df1bf243b62689470193d94b766be29e574cd6fe68d72f12f13113ad8df1",
+        "object_sha256": "e21677c50c78d2101c847aabcdedf0307dfe9de8709938c4b98116622beea0e8",
         "opened_equals_closure": true,
         "repository_files_opened": [
+          "reconstruction/bscore/BSSpinLock.h",
           "reconstruction/bscore/BSTArray_301750.h",
           "reconstruction/declarations/BSTEventSink.h",
           "reconstruction/declarations/BaseFormComponent.h",
@@ -53,18 +54,18 @@
     }
   },
   "ci_confirmation": {
-    "base_sha": "90e77c364b30ea3be06dc60f763c839e44dfeb0a",
+    "base_sha": "37eb988b1de09c426fc2919fac03ba799993ced7",
     "build_id": "sse-steam-1-7-104",
     "compiler_pins_sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf",
     "conclusion": "success",
     "event": "pull_request",
     "first_host": {
-      "host_id": "homelab-wine",
+      "host_id": "mac-wine",
       "loader": "wine",
-      "machine": "homelab-podman",
-      "os": "linux"
+      "machine": "maintainer-mac",
+      "os": "macos"
     },
-    "head_sha": "79550839b7516bffdf35d3185600f8b16f064a9c",
+    "head_sha": "e6338a04df68463b94602896f2e963f0fe243b0b",
     "host_id": "github-windows-native",
     "job": "hash",
     "kind": "pr-check-hash",
@@ -77,10 +78,10 @@
     "recipe_sha256": "d3b77ebfa44411a6c999e79068c1f0b70b8c41803da5a354f306ee41714b3217",
     "result": "hash-match",
     "run_attempt": 1,
-    "run_id": 52707130325,
+    "run_id": 52812527111,
     "rva": "0x566b20",
     "schema": 2,
-    "source_sha256": "890b86fca7571ced2db309951f09f9c10fd9f8edf170d898cde444b5f59094d9",
+    "source_sha256": "60a8ea1040fe678752094fa35bc5c4be8b995461213f2b49ac370b86493b5979",
     "status": "pass",
     "symbols": [
       "?CreateCapsule@CombatMathUtilities@@YAXPEAVActor_566ce0@@AEBUNiPoint3@@AEAUCapsule_566ce0@1@@Z"
@@ -109,14 +110,14 @@
   "reproduction": "Compile with the pinned recipe and compare with tools/verifier/attempt on a registered first host; the second host is the pr-check.yml hash job of the recorded run, which compiles the same source and checks the published target hashes.",
   "runs": [
     {
-      "compared_on": "homelab-wine",
-      "compiled_on": "homelab-wine",
+      "compared_on": "mac-wine",
+      "compiled_on": "mac-wine",
       "report": {
         "acceptance": "not-evaluated",
         "candidate": {
           "code_section_sha256": "25ddb528833bcbc64993b329bea90f87438d5bdc94739e8f7accf8698f954b8f",
           "code_sections": 1,
-          "object_sha256": "95d3df1bf243b62689470193d94b766be29e574cd6fe68d72f12f13113ad8df1"
+          "object_sha256": "e21677c50c78d2101c847aabcdedf0307dfe9de8709938c4b98116622beea0e8"
         },
         "comparator": {
           "source_sha256": "6bf71d89b21ea1da2659302269501becec45984942f017f52a1b71d339d08e46",
@@ -181,7 +182,7 @@
         "result": "pass",
         "source": {
           "path": "reconstruction/unmapped/support/FreeFunction_566970.cpp",
-          "source_revision": "890b86fca7571ced2db309951f09f9c10fd9f8edf170d898cde444b5f59094d9"
+          "source_revision": "60a8ea1040fe678752094fa35bc5c4be8b995461213f2b49ac370b86493b5979"
         },
         "symbol_map_sha256": "f90c6c8608d9ccd59be1b73d64f01f95651f8f6ec262c0eb37ff5e4761420d30",
         "target": {
@@ -194,9 +195,10 @@
   ],
   "source": {
     "compiled": "reconstruction/unmapped/support/FreeFunction_566970.cpp",
-    "digest": "890b86fca7571ced2db309951f09f9c10fd9f8edf170d898cde444b5f59094d9",
+    "digest": "60a8ea1040fe678752094fa35bc5c4be8b995461213f2b49ac370b86493b5979",
     "digest_method": "tu-sha256-v2",
     "translation_unit": [
+      "reconstruction/bscore/BSSpinLock.h",
       "reconstruction/bscore/BSTArray_301750.h",
       "reconstruction/declarations/BSTEventSink.h",
       "reconstruction/declarations/BaseFormComponent.h",

@@ -1,0 +1,14 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/c9206550a2c6485d925539a4df0b3ccd8faf46acf1b19274388530ae0d93da5a.json",
+  "versions": [
+    {
+      "sha256": "c9206550a2c6485d925539a4df0b3ccd8faf46acf1b19274388530ae0d93da5a",
+      "base": null,
+      "added": [
+        "?NotifyCollidableEntered@bhkAcousticSpacePhantomCallbackShape@@QEAAXPEBUCollidableRef@@0@Z",
+        "?NotifyCollidableExited@bhkAcousticSpacePhantomCallbackShape@@QEAAXPEBUCollidableRef@@0@Z"
+      ]
+    }
+  ]
+}
