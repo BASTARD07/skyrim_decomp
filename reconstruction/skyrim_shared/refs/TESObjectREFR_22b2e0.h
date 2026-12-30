@@ -1,7 +1,7 @@
 // Source exposure: mixed (community declarations; CrashLogger PDB names; the public Fallout 4 sibling decompilation, named by the origin check only; the pinned image listing; merged units of this project).
 // Code origin: original reconstruction from the pinned image listing; the constructor of InventoryChanges follows the merged unit for 0x22b760.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// AutoMemContext: from bscore/AutoMemContext.h and bscore/MemoryManager.h, labelled there
+// AutoMemContext, MemoryManager: from bscore/AutoMemContext.h and bscore/MemoryManager.h, labelled there
 // MakeInventoryChanges: CRASHLOGGER_PDB(59818@2026.10.24); a function of the reference there, spelled as a free function here because it tests the reference itself
 // TESObjectREFR, TESObjectREFR::extraList, TESObjectREFR::formType, Actor, ExtraDataList, InventoryChanges, TESContainer, InventoryEntryData: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views, the two classes are declared locally because their merged headers cannot be used together
 // BSSimpleList: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through bscore/BSSimpleList_3033e0.h

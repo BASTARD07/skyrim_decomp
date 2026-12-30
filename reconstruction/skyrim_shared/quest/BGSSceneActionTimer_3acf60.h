@@ -8,7 +8,7 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // SceneActionResultsCallBack: EXE_RTTI
 // BGSScene, BGSScene::parentQuest, BGSScene::formID, BSTSmartPointer: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// TESQuest: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through bsscript/TESForm.h
+// TESQuest, TESForm::formID: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through bsscript/TESForm.h
 // SendSceneAction: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // BGSSceneActionTimer_3acf60::EndAction, BGSSceneActionTimer_3acf60::IsDone, BGSSceneActionTimer_3acf60::ending, BGSSceneActionTimer_3acf60::started: GUESS(low); EndAction, IsDone, bEnding and bStarted of BGSSceneActionTimer in momusdigital/f4_decomp
 // MemoryManager: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)

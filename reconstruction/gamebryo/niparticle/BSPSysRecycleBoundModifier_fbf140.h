@@ -4,7 +4,7 @@
 // BSPSysRecycleBoundModifier, BSPSysRecycleBoundModifier::IsEqual: CRASHLOGGER_PDB(59818@2026.10.24)
 // NiPoint3, NiPSysModifier::IsEqual: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // NiPSysModifier: EXE_RTTI COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through gamebryo/niparticle/NiPSysModifier.h
-// NiObject: STANDIN EXE_RTTI COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) EXE_RTTI; through gamebryo/niparticle/NiPSysModifier.h
+// NiObject: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) EXE_RTTI; through gamebryo/niparticle/NiPSysModifier.h
 // boundOffset, boundExtent: GUESS(low)
 // Origin note: NiPoint3::operator== is a trivial three-component equality helper
 // written from the pinned image listing without consulting external bodies.

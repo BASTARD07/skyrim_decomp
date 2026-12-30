@@ -7,7 +7,7 @@
 // TESObjectREFR::Function1d5530, kNullHandle: GUESS(low); the project's name for the null handle value
 // sourceFiles, formFlags, formID, inGameFormFlags, formType, pad1B, pad1C, QRefCount: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // RefHandle, RefHandle::RefHandle, RefHandle::native, RefHandleRegistry, RefHandleRegistry::GetSingleton, RefHandleRegistry::Function1d6fb0, a_ref, a_handle, handle: GUESS(low)
-// Adapted bodies: BSHandleRefObject::QRefCount follows CharmedBaryon/CommonLibSSE-NG@b93280e src/RE/B/BSHandleRefObject.cpp:32 (QRefCount), MIT; that file was not opened for this unit, but the body has the same shape (the count masked to its low bits).; BSHandleRefObject is in the included skyrim_shared/refs/BSPointerHandle_4792c0.h
+// Adapted bodies: BSHandleRefObject::QRefCount follows CharmedBaryon/CommonLibSSE-NG@b93280e src/RE/B/BSHandleRefObject.cpp:32 (QRefCount), MIT; that file was not opened for this unit, but the body has the same shape (the count masked to its low bits); BSHandleRefObject is in the included skyrim_shared/refs/BSPointerHandle_4792c0.h
 #pragma once
 
 #include <cstdint>

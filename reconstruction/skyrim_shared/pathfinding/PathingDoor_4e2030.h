@@ -1,7 +1,7 @@
 // Source exposure: mixed (the pinned image listing; CrashLogger PDB names; Fallout 4 symbol-file layout).
 // Code origin: original reconstruction from the pinned image listing; names as labelled below
 // SPDX-License-Identifier: CC0-1.0
-// PathingDoor, BSPathingDoor: CRASHLOGGER_PDB(59818@2026.10.24)
+// PathingDoor, PathingDoor::dtor_deleting, BSPathingDoor: CRASHLOGGER_PDB(59818@2026.10.24)
 // BSPathingLocation: CRASHLOGGER_PDB(59818@2026.10.24) STANDIN; through skyrim_shared/pathfinding/BSPathingStart.h
 // doorID, door, thisSideDoorLocation, otherSideDoorLocation: SYMBOLS(fo4-pdb)
 // BSPathingDoor::refCount, BSPathingDoor::pad0C: GUESS(low)
