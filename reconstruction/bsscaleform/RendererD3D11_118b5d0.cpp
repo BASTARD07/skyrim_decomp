@@ -12,6 +12,8 @@
 
 namespace
 {
+    constexpr std::uint32_t kLineStrip = 3;  // the number of D3D11_PRIMITIVE_TOPOLOGY_LINESTRIP
+
     // Copies a range of the vertices into the buffer and binds it; false when the buffer cannot be locked.
     inline bool BindVertices(HkpObj_118d6b0& a_buffer, std::uint32_t a_first, std::uint32_t a_count)
     {
@@ -24,11 +26,6 @@ namespace
         a_buffer.deviceContext->IASetVertexBuffers(0, 1, &a_buffer.buffer, &a_buffer.lastStride, &a_buffer.lastPos);
         return true;
     }
-}
-
-namespace
-{
-    constexpr std::uint32_t kLineStrip = 3;  // the number of D3D11_PRIMITIVE_TOPOLOGY_LINESTRIP
 }
 
 // Draws a_lineCount lines, each from the end of the one before, through the vertices from a_firstVertex on.
