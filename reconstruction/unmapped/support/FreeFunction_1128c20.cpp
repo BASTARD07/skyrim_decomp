@@ -7,6 +7,9 @@
 // Adapted bodies: none
 #include "FreeFunction_1128c20.h"
 
+constexpr float kFarBack = -100000.0f;       // where the search for the far end starts
+constexpr float kTolerance = 1.1920929e-7f;  // guess: the smallest step of a number near 1
+
 // The dot product of the first three lanes as a plain number.
 inline float Dot3_1128c20(const __m128& a_first, const __m128& a_second)
 {
@@ -34,6 +37,7 @@ inline bool FillFrom1128c20(Corner_1128c20& a_corner, const Corner_1128c20& a_ot
     return true;
 }
 
+// Follows the line where two planes meet and finds the two corners where the other planes end it; 1 when there is none.
 std::int32_t Extremes1128c20(const hkVector4& a_direction, const hkArray<hkVector4>& a_planes, std::int32_t a_first, std::int32_t a_second, Corner_1128c20& a_low, Corner_1128c20& a_high)
 {
     a_low.a = a_low.b = -1;
@@ -52,25 +56,26 @@ std::int32_t Extremes1128c20(const hkVector4& a_direction, const hkArray<hkVecto
         if (!started) {
             started = true;
             // Starts far away against the direction, and with the opposite point.
-            a_high.point.quad = _mm_add_ps(_mm_mul_ps(_mm_set1_ps(-100000.0f), a_direction.quad), corner.point.quad);
+            a_high.point.quad = _mm_add_ps(_mm_mul_ps(_mm_set1_ps(kFarBack), a_direction.quad), corner.point.quad);
             a_low.point.quad = _mm_xor_ps(a_high.point.quad, g_signBits1864da0);  // changes every sign
         }
         // The corner is nearer when the old one lies outside of the plane.
-        if (Dot3_1128c20(_mm_sub_ps(a_high.point.quad, corner.point.quad), a_planes._data[i].quad) > -1.1920929e-7f) {
+        if (Dot3_1128c20(_mm_sub_ps(a_high.point.quad, corner.point.quad), a_planes._data[i].quad) > -kTolerance) {
             a_high.point = corner.point;
             a_high.a = corner.a;
             a_high.b = corner.b;
             a_high.c = corner.c;
         }
         // The same for the other end.
-        if (Dot3_1128c20(_mm_sub_ps(a_low.point.quad, corner.point.quad), a_planes._data[i].quad) > -1.1920929e-7f) {
+        if (Dot3_1128c20(_mm_sub_ps(a_low.point.quad, corner.point.quad), a_planes._data[i].quad) > -kTolerance) {
             a_low.point = corner.point;
             a_low.a = corner.a;
             a_low.b = corner.b;
             a_low.c = corner.c;
         }
     }
-    // When only one end was found, both ends are the same corner.
+    // An end that was not found takes the plane numbers of the other one.
+    // NOTE: original keeps the far starting point of that end.
     if (!FillFrom1128c20(a_low, a_high) || !FillFrom1128c20(a_high, a_low)) {
         return 1;
     }

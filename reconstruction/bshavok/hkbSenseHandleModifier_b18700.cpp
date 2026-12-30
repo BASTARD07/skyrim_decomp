@@ -43,6 +43,7 @@ void hkbSenseHandleModifier::Functionb18700(const hkVector4& a_position, float a
             if (!character) {
                 CollectFrames(collector, body, a_position, a_maxDistance);
             } else {
+                // NOTE: original does not test for a character without a ragdoll.
                 const hkaRagdollInstance* const ragdoll = character->GetRagdoll();
                 for (std::int32_t i = 0; i < ragdoll->rigidBodies._size; ++i) {
                     CollectFrames(collector, static_cast<hkpRigidBody*>(ragdoll->rigidBodies._data[i]), a_position, a_maxDistance);

@@ -31,7 +31,8 @@ bool ObstacleSet12250c0::IsClear(const NiPoint3& a_position, const NiPoint3& a_m
             continue;
         }
         if (first <= 0.0f) {
-            // Already inside: that only counts when the way leads further in.
+            // Already inside: guess: that only counts when the way leads further in.
+            // NOTE: original adds the two motions, where a closing speed would take their difference.
             const float along = (a_motion + obstacle.motion).Dot(obstacle.position - a_position);
             if (along > 0.0f) {
                 best = 0.0f;

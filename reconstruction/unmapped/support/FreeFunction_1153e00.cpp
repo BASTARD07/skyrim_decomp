@@ -7,6 +7,7 @@
 // Adapted bodies: none
 #include "FreeFunction_1153e00.h"
 
+// Puts a box around both ends of every edge and returns the sum of its three sizes.
 float GetExtentSum1153e00(const hkArray<Corner_1153e00>& a_corners)
 {
     if (a_corners._size != 0) {
