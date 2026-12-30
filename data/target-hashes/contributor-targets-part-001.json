@@ -1,18 +1,6 @@
 {
   "functions": [
     {
-      "rva": 8080304,
-      "size": 154,
-      "extent_source": "local-function-table",
-      "window": true
-    },
-    {
-      "rva": 8081920,
-      "size": 625,
-      "extent_source": "local-function-table",
-      "window": true
-    },
-    {
       "rva": 8084016,
       "size": 335,
       "extent_source": "local-function-table",
@@ -18335,6 +18323,20 @@
     {
       "rva": 14035408,
       "size": 600,
+      "extent_source": "local-function-table",
+      "class": "GFxSprite",
+      "window": true
+    },
+    {
+      "rva": 14036768,
+      "size": 142,
+      "extent_source": "local-function-table",
+      "class": "GFxSprite",
+      "window": true
+    },
+    {
+      "rva": 14039648,
+      "size": 444,
       "extent_source": "local-function-table",
       "class": "GFxSprite",
       "window": true
