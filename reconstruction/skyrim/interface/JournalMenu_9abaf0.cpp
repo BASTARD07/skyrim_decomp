@@ -13,10 +13,10 @@ JournalMenu::JournalMenu() :
     unkE0(false),
     unkE1(false)
 {
-    menuFlags = 0xF29;
+    menuFlags = kPausesGame | kUsesMenuContext | kFreezeFrameBackground | kRequiresUpdate | kTopmostRenderedMenu | kUpdateUsesCursor | kAllowSaving;
     if (g_scaleformManager369b060->LoadMovie(this, uiMovie, g_journalMovieName1989e40, ScaleModeType::kExactFit, 0.0f)) {
         if (g_ui219e5c0->Function11696e0()) {
-            menuFlags |= 0x80;
+            menuFlags |= kDisablePauseMenu;
             g_ui3DSceneManager3230a00->ActivateLightScheme(0);
         }
         Function9ad7b0(&questsTab, uiMovie, fxDelegate);

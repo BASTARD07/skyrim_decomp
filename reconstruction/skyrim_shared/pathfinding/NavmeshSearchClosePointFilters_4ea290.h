@@ -4,7 +4,7 @@
 // Adapted bodies: NavmeshSearchClosePointFilters::CanCrossEdge and the CanCrossEdge of its four filters, treated as adapted: the sibling file has the same chain and tests (CC0-1.0).
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140780000_4_o2.cpp:544
 // NavmeshSearchClosePointFilters, NavmeshSearchHighLevelSolutionFilter, NavmeshSearchTriangleFlagFilter, NavmeshSearchLedgeFilter, NavmeshSearchDoorFilter, CanCrossEdge, HighLevelSolutionFilter, TriangleFlagsFilter, LedgeFilter, DoorFilter: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
-// NavmeshSearchTraversalData, FromNodeCenter, ToNodeCenter, hFromTriAndEdge, hToTri, pFromTriangle, pToTriangle, BSNavmeshFlagFilters, BSNavmeshFlagFilters::CanTraverse, BSNavmesh::GetExtraEdgeInfo: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
+// NavmeshSearchTraversalData, FromNodeCenter, ToNodeCenter, hFromTriAndEdge, hToTri, pFromTriangle, pToTriangle, BSNavmeshFlagFilters, BSNavmeshFlagFilters::CanTraverse: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // BSFastNavmeshTriHandle, BSFastNavmeshEdgeHandle, BSFastNavmeshTriHandle::triangle, mesh, iEdgeIndex, rHighLevelSolution, LockMeshes, spActorLockData, bCanOpenDoors, FlagCostsA, uiMustHaveFlags, uiCantHaveFlags, BSNavmeshFlagCosts, uiFlag, fHasFlagCost, fDoesntHaveFlagCost, fChangedFlagCost: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); as in the merged skyrim_shared/pathfinding/BSPathing_11ba150.h
 // BSPathingLockData: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); only named here
 // BSNavmesh, BSNavmesh::triangles, BSNavmesh::extraEdgeInfo, BSNavmeshTriangle, vertices, BSNavmeshTriangle::triangles, triangleFlags, BSNavmeshEdgeExtraInfo, type, EDGE_EXTRA_INFO_TYPE, kInvalid, kPortal, kLedgeUp, kLedgeDown, BSNavmeshInfo: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); only what the compared code uses
@@ -13,6 +13,7 @@
 // BSNavmesh::Function11deea0, IsDoor, Meets, edge, a_edgeHandle, a_data, a_cost, a_fromFlags, a_toFlags, a_navmesh, a_triangle, a_lockData, unk04, unk00: GUESS(low)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140780000_4_o2.cpp:720 resembles BSNavmeshFlagFilters::CanTraverse (found by the origin check; not opened; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141130000_2_f4_mnipoint3copy-nipoint3ops.cpp:588 resembles BSNavmeshTriangle::IsDoor (found by the origin check; not opened; nothing was adapted from it; CC0-1.0)
+// BSNavmesh::GetEdgeExtraInfo: GUESS(low); the name in the merged BSNavmeshRaycast.h, which takes the triangle and the edge apart
 // BSNavmeshTriangle::triangleFlags: one packed word over the two flag halves of the community layout, as in the merged BSNavmesh_11df5a0.h
 // The matched unit of 0x11deea0 returns void*; this caller compares the result with the elements of a list of BSNavmeshInfo pointers.
 // The matched unit of 0x11b8e30 calls the mesh type BSNavmesh11b8e30; here it is BSNavmesh.
@@ -75,7 +76,7 @@ public:
     BSNavmeshInfo* Function11deea0() const;  // callee at 0x11deea0; its navmesh info
 
     // The extra data behind an edge of a triangle, or null for a plain edge.
-    const BSNavmeshEdgeExtraInfo* GetExtraEdgeInfo(const BSFastNavmeshEdgeHandle& a_edgeHandle) const
+    const BSNavmeshEdgeExtraInfo* GetEdgeExtraInfo(const BSFastNavmeshEdgeHandle& a_edgeHandle) const
     {
         const std::int32_t  edge = a_edgeHandle.iEdgeIndex;
         const std::uint16_t triangle = a_edgeHandle.triangle;
@@ -185,7 +186,7 @@ struct NavmeshSearchLedgeFilter
 {
     bool CanCrossEdge(const NavmeshSearchTraversalData& a_data) const
     {
-        const BSNavmeshEdgeExtraInfo* const info = a_data.hFromTriAndEdge.mesh->GetExtraEdgeInfo(a_data.hFromTriAndEdge);
+        const BSNavmeshEdgeExtraInfo* const info = a_data.hFromTriAndEdge.mesh->GetEdgeExtraInfo(a_data.hFromTriAndEdge);
         return !info || info->type == EDGE_EXTRA_INFO_TYPE::kPortal || info->type == EDGE_EXTRA_INFO_TYPE::kLedgeDown;
     }
 };

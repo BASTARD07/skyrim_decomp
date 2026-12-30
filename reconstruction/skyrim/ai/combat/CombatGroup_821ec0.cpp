@@ -11,7 +11,7 @@
 // Recipe: reconstruction/recipes/o2-fpfast-root-includes.json
 // 0x821ec0 CombatGroup::UpdateStealthPoints821ec0
 // CI hash: 0x821ec0 ?UpdateStealthPoints821ec0@CombatGroup@@QEAAXXZ
-// Adapted bodies: CombatTarget::IsLost (in the header) is the one of the merged unmapped/support/CombatGroup_821560.h
+// Adapted bodies: CombatTarget::IsLost (in the header) is the one of the merged CombatGroup_821330.h
 #include "CombatGroup_821ec0.h"
 
 // The smaller and the larger of two numbers.
@@ -38,9 +38,9 @@ void CombatGroup::UpdateStealthPoints821ec0()
                 const float minimum = target.detectLevel == 0 ? 0.1f : 0.0f;
                 target.stealthPoints = Max(target.stealthPoints - static_cast<float>(target.detectLevel) * g_stealthDrainRate20a38c0.data.f * delta, minimum);
             } else if (target.IsLost() && target.stealthPoints < fCombatStealthPointMax.data.f) {
-                const float unseen = Min(g_clock324430c - target.unk94, g_clock324430c - target.lastKnownTimeStamp);
-                const float delay = target.unk8C != -FLT_MAX ? g_searchDelay20a38a8.data.f : g_initialSearchDelay20a3890.data.f;
-                if (unseen > delay && g_clock324430c - target.unk98 > g_searchDelay9820a3860.data.f && g_clock324430c - target.unk9C > g_searchDelay9c20a3878.data.f) {
+                const float unseen = Min(g_clock324430c - target.unk94.timeStamp, g_clock324430c - target.lastKnownTimeStamp.timeStamp);
+                const float delay = target.unk8C.timeStamp != -FLT_MAX ? g_searchDelay20a38a8.data.f : g_initialSearchDelay20a3890.data.f;
+                if (unseen > delay && g_clock324430c - target.unk98.timeStamp > g_searchDelay9820a3860.data.f && g_clock324430c - target.unk9C.timeStamp > g_searchDelay9c20a3878.data.f) {
                     const float gain = Max(static_cast<float>(-target.detectLevel) * g_stealthGainRate20a38d8.data.f, g_stealthMinimumGain20a38f0.data.f);
                     target.stealthPoints = Min(gain * delta + target.stealthPoints, fCombatStealthPointMax.data.f);
                 }

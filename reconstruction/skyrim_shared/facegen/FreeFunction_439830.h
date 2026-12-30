@@ -9,6 +9,7 @@
 // BSFixedString: from the included bscore/BSFixedString.h, labelled there
 // GetEmptyString: GUESS(low); as in the merged units that call it
 // g_morphDataName31e7650: GUESS(low); as in the merged DoClearMorphingData_43aac0.h
+// rotate, translate, scale: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // Function439830, BSFaceGenModelExtraData::GetBoneName, a_name, a_index, a_rootParent, a_skeleton, a_geometry, boneName, SlotNN, unk*: GUESS(low)
 #pragma once
 
@@ -25,7 +26,9 @@ const BSFixedString& GetEmptyString();  // callee at 0x17eed0
 class NiTransform
 {
 public:
-    float unk00[13];  // 00
+    float rotate[3][3];  // 00
+    float translate[3];  // 24
+    float scale;         // 30
 };
 
 class NiExtraData;

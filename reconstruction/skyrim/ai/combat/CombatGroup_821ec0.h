@@ -1,10 +1,10 @@
 // Source exposure: mixed (community declarations; CrashLogger PDB names through the included header; the pinned image listing; public sibling decompilations, named by the origin check only).
 // Code origin: original reconstruction from the pinned image listing
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// Adapted bodies: CombatTarget::IsLost is the one of the merged unmapped/support/CombatGroup_821560.h
+// Adapted bodies: CombatTarget::IsLost is the one of the merged CombatGroup_821330.h
 // CombatGroup: CRASHLOGGER_PDB(59818@2026.10.24) STANDIN; the members as CombatGroup_8180a0.h lays them out
 // CombatGroup::UpdateStealthPoints821ec0, IsOver, a_timer, a_passed, Min, Max: GUESS(low)
-// AITimer: from CombatGroup_8180a0.h, labelled there
+// AITimer, AITimeStamp, timeStamp: from CombatGroup_8180a0.h, labelled there
 // CombatTarget, targetHandle, detectLevel, stealthPoints, unk0C, lastKnownTimeStamp, unk8C, unk94, unk98, unk9C, attackedMember, attackerCount, flags: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // lastKnownLoc, unk28, unk40, searchLoc, unk70, unk88, CombatGroup::groupID, CombatGroup::groupIndex, CombatGroup::targets, CombatGroup::members, CombatGroup::detectionListener, CombatGroup::allyKilledTimer, CombatGroup::avoidThreathTimer, CombatGroup::unk50, CombatGroup::detectionDialogueTimers, CombatGroup::updateTimer, CombatGroup::musicThreatRatioTimer, CombatGroup::unkC0: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); as in CombatGroup_8180a0.h
 // BGSWorldLocation: from CombatGroup_8180a0.h, labelled there
@@ -17,7 +17,8 @@
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_00480000_o2.cpp:7509 resembles Max (found by the origin check; not opened; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_140769830.cpp:332 resembles Max (found by the origin check; not opened; nothing was adapted from it; CC0-1.0)
 // fCombatStealthPointMax: OBSERVED; the setting name in the image, as in unmapped/support/CombatGroup_821560.h, which types it as the base class Setting
-// CombatTarget::IsLost, kTargetLost: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); name and body as in the merged unmapped/support/CombatGroup_821560.h
+// Flags, kTargetLost: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); as in the merged CombatGroup_821330.h
+// CombatTarget::IsLost: GUESS(low); as in the merged CombatGroup_821330.h
 #pragma once
 
 #include <cfloat>
@@ -49,12 +50,12 @@ public:
     BGSWorldLocation unk40;            // 40
     BGSWorldLocation searchLoc;        // 58
     BGSWorldLocation unk70;            // 70
-    float            unk88;            // 88
-    float         unk8C;               // 8C
-    float         lastKnownTimeStamp;  // 90
-    float         unk94;               // 94
-    float         unk98;               // 98
-    float         unk9C;               // 9C
+    AITimeStamp      unk88;            // 88
+    AITimeStamp      unk8C;               // 8C
+    AITimeStamp      lastKnownTimeStamp;  // 90
+    AITimeStamp      unk94;               // 94
+    AITimeStamp      unk98;               // 98
+    AITimeStamp      unk9C;               // 9C
     std::uint32_t attackedMember;      // A0
     std::uint16_t attackerCount;       // A4
     std::uint16_t flags;               // A6

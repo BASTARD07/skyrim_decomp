@@ -7,6 +7,7 @@
 // BSWin32SystemUtility: EXE_RTTI STANDIN
 // BSWin32SystemUtility::GetProcessUtility, a_modeName: GUESS(low); the first as in the merged bsinput/BSWin32SystemUtility_1598ef0.h
 // kExactFit: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); ScaleModeType stands outside GFxMovieView here as in the merged CraftingMenu_916040.h, the matched unit of 0x116fda0 has it inside
+// UI_MENU_FLAGS, kPausesGame, kUsesMenuContext, kFreezeFrameBackground, kDisablePauseMenu, kRequiresUpdate, kTopmostRenderedMenu, kUpdateUsesCursor, kAllowSaving: CRASHLOGGER_PDB(59818@2026.10.24)
 // kJournalContext: CRASHLOGGER_PDB(59818@2026.10.24); INPUT_CONTEXT_ID::kJournal there, the enum of IMenu.h has only the values its units need
 // The merged unit of 0x9ad7b0 has stand-in types for the parameters of Function9ad7b0; this caller shows what they are.
 // g_ui219e5c0: other merged units type this object as UI; here it has the class of the matched 0x11696e0
@@ -106,6 +107,19 @@ static_assert(sizeof(Journal_SystemTab) == 0x38, "Journal_SystemTab size");
 enum class ScaleModeType : std::uint32_t
 {
     kExactFit = 2
+};
+
+// The flags of a menu that this one uses.
+enum UI_MENU_FLAGS : std::uint32_t
+{
+    kPausesGame = 1 << 0,
+    kUsesMenuContext = 1 << 3,
+    kFreezeFrameBackground = 1 << 5,
+    kDisablePauseMenu = 1 << 7,
+    kRequiresUpdate = 1 << 8,
+    kTopmostRenderedMenu = 1 << 9,
+    kUpdateUsesCursor = 1 << 10,
+    kAllowSaving = 1 << 11
 };
 
 // The input context of the journal.
