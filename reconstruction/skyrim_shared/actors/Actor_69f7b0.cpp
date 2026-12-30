@@ -6,6 +6,7 @@
 // 0x69f7b0 Actor::ProcessDamageImpacts
 // CI hash: 0x69f7b0 ?ProcessDamageImpacts@Actor@@QEAAXXZ
 // Adapted bodies: none
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140da0000_6_o2.cpp:86 resembles Actor::ProcessDamageImpacts (found in review; not opened while drafting; nothing was adapted from it; CC0-1.0)
 #include "Actor_69f7b0.h"
 
 // Hands each queued physics impact of the actor's character controller to a visitor until the visitor asks to stop.

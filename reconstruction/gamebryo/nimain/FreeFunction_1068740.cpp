@@ -2,10 +2,11 @@
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
 // 0x1068740 Function1068740
+// CI hash: 0x1068740 ?Function1068740@@YA_NPEBVhkpShape@@_N1H@Z
 // Adapted bodies: none
 #include "FreeFunction_1068740.h"
 
-// Whether the answer is yes without a look at the shape.
+// Whether a shape that need not be checked is to pass anyway.
 inline bool IsForced(bool a_check, bool a_force)
 {
     return !a_check && a_force;

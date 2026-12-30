@@ -8,7 +8,9 @@
 // forwardVec, stepInfo, outVelocity, initialVelocity, velocityMod, rotCenter, pushDelta, fakeSupportStart, up, supportNorm, orientationCtrl, context, flags, wantState, velocityTime, rotMod, rotModTime, calculatePitchTimer, acrobatics, center, waterHeight, jumpHeight, fallStartHeight, fallTime, gravity, pitchAngle, rollAngle, pitchMult: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // scale, swimFloatHeight, actorHeight, speedPct, pushCount, shapes, lodDistance, supportBody, bumpedForce, bumpedBody, bumpedCharCollisionObject, bhkCharacterMoveFinishEvent: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // kCenterOffset: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); as in that merged header
-// bhkCharacterController::unk068, bhkCharacterController::unk120, bhkCharacterController::unk198, bhkCharacterController::unk2BC, unk26C, unk270, unk278, unk290, unk298, unk2A0, unk2A8: GUESS(low)
+// bhkCharacterController::unk068, bhkCharacterController::unk120, bhkCharacterController::unk198, bhkCharacterController::unk2BC: GUESS(low)
+// unk26C, unk270, unk278, unk290, unk298, unk2A0, unk2A8: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); as in bshavok/bhkCharacterController_675110.h
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140da0000_6_o2.cpp:86 resembles Actor::ProcessDamageImpacts (found in review; not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Actor::ProcessDamageImpacts, unk300: GUESS(low)
 // Actor, ProcessDamageImpactsVisitor, DamageImpactData, ForEachResult: from the included headers, labelled there
 #pragma once

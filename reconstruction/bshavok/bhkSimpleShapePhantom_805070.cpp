@@ -1,7 +1,8 @@
-// Source exposure: mixed (community headers; the pinned image listing; names through the included header).
+// Source exposure: mixed (community headers; compared functions from the pinned image; CrashLogger PDB names, sibling hints and FO4 sibling notes through the included header).
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // 0x805070 bhkSimpleShapePhantom::GetTransform805070
+// CI hash: 0x805070 ?GetTransform805070@bhkSimpleShapePhantom@@QEBAXPEAUNiTransform@@@Z
 // Adapted bodies: none
 // SetGamePosition, a_point, a_position, scale, position, transform, i: GUESS(low)
 #include "bhkSimpleShapePhantom_805070.h"
@@ -10,7 +11,7 @@
 inline void SetGamePosition(NiPoint3& a_point, const hkVector4& a_position)
 {
     const __m128 position = a_position.quad;
-    // Havok scales the lanes as SIMD reals.
+    // guess: the original scales with a Havok SIMD number; the merged ToNiPoint3 multiplies plain floats.
     const __m128 scale = _mm_set_ss(kHavokToSkyrim);
     // the lowest lane holds the x part
     a_point.x = GetReal(_mm_mul_ss(position, scale));

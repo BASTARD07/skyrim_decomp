@@ -3,7 +3,7 @@
 // SPDX-License-Identifier: CC0-1.0
 // Function1068740, Function10542b0, IsForced, GetMaterial, a_shape, a_check, a_force, a_shapeKey, a_material, wrapper: GUESS(low)
 // hkpShape, BhkShape, Function1082f40: from the included headers, labelled there
-// Function10542b0 returns bool here as in skyrim/ai/movement/MovementHandlerAgentStairsHelper_7a67b0.h
+// Function10542b0: declared as its caller skyrim/ai/movement/MovementHandlerAgentStairsHelper_7a67b0.h has it; it hands its argument and result through a callback, so its own unit shows neither
 #pragma once
 
 #include <cstdint>

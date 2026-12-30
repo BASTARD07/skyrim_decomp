@@ -29,7 +29,8 @@ static_assert(offsetof(hkpSimpleShapePhantom, transform) == 0xF0, "hkpSimpleShap
 class bhkSimpleShapePhantom
 {
 public:
-    // noexcept: as the merged caller Projectile_7ffa80.h declares it, from the exception data of 0x7ffa80.
+    // noexcept: guess; the merged caller Projectile_7ffa80.h declares it so from its own exception data. FlameProjectile_7fe350.h
+    // declares the address as a free function.
     void GetTransform805070(NiTransform* a_transform) const noexcept;  // compared: 0x805070
 
     // The wrapped Havok phantom, or null.

@@ -2,6 +2,7 @@
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
 // 0x817e20 Function817e20
+// CI hash: 0x817e20 ?Function817e20@@YAMPEBUTimedLocation817e20@@PEBVBGSWorldLocation@@@Z
 // Adapted bodies: none
 #include "FreeFunction_817e20.h"
 

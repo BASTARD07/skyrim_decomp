@@ -8,7 +8,8 @@
 #include "FreeFunction_e86ec0.h"
 
 // Moves the elements into storage of the asked size, never less than the number of elements; without shrink
-// the storage only grows. The image holds this body both as a function of its own at 0xe872a0 (FreeFunction_e872a0.cpp) and expanded here.
+// the storage only grows. The image holds this step both as a function of its own at 0xe872a0
+// (FreeFunction_e872a0.cpp has it in another wording) and expanded here.
 static inline void ChangeCapacitye86ec0(Buffer_e87340* buffer, unsigned capacity, bool shrink)
 {
     if (capacity == buffer->capacity || !buffer->format->enabled)

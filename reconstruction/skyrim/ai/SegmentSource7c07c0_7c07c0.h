@@ -13,7 +13,6 @@
 // guess: a line from one point to another with two numbers and a kind.
 struct SegmentRequest7c07c0
 {
-    SegmentRequest7c07c0() {}
     SegmentRequest7c07c0(NiPoint3 a_from, NiPoint3 a_to, float a_unk18, float a_unk1C, std::uint32_t a_unk20) :
         from(a_from), to(a_to), unk18(a_unk18), unk1C(a_unk1C), unk20(a_unk20)
     {}
