@@ -8,6 +8,7 @@
 // Adapted bodies: none
 #include "FreeFunction_190d30.h"
 
+// Resolves the handle, builds the shape from the reference and puts it in a new multibound.
 BSMultiBound* CreateMultiBound190d30(BSPointerHandle<TESObjectREFR> a_handle)
 {
     // 0x6B: the memory context the function sets; what it stands for is not known

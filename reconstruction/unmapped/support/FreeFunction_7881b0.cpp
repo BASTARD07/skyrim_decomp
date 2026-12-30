@@ -7,6 +7,7 @@
 // Adapted bodies: none
 #include "FreeFunction_7881b0.h"
 
+// Walks the high list with the shared loop.
 void Function7881b0(ProcessLists& a_lists, IMovementControllerNPCFunctor& a_functor)
 {
     ForEachControllerOfActors(a_lists, a_functor);

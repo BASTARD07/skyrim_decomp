@@ -7,6 +7,7 @@
 // Adapted bodies: none
 #include "FreeFunction_7880a0.h"
 
+// Walks the controllers with the shared loop, which wraps the function object in the adapter.
 void Function7880a0(ProcessLists& a_lists, MovementControllerFunctor779f00& a_functor)
 {
     ForEachMovementController(a_lists, a_functor);
