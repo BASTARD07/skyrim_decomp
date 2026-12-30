@@ -4,7 +4,7 @@
 // LoadGameDifferentLoadOrderCallBack: EXE_RTTI
 // Main, resetGame, fullReset: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN; partial view up to the two flags
 // Objecta69f30, Functiona69f30, g_object21a36f8, a_names: GUESS(low) STANDIN; named as in skyrim_shared/saveload/Objecta69f30_a67fa0.h and BGSSaveLoadManager_627350.h
-// LoadOrderNames322ffc0, NamePair322ffc0, NameList322ffc0, Release, count, item, g_loadOrderNames322ffc0, g_state3223e68, unk00, unk08, unk18, unk30: GUESS(low) STANDIN; the object that unmapped/support/Owner322ffc0_9a650.h describes without element types
+// LoadOrderNames322ffc0, NamePair322ffc0, g_loadOrderNames322ffc0, g_state3223e68, unk00, unk08, unk18, unk30: GUESS(low) STANDIN; the object that unmapped/support/Owner322ffc0_9a650.h describes without element types
 // payload, id, kLoadState: GUESS(low)
 // IMessageBoxCallback, BGSSaveLoadManager, Request, Request_62b950: from LoadGameMissingContentCallBack_62cd70.h, labelled there; BSTArray: from bscore/BSTArray_3ac6e0.h, labelled there
 #pragma once
@@ -43,34 +43,12 @@ struct NamePair322ffc0
 };
 static_assert(sizeof(NamePair322ffc0) == 0x10, "NamePair322ffc0 size");
 
-// The array with a release of its own. The shared BSTArray::Clear reads the storage before its test, which gives another order of
-// the first instructions than this function has.
-template <class T>
-class NameList322ffc0 : public BSTArray<T>
-{
-public:
-    // Destroys every element and frees the storage.
-    void Release()
-    {
-        if (this->data) {
-            const std::uint32_t count = this->size;
-            T* item = static_cast<T*>(this->data);
-            for (std::uint32_t i = 0; i < count; ++i) {
-                item->~T();
-                ++item;
-            }
-            this->Deallocate();
-            this->size = 0;
-        }
-    }
-};
-
 // guess: the names a save was made with, kept until the player has answered.
 struct LoadOrderNames322ffc0
 {
-    NameList322ffc0<NamePair322ffc0> unk00;  // 00
-    NameList322ffc0<NamePair322ffc0> unk18;  // 18
-    NameList322ffc0<BSFixedString>   unk30;  // 30
+    BSTArray<NamePair322ffc0> unk00;  // 00
+    BSTArray<NamePair322ffc0> unk18;  // 18
+    BSTArray<BSFixedString>   unk30;  // 30
 };
 static_assert(sizeof(LoadOrderNames322ffc0) == 0x48, "LoadOrderNames322ffc0 size");
 

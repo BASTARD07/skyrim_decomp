@@ -124,9 +124,9 @@ public:
     // Destroys every element, and frees the storage on request.
     void Clear(bool abFreeMemory)
     {
-        T* item = static_cast<T*>(QBuffer());
-        if (item) {
+        if (QBuffer()) {
             const std::uint32_t count = size;
+            T* item = static_cast<T*>(QBuffer());
             for (std::uint32_t i = 0; i < count; ++i) {
                 item->~T();
                 ++item;

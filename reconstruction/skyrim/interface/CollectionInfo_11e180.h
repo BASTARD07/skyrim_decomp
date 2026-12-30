@@ -14,9 +14,10 @@
 #include "bscore/BSTArray_11f410.h"
 #include "unmapped/support/FreeFunction_ce7ac0.h"
 
-// The image calls these two out of line: the copy at 0x119be0, the destructor at 0x10cf70.
-extern template std::vector<std::string>::vector(const std::vector<std::string>&);
-extern template std::vector<std::string>::~vector();
+// noinline: the image calls the copy constructor of this vector out of line at 0x119be0.
+extern template std::vector<std::string>::vector(const std::vector<std::string>&);  // callee at 0x119be0
+// noinline: the image calls the destructor of this vector out of line at 0x10cf70, as in CollectionInfo_15bfad0.h.
+extern template std::vector<std::string>::~vector();  // callee at 0x10cf70
 
 // What is known about one collection of the Creations menu.
 class CollectionInfo

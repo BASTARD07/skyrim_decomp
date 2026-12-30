@@ -5,7 +5,7 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140cf0000_2_o2.cpp:349 resembles IMessageBoxCallback::operator new (found by the origin check after drafting; not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1412a0000_d_f4_mbsintrusiverefcounted-bstarrayheap.cpp:154 resembles MessageBoxData::operator new (found by the origin check after drafting; not opened while drafting; nothing was adapted from it; CC0-1.0)
 // CraftingSubMenus::AlchemyMenu, CraftingSubMenus::CraftingSubMenu: from skyrim/interface/AlchemyMenu_9190e0.h, labelled there
-// CraftingSubMenus::QuitMenuCallback923090: EXE_RTTI STANDIN; the type information names it QuitMenuCallback inside AlchemyMenu, which the included header does not declare
+// CraftingSubMenus::AlchemyMenu::QuitMenuCallback: EXE_RTTI
 // IMessageBoxCallback, MessageBoxData: EXE_RTTI STANDIN; declared again because ConstructibleObjectMenu_920e30.h, which has the same view of them, brings another GFxValue and another BSTArray than the menu here
 // Message, Run, a_msg, BSString, bodyText, buttonText, callback: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); as in that header
 // BSStringArray920e30, AddText, Set, _data, _size, _capacity, unk0C, unk08, type, cancelId, unk48, unk4C, kMessageBoxType, kMessageBoxUnk48, QueueMessageBox962a90, g_buttonText20abc90, g_buttonText20abca8: GUESS(low); as in that header
@@ -70,18 +70,18 @@ public:
 static_assert(sizeof(IMessageBoxCallback) == 0x10, "IMessageBoxCallback size");
 
 // What happens once the player has answered the question of the menu; keeps the menu alive until then.
-class QuitMenuCallback923090 : public IMessageBoxCallback
+class CraftingSubMenus::AlchemyMenu::QuitMenuCallback : public IMessageBoxCallback
 {
 public:
-    explicit QuitMenuCallback923090(const MenuPtr923090& a_menu) :
+    explicit QuitMenuCallback(const MenuPtr923090& a_menu) :
         menu(a_menu)
     {}
-    ~QuitMenuCallback923090() override;       // 00
-    void Run(Message a_msg) override;            // 01
+    ~QuitMenuCallback() override;     // 00
+    void Run(Message a_msg) override;  // 01
 
     MenuPtr923090 menu;  // 10
 };
-static_assert(sizeof(QuitMenuCallback923090) == 0x18, "QuitMenuCallback923090 size");
+static_assert(sizeof(CraftingSubMenus::AlchemyMenu::QuitMenuCallback) == 0x18, "QuitMenuCallback size");
 
 // The engine's string with its own heap block.
 class BSString

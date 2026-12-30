@@ -124,7 +124,7 @@ public:
 
 // Holds the Steam user interface pointer once Steam has filled it in.
 extern void* gSteamUserContext[];
-extern bool gUnk143699EE0;
+extern std::uint8_t gUnk143699EE0[0x104];  // data at 0x3699ee0, guess: the ticket; its first byte is zero until there is one
 
 // Fetches the Steam user interface, or null when Steam has none.
 inline ISteamUser* SteamUser()
