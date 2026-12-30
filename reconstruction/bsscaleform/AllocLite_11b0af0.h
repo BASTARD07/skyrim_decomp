@@ -21,8 +21,7 @@ struct AllocLite::AddrAccessor
 };
 
 // Puts a free run of a segment into both trees.
-// __forceinline: the image has this whole step, the insertion by address with it, expanded at both places of 0x11b0af0 that need it.
-__forceinline void AllocLite::pushNode(DualTNode* a_node, TreeSeg* a_segment, std::size_t a_blocks)
+inline void AllocLite::pushNode(DualTNode* a_node, TreeSeg* a_segment, std::size_t a_blocks)
 {
     a_node->Size = a_blocks;
     a_node->ParentSeg = a_segment;

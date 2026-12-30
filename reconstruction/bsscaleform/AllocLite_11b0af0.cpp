@@ -22,7 +22,14 @@ void AllocLite::ExtendSegment(TreeSeg* a_segment, std::size_t a_size)
         AddrTree.Remove(node);
         pushNode(node, a_segment, (a_size >> MinShift) + node->Size);
     } else {
-        pushNode(reinterpret_cast<DualTNode*>(end), a_segment, a_size >> MinShift);
+        // The same steps as in pushNode, written out for the new run.
+        const std::size_t blocks = a_size >> MinShift;
+        node = reinterpret_cast<DualTNode*>(end);
+        node->Size = blocks;
+        node->ParentSeg = a_segment;
+        SizeTree.Insert(node);
+        AddrTree.Insert(node);
+        FreeBlocks += blocks;
     }
     a_segment->Size += a_size;
 }

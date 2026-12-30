@@ -1,6 +1,6 @@
-// Source exposure: binary-analysis (the pinned image listing).
+// Source exposure: mixed (the pinned image listing; sibling decompilation code and community declarations through the included headers).
 // Code origin: original reconstruction from the pinned image listing.
-// SPDX-License-Identifier: CC0-1.0
+// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // 0x1621a00 TextPage_1621a00::SetLines
 // CI hash: 0x1621a00 ?SetLines@TextPage_1621a00@@QEAAXPEAXAEBURequest_1621a00@@I@Z
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-reconstruction.json
@@ -19,16 +19,16 @@ void TextPage_1621a00::SetLines(void*, const Request_1621a00& a_request, std::ui
     if (source) {
         for (std::size_t i = 0; i < source->size(); ++i) {
             if ((*source)[i].size() > limit) {
-                // A long line loses its last five letters to a short mark.
-                (*source)[i].erase((*source)[i].size() - 5);
-                (*source)[i].append(g_text1b5ba40, 5);
+                // A long line loses its last letters to a short mark.
+                (*source)[i].erase((*source)[i].size() - kMarkLength);
+                (*source)[i].append(g_text1b5ba40, kMarkLength);
             }
-            const char* const text = (*source)[i].c_str();
-            lines.Add(text);
-            joined.append(text);
+            const char* const shown = (*source)[i].c_str();
+            lines.Add(shown);
+            joined.append(shown);
             joined.append(g_text1b580c4, 1);
         }
     }
-    this->text->SetText(joined);
+    text->SetText(joined);
     line = 0;
 }

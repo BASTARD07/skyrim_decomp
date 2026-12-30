@@ -1,8 +1,8 @@
-// Source exposure: mixed (the pinned image listing; type names and layout from the CrashLogger PDB, sibling code and symbol data through the included header).
+// Source exposure: mixed (the pinned image listing; type names and layout from the CrashLogger PDB, sibling code and symbol data through the included header; community declarations).
 // Code origin: original reconstruction from the pinned image listing over the merged ObjectTypeInfo14957e0.h and ScatterTable_1496030.h.
-// SPDX-License-Identifier: CC0-1.0
+// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Function1492bd0, CountVariables, RoundUpToPowerOfTwo, MakeRoom, a_type, a_numbers, a_withParents, a_count, a_table, a_size, a_alignment: GUESS(low)
-// ScrapHeap::Allocate: GUESS(low); as in the merged bscore/BSTScatterTable.h
+// ScrapHeap, ScrapHeap::Allocate: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // ObjectTypeInfo14957e0, NumberTable14957e0, VariableNumberer14957e0, Order14957e0, ScatterTable_1496030, Entry_1496030: from the included headers, labelled there
 #pragma once
 

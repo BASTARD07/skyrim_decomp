@@ -7,6 +7,7 @@
 // CI hash: 0x5f7950 ?Take_5f7950@PendingRequests@BNETRequester@@QEAA_NPEAVForm32049c0@@AEAURequest@2@@Z
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-reconstruction.json
 // Adapted bodies: none
+// TextOf, a_text: GUESS(low)
 #include "ConsoleEntry_5fcc20.h"
 
 #include "BNETRequester_5f8e60.h"
@@ -29,7 +30,7 @@ bool BNETRequester::PendingRequests::Take_5f7950(Form32049c0* a_form, Request& a
     bool                 found = false;
     ConsoleEntry_5fcc20* entry = first;
     ConsoleEntry_5fcc20* previous = nullptr;
-    while (entry && entry->unk30 != a_form) {
+    while (entry && entry->form != a_form) {
         previous = entry;
         entry = entry->next;
     }

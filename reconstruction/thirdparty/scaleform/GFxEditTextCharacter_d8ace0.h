@@ -153,5 +153,5 @@ public:
 };
 static_assert(offsetof(GFxEditTextCharacter, document) == 0x118, "GFxEditTextCharacter::document offset");
 
-// Sets the names that stand for images in the text of a field; the result tells whether that worked.
+// Sets the names that stand for images in the text of a field. The script gets false as the result unless a callee sets another one.
 void SetImageSubstitutionsd8ace0(const GASFnCall& a_call);  // compared: 0xd8ace0

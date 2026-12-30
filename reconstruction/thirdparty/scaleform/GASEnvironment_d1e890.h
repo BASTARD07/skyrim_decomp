@@ -7,7 +7,9 @@
 // GFxASCharacter, GASObject, GASValue: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views
 // GASValue::SetAsCharacter: GUESS(low); as in the merged GASValue_d0d5c0.h
 // GASValue::SetAsObject: GUESS(low); as SetAsObject_d0d6d0 in the merged GASFnCall_d0c840.h
-// GASEnvironment::FindRootd1e890, target, RootLookupd1e890, name, result, RootResultd1e890, kNotRoot, kFound, kNoSuchLevel, kLastVersionIgnoringCase, a_result, a_lookup: GUESS(low)
+// GASEnvironment::FindRootd1e890, target, RootLookupd1e890, name, result, RootResultd1e890, kNotRoot, kFound, kNoSuchLevel, kLastVersionIgnoringCase, a_lookup, Code, code, a_code: GUESS(low)
+// GASValue::type, propertyFlags, character, object, unk10, CharacterHandled1e890, a_character, a_object: GUESS(low); the layout as in the merged GASFnCall_d0c840.h
+// Functiond4c9c0, a_text, a_endPtr, a_caseSensitive: GUESS(low)
 // GFxASCharacter::GetLevelMovie, GFxASCharacter::GetRootMovie, a_level, a_index, a_name, GetBuiltin, Equals, EqualsIgnoringCase, builtins, BuiltinIndex, kGlobalName, kRootName, kBuiltinCount, unk000, unk4F8, unk00: GUESS(low); the names come from what the function does with them
 // Slot00, Slot01, Slot02, Slot03, Slot04, Slot05, Slot06, Slot07, Slot08, Slot09, Slot0A, Slot0B, Slot0C: GUESS(low)
 // Slot0D, Slot0E, Slot0F, Slot10, Slot11, Slot12, Slot13, Slot14, Slot15, Slot16, Slot17, Slot18: GUESS(low)
@@ -20,6 +22,7 @@
 #include "GASStringNode_d0aa20.h"
 
 class GASObject;
+class CharacterHandled1e890;
 
 // Something on the stage that scripts can use as an object.
 class GFxASCharacter
@@ -61,8 +64,16 @@ public:
     void SetAsCharacter(GFxASCharacter* a_character);  // callee at 0xd0d5c0
     void SetAsObject(GASObject* a_object);             // callee at 0xd0d6d0
 
-    std::uint8_t unk00[0x20];  // 00
+    std::uint8_t type;           // 00
+    std::uint8_t propertyFlags;  // 01
+    union                        // 08, what the type says
+    {
+        CharacterHandled1e890* character;
+        GASObject*             object;
+    };
+    std::uint64_t unk10[2];  // 10
 };
+static_assert(sizeof(GASValue) == 0x20, "GASValue size");
 
 // The state that all script code of one movie shares.
 class GASGlobalContext
@@ -105,11 +116,18 @@ struct RootLookupd1e890
 };
 
 // How the look-up ended.
-enum class RootResultd1e890 : std::uint8_t
+struct RootResultd1e890
 {
-    kNotRoot = 0,
-    kFound = 1,
-    kNoSuchLevel = 2
+    enum Code : std::uint8_t
+    {
+        kNotRoot = 0,
+        kFound = 1,
+        kNoSuchLevel = 2
+    };
+
+    RootResultd1e890(Code a_code) : code(a_code) {}
+
+    Code code;  // 00
 };
 
 // The state of the script code that runs.
@@ -119,8 +137,8 @@ public:
     // Names are compared without regard to case up to this version of the movie file.
     static constexpr std::uint8_t kLastVersionIgnoringCase = 6;
 
-    // Finds the root movie, the global object or the movie of a level by its name. The image hands back the address of the result.
-    RootResultd1e890* FindRootd1e890(RootResultd1e890* a_result, const RootLookupd1e890& a_lookup);  // compared: 0xd1e890
+    // Finds the root movie, the global object or the movie of a level by its name.
+    RootResultd1e890 FindRootd1e890(const RootLookupd1e890& a_lookup);  // compared: 0xd1e890
 
     std::uint8_t      unk000[0xE8];   // 000
     GFxASCharacter*   target;         // 0E8

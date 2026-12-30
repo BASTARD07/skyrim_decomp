@@ -1,8 +1,8 @@
-// Source exposure: binary-analysis (the pinned image listing).
+// Source exposure: mixed (the pinned image listing; sibling decompilation code and community declarations through the included headers).
 // Code origin: original reconstruction from the pinned image listing.
-// SPDX-License-Identifier: CC0-1.0
+// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // TextPage_1621a00, Request_1621a00, Response_1621a00, LineText_1621a00: GUESS(low) STANDIN; the classes are not identified
-// SetLines, ClearLines1446c0, g_text1b5ba40, g_text1b580c4, text, lines, joined, limit, line, response, unk00, unkC0, a_text, a_lines, a_request, a_skip: GUESS(low)
+// SetLines, ClearLines1446c0, g_text1b5ba40, g_text1b580c4, text, lines, joined, limit, line, kMarkLength, response, unk00, unkC0, a_text, a_lines, a_request, a_skip: GUESS(low)
 // BSStringT, BSTArray, UI_Text: declared and labelled in the included headers
 #pragma once
 
@@ -48,6 +48,9 @@ class TextPage_1621a00
 public:
     // Takes the lines of a reply, cuts long ones short, and shows them as one text. Does nothing when a_skip is set.
     void SetLines(void* a_unused, const Request_1621a00& a_request, std::uint32_t a_skip);  // compared: 0x1621a00
+
+    // The mark that ends a line which was cut short has five letters.
+    static constexpr std::size_t kMarkLength = 5;
 
     std::uint8_t                                     unk00[0x78];  // 00
     UI_Text*                                         text;         // 78

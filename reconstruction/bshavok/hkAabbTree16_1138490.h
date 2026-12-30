@@ -12,7 +12,8 @@
 #include "../unmapped/support/FreeFunction_113bc40.h"
 #include "hkAabbTree16_1135aa0.h"
 
-// The tree with 16-bit boxes and 32-bit node numbers, together with the vectors that map the world to its grid.
+// The tree with 16-bit boxes and 32-bit node numbers, together with the vectors that map the world to its grid. A partial view: the
+// tree with 16-bit node numbers has one more vector behind these.
 class hkAabbTree16_1138490 : public hkAabbTree16_1135aa0
 {
 public:
@@ -69,4 +70,3 @@ private:
     __m128 offsetMax;  // 50
     __m128 scale;      // 60
 };
-static_assert(sizeof(hkAabbTree16_1138490) == 0x70, "hkAabbTree16_1138490 size");
