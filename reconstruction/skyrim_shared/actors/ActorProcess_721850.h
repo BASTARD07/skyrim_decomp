@@ -4,7 +4,7 @@
 // ActorProcess: STANDIN EXE_RTTI; partial view
 // ActorProcess::GetEquippedLeftHand, ActorProcess::GetEquippedRightHand: GUESS(low); as in the merged skyrim/ai/ActorProcess.h
 // MiddleHighProcessData, MiddleHighProcessData::animationGraphManager, MiddleHighProcessData::animationVariableCache, BSAnimationGraphManager, BSAnimationGraphManager::variableCache, BSAnimationGraphVariableCache, BSTSmartPointer: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views
-// ActorProcess::SetAnimationGraphManager721850: GUESS(low); after what the function does, with its address
+// ActorProcess::SetAnimationGraphManager721850, a_manager: GUESS(low); after what the function does, with its address
 // GetEquippedItemTypeId: STANDIN CRASHLOGGER_PDB(59818@2026.10.24)
 // AnimationSetEntry, AnimationSetEntry::object, AnimationSetEntry::objects, MiddleHighProcessData::animationSets, MiddleHighProcessData::animationSetLock, MiddleHighProcessData::Function7338f0: GUESS(low); as in the merged unmapped/support/AIProcess_6f9370.h
 // MiddleHighProcessData::leftHandType, MiddleHighProcessData::rightHandType, kHandSet: GUESS(low)

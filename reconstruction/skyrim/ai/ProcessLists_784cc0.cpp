@@ -7,7 +7,7 @@
 #include "ProcessLists_784cc0.h"
 
 // The effect as a particle effect, or null.
-static BSTempEffectParticle* AsParticleEffect(BSTempEffect* const& a_effect)
+static inline BSTempEffectParticle* AsParticleEffect(BSTempEffect* const& a_effect)
 {
     return a_effect->GetType() == TEMP_EFFECT_TYPE::kParticle ? static_cast<BSTempEffectParticle*>(a_effect) : nullptr;
 }

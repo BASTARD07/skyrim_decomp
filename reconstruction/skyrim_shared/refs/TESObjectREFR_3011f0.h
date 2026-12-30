@@ -6,7 +6,9 @@
 // REFR_LOCK, ExtraDataList::GetTeleportData, ExtraDataList::GetLockData: CRASHLOGGER_PDB(59818@2026.10.24)
 // ObjectRefHandle, TESObjectREFR::CreateRefHandle: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // ObjectRefHandlePtr, ChangeFlags::kLock, TESObjectREFR::RemoveLock3011f0, ExtraDataList::RemoveLock, ScriptEventSourceHolder::SendLockChanged, ScriptEventSourceHolder::lockChangedSource, GetScriptEventSourceHolder: GUESS(low); after what the functions do, as in merged units
-// ExtraDataList::unk00, TESObjectREFR::unk30, ScriptEventSourceHolder::unk000: GUESS(low); not used here
+// BSExtraData, BaseExtraList, BaseExtraList::PresenceBitfield, BaseExtraList::data, BaseExtraList::presence, ExtraDataList::_extraData, ExtraDataList::_lock: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); as in the merged skyrim_shared/extradata/ExtraDataList_15a0b0.h
+// BSReadWriteLock: from bscore/BSReadWriteLock.h, labelled there
+// TESObjectREFR::unk30, ScriptEventSourceHolder::unk000: GUESS(low); not used here
 // TESForm: from declarations/TESForm.h, labelled there
 // BSHandleRefObject, BSPointerHandle, BSPointerHandleManagerInterface, BSPointerHandleSmartPointer, NiPointer: from BSPointerHandle_2e7400.h, labelled there
 #pragma once
@@ -15,8 +17,10 @@
 #include <cstdint>
 
 #include "BSPointerHandle_2e7400.h"
+#include "bscore/BSReadWriteLock.h"
 #include "declarations/TESForm.h"
 
+class BSExtraData;
 class TESObjectREFR;
 struct REFR_LOCK;
 
@@ -36,7 +40,20 @@ public:
     ObjectRefHandle linkedDoor;  // 00
 };
 
-// The optional data of a reference. Partial view.
+// The list the optional data stands in.
+class BaseExtraList
+{
+public:
+    struct PresenceBitfield;
+
+    virtual ~BaseExtraList();  // 00
+
+    BSExtraData*      data;      // 08
+    PresenceBitfield* presence;  // 10
+};
+static_assert(sizeof(BaseExtraList) == 0x18, "BaseExtraList size");
+
+// The optional data of a reference.
 class ExtraDataList
 {
 public:
@@ -44,8 +61,10 @@ public:
     DoorTeleportData* GetTeleportData();  // callee at 0x1644b0
     void              RemoveLock();       // callee at 0x16e7d0
 
-    std::uint8_t unk00[0x20];  // 00
+    BaseExtraList   _extraData;  // 00
+    BSReadWriteLock _lock;       // 18
 };
+static_assert(sizeof(ExtraDataList) == 0x20, "ExtraDataList size");
 
 // Partial view.
 class TESObjectREFR : public TESForm, public BSHandleRefObject
