@@ -1,0 +1,29 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/2e605396cb7b9fb99f68b1ae530e43f3055f4bc11278006c2a9b26c3fea77ac3.json",
+  "versions": [
+    {
+      "sha256": "2e605396cb7b9fb99f68b1ae530e43f3055f4bc11278006c2a9b26c3fea77ac3",
+      "base": null,
+      "added": [
+        "__xmm@bf000000bf000000bf000000bf000000",
+        "__real@40400000",
+        "__real@3f000000",
+        "__xmm@3dcccccd3dcccccd3dcccccd3dcccccd",
+        "__real@3f800000",
+        "__real@40490fdb",
+        "__real@40000000",
+        "?AlignToGround@hkbFootIkModifier_b0db30@@QEAAXAEBVhkbContext@@PEAVhkbRaycastInterface@@AEAVhkbGeneratorOutput@@M@Z",
+        "?g_vector19ba670@@3UhkVector4@@B",
+        "?FindGroundNormal@hkbFootIkModifier_b0db30@@QEAAXAEBVhkbContext@@AEBUhkQsTransform@@PEAVhkbRaycastInterface@@AEAUhkVector4@@@Z",
+        "?g_absolute17f3db0@@3T__m128@@B",
+        "?SetShortestRotation@@YAXAEAUhkQuaternion@@AEBUhkVector4@@1@Z",
+        "acosf",
+        "?g_signBits1864da0@@3T__m128@@B",
+        "?Functionaa46d0@@YAXPEAMPEBMM@Z",
+        "?SetProduct@@YAXAEAUhkQuaternion@@AEBU1@1@Z",
+        "__xmm@7fffffff7fffffff7fffffff7fffffff"
+      ]
+    }
+  ]
+}
