@@ -9,7 +9,7 @@
 // BGSShaderParticleGeometryData::GetValue, BGSShaderParticleGeometryData::kParticleCount, BGSShaderParticleGeometryData::kAlpha: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // BGSShaderParticleGeometryData::unk00, BGSShaderParticleGeometryData::values, NiTObjectArray::vtable, NiTObjectArray::data, NiTObjectArray::capacity, NiTObjectArray::freeIndex, NiTObjectArray::size, NiTObjectArray::GetAt, a_index: GUESS(low)
 // NiAVObject::Slot25 to NiAVObject::Slot34, NiAVObject::unk10, NiAVObject::unk38, NiAVObject::localTranslate, NiAVObject::unk78, PlayerCharacter::unk00: GUESS(low)
-// NiPoint3, NiPoint3::x, NiPoint3::y, NiPoint3::z: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// NiPoint3: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through gamebryo/nimain/NiPoint3_2dfa60.h
 // NiObjectPointer, NiObjectPointer::ptr, NiObjectPointer::get: GUESS(low)
 // TESObjectCELL::GetCell3D: CRASHLOGGER_PDB(59818@2026.10.24)
 // Sky::GetInstance: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
@@ -26,23 +26,9 @@
 #include <cstdint>
 
 #include "BSTempEffect.h"
+#include "../../gamebryo/nimain/NiPoint3_2dfa60.h"
 
 class NiNode;
-
-struct NiPoint3
-{
-    NiPoint3& operator=(const NiPoint3& a_rhs)
-    {
-        x = a_rhs.x;
-        y = a_rhs.y;
-        z = a_rhs.z;
-        return *this;
-    }
-
-    float x;  // 00
-    float y;  // 04
-    float z;  // 08
-};
 
 struct NiUpdateData
 {

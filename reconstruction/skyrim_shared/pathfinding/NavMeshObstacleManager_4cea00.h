@@ -8,7 +8,8 @@
 // NavMeshObstacleManager::ReallyAddObstaclesForReference, AddObstacleToUpdateList, ObstacleA, FormIDMap, QueuedRefsToAddA, QueuedRefsToRemoveA, ObstaclesUpdateA, ObstaclesToAddToUpdateA, ObstaclesToRemoveFromUpdateA, ColObjToObstacleMap, ObstacleTaskData: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // NiAVObject::AddNavmeshObstaclesRecursive, TESObjectREFR::GetWorldSpace, hkpRigidBody::isActive: CRASHLOGGER_PDB(59818@2026.10.24)
 // BSNavmeshInfo: CRASHLOGGER_PDB(59818@2026.10.24); only named
-// NiPoint3, NiPoint3::operator-, NiPoint3::NiPoint3, x, y, z, a_x, a_y, a_z, a_rhs, TESForm::sourceFiles, TESForm::formFlags, TESForm::formID, TESForm::inGameFormFlags, TESForm::formType, TESForm::GetFormID, TESObjectREFR::Get3D2, TESWorldSpace, bhkNiCollisionObject, referencedObject: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// a_rhs, TESForm::sourceFiles, TESForm::formFlags, TESForm::formID, TESForm::inGameFormFlags, TESForm::formType, TESForm::GetFormID, TESObjectREFR::Get3D2, TESWorldSpace, bhkNiCollisionObject, referencedObject: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// NiPoint3: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through gamebryo/nimain/NiPoint3_2dfa60.h
 // BSTArray, BSTArrayBase, BSScrapArray, BSTSmartPointer, BSIntrusiveRefCounted, BSTArrayAllocatorFunctor: from bscore/BSScrapArray.h; BSTHashMap, BSTScatterTable, BSTScatterTable::CalcHash, NoOpPreviousValueFunctor: from bscore/BSTHashMap_3dad50.h; BSTEventSink: from bscore/BSTEventSink.h; MemoryManager: from bscore/MemoryManager.h; hkBool: from bshavok/hkBool.h; NiPointer: from gamebryo/nimain/NiPointer_f54030.h; NiRefObject: from gamebryo/nimain/NiRefObject_435d30.h; labelled there
 // g_minHeight20b3270, g_minWidth20b3288: GUESS(low); named for the size test that reads them
 // GetTaskData4ce6f0, AddOperation4d5680, FindNavMeshes4d42d0, GetInfo11deea0, HashKeyce2570, Function4cf130: GUESS(low); the number is an address, and AddOperation is the name in the sibling body adapted here
@@ -35,6 +36,7 @@
 #include "bshavok/hkBool.h"
 #include "gamebryo/nimain/NiPointer_f54030.h"
 #include "gamebryo/nimain/NiRefObject_435d30.h"
+#include "../../gamebryo/nimain/NiPoint3_2dfa60.h"
 
 struct BSNavmeshInfo;
 struct CellAttachDetachEvent;
@@ -204,19 +206,6 @@ public:
 // A navigation mesh as a game form.
 class NavMesh : public TESForm, public TESChildCell, public BSNavmesh
 {
-};
-
-struct NiPoint3
-{
-    // Sets the three parts.
-    NiPoint3(float a_x, float a_y, float a_z) : x(a_x), y(a_y), z(a_z) {}
-
-    // Gives the difference of each part.
-    NiPoint3 operator-(const NiPoint3& a_rhs) const { return NiPoint3(x - a_rhs.x, y - a_rhs.y, z - a_rhs.z); }
-
-    float x;  // 00
-    float y;  // 04
-    float z;  // 08
 };
 
 class hkpRigidBody

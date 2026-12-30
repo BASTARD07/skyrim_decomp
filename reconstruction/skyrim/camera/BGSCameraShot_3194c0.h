@@ -12,11 +12,12 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_14018faf0.cpp:32 resembles NiNode::operatornew (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Adapted bodies: BGSCameraShot::SetLocationNode, from momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1404a0000_3_f4.cpp (CC0-1.0).
-// BGSCameraShot, NiNode, NiAVObject, NiRefObject, DeleteThis, TESObjectREFR, NiMatrix3, NiPoint3, NiTransform, BSFixedString, IncRefCount, DecRefCount, name, local, world, rotate, translate, scale, entry: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// BGSCameraShot, NiNode, NiAVObject, NiRefObject, DeleteThis, TESObjectREFR, NiMatrix3, NiTransform, BSFixedString, IncRefCount, DecRefCount, name, local, world, rotate, translate, scale, entry: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// NiPoint3: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through gamebryo/nimain/NiPoint3_2dfa60.h
 // TESForm: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // BGSCameraShot::SetLocationNode, TESObjectREFR::GetRotationMatrix, NiNode::NiNode: CRASHLOGGER_PDB(59818@2026.10.24)
 // FollowsLocation: GUESS(low)
-// locationNode, targetReference, RefrPointer, a_other, unk000, unk018, unk068, unk090, unk0B0, unk110, kFollowLocation, kNameSize, kNodeName182d5e0, kNodeFormat182d5e8, FormatText118990: GUESS(low)
+// locationNode, targetReference, RefrPointer, unk000, unk018, unk068, unk090, unk0B0, unk110, kFollowLocation, kNameSize, kNodeName182d5e0, kNodeFormat182d5e8, FormatText118990: GUESS(low)
 // flags: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // SetName: COMMUNITY(meh321/AddressLibraryDatabase@0379cb6, permission)
 #pragma once
@@ -27,6 +28,7 @@
 #include "bscore/MemoryManager.h"
 #include "declarations/TESForm.h"
 #include "skyrim_shared/refs/BSPointerHandleLookup.h"
+#include "../../gamebryo/nimain/NiPoint3_2dfa60.h"
 
 class BSFixedString
 {
@@ -37,21 +39,6 @@ public:
     const char* c_str() const { return data; }
 
     const char* data;  // 00
-};
-
-struct NiPoint3
-{
-    NiPoint3& operator=(const NiPoint3& a_other)
-    {
-        x = a_other.x;
-        y = a_other.y;
-        z = a_other.z;
-        return *this;
-    }
-
-    float x;  // 0
-    float y;  // 4
-    float z;  // 8
 };
 
 struct NiMatrix3

@@ -11,36 +11,21 @@
 // CombatAimController::CombatAimController, AITimer::Start, startTime, duration: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // CombatController::RegisterAimController: GUESS(low); the source calls it without a name
 // aimLocation, a_combatController, a_priority, a_aimLocation: GUESS(low); the Fallout source has AimLocation, apCombatController and aePriority
-// NiPoint3, NiRefObject, BSPointerHandle: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// NiRefObject, BSPointerHandle: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// NiPoint3: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through gamebryo/nimain/NiPoint3_2dfa60.h
 // NiRefObject::refCount: GUESS(low); NG has the count as _refCount
 // g_zeroPoint331c458, NiRefObject::ms_totalObjects, kAiming, g_currentAITime, Actor, ActorHandle, handle: GUESS(low); the constant at 0x331c458 and the object count at 0x331c620
-// x, y, z: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the members of NiPoint3
 // CombatController: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) EXE_RTTI; partial view, only what this function uses
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
 #include <intrin.h>
+#include "../../../gamebryo/nimain/NiPoint3_2dfa60.h"
 
 class Actor;
 class CombatAimController;
 
-struct NiPoint3
-{
-    NiPoint3(const NiPoint3& a_other) : x(a_other.x), y(a_other.y), z(a_other.z) {}
-
-    NiPoint3& operator=(const NiPoint3& a_other)
-    {
-        x = a_other.x;
-        y = a_other.y;
-        z = a_other.z;
-        return *this;
-    }
-
-    float x;  // 00
-    float y;  // 04
-    float z;  // 08
-};
 static_assert(sizeof(NiPoint3) == 0x0C, "NiPoint3 size");
 
 extern const NiPoint3 g_zeroPoint331c458;      // 0x331c458

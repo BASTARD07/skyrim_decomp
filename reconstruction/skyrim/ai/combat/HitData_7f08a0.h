@@ -2,7 +2,7 @@
 // Code origin: original reconstruction from the pinned image listing; NiPointer::operator= adapted from reconstruction/gamebryo/nimain/NiTransformData_f70c60.h, names as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // HitData: CRASHLOGGER_PDB(59818@2026.10.24)
-// NiPoint3, NiPoint3::x, NiPoint3::y, NiPoint3::z, NiPoint3::operator=: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN
+// NiPoint3: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through gamebryo/nimain/NiPoint3_2dfa60.h
 // BSPointerHandle, BSPointerHandle::_handle, BSPointerHandle::operator=, a_rhs: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN
 // hitPosition, hitDirection, aggressor, target, sourceRef, attackData, weapon, criticalEffect, attackDataSpell, VATSCommand, totalDamage, physicalDamage, targetedLimbDamage: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // percentBlocked, resistedPhysicalDamage, resistedTypedDamage, stagger, sneakAttackBonus, bonusHealthDamageMult, pushBack, reflectedDamage, criticalDamageMult, flags, equipIndex, skill, damageLimb: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
@@ -21,6 +21,7 @@
 #include <cstdint>
 
 #include "../../../gamebryo/nimain/NiTransformData_f70c60.h"
+#include "../../../gamebryo/nimain/NiPoint3_2dfa60.h"
 
 // The attack record, held by a counted pointer.
 class BGSAttackData : public NiRefObject
@@ -30,23 +31,6 @@ class MagicItem;
 class SpellItem;
 class TESObjectWEAP;
 class VATSCommand;
-
-// Three floats.
-struct NiPoint3
-{
-    float x;
-    float y;
-    float z;
-
-    // Copies the three floats one by one.
-    NiPoint3& operator=(const NiPoint3& a_rhs)
-    {
-        x = a_rhs.x;
-        y = a_rhs.y;
-        z = a_rhs.z;
-        return *this;
-    }
-};
 
 // A 32 bit handle naming an object; assigning takes the source by value.
 class BSPointerHandle

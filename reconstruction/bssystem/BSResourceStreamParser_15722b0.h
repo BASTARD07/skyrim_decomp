@@ -2,23 +2,13 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Code origin: original; the listing, RTTI and community declarations only
 // BSResourceStreamParser, BSResourceNiBinaryStream, NiBinaryStream, BSStreamParserData: EXE_RTTI
-// good, _absoluteCurrentPos, _pad0C, _readFn, _writeFn, stream, buffer, streamPos, lastError: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// good, stream, buffer, streamPos, lastError: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// NiBinaryStream: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through bshavok/bhkRigidBody.h
 // BSStreamParserData::IsStreamGood, BSResourceStreamParser::IsStreamGood: GUESS(low)
 #pragma once
 
 #include <cstdint>
-
-class NiBinaryStream
-{
-public:
-    virtual ~NiBinaryStream();               // 00
-    virtual bool good() const = 0;           // 01
-
-    std::uint32_t _absoluteCurrentPos;       // 08
-    std::uint32_t _pad0C;                    // 0C
-    void*         _readFn;                   // 10
-    void*         _writeFn;                  // 18
-};
+#include "../bshavok/bhkRigidBody.h"
 
 class BSResourceNiBinaryStream : public NiBinaryStream
 {

@@ -41,7 +41,8 @@
 // BSTArrayBase, IAllocatorFunctor, Allocate, Reallocate, Deallocate, _size, BSTArrayHeapAllocator, BSScrapArrayAllocator, _allocator, _data, _capacity, BSTSmallArrayHeapAllocator, _local, BSTArray, ScrapHeap, a_num, a_elemSize, a_minNewSizeInItems, a_frontCopyCount, a_shiftCount, a_backCopyCount: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the merged array headers have no array with both a first size and an Add without a value
 // BSTSmartPointer, BSTSmartPointerIntrusiveRefCount, Acquire, Release, _ptr: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the merged smart pointer headers read the two pointers in the other order when one is assigned to another
 // BSTArrayAllocatorFunctor: EXE_RTTI
-// NiPoint3, x, y, z, a_x, a_y, a_z, BSTHashMap: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// BSTHashMap: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// NiPoint3: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through gamebryo/nimain/NiPoint3_2dfa60.h
 // BSIntrusiveRefCounted: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // BSIntrusiveRefCounted::_refCount: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // uiSize, uiFree, uiLastFree: SIBLING(fo4-private@1b765c70, author-permission); as in the merged bscore/BSTScatterTable.h
@@ -64,6 +65,8 @@
 // GetMessageType, GetRayValidatorAndNodeGeneratorForSegment, ShouldSplit, TrianglePathSegment, TrianglePathSplitData: GUESS(low)
 #pragma once
 
+#include "../../gamebryo/nimain/NiPoint3_2dfa60.h"
+
 extern "C" long _InterlockedIncrement(long* a_addend);  // intrinsic: adds one across threads
 extern "C" long _InterlockedDecrement(long* a_addend);  // intrinsic: takes one off across threads
 
@@ -84,27 +87,6 @@ struct IPathSmootherRayCast;
 struct IPathingNodeGenerator;
 struct ISmoothingRayValidator;
 
-// A point or a direction in the world.
-// RULE-EXCEPTION: R1, partial view; the whole class is in gamebryo/nimain/NiPoint3_8fcd50.h.
-struct NiPoint3
-{
-    NiPoint3(float a_x, float a_y, float a_z) : x(a_x), y(a_y), z(a_z) {}
-    // Copies the three floats one by one.
-    NiPoint3(const NiPoint3& a_rhs) : x(a_rhs.x), y(a_rhs.y), z(a_rhs.z) {}
-
-    // Copies the three floats one by one.
-    NiPoint3& operator=(const NiPoint3& a_rhs)
-    {
-        x = a_rhs.x;
-        y = a_rhs.y;
-        z = a_rhs.z;
-        return *this;
-    }
-
-    float x;  // 00
-    float y;  // 04
-    float z;  // 08
-};
 static_assert(sizeof(NiPoint3) == 0xC, "NiPoint3 size");
 
 // Counts the owners of an object.

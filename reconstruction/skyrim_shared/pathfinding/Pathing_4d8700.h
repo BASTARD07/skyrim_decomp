@@ -11,7 +11,8 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140770000_d_f4.cpp:32 resembles BSPathfindingTemporary::BSPathfindingTemporary (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_140eb6810.cpp:274 resembles BSPathfindingTemporary::~BSPathfindingTemporary (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // BSIntrusiveRefCounted, BSTSmartPointer, BSTArray, BSTSmallArray, BSScrapArray: from bscore/BSScrapArray.h, labelled there
-// NiPoint3, x, y, z, a_rhs: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// a_rhs: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// NiPoint3: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through gamebryo/nimain/NiPoint3_2dfa60.h
 // TESObjectREFR, GetBoundMin, GetBoundMax, GetScale: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial view, the slots before the bounds are named by number
 // BSNavmesh, BSPathingCell: STANDIN CRASHLOGGER_PDB(59818@2026.10.24); partial views
 // BSNavmeshInfo, BSPathingAvoidNode, BSPathingLockData, MovementMessage: CRASHLOGGER_PDB(59818@2026.10.24); declared only
@@ -35,6 +36,7 @@
 #include <cstdint>
 
 #include "bscore/BSScrapArray.h"
+#include "../../gamebryo/nimain/NiPoint3_2dfa60.h"
 
 class BSNavmeshInfo;
 class BSPathingAvoidNode;
@@ -45,27 +47,6 @@ class MovementMessage;
 class BSPathingStreamRead;
 class BSPathingStreamWrite;
 
-struct NiPoint3
-{
-    // Starts at the origin.
-    NiPoint3() : x(0.0f), y(0.0f), z(0.0f) {}
-
-    // Copies component by component.
-    NiPoint3(const NiPoint3& a_rhs) : x(a_rhs.x), y(a_rhs.y), z(a_rhs.z) {}
-
-    // Assigns component by component.
-    NiPoint3& operator=(const NiPoint3& a_rhs)
-    {
-        x = a_rhs.x;
-        y = a_rhs.y;
-        z = a_rhs.z;
-        return *this;
-    }
-
-    float x;  // 00
-    float y;  // 04
-    float z;  // 08
-};
 static_assert(sizeof(NiPoint3) == 0xC, "NiPoint3 size");
 
 // The part of the world a location belongs to. Partial view.

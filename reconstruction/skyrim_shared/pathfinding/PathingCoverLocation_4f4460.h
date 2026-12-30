@@ -3,7 +3,7 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // PathingCoverLocation: EXE_RTTI CRASHLOGGER_PDB(59818@2026.10.24)
 // BSPathingLocation, BSPathingCell: STANDIN CRASHLOGGER_PDB(59818@2026.10.24)
-// NiPoint3, NiPoint3::x, NiPoint3::y, NiPoint3::z: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// NiPoint3: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through gamebryo/nimain/NiPoint3_2dfa60.h
 // BSPathingLocation::Function11b6cf0, a_location: GUESS(low); the name of the merged unit skyrim_shared/pathfinding/BSPathingLocation_11b66b0.h
 // PathingCellPtr, CoverPathing, CoverPathing::Function4dae30, ::Function4daf00, g_pathing_31df208, CoverActor, CoverActor::unk00, CoverActor::position: GUESS(low) STANDIN
 // PathingCoverLocation::unk38 to ::unk60, a_actor, a_position, a_source, a_cell: GUESS(low)
@@ -15,13 +15,7 @@
 #include <cstdint>
 
 #include "bscore/BSTSmartPointer.h"
-
-struct NiPoint3
-{
-    float x;  // 00
-    float y;  // 04
-    float z;  // 08
-};
+#include "../../gamebryo/nimain/NiPoint3_2dfa60.h"
 
 // A pathing cell; only its reference count is used here.
 class BSPathingCell : public CountedObject

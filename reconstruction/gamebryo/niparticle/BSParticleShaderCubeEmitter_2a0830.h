@@ -2,7 +2,8 @@
 // Code origin: original reconstruction from the pinned image listing; members after CommonLibSSE-NG.
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_141b5cbe0.cpp:35 resembles NiRefObject::NiRefObject (found by the origin check after the unit was written; CC0-1.0)
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// BSParticleShaderCubeEmitter, BSParticleShaderEmitter, NiRefObject, NiPoint3, NiAVObject, BSParticleShaderProperty, TextureAnimInfo, ParticleData: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN; occlusionProjection is a plain array here
+// BSParticleShaderCubeEmitter, BSParticleShaderEmitter, NiRefObject, NiAVObject, BSParticleShaderProperty, TextureAnimInfo, ParticleData: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN; occlusionProjection is a plain array here
+// NiPoint3: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through gamebryo/nimain/NiPoint3_2dfa60.h
 // EMITTER_TYPE, a_arg1, a_arg2, a_arg3: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // NiRefObject::unk0C, a_emitterType: GUESS(low)
 // g_refObjectCount331c620, g_zeroPoint331c458: GUESS(low); the globals at these addresses, as in the merged gamebryo/nimain/NiRefObject_263330.h and NiPoint3_331c458.h
@@ -11,16 +12,8 @@
 #include <cstddef>
 #include <cstdint>
 #include <intrin.h>
+#include "../nimain/NiPoint3_2dfa60.h"
 
-struct NiPoint3
-{
-    NiPoint3() : x(0.0f), y(0.0f), z(0.0f) {}
-    NiPoint3(const NiPoint3& a_rhs) : x(a_rhs.x), y(a_rhs.y), z(a_rhs.z) {}
-
-    float x;  // 00
-    float y;  // 04
-    float z;  // 08
-};
 static_assert(sizeof(NiPoint3) == 0xC, "NiPoint3 size");
 extern const NiPoint3 g_zeroPoint331c458;  // data at 0x331c458
 

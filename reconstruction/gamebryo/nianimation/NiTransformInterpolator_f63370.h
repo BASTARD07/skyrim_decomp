@@ -5,7 +5,8 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140090000_0_f4.cpp:626 resembles NiRefObject::DecRefCount (found by the origin check after drafting; not opened for this note, and the unit records no body adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_008e0000_o2.cpp:22380 resembles NiPoint3::operator= (found by the origin check after drafting; not opened for this note, and the unit records no body adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed include/NiPoint3.h:54 resembles NiPoint3::operator= (found by the origin check after drafting; not opened for this note, and the unit records no body adapted from it; CC0-1.0)
-// NiTransformInterpolator, NiKeyBasedInterpolator, NiInterpolator, NiTransformData, NiCloningProcess, NiPoint3, NiQuaternion: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN; partial views, the virtual functions of the interpolators are left out
+// NiTransformInterpolator, NiKeyBasedInterpolator, NiInterpolator, NiTransformData, NiCloningProcess, NiQuaternion: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN; partial views, the virtual functions of the interpolators are left out
+// NiPoint3: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through gamebryo/nimain/NiPoint3_2dfa60.h
 // NiRefObject, DeleteThis, IncRefCount, DecRefCount, _refCount, lastTime: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN
 // NiTransformInterpolator::CopyMembers, NiKeyBasedInterpolator::CopyMembers: GUESS(low); named by what they do
 // NiQuatTransform, translate, rotate, scale, transformValue, data, lastTranslateIndex, lastRotateIndex, lastScaleIndex, unk14, remaining, a_copy, a_cloning: GUESS(low)
@@ -16,6 +17,7 @@
 #include <intrin.h>
 
 #include "unmapped/support/NiPointer.h"
+#include "../nimain/NiPoint3_2dfa60.h"
 
 class NiCloningProcess;
 
@@ -47,22 +49,6 @@ static_assert(sizeof(NiRefObject) == 0x10, "NiRefObject size");
 // The keys the interpolator reads; copies share them.
 class NiTransformData : public NiRefObject
 {
-};
-
-struct NiPoint3
-{
-    // Copies one coordinate after the other.
-    NiPoint3& operator=(const NiPoint3& a_other)
-    {
-        x = a_other.x;
-        y = a_other.y;
-        z = a_other.z;
-        return *this;
-    }
-
-    float x;  // 0
-    float y;  // 4
-    float z;  // 8
 };
 
 struct NiQuaternion

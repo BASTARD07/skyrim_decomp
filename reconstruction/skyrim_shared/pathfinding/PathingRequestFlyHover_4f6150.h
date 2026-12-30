@@ -4,7 +4,7 @@
 // PathingRequestFlyHover: EXE_RTTI
 // PathingRequest, PathingRequestFly: from PathingRequestFly_4f5290.h, labelled there
 // BSTArray, BSTArrayHeapAllocator: from bscore/BSTArray_ce0a20.h, labelled there
-// NiPoint3: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN
+// NiPoint3: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through gamebryo/nimain/NiPoint3_2dfa60.h
 // BSPathingLocation: CRASHLOGGER_PDB(59818@2026.10.24); as in PathingLocationArray_4f3910.h
 // FlyHoverGoal: GUESS(low); the name that FlyHoverGoals_4f6700.h uses
 // BSPathingLocation::location, navMeshInfo, navMeshInfoArray, pathingCell, triangle, flags, clientData: CRASHLOGGER_PDB(59818@2026.10.24)
@@ -16,20 +16,7 @@
 
 #include <cstddef>
 #include <cstdint>
-
-struct NiPoint3
-{
-    NiPoint3(const NiPoint3& a_other) :
-        x(a_other.x),
-        y(a_other.y),
-        z(a_other.z)
-    {
-    }
-
-    float x;  // 00
-    float y;  // 04
-    float z;  // 08
-};
+#include "../../gamebryo/nimain/NiPoint3_2dfa60.h"
 
 class BSNavmeshInfo;
 class BSPathingCell;
