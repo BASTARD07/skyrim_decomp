@@ -17,7 +17,7 @@
 // BSTempEffectParticle, BSTempEffectParticle::particleObject, BSTempEffectParticle::spawnNode: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN; only what the compared code uses is declared
 // BSTempEffectParticle::unk38: GUESS(low); not used here
 // BSTempEffectArray::RemoveRange, BSTempEffectArray::IteratorAt, BSTempEffectArray::RemoveAt, BSTempEffectArray::RemoveToGarbage: GUESS(low); after the merged bscore/NiPointerArray_202aa0.h and what they do
-// ProcessLists::Function784cc0, ProcessLists::Function7864c0: GUESS(low); named by address, the first as in the merged Actor_698fd0.h
+// ProcessLists::Function784cc0, a_node: GUESS(low); the function is named by address, as in the merged Actor_698fd0.h
 // ProcessLists::InitActorLeveledItems: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); declared there in src/f4staging/f4blk_140f00000_e_f4.cpp:862
 // GarbageCollector, GarbageCollector::Add: CRASHLOGGER_PDB(59818@2026.10.24) STANDIN; only what the compared code uses is declared
 // BSTempEffectArray, BSTempEffectArray::Find, BSTempEffectArray::Add, BSTempEffectArray::Clear, BSTempEffectArray::Free, BSTempEffectArray::RemoveIf, BSTempEffectArray::RemoveUnorderedAt, BSTempEffectArray::ForEach: GUESS(low)
@@ -629,7 +629,6 @@ public:
 
     void        Function784cc0(NiAVObject* a_node);  // compared: 0x784cc0
     void        InitActorLeveledItems();  // compared: 0x785a00
-    void        Function7864c0();  // compared: 0x7864c0
     void        AlertActorsToDoorOpen(TESObjectREFR* a_door);  // compared: 0x786780
 
     bool IsInInitAnimPositionQueue(ActorHandle a_actor) const { return initAnimPositionQueue.Find(a_actor) != ActorHandleArray::kNoIndex; }

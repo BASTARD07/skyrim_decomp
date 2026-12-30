@@ -139,8 +139,6 @@
 // Actor::GetActorMover, Actor::GetCurrentPackageTarget, Actor::GetCurrentTarget, Actor::StopMovement, Actor::GetMountInteraction, Actor::UpdateProcessLevel, Actor::IsInDialogue, ExtraDataList::GetExtraDataUnsafe: CRASHLOGGER_PDB(59818@2026.10.24)
 // Actor::GetDetectionCalculatedValue: CRASHLOGGER_PDB(59818@2026.10.24); CrashLogger puts it on Character
 // Actor::GetRefRespawns, Actor::ShouldReset: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); called there in src/f4staging/f4blk_140f00000_e_f4.cpp:927
-// Actor::IgnoresCrime: CRASHLOGGER_PDB(59818@2026.10.24)
-// Actor::Function684100: GUESS(low); named by address, purpose unknown
 // Actor::lastSeenTime, TESObjectREFR::ResetInventory: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // Actor::CanSkipActorUpdate, Actor::Process: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // Actor::RestoreHealth, Actor::GetCurrentProcessType, Actor::SetInTempChangeList, Actor::IsUnconscious, Actor::GetCurrentCombatTarget: SYMBOLS(tesv-2013-map)
@@ -285,7 +283,6 @@ class BSFadeNode : public NiAVObject
 };
 
 class PlayerCharacter;
-enum class CRIME_TYPE : std::int32_t;  // in Crime.h
 
 using ActorHandleArray = BSTArray<ActorHandle, BSTArrayHeapAllocator>;
 using ActorHandleScrapArray = BSTArray<ActorHandle, BSScrapArrayAllocator>;
@@ -1121,8 +1118,6 @@ public:
     void                          Function687080(bool a_arg);  // callee at 0x687080
     bool                          GetRefRespawns() const;  // callee at 0x2f3830
     bool                          ShouldReset(std::uint32_t a_hours, bool a_always) const;  // callee at 0x6a0e40
-    bool                          IgnoresCrime(CRIME_TYPE a_type, const Actor* a_criminal, const TESObjectREFR* a_victim, std::uint32_t a_amount) const;  // callee at 0x676930
-    void                          Function684100(Actor* a_target);  // callee at 0x684100
     std::int32_t                  GetDetectionCalculatedValue(Actor* a_target, std::int32_t a_priority);  // callee at 0x6a2520
     bool                          Function86b3d0(TESObjectREFR* a_target, float a_distance);  // callee at 0x86b3d0
     bool                          IsOnMount() const;  // callee at 0x285a30
