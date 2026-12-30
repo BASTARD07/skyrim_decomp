@@ -7,12 +7,14 @@
 // Adapted bodies: TESModel::QueueTextures from momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140160000_0_f4.cpp:392 (CC0-1.0)
 // TESModel::QueueChildData: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // TESModel::QueueTextures: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
-// TESModel::numTexturesSRGB, TESModel::numMaterials: GUESS(low)
+// TESModel::unk23: GUESS(low)
+// BSResource::Location: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // TESModel::unk24: GUESS(low)
 // BSTextureDB::QueuedHandles: EXE_RTTI
 // BSTextureDB::QueuedHandles::QueuedHandles, BSTextureDB::QueuedHandles::~QueuedHandles: GUESS(low)
 // BSTextureDB::QueuedHandles::AddRequest: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
-// arID, abAllowSearch, abIsCubeMap, auiLoadLevel, abReplicateCubeMap, abIsSRGB, aAllowDegrade: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
+// abIsCubeMap, auiLoadLevel, abReplicateCubeMap: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
+// arLocation: GUESS(low)
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 #pragma once
 
@@ -22,6 +24,11 @@
 #include "../../bssystem/ID_bea4f0.h"
 
 class QueuedReference;
+
+namespace BSResource
+{
+    class Location;
+}
 
 namespace BSTextureDB
 {
@@ -33,7 +40,7 @@ namespace BSTextureDB
         QueuedHandles(std::uint32_t a_priority, QueuedFile* a_parent);  // callee at 0xfd6790
         ~QueuedHandles() override;
 
-        void AddRequest(const BSResource::ID& arID, bool abAllowSearch, bool abIsCubeMap, std::uint32_t auiLoadLevel, bool abReplicateCubeMap, bool abIsSRGB, bool aAllowDegrade);
+        void AddRequest(BSResource::Location*& arLocation, bool abIsCubeMap, std::uint32_t auiLoadLevel, bool abReplicateCubeMap);  // callee at 0xfd6a60
     };
     static_assert(sizeof(QueuedHandles) == 0x88, "layout");
 }
@@ -73,16 +80,15 @@ public:
 	// TESModel::GetAsModelTextureSwap: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); slot 6
 	virtual void GetAsModelTextureSwap();  // 06
 
-	void QueueTextures(BSAutoQueuedResourceCollection<BSTextureDB::QueuedHandles>& a_collection, std::uint32_t a_loadLevel) const;
+	void QueueTextures(BSAutoQueuedResourceCollection<BSTextureDB::QueuedHandles>& a_collection, std::uint32_t a_loadLevel) const;  // compared: 0x1eb7e0
 	void QueueChildData(QueuedReference* a_parent, std::uint32_t a_loadLevel) const;
 
 	void*          model;            // 08
-	BSResource::ID* textures;        // 10
+	BSResource::Location** textures;  // 10; the community header has BSResource::ID here, but the entries are pointers in the pinned code
 	std::uint32_t* addons;           // 18
-	std::uint8_t   numTextures;      // 20
-	std::uint8_t   numTexturesSRGB;  // 21
-	std::uint8_t   numAddons;        // 22
-	std::uint8_t   numMaterials;     // 23
+	std::uint16_t  numTextures;      // 20
+	std::uint8_t   numAddons;        // 22; the community header has 16 bits here, but the pinned code reads one byte
+	std::uint8_t   unk23;            // 23
 	std::uint32_t  unk24;            // 24
 };
 static_assert(sizeof(TESModel) == 0x28, "layout");
