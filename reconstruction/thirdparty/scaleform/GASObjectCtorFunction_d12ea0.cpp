@@ -47,7 +47,7 @@ void Functiond12ea0(const GASFnCall& a_call)
         object.Adopt(new (global->heap) GASObject(a_call.env));
     }
 
-    ConstructorResult constructor;
+    ConversionMethoddb5180 constructor;
     Functiond27800(a_call.env, &constructor, 1);
 
     GASEnvironment* env = a_call.env;
@@ -55,7 +55,7 @@ void Functiond12ea0(const GASFnCall& a_call)
     GASObjectInterface* objectInterface = &static_cast<GASObjectInterface&>(*object.get());
     {
         const std::uint8_t flags = 3;
-        const FunctionValued12ea0 function(constructor);
+        const FunctionValued13210 function(constructor);
         objectInterface->SetMember(context, context->globalContext->GetBuiltin(static_cast<GASGlobalContext::BuiltinIndex>(79)), function, flags);
     }
     a_call.result->SetAsObject_d0d6d0(object.get());
