@@ -1,7 +1,7 @@
 // Source exposure: mixed (the pinned image listing; through the included headers: the executable's run-time type information, CrashLogger PDB names and layout, CommonLibSSE-NG declarations, project reconstructions).
 // Code origin: AddLeaf follows the merged bshavok/hkAabbTree16_11317c0.cpp.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// Adapted bodies: hkAabbTree16_1131920::AddLeaf from bshavok/hkAabbTree16_11317c0.cpp.
+// Adapted bodies: hkAabbTree16_1131920::AddLeaf from bshavok/hkAabbTree16_11317c0.cpp; for Compress and ToCoordinate see the header.
 // Recipe: reconstruction/recipes/msvc-19.00.23918-o2-noeh-root-includes.json
 // 0x1131920 hkAabbTree16_1131920::AddLeaf
 #include "hkAabbTree16_1131920.h"

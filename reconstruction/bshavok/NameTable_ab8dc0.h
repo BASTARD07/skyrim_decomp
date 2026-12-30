@@ -26,8 +26,7 @@ public:
 };
 
 // Adds this many elements and leaves their content to the caller. The array at least doubles when it has to grow.
-// forced inline: the original has no call to it, neither here nor in bshavok/TypeNameTable_aba8f0.cpp, where plain inline leaves one. guess: a growth helper of the array.
-__forceinline char* ExpandBy(hkArray<char>& a_array, std::int32_t a_count)
+static inline char* ExpandBy(hkArray<char>& a_array, std::int32_t a_count)
 {
     const std::int32_t oldSize = a_array._size;
     const std::int32_t size = a_array._size + a_count;

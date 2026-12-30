@@ -7,7 +7,7 @@
 #include "ObjectIndexc60fb0_c606d0.h"
 
 // Adds what there is of a class: its objects, then, when asked, the elements of its arrays and the same for all classes
-// derived from it. The map at A8, `objects` in the header, holds arrays: each element of each one is added.
+// derived from it. Each element of each array is added.
 void ObjectIndexc60fb0::CollectInstances(const char* a_className, std::int32_t a_withDerived, std::int32_t a_withArrays, hkArray<const void*>& a_objects) const
 {
     if (!a_className) {
@@ -21,8 +21,8 @@ void ObjectIndexc60fb0::CollectInstances(const char* a_className, std::int32_t a
         PushBack(a_objects, hkContainerTempAllocator::s_alloc, instances.getValue(i));
     }
     if (a_withArrays) {
-        for (std::int32_t i = FirstObjectc60ae0(&objects, dataClass); i != kNoEntryc60fb0; i = objects.getNext(i)) {
-            const hkDataArrayImpl* array = static_cast<const hkDataArrayImpl*>(objects.getValue(i));
+        for (std::int32_t i = FirstObjectc60ae0(&arrays, dataClass); i != kNoEntryc60fb0; i = arrays.getNext(i)) {
+            const hkDataArrayImpl* array = static_cast<const hkDataArrayImpl*>(arrays.getValue(i));
             for (std::int32_t j = 0; j < array->getSize(); ++j) {
                 PushBack(a_objects, hkContainerTempAllocator::s_alloc, array->getObject(j));
             }

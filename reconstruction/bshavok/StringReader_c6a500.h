@@ -30,12 +30,15 @@ struct ReaderStream
 {
     std::int32_t Read(void* a_buffer, std::int32_t a_numBytes);  // callee at 0xcc06e0
 };
+
+enum class hkResult : std::int32_t;
+
 class StringReader
 {
 public:
     char* ReadString();
     std::int32_t ReadInt();     // callee at 0xc685d0
-    enum class hkResult ReadClass();  // compared: 0xc69a30
+    hkResult ReadClass();  // compared: 0xc69a30
     std::int32_t ReadLength();  // callee at 0xc68470
 
     std::uint64_t  unk00;        // 00

@@ -47,7 +47,7 @@ std::int32_t FirstInstancec60af0(const ChainMapc60fb0* a_map, const void* a_clas
 class ObjectIndexc60fb0
 {
 public:
-    // Adds the objects of a class and, when asked, those of all classes derived from it.
+    // Adds the arrays of a class and, when asked, those of all classes derived from it.
     void CollectObjects(const void* a_class, std::int32_t a_withDerived, hkArray<const void*>& a_objects) const;
 
     // Adds the objects of a class, then, when asked, the elements of its arrays and what the derived classes have.
@@ -59,7 +59,7 @@ public:
     std::uint8_t   unk40[0x10];     // 40
     ChainMapc60fb0 instances;       // 50
     std::uint8_t   unk70[0x38];     // 70
-    ChainMapc60fb0 objects;         // A8
+    ChainMapc60fb0 arrays;          // A8
 };
 static_assert(offsetof(ObjectIndexc60fb0, instances) == 0x50, "instances offset");
-static_assert(offsetof(ObjectIndexc60fb0, objects) == 0xA8, "objects offset");
+static_assert(offsetof(ObjectIndexc60fb0, arrays) == 0xA8, "arrays offset");

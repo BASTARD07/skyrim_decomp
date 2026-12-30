@@ -7,11 +7,11 @@
 // Adapted bodies: none.
 #include "ObjectIndexc60fb0.h"
 
-// Adds the objects of a class and, when asked, those of all classes derived from it.
+// Adds the arrays of a class and, when asked, those of all classes derived from it.
 void ObjectIndexc60fb0::CollectObjects(const void* a_class, std::int32_t a_withDerived, hkArray<const void*>& a_objects) const
 {
-    for (std::int32_t i = FirstObjectc60ae0(&objects, a_class); i != kNoEntryc60fb0; i = objects.entries[i].next) {
-        PushBack(a_objects, hkContainerTempAllocator::s_alloc, objects.entries[i].value);
+    for (std::int32_t i = FirstObjectc60ae0(&arrays, a_class); i != kNoEntryc60fb0; i = arrays.entries[i].next) {
+        PushBack(a_objects, hkContainerTempAllocator::s_alloc, arrays.entries[i].value);
     }
     if (a_withDerived) {
         for (std::int32_t i = FirstDerivedc60ad0(&derivedClasses, a_class); i != kNoEntryc60fb0; i = derivedClasses.entries[i].next) {
