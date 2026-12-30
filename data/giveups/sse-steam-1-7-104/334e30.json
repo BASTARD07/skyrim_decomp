@@ -19,6 +19,20 @@
         "kind": "draft",
         "ref": "drafts/sse-steam-1-7-104/334e30.cpp"
       }
+    },
+    {
+      "category": "other",
+      "tried": [
+        "read listing only; observed loop/control-flow shape outside getter/setter/thunk"
+      ],
+      "still_differs": "not attempted; shape excluded",
+      "suspected_cause": "loop or complex control flow",
+      "model": "deepseek-v4.1-flash",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
     }
   ]
 }
