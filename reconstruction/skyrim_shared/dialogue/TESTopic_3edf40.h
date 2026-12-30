@@ -2,15 +2,15 @@
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // TESTopic, topicInfos, numTopicInfos, firstFileOffset: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// TESFile, currentform, a_accessMode, a_lock, a_skipIgnored, a_offset, a_cacheSize: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// TESFile, currentform, a_accessMode, a_lock, a_skipIgnored, a_offset, a_cacheSize, a_mod: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // TESFile::HasActiveTarget: GUESS(low); the name of the merged unmapped/support/Obj1caf60.h
-// FORM_3edf40, form, length, flags, formID, versionControl, formVersion, vcVersion: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the class FORM there
+// FORM_3edf40, form, length, flags, formID, versionControl, formVersion, vcVersion: GUESS(low); stand-in for FORM and its members in CommonLibSSE-NG (MIT)
 // TESTopic::GetFile: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); TESForm::GetFile there
 // TESFile::Duplicate, TESFile::OpenTES, TESFile::Seek, TESFile::SeekForm, SeekNextForm: CRASHLOGGER_PDB(59818@2026.10.24)
 // TESDataHandler_3edf40: STANDIN GUESS(low); a view of TESDataHandler from TESForm.h with one more of its member functions
 // TESDataHandler_3edf40::ConstructObject: CRASHLOGGER_PDB(59818@2026.10.24); TESDataHandler::ConstructObject there
 // g_dataHandler219ded8, g_topic31e0a00, g_groupRecordType2078250, g_suppressCellCreation_tls_0x5d8, Function3f0100, kTopicChildren, a_headerOnly: GUESS(low); the names of the merged units bsscript/TESWorldSpace_30d780.h, skyrim_shared/forms/TESDataHandler_1c2000.h, skyrim_shared/world/TESObjectCELL_2c5490.h, unmapped/support/TESTopic_3f0100.h and TESFile_1cd400.h
-// LoadTopicInfos, FindFile, ContainsFile, GetFormIDAt, Object21a3680, SetFormID, kLastValidID, kDefaultCacheSize, g_object21a3680, g_infoRecordType2078940, g_recordType2078a30, a_files, a_file, a_offset, a_index, a_form, a_formID, a_arg2, a_arg4, a_mod, count, wasSuppressed, file, inGroup, info, i, unk000, unk00, unk20: GUESS(low)
+// LoadTopicInfos, FindFile, ContainsFile, GetFormIDAt, Object21a3680, SetFormID, kLastValidID, kDefaultCacheSize, g_object21a3680, g_infoRecordType2078940, g_recordType2078a30, a_files, a_file, a_index, a_form, a_formID, a_arg2, a_arg4, count, wasSuppressed, file, inGroup, info, i, unk000, unk00, unk20: GUESS(low)
 // TESForm, TESFileArray, TESTopicInfo: from the included headers, labelled there
 #pragma once
 

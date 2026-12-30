@@ -1,11 +1,14 @@
-// Source exposure: mixed (the pinned image listing; CrashLogger PDB names; community declarations; sibling sources; the sources of the included headers; names of the 2013 symbol map and run-time type information in included headers).
-// Code origin: original reconstruction from the pinned image listing.
+// Source exposure: mixed (the pinned image listing; CrashLogger PDB names; community declarations; sibling sources; Fallout: New Vegas symbol file names through TESObjectREFR_180a90.h; names of the 2013 symbol map and run-time type information in included headers).
+// Code origin: original reconstruction from the pinned image listing; GetReal, ToNiPoint3 and IsKindOf are from merged units.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
+// Adapted bodies: GetReal and ToNiPoint3, from the merged bshavok/bhkCharacterController_1066c60.h; IsKindOf, from the merged gamebryo/nimain/NiAVObject_276de0.h
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_00560000_o2.cpp:19104 (similar body: IsKindOf, through the merged gamebryo/nimain/NiAVObject_276de0.h; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141db0000_6_o2.cpp:351 (similar body: IsKindOf, through the merged gamebryo/nimain/NiAVObject_276de0.h; CC0-1.0)
 // CombatThreat, formid, handle: CRASHLOGGER_PDB(59818@2026.10.24); the merged unmapped/support/CombatThreat_863620.h has the same view
-// UpdateCachedLinearVelocity, cachedLinearVelocity: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); the sibling declares the function and has no body for it
-// Projectile, IsMissileProjectile, IsGrenadeProjectile, IsFlameProjectile, shooter, hkpRigidBody, linearVelocity, bhkWorldObject, bhkCollisionObject, sceneObject, flags, body, GetCollisionObject, NiObject, GetRTTI, NiRTTI, baseRTTI, name, referencedObject: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views
+// UpdateCachedLinearVelocity, cachedLinearVelocity: GUESS(low); Fallout 4 sibling declares them elsewhere rather than on CombatThreat
+// Projectile, IsMissileProjectile, IsGrenadeProjectile, IsFlameProjectile, shooter, hkpRigidBody, bhkWorldObject, bhkCollisionObject, sceneObject, flags, body, GetCollisionObject, NiObject, DeleteThis, GetRTTI, NiRTTI, baseRTTI, name, referencedObject: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views
+// hkpRigidBody::linearVelocity: GUESS(low); direct member here, in CommonLibSSE-NG a member of hkpMotion inside hkpRigidBody
+// NiObject::refCount, CombatThreat::refCount, CombatThreat::DeleteThis: GUESS(low)
 // NiRTTI_bhkRigidBody: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the record's name string is the class name
 // bhkRigidBody: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); GetLinearVelocity as in the merged gamebryo/nimain/NiAVObject_404d20.h
 // GetReal, ToNiPoint3, kHavokToGame: GUESS(low); from the merged bshavok/bhkCharacterController_1066c60.h

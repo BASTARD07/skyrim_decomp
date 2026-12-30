@@ -1,5 +1,5 @@
 // Source exposure: mixed (names of the 2013 symbol map; community headers; sibling sources and CrashLogger PDB names through the shared headers; merged units; the pinned image listing and its run-time type information).
-// Code origin: original reconstruction from the pinned image listing.
+// Code origin: original reconstruction from the pinned image listing; the paired header adapts SkyCellIDArray::SetSize from the merged bscore/BSTArray_3ac6e0.h.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
 // 0x3119e0 TESWorldSpace::LoadAllSkyCellIDs

@@ -9,7 +9,9 @@
 // BSFaceGenAnimationData::unk1A0, ::unk218, ::unk21A, ::unk21B, ::unk21C, ::unk21D, ::exprOverride: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); unk1A0 stands for the members up to 0x218
 // BSFaceGenAnimationData::Function4246c0, BSFaceGenAnimationData::Function4249c0, a_first, a_second, a_values, a_kind, a_number, a_index, a_size: GUESS(low)
 // BSFaceGenAnimationData::kFaceGenMemoryContext, BSFaceGenAnimationData::kExpressionType, BSFaceGenAnimationData::kExpressionCount: GUESS(low); the first as in skyrim_shared/facegen/BSFaceGenKeyframeMultipleView_431400.h
-// BSFaceGenKeyframeMultiple::BlendWith, a_blend: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0); the parameter is named afBlend there
+// BSFaceGenKeyframeMultiple::AddTo: SYMBOLS(tesv-2013-map); as in BSFaceGenKeyframeExclusive_430b50.h
+// BSFaceGenKeyframeMultiple::BlendWith: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0)
+// a_blend: GUESS(low); the parameter is named afBlend in momusdigital/fnv_decomp@2b07cb3e
 // BSFaceGenKeyframeMultiple, BSFaceGenKeyframeMultiple::values, BSFaceGenKeyframeMultiple::count, BSFaceGenKeyframeMultiple::isUpdated, Unk_0E, Unk_0F: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) EXE_RTTI
 // BSFaceGenKeyframeMultiple::SetValues, BSFaceGenKeyframeMultiple::GetValue: GUESS(low); SetValues as in that header
 // g_faceGenShared31e1128, g_faceGenLock31e1140, TakeFreeKeyframe, RemoveAt, a_array, keyframe, guard, size: GUESS(low); the first as in skyrim_shared/facegen/BSFaceGenAnimationData_423c60.h

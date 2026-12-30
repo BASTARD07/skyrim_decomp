@@ -1,5 +1,5 @@
-// Source exposure: mixed (the pinned image listing; CrashLogger PDB names; community declarations; sibling sources; the sources of the included headers; names of the 2013 symbol map and run-time type information in included headers).
-// Code origin: original reconstruction from the pinned image listing.
+// Source exposure: mixed (the pinned image listing; CrashLogger PDB names; community declarations; sibling sources; Fallout: New Vegas symbol file names through TESObjectREFR_180a90.h; names of the 2013 symbol map and run-time type information in included headers).
+// Code origin: original reconstruction from the pinned image listing; the helpers named under Adapted bodies are from merged units.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
 // 0x863f50 CombatThreat::UpdateCachedLinearVelocity
