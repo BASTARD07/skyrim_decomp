@@ -2,8 +2,8 @@
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Recipe: reconstruction/recipes/msvc-19.00.23918-o2-noeh-root-includes.json
-// 0xba9980 hkpSaveContactPointsUtil::loadContactPointsOfEntities
-// CI hash: 0xba9980 ?loadContactPointsOfEntities@hkpSaveContactPointsUtil@@SAXAEBUInput@1@AEAUIsland@1@PEBQEAVhkpEntity@@H@Z
+// 0xba9980 hkpSaveContactPointsUtil::saveContactPointsOfEntities
+// CI hash: 0xba9980 ?saveContactPointsOfEntities@hkpSaveContactPointsUtil@@SAXAEBUInput@1@AEBUIsland@1@PEBQEAVhkpEntity@@H@Z
 // Adapted bodies: none.
 #include "hkpSaveContactPointsUtil_ba9980.h"
 
@@ -22,7 +22,7 @@ namespace
 }
 
 // Loads the saved contact points of a list of objects that are in the same world.
-void hkpSaveContactPointsUtil::loadContactPointsOfEntities(const Input& a_input, Island& a_island, hkpEntity* const* a_entities, int a_numEntities)
+void hkpSaveContactPointsUtil::saveContactPointsOfEntities(const Input& a_input, const Island& a_island, hkpEntity* const* a_entities, int a_numEntities)
 {
     hkpWorld* const        world = a_entities[0]->world;
     hkEntitySelectorListed selector;

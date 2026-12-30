@@ -3,7 +3,7 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Adapted bodies: none.
 // hkpSaveContactPointsUtil, EntitySelector, hkEntitySelectorListed: EXE_RTTI CRASHLOGGER_PDB(59818@2026.10.24) STANDIN; from the table that the function stores, whose slot 00 is the destructor at 0xbaafc0
-// loadContactPointsOfEntities, loadContactPoints, isSelected, Input, Island, entities, EntitySet_ba9980, clear, reserve, insert, a_input, a_island, a_entity, a_entities, a_numEntities, a_numElements, a_allocator, a_key, a_value, a_world, a_selector, selector, kListed: GUESS(low)
+// saveContactPointsOfEntities, loadContactPoints, isSelected, Input, Island, entities, EntitySet_ba9980, clear, reserve, insert, a_input, a_island, a_entity, a_entities, a_numEntities, a_numElements, a_allocator, a_key, a_value, a_world, a_selector, selector, kListed: GUESS(low)
 // hkpWorld, hkpEntity, world: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN
 // userData, collidable: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // loadContactPoint, a_entry, a_bodyA, a_bodyB, a_collisionInput, a_agent: GUESS(low)
@@ -58,9 +58,10 @@ public:
         virtual int isSelected(const hkpEntity* a_entity) = 0;  // 01
     };
 
-    static void loadContactPointsOfEntities(const Input& a_input, Island& a_island, hkpEntity* const* a_entities, int a_numEntities);  // compared: 0xba9980
+    // guess: like the function it calls, this one loads saved entries; it keeps the name that it was accepted under.
+    static void saveContactPointsOfEntities(const Input& a_input, const Island& a_island, hkpEntity* const* a_entities, int a_numEntities);  // compared: 0xba9980
 
-    static void loadContactPoints(const Input& a_input, Island& a_island, hkpWorld* a_world, EntitySelector* a_selector);  // compared: 0xbab130
+    static void loadContactPoints(const Input& a_input, const Island& a_island, hkpWorld* a_world, EntitySelector* a_selector);  // compared: 0xbab130
 
     // Puts one saved entry back into the agent that the two objects share; zero when it could not.
     static std::int32_t loadContactPoint(const Input& a_input, hkpSerializedAgentNnEntry* a_entry, hkpEntity* a_bodyA, hkpEntity* a_bodyB,
