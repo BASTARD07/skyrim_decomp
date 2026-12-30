@@ -40,6 +40,7 @@ bool TESEffectShader::Load(TESFile* a_file)
             }
             if (a_file->formVersion < kFlagsVersion) {
                 // Records of an old form version hold some switches in other places; these go into the flags.
+                // NOTE: original tests the first of these switches on data.unk00 itself and the other seven on one copy of it.
                 const std::uint32_t before = data.flags;
                 std::uint32_t flags = WithBits(before, (data.unk00 & 0x01) != 0, Function26d190(0x01));
                 const std::uint8_t old = data.unk00;

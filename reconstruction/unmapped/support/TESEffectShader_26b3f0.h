@@ -33,7 +33,7 @@ inline std::uint32_t WithBits(std::uint64_t a_flags, bool a_set, std::uint32_t a
 }
 
 // A texture path of a form.
-// RULE-EXCEPTION: R1, partial view: the function calls ReadTextureData as a member of each of its five textures; the merged headers that name that callee declare it as a static function that takes the texture.
+// RULE-EXCEPTION: R1, partial view: the function calls ReadTextureData as a member of each of its five textures; the merged headers that declare that callee pass the texture as its first argument and none declares it as a non-static member.
 class TESTexture : public BaseFormComponent
 {
 public:
