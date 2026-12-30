@@ -1,10 +1,11 @@
-// Source exposure: mixed (community declarations; CrashLogger PDB names; the pinned image listing).
+// Source exposure: mixed (community declarations; CrashLogger PDB names; a location in the Fallout 4 sibling, named by the origin check and not opened; the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // ActiveEffect, ActiveEffect::AdjustForPerks, ActiveEffect::OnAdd, ActiveEffect::OnRemove, ActiveEffect::GetVisualsTarget, ActiveEffect::Update, ActiveEffect::EvaluateConditions, ActiveEffect::IsCausingHealthDamage, ActiveEffect::SetLocation, ActiveEffect::SaveGame, ActiveEffect::LoadGame, ActiveEffect::FinishLoadGame, ActiveEffect::Revert, ActiveEffect::Compare, ActiveEffect::HandleEvent, ActiveEffect::SwitchAttachedRoot, ActiveEffect::HandleQueuedStart, ActiveEffect::ShouldDispelOnDeath, ActiveEffect::GetAllowMultipleCastingSourceStacking, ActiveEffect::ClearTargetImpl, ActiveEffect::~ActiveEffect, ActiveEffect::Start, ActiveEffect::Finish, ActiveEffect::CanFinish, ActiveEffect::CheckCustomSkillUseConditions, ActiveEffect::GetCustomSkillUseMagnitudeMultiplier, ActiveEffect::hitEffectController, ActiveEffect::persistentSound, ActiveEffect::caster, ActiveEffect::sourceNode, ActiveEffect::spell, ActiveEffect::target: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // Actor, MagicTarget, TESObjectREFR, NiPoint3, BGSSaveFormBuffer, BGSLoadFormBuffer, BSFixedString, NiNode: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // ActiveEffect::StopHitEffects: CRASHLOGGER_PDB(59818@2026.10.24)
 // NiRefObject_5bccd0, NiPointer_5bccd0, ActiveEffectReferenceEffectController_5bccd0, BSSoundHandle_5bccd0, MagicItem_5bccd0, SaveLoadView_5bccd0, Function63f650, g_saveLoadGame3223e18, g_createdObjectManager219e588, kCreatedKind5bccd0, DeleteThis, DecRef, IsPlaying, Stop, Release, IsTemporaryFormID, HasFlag, refCount08, unk0C, ptr00, unk08, unk10, unk18, soundID, unk04, unk05, unk06, state, unk00, formType, unk48, unk58, unk000, flags340, count, a_bit, a_owner, a_item: GUESS(low) STANDIN
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140c40000_e_o2.cpp:288 resembles ActiveEffect::~ActiveEffect (named by the origin check after the code was written; not opened; nothing was adapted from it; CC0-1.0)
 #pragma once
 
 #include <cstddef>
@@ -122,6 +123,8 @@ void Function63f650(void* a_owner, MagicItem_5bccd0* a_item);  // callee: 0x63f6
 class ActiveEffect
 {
 public:
+    ActiveEffect();
+
     static constexpr std::uint8_t kCreatedKind5bccd0 = 0x2E;
 
     virtual void AdjustForPerks(Actor* a_caster, MagicTarget* a_target);  // 00

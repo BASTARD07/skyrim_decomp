@@ -1,0 +1,25 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/a0f82d9b7081e63b1472d29146661396ce3f588cb4185ef2e510ab1f68b4a234.json",
+  "versions": [
+    {
+      "sha256": "a0f82d9b7081e63b1472d29146661396ce3f588cb4185ef2e510ab1f68b4a234",
+      "base": null,
+      "added": [
+        "__real@3f800000",
+        "__real@38d1b717",
+        "__CxxFrameHandler3",
+        "?Function6a65b0@Actor@@QEBAXAEAV?$BSTSmartPointer@VIMovementParameters@@@@@Z",
+        "?g_memoryContext_tls_0x768@@3IA",
+        "?g_memoryManagerState@@3IA",
+        "?g_memoryManager@@3VMemoryManager@@A",
+        "?SetUpOnce@MemoryManager@@QEAAXPEAI@Z",
+        "?Allocate@MemoryManager@@QEAAPEAX_KH_N@Z",
+        "__xmm@7fffffff7fffffff7fffffff7fffffff",
+        "??_7MovementParameters@@6B@",
+        "??1AutoMemContext@@QEAA@XZ",
+        "?MakeMovementParametersRun@Actor@@QEAAXAEAV?$BSTSmartPointer@VIMovementParameters@@@@@Z"
+      ]
+    }
+  ]
+}
