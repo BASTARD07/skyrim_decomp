@@ -1,0 +1,32 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/c54042401e5a5e86e20cb4759f10a3475f4c7b11d2daa7ba8f23700a09610a89.json",
+  "versions": [
+    {
+      "sha256": "c54042401e5a5e86e20cb4759f10a3475f4c7b11d2daa7ba8f23700a09610a89",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "__std_terminate",
+        "?Functiona77130@@YAXPEAVModArray_a77130@@@Z",
+        "??0BSTArrayHeapAllocator@@QEAA@XZ",
+        "??0BSTArrayBase@@QEAA@XZ",
+        "?CopyModArray_a6bbb0@@YA_NAEBVModArray_a77130@@AEAV1@@Z",
+        "?Deallocate_ce0ed0@@YAXPEAVBSTArrayHeapAllocator@@@Z",
+        "?g_emptyString_a77130@@3QBDB",
+        "?g_dataHandler_a77130@@3PEAUDataHandler_a77130@@EA",
+        "?FindModByFileName@DataHandler_a77130@@QEBAPEAUModFile_a77130@@PEBD@Z",
+        "?IsChecked@ModFile_a77130@@QEBA_NXZ",
+        "?IsActive@ModFile_a77130@@QEBA_NXZ",
+        "??_7?$BSTArrayAllocatorFunctor@VBSTArrayHeapAllocator@@@@6B@",
+        "?AddUninitialized@BSTArrayBase@@QEAAIAEBVIAllocatorFunctor@1@II@Z",
+        "??_7IAllocatorFunctor@BSTArrayBase@@6B@",
+        "??1BSTArrayBase@@QEAA@XZ",
+        "??1BSTArrayHeapAllocator@@QEAA@XZ",
+        "?InsertUninitialized@BSTArrayBase@@QEAA_NAEBVIAllocatorFunctor@1@PEAXIII@Z",
+        "??1ModArray_a77130@@QEAA@XZ",
+        "??1?$BSTArrayAllocatorFunctor@VBSTArrayHeapAllocator@@@@UEAA@XZ"
+      ]
+    }
+  ]
+}

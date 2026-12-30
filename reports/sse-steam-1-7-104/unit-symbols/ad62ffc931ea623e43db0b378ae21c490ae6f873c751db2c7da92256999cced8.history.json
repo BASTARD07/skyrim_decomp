@@ -1,0 +1,37 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/ad62ffc931ea623e43db0b378ae21c490ae6f873c751db2c7da92256999cced8.json",
+  "versions": [
+    {
+      "sha256": "ad62ffc931ea623e43db0b378ae21c490ae6f873c751db2c7da92256999cced8",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "__std_terminate",
+        "?Function20d450@@YAXPEAUFixedStr_20d450@@PEAUFile_20d450@@@Z",
+        "?g_memoryContext_tls_0x768@@3IA",
+        "?IsLocalized@File_20d450@@QEBA_NXZ",
+        "?ReadBytes_1cdd10@File_20d450@@QEAAXPEAXI@Z",
+        "?GetEmptyString_17eed0@@YAPEBUFixedStr_20d450@@XZ",
+        "??4FixedStr_20d450@@QEAAAEAU0@AEBU0@@Z",
+        "??0FixedStr_20d450@@QEAA@PEBD@Z",
+        "?g_stringsTag_2079520@@3PEBDEB",
+        "?LookupTableId_210ea0@@YAIPEBUFixedStr_20d450@@PEBD@Z",
+        "??1CursorItem_20d450@@QEAA@XZ",
+        "??0CursorItem_20d450@@QEAA@XZ",
+        "??_L@YAXPEAX_K1P6AX0@Z2@Z",
+        "?g_stringTree_21a3e88@@3PEAUStringTree_20d450@@EA",
+        "?Find_20f560@StringTree_20d450@@QEAA_NPEAUBTreeCursor_20d450@@PEB_K@Z",
+        "??1FixedStr_20d450@@QEAA@XZ",
+        "??_M@YAXPEAX_K1P6AX0@Z@Z",
+        "??0ScrapBuffer_20d450@@QEAA@_K0@Z",
+        "?ReadData_1cdf30@File_20d450@@QEAAXPEAX@Z",
+        "?SetFromString_eb1430@FixedStr_20d450@@QEAAXPEBD_N@Z",
+        "??1ScrapBuffer_20d450@@QEAA@XZ",
+        "??1AutoMemContext@@QEAA@XZ",
+        "??1BTreeCursor_20d450@@QEAA@XZ",
+        "??1PageEntry_20d450@@QEAA@XZ"
+      ]
+    }
+  ]
+}

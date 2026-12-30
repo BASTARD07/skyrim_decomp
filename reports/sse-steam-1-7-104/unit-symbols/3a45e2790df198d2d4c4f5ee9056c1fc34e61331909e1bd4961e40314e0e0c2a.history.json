@@ -1,0 +1,28 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/3a45e2790df198d2d4c4f5ee9056c1fc34e61331909e1bd4961e40314e0e0c2a.json",
+  "versions": [
+    {
+      "sha256": "3a45e2790df198d2d4c4f5ee9056c1fc34e61331909e1bd4961e40314e0e0c2a",
+      "base": null,
+      "added": [
+        "__GSHandlerCheck_EH",
+        "__std_terminate",
+        "?Function146f980@@YAXPEAVJob146f980@@@Z",
+        "__security_cookie",
+        "??_7?$CopyableCallable@UReply146f980@@@?$FunctionImpl@UCopyable@attrib@detail@bnet_std@@$$A6AX$$QEAU?$CallbackParams@UEmptyReply1302780@bnet@@V?$InlineReplyText@$0CAA@@2@@bnet@@@Z@detail@bnet_std@@6B@",
+        "?Destroy@Reply146f980@@SAXPEAVICopyableCallable@?$FunctionImpl@UCopyable@attrib@detail@bnet_std@@$$A6AX$$QEAU?$CallbackParams@UEmptyReply1302780@bnet@@V?$InlineReplyText@$0CAA@@2@@bnet@@@Z@detail@bnet_std@@@Z",
+        "??_7Callback146f980@@6B@",
+        "?SendId146f980@@YA?AVOperationProxy146f980@@PEAUSender146f980@@AEBUPayloadView146f980@@PEAXPEAUDispatchArg146f980@@PEAVCallback146f980@@@Z",
+        "?Detach@OperationLink146f980@@QEAAXXZ",
+        "?EnterShared12ed490@@YAXPEAUCriticalSection@@@Z",
+        "?LeaveShared12ed4a0@@YAXPEAUCriticalSection@@@Z",
+        "?gGlobalAllocFn@@3P6APEAX_K@ZEA",
+        "?gGlobalFreeFn@@3P6AXPEAX@ZEA",
+        "__security_check_cookie",
+        "??1?$shared_ptr@USender146f980@@@std@@QEAA@XZ",
+        "??1Callback146f980@@UEAA@XZ"
+      ]
+    }
+  ]
+}

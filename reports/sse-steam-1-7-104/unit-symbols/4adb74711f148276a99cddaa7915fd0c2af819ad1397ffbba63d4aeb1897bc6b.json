@@ -1,0 +1,67 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "__ImageBase": {
+      "rva": 0,
+      "size": null
+    },
+    "?Functiondf5310@@YAHPEAUFile_df5310@@@Z": {
+      "rva": 14635792,
+      "size": 569
+    },
+    "strrchr": {
+      "rva": 22714366,
+      "size": null
+    },
+    "?g_tgaExt_df5310@@3QBDB": {
+      "rva": 27509212,
+      "size": null
+    },
+    "?CompareNoCase_df5310@@YAHPEBD0@Z": {
+      "rva": 13624048,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "__ImageBase",
+        "rva": "0x0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Functiondf5310@@YAHPEAUFile_df5310@@@Z",
+        "rva": "0xdf5310",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "strrchr",
+        "rva": "0x15a97fe",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_tgaExt_df5310@@3QBDB",
+        "rva": "0x1a3c1dc",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?CompareNoCase_df5310@@YAHPEBD0@Z",
+        "rva": "0xcfe2f0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

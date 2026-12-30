@@ -1,0 +1,31 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/fcc9f0fbb6ccdb75faf0796a741dc7186e61950a01acdb210889b93f61497cbf.json",
+  "versions": [
+    {
+      "sha256": "fcc9f0fbb6ccdb75faf0796a741dc7186e61950a01acdb210889b93f61497cbf",
+      "base": null,
+      "added": [
+        "__real@3c23d70a",
+        "__CxxFrameHandler3",
+        "?Function2133c0@@YAPEAVMultiBoundAABB_2133c0@@PEBUBoundInput_2133c0@@PEBUVec3_2133c0@@@Z",
+        "?g_memoryContext_tls_0x768@@3IA",
+        "__xmm@7fffffff7fffffff7fffffff7fffffff",
+        "?g_allocatorState_2133c0@@3IA",
+        "?g_allocator_2133c0@@3VAllocator_2133c0@@A",
+        "?EnsureInit_cde810@Allocator_2133c0@@QEAAXPEAI@Z",
+        "?Allocate_cde250@Allocator_2133c0@@QEAAPEAX_KH_N@Z",
+        "??0MultiBoundShape_2133c0@@QEAA@XZ",
+        "??_7MultiBoundAABB_2133c0@@6B@",
+        "?g_zeroPoint_2133c0@@3UVec3_2133c0@@B",
+        "??_7MultiBoundOBB_2133c0@@6B@",
+        "?g_identityMatrix_2133c0@@3UMatrix3_2133c0@@B",
+        "?Validate_fd0af0@MultiBoundOBB_2133c0@@QEAA_NXZ",
+        "?SetEulerAngles_ede280@Matrix3_2133c0@@QEAAXMMM@Z",
+        "??1AutoMemContext@@QEAA@XZ",
+        "??3@YAXPEAX_K@Z",
+        "??1MultiBoundAABB_2133c0@@UEAA@XZ"
+      ]
+    }
+  ]
+}

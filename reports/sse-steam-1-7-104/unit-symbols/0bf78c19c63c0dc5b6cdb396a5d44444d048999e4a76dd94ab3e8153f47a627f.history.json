@@ -1,0 +1,39 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/0bf78c19c63c0dc5b6cdb396a5d44444d048999e4a76dd94ab3e8153f47a627f.json",
+  "versions": [
+    {
+      "sha256": "0bf78c19c63c0dc5b6cdb396a5d44444d048999e4a76dd94ab3e8153f47a627f",
+      "base": null,
+      "added": [
+        "__real@3f800000",
+        "__CxxFrameHandler3",
+        "__std_terminate",
+        "?Function9228d0@@YAXPEAUMenu_9228d0@@@Z",
+        "?RemoveRequiredItem_25e640@@YAIPEAXH@Z",
+        "?g_player_3230778_9228d0@@3PEAVPlayer_9228d0@@EA",
+        "?GetInventoryChanges_22b2c0@@YAPEAXPEAVPlayer_9228d0@@@Z",
+        "?SetObjectHealth_23ee00@@YAXPEAX00M@Z",
+        "?GetSkillAdvance_421960@@YAMPEAXMM@Z",
+        "?UpdateCraftingInfo_922000@Menu_9228d0@@QEAAXI@Z",
+        "?GetOccupiedFurniture_725300@AIProcess_9228d0@@QEBA?AV?$BSPointerHandle@VRef_9228d0@@@@XZ",
+        "?GetSmartPointer@?$BSPointerHandleManagerInterface@VRef_9228d0@@@@SA_NAEBV?$BSPointerHandle@VRef_9228d0@@@@AEAV?$NiPointer@VRef_9228d0@@@@@Z",
+        "?GetCurrentLocation_2f3b70@@YAPEAXPEAVRef_9228d0@@@Z",
+        "??0StoryEvent_9228d0@@QEAA@PEAVRef_9228d0@@PEAX1@Z",
+        "?GetStoryEventManager_36dc90@@YAPEAUStoryEventManager_9228d0@@XZ",
+        "?g_storyEventType_20b3a84@@3IA",
+        "?AddEvent_5339b0@StoryEventManager_9228d0@@QEAAIIPEBUStoryEvent_9228d0@@@Z",
+        "?GetCraftEventSource_924920@@YAPEAXXZ",
+        "?SendCraftEvent_9242d0@@YAXPEAXPEBUCraftEvent_9228d0@@@Z",
+        "?RefreshList_9217e0@Menu_9228d0@@QEAAXXZ",
+        "?g_updateItemDisplay_1973cb8@@3QBDB",
+        "?Invoke@ObjectInterface@GFxValue@@QEAA_NPEAXPEAV2@PEBDPEBV2@_K_N@Z",
+        "?g_soundWeapon_1973b90@@3QBDB",
+        "?g_soundArmor_1973ba8@@3QBDB",
+        "?PlaySound_9920a0@@YAXPEBD@Z",
+        "??1?$BSPointerHandleSmartPointer@V?$BSPointerHandleManagerInterface@VRef_9228d0@@@@@@QEAA@XZ",
+        "??1?$NiPointer@VRef_9228d0@@@@QEAA@XZ"
+      ]
+    }
+  ]
+}

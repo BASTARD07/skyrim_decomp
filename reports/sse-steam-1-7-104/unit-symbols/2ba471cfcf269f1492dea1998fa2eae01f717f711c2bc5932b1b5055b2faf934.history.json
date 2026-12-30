@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/2ba471cfcf269f1492dea1998fa2eae01f717f711c2bc5932b1b5055b2faf934.json",
+  "versions": [
+    {
+      "sha256": "2ba471cfcf269f1492dea1998fa2eae01f717f711c2bc5932b1b5055b2faf934",
+      "base": null,
+      "added": [
+        "__xmm@3f8000003f8000003f8000003f800000",
+        "__GSHandlerCheck",
+        "?Function1188040@@YAXPEBUFillStyle_1188040@@PEAURenderer_1188040@@@Z",
+        "__security_cookie",
+        "?g_blendModeTable_1aafc58@@3PAHA",
+        "?Function1188340@@YAXPEAURenderer_1188040@@PEBUColorBGRA_1188040@@@Z",
+        "__security_check_cookie",
+        "?Function11887a0@@YAXPEAURenderer_1188040@@PEBUColorMatrix_1188040@@@Z",
+        "?Function1188450@@YAXPEAURenderer_1188040@@PEBUFillTexture_1188040@@I@Z",
+        "?Function118ff70@@YAXPEAURenderer_1188040@@H@Z"
+      ]
+    }
+  ]
+}

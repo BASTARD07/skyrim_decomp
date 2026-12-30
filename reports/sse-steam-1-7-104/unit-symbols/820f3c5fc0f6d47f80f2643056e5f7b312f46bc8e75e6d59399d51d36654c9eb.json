@@ -1,0 +1,144 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "__imp__stricmp": {
+      "rva": 24941032,
+      "size": null
+    },
+    "__CxxFrameHandler3": {
+      "rva": 22714324,
+      "size": null
+    },
+    "?Function58cb80@@YAXAEAV?$vector@UContentInfo_58cb80@@V?$allocator@UContentInfo_58cb80@@@std@@@std@@AEBUNameArray_58cb80@@@Z": {
+      "rva": 5819264,
+      "size": 637
+    },
+    "?g_modMap_58cb80@@3V?$map@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PEAUModEntry_58cb80@@U?$less@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@V?$allocator@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PEAUModEntry_58cb80@@@std@@@2@@std@@A": {
+      "rva": 52498056,
+      "size": null
+    },
+    "?g_emptyString_58cb80@@3QBDB": {
+      "rva": 28672032,
+      "size": null
+    },
+    "?Set@BSString_58cb80@@QEAA_NPEBDI@Z": {
+      "rva": 1103632,
+      "size": null
+    },
+    "??0ContentInfo_58cb80@@QEAA@UBSString_58cb80@@@Z": {
+      "rva": 22797856,
+      "size": null
+    },
+    "?IsValid@ContentInfo_58cb80@@QEBA_NXZ": {
+      "rva": 22794336,
+      "size": null
+    },
+    "??1ContentInfo_58cb80@@QEAA@XZ": {
+      "rva": 22797184,
+      "size": null
+    },
+    "??0ContentInfo_58cb80@@QEAA@AEBU0@@Z": {
+      "rva": 1172656,
+      "size": null
+    },
+    "??$_Emplace_reallocate@AEBUContentInfo_58cb80@@@?$vector@UContentInfo_58cb80@@V?$allocator@UContentInfo_58cb80@@@std@@@std@@QEAAPEAUContentInfo_58cb80@@QEAU2@AEBU2@@Z": {
+      "rva": 1170992,
+      "size": null
+    },
+    "??1BSString_58cb80@@QEAA@XZ": {
+      "rva": 1103520,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "__imp__stricmp",
+        "rva": "0x17c91e8",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "__CxxFrameHandler3",
+        "rva": "0x15a97d4",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Function58cb80@@YAXAEAV?$vector@UContentInfo_58cb80@@V?$allocator@UContentInfo_58cb80@@@std@@@std@@AEBUNameArray_58cb80@@@Z",
+        "rva": "0x58cb80",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_modMap_58cb80@@3V?$map@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PEAUModEntry_58cb80@@U?$less@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@V?$allocator@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PEAUModEntry_58cb80@@@std@@@2@@std@@A",
+        "rva": "0x3210e88",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_emptyString_58cb80@@3QBDB",
+        "rva": "0x1b58020",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Set@BSString_58cb80@@QEAA_NPEBDI@Z",
+        "rva": "0x10d710",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??0ContentInfo_58cb80@@QEAA@UBSString_58cb80@@@Z",
+        "rva": "0x15bde20",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?IsValid@ContentInfo_58cb80@@QEBA_NXZ",
+        "rva": "0x15bd060",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??1ContentInfo_58cb80@@QEAA@XZ",
+        "rva": "0x15bdb80",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??0ContentInfo_58cb80@@QEAA@AEBU0@@Z",
+        "rva": "0x11e4b0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??$_Emplace_reallocate@AEBUContentInfo_58cb80@@@?$vector@UContentInfo_58cb80@@V?$allocator@UContentInfo_58cb80@@@std@@@std@@QEAAPEAUContentInfo_58cb80@@QEAU2@AEBU2@@Z",
+        "rva": "0x11de30",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??1BSString_58cb80@@QEAA@XZ",
+        "rva": "0x10d6a0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

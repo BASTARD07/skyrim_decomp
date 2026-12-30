@@ -1,0 +1,20 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/25e825380bb50b111b2c744ea6b750961398ada04765c4297c1ed4c8ca2ee639.json",
+  "versions": [
+    {
+      "sha256": "25e825380bb50b111b2c744ea6b750961398ada04765c4297c1ed4c8ca2ee639",
+      "base": null,
+      "added": [
+        "__real@3f800000",
+        "__real@3f7f7cee",
+        "__real@bf7f7cee",
+        "?Functiond00f80@@YAXPEBUMatrix3D_d00f80@@PEAM11@Z",
+        "sqrtf",
+        "atan2f",
+        "__xmm@80000000800000008000000080000000",
+        "asinf"
+      ]
+    }
+  ]
+}

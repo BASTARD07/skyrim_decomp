@@ -1,0 +1,41 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/60f663525ffe8bcede69e5ebeaad6c0f08851d1e26afd55d684d97a3fec7deff.json",
+  "versions": [
+    {
+      "sha256": "60f663525ffe8bcede69e5ebeaad6c0f08851d1e26afd55d684d97a3fec7deff",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "__std_terminate",
+        "?Function1296270@@YA_KPEAVMarketplaceDownload_1296270@@_K1V?$function@$$A6AXW4BNetResult@BSPlatform@@_KW4BNetStreamStatus@2@PEAE1@Z@std@@@Z",
+        "?g_memoryManagerState@@3IA",
+        "?g_memoryManager@@3VMemoryManager@@A",
+        "?SetUpOnce@MemoryManager@@QEAAXPEAI@Z",
+        "?Allocate@MemoryManager@@QEAAPEAX_KH_N@Z",
+        "??_C@_00CNPNBAHC@@",
+        "?Set@StreamString_1296270@@QEAA_NPEBDI@Z",
+        "??_7?$_Func_impl_no_alloc@V<lambda_e344d3914b4fef935fe27b6b2472568a>@@XW4BNetResult@BSPlatform@@_K@std@@6B@",
+        "?SendDownloadBegin_1296270@@YA_KPEBUDownloadInfo_1296270@@V?$function@$$A6AXW4BNetResult@BSPlatform@@_K@Z@std@@@Z",
+        "?StartStream_1296270@@YA?AVAsyncOperationProxy@bnet@@PEBDPEAUStreamData_1296270@@@Z",
+        "??0BSAsyncRequestBase@BSPlatform@@QEAA@AEBVAsyncOperationProxy@bnet@@@Z",
+        "??_7?$BSAsyncRequest@V?$function@$$A6AXW4BNetResult@BSPlatform@@_KW4BNetStreamStatus@2@PEAE1@Z@std@@@BSPlatform@@6B@",
+        "?_Reset_move@?$_Func_class@XW4BNetResult@BSPlatform@@_KW4BNetStreamStatus@2@PEAE_K@std@@IEAAX$$QEAV12@@Z",
+        "??_7MarketplaceStreamRequest_1296270@@6B@",
+        "?RegisterRequest@BSPlatform@@YAX_KPEAVBSAsyncRequestBase@1@@Z",
+        "?g_requestName_1ad3e68@@3QBDB",
+        "?NameRequest@BSPlatform@@YAX_KPEBD@Z",
+        "?Clear@AsyncOperationHandle@bnet@@QEAAXXZ",
+        "??1StreamString_1296270@@QEAA@XZ",
+        "??3StreamData_1296270@@SAXPEAX_K@Z",
+        "?Deallocate@MemoryManager@@QEAAXPEAX_N@Z",
+        "??1?$function@$$A6AXW4BNetResult@BSPlatform@@_KW4BNetStreamStatus@2@PEAE1@Z@std@@QEAA@XZ",
+        "??1AsyncOperationProxy@bnet@@QEAA@XZ",
+        "??3?$BSAsyncRequest@V?$function@$$A6AXW4BNetResult@BSPlatform@@_KW4BNetStreamStatus@2@PEAE1@Z@std@@@BSPlatform@@SAXPEAX_K@Z",
+        "??1?$unique_ptr@VMarketplaceStreamRequest_1296270@@U?$default_delete@VMarketplaceStreamRequest_1296270@@@std@@@std@@QEAA@XZ",
+        "??1BSAsyncRequestBase@BSPlatform@@UEAA@XZ",
+        "??1?$_Func_class@XW4BNetResult@BSPlatform@@_KW4BNetStreamStatus@2@PEAE_K@std@@QEAA@XZ"
+      ]
+    }
+  ]
+}

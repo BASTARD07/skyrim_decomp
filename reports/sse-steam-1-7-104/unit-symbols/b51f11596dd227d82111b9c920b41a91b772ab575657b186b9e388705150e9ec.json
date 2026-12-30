@@ -1,0 +1,67 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "?Function1236100@@YA_NPEAUContext_1236100@@PEAXPEAUOutput_1236100@@@Z": {
+      "rva": 19095808,
+      "size": 639
+    },
+    "?GetRotationMatrix@ActorState_1236100@@QEAAXAEAUMatrix3_1236100@@@Z": {
+      "rva": 18704032,
+      "size": null
+    },
+    "?SetEulerAnglesZXY@Matrix3_1236100@@QEAAXMMM@Z": {
+      "rva": 15595776,
+      "size": null
+    },
+    "?ToEulerAnglesZXY@Matrix3_1236100@@QEBA_NAEAM00@Z": {
+      "rva": 15595520,
+      "size": null
+    },
+    "?ApplyTransform@Output_1236100@@QEAAXPEAXAEBUPoint3_1236100@@1@Z": {
+      "rva": 18975680,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "?Function1236100@@YA_NPEAUContext_1236100@@PEAXPEAUOutput_1236100@@@Z",
+        "rva": "0x1236100",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?GetRotationMatrix@ActorState_1236100@@QEAAXAEAUMatrix3_1236100@@@Z",
+        "rva": "0x11d66a0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?SetEulerAnglesZXY@Matrix3_1236100@@QEAAXMMM@Z",
+        "rva": "0xedf900",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?ToEulerAnglesZXY@Matrix3_1236100@@QEBA_NAEAM00@Z",
+        "rva": "0xedf800",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?ApplyTransform@Output_1236100@@QEAAXPEAXAEBUPoint3_1236100@@1@Z",
+        "rva": "0x1218bc0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

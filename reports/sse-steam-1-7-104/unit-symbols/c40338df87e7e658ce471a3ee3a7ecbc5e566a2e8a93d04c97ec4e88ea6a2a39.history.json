@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/c40338df87e7e658ce471a3ee3a7ecbc5e566a2e8a93d04c97ec4e88ea6a2a39.json",
+  "versions": [
+    {
+      "sha256": "c40338df87e7e658ce471a3ee3a7ecbc5e566a2e8a93d04c97ec4e88ea6a2a39",
+      "base": null,
+      "added": [
+        "__imp__stricmp",
+        "__CxxFrameHandler3",
+        "?Functiona68470@@YAXPEAUManager_a68470@@VBSContentId@BSPlatform@@1@Z",
+        "??_C@_00CNPNBAHC@@",
+        "?Set@BSString@@QEAA_NPEBDI@Z",
+        "??1BSContentId@BSPlatform@@QEAA@XZ",
+        "??0BSContentId@BSPlatform@@QEAA@AEBV01@@Z",
+        "??4BSContentId@BSPlatform@@QEAAAEAV01@AEBV01@@Z",
+        "??1BSString@@QEAA@XZ"
+      ]
+    }
+  ]
+}

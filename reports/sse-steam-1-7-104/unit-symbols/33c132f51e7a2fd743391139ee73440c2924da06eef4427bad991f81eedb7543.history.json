@@ -1,0 +1,33 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/33c132f51e7a2fd743391139ee73440c2924da06eef4427bad991f81eedb7543.json",
+  "versions": [
+    {
+      "sha256": "33c132f51e7a2fd743391139ee73440c2924da06eef4427bad991f81eedb7543",
+      "base": null,
+      "added": [
+        "__imp_SteamInternal_ContextInit",
+        "__imp_ShellExecuteA",
+        "__CxxFrameHandler3",
+        "__std_terminate",
+        "?Function611c50@@YAIPEAUStoreHandler_611c50@@V?$function@$$A6A_NHH@Z@std@@@Z",
+        "?g_steamFriendsContext_611c50@@3PAPEAXA",
+        "?g_steamUtilsContext_611c50@@3PAPEAXA",
+        "?GetStoreAppId_1274f30@@YAIXZ",
+        "?GetStoreAppName_1274ef0@@YAPEBDXZ",
+        "?g_steamStoreFormat_611c50@@3QBDB",
+        "?Format@BSString@@QEAAHPEBDZZ",
+        "?g_emptyText1b58020@@3QBDB",
+        "?g_openVerb1906c64@@3QBDB",
+        "?g_memoryManagerState@@3IA",
+        "?g_memoryManager@@3VMemoryManager@@A",
+        "?SetUpOnce@MemoryManager@@QEAAXPEAI@Z",
+        "?Deallocate@MemoryManager@@QEAAXPEAX_N@Z",
+        "?_Reset_move@?$_Func_class@_NHH@std@@IEAAX$$QEAV12@@Z",
+        "??1?$function@$$A6A_NHH@Z@std@@QEAA@XZ",
+        "??1BSString@@QEAA@XZ",
+        "??1?$_Func_class@_NHH@std@@QEAA@XZ"
+      ]
+    }
+  ]
+}

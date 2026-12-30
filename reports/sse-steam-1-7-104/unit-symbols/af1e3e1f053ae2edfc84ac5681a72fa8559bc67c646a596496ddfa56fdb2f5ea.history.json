@@ -1,0 +1,29 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/af1e3e1f053ae2edfc84ac5681a72fa8559bc67c646a596496ddfa56fdb2f5ea.json",
+  "versions": [
+    {
+      "sha256": "af1e3e1f053ae2edfc84ac5681a72fa8559bc67c646a596496ddfa56fdb2f5ea",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "__std_terminate",
+        "?Function21edf0@@YAIPEAUFunctor_21edf0@@PEAVAVObject_21edf0@@@Z",
+        "?g_lightingShaderPropRTTI33d49d8@@3_KB",
+        "?GetSmartPointer@?$HandleManager17ebe0@VRef_21edf0@@@@SA_NAEBV?$BSPointerHandle@VRef_21edf0@@@@AEAV?$NiPointer@VRef_21edf0@@@@@Z",
+        "?GetTintColor_3bfe40@@YAXPEAXPEAUTintColor_21edf0@@II_N@Z",
+        "?GetTextureSet_32d700@TextureSet_21edf0@@QEAAPEAXXZ",
+        "?SetupGeometry_1519430@ShaderProperty_21edf0@@QEAAXPEAVGeometry_21edf0@@@Z",
+        "?FinishSetupGeometry_15195d0@ShaderProperty_21edf0@@QEAAXPEAVGeometry_21edf0@@@Z",
+        "?SetMaterial_14e8000@ShaderProperty_21edf0@@QEAAXPEAVShaderMaterial_21edf0@@_N@Z",
+        "??0FacegenTintMaterial_21edf0@@QEAA@XZ",
+        "?CopyMembers_15237e0@ShaderMaterial_21edf0@@QEAAXPEAV1@@Z",
+        "?OnLoadTextureSet_1523d20@ShaderMaterial_21edf0@@QEAAX_KPEBX_N@Z",
+        "?SetFlags_14e7ef0@ShaderProperty_21edf0@@QEAAXI_N@Z",
+        "??1FacegenTintMaterial_21edf0@@UEAA@XZ",
+        "??1?$BSPointerHandleSmartPointer@V?$HandleManager17ebe0@VRef_21edf0@@@@@@QEAA@XZ",
+        "??1?$NiPointer@VRef_21edf0@@@@QEAA@XZ"
+      ]
+    }
+  ]
+}

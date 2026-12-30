@@ -1,0 +1,56 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "?Functione9ff40@@YAPEAUGlyphNode_e9ff40@@PEAUGlyphQueue_e9ff40@@II@Z": {
+      "rva": 15335232,
+      "size": 630
+    },
+    "?MergeSlot_ea0ae0@@YAPEAUGlyphSlot_e9ff40@@PEAUGlyphQueue_e9ff40@@PEAU1@@Z": {
+      "rva": 15338208,
+      "size": null
+    },
+    "?PackGlyph_ea0f60@@YAPEAUGlyphNode_e9ff40@@PEAUGlyphQueue_e9ff40@@IIPEAUGlyphSlot_e9ff40@@@Z": {
+      "rva": 15339360,
+      "size": null
+    },
+    "?EvictSlot_ea2440@@YAXPEAUGlyphQueue_e9ff40@@PEAUGlyphSlot_e9ff40@@@Z": {
+      "rva": 15344704,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "?Functione9ff40@@YAPEAUGlyphNode_e9ff40@@PEAUGlyphQueue_e9ff40@@II@Z",
+        "rva": "0xe9ff40",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?MergeSlot_ea0ae0@@YAPEAUGlyphSlot_e9ff40@@PEAUGlyphQueue_e9ff40@@PEAU1@@Z",
+        "rva": "0xea0ae0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?PackGlyph_ea0f60@@YAPEAUGlyphNode_e9ff40@@PEAUGlyphQueue_e9ff40@@IIPEAUGlyphSlot_e9ff40@@@Z",
+        "rva": "0xea0f60",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?EvictSlot_ea2440@@YAXPEAUGlyphQueue_e9ff40@@PEAUGlyphSlot_e9ff40@@@Z",
+        "rva": "0xea2440",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}
