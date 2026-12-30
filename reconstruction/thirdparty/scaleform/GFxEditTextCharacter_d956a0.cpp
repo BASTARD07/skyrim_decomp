@@ -1,9 +1,9 @@
-// Source exposure: mixed (community headers; CrashLogger PDB names; the pinned image listing).
+// Source exposure: mixed (community headers; CrashLogger PDB names; the project's earlier draft of 0xd956a0; the pinned image listing).
 // Code origin: adapted from the project's earlier draft of 0xd956a0 (drafts/sse-steam-1-7-104) and written from the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-noeh.json
 // 0xd956a0 GFxEditTextCharacter::FollowLink
-// Adapted bodies: none
+// Adapted bodies: GFxEditTextCharacter::FollowLink, from the project's earlier draft of 0xd956a0.
 #include "GFxEditTextCharacter_d956a0.h"
 
 // Handles a release event over the text: a release that does not land on a selectable link is still
