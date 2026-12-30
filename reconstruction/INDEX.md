@@ -44732,6 +44732,7 @@ integrated source (`docs/verification.md`, "Stale acceptances and delta reviews"
 | `skyrim_shared/actors/Actor_674b70` | `Actor::Function6d7070` (GUESS) | `sse-steam-1-7-104` / `0x6d7070` / 21 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x6d7070.json` | matched | full | - |
 | `skyrim_shared/actors/Actor_674b70` | `Actor::Function6d7090` (GUESS) | `sse-steam-1-7-104` / `0x6d7090` / 21 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x6d7090.json` | matched | full | - |
 | `unmapped/support/FreeFunction_6d70b0` | `Function6d70b0` (GUESS) | `sse-steam-1-7-104` / `0x6d70b0` / 162 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x6d70b0.json` | matched | full | - |
+| `skyrim_shared/refs/TESObjectREFR_6d7160` | `TESObjectREFR::Function6d7160` (GUESS) | `sse-steam-1-7-104` / `0x6d7160` / 827 | `o2-fpfast` | `reports/sse-steam-1-7-104/0x6d7160.json` | matched | full | - |
 | `unmapped/support/FreeFunction_6d74b0` | `Function6d74b0` (GUESS) | `sse-steam-1-7-104` / `0x6d74b0` / 83 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x6d74b0.json` | matched | full | - |
 | `skyrim_shared/actors/PlayerCharacter_6d7510` | `PlayerCharacter::Function6d7510` (GUESS) | `sse-steam-1-7-104` / `0x6d7510` / 74 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x6d7510.json` | matched | full | - |
 | `unmapped/support/Actor_6d7560` | `Actor::Function6d7560` (GUESS) | `sse-steam-1-7-104` / `0x6d7560` / 418 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x6d7560.json` | matched | full | - |
@@ -50029,6 +50030,7 @@ integrated source (`docs/verification.md`, "Stale acceptances and delta reviews"
 | `unmapped/support/FreeFunction_7ff570` | `Function7ff570` (GUESS) | `sse-steam-1-7-104` / `0x7ff570` / 19 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x7ff570.json` | matched | full | - |
 | `skyrim_shared/refs/Projectile_7ff6a0` | `Projectile::Function7ff6a0` (GUESS) | `sse-steam-1-7-104` / `0x7ff6a0` / 361 | `o2-fpfast-root-includes` | `reports/sse-steam-1-7-104/0x7ff6a0.json` | matched | full | - |
 | `skyrim_shared/refs/Projectile_7ffa80` | `Projectile::Function7ffa80` (GUESS) | `sse-steam-1-7-104` / `0x7ffa80` / 259 | `msvc-19.16.27054-o2-root-includes` | `reports/sse-steam-1-7-104/0x7ffa80.json` | matched | full | - |
+| `skyrim_shared/refs/TESObjectREFR_800160` | `TESObjectREFR::Function800160` (GUESS) | `sse-steam-1-7-104` / `0x800160` / 352 | `o2-fpfast` | `reports/sse-steam-1-7-104/0x800160.json` | matched | full | - |
 | `skyrim_shared/refs/Projectile_8010c0` | `Function8010c0` (GUESS) | `sse-steam-1-7-104` / `0x8010c0` / 584 | `o2-fpfast-root-includes` | `reports/sse-steam-1-7-104/0x8010c0.json` | matched | full | - |
 | `unmapped/leaves/Leaf801500` | `Leaf801500::Invoke` (GUESS) | `sse-steam-1-7-104` / `0x801500` / 3 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x801500.json` | matched | family | open |
 | `skyrim_shared/refs/Projectile_801510` | `FlameProjectile::Function801510` (GUESS) | `sse-steam-1-7-104` / `0x801510` / 302 | `msvc-19.16.27054-o2-root-includes` | `reports/sse-steam-1-7-104/0x801510.json` | matched | full | - |
