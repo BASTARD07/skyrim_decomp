@@ -46,6 +46,14 @@ class ContentArray_5843a0 : public BSTArray<BSPlatform::BSUserContent, BSTArrayH
 {
 public:
     std::uint32_t AddContent(const BSPlatform::BSUserContent& a_content);  // noinline: the image has this function at 0x585a50 and calls it there
+
+    // Whether the content at an index has the key of the given one.
+    bool HasKeyAt(std::uint32_t a_index, const BSPlatform::BSUserContent& a_content)
+    {
+        const ContentKey_5843a0 key(a_content.unkD0);
+        const ContentKey_5843a0 other((*this)[a_index].unkD0);
+        return key == other;
+    }
 };
 
 // The content found so far, the newest first, and the names still to be looked up.
@@ -53,14 +61,6 @@ class ContentList_5843a0
 {
 public:
     void AddSorted(const BSPlatform::BSUserContent& a_content);  // compared: 0x5843a0
-
-    // Whether the content at an index has the key of the given one.
-    bool HasKeyAt(std::uint32_t a_index, const BSPlatform::BSUserContent& a_content)
-    {
-        const ContentKey_5843a0 key(a_content.unkD0);
-        const ContentKey_5843a0 other(contents[a_index].unkD0);
-        return key == other;
-    }
 
     std::uint64_t         unk00[2];  // 00
     std::vector<BSString> names;     // 10

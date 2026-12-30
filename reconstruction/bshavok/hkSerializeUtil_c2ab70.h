@@ -12,6 +12,8 @@
 // Functionc2c5e0, LoadPackfile, kBadInput, kBadFormat, a_format, a_types, a_arrayAllocator, a_largeAllocator, a_blockAllocator, a_blockSize, a_buffer, a_bufferSize, a_numElements, a_block, a_numBytes, taken, block, next, unk00: GUESS(low); LoadPackfile as the merged unmapped/support/FreeFunction_c65cd0.h names its address
 // g_text1a10778, g_text1a10790, g_text1a107a8: GUESS(low); message texts in the image, bound by address
 // ErrorInfo_c2c330, TagfilePatch_c2c330: from bshavok/TagfilePatch_c2c330.h; hkBool: from bshavok/hkBool.h; hkMemoryAllocator: from bshavok/hkMemoryAllocator_aaa830.h; hkArray: from bshavok/hkArray.h; labelled there
+// Sibling source: momusdigital/fnv_decomp@2b07cb3e src/staging/blk_00cc0000_o2.cpp:14123 resembles GetMemoryRouter (not opened while drafting; nothing was adapted from it; CC0-1.0)
+// Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_00a60000_o2_2.cpp:2115 resembles GetMemoryRouter (not opened while drafting; nothing was adapted from it; CC0-1.0)
 #pragma once
 
 #include <cstddef>
