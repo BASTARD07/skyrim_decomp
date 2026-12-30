@@ -1,0 +1,28 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/c2d9e2e995019eee9fe707471e447baf1746a7bf6e73ce7a9dabc87e556d6593.json",
+  "versions": [
+    {
+      "sha256": "c2d9e2e995019eee9fe707471e447baf1746a7bf6e73ce7a9dabc87e556d6593",
+      "base": null,
+      "added": [
+        "__real@3f800000",
+        "?Function687f70@PlayerCharacter@@QEAAXPEAVTESObjectREFR@@@Z",
+        "?GetLock@TESObjectREFR@@QEAAPEAUREFR_LOCK@@XZ",
+        "?ActivateRef@TESObjectREFR@@QEAA_NPEAV1@EPEAVTESBoundObject@@H_N@Z",
+        "?GetOwner@TESObjectREFR@@QEBAPEAVTESForm@@XZ",
+        "?g_player@@3PEAVPlayerCharacter@@EA",
+        "?IsAnOwner@TESObjectREFR@@QEBA_NPEBVActor@@_N1@Z",
+        "?TrespassAlarm@Actor@@QEAAXPEAVTESObjectREFR@@PEAVTESForm@@H@Z",
+        "?StartCombat@Actor@@QEAA_NPEAV1@PEAVCombatGroup@@@Z",
+        "?Function682ed0@Actor@@QEAAXPEAV1@_NH@Z",
+        "?g_lockpick@@3PEAVTESBoundObject@@EA",
+        "?SetLocked@REFR_LOCK@@QEAAX_N@Z",
+        "?AddLockChange@TESObjectREFR@@QEAAXXZ",
+        "?MakeInventoryChanges@TESObjectREFR@@QEAAPEAVInventoryChanges@@XZ",
+        "?RemoveAllItems@InventoryChanges@@QEAAMPEAVTESObjectREFR@@0_N111@Z",
+        "?Function6f5160@ActorProcess@@QEAAX_K@Z"
+      ]
+    }
+  ]
+}
