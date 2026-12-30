@@ -11,15 +11,15 @@
 void Owner9b5c20::Function9b3140(std::uint32_t a_key, BSTSmartPointer<Block630200>& a_object, BSFixedString& a_first, BSFixedString& a_second)
 {
     const MemoryContextScope scope(0x18);
-    BSSpinLockGuard          guard(unk68);
+    BSSpinLockGuard          guard(lock68);
     if (a_object.pointer && (a_first.value != ClassTypeLeaf545380::QClassType().value || a_second.value != ClassTypeLeaf545380::QClassType().value)) {
         Binding9b3140 binding;
         binding.object = a_object;
         // assigned as BSFixedString: assigning to BSFixedStringCS would first build a second string
         static_cast<BSFixedString&>(binding.first) = a_first;
         static_cast<BSFixedString&>(binding.second) = a_second;
-        unk38.Set(a_key, binding);
+        map38.Set(a_key, binding);
     } else {
-        unk38.Erase(a_key);
+        map38.Erase(a_key);
     }
 }

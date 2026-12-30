@@ -1,4 +1,4 @@
-// Source exposure: mixed (merged headers; the pinned image listing).
+// Source exposure: mixed (the pinned image listing; through the included headers, community declarations, CrashLogger PDB names and sibling names).
 // Code origin: original reconstruction from the pinned image listing
 // SPDX-License-Identifier: CC0-1.0
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2.json
@@ -31,6 +31,7 @@ void SetParameter4a8f20(FUNCTION_DATA& a_data, std::uint32_t a_index, void* a_va
             }
             }
         }
+        // BUG: an index past the two slots is not refused
         a_data.pParam[a_index] = a_value;
     } else {
         std::uintptr_t& packed = reinterpret_cast<std::uintptr_t&>(a_data.pParam[0]);
@@ -41,6 +42,7 @@ void SetParameter4a8f20(FUNCTION_DATA& a_data, std::uint32_t a_index, void* a_va
             break;
         case 1:
             packed &= 0xFFFF;
+            // NOTE: original: this value is not cut to 16 bits like the first one
             packed |= reinterpret_cast<std::uintptr_t>(a_value) << 16;
             break;
         case 2:
