@@ -1,0 +1,44 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/99cafef400d5676fcfc06d5b9e2c09113a081e2cf0d6fbca3469dbe0ea443ecb.json",
+  "versions": [
+    {
+      "sha256": "99cafef400d5676fcfc06d5b9e2c09113a081e2cf0d6fbca3469dbe0ea443ecb",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "??0JournalMenu@@QEAA@XZ",
+        "??0IMenu@@QEAA@XZ",
+        "??_7JournalMenu@@6BIMenu@@@",
+        "??_7JournalMenu@@6BMenuEventHandler@@@",
+        "??_7JournalMenu@@6B?$BSTEventSink@VBSSystemEvent@@@@@",
+        "??0Journal_QuestsTab@@QEAA@XZ",
+        "??_7GRefCountImplCore@@6B@",
+        "??_7Journal_StatsTab@@6B@",
+        "??0Journal_SystemTab@@QEAA@XZ",
+        "?g_journalMovieName1989e40@@3QBDB",
+        "?g_scaleformManager369b060@@3PEAVBSScaleformManager@@EA",
+        "?LoadMovie@BSScaleformManager@@QEAA_NPEAVIMenu@@AEAV?$GPtr@VGFxMovieView@@@@PEBDW4ScaleModeType@@M@Z",
+        "?g_ui219e5c0@@3PEAVUnk11696e0@@EA",
+        "?Function11696e0@Unk11696e0@@QEAA_NXZ",
+        "?g_ui3DSceneManager3230a00@@3PEAVUI3DSceneManager_98ad10@@EA",
+        "?ActivateLightScheme@UI3DSceneManager_98ad10@@QEAAXH@Z",
+        "?Function9ad7b0@@YAXPEAVJournalTab@@AEAV?$GPtr@VGFxMovieView@@@@AEAV?$GPtr@VFxDelegate@@@@@Z",
+        "?g_journalModeName1989e50@@3QBDB",
+        "?PushHUDMode@SendHUDMessage@@SAXPEBD@Z",
+        "?g_menuControls31dfd78@@3PEAVMenuControls@@EA",
+        "?RegisterHandler@MenuControls@@QEAAXPEAVMenuEventHandler@@@Z",
+        "?GetProcessUtility@BSWin32SystemUtility@@SAPEAV1@XZ",
+        "?AddEventSink@?$BSTEventSource@VBSSystemEvent@@@@QEAAXPEAV?$BSTEventSink@VBSSystemEvent@@@@@Z",
+        "?g_uiBlurManager3230018@@3PEAVUIBlurManager@@EA",
+        "?IncrementBlurCount@UIBlurManager@@QEAAXXZ",
+        "??1IMenu@@UEAA@XZ",
+        "??1MenuEventHandler@@UEAA@XZ",
+        "??1?$BSTEventSink@VBSSystemEvent@@@@UEAA@XZ",
+        "??1Journal_QuestsTab@@UEAA@XZ",
+        "??1Journal_StatsTab@@UEAA@XZ",
+        "??1Journal_SystemTab@@UEAA@XZ"
+      ]
+    }
+  ]
+}

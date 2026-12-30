@@ -1,0 +1,144 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "__real@3dcccccd": {
+      "rva": 28687844,
+      "size": null
+    },
+    "__real@ff7fffff": {
+      "rva": 25117256,
+      "size": null
+    },
+    "?UpdateStealthPoints821ec0@CombatGroup@@QEAAXXZ": {
+      "rva": 8527552,
+      "size": 421
+    },
+    "?g_clock324430c@@3MA": {
+      "rva": 52708108,
+      "size": null
+    },
+    "?g_stealthDrainRate20a38c0@@3V?$SettingT@VGameSettingCollection@@@@A": {
+      "rva": 34224320,
+      "size": null
+    },
+    "?fCombatStealthPointMax@@3V?$SettingT@VGameSettingCollection@@@@A": {
+      "rva": 34224104,
+      "size": null
+    },
+    "?g_searchDelay20a38a8@@3V?$SettingT@VGameSettingCollection@@@@A": {
+      "rva": 34224296,
+      "size": null
+    },
+    "?g_initialSearchDelay20a3890@@3V?$SettingT@VGameSettingCollection@@@@A": {
+      "rva": 34224272,
+      "size": null
+    },
+    "?g_searchDelay9820a3860@@3V?$SettingT@VGameSettingCollection@@@@A": {
+      "rva": 34224224,
+      "size": null
+    },
+    "?g_searchDelay9c20a3878@@3V?$SettingT@VGameSettingCollection@@@@A": {
+      "rva": 34224248,
+      "size": null
+    },
+    "?g_stealthGainRate20a38d8@@3V?$SettingT@VGameSettingCollection@@@@A": {
+      "rva": 34224344,
+      "size": null
+    },
+    "?g_stealthMinimumGain20a38f0@@3V?$SettingT@VGameSettingCollection@@@@A": {
+      "rva": 34224368,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "__real@3dcccccd",
+        "rva": "0x1b5bde4",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "__real@ff7fffff",
+        "rva": "0x17f4248",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?UpdateStealthPoints821ec0@CombatGroup@@QEAAXXZ",
+        "rva": "0x821ec0",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_clock324430c@@3MA",
+        "rva": "0x324430c",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_stealthDrainRate20a38c0@@3V?$SettingT@VGameSettingCollection@@@@A",
+        "rva": "0x20a38c0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?fCombatStealthPointMax@@3V?$SettingT@VGameSettingCollection@@@@A",
+        "rva": "0x20a37e8",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_searchDelay20a38a8@@3V?$SettingT@VGameSettingCollection@@@@A",
+        "rva": "0x20a38a8",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_initialSearchDelay20a3890@@3V?$SettingT@VGameSettingCollection@@@@A",
+        "rva": "0x20a3890",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_searchDelay9820a3860@@3V?$SettingT@VGameSettingCollection@@@@A",
+        "rva": "0x20a3860",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_searchDelay9c20a3878@@3V?$SettingT@VGameSettingCollection@@@@A",
+        "rva": "0x20a3878",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_stealthGainRate20a38d8@@3V?$SettingT@VGameSettingCollection@@@@A",
+        "rva": "0x20a38d8",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_stealthMinimumGain20a38f0@@3V?$SettingT@VGameSettingCollection@@@@A",
+        "rva": "0x20a38f0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

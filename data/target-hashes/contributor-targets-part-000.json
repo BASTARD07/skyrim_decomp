@@ -1332,12 +1332,6 @@
       "window": true
     },
     {
-      "rva": 1208768,
-      "size": 508,
-      "extent_source": "local-function-table",
-      "window": true
-    },
-    {
       "rva": 1210176,
       "size": 105,
       "extent_source": "local-function-table",
@@ -10440,13 +10434,6 @@
       "window": true
     },
     {
-      "rva": 4687520,
-      "size": 989,
-      "extent_source": "local-function-table",
-      "class": "BGSProcedureOrbit",
-      "window": true
-    },
-    {
       "rva": 4689408,
       "size": 127,
       "extent_source": "local-function-table",
@@ -14641,12 +14628,6 @@
       "window": true
     },
     {
-      "rva": 6253648,
-      "size": 721,
-      "extent_source": "local-function-table",
-      "window": true
-    },
-    {
       "rva": 6260320,
       "size": 743,
       "extent_source": "local-function-table",
@@ -16045,13 +16026,6 @@
     {
       "rva": 6798016,
       "size": 821,
-      "extent_source": "local-function-table",
-      "class": "PlayerCharacter",
-      "window": true
-    },
-    {
-      "rva": 6799888,
-      "size": 352,
       "extent_source": "local-function-table",
       "class": "PlayerCharacter",
       "window": true
@@ -18283,13 +18257,6 @@
       "window": true
     },
     {
-      "rva": 7734784,
-      "size": 475,
-      "extent_source": "local-function-table",
-      "class": "PlayerCharacter",
-      "window": true
-    },
-    {
       "rva": 7735280,
       "size": 848,
       "extent_source": "local-function-table",
@@ -19000,6 +18967,39 @@
       "size": 383,
       "extent_source": "local-function-table",
       "class": "AttackBlockHandler",
+      "window": true
+    },
+    {
+      "rva": 8071376,
+      "size": 692,
+      "extent_source": "local-function-table",
+      "class": "AttackBlockHandler",
+      "window": true
+    },
+    {
+      "rva": 8073888,
+      "size": 1290,
+      "extent_source": "local-function-table",
+      "class": "LookHandler",
+      "window": true
+    },
+    {
+      "rva": 8076096,
+      "size": 124,
+      "extent_source": "local-function-table",
+      "class": "SprintHandler",
+      "window": true
+    },
+    {
+      "rva": 8080304,
+      "size": 154,
+      "extent_source": "local-function-table",
+      "window": true
+    },
+    {
+      "rva": 8081920,
+      "size": 625,
+      "extent_source": "local-function-table",
       "window": true
     }
   ]

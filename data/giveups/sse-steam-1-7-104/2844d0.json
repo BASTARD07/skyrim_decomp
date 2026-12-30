@@ -38,6 +38,21 @@
       "best_code": {
         "kind": "none"
       }
+    },
+    {
+      "category": "control-flow",
+      "tried": [
+        "an inline helper for all after the actor test",
+        "else chains, one condition, a helper for each branch"
+      ],
+      "still_differs": "the original shares one exit and has the last call after the cell test; 376 against 350 bytes",
+      "suspected_cause": "the border of the helper",
+      "model": "claude-sonnet-5-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
     }
   ]
 }

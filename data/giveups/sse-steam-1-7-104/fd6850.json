@@ -18,6 +18,21 @@
       "best_code": {
         "kind": "none"
       }
+    },
+    {
+      "category": "control-flow",
+      "tried": [
+        "the Request helper of FreeFunction_fd3840.h",
+        "noexcept on the callees"
+      ],
+      "still_differs": "the last release is a jump in the original and a call in the draft; 11 lines",
+      "suspected_cause": "the lifetime of the holder",
+      "model": "claude-sonnet-5-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
     }
   ]
 }

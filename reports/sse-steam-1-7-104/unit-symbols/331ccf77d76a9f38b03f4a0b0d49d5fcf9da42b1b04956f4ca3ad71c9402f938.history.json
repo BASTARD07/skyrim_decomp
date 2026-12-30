@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/331ccf77d76a9f38b03f4a0b0d49d5fcf9da42b1b04956f4ca3ad71c9402f938.json",
+  "versions": [
+    {
+      "sha256": "331ccf77d76a9f38b03f4a0b0d49d5fcf9da42b1b04956f4ca3ad71c9402f938",
+      "base": null,
+      "added": [
+        "??0Ownerdf1160@@QEAA@_N@Z",
+        "??_7Ownerdf1160@@6B@",
+        "??_7RefCountCore_df1160@@6B@",
+        "?g_meshCacheName_1a3bcc8@@3QBDB",
+        "?g_globalHeap3275ae0@@3PEAUMemoryHeap_df1160@@EA",
+        "??0Obje68510@@QEAA@PEAX@Z",
+        "??_7MeshStore_df1160@@6B@",
+        "??_7MeshLimitHandler_df1160@@6B@",
+        "??0Lock_df1160@@QEAA@I@Z"
+      ]
+    }
+  ]
+}

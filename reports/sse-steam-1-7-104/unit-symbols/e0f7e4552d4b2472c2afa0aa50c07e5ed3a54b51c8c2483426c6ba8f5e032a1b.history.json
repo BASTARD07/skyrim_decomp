@@ -1,0 +1,17 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/e0f7e4552d4b2472c2afa0aa50c07e5ed3a54b51c8c2483426c6ba8f5e032a1b.json",
+  "versions": [
+    {
+      "sha256": "e0f7e4552d4b2472c2afa0aa50c07e5ed3a54b51c8c2483426c6ba8f5e032a1b",
+      "base": null,
+      "added": [
+        "?Function439830@@YAXPEAVNiAVObject@@0PEAVBSGeometry@@@Z",
+        "?g_morphDataName31e7650@@3VBSFixedString@@A",
+        "?GetExtraDataByName@NiAVObject@@QEBAPEAVNiExtraData@@AEBVBSFixedString@@@Z",
+        "?GetEmptyString@@YAAEBVBSFixedString@@XZ",
+        "?HasValue@BSFixedString@@QEBAHXZ"
+      ]
+    }
+  ]
+}

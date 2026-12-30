@@ -17,6 +17,22 @@
       "best_code": {
         "kind": "none"
       }
+    },
+    {
+      "category": "eh-frame",
+      "tried": [
+        "a conditional with a pointer to a derived stream, which gives the third temporary"
+      ],
+      "still_differs": "same length now; the converted pointer stays in a register and is deleted without a second test",
+      "suspected_cause": "the type of the stream",
+      "best_similarity": 56.0,
+      "similarity_basis": "aligned matching bytes of the last compare",
+      "model": "claude-sonnet-5-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
     }
   ]
 }
