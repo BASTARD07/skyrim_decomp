@@ -3,7 +3,7 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // hkaFootPlacementIkSolver: EXE_RTTI
 // hipIndex, kneeIndex, ankleIndex, kneeAxisLS, footEndLS, originalGroundHeightMS, footPlantedAnkleHeightMS, footRaisedAnkleHeightMS, maxAnkleHeightMS, minAnkleHeightMS, raycastDistanceUp, raycastDistanceDown: OBSERVED; the names merged headers record from the image's reflection data for the values that are copied here
-// Setup, skeleton, worldUpDirectionWS, modelUpDirectionMS, cosineMaxKneeAngle, cosineMinKneeAngle, keepSourceFootEndAboveGround: GUESS(low); named after the values that are copied into them
+// Setup, skeleton, worldUpDirectionWS, modelUpDirectionMS, cosineMaxKneeAngle, cosineMinKneeAngle, unk74: GUESS(low); named after the values that are copied into them
 // setup, a_setup, unk90, unkA0, unkB0, unkB4, unkC0, unkD0, unkE0: GUESS(low); offsets from the listing
 // hkaSkeleton: EXE_RTTI; declared only
 // g_vector19ba670: GUESS(low)
@@ -46,7 +46,7 @@ public:
         float              cosineMinKneeAngle;            // 68
         float              raycastDistanceUp;             // 6C
         float              raycastDistanceDown;           // 70
-        hkBool             keepSourceFootEndAboveGround;  // 74
+        hkBool             unk74;                         // 74
     };
 
     explicit hkaFootPlacementIkSolver(const Setup& a_setup);

@@ -127,6 +127,15 @@
       "verified_matches": 430,
       "matched_bytes": 124023
     },
+    "donttouchmyhentai": {
+      "handle": "donttouchmyhentai",
+      "false_claims": 0,
+      "strikes": 0,
+      "auto_merge_eligible": true,
+      "label": null,
+      "verified_matches": 1,
+      "matched_bytes": 58
+    },
     "dovasins": {
       "handle": "dovasins",
       "false_claims": 0,
@@ -142,8 +151,8 @@
       "strikes": 0,
       "auto_merge_eligible": true,
       "label": null,
-      "verified_matches": 362,
-      "matched_bytes": 121891
+      "verified_matches": 372,
+      "matched_bytes": 128574
     },
     "durakstoneeater": {
       "handle": "durakstoneeater",

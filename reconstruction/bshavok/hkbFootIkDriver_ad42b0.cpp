@@ -52,7 +52,7 @@ void hkbFootIkDriver::setUpLegs(const hkbContext& a_context, const hkaSkeleton* 
             setup.cosineMinKneeAngle = cosf(infoLegs[i].minKneeAngleDegrees * kRadiansPerDegree);
             setup.raycastDistanceUp = scale * info->raycastDistanceUp;
             setup.raycastDistanceDown = scale * info->raycastDistanceDown;
-            setup.keepSourceFootEndAboveGround = static_cast<bool>(info->keepSourceFootEndAboveGround);  // hkBool is set from a plain bool
+            setup.unk74 = static_cast<bool>(info->unk40);  // hkBool is set from a plain bool
 
             legs[i].solver = new hkaFootPlacementIkSolver(setup);
             legs[i].unk00.quad = _mm_setzero_ps();  // all four lanes are zero

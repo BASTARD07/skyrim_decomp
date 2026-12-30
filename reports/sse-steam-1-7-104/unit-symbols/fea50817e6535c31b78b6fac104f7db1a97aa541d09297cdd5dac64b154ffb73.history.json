@@ -1,0 +1,43 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/fea50817e6535c31b78b6fac104f7db1a97aa541d09297cdd5dac64b154ffb73.json",
+  "versions": [
+    {
+      "sha256": "fea50817e6535c31b78b6fac104f7db1a97aa541d09297cdd5dac64b154ffb73",
+      "base": null,
+      "added": [
+        "__GSHandlerCheck_EH",
+        "__std_terminate",
+        "?Function146d930@WebSocketJob146d930@@QEAA?AVAsyncOperationProxy@bnet@@AEBUFrameBytes146dc10@@W4FrameKind146dc10@@PEAVCallbackQueue1435cf0@@PEBV?$Callback@UEmptyReply1302780@bnet@@UErrorInfo146b780@@@3@@Z",
+        "__security_cookie",
+        "?Lock14671f0@PeerHandle146d930@@QEBA?AULockedFrameSender146d930@@XZ",
+        "gLogChannel_20d5020",
+        "LogFilter_128c360",
+        "LogConsoleEn_128c380",
+        "LogVerbosity_128c340",
+        "?Function146d190@@YAPEBDE@Z",
+        "?g_text1b1cf10@@3QBDB",
+        "?Function12f8170@Obj12f8170@@SAXIPEBDZZ",
+        "LogSinkEn_128c1a0",
+        "?Function12f81e0@Obj12f81e0@@SAXIPEBDZZ",
+        "?Leave@Section1467070@@QEAAXXZ",
+        "??0AsyncOperationProxy@bnet@@QEAA@_K@Z",
+        "Text_1b00840",
+        "?CountCharacters_128eb90@RecordUpdates@@SA_KPEBD@Z",
+        "?append@FixedString1391af0@@QEAAXPEBD_K@Z",
+        "??4ErrorInfo146b780@@QEAAAEAU0@$$QEAU0@@Z",
+        "?g_allocFn1391af0@@3P6APEAX_K@ZEA",
+        "?g_freeFn1391af0@@3P6AXPEAX@ZEA",
+        "?Add@CallbackQueue1435cf0@@QEAAX$$QEAV?$UniquePtr@VBaseCallback@bnet@@@bnet@@@Z",
+        "??0AsyncOperationProxy@bnet@@QEAA@$$QEAV01@@Z",
+        "?Detach@OperationLink13977f0@@QEAAXXZ",
+        "__security_check_cookie",
+        "??1LockedFrameSender146d930@@QEAA@XZ",
+        "??1AsyncOperationProxy@bnet@@UEAA@XZ",
+        "??1?$UniquePtr@V?$Callback@UEmptyReply1302780@bnet@@UErrorInfo146b780@@@bnet@@@bnet@@QEAA@XZ",
+        "??1?$UniquePtr@VBaseCallback@bnet@@@bnet@@QEAA@XZ",
+        "??1RecordText1391af0@@QEAA@XZ"
+      ]
+    }
+  ]
+}

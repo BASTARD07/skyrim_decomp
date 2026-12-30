@@ -1,0 +1,33 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/2cd8663b02c39203b451ab9b315d5e803bac75d733849375e90482f51e2c73f2.json",
+  "versions": [
+    {
+      "sha256": "2cd8663b02c39203b451ab9b315d5e803bac75d733849375e90482f51e2c73f2",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "__std_terminate",
+        "??1LOADED_CELL_DATA@@QEAA@XZ",
+        "?Free@BSTArrayHeapAllocator@@QEAAXXZ",
+        "??1BSTArrayBase@@QEAA@XZ",
+        "??1BSTArrayHeapAllocator@@QEAA@XZ",
+        "??1QueuedPart2d1700@@QEAA@XZ",
+        "??1HandleList2d1700@@QEAA@XZ",
+        "??_7?$NiTMap@PEAVBSMultiBoundNode@@UObjectRefHandle@@@@6B@",
+        "?RemoveAll@?$NiTMapBase@V?$DFALL@U?$NiTMapItem@PEAVBSMultiBoundNode@@UObjectRefHandle@@@@@@PEAVBSMultiBoundNode@@UObjectRefHandle@@@@QEAAXXZ",
+        "??_7?$NiTMapBase@V?$DFALL@U?$NiTMapItem@PEAVBSMultiBoundNode@@UObjectRefHandle@@@@@@PEAVBSMultiBoundNode@@UObjectRefHandle@@@@6B@",
+        "?FreeBlockeaca30@@YAXPEAX@Z",
+        "??_7?$NiTMap@UObjectRefHandle@@V?$NiPointer@VBSMultiBoundNode@@@@@@6B@",
+        "?RemoveAll@?$NiTMapBase@V?$DFALL@U?$NiTMapItem@UObjectRefHandle@@V?$NiPointer@VBSMultiBoundNode@@@@@@@@UObjectRefHandle@@V?$NiPointer@VBSMultiBoundNode@@@@@@QEAAXXZ",
+        "??_7?$NiTMapBase@V?$DFALL@U?$NiTMapItem@UObjectRefHandle@@V?$NiPointer@VBSMultiBoundNode@@@@@@@@UObjectRefHandle@@V?$NiPointer@VBSMultiBoundNode@@@@@@6B@",
+        "??_7?$NiTMap@UObjectRefHandle@@PEAVNiNode@@@@6B@",
+        "?RemoveAll@?$NiTMapBase@V?$DFALL@U?$NiTMapItem@UObjectRefHandle@@PEAVNiNode@@@@@@UObjectRefHandle@@PEAVNiNode@@@@QEAAXXZ",
+        "??_7?$NiTMapBase@V?$DFALL@U?$NiTMapItem@UObjectRefHandle@@PEAVNiNode@@@@@@UObjectRefHandle@@PEAVNiNode@@@@6B@",
+        "??_7?$NiTMap@PEAVTESForm@@UObjectRefHandle@@@@6B@",
+        "?RemoveAll@?$NiTMapBase@V?$DFALL@U?$NiTMapItem@PEAVTESForm@@UObjectRefHandle@@@@@@PEAVTESForm@@UObjectRefHandle@@@@QEAAXXZ",
+        "??_7?$NiTMapBase@V?$DFALL@U?$NiTMapItem@PEAVTESForm@@UObjectRefHandle@@@@@@PEAVTESForm@@UObjectRefHandle@@@@6B@"
+      ]
+    }
+  ]
+}
