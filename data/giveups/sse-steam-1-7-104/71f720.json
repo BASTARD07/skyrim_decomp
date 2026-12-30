@@ -34,6 +34,20 @@
       "best_code": {
         "kind": "none"
       }
+    },
+    {
+      "category": "register-schedule",
+      "tried": [
+        "6 forms: the second argument through another width, named and scoped temporaries"
+      ],
+      "still_differs": "the stack places of two saved registers",
+      "suspected_cause": "another form of the second argument",
+      "model": "claude-code",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
     }
   ]
 }

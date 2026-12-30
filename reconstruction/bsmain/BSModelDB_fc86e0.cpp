@@ -4,7 +4,7 @@
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
 // 0xfc86e0 BSModelDB::DBTraits::Create
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_141c8d700.cpp:658
-// Adapted bodies: BSModelDB::DBTraits::Create, BSResource::StreamBase::DecRef, BSStream::BSStream, BSStream::~BSStream, BSStream::KillObjectRefMap, NiPointer, BSTSmartPointer and AutoMemContext, from the sibling file above of momusdigital/f4_decomp@ac7151ed, CC0-1.0
+// Adapted bodies: BSModelDB::DBTraits::Create, BSResource::StreamBase::DecRef, BSStream::BSStream, BSStream::~BSStream, BSStream::KillObjectRefMap, BSTSmartPointer and AutoMemContext, from the sibling file above of momusdigital/f4_decomp@ac7151ed, CC0-1.0; NiPointer is in the included gamebryo/nimain/NiPointer_194880.h, which names its own source
 // memContext, nibinaryStream, kstream, uiOldLoadLevel, bLoaded, sperrorStream, errorNiBinaryStream, pTopObject, pNode, uiChild, pObject: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 #include "BSModelDB_fc86e0.h"
 

@@ -4,12 +4,12 @@
 // BShkbAnimationGraph, projectDBData, characterInstance: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); a view whose members follow the merged BShkbAnimationGraph_7dd8c0.h, which this unit cannot extend
 // BSIRagdollDriver, BSTransformDeltaEvent, BSAnimationGraphEvent: EXE_RTTI; partial views, the bases of the graph
 // ProjectDBData: CRASHLOGGER_PDB(59818@2026.10.24); as in the merged BShkbAnimationGraph_7dd8c0.h
-// BSTEventSource, BSTEventSink, sinks, pendingRegisters, pendingUnregisters, lock, notifying: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); members as in the merged BSTEventSource_2e1810.h
+// BSTEventSource: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through leaves/BSTEventSource.h
 // hkbCharacter, nearbyCharacters, currentLOD, numTracksInLOD, name, ragdollDriver, characterControllerDriver, footIkDriver, handIkDriver, setup, hkbCharacterSetup, behaviorGraph, hkbBehaviorGraph, projectData, animationBindingSet, raycastInterface, world, eventQueue, worldFromModel, poseLocal, numPoseLocal, deleteWorldFromModel, deletePoseLocal: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); as in the merged BShkbAnimationGraph_7dd8c0.h
 // CollectEventClipsbdfd10, ActiveClip: GUESS(low) STANDIN; as in the merged bshavok/FreeFunction_bdfd10.h
 // hkReferencedObject: from the included header, labelled there
 // Functionbcfbf0, ProjectDBData::unk000, ProjectDBData::unk070Map, eventIDsByName, ProjectDBData::unk0D0, hkbCharacter::unk24, unk9E, nearbyCharactersSize, nearbyCharactersCapacity, BShkbAnimationGraph::unk160, BShkbAnimationGraph::unk208, a_events, a_eventIDs, a_context, ids, eventID, result, i: GUESS(low)
-// BSFixedString, BSIntrusiveRefCounted, BSTArray, BSTHashMap, Find, BSScrapArray, Add, data, size, BSSpinLock: from the included headers, labelled there
+// BSFixedString, BSIntrusiveRefCounted, BSTHashMap, Find, BSScrapArray, Add, data, size: from the included headers, labelled there
 #pragma once
 
 #include <cstddef>
@@ -17,9 +17,9 @@
 
 #include "bscore/BSFixedString.h"
 #include "bscore/BSScrapArray.h"
-#include "bscore/BSSpinLock.h"
 #include "bscore/BSTHashMap_3d5c70.h"
 #include "bshavok/hkReferencedObject_aa26b0.h"
+#include "../../leaves/BSTEventSource.h"
 
 class BSTransformDeltaEvent;
 class hkbBehaviorGraph;
@@ -27,21 +27,6 @@ class hkbCharacterSetup;
 struct ActiveClip;
 struct BSAnimationGraphEvent;
 
-template <class Event>
-class BSTEventSink;
-
-// Sends events of one kind to those who asked for them. Partial view: only the members, with the arrays of the included
-// BSScrapArray.h (the merged BSTEventSource_2e1810.h builds on another array header, which cannot be used beside it).
-template <class Event>
-class BSTEventSource
-{
-public:
-    BSTArray<BSTEventSink<Event>*> sinks;               // 00
-    BSTArray<BSTEventSink<Event>*> pendingRegisters;    // 18
-    BSTArray<BSTEventSink<Event>*> pendingUnregisters;  // 30
-    BSSpinLock                     lock;                // 48
-    bool                           notifying;           // 50
-};
 static_assert(sizeof(BSTEventSource<void>) == 0x58, "BSTEventSource size");
 
 // The data of a behavior project. Partial view: its bases are left out.

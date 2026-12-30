@@ -8,7 +8,8 @@
 // NiRTTI, NiObject, NiObjectNET, NiAVObject, BSGeometry, NiParticles, NiParticleSystem, NiMeshParticleSystem, NiMeshParticleSystem::UpdateDownwardPass, NiMeshParticleSystem::time, NiMeshParticleSystem::updateControllers, NiUpdateData, NiUpdateData::time, NiUpdateData::flags, NiTimeController, BSGeometry::alphaProperty, BSGeometry::shaderProperty: CRASHLOGGER_PDB(59818@2026.10.24)
 // NiUpdateFlags, kNiUpdateControllers, kNiUpdateDeferred, g_updateCtlrRTTI, NiObjectNET::UpdateObjectControllers, IsUpdateCtlr, TestBit: GUESS(low)
 // NiTimeController::Update, NiAVObject::UpdateWorldBound, NiAVObject::UpdateWorldData: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// NiPoint3, NiMatrix3, NiTransform, NiBound, x, y, z, entry, rotate, translate, scale, center, radius: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// NiPoint3, NiTransform, NiBound, x, y, z, rotate, translate, scale, center, radius: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// NiMatrix3: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through gamebryo/nimain/NiMatrix3_ede280.h
 // parent, parentIndex, collisionObject, local, world, previousWorld, worldBound, NiAVObject::flags, userData, fadeAmount, lastUpdatedFrameCounter, lodMode, flags02: CRASHLOGGER_PDB(59818@2026.10.24)
 // particleData, modifierListHead, modifierListTail, modifierListCount, lastUpdate, resetSystem, dynamicBounds, isWorldspace: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // unk3C, unk10A, unk10C, unk160, unk180, unk184, unk188: GUESS(low)
@@ -18,6 +19,7 @@
 #include <cstddef>
 #include <cstdint>
 #include "NiPoint3_fe54f0.h"
+#include "NiMatrix3_ede280.h"
 
 struct NiRTTI
 {
@@ -162,11 +164,6 @@ public:
 };
 static_assert(sizeof(NiObjectNET) == 0x30, "NiObjectNET size");
 static_assert(offsetof(NiObjectNET, controllers) == 0x18, "NiObjectNET::controllers offset");
-
-struct NiMatrix3
-{
-    float entry[3][3];  // 00
-};
 
 struct NiTransform
 {

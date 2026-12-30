@@ -44,10 +44,10 @@ A host can carry the toolchain of a second compiler build for units whose recipe
 {"19.00.23918": "<dir>"}` beside `msvc` (the default 19.16.27054 toolchain). A unit's compiler is the toolset whose
 pin file holds the `cl.exe` hash its recipe records (`toolsets.py`; VS 2015 Update 2 for the Havok objects,
 recipes `msvc-19.00.23918-o2*`; Update 1, `19.00.23506`, for units of recorded libraries, recipes
-`msvc-19.00.23506-o2-gs*`, and for Havok code that Update 2 does not match, its other recipes; VS 2005, `14.00.50727`, for the XAPOBase range, recipes `msvc-14.00.50727-o1-gs*` and `-o2-gs*`). `unit_spec` then carries `toolset` and `pins`, the host agent picks the toolchain
+`msvc-19.00.23506-o2-gs*`, and for Havok code that Update 2 does not match, its other recipes; VS 2005, `14.00.50727`, for the XAPOBase range, recipes `msvc-14.00.50727-o1-gs*` and `-o2-gs*`; VS 2017 15.4, `19.11.25548`, for the pad library ranges, recipes `msvc-19.11.25548-o2*`). `unit_spec` then carries `toolset` and `pins`, the host agent picks the toolchain
 (`--toolchain ID=DIR`, repeated; exit 44 `toolchain-missing` when the host has none, never a verdict), `unit_build`
 checks the binaries against that pin file, `attempt` and `compare_batch` send the unit to a host that has it, and
-`confirm` refuses a host pair where one lacks it (the `ci-hash` host installs 19.00.23918, 19.00.23506 and 14.00.50727 itself). `runners.py status` shows each extra toolchain.
+`confirm` refuses a host pair where one lacks it (the `ci-hash` host installs 19.00.23918, 19.00.23506, 14.00.50727 and 19.11.25548 itself). `runners.py status` shows each extra toolchain.
 
 A machine that only orchestrates sets a top-level `"local_max_heavy": N` in the same file (default: no
 cap, so contributors and CI are unaffected). Every heavy local job of every checkout sharing that
@@ -159,7 +159,12 @@ objects, validates records before publication, and refuses to overwrite records 
   Tools licence (`--accept-license`); only run it where that licence basis is recorded.
 - `pinned.sha256`: expected SHA-256 of `cl.exe`, `c1xx.dll`, `c2.dll` and `link.exe`.
   `pinned/<toolset>.sha256`: the same four for another compiler build (the sweep's stand-ins, and
-  `19.00.23918`, `19.00.23506` and `14.00.50727`, the only ones besides the default that the match gate accepts).
+  `19.00.23918`, `19.00.23506`, `14.00.50727` and `19.11.25548`, the only ones besides the default that the match
+  gate accepts).
+- `vs2017_toolset.py`: install the VS 2017 15.4 x64 compiler: the three side-by-side 14.11 packages of the pinned
+  15.9.85 installer manifest, fetched by msvc-wine's `vsdownload.py` at the pins of `setup_toolchain.sh`.
+  `python vs2017_toolset.py install --accept-license --root <dir> --sdk-from <pinned toolchain>`; the two workflows
+  run it when a unit's recipe names the compiler.
 - `toolsets.py`: which compiler a unit uses, from its recipe's `compiler.binary_sha256`; the pin-file
   lookup every host, the CI jobs, the contributor helper and the bot share.
 - `vs2015_u2.py`, `vs2015-u2-packages.json`, `setup_toolchain_u2.sh`: install the VS 2015 Update 2 (19.00.23918)

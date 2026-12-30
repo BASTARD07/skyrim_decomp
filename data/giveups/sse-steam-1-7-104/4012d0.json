@@ -21,6 +21,22 @@
         "kind": "draft",
         "ref": "drafts/sse-steam-1-7-104/4012d0.cpp"
       }
+    },
+    {
+      "category": "register-schedule",
+      "tried": [
+        "the earlier draft built with the 2015 compiler"
+      ],
+      "still_differs": "registers",
+      "suspected_cause": "the 2015 compiler with other inline helpers",
+      "best_similarity": 91.0,
+      "similarity_basis": "share of equal instructions in a local variant checker",
+      "model": "claude-code",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
     }
   ]
 }

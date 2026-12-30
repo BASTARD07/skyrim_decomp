@@ -1,12 +1,12 @@
-# 0xbf2340 Objbf2340::Functionbf2340
+# 0xbf2340 ApplyLockedTranslations
 
 <!-- tags: wall/register-schedule -->
 
-- Function: 0xbf2340 Objbf2340::Functionbf2340
+- Function: 0xbf2340 ApplyLockedTranslations
 - Label: GUESS(low)
-- Outcome: unsolved
+- Outcome: fixed
 - Cause: register-allocation
-- Best score: 251/257 (aligned_matching_bytes)
+- Best score: 257/257
 - Attempts: 16
 
 ## What differed
@@ -19,4 +19,6 @@ Cached bone count, varied projection and cross product order, broadcast the quat
 
 ## Spelling that fixed it
 
-Unsolved. The array accessor may compute a byte offset before accessing the bone array.
+The rotation, with the translation added at its end, is a file-local `static inline` helper that takes its three `__m128`
+parameters by value. With const references the registers differ. The dot product takes the vector as its first factor.
+The loop counts with a 64-bit index and walks the reference pose and the output pose as pointers beside it.

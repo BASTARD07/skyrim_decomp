@@ -3,15 +3,17 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Adapted bodies: none
 // BSUserContent: EXE_RTTI
-// BSString, BSTArray, BSTArrayHeapAllocator, BSTArrayBase, data, capacity: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views
+// BSString, data: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views
+// BSTArray: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through bscore/BSScrapArray.h
 // ReleaseNote: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // size, maxLength: GUESS(low); CommonLib names the length and the capacity of its text class differently
 // BSString::Set: GUESS(low); the counterpart calls the class BSStringT
-// Item1B0, Item1C8, Item1E0, Item1F8, Item210, Item228, PartCE7930, Part125AC80, SharedPart, a_text, a_length, a_unk, ClearContent, count, number, version, note, latestNote, unk00, unk04, unk0C, unk18, unk08, unk28, unk30, unk38, unk48, unk58, unk68, unk78, unk88, unk98, unkB0, unkC0, unkD0, unk120, unk130, unk190, unk1A0, unk1B0, unk1C8, unk1E0, unk1F8, unk210, unk228: GUESS(low)
+// Item1B0, Item1C8, Item1E0, Item1F8, Item210, Item228, PartCE7930, Part125AC80, SharedPart, a_text, a_length, a_unk, ClearContent, number, version, note, latestNote, unk00, unk04, unk18, unk08, unk28, unk30, unk38, unk48, unk58, unk68, unk78, unk88, unk98, unkB0, unkC0, unkD0, unk120, unk130, unk190, unk1A0, unk1B0, unk1C8, unk1E0, unk1F8, unk210, unk228: GUESS(low)
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
+#include "../bscore/BSScrapArray.h"
 
 // A text with memory of its own.
 class BSString
@@ -32,36 +34,6 @@ public:
 };
 static_assert(sizeof(BSString) == 0x10, "BSString size");
 
-// The heap block of an engine array.
-class BSTArrayHeapAllocator
-{
-public:
-    BSTArrayHeapAllocator();   // callee at 0xce0cb0
-    ~BSTArrayHeapAllocator();  // callee at 0xce0f30
-
-    void* data;              // 00
-    std::uint32_t capacity;  // 08
-    std::uint32_t unk0C;     // 0C
-};
-
-// The element count of an engine array.
-class BSTArrayBase
-{
-public:
-    BSTArrayBase();   // callee at 0xce0970
-    ~BSTArrayBase();  // callee at 0xce0ca0
-
-    std::uint32_t count;  // 00
-    std::uint32_t unk04;  // 04
-};
-
-template <class T>
-class BSTArray : public BSTArrayHeapAllocator, public BSTArrayBase
-{
-public:
-    BSTArray() {}
-    ~BSTArray();
-};
 static_assert(sizeof(BSTArray<int>) == 0x18, "BSTArray size");
 
 // A member built out of line.

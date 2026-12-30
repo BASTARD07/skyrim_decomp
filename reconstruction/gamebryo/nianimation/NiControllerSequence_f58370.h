@@ -76,7 +76,7 @@ public:
 
     // Blends from this sequence to the other one, which starts at a time.
     bool StartBlend(NiControllerSequence* pkDestSequence, float fDuration, float fDestFrame, std::int32_t iPriority, float fSourceWeight,
-                    float fDestWeight, NiControllerSequence* pkTimeSyncSeq);
+                    float fDestWeight, NiControllerSequence* pkTimeSyncSeq);  // compared: 0xf581b0
 
     // Hands every interpolator to the blend interpolator of its object.
     void AttachInterpolators(char cDefaultPriority);  // 0xf59b40

@@ -28,7 +28,7 @@
 // hkpSurfaceInfo, supportedState, surfaceNormal, surfaceVelocity, surfaceDistanceExcess, surfaceIsDynamic: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // characterType, stateManager, currentState, previousState, filterEnable, maxLinearAcceleration, maxLinearVelocity, gain: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // NiExtraData::name, BSBound::center, BSBound::extents: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// BSTEventSource, sinks, pendingRegisters, pendingUnregisters, lock, notifying: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// BSTEventSource: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through leaves/BSTEventSource.h
 // BSTArrayHeapAllocator, BSTArrayHeapAllocator::_data, BSTArrayHeapAllocator::_capacity: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // BSTArrayBase, BSTArrayBase::_size, BSTArray, BSTArray::data, BSTArray::size, BSTArray::push_back, BSTArray::clear, BSScrapArray, BSScrapArrayAllocator::_allocator, BSScrapArrayAllocator::_data, BSScrapArrayAllocator::_capacity: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // IAllocatorFunctor::Allocate, IAllocatorFunctor::Reallocate, IAllocatorFunctor::Deallocate, a_num, a_elemSize, a_minNewSizeInItems, a_frontCopyCount, a_shiftCount, a_backCopyCount, a_capacity, a_value: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
@@ -41,7 +41,7 @@
 // hkLocalArray, localMemory, localCapacity, hkpCollisionEntry: GUESS(low) STANDIN
 // AllocateFromNewSlab, FastAlloc, FastFree, GetStackAllocator, GetBlockSize, FreeStack, g_stackAllocatorSlot: GUESS(low)
 // CopyCollisionEntries, CopyControllers, GetCharacterBody, GetRigidBody, GetBody, GetOther, Find, kInvalidIndex, _functorAllocator, DestroyElements: GUESS(low)
-// hkLifoAllocator::unk14, hkpAgentNnEntry::unk13, hkpAgentNnEntry::unk14, hkpCharacterContext::unk014, hkpCharacterContext::unk29, hkpCharacterContext::unk2A, hkpSurfaceInfo::unk04, hkpSurfaceInfo::unk08, hkpSurfaceInfo::unk35, hkpSurfaceInfo::unk36, hkpSurfaceInfo::unk38, bhkCharacterController::unk198, bhkCharacterController::unk2BC, BSTArrayHeapAllocator::unk0C, BSTEventSource::unk51, BSTEventSource::unk52, BSTEventSource::unk54, bhkCharacterController::unk068: GUESS(low)
+// hkLifoAllocator::unk14, hkpAgentNnEntry::unk13, hkpAgentNnEntry::unk14, hkpCharacterContext::unk014, hkpCharacterContext::unk29, hkpCharacterContext::unk2A, hkpSurfaceInfo::unk04, hkpSurfaceInfo::unk08, hkpSurfaceInfo::unk35, hkpSurfaceInfo::unk36, hkpSurfaceInfo::unk38, bhkCharacterController::unk198, bhkCharacterController::unk2BC, BSTArrayHeapAllocator::unk0C, bhkCharacterController::unk068: GUESS(low)
 // a_collidable, a_entries, a_controllers, a_collidables, a_self, a_functor, a_count, a_allocator, a_block, a_index: GUESS(low); parameters
 // TlsGetValue is the Windows API function of that name. Every other name comes from an included header and is labelled there.
 #pragma once
@@ -50,15 +50,14 @@
 #include <cstdint>
 #include <new>
 
-#include "bscore/BSSpinLock.h"
 #include "bshavok/bhkWorld_109ae50.h"
 #include "bshavok/hkContainerHeapAllocator.h"
 #include "bshavok/hkReferencedObject_aa26b0.h"
 #include "bshavok/hkVector4.h"
-#include "declarations/BSTEventSink.h"
 #include "gamebryo/nimain/NiAVObject_675110.h"
 #include "gamebryo/nimain/NiPointer_1ff8e0.h"
 #include "gamebryo/nimain/NiRefObject_786350.h"
+#include "../leaves/BSTEventSource.h"
 
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long a_index);
 
@@ -360,20 +359,6 @@ private:
 template <class T>
 using BSScrapArray = BSTArray<T, BSScrapArrayAllocator>;
 
-// Tells its sinks about one kind of event.
-template <class Event>
-class BSTEventSource
-{
-public:
-    BSTArray<BSTEventSink<Event>*> sinks;               // 00
-    BSTArray<BSTEventSink<Event>*> pendingRegisters;    // 18
-    BSTArray<BSTEventSink<Event>*> pendingUnregisters;  // 30
-    BSSpinLock                     lock;                // 48
-    bool                           notifying;           // 50
-    std::uint8_t                   unk51;               // 51
-    std::uint16_t                  unk52;               // 52
-    std::uint32_t                  unk54;               // 54
-};
 static_assert(sizeof(BSTEventSource<bhkCharacterMoveFinishEvent>) == 0x58, "BSTEventSource size");
 
 // Named data attached to a scene object.
