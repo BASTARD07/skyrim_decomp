@@ -24,7 +24,6 @@
 // bhkAttachmentCollisionObject, bhkBlendCollisionObject, bhkLimitedHingeConstraint, bhkNiCollisionObject, bhkRigidBody, BSDynamicTriShape, BSFadeNode, BSFixedString, BSGeometry, BSLines, BSMultiBoundNode, BSSegmentedTriShape, BSSubIndexTriShape, BSTriShape, NiAlphaProperty, NiCloningProcess, NiControllerManager, NiCullingProcess, NiGeometry, NiObjectGroup, NiParticles, NiRTTI, NiStream, NiSwitchNode, NiTriBasedGeom, NiTriShape, NiTriStrips, PerformOpFunc: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); forward-declared only
 // SetMotionType, MotionType, kDynamic: CRASHLOGGER_PDB(59818@2026.10.24)
 // top, motionType, includeChildren, force, activate: GUESS(low); the parameter names of the merged NiAVObject_104cb90.h
-// NiAVObject::SetName: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); as the merged gamebryo/nimain/NiAVObject.cpp names it
 // NiUpdateData::kDirty: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 #pragma once
 
@@ -239,7 +238,6 @@ public:
 
     void UpdateCollisionObject(bool a_update);  // callee at 0x106b550
     void UpdateObjectUpwards(NiUpdateData& a_data);  // callee at 0xee0930
-    void SetName(const BSFixedString& a_name);  // callee at 0xeeac80
     static bool SetMotionType(NiAVObject* top, MotionType motionType, bool includeChildren, bool force, bool activate);  // callee at 0x104cb90
 
     // The extra data of this name; null when the object has none.

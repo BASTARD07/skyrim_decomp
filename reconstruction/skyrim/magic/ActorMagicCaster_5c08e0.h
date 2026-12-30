@@ -18,9 +18,6 @@
 // ActorMagicCaster::Function5c08e0, ActorMagicCaster::Function5c0cd0, CastingFlags::Set, kProcessHigh, a_bit, a_object, a_option, a_intoChildren, a_force, source, spell, spellLight, node, created: GUESS(low)
 // AttachTechniqueInput::SetAttachedArt, reference: GUESS(low); the merged unmapped/support/ObjectHolder1f8bc0.h has the function as ObjectHolder1f8bc0::SetObject, a member of a class that stands in for this one
 // unk1C, unk3C, unkD8: GUESS(low); neutral names
-// RefAttachTechniqueInput::SetAttachRoot, ActorMagicCaster::InterruptCastingAnimation: CRASHLOGGER_PDB(59818@2026.10.24)
-// SimpleAnimationGraphManagerHolder::SetAnimationGraphTargets, SimpleAnimationGraphManagerHolder::CreateBackgroundSimpleManager: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
-// ActorMagicCaster::Function5c2190, ActorMagicCaster::Function5c2100, ActorMagicCaster::LoadCastingArtGraph, SimpleAnimationGraphManagerHolder::Function556500, SimpleAnimationGraphManagerHolder::Function5564d0, SimpleAnimationGraphManagerHolder::Function5564e0, CastingFlags::Clear, a_nodeName, a_root, a_model, a_priority: GUESS(low)
 #pragma once
 
 #include <cstddef>
@@ -71,7 +68,6 @@ struct RefAttachTechniqueInput : public BSAttachTechniques::AttachTechniqueInput
     void Clear() override;                // 01
 
     bool AttachNodes();  // callee at 0x1f6170
-    void SetAttachRoot(NiAVObject* a_root);  // callee at 0x5c3130
 
     TESObjectREFR* actor;            // 20
     TESRace*       actorRace;        // 28
@@ -88,8 +84,6 @@ struct CastingFlags
     bool Test(std::uint32_t a_bit) const { return ((bits >> a_bit) & 1) != 0; }
     // Turns one of the flag bits on.
     void Set(std::uint32_t a_bit) { bits |= 1u << a_bit; }
-    // Turns one of the flag bits off.
-    void Clear(std::uint32_t a_bit) { bits &= ~(1u << a_bit); }
 
     std::uint32_t bits;  // 00
 };
@@ -102,12 +96,6 @@ public:
     bool GetAnimationGraphManagerImpl(BSTSmartPointer<BSAnimationGraphManager>& a_out) const override;  // 02
     bool SetAnimationGraphManagerImpl(BSTSmartPointer<BSAnimationGraphManager>& a_in) override;  // 03
     bool ConstructAnimationGraph(BSTSmartPointer<BShkbAnimationGraph>& a_out) override;  // 05
-
-    void Function556500();                                  // callee at 0x556500
-    bool Function5564d0() const;                            // callee at 0x5564d0
-    bool Function5564e0();                                  // callee at 0x5564e0
-    bool SetAnimationGraphTargets(NiAVObject* a_object);    // callee at 0x553cb0
-    bool CreateBackgroundSimpleManager(const char* a_model, NiAVObject* a_object, std::int32_t a_priority);  // callee at 0x556360
 
     BSTSmartPointer<BSAnimationGraphManager>          animationGraphManager;  // 08
     NiPointer<SimpleAnimationGraphManagerLoadingTask> loadingTask;            // 10
@@ -129,15 +117,10 @@ public:
     virtual void Update(float a_delta);         // 1D
 
     void Function5c08e0();            // compared: 0x5c08e0
-    void Function5c2190();            // compared: 0x5c2190
-    bool Function5c2100(BSFixedString& a_nodeName) const;  // callee at 0x5c2100
-    void InterruptCastingAnimation();  // callee at 0x5c1830
-    bool LoadCastingArtGraph();        // the step of 0x5c2190 that loads the graph of the art
     void Function5c0cd0();            // callee at 0x5c0cd0; guess: attaches the enchantment visuals, a function the cited sibling file has too
 
     // Lights the magic node with the light of the spell this caster has ready.
-    // forced inline: the image holds this body both as a function of its own, at 0x5c18f0, and expanded in 0x5c08e0 and 0x5c2190.
-    __forceinline void AttachLight()
+    void AttachLight()
     {
         if (GetCasterAsActor()->GetCurrentProcessType() == kProcessHigh) {
             const std::int32_t source = static_cast<std::int32_t>(castingSource);

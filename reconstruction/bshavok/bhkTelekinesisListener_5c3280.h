@@ -4,7 +4,7 @@
 // bhkTelekinesisListener, bhkContactListener: EXE_RTTI
 // hkpContactListener, ContactPointCallback, CollisionAddedCallback, hkpCollisionEvent, hkpContactPointEvent, bodies, contactPoint, contactPointProperties, contactMgr, world, source, type: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // IsTelekinesisObject, TESHavokUtilities: the name of the merged unit skyrim_shared/actors/ProcessDamageImpactsVisitor_6bb800.h
-// FindReferenceFor3D, IsHurtfulBody, GetCharController: CRASHLOGGER_PDB(59818@2026.10.24)
+// FindReferenceFor3D, IsHurtfulBody: CRASHLOGGER_PDB(59818@2026.10.24)
 // ProcessHurtfulBody: the name of the included merged header
 // TESForm, sourceFiles, formFlags, formID, inGameFormFlags, TESObjectREFR, Actor, BSHandleRefObject, NiObject, NiRTTI_bhkCollisionObject, GetCollisionObject, NiAVObject, NiCollisionObject, GetRTTI, sceneObject, formType, FormType, ActorCharacter, DeleteThis, IncRefCount, DecRefCount: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views
 // NiRTTILink, IsKindOf, CastToCollisionObject, HavokPropertyValue1047d80, GetHavokProperty: GUESS(low); the shapes and names of merged units
@@ -16,6 +16,7 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_1403754a0.cpp:53 resembles BSHandleRefObject::IncRefCount (found by the origin check; not opened; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140000000_9_f4.cpp:18 resembles BSHandleRefObject::DecRefCount (found by the origin check; not opened; nothing was adapted from it; CC0-1.0)
 // Community source: BSHandleRefObject::DecRefCount resembles CharmedBaryon/CommonLibSSE-NG@b93280e src/RE/B/BSHandleRefObject.cpp:13 (found by the origin check; not opened; nothing was adapted from it; MIT)
+// GetCharController: GUESS(low); 0x675310 is Function675310 of Actor on main, with a number as its result; here the result is used as the controller
 #pragma once
 
 #include <cstddef>

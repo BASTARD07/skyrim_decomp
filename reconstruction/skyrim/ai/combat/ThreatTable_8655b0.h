@@ -1,7 +1,7 @@
 // Source exposure: mixed (the pinned image listing; run-time type information; community declarations; CrashLogger PDB names; a sibling body for the turn between two angles).
 // Code origin: adapted: GetAngleDelta follows the cited sibling body; the rest is an original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// ThreatTable, ThreatsInView, ThreatList, Actor: GUESS(low); partial views with the names of the merged CombatThreatMap_864840.h, declared again because that header gives RegisterThreatsInView no result
+// ThreatTable, ThreatsInView, ThreatList, Actor: GUESS(low); partial views with the names of the merged CombatThreatMap_864840.h, declared again because its views have neither the entries of the table nor a way to add to the list
 // CombatThreat: EXE_RTTI STANDIN; partial view
 // NiPointer, ActorHandle: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views
 // RegisterThreatsInView: CRASHLOGGER_PDB(59818@2026.10.24); CrashLogger has it as a member of CombatMagicCasterWard, but the only caller passes the threat map of the combat manager
@@ -10,8 +10,9 @@
 // Buf863860, Function863860, Function565570, Tagged565570: from unmapped/support/FreeFunction_863860.h and FreeFunction_565570.h, labelled there; Intersects does what Function863860 does
 // Functionedbe70: GUESS(low); the name of the merged unit unmapped/support/FreeFunction_edbe70.h
 // fCombatThreatViewCone: the name the setting object has in the image
-// GetAngleDelta, startAngle, targetAngle, angleDelta: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0)
+// GetAngleDelta, startAngle, targetAngle, pfOutDir, angleDelta: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0)
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e src/fallout_shared/globalfunc.cpp:2060
+// ignoredDirection: GUESS(low)
 // uiType (unk00 here), Entry, Iterator, key, value, next, entries, capacity, freeCount, sentinel, unk00, unk10, unk18, begin, end, cur, stop, found, sourceHandle, position, direction, threatLevel, actor, handle, shape, time, threats, heading, threat, toActor, offset, refCount, data, size, Insert, ThreatCompare, a_threat, a_compare, a_rhs, a_x, a_y, a_z: GUESS(low); the table and the list are laid out as in the merged unmapped/support/FreeFunction_864b70.h
 // Community source: CharmedBaryon/CommonLibSSE-NG@b93280e src/RE/N/NiPoint3.cpp:33 resembles NiPoint3::operator- (found by the origin check; not opened; nothing was adapted from it; MIT)
 // Community source: CharmedBaryon/CommonLibSSE-NG@b93280e src/RE/N/NiPoint3.cpp:111 resembles NiPoint3::Dot (found by the origin check; not opened; nothing was adapted from it; MIT)
@@ -22,6 +23,7 @@
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 include/NiPoint3.h:30 resembles NiPoint3::Dot (found by the origin check; not opened; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed include/NiPoint3.h:89 resembles NiPoint3::Dot (found by the origin check; not opened; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1401c0000_a_f4.cpp:79 resembles Iterator::operator++ (found by the origin check; not opened; nothing was adapted from it; CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141180000_c_f5_mbstarray-nipoint3a-nipoint3copy-nipoint3math-nipoint3ops-nirefobjectctor.cpp:703 resembles GetAngleDelta (found by the origin check; not opened; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_1410b32f0.cpp:333 resembles GetAngleDelta (found by the origin check; not opened; nothing was adapted from it; CC0-1.0)
 #pragma once
 

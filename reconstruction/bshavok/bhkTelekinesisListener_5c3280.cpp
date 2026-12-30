@@ -24,32 +24,26 @@ inline NiAVObject* GetSceneObject(const hkpWorldObject* a_body)
 // the contact if the thrown body can hurt.
 void bhkTelekinesisListener::ContactPointCallback(const hkpContactPointEvent& a_event)
 {
+    if (!a_event.bodies[0] || !a_event.bodies[1]) {
+        return;
+    }
     hkpRigidBody* thrown = a_event.bodies[0];
-    // The contact is the same whichever of the two bodies was thrown.
-    hkContactPoint* const& contact = a_event.contactPoint;
-    if (!thrown) {
-        return;
-    }
     hkpRigidBody* other = a_event.bodies[1];
-    if (!other) {
-        return;
-    }
     if (TESHavokUtilities::IsTelekinesisObject(bhkRigidBody::Getbhk(other))) {
         thrown = a_event.bodies[1];
         other = a_event.bodies[0];
     }
-
     NiPointer<TESObjectREFR> reference;
     NiAVObject* const object = GetSceneObject(other);
     if (object) {
         reference = TESObjectREFR::FindReferenceFor3D(object);
     }
-
     if (reference.pObject) {
         Actor* const actor = reference.pObject->formType == FormType::ActorCharacter ? static_cast<Actor*>(reference.pObject) : nullptr;
         if (actor) {
             bhkCharacterController* const controller = actor->GetCharController();
             if (controller && hkpRigidBody::IsHurtfulBody(thrown)) {
+                hkContactPoint* const contact = a_event.contactPoint;
                 controller->ProcessHurtfulBody(thrown, contact);
             }
         }
