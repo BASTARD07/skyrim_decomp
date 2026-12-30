@@ -1,6 +1,7 @@
 // Source exposure: mixed (community declarations; the address library; CrashLogger PDB names; the executable's RTTI; the Fallout 4 sibling decompilation through the merged unit; the pinned image listing).
 // Code origin: the checks and the queueing follow the merged papyrus::ObjectReference::MoveTo (skyrim/papyrus/ObjectReference_a46420.cpp); the rest is written from the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141400000_9_f4_mnipoint3.cpp:331 (CC0-1.0); the source of the merged MoveTo, from which the checks and the queueing are taken; not opened for this unit
 // Adapted bodies: the constructor of SkyrimScript::MoveToFunctor, from the merged skyrim/papyrus/ObjectReference_a46420.h
 // NiAVObject: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); declared again because no merged header has both the name lookup and the world transform next to the types of DelayFunctor_a48340.h
 // GetObjectByName, worldRotate, worldTranslate: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the transform's members are written out here

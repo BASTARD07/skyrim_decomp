@@ -36,7 +36,7 @@ public:
     }
 };
 
-// One strips object of the shape, with the members of the merged hkNiTriStripsData_2f8c30.h.
+// One strips object of the shape, with the members of the merged NiTLargeArray_1084a40.h.
 class hkNiTriStripsData
 {
 public:

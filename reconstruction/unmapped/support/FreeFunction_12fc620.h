@@ -33,8 +33,8 @@ struct CertificateOwner12fc620
 };
 static_assert(offsetof(CertificateOwner12fc620, store) == 0xDA28, "CertificateOwner12fc620::store offset");
 
-// WideText12fd9f0 with a constructor and a destructor. guess: the release belongs to a base of the class below, because the exception
-// data releases the text by one function while it is filled and by another one afterwards.
+// WideText12fd9f0 with a constructor and a destructor. guess: this base owns the storage and releases it, and the class below adds only
+// how the text is filled. The exception data fits: a text that is only partly filled is released by another function than a finished one.
 class SubjectText12fc620Base : public WideText12fd9f0
 {
 public:
