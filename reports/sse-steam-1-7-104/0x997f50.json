@@ -27,7 +27,7 @@
           "/Ireconstruction",
           "/showIncludes"
         ],
-        "object_sha256": "63fdb20f90698f14a4ba2324d18f3002af1e861374aa3e8404e3aaa3d37691ed",
+        "object_sha256": "b2df50d20f2c39948d0bf3492df89a05e490a758a21982501cf86b92cd4cfc35",
         "opened_equals_closure": true,
         "repository_files_opened": [
           "reconstruction/bscore/MemoryManager.h",
@@ -40,7 +40,7 @@
     }
   },
   "ci_confirmation": {
-    "base_sha": "638ba013f574641cc4739f3698b21143a014bb67",
+    "base_sha": "4ae2d1ae02dc32f55aedc6a7c3b0d2861cfe7ae5",
     "build_id": "sse-steam-1-7-104",
     "compiler_pins_sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf",
     "conclusion": "success",
@@ -51,7 +51,7 @@
       "machine": "homelab-podman",
       "os": "linux"
     },
-    "head_sha": "a8f42630ab79253707b239c37e167470620f2a46",
+    "head_sha": "7f9fc97a55979667a3e4766ef85d8d93f084e31b",
     "host_id": "github-windows-native",
     "job": "hash",
     "kind": "pr-check-hash",
@@ -64,10 +64,10 @@
     "recipe_sha256": "b1119bb6d7e96bcd776dd4e4ac598fb74441d25e055ecd1c733a71482655bcfc",
     "result": "hash-match",
     "run_attempt": 1,
-    "run_id": 52599000703,
+    "run_id": 52678651530,
     "rva": "0x997f50",
     "schema": 2,
-    "source_sha256": "642f25a78be214855912d6816ddbca96b0acc8d1c88021bec4cbc20f1272b2e8",
+    "source_sha256": "d5f06380844febe7d427dd1f9527a42c785defbb7dbc3bc212d4b7ac4350335c",
     "status": "pass",
     "symbols": [
       "?Begin@World@MapCameraStates@@UEAAXXZ"
@@ -103,7 +103,7 @@
         "candidate": {
           "code_section_sha256": "6ffabb5967bb19d38690e1e0adff66ea3ccc5e8e702d1ca7c4322a18dae46665",
           "code_sections": 2,
-          "object_sha256": "63fdb20f90698f14a4ba2324d18f3002af1e861374aa3e8404e3aaa3d37691ed"
+          "object_sha256": "b2df50d20f2c39948d0bf3492df89a05e490a758a21982501cf86b92cd4cfc35"
         },
         "comparator": {
           "source_sha256": "6bf71d89b21ea1da2659302269501becec45984942f017f52a1b71d339d08e46",
@@ -190,7 +190,7 @@
         "result": "pass",
         "source": {
           "path": "reconstruction/skyrim/camera/World_997f50.cpp",
-          "source_revision": "642f25a78be214855912d6816ddbca96b0acc8d1c88021bec4cbc20f1272b2e8"
+          "source_revision": "d5f06380844febe7d427dd1f9527a42c785defbb7dbc3bc212d4b7ac4350335c"
         },
         "symbol_map_sha256": "982a9eca3732b26cbc17d54cfbb3a846c6e6216f021022188917a888ad70b70d",
         "target": {
@@ -203,7 +203,7 @@
   ],
   "source": {
     "compiled": "reconstruction/skyrim/camera/World_997f50.cpp",
-    "digest": "642f25a78be214855912d6816ddbca96b0acc8d1c88021bec4cbc20f1272b2e8",
+    "digest": "d5f06380844febe7d427dd1f9527a42c785defbb7dbc3bc212d4b7ac4350335c",
     "digest_method": "tu-sha256-v2",
     "translation_unit": [
       "reconstruction/bscore/MemoryManager.h",
