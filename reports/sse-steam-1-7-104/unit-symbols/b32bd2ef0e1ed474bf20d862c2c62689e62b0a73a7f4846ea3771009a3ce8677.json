@@ -1,0 +1,89 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "__CxxFrameHandler3": {
+      "rva": 22714324,
+      "size": null
+    },
+    "__std_terminate": {
+      "rva": 22714318,
+      "size": 6
+    },
+    "??0NiPSysEmitterCtlr@@QEAA@XZ": {
+      "rva": 16366192,
+      "size": 85
+    },
+    "??0NiPSysModifierCtlr@@QEAA@XZ": {
+      "rva": 16387312,
+      "size": null
+    },
+    "??_7NiPSysEmitterCtlr@@6B@": {
+      "rva": 27652136,
+      "size": null
+    },
+    "??1NiPSysModifierCtlr@@UEAA@XZ": {
+      "rva": 16386736,
+      "size": null
+    },
+    "??1?$NiPointer@VNiInterpolator@@@@QEAA@XZ": {
+      "rva": 16101376,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "__CxxFrameHandler3",
+        "rva": "0x15a97d4",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "__std_terminate",
+        "rva": "0x15a97ce",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??0NiPSysEmitterCtlr@@QEAA@XZ",
+        "rva": "0xf9ba70",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??0NiPSysModifierCtlr@@QEAA@XZ",
+        "rva": "0xfa0cf0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??_7NiPSysEmitterCtlr@@6B@",
+        "rva": "0x1a5f028",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??1NiPSysModifierCtlr@@UEAA@XZ",
+        "rva": "0xfa0ab0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??1?$NiPointer@VNiInterpolator@@@@QEAA@XZ",
+        "rva": "0xf5b000",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}
