@@ -24,7 +24,7 @@ extern const char g_flag400019e3a30[];        // data at 0x19e3a30
 extern const char g_wildcard19e3a80[];        // data at 0x19e3a80
 extern const char g_noCondition19e3aa0[];     // data at 0x19e3aa0
 
-// An owned text.
+// An owned text. Declared again: the merged headers with this class bring another hkArray or hkReferencedObject.
 class hkStringPtr
 {
 public:

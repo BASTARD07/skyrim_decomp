@@ -48,7 +48,7 @@ bool hkbStateMachine::isValid(hkStringPtr& a_errorString)
                     line += GetText(states._data[findStateIndex(info.toStateId)]->name);
                     line += g_emptyInterval19e39e0;
                     errors += line.cString();
-                } else if (info.flags & TransitionInfo::kFlag4000) {
+                } else if (info.flags & TransitionInfo::kAbutAtEndOfFromGenerator) {
                     hkStringBuf line(g_from19e3990);
                     line += GetText(state->name);
                     line += g_to19e39a8;

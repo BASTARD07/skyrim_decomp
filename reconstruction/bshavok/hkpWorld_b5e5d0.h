@@ -10,7 +10,7 @@
 // BroadPhaseType, Capabilities, GetType, GetCapabilityDelegate, AddObject1, AddObject2, AddObjectBatch, RemoveObject, a_cap, a_object, a_aabb, a_pairsOut, a_addObjectList, a_addAabbList, a_newPairs, a_collector: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // Implementation, impl, SlabSize, Cur, End, FirstNonLifoEnd, CachedEmptySlab, SlabAllocator, LargeAllocator, InternalAllocator, BlockFree: CRASHLOGGER_PDB(59818@2026.10.24)
 // hkLocalArray: SIBLING(momusdigital/f3_decomp@f5bac1b5, CC0-1.0) STANDIN; the name and what it does, through hkpCharacterProxy_b9f720.h; declared again for the same reason
-// AllocateFromNewSlab, FastAlloc, FastFree, GetStackAllocator, GetBlockSize, FreeStack, localMemory, localCapacity, kDontDeallocate, a, b, removePairs, Functionb5e5d0, unk50, unk010, unk090, unk0A8, unk41C: GUESS(low)
+// AllocateFromNewSlab, FastAlloc, FastFree, GetStackAllocator, GetBlockSize, FreeStack, localMemory, localCapacity, kDontDeallocate, a, b, removePairs, Functionb5e5d0, unk090, unk0A8, unk41C: GUESS(low)
 // UpdateAabbs, RemoveObjectBatch, GetNumObjects, a_removeObjectList, a_delPairsOut, a_objects, a_aabbs, a_numObjects, a_addedPairs, a_removedPairs: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // criticalSection, collisionFilter, criticalOperationsLockCountForPhantoms, broadPhaseUpdateSize, kdTreeManager, autoUpdateTree, hkpTreeWorldManager, hkpPhantom, hkpCollidableCollidableFilter, hkpCollisionFilter: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // setBoundingVolumeData: SYMBOLS(fnv-x360-pdb)
@@ -19,7 +19,9 @@
 // a_ptr, a_numBytes, a_block, a_count, a_capacity, a_phantom, a_pairs, a_numPairs, next, block, aligned: GUESS(low)
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_00920000_o2.cpp:13608 (the array helpers from line 13799 are what hkpCharacterProxy_b9f720.h follows; not opened for this unit; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141520000_8_o2.cpp:213 resembles GetStackAllocator (reported by the origin check, not opened; nothing was adapted from it; CC0-1.0)
-// VertexIndexBuffer, Free, state, unk04, unk10, unk14, size, numVertices, vertices, indices: GUESS(low) STANDIN; as in the merged bshavok/IndexedVertex_b3b540.h
+// VertexIndexBuffer, Free: GUESS(low) STANDIN; as in the merged bshavok/IndexedVertex_b3b540.h
+// unk1F: GUESS(low)
+// min, expansionMin, expansionShift, max, expansionMax, numChildShapeAabbs, capacityChildShapeAabbs, childShapeAabbs, childShapeKeys: CRASHLOGGER_PDB(59818@2026.10.24); the members of hkpCollidable::BoundingVolumeData
 // queueOperation, BaseOperation: SYMBOLS(tesv-2013-map); as in the merged bshavok/hkpWorld_b54b70.h
 // phantoms, simulation, boundingVolumeData, DeallocateInternalArrays, GetType, CalcAabb, AddOverlappingCollidable, IsOverlappingCollidableAdded, RemoveOverlappingCollidable, EnsureDeterministicOrder, Clone, UpdateShapeCollectionFilter, a_aabb: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // RemoveEntityBatch, RemovePhantomBatch, Functionb5e890, Functionb6f8e0, a_entities, a_numEntities, a_phantoms, a_numPhantoms, a_entity, unk018, unk88, unk1A8: GUESS(low)
@@ -257,14 +259,16 @@ class VertexIndexBuffer
 public:
     void Free();  // callee at 0xb3b540
 
-    std::uint32_t state;        // 00
-    std::uint8_t  unk04[0xC];   // 04
-    std::uint32_t unk10;        // 10
-    std::uint8_t  unk14[0xC];   // 14
-    std::uint16_t size;         // 20
-    std::uint16_t numVertices;  // 22
-    void*         vertices;     // 28
-    void*         indices;      // 30
+    std::uint32_t min[3];                   // 00
+    std::uint8_t  expansionMin[3];          // 0C
+    std::uint8_t  expansionShift;           // 0F
+    std::uint32_t max[3];                   // 10
+    std::uint8_t  expansionMax[3];          // 1C
+    std::uint8_t  unk1F;                    // 1F
+    std::uint16_t numChildShapeAabbs;       // 20
+    std::uint16_t capacityChildShapeAabbs;  // 22
+    hkAabbUint32* childShapeAabbs;          // 28
+    std::uint32_t* childShapeKeys;          // 30
 };
 static_assert(sizeof(VertexIndexBuffer) == 0x38, "VertexIndexBuffer size");
 
@@ -282,7 +286,7 @@ public:
     hkpWorld*     world;        // 10
     std::uint64_t userData;     // 18
     hkpCollidable      collidable;          // 20
-    VertexIndexBuffer  boundingVolumeData;  // 50
+    VertexIndexBuffer  boundingVolumeData;  // 50, the end of the collidable, whose view here is shorter
     std::uint8_t       unk88[0x48];         // 88
 };
 static_assert(sizeof(hkpWorldObject) == 0xD0, "hkpWorldObject size");
@@ -291,6 +295,7 @@ static_assert(sizeof(hkpWorldObject) == 0xD0, "hkpWorldObject size");
 class hkpPhantom : public hkpWorldObject
 {
 public:
+    // The slots stand here for their number; the parameters and results are left out.
     virtual void GetType() const;                 // 06
     virtual void CalcAabb(hkAabb& a_aabb);        // 07
     virtual void AddOverlappingCollidable();      // 08

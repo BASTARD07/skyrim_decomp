@@ -9,7 +9,7 @@
 // hkContainerTempAllocator, hkContainerTempAllocator::Allocator: EXE_RTTI
 // hkStringBuf, InlineCharArray, s_alloc, getAllocator, ReserveExactly, GetText, kInlineCapacity: GUESS(low); hkStringBuf::Printf as in the merged hkStringBuf_c01e80.h
 // getLength: GUESS(low)
-// kFlag4000: GUESS(low); named for its value
+// kAbutAtEndOfFromGenerator: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); as in the merged hkbStateMachine_af4a30.h
 // a_array, a_size, a_text, a_format, a_message, a_id, a_description, a_file, a_line, a_storage, data, storage, unk30, unk58: GUESS(low)
 // g_file19e3b18, g_noEvent19e3ad8, g_emptyInterval19e3b40: GUESS(low); message texts in the image, bound by address
 // SetSize: from bshavok/hkArray_bb1150.h; labelled there
@@ -124,7 +124,7 @@ struct hkbStateMachine::TransitionInfo
 
     static constexpr std::uint16_t kUseTriggerInterval = 0x1;
     static constexpr std::uint16_t kUseInitiateInterval = 0x2;
-    static constexpr std::uint16_t kFlag4000 = 0x4000;  // a transition of one state may not carry it
+    static constexpr std::uint16_t kAbutAtEndOfFromGenerator = 0x4000;  // a transition of one state may not carry it
 
     TimeInterval        triggerInterval;    // 00
     TimeInterval        initiateInterval;   // 10

@@ -44,7 +44,7 @@ void hkpWorld::RemoveEntityBatch(hkpEntity** a_entities, std::int32_t a_numEntit
         hkpWorldCallbackUtil::fireEntityRemoved(this, *entity);
         hkpEntityCallbackUtil::fireEntityRemoved(*entity);
         Functionb5e890(*entity);
-        if ((*entity)->boundingVolumeData.vertices) {
+        if ((*entity)->boundingVolumeData.childShapeAabbs) {
             (*entity)->boundingVolumeData.Free();
         }
         if ((*entity)->memSizeAndFlags == 0) {

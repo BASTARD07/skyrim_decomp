@@ -95,7 +95,7 @@ public:
     // Changes to the start state again if that was asked for, then starts the first delayed transition that is due, or the first of all.
     void ApplyDelayedTransitions(const hkbContext& a_context, bool a_applyAll);  // compared: 0xaf7c00
 
-    bool         isValid(class hkStringPtr& a_errorString);  // slot 0x0A; compared: 0xaf2d60
+    bool         isValid(class hkStringPtr& a_errorString);  // the slot of Unk_0A; not const, because the recorded findStateIndex is not; compared: 0xaf2d60
     std::int32_t findStateIndex(std::int32_t a_id);           // callee at 0xaf4a30
     std::int32_t FindStartState(const hkbContext& a_context);                                                                     // callee at 0xaf8d30, declared only
     void GoToState(std::int32_t a_stateID, const hkbContext& a_context, bool a_unk3, bool a_force, bool a_unk5);                  // callee at 0xaf4600, declared only

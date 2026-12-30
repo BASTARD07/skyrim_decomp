@@ -1,10 +1,11 @@
-// Source exposure: mixed (the pinned image listing and its run-time type information; CrashLogger PDB names; community declarations; through hkpWorld_b5e5d0.h, the sources named there, with sibling decompilation code).
+// Source exposure: mixed (the 2013 symbol map, by a label on main; the pinned image listing and its run-time type information; CrashLogger PDB names; community declarations; through hkpWorld_b5e5d0.h, the sources named there, with sibling decompilation code).
 // Code origin: original reconstruction from the pinned image listing; the timer helpers follow the merged bshavok/hkpWorld_b5a190.h.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // hkpSimulation: EXE_RTTI STANDIN; as in the merged bshavok/hkpWorld_b5ded0.h, which cannot be included beside hkpWorld_b5e5d0.h
 // hkContainerTempAllocator, getAllocator, hkTempArray, hkArrayRemoval: GUESS(low) STANDIN; as in the merged bshavok/hkpWorld_b5a190.h and hkArrayRemoval.h, which bring another hkArray
-// hkpWorldCallbackUtil, hkpEntityCallbackUtil: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0) STANDIN; as in the merged bshavok/hkpWorldCallbackUtil_b69d40.h and hkpEntityCallbackUtil_b680b0.h, which bring other views of the classes
-// fireEntityRemoved, firePhantomRemoved: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0)
+// hkpWorldCallbackUtil, hkpWorldCallbackUtil::fireEntityRemoved, hkpWorldCallbackUtil::firePhantomRemoved: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0) STANDIN; as in the merged bshavok/hkpWorldCallbackUtil_b69d40.h, which brings another view of the classes
+// hkpEntityCallbackUtil: SYMBOLS(tesv-2013-map) STANDIN; as in the merged bshavok/hkpEntityCallbackUtil_b680b0.h, which brings another view of the classes
+// hkpEntityCallbackUtil::fireEntityRemoved: GUESS(medium); as there
 // hkpEntity: EXE_RTTI STANDIN; declared here because hkpSaveContactPointsUtil_ba9980.h, a user of hkpWorld_b5e5d0.h, has its own hkpEntity
 // DeallocateInternalArrays: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // RemoveEntityBatch, RemovePhantomBatch, Functionb5e890, Slot01, Slot02, Slot03, Slot04, Slot05, Slot06, Slot07, Slot08, Slot09, Slot0A, Slot0B, Slot0C: GUESS(low)

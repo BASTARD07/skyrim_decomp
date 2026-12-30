@@ -2,9 +2,9 @@
 // Code origin: adapted from the sibling reconstruction of this function
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // hkpEntity, hkpRigidBody, hkpConstraintInstance: EXE_RTTI STANDIN; only what this function needs is declared
-// Clone: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// hkpRigidBody::Clone: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // DeallocateInternalArrays: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// clone: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0)
+// hkaRagdollInstance::clone, hkpConstraintInstance::clone: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0); the names in the comment and in the call of the sibling body named below
 // ClonedBodyMap, clearAndDeallocate, destroy, a_mode, a_allocator, a_entityA, a_entityB: GUESS(low)
 // entities: CRASHLOGGER_PDB(59818@2026.10.24)
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e src/havok/animation/ragdoll/instance/hkaragdollinstance.cpp:420 is adapted in hkaRagdollInstance::clone (CC0-1.0)
