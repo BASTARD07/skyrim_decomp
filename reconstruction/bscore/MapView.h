@@ -9,6 +9,10 @@
 // entryCount: GUESS(low); reset after all chains have been drained
 #pragma once
 
+// Likely the same 25 maps as gamebryo/nimain/NiTMapBaseStub.h: the RemoveAll that its destructors call is bound
+// at the 25 MapView::ClearAll addresses. See also the NiTMapBase template in bssystem/NiStream_ee3980.h.
+// Strong evidence, not proof: identical code is folded, so one address can have several names.
+
 struct WeightedMapNode
 {
     WeightedMapNode* next;

@@ -8,6 +8,9 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140390000_2_f4.cpp:435 resembles BSReadLockGuard::~BSReadLockGuard (found by the origin check when the shared header was split out, without opening that file; whether the original draft used it is not recorded; CC0-1.0)
 #pragma once
 
+// The types here are stand-ins shared by these units, not the project's owner definitions of those types.
+// The CrashLogger layout gives TESObjectREFR size 0xA0; here its last 8 bytes sit in the derived class, ActorBase.
+
 #include <cstddef>
 #include <cstdint>
 
