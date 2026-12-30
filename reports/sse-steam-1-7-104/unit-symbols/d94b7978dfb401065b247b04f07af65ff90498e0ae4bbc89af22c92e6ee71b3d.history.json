@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/d94b7978dfb401065b247b04f07af65ff90498e0ae4bbc89af22c92e6ee71b3d.json",
+  "versions": [
+    {
+      "sha256": "d94b7978dfb401065b247b04f07af65ff90498e0ae4bbc89af22c92e6ee71b3d",
+      "base": null,
+      "added": [
+        "__ImageBase",
+        "?GetRelationshipIndex@@YAHPEAVTESBoundObject@@0@Z",
+        "?relationshipValues@@3PAHA",
+        "?relationshipNames@@3PAPEBDA",
+        "?LogCondition@@YAXPEAXPEBDZZ",
+        "?conditionLogger@@3PEAXEA",
+        "?relationshipLogFormat@@3QBDB",
+        "_tls_index",
+        "?conditionLoggingEnabled@@3_NA",
+        "?GetRelationshipRank@ConditionFunctions@@SA_NPEAVTESObjectREFR@@0PEAXPEAN@Z"
+      ]
+    }
+  ]
+}

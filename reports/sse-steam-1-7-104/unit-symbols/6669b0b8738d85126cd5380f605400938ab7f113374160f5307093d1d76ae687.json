@@ -1,0 +1,78 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "?HasOwnerAccess@TESObjectCELL@@SA_NPEAVTESNPC@@PEAVTESForm@@H@Z": {
+      "rva": 2865568,
+      "size": 193
+    },
+    "?g_player3230778@@3PEAVPlayerCharacter@@EA": {
+      "rva": 52627320,
+      "size": null
+    },
+    "?GetActorBase@PlayerCharacter@@QEAAPEAVTESNPC@@XZ": {
+      "rva": 6937808,
+      "size": null
+    },
+    "?Function3a4e80@TESNPC@@QEBAHPEAV1@@Z": {
+      "rva": 3821184,
+      "size": null
+    },
+    "?Function1dd650@TESActorBaseData@@QEBACPEBVTESFaction@@_N@Z": {
+      "rva": 1955408,
+      "size": null
+    },
+    "?Function75b060@PlayerCharacter@@QEBAHPEAVTESFaction@@@Z": {
+      "rva": 7712864,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "?HasOwnerAccess@TESObjectCELL@@SA_NPEAVTESNPC@@PEAVTESForm@@H@Z",
+        "rva": "0x2bb9a0",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_player3230778@@3PEAVPlayerCharacter@@EA",
+        "rva": "0x3230778",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?GetActorBase@PlayerCharacter@@QEAAPEAVTESNPC@@XZ",
+        "rva": "0x69dcd0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Function3a4e80@TESNPC@@QEBAHPEAV1@@Z",
+        "rva": "0x3a4e80",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Function1dd650@TESActorBaseData@@QEBACPEBVTESFaction@@_N@Z",
+        "rva": "0x1dd650",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Function75b060@PlayerCharacter@@QEBAHPEAVTESFaction@@@Z",
+        "rva": "0x75b060",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

@@ -5,7 +5,8 @@
 // ImageSpaceEffectNoise: EXE_RTTI
 // ImageSpaceEffect, ImageSpaceEffectNoise::ImageSpaceEffectNoise: CRASHLOGGER_PDB(59818@2026.10.24); ImageSpaceEffect::ctor and ImageSpaceEffectNoise::ctor
 // textures, p, bIsLoaded: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
-// NiPoint3, x, y, z: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// x, y, z: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// NiPoint3: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); through gamebryo/nimain/NiPoint3_f23b90.h
 // TextureArray, NoiseTexture, NoiseTextureState, noiseTextures, texture, state, unk00, unk04, unk08, unk0C, unk18, unk310, kPermutation, g_noiseEffect, g_noisePoint0, g_noisePoint1, g_noisePoint2, g_noisePoint3, g_noisePoint4: GUESS(low)
 // SetSize: GUESS(low); the call that sizes the member textures in Fallout 4, where its type is an engine array
 // active, effects, effectParams, effectInputs: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); members of ImageSpaceEffect
@@ -15,14 +16,7 @@
 
 #include <cstddef>
 #include <cstdint>
-
-class NiPoint3
-{
-public:
-    float x;  // 0
-    float y;  // 4
-    float z;  // 8
-};
+#include "../gamebryo/nimain/NiPoint3_f23b90.h"
 
 // An engine array of plain values.
 template <class T>

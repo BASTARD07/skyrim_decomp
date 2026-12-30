@@ -3,13 +3,14 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // GrenadeProjectile, LaunchData, Projectile_7f9ae0: EXE_RTTI STANDIN; Projectile_7f9ae0 is a view of Projectile, which an included header declares without members
 // LaunchData::origin, LaunchData::contactNormal, LaunchData::projectileBase, LaunchData::shooter, LaunchData::combatController, LaunchData::weaponSource, LaunchData::ammoSource, LaunchData::angleZ, LaunchData::angleX, LaunchData::unk50, LaunchData::desiredTarget, LaunchData::unk60, LaunchData::unk64, LaunchData::parentCell, LaunchData::spell, LaunchData::castingSource, LaunchData::enchantItem, LaunchData::poison, LaunchData::area, LaunchData::power, LaunchData::scale: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// LaunchData::alwaysHit, LaunchData::noDamageOutsideCombat, LaunchData::autoAim, LaunchData::chainShatter, LaunchData::useOrigin, LaunchData::deferInitialization, LaunchData::forceConeOfFire, NiPoint3, NiPoint3::x, NiPoint3::y, NiPoint3::z, SetActorCause, ActorCause, ActorCause::actor, ActorCause::origin, ActorCause::actorCauseID, ActorCause::refCount, Actor, BGSProjectile, kGrenade, desiredTarget, explosionTimer, flags, Manager: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// LaunchData::alwaysHit, LaunchData::noDamageOutsideCombat, LaunchData::autoAim, LaunchData::chainShatter, LaunchData::useOrigin, LaunchData::deferInitialization, LaunchData::forceConeOfFire, SetActorCause, ActorCause, ActorCause::actor, ActorCause::origin, ActorCause::actorCauseID, ActorCause::refCount, Actor, BGSProjectile, kGrenade, desiredTarget, explosionTimer, flags, Manager: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// NiPoint3: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); through gamebryo/nimain/NiPoint3_f23b90.h
 // QueueModelLoads: CRASHLOGGER_PDB(59818@2026.10.24)
 // Launch, AddProjectile, GetHandle, IsQueued, kUnk400, kQueued, kTypeMask, kActorForm, kMemContext, kNoCastingSource, flagsAndTypes, g_projectileManager21a36d0, g_explosionTimer20a6548, g_zeroPoint331c458: GUESS(low)
-// a_base, a_shooter, a_target, a_weapon, a_data, a_size, a_cause, a_subject, a_projectile, a_object, a_rhs, context, projectile, launch, actor, unk members, Slot01 to Slot4F: GUESS(low)
+// a_base, a_shooter, a_target, a_weapon, a_data, a_size, a_cause, a_subject, a_projectile, a_object, context, projectile, launch, actor, unk members, Slot01 to Slot4F: GUESS(low)
 // TESForm, TESObjectREFR, RefHandle, RefHandleCreator, AutoMemContext, MemoryManager: from the included headers, labelled there
-// Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_008e0000_o2.cpp:22380 resembles NiPoint3::operator= (found by the origin check; nothing was adapted from it; CC0-1.0)
-// Sibling source: momusdigital/f4_decomp@ac7151ed include/NiPoint3.h:54 resembles NiPoint3::operator= (found by the origin check; nothing was adapted from it; CC0-1.0)
+// Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_008e0000_o2.cpp:22380 resembles NiPoint3::operator= (found by the origin check; nothing was adapted from it; CC0-1.0); NiPoint3 is in the included gamebryo/nimain/NiPoint3_f23b90.h
+// Sibling source: momusdigital/f4_decomp@ac7151ed include/NiPoint3.h:54 resembles NiPoint3::operator= (found by the origin check; nothing was adapted from it; CC0-1.0); NiPoint3 is in the included gamebryo/nimain/NiPoint3_f23b90.h
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140110000_5_o2.cpp:58 resembles GetHandle (found by the origin check; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_004a0000_o2.cpp:42048 resembles operator new (found by the origin check; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_14207d3d0.cpp:26 resembles operator new (found by the origin check; nothing was adapted from it; CC0-1.0)
@@ -21,6 +22,7 @@
 #include "RefHandleCreator_17e640.h"
 #include "bscore/AutoMemContext.h"
 #include "bscore/MemoryManager.h"
+#include "../../gamebryo/nimain/NiPoint3_f23b90.h"
 
 class AlchemyItem;
 class CombatController;
@@ -29,24 +31,6 @@ class MagicItem;
 class TESAmmo;
 class TESObjectCELL;
 class TESObjectWEAP;
-
-class NiPoint3
-{
-public:
-    NiPoint3() {}
-    NiPoint3(const NiPoint3& a_rhs) : x(a_rhs.x), y(a_rhs.y), z(a_rhs.z) {}
-    NiPoint3& operator=(const NiPoint3& a_rhs)
-    {
-        x = a_rhs.x;
-        y = a_rhs.y;
-        z = a_rhs.z;
-        return *this;
-    }
-
-    float x;  // 00
-    float y;  // 04
-    float z;  // 08
-};
 
 extern const NiPoint3 g_zeroPoint331c458;       // data at 0x331c458
 extern float          g_explosionTimer20a6548;  // data at 0x20a6548; a guess from the member that takes it

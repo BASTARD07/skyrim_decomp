@@ -8,13 +8,13 @@
 // Slot<number>, unk<offset>, fAngleTolerance, fDefaultAngleTolerance, kDegToRad, g_pathing31df208, abUnknown: GUESS(low); names chosen here
 // ActorMover::RequestRotateActorToPoint, arTarget, FACE_TARGET_POINT, FACE_TARGET_POINT_IN_AIR: GUESS(low); named after what the compared function does with them
 // GetPolarAngle: CRASHLOGGER_PDB(59818@2026.10.24); the name of the accepted unit gamebryo/nimain/NiPoint3_edbdc0.cpp
-// BSHandleRefObject, parentCell, MagicTarget, ActorValueOwner, ActorState, actorState1, actorState2, ActorState1, sitSleepState, flyState, TESObjectCELL, lifeState, knockState, meleeAttackState, FLY_STATE and its values: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// parentCell, MagicTarget, ActorValueOwner, ActorState, actorState1, actorState2, ActorState1, sitSleepState, flyState, TESObjectCELL, lifeState, knockState, meleeAttackState, FLY_STATE and its values: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// BSHandleRefObject: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through skyrim_shared/refs/BSHandleRefObject.h
 // NiPoint3::operator-, GetLocation: GUESS(low); inline helpers written here
 // MemoryManager: from bscore/MemoryManager.h, labelled there
 // AutoMemContext: from bscore/AutoMemContext.h, labelled there
 // BSFixedString: from bscore/BSFixedString.h, labelled there
-// Setting: CRASHLOGGER_PDB(59818@2026.10.24)
-// fValue, pName: GUESS(low)
+// Setting: EXE_RTTI STANDIN; through skyrim/ai/combat/Setting.h
 // Sibling source: momusdigital/f4_decomp@ac7151ed include/NiPoint3.h:54 holds the same helper as NiPoint3::operator= (as recorded in ActorMover_790c30.h; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_140404b30.cpp:57 holds the same helper as BSTSmartPointer::~BSTSmartPointer (as recorded in ActorMover_790c30.h; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_1405416b0.cpp:34 holds the same helper as BSTSmartPointer::Release (as recorded in ActorMover_790c30.h; CC0-1.0)
@@ -45,6 +45,8 @@
 #include "bscore/BSFixedString.h"
 #include "bscore/MemoryManager.h"
 #include "../../../skyrim_shared/forms/TESForm.h"
+#include "../combat/Setting.h"
+#include "../../../skyrim_shared/refs/BSHandleRefObject.h"
 
 class NiPoint3
 {
@@ -236,15 +238,6 @@ public:
 
 static_assert(sizeof(TESForm) == 0x20, "TESForm size");
 
-// Counts the handles to a placed thing.
-class BSHandleRefObject
-{
-public:
-    virtual ~BSHandleRefObject();
-
-    std::uint64_t unk08;  // 08
-};
-
 class TESObjectCELL;
 
 // Something that is placed in the world.
@@ -426,18 +419,6 @@ public:
     const BSTSmartPointer<MovementControllerNPC>& QMovementControllerNPC() const;  // external: 0x6a51b0
 };
 
-// A setting of the game that holds a number.
-class Setting
-{
-public:
-    virtual ~Setting();
-
-    float GetFloat() const { return fValue; }
-
-    float fValue;         // 08
-    std::uint32_t unk0C;  // 0C
-    const char* pName;    // 10
-};
 static_assert(sizeof(Setting) == 0x18, "Setting size");
 
 extern Setting fDefaultAngleTolerance;  // external: 0x20a0e90, in degrees

@@ -26,9 +26,11 @@
           "/Gy",
           "/showIncludes"
         ],
-        "object_sha256": "0bc56581efd70df00430cbe2cd1c5bccaf09fa3a90802a8c62098b7ef7791405",
+        "object_sha256": "1f998f5b90dcf51f336e8c59a2c2b198ea852e10bef6689696691d8ec83b3eb2",
         "opened_equals_closure": true,
         "repository_files_opened": [
+          "reconstruction/bscore/BSReadWriteLock.h",
+          "reconstruction/bscore/BSTEventSink.h",
           "reconstruction/skyrim_shared/actors/TESForm_2b67f0.h",
           "reconstruction/skyrim_shared/pathfinding/NavMeshObstacleManager_4d0ad0.cpp",
           "reconstruction/skyrim_shared/pathfinding/NavMeshObstacleManager_4d0ad0.h"
@@ -37,7 +39,7 @@
     }
   },
   "ci_confirmation": {
-    "base_sha": "eb41166450344c491ec1e7266546a8931fe672fe",
+    "base_sha": "ad0f6399fca37aad58d2a04e4c3c776213f80010",
     "build_id": "sse-steam-1-7-104",
     "compiler_pins_sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf",
     "conclusion": "success",
@@ -48,7 +50,7 @@
       "machine": "homelab-podman",
       "os": "linux"
     },
-    "head_sha": "1524cd5bc2cf7759af3b7f28f8b771715e3aa0c5",
+    "head_sha": "38ec057f5905657165767a5c56b9389fdc3789d5",
     "host_id": "github-windows-native",
     "job": "hash",
     "kind": "pr-check-hash",
@@ -61,10 +63,10 @@
     "recipe_sha256": "923a7ef7ea6d9792a66669014f059f40af29e111b065f2ae6b0a6835d7f4e838",
     "result": "hash-match",
     "run_attempt": 1,
-    "run_id": 52673614991,
+    "run_id": 52777302655,
     "rva": "0x4d0ad0",
     "schema": 2,
-    "source_sha256": "5e54c8f9b1e1fbe8804006e1426709f4b1730042ae0fd0a5aa724f131bf3ebe6",
+    "source_sha256": "4364afbed98829a386d00f390215febbee24aa7dab2f1a28621ae64ca8acb4e9",
     "status": "pass",
     "symbols": [
       "?ProcessEvent@NavMeshObstacleManager@@UEAA?AW4BSEventNotifyControl@@PEBUCellAttachDetachEvent@@PEAV?$BSTEventSource@UCellAttachDetachEvent@@@@@Z"
@@ -100,7 +102,7 @@
         "candidate": {
           "code_section_sha256": "cb89ab0a92085a610bf7f31832bfda8e9a8ccf9e06fbe917f31917ba6a3b42ca",
           "code_sections": 7,
-          "object_sha256": "0bc56581efd70df00430cbe2cd1c5bccaf09fa3a90802a8c62098b7ef7791405"
+          "object_sha256": "1f998f5b90dcf51f336e8c59a2c2b198ea852e10bef6689696691d8ec83b3eb2"
         },
         "comparator": {
           "source_sha256": "6bf71d89b21ea1da2659302269501becec45984942f017f52a1b71d339d08e46",
@@ -207,7 +209,7 @@
         "result": "pass",
         "source": {
           "path": "reconstruction/skyrim_shared/pathfinding/NavMeshObstacleManager_4d0ad0.cpp",
-          "source_revision": "5e54c8f9b1e1fbe8804006e1426709f4b1730042ae0fd0a5aa724f131bf3ebe6"
+          "source_revision": "4364afbed98829a386d00f390215febbee24aa7dab2f1a28621ae64ca8acb4e9"
         },
         "symbol_map_sha256": "8d87f0f23e7daed8aab881bb689330c84191cc8d3c2c34be2bd0c18a0f0e97f6",
         "target": {
@@ -220,9 +222,11 @@
   ],
   "source": {
     "compiled": "reconstruction/skyrim_shared/pathfinding/NavMeshObstacleManager_4d0ad0.cpp",
-    "digest": "5e54c8f9b1e1fbe8804006e1426709f4b1730042ae0fd0a5aa724f131bf3ebe6",
+    "digest": "4364afbed98829a386d00f390215febbee24aa7dab2f1a28621ae64ca8acb4e9",
     "digest_method": "tu-sha256-v2",
     "translation_unit": [
+      "reconstruction/bscore/BSReadWriteLock.h",
+      "reconstruction/bscore/BSTEventSink.h",
       "reconstruction/skyrim_shared/actors/TESForm_2b67f0.h",
       "reconstruction/skyrim_shared/pathfinding/NavMeshObstacleManager_4d0ad0.cpp",
       "reconstruction/skyrim_shared/pathfinding/NavMeshObstacleManager_4d0ad0.h"
