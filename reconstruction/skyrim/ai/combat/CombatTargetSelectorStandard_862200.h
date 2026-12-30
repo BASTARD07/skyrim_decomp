@@ -3,9 +3,10 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // CombatTargetSelectorStandard, CombatTargetSelector, CombatObject, TESForm, Actor: EXE_RTTI
 // AITimer, AITimer::LoadGame, BGSLoadGameBuffer::LoadDataEndian: CRASHLOGGER_PDB(59818@2026.10.24)
-// NiRefObject, NiRefObject::DeleteThis, CombatObject::GetObjectType, CombatObject::SaveGame, CombatObject::LoadGame, CombatTargetSelector::LoadGame, CombatTargetSelectorStandard::LoadGame, BGSLoadGameBuffer, FormID, TESForm::LookupByID, AITimer::aiTimer, AITimer::timer: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// CombatObject::GetObjectType, CombatObject::SaveGame, CombatObject::LoadGame, CombatTargetSelector::LoadGame, CombatTargetSelectorStandard::LoadGame, BGSLoadGameBuffer, FormID, TESForm::LookupByID, AITimer::aiTimer, AITimer::timer: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// NiRefObject: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through declarations/NiRefObject.h
 // BGSLoadGameBuffer::ReadSavedFormID, BGSLoadGameBuffer::ReadFormAs, BGSLoadGameBuffer::LoadValue: GUESS(low); after the names of the merged unit CombatArea_80e7f0.h
-// NiRefObject::refCount, NiRefObject::unk0C, TESForm::unk08, Actor::unk20, Actor::refCount, Actor::kRefCountMask: GUESS(low)
+// TESForm::unk08, Actor::unk20, Actor::refCount, Actor::kRefCountMask: GUESS(low)
 // ActorHandle: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // ActorHandle::handle, g_invalidHandle219e55c, CreateHandle17e4b0, a_out, a_actor, a_buffer, a_id, a_data, a_size, a_swapSize, a_value: GUESS(low)
 // CombatTargetSelector::unk10, CombatTargetSelector::target, CombatTargetSelector::unk1C, CombatTargetSelector::unk20, CombatTargetSelectorStandard::unk28: GUESS(low); the base's load (0x861e80) is inlined here
@@ -14,6 +15,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include "../../../declarations/NiRefObject.h"
 
 using FormID = std::uint32_t;
 
@@ -89,16 +91,6 @@ struct AITimer
 
     float aiTimer;  // 00
     float timer;    // 04
-};
-
-class NiRefObject
-{
-public:
-    virtual ~NiRefObject();     // 00
-    virtual void DeleteThis();  // 01
-
-    long          refCount;  // 08
-    std::uint32_t unk0C;     // 0C
 };
 
 class CombatObject : public NiRefObject

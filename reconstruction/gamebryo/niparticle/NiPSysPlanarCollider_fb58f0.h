@@ -1,11 +1,12 @@
 // Source exposure: mixed (CommonLibSSE-NG declarations; the pinned image listing; the Fallout 4 sibling decompilation).
 // Code origin: adapted from the Fallout 4 decompilation, with types, offsets and calls from the pinned image listing.
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141c70000_5_f4.cpp:189
-// Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_008e0000_o2.cpp:22380 (similar body: NiPoint3::operator=)
-// Sibling source: momusdigital/f4_decomp@ac7151ed include/NiPoint3.h:54 (similar body: NiPoint3::operator=)
+// Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_008e0000_o2.cpp:22380 (similar body: NiPoint3::operator=); NiPoint3 is in the included gamebryo/nimain/NiPoint3_f23b90.h
+// Sibling source: momusdigital/f4_decomp@ac7151ed include/NiPoint3.h:54 (similar body: NiPoint3::operator=); NiPoint3 is in the included gamebryo/nimain/NiPoint3_f23b90.h
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141c70000_5_f4.cpp:170 (similar body: NiPSysPlanarCollider::operator new, operatornew in the origin check)
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// NiPSysPlanarCollider, NiPSysCollider, NiPSysColliderManager, NiPSysSpawnModifier, NiPoint3: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// NiPSysPlanarCollider, NiPSysCollider, NiPSysColliderManager, NiPSysSpawnModifier: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// NiPoint3: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); through gamebryo/nimain/NiPoint3_f23b90.h
 // CopyMembers, colliderObject, width, height, xAxis, yAxis: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // collisionPoint, collisionTime, manager, next, g_unitXPoint20ced48, g_unitY20ced58: GUESS(low)
 // NiObject::CreateClone: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); declared in NiObject there
@@ -19,29 +20,12 @@
 #include "bscore/MemoryManager.h"
 #include "gamebryo/nianimation/NiInterpolator.h"
 #include "gamebryo/nimain/NiPointer_f15600.h"
+#include "../nimain/NiPoint3_f23b90.h"
 
 class NiAVObject;
 class NiPSysColliderManager;
 class NiPSysSpawnModifier;
 
-class NiPoint3
-{
-public:
-    NiPoint3() {}
-    NiPoint3(const NiPoint3& a_other) : x(a_other.x), y(a_other.y), z(a_other.z) {}
-
-    NiPoint3& operator=(const NiPoint3& a_other)
-    {
-        x = a_other.x;
-        y = a_other.y;
-        z = a_other.z;
-        return *this;
-    }
-
-    float x;  // 00
-    float y;  // 04
-    float z;  // 08
-};
 static_assert(sizeof(NiPoint3) == 0xC, "NiPoint3 size");
 
 extern const NiPoint3 g_unitXPoint20ced48;  // the direction of the X axis

@@ -1,0 +1,89 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "?AddLeaf@hkAabbTree16_1138490@@QEAAIAEBUAabb_113bc40@@_K@Z": {
+      "rva": 18028832,
+      "size": 321
+    },
+    "?g_quantMax_113bc40@@3T__m128@@B": {
+      "rva": 34366960,
+      "size": null
+    },
+    "?g_quantZero_113bc40@@3T__m128@@B": {
+      "rva": 26977904,
+      "size": null
+    },
+    "?AddNode@?$hkAabbTreeNodePool_1137d80@UhkAabbTreeAabb16@hkAabbTreeData@@I@@QEAAIPEAPEAUNode@?$hkAabbTree@UhkAabbTreeAabb16@hkAabbTreeData@@I@@PEBIAEBU23@@Z": {
+      "rva": 18047744,
+      "size": null
+    },
+    "?FindNode@hkAabbTreeNodePool_1131920@@QEAAPEAUNode@?$hkAabbTree@UhkAabbTreeAabb16@hkAabbTreeData@@I@@I@Z": {
+      "rva": 18046528,
+      "size": null
+    },
+    "?TakeNode@hkAabbTreeNodePool_1131920@@QEAAPEAUNode@?$hkAabbTree@UhkAabbTreeAabb16@hkAabbTreeData@@I@@PEAPEAU23@PEBIPEAI@Z": {
+      "rva": 18047360,
+      "size": null
+    },
+    "?LinkLeaf@hkAabbTree16_1138490@@AEAAXIII@Z": {
+      "rva": 18030784,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "?AddLeaf@hkAabbTree16_1138490@@QEAAIAEBUAabb_113bc40@@_K@Z",
+        "rva": "0x1131920",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_quantMax_113bc40@@3T__m128@@B",
+        "rva": "0x20c65f0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_quantZero_113bc40@@3T__m128@@B",
+        "rva": "0x19ba670",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?AddNode@?$hkAabbTreeNodePool_1137d80@UhkAabbTreeAabb16@hkAabbTreeData@@I@@QEAAIPEAPEAUNode@?$hkAabbTree@UhkAabbTreeAabb16@hkAabbTreeData@@I@@PEBIAEBU23@@Z",
+        "rva": "0x1136300",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?FindNode@hkAabbTreeNodePool_1131920@@QEAAPEAUNode@?$hkAabbTree@UhkAabbTreeAabb16@hkAabbTreeData@@I@@I@Z",
+        "rva": "0x1135e40",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?TakeNode@hkAabbTreeNodePool_1131920@@QEAAPEAUNode@?$hkAabbTree@UhkAabbTreeAabb16@hkAabbTreeData@@I@@PEAPEAU23@PEBIPEAI@Z",
+        "rva": "0x1136180",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?LinkLeaf@hkAabbTree16_1138490@@AEAAXIII@Z",
+        "rva": "0x11320c0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

@@ -1,8 +1,9 @@
 // Source exposure: mixed (names and the body shape from the sibling momusdigital/f4_decomp@ac7151ed; community declarations; CrashLogger PDB names; RTTI names; the pinned image listing; through TESCondition.h and BSPointerHandleLookup.h, what their headers name).
 // Code origin: adapted from the sibling momusdigital/f4_decomp@ac7151ed; CheckDisplacementSpellOnTarget and the class views are written from the listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// ActiveEffect, TESObjectREFR, Actor, Setting, MagicItem, FindAppropriateDisplaceEffect: EXE_RTTI
-// ActiveEffect::caster, ::spell, ::effect, ::target, ::displacementSpell, ::elapsedSeconds, ::flags, ::conditionStatus, kHasConditions, kFalse, kTrue, Effect::conditions, MagicTarget, AddTarget, GetTargetStatsObject, VisitEffects, ForEachActiveEffectVisitor, Accept, ForEachResult, kStop, kContinue, Setting, data, f, name, Effect: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// ActiveEffect, TESObjectREFR, Actor, MagicItem, FindAppropriateDisplaceEffect: EXE_RTTI
+// Setting: EXE_RTTI STANDIN; through skyrim/ai/combat/Setting.h
+// ActiveEffect::caster, ::spell, ::effect, ::target, ::displacementSpell, ::elapsedSeconds, ::flags, ::conditionStatus, kFalse, kTrue, Effect::conditions, MagicTarget, AddTarget, GetTargetStatsObject, VisitEffects, ForEachActiveEffectVisitor, Accept, ForEachResult, kStop, kContinue, data, f, Effect: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // ActiveEffect::RefreshConditionState: STANDIN GUESS(low); the name of the merged unit skyrim/magic/ActiveEffect_5bb6c0.h, which declares it without arguments while this unit declares it with two, a_delta and a_forceUpdate, as the listing passes them; the CrashLogger table has EvaluateConditions_Impl
 // a_delta, a_forceUpdate: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // ActiveEffect::CheckDisplacementSpellOnTarget, ::GetFlag, ConditionStatus, kNotAvailable: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
@@ -16,6 +17,7 @@
 #include "skyrim_shared/conditions/TESCondition.h"
 #include "skyrim_shared/refs/BSPointerHandleLookup.h"
 #include "../forms/TESForm.h"
+#include "../../skyrim/ai/combat/Setting.h"
 
 class ActiveEffect;
 class MagicItem;
@@ -28,23 +30,6 @@ namespace BSContainer
         kContinue = 1
     };
 }
-
-// A partial view of a setting of the game's configuration.
-class Setting
-{
-public:
-    virtual ~Setting();
-
-    // The value, read here as a number with a fraction.
-    union Data
-    {
-        float f;
-        std::int32_t i;
-    };
-
-    Data data;         // 08
-    const char* name;  // 10
-};
 
 // The time between two looks at the conditions of a running effect, in seconds.
 extern Setting g_activeEffectConditionUpdateInterval;  // external: 0x20ab898

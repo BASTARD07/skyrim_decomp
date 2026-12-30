@@ -26,9 +26,10 @@
           "/Gy",
           "/showIncludes"
         ],
-        "object_sha256": "e08711b7d100e71fc919c5ddfb8e896f88ee0e2ea104abd426d5e8203da737d7",
+        "object_sha256": "f6025037e242fe4dc82f0115b91a6194f87a5417f33efa344e772ab5b880103c",
         "opened_equals_closure": true,
         "repository_files_opened": [
+          "reconstruction/bscore/BSTEventSink.h",
           "reconstruction/skyrim/interface/GFxMovieView_901020.h",
           "reconstruction/skyrim/interface/LockpickingMenu_94d580.cpp",
           "reconstruction/skyrim/interface/LockpickingMenu_94d580.h"
@@ -37,7 +38,7 @@
     }
   },
   "ci_confirmation": {
-    "base_sha": "eb41166450344c491ec1e7266546a8931fe672fe",
+    "base_sha": "ad0f6399fca37aad58d2a04e4c3c776213f80010",
     "build_id": "sse-steam-1-7-104",
     "compiler_pins_sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf",
     "conclusion": "success",
@@ -48,7 +49,7 @@
       "machine": "homelab-podman",
       "os": "linux"
     },
-    "head_sha": "1524cd5bc2cf7759af3b7f28f8b771715e3aa0c5",
+    "head_sha": "38ec057f5905657165767a5c56b9389fdc3789d5",
     "host_id": "github-windows-native",
     "job": "hash",
     "kind": "pr-check-hash",
@@ -61,10 +62,10 @@
     "recipe_sha256": "923a7ef7ea6d9792a66669014f059f40af29e111b065f2ae6b0a6835d7f4e838",
     "result": "hash-match",
     "run_attempt": 1,
-    "run_id": 52673614991,
+    "run_id": 52777302655,
     "rva": "0x94d580",
     "schema": 2,
-    "source_sha256": "7e069634db32853d02ff27b46a6fe854f94c14bcb7b67700bd51b341daf257ed",
+    "source_sha256": "96f78af8374ea3a48fae2fdca5c55dce75deced9898c4d720506edfa21b28f2d",
     "status": "pass",
     "symbols": [
       "?PostDisplay@LockpickingMenu@@UEAAXXZ"
@@ -100,7 +101,7 @@
         "candidate": {
           "code_section_sha256": "38746eebdb68c292c03d67c701101a7399512d353b8292a24265eb19427ea39a",
           "code_sections": 1,
-          "object_sha256": "e08711b7d100e71fc919c5ddfb8e896f88ee0e2ea104abd426d5e8203da737d7"
+          "object_sha256": "f6025037e242fe4dc82f0115b91a6194f87a5417f33efa344e772ab5b880103c"
         },
         "comparator": {
           "source_sha256": "6bf71d89b21ea1da2659302269501becec45984942f017f52a1b71d339d08e46",
@@ -163,7 +164,7 @@
         "result": "pass",
         "source": {
           "path": "reconstruction/skyrim/interface/LockpickingMenu_94d580.cpp",
-          "source_revision": "7e069634db32853d02ff27b46a6fe854f94c14bcb7b67700bd51b341daf257ed"
+          "source_revision": "96f78af8374ea3a48fae2fdca5c55dce75deced9898c4d720506edfa21b28f2d"
         },
         "symbol_map_sha256": "d7c861b9c743d451bbdb43a13395144d3db89da5df43c444e75c17af73bf7098",
         "target": {
@@ -176,9 +177,10 @@
   ],
   "source": {
     "compiled": "reconstruction/skyrim/interface/LockpickingMenu_94d580.cpp",
-    "digest": "7e069634db32853d02ff27b46a6fe854f94c14bcb7b67700bd51b341daf257ed",
+    "digest": "96f78af8374ea3a48fae2fdca5c55dce75deced9898c4d720506edfa21b28f2d",
     "digest_method": "tu-sha256-v2",
     "translation_unit": [
+      "reconstruction/bscore/BSTEventSink.h",
       "reconstruction/skyrim/interface/GFxMovieView_901020.h",
       "reconstruction/skyrim/interface/LockpickingMenu_94d580.cpp",
       "reconstruction/skyrim/interface/LockpickingMenu_94d580.h"

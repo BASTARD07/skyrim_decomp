@@ -18,6 +18,22 @@
       "best_code": {
         "kind": "none"
       }
+    },
+    {
+      "category": "register-schedule",
+      "tried": [
+        "Tried do-while and while loops, an early failure return, and reading the type and size from either the file or the current header."
+      ],
+      "still_differs": "The loop and all branches agree. MSVC assigns the file and current header to the opposite pair of registers.",
+      "suspected_cause": "Continuing on successful SeekNextForm and returning false on failure preserves the shared loop test. Local register allocation still depends on header access.",
+      "best_similarity": 78.19,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
     }
   ]
 }

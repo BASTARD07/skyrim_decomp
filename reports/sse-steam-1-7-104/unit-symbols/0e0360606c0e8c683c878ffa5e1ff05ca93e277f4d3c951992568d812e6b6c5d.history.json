@@ -1,0 +1,29 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/0e0360606c0e8c683c878ffa5e1ff05ca93e277f4d3c951992568d812e6b6c5d.json",
+  "versions": [
+    {
+      "sha256": "0e0360606c0e8c683c878ffa5e1ff05ca93e277f4d3c951992568d812e6b6c5d",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "?Function2c7d20@TESObjectCELL@@QEAAXXZ",
+        "?g_memoryContext_tls_0x768@@3IA",
+        "?GetbhkWorld@ExtraDataList@@QEBAPEAVbhkWorld@@XZ",
+        "?g_world@@3PEAPEAVbhkWorld@@EA",
+        "?GetReferenceCenter@TESObjectCELL@@QEAAXAEAUNiPoint3@@@Z",
+        "?Function2cc880@@YAPEAVbhkWorld@@AEAUNiPoint3@@PEAVTESObjectCELL@@@Z",
+        "?Function16f000@CellExtraDataList@@QEAAXPEAVbhkWorld@@@Z",
+        "?Function16f330@@YAPEAVNiRefObject@@PEAVExtraDataList@@@Z",
+        "?g_memoryManagerState@@3IA",
+        "?g_memoryManager@@3VMemoryManager@@A",
+        "?SetUpOnce@MemoryManager@@QEAAXPEAI@Z",
+        "?Allocate@MemoryManager@@QEAAPEAX_KH_N@Z",
+        "??0CellMopp@@QEAA@XZ",
+        "?Function16f200@CellExtraDataList@@QEAAXPEAVCellMopp@@@Z",
+        "??1AutoMemContext@@QEAA@XZ",
+        "??3@YAXPEAX_K@Z"
+      ]
+    }
+  ]
+}

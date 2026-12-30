@@ -18,6 +18,22 @@
       "best_code": {
         "kind": "none"
       }
+    },
+    {
+      "category": "register-schedule",
+      "tried": [
+        "16 forms: locals for this, the text, the target pointer, the holder and the count"
+      ],
+      "still_differs": "this and the text pointer have each other's register; about 18% of the instructions",
+      "suspected_cause": "register allocation",
+      "best_similarity": 82.0,
+      "similarity_basis": "share of equal instructions in a local variant checker",
+      "model": "claude-code",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
     }
   ]
 }

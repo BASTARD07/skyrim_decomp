@@ -14,7 +14,7 @@
 // BSTTuple, first, second, a_rhs: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the copy assignment without a self-assignment test is that of the cited sibling BSTTuple
 // BSReadLockGuard: from bscore/BSReadWriteLock.h; g_lock31a5738: from bscore/BSReadWriteLock_ef20.h; labelled there
 // g_table207b720: GUESS(low); as in the merged bsscript/BSTScatterTableBase_197a0.h, here with the fields of key and value
-// SavedValue29b540, SavedValueTable29b540, kValueSwapSize: GUESS(low)
+// SavedValue29b540, SavedValueTable29b540, kValueSwapSize, RevertStaticData, a_buffer: GUESS(low)
 // Adapted bodies: BSTTuple::operator= follows the cited sibling (CC0-1.0)
 // BSTScatterTable: from bscore/BSTHashMap_3dad50.h; labelled there
 #pragma once
@@ -71,4 +71,5 @@ class BGSLocation
 public:
     static void SaveGameStaticData(BGSSaveGameBuffer* apSaveGameBuffer);  // compared: 0x29b540
     static void LoadGameStaticData(BGSLoadGameBuffer* apLoadGameBuffer);  // compared: 0x29b690
+    static void RevertStaticData(BGSLoadGameBuffer* a_buffer);             // compared: 0x29b780
 };

@@ -2,39 +2,23 @@
 // Code origin: original reconstruction from the pinned image listing; names as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // CombatBlackboardKey, CombatBlackboardKey::LoadObject: from the merged header CombatBlackboardKey_84c6c0.h, labelled there
-// BSTTuple, TESObjectREFR, TESForm, AITimeStamp: EXE_RTTI
+// BSTTuple, AITimeStamp: EXE_RTTI
+// TESObjectREFR: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN; through skyrim/ai/Actor.h
+// TESForm: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN; through skyrim/ai/Actor.h
 // BGSLoadGameBuffer, AITimeStamp::LoadGame: CRASHLOGGER_PDB(59818@2026.10.24); the merged header CombatBehaviorSavedData.h names 0x736ff0 the same
-// TESForm::LookupByID, TESForm::sourceFiles, TESForm::formFlags, TESForm::formID, TESForm::inGameFormFlags, TESForm::formType, FormID, AITimeStamp::timeStamp, BSTTuple::first, BSTTuple::second: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// BGSLoadGameBuffer::ReadSavedFormID, BGSLoadGameBuffer::ReadFormAs, TESForm::unk1B, TESForm::unk1C, a_id, a_buffer, a_object, RefrTime89ec70: GUESS(low)
+// TESForm::LookupByID, FormID, AITimeStamp::timeStamp, BSTTuple::first, BSTTuple::second: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// BGSLoadGameBuffer::ReadSavedFormID, BGSLoadGameBuffer::ReadFormAs, a_id, a_buffer, a_object, RefrTime89ec70: GUESS(low)
 #pragma once
 
 #include "CombatBlackboardKey_84c6c0.h"
 
 #include <cstddef>
 #include <cstdint>
+#include "skyrim/ai/Actor.h"
 
 using FormID = std::uint32_t;
 
-class TESForm
-{
-public:
-    virtual ~TESForm();
-
-    static TESForm* LookupByID(FormID a_id);  // compared callee: 0x1e5860
-
-    void*         sourceFiles;      // 08
-    std::uint32_t formFlags;        // 10
-    FormID        formID;           // 14
-    std::uint16_t inGameFormFlags;  // 18
-    std::uint8_t  formType;         // 1A
-    std::uint8_t  unk1B;            // 1B
-    std::uint32_t unk1C;            // 1C
-};
 static_assert(sizeof(TESForm) == 0x20, "TESForm size");
-
-class TESObjectREFR : public TESForm
-{
-};
 
 class BGSLoadGameBuffer
 {

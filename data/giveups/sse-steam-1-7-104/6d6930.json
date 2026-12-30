@@ -21,6 +21,22 @@
       "best_code": {
         "kind": "none"
       }
+    },
+    {
+      "category": "control-flow",
+      "tried": [
+        "about 15 loops: for, while, do-while, index raised in the subscript, flag kept or taken from the bits"
+      ],
+      "still_differs": "the test at the head of the loop",
+      "suspected_cause": "a helper or an iterator that is not known",
+      "best_similarity": 100.0,
+      "similarity_basis": "aligned matching bytes of the last compare",
+      "model": "claude-code",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
     }
   ]
 }

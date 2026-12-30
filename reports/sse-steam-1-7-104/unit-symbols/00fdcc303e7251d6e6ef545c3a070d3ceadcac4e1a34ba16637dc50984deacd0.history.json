@@ -1,0 +1,25 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/00fdcc303e7251d6e6ef545c3a070d3ceadcac4e1a34ba16637dc50984deacd0.json",
+  "versions": [
+    {
+      "sha256": "00fdcc303e7251d6e6ef545c3a070d3ceadcac4e1a34ba16637dc50984deacd0",
+      "base": null,
+      "added": [
+        "?Add@TypeNameTable_aba8f0@@QEAAHPEAVhkTrackerTypeTreeNode@@@Z",
+        "?getWithDefault@?$hkMapBase@_K_KUPointerKeyOperations@@@@QEBA_K_K0@Z",
+        "??0hkOstream_aaed20@@QEAA@PEAXHUhkBool@@@Z",
+        "?g_typePrefix19bfe6c@@3QBDB",
+        "??6hkOstream_aaed20@@QEAAAEAV0@PEBD@Z",
+        "?dumpNode@hkTrackerTypeTreeNode@@QEAAAEAVhkOstream_aaed20@@AEAV2@@Z",
+        "?Functionaa5a90@hkString@@SA_KPEBD@Z",
+        "?s_alloc@hkContainerHeapAllocator@@2UAllocator@1@A",
+        "?_reserve@hkArrayUtil@@SAXAEAVhkMemoryAllocator@@PEAXHH@Z",
+        "?Functionaa5a40@hkString@@SAXPEADPEBD@Z",
+        "?insert@?$hkMapBase@_K_KUPointerKeyOperations@@@@QEAAHAEAVhkMemoryAllocator@@_K1@Z",
+        "??1hkOstream_aaed20@@UEAA@XZ",
+        "?g_typePrefix19bf4d0@@3QBDB"
+      ]
+    }
+  ]
+}

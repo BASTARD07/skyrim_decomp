@@ -26,9 +26,10 @@
           "/Gy",
           "/showIncludes"
         ],
-        "object_sha256": "4c76765ea5ba90df23bbe1bed650a703278f7c3bc5cb0ced052ec16a0fa3fd4a",
+        "object_sha256": "59bbbe1705184d033dff7290b8e0780890111219888d7c36bae213173de356db",
         "opened_equals_closure": true,
         "repository_files_opened": [
+          "reconstruction/declarations/BSTEventSink.h",
           "reconstruction/skyrim_shared/saveload/BGSSaveLoadManager_624de0.cpp",
           "reconstruction/skyrim_shared/saveload/BGSSaveLoadManager_624de0.h",
           "reconstruction/skyrim_shared/saveload/BSWin32SaveDataSystemUtility_623080.h"
@@ -37,7 +38,7 @@
     }
   },
   "ci_confirmation": {
-    "base_sha": "16fc952a519f00630c977992fb9275f5278d4524",
+    "base_sha": "ad0f6399fca37aad58d2a04e4c3c776213f80010",
     "build_id": "sse-steam-1-7-104",
     "compiler_pins_sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf",
     "conclusion": "success",
@@ -48,7 +49,7 @@
       "machine": "homelab-podman",
       "os": "linux"
     },
-    "head_sha": "bd3f0b62f3cb5a29dd73b431a26f5801b3bb7b64",
+    "head_sha": "38ec057f5905657165767a5c56b9389fdc3789d5",
     "host_id": "github-windows-native",
     "job": "hash",
     "kind": "pr-check-hash",
@@ -61,10 +62,10 @@
     "recipe_sha256": "923a7ef7ea6d9792a66669014f059f40af29e111b065f2ae6b0a6835d7f4e838",
     "result": "hash-match",
     "run_attempt": 1,
-    "run_id": 52654491410,
+    "run_id": 52777302655,
     "rva": "0x624de0",
     "schema": 2,
-    "source_sha256": "46bf405aea3b09978e36c28fa60cd6a08c8edd342564376b4fc51d3b460dfd94",
+    "source_sha256": "1035256de6949fb4a84d197e424e3043567b4602d562644a34286ae7f08f872b",
     "status": "pass",
     "symbols": [
       "?Function624de0@BGSSaveLoadManager@@QEAA_NXZ"
@@ -100,7 +101,7 @@
         "candidate": {
           "code_section_sha256": "ba99355db97959a463f9a128c2f5ccc261ab3d10837a9c5e8f3c113763d04c88",
           "code_sections": 1,
-          "object_sha256": "4c76765ea5ba90df23bbe1bed650a703278f7c3bc5cb0ced052ec16a0fa3fd4a"
+          "object_sha256": "59bbbe1705184d033dff7290b8e0780890111219888d7c36bae213173de356db"
         },
         "comparator": {
           "source_sha256": "6bf71d89b21ea1da2659302269501becec45984942f017f52a1b71d339d08e46",
@@ -164,7 +165,7 @@
         "result": "pass",
         "source": {
           "path": "reconstruction/skyrim_shared/saveload/BGSSaveLoadManager_624de0.cpp",
-          "source_revision": "46bf405aea3b09978e36c28fa60cd6a08c8edd342564376b4fc51d3b460dfd94"
+          "source_revision": "1035256de6949fb4a84d197e424e3043567b4602d562644a34286ae7f08f872b"
         },
         "symbol_map_sha256": "8a7c6a9bb92311f8b139ab348481b6fe73cab2871606ecf10aaf3dcb9358a169",
         "target": {
@@ -177,9 +178,10 @@
   ],
   "source": {
     "compiled": "reconstruction/skyrim_shared/saveload/BGSSaveLoadManager_624de0.cpp",
-    "digest": "46bf405aea3b09978e36c28fa60cd6a08c8edd342564376b4fc51d3b460dfd94",
+    "digest": "1035256de6949fb4a84d197e424e3043567b4602d562644a34286ae7f08f872b",
     "digest_method": "tu-sha256-v2",
     "translation_unit": [
+      "reconstruction/declarations/BSTEventSink.h",
       "reconstruction/skyrim_shared/saveload/BGSSaveLoadManager_624de0.cpp",
       "reconstruction/skyrim_shared/saveload/BGSSaveLoadManager_624de0.h",
       "reconstruction/skyrim_shared/saveload/BSWin32SaveDataSystemUtility_623080.h"
