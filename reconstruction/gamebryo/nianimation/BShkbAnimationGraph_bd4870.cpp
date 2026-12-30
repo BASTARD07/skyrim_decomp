@@ -15,7 +15,7 @@ void BShkbAnimationGraph_bd4870::Attach(float strength)
     if (!rig || !world || !rig->bodies[0] || !rig->bodies[0]->world) {
         return;
     }
-    Lockbd4870 lock(port);
+    Lockbd4870 lock(port, Lockbd4870::kWrite);
     const int count = rig->bodies._size;
     Scratchbd4870 bodies(count);
     const int kActivate = 1;

@@ -3,20 +3,23 @@
 // Code origin: original reconstruction.
 // BShkbAnimationGraph_bd4870, Portbd4870, Bodybd4870, Handlerbd4870, Groupbd4870, Rigbd4870, Driverbd4870, Bonebd4870, Bonesbd4870, Constraintbd4870, Scratchbd4870, Arraybd4870, Spacebd4870, Lockbd4870: STANDIN GUESS(low); rig, world and two sized action objects.
 // hkArrayUtil, hkContainerHeapAllocator, hkMemoryAllocator, hkArray, hkBool, hkReferencedObject, hkLifoAllocator: from shared headers.
-// GetWorld, LockForWrite, UnlockForWrite, userData, lockTranslation, isEnabled, setEnabled, getRagdoll: GUESS(low); as in the other graph units.
+// GetWorld, LockForRead, UnlockForRead, LockForWrite, UnlockForWrite, userData, lockTranslation, isEnabled, setEnabled, getRagdoll: GUESS(low); as in the other graph units.
 // Attach, AddConstraint, AddAction, Remove, Add, Start, Prepare, Current, Unk_NN, Size, Find, world, owner, body, bodies, constraints, map, bones, local, capacity, driver, rig, port, lock, kind: GUESS(low); body and constraint updates.
-// data, count, value, i, index, available, current, action, group, strength, bone, kWrite, kReleased, base, kAlign, kActivate, Mode, Release, ReleaseHeap, allocator, kBorrowed, kCountMask, _data, _size, _capacityAndFlags, pushBack: GUESS(low)
+// data, count, value, i, index, available, current, action, group, strength, bone, mode, kRead, kWrite, kReleased, base, kAlign, kActivate, Mode, Release, ReleaseHeap, allocator, kBorrowed, kCountMask, _data, _size, _capacityAndFlags, pushBack: GUESS(low)
 // hkpUnaryAction::entity: CRASHLOGGER_PDB(59818@2026.10.24); as in bshavok/hkpEasePenetrationAction_c42200.h.
 // hkpArrayAction::entities, hkpEaseConstraintsAction::duration, hkpEaseConstraintsAction::timePassed, hkpEaseConstraintsAction::originalConstraints, hkpEaseConstraintsAction::originalLimits: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); as in bshavok/hkpSafeEaseConstraintsAction_10a0350.h.
 // Handlerbd4870::duration: GUESS(low); from bshavok/hkpEasePenetrationAction_c42200.h.
 // Adapted bodies: Arraybd4870::pushBack and destructor follow hkArray in bshavok/hkReferencedObject_af3a50.h.
 // Adapted bodies: Scratchbd4870::Release and Arraybd4870::ReleaseHeap follow StackRigidBodyArray::FreeBlock and FreeElements in bshavok/BShkbAnimationGraph_bd44a0.h.
+// Adapted bodies: Lockbd4870 acquisition and release follow WorldLock_104d480 in bshavok/bhkWorld_104d480.h and the guard in unmapped/support/Obj1b3060.cpp.
 #pragma once
 #include "bshavok/hkLifoAllocator_bf6460.h"
 
 struct Spacebd4870;
 struct Portbd4870
 {
+    void LockForRead();
+    void UnlockForRead();
     void LockForWrite();
     void UnlockForWrite();
     virtual void Unk_00();
@@ -90,24 +93,37 @@ struct Spacebd4870
 
 struct Lockbd4870
 {
-    enum Mode { kWrite = 1, kReleased };
+    enum Mode { kRead, kWrite, kReleased };
     Spacebd4870* world;
     Mode kind;
 
-    // Acquire the write lock associated with the physics world.
-    explicit Lockbd4870(Portbd4870* port) : kind(kWrite)
+    // Acquire the requested lock on the owner of the physics world.
+    Lockbd4870(Portbd4870* port, Mode mode) : kind(mode)
     {
         world = port ? port->GetWorld() : nullptr;
         if (world && world->userData) {
-            world->userData->LockForWrite();
+            if (kind == kRead) {
+                world->userData->LockForRead();
+            } else {
+                world->userData->LockForWrite();
+            }
         }
     }
 
-    // Drop the lock when all changes are complete.
+    // The out-of-line destructor is the guard at 0x1b3060.
     ~Lockbd4870()
     {
-        if (world && world->userData) {
-            world->userData->UnlockForWrite();
+        if (world) {
+            auto owner = world->userData;
+            if (kind == kRead) {
+                if (owner) {
+                    owner->UnlockForRead();
+                }
+            } else if (owner) {
+                owner->UnlockForWrite();
+            }
+            world = nullptr;
+            kind = kReleased;
         }
     }
 };

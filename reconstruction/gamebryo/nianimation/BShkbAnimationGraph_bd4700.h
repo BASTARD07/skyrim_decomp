@@ -3,7 +3,7 @@
 // Code origin: original reconstruction.
 // BShkbAnimationGraph_bd4700: STANDIN GUESS(low); graph layout from the member accesses.
 // BShkbAnimationGraph_bd4700::Functionbd4700: GUESS(low); purpose inferred from caller data.
-// Ragdollbd4700, Driverbd4700, Typebd4700, Collisionbd4700, Blendbd4700: STANDIN GUESS(low); body array, property type chain and weight fields.
+// Ragdollbd4700, Driverbd4700, Typebd4700, Objectbd4700, Collisionbd4700, Blendbd4700: STANDIN GUESS(low); body array, property type chain and weight fields.
 // GetHavokProperty, hkpWorldObject: from the shared property lookup header.
 // IsCollision, AsCollision, GetType, GetBlend, collisionTypebd4700, Lookup, Ragdoll, bodies, count, driver, parent, flags, first, second, Unk_NN: GUESS(low)
 // Body, name, enabled, value, ragdoll, i, object, blend, type: GUESS(low)
@@ -25,11 +25,26 @@ struct Blendbd4700
     float second;
 };
 
-struct Collisionbd4700
+struct Objectbd4700
 {
     virtual void Unk_00();
     virtual void Unk_01();
     virtual const Typebd4700* GetType();
+
+    // Check the type chain of a physics property.
+    bool IsCollision()
+    {
+        for (auto type = GetType(); type; type = type->parent) {
+            if (type == &collisionTypebd4700) {
+                return true;
+            }
+        }
+        return false;
+    }
+};
+
+struct Collisionbd4700 : Objectbd4700
+{
     virtual void Unk_03();
     virtual void Unk_04();
     virtual void Unk_05();
@@ -51,25 +66,14 @@ struct Collisionbd4700
     unsigned char unk08[0x10];
     unsigned short flags;
 
-    // Check the type chain of a physics property.
-    bool IsCollision()
-    {
-        for (auto type = GetType(); type; type = type->parent) {
-            if (type == &collisionTypebd4700) {
-                return true;
-            }
-        }
-        return false;
-    }
-
     // Only objects of the selected type carry the collision flags.
     static Collisionbd4700* AsCollision(void* value)
     {
-        auto object = static_cast<Collisionbd4700*>(value);
+        auto object = static_cast<Objectbd4700*>(value);
         if (!object) {
             return nullptr;
         }
-        return object->IsCollision() ? object : nullptr;
+        return object->IsCollision() ? static_cast<Collisionbd4700*>(object) : nullptr;
     }
 };
 
