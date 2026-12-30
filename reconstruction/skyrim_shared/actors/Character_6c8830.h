@@ -6,7 +6,7 @@
 // TESObjectWEAP, PlayerControls: EXE_RTTI; partial views
 // AIProcess::GetCurrentlyEquippedWeapon: CRASHLOGGER_PDB(59818@2026.10.24); the CrashLogger name carries the ActorProcess owner and an address suffix, both dropped here
 // InventoryEntryData, InventoryEntryData::object, TESObjectWEAP::WEAPON_TYPE, WEAPON_TYPE::kBow, WEAPON_TYPE::kCrossbow, TESObjectWEAP::weaponData, TESObjectWEAP::animationType, a_left: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// PlayerControls::RequestAction, kRequestActionMode, g_playerControls31a5698, Text_191d488, IsBowType6c8830, kStopActionKind, kActionRightInterrupt, kActionIdle, a_action, a_mode, unk*: GUESS(low)
+// PlayerControls::RequestAction, kRequestActionMode, g_playerControls31a5698, Text_191d488, IsBowType6c8830, GetRightWeapon6c8830, a_process, kStopActionKind, kActionRightInterrupt, kActionIdle, a_action, a_mode, unk*: GUESS(low)
 // Actor, TESActionData, BGSDefaultObjectManager, BSFixedStringCI and their members: from the included merged headers, labelled there
 #pragma once
 
@@ -60,6 +60,9 @@ class AIProcess
 public:
     InventoryEntryData* GetCurrentlyEquippedWeapon(bool a_left);  // callee at 0x720660
 };
+
+// The weapon that a process has in the right hand, or null; a character without a process has none.
+inline InventoryEntryData* GetRightWeapon6c8830(AIProcess* a_process) { return a_process ? a_process->GetCurrentlyEquippedWeapon(false) : nullptr; }
 
 // The default objects this function asks for.
 constexpr std::int32_t kActionRightInterrupt = 52;

@@ -1,5 +1,5 @@
 // Source exposure: mixed (the pinned image listing; the public Fallout 4 sibling decompilation; community headers, CrashLogger names through the included headers).
-// Code origin: declarations follow the cited sibling; offsets come from the pinned image listing.
+// Code origin: declarations follow the cited sibling, those for 0x5bc3e0 the pinned image listing; offsets come from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140c40000_f_o2.cpp:699
 // ActiveEffect, LoadActiveEffect, LoadGame: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)

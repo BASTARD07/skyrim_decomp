@@ -700,7 +700,6 @@ enum class FLY_STATE : std::uint32_t
     kAction = 6
 };
 
-// How an actor stands, lives and flies, packed into two words.
 // The attack states this header's users name.
 enum class ATTACK_STATE_ENUM : std::uint32_t
 {
@@ -709,6 +708,7 @@ enum class ATTACK_STATE_ENUM : std::uint32_t
     kBowDrawn = 10
 };
 
+// How an actor stands, lives and flies, packed into two words.
 class ActorState : public IMovementState
 {
 public:

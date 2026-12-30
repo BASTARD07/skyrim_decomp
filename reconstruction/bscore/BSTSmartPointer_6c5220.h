@@ -1,5 +1,5 @@
-// Source exposure: mixed (moved from bsscript/Actor_6c5220.h, where it was written from the pinned image listing, community headers and sibling sources).
-// Code origin: the counted base and the shared pointer of bsscript/Actor_6c5220.h, moved unchanged because that header reached its size limit
+// Source exposure: mixed (the pinned image listing; community headers; sibling sources).
+// Code origin: declarations and short bodies follow the community headers and the cited siblings; offsets come from the pinned image listing
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_1400e1ac0.cpp:44 (declares BSTSmartPointerGamebryoRefCount)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_1401620f0.cpp:122 resembles BSIntrusiveRefCounted::IncRef (not opened while drafting; nothing was adapted from it; CC0-1.0)

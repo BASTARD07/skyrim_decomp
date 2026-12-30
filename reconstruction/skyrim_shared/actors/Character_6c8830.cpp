@@ -22,18 +22,17 @@ void Character::StopAttack6c8830()
     case ATTACK_STATE_ENUM::kNone:
         break;
     case ATTACK_STATE_ENUM::kBowAttached:
-    case ATTACK_STATE_ENUM::kBowDrawn:
+    case ATTACK_STATE_ENUM::kBowDrawn: {
         if (this == g_actor31df300) {
             g_playerControls31a5698->RequestAction(kActionRightInterrupt, kRequestActionMode);
         }
         SetAttackState(ATTACK_STATE_ENUM::kNone);
-        if (currentProcess) {
-            InventoryEntryData* weapon = currentProcess->GetCurrentlyEquippedWeapon(false);
-            if (weapon && weapon->object && IsBowType6c8830(static_cast<const TESObjectWEAP*>(weapon->object))) {
-                DetachArrow(GetBiped1(false));
-            }
+        InventoryEntryData* weapon = GetRightWeapon6c8830(currentProcess);
+        if (weapon && weapon->object && IsBowType6c8830(static_cast<const TESObjectWEAP*>(weapon->object))) {
+            DetachArrow(GetBiped1(false));
         }
         break;
+    }
     default: {
         static const BSFixedStringCI stopEvent(Text_191d488);
         TESActionData action(kStopActionKind, this, static_cast<BGSAction*>(BGSDefaultObjectManager::GetDefaultObject(kActionIdle)), nullptr);
