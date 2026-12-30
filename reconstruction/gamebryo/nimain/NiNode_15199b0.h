@@ -4,7 +4,8 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1427c0000_d_o2.cpp:160
 // BSLightingShaderProperty::FindPerPixelLighting: CRASHLOGGER_PDB(59818@2026.10.24) SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // BSLightingShaderProperty::FindPerPixelLighting_Recurse, spProperties: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
-// NiNode, NiAVObject, NiObject, NiRTTI, NiProperty, NiTObjectArray, NiPointer, BSGeometry, BSLightingShaderProperty, GetRTTI, AsNode, AsGeometry: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// NiNode, NiAVObject, NiObject, NiRTTI, NiProperty, NiTObjectArray, BSGeometry, BSLightingShaderProperty, GetRTTI, AsNode, AsGeometry: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// NiPointer: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through gamebryo/nimain/NiPointer_194880.h
 // children, _data, _capacity, _size, _freeIdx, _growthSize, _ptr: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // Slot01, Slot04, Slot05, Slot06, unk128, g_bsLightingShaderPropertyRTTI, a_node: GUESS(low)
 // NiPoint3, NiTransform, NiBound, x, y, z, rotate, translate, scale, center, radius, modelBound, name, controllers, extra, extraDataSize, maxSize, parent, parentIndex, collisionObject, local, world, previousWorld, worldBound, flags, userData, fadeAmount, lastUpdatedFrameCounter: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the members of NiObjectNET and NiAVObject, here as plain pointers and all in NiAVObject
@@ -17,6 +18,7 @@
 #include <cstddef>
 #include <cstdint>
 #include "NiPoint3_fe54f0.h"
+#include "NiPointer_194880.h"
 
 class BSGeometry;
 class NiNode;
@@ -84,13 +86,6 @@ static_assert(sizeof(NiAVObject) == 0x110, "NiAVObject size");
 
 class NiProperty : public NiObject
 {
-};
-
-// Only the stored pointer; the search never takes or drops a reference.
-template <class T>
-struct NiPointer
-{
-    T* _ptr;  // 00
 };
 
 template <class T>
