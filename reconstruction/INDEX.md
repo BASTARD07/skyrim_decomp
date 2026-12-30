@@ -17763,6 +17763,7 @@ integrated source (`docs/verification.md`, "Stale acceptances and delta reviews"
 | `skyrim_shared/magic/MagicItem_146428` | `SpellItem::dtor` (CRASHLOGGER_PDB) | `sse-steam-1-7-104` / `0x155bf4` / 12 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x155bf4.json` | matched | full | - |
 | `skyrim_shared/magic/MagicItem_146428` | `SpellItem::dtor` (CRASHLOGGER_PDB) | `sse-steam-1-7-104` / `0x155c00` / 12 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x155c00.json` | matched | full | - |
 | `skyrim_shared/magic/MagicItem_146428` | `SpellItem::dtor` (CRASHLOGGER_PDB) | `sse-steam-1-7-104` / `0x155c0c` / 12 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x155c0c.json` | matched | full | - |
+| `skyrim/magic/SpellItem_155c20` | `SpellItem::Function155c20` (GUESS) | `sse-steam-1-7-104` / `0x155c20` / 202 | `msvc-19.16.27054-o2-root-includes` | `reports/sse-steam-1-7-104/0x155c20.json` | matched | full | - |
 | `skyrim_shared/magic/SpellItem_155cf0` | `SpellItem::GetCastingType` (COMMUNITY) | `sse-steam-1-7-104` / `0x155cf0` / 7 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x155cf0.json` | matched | full | open |
 | `skyrim_shared/magic/SpellItem_155cf0` | `SpellItem::GetSpellType` (COMMUNITY) | `sse-steam-1-7-104` / `0x155d00` / 7 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x155d00.json` | matched | full | open |
 | `unmapped/support/Obj155d10` | `Function155d10` (GUESS) | `sse-steam-1-7-104` / `0x155d10` / 20 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x155d10.json` | matched | full | - |
