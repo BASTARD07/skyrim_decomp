@@ -1,7 +1,8 @@
 // Source exposure: mixed (community headers; CrashLogger PDB names; the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing; names as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// TESObjectCELL, TESWorldSpace, BSString: EXE_RTTI
+// TESObjectCELL, BSString: EXE_RTTI
+// TESWorldSpace: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) EXE_RTTI; through skyrim_shared/world/TESWorldSpace_30e510.h
 // sprintf_s: CRASHLOGGER_PDB(59818@2026.10.24)
 // TESObjectCELL::IsInteriorCell, TESObjectCELL::GetCoordinates, TESObjectCELL::exterior, TESObjectCELL::cellFlags, TESObjectCELL::worldSpace, EXTERIOR_DATA, cellX, cellY: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // TESObjectCELL::Function2c42d0, TESObjectCELL::Function2c40c0, TESObjectCELL::GetExteriorWorldSpace, TESObjectCELL::GetWorldSpaceEditorID, TESObjectCELL::GetGridX, TESObjectCELL::GetGridY, space, coordinates, BSString::Assign1497e0, g_cellLabelFormat18245e8, g_emptyText17f95a0, label, text, unk*: GUESS(low)
@@ -11,6 +12,7 @@
 #include <cstddef>
 #include <cstdint>
 #include "../forms/TESForm.h"
+#include "TESWorldSpace_30e510.h"
 
 extern "C" int sprintf_s(char* buffer, std::size_t size, const char* format, ...);
 
@@ -24,10 +26,6 @@ class BSString
 public:
     // Replaces the contents with a copy of the text.
     void Assign1497e0(const char* text);
-};
-
-class TESWorldSpace : public TESForm
-{
 };
 
 struct EXTERIOR_DATA

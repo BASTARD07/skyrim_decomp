@@ -10,16 +10,16 @@
 // InventoryChanges: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // InventoryEntryData: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // ExtraDataList: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// BSSimpleList: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// BSSimpleList: SIBLING(fo4-private@1b765c70, author-permission) STANDIN; through bscore/BSSimpleList.h
 // TESNPC: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); bases at 0x00, 0x30, 0x88 and 0xa0 as in NG's TESActorBase, sized only
-// TESBoundObject TESActorBaseData TESContainer TESSpellList: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// TESActorBaseData, TESContainer: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // TESShout: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // ActorValue: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // ACTOR_VALUE_MODIFIER: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); NG nests it in ACTOR_VALUE_MODIFIERS as a plain enum
 // AIProcess: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // Modifiers Modifiers::modifiers: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // ActorValueStorage: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); 0x20 bytes, members not modelled
-// OBJ_REFR OBJ_REFR::objectReference TESObjectREFR::data: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); data at 0x40
+// TESObjectREFR::data: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); data at 0x40
 // TESObjectREFR::IsDead TESObjectREFR::MakeInventoryChanges: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); IsDead is virtual slot 0x99 (byte offset 0x4c8)
 // TESActorBaseData::GetLevel: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // Actor::HasOutfitItems: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
@@ -40,7 +40,6 @@
 // ActorState::IsReanimating: GUESS; accessor in the style of NG's IsSneaking for the reanimating bit, NG has none
 // Actor::IsParalyzed: GUESS; accessor for the kParalyzed bit of boolBits, NG has none
 // FindOutfitExtra OutfitExtra OutfitExtra::outfitID: GUESS; callee at RVA 0x1648b0 takes an ExtraDataList* and returns a record whose word at 0x10 is compared with the outfit form id
-// TESSpellList::HasShout: GUESS; callee at RVA 0x1f20e0 reached through the TESSpellList base at 0xa0
 // AIProcess::GetMoveDirectionRelativeToFacing: GUESS; callee at RVA 0x7233d0
 // AIProcess::GetVoiceRecoveryTime: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) GUESS(medium); NG declares it with an inline body and no address; that the callee at RVA 0x700100 is it is the guess
 // ActorValueStorage::GetModifiers: GUESS; callee at RVA 0x6e3500 that looks up the modifier block of one actor value
@@ -48,10 +47,16 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140da0000_6_o2.cpp:859 resembles Actor::GetBodyPartData (found by the origin check; not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_140d95240.cpp:1117 resembles TestBit (found by the origin check; not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_004e0000_o2.cpp:49422 resembles TestBit (found by the origin check; not opened while drafting; nothing was adapted from it; CC0-1.0)
+// TESBoundObject: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) EXE_RTTI; through skyrim_shared/forms/TESForm_6b3a20.h
+// TESSpellList: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) EXE_RTTI; through skyrim_shared/forms/TESForm_6b3a20.h
+// OBJ_REFR: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through skyrim_shared/refs/OBJ_REFR_2e1810.h
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
+#include "../../bscore/BSSimpleList.h"
+#include "../forms/TESForm_6b3a20.h"
+#include "../refs/OBJ_REFR_2e1810.h"
 
 class BGSPerk;
 class TESForm;
@@ -210,12 +215,6 @@ public:
 static_assert(offsetof(bhkCharacterController, context) == 0x1e0, "bhkCharacterController::context offset");
 static_assert(offsetof(bhkCharacterController, flags) == 0x218, "bhkCharacterController::flags offset");
 
-template <class T>
-struct BSSimpleList {
-    T             item;  // 0x00
-    BSSimpleList* next;  // 0x08
-};
-
 class MountInteraction;
 
 // ExtraDataList::GetMountInteraction: CRASHLOGGER_PDB(59818@2026.10.24); 0x18 bytes as in NG, members not modelled
@@ -277,11 +276,6 @@ struct ActorValueStorage {
     const Modifiers* GetModifiers(ActorValue a_value) const;
 };
 
-class TESBoundObject {
-public:
-    std::uint8_t unk00[0x30];
-};
-
 class TESActorBaseData {
 public:
     std::uint8_t unk00[0x58];
@@ -295,13 +289,6 @@ public:
 };
 
 class TESShout;
-
-class TESSpellList {
-public:
-    std::uint8_t unk00[0x10];
-
-    bool HasShout(TESShout* a_shout) const;
-};
 
 class TESNPC : public TESBoundObject, public TESActorBaseData, public TESContainer, public TESSpellList {
 };
@@ -321,11 +308,6 @@ public:
     float GetVoiceRecoveryTime() const;
     // AIProcess::GetCharController: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
     bhkCharacterController* GetCharController();
-};
-
-struct OBJ_REFR {
-    TESBoundObject* objectReference;  // 0x00
-    std::uint8_t    unk08[0x18];
 };
 
 class TESObjectREFR {

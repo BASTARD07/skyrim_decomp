@@ -3,7 +3,8 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_004e0000_o2.cpp:49422 resembles TestBit (found by the origin check; not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_140d95240.cpp:1117 resembles TestBit (found by the origin check; not opened while drafting; nothing was adapted from it; CC0-1.0)
-// TESObjectCELL, TESWorldSpace, TES, NiAVObject, NiCamera, SceneGraph, AsFadeNode, BSFadeNode, currentFade, kHidden, kTopFadeNode, kIgnoreFade, worldSpace, camera: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views, since the merged views of these classes bring a TESObjectREFR of their own
+// TESObjectCELL, TES, NiAVObject, NiCamera, SceneGraph, AsFadeNode, BSFadeNode, currentFade, kHidden, kTopFadeNode, kIgnoreFade, worldSpace, camera: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views, since the merged views of these classes bring a TESObjectREFR of their own
+// TESWorldSpace: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) EXE_RTTI; through skyrim_shared/world/TESWorldSpace_30e510.h
 // TESWorldSpace::GetSkyCell: CRASHLOGGER_PDB(59818@2026.10.24)
 // BSFadeNode::nodeKind, BSFadeNode::kGridNodeKind, BSFadeNode::Function224ae0, a_gridSpan, a_includeObjectFade: GUESS(low); as in the merged gamebryo/nimain/BSFadeNode_224ae0.h
 // gBGSSaveLoadGame, BGSSaveLoadGame, globalFlags: STANDIN GUESS(low); as in the merged skyrim_shared/saveload/BGSSaveLoadGame_618000.h
@@ -17,6 +18,7 @@
 #include <cstdint>
 
 #include "skyrim_shared/refs/TESObjectREFR_785fe0.h"
+#include "TESWorldSpace_30e510.h"
 
 class BSFadeNode;
 class NiCamera;
@@ -81,12 +83,6 @@ static_assert(offsetof(BSFadeNode, currentFade) == 0x130, "BSFadeNode::currentFa
 static_assert(offsetof(BSFadeNode, usesStipple) == 0x154, "BSFadeNode::usesStipple offset");
 
 class TESObjectCELL;
-
-class TESWorldSpace
-{
-public:
-    TESObjectCELL* GetSkyCell();  // callee at 0x311640
-};
 
 // Partial view: the loaded world up to its world space.
 class TES

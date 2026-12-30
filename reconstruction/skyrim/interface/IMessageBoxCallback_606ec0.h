@@ -2,12 +2,13 @@
 // Code origin: original reconstruction from the pinned image listing; the bodies named under Adapted bodies follow merged units of this project
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Adapted bodies: MessageQueue_606ec0::Send, from UIMessageQueue::AddMessage in unmapped/support/UIMessageQueue_1b47f0.cpp, and CreateMessageData_606ec0, from Function90a680 in unmapped/support/FreeFunction_90a680.cpp, both of this project
-// noCreationsDownloadedCallback, IMessageBoxCallback, BSIntrusiveRefCounted: EXE_RTTI
+// noCreationsDownloadedCallback, IMessageBoxCallback: EXE_RTTI
+// BSIntrusiveRefCounted: EXE_RTTI; through bscore/BSIntrusiveRefCounted.h
 // Run, Message, kUnk1, BSUIMessageData::fixedStr: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // UIMessageQueue, UIMessage, UI_MESSAGE_TYPE, BSFixedString, IUIMessageData: from unmapped/support/UIMessageQueue_1b47f0.h, labelled there
 // FactoryManager_90a680, Creator_90a680: from unmapped/support/FreeFunction_90a680.h, labelled there
 // MessageQueue_606ec0, MessageData_606ec0, InterfaceStrings_606ec0: STANDIN GUESS(low); UIMessageQueue, BSUIMessageData and InterfaceStrings, with the members this function needs
-// Selection_606ec0, ContentOwner_606ec0, Function57ebe0, Send, CreateMessageData_606ec0, g_selection20baf10, g_contentOwner3220800, g_messageQueue21a05c0_606ec0, g_interfaceStrings21a05c8_606ec0, factory, entry, strings, data, message, refCount, index, first, second, enabled, dataName48, menuNameA8, text258, kUpdate, unkNN, a_*: GUESS(low)
+// Selection_606ec0, ContentOwner_606ec0, Function57ebe0, Send, CreateMessageData_606ec0, g_selection20baf10, g_contentOwner3220800, g_messageQueue21a05c0_606ec0, g_interfaceStrings21a05c8_606ec0, factory, entry, data, message, index, first, second, enabled, dataName48, menuNameA8, text258, kUpdate, a_*: GUESS(low)
 #pragma once
 
 #include <cfloat>
@@ -16,6 +17,7 @@
 
 #include "unmapped/support/FreeFunction_90a680.h"
 #include "unmapped/support/UIMessageQueue_1b47f0.h"
+#include "../../bscore/BSIntrusiveRefCounted.h"
 
 // What the message to the menu carries.
 struct MessageData_606ec0
@@ -95,11 +97,6 @@ class ContentOwner_606ec0;
 extern ContentOwner_606ec0 g_contentOwner3220800;  // data at 0x3220800
 
 void Function57ebe0(ContentOwner_606ec0* a_owner);  // callee at 0x57ebe0
-
-struct BSIntrusiveRefCounted
-{
-    std::uint32_t refCount;  // 00
-};
 
 class IMessageBoxCallback : public BSIntrusiveRefCounted
 {

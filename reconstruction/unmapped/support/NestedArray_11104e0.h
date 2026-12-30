@@ -4,7 +4,7 @@
 // hkArrayResize, Reserve, CopyElements, ConstructElements: from bshavok/hkArrayResize.h, labelled there
 // hkArray, kDontDeallocate, _data, _size, _capacityAndFlags: from bshavok/hkArray.h, labelled there
 // hkContainerHeapAllocator, getAllocator, BufFree, hkArrayUtil, kCapacityMask: from the shared allocator headers, labelled there
-// NestedArray, header, entries, Copy, a_from, a_to, Assign, a_rhs, NestedEntry, Element, unknown00, unknown08, unknown10, fields, indices, unknown28: GUESS(low) STANDIN
+// NestedArray, header, entries, Copy, a_from, a_to, Assign, a_rhs, NestedEntry, Element, unknown00, unknown08, unknown10, fields, indices, unknown28, unknown2C, unknown30, unknown31, unknown32: GUESS(low) STANDIN
 // ClearAndFree, a_array, T, capacity, size, oldSize, copied, i, Destroy, a_first, a_count: GUESS(low) STANDIN
 #pragma once
 
@@ -51,10 +51,14 @@ private:
             ClearAndFree(fields);
         }
 
-        std::uint64_t unknown00;
+        std::int32_t unknown00;
         hkArray<Element> fields;
         hkArray<int> indices;
-        std::uint64_t unknown28[2];
+        std::int32_t unknown28;
+        std::int32_t unknown2C;
+        std::uint8_t unknown30;
+        std::uint8_t unknown31;
+        std::uint8_t unknown32;
     };
     static_assert(sizeof(NestedEntry) == 0x38, "NestedEntry size");
 

@@ -18,6 +18,20 @@
       "best_code": {
         "kind": "none"
       }
+    },
+    {
+      "category": "register-schedule",
+      "tried": [
+        "orders of the stores"
+      ],
+      "still_differs": "the last store stands at another place",
+      "suspected_cause": "the vector copy of the original; the helper at 0xc63cd0 is needed too",
+      "model": "claude-sonnet-5-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
     }
   ]
 }

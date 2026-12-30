@@ -2,12 +2,14 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Code origin: the spline base and stream fields follow pinned offsets and the cited public declarations.
 // NiBSplineInterpolator: EXE_RTTI
-// NiInterpolator, NiObject, NiCloningProcess, NiStream, NiBinaryStream: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// NiBSplineData, NiBSplineBasisData, CopyMembers, Slot39, GetControlPointCount, padding: STANDIN GUESS(low)
+// NiInterpolator, NiCloningProcess: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// NiStream: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through gamebryo/nimain/NiStream_f06bd0.h
+// NiBSplineData, NiBSplineBasisData, CopyMembers, Slot39, GetControlPointCount: STANDIN GUESS(low)
 // CopySplineParameters, ReadSplineParameters, WriteSplineParameters, EqualSplineParameters: GUESS(low); repeated array operations
 #pragma once
 
 #include "NiInterpolator.h"
+#include "../nimain/NiStream_f06bd0.h"
 
 class NiBSplineData;
 class NiBSplineBasisData;
@@ -27,28 +29,7 @@ private:
 static_assert(sizeof(NiBSplineInterpolator) == 0x30, "spline base size");
 
 // _absoluteCurrentPos, _readFn, _writeFn: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-class NiBinaryStream
-{
-public:
-    using ReadFn = std::uint32_t(NiBinaryStream*, void*, std::uint32_t, std::uint32_t*, std::uint32_t);
-    using WriteFn = std::uint32_t(NiBinaryStream*, const void*, std::uint32_t, std::uint32_t*, std::uint32_t);
-
-    virtual ~NiBinaryStream();
-
-    std::uint32_t _absoluteCurrentPos;
-    std::uint32_t padding0C;
-    ReadFn* _readFn;
-    WriteFn* _writeFn;
-};
-
 // iStr, oStr: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-class NiStream
-{
-public:
-    std::uint8_t padding[0x298];
-    NiBinaryStream* iStr;
-    NiBinaryStream* oStr;
-};
 static_assert(offsetof(NiStream, iStr) == 0x298, "stream input offset");
 static_assert(offsetof(NiStream, oStr) == 0x2A0, "stream output offset");
 

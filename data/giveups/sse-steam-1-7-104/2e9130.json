@@ -22,6 +22,22 @@
         "kind": "draft",
         "ref": "drafts/sse-steam-1-7-104/2e9130.cpp"
       }
+    },
+    {
+      "category": "register-schedule",
+      "tried": [
+        "Unsigned missing-index checks, explicit parent array removal and a separate erase helper."
+      ],
+      "still_differs": "The child search changes registers and the cell count occupies a dedicated address register.",
+      "suspected_cause": "Member addressing in array removal and register allocation for linked scene objects.",
+      "best_similarity": 53.06,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
     }
   ]
 }

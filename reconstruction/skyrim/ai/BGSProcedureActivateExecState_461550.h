@@ -8,18 +8,21 @@
 // IAITarget::GetRef, IAITarget::GetTargetObject, IAITarget::HasNext, IAITarget::Next, AITargetContext: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // IAITarget::Slot01 to IAITarget::Slot07: GUESS(low)
 // BGSProcessContext, BGSProcessContext::SetNodeSucceeded, BGSProcessContext::SetNodeFailed: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
-// Actor, Actor::currentProcess, AIProcess: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// AIProcess: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// Actor: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through bsscript/Actor_6c5220.h
 // AIProcess::SetTarget, AIProcess::ClearActionHeadTrackTarget: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
-// Actor::unk00, ObjectRefHandle, kNullHandle219e55c, a_actor, a_target, a_context, a_enabled: GUESS(low)
+// ObjectRefHandle, kNullHandle219e55c, a_actor, a_target, a_context, a_enabled: GUESS(low)
 // BSPointerHandle: from skyrim_shared/refs/BSPointerHandleLookup.h, labelled there
 // AutoMemContext: from bscore/AutoMemContext.h, labelled there
 // BGSProcedureActivateExecState::activateItem, BGSProcedureActivateExecState::activateObject, BGSProcedureActivateExecState::location, BGSProcedureActivateExecState::request, BGSProcedureActivateExecState::numToActivate, BGSProcedureActivateExecState::activateAnimTimer, BGSProcedureActivateExecState::activateAnim, BGSProcedureActivateExecState::locationIsExactForFurniture, AITargetContext::actor, AITargetContext::quest, BGSProcessContext::params, ProcessParams, ProcessParams::actor, ProcessParams::quest: GUESS(low); our own names; where the Fallout 4 source has a counterpart it is spelled differently
+// Actor::currentProcess: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through bsscript/Actor_6c5220.h
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
 
 #include "../../skyrim_shared/refs/BSPointerHandleLookup.h"
+#include "../../bsscript/Actor_6c5220.h"
 
 class BSPathingRequest;
 class IAIWorldLocation;
@@ -39,13 +42,6 @@ public:
     void ClearActionHeadTrackTarget(bool a_enabled);  // callee at 0x6fe7a0, declared only
 };
 
-// Partial view: only the process.
-class Actor
-{
-public:
-    std::uint8_t unk00[0xF8];     // 00
-    AIProcess*   currentProcess;  // F8
-};
 static_assert(offsetof(Actor, currentProcess) == 0xF8, "Actor::currentProcess offset");
 
 struct ProcessParams
