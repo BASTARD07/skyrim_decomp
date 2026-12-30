@@ -3,6 +3,7 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // The classes of this file were part of bshavok/hkbEventQueue.h, which includes it; the names that are not listed here are labelled there.
 // Map, a_back, a_payload, a_sender, a_id, a_event, SetSymbolIdMap, TranslateBack, Dequeue, IsEmpty, Functionafdba0, a_other, a_map, a_takesLocalIds: GUESS(low); what the code does
+// ContainsEvent: GUESS(low); what the code does
 #pragma once
 
 #include <cstddef>
@@ -111,6 +112,7 @@ public:
     ~hkbEventQueue() { SetSymbolIdMap(nullptr, false); }
 
     void Functionafdba0(const hkbEventQueue& a_other);  // callee at 0xafdba0; guess: copies the events of another queue, which keeps them
+    bool ContainsEvent(const std::int32_t& a_id);      // compared: 0xafdde0; guess: whether an event with that number is queued
 
     // The table that translates the numbers, and which of the two sides the senders use.
     void SetSymbolIdMap(hkbSymbolIdMap* a_map, bool a_takesLocalIds)

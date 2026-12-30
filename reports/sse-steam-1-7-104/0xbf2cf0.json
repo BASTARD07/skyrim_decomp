@@ -26,7 +26,7 @@
           "/Ireconstruction",
           "/showIncludes"
         ],
-        "object_sha256": "de9b707d0e8faa5ac2ebef38443e6b764e46b98ef1eee8986e532c795786ca4e",
+        "object_sha256": "a58426b0faa7b2c6926bb94c0f39dcc284f05cc6f9eb155841b24b9acd7c458b",
         "opened_equals_closure": true,
         "repository_files_opened": [
           "reconstruction/bshavok/hkBool.h",
@@ -41,7 +41,7 @@
     }
   },
   "ci_confirmation": {
-    "base_sha": "446b1312fa1b5f55e07d5f5f6f0a5f74c369c089",
+    "base_sha": "cba4dd162df5845995554d7d431863cc9c742b2d",
     "build_id": "sse-steam-1-7-104",
     "compiler_pins_sha256": "084cfde04a6f5e00b99382c90d8121d5c3f6a5be4cb11a2cae6252c3b356db84",
     "conclusion": "success",
@@ -52,7 +52,7 @@
       "machine": "maintainer-mac",
       "os": "macos"
     },
-    "head_sha": "a82e2c268625d0cdebe2e3203189845493bdd263",
+    "head_sha": "23184393b4131b7b7d326df13c4e353c73fd6811",
     "host_id": "github-windows-native",
     "job": "hash",
     "kind": "pr-check-hash",
@@ -65,10 +65,10 @@
     "recipe_sha256": "5572f5fe875a414aa3a0948aa5afbd8d7acb71e5bcba2c0b9e01d79b0f42eb9f",
     "result": "hash-match",
     "run_attempt": 1,
-    "run_id": 52742467396,
+    "run_id": 52785440123,
     "rva": "0xbf2cf0",
     "schema": 2,
-    "source_sha256": "0a13bb5bfcedcd8ce001adbbf6941eac359d49337edd147f7bcfb9095f38cf2e",
+    "source_sha256": "37045d34835428571c61cd4ac97b6c2a4da5eb2efe66de938ee05c9d1b32b43a",
     "status": "pass",
     "symbols": [
       "?HasValidBones@@YA?AUhkBool@@AEBUhkaSkeleton@@AEBUBoneList_bf2cf0@@@Z"
@@ -104,7 +104,7 @@
         "candidate": {
           "code_section_sha256": "0d7dae8ccd7e995d9ed63ddb1584ad54a3163a1d47da9b30bfa767418d523e70",
           "code_sections": 1,
-          "object_sha256": "de9b707d0e8faa5ac2ebef38443e6b764e46b98ef1eee8986e532c795786ca4e"
+          "object_sha256": "a58426b0faa7b2c6926bb94c0f39dcc284f05cc6f9eb155841b24b9acd7c458b"
         },
         "comparator": {
           "source_sha256": "6bf71d89b21ea1da2659302269501becec45984942f017f52a1b71d339d08e46",
@@ -165,7 +165,7 @@
         "result": "pass",
         "source": {
           "path": "reconstruction/bshavok/hkaSkeleton_bf24e0.cpp",
-          "source_revision": "0a13bb5bfcedcd8ce001adbbf6941eac359d49337edd147f7bcfb9095f38cf2e"
+          "source_revision": "37045d34835428571c61cd4ac97b6c2a4da5eb2efe66de938ee05c9d1b32b43a"
         },
         "symbol_map_sha256": "d37a0fc50667ece215993fd4779629a27ce74fb7464afc7b2f07894ec387d4df",
         "target": {
@@ -178,7 +178,7 @@
   ],
   "source": {
     "compiled": "reconstruction/bshavok/hkaSkeleton_bf24e0.cpp",
-    "digest": "0a13bb5bfcedcd8ce001adbbf6941eac359d49337edd147f7bcfb9095f38cf2e",
+    "digest": "37045d34835428571c61cd4ac97b6c2a4da5eb2efe66de938ee05c9d1b32b43a",
     "digest_method": "tu-sha256-v2",
     "translation_unit": [
       "reconstruction/bshavok/hkBool.h",
