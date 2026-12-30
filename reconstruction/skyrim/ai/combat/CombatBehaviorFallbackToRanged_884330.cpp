@@ -44,7 +44,8 @@ void CombatBehaviorFallbackToRanged::Enter()
     }
 }
 
-// Follows the path, and ends early when the target moves into the way or the path leads past it.
+// Follows the path. Now and then, while the attacker is still away from the end of the path, it ends early when the attacker
+// moves towards the target or the path leads past the target.
 void CombatBehaviorFallbackToRanged::Update()
 {
     path->Update();
