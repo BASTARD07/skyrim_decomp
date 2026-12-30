@@ -25,7 +25,7 @@ public:
     static constexpr std::uint32_t kDefaultCount = 10;
     static constexpr std::uint32_t kMostCount = 150;
 
-    // Numbers of the requests that two of the callbacks look for. MakeId starts at a random number below kMadeIds
+    // Numbers of the requests that three of the callbacks look for. MakeId starts at a random number below kMadeIds
     // and counts up from there while the number is taken, so what it gives can be higher.
     static constexpr std::int32_t kId_0 = 0;
     static constexpr std::int32_t kId_6 = 6;

@@ -49,10 +49,10 @@ static_assert(offsetof(CreationInfo, contentId) == 0x80, "CreationInfo::contentI
 static_assert(offsetof(CreationInfo, unk100) == 0x100, "CreationInfo::unk100");
 static_assert(sizeof(CreationInfo) == 0x170, "CreationInfo size");
 
-// Guess from the names: what the online store tells the menu. It stands here because all its users need the content too.
-// The merged BoundEvent_1226f0.h declares the same types without members.
 class CollectionInfo_5902a0;
 
+// Guess from the names: what the online store tells the menu. It stands here because all its users need the content too.
+// The merged BoundEvent_1226f0.h declares the same types without members.
 namespace MarketplaceEvent
 {
     // Only the kinds used here are listed. Their names are guesses from what the menu does with them.
@@ -75,10 +75,10 @@ namespace MarketplaceEvent
     // One value that comes with an event. Which member is meant depends on the event; only the four used here are listed.
     union MarketplaceEventDetail
     {
-        const CreationsString*      id;        // 00
-        const CreationInfo*         content;   // 00
-        std::vector<std::string>*   names;     // 00
-        std::vector<CreationInfo*>* contents;  // 00
+        const CreationsString*              id;           // 00
+        const CreationInfo*                 content;      // 00
+        std::vector<std::string>*           names;        // 00
+        std::vector<CreationInfo*>*         contents;     // 00
         const CollectionInfo_5902a0*        collection;   // 00
         std::vector<CollectionInfo_5902a0>* collections;  // 00
     };

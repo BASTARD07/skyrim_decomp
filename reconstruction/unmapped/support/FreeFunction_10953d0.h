@@ -76,7 +76,7 @@ public:
 
 using RouterTable10953d0 = BSTScatterTable<ScatterTableTraits_1095730>;
 
-extern BSFixedString      g_routerName3337ae0;   // data at 0x3337ae0
+extern BSFixedString      g_routerName3337ae0;   // data at 0x3337ae0, the static member g_unk3337ae0 of the merged Obj17b4fe0.h
 extern SpinFlag10953d0    g_routersLock3337ae8;  // data at 0x3337ae8
 extern RouterTable10953d0 g_routers3337af8;      // data at 0x3337af8, g_threadMemoryTable3337af8 of the merged ThreadMemoryTable_17b4fc0.h
 
