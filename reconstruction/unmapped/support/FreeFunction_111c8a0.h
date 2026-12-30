@@ -2,7 +2,7 @@
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
 // MergeSettings111c8a0, Edge111c8a0, Entry111c8a0, MergeGroup111c8a0: GUESS(low) STANDIN; views of MergeSettings, Edge111c4f0, Entry111c4f0 and their array in the merged FreeFunction_111c4f0.h, whose headers bring another hkVector4 than the vector functions used here
-// Combine111c8a0, Measure1118ea0, Less111f750, Sort111f970: GUESS(low); the names of the merged FreeFunction_111cb00.h and FreeFunction_111c4f0.h
+// Combine111c8a0, Measure1118ea0, Less111f750, Sort111f970: GUESS(low); the names of the merged FreeFunction_111cb00.h and FreeFunction_111c4f0.h, whose declarations have other parameters: there several pointers are still void pointers, and the types are the ones named above
 // a_points, a_settings, a_distance, a_value, a_edge, a_first, a_second, a_group, a_point, a_axis, a_left, a_right, a_entries, a_last, a_less, tolerance, edge, point, distance, unk0C, data, size, capacity: GUESS(low)
 // origin, axis, diff, moved, start, first, second, entry: GUESS(low)
 // hkVector4, Cross, Normalize3: from bshavok/FreeFunction_3fa250.h and its includes, labelled there

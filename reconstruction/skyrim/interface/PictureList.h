@@ -32,6 +32,7 @@ public:
         return FindIn(second, a_id);
     }
 
+    // The picture with the number in the chain that starts at a_first, or null.
     static UIPicture* FindIn(PictureList* a_first, std::int32_t a_id)
     {
         for (PictureList* entry = a_first; entry; entry = entry->next) {

@@ -1,11 +1,12 @@
 // Source exposure: mixed (the pinned image listing; through bshavok/hkAabb.h and bshavok/hkArrayOps.h, the sources named there).
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// Vertex_1153e00, Face_1153e00, Corner_1153e00, GetExtentSum1153e00, a_corners, points, wanted, capacity, doubled, box, diagonal, result: GUESS(low) STANDIN
+// Vertex_1153e00, Face_1153e00, Corner_1153e00, GetExtentSum1153e00, a_corners, points, box, diagonal, result: GUESS(low) STANDIN
 #pragma once
 
 #include "bshavok/hkAabb.h"
 #include "bshavok/hkArrayOps.h"
+#include "bshavok/hkArrayResize.h"
 
 #include <cstdint>
 

@@ -1,8 +1,10 @@
 // Source exposure: mixed (the pinned image listing; CommonLibSSE-NG declarations, CrashLogger PDB names, run-time type information and sibling sources through the included headers).
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// ConvertListener_b97c10, StorageHeightField_b97c10, SourceHeightField_b97c10, OwnerLink_b97c10: GUESS(low) STANDIN; the first is named after what the function does, the real owners are not known
-// Convert, created, userData, shapeType, unk1C, xRes, zRes, unk28, unk2C, useProjectionBasedHeight, unk2E, transform30, storage, heightFieldType, child, back, unk00, unk10, unk18, g_class_3271520, g_class_3271620, g_class_3271790, g_class_3271960, g_class_3262830, g_class_3262880, g_class_3264830, a_object, a_class, a_other: GUESS(low)
+// hkpHavokSnapshot: CRASHLOGGER_PDB(59818@2026.10.24)
+// ConvertListener: EXE_RTTI STANDIN; declared again because the merged hkpHavokSnapshot_b97b50.h builds on another view of hkReferencedObject than the mesh shapes that this function makes
+// StorageHeightField_b97c10, SourceHeightField_b97c10, OwnerLink_b97c10: GUESS(low) STANDIN
+// Convert, Unk_01, Unk_02, unk10, userData, shapeType, unk1C, xRes, zRes, unk28, unk2C, useProjectionBasedHeight, unk2E, transform30, storage, heightFieldType, child, back, unk00, unk10, unk18, g_class_3271520, g_class_3271620, g_class_3271790, g_class_3271960, g_class_3262830, g_class_3262880, g_class_3264830, a_object, a_class, a_other: GUESS(low)
 // hkpStorageMeshShape, hkpStorageExtendedMeshShape: from the headers of that name in bshavok, labelled there
 // hkReferencedObject, hkArray: from bshavok/hkReferencedObject_af3a50.h, labelled there; hkClass: from bshavok/hkClass_ab1720.h, labelled there
 // Transform_b48b90: from bshavok/SampledHeightField_b48b90.h, labelled there
@@ -62,14 +64,22 @@ extern const hkClass g_class_3262830;  // data at 0x3262830, guess: the height f
 extern const hkClass g_class_3262880;  // data at 0x3262880, guess: the one that keeps its samples
 extern const hkClass g_class_3264830;  // data at 0x3264830
 
-// Replaces objects that are about to be saved with copies that carry their own data.
-class ConvertListener_b97c10
+// Only the listener inside it is declared.
+class hkpHavokSnapshot
 {
 public:
-    // Swaps in a copy for meshes and height fields, and forgets an object that its child links back to.
-    void Convert(void*& a_object, const hkClass*& a_class);  // compared: 0xb97c10
+    // Replaces objects that are about to be saved with copies that carry their own data.
+    class ConvertListener : public hkReferencedObject
+    {
+    public:
+        // The two slots of hkReferencedObject that the included view of that class leaves out.
+        virtual void Unk_01();  // 01
+        virtual void Unk_02();  // 02
+        // Swaps in a copy for meshes and height fields, and forgets an object that its child links back to.
+        virtual void Convert(void*& a_object, const hkClass*& a_class);  // 03, compared: 0xb97c10
 
-    std::uint8_t                 unk00[0x10];  // 00
-    hkArray<hkReferencedObject*> created;      // 10, what the listener made, to be released later
+        hkArray<hkReferencedObject*> unk10;  // 10, what the listener made; its destructor at 0xb97b50 deletes them
+    };
 };
-static_assert(offsetof(ConvertListener_b97c10, created) == 0x10, "created offset");
+static_assert(offsetof(hkpHavokSnapshot::ConvertListener, unk10) == 0x10, "ConvertListener::unk10 offset");
+static_assert(sizeof(hkpHavokSnapshot::ConvertListener) == 0x20, "ConvertListener size");
