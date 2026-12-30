@@ -4,6 +4,8 @@
 // hkbBehaviorGraph: EXE_RTTI STANDIN; only what these functions need is declared
 // NodeIndexMap, GraphNode, NodeInfo: GUESS(low) STANDIN; only what these functions need is declared
 // GetWithDefault, FillMemory, Unk01, Unk02, Unk03, Unk04, Unk05, Unk06, Unk07, Unk08, Unk09, Unk0A, Unk0B, Unk0C, Unk0D, Unk0E, Unk0F, Unk10, Unk11, Unk12, Unk13, Unk14, Unk15, Unk16, Unk17, Unk18, Unk19, Unk1A, SetTime, unk10, cloneState, unk00, frequency, localTime, unk48, node, unk60, otherIndex, unk6C, numParents, firstParent, unk78, isGenerator, unk86, usesOtherIndex, unk8A, PropagateToParents, GetNodeTemplate, GetNodeInfo, nodeInfos, nodeToIndex, parents: GUESS(low); offsets and sizes are from the listing
+// isCyclic: OBSERVED; the name of the flag in the image's reflection data of hkbGeneratorSyncInfo
+// Functionacdfe0, a_generator, a_localTime, unk4E: GUESS(low)
 // Adapted bodies: none
 #pragma once
 
@@ -62,7 +64,9 @@ struct NodeInfo
     std::uint8_t unk00[0x40];     // 00
     float        frequency;       // 40
     float        localTime;       // 44
-    std::uint8_t unk48[0x10];     // 48
+    std::uint8_t unk48[0x5];      // 48
+    hkBool       isCyclic;        // 4D
+    std::uint8_t unk4E[0xA];      // 4E
     GraphNode*   node;            // 58
     std::uint8_t unk60[0x8];      // 60
     std::int32_t otherIndex;      // 68
@@ -81,6 +85,8 @@ class hkbBehaviorGraph
 {
 public:
     void       PropagateToParents(float a_time, const GraphNode* a_node);
+    // guess: moves the clips below a generator to a local time.
+    void       Functionacdfe0(GraphNode* a_generator, float a_localTime);  // callee at 0xacdfe0
     GraphNode* GetNodeTemplate(GraphNode* a_node);  // callee at 0xace660
     // The running copy of a node is listed under the node that it was made of.
     NodeInfo& GetNodeInfo(GraphNode* a_node)

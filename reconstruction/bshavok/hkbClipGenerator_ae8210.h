@@ -10,6 +10,8 @@
 // hkbEventQueue: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // NodeListener325bb90, g_nodeListener325bb90: from bshavok/hkbClipGeneratorView_ae85b0.h, labelled there
 // hkTimerCommandAdd, g_hkMonitorStreamTlsIndex, g_timerEnd: from unmapped/support/hkbWorld_ad98a0.h, labelled there
+// binding, cropStartAmountLocalTime, GetHkaDefaultAnimationControl_140A0D770: CRASHLOGGER_PDB(59818@2026.10.24)
+// getFutureTime, a_timeDelta, a_localTimeOut, a_loopCountOut, kModePingPong, Unk01, Unk02, Unk03, unk40, unk60, Functionaea5c0: GUESS(low)
 // g_timerUpdateClip, Slot00, Slot01, Slot02, Slot03, AnimationControl, copyQwords, triggerBeginLocalTime, kMinimumPlaybackSpeed, kUserDataActivationPending, unk00, unk08, unk10, unk14, unk0C, a_flag: GUESS(low)
 #pragma once
 
@@ -22,6 +24,7 @@
 #include "bshavok/hkReferencedObject_af3a50.h"
 #include "unmapped/support/hkbWorld_ad98a0.h"
 
+class hkaAnimationBinding;
 class hkbEventQueue;
 class hkbContext;
 class hkbClipGenerator;
@@ -58,10 +61,21 @@ public:
 // The part of hkaDefaultAnimationControl that the clip writes and reads.
 struct AnimationControl
 {
-    std::uint8_t unk00[0x10];    // 00
-    float        localTime;      // 10
-    std::uint8_t unk14[0x48];    // 14
-    float        playbackSpeed;  // 5C
+    virtual ~AnimationControl();
+    virtual void Unk01();
+    virtual void Unk02();
+    virtual void Unk03();
+    // Where the control will be after a_timeDelta, and how often it will have wrapped around.
+    virtual void getFutureTime(float a_timeDelta, float& a_localTimeOut, std::int32_t& a_loopCountOut) const;  // 04
+
+    std::uint8_t         unk08[0x8];                // 08
+    float                localTime;                 // 10
+    std::uint8_t         unk14[0x24];               // 14
+    hkaAnimationBinding* binding;                   // 38
+    std::uint8_t         unk40[0x1C];               // 40
+    float                playbackSpeed;             // 5C
+    std::uint8_t         unk60[0x3C];               // 60
+    float                cropStartAmountLocalTime;  // 9C
 };
 static_assert(offsetof(AnimationControl, playbackSpeed) == 0x5C, "AnimationControl::playbackSpeed offset");
 
@@ -71,6 +85,7 @@ public:
     // A clip that stops at its end, and one whose time the user sets.
     static constexpr std::uint8_t kModeSinglePlay = 0;
     static constexpr std::uint8_t kModeUserControlled = 2;
+    static constexpr std::uint8_t kModePingPong = 3;
     // The user data of a clip that still has to be activated by its first update.
     static constexpr std::uint64_t kUserDataActivationPending = 8;
 
@@ -90,6 +105,8 @@ public:
     // Moves the clip forward by a_timestep, sends the triggers it passes and fades the echoes.
     virtual void update(const hkbContext& a_context, float a_timestep);  // compared: 0xae8210
 
+    float GetHkaDefaultAnimationControl_140A0D770() const;  // external: 0xae9710; returns the clip duration
+    float Functionaea5c0() const;                           // external: 0xaea5c0; returns the playback speed
     void activateInternal();  // external: 0xaeb420
     void checkAtEnd();        // external: 0xaeb5c0
     void computeBeginAndEndLocalTime(float a_timestep, float& a_beginLocalTime, float& a_endLocalTime, std::int32_t& a_loops,

@@ -10,7 +10,7 @@
 // Writes the object; not zero when the stream has failed.
 std::int32_t hkBinaryTagfileWriter::Save(const hkDataObject& a_object, TagfileStream* a_stream, const void* a_copier, const void* a_options)
 {
-    TagfileOutput output(a_stream, a_copier, a_options);
+    TagfileOutput output(a_stream, a_copier, static_cast<const TagfileWriteOptions*>(a_options));
     output.Write(a_object);
     a_stream->Flush();
     return a_stream->IsOk() ? 0 : 1;

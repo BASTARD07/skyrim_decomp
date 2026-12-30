@@ -5,6 +5,7 @@
 // variableMode, uniqueIdPool, idToStateMachineTemplateMap, mirroredExternalIdMap, pseudoRandomGenerator, rootGenerator, data, rootGeneratorClone, activeNodes, activeNodeTemplateToIndexMap, activeNodesChildrenIndices, globalTransitionData, eventIdMap, attributeIdMap, variableIdMap, characterPropertyIdMap, variableValueSet, nodeTemplateToCloneMap, nodeCloneToTemplateMap, stateListenerTemplateToCloneMap, nodePartitionInfo, numIntermediateOutputs, jobs, allPartitionMemory: OBSERVED; names, offsets and kinds as in the class descriptions in the image
 // numStaticNodes, nextUniqueId, isActive, isLinked, updateActiveNodes, stateOrTransitionChanged: OBSERVED; names, offsets and kinds as in the class descriptions in the image
 // RandomGenerator, a_seed, a_flag, kSeed, unk00, unk04, a_size: GUESS(low); members are named by their offset, which with the size is from the listing
+// releaseLinkedData, setEventIdMap, setAttributeIdMap, setVariableIdMap, a_map: GUESS(low)
 #pragma once
 
 #include <cstddef>
@@ -37,6 +38,11 @@ public:
 
     hkbBehaviorGraph(hkFinishLoadedObjectFlag a_flag);
     ~hkbBehaviorGraph() override;
+
+    void releaseLinkedData();                           // compared: 0xb2b3c0
+    void setEventIdMap(hkReferencedObject* a_map);      // callee at 0xacd790
+    void setAttributeIdMap(hkReferencedObject* a_map);  // callee at 0xacd7e0
+    void setVariableIdMap(hkReferencedObject* a_map);   // callee at 0xacd830
 
     std::int8_t         variableMode;                     // 48
     hkArray<void*>      uniqueIdPool;                     // 50

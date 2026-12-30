@@ -9,7 +9,7 @@
 // Bases left out: hkpSimulationIsland (hkpConstraintOwner)
 // hkpAction: EXE_RTTI
 // actionListCleanupNeeded: CRASHLOGGER_PDB(59818@2026.10.24)
-// RemoveAction_b7be10: GUESS(low)
+// RemoveAction_b7be10, AddAction: GUESS(low)
 #pragma once
 
 #include <cstddef>
@@ -23,6 +23,7 @@ class hkpSimulationIsland
 {
 public:
     void RemoveAction_b7be10(hkpAction*);
+    void AddAction(hkpAction* a_action);  // callee at 0xb7bda0
 
     std::uint8_t  unk00[0x28];             // 00
     std::int32_t  numConstraints;          // 28

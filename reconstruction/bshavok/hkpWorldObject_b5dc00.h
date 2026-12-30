@@ -103,6 +103,9 @@ struct hkStringPtr
     char* m_stringAndFlag;
     // The nonthrowing specification is inferred from the sibling flag constructor.
     void Finish(FinishingFlag flag) throw();
+    hkStringPtr& operator=(const char* a_text);  // callee at 0xaa77f0
+    // The text without the flag bit that marks an owned copy.
+    const char* c_str() const { return reinterpret_cast<const char*>(reinterpret_cast<std::uintptr_t>(m_stringAndFlag) & ~std::uintptr_t{ 1 }); }
 };
 
 class hkpShape;

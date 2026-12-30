@@ -35,6 +35,7 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141630000_3_o2.cpp:497 resembles hkVector4::setZero (found by a similarity scan after drafting; that file was not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_1418af720.cpp:29 resembles hkbEventProperty::hkbEventProperty (found by a similarity scan after drafting; that file was not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_1418af720.cpp:41 resembles hkbEventProperty::setPayload (found by a similarity scan after drafting; that file was not opened while drafting; nothing was adapted from it; CC0-1.0)
+// findKey, insert: GUESS(low)
 #pragma once
 
 #include <cstddef>
@@ -402,6 +403,8 @@ struct hkPointerMap
 
     void clearAndDeallocate(hkMemoryAllocator& a_allocator);  // callee at 0xaa66b0
     void destroy();                                           // callee at 0xaa6510
+    std::int32_t findKey(const void* a_key) const;            // callee at 0xaa6700, more than unk0C when the key is missing
+    void insert(hkMemoryAllocator& a_allocator, const void* a_key, std::uint64_t a_value);  // callee at 0xaa6a60
 
     void*        unk00;  // 00
     std::int32_t unk08;  // 08

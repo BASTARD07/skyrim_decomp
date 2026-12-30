@@ -4,7 +4,7 @@
 // hkpAction, hkpConstraintInstance, hkpEntity, hkpWorld: EXE_RTTI STANDIN; only what these functions need is declared
 // hkpWorld::criticalOperationsLockCount, hkpWorld::blockExecutingPendingOperations, hkpWorld::pendingOperationQueueCount: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // hkpWorld::pendingOperations: CRASHLOGGER_PDB(59818@2026.10.24)
-// UnlockCriticalOperations, RemoveConstraint, RemoveConstraintNow, RemoveAction, RemoveActionNow, Functionb55e60, unk114, numConstraintListeners, ExecutePendingBodyOperations, ExecutePendingOperations, QueueOperation, unk010, pendingBodyOperations, unk0FC, unk101: GUESS(low); offsets and sizes are from the listing
+// addAction, UnlockCriticalOperations, RemoveConstraint, RemoveConstraintNow, RemoveAction, RemoveActionNow, Functionb55e60, unk114, numConstraintListeners, ExecutePendingBodyOperations, ExecutePendingOperations, QueueOperation, unk010, pendingBodyOperations, unk0FC, unk101: GUESS(low); offsets and sizes are from the listing
 // WorldOperation: GUESS(low) STANDIN; only what these functions need is declared
 // Adapted bodies: none
 #pragma once
@@ -37,6 +37,7 @@ public:
         }
     }
 
+    hkpAction* addAction(hkpAction* a_action);  // compared: 0xb55c00
     hkBool     RemoveConstraint(hkpConstraintInstance* a_constraint);
     void       RemoveConstraintNow(hkpConstraintInstance* a_constraint, std::int32_t a_fireCallbacks);
     hkpAction* RemoveAction(hkpAction* a_action, std::int32_t a_fireCallbacks);
