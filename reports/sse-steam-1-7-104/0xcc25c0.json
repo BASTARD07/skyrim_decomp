@@ -26,7 +26,7 @@
           "/Ireconstruction",
           "/showIncludes"
         ],
-        "object_sha256": "32b1fe0c2b47197e02f63113620fc9ea12e75733bdedc238239f618da7dad734",
+        "object_sha256": "54b0dab0015b52e5a1526c5ae1839b56cd666435ff315bed684f3929cdc5f004",
         "opened_equals_closure": true,
         "repository_files_opened": [
           "reconstruction/bshavok/RotationMath.h",
@@ -40,7 +40,7 @@
     }
   },
   "ci_confirmation": {
-    "base_sha": "d7642816a0009c3a9d4eb463c50b01a1b40c12de",
+    "base_sha": "6b51d6af3eb1fe64f3fe3ce97c080b9ca03db2ba",
     "build_id": "sse-steam-1-7-104",
     "compiler_pins_sha256": "084cfde04a6f5e00b99382c90d8121d5c3f6a5be4cb11a2cae6252c3b356db84",
     "conclusion": "success",
@@ -51,7 +51,7 @@
       "machine": "homelab-podman",
       "os": "linux"
     },
-    "head_sha": "8acc34a974e0bb62e9e8523379c5d941235bc537",
+    "head_sha": "f442fd8946f33b12819898447a597ecec3aa2b9e",
     "host_id": "github-windows-native",
     "job": "hash",
     "kind": "pr-check-hash",
@@ -64,10 +64,10 @@
     "recipe_sha256": "0e4054715207288e8ffb97a910cdec934ce029715d9ad13362945a76b993d5d1",
     "result": "hash-match",
     "run_attempt": 1,
-    "run_id": 52619046092,
+    "run_id": 52699178994,
     "rva": "0xcc25c0",
     "schema": 2,
-    "source_sha256": "5b14cf999ac13b0e412b4cdfd0584e297e9a614b4ef97a71f84a3d9fd9f26558",
+    "source_sha256": "4c3c980e249badbefd1174a03367604177a5d6e39e28874f4936e970708b181f",
     "status": "pass",
     "symbols": [
       "?Test@Convex_cc25c0@@QEAAXAEBUhkpCdBody@@0AEBUhkpCollisionInput@@AEAUCollector@1@@Z"
@@ -103,7 +103,7 @@
         "candidate": {
           "code_section_sha256": "c6b6a2e798792ce299226e0a3fc4be6eebce7abd4d291f341c18fdbe4605e61c",
           "code_sections": 1,
-          "object_sha256": "32b1fe0c2b47197e02f63113620fc9ea12e75733bdedc238239f618da7dad734"
+          "object_sha256": "54b0dab0015b52e5a1526c5ae1839b56cd666435ff315bed684f3929cdc5f004"
         },
         "comparator": {
           "source_sha256": "6bf71d89b21ea1da2659302269501becec45984942f017f52a1b71d339d08e46",
@@ -166,7 +166,7 @@
         "result": "pass",
         "source": {
           "path": "reconstruction/unmapped/support/Convex_cc25c0.cpp",
-          "source_revision": "5b14cf999ac13b0e412b4cdfd0584e297e9a614b4ef97a71f84a3d9fd9f26558"
+          "source_revision": "4c3c980e249badbefd1174a03367604177a5d6e39e28874f4936e970708b181f"
         },
         "symbol_map_sha256": "04bb6e9b3f696e3c9f474d0ef1efc6c464e32969e6fbc4a778c6af4f20ea42ad",
         "target": {
@@ -179,7 +179,7 @@
   ],
   "source": {
     "compiled": "reconstruction/unmapped/support/Convex_cc25c0.cpp",
-    "digest": "5b14cf999ac13b0e412b4cdfd0584e297e9a614b4ef97a71f84a3d9fd9f26558",
+    "digest": "4c3c980e249badbefd1174a03367604177a5d6e39e28874f4936e970708b181f",
     "digest_method": "tu-sha256-v2",
     "translation_unit": [
       "reconstruction/bshavok/RotationMath.h",

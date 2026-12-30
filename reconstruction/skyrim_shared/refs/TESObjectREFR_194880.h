@@ -9,8 +9,9 @@
 // TESObjectREFR::data, parentCell, loadedData, LOADED_REF_DATA, extraList, refScale, modelState, preDestroyed, TESObjectCELL, TESWorldSpace: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the last members lie 8 bytes further on in this build
 // Get3D1, Get3D2, GetBiped2, BipedAnim, GetFireNode, GetCurrent3D, AsProjectile, Projectile, NiAVObject, BSTSmartPointer, a_firstPerson, ObjectRefHandle, TESObjectREFR::FinishLoadGame, a_buf, CreateAnimNoteReceiver, GetCurrentAmmo: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // UpdateInDialogue, DialogueResponse, TESTopic, TESTopicInfo, a_response, a_unused: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// Function300c30, Function300c60: GUESS(low)
-// GetParentCell: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
+// HasKeywordHelper, BGSKeyword, a_keyword: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// TESObjectREFR::GetMarkerUser, GetParentCell: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
+// Function300c30, Function300c60, a_markerIndex, a_ignoreReserved: GUESS(low)
 // GetFormID, TESObjectREFR::GetHandle, TESObjectREFR::GetScale, a_pos: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // TESObjectREFR::GetWorldSpace, MoveRefToNewSpace: CRASHLOGGER_PDB(59818@2026.10.24)
 // SetCurrentSceneActionComplete: CRASHLOGGER_PDB(59818@2026.10.24); the merged unit skyrim_shared/actors/SceneActor.cpp calls the function UpdateScene, on a view of its own
@@ -39,6 +40,7 @@
 #include "OBJ_REFR_2e1810.h"
 
 class Actor;
+class BGSKeyword;
 class BSAnimNoteReceiver;
 class BipedAnim;
 class DialogueResponse;
@@ -80,7 +82,7 @@ public:
     virtual void Slot45();  // 45
     virtual void Slot46();  // 46
     virtual void Slot47();  // 47
-    virtual void Slot48();  // 48
+    virtual bool HasKeywordHelper(const BGSKeyword* a_keyword) const;  // 48
     virtual void Slot49();  // 49
     virtual void Slot4A();  // 4A
     virtual void Slot4B();  // 4B
@@ -188,6 +190,7 @@ public:
     static void SaveHavokDataForCollisionObject(bhkWorldObject* a_worldObject, CollisionVisitorData* a_visitorData);  // at 0x2e2230
 
     void            Function2f56e0();                                                        // callee at 0x2f56e0
+    BSPointerHandle<Actor> GetMarkerUser(std::uint32_t a_markerIndex, bool a_ignoreReserved) const;  // callee at 0x2ff140
     ObjectRefHandle GetHandle();                                                             // callee at 0x2f60c0
     TESWorldSpace*  GetWorldSpace() const;                                                   // callee at 0x2f3e00
     float           GetScale() const;                                                        // callee at 0x2e6f30

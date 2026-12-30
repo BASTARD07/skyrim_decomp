@@ -26,9 +26,10 @@
           "/Gy",
           "/showIncludes"
         ],
-        "object_sha256": "a764416c4a86e42b03237ea450024683f26aaa4a8ec27a6efc53876718248164",
+        "object_sha256": "0d0b7014be0d1c081b61e327551b160ecc4d81a96a4f8d56ae73e5c1ca4b5f0c",
         "opened_equals_closure": true,
         "repository_files_opened": [
+          "reconstruction/bsscript/ActorValueOwner_6921a0.h",
           "reconstruction/skyrim_shared/actors/ActorBase.h",
           "reconstruction/skyrim_shared/actors/Actor_6921a0.cpp",
           "reconstruction/skyrim_shared/actors/Actor_6921a0.h"
@@ -37,7 +38,7 @@
     }
   },
   "ci_confirmation": {
-    "base_sha": "f8127509641dc222b27ff77a2a481f7a2a14d37b",
+    "base_sha": "cfc007a7cc69aa8c9776b65c86c343764413aef8",
     "build_id": "sse-steam-1-7-104",
     "compiler_pins_sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf",
     "conclusion": "success",
@@ -48,7 +49,7 @@
       "machine": "homelab-podman",
       "os": "linux"
     },
-    "head_sha": "67799ba736d3facf722eb107e5f6ab87ec0a5b57",
+    "head_sha": "cd0bac25cf55842131582aadc73ba2902c04db29",
     "host_id": "github-windows-native",
     "job": "hash",
     "kind": "pr-check-hash",
@@ -61,10 +62,10 @@
     "recipe_sha256": "923a7ef7ea6d9792a66669014f059f40af29e111b065f2ae6b0a6835d7f4e838",
     "result": "hash-match",
     "run_attempt": 1,
-    "run_id": 52655150320,
+    "run_id": 52699007736,
     "rva": "0x6921a0",
     "schema": 2,
-    "source_sha256": "473cce29b242fb9417fb600ddd5b8d3b1fca7296a7992dd103f24f1f2e6733ed",
+    "source_sha256": "1629fda3dd19c1991c2a2b90b4ff6510aaa1edb81dcf4737dce490e8bd97fb3e",
     "status": "pass",
     "symbols": [
       "?Func139@Actor@@QEAAPEAVTESAmmo@@XZ"
@@ -100,7 +101,7 @@
         "candidate": {
           "code_section_sha256": "44913ce3368ee528325a59342dabedb12706ba67d812b0a2746c6cf818723a04",
           "code_sections": 1,
-          "object_sha256": "a764416c4a86e42b03237ea450024683f26aaa4a8ec27a6efc53876718248164"
+          "object_sha256": "0d0b7014be0d1c081b61e327551b160ecc4d81a96a4f8d56ae73e5c1ca4b5f0c"
         },
         "comparator": {
           "source_sha256": "6bf71d89b21ea1da2659302269501becec45984942f017f52a1b71d339d08e46",
@@ -163,7 +164,7 @@
         "result": "pass",
         "source": {
           "path": "reconstruction/skyrim_shared/actors/Actor_6921a0.cpp",
-          "source_revision": "473cce29b242fb9417fb600ddd5b8d3b1fca7296a7992dd103f24f1f2e6733ed"
+          "source_revision": "1629fda3dd19c1991c2a2b90b4ff6510aaa1edb81dcf4737dce490e8bd97fb3e"
         },
         "symbol_map_sha256": "0ab9af7cbdfa81fad34e88519d9fa2964c441aa5945253f9e1b5789d86acb3d8",
         "target": {
@@ -176,9 +177,10 @@
   ],
   "source": {
     "compiled": "reconstruction/skyrim_shared/actors/Actor_6921a0.cpp",
-    "digest": "473cce29b242fb9417fb600ddd5b8d3b1fca7296a7992dd103f24f1f2e6733ed",
+    "digest": "1629fda3dd19c1991c2a2b90b4ff6510aaa1edb81dcf4737dce490e8bd97fb3e",
     "digest_method": "tu-sha256-v2",
     "translation_unit": [
+      "reconstruction/bsscript/ActorValueOwner_6921a0.h",
       "reconstruction/skyrim_shared/actors/ActorBase.h",
       "reconstruction/skyrim_shared/actors/Actor_6921a0.cpp",
       "reconstruction/skyrim_shared/actors/Actor_6921a0.h"

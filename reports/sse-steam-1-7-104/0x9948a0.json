@@ -27,7 +27,7 @@
           "/Ireconstruction",
           "/showIncludes"
         ],
-        "object_sha256": "3b1012cf175d31edd643b896f9ac9b78f67439db4d099c3447212bcdb308afd5",
+        "object_sha256": "05868ca5218cbc1ab2b2ace6d4f3b36444ba704ed0fcb936122207aa352a114f",
         "opened_equals_closure": true,
         "repository_files_opened": [
           "reconstruction/bscore/BSEventNotifyControl.h",
@@ -49,7 +49,7 @@
     }
   },
   "ci_confirmation": {
-    "base_sha": "5b45bbbcc9ed19fcbd376fbb20f4c9e6965c4944",
+    "base_sha": "6b51d6af3eb1fe64f3fe3ce97c080b9ca03db2ba",
     "build_id": "sse-steam-1-7-104",
     "compiler_pins_sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf",
     "conclusion": "success",
@@ -60,7 +60,7 @@
       "machine": "maintainer-mac",
       "os": "macos"
     },
-    "head_sha": "3a7c904c87ad68c4c88ca89a8b413e29f76c3800",
+    "head_sha": "891de77630e9cdc02b78adac537590be8fe6567c",
     "host_id": "github-windows-native",
     "job": "hash",
     "kind": "pr-check-hash",
@@ -73,10 +73,10 @@
     "recipe_sha256": "b1119bb6d7e96bcd776dd4e4ac598fb74441d25e055ecd1c733a71482655bcfc",
     "result": "hash-match",
     "run_attempt": 1,
-    "run_id": 52612939306,
+    "run_id": 52700639288,
     "rva": "0x9948a0",
     "schema": 2,
-    "source_sha256": "3d19785c52f391276bbd0de2fa02fea27d45f424c8eaa9214aab6d934ea652d7",
+    "source_sha256": "78c3774098be1c333de2eecd0be452596f0f67eb0460d86a21850dccb1754e7a",
     "status": "pass",
     "symbols": [
       "?CanProcess@InputHandler@LocalMapMenu@@UEAA_NPEAVInputEvent@@@Z"
@@ -112,7 +112,7 @@
         "candidate": {
           "code_section_sha256": "f2e0b1fc65f7f6227b1c38c3f1ff4f2a2b1cb3d228d47e14ad727f851f458fd2",
           "code_sections": 1,
-          "object_sha256": "3b1012cf175d31edd643b896f9ac9b78f67439db4d099c3447212bcdb308afd5"
+          "object_sha256": "05868ca5218cbc1ab2b2ace6d4f3b36444ba704ed0fcb936122207aa352a114f"
         },
         "comparator": {
           "source_sha256": "6bf71d89b21ea1da2659302269501becec45984942f017f52a1b71d339d08e46",
@@ -176,7 +176,7 @@
         "result": "pass",
         "source": {
           "path": "reconstruction/skyrim/interface/LocalMapMenu_9948a0.cpp",
-          "source_revision": "3d19785c52f391276bbd0de2fa02fea27d45f424c8eaa9214aab6d934ea652d7"
+          "source_revision": "78c3774098be1c333de2eecd0be452596f0f67eb0460d86a21850dccb1754e7a"
         },
         "symbol_map_sha256": "17b8062d1c05619cafc9b62e192b6d1d8a1c2d9e4160e740b6f6376b618ee1f5",
         "target": {
@@ -189,7 +189,7 @@
   ],
   "source": {
     "compiled": "reconstruction/skyrim/interface/LocalMapMenu_9948a0.cpp",
-    "digest": "3d19785c52f391276bbd0de2fa02fea27d45f424c8eaa9214aab6d934ea652d7",
+    "digest": "78c3774098be1c333de2eecd0be452596f0f67eb0460d86a21850dccb1754e7a",
     "digest_method": "tu-sha256-v2",
     "translation_unit": [
       "reconstruction/bscore/BSEventNotifyControl.h",

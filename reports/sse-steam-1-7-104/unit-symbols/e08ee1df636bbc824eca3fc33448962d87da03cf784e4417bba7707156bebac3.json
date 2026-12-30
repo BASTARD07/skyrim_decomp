@@ -1,0 +1,222 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "?LoadTopicInfos@TESTopic@@QEAAXPEAVTESFile@@@Z": {
+      "rva": 4120384,
+      "size": 547
+    },
+    "?g_suppressCellCreation_tls_0x5d8@@3_NA": {
+      "kind": "thread-local",
+      "tls_offset": 1496,
+      "size": null
+    },
+    "?FindFile@@YAIPEBUTESFileArray@@PEBVTESFile@@@Z": {
+      "rva": 1975952,
+      "size": null
+    },
+    "?g_topic31e0a00@@3PEAVTESTopic@@EA": {
+      "rva": 52300288,
+      "size": null
+    },
+    "?Duplicate@TESFile@@QEAAPEAV1@I@Z": {
+      "rva": 1894368,
+      "size": null
+    },
+    "?HasActiveTarget@TESFile@@QEBA_NXZ": {
+      "rva": 1879904,
+      "size": null
+    },
+    "?OpenTES@TESFile@@QEAA_NI_N@Z": {
+      "rva": 1877088,
+      "size": null
+    },
+    "?GetFile@TESTopic@@QEBAPEAVTESFile@@H@Z": {
+      "rva": 1989344,
+      "size": null
+    },
+    "?Seek@TESFile@@QEAA_NI@Z": {
+      "rva": 1890400,
+      "size": null
+    },
+    "?SeekForm@TESFile@@QEAA_NPEAVTESForm@@@Z": {
+      "rva": 1887568,
+      "size": null
+    },
+    "?SeekNextForm@TESFile@@QEAA_N_N0@Z": {
+      "rva": 1889280,
+      "size": null
+    },
+    "?g_groupRecordType2078250@@3IA": {
+      "rva": 34046544,
+      "size": null
+    },
+    "?g_infoRecordType2078940@@3IA": {
+      "rva": 34048320,
+      "size": null
+    },
+    "?g_dataHandler219ded8@@3PEAVTESDataHandler_3edf40@@EA": {
+      "rva": 35249880,
+      "size": null
+    },
+    "?ConstructObject@TESDataHandler_3edf40@@QEAA_NPEAVTESFile@@_NPEAVTESForm@@1@Z": {
+      "rva": 1839184,
+      "size": null
+    },
+    "?g_recordType2078a30@@3IA": {
+      "rva": 34048560,
+      "size": null
+    },
+    "?g_object21a3680@@3PEAVObject21a3680@@EA": {
+      "rva": 35272320,
+      "size": null
+    },
+    "?Function3f0100@TESTopic@@QEAAXXZ": {
+      "rva": 4129024,
+      "size": null
+    },
+    "?Function3f2620@TESTopicInfo@@QEAAXG@Z": {
+      "rva": 4138528,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "?LoadTopicInfos@TESTopic@@QEAAXPEAVTESFile@@@Z",
+        "rva": "0x3edf40",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_suppressCellCreation_tls_0x5d8@@3_NA",
+        "tls_offset": "0x5d8",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from a tls: bind hint or the tls_0x<offset> name; the offset is the one the target code adds to the TLS block, the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?FindFile@@YAIPEBUTESFileArray@@PEBVTESFile@@@Z",
+        "rva": "0x1e2690",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_topic31e0a00@@3PEAVTESTopic@@EA",
+        "rva": "0x31e0a00",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Duplicate@TESFile@@QEAAPEAV1@I@Z",
+        "rva": "0x1ce7e0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?HasActiveTarget@TESFile@@QEBA_NXZ",
+        "rva": "0x1caf60",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?OpenTES@TESFile@@QEAA_NI_N@Z",
+        "rva": "0x1ca460",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?GetFile@TESTopic@@QEBAPEAVTESFile@@H@Z",
+        "rva": "0x1e5ae0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Seek@TESFile@@QEAA_NI@Z",
+        "rva": "0x1cd860",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?SeekForm@TESFile@@QEAA_NPEAVTESForm@@@Z",
+        "rva": "0x1ccd50",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?SeekNextForm@TESFile@@QEAA_N_N0@Z",
+        "rva": "0x1cd400",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_groupRecordType2078250@@3IA",
+        "rva": "0x2078250",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_infoRecordType2078940@@3IA",
+        "rva": "0x2078940",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_dataHandler219ded8@@3PEAVTESDataHandler_3edf40@@EA",
+        "rva": "0x219ded8",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?ConstructObject@TESDataHandler_3edf40@@QEAA_NPEAVTESFile@@_NPEAVTESForm@@1@Z",
+        "rva": "0x1c1050",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_recordType2078a30@@3IA",
+        "rva": "0x2078a30",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_object21a3680@@3PEAVObject21a3680@@EA",
+        "rva": "0x21a3680",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Function3f0100@TESTopic@@QEAAXXZ",
+        "rva": "0x3f0100",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Function3f2620@TESTopicInfo@@QEAAXG@Z",
+        "rva": "0x3f2620",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

@@ -9,6 +9,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include "../extradata/BSReadLockGuard_16e240.h"
 
 enum class ExtraDataType
 {
@@ -37,33 +38,6 @@ class ExtraRecord7e : public BSExtraData
 {
 public:
     bool Function1821a0(std::uint32_t markerIndex);
-};
-
-class BSReadWriteLock
-{
-public:
-    void LockForRead();
-    void UnlockForRead();
-
-    // 00
-    std::uint32_t writerOwner;
-    // 04
-    std::uint32_t readerCount;
-};
-
-class BSReadLockGuard
-{
-public:
-    explicit BSReadLockGuard(BSReadWriteLock& owner) : held(&owner) { held->LockForRead(); }
-    ~BSReadLockGuard()
-    {
-        if (held) {
-            held->UnlockForRead();
-        }
-    }
-
-private:
-    BSReadWriteLock* held;
 };
 
 class ExtraDataList
