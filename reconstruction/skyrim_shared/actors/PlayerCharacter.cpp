@@ -13,6 +13,7 @@
 // 0x756cb0 PlayerCharacter::Function756cb0
 // 0x697450 PlayerCharacter::Function697450
 // 0x2ef830 PlayerCharacter::Function2ef830
+// 0x760600 PlayerCharacter::Function760600
 // Function697450, Node697450, g_collectedNodes, g_collectedNodeCount: GUESS(low)
 // Drafted by v-macrev, assisted by claude-sonnet-5-5.
 #include "PlayerCharacter.h"
@@ -94,4 +95,49 @@ void PlayerCharacter::Function2ef830(TESForm* a_form, bool a_flag)
     if (actor) {
         actor->UpdateAlpha();
     }
+}
+
+bool PlayerCharacter::Function760600()
+{
+    bool failed = false;
+    if (g_playerCharacterManager->unknown160 > 0 || static_cast<std::uint8_t>(flagsE8 >> 31))
+        return true;
+    bool flag = ((g_controlMap31a5690->flags120 >> 2) & 1) == 0;
+    if (Function68cbc0() != -1)
+        flag = true;
+    PlayerCamera* const camera = g_playerCamera31a5478;
+    void* const view = camera->unkE8;
+    if (camera->unk28 == view)
+        flag = true;
+    if ((flagsBE9 & 0x20) != 0) {
+        flag = true;
+    } else if (!flag) {
+        {
+            ObjectRefHandle handle;
+            const ObjectRefPtr object(processF8->Function725300(handle));
+            if (object) {
+                failed = !object->ActivateRef(this, 0, nullptr, 1, flag);
+            } else {
+                failed = true;
+            }
+        }
+        if (!failed)
+            return true;
+    }
+    BSSoundHandle sound;
+    extraList.Function164a90(&sound);
+    BGSSoundDescriptorForm* const descriptor = Function5e9ae0();
+    if (!sound.IsValid()) {
+        if (descriptor) {
+            BSAudioManager::GetSingleton()->BuildSoundDataFromDescriptor(sound, descriptor->descriptor, 0x10);
+        }
+    }
+    if (!sound.IsPlaying())
+        sound.Play();
+    extraList.SetCreatureAwakeSound(sound);
+    if (!failed) {
+        if (!flag)
+            return true;
+    }
+    return false;
 }
