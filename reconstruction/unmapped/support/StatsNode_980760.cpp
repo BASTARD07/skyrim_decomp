@@ -8,7 +8,7 @@
 // waiting: GUESS(low)
 #include "StatsNode_980760.h"
 
-// Tells whether the graphs of this node and of all nodes below it are ready, and keeps a yes.
+// Tells whether the graphs of this node and of its direct children are ready, and keeps a yes.
 bool StatsNode::sub_1408C8ED0()
 {
     if (!ready && Function5564e0()) {
