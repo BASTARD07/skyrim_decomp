@@ -173,7 +173,7 @@ public:
 };
 static_assert(sizeof(hkpBroadPhaseHandlePair) == 0x10, "hkpBroadPhaseHandlePair size");
 
-// Finds the pairs of objects whose boxes overlap; the slots behind RemoveObject are left out.
+// Finds the pairs of objects whose boxes overlap; the slots behind UpdateAabbs are left out.
 class hkpBroadPhase : public hkReferencedObject
 {
 public:

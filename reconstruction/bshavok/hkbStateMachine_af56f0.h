@@ -3,7 +3,9 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // findBestTransitions, TransitionInfo::priority, TransitionInfo::toNestedStateId, m_globalTransitionData: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); names without the sibling's prefix
 // getWithDefault: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
-// hkbContext, character, behaviorGraph, globalTransitionData, idToStateMachineTemplateMap: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// hkbContext, character, behaviorGraph, globalTransitionData: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// idToStateMachineTemplateMap: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); the name of this table in the sibling's global transition data
+// The merged headers with the graph and its global data bring another view of the machine, so the parts read here are declared again.
 // hkbCharacter, hkbBehaviorGraph: EXE_RTTI STANDIN; only the members used here are declared
 // hkbGlobalTransitionData: GUESS(low) STANDIN
 // Functionaf4f70, a_key, a_default, unk00, hkPointerMap_af4a30, kInTriggerInterval, kInInitiateInterval: GUESS(low)

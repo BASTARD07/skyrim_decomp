@@ -29,7 +29,7 @@ void hkbStateMachine::Functionaf4a70(const hkbContext& a_context, ProspectiveTra
             a_transition.transitionInfoReferenceForTE = fromState._data[0];
         }
     }
-    startTransition(a_context, a_transition, false);
+    StartTransition(a_context, a_transition, false);
 
     fromAnyState.ClearAndDeallocate();
     fromState.ClearAndDeallocate();

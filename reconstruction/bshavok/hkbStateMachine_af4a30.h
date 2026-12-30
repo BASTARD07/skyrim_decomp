@@ -16,7 +16,7 @@
 // ProspectiveTransitionInfo, transitionInfoReference, transitionInfoReferenceForTE, toStateId: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // currentStateIndexAndEntered: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // getTransitionInfo: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
-// Functionaf4a70, a_graph, a_reference, startTransition, a_transition, a_flag: GUESS(low)
+// Functionaf4a70, a_graph, a_reference, StartTransition, a_transition, a_flag: GUESS(low)
 #pragma once
 
 #include <cstddef>
@@ -126,7 +126,7 @@ public:
     // The transition that a reference names.
     const TransitionInfo& getTransitionInfo(const hkbBehaviorGraph& a_graph, const TransitionInfoReference& a_reference) const;
 
-    void startTransition(const hkbContext& a_context, ProspectiveTransitionInfo& a_transition, bool a_flag);  // callee at 0xaf71c0, declared only
+    void StartTransition(const hkbContext& a_context, ProspectiveTransitionInfo& a_transition, bool a_flag);  // callee at 0xaf71c0, declared only; the merged af7c00.h has another guess at what it is given
 
     // Lists the transitions of one state, or of the wildcard array, that the event and the state allow.
     void collectTransitions(const hkbStateMachine* a_nestedStateMachine, std::int16_t a_stateIndex, std::int32_t a_eventId,

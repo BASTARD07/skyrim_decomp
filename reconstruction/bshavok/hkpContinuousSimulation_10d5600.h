@@ -2,11 +2,11 @@
 // Code origin: adapted in one step: the island choice of an event follows the merged hkpContinuousSimulation_10d5f40.cpp; the rest is an original reconstruction from the pinned image listing, with the world view of hkpContinuousSimulation_b6e800.h and the timer helper of hkbWorld_ad98a0.h.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // hkpContinuousSimulation::Slot11, a_stepInfo, g_state3271428, kStateStop, g_timerName19f5938, g_timerName19f5948, kMotionFixed: GUESS(low)
-// hkpEntity, simulationIsland, hkpDynamicsContactMgr, hkpContactPointProperties, contactMgr: CRASHLOGGER_PDB(59818@2026.10.24) STANDIN; partial views
-// motionType: GUESS(low)
+// hkpEntity, simulationIsland, hkpDynamicsContactMgr, hkpContactPointProperties: CRASHLOGGER_PDB(59818@2026.10.24) STANDIN; partial views
+// motionType, contactMgr: GUESS(low)
 // hkpToiEvent, hkpToiEvent::entities, contactPointProperties, removeToi, GetIsland, Unk_01, Unk_02, Unk_03, Unk_04, Unk_05, Unk_06, Unk_07, a_island, a_properties, unk000, unk138, unk00, unk48: GUESS(low)
 // body (hkpToiEvent::GetIsland): SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0); via hkpContinuousSimulation_10d5f40.cpp
-// These four types are declared as in bshavok/hkpContinuousSimulation_10d5f40.h, which cannot be included here: it declares its own hkpContinuousSimulation.
+// hkpEntity, hkpDynamicsContactMgr and hkpToiEvent are declared again after bshavok/hkpContinuousSimulation_10d5f40.h, which cannot be included here: it declares its own hkpContinuousSimulation.
 // hkStepInfo, hkpWorld, hkpSimulationIsland, hkpContinuousSimulation: declared and labelled in hkpContinuousSimulation_b6e800.h; hkTimerCommandAdd, g_timerEnd: in unmapped/support/hkbWorld_ad98a0.h
 #pragma once
 
