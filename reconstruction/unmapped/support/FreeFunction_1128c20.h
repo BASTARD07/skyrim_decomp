@@ -1,7 +1,7 @@
 // Source exposure: mixed (the pinned image listing; through bshavok/FreeFunction_3fa250.h, the sources named there).
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
-// Corner_1128c20, Extremes1128c20, Intersect1128a70, Dot3_1128c20, FillFrom1128c20, a_corner, a_other, a_direction, a_planes, a_first, a_second, a_low, a_high, started, corner, point, a, b, c: GUESS(low) STANDIN
+// Corner_1128c20, Extremes1128c20, Intersect1128a70, Dot3_1128c20, FillFrom1128c20, kFarBack, kTolerance, a_corner, a_other, a_direction, a_planes, a_first, a_second, a_low, a_high, started, corner, point, a, b, c: GUESS(low) STANDIN
 #pragma once
 
 #include "bshavok/FreeFunction_3fa250.h"

@@ -54,7 +54,7 @@ public:
     hkbHandle    unk10;  // 10
     float        unk40;  // 40
     hkbHandle    unk48;  // 48
-    std::int32_t unk78;  // 78
+    float        unk78;  // 78
     void*        unk80;  // 80
     void*        unk88;  // 88
 };

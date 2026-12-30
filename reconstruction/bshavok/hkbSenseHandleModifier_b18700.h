@@ -2,7 +2,8 @@
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // hkLocalFrame, hkpRigidBody, hkbRagdollDriver, hkbCharacter: EXE_RTTI STANDIN; only what this function needs is declared, on the shared hkReferencedObject
-// localFrame, ragdollDriver, transform: GUESS(low); localFrame as in bhkRigidBody.h
+// localFrame, ragdollDriver: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// transform: GUESS(low)
 // Unk01, Unk02, Unk03, Unk04, Unk05, GetNearbyFrames, Unk07, Unk08, Unk09, Unk0A, Unk0B, Function0C, GetRagdoll, unk010, unk10, unk1B0, rotation, translation: GUESS(low)
 // hkTransform, SetTransformedInversePosition: GUESS(low) STANDIN; as in FreeFunction_aa7200.h, whose hkVector4 is not the one used here
 // a_out, a_transform, a_point, a_position, a_maxDistance, a_character, a_collector: GUESS(low)
