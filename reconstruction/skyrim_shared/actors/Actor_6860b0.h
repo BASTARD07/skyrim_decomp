@@ -3,7 +3,7 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // TESObjectREFR::GetWeightInContainer, ActorProcess: CRASHLOGGER_PDB(59818@2026.10.24)
 // TESObjectREFR, TESObjectREFR::Get3D1, MagicTarget, ActorValueOwner, ActorValueOwner::GetActorValue, ActorValue, ActorValue::kHealth, ActorState, ActorState::actorState1, ActorState::actorState2, IAnimationGraphManagerHolder, IAnimationGraphManagerHolder::GetGraphVariableImpl3, BSTEventSink, BSTEventSink::ProcessEvent, BSTEventSource, BSEventNotifyControl, BSEventNotifyControl::kContinue, BSAnimationGraphEvent, TESRace, NiAVObject, Actor, Actor::BOOL_FLAGS, Actor::BOOL_FLAGS::kBribedByPlayer, Actor::BOOL_FLAGS::kAttackOnSight, Actor::CalcArmorRating, Actor::currentProcess, Actor::intimidateBribeDayStamp, Actor::race, Actor::boolFlags: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// Actor::Function6860b0, Slot01 to Slot6E, Slot70 to SlotE5, HolderSlot01 to HolderSlot11, TESObjectREFR::gap40, MagicTarget::gap08, Actor::gapD0, Actor::gap100, Actor::gap188, Actor::gap200, event, eventSrc, variableName, outValue, firstPerson, value, owner: GUESS(low)
+// Actor::Function6860b0, Slot3B to Slot6E, Slot70 to SlotE5, HolderSlot01 to HolderSlot11, TESObjectREFR::gap40, MagicTarget::gap08, Actor::gapD0, Actor::gap100, Actor::gap188, Actor::gap200, event, eventSrc, variableName, outValue, firstPerson, value, owner: GUESS(low)
 // BSFixedString: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); declared and labelled in the included bscore/BSFixedString.h
 // TESForm: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); this class and the types declared with it are labelled in the included skyrim_shared/forms/TESForm.h
 #pragma once
@@ -77,64 +77,6 @@ class TESObjectREFR :
     public IAnimationGraphManagerHolder
 {
 public:
-    virtual void Slot01();
-    virtual void Slot02();
-    virtual void Slot03();
-    virtual void Slot04();
-    virtual void Slot05();
-    virtual void Slot06();
-    virtual void Slot07();
-    virtual void Slot08();
-    virtual void Slot09();
-    virtual void Slot0A();
-    virtual void Slot0B();
-    virtual void Slot0C();
-    virtual void Slot0D();
-    virtual void Slot0E();
-    virtual void Slot0F();
-    virtual void Slot10();
-    virtual void Slot11();
-    virtual void Slot12();
-    virtual void Slot13();
-    virtual void Slot14();
-    virtual void Slot15();
-    virtual void Slot16();
-    virtual void Slot17();
-    virtual void Slot18();
-    virtual void Slot19();
-    virtual void Slot1A();
-    virtual void Slot1B();
-    virtual void Slot1C();
-    virtual void Slot1D();
-    virtual void Slot1E();
-    virtual void Slot1F();
-    virtual void Slot20();
-    virtual void Slot21();
-    virtual void Slot22();
-    virtual void Slot23();
-    virtual void Slot24();
-    virtual void Slot25();
-    virtual void Slot26();
-    virtual void Slot27();
-    virtual void Slot28();
-    virtual void Slot29();
-    virtual void Slot2A();
-    virtual void Slot2B();
-    virtual void Slot2C();
-    virtual void Slot2D();
-    virtual void Slot2E();
-    virtual void Slot2F();
-    virtual void Slot30();
-    virtual void Slot31();
-    virtual void Slot32();
-    virtual void Slot33();
-    virtual void Slot34();
-    virtual void Slot35();
-    virtual void Slot36();
-    virtual void Slot37();
-    virtual void Slot38();
-    virtual void Slot39();
-    virtual void Slot3A();
     virtual void Slot3B();
     virtual void Slot3C();
     virtual void Slot3D();

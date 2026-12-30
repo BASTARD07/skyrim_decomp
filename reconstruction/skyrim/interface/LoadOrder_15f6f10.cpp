@@ -5,20 +5,8 @@
 // CI hash: 0x15f6f10 ?UpdateHints@LoadOrder@@QEAAXXZ
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-reconstruction.json
 // Adapted bodies: none
-// ItemsOf, a_entry, entries, entry: GUESS(low)
+// entries, entry: GUESS(low)
 #include "LoadOrder_15f6f10.h"
-
-namespace
-{
-    // The texts of the content of a line; none for a line that has no content or has made its own.
-    inline std::vector<std::string> ItemsOf(const LoadOrderEntry* a_entry)
-    {
-        if (!a_entry->ownsContent && a_entry->content) {
-            return a_entry->content->unk128;
-        }
-        return std::vector<std::string>();
-    }
-}
 
 // Shows the selected line in the panel at the side, and in the bar the buttons that do something with it.
 void LoadOrder::UpdateHints()

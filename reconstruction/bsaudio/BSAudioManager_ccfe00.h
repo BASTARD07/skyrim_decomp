@@ -1,7 +1,8 @@
 // Source exposure: mixed (community declarations; a labelled sibling source; the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing; names as labelled below.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// BSAudioManager, NiPointer: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// NiPointer: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through gamebryo/nimain/NiPointer.h
+// BSAudioManager: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // BSSoundMessage, message, id, iData, pData, spData, next, prev, SoundMessageStack, freeMessages, SOUND_MSG: CRASHLOGGER_PDB(59818@2026.10.24)
 // SetSPData, vector3: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // NewMessage, Pop, SOUND_MSG::Unk24, a_source, g_audioLock3273958: GUESS(low); NewMessage follows the callee declaration in BSAudioManager_ccb540.h
@@ -14,15 +15,9 @@
 
 #include "../bscore/AutoMemContext.h"
 #include "../bscore/BSSpinLockGuard_ccc3d0.h"
+#include "../gamebryo/nimain/NiPointer.h"
 
 class NiAVObject;
-
-template <class T>
-class NiPointer
-{
-public:
-    T* _ptr;  // 00
-};
 
 // The messages this unit handles; only a message value is read and copied here.
 enum class SOUND_MSG

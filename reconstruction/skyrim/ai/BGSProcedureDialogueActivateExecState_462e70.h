@@ -2,14 +2,15 @@
 // Code origin: adapted from the cited sibling body and checked against the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1406c0000_9_f4.cpp:472
-// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_1403754a0.cpp:53 resembles BSHandleRefObject::IncRefCount (found by the origin check after drafting; not opened while drafting; nothing was adapted from it; CC0-1.0)
-// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140ef0000_e_o2.cpp:26 resembles BSHandleRefObject::DecRefCount (found by the origin check after drafting; not opened while drafting; nothing was adapted from it; CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_1403754a0.cpp:53 resembles BSHandleRefObject::IncRefCount (found by the origin check after drafting; not opened while drafting; nothing was adapted from it; CC0-1.0); BSHandleRefObject is in the included skyrim_shared/refs/BSHandleRefObject.h
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140ef0000_e_o2.cpp:26 resembles BSHandleRefObject::DecRefCount (found by the origin check after drafting; not opened while drafting; nothing was adapted from it; CC0-1.0); BSHandleRefObject is in the included skyrim_shared/refs/BSHandleRefObject.h
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140400000_5_f4.cpp:142 resembles NiPointer::NiPointer (found by the origin check after drafting; not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e src/bsmenu/debugtext_ob1_variant.cpp:1535 resembles NiPointer::~NiPointer (found by the origin check after drafting; not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/bssystem/archive.cpp:2513 resembles NiPointer::~NiPointer (found by the origin check after drafting; not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_140343840.cpp:48 resembles NiPointer::~NiPointer (found by the origin check after drafting; not opened while drafting; nothing was adapted from it; CC0-1.0)
-// BSPointerHandle, BSHandleRefObject, BSHandleRefObject::IncRefCount, BSHandleRefObject::DecRefCount, NiPointer: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// BSPointerHandle::bits, BSHandleRefObject::DeleteThis, BSHandleRefObject::refCount, NiPointer::operator T*, NiPointer::pObject, BGSAIWorldLocationRefRadius::Allocate, BGSProcedureDialogueActivateExecState::Init: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
+// BSHandleRefObject: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through skyrim_shared/refs/BSHandleRefObject.h
+// BSPointerHandle, BSHandleRefObject::IncRefCount, BSHandleRefObject::DecRefCount, NiPointer: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// BSPointerHandle::bits, NiPointer::operator T*, NiPointer::pObject, BGSAIWorldLocationRefRadius::Allocate, BGSProcedureDialogueActivateExecState::Init: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // TESForm, TESObjectREFR, Actor: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN; only what the compared code uses is declared
 // TESForm::unk08, BGSProcedureDialogueActivateExecState::unk28: GUESS(low); placeholders, purpose unknown
 // HandleManager18ff80, ActorPointer18ff80: GUESS(low); the number is an address
@@ -25,36 +26,15 @@
 
 #include <cstddef>
 #include <cstdint>
-#include <intrin.h>
 
 #include "../../bscore/AutoMemContext.h"
+#include "../../skyrim_shared/refs/BSHandleRefObject.h"
 
 template <class T>
 class BSPointerHandle
 {
 public:
     std::uint32_t bits;  // 00
-};
-
-class BSHandleRefObject
-{
-public:
-    virtual ~BSHandleRefObject();  // 00
-    virtual void DeleteThis();     // 01
-
-    void IncRefCount() { _InterlockedIncrement(&refCount); }  // the count is shared between threads
-
-    // The count shares its word with the index of the object's handle.
-    void DecRefCount()
-    {
-        constexpr long kCountMask = 0x3FF;
-        if ((_InterlockedDecrement(&refCount) & kCountMask) == 0) {  // the count is shared between threads
-            DeleteThis();
-        }
-    }
-
-    // volatile: shared between threads and only changed by the interlocked intrinsics, which take a volatile long
-    volatile long refCount;  // 08
 };
 
 class TESForm

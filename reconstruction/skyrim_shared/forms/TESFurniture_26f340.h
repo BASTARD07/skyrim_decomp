@@ -9,7 +9,8 @@
 // PlayerCharacter::CanSleepWait, SleepWaitMenu, SleepWaitMenu::ToggleOpenMenu, BSFurnitureMarkerNode::FindBSFurnitureMarkerNode: CRASHLOGGER_PDB(59818@2026.10.24)
 // ActorProcess::Function726fe0, Actor::HasBlockingState6cba30, ShowNotification991a30, ActionRegistry21a05f0, ActionRegistry21a05f0::Function3b9040, g_actionRegistry21a05f0, Function26ebd0, Function992200, TESFurniture::Function26f7a0, g_player31df300, g_player3230778, g_playerCamera31a5478, TESFurniture::IsBenchWithoutMarkers: GUESS(low)
 // sNoCombatSleepMessage, sServeTimeMessage, sServeTimeYes, sServeTimeNo, kKeywordActivatorFurnitureNoPlayer, kActionActivate, a_index, a_root, a_reference: GUESS(low)
-// BSFixedString::length, BSFixedString::data, TESFullName::fullName, TESModelTextureSwap::alternateTextures, BGSDestructibleObjectForm::data, BGSKeywordForm::keywords, BGSKeywordForm::numKeywords, TESObjectACTI::soundLoop, TESObjectACTI::soundActivate, TESObjectACTI::waterForm, TESObjectACTI::flags, WorkBenchData::benchType, WorkBenchData::usesSkill, BSHandleRefObject::refCount, Actor::actorState1: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// BSHandleRefObject: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through skyrim_shared/refs/BSHandleRefObject.h
+// BSFixedString::length, BSFixedString::data, TESFullName::fullName, TESModelTextureSwap::alternateTextures, BGSDestructibleObjectForm::data, BGSKeywordForm::keywords, BGSKeywordForm::numKeywords, TESObjectACTI::soundLoop, TESObjectACTI::soundActivate, TESObjectACTI::waterForm, TESObjectACTI::flags, WorkBenchData::benchType, WorkBenchData::usesSkill, Actor::actorState1: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // ObjectRefHandle::handle, TESObjectREFR::RefrSlot3B, TESObjectREFR::RefrSlot3C, TESObjectREFR::RefrSlot3D, TESObjectREFR::RefrSlot3E, TESObjectREFR::RefrSlot3F, TESObjectREFR::RefrSlot40, TESObjectREFR::RefrSlot41, TESObjectREFR::RefrSlot42: GUESS(low)
 // TESObjectREFR::RefrSlot43, TESObjectREFR::RefrSlot44, TESObjectREFR::RefrSlot45, TESObjectREFR::RefrSlot46, TESObjectREFR::RefrSlot47, TESObjectREFR::RefrSlot48, TESObjectREFR::RefrSlot49, TESObjectREFR::RefrSlot4A, TESObjectREFR::RefrSlot4B, TESObjectREFR::RefrSlot4C, TESObjectREFR::RefrSlot4D, TESObjectREFR::RefrSlot4E, TESObjectREFR::RefrSlot4F, TESObjectREFR::RefrSlot50, TESObjectREFR::RefrSlot51, TESObjectREFR::RefrSlot52, TESObjectREFR::RefrSlot53, TESObjectREFR::RefrSlot54, TESObjectREFR::RefrSlot55, TESObjectREFR::RefrSlot56, TESObjectREFR::RefrSlot57, TESObjectREFR::RefrSlot58, TESObjectREFR::RefrSlot59, TESObjectREFR::RefrSlot5A, TESObjectREFR::RefrSlot5B, TESObjectREFR::RefrSlot5C: GUESS(low)
 // TESObjectREFR::RefrSlot5D, TESObjectREFR::RefrSlot5E, TESObjectREFR::RefrSlot5F, TESObjectREFR::RefrSlot60, TESObjectREFR::RefrSlot61, TESObjectREFR::RefrSlot62, TESObjectREFR::RefrSlot63, TESObjectREFR::RefrSlot64, TESObjectREFR::RefrSlot65, TESObjectREFR::RefrSlot66, TESObjectREFR::RefrSlot67, TESObjectREFR::RefrSlot68, TESObjectREFR::RefrSlot69, TESObjectREFR::RefrSlot6A, TESObjectREFR::RefrSlot6B, TESObjectREFR::RefrSlot6C, TESObjectREFR::RefrSlot6D, TESObjectREFR::RefrSlot6E, TESObjectREFR::RefrSlot6F, TESObjectREFR::RefrSlot71, TESObjectREFR::RefrSlot72, TESObjectREFR::RefrSlot73, TESObjectREFR::RefrSlot74, TESObjectREFR::RefrSlot75, TESObjectREFR::RefrSlot76, TESObjectREFR::RefrSlot77: GUESS(low)
@@ -27,6 +28,7 @@
 #include "bscore/BSTArray_ce0a20.h"
 #include "bsmain/SettingT.h"
 #include "../forms/TESForm.h"
+#include "../refs/BSHandleRefObject.h"
 
 class GameSettingCollection;
 class NiAVObject;
@@ -157,15 +159,6 @@ class IAnimationGraphManagerHolder
 public:
     virtual ~IAnimationGraphManagerHolder();                               // 00
     virtual bool NotifyAnimationGraph(const BSFixedString& a_eventName);  // 01
-};
-
-class BSHandleRefObject
-{
-public:
-    virtual ~BSHandleRefObject();  // 00
-
-    std::uint32_t refCount;  // 08
-    std::uint32_t unk0C;     // 0C
 };
 
 class BSTEventSinkBase

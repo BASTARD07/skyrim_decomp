@@ -37,6 +37,8 @@ MAPPED = next(f['rva'] for f in progress_io.load(ROOT / 'data/progress.json')['f
 
 
 class FakeGitHub:
+    one_short_try = contextlib.nullcontext
+
     def __init__(self, items=None, me='me', offline=False, can_create=True, after_create=None):
         self.items, self.me, self.offline, self.can_create = items or {}, me, offline, can_create
         self.repo, self.created, self.comments, self.closed = contrib.UPSTREAM, [], [], []
@@ -1654,6 +1656,16 @@ class SubmitTests(Base):
     def state(self):
         return (self.git('rev-parse', 'HEAD'), self.git('status', '--porcelain'), self.git('diff', '--cached'),
                 self.git('branch', '--list'))
+
+    def test_the_preview_runs_the_edited_header_check(self):
+        # #7455: preflight refused this header, submit did not, and the bot held the pull request.
+        cpp = self.repo / self.unit[1]
+        lines = [line for line in cpp.read_text().splitlines() if 'Source exposure:' not in line]
+        cpp.write_text('\n'.join(['// Source exposure: mixed (community headers; the pinned image listing).',
+                                  '// Sibling source: momusdigital/fnv_decomp@2b07cb3e src/Example.cpp:1 (resemblance)',
+                                  *lines]) + '\n')
+        _code, out = self.submit()
+        self.assertTrue(any('Source exposure omits the sibling' in line for line in out['blockers']), out['blockers'])
 
     def test_a_hand_written_virtual_table_blocks(self):
         with unittest.mock.patch('contrib.hand_vtable_blockers', return_value=['x.cpp: a table']) as check:

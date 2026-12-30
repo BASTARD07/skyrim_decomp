@@ -27,7 +27,7 @@
           "/Ireconstruction",
           "/showIncludes"
         ],
-        "object_sha256": "52faed5358e92b4fe82b30d52d0f39bdf6e1c4b96b52a4e9a3b630269c4c95e2",
+        "object_sha256": "ec9708d83436bda638254afaa7a76c0884cdf08f53b8766bc0b0d35837247594",
         "opened_equals_closure": true,
         "repository_files_opened": [
           "reconstruction/bscore/BSReadWriteLock.h",
@@ -43,7 +43,7 @@
     }
   },
   "ci_confirmation": {
-    "base_sha": "532d5e6cebb2f120a1af8f25c7923ce1d4d260c6",
+    "base_sha": "69bc63a41eadaaba0e47228c88dd039d4376e9ca",
     "build_id": "sse-steam-1-7-104",
     "compiler_pins_sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf",
     "conclusion": "success",
@@ -54,7 +54,7 @@
       "machine": "maintainer-mac",
       "os": "macos"
     },
-    "head_sha": "b2aea0d073dee66934e01d61bb097e5463afb596",
+    "head_sha": "2163cbcd431e8d27f19a630a11a57d41c0b2469f",
     "host_id": "github-windows-native",
     "job": "hash",
     "kind": "pr-check-hash",
@@ -67,10 +67,10 @@
     "recipe_sha256": "b1119bb6d7e96bcd776dd4e4ac598fb74441d25e055ecd1c733a71482655bcfc",
     "result": "hash-match",
     "run_attempt": 1,
-    "run_id": 52804298649,
+    "run_id": 52825180293,
     "rva": "0x852300",
     "schema": 2,
-    "source_sha256": "b266a39afd0e16a4141e5a4c1d9a91b53dee1fa828d3c9f5a572a2f016ce2860",
+    "source_sha256": "65b692dda6a79a5e9e973b8265c5bd73b96c41d80c1a64ff3deb4855798ffb87",
     "status": "pass",
     "symbols": [
       "?CollectMembers@CombatManager_852300@@QEAAIPEAVActor@@AEAV?$BSTArray@V?$BSPointerHandle@VActor@@@@VBSTArrayHeapAllocator@@@@@Z"
@@ -106,7 +106,7 @@
         "candidate": {
           "code_section_sha256": "991eac5d75a9019c68293b8023a3605ae63a34fbb13be0d27f33b0d4e5d65a9c",
           "code_sections": 2,
-          "object_sha256": "52faed5358e92b4fe82b30d52d0f39bdf6e1c4b96b52a4e9a3b630269c4c95e2"
+          "object_sha256": "ec9708d83436bda638254afaa7a76c0884cdf08f53b8766bc0b0d35837247594"
         },
         "comparator": {
           "source_sha256": "6bf71d89b21ea1da2659302269501becec45984942f017f52a1b71d339d08e46",
@@ -183,7 +183,7 @@
         "result": "pass",
         "source": {
           "path": "reconstruction/skyrim/ai/CombatManager_852300.cpp",
-          "source_revision": "b266a39afd0e16a4141e5a4c1d9a91b53dee1fa828d3c9f5a572a2f016ce2860"
+          "source_revision": "65b692dda6a79a5e9e973b8265c5bd73b96c41d80c1a64ff3deb4855798ffb87"
         },
         "symbol_map_sha256": "207c506ca2859425afdcf4844b3f1c64b05be5d0b6ca4eb292befd1ebe1c5e90",
         "target": {
@@ -196,7 +196,7 @@
   ],
   "source": {
     "compiled": "reconstruction/skyrim/ai/CombatManager_852300.cpp",
-    "digest": "b266a39afd0e16a4141e5a4c1d9a91b53dee1fa828d3c9f5a572a2f016ce2860",
+    "digest": "65b692dda6a79a5e9e973b8265c5bd73b96c41d80c1a64ff3deb4855798ffb87",
     "digest_method": "tu-sha256-v2",
     "translation_unit": [
       "reconstruction/bscore/BSReadWriteLock.h",

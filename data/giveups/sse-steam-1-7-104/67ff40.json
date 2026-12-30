@@ -18,6 +18,22 @@
       "best_code": {
         "kind": "none"
       }
+    },
+    {
+      "category": "register-schedule",
+      "tried": [
+        "25 forms: inline chains, bit-fields, references, 16-bit locals, constant and variable flags"
+      ],
+      "still_differs": "nine separate flag operations become one; two registers trade places; order of two loads",
+      "suspected_cause": "flag helpers that are not folded",
+      "best_similarity": 71.0,
+      "similarity_basis": "share of equal instructions in a local variant checker",
+      "model": "claude-code",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
     }
   ]
 }

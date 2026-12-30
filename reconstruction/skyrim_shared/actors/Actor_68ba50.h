@@ -2,7 +2,8 @@
 // Code origin: original reconstruction from the pinned image listing; names as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Actor, PlayerCharacter, TESObjectREFR, TESForm, TESBoundObject, TESObjectWEAP, BGSNote, TESNPC: EXE_RTTI STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views, only what the code uses is declared
-// AIProcess, ActorPackage, ProcessLists, CombatController, ExtraDataList, InventoryEntryData, OBJ_REFR, SendHUDMessage: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views
+// OBJ_REFR: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through skyrim_shared/refs/OBJ_REFR_2e1810.h
+// AIProcess, ActorPackage, ProcessLists, CombatController, ExtraDataList, InventoryEntryData, SendHUDMessage: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views
 // BipedAnim, NiNode, TESPackage: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); only named
 // BSTSmartPointer: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); only named, the code hands it on by reference
 // FormType, FormType::Armor, FormType::Weapon, FormType::Ammo, FormType::Note, FormType::ActorCharacter, FormID, TESForm::formFlags, TESForm::formID, TESForm::formType, TESForm::AddChange, a_changeFlags: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
@@ -33,6 +34,7 @@
 #include <cstdint>
 
 #include "../refs/HandleManager18ff80.h"
+#include "../refs/OBJ_REFR_2e1810.h"
 
 class Actor;
 class BGSNote;
@@ -260,12 +262,6 @@ class CombatController
 {
 public:
     void Function561c00(bool a_value);  // callee at 0x561c00
-};
-
-struct OBJ_REFR
-{
-    TESBoundObject* objectReference;  // 00
-    std::uint64_t   unk08[3];         // 08
 };
 
 // A placed object.

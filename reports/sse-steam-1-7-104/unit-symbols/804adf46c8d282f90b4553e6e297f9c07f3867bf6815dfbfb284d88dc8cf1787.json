@@ -1,0 +1,56 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "?PickGeometry@@YA_NAEBVNiPoint3@@0AEAVNiPick@@PEAVBSGeometry@@@Z": {
+      "rva": 15867904,
+      "size": 370
+    },
+    "?ms_BSTriShapeRTTI@@3VNiRTTI@@B": {
+      "rva": 53593768,
+      "size": null
+    },
+    "?g_shaderResourceManager@@3PEAVBSShaderResourceManager@@EA": {
+      "rva": 53598144,
+      "size": null
+    },
+    "?AddRecord_f22f60@NiPick@@QEAAPEAUNiPickRecord_f22000@@PEAVNiAVObject@@@Z": {
+      "rva": 15871840,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "?PickGeometry@@YA_NAEBVNiPoint3@@0AEAVNiPick@@PEAVBSGeometry@@@Z",
+        "rva": "0xf22000",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?ms_BSTriShapeRTTI@@3VNiRTTI@@B",
+        "rva": "0x331c6a8",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_shaderResourceManager@@3PEAVBSShaderResourceManager@@EA",
+        "rva": "0x331d7c0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?AddRecord_f22f60@NiPick@@QEAAPEAUNiPickRecord_f22000@@PEAVNiAVObject@@@Z",
+        "rva": "0xf22f60",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

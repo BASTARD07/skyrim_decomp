@@ -5,7 +5,7 @@
 // GameFunctions::GetSelf: CRASHLOGGER_PDB(59818@2026.10.24); CrashLogger name without its old-build address suffix
 // SCRIPT_PARAMETER, ScriptData, ScriptLocals, TESObjectREFR: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the parameter types of SCRIPT_FUNCTION::Execute_t (RE/S/SCRIPT_FUNCTION.h)
 // TESForm, TESBoundObject, TESObjectREFR: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); only the members the compared code uses are declared
-// OBJ_REFR: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); only the members the compared code uses are declared
+// OBJ_REFR: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through skyrim_shared/refs/OBJ_REFR_2e1810.h
 // FormType, TESForm::formID, TESForm::formType, OBJ_REFR::objectReference, TESObjectREFR::data: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); formID at 0x14, formType at 0x1A, data at 0x40 (RE/T/TESForm.h, RE/T/TESObjectREFR.h)
 // TESForm::IsPersistent: COMMUNITY(meh321/AddressLibraryDatabase@0379cb6, permission); declared as in the merged unit skyrim_shared/audio/BGSFootstepSet.h
 // SetFormResult345810, a_formID: GUESS(low); declared as in the merged unit bsscript/GameFunctions_353590.h; stores the form ID into the command result
@@ -20,6 +20,7 @@
 #include <cstdint>
 
 #include "../skyrim/interface/ConsoleLog_90f1b0.h"
+#include "../skyrim_shared/refs/OBJ_REFR_2e1810.h"
 
 struct SCRIPT_PARAMETER;
 class ScriptData;
@@ -47,11 +48,6 @@ static_assert(sizeof(TESForm) == 0x20, "TESForm size");
 
 class TESBoundObject : public TESForm
 {
-};
-
-struct OBJ_REFR
-{
-    TESBoundObject* objectReference;  // 00
 };
 
 class TESObjectREFR : public TESForm

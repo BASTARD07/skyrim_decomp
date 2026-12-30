@@ -4,11 +4,12 @@
 // MovementTweenerAgentAnimationDriven, MovementTweenerAgent: EXE_RTTI; MovementTweenerAgent is the merged partial view in skyrim/ai/movement/MovementTweenerAgent_1232e30.h
 // IMovementState: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN; the agent's movement state, only the slots up to the one used here
 // IMovementState::GetFormID: GUESS(low); NG leaves slot 1 unnamed, its result is used as a form id
-// TESForm, TESForm::LookupByID, TESForm::formType, BSHandleRefObject, BSHandleRefObject::DeleteThis, BSHandleRefObject::IncRefCount, BSHandleRefObject::DecRefCount, TESObjectREFR, Actor, ActorHandle, NiPointer: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN; only the members the compared functions use are declared
-// Actor::GetHandle_687400, Actor::SetFlag46D_6aded0, kActorCharacter, kReferenceCountMask, refCount, unk08, unk1B, unk0C: GUESS(low)
+// BSHandleRefObject: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through skyrim_shared/refs/BSHandleRefObject.h
+// TESForm, TESForm::LookupByID, TESForm::formType, BSHandleRefObject::IncRefCount, BSHandleRefObject::DecRefCount, TESObjectREFR, Actor, ActorHandle, NiPointer: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN; only the members the compared functions use are declared
+// Actor::GetHandle_687400, Actor::SetFlag46D_6aded0, kActorCharacter, unk08, unk1B: GUESS(low)
 // MovementTweenerAgentAnimationDriven::Slot06_7aab80, state, formID, unk28, actorHandle, unk34, kNoActor, kActorFound: GUESS(low)
-// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_1403754a0.cpp:53 resembles BSHandleRefObject::IncRefCount (not opened while drafting; nothing was adapted from it; CC0-1.0)
-// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140ef0000_e_o2.cpp:26 resembles BSHandleRefObject::DecRefCount (not opened while drafting; nothing was adapted from it; CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_1403754a0.cpp:53 resembles BSHandleRefObject::IncRefCount (not opened while drafting; nothing was adapted from it; CC0-1.0); BSHandleRefObject is in the included skyrim_shared/refs/BSHandleRefObject.h
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140ef0000_e_o2.cpp:26 resembles BSHandleRefObject::DecRefCount (not opened while drafting; nothing was adapted from it; CC0-1.0); BSHandleRefObject is in the included skyrim_shared/refs/BSHandleRefObject.h
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141030000_1_f2.cpp:41 resembles ActorHandle::operator= (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/bsshader/imagespaceshadermenuunpack.cpp:31 resembles NiPointer::NiPointer (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_1402fad30.cpp:113 resembles NiPointer::NiPointer (not opened while drafting; nothing was adapted from it; CC0-1.0)
@@ -20,9 +21,8 @@
 #include <cstddef>
 #include <cstdint>
 
-#include <intrin.h>
-
 #include "skyrim/ai/movement/MovementTweenerAgent_1232e30.h"
+#include "../../../skyrim_shared/refs/BSHandleRefObject.h"
 
 // The state an agent moves by; its owner is known only by form id.
 class IMovementState
@@ -45,28 +45,6 @@ public:
 };
 static_assert(offsetof(TESForm, formType) == 0x1A, "TESForm::formType offset");
 static_assert(sizeof(TESForm) == 0x20, "TESForm size");
-
-class BSHandleRefObject
-{
-public:
-    virtual ~BSHandleRefObject();  // 00
-    virtual void DeleteThis();     // 01
-
-    // The count is shared across threads.
-    void IncRefCount() { _InterlockedIncrement(&refCount); }
-
-    void DecRefCount()
-    {
-        constexpr long kReferenceCountMask = 0x3FF;
-        // The count is shared across threads; the upper bits hold the handle index.
-        if ((_InterlockedDecrement(&refCount) & kReferenceCountMask) == 0) {
-            DeleteThis();
-        }
-    }
-
-    long          refCount;  // 08
-    std::uint32_t unk0C;     // 0C
-};
 
 class TESObjectREFR : public TESForm, public BSHandleRefObject
 {

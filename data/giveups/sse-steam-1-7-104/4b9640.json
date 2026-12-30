@@ -55,6 +55,22 @@
       "best_code": {
         "kind": "none"
       }
+    },
+    {
+      "category": "register-schedule",
+      "tried": [
+        "11 forms: element pointer, pointer plus offset, 64-bit index, helper, local array pointer"
+      ],
+      "still_differs": "the address of the inner flag is an addition in the original and an indexed access here",
+      "suspected_cause": "how the inner array element is named",
+      "best_similarity": 98.0,
+      "similarity_basis": "share of equal instructions in a local variant checker",
+      "model": "claude-code",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
     }
   ]
 }

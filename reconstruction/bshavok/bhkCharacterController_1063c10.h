@@ -6,11 +6,12 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141d90000_8_f4.cpp:146
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140180000_3_f4.cpp:49 resembles NiRefObject::~NiRefObject (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140090000_0_f4.cpp:626 resembles NiRefObject::DecRefCount (not opened while drafting; nothing was adapted from it; CC0-1.0)
-// Sibling source: momusdigital/fnv_decomp@2b07cb3e src/bsmenu/debugtext_ob1_variant.cpp:1535 resembles NiPointer::~NiPointer (not opened while drafting; nothing was adapted from it; CC0-1.0)
-// Sibling source: momusdigital/f3_decomp@f5bac1b5 src/bssystem/archive.cpp:2513 resembles NiPointer::~NiPointer (not opened while drafting; nothing was adapted from it; CC0-1.0)
-// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140300000_4_o2.cpp:963 resembles NiPointer::~NiPointer (not opened while drafting; nothing was adapted from it; CC0-1.0)
+// Sibling source: momusdigital/fnv_decomp@2b07cb3e src/bsmenu/debugtext_ob1_variant.cpp:1535 resembles NiPointer::~NiPointer (not opened while drafting; nothing was adapted from it; CC0-1.0); NiPointer is in the included gamebryo/nimain/NiPointer_194880.h
+// Sibling source: momusdigital/f3_decomp@f5bac1b5 src/bssystem/archive.cpp:2513 resembles NiPointer::~NiPointer (not opened while drafting; nothing was adapted from it; CC0-1.0); NiPointer is in the included gamebryo/nimain/NiPointer_194880.h
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140300000_4_o2.cpp:963 resembles NiPointer::~NiPointer (not opened while drafting; nothing was adapted from it; CC0-1.0); NiPointer is in the included gamebryo/nimain/NiPointer_194880.h
 // bhkCharacterController, bhkICharOrientationController, bhkCharacterMoveFinishEvent: EXE_RTTI
-// NiRefObject, DeleteThis, NiPointer, hkRefPtr, BSTEventSource, BSTHashMap, NiExtraData, BSBound, hkpCharacterContext, hkpRigidBody, bhkShape, RemoveReference, unk270: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// NiPointer: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through gamebryo/nimain/NiPointer_194880.h
+// NiRefObject, DeleteThis, hkRefPtr, BSTEventSource, BSTHashMap, NiExtraData, BSBound, hkpCharacterContext, hkpRigidBody, bhkShape, RemoveReference, unk270: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // _refCount, _ptr, collisionBound, bumperCollisionBound, orientationCtrl, context, shapes, supportBody, bumpedForce, bumpedBody, bumpedCharCollisionObject: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // ClearHurtfulHits, DeleteWithController, DecRefCount: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // BSTScatterTableBase, ClearEachImpl: SYMBOLS(tesv-2013-map)
@@ -25,6 +26,7 @@
 #include <intrin.h>
 
 #include "bscore/AutoMemContext.h"
+#include "../gamebryo/nimain/NiPointer_194880.h"
 
 // How many counted engine objects are alive.
 extern long g_refObjectCount331c620;
@@ -59,21 +61,6 @@ static_assert(sizeof(NiRefObject) == 0x10, "NiRefObject size");
 
 class bhkShape : public NiRefObject
 {
-};
-
-// Holds one counted reference to an engine object.
-template <class T>
-class NiPointer
-{
-public:
-    ~NiPointer()
-    {
-        if (_ptr) {
-            _ptr->DecRefCount();
-        }
-    }
-
-    T* _ptr;  // 00
 };
 
 class hkpRigidBody

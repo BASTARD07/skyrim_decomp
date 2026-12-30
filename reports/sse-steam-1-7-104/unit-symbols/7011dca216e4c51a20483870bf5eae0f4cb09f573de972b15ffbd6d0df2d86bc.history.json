@@ -1,0 +1,13 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/7011dca216e4c51a20483870bf5eae0f4cb09f573de972b15ffbd6d0df2d86bc.json",
+  "versions": [
+    {
+      "sha256": "7011dca216e4c51a20483870bf5eae0f4cb09f573de972b15ffbd6d0df2d86bc",
+      "base": null,
+      "added": [
+        "?GetClosestPointOnSegment2D@@YAXAEBVNiPoint2@@00AEAV1@@Z"
+      ]
+    }
+  ]
+}

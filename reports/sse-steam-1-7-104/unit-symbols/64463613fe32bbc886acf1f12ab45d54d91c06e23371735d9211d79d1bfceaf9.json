@@ -1,0 +1,111 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "?Function382940@@YAXH@Z": {
+      "rva": 3680576,
+      "size": 172
+    },
+    "?g_flag20d6b7c@@3_NA": {
+      "rva": 34433916,
+      "size": null
+    },
+    "?g_flag31dff68@@3_NA": {
+      "rva": 52297576,
+      "size": null
+    },
+    "?g_shadowSceneNode20d68b0@@3PEAVShadowSceneNode@@EA": {
+      "rva": 34433200,
+      "size": null
+    },
+    "?g_tes32303b8@@3PEAVTES@@EA": {
+      "rva": 52626360,
+      "size": null
+    },
+    "?Function1a2610@TES@@QEAAPEAVTESWorldSpace@@XZ": {
+      "rva": 1713680,
+      "size": null
+    },
+    "?GetWorldTerrainManager@TESWorldSpace@@QEAAPEAVBGSTerrainManager@@XZ": {
+      "rva": 3201824,
+      "size": null
+    },
+    "?g_object3203538@@3V?$NiPointer@VNiNode@@@@A": {
+      "rva": 52442424,
+      "size": null
+    },
+    "?g_debugMode@@3HA": {
+      "rva": 34433396,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "?Function382940@@YAXH@Z",
+        "rva": "0x382940",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_flag20d6b7c@@3_NA",
+        "rva": "0x20d6b7c",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_flag31dff68@@3_NA",
+        "rva": "0x31dff68",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_shadowSceneNode20d68b0@@3PEAVShadowSceneNode@@EA",
+        "rva": "0x20d68b0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_tes32303b8@@3PEAVTES@@EA",
+        "rva": "0x32303b8",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Function1a2610@TES@@QEAAPEAVTESWorldSpace@@XZ",
+        "rva": "0x1a2610",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?GetWorldTerrainManager@TESWorldSpace@@QEAAPEAVBGSTerrainManager@@XZ",
+        "rva": "0x30db20",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_object3203538@@3V?$NiPointer@VNiNode@@@@A",
+        "rva": "0x3203538",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_debugMode@@3HA",
+        "rva": "0x20d6974",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

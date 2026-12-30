@@ -8,12 +8,14 @@
 // Adapted bodies: BSTSmallArrayHeapAllocator::GetData and the element release loop of BSTSmallArray::clear follow the merged bscore/BSTSmallArray_19aa30.h (MIT); nothing else is known to be adapted. The origin check reports BSTSmartPointer::~BSTSmartPointer as similar to momusdigital/f4_decomp@ac7151ed src/f4global/f4g_142796430.cpp:121 (CC0-1.0), BSTSmallArrayHeapAllocator::GetData as similar to momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140b70000_c_f4.cpp:53 (CC0-1.0), BSTSmallArray::clear as similar to momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_142040000_c_f4.cpp:242 (CC0-1.0), and ActorHandle::operator= as similar to momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141030000_1_f2.cpp:41 (CC0-1.0); those files were not opened while drafting; nothing was adapted from them.
 // TESCamera, TESCameraState, PlayerCamera, PlayerCharacter, TESObjectREFR: EXE_RTTI; partial views
 // TESCamera::SetState, TESCamera::rotationInput, TESCamera::translationInput, TESCamera::zoomInput, TESCamera::cameraRoot, TESCamera::currentState, TESCamera::enabled, TESCameraState::Begin, TESCameraState::End, TESCameraState::Update, TESCameraState::GetRotation, TESCameraState::GetTranslation, TESCameraState::SaveGame, TESCameraState::LoadGame, TESCameraState::Revert, BSTSmartPointer::get, BSHandleRefObject::kRefCountMask, a_state, CameraState, CameraStates, kFirstPerson, kAutoVanity, kVATS, kFree, kIronSights, kFurniture, kPCTransition, kTween, kAnimated, kThirdPerson, kMount, kBleedout, kDragon, kTotal, PlayerCamera::cameraTarget, PlayerCamera::tempReturnStates, PlayerCamera::cameraStates, PlayerCamera::unk120, PlayerCamera::rigidBody, PlayerCamera::objectFadeHandle, PlayerCamera::lock, PlayerCamera::worldFOV, PlayerCamera::firstPersonFOV, PlayerCamera::pos, PlayerCamera::idleTimer, PlayerCamera::yaw, PlayerCamera::unk158, PlayerCamera::unk15C, PlayerCamera::allowAutoVanityMode, PlayerCamera::bowZoomedIn, PlayerCamera::isWeapSheathed, PlayerCamera::isProcessed, PlayerCamera::unk164, PlayerCamera::unk165, BSTSmartPointer, BSTSmallArray, BSTSmallArrayHeapAllocator, BGSLoadFormBuffer, BGSSaveFormBuffer: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// PlayerCamera::Revert8fbf00, BSTSmallArray::clear, BSTSmartPointer::~BSTSmartPointer, BSTSmartPointer::ptr, TESCameraState::refCount, ActorHandle, ActorHandle::native, BSTSmartPointer::object, PlayerCamera::GetState, PlayerCamera::lockOwner, kCameraStateCount, BSTSmallArrayHeapAllocator::Free, BSTSmallArrayHeapAllocator::GetData, BSHandleRefObject, CreateRefHandle17e4b0, GetHandle8fbf00, g_invalidHandle219e55c, g_player3230778, g_disableAutoVanity20ba3f0, g_defaultWorldFOV20cf9e0, g_defaultFirstPersonFOV20cf9f8, a_buffer, a_ref, unk*, Slot*: GUESS(low)
+// BSHandleRefObject: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through skyrim_shared/refs/BSHandleRefObject.h
+// PlayerCamera::Revert8fbf00, BSTSmallArray::clear, BSTSmartPointer::~BSTSmartPointer, BSTSmartPointer::ptr, TESCameraState::refCount, ActorHandle, ActorHandle::native, BSTSmartPointer::object, PlayerCamera::GetState, PlayerCamera::lockOwner, kCameraStateCount, BSTSmallArrayHeapAllocator::Free, BSTSmallArrayHeapAllocator::GetData, CreateRefHandle17e4b0, GetHandle8fbf00, g_invalidHandle219e55c, g_player3230778, g_disableAutoVanity20ba3f0, g_defaultWorldFOV20cf9e0, g_defaultFirstPersonFOV20cf9f8, a_buffer, a_ref, unk*, Slot*: GUESS(low)
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
 #include <intrin.h>
+#include "../../skyrim_shared/refs/BSHandleRefObject.h"
 
 class BGSLoadFormBuffer;
 class BGSSaveFormBuffer;
@@ -121,19 +123,7 @@ public:
 };
 static_assert(sizeof(BSTSmallArray<BSTSmartPointer<TESCameraState>, kCameraStateCount>) == 0x78, "tempReturnStates size");
 
-
 extern std::uint32_t g_invalidHandle219e55c;
-
-// The reference count part of a reference.
-class BSHandleRefObject
-{
-public:
-    // The bits of the count that hold references.
-    static constexpr std::uint32_t kRefCountMask = 0x3FF;
-
-    std::uint8_t  unk00[0x8];  // 00, the reference counted base
-    std::uint32_t refCount;    // 08
-};
 
 // A placed reference. Partial view: the form part is modelled by the bytes it takes.
 class TESObjectREFR
