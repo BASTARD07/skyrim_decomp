@@ -11,7 +11,7 @@
 // The event gets the progress in percent and the second text.
 void Function5988a0(Info_5988a0 a_info, void* a_callback)
 {
-    g_changes3210fbc = 0;
+    g_lastPercent3210fbc = 0;
     // literal: OBSERVED; empty string
     g_name3210f50.Set("");
     g_unk3210f60 = a_info.unk00;
@@ -34,7 +34,7 @@ void Function5988a0(Info_5988a0 a_info, void* a_callback)
             std::vector<const char*> arguments;
             EventArgument5988a0      percent;
             percent.number = static_cast<std::uint32_t>(share * kPercent);
-            // the list carries every argument as a text; for the number only the lower half of the word is set
+            // NOTE: original hands over every argument as a text; for the number only the lower half of the word is set
             arguments.push_back(percent.text);
             // literal: OBSERVED; empty string
             arguments.push_back(g_text3210f78.pString ? g_text3210f78.pString : "");

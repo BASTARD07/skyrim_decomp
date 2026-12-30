@@ -7,8 +7,8 @@
 // Adapted bodies: BGSProcedureFollow::InitExecState, from BGSProcedureFollowTo::InitExecState of the merged skyrim/ai/BGSProcedureFollowTo_46f1f0.cpp, which follows momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1406d0000_a_f4.cpp:741 (CC0-1.0)
 #include "BGSProcedureFollow_46ead0.h"
 
-// Sets up the follow state: walks to the first target that names a live reference, stores it, tells the actor's process and reads the
-// two flags. Without such a target the node fails. Unlike the procedure of 0x46f1f0 it picks no location.
+// Sets up the follow state: looks for a target that names a live reference, stores the handle of the first target, tells the actor's
+// process and reads the two flags. Without a live target the node fails. Unlike the procedure of 0x46f1f0 it picks no location.
 void BGSProcedureFollow::InitExecState(BGSProcessContext& a_context) const
 {
     BGSProcedureFollowExecState& state = static_cast<BGSProcedureFollowExecState&>(a_context.rExecState);
@@ -24,6 +24,8 @@ void BGSProcedureFollow::InitExecState(BGSProcessContext& a_context) const
             RefrManager17ebe0::GetSmartPointer(pTarget->GetTargetHandle(targContext), sptarget);
         }
         if (sptarget) {
+            // BUG: original stores the handle that was read before the loop. A target found in the loop is live, but its handle is not
+            // the one kept here; the lookup of a dead first target has set that one to zero.
             state.targetHandle = htarget;
             if (actor.currentProcess) {
                 actor.currentProcess->SetFollowTarget(RefHandle(htarget.handle));
