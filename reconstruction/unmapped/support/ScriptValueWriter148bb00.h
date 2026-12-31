@@ -22,7 +22,7 @@ BSStorageDefs::ErrorCode BSStorage::WriteValue<std::uint8_t>(std::uint8_t a_valu
 template <>
 BSStorageDefs::ErrorCode BSStorage::WriteValue<std::uint16_t>(std::uint16_t a_value);  // callee at 0x9bb300
 
-// A float goes into the buffer as a float: the image copies it through a float register, where the bytes of other values are copied.
+// Writes a float value directly to the buffer when buffered, or falls back to Write.
 template <>
 inline BSStorageDefs::ErrorCode BSStorage::WriteValue<float>(float a_value)
 {

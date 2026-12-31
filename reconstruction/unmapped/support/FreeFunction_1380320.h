@@ -32,7 +32,7 @@ public:
     RequestUrl1380320(RequestUrl1380320&& a_other);  // not called: the address is built in place
 
     // Takes over the text of a_other.
-    // noexcept: as the merged MovedText.h notes for the function at 0x13e5aa0.
+    // noexcept: cleanups for url and the temporary are live at this call, later Append13e5f70/SetFormatted/AddParameter13e5fe0 calls need the exception-table entry, and nothing in 0x13e5aa0 can throw (it only frees the old buffer and transfers pointer/inline text state).
     RequestUrl1380320& operator=(RequestUrl1380320&& a_other) noexcept;  // callee at 0x13e5aa0
 };
 static_assert(sizeof(RequestUrl1380320) == 0xFC8, "RequestUrl1380320 size");

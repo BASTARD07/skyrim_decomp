@@ -29,7 +29,7 @@ void PushValue_142bd20(Values142a150* a_list, Element14277a0&& a_item);  // call
 int ReadNodes_13f14f0(const ConfigNode* a_root, const char* a_path, ValueNodes142a150& a_nodes);  // callee at 0x13f14f0
 
 // Moves the values of a_other into a_self.
-// noexcept: as the merged declaration of the callee has it.
+// noexcept: cleanups for values and nodes are live at this call, later destructor cleanup and deallocation calls for values and nodes need the exception-table entries, and nothing in 0x1428690 can throw (it only clears existing items and transfers pointer/inline element state).
 Values142a150* MoveValues_1428690(Values142a150* a_self, Values142a150* a_other) noexcept;  // callee at 0x1428690
 
 // Makes a value for every node of the list at a_path below a_value and hands them to a_out when it is given. Returns 0 on
