@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x523d60",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "Direct lookup with a nested loop and early exits, separate range endpoints for empty collections."
+      ],
+      "still_differs": "464/736 best. The sound range and thread context use different registers. The range setup is longer.",
+      "suspected_cause": "The endpoints are computed separately and the key stays live across the manager calls.",
+      "best_similarity": 63.04,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

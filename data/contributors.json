@@ -295,8 +295,8 @@
       "strikes": 0,
       "auto_merge_eligible": true,
       "label": null,
-      "verified_matches": 2309,
-      "matched_bytes": 307174
+      "verified_matches": 2311,
+      "matched_bytes": 307363
     },
     "orstedra": {
       "handle": "orstedra",
@@ -340,8 +340,8 @@
       "strikes": 0,
       "auto_merge_eligible": true,
       "label": null,
-      "verified_matches": 195,
-      "matched_bytes": 26016
+      "verified_matches": 196,
+      "matched_bytes": 27113
     },
     "profunctorial": {
       "handle": "profunctorial",
@@ -349,8 +349,8 @@
       "strikes": 0,
       "auto_merge_eligible": true,
       "label": null,
-      "verified_matches": 884,
-      "matched_bytes": 30883
+      "verified_matches": 886,
+      "matched_bytes": 32000
     },
     "re1010": {
       "handle": "re1010",
@@ -601,8 +601,8 @@
       "strikes": 0,
       "auto_merge_eligible": true,
       "label": null,
-      "verified_matches": 313,
-      "matched_bytes": 41277
+      "verified_matches": 317,
+      "matched_bytes": 44218
     }
   }
 }
