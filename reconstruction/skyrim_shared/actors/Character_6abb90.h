@@ -7,7 +7,7 @@
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e src/bsmenu/debugtext_ob1_variant.cpp:1535 (NiPointer::~NiPointer resembles it; not opened while drafting; nothing adapted)
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/bssystem/archive.cpp:2513 (NiPointer::~NiPointer resembles it; not opened while drafting; nothing adapted)
 // The local NiPointer and former DecRefCount follow Actor_6ab990.h. skyrim_shared/refs/BSHandleRefObject.h supplies the original BSHandleRefObject release helper.
-// BSHandleRefObject: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through skyrim_shared/refs/BSHandleRefObject.h
+// BSHandleRefObject: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) EXE_RTTI; through skyrim_shared/refs/BSHandleRefObject.h
 #pragma once
 
 #include <cstdint>

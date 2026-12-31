@@ -6,7 +6,7 @@
 // Character, Actor, TESObjectREFR, ExtraDataList, BaseExtraList: EXE_RTTI
 // BaseExtraList::HasType, ExtraDataList::HasType, ExtraDataList::_extraData, ExtraDataList::_lock, Actor::boolFlags, TESObjectREFR::extraList: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // Character::Function6acc10, TestBit, kIsAMountBit, kExtraType6acc10, unread00, unread90: GUESS(low)
-// BSReadWriteLock: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through bscore/BSReadWriteLock.h
+// BSReadWriteLock: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) EXE_RTTI; through bscore/BSReadWriteLock.h
 // BSReadLockGuard: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through bscore/BSReadWriteLock.h
 #pragma once
 
