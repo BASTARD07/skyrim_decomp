@@ -15,6 +15,7 @@
 #include "bsscript/IHandleReaderWriter.h"
 #include "bsscript/WritableStringTable_14ab620.h"
 
+// noinline: 0x1491d90 is called out of line in the image
 extern template BSStorageDefs::ErrorCode BSStorage::WriteValue<std::uint64_t>(std::uint64_t);  // external: 0x1491d90
 extern const char kObjectError_14c8470[];  // data at 0x1b29e00
 
