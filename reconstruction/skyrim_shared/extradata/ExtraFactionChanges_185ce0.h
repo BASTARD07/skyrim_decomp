@@ -8,6 +8,7 @@
 // BeginFaction, EndFaction, FACTION_RANK, TESActorBase, TESFaction, factions, rank: from skyrim_shared/forms/TESActorBaseData_1dd700.h, labelled there
 // ExtraFactionChanges, ExtraFactionChanges::factionChanges, TESNPC: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); only the members the code needs
 // ExtraFactionChanges::Function185ce0, ExtraFactionChanges::WriteRankEntry, unk00, a_base, a_faction, a_rank: GUESS(low)
+// ExtraFactionChanges::SetFactionRank: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0); as in skyrim_shared/actors/Actor_69de30.h
 // ExtraFactionChanges::RemoveFaction: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0); as in the merged skyrim_shared/actors/Actor_69df90.h
 // faction, found, it: GUESS(low) STANDIN; placeholder names
 #pragma once
@@ -27,6 +28,7 @@ class ExtraFactionChanges
 {
 public:
     void Function185ce0(TESNPC* a_base);  // compared: 0x185ce0
+    void SetFactionRank(TESFaction* a_faction, std::int32_t a_rank);  // compared: 0x1858f0
     void WriteRankEntry(TESFaction* a_faction, std::int8_t a_rank);
     void RemoveFaction(TESFaction* a_faction);  // compared: 0x1857d0
 
