@@ -52,7 +52,7 @@ struct hkpCollisionAgentConfig_b547d0
 struct hkpProcessCollisionInput_b547d0
 {
     std::uint8_t                    unk00[0x10];                    // 00
-    float                           collisionTolerance;                      // 10
+    float                           collisionTolerance;             // 10
     std::uint8_t                    unk14[0x74];                    // 14
     hkBool                          enableDeprecatedWelding;        // 88
     hkBool                          allowToSkipConfirmedCallbacks;  // 89
@@ -75,8 +75,8 @@ static_assert(offsetof(hkpCollisionDispatcher_b547d0, expectedMaxLinearVelocity)
 class hkpBroadPhaseBorder_b547d0 : public hkReferencedObject
 {
 public:
-    std::uint8_t unk10[0x50];               // 10
-    std::int32_t broadPhaseBorderBehaviour; // 60
+    std::uint8_t unk10[0x50];                                 // 10
+    std::int32_t broadPhaseBorderBehaviour;                   // 60
     hkBool       mtPostponeAndSortBroadPhaseBorderCallbacks;  // 64
 };
 static_assert(offsetof(hkpBroadPhaseBorder_b547d0, broadPhaseBorderBehaviour) == 0x60, "hkpBroadPhaseBorder_b547d0::broadPhaseBorderBehaviour offset");
@@ -97,8 +97,8 @@ public:
     std::uint8_t                     unk030[0x48];                                               // 030
     hkRefPtr<hkReferencedObject>     memoryWatchDog;                                             // 078
     std::uint8_t                     unk080[0x10];                                               // 080
-    hkpTreeWorldManager_b547d0*      queryTree;                                              // 090
-    hkBool                           autoUpdateKdTree;                                             // 098
+    hkpTreeWorldManager_b547d0*      queryTree;                                                  // 090
+    hkBool                           autoUpdateKdTree;                                           // 098
     std::uint8_t                     unk0A0[0x28];                                               // 0A0
     hkpProcessCollisionInput_b547d0* collisionInput;                                             // 0C8
     hkReferencedObject*              collisionFilter;                                            // 0D0
@@ -109,11 +109,11 @@ public:
     hkBool                           allowIntegrationOfIslandsWithoutConstraintsInASeparateJob;  // 121
     std::uint32_t                    minDesiredIslandSize;                                       // 124
     std::uint8_t                     unk128[0x20];                                               // 128
-    hkBool                           enableSimulationIslands;                                      // 148
+    hkBool                           enableSimulationIslands;                                    // 148
     float                            snapCollisionToConvexEdgeThreshold;                         // 14C
     float                            snapCollisionToConcaveEdgeThreshold;                        // 150
     hkBool                           enableToiWeldRejection;                                     // 154
-    hkBool                           enableDeactivation;                                           // 155
+    hkBool                           enableDeactivation;                                         // 155
     hkBool                           shouldActivateOnRigidBodyTransformChange;                   // 156
     float                            deactivationReferenceDistance;                              // 158
     float                            toiCollisionResponseRotateNormal;                           // 15C
@@ -132,7 +132,7 @@ public:
     hkpBroadPhaseBorder_b547d0*      broadPhaseBorder;                                           // 290
     std::uint8_t                     unk298[0x28];                                               // 298
     hkpSolverInfo                    solverInfo;                                                 // 2C0
-    hkAabb                           broadPhaseWorldAabb;                                          // 3F0
+    hkAabb                           broadPhaseWorldAabb;                                        // 3F0
     std::int32_t                     broadPhaseNumMarkers;                                       // 410
     std::int32_t                     sizeOfToiEventQueue;                                        // 414
     std::int32_t                     broadPhaseQuerySize;                                        // 418

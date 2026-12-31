@@ -4,7 +4,8 @@
 // hkpWorld_b5a740: STANDIN GUESS(low); the world as this function reads it, as the merged Objb59f30 is for the ray casts
 // hkpCollisionInput_b5a740, ClosestPointsCommand_b5a740, ClosestPointsJob_b5a740, GetClosestPointsMultithreaded: GUESS(low)
 // tolerance, broadPhase, treeManager, collisionInput, numResults, subtype, kind, mode, size, index, done, pending, results, commands, count, batch, first, second, unk00, unk08, unk98: GUESS(low)
-// SubmitClosestPointsJob, a_queue, a_job, a_priority: GUESS(low); the merged unmapped/support/Objbf96b0.cpp has the body under placeholder names
+// Functionc05550, a_commands, a_numCommands, a_pool, a_done, a_commandsPerJob: GUESS(low)
+// SubmitClosestPointsJob, a_queue, a_job, a_priority: GUESS(low); the function that Objb59f30.h declares as Submitb59f30 for its own kind of job; the merged unmapped/support/Objbf96b0.cpp has the body
 // Poolb59f30, Filterb59f30, Runb59f30, Objbf96b0, hkSemaphore, GetMemoryRouter: from the included headers, labelled there
 #pragma once
 
@@ -31,7 +32,7 @@ static_assert(sizeof(ClosestPointsCommand_b5a740) == 0x18, "ClosestPointsCommand
 // Questions that one thread answers.
 struct alignas(16) ClosestPointsJob_b5a740
 {
-    void SetRunsOnSpuOrPpu();  // callee at 0xc05550
+    void Functionc05550();  // callee at 0xc05550, which does nothing in this build
 
     std::uint8_t                    subtype;         // 00
     std::uint8_t                    kind;            // 01

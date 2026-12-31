@@ -7,7 +7,9 @@
 // hkpCollisionAgentConfig, Aabb32Info, bitOffsetLow, bitOffsetHigh, bitScale, LinearCastFunc, AgentFuncs, agent2Types, agent2Func, linearCastFunc, kNumShapeTypes: as the merged headers named above label them
 // hkpShapePhantom::SetPositionAndLinearCast: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); declared there at slot 0F
 // collisionDetails: CRASHLOGGER_PDB(59818@2026.10.24)
-// hkpCastingPhantom, transform, a_position, a_input, a_castCollector, a_startCollector, a_bodyA, a_bodyB, a_typeA, a_typeB, a_path, a_vector, a_transform, a_tolerance, a_aabb, CollisionDetail, GetLinearCastFunc, Set, SetPath, Length3, Slot01, Slot02, Slot03, Slot04, Slot05, Slot06, GetAabb, unk00, unk10, unk20, unk6B0, unkD0, unk130, unk60: GUESS(low)
+// hkpShape::userData, hkpShape::type: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// hkpCastingPhantom: STANDIN GUESS(low); only a view, not a class of the original: the members of hkpShapePhantom that the hkpShapePhantom of hkpWorld_b5e5d0.h leaves out
+// transform, a_position, a_input, a_castCollector, a_startCollector, a_bodyA, a_bodyB, a_typeA, a_typeB, a_path, a_vector, a_transform, a_tolerance, a_aabb, CollisionDetail, GetLinearCastFunc, Set, SetPath, Length3, Slot01, Slot02, Slot03, Slot04, Slot05, Slot06, GetAabb, unk00, unk10, unk20, unk6B0, unkD0, unk130, unk60: GUESS(low)
 // hkTransform, rotation, translation: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN; as in the merged hkpCdBody_b3fce0.h, which cannot be included beside hkpWorld_b5e5d0.h
 #pragma once
 
@@ -141,11 +143,10 @@ public:
 };
 static_assert(offsetof(hkpCollisionDispatcher, agent2Func) == 0xAB0, "hkpCollisionDispatcher::agent2Func offset");
 
-// A phantom with a shape, with the place where it is.
+// What hkpShapePhantom has besides the part in hkpWorld_b5e5d0.h: the cast and the place of the phantom. Only a view, not a class of the original.
 class hkpCastingPhantom : public hkpShapePhantom
 {
 public:
-
     virtual void SetPositionAndLinearCast(const hkVector4& a_position, const hkpLinearCastInput& a_input, hkpCdPointCollector& a_castCollector,
         hkpCdPointCollector* a_startCollector) = 0;  // 0F
 

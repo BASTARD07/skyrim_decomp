@@ -39,7 +39,7 @@ void hkpWorld_b5a740::GetClosestPointsMultithreaded(ClosestPointsCommand_b5a740*
     *pending = (a_numCommands - 1) / job.batch + 1;
     job.first = nullptr;
     job.second = nullptr;
-    job.SetRunsOnSpuOrPpu();
+    job.Functionc05550();
     if (treeManager && treeManager->Enabled()) {
         job.first = treeManager->first;
         job.second = treeManager->second;
