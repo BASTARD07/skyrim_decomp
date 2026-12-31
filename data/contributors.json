@@ -205,8 +205,8 @@
       "strikes": 0,
       "auto_merge_eligible": true,
       "label": null,
-      "verified_matches": 470,
-      "matched_bytes": 245346
+      "verified_matches": 482,
+      "matched_bytes": 258606
     },
     "godschildgaming": {
       "handle": "godschildgaming",
@@ -349,8 +349,8 @@
       "strikes": 0,
       "auto_merge_eligible": true,
       "label": null,
-      "verified_matches": 883,
-      "matched_bytes": 29884
+      "verified_matches": 884,
+      "matched_bytes": 30883
     },
     "re1010": {
       "handle": "re1010",
@@ -430,8 +430,8 @@
       "strikes": 0,
       "auto_merge_eligible": true,
       "label": null,
-      "verified_matches": 45,
-      "matched_bytes": 14249
+      "verified_matches": 89,
+      "matched_bytes": 31000
     },
     "sresende-ux": {
       "handle": "sresende-ux",
@@ -601,8 +601,8 @@
       "strikes": 0,
       "auto_merge_eligible": true,
       "label": null,
-      "verified_matches": 294,
-      "matched_bytes": 28166
+      "verified_matches": 295,
+      "matched_bytes": 28827
     }
   }
 }
