@@ -8,7 +8,8 @@
 // Adapted bodies: none
 #include "AIProcess_703070.h"
 
-// Works the location out again when the object has moved or the navmesh was changed, then copies it.
+// Works the location out again when the object has moved or the navmesh was changed, then copies it. An object below the water
+// only gets triangles that fit the height of the water. Tells whether there is a location, which needs the data of a high process.
 bool AIProcess::GetPathingLocation(const TESObjectREFR* a_ref, BSPathingLocation& a_location)
 {
     bool found = false;
