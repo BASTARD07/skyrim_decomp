@@ -1,13 +1,14 @@
 // Source exposure: mixed (community declarations; CrashLogger PDB names; the executable's run-time type information; the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing; names as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// TESForm, TESBoundObject, MagicItem, IngredientItem, AlchemyItem: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views; the run-time type information has the class names too
+// TESBoundObject, MagicItem, IngredientItem, AlchemyItem: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views; the run-time type information has the class names too
 // MagicItem::IsFood, InventoryChanges, InventoryEntryData: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // InventoryEntryData::object, InventoryEntryData::extraLists, InventoryEntryData::countDelta, InventoryChanges::entryList, InventoryChanges::owner: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // TESObjectREFR, TESObjectREFR::GetContainer: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // InventoryChanges::FindEntry, entry, node, searching, extraNode, extra, ref: from the merged InventoryChanges_23bcd0.h and its unit, whose body is repeated here
-// InventoryChanges::GetFirstFoodEntry, InventoryChanges::GetContainer, InventoryEntryData::GetCountDelta, kInventoryContext, TESForm::unk08, TESForm::FormSlot, TESBoundObject::BoundSlot, TESBoundObject::unk20, MagicItem::MagicSlot: GUESS(low)
+// InventoryChanges::GetFirstFoodEntry, InventoryChanges::GetContainer, InventoryEntryData::GetCountDelta, kInventoryContext, TESBoundObject::BoundSlot, TESBoundObject::unk20, MagicItem::MagicSlot: GUESS(low)
 // MemoryManager, AutoMemContext, TESContainer, ContainerObject: declared and labelled in the included bscore/MemoryManager.h, bscore/AutoMemContext.h and forms/TESContainer_1e0a10.h
+// TESForm: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); this class and the types declared with it are labelled in the included skyrim_shared/forms/TESForm.h
 #pragma once
 
 #include <cstddef>
@@ -17,76 +18,10 @@
 #include "bscore/MemoryManager.h"
 #include "skyrim_shared/forms/TESContainer_1e0a10.h"
 #include "unmapped/support/FreeFunction_234120.h"
+#include "../forms/TESForm.h"
 
 // The memory context that inventory data is counted under.
 constexpr std::uint32_t kInventoryContext = 0x62;
-
-class TESForm
-{
-public:
-    virtual ~TESForm();  // 00
-    virtual void FormSlot01();  // 01
-    virtual void FormSlot02();  // 02
-    virtual void FormSlot03();  // 03
-    virtual void FormSlot04();  // 04
-    virtual void FormSlot05();  // 05
-    virtual void FormSlot06();  // 06
-    virtual void FormSlot07();  // 07
-    virtual void FormSlot08();  // 08
-    virtual void FormSlot09();  // 09
-    virtual void FormSlot0A();  // 0A
-    virtual void FormSlot0B();  // 0B
-    virtual void FormSlot0C();  // 0C
-    virtual void FormSlot0D();  // 0D
-    virtual void FormSlot0E();  // 0E
-    virtual void FormSlot0F();  // 0F
-    virtual void FormSlot10();  // 10
-    virtual void FormSlot11();  // 11
-    virtual void FormSlot12();  // 12
-    virtual void FormSlot13();  // 13
-    virtual void FormSlot14();  // 14
-    virtual void FormSlot15();  // 15
-    virtual void FormSlot16();  // 16
-    virtual void FormSlot17();  // 17
-    virtual void FormSlot18();  // 18
-    virtual void FormSlot19();  // 19
-    virtual void FormSlot1A();  // 1A
-    virtual void FormSlot1B();  // 1B
-    virtual void FormSlot1C();  // 1C
-    virtual void FormSlot1D();  // 1D
-    virtual void FormSlot1E();  // 1E
-    virtual void FormSlot1F();  // 1F
-    virtual void FormSlot20();  // 20
-    virtual void FormSlot21();  // 21
-    virtual void FormSlot22();  // 22
-    virtual void FormSlot23();  // 23
-    virtual void FormSlot24();  // 24
-    virtual void FormSlot25();  // 25
-    virtual void FormSlot26();  // 26
-    virtual void FormSlot27();  // 27
-    virtual void FormSlot28();  // 28
-    virtual void FormSlot29();  // 29
-    virtual void FormSlot2A();  // 2A
-    virtual void FormSlot2B();  // 2B
-    virtual void FormSlot2C();  // 2C
-    virtual void FormSlot2D();  // 2D
-    virtual void FormSlot2E();  // 2E
-    virtual void FormSlot2F();  // 2F
-    virtual void FormSlot30();  // 30
-    virtual void FormSlot31();  // 31
-    virtual void FormSlot32();  // 32
-    virtual void FormSlot33();  // 33
-    virtual void FormSlot34();  // 34
-    virtual void FormSlot35();  // 35
-    virtual void FormSlot36();  // 36
-    virtual void FormSlot37();  // 37
-    virtual void FormSlot38();  // 38
-    virtual void FormSlot39();  // 39
-    virtual void FormSlot3A();  // 3A
-
-    std::uint8_t unk08[0x18];  // 08
-};
-static_assert(sizeof(TESForm) == 0x20, "TESForm size");
 
 class TESBoundObject : public TESForm
 {

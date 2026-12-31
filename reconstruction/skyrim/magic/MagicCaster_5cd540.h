@@ -3,7 +3,7 @@
 // Code origin: original reconstruction from the pinned image listing
 // Adapted bodies: none known
 // 0x5cd540 MagicCaster::LoadGame
-// BGSLoadGameBuffer, LoadDataEndian, TESForm, MagicItem: from skyrim_shared/forms/TESForm.h, labelled there
+// BGSLoadGameBuffer, LoadDataEndian, TESForm, MagicItem: from skyrim_shared/forms/TESForm.h, skyrim_shared/forms/BGSLoadFormBuffer_1e5770.h and skyrim_shared/forms/MagicItem_1f3560.h, labelled there
 // BSHandleRefObject, refCount, kRefCountMask: from skyrim_shared/refs/BSHandleRefObject.h, labelled there
 // TESObjectREFR: from skyrim_shared/refs/TESObjectREFR.h, labelled there
 // MagicCaster, MagicCaster::LoadGame, sounds, desiredTarget, currentSpell, state, castingTimer, currentSpellCost, magnitudeOverride, nextTargetUpdate, projectileTimer, a_buf: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
@@ -15,6 +15,8 @@
 #include <cstdint>
 
 #include "skyrim_shared/forms/TESForm.h"
+#include "../../skyrim_shared/forms/MagicItem_1f3560.h"
+#include "../../skyrim_shared/forms/BGSLoadFormBuffer_1e5770.h"
 #include "skyrim_shared/refs/BSHandleRefObject.h"
 #include "skyrim_shared/refs/TESObjectREFR.h"
 

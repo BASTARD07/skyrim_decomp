@@ -3,9 +3,9 @@
 // Adapted bodies: Projectile::UpdateInInventory from momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140fc0000_d_f5.cpp (CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140fc0000_d_f5.cpp:439
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// Projectile, TESForm, TESObjectREFR, Actor, AIProcess, TESIdleForm: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) EXE_RTTI
+// Projectile, TESObjectREFR, Actor, AIProcess, TESIdleForm: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) EXE_RTTI
 // AIProcess::SetupSpecialIdle: CRASHLOGGER_PDB(59818@2026.10.24)
-// TESForm::formType, FormType::ActorCharacter, Projectile::desiredTarget, Projectile::livingTime, Projectile::flags, Actor::currentProcess, a_actor: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// Projectile::desiredTarget, Projectile::livingTime, Projectile::flags, Actor::currentProcess, a_actor: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // AIProcess::ProcessGreet: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // Projectile::UpdateInInventory, AIProcess::SetPlantedExplosive, CombatThreatMap::AddThreat: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); the source declares AddThreat in a class of another name
 // Projectile::GetDesiredTarget: GUESS(low); for the member that the Fallout source reads as hDesiredTarget
@@ -13,19 +13,20 @@
 // Setting, SettingT, GameSettingCollection: EXE_RTTI
 // Setting::GetFloatValue, Setting::floatValue, Setting::settingName: GUESS(low); the setting class follows the merged header skyrim_shared/actors/Character_8f23e0.h
 // fProjectileInventoryGrenadeFreakoutTime: OBSERVED; the setting's own name in the image
-// unk00, unk1B, unk30, unkA0, unk130, unk1A0: GUESS(low)
+// unk00, unk30, unkA0, unk130, unk1A0: GUESS(low)
 // BSHandleRefObject, NiPointer, BSPointerHandle, BSPointerHandleManagerInterface, BSPointerHandleSmartPointer: from the shared header BSPointerHandleLookup.h, labelled there
-// sourceFiles, formFlags, formID, inGameFormFlags, formType: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); members of TESForm, sourceFiles is a struct of one pointer there
-// TESForm::unk1B, TESForm::unk1C: GUESS(low)
 // OBJ_REFR::objectReference, OBJ_REFR::angle, OBJ_REFR::location, parentCell, loadedData, refScale, modelState, preDestroyed: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the members of TESObjectREFR, partly in its OBJ_REFR data there
 // TESObjectREFR::unk30, TESObjectREFR::unk38: GUESS(low); the places of two further bases, which nothing here uses
 // unk70, unk78, unk80, unk90, unk9C: GUESS(low)
 // TESObjectREFR::unk88: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // NiPoint3, x, y, z: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // ThreatManager::unk00..ThreatManager::unk20: GUESS(low)
+// TESForm: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); this class and the types declared with it are labelled in the included skyrim_shared/forms/TESForm.h
+// TESForm::formType, FormType::ActorCharacter: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through skyrim_shared/forms/TESForm.h
 #pragma once
 
 #include "BSPointerHandleLookup.h"
+#include "../forms/TESForm.h"
 
 class Actor;
 class Projectile;
@@ -82,11 +83,6 @@ public:
                           class TESObjectREFR* a_target);  // callee at 0x6f0a20, declared only
 };
 
-enum class FormType : std::uint8_t
-{
-    ActorCharacter = 0x3E
-};
-
 struct LOADED_REF_DATA;
 class TESObjectCELL;
 
@@ -97,22 +93,6 @@ struct NiPoint3
     float z;  // 08
 };
 static_assert(sizeof(NiPoint3) == 0x0C, "NiPoint3 size");
-
-class TESForm
-{
-public:
-    virtual ~TESForm();
-
-    void*         sourceFiles;      // 08
-    std::uint32_t formFlags;        // 10
-    std::uint32_t formID;           // 14
-    std::uint16_t inGameFormFlags;  // 18
-    FormType      formType;         // 1A
-    std::uint8_t  unk1B;            // 1B
-    std::uint32_t unk1C;            // 1C
-};
-static_assert(offsetof(TESForm, formType) == 0x1A, "TESForm::formType offset");
-static_assert(sizeof(TESForm) == 0x20, "TESForm size");
 
 class TESObjectREFR : public TESForm, public BSHandleRefObject
 {

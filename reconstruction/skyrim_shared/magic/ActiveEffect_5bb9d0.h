@@ -6,31 +6,23 @@
 // ActiveEffect::SaveGame, ActiveEffectReferenceEffectController::SaveGame, ReferenceEffect::SaveGame, ReferenceEffect::GetType, a_buf: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // hitEffectController, caster, target, source, hitEffects, displacementSpell, elapsedSeconds, duration, magnitude, flags, conditionStatus, usUniqueID, castingSource: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // MagicTarget::GetMagicTargetFormID: CRASHLOGGER_PDB(59818@2026.10.24)
-// TESForm, TESObjectREFR, Actor: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); Actor only with the base classes that the handle needs
+// TESObjectREFR, Actor: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); Actor only with the base classes that the handle needs
 // BSSimpleList, item, next: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the first node is the list itself
 // kUnsavedFlags, Slot00 to Slot2B, unk*, savedFlags, handle, caster (the local), count, position, node, effect, type: GUESS(low)
 // BSPointerHandle, BSPointerHandleSmartPointer, BSPointerHandleManagerInterface, BSHandleRefObject: from skyrim_shared/refs/BSPointerHandleLookup.h, labelled there
+// TESForm: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); this class and the types declared with it are labelled in the included skyrim_shared/forms/TESForm.h
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
 
 #include "../refs/BSPointerHandleLookup.h"
+#include "../forms/TESForm.h"
 
 class BGSSaveGameBuffer;
 
 // The parts of a saved effect's flags that a saved game leaves out.
 constexpr std::uint32_t kUnsavedFlags = 0xC00;
-
-// Partial view: the base of every form.
-class TESForm
-{
-public:
-    virtual ~TESForm();
-
-    std::uint8_t unk08[0x18];  // 08
-};
-static_assert(sizeof(TESForm) == 0x20, "TESForm size");
 
 // A thing placed in the world.
 class TESObjectREFR : public TESForm, public BSHandleRefObject

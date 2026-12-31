@@ -6,8 +6,8 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_140d7b020.cpp:972 resembles TestBit (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1403c0000_3_f4.cpp:1096 resembles BGSStoryEventManager::AddEvent (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Actor::TrespassAlarm, a_ref, a_ownership, a_crime, a_amount, a_actor, a_type, a_faction, a_value: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); that this function is the one of that name is inferred from its callers and its crime type
-// TESForm, TESForm::formType, TESObjectREFR, TESObjectREFR::extraList, TESObjectREFR::GetCurrentLocation, Actor, Actor::boolBits, Actor::currentProcess, Actor::IsPlayerTeammate, PlayerCharacter, TESFaction, TESNPC, TESNPC::crimeFaction, TESDataHandler, BGSLocation: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); only what the compared code uses is declared
-// FormType, FormType::Faction, FormType::NPC, CRIME_TYPE, CRIME_TYPE::kTrespass, ProcessLists, ExtraDataList, Crime::crimeFaction: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); only what the compared code uses is declared
+// TESObjectREFR, TESObjectREFR::extraList, TESObjectREFR::GetCurrentLocation, Actor, Actor::boolBits, Actor::currentProcess, Actor::IsPlayerTeammate, PlayerCharacter, TESFaction, TESNPC, TESNPC::crimeFaction, TESDataHandler, BGSLocation: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); only what the compared code uses is declared
+// CRIME_TYPE, CRIME_TYPE::kTrespass, ProcessLists, ExtraDataList, Crime::crimeFaction: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); only what the compared code uses is declared
 // BGSStoryEventManager, BGSStoryEventManager::GetSingleton, BGSStoryEventManager::AddEvent, BGSStoryEventManager::AddEvent_Impl, a_index, a_event: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // ActorProcess: EXE_RTTI STANDIN; only what the compared code uses is declared
 // Crime, Crime::Crime, Crime::operator new, ExtraDataList::data, ExtraDataList::presence, TrespassPackage, TESObjectREFR::GetHandle, Actor::GetHandle: STANDIN CRASHLOGGER_PDB(59818@2026.10.24); the two handle makers are members of BSPointerHandleManagerInterface there
@@ -22,12 +22,15 @@
 // g_player3230778: GUESS(low); a counted pointer, as in the merged unit skyrim_shared/saveload/BGSSaveLoadManager_623310.h
 // g_actor31df300, g_processLists219e570, g_dataHandler219ded8, g_trespassEventIndex20b3ac8: GUESS(low)
 // a_flags, a_bit, a_npc, a_victim, a_criminal, a_object, a_count, a_unk40, a_size, a_mustDetect, a_nearest, a_visitor, a_search, a_location, a_reported, a_responders, crime, reporter, owner, search, visitor, responder, event, i, unk<offset>: GUESS(low)
+// TESForm: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); this class and the types declared with it are labelled in the included skyrim_shared/forms/TESForm.h
+// TESForm::formType, FormType, FormType::Faction, FormType::NPC: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through skyrim_shared/forms/TESForm.h
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
 
 #include "BSPointerHandleManagerInterface.h"
+#include "../../skyrim_shared/forms/TESForm.h"
 
 class BGSLocation;
 class Crime;
@@ -39,27 +42,10 @@ inline bool TestBit(std::uint32_t a_flags, std::uint32_t a_bit)
     return (a_flags >> a_bit) & 1;
 }
 
-// Kinds of forms; only the ones used here are named.
-enum class FormType : std::uint8_t
-{
-    Faction = 0x0B,
-    NPC = 0x2B,
-};
-
 enum class CRIME_TYPE : std::int32_t
 {
     kTrespass = 2,
 };
-
-class TESForm
-{
-public:
-    virtual ~TESForm();  // 00
-
-    std::uint8_t unk08[0x12];  // 08
-    FormType     formType;     // 1A
-};
-static_assert(sizeof(TESForm) == 0x20, "TESForm size");
 
 class TESNPC;
 

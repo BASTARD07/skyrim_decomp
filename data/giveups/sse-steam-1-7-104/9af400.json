@@ -18,6 +18,22 @@
       "best_code": {
         "kind": "none"
       }
+    },
+    {
+      "category": "register-schedule",
+      "tried": [
+        "the merged callback owner with a virtual destructor"
+      ],
+      "still_differs": "two counted pointers have swapped slots and fewer registers are saved; 469 against 470 bytes",
+      "suspected_cause": "declaration order of the original",
+      "best_similarity": 24.47,
+      "similarity_basis": "aligned matching bytes of the last compare",
+      "model": "claude-sonnet-5-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
     }
   ]
 }

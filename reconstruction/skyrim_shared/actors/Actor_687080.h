@@ -5,11 +5,11 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140d70000_f_f4.cpp:529 declares AIProcess::ClearCurrentPackage (name only; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140580000_d_f4.cpp:390 declares ACTOR_ACTION_TYPE (name only; CC0-1.0)
 // AutoMemContext: from bscore/AutoMemContext.h; BSReadWriteLock: from bscore/BSReadWriteLock.h; BSSimpleList: from bscore/BSSimpleList.h; labelled there
-// AIProcess, Actor, ActorMover, BGSScene, BaseExtraList, BSExtraData, Crime, ExtraDataList, ExtraFactionChanges, OBJ_REFR, PACKAGE_DATA, PlayerCharacter, TESBoundObject, TESDataHandler, TESFaction, TESForm, TESNPC, TESObjectREFR, TESPackage: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views, only what this function uses is declared
+// AIProcess, Actor, ActorMover, BGSScene, BaseExtraList, BSExtraData, Crime, ExtraDataList, ExtraFactionChanges, OBJ_REFR, PACKAGE_DATA, PlayerCharacter, TESBoundObject, TESDataHandler, TESFaction, TESNPC, TESObjectREFR, TESPackage: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views, only what this function uses is declared
 // MenuTopicManager, TrespassPackage, ActorPackage: STANDIN CRASHLOGGER_PDB(59818@2026.10.24); partial views
 // PACKAGE_TYPE, kTrespass, kSpectator, kGetUpFromChairBed, kInGameDialogue, kStealWarning, kVampireFeed, kCannibal, kLanding, kMountActor: CRASHLOGGER_PDB(59818@2026.10.24)
 // CRIME_TYPE, kSteal, kPickpocket: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// TESForm::RemoveChange, TESObjectREFR::GetCurrentScene, Actor::EndDialogue, PlayerCharacter::SetAIDriven, ActorPackage::packageLock: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// TESObjectREFR::GetCurrentScene, Actor::EndDialogue, PlayerCharacter::SetAIDriven, ActorPackage::packageLock: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // TESPackage::packData, PACKAGE_DATA::packFlags, PACKAGE_DATA::packType, TESObjectREFR::data, OBJ_REFR::objectReference, TESObjectREFR::extraList, Actor::currentProcess, AIProcess::currentPackage: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // Actor::isCommandedActor: GUESS(low); after kIsCommandedActor, bit 16 of boolFlags in CommonLibSSE-NG, which is this bit
 // Crime::crimeFaction, ExtraFactionChanges::crimeFaction, ExtraFactionChanges::removeCrimeFaction, TESNPC::crimeFaction, BaseExtraList::data, BaseExtraList::presence, ExtraDataList::_extraData, ExtraDataList::_lock: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
@@ -23,8 +23,10 @@
 // Actor::ReportCrime69d730, Actor::GetCrimeFactionOverride, TESPackage::IsUninterruptible, Crime::type, Crime::reported, TrespassPackage::numberActors: GUESS(low); roles inferred from use
 // kObserveCombat: GUESS(low); as in the merged unit skyrim_shared/quest/BGSScene_3a7de0.h
 // g_player3230778, g_playerActor31df300, g_menuTopicManager31df408, g_dataHandler219ded8: GUESS(low); globals as in the merged units
-// Slot01 through SlotD9, unk*: GUESS(low); undeclared virtual functions and unknown ranges
-// actor, reportFaction, changes, npc, ref, crime, scene, keepRunOnceDialogue, changeFlags, alerted, force, aiDriven, action, done, flag: GUESS(low); parameter and local names
+// Slot3B through SlotD9, unk*: GUESS(low); undeclared virtual functions and unknown ranges
+// actor, reportFaction, changes, npc, ref, crime, scene, keepRunOnceDialogue, alerted, force, aiDriven, action, done, flag: GUESS(low); parameter and local names
+// TESForm: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); this class and the types declared with it are labelled in the included skyrim_shared/forms/TESForm.h
+// TESForm::RemoveChange: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through skyrim_shared/forms/TESForm.h
 #pragma once
 
 #include <cstddef>
@@ -33,6 +35,7 @@
 #include "../../bscore/AutoMemContext.h"
 #include "../../bscore/BSReadWriteLock.h"
 #include "../../bscore/BSSimpleList.h"
+#include "../forms/TESForm.h"
 
 class Actor;
 class BGSScene;
@@ -61,73 +64,6 @@ enum class ACTOR_ACTION_TYPE : std::uint32_t
 {
     kObserveCombat = 3,
 };
-
-class TESForm
-{
-public:
-    virtual ~TESForm();  // 00
-    virtual void Slot01();  // 01
-    virtual void Slot02();  // 02
-    virtual void Slot03();  // 03
-    virtual void Slot04();  // 04
-    virtual void Slot05();  // 05
-    virtual void Slot06();  // 06
-    virtual void Slot07();  // 07
-    virtual void Slot08();  // 08
-    virtual void Slot09();  // 09
-    virtual void Slot0A();  // 0A
-    virtual void RemoveChange(std::uint32_t changeFlags);  // 0B
-    virtual void Slot0C();  // 0C
-    virtual void Slot0D();  // 0D
-    virtual void Slot0E();  // 0E
-    virtual void Slot0F();  // 0F
-    virtual void Slot10();  // 10
-    virtual void Slot11();  // 11
-    virtual void Slot12();  // 12
-    virtual void Slot13();  // 13
-    virtual void Slot14();  // 14
-    virtual void Slot15();  // 15
-    virtual void Slot16();  // 16
-    virtual void Slot17();  // 17
-    virtual void Slot18();  // 18
-    virtual void Slot19();  // 19
-    virtual void Slot1A();  // 1A
-    virtual void Slot1B();  // 1B
-    virtual void Slot1C();  // 1C
-    virtual void Slot1D();  // 1D
-    virtual void Slot1E();  // 1E
-    virtual void Slot1F();  // 1F
-    virtual void Slot20();  // 20
-    virtual void Slot21();  // 21
-    virtual void Slot22();  // 22
-    virtual void Slot23();  // 23
-    virtual void Slot24();  // 24
-    virtual void Slot25();  // 25
-    virtual void Slot26();  // 26
-    virtual void Slot27();  // 27
-    virtual void Slot28();  // 28
-    virtual void Slot29();  // 29
-    virtual void Slot2A();  // 2A
-    virtual void Slot2B();  // 2B
-    virtual void Slot2C();  // 2C
-    virtual void Slot2D();  // 2D
-    virtual void Slot2E();  // 2E
-    virtual void Slot2F();  // 2F
-    virtual void Slot30();  // 30
-    virtual void Slot31();  // 31
-    virtual void Slot32();  // 32
-    virtual void Slot33();  // 33
-    virtual void Slot34();  // 34
-    virtual void Slot35();  // 35
-    virtual void Slot36();  // 36
-    virtual void Slot37();  // 37
-    virtual void Slot38();  // 38
-    virtual void Slot39();  // 39
-    virtual void Slot3A();  // 3A
-
-    std::uint8_t unk08[0x18];  // 08
-};
-static_assert(sizeof(TESForm) == 0x20, "TESForm size");
 
 struct PACKAGE_DATA
 {

@@ -6,30 +6,16 @@
 // TESDialoguePackageData_4a0430::LoadGame: CRASHLOGGER_PDB(59818@2026.10.24); the function is in slot 5 of the class's table
 // TESDialoguePackageData_4a0430::fFov, TESDialoguePackageData_4a0430::ptopic, TESDialoguePackageData_4a0430::pTargetLocation, TESDialoguePackageData_4a0430::bNOHeadtracking, TESDialoguePackageData_4a0430::bDoNotControlTarget, TESDialoguePackageData_4a0430::fDistanceStartTalking, TESDialoguePackageData_4a0430::bSayTo, TESDialoguePackageData_4a0430::eTriggerType: GUESS(low); the names of the New Vegas decompilation that the merged header TESDialoguePackageData_4a0030.h takes from there
 // TESDialoguePackageData_4a0430::unk0C, TESDialoguePackageData_4a0430::unk22, TESDialoguePackageData_4a0430::unk23, TESDialoguePackageData_4a0430::unk29, LookupFormByID_1e5860, ReadFormID_637ab0, a_buf, a_buffer, a_formID: GUESS(low)
-// TESForm, TESTopic: STANDIN EXE_RTTI; the cast in this function names both, the class between them is left out
+// TESTopic: STANDIN EXE_RTTI; the cast in this function names it, and the class between it and TESForm is left out
 // PackageLocation_4a3370, TESPackageData, BGSLoadFormBuffer: from the included header TESEatPackageData_4a0830.h, labelled there
-// TESForm::sourceFiles, TESForm::formFlags, TESForm::formID, TESForm::inGameFormFlags, TESForm::formType: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the types are simplified
-// TESForm::unk1C: GUESS(low)
+// TESForm: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); this class and the types declared with it are labelled in the included skyrim_shared/forms/TESForm.h
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
 
 #include "skyrim/ai/TESEatPackageData_4a0830.h"
-
-class TESForm
-{
-public:
-    virtual ~TESForm();
-
-    void*         sourceFiles;      // 08
-    std::uint32_t formFlags;        // 10
-    std::uint32_t formID;           // 14
-    std::uint16_t inGameFormFlags;  // 18
-    std::uint8_t  formType;         // 1A
-    std::uint32_t unk1C;            // 1C
-};
-static_assert(sizeof(TESForm) == 0x20, "TESForm size");
+#include "../../skyrim_shared/forms/TESForm.h"
 
 class TESTopic : public TESForm
 {

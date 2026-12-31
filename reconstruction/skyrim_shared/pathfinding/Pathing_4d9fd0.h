@@ -4,7 +4,6 @@
 // SPDX-License-Identifier: GPL-3.0-or-later (powerof3/CommonLibSSE declarations; full text: licenses/CommonLibSSE-GPL-3.0.txt)
 // Adapted bodies: none in this file; the included headers name their own
 // TESObjectREFR, OBJ_REFR, objectReference, angle, OBJ_REFR::location, TESObjectREFR::data, CreateRefHandle, ObjectRefHandle: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); a partial view of the reference
-// TESForm, sourceFiles, formFlags, formID, inGameFormFlags, formType: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); a partial view of the form
 // GetTeleportData: COMMUNITY(meh321/AddressLibraryDatabase@0379cb6, permission); as in the solved unit skyrim/ai/AIProcess_6f13b0.h
 // DoorTeleportData: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); by way of the same unit
 // Function3010a0, Function191880: GUESS(low); as in the solved units skyrim/ai/AIProcess_6f13b0.h and skyrim/ai/Actor.h
@@ -19,29 +18,17 @@
 // unk1F8, unk200, unk208, unk210, unk218, unk220, unk228, unk230, unk234: GUESS(low)
 // BuildNavmeshInfoPathUsingPrecomputedPaths, Pathfind: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // a_doorLocks, a_goal, a_goalMesh, a_reverse, a_start, a_startMesh: GUESS(low)
+// TESForm: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); this class and the types declared with it are labelled in the included skyrim_shared/forms/TESForm.h
 #pragma once
 
 #include "Pathing_4d98d0.h"
 #include "BSNavmeshInfoSearch_11c7d90.h"
 #include "skyrim_shared/refs/BSPointerHandleLookup.h"
+#include "../forms/TESForm.h"
 
 class TESBoundObject;
 
 using ObjectRefHandle = BSPointerHandle<TESObjectREFR>;
-
-// A form of the game's data. Partial view: the slots after the destructor are left out.
-class TESForm
-{
-public:
-    virtual ~TESForm();  // 00
-
-    void*         sourceFiles;      // 08
-    std::uint32_t formFlags;        // 10
-    std::uint32_t formID;           // 14
-    std::uint16_t inGameFormFlags;  // 18
-    std::uint8_t  formType;         // 1A
-};
-static_assert(sizeof(TESForm) == 0x20, "TESForm size");
 
 // Where a load door leads. Declared only as far as it is read here.
 struct DoorTeleportData
