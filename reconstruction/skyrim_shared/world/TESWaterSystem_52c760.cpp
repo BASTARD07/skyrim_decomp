@@ -3,7 +3,6 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // SPDX-License-Identifier: GPL-3.0-or-later (powerof3/CommonLibSSE names; full text: licenses/CommonLibSSE-GPL-3.0.txt)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1407d0000_f_o2.cpp:557 (counterpart: TESWaterSystem::ComputeWaterVisibility)
-// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_1410a86e0.cpp:375 (similar body: BSTArray::operator[])
 // Recipe: reconstruction/recipes/o2-fpfast-root-includes.json
 // 0x52c760 TESWaterSystem::ComputeWaterVisibility
 // Adapted bodies: TESWaterSystem::ComputeWaterVisibility (momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1407d0000_f_o2.cpp:557, CC0-1.0)

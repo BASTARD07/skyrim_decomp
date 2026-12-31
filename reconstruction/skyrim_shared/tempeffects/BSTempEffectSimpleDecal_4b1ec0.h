@@ -19,7 +19,7 @@
 // BSTArray, AddUninitialized, RemoveAll, MoveItems, AddFrom: from the included bscore/BSTArray_ce0980.h, labelled there
 // Append, RemoveAt, a_index, index, g_fadingDecals31eca78, g_fadingDecalCount31eca70, g_permanentDecals31eca90: GUESS(low)
 // SetScale: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0); as a free function here
-// a_scale, kStateFinished, kMemContextDecals, context, second, group, parent, found, hasNode, child, i, fadeNode, scale, scene, data, unk68: GUESS(low)
+// a_scale, kStateFinished, kMemContextDecals, context, second, group, parent, found, child, i, fadeNode, scale, scene, data, unk68: GUESS(low)
 #pragma once
 
 #include <cmath>
@@ -96,7 +96,7 @@ public:
 class BSTempEffectNiPtrArray : public BSTArray<NiPointer<BSTempEffect>>
 {
 public:
-    // Appends an effect; a list that cannot grow stays as it is.
+    // Appends an effect here, where AddFrom is a function of the game for the same step. A list that cannot grow stays as it is.
     void Append(BSTempEffect* a_effect)
     {
         const std::uint32_t index = AddUninitialized(BSTArrayAllocatorFunctor<BSTArrayHeapAllocator>(this), _capacity, sizeof(NiPointer<BSTempEffect>));

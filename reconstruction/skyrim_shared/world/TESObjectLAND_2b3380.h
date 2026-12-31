@@ -1,4 +1,4 @@
-// Source exposure: mixed (the pinned image listing; the setting names stored in the image; community declarations; CrashLogger PDB names; the public Fallout 4, New Vegas and Fallout 3 sibling decompilations; merged units).
+// Source exposure: mixed (the pinned image listing; the setting names stored in the image; community declarations; CrashLogger PDB names; the public Fallout 4 and New Vegas sibling decompilations; merged units).
 // Code origin: adapted from the cited sibling body, corrected to the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1403a0000_8_f5_mnipoint3copy-nipoint3math-nipoint3ops-nipoint3.cpp:332

@@ -1,4 +1,4 @@
-// Source exposure: mixed (the pinned image listing; the executable's run-time type information; community headers; the public Fallout 4 sibling decompilation, by way of merged units; names of the 2013 symbol map, by way of a merged header; the merged headers included or named below, labelled there).
+// Source exposure: mixed (the pinned image listing; the executable's run-time type information; community headers; the public Fallout 4 sibling decompilation, directly and by way of merged units; names of the 2013 symbol map, by way of a merged header; the merged headers included or named below, labelled there).
 // Code origin: drafted from the pinned image listing; the header names the bodies it adapts.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1424b0000_7_f4_mbsscraparray-bstarrayheap-bstarray.cpp:15

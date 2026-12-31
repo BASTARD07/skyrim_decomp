@@ -4,8 +4,8 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140480000_a_o2.cpp:164 (counterpart: the function at 14048a470, with FormLink)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1402c0000_7_o2.cpp:130 (FixupForm, the same look-up with the result that FormLink::Resolve gives here)
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e src/fallout_shared/teswaterform.cpp:94 (counterpart: TESWaterForm::InitItem)
-// Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_004e0000_o2.cpp:49422 (similar body: TestBit)
-// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_140d95240.cpp:1117 (similar body: TestBit)
+// Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_004e0000_o2.cpp:49422 resembles TestBit (opened to compare; nothing was adapted from it; CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_140d95240.cpp:1117 resembles TestBit (named by the origin check; this part was not read; nothing was adapted from it; CC0-1.0)
 // Adapted bodies: FormLink::Resolve from momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140480000_a_o2.cpp:164 and momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1402c0000_7_o2.cpp:130 (CC0-1.0)
 // TESWaterForm, TESAttackDamageForm, SpellItem, MagicItem, EffectSetting, TESImageSpace, BGSMaterialType, BGSSoundDescriptorForm, BSISoundDescriptor: EXE_RTTI STANDIN; partial views
 // Effect: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial view

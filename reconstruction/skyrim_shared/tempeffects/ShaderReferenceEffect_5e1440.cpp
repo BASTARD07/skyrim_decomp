@@ -1,5 +1,5 @@
 // Source exposure: mixed (the pinned image listing; community declarations and one body; sibling names of fnv_decomp; CrashLogger PDB names; run-time type information; merged units).
-// Code origin: drafted from the pinned image listing, except the bodies named under Adapted bodies
+// Code origin: drafted from the pinned image listing; the header names the bodies it adapts
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // 0x5e1440 ShaderReferenceEffect::Function5e1440
 // RaceUsesGeometryEmitter, a_reference, keyword, actor, race, emitter, root, extent, reference, isRootActor, isActivator: GUESS(low)

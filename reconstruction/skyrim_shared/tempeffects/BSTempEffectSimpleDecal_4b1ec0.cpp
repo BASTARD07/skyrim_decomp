@@ -55,17 +55,15 @@ bool BSTempEffectSimpleDecal::FinalizeGeometry()
 
         NiNode*       parent = avShape->parent;
         BGSDecalNode* found = nullptr;
-        bool          hasNode = false;
         if (parent) {
             for (std::uint32_t i = 0; i < parent->children._freeIdx; ++i) {
                 NiAVObject* child = parent->children.GetAt(i);
                 if (child && child->GetRTTI() == &NiRTTI_21a3e10) {
                     found = static_cast<BGSDecalNode*>(child);
-                    hasNode = true;
                     break;
                 }
             }
-            if (hasNode) {
+            if (found) {
                 decalNode = found;
             } else {
                 decalNode = g_decalManager21a3df8->CreateNodeInstance(avShape->parent, false);
