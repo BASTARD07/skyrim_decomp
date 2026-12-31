@@ -1,15 +1,14 @@
 // Source exposure: mixed (community headers; the pinned image listing).
 // Code origin: original; the listing and community declarations only
 // SPDX-License-Identifier: CC0-1.0
-// GetDBID_fd3e10, Probe_fd3e10, Cache_fd3e10: GUESS(low) STANDIN
-// file, result, path, name, cache, state, kMissing, current, expected, slot, entry, lookup: GUESS(low)
+// GetDBID_fd3e10, Probe_fd3e10, Cache_fd3e10, HasFile_ec8eb0: GUESS(low) STANDIN
+// file, result, path, name, cache, state, kMissing, current, expected, slot, entry, locations, cursor: GUESS(low)
 // mask, index, remaining, found, previous, candidate, key: GUESS(low)
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
 #include "FreeFunction_fd4010.h"
-#include "EntryDBecd760.h"
 
 using Cache_fd3e10 = BSResource::REntryCache<Traitsfd4430>;
 static_assert(offsetof(TextureDatabase, cache) == 0x110, "cache offset");
@@ -47,5 +46,8 @@ inline TextureCacheEntry** Probe_fd3e10(Cache_fd3e10& cache, const BSResource::I
     } while (--remaining);
     return found;
 }
+
+// Tells whether one of the resource locations has the file; the shared cursor class does not declare this search.
+bool HasFile_ec8eb0(BSResource::LocationCursor* cursor, const BSResource::ID* name);  // callee at 0xec8eb0
 
 bool GetDBID_fd3e10(const char* file, BSResource::ID& result);  // compared: 0xfd3e10

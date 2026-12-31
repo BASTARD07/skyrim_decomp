@@ -37,8 +37,8 @@ bool GetDBID_fd3e10(const char* file, BSResource::ID& result)
     _mm_mfence();
 
     if (state == kMissing) {
-        Lookupecd760 lookup;
-        if (lookup.data.Functionec8eb0(&name)) {
+        BSResource::LockedLocationCursor locations;
+        if (HasFile_ec8eb0(&locations.cursor, &name)) {
             state = TextureCacheEntry::kStateNew;
         }
     }
