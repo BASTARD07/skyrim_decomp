@@ -5,18 +5,25 @@
 // Adapted bodies: none
 #include "BeamProjectile_7e05b0.h"
 
+namespace
+{
+struct SinkArg
+{
+    BeamProjectile* projectile;
+};
+}
+
 void BeamProjectile::Handle3DLoaded()
 {
-    flags &= ~0x12u;
-    flags |= 0x2009u;
-    bool a_unkFlag = spell != nullptr && spell->VSlot55() == 1u;
+    flags1D4 &= ~0x12u;
+    flags1D4 |= 0x2009u;
+    bool a_unkFlag = unk160 != nullptr && unk160->VSlot55() == 1u;
     if (a_unkFlag) {
-        flags |= 0x20u;
+        flags1D4 |= 0x20u;
     } else {
-        flags &= ~0x20u;
+        flags1D4 &= ~0x20u;
     }
-    auto* object3d = Get3D2();
-    struct SinkArg { BeamProjectile* projectile; };
+    auto* object3d = Get3D();
     SinkArg arg{ this };
     object3d->RegisterProceduralGeomSinks(&arg);
 }
