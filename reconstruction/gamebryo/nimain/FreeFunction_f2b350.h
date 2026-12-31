@@ -3,14 +3,10 @@
 // SPDX-License-Identifier: CC0-1.0
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141bf0000_8_o2.cpp:520
 // TestSecondTriangleNormalCrossEdge2, sweep: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
-// kSecondNormalCrossThirdEdge: GUESS(low); named here after the values of ContactAxis
 // TriangleSweep, ContactAxis: from gamebryo/nimain/TriangleSweep_f295d0.h, labelled there
 #pragma once
 
 #include "gamebryo/nimain/TriangleSweep_f295d0.h"
-
-// The axis square to the third edge of the second triangle; it follows the last value of ContactAxis.
-constexpr std::uint32_t kSecondNormalCrossThirdEdge = 0x10000;
 
 // Whether the second triangle can reach the first along the axis that lies in the plane of the second triangle, square to
 // its edge between the second and the third corner. The merged gamebryo/nimain/NiTriIntersect.h declares the function too, as

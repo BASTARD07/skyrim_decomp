@@ -3,23 +3,32 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // UserContentKey_12bfe40, unk00, unk04, unk08, unk18: GUESS(low) STANDIN; 0x125ad10 destroys the two strings
 // ContentCallback_12bfe40, ContentBatch_12bfe40, OnContent, AddRequest, callback, status, unk44, token, keys, content, kInitialStatus, kNoRequest: GUESS(low) STANDIN; the counterpart of ContentState12c2230 in the merged FreeFunction_12c2230.h, with an array that can take new elements
-// UserContent12c2190: from unmapped/support/ElementArray1272850.h, labelled there
 // CreateContentBatch_12c2230: GUESS(low); the merged CreateContentState12c2230, here with the standard shared pointer as its result
 // a_key, a_callback, a_flag, a_status, a_requestId, a_content, a_other: GUESS(low)
 // ServiceState_12bfe40, unk00, ready0A, ContentClient_12bfe40, Slot00 to Slot08, RequestContent09, RequestContent0A: GUESS(low) STANDIN
 // ContentService_12bfe40, state, clients, unk10, clientCount, RequestAll12bfa00, RequestAll12bfe40: GUESS(low) STANDIN
-// BSString: from bscore/BSString_10d710.h, labelled there
-// BSTArray, BSTArrayHeapAllocator: from bscore/BSTArray_ce0a20.h, labelled there
+// Adapted bodies: operator new and CreateContentBatch_12c2230, from CreateBatch_12bdf10 and operator new in the merged unmapped/support/FreeFunction_12bdf10.h (project)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_1400872f0.cpp:10 resembles operator new (operatornew in the origin check) (not opened while drafting; nothing was adapted from it; CC0-1.0)
+// Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_00540000_o2.cpp:6447 resembles operator new (operatornew in the origin check) (not opened while drafting; nothing was adapted from it; CC0-1.0)
+// UserContent12c2190, MemoryManager, BSString, BSTArray, BSTArrayHeapAllocator: declared and labelled in the included headers
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
 #include <functional>
 #include <memory>
+#include <new>
 
 #include "bscore/BSString_10d710.h"
 #include "bscore/BSTArray_ce0a20.h"
+#include "bscore/MemoryManager.h"
 #include "unmapped/support/ElementArray1272850.h"
+
+// The game takes the memory of every new object from its own heap.
+inline void* operator new(std::size_t a_size)
+{
+    return MemoryManager::Instance().Allocate(a_size, 0, false);
+}
 
 // Says which piece of content is asked for.
 struct UserContentKey_12bfe40
@@ -74,8 +83,7 @@ static_assert(offsetof(ContentBatch_12bfe40, keys) == 0x50, "ContentBatch_12bfe4
 // Makes the shared state of a batch.
 std::shared_ptr<ContentBatch_12bfe40> CreateContentBatch_12c2230(ContentCallback_12bfe40 a_callback);
 
-// This body is not compared here and is not an exact copy: the merged FreeFunction_12c2230.cpp has the compared function,
-// which takes the memory from the engine's heap.
+// The merged FreeFunction_12c2230.cpp has the compared function, with its own type for the control block.
 inline std::shared_ptr<ContentBatch_12bfe40> CreateContentBatch_12c2230(ContentCallback_12bfe40 a_callback)
 {
     return std::make_shared<ContentBatch_12bfe40>(a_callback);

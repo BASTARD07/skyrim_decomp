@@ -18,8 +18,8 @@ bool TestSecondTriangleNormalCrossEdge2(TriangleSweep* sweep)
     int fixedIndices[3];
 
     // This axis is the difference of the two axes before it, and so is every place along it.
-    sweep->unk208[1] = sweep->otherSecondEdgeDeltas[0] - sweep->thirdEdgeDelta;
-    sweep->unk208[2] = sweep->otherSecondEdgeDeltas[1] - sweep->fourthEdgeDelta;
+    sweep->lastSecondEdgeDeltas[0] = sweep->otherSecondEdgeDeltas[0] - sweep->thirdEdgeDelta;
+    sweep->lastSecondEdgeDeltas[1] = sweep->otherSecondEdgeDeltas[1] - sweep->fourthEdgeDelta;
     sweep->otherSecondOrigins[1] = sweep->otherSecondOrigins[0] - sweep->secondOrigin;
     sweep->otherSecondSpeeds[1] = sweep->otherSecondSpeeds[0] - sweep->secondSpeed;
 
@@ -32,8 +32,8 @@ bool TestSecondTriangleNormalCrossEdge2(TriangleSweep* sweep)
 
     // Places along the axis count from the first corner of the first triangle.
     const float corner0 = 0.0f;
-    const float corner1 = sweep->unk208[1];
-    const float corner2 = sweep->unk208[2];
+    const float corner1 = sweep->lastSecondEdgeDeltas[0];
+    const float corner2 = sweep->lastSecondEdgeDeltas[1];
     SortProjections(corner0, corner1, corner2, fixedValues, fixedIndices);
     return sweep->TestInterval(kSecondNormalCrossThirdEdge, sweep->otherSecondSpeeds[1], fixedValues, fixedIndices, movingValues, movingIndices);
 }
