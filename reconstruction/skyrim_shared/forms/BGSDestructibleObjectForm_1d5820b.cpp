@@ -15,6 +15,7 @@
 #include "BGSDestructibleObjectForm_1d5820b.h"
 
 // Queues what every damage stage may bring in: its replacement model, and what its explosion and debris load.
+// The PDB prototype shows no parameters; the image reads three after this, and the merged caller 0x1d5ac0 passes them.
 void BGSDestructibleObjectForm::QueueStagePreloads(TESBoundObject* a_object, IO_TASK_PRIORITY a_priority, QueuedFile* a_files)
 {
     if (data) {
