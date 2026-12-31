@@ -8,5 +8,6 @@
 #include "gamebryo/nimain/TriangleSweep_f295d0.h"
 
 // Whether the second triangle can reach the first along the axis that lies in the plane of the second triangle, square to
-// its second edge. Unlike TestSecondTriangleNormalCrossEdge1 it only answers the question and keeps no contact.
+// its second edge. Unlike TestSecondTriangleNormalCrossEdge1 it records no contact; it stores the axis and the places and
+// speed along it in the sweep.
 bool OverlapsOnSecondNormalCrossEdge1(TriangleSweep* sweep);  // compared: 0xf28a10

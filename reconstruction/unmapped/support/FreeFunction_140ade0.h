@@ -1,7 +1,7 @@
 // Source exposure: binary-analysis (the pinned image listing).
 // Code origin: declaration written from the pinned image listing; the types come from the included headers, labelled there
 // SPDX-License-Identifier: CC0-1.0
-// Function140ade0: GUESS(low)
+// Function140ade0, a_node, a_type, a_outError, a_ctx: GUESS(low)
 #pragma once
 
 #include <cstdint>

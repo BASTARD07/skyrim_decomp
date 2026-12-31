@@ -1,5 +1,5 @@
 // Source exposure: binary-analysis (the pinned image listing).
-// Code origin: original reconstruction from the pinned image listing; error numbers and names follow the Windows SDK.
+// Code origin: the switch is written from the pinned image listing; the log macro is adapted from merged units named below; error numbers and names follow the Windows SDK.
 // SPDX-License-Identifier: CC0-1.0
 // SocketError13e3200, WRITE_LOG_13e3200, SocketErrorCode_13e3200, the texts and result values with the suffix _13e3200, a_code, a_level, a_format: GUESS(low) STANDIN
 // Adapted bodies: WRITE_LOG_13e3200 from LogError_13e3000 (unmapped/support/FreeFunction_13e3000.h) in the macro form of WRITE_LOG_133f8b0 (unmapped/support/FreeFunction_133f8b0.h)

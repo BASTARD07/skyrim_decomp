@@ -1,5 +1,5 @@
 // Source exposure: binary-analysis (the pinned image listing).
-// Code origin: original reconstruction from the pinned image listing; error numbers and names follow the Windows SDK.
+// Code origin: the switch is written from the pinned image listing; the log macro comes from FreeFunction_13e3200.h, where it is adapted from merged units; error numbers and names follow the Windows SDK.
 // SPDX-License-Identifier: CC0-1.0
 // 0x13e3200 SocketError13e3200
 // CI hash: 0x13e3200 ?SocketError13e3200@@YA_KH@Z
