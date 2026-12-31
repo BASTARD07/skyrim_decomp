@@ -1,14 +1,21 @@
-// Source exposure: mixed (the pinned image listing; community declarations; CrashLogger PDB names; names of merged units; sibling sources through the origin check).
+// Source exposure: mixed (the pinned image listing, community declarations, RTTI, CrashLogger PDB names, a Fallout 4 sibling name and sibling comparisons).
 // Code origin: original reconstruction from the pinned image listing; the steps after the search follow the merged bsscript/GameFunctions_350bc0.cpp.
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_00780000_o2.cpp:25926 resembles NiObject::IsKindOf (found by the origin check after the unit was written; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1401c0000_4_f2.cpp:94 resembles NiObject::IsKindOf (found by the origin check after the unit was written; CC0-1.0)
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_00460000_o2.cpp:25688 resembles IsKindOf (found by the origin check after the unit was written; CC0-1.0)
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // ConsoleFunc::handler::PlayExplosion: CRASHLOGGER_PDB(59818@2026.10.24)
-// SCRIPT_PARAMETER, ScriptData, ScriptLocals, Script, TESForm, TESObjectREFR, NiRTTI, NiObject, NiObjectNET, NiAVObject, NiNode, NiTimeController, NiControllerManager, NiControllerSequence, NiTObjectArray, NiTObjectArray::capacity, BSFixedString, GetSequenceByName, sourceFiles, formFlags, formID, inGameFormFlags, formType: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views, spelled as in bsscript/GameFunctions_350bc0.h, whose NiObject has no result for the slots used here
-// BSFixedStringCS: from bscore/BSFixedStringCS_14dd760.h, labelled there; specialIdleAreaEffect: from unmapped/support/FixedStrings_153a00.h, labelled there; GetCRC32: from bsscript/BSTHashMap_14b0e40.h, labelled there
+// SCRIPT_PARAMETER, ScriptData, ScriptLocals, Script, NiRTTI, NiObject, NiObjectNET, NiAVObject, NiNode, NiTimeController, NiControllerManager, NiControllerSequence, NiTObjectArray, NiTObjectArray::capacity, BSFixedString, GetSequenceByName: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views, spelled as in bsscript/GameFunctions_350bc0.h, whose NiObject has no result for the slots used here
+// BSFixedStringCS: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); name as in bscore/BSFixedStringCS_14dd760.h
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_142790000_4_f4.cpp:215 (BSFixedStringCS, name only)
+// specialIdleAreaEffect: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); local spelling of specialIdle_AreaEffect in unmapped/support/FixedStrings_153a00.h
+// GetCRC32: GUESS(low); name as in bsscript/BSTHashMap_14b0e40.h
 // FixedStrings, SequenceMap_374a30, SequenceMap_374a30::capacity, Entry, sentinel, entries, IsKindOf, refCount, g_rtti331dd58, g_text209a6c0, Slot*, unk*, a_*: GUESS(low)
+// TESForm: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through skyrim_shared/forms/TESForm.h
+// TESObjectREFR: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) EXE_RTTI; through skyrim_shared/refs/TESObjectREFR_2e6f30.h
 #pragma once
+
+#include "../skyrim_shared/refs/TESObjectREFR_2e6f30.h"
 
 #include <cstddef>
 #include <cstdint>
@@ -235,137 +242,7 @@ static_assert(offsetof(NiControllerManager, stringMap) == 0x70, "NiControllerMan
 
 extern const NiRTTI g_rtti331dd58;
 
-class TESForm
-{
-public:
-    virtual ~TESForm();
-    virtual void Slot01();
-    virtual void Slot02();
-    virtual void Slot03();
-    virtual void Slot04();
-    virtual void Slot05();
-    virtual void Slot06();
-    virtual void Slot07();
-    virtual void Slot08();
-    virtual void Slot09();
-    virtual void Slot0A();
-    virtual void Slot0B();
-    virtual void Slot0C();
-    virtual void Slot0D();
-    virtual void Slot0E();
-    virtual void Slot0F();
-    virtual void Slot10();
-    virtual void Slot11();
-    virtual void Slot12();
-    virtual void Slot13();
-    virtual void Slot14();
-    virtual void Slot15();
-    virtual void Slot16();
-    virtual void Slot17();
-    virtual void Slot18();
-    virtual void Slot19();
-    virtual void Slot1A();
-    virtual void Slot1B();
-    virtual void Slot1C();
-    virtual void Slot1D();
-    virtual void Slot1E();
-    virtual void Slot1F();
-    virtual void Slot20();
-    virtual void Slot21();
-    virtual void Slot22();
-    virtual void Slot23();
-    virtual void SetAltered(bool a_set);  // 24
-
-    void*         sourceFiles;      // 08
-    std::uint32_t formFlags;        // 10
-    std::uint32_t formID;           // 14
-    std::uint16_t inGameFormFlags;  // 18
-    std::uint8_t  formType;         // 1A
-    std::uint8_t  unk1B;            // 1B
-    std::uint32_t unk1C;            // 1C
-};
 static_assert(sizeof(TESForm) == 0x20, "TESForm size");
-
-class TESObjectREFR : public TESForm
-{
-public:
-    virtual void Slot25();
-    virtual void Slot26();
-    virtual void Slot27();
-    virtual void Slot28();
-    virtual void Slot29();
-    virtual void Slot2A();
-    virtual void Slot2B();
-    virtual void Slot2C();
-    virtual void Slot2D();
-    virtual void Slot2E();
-    virtual void Slot2F();
-    virtual void Slot30();
-    virtual void Slot31();
-    virtual void Slot32();
-    virtual void Slot33();
-    virtual void Slot34();
-    virtual void Slot35();
-    virtual void Slot36();
-    virtual void Slot37();
-    virtual void Slot38();
-    virtual void Slot39();
-    virtual void Slot3A();
-    virtual void Slot3B();
-    virtual void Slot3C();
-    virtual void Slot3D();
-    virtual void Slot3E();
-    virtual void Slot3F();
-    virtual void Slot40();
-    virtual void Slot41();
-    virtual void Slot42();
-    virtual void Slot43();
-    virtual void Slot44();
-    virtual void Slot45();
-    virtual void Slot46();
-    virtual void Slot47();
-    virtual void Slot48();
-    virtual void Slot49();
-    virtual void Slot4A();
-    virtual void Slot4B();
-    virtual void Slot4C();
-    virtual void Slot4D();
-    virtual void Slot4E();
-    virtual void Slot4F();
-    virtual void Slot50();
-    virtual void Slot51();
-    virtual void Slot52();
-    virtual void Slot53();
-    virtual void Slot54();
-    virtual void Slot55();
-    virtual void Slot56();
-    virtual void Slot57();
-    virtual void Slot58();
-    virtual void Slot59();
-    virtual void Slot5A();
-    virtual void Slot5B();
-    virtual void Slot5C();
-    virtual void Slot5D();
-    virtual void Slot5E();
-    virtual void Slot5F();
-    virtual void Slot60();
-    virtual void Slot61();
-    virtual void Slot62();
-    virtual void Slot63();
-    virtual void Slot64();
-    virtual void Slot65();
-    virtual void Slot66();
-    virtual void Slot67();
-    virtual void Slot68();
-    virtual void Slot69();
-    virtual void Slot6A();
-    virtual void Slot6B();
-    virtual void Slot6C();
-    virtual void Slot6D();
-    virtual void Slot6E();
-    virtual void Slot6F();
-    virtual NiAVObject* Get3D2() const;  // 70
-};
 
 // The first name of the table of animation groups.
 extern const char* g_text209a6c0;

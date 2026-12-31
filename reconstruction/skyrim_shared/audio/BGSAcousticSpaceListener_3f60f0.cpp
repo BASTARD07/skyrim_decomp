@@ -20,7 +20,7 @@ void BGSAcousticSpaceListener::Update(float)
             spaces.Erase(it);
             const SpaceRefPtr ref(handle);
             if (ref) {
-                BGSAcousticSpace::Deactivate(static_cast<BGSAcousticSpace*>(ref->baseObject));
+                BGSAcousticSpace::Deactivate(static_cast<BGSAcousticSpace*>(ref->data.objectReference));
             }
         } else {
             it.Set(frames);

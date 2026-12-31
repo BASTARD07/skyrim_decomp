@@ -1,25 +1,23 @@
-// Source exposure: mixed (Fallout 4 sibling decompilation; community declarations; the pinned image listing).
+// Source exposure: mixed (Fallout 4 sibling decompilation; community declarations; the pinned image listing, RTTI).
 // Code origin: the body is adapted from the Fallout 4 decompilation; layout, offsets and callees come from the pinned image listing.
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1406d0000_a_f5.cpp:254
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // BGSProcedureFollowTo: EXE_RTTI
 // BGSProcedureFollowTo::Process, BGSProcedureFollowTo::InitExecState, BGSProcedureFollowTo::GetBoolParam, BGSProcedureFollowTo::GetFloatParam, BGSProcessContext, BGSProcedureFollowExecState, BGSProcedureFollowExecState::Process, IProcedureTreeExecState: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // ProcessParams_46f500, ProcessParams_46f500::unk00, ProcessParams_46f500::packageData, ParamValue_46f500, ParamValue_46f500::unk00, ParamValue_46f500::flags, ParamValue_46f500::unk09, ParamValue_46f500::number, ParamValue_46f500::GetBool, ParamList_46f500, ParamList_46f500::Get_45c380, ParamList_46f500::unk00, BGSProcedureFollowTo::paramList, BGSProcedureFollowTo::Slot01 to BGSProcedureFollowTo::Slot08, BGSProcedureFollowExecState::unk0C, kProtectParam, kSlowdownZoneWidthParam, kMatchSpeedZoneWidthParam, g_followSlowdownZoneWidth20a0d48, g_followMatchSpeedZoneWidth20a0d90, a_packageData: GUESS(low)
-// TESObjectREFR, ObjectRefHandle, RefrManager17ebe0: STANDIN GUESS(low)
-// BSPointerHandle, BSPointerHandleSmartPointer, HandleManager17ebe0, BSHandleRefObject: from skyrim_shared/refs/BSPointerHandleLookup.h, labelled there
+// ObjectRefHandle, RefrManager17ebe0: STANDIN GUESS(low)
 // BGSProcessContext::params, BGSProcessContext::execState, BGSProcedureFollowExecState::target, BGSProcedureFollowExecState::slowdownZoneWidth, BGSProcedureFollowExecState::matchSpeedZoneWidth, a_context, a_protect, a_index, a_default: GUESS(low); our own names; where the Fallout 4 source has a counterpart it is spelled differently
-// TESForm: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); this class and the types declared with it are labelled in the included skyrim_shared/forms/TESForm.h
+// TESObjectREFR: STANDIN GUESS(low); the name this unit was drafted with; declared in the included skyrim_shared/refs/TESObjectREFR_2e6f30.h, which names its own source
+// BSPointerHandle, BSPointerHandleSmartPointer, HandleManager17ebe0: from skyrim_shared/refs/BSPointerHandleLookup.h, labelled there
+// BSHandleRefObject: from skyrim_shared/refs/BSHandleRefObject.h, labelled there
 #pragma once
+
+#include "../../skyrim_shared/refs/TESObjectREFR_2e6f30.h"
 
 #include <cstddef>
 #include <cstdint>
 
 #include "../../skyrim_shared/refs/BSPointerHandleLookup.h"
-#include "../../skyrim_shared/forms/TESForm.h"
-
-class TESObjectREFR : public TESForm, public BSHandleRefObject
-{
-};
 
 using ObjectRefHandle = BSPointerHandle<TESObjectREFR>;
 using RefrManager17ebe0 = HandleManager17ebe0<TESObjectREFR>;

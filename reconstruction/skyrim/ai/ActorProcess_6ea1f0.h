@@ -1,34 +1,32 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// Source exposure: mixed (community declarations; CrashLogger PDB names; names in merged units of this repository; the pinned image listing; the sources the included headers name).
+// Source exposure: mixed (community declarations; CrashLogger PDB names; names in merged units of this repository; the pinned image listing; the sources the included headers name, sibling sources, RTTI).
 // Code origin: original reconstruction from the pinned image listing; names as labelled below
-// ActorProcess, TESObjectREFR, TESBoundObject: EXE_RTTI; partial views, the community headers call ActorProcess AIProcess
+// ActorProcess, TESBoundObject: EXE_RTTI; partial views, the community headers call ActorProcess AIProcess
 // ActorProcess::genericLocations, ActorProcess::acquireObject, ActorProcess::savedAcquireObject: CRASHLOGGER_PDB(59818@2026.10.24)
-// ActorProcess::objectsToAcquire: GUESS(low); as in the skyrim/ai/ActorProcess_6ea540.h (added in this PR)
+// ActorProcess::objectsToAcquire: GUESS(low); as in the skyrim/ai/ActorProcess_6ea540.h
 // ObjectstoAcquire: CRASHLOGGER_PDB(59818@2026.10.24); the size is recorded there
-// ObjectstoAcquire::hRef, pObject, iAmount, bSteal, bKill: GUESS(low); as in the skyrim/ai/ActorProcess_6ea540.h (added in this PR)
+// ObjectstoAcquire::hRef, pObject, iAmount, bSteal, bKill: GUESS(low); as in the skyrim/ai/ActorProcess_6ea540.h
 // ObjectstoAcquire::~ObjectstoAcquire: GUESS(low); as in the merged skyrim/ai/AIProcess_6ed650.h
 // ActorProcess::RemoveReferenceByFormID, AcquireRefPtr, a_formID, ref, entry, object, node, previous, unk00, unk14, unk26: GUESS(low); from what the function does
-// BSSimpleList: from bscore/BSSimpleList_3033e0.h; BSPointerHandle, BSPointerHandleSmartPointer, HandleManager17ebe0, BSHandleRefObject: from skyrim_shared/refs/BSPointerHandleLookup.h and its include; labelled there
-// TESForm: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); this class and the types declared with it are labelled in the included skyrim_shared/forms/TESForm.h
+// TESForm: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through skyrim_shared/forms/TESForm.h
+// TESObjectREFR: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) EXE_RTTI; through skyrim_shared/refs/TESObjectREFR_2e6f30.h
+// BSSimpleList: from bscore/BSSimpleList_3033e0.h, labelled there
+// BSPointerHandle, BSPointerHandleSmartPointer, HandleManager17ebe0: from skyrim_shared/refs/BSPointerHandleLookup.h, labelled there
+// BSHandleRefObject: from skyrim_shared/refs/BSHandleRefObject.h, labelled there
 #pragma once
+
+#include "../../skyrim_shared/refs/TESObjectREFR_2e6f30.h"
 
 #include <cstddef>
 #include <cstdint>
 
 #include "bscore/BSSimpleList_3033e0.h"
 #include "skyrim_shared/refs/BSPointerHandleLookup.h"
-#include "../../skyrim_shared/forms/TESForm.h"
 
 class TESBoundObject;
 
 static_assert(offsetof(TESForm, formID) == 0x14, "TESForm::formID offset");
 static_assert(sizeof(TESForm) == 0x20, "TESForm size");
-
-// Partial view up to the reference count.
-class TESObjectREFR : public TESForm, public BSHandleRefObject
-{
-};
-static_assert(sizeof(TESObjectREFR) == 0x30, "TESObjectREFR view size");
 
 // Something an actor means to pick up, and the reference that is or holds it.
 struct ObjectstoAcquire
