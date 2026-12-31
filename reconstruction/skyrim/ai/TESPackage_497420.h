@@ -6,7 +6,7 @@
 // TESPackage, TESObjectREFR: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); a partial view with the slots and members this function uses
 // PackageTarget, TESPackage::packTarg: CRASHLOGGER_PDB(59818@2026.10.24)
 // PackageTarget::Function4a6610, g_dataHandler219ded8: GUESS(low); the names the merged units 0x1c3680 and skyrim/ai/TESPackage_499c30 use
-// TESDataHandler::IsTemporaryFormID: COMMUNITY(meh321/AddressLibraryDatabase@0379cb6, permission); the callee at RVA 0x1c3680 (id 13783); declared in the included skyrim_shared/forms/TESForm.h
+// TESDataHandler::IsTemporaryFormID: COMMUNITY(meh321/AddressLibraryDatabase@0379cb6, permission); the callee at RVA 0x1c3680 (id 13783); declared in the included skyrim_shared/forms/TESDataHandler_1e6010.h
 // TESPackage::packFlags, TESPackage::unk24, kNeverRun, kChangeNeverRun: GUESS(low)
 // a_ref, a_value: GUESS(low); our own names; where the Fallout 4 source has a counterpart it is spelled differently
 // TESForm: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); this class and the types declared with it are labelled in the included skyrim_shared/forms/TESForm.h
@@ -17,6 +17,7 @@
 
 #include "skyrim_shared/refs/BSPointerHandleSmartPointer.h"
 #include "../../skyrim_shared/forms/TESForm.h"
+#include "../../skyrim_shared/forms/TESDataHandler_1e6010.h"
 
 extern TESDataHandler* g_dataHandler219ded8;
 

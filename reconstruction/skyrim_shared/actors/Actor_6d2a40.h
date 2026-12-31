@@ -37,11 +37,12 @@
 // BGSAction, ActionInput, ActionOutput, BGSActionData, TESActionData, Process, source, target, action, animEvent, targetAnimEvent, result, sequence, animObjIdle, sequenceIndex, flags: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); as in the merged bsscript/ConsoleFunctions_376450.h
 // a_unk20, a_source, a_target: GUESS(low)
 // g_player31df300, g_controlMap31a5690, g_playerCamera31a5478, g_invalidHandle219e55c: GUESS(low); as the merged units name them
-// TESForm, TESForm::formFlags, formID, BGSDefaultObjectManager, objects, objectInit, BSReadWriteLock, BSReadWriteLock::LockForRead, UnlockForRead, BSReadLockGuard: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); as in the merged skyrim_shared/world/BGSDefaultObjectManager.h and skyrim/ai/Actor.h
+// BGSDefaultObjectManager, objects, objectInit, BSReadWriteLock, BSReadWriteLock::LockForRead, UnlockForRead, BSReadLockGuard: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); as in the merged skyrim_shared/world/BGSDefaultObjectManager.h and skyrim/ai/Actor.h
 // BSHandleRefObject, NiPointer, BSPointerHandle, BSPointerHandleSmartPointer, HandleManager17ebe0: from skyrim_shared/refs/BSPointerHandleLookup.h, labelled there
 // BSTSmartPointer: from bscore/BSTSmartPointer_194880.h, labelled there
 // a_unk02, GetSitSleepState, a_actor, a_set, a_type, a_lock: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // a_other, a_scale, kInteraction, BSScrapArray, BSScrapArrayAllocator::Deallocate, iAllocSize, iSize, pBuffer, pHeap, INTERACTION_EXIT, aeExit, aspInteraction, kTotal, lockCount, writerThread: GUESS(low)
+// TESForm: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); this class and the types declared with it are labelled in the included skyrim_shared/forms/TESForm.h
 #pragma once
 
 #include <cstddef>
@@ -49,6 +50,7 @@
 
 #include "../../bscore/BSTSmartPointer_194880.h"
 #include "../refs/BSPointerHandleLookup.h"
+#include "../forms/TESForm.h"
 
 class Actor;
 class RefrInteraction;
@@ -56,77 +58,6 @@ class TESIdleForm;
 class TESObjectREFR;
 
 using ObjectRefHandle = BSPointerHandle<TESObjectREFR>;
-
-// What the game's records have in common.
-class TESForm
-{
-public:
-    virtual ~TESForm();  // 00
-    virtual void Slot01();  // 01
-    virtual void Slot02();  // 02
-    virtual void Slot03();  // 03
-    virtual void Slot04();  // 04
-    virtual void Slot05();  // 05
-    virtual void Slot06();  // 06
-    virtual void Slot07();  // 07
-    virtual void Slot08();  // 08
-    virtual void Slot09();  // 09
-    virtual void Slot0A();  // 0A
-    virtual void Slot0B();  // 0B
-    virtual void Slot0C();  // 0C
-    virtual void Slot0D();  // 0D
-    virtual void Slot0E();  // 0E
-    virtual void Slot0F();  // 0F
-    virtual void Slot10();  // 10
-    virtual void Slot11();  // 11
-    virtual void Slot12();  // 12
-    virtual void Slot13();  // 13
-    virtual void Slot14();  // 14
-    virtual void Slot15();  // 15
-    virtual void Slot16();  // 16
-    virtual void Slot17();  // 17
-    virtual void Slot18();  // 18
-    virtual void Slot19();  // 19
-    virtual void Slot1A();  // 1A
-    virtual void Slot1B();  // 1B
-    virtual void Slot1C();  // 1C
-    virtual void Slot1D();  // 1D
-    virtual void Slot1E();  // 1E
-    virtual void Slot1F();  // 1F
-    virtual void Slot20();  // 20
-    virtual void Slot21();  // 21
-    virtual void Slot22();  // 22
-    virtual void Slot23();  // 23
-    virtual void Slot24();  // 24
-    virtual void Slot25();  // 25
-    virtual void Slot26();  // 26
-    virtual void Slot27();  // 27
-    virtual void Slot28();  // 28
-    virtual void Slot29();  // 29
-    virtual void Slot2A();  // 2A
-    virtual void Slot2B();  // 2B
-    virtual void Slot2C();  // 2C
-    virtual void Slot2D();  // 2D
-    virtual void Slot2E();  // 2E
-    virtual void Slot2F();  // 2F
-    virtual void Slot30();  // 30
-    virtual void Slot31();  // 31
-    virtual void Slot32();  // 32
-    virtual void Slot33();  // 33
-    virtual void Slot34();  // 34
-    virtual void Slot35();  // 35
-    virtual void Slot36();  // 36
-    virtual void Slot37();  // 37
-    virtual void Slot38();  // 38
-    virtual void Slot39();  // 39
-    virtual void Slot3A();  // 3A
-
-    void*         unk08;      // 08
-    std::uint32_t formFlags;  // 10
-    std::uint32_t formID;     // 14
-    void*         unk18;      // 18
-};
-static_assert(sizeof(TESForm) == 0x20, "TESForm size");
 
 // The forms the game itself needs, by number.
 class BGSDefaultObjectManager : public TESForm

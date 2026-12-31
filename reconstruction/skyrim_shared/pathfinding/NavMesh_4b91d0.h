@@ -13,8 +13,6 @@
 // NavMesh::DeleteTriangle: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); the name only, its body there was not opened
 // NavMesh::GetTriangle: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0); the name only
 // NavMesh, BSNavmesh, TESChildCell, PathingDoor, BSPathingDoor, BSExtraData, BaseExtraList, ExtraNavMeshPortal: EXE_RTTI STANDIN; partial views
-// TESForm: EXE_RTTI STANDIN; partial view with the destructor slot and the members, as in the merged NavMesh_4b9810.h
-// TESForm::~TESForm, sourceFiles, formFlags, formID, inGameFormFlags, formType: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // BSTArray, BSTArrayBase, BSTArrayHeapAllocator: EXE_RTTI STANDIN; declared here because the merged bscore/BSTArray_ce0a20.h omits Free and ~BSTArray while bscore/BSTArray_ce0980.h omits BSTArrayHeapAllocator::QBuffer
 // BSTArrayBase::MoveItems, BSTArrayBase::QSize, BSTArray::Clear, BSTArray::DestructItems: SYMBOLS(tesv-2013-map); as in the merged bscore/BSTArray_ce0a20.h
 // BSTArrayHeapAllocator::QBuffer: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); also in the merged bscore/BSTArray_ce0a20.h
@@ -44,7 +42,8 @@
 // BSNavmesh::RemoveEdgeExtraInfo: GUESS(low); also used in the merged BSNavmesh_11e4f60.h
 // BSNavmesh::GetNavmeshInfo, BSNavmeshInfo::GetAdjacentMeshID: GUESS(low)
 // HasExtraInfo, SetExtraInfoFlag, SetExtraInfo, HasDoor, SetNeighbour, FindExtraInfoEdge, kEdgeCount, kAllEdgesExtraInfo, kDoorFlag, kNoTriangle, HeapArray: GUESS(low)
-// a_array, a_buffer, a_to, a_from, a_itemSize, a_index, a_edge, a_set, a_infoIndex, a_triangle, a_mesh, unk04, unk07, unk0A, unk0C, unk1B, unk1C, unk30, unk38: GUESS(low)
+// a_array, a_buffer, a_to, a_from, a_itemSize, a_index, a_edge, a_set, a_infoIndex, a_triangle, a_mesh, unk04, unk07, unk0A, unk0C, unk30, unk38: GUESS(low)
+// TESForm: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); this class and the types declared with it are labelled in the included skyrim_shared/forms/TESForm.h
 #pragma once
 
 #include <cstddef>
@@ -52,6 +51,7 @@
 
 #include "bscore/BSTSmartPointer_194880.h"
 #include "skyrim_shared/refs/BSPointerHandleLookup.h"
+#include "../forms/TESForm.h"
 
 class TESObjectREFR;
 
@@ -153,22 +153,6 @@ struct BSIntrusiveRefCounted
 {
     std::uint32_t _refCount;  // 00
 };
-
-// The base of every form; partial view, the virtual functions after the destructor are left out.
-class TESForm
-{
-public:
-    virtual ~TESForm();  // 00
-
-    void*         sourceFiles;      // 08
-    std::uint32_t formFlags;        // 10
-    std::uint32_t formID;           // 14
-    std::uint16_t inGameFormFlags;  // 18
-    std::uint8_t  formType;         // 1A
-    std::uint8_t  unk1B;            // 1B
-    std::uint32_t unk1C;            // 1C
-};
-static_assert(sizeof(TESForm) == 0x20, "TESForm size");
 
 struct NiPoint3
 {

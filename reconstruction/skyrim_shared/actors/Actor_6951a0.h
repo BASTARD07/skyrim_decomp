@@ -10,7 +10,7 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1403b0000_a_f4.cpp:61 resembles BSHandleRefObject::DecRefCount (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140d90000_b_f4.cpp:300 resembles Actor::GetProcessLevel (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // AutoMemContext, BSSpinLock: from the included bscore headers, labelled there; BSFixedString, BSFixedStringCI: from unmapped/support/FreeFunction_549640.h, labelled there
-// Actor, ActorState, ActorValueOwner, ProcessLists, PlayerCharacter, TESObjectCELL, TESPackage, PACKAGE_DATA, TESDataHandler, BGSSaveLoadGame, Calendar, ExtraDataList, BSExtraData, MagicTarget, MagicTarget::SpellDispelData, IAnimationGraphManagerHolder, MovementControllerNPC, IMovementMotionDrivenControl, TESForm, TESBoundObject, BSHandleRefObject, TESObjectREFR, ActorPackage, NiPointer, BSPointerHandle, BSPointerHandleManagerInterface, ActorHandle, ObjectRefHandle, BSSpinLockGuard: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views, only what this function uses is declared
+// Actor, ActorState, ActorValueOwner, ProcessLists, PlayerCharacter, TESObjectCELL, TESPackage, PACKAGE_DATA, TESDataHandler, BGSSaveLoadGame, Calendar, ExtraDataList, BSExtraData, MagicTarget, MagicTarget::SpellDispelData, IAnimationGraphManagerHolder, MovementControllerNPC, IMovementMotionDrivenControl, TESBoundObject, BSHandleRefObject, TESObjectREFR, ActorPackage, NiPointer, BSPointerHandle, BSPointerHandleManagerInterface, ActorHandle, ObjectRefHandle, BSSpinLockGuard: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views, only what this function uses is declared
 // ActorProcess: STANDIN CRASHLOGGER_PDB(59818@2026.10.24); CommonLibSSE-NG calls it AIProcess
 // BSTAnimationEventSink: STANDIN GUESS(low); the event sink base of a reference, BSTEventSink of animation graph events in CommonLibSSE-NG
 // Actor::MoveToLow, IAnimationGraphManagerHolder::SetGraphVariable, ActorState::DoClearMoveModeBits, Actor::RestoreActorValue, Actor::InterruptCast, ProcessLists::StopCombatAndAlarmOnActor, ActorProcess::SetProcessLevelLow, ActorProcess::ClearFurniture, ActorProcess::IsArrested, TESPackage::IsInterruptPackage, Calendar::GetHour: CRASHLOGGER_PDB(59818@2026.10.24); the virtual slot of MoveToLow is the one CommonLibSSE-NG gives MovetoLow
@@ -19,11 +19,11 @@
 // kForceUpdateQuestTarget, kGuard, kGettingOnOffMount, kInRandomScene, kInBleedoutAnimation, kShouldAnimGraphUpdate, kAngryWithPlayer, kIsInKillMove: CRASHLOGGER_PDB(59818@2026.10.24); bit positions of Actor::BOOL_BITS and Actor::BOOL_FLAGS
 // boolBits, boolFlags, currentProcess, voiceTimer, movementController, middleLow, middleHigh, high, currentPackage, hourLastProcessed, dateLastProcessed, processLevel, globalFlags, grassCreateLock, grassTaskLock, cellFlags, postUpdateDispelList: CRASHLOGGER_PDB(59818@2026.10.24)
 // packageLock, package, data, target, currentProcedureIndex, packageStartTime, modifiedPackageFlag, modifiedInterruptFlag, actorPackageFlags, preferredSpeed: CRASHLOGGER_PDB(59818@2026.10.24); ActorPackage, and data also of BaseExtraList
-// sourceFiles, formFlags, formID, inGameFormFlags, formType, parentCell, loadedData, extraList, refScale, modelState, preDestroyed: CRASHLOGGER_PDB(59818@2026.10.24); TESForm and TESObjectREFR
+// parentCell, loadedData, extraList, refScale, modelState, preDestroyed: CRASHLOGGER_PDB(59818@2026.10.24); TESObjectREFR
 // OBJ_REFR, OBJ_REFR::objectReference, OBJ_REFR::angle, OBJ_REFR::location, TESObjectREFR::data, TESPackage::packData, PACKAGE_DATA::packFlags, PACKAGE_DATA::packType, ActorState::sitSleepState, ActorState::flyState, ActorState::lifeState, ActorState::knockState, ActorState::meleeAttackState: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // ActorState::movingFlags, ExtraDataList::presence: GUESS(low)
 // ACTOR_LIFE_STATE, kAlive, kDying, kEssentialDown, SIT_SLEEP_STATE, kNormal, ActorValue, kHealth: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// TESForm::RemoveChange, TESObjectREFR::PauseCurrentDialogue, TESObjectREFR::IsDead, Actor::IsInCombat, Actor::GetHandle, Actor::GetActorValueModifier, Actor::SetLifeState, NiPointer::_ptr, BSPointerHandle::_handle, BSSpinLockGuard::_lock, BSHandleRefObject::DeleteThis, BSHandleRefObject::DecRefCount, BSHandleRefObject::QRefCount, kRefCountMask, ProcessLists::GetSingleton, ActorState::Unk_14, ActorState::Unk_15, TESObjectCELL::IsInteriorCell, BSPointerHandleManagerInterface::GetSmartPointer, a_smartPointerOut: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// TESObjectREFR::PauseCurrentDialogue, TESObjectREFR::IsDead, Actor::IsInCombat, Actor::GetHandle, Actor::GetActorValueModifier, Actor::SetLifeState, NiPointer::_ptr, BSPointerHandle::_handle, BSSpinLockGuard::_lock, BSHandleRefObject::DeleteThis, BSHandleRefObject::DecRefCount, BSHandleRefObject::QRefCount, kRefCountMask, ProcessLists::GetSingleton, ActorState::Unk_14, ActorState::Unk_15, TESObjectCELL::IsInteriorCell, BSPointerHandleManagerInterface::GetSmartPointer, a_smartPointerOut: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // kTempModifiers: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); Actor::ChangeFlags
 // GetPackageThatIsRunning, IsTalkingToPlayer, GetTarget, ActivateLastExteriorDoor, CheckforNewPackage, RefreshHavokState, RefreshHealthAndGhostBits, EndCurrentPackage, EndDeferredKill, StopInteraction, ClearCachedFactionFightReaction, RemoveAliveActor, IsClearingData: GUESS(low); names after the merged units of the same callees, without the address suffix some of them carry
 // UnloadPermanentMagic, Repath, RemoveFarSkinObject: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); names only
@@ -34,6 +34,9 @@
 // motionDrivenControl, refCount, lockOwner, lockCount, Slot*, unk*: GUESS(low); members, undeclared virtual functions and unknown ranges
 // g_processLevelLock3242780, g_processLists219e570, g_player3230778, g_dataHandler219ded8, gBGSSaveLoadGame, g_calendar21a05d0, g_nullHandle219e55c, Text_191c218, CreateRefHandleId: GUESS(low); globals and callee as in the merged units
 // currentThread, attempts, sleeps, acquired, level, damage, running, reevaluatePackage, inCombat, sneakVariable, a_*: GUESS(low); local and parameter names
+// TESForm: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); this class and the types declared with it are labelled in the included skyrim_shared/forms/TESForm.h
+// TESForm::formFlags: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) CRASHLOGGER_PDB(59818@2026.10.24); through skyrim_shared/forms/TESForm.h
+// TESForm::RemoveChange: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through skyrim_shared/forms/TESForm.h
 #pragma once
 
 #include <cstddef>
@@ -43,6 +46,7 @@
 #include "../../bscore/AutoMemContext.h"
 #include "../../bscore/BSSpinLock.h"
 #include "../../unmapped/support/FreeFunction_549640.h"
+#include "../forms/TESForm.h"
 
 extern "C" __declspec(dllimport) void __stdcall Sleep(unsigned long a_milliseconds);
 
@@ -204,79 +208,6 @@ private:
 
 using ActorHandle = BSPointerHandle<Actor>;
 using ObjectRefHandle = BSPointerHandle<TESObjectREFR>;
-
-class TESForm
-{
-public:
-    virtual ~TESForm();  // 00
-    virtual void Slot01();  // 01
-    virtual void Slot02();  // 02
-    virtual void Slot03();  // 03
-    virtual void Slot04();  // 04
-    virtual void Slot05();  // 05
-    virtual void Slot06();  // 06
-    virtual void Slot07();  // 07
-    virtual void Slot08();  // 08
-    virtual void Slot09();  // 09
-    virtual void Slot0A();  // 0A
-    virtual void RemoveChange(std::uint32_t a_changes);  // 0B
-    virtual void Slot0C();  // 0C
-    virtual void Slot0D();  // 0D
-    virtual void Slot0E();  // 0E
-    virtual void Slot0F();  // 0F
-    virtual void Slot10();  // 10
-    virtual void Slot11();  // 11
-    virtual void Slot12();  // 12
-    virtual void Slot13();  // 13
-    virtual void Slot14();  // 14
-    virtual void Slot15();  // 15
-    virtual void Slot16();  // 16
-    virtual void Slot17();  // 17
-    virtual void Slot18();  // 18
-    virtual void Slot19();  // 19
-    virtual void Slot1A();  // 1A
-    virtual void Slot1B();  // 1B
-    virtual void Slot1C();  // 1C
-    virtual void Slot1D();  // 1D
-    virtual void Slot1E();  // 1E
-    virtual void Slot1F();  // 1F
-    virtual void Slot20();  // 20
-    virtual void Slot21();  // 21
-    virtual void Slot22();  // 22
-    virtual void Slot23();  // 23
-    virtual void Slot24();  // 24
-    virtual void Slot25();  // 25
-    virtual void Slot26();  // 26
-    virtual void Slot27();  // 27
-    virtual void Slot28();  // 28
-    virtual void Slot29();  // 29
-    virtual void Slot2A();  // 2A
-    virtual void Slot2B();  // 2B
-    virtual void Slot2C();  // 2C
-    virtual void Slot2D();  // 2D
-    virtual void Slot2E();  // 2E
-    virtual void Slot2F();  // 2F
-    virtual void Slot30();  // 30
-    virtual void Slot31();  // 31
-    virtual void Slot32();  // 32
-    virtual void Slot33();  // 33
-    virtual void Slot34();  // 34
-    virtual void Slot35();  // 35
-    virtual void Slot36();  // 36
-    virtual void Slot37();  // 37
-    virtual void Slot38();  // 38
-    virtual void Slot39();  // 39
-    virtual void Slot3A();  // 3A
-
-    void*         sourceFiles;      // 08
-    std::uint32_t formFlags;        // 10
-    std::uint32_t formID;           // 14
-    std::uint16_t inGameFormFlags;  // 18
-    std::uint8_t  formType;         // 1A
-    std::uint8_t  unk1B;            // 1B
-    std::uint32_t unk1C;            // 1C
-};
-static_assert(sizeof(TESForm) == 0x20, "form size");
 
 // The reference count shares its word with the index of the object's handle.
 class BSHandleRefObject

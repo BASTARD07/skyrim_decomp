@@ -5,29 +5,17 @@
 // BGSProcedureFollowTo: EXE_RTTI
 // BGSProcedureFollowTo::Process, BGSProcedureFollowTo::InitExecState, BGSProcedureFollowTo::GetBoolParam, BGSProcedureFollowTo::GetFloatParam, BGSProcessContext, BGSProcedureFollowExecState, BGSProcedureFollowExecState::Process, IProcedureTreeExecState: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // ProcessParams_46f500, ProcessParams_46f500::unk00, ProcessParams_46f500::packageData, ParamValue_46f500, ParamValue_46f500::unk00, ParamValue_46f500::flags, ParamValue_46f500::unk09, ParamValue_46f500::number, ParamValue_46f500::GetBool, ParamList_46f500, ParamList_46f500::Get_45c380, ParamList_46f500::unk00, BGSProcedureFollowTo::paramList, BGSProcedureFollowTo::Slot01 to BGSProcedureFollowTo::Slot08, BGSProcedureFollowExecState::unk0C, kProtectParam, kSlowdownZoneWidthParam, kMatchSpeedZoneWidthParam, g_followSlowdownZoneWidth20a0d48, g_followMatchSpeedZoneWidth20a0d90, a_packageData: GUESS(low)
-// TESForm, TESObjectREFR, ObjectRefHandle, RefrManager17ebe0: STANDIN GUESS(low)
+// TESObjectREFR, ObjectRefHandle, RefrManager17ebe0: STANDIN GUESS(low)
 // BSPointerHandle, BSPointerHandleSmartPointer, HandleManager17ebe0, BSHandleRefObject: from skyrim_shared/refs/BSPointerHandleLookup.h, labelled there
 // BGSProcessContext::params, BGSProcessContext::execState, BGSProcedureFollowExecState::target, BGSProcedureFollowExecState::slowdownZoneWidth, BGSProcedureFollowExecState::matchSpeedZoneWidth, a_context, a_protect, a_index, a_default: GUESS(low); our own names; where the Fallout 4 source has a counterpart it is spelled differently
-// TESForm::sourceFiles, TESForm::formFlags, TESForm::formID, TESForm::inGameFormFlags, TESForm::formType: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// TESForm: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); this class and the types declared with it are labelled in the included skyrim_shared/forms/TESForm.h
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
 
 #include "../../skyrim_shared/refs/BSPointerHandleLookup.h"
-
-class TESForm
-{
-public:
-    virtual ~TESForm();  // 00
-
-    void* sourceFiles;              // 08
-    std::uint32_t formFlags;        // 10
-    std::uint32_t formID;           // 14
-    std::uint16_t inGameFormFlags;  // 18
-    std::uint8_t formType;          // 1A
-};
-static_assert(sizeof(TESForm) == 0x20, "TESForm size");
+#include "../../skyrim_shared/forms/TESForm.h"
 
 class TESObjectREFR : public TESForm, public BSHandleRefObject
 {

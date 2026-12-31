@@ -1,10 +1,10 @@
 // Source exposure: mixed (pinned image listing; community declarations; CrashLogger PDB names and layouts; F3 and F4 sibling resemblances noted below; merged units).
 // Code origin: original reconstruction from the pinned image listing; isolated partial type declarations.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// Actor, TESForm, TESObjectREFR, OBJ_REFR, PlayerCharacter, MagicTarget, NiPoint3, NiPointer, ActorValueOwner, TESBoundAnimObject, TESNPC, TESActorBaseData, ACTOR_BASE_DATA, FACTION_RANK, TESFaction, BSReadWriteLock, BSExtraData, BaseExtraList, ExtraDataList, ExtraFactionChanges, BSTArray: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views, only what this function uses is declared
-// FormType, FormType::ActorCharacter, CRIME_TYPE, CRIME_TYPE::kPickpocket, CRIME_TYPE::kAttack, ActorValue, ActorValue::kSpeech: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// Actor, TESObjectREFR, OBJ_REFR, PlayerCharacter, MagicTarget, NiPoint3, NiPointer, ActorValueOwner, TESBoundAnimObject, TESNPC, TESActorBaseData, ACTOR_BASE_DATA, FACTION_RANK, TESFaction, BSReadWriteLock, BSExtraData, BaseExtraList, ExtraDataList, ExtraFactionChanges, BSTArray: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views, only what this function uses is declared
+// CRIME_TYPE, CRIME_TYPE::kPickpocket, CRIME_TYPE::kAttack, ActorValue, ActorValue::kSpeech: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // TESFaction::ReportsCrimesAgainstMembers, Actor::IsInFaction, ActorValueOwner::GetActorValue, TESActorBaseData::IsUnique: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); IsInFaction is virtual slot 0xF9 of Actor, GetActorValue slot 0x01 of ActorValueOwner
-// NiPoint3::x, NiPoint3::y, NiPoint3::z, TESForm::sourceFiles, TESForm::formFlags, TESForm::formID, TESForm::inGameFormFlags, TESForm::formType, OBJ_REFR::objectReference, OBJ_REFR::angle, OBJ_REFR::location, TESObjectREFR::data, TESObjectREFR::parentCell, TESObjectREFR::loadedData, TESObjectREFR::extraList, TESObjectREFR::refScale, TESObjectREFR::modelState, TESObjectREFR::preDestroyed: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// NiPoint3::x, NiPoint3::y, NiPoint3::z, OBJ_REFR::objectReference, OBJ_REFR::angle, OBJ_REFR::location, TESObjectREFR::data, TESObjectREFR::parentCell, TESObjectREFR::loadedData, TESObjectREFR::extraList, TESObjectREFR::refScale, TESObjectREFR::modelState, TESObjectREFR::preDestroyed: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // TESActorBaseData::actorData, TESActorBaseData::deathItem, TESActorBaseData::voiceType, TESActorBaseData::baseTemplateForm, TESActorBaseData::templateForms, TESActorBaseData::factions, TESNPC::crimeFaction: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // ACTOR_BASE_DATA::actorBaseFlags, ACTOR_BASE_DATA::magickaOffset, ACTOR_BASE_DATA::staminaOffset, ACTOR_BASE_DATA::level, ACTOR_BASE_DATA::calcLevelMin, ACTOR_BASE_DATA::calcLevelMax, ACTOR_BASE_DATA::speedMult, ACTOR_BASE_DATA::baseDisposition, ACTOR_BASE_DATA::templateUseFlags, ACTOR_BASE_DATA::healthOffset, ACTOR_BASE_DATA::bleedoutOverride: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // FACTION_RANK::faction, FACTION_RANK::rank, BSExtraData::next, BaseExtraList::data, BaseExtraList::presence, ExtraDataList::_extraData, ExtraDataList::_lock, ExtraFactionChanges::factionChanges, ExtraFactionChanges::crimeFaction, ExtraFactionChanges::removeCrimeFaction, MagicTarget::postUpdateDispelList, MagicTarget::flags: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
@@ -22,17 +22,20 @@
 // FactionList, FactionIterator, ArraySize, FactionList::Collect, FactionList::CollectWithChanges, FactionList::Release, FactionList::begin, FactionList::end, FactionList::capacity, FactionList::inlineData, FactionList::heapData, FactionList::count, ArraySize::size: GUESS(low); the same inline-first faction list as the merged unit bsscript/GameFunctions_3659e0.h
 // TestBit, FactionIgnoresCrime, Actor::IsOfferEnoughFromPlayer, TESObjectREFR::AsActor, FactionIterator::current, NiPointer::pointer, BSReadWriteLock::writerThread, BSReadWriteLock::lock: GUESS(low); helpers and members named after their use
 // g_player3230778: GUESS(low); global as in the merged units, held in a smart pointer as CommonLibSSE-NG declares the player singleton
-// Slot01 through SlotF8, unk*: GUESS(low); undeclared virtual functions and unknown ranges
+// Slot3B through SlotF8, unk*: GUESS(low); undeclared virtual functions and unknown ranges
 // a_flags, a_bit, a_checkedFaction, a_crimeType, a_criminal, a_crimeTarget, a_victim, a_value, a_modifier, a_crimeCost, a_otherActor, a_rhs, a_position, a_base, a_changes, a_actorValue, changes, reportedTo, cost, price: GUESS(low); parameter and local names
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_004e0000_o2.cpp:49422 resembles TestBit (found by the origin check; not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_140d95240.cpp:1117 resembles TestBit (found by the origin check; not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140140000_8_o2.cpp:282 resembles FactionIterator::operator++ (found by the origin check; not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140bf0000_2_o2.cpp:156 resembles TESObjectREFR::AsActor (found by the origin check; not opened while drafting; nothing was adapted from it; CC0-1.0)
+// TESForm: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); this class and the types declared with it are labelled in the included skyrim_shared/forms/TESForm.h
+// FormType, FormType::ActorCharacter, TESForm::formType: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through skyrim_shared/forms/TESForm.h
 #pragma once
 
 #include <algorithm>
 #include <cstddef>
 #include <cstdint>
+#include "../forms/TESForm.h"
 
 class Actor;
 
@@ -41,11 +44,6 @@ inline bool TestBit(std::uint32_t a_flags, std::uint32_t a_bit)
 {
     return ((a_flags >> a_bit) & 1) != 0;
 }
-
-enum class FormType : std::uint8_t
-{
-    ActorCharacter = 0x3E,
-};
 
 enum class CRIME_TYPE : std::uint32_t
 {
@@ -111,80 +109,6 @@ struct ACTOR_BASE_DATA
     std::int16_t  bleedoutOverride;  // 16
 };
 static_assert(sizeof(ACTOR_BASE_DATA) == 0x18, "actor base data size");
-
-class TESForm
-{
-public:
-    virtual ~TESForm();  // 00
-    virtual void Slot01();  // 01
-    virtual void Slot02();  // 02
-    virtual void Slot03();  // 03
-    virtual void Slot04();  // 04
-    virtual void Slot05();  // 05
-    virtual void Slot06();  // 06
-    virtual void Slot07();  // 07
-    virtual void Slot08();  // 08
-    virtual void Slot09();  // 09
-    virtual void Slot0A();  // 0A
-    virtual void Slot0B();  // 0B
-    virtual void Slot0C();  // 0C
-    virtual void Slot0D();  // 0D
-    virtual void Slot0E();  // 0E
-    virtual void Slot0F();  // 0F
-    virtual void Slot10();  // 10
-    virtual void Slot11();  // 11
-    virtual void Slot12();  // 12
-    virtual void Slot13();  // 13
-    virtual void Slot14();  // 14
-    virtual void Slot15();  // 15
-    virtual void Slot16();  // 16
-    virtual void Slot17();  // 17
-    virtual void Slot18();  // 18
-    virtual void Slot19();  // 19
-    virtual void Slot1A();  // 1A
-    virtual void Slot1B();  // 1B
-    virtual void Slot1C();  // 1C
-    virtual void Slot1D();  // 1D
-    virtual void Slot1E();  // 1E
-    virtual void Slot1F();  // 1F
-    virtual void Slot20();  // 20
-    virtual void Slot21();  // 21
-    virtual void Slot22();  // 22
-    virtual void Slot23();  // 23
-    virtual void Slot24();  // 24
-    virtual void Slot25();  // 25
-    virtual void Slot26();  // 26
-    virtual void Slot27();  // 27
-    virtual void Slot28();  // 28
-    virtual void Slot29();  // 29
-    virtual void Slot2A();  // 2A
-    virtual void Slot2B();  // 2B
-    virtual void Slot2C();  // 2C
-    virtual void Slot2D();  // 2D
-    virtual void Slot2E();  // 2E
-    virtual void Slot2F();  // 2F
-    virtual void Slot30();  // 30
-    virtual void Slot31();  // 31
-    virtual void Slot32();  // 32
-    virtual void Slot33();  // 33
-    virtual void Slot34();  // 34
-    virtual void Slot35();  // 35
-    virtual void Slot36();  // 36
-    virtual void Slot37();  // 37
-    virtual void Slot38();  // 38
-    virtual void Slot39();  // 39
-    virtual void Slot3A();  // 3A
-
-    void*         sourceFiles;      // 08
-    std::uint32_t formFlags;        // 10
-    std::uint32_t formID;           // 14
-    std::uint16_t inGameFormFlags;  // 18
-    FormType      formType;         // 1A
-    std::uint8_t  unk1B;            // 1B
-    std::uint32_t unk1C;            // 1C
-};
-static_assert(offsetof(TESForm, formType) == 0x1A, "form type offset");
-static_assert(sizeof(TESForm) == 0x20, "form size");
 
 class TESBoundAnimObject : public TESForm
 {

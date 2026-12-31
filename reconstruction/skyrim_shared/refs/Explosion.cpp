@@ -18,6 +18,7 @@
 #include "Explosion.h"
 
 #include "../../bscore/AutoMemContext.h"
+#include "../forms/BGSLoadFormBuffer_1e5770.h"
 
 // The allocation context while the record of an explosion is read.
 constexpr std::uint32_t kExplosionLoadContext = 0x60;

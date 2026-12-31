@@ -14,9 +14,9 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1404c0000_8_o2.cpp:630 resembles TESForm::AsActor (found by the similarity check after the draft; nothing was adapted from it; CC0-1.0)
 // NiPoint3, NiPoint3::operator-, NiPoint3::Length, x, y, z, a_x, a_y, a_z, a_rhs: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); only the members used here are declared
 // MagicSystem, MagicSystem::CastingType, MagicSystem::Delivery, kConstantEffect, kFireAndForget, kConcentration, kSelf, kTouch, kAimed: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// FormType, FormType::ActorCharacter, ActorValue, ActorValue::kHealth, WEAPON_TYPE: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); only the values used here
-// TESForm, BGSProjectile, TESAmmo, TESObjectWEAP, EffectSetting, MagicItem, MagicCaster, TESObjectREFR, MagicTarget, ActorValueOwner, Actor, PlayerCharacter, bhkCharacterController: EXE_RTTI STANDIN; partial views
-// TESForm::sourceFiles, TESForm::formFlags, TESForm::formID, TESForm::inGameFormFlags, TESForm::formType, BGSProjectile::data, BGSProjectileData, BGSProjectileData::flags, BGSProjectileData::types, BGSProjectileData::gravity, BGSProjectileData::speed, BGSProjectileData::range: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views
+// ActorValue, ActorValue::kHealth, WEAPON_TYPE: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); only the values used here
+// BGSProjectile, TESAmmo, TESObjectWEAP, EffectSetting, MagicItem, MagicCaster, TESObjectREFR, MagicTarget, ActorValueOwner, Actor, PlayerCharacter, bhkCharacterController: EXE_RTTI STANDIN; partial views
+// BGSProjectile::data, BGSProjectileData, BGSProjectileData::flags, BGSProjectileData::types, BGSProjectileData::gravity, BGSProjectileData::speed, BGSProjectileData::range: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views
 // TESAmmo::data, AMMO_DATA, AMMO_DATA::projectile, AMMO_DATA::flags, AMMO_DATA::damage: CRASHLOGGER_PDB(59818@2026.10.24)
 // TESObjectWEAP::weaponData, TESObjectWEAP::Data, TESObjectWEAP::RangedData, rangedData, speed, reach, minRange, maxRange, animationAttackMult, staggerValue, hitBehavior, skill, resistance, flags2, baseVATSToHitChance, attackAnimation, embeddedWeaponAV, animationType: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the type byte is unsigned there and signed here, as the compared code reads it
 // MagicCaster::sounds, MagicCaster::desiredTarget, MagicCaster::currentSpell, MagicTarget::SpellDispelData, MagicTarget::postUpdateDispelList, MagicTarget::flags: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
@@ -34,13 +34,16 @@
 // PlayerCharacter::bowShots: GUESS(low); the name of the merged unit skyrim_shared/actors/PlayerCharacter_7513d0.h
 // PlayerCharacter::autoAimActor: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); there too it follows the skills pointer
 // PlayerCharacter::GetAutoAimTarget: GUESS(low); the body is read from the pinned image listing
-// PlayerCharacter::StartRangedKillCam7756b0, PlayerCharacter::Function6cc490, Actor::Function6cc970, Actor::WouldSpellKill6d7160, Actor::GetWeapon, Actor::DistanceTo, TESForm::AsActor, MagicItem::HasAreaEffect1515a0, EffectSetting::GetProjectile, TESAmmo::GetProjectile: GUESS(low)
+// PlayerCharacter::StartRangedKillCam7756b0, PlayerCharacter::Function6cc490, Actor::Function6cc970, Actor::WouldSpellKill6d7160, Actor::GetWeapon, Actor::DistanceTo, MagicItem::HasAreaEffect1515a0, EffectSetting::GetProjectile, TESAmmo::GetProjectile: GUESS(low)
 // bhkCharacterController::IsOnGround, ActorHandleList, ActorHandleList::Free, CombatManager::GetCombatTargets852300, VATS::Function8063a0, VATS::Function8061c0, VATS::AddCommand806840: GUESS(low)
 // GetSpellKind, SpellKind, kOther, kArea, kStream, ClampRange, kSpellAction, kMaxAreaDistance, kMaxRange, kStreamHealthFactor, kFullDrawPower: GUESS(low)
 // g_vats31a5720, g_global31dfd78, g_player3230778, g_combatManager3254a78, g_crosshairPickData31e0b70, g_cameraPathManager31df558: GUESS(low); the names merged units use for these globals
 // a_dualCast, a_caster, a_force, a_target, a_spell, a_damage, a_actor: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the parameter names it uses for the same roles
 // a_left, a_leftHand, a_targets, a_healthLeft, a_area, a_weapon, a_drawTime, a_weaponSpeed, a_range, a_projectile, a_bow, a_type, a_attacker, a_command, a_mode, held, aimRange, weaponType: GUESS(low)
 // Unk<slot>, unk<offset>: GUESS(low); purpose unknown
+// TESForm: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); this class and the types declared with it are labelled in the included skyrim_shared/forms/TESForm.h
+// FormType, FormType::ActorCharacter, TESForm::formType: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through skyrim_shared/forms/TESForm.h
+// TESForm::AsActor: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); through skyrim_shared/forms/TESForm.h
 #pragma once
 
 #include <cmath>
@@ -51,6 +54,7 @@
 #include "bsmain/Setting_675110.h"
 #include "skyrim/ai/BSPointerHandleManagerInterface.h"
 #include "unmapped/wrappers/FreeFunction_762090.h"
+#include "../forms/TESForm.h"
 
 class NiAVObject;
 class TESBoundObject;
@@ -90,94 +94,12 @@ namespace MagicSystem
     };
 }
 
-enum class FormType : std::uint8_t
-{
-    ActorCharacter = 0x3E
-};
-
 enum class ActorValue : std::uint32_t
 {
     kHealth = 24
 };
 
 class Actor;
-
-class TESForm
-{
-public:
-    virtual ~TESForm();  // 000
-    virtual void Unk001();  // 001
-    virtual void Unk002();  // 002
-    virtual void Unk003();  // 003
-    virtual void Unk004();  // 004
-    virtual void Unk005();  // 005
-    virtual void Unk006();  // 006
-    virtual void Unk007();  // 007
-    virtual void Unk008();  // 008
-    virtual void Unk009();  // 009
-    virtual void Unk00A();  // 00A
-    virtual void Unk00B();  // 00B
-    virtual void Unk00C();  // 00C
-    virtual void Unk00D();  // 00D
-    virtual void Unk00E();  // 00E
-    virtual void Unk00F();  // 00F
-    virtual void Unk010();  // 010
-    virtual void Unk011();  // 011
-    virtual void Unk012();  // 012
-    virtual void Unk013();  // 013
-    virtual void Unk014();  // 014
-    virtual void Unk015();  // 015
-    virtual void Unk016();  // 016
-    virtual void Unk017();  // 017
-    virtual void Unk018();  // 018
-    virtual void Unk019();  // 019
-    virtual void Unk01A();  // 01A
-    virtual void Unk01B();  // 01B
-    virtual void Unk01C();  // 01C
-    virtual void Unk01D();  // 01D
-    virtual void Unk01E();  // 01E
-    virtual void Unk01F();  // 01F
-    virtual void Unk020();  // 020
-    virtual void Unk021();  // 021
-    virtual void Unk022();  // 022
-    virtual void Unk023();  // 023
-    virtual void Unk024();  // 024
-    virtual void Unk025();  // 025
-    virtual void Unk026();  // 026
-    virtual void Unk027();  // 027
-    virtual void Unk028();  // 028
-    virtual void Unk029();  // 029
-    virtual void Unk02A();  // 02A
-    virtual void Unk02B();  // 02B
-    virtual void Unk02C();  // 02C
-    virtual void Unk02D();  // 02D
-    virtual void Unk02E();  // 02E
-    virtual void Unk02F();  // 02F
-    virtual void Unk030();  // 030
-    virtual void Unk031();  // 031
-    virtual void Unk032();  // 032
-    virtual void Unk033();  // 033
-    virtual void Unk034();  // 034
-    virtual void Unk035();  // 035
-    virtual void Unk036();  // 036
-    virtual void Unk037();  // 037
-    virtual void Unk038();  // 038
-    virtual void Unk039();  // 039
-    virtual void Unk03A();  // 03A
-
-    // This form as an actor, or nothing when it is of another kind.
-    Actor* AsActor();
-
-    void*         sourceFiles;      // 08
-    std::uint32_t formFlags;        // 10
-    std::uint32_t formID;           // 14
-    std::uint16_t inGameFormFlags;  // 18
-    FormType      formType;         // 1A
-    std::uint8_t  unk1B;            // 1B
-    std::uint32_t unk1C;            // 1C
-};
-static_assert(offsetof(TESForm, formType) == 0x1A, "TESForm::formType offset");
-static_assert(sizeof(TESForm) == 0x20, "TESForm size");
 
 struct BGSProjectileData
 {
@@ -522,6 +444,7 @@ public:
 };
 static_assert(sizeof(Actor) == 0x2B8, "Actor size");
 
+// This form as an actor, or nothing when it is of another kind.
 inline Actor* TESForm::AsActor()
 {
     return formType == FormType::ActorCharacter ? static_cast<Actor*>(this) : nullptr;

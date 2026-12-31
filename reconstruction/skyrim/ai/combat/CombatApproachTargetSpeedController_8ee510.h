@@ -10,8 +10,8 @@
 // BSHandleRefObject::refCount, ActorHandle::handle: GUESS(low)
 // targetHandle, unk14, unk18, unk1C, unk20, timer, unk2C, formID, a_handle, a_actor, a_rhs: GUESS(low)
 // LookupFormByID, CreateRefHandle17e4b0, GetActorHandle, LoadActorHandle, g_invalidHandle219e55c: GUESS(low); named as in merged units
-// TESForm: STANDIN EXE_RTTI; partial view
 // CombatObject, AITimer: from CombatObject_80a0b0.h; BGSLoadGameBuffer: from skyrim_shared/saveload/BGSLoadGameBuffer_532c50.h; labelled there
+// TESForm: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); this class and the types declared with it are labelled in the included skyrim_shared/forms/TESForm.h
 #pragma once
 
 #include <cstddef>
@@ -19,16 +19,7 @@
 
 #include "CombatObject_80a0b0.h"
 #include "skyrim_shared/saveload/BGSLoadGameBuffer_532c50.h"
-
-// Partial view of a form.
-class TESForm
-{
-public:
-    virtual ~TESForm();
-
-    std::uint8_t unk08[0x18];  // 08
-};
-static_assert(sizeof(TESForm) == 0x20, "TESForm size");
+#include "../../../skyrim_shared/forms/TESForm.h"
 
 // The part of a reference that counts its holders. The low bits of the word are the count, the others belong to the handle.
 class BSHandleRefObject
