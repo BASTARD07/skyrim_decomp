@@ -1,23 +1,23 @@
+// Near miss: 98.3% | register-schedule
 // Source exposure: mixed (the pinned image listing; through the header, the sources named there).
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Recipe: reconstruction/recipes/msvc-19.00.23918-o2-noeh-root-includes.json
 // 0xad01b0 hkbBehaviorGraph::StartGlobalTransition
-// CI hash: 0xad01b0 ?StartGlobalTransition@hkbBehaviorGraph@@QEAAXAEAVhkbContext@@PEIAUNestedStateMachine@1@H@Z
+// CI hash: 0xad01b0 ?StartGlobalTransition@hkbBehaviorGraph@@QEAAXAEAVhkbContext@@PEAUNestedStateMachine@1@H@Z
 // Adapted bodies: none.
-#include "hkbBehaviorGraph_ad01b0.h"
+#include "include/ad01b0/hkbBehaviorGraph_ad01b0.h"
 
 // Notes for each sleeping machine on the way out which state to start in, then takes the transition in the innermost machine
 // that is awake.
-void hkbBehaviorGraph::StartGlobalTransition(hkbContext& a_context, NestedStateMachine* __restrict a_nested, std::int32_t a_transitionIndex)
+void hkbBehaviorGraph::StartGlobalTransition(hkbContext& a_context, NestedStateMachine* a_nested, std::int32_t a_transitionIndex)
 {
     const NestedStateMachine* const nested = a_nested;
-    const hkbStateMachine::TransitionInfoArray* const wildcards = a_nested->stateMachine->wildcardTransitions;
-    const hkArray<hkbStateMachine::TransitionInfo>*   transitions = !wildcards ? nullptr : &wildcards->transitions;
-    const hkbStateMachine::TransitionInfo&            transition = transitions->_data[a_transitionIndex];
+    const hkArray<hkbStateMachine::TransitionInfo>* const transitions = GetWildcardTransitions(*a_nested->stateMachine);
+    const hkbStateMachine::TransitionInfo&             transition = transitions->_data[a_transitionIndex];
 
     GlobalTransitionData* const data = globalTransitionData;
-    NestedStateMachine* __restrict outer = &data->stateMachines._data[a_nested->parentIndex];
+    NestedStateMachine* outer = &data->stateMachines._data[a_nested->parentIndex];
 
     hkbStateMachine* const target = static_cast<hkbStateMachine*>(Functionace3f0(nested->stateMachine));
     target->unk0FC = target->findStateIndex(transition.toStateId);

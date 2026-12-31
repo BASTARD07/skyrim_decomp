@@ -4,20 +4,21 @@
 // hkbBehaviorGraph, hkbCharacter: EXE_RTTI STANDIN; only the members used here are typed, the merged declarations bring another view of the state machine
 // hkbContext, character, behavior, eventQueue, behaviorGraph: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN
 // activeNodeTemplateToIndexMap, globalTransitionData, eventIdMap, isActive: OBSERVED; names and offsets from the image's reflection data of hkbBehaviorGraph
-// GlobalTransitionData, NestedStateMachine, stateMachine, behaviorNode, eventToTransition, parentIndex, parentStateIndex, stateMachines, StartGlobalTransition, IsNodeActive, GetNestedStateMachine, GetStateMachineClone, unk10, unk20: GUESS(low) STANDIN; the table that the merged HkbBehaviorGraph_acfe90.h reads
+// GlobalTransitionData, NestedStateMachine, stateMachine, behaviorNode, eventToTransition, parentIndex, parentStateIndex, stateMachines, StartGlobalTransition, IsNodeActive, unk10, unk20: GUESS(low) STANDIN; the table that the merged HkbBehaviorGraph_acfe90.h reads
+// GetWildcardTransitions, hkbSymbolIdMap: GUESS(low)
 // hkbEventQueue, symbolIdMap, isInternal: GUESS(low) STANDIN; the names of the class and its members are not known
 // EventQueueScope, queue, oldSymbolIdMap, wasInternal: GUESS(low)
-// Functionace3b0, Functionace3f0: GUESS(low); placeholders for the functions at these addresses, as in the merged hkbBehaviorGraph.h
-// kNotActive, a_node, a_context, a_nested, a_transitionIndex, a_queue, a_symbolIdMap, a_index, unk000, unk048, unk060, unk0A8, unk0C0, unk012D, unk00: GUESS(low)
+// Functionace3b0, Functionace3f0: GUESS(low); placeholders for the functions at these addresses
+// kNotActive, a_node, a_context, a_nested, a_transitionIndex, a_queue, a_symbolIdMap, a_machine, unk000, unk048, unk060, unk0A8, unk0C0, unk12D, unk00: GUESS(low)
 // hkbStateMachine, hkbGenerator, hkbNode, hkArray: from the included headers, labelled there
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
 
-#include "bshavok/hkBool.h"
-#include "bshavok/hkMapBase_aa6bf0.h"
-#include "bshavok/hkbStateMachine_af4a30.h"
+#include "../../../../reconstruction/bshavok/hkBool.h"
+#include "../../../../reconstruction/bshavok/hkMapBase_aa6bf0.h"
+#include "../../../../reconstruction/bshavok/hkbStateMachine_af4a30.h"
 
 // noinline: the image calls it at 0xaa6960, where it is compared in hkMapBase_aa6bf0.cpp.
 extern template std::uint64_t PointerValueMap::getWithDefault(std::uint64_t a_key, std::uint64_t a_default) const;
@@ -51,6 +52,15 @@ public:
     void*             unk10;       // 10
     hkbEventQueue*    eventQueue;  // 18
 };
+
+// The transitions that can start in every state; null when the machine has none.
+inline const hkArray<hkbStateMachine::TransitionInfo>* GetWildcardTransitions(const hkbStateMachine& a_machine)
+{
+    if (!a_machine.wildcardTransitions) {
+        return nullptr;
+    }
+    return &a_machine.wildcardTransitions->transitions;
+}
 
 // Lets the events of one graph into the queue under the ids of that graph, for as long as it lives.
 class EventQueueScope
@@ -104,9 +114,9 @@ public:
     };
 
     // Starts a transition into a state machine that may be asleep: the machines around it are told in which state to wake up.
-    void StartGlobalTransition(hkbContext& a_context, NestedStateMachine* __restrict a_nested, std::int32_t a_transitionIndex);  // compared: 0xad01b0
+    void StartGlobalTransition(hkbContext& a_context, NestedStateMachine* a_nested, std::int32_t a_transitionIndex);  // compared: 0xad01b0
 
-    // Whether a node is at work now; the graph itself always is.
+    // Whether a node is at work now; in an active graph the graph itself always is.
     bool IsNodeActive(const hkbNode* a_node) const
     {
         if (!isActive) {

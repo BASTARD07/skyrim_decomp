@@ -6,6 +6,8 @@
 // MoppNodeFreeList: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0)
 // first, count, Push, Clear, PushBlock: GUESS(low)
 // hkMemoryAllocator, hkMemoryRouter, unk00, heap, g_memoryRouterTlsSlot, GetMemoryRouter, Allocate, Free, a_numBytes: GUESS(low); as in hkReferencedObject_aac9a0.h
+// a_index: GUESS(low)
+// TlsGetValue: the Windows import
 // AllocateItems, FreeItems, a_count, a_items: GUESS(low)
 // hkpMoppMediator::Slot03, hkpMoppMediator::GetNumPrimitives, hkpMoppAssembler::GetNumDirections, hkpMoppAssembler::GetDirections, hkpMoppAssembler::Assemble, a_root, a_maxNodes: GUESS(low)
 // MoppDirection, direction, unk0C, cost, unk14, unk18: GUESS(low)
@@ -27,6 +29,7 @@
 
 #include "hkReferencedObject.h"
 
+// This view of the allocators stands here because the headers that share one also bring a second hkReferencedObject.
 class hkMemoryAllocator
 {
 public:
