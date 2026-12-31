@@ -1,14 +1,16 @@
-// Source exposure: mixed (the executable's run-time type information; community declarations; CrashLogger PDB names; symbol-file names; a sibling body named below, found by the origin check after drafting; the pinned image listing; through skyrim_shared/refs/BSPointerHandleLookup.h and bscore/AutoMemContext.h, sibling sources)
+// Source exposure: mixed (the pinned image and its RTTI, community declarations, CrashLogger PDB names, symbol files, Fallout 3 and public Fallout 4 siblings).
 // Code origin: original reconstruction from the pinned image listing; declarations as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// Sibling source: momusdigital/f4_decomp@ac7151ed include/NiPoint3.h:54 (similar body: NiPoint3::operator=, CC0-1.0; found by the origin check after drafting, not opened, nothing adapted); NiPoint3 is in the included gamebryo/nimain/NiPoint3_f23b90.h
+// Sibling source: momusdigital/f4_decomp@ac7151ed include/NiPoint3.h:54 (similar body: the former NiPoint3::operator=, CC0-1.0; found by the origin check after drafting, not opened, nothing adapted)
 // HorseCameraState, ThirdPersonState, TESCameraState, PlayerInputHandler, TESRace: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); with the virtual functions, parameters and members of the first three; the others are partial
 // mountCameraOffset: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the member of TESRace::data, declared here without the structures around it
 // the members TESRace::unk000 and ThirdPersonState::unk30 and the later ones named unk are gaps, unread here
 // ProcessMotionGesture, ProcessSixaxis, MotionGestureEvent, SixaxisEvent: CRASHLOGGER_PDB(59818@2026.10.24); the slots of PlayerInputHandler follow it too
-// Adapted bodies: NiPoint3::operator= is the one of momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_008e0000_o2.cpp:22380 (CC0-1.0); NiPoint3 is in the included gamebryo/nimain/NiPoint3_f23b90.h
-// Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_008e0000_o2.cpp:22380; NiPoint3 is in the included gamebryo/nimain/NiPoint3_f23b90.h
+// Adapted bodies: gamebryo/nimain/NiPoint3_f23b90.h supplies the NiPoint3 operators adapted from the public Fallout 4 sibling.
+// Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_008e0000_o2.cpp:22380; former NiPoint3 assignment
 // NiPoint3: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); through gamebryo/nimain/NiPoint3_f23b90.h
+// NiPoint3::operator=: SIBLING(momusdigital/f3_decomp@f5bac1b5, CC0-1.0); credit for the former assignment. The current body comes from gamebryo/nimain/NiPoint3_f23b90.h.
+// NiPoint3: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the name this unit was drafted with; declared in the included gamebryo/nimain/NiPoint3_f23b90.h, which names its own source
 #pragma once
 
 #include "skyrim/magic/ValueModifierEffect_5e71d0.h"

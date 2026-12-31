@@ -3,11 +3,11 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Character, TESObjectCELL, parentCell: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // location: STANDIN GUESS(low)
-// Character::Function672670, Character::Function2f5860, Character::Function685a30, TESObjectCELL::HasWater, g_value1b5be6c, g_value182d624, unk00, unk68: STANDIN GUESS(low)
+// Character::Function672670, Character::Function2f5860, Character::Function685a30, TESObjectCELL::HasWater, g_value1b5be6c, g_value182d624, unk00: STANDIN GUESS(low)
 // TESObjectCELL::cellFlags: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_00780000_o2.cpp:30081 (TESObjectCELL::HasWater resembles it; not opened while drafting; nothing adapted)
 // NiPoint3: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); through gamebryo/nimain/NiPoint3_f23b90.h
-// NiPoint3::x, NiPoint3::y, NiPoint3::z: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); through gamebryo/nimain/NiPoint3_f23b90.h
+// NiPoint3: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the name this unit was drafted with; declared in the included gamebryo/nimain/NiPoint3_f23b90.h, which names its own source
 #pragma once
 
 #include <cstddef>

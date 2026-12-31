@@ -1,4 +1,4 @@
-// Source exposure: mixed (FNV sibling, not opened while drafting; Fallout 3 sibling, not opened while drafting; community headers; CrashLogger PDB names; the pinned image listing).
+// Source exposure: mixed (the pinned image, community declarations, New Vegas and Fallout 3 sibling helpers through gamebryo/nimain/NiPointer.h, CrashLogger PDB names, executable RTTI).
 // Code origin: original reconstruction from the pinned image listing; names and prototypes as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // ActorProcess, Actor, TESObjectREFR: EXE_RTTI
@@ -7,11 +7,12 @@
 // GetWorldSpace: COMMUNITY(meh321/AddressLibraryDatabase@0379cb6, permission)
 // ActorProcess::Function6ea800, Actor::Function675520, Actor::Function6d3660, Actor::Function677370, TestBit: GUESS(low)
 // Slot00 to SlotA3, gap00, gap08, gap30, gap68, worldPosition, middleProcess, GetFacingAngle, ProcessData, TESObjectCELL, TESWorldSpace: GUESS(low)
-// Sibling source: momusdigital/fnv_decomp@2b07cb3e src/bsmenu/debugtext_ob1_variant.cpp:1535 (resemblance found by the author's similarity scan after drafting; the body was not opened while drafting; nothing was adapted from it); NiPointer is in the included gamebryo/nimain/NiPointer.h
-// Sibling source: momusdigital/f3_decomp@f5bac1b5 src/bssystem/archive.cpp:2513 (resemblance found by the author's similarity scan after drafting; the body was not opened while drafting; nothing was adapted from it); NiPointer is in the included gamebryo/nimain/NiPointer.h
+// Sibling source: momusdigital/fnv_decomp@2b07cb3e src/bsmenu/debugtext_ob1_variant.cpp:1535 (resemblance found by the author's similarity scan after drafting; the body was not opened while drafting; nothing was adapted from it); former NiPointer destructor
+// Sibling source: momusdigital/f3_decomp@f5bac1b5 src/bssystem/archive.cpp:2513 (resemblance found by the author's similarity scan after drafting; the body was not opened while drafting; nothing was adapted from it); former NiPointer destructor
 // NiPointer: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through gamebryo/nimain/NiPointer.h
 // BSHandleRefObject: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through skyrim_shared/refs/BSHandleRefObject.h
 // NiPoint3: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through gamebryo/nimain/NiPoint3_2dfa60.h
+// Adapted bodies: gamebryo/nimain/NiPointer.h supplies the NiPointer destructor adapted from the cited New Vegas and Fallout 3 siblings.
 #pragma once
 
 #include <cstdint>

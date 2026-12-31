@@ -1,6 +1,6 @@
 // Code origin: declarations from the pinned image and the community sources labelled below.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// Source exposure: mixed (binary-analysis of the pinned image, community-headers).
+// Source exposure: mixed (binary-analysis of the pinned image, community-headers, executable RTTI).
 // TESWorldSpace, IsFormTypeChild, GetFormEditorID, SetFormEditorID, FindInFileFast, ClearData: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // editorID: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // GetCellByPosition: COMMUNITY(meh321/AddressLibraryDatabase@0379cb6, permission); Address Library id 20504, no declaration in either community header
@@ -8,7 +8,6 @@
 // GetOffsetData: GUESS(low); RVA 0x313020, the per-file offset record of a world space; a field at 0x18 is a file offset.
 // OffsetData: GUESS(low); what GetOffsetData returns, only the file offset is read.
 // CellAtCoordinates: GUESS(low); RVA 0x1b4b50, the cell of a world space at cell-grid coordinates.
-// kRecordFormType: GUESS(low); global byte at RVA 0x20788b8, the record type a world space is stored under.
 // kEmptyString: GUESS(low); global at RVA 0x1b58020, the empty text a BSString returns when it holds nothing.
 // FloorToCell: GUESS(low); the cell-grid coordinate of a world position, 4096 units per cell.
 // TESFile: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through skyrim_shared/forms/TESFile_262b20.h

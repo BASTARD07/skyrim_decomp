@@ -7,9 +7,9 @@
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/bsshader/imagespaceshadermenuunpack.cpp:36, resembled by NiPointer::~NiPointer (found by the author's similarity scan after drafting; the body was not opened while drafting; nothing was adapted from it)
 // Actor::GetMount: CRASHLOGGER_PDB(59818@2026.10.24)
 // PlayerCharacter::Function75e0d0, Actor::Function673cc0, TESForm::unk08, NiPointer::ptr: GUESS(low)
-// Adapted bodies: none
+// Adapted bodies: skyrim_shared/refs/BSHandleRefObject.h supplies the original BSHandleRefObject release helper.
 // Resembles CharmedBaryon/CommonLibSSE-NG@b93280e RE/N/NiPointer.h, for the NiPointer destructor (found by the author's similarity scan after drafting; the body was not opened while drafting; nothing was adapted from it)
-// Resembles CharmedBaryon/CommonLibSSE-NG@b93280e RE/B/BSHandleRefObject.h, for BSHandleRefObject::DecRefCount (found by the author's similarity scan after drafting; the body was not opened while drafting; nothing was adapted from it); BSHandleRefObject is in the included skyrim_shared/refs/BSHandleRefObject.h
+// Resembles CharmedBaryon/CommonLibSSE-NG@b93280e RE/B/BSHandleRefObject.h, for the former BSHandleRefObject::DecRefCount (MIT, not opened while drafting).
 // BSHandleRefObject: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through skyrim_shared/refs/BSHandleRefObject.h
 #pragma once
 

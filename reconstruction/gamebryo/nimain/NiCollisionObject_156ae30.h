@@ -1,4 +1,4 @@
-// Source exposure: mixed (FNV sibling; community headers; pinned-image observations).
+// Source exposure: mixed (FNV sibling; community headers; pinned-image observations, CrashLogger PDB names).
 // Code origin: adapted; SaveBinary body adapted from the cited sibling; community declarations and observed behavior
 // Adapted bodies: NiCollisionObject::SaveBinary, treated as adapted: the origin check reports similarity to the sibling body cited below (CC0-1.0).
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e src/gamebryo2.2/corelibs/nimain/nicollisionobject.cpp:70
@@ -9,6 +9,7 @@
 // NiStream::SaveLinkID: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // NiStream: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through gamebryo/nimain/NiStream_f06bd0.h
 // NiAVObject: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through declarations/NiAVObject.h
+// NiStream::Unk_07, NiStream::RegisterFixedString, NiStream::RegisterSaveObject, NiStream::ChangeObject: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); declared in the included gamebryo/nimain/NiStream_f06bd0.h
 #pragma once
 
 #include "declarations/NiObject.h"

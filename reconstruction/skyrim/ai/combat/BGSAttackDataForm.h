@@ -1,6 +1,5 @@
 // Code origin: reconstruction from the pinned image with community names and declarations.
-// Source exposure: mixed (names and declarations from community headers; base classes, sizes and
-// the compared functions from the pinned image).
+// Source exposure: mixed (community headers, executable RTTI and the pinned image).
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // BGSAttackDataForm: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) EXE_RTTI
 // BGSAttackDataForm::InitializeDataComponent: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)

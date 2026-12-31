@@ -1,4 +1,4 @@
-// Source exposure: mixed (2013 linker map).
+// Source exposure: mixed (2013 linker map, community declarations).
 // Code origin: declarations and layout reconstruction using the labelled sources.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // AlchemyItem, Data, data, costOverride, flags, addictionItem, addictionChance, consumptionSound: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)

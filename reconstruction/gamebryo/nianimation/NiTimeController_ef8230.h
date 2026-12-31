@@ -1,4 +1,4 @@
-// Source exposure: mixed (FNV sibling; community declarations; pinned image observations).
+// Source exposure: mixed (FNV sibling; community declarations; pinned image observations, executable RTTI).
 // Code origin: original declarations adapted from the labelled community layout
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // NiObject, NiTimeController, flags, frequency, phase, loKeyTime, hiKeyTime, startTime, lastTime, weightedLastTime, scaledTime, target, next: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)

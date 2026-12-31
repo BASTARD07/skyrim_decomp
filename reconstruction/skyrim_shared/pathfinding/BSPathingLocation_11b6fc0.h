@@ -5,9 +5,9 @@
 // BSNavmesh, BSNavmeshInfo: CRASHLOGGER_PDB(59818@2026.10.24) STANDIN
 // BSTSmartPointer, BSIntrusiveRefCounted: from the merged header bscore/BSTSmartPointer.h, labelled there
 // BSPathingLocation::GetNavMeshTrianglePoint, BSNavmeshInfo::GetNavMesh, NavMeshTrianglePoint11b6fc0, NavMeshTrianglePoint11b6fc0::navMesh, NavMeshTrianglePoint11b6fc0::triangle, NavMeshTrianglePoint11b6fc0::unk0C, NavMeshTrianglePoint11b6fc0::point, BSPathingLocation::unk0C, BSPathingLocation::unk2A, kNoTriangle, a_out, a_navMesh: GUESS(low); GetNavMesh is the name the merged FreeFunction_4dd310.h gives the callee
-// Adapted bodies: none known. The origin check reports NiPoint3::operator= as similar to momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_008e0000_o2.cpp:22380 (CC0-1.0); that file was not opened while drafting and nothing was adapted from it. NiPoint3 is in the included gamebryo/nimain/NiPoint3_2dfa60.h
-// Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_008e0000_o2.cpp:22380 resembles NiPoint3::operator= (found by the origin check after drafting; not opened while drafting; nothing was adapted from it; CC0-1.0); NiPoint3 is in the included gamebryo/nimain/NiPoint3_2dfa60.h
-// Sibling source: momusdigital/f4_decomp@ac7151ed include/NiPoint3.h:54 resembles NiPoint3::operator= (not opened while drafting; nothing was adapted from it; CC0-1.0); NiPoint3 is in the included gamebryo/nimain/NiPoint3_2dfa60.h
+// Adapted bodies: The NiPoint3 helpers come from gamebryo/nimain/NiPoint3_2dfa60.h, which adapts them from CommonLibSSE-NG.
+// Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_008e0000_o2.cpp:22380 resembles the former NiPoint3::operator= (not opened while drafting, CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed include/NiPoint3.h:54 resembles the former NiPoint3::operator= (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // NiPoint3: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through gamebryo/nimain/NiPoint3_2dfa60.h
 #pragma once
 

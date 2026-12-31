@@ -8,6 +8,7 @@
 // radialType, NiPSysFieldModifier::unk00, LoadStreamValue: GUESS(low)
 // NiBinaryStream: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through gamebryo/nimain/NiStream_f06bd0.h
 // NiStream: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through gamebryo/nimain/NiStream_f06bd0.h
+// ReadFn, WriteFn: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); declared in the included gamebryo/nimain/NiStream_f06bd0.h
 #pragma once
 
 #include <cstddef>

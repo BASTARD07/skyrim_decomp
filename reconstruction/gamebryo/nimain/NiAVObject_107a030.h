@@ -1,4 +1,4 @@
-// Source exposure: mixed (Fallout 3 sibling, not opened while drafting; community headers; the 2013 map; the pinned image listing; sibling symbol-file names).
+// Source exposure: mixed (Fallout 3 sibling, not opened while drafting; community headers; the 2013 map; the pinned image listing; sibling symbol-file names, executable RTTI).
 // Code origin: twin of the matched 0x1061220 (reconstruction/gamebryo/nimain/NiAVObject_1061220.cpp): source copied with names replaced; only the names differ from the exemplar.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // NiObject, NiAVObject, NiNode, NiCollisionObject, bhkNiCollisionObject, bhkWorldObject, bhkRigidBody: EXE_RTTI

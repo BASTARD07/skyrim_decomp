@@ -1,4 +1,4 @@
-// Source exposure: mixed (FNV sibling; Fallout 3 sibling; local pinned-image analysis and community-generated names and layouts).
+// Source exposure: mixed (the pinned image, community declarations, CrashLogger PDB names and layouts, New Vegas and Fallout 3 siblings, executable RTTI).
 // Code origin: original reconstruction from local observations.
 // Adapted bodies: NiPoint3::operator- (CharmedBaryon/CommonLibSSE-NG@b93280e src/RE/N/NiPoint3.cpp, MIT; notice in the SPDX line below).
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e src/bsmenu/tile_ob1_variant.cpp:1386 (NiPoint3::operator-).
@@ -7,6 +7,7 @@
 // BSOcclusionPlane, BSOcclusionShape, IntersectsPlanes, UpdateCorners, QuadIntersectsPlanes, NiFrustumPlanes, NiPlane, NiPoint3, NiPoint2, NiMatrix3, translation, rotation, visibilityState, updateFacesOrVertices, size, frustumPlanes, corners, edgeFlags, twoSided, unkF8: CRASHLOGGER_PDB(59818@2026.10.24)
 // normal, constant, cullingPlanes, activePlanes, basePlaneStates, unk68, unk6C: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // NiObject: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) EXE_RTTI; through gamebryo/nimain/NiObject.h
+// NiObject, NiRefObject: CRASHLOGGER_PDB(59818@2026.10.24); the names this unit was drafted with; declared in the included gamebryo/nimain/NiObject.h, which names its own source
 #pragma once
 
 #include <cstdint>

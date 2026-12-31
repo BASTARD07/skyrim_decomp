@@ -3,9 +3,9 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // AIProcess, middleHigh, high, HighProcessData, MiddleHighProcessData, Data208, unk208, unk28, next, headTracked, headTrackTargetTimer, leftWeaponLastPos, rightWeaponLastPos, lightingProperty, HEAD_TRACK_TYPE, kDefault, kScript, kProcedure, BSLightingShaderProperty, TESForm, unk15E: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // AIProcess::Function6f44c0, AIProcess::Function6f6690, AIProcess::Function6fefa0, AIProcess::Function726200, a_form, a_left, a_point, a_property, unk00, unk164, unk1A8, unk210: GUESS(low) STANDIN; partial views with only the members these functions use
-// Adapted bodies: none known. The origin check reports NiPoint3::operator= as similar to the sibling line below; no sibling file was opened while drafting. NiPoint3 is in the included gamebryo/nimain/NiPoint3_2dfa60.h
-// Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_008e0000_o2.cpp:22380 resembles NiPoint3::operator= (not opened while drafting; nothing was adapted from it); NiPoint3 is in the included gamebryo/nimain/NiPoint3_2dfa60.h
-// Sibling source: momusdigital/f4_decomp@ac7151ed include/NiPoint3.h:54 resembles NiPoint3::operator= (not opened while drafting; nothing was adapted from it; CC0-1.0); NiPoint3 is in the included gamebryo/nimain/NiPoint3_2dfa60.h
+// Adapted bodies: The NiPoint3 helpers come from gamebryo/nimain/NiPoint3_2dfa60.h, which adapts them from CommonLibSSE-NG.
+// Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_008e0000_o2.cpp:22380 resembles the former NiPoint3::operator= (not opened while drafting; nothing was adapted from it)
+// Sibling source: momusdigital/f4_decomp@ac7151ed include/NiPoint3.h:54 resembles the former NiPoint3::operator= (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // NiPoint3: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through gamebryo/nimain/NiPoint3_2dfa60.h
 #pragma once
 

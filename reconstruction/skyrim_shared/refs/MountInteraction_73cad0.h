@@ -1,12 +1,12 @@
-// Source exposure: mixed (FNV sibling, not opened while drafting; Fallout 3 sibling, not opened while drafting; CommonLibSSE-NG declarations; the executable's RTTI; the pinned image listing).
+// Source exposure: mixed (the pinned image, community declarations, New Vegas and Fallout 3 sibling helpers through gamebryo/nimain/NiPointer.h, executable RTTI).
 // Code origin: original reconstruction from the pinned image listing; names as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // MountInteraction, Actor, TESObjectREFR, TESForm: EXE_RTTI
 // MountInteraction::Function73cad0, MountInteraction::Function78c890, Actor::Function99, Actor::stateBits, Actor::HasStateBit1, Slot01 to Slot98, mount, out, flag, gap08, gap30, gap00: GUESS(low)
-// Adapted bodies: none
-// Resembles the BSHandleRefObject reference release of CharmedBaryon/CommonLibSSE-NG@b93280e, for the reference release (found by the author's similarity scan after drafting; the body was not opened while drafting; nothing was adapted from it); BSHandleRefObject is in the included skyrim_shared/refs/BSHandleRefObject.h
-// Sibling source: momusdigital/fnv_decomp@2b07cb3e src/bsmenu/debugtext_ob1_variant.cpp:1535, resembled by NiPointer::~NiPointer (found by the author's similarity scan after drafting; the body was not opened while drafting; nothing was adapted from it); NiPointer is in the included gamebryo/nimain/NiPointer.h
-// Sibling source: momusdigital/f3_decomp@f5bac1b5 src/bssystem/archive.cpp:2513, resembled by NiPointer::~NiPointer (found by the author's similarity scan after drafting; the body was not opened while drafting; nothing was adapted from it); NiPointer is in the included gamebryo/nimain/NiPointer.h
+// Adapted bodies: gamebryo/nimain/NiPointer.h supplies the NiPointer destructor adapted from the New Vegas and Fallout 3 siblings credited there. skyrim_shared/refs/BSHandleRefObject.h supplies the original BSHandleRefObject release helper.
+// The former BSHandleRefObject release helper resembles CharmedBaryon/CommonLibSSE-NG@b93280e src/RE/B/BSHandleRefObject.cpp:12 (MIT).
+// Sibling source: momusdigital/fnv_decomp@2b07cb3e src/bsmenu/debugtext_ob1_variant.cpp:1535, resembled by the former NiPointer::~NiPointer (not opened while drafting)
+// Sibling source: momusdigital/f3_decomp@f5bac1b5 src/bssystem/archive.cpp:2513, resembled by the former NiPointer::~NiPointer (not opened while drafting)
 // NiPointer: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through gamebryo/nimain/NiPointer.h
 // BSHandleRefObject: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through skyrim_shared/refs/BSHandleRefObject.h
 #pragma once

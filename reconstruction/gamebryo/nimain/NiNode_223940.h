@@ -1,10 +1,10 @@
-// Source exposure: mixed (community declarations; FO4 sibling and FNV sibling bodies as carried by the merged units; CrashLogger PDB names; other repository units; the pinned image listing).
+// Source exposure: mixed (community declarations; FO4 sibling and FNV sibling bodies as carried by the merged units; CrashLogger PDB names; other repository units; the pinned image listing, Fallout 3 sibling resemblances, executable RTTI).
 // Code origin: declarations; the bodies follow the sources named under Adapted bodies, the others are original.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// Adapted bodies: NiPointer::~NiPointer and NiPointer::operator=, from the merged gamebryo/nimain/NiPointer_f54030.h, whose source is the class at momusdigital/f4_decomp@ac7151ed include/NiPointer.h:14 (CC0-1.0); NiRefObject::IncRefCount and NiRefObject::DecRefCount, from the merged gamebryo/nimain/NiPointer.h, whose sources are cited there. NiRefObject is in the included gamebryo/nimain/NiObject_150ed00.h
+// Adapted bodies: NiPointer::~NiPointer and NiPointer::operator=, from the merged gamebryo/nimain/NiPointer_f54030.h, whose source is the class at momusdigital/f4_decomp@ac7151ed include/NiPointer.h:14 (CC0-1.0). The reference counting comes from gamebryo/nimain/NiObject_150ed00.h, which follows NiPointer.h.
 // Sibling source: momusdigital/f4_decomp@ac7151ed include/NiPointer.h:14
-// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_141c1b240.cpp:29 resembles NiRefObject::IncRefCount (not opened while drafting; nothing was adapted from it; CC0-1.0); NiRefObject is in the included gamebryo/nimain/NiObject_150ed00.h
-// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140090000_0_f4.cpp:626 resembles NiRefObject::DecRefCount (not opened while drafting; nothing was adapted from it; CC0-1.0); NiRefObject is in the included gamebryo/nimain/NiObject_150ed00.h
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_141c1b240.cpp:29 resembles the former NiRefObject::IncRefCount (not opened while drafting; nothing was adapted from it; CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140090000_0_f4.cpp:626 resembles the former NiRefObject::DecRefCount (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e src/bsmenu/debugtext_ob1_variant.cpp:1535 resembles NiPointer::~NiPointer (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/bssystem/archive.cpp:2513 resembles NiPointer::~NiPointer (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140300000_4_o2.cpp:963 resembles NiPointer::~NiPointer (not opened while drafting; nothing was adapted from it; CC0-1.0)
@@ -12,9 +12,8 @@
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e src/bsshader/shadowscenenode.cpp:72 resembles NiPointer::operator= (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_004c0000_o2_2.cpp:1754 resembles NiPointer::operator= (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140260000_4_o2.cpp:439 resembles NiPointer::operator= (not opened while drafting; nothing was adapted from it; CC0-1.0)
-// NiPointer: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); declared again because the merged NiPointer.h declares a NiRefObject and an assignment of another order, and NiPointer_f54030.h has no constructor from an object
+// NiPointer: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); NiPointer.h would redefine NiRefObject. NiPointer_f54030.h lacks the constructor from an object.
 // NiRefObject::DecRefCount, NiPointer::_ptr, a_rhs: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// NiRefObject::IncRefCount: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0)
 // NiAVObject, NiNode, NiAVObjectPalette, NiTimeController, NiControllerManager, FixedStrings: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views, only the members and slots used here
 // NiControllerManager, NiNode: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); names only
 // NiControllerManager::objectPalette, BSXFlags, BSXFlags::value, NiAVObject::GetBSXFlags, NiAVObject::GetController: CRASHLOGGER_PDB(59818@2026.10.24)
@@ -30,6 +29,8 @@
 // NiObject: EXE_RTTI; through gamebryo/nimain/NiObject_150ed00.h
 // NiRTTI: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through gamebryo/nimain/NiObject_150ed00.h
 // NiRefObject: EXE_RTTI; through gamebryo/nimain/NiObject_150ed00.h
+// NiRefObject::IncRefCount: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0); the name this unit was drafted with; declared in the included gamebryo/nimain/NiObject_150ed00.h, which names its own source
+// NiObject, NiRefObject: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the names this unit was drafted with; declared in the included gamebryo/nimain/NiObject_150ed00.h, which names its own source
 #pragma once
 
 #include <cstddef>

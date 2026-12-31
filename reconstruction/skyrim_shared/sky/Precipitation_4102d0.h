@@ -1,16 +1,18 @@
-// Source exposure: mixed (binary-analysis of the pinned image, CrashLogger PDB names, community-headers, sibling sources).
+// Source exposure: mixed (binary-analysis of the pinned image, CrashLogger PDB names, community-headers, sibling sources, executable RTTI).
 // Code origin: original reconstruction from the pinned image listing; names and offsets as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Precipitation, Precipitation::occlusionData, Precipitation::currentPrecip, Precipitation::lastPrecip, Precipitation::lastCubeSize, Precipitation::currentParticleDensity, Precipitation::lastParticleDensity, OcclusionMapData: CRASHLOGGER_PDB(59818@2026.10.24)
 // OcclusionMapData::unk00, OcclusionMapData::unk08, OcclusionMapData::unk10, OcclusionMapData::unk18, OcclusionMapData::unk20, OcclusionMapData::unk28, OcclusionMapData::unk30, OcclusionMapData::unk38, OcclusionMapData::unk40, OcclusionMapData::unk48, OcclusionMapData::unk50, OcclusionMapData::unk58: STANDIN GUESS(low)
 // NiPointer: from unmapped/support/NiPointer.h, labelled there
-// Adapted bodies: none. The origin check reports NiRefObject::IncRefCount and NiRefObject::DecRefCount as similar to bodies cited below (sibling files, CC0-1.0); ours is a short form written from the pinned image listing. NiRefObject is in the included gamebryo/nimain/NiObject_eeae90.h
+// Adapted bodies: NiRefObject::IncRefCount and NiRefObject::DecRefCount come from gamebryo/nimain/NiObject_eeae90.h, which adapts CommonLibSSE-NG. The sibling comparisons concern the former counting helpers.
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/bsshader/bsshaderpplightingproperty.cpp:2424
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e src/fallout_shared/tesobjectcell_ob1_variant.cpp:133
-// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_141c1b240.cpp:29 resembles NiRefObject::IncRefCount (not opened while drafting; nothing was adapted from it; CC0-1.0); NiRefObject is in the included gamebryo/nimain/NiObject_eeae90.h
-// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140090000_0_f4.cpp:626 resembles NiRefObject::DecRefCount (not opened while drafting; nothing was adapted from it; CC0-1.0); NiRefObject is in the included gamebryo/nimain/NiObject_eeae90.h
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_141c1b240.cpp:29 resembles the former NiRefObject::IncRefCount (not opened while drafting; nothing was adapted from it; CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140090000_0_f4.cpp:626 resembles the former NiRefObject::DecRefCount (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // BSGeometry: EXE_RTTI; through gamebryo/nimain/NiObject_eeae90.h
 // NiRefObject: EXE_RTTI; through gamebryo/nimain/NiObject_eeae90.h
+// BSGeometry, NiRefObject: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the names this unit was drafted with; declared in the included gamebryo/nimain/NiObject_eeae90.h, which names its own source
+// NiRefObject::IncRefCount, NiRefObject::DecRefCount: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the shared bodies in gamebryo/nimain/NiObject_eeae90.h follow CommonLibSSE-NG
 #pragma once
 
 #include <cstddef>

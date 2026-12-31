@@ -1,4 +1,4 @@
-// Source exposure: mixed (FNV sibling; Fallout 3 sibling; community headers; compared functions from the pinned image).
+// Source exposure: mixed (FNV sibling; Fallout 3 sibling; community headers; compared functions from the pinned image, CrashLogger PDB names, executable RTTI).
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Code origin: original reconstruction from the pinned image listing; names and prototypes as labelled below
 // NiPSysEmitterCtlr: GUESS(low); the class is the placeholder owner
@@ -12,6 +12,7 @@
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_004e0000_o2.cpp:49422
 // NiTimeController: EXE_RTTI; through gamebryo/nianimation/NiTimeController_ef7ff0.h
 // NiInterpolator: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) EXE_RTTI; through gamebryo/nianimation/NiInterpolator.h
+// NiTimeController: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the name this unit was drafted with; declared in the included gamebryo/nianimation/NiTimeController_ef7ff0.h, which names its own source
 #pragma once
 
 #include <cstdint>

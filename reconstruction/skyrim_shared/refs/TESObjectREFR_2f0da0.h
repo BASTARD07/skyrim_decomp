@@ -1,4 +1,4 @@
-// Source exposure: mixed (Fallout 3 sibling, not opened while drafting; community declarations, CrashLogger PDB names and the pinned image).
+// Source exposure: mixed (Fallout 3 sibling, not opened while drafting; community declarations, CrashLogger PDB names and the pinned image, executable RTTI).
 // Code origin: original reconstruction from the pinned image listing; names and prototypes as labelled below
 // Adapted bodies: none known. The origin check reports TestBit as similar to momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_004e0000_o2.cpp:49422 (CC0-1.0); that file was not opened while drafting; nothing was adapted from it.
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_004e0000_o2.cpp:49422 (TestBit resembles it, found by the origin check after drafting; the body was not opened while drafting; nothing was adapted from it; CC0-1.0)

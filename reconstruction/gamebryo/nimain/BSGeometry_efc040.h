@@ -5,8 +5,9 @@
 // BSGeometry::CopyMembers, alphaProperty, shaderProperty: CRASHLOGGER_PDB(59818@2026.10.24)
 // BSMultiIndexTriShape, BSSkinnedDecalTriShape, NiBound, NiPointer, BSShaderProperty, NiAlphaProperty: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // BaseCopyMembers, CloneMember, SharedBlock140, AssignBound, refCount, pointer, unknown130, unknown140, unknown150, Unk_00: GUESS(low)
-// Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_008e0000_o2.cpp:22380 resembles NiPoint3::operator= (not opened while drafting; nothing was adapted from it; CC0-1.0); NiPoint3 is in the included gamebryo/nimain/NiPoint3_2dfa60.h
+// Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_008e0000_o2.cpp:22380 resembles the former NiPoint3::operator= (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // NiPoint3: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through gamebryo/nimain/NiPoint3_2dfa60.h
+// Adapted bodies: The NiPoint3 helpers come from gamebryo/nimain/NiPoint3_2dfa60.h, which adapts them from CommonLibSSE-NG.
 #pragma once
 
 #include <cstdint>

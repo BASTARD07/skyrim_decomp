@@ -1,4 +1,4 @@
-// Source exposure: mixed (Fallout 3 sibling, not opened while drafting; pinned image and cited public declarations; CommonLibSSE-NG declarations; CrashLogger PDB names).
+// Source exposure: mixed (Fallout 3 sibling, not opened while drafting; pinned image and cited public declarations; CommonLibSSE-NG declarations; CrashLogger PDB names, executable RTTI).
 // Code origin: original reconstruction from the pinned blend and spline code.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // NiBSplineTransformInterpolator: EXE_RTTI CRASHLOGGER_PDB(59818@2026.10.24)

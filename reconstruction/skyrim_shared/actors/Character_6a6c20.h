@@ -1,4 +1,4 @@
-// Source exposure: mixed (FO4 PDB; community headers; compared functions from the pinned image).
+// Source exposure: mixed (FO4 PDB; community headers; compared functions from the pinned image, CrashLogger PDB names).
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Code origin: original reconstruction from the pinned image listing; names and prototypes as labelled below
 // Character: GUESS(low); the class is the placeholder owner

@@ -1,11 +1,11 @@
-// Source exposure: mixed (FNV sibling, not opened while drafting; Fallout 3 sibling, not opened while drafting; community headers; CrashLogger PDB names; the pinned image listing).
+// Source exposure: mixed (FNV sibling, not opened while drafting; Fallout 3 sibling, not opened while drafting; community headers; CrashLogger PDB names; the pinned image listing, executable RTTI).
 // Code origin: original reconstruction from the pinned image listing, with the reference-release body attributed to CommonLibSSE-NG as stated below; names as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // BSMultiBoundNode, BSMultiBound, NiNode, NiRefObject: EXE_RTTI
 // BSMultiBoundNode::LinkObject, NiNode::LinkObject, NiStream::GetObjectFromLinkID: CRASHLOGGER_PDB(59818@2026.10.24)
 // NiStream, NiRefObject::DeleteThis, IncRefCount, DecRefCount, multiBound: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// NiNode::pad08, NiRefObject::pad0C: GUESS(low)
-// Adapted bodies: NiRefObject::DecRefCount follows CharmedBaryon/CommonLibSSE-NG@b93280e src/RE/N/NiRefObject.cpp:28 (DecRefCount), MIT; the drafting transcript shows that file was not opened for this unit, and the body has the same shape (decrement, then DeleteThis at zero). NiRefObject::IncRefCount resembles the sibling bodies cited below (CC0-1.0), which were not opened either; both were written from the pinned image listing.
+// NiRefObject::pad0C: GUESS(low)
+// Adapted bodies: NiRefObject::DecRefCount follows CharmedBaryon/CommonLibSSE-NG@b93280e src/RE/N/NiRefObject.cpp:28 (DecRefCount), MIT; that file was not opened for this unit, and the body has the same shape (decrement, then DeleteThis at zero). NiRefObject::IncRefCount resembles the sibling bodies cited below (CC0-1.0), which were not opened either; both were written from the pinned image listing.
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/bsshader/distantlodshader_decls.h:21
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e src/bsshader/boltshader.cpp:27
 // NiRefObject::refCount: GUESS(low); NG names this counter _refCount

@@ -1,4 +1,4 @@
-// Source exposure: mixed (FO4 PDB; community declarations and pinned-image observations).
+// Source exposure: mixed (FO4 PDB; community declarations and pinned-image observations, CrashLogger PDB names).
 // Code origin: original; observed layout and labelled declarations
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // NiSpotLight, NiSpotLight::UpdateWorldData: CRASHLOGGER_PDB(59818@2026.10.24)

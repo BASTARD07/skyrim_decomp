@@ -1,4 +1,4 @@
-// Source exposure: mixed (FO4 PDB; names and declarations from community headers; base classes, sizes and
+// Source exposure: mixed (FO4 PDB, community headers, CrashLogger PDB names, executable RTTI and the pinned image).
 // 0x5dc660 compared function
 // Code origin: original reconstruction from binary analysis; no external implementation code copied.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
@@ -7,7 +7,7 @@
 // ActiveEffectReferenceEffectController::GetElapsedTime, ActiveEffectReferenceEffectController::GetNoInitialFlare, ActiveEffectReferenceEffectController::GetSourcePosition, ActiveEffectReferenceEffectController::GetEffectPersists, ActiveEffectReferenceEffectController::GetGoryVisuals, ActiveEffectReferenceEffectController::GetHitEffectShader, ActiveEffectReferenceEffectController::GetHitEffectArt: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // TESEffectShader, BGSArtObject: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // ActiveEffectReferenceEffectController::SetTarget: COMMUNITY(meh321/AddressLibraryDatabase@0379cb6, permission)
-// ReferenceEffectController::~ReferenceEffectController, unknown08: GUESS(low)
+// ReferenceEffectController::~ReferenceEffectController: GUESS(low)
 // ActiveEffectOwner, ActiveEffectSourceNode, ReferenceEffectRefData, ReferenceTarget: GUESS(low)
 // ActiveEffectOwner::source, ActiveEffectOwner::elapsed, ActiveEffectOwner::flags, ReferenceEffectRefData::flags, ReferenceTarget::flags: GUESS(low)
 // ActiveEffectSourceNode::position: GUESS(low)
@@ -111,12 +111,11 @@ public:
 };
 static_assert(sizeof(ActiveEffectReferenceEffectController) == 0x20, "ActiveEffectReferenceEffectController size");
 
-// Declared, not defined: the target calls these, and attempt binds them by hint.
+// These functions are declared here and defined elsewhere.
 ReferenceEffectRefData* GetEffectRefData(ActiveEffectOwner* a_owner);
 BGSArtObject* GetEffectArtForRef(ReferenceEffectRefData* a_ref, bool a_flag);
 TESEffectShader* GetEffectShaderForRef(ReferenceEffectRefData* a_ref, bool a_flag);
 void CreateRefHandle(std::uint32_t* a_out, ReferenceTarget* a_target);
-// RefHandleStandIn: GUESS(low); eight-byte stand-in for the handle slot
 extern std::uint32_t gNullHandle;
 
 inline bool TestBit(std::uint32_t a_flags, std::uint32_t a_bit) { return ((a_flags >> a_bit) & 1) != 0; }

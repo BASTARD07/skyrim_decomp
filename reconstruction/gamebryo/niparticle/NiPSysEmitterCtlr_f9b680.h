@@ -1,4 +1,4 @@
-// Source exposure: mixed (FNV sibling; public Fallout 4 sibling; community headers; compared functions from the pinned image).
+// Source exposure: mixed (FNV sibling; public Fallout 4 sibling; community headers; compared functions from the pinned image, CrashLogger PDB names, executable RTTI).
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Code origin: original reconstruction from the pinned image listing; names and prototypes as labelled below
 // NiPSysEmitterCtlr: GUESS(low); the class is the placeholder owner
@@ -9,6 +9,7 @@
 // unk12, unk24, unk50, visibilityInterpolator: GUESS(low); unrecovered or invented storage names
 // GuaranteeTimeRange: CRASHLOGGER_PDB(59818@2026.10.24)
 // NiTimeController: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); through gamebryo/nimain/NiAVObject_f23b90.h
+// NiTimeController: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the name this unit was drafted with; declared in the included gamebryo/nimain/NiAVObject_f23b90.h, which names its own source
 #pragma once
 
 #include <cstdint>

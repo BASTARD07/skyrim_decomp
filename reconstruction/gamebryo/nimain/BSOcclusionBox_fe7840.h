@@ -1,4 +1,4 @@
-// Source exposure: mixed (local pinned-image analysis; community-generated names and layouts; FNV and Fallout 3 sibling files for the NiPoint3 operators).
+// Source exposure: mixed (the pinned image, community declarations, CrashLogger PDB names and layouts, New Vegas and Fallout 3 siblings, public Fallout 4 sibling resemblances, executable RTTI).
 // Code origin: reconstructed from the pinned image listing with adapted bodies as listed under Adapted bodies.
 // Adapted bodies: NiPoint3::operator-, NiPoint3::operator+, NiPoint3::operator*, NiPoint3::Dot (CharmedBaryon/CommonLibSSE-NG@b93280e src/RE/N/NiPoint3.cpp, MIT; notice in the SPDX line below); NiPoint3::operator= (sibling similarity noted below).
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e src/bsmenu/tile_ob1_variant.cpp:1386 (NiPoint3::operator-).
@@ -25,6 +25,7 @@
 // Distance, HasActivePlane, EnablePlane, DisablePlane, kPlaneCount, g_frustumPlanes: GUESS(low)
 // Dot: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // NiObject: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) EXE_RTTI; through gamebryo/nimain/NiObject.h
+// NiObject, NiRefObject: CRASHLOGGER_PDB(59818@2026.10.24); the names this unit was drafted with; declared in the included gamebryo/nimain/NiObject.h, which names its own source
 #pragma once
 
 #include <cstddef>

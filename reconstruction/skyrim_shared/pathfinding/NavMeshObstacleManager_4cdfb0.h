@@ -1,10 +1,10 @@
 // Source exposure: mixed (community declarations; sibling names, through merged units; CrashLogger PDB names and layouts; the image's run-time type information; the pinned image listing; the sources of the included shared headers).
 // Code origin: reconstructed from the pinned image listing with adapted bodies as listed under Adapted bodies; names as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// Adapted bodies: IsLargeEnough has the test of BoxOwner::UpdateIsLarge in the merged unmapped/support/BoxOwner_4d0830.cpp. The origin check reports NiPoint3::operator- (src/RE/N/NiPoint3.cpp:33) as similar to CharmedBaryon/CommonLibSSE-NG@b93280e (MIT); those files were not opened while drafting and nothing was adapted from them. NiPoint3 is in the included gamebryo/nimain/NiPoint3_2dfa60.h
-// Sibling source: momusdigital/fnv_decomp@2b07cb3e src/bsmenu/tile_ob1_variant.cpp:1386 resembles NiPoint3::operator- (not opened while drafting; nothing was adapted from it; CC0-1.0); NiPoint3 is in the included gamebryo/nimain/NiPoint3_2dfa60.h
-// Sibling source: momusdigital/f3_decomp@f5bac1b5 src/bsshader/bsshaderbloodsplatter.cpp:258 resembles NiPoint3::operator- (not opened while drafting; nothing was adapted from it; CC0-1.0); NiPoint3 is in the included gamebryo/nimain/NiPoint3_2dfa60.h
-// Sibling source: momusdigital/f4_decomp@ac7151ed include/NiPoint3.h:104 resembles NiPoint3::operator- (not opened while drafting; nothing was adapted from it; CC0-1.0); NiPoint3 is in the included gamebryo/nimain/NiPoint3_2dfa60.h
+// Adapted bodies: IsLargeEnough has the test of BoxOwner::UpdateIsLarge in the merged unmapped/support/BoxOwner_4d0830.cpp. The NiPoint3 helpers come from gamebryo/nimain/NiPoint3_2dfa60.h, which adapts them from CommonLibSSE-NG.
+// Sibling source: momusdigital/fnv_decomp@2b07cb3e src/bsmenu/tile_ob1_variant.cpp:1386 resembles the former NiPoint3::operator- (not opened while drafting; nothing was adapted from it; CC0-1.0)
+// Sibling source: momusdigital/f3_decomp@f5bac1b5 src/bsshader/bsshaderbloodsplatter.cpp:258 resembles the former NiPoint3::operator- (not opened while drafting; nothing was adapted from it; CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed include/NiPoint3.h:104 resembles the former NiPoint3::operator- (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // NavMeshObstacleManager, BSNavmeshObstacleData, NavMesh, BSNavmesh, TESForm, TESChildCell: EXE_RTTI; partial views, only what the compared code uses is declared
 // NavMeshObstacleManager::UpdateObstacle, ObstacleTaskData: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); from the merged NavMeshObstacleManager_4cb340.h and ObstacleTaskData_4d6110.h
 // BSNavmeshInfo: CRASHLOGGER_PDB(59818@2026.10.24); only named

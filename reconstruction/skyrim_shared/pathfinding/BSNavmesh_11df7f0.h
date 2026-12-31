@@ -1,12 +1,12 @@
-// Source exposure: binary-analysis (Fallout 3 sibling cited for similarity).
+// Source exposure: mixed (pinned image, Fallout 3 sibling resemblance, CrashLogger PDB names, community headers).
 // Code origin: original reconstruction from pinned-image observations.
-// Adapted bodies: none known. The origin check reports NiPoint3::operator= as similar to the sibling bodies cited below (CC0-1.0); the draft states it was written from the pinned image listing. NiPoint3 is in the included gamebryo/nimain/NiPoint3_2dfa60.h
-// Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_008e0000_o2.cpp:22380; NiPoint3 is in the included gamebryo/nimain/NiPoint3_2dfa60.h
+// Adapted bodies: The NiPoint3 helpers come from gamebryo/nimain/NiPoint3_2dfa60.h, which adapts them from CommonLibSSE-NG.
+// Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_008e0000_o2.cpp:22380 resembles the former NiPoint3::operator= (CC0-1.0)
 // SPDX-License-Identifier: CC0-1.0
 // BSNavmeshTriangle, BSNavmesh: STANDIN CRASHLOGGER_PDB(59818@2026.10.24)
 // BSNavmeshTriangle::vertices, BSNavmeshTriangle::triangles, BSNavmeshTriangle::triangleFlags, BSNavmeshTriangle::traversalFlags: CRASHLOGGER_PDB(59818@2026.10.24)
 // BSNavmesh::Function11df7f0, BSNavmesh::unk00, BSNavmesh::vertices, BSNavmesh::unk18, BSNavmesh::triangles: GUESS(low)
-// NiPoint3: CRASHLOGGER_PDB(59818@2026.10.24); through gamebryo/nimain/NiPoint3_2dfa60.h, labelled there too
+// NiPoint3, NiPoint3::x, NiPoint3::y, NiPoint3::z: CRASHLOGGER_PDB(59818@2026.10.24); the names this unit was drafted with; declared in the included gamebryo/nimain/NiPoint3_2dfa60.h, which credits CommonLibSSE-NG
 #pragma once
 
 #include <cstddef>

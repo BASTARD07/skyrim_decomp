@@ -1,4 +1,4 @@
-// Source exposure: mixed (Fallout 3 sibling, not opened while drafting; community headers; the pinned image listing).
+// Source exposure: mixed (Fallout 3 sibling, not opened while drafting; community headers; the pinned image listing, executable RTTI).
 // Code origin: original reconstruction from the pinned image listing; names and prototypes as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // BSPSysArrayEmitter, NiPSysVolumeEmitter, NiTArray, NiTMallocInterface, NiAVObject: EXE_RTTI

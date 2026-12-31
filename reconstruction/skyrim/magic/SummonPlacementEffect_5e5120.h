@@ -1,12 +1,12 @@
 // Source exposure: mixed (the pinned image listing and its run-time type information; CrashLogger PDB names; CommonLibSSE-NG declarations).
-// Code origin: original reconstruction from the pinned image listing; the small helper named under "Adapted bodies" is adapted from CommonLibSSE-NG.
+// Code origin: original reconstruction from the pinned image listing with the shared NiPoint3 constructor.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // ReferenceEffect, SimpleAnimationGraphManagerHolder, SummonPlacementEffect: EXE_RTTI
 // SummonPlacementEffect::location, SummonPlacementEffect::cloneTask: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // SummonPlacementEffect::artObject, SummonPlacementEffect::artObject3D, SummonPlacementEffect::loadedDataSubBuffer, SummonPlacementEffect::animationComplete: CRASHLOGGER_PDB(59818@2026.10.24)
 // unk08: GUESS(low); offsets and sizes are from the listing
 // BSTEventSink_BSAnimationGraphEvent: GUESS(low); stands for the template instance that the run-time type information names
-// Adapted bodies: NiPoint3::NiPoint3 is similar to CommonLibSSE-NG@b93280e include/RE/N/NiPoint3.h (MIT). NiPoint3 is in the included gamebryo/nimain/NiPoint3_2dfa60.h
+// Adapted bodies: The NiPoint3 helpers come from gamebryo/nimain/NiPoint3_2dfa60.h, which adapts them from CommonLibSSE-NG.
 // NiPoint3: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through gamebryo/nimain/NiPoint3_2dfa60.h
 #pragma once
 

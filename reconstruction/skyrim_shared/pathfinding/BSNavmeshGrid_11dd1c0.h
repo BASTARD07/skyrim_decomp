@@ -5,7 +5,7 @@
 // gridSize, columnSectionLen, rowSectionLen, gridBoundsMin, gridBoundsMax, gridData, x: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // BSNavmeshGrid::BSNavmeshGrid: GUESS(low); the constructor, seen from the values it stores
 // BSNavmeshGridCell: GUESS(low); named after the merged BSNavmesh.h
-// Adapted bodies: CharmedBaryon/CommonLibSSE-NG@b93280e: NiPoint3::NiPoint3 (include/RE/N/NiPoint3.h:13, MIT); NiPoint3 is in the included gamebryo/nimain/NiPoint3_2dfa60.h
+// Adapted bodies: The NiPoint3 helpers come from gamebryo/nimain/NiPoint3_2dfa60.h, which adapts them from CommonLibSSE-NG.
 // NiPoint3: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through gamebryo/nimain/NiPoint3_2dfa60.h
 #pragma once
 

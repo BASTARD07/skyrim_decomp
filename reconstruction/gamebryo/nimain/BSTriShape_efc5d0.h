@@ -1,11 +1,12 @@
 // Source exposure: mixed (community declarations; the pinned image listing; sibling decompilation code).
 // Code origin: original reconstruction from pinned-image observations and community headers.
-// Adapted bodies: none
+// Adapted bodies: gamebryo/nimain/NiPointer.h credits its NiPointer destructor to the New Vegas and Fallout 3 siblings.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // NiProperty, NiSkinInstance, BSTriShape: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // BaseEe0890, SharedBlock140, refCount, unknown08, unknown110, unknown138, unknown140, unknown148, unknown158: GUESS(low)
-// Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_004c0000_o2.cpp:18771 resembles NiPointer::~NiPointer (not opened while drafting; nothing was adapted from it; CC0-1.0); NiPointer is in the included gamebryo/nimain/NiPointer.h
+// Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_004c0000_o2.cpp:18771 resembles the former NiPointer::~NiPointer (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // NiPointer: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through gamebryo/nimain/NiPointer.h
+// NiPointer::~NiPointer: SIBLING(momusdigital/f3_decomp@f5bac1b5, CC0-1.0); cited as momusdigital/f3_decomp@f5bac1b for the former destructor. The shared body comes from gamebryo/nimain/NiPointer.h.
 #pragma once
 
 #include <cstdint>

@@ -1,4 +1,4 @@
-// Source exposure: mixed (Fallout 3 sibling, not opened while drafting; 2013 linker map; community headers; CrashLogger PDB names; the pinned image listing).
+// Source exposure: mixed (Fallout 3 sibling, not opened while drafting; 2013 linker map; community headers; CrashLogger PDB names; the pinned image listing, executable RTTI).
 // Code origin: original reconstruction from the pinned image listing; names as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // BSPSysSimpleColorModifier, NiPSysModifier: EXE_RTTI
@@ -10,6 +10,7 @@
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_005a0000_o2.cpp:32651
 // NiObject: EXE_RTTI; through gamebryo/nimain/NiObject_150ed00.h
 // NiRTTI: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through gamebryo/nimain/NiObject_150ed00.h
+// NiObject: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the name this unit was drafted with; declared in the included gamebryo/nimain/NiObject_150ed00.h, which names its own source
 #pragma once
 
 #include <cstddef>

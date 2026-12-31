@@ -1,16 +1,16 @@
-// Source exposure: mixed (the executable's run-time type information; community declarations; the pinned image listing; a Fallout 3 sibling source is named only for a resemblance the origin check found, and was not opened; Fallout 4 sibling (f4_decomp) body named by the origin check only, not opened).
+// Source exposure: mixed (the pinned image and its RTTI, community declarations, Fallout 3 sibling resemblance, public Fallout 4 sibling helpers).
 // Code origin: original reconstruction from the pinned image listing; names as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // BleedoutCameraState, PlayerCamera, Actor, TESObjectREFR, NiAVObject: EXE_RTTI
 // BleedoutCameraState::camera, BleedoutCameraState::animatedBone, TESObjectREFR::Get3D, NiAVObject::worldTranslate: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // BSHandleRefObject, NiPointer: from the merged header skyrim_shared/refs/BSPointerHandleLookup.h, labelled there
 // PlayerCamera::Function8fb240, Actor::Function687450: the names of the merged headers skyrim/camera/PlayerCamera_8f8c70.h and skyrim_shared/actors/Actor_687450.h
-// BleedoutCameraState::Function8f4370, SlotBlock_8f4370, SlotBlock_8f4370::Slot, SlotTag_8f4370, TESForm::unk08, TESForm::Slots, NiAVObject::unk00, BleedoutCameraState::unk00, BleedoutCameraState::unk18, a_position, a_target: GUESS(low)
-// Adapted bodies: none known. The origin check reports NiPoint3::operator= as similar to momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_008e0000_o2.cpp:22380 (CC0-1.0); that file was not opened while drafting and nothing was adapted from it. NiPoint3 is in the included gamebryo/nimain/NiPoint3_f23b90.h
-// Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_008e0000_o2.cpp:22380 resembles NiPoint3::operator= (found by the origin check after drafting; not opened while drafting; nothing was adapted from it; CC0-1.0); NiPoint3 is in the included gamebryo/nimain/NiPoint3_f23b90.h
-// Sibling source: momusdigital/f4_decomp@ac7151ed include/NiPoint3.h:54 resembles NiPoint3::operator= (not opened while drafting; nothing was adapted from it; CC0-1.0); NiPoint3 is in the included gamebryo/nimain/NiPoint3_f23b90.h
+// BleedoutCameraState::Function8f4370, SlotBlock_8f4370, SlotBlock_8f4370::Slot, SlotTag_8f4370, TESForm::unk08, NiAVObject::unk00, BleedoutCameraState::unk00, BleedoutCameraState::unk18, a_position, a_target: GUESS(low)
+// Adapted bodies: gamebryo/nimain/NiPoint3_f23b90.h supplies the NiPoint3 operators adapted from the public Fallout 4 sibling.
+// Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_008e0000_o2.cpp:22380 resembles the former NiPoint3::operator= (found by the origin check after drafting; not opened while drafting; nothing was adapted from it; CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed include/NiPoint3.h:54 resembles the former NiPoint3::operator= (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // NiPoint3: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); through gamebryo/nimain/NiPoint3_f23b90.h
-// NiPoint3::z: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); through gamebryo/nimain/NiPoint3_f23b90.h
+// NiPoint3: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the name this unit was drafted with; declared in the included gamebryo/nimain/NiPoint3_f23b90.h, which names its own source
 #pragma once
 
 #include <cstddef>

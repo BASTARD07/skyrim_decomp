@@ -1,7 +1,7 @@
-// Source exposure: mixed (FNV sibling; binary-analysis of the pinned image listing, community headers).
+// Source exposure: mixed (the pinned image, community headers, CrashLogger PDB names, FNV and public Fallout 4 siblings).
 // Code origin: original reconstruction from the pinned image listing; community names and declarations as labelled below.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// Adapted bodies: none. NiRefObject::ctor and NiPointer::operator= follow existing matched units in reconstruction/. The origin check reports NiRefObject::DecRefCount and NiPointer::~NiPointer as similar to the sibling files cited below; ours are short forms written from the pinned image listing. NiPointer is in the included gamebryo/nimain/NiPointer_194880.h
+// Adapted bodies: The NiRefObject constructor follows existing units. Its DecRefCount and the former NiPointer destructor resembled the cited sibling bodies. gamebryo/nimain/NiPointer_194880.h supplies the NiPointer constructors, assignments and destructor adapted from the public Fallout 4 sibling.
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e include/NiRefObject_inline.h:32
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e src/bsmenu/debugtext_ob1_variant.cpp:1509
 // TESWaterDisplacement, TESWaterForm, NiAVObject, NiRefObject, NiRefObject::IncRefCount, NiRefObject::DecRefCount, NiRefObject::DeleteThis, NiPoint3::x, NiPoint3::y, NiPoint3::z, PlayerCharacter, waterType, waterHeight, unk1C, flags, displacementGeometry: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)

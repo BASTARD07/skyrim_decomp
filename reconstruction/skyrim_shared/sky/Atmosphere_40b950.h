@@ -11,6 +11,7 @@
 // g_skyColorUpper, g_skyColorMiddle, g_skyColorLower, g_worldScene, g_sceneIsComplex: GUESS(low)
 // PDB note: the CrashLogger prototype for 0x40b950 names another argument type than Atmosphere::Update here.
 // NiPointer: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through gamebryo/nimain/NiPointer.h
+// NiPointer::operator T*: SYMBOLS(fo4-pdb); the name this unit was drafted with; declared in the included gamebryo/nimain/NiPointer.h, which names its own source
 #pragma once
 
 #include <cstddef>

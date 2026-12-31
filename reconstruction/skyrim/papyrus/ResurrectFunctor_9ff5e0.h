@@ -6,10 +6,9 @@
 // SkyrimScript::DelayFunctor::Slot00 to SkyrimScript::DelayFunctor::Slot03, SkyrimScript::DelayFunctor::unk08, SkyrimScript::ResurrectFunctor::actor: STANDIN GUESS(low)
 // GameScript::WriteFormIDToSave, a_formID: SIBLING(fo4-private@1b765c70, author-permission); the merged unit skyrim_shared/saveload/BGSNumericIDIndex_9cf9b0.h uses the same name
 // TESForm::formID: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// TESForm::unk08: GUESS(low)
-// ObjectRefHandle: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); only the bases are declared
-// ActorHandle: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); only the bases are declared
-// ActorRefPtr, RefPtr17ebe0, RefPtr: STANDIN GUESS(low); local names for the shared smart pointer
+// ObjectRefHandle: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); local alias for BSPointerHandle in skyrim_shared/refs/BSPointerHandleLookup.h
+// ActorHandle: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); local alias for BSPointerHandle in skyrim_shared/refs/BSPointerHandleLookup.h
+// ActorRefPtr: STANDIN GUESS(low); local name for the shared smart pointer
 // BSPointerHandleManagerInterface, HandleManager17ebe0, BSPointerHandleSmartPointer, NiPointer, BSPointerHandle: from skyrim_shared/refs/BSPointerHandleLookup.h, labelled there
 // Actor: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through bsscript/Actor_6c5220.h
 // TESForm: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through bsscript/Actor_6c5220.h

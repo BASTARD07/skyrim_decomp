@@ -8,6 +8,7 @@
 // AutoMemContext: SYMBOLS(fo4-pdb)
 // Actor::Function681110, Actor::Unk_DF, Function496a80, TESPackage::SetLocation, ActorMover::GetCurrentPathingRequest, LoadedData681110: GUESS(low)
 // ActorProcess: CRASHLOGGER_PDB(59818@2026.10.24); through skyrim/ai/ActorProcess_3ac6e0.h
+// ActorProcess: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e832f263dbef44e44cbe2936622a02f91a, MIT); the name this unit was drafted with; declared in the included skyrim/ai/ActorProcess_3ac6e0.h, which names its own source
 #pragma once
 
 #include <cstddef>

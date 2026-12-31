@@ -1,5 +1,5 @@
 // Code origin: reconstruction from the pinned image with names as labelled in the header, including GetUseAll from the FNV sibling.
-// Source exposure: mixed (FNV sibling; binary-analysis of the pinned image, community-headers).
+// Source exposure: mixed (FNV sibling; binary-analysis of the pinned image, community-headers, executable RTTI).
 // TESLeveledList: EXE_RTTI; class name and base from the image RTTI
 // BaseFormComponent: from declarations/BaseFormComponent.h, labelled there
 #pragma once

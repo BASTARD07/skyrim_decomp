@@ -1,14 +1,14 @@
 // Source exposure: mixed (FO4 PDB; binary-analysis of the pinned image listing, community headers, CrashLogger PDB names, sibling sources).
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Code origin: original; the pinned image listing and community declarations
-// Adapted bodies: none; the origin check reports NiRefObject::IncRefCount, NiPointer::~NiPointer, NiPointer::operator= and NiPoint3::operator= as similar to the sibling files cited below. NiPoint3 is in the included gamebryo/nimain/NiPoint3_2dfa60.h
+// Adapted bodies: NiRefObject::IncRefCount, NiPointer::~NiPointer, NiPointer::operator= and the former NiPoint3::operator= resemble the cited sibling bodies. The NiPoint3 helpers come from gamebryo/nimain/NiPoint3_2dfa60.h, which adapts them from CommonLibSSE-NG.
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e src/fallout_shared/tesobjectcell_ob1_variant.cpp:133
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/bsshader/bsshaderpplightingproperty.cpp:2424
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e src/bsmenu/debugtext_ob1_variant.cpp:1535
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/bssystem/archive.cpp:2513
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e src/bsshader/shadowscenenode.cpp:72
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_004c0000_o2_2.cpp:1754
-// Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_008e0000_o2.cpp:22380; NiPoint3 is in the included gamebryo/nimain/NiPoint3_2dfa60.h
+// Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_008e0000_o2.cpp:22380; former NiPoint3 assignment
 // TESWaterReflections, TESWaterReflections::flags, TESWaterReflections::reflectPlane, TESWaterReflections::cubeMapCamera, TESWaterReflections::waterMaterial, TESWaterReflections::cubeMapSides, TESWaterReflections::unk24, CubeMapSide, CubeMapSide::idx, CubeMapSide::unk04, BSWaterShaderMaterial::staticReflectionTexture, BSWaterShaderMaterial::plane: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // TESWaterReflections::ctor_WithFlags, TESWaterReflections::sorter, TESWaterReflections::cullingProcess, TESWaterReflections::reflectionUpdateTimer, TESWaterReflections::currentCubeMapFace, TESWaterReflections::activeThisFrame, BSShaderAccumulator, BSCullingProcess: CRASHLOGGER_PDB(59818@2026.10.24)
 // TESWaterReflections::SetFlag: SYMBOLS(fo4-pdb)

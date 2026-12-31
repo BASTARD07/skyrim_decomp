@@ -1,12 +1,12 @@
 // Source exposure: mixed (the pinned image listing and its run-time type information; CrashLogger PDB names; community declarations).
-// Code origin: adapted (BSSoundHandle::BSSoundHandle); the rest is an original reconstruction from the pinned image listing.
+// Code origin: original reconstruction from the pinned image listing with the shared BSSoundHandle constructor.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // SlowTimeEffect, ScriptEffect: EXE_RTTI
 // activeSound: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // unk08, a_spell, a_effect: GUESS(low); the members are named by offset
 // a_caster: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // Actor, MagicItem, Effect: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the three arguments pass through to the base
-// Adapted bodies: BSSoundHandle::BSSoundHandle from CharmedBaryon/CommonLibSSE-NG@b93280e src/RE/B/BSSoundHandle.cpp:7 (MIT); the padding members are left out. BSSoundHandle is in the included bsaudio/BSSoundHandle_164a40.h
+// Adapted bodies: The former BSSoundHandle constructor followed CommonLibSSE-NG@b93280e src/RE/B/BSSoundHandle.cpp (MIT). The constructor now comes from bsaudio/BSSoundHandle_164a40.h.
 // BSSoundHandle: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through bsaudio/BSSoundHandle_164a40.h
 #pragma once
 

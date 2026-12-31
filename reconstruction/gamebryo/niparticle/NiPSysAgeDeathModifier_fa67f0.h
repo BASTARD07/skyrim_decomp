@@ -1,4 +1,4 @@
-// Source exposure: mixed (FNV sibling; FO4 PDB; community class declarations; the pinned image listing).
+// Source exposure: mixed (FNV sibling; FO4 PDB; community class declarations; the pinned image listing, CrashLogger PDB names, executable RTTI).
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // NiPSysAgeDeathModifier, NiPSysData, NiPSysSpawnModifier, NiParticleInfo: CRASHLOGGER_PDB(59818@2026.10.24)
@@ -9,6 +9,7 @@
 // unk08, pad31, slot01 through slot41, unk80: GUESS(low); storage and vtable slots placed from the listing offsets
 // NiPSysModifier: EXE_RTTI; through gamebryo/niparticle/NiPSysModifier_fa12b0.h
 // NiPoint3: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through gamebryo/nimain/NiPoint3_2dfa60.h
+// NiPSysModifier: CRASHLOGGER_PDB(59818@2026.10.24); the name this unit was drafted with; declared in the included gamebryo/niparticle/NiPSysModifier_fa12b0.h, which names its own source
 #pragma once
 
 #include <cstddef>

@@ -1,4 +1,4 @@
-// Source exposure: mixed (FO4 PDB).
+// Source exposure: mixed (FO4 PDB, community declarations, executable RTTI).
 // Code origin: declarations and layout reconstruction using the labelled sources.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // BSPSysStripUpdateModifier: EXE_RTTI
@@ -8,6 +8,7 @@
 // unknown00: GUESS(low); unrepresented storage.
 // NiBinaryStream: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through gamebryo/nimain/NiStream_f06bd0.h
 // NiStream: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through gamebryo/nimain/NiStream_f06bd0.h
+// WriteFn: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); declared in the included gamebryo/nimain/NiStream_f06bd0.h
 #pragma once
 #include <cstddef>
 #include <cstdint>
