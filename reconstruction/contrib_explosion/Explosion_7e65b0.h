@@ -8,6 +8,7 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_1403eff60.cpp:650
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141d70000_1_f4.cpp:24 resembles CFilter::GetLayer (found by the origin check; not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_14033d500.cpp:125 resembles HasFlag (found by the origin check; not opened while drafting; nothing was adapted from it; CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1401f0000_b_f4.cpp:275 resembles TESObjectREFR::AsActor (found by the origin check after drafting; nothing was adapted from it; CC0-1.0)
 // Explosion::ApplyForces, Explosion::PushBody, Explosion::hExplodedRef, TESObjectREFR::IsActor, operator!=: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // Explosion, TESObjectREFR, Actor, BGSExplosion, BGSExplosionData, TESBoundObject, TESObject, BOUND_DATA, boundData, boundMin, boundMax, NiNPShortPoint3, OBJ_REFR, data, objectReference, flags, ACTOR_CRITICAL_STAGE, kGooStart, criticalStage, FindReferenceFor3D, CreateRefHandle, hkpMotion, MotionType, kFixed, hkpCollidable, ownerOffset, hkpRigidBody::motion, hkpMotion::type, a_object, bhkRigidBody, bhkSimpleShapePhantom, referencedObject, NiObject, GetRTTI, NiCollisionObject, sceneObject, NiAVObject: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views, only what the compared code uses
 // kForcesApplied: COMMUNITY(powerof3/CommonLibSSE@654e55f, GPL-3.0)
@@ -18,7 +19,7 @@
 // CFilter, filter: CRASHLOGGER_PDB(59818@2026.10.24)
 // phantom: GUESS(low); as in the merged contrib_explosion/Explosion_7e8b70.h
 // NiRTTILink, name, parent, NiRTTI_bhkCollisionObject3337690: as in the merged bshavok/bhkTelekinesisListener_5c3280.h
-// GetLayer, GetHavokBody, GetCollidable, GetCollisionFilter, GetMotionType, IsMovingMotion105a590, GetHavokPhantom, HasFlag, Flag, kEntityOwner, unk<offset>, a_type, a_body, a_flags, a_bit, a_left, a_right: GUESS(low)
+// AsActor, GetLayer, GetHavokBody, GetCollidable, GetCollisionFilter, GetMotionType, IsMovingMotion105a590, GetHavokPhantom, HasFlag, Flag, kEntityOwner, unk<offset>, a_type, a_body, a_flags, a_bit, a_left, a_right: GUESS(low)
 // BSTEventSink, IAnimationGraphManagerHolder, BSAnimationGraphEvent: from the included headers, labelled there
 #pragma once
 
@@ -265,8 +266,11 @@ public:
 
     ObjectRefHandle CreateRefHandle();  // callee at 0x2f60c0
 
+    // The reference as an actor, or null when it is something else.
+    Actor* AsActor();
+
     // Whether the reference is an actor.
-    bool IsActor() const { return (formType == FormType::ActorCharacter ? this : nullptr) != nullptr; }
+    bool IsActor() { return AsActor() != nullptr; }
 
     OBJ_REFR     data;         // 40
     std::uint8_t unk48[0x58];  // 48
@@ -285,6 +289,11 @@ public:
     ACTOR_CRITICAL_STAGE criticalStage;  // F0
 };
 static_assert(offsetof(Actor, criticalStage) == 0xF0, "Actor::criticalStage offset");
+
+inline Actor* TESObjectREFR::AsActor()
+{
+    return formType == FormType::ActorCharacter ? static_cast<Actor*>(this) : nullptr;
+}
 
 class Explosion : public TESObjectREFR
 {

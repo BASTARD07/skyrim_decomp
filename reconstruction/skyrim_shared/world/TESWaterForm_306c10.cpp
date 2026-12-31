@@ -41,13 +41,12 @@ void TESWaterForm::InitItemImpl()
         return;
     }
 
-    FormID formID = waterSound.id;
-    if (formID) {
+    if (FormID formID = waterSound.id) {
         AddCompileIndex(formID, GetFile(-1));
         waterSound.form = BGSSoundDescriptorForm::Function559a10(formID);
     }
 
-    if (contactSpell.Resolve(this, formID) && contactSpell.form && !contactSpell.form->effects.empty()) {
+    if (contactSpell.Resolve(this) && contactSpell.form && !contactSpell.form->effects.empty()) {
         Effect* healthEffect = nullptr;
         for (std::uint32_t i = 0; i < contactSpell.form->effects.size() && !healthEffect; ++i) {
             Effect* const effect = contactSpell.form->effects[i];
@@ -58,7 +57,7 @@ void TESWaterForm::InitItemImpl()
         }
     }
 
-    imageSpace.Resolve(this, formID);
+    imageSpace.Resolve(this);
     if (!imageSpace.form) {
         TESForm* const fallback = LookupByID(kDefaultImageSpace);
         if (fallback && fallback->formType == kImageSpaceType) {
@@ -67,9 +66,9 @@ void TESWaterForm::InitItemImpl()
     }
 
     for (std::uint32_t i = 0; i < 3; ++i) {
-        waterWeatherControl[i].Resolve(this, formID);
+        waterWeatherControl[i].Resolve(this);
     }
 
-    materialType.Resolve(this, formID);
+    materialType.Resolve(this);
     SetInitialized(true);
 }

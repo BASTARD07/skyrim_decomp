@@ -7,13 +7,14 @@
 // Community source: CharmedBaryon/CommonLibSSE-NG@b93280e src/RE/N/NiPoint2.cpp:72 resembles NiPoint2::operator*= (found by the origin check after drafting; not opened while drafting; nothing was adapted from it; MIT)
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_005c0000_o2.cpp:14298 resembles NiPoint2::operator*= (found by the origin check after drafting; not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141240000_7_f2.cpp:126 resembles NiPoint2::operator*= (found by the origin check after drafting; the lines before it in that file were read while drafting; nothing was adapted from it; CC0-1.0)
-// Adapted bodies: UI::GameIsPaused, HasValidHandle, GetPlayerHandle and PlayerControls::ShouldProcessPlayerInput, from the merged PlayerControls_7b0010.h and .cpp; PlayerControls::ApplyPendingHandlerChanges, from the merged PlayerControls_7b02f0.cpp; PlayerControls::ForceReleaseHeldStateHandlers and the start values of the events, from the merged PlayerControls_7ae910.h and .cpp
+// Adapted bodies: UI::GameIsPaused, HasValidHandle, GetPlayerHandle and PlayerControls::ShouldProcessPlayerInput, from the merged PlayerControls_7b0010.h and .cpp; PlayerControls::ApplyPendingHandlerChanges, from the merged PlayerControls_7b02f0.cpp; PlayerControls::ForceReleaseHeldStateHandlers and the start values of the events, from the merged PlayerControls_7ae910.h and .cpp; PlayerControls::DampenTurn, from the merged PlayerControls_7b06a0.cpp
 // PlayerControls: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial view; the merged headers declare only parts of what is needed here
 // PlayerControls::ProcessEvent, PlayerControls::data, handlers, PlayerControlsData, moveInputVec, lookInputVec, prevMoveVec, prevLookVec, unk20, autoMove, running, unk26, fovSlideMode, remapMode, unk0A0, notifyingHandlers, a_event, a_eventSource: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // PlayerControls::DispatchInputEvent, heldStateHandlers, setupHeldStatesForRelease, ProcessMotionGesture, ProcessSixaxis, MotionGestureEvent, SixaxisEvent, BSInputDeviceManager::IsGamepadEnabled: CRASHLOGGER_PDB(59818@2026.10.24)
 // PlayerControls::RegisterHandler, PlayerControls::UnregisterHandler: CRASHLOGGER_PDB(59818@2026.10.24)
 // PlayerControls::ShouldProcessPlayerInput, PlayerControls::ForceReleaseHeldStateHandlers, GetDialogueViewingOffsetAngle: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // PlayerControls::ApplyPendingHandlerChanges, pendingHandlerChanges, PendingHandlerChange, handler, highPriority, addHandler, camSwitchDisabled, PlayerControls::unk020, unk0A1, checkHeldStates, a_handler, a_highPriority, a_look: GUESS(low); as in the merged PlayerControls_7b02f0.h and PlayerControls_7ad450.h
+// PlayerControls::DampenTurn: GUESS(low); as in the merged PlayerControls_7b06a0.h
 // PlayerControls::Function7aeba0, PlayerControls::Function7b03c0, Function7b5480, a_vector: GUESS(low)
 // NiPoint2, x, y, a_x, a_y, a_scalar, a_rhs: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); declared again with only the operations that are used here
 // InputEvent, IDEvent, ButtonEvent, PlayerInputHandler, HeldStateHandler: STANDIN EXE_RTTI; as in the merged PlayerControls_7ae910.h
@@ -326,10 +327,11 @@ public:
     void Function7aeba0(NiPoint2* a_look);                                     // callee at 0x7aeba0; prepares the look input
     void Function7b03c0();                                                     // callee at 0x7b03c0; prepares the movement input
 
-    // Inlined here; the compared copies are at 0x7b0010, 0x7b02f0 and 0x7ae910.
+    // Inlined here; the compared copies are at 0x7b0010, 0x7b02f0, 0x7ae910 and 0x7b06a0.
     bool ShouldProcessPlayerInput() const;
     void ApplyPendingHandlerChanges();
     void ForceReleaseHeldStateHandlers();
+    void DampenTurn();
 
     std::uint32_t                  unk020;                 // 020
     PlayerControlsData             data;                   // 024
@@ -418,6 +420,31 @@ inline void PlayerControls::ForceReleaseHeldStateHandlers()
             (*it)->SetHeldStateActive(false);
             (*it)->triggerReleaseEvent = false;
             (*it)->ProcessButton(&release, &data);
+        }
+    }
+}
+
+// Prepares the look input. In a dialogue the view turns away from the speaker only so far, and slower the farther it is.
+inline void PlayerControls::DampenTurn()
+{
+    Function7aeba0(&data.lookInputVec);
+    const float angle = g_player3230778->GetDialogueViewingOffsetAngle();
+    if (angle == FLT_MAX) {
+        return;
+    }
+    const bool  firstPerson = g_playerCamera31a5478->IsInFirstPerson();
+    const float softStop = (firstPerson ? g_dialogueSoftStopAngle1P20b8668.GetFloat() : g_dialogueSoftStopAngle3P20b8680.GetFloat()) * kDegToRad;
+    const float hardStop = (firstPerson ? g_dialogueHardStopAngle1P20b8698.GetFloat() : g_dialogueHardStopAngle3P20b86b0.GetFloat()) * kDegToRad;
+    if ((angle > 0.0f && data.lookInputVec.x < 0.0f) || (angle < 0.0f && data.lookInputVec.x > 0.0f)) {
+        const float distance = std::fabs(angle);
+        if (distance > hardStop) {
+            data.lookInputVec.x = 0.0f;
+        } else if (distance > softStop) {
+            float share = 0.0f;
+            if (softStop != hardStop) {
+                share = 1.0f - (distance - softStop) / (hardStop - softStop);
+            }
+            data.lookInputVec.x *= g_outsideDialogueRotationDampen20b86c8.GetFloat() * share;
         }
     }
 }

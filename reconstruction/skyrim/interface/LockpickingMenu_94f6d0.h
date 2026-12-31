@@ -8,7 +8,7 @@
 // LockpickingMenu::pickBreakSeconds: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the header has the name at another offset, here it is the member that divides the full health
 // LockpickingMenu::unkC0, LockpickingMenu::unkE8, LockpickingMenu::unkEC, LockpickingMenu::unkF0, LockpickingMenu::unkF4, LockpickingMenu::unkF5, LockpickingMenu::unk10C: GUESS(low)
 // NiControllerManager, NiControllerSequence, NiControllerSequence::Deactivate, UIMessageQueue, IUIMessageData, UI_MESSAGE_TYPE, kHide: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// PlayerCharacter, PlayerCharacter::RemoveItem, PlayerCharacter::UseSkill, TESObjectREFR, TESBoundObject, ExtraDataList, NiPoint3, ActorValue, kLockpicking, ITEM_REMOVE_REASON, kRemove, ENTRY_POINT, kMakeLockpicksUnbreakable: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views
+// PlayerCharacter, PlayerCharacter::GetSingleton, PlayerCharacter::RemoveItem, PlayerCharacter::UseSkill, TESObjectREFR, TESBoundObject, ExtraDataList, NiPoint3, ActorValue, kLockpicking, ITEM_REMOVE_REASON, kRemove, ENTRY_POINT, kMakeLockpicksUnbreakable: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views
 // Slot01 to SlotF6: GUESS(low); virtual slots this function does not use, numbered in hex
 // BSRandom, BSRandom::Float0To1: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // BSRandom::GetSingleton, BSRandom::GetRandomNumber, BSRandom::kUnitFromRandom, ModifyContinuousRumble, kFullPickHealth: GUESS(low)
@@ -74,6 +74,8 @@ enum class ENTRY_POINT : std::uint32_t
 class PlayerCharacter
 {
 public:
+    static PlayerCharacter* GetSingleton();
+
     virtual ~PlayerCharacter();  // 00
     virtual void Slot01(); virtual void Slot02(); virtual void Slot03(); virtual void Slot04(); virtual void Slot05(); virtual void Slot06();
     virtual void Slot07(); virtual void Slot08(); virtual void Slot09(); virtual void Slot0A(); virtual void Slot0B(); virtual void Slot0C();
@@ -204,6 +206,13 @@ extern std::uint32_t   g_rumbleId20baf58;          // rva: 0x20baf58
 extern std::uint32_t   g_rumbleId20baf5c;          // rva: 0x20baf5c
 extern UIMessageQueue* g_uiMessageQueue21a05c0;    // rva: 0x21a05c0
 extern PlayerCharacter* g_player3230778;           // rva: 0x3230778
+
+// The player of the running game.
+inline PlayerCharacter* PlayerCharacter::GetSingleton()
+{
+    return g_player3230778;
+}
+
 extern TESBoundObject* g_lockpick31df2b0;          // rva: 0x31df2b0
 extern TESObjectREFR*  g_lockedRef3257ff0;         // rva: 0x3257ff0
 extern float           g_frameTime327560c;         // rva: 0x327560c

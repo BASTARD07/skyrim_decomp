@@ -7,7 +7,6 @@
 #include "Sky_414fe0.h"
 
 // Brings the stars, the sun and the moons in line with a new climate.
-// The climate gives no texture for a number that it does not know, so the answer is tested, as in the cited sibling body.
 void Sky::HandleClimateChange()
 {
     constexpr std::uint32_t kClimateChanged = 0x40;
@@ -22,7 +21,7 @@ void Sky::HandleClimateChange()
             BSSkyShaderProperty* property = sun->sunBase->shaderProperty;
             NiTexture*           texture = nullptr;
             const TESTexture*    source = currentClimate->GetTexture(TESClimate::SkyObjects::kSun);
-            if (source && source->textureName.HasValue()) {
+            if (HasFile(source)) {
                 NiPointer<NiTexture> baseTexture;
                 path = source->GetDefaultPath();
                 path += source->textureName.value;
@@ -36,7 +35,7 @@ void Sky::HandleClimateChange()
 
             property = sun->sunGlare->shaderProperty;
             source = currentClimate->GetTexture(TESClimate::SkyObjects::kSunGlare);
-            if (source && source->textureName.HasValue()) {
+            if (HasFile(source)) {
                 path = source->GetDefaultPath();
                 path += source->textureName.value;
                 NiPointer<NiTexture> glareTexture;

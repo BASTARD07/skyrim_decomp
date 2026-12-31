@@ -14,7 +14,7 @@ bool Actor::CanBeActivated() const
     BGSScene* scene = GetCurrentScene();
     if (actorState1.lifeState == ACTOR_LIFE_STATE::kDying || g_menuTopicManager31df408->waitingToAdvance) {
         allowed = false;
-    } else if (scene && scene->Function3a7630(formType == FormType::ActorCharacter ? this : nullptr, SAF_NOPLAYERACTIVATION)) {
+    } else if (scene && scene->Function3a7630(AsActor(), SAF_NOPLAYERACTIVATION)) {
         ShowNotification991a30(g_sSceneBlockingActorActivation20af858.data.s, nullptr, true);
         allowed = false;
     }

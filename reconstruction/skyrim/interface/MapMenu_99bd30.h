@@ -8,7 +8,7 @@
 // MapMenu::AdvanceMovie, localMapMenu, cameraRootRef, playerMarkerPosition, camera, MapMenu::worldSpace, mapMovie, controlsReady, RefreshPickTarget, sub_1408E5900, sub_1405C0090, sub_1405C00C0, sub_1408DF420, sub_1408DF1C0, SetRoomRoot: CRASHLOGGER_PDB(59818@2026.10.24)
 // BSPortalGraphEntry: STANDIN EXE_RTTI; partial view
 // SetFOV, GetNode: COMMUNITY(meh321/AddressLibraryDatabase@0379cb6, permission)
-// shown, pending, IsInInteriorOrOutsideWorld, GetChildAt, a_node, a_index, a_enable, a_seconds, a_position, a_camera, a_fov, a_immediate, a_unk4, a_distance, a_interior, a_room, a_result, a_handle, GetTargetPosition, ShowsCursor, kMapFarDistance, kUsesCursor, cameraNode, movieObject, result, argument, position, every other unkNN, every Function with an address, every global named with its address: GUESS(low); as in the merged units of these addresses where there is one
+// shown, pending, IsInInteriorOrOutsideWorld, GetChildAt, a_node, a_index, a_enable, a_seconds, a_position, a_camera, a_fov, a_immediate, a_unk4, a_distance, a_interior, a_room, a_result, a_handle, GetTargetPosition, InvokeWith, a_object, a_method, a_value, ShowsCursor, kMapFarDistance, kUsesCursor, cameraNode, result, argument, position, every other unkNN, every Function with an address, every global named with its address: GUESS(low); as in the merged units of these addresses where there is one
 // Function65c8f0, Function993260, Function99d820, Function99d2d0, Function99dac0: GUESS(low); named after their addresses
 // IMenu, GFxMovieView, GFxValue, BSTEventSink, BSEventNotifyControl, BSTEventSource, BSFixedString, Setting, NiNode, NiAVObject, NiRefObject, NiPoint3, NiPointer, TESForm, BSHandleRefObject, ObjectRefHandle, ObjectRefPtr: from the included headers, labelled there
 // BSTEventSink, IAnimationGraphManagerHolder, BSAnimationGraphEvent: from the included headers, labelled there
@@ -193,6 +193,16 @@ public:
 };
 static_assert(offsetof(LocalMapMenu, shown) == 0x303FC, "LocalMapMenu::shown offset");
 static_assert(sizeof(LocalMapMenu) == 0x30400, "LocalMapMenu size");
+
+// Calls a method of a script object with one value; does nothing while there is no object yet.
+template <class T>
+inline void InvokeWith(GFxValue& a_object, const char* a_method, const T& a_value)
+{
+    if (a_object.IsObject()) {
+        const GFxValue argument(a_value);
+        a_object.Invoke(a_method, nullptr, &argument, 1);
+    }
+}
 
 // The map.
 class MapMenu :

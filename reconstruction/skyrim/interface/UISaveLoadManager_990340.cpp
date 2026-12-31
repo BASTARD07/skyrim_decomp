@@ -72,7 +72,7 @@ bool UISaveLoadManager::PrepSaveGameScreenshot(const FxDelegateArgs& a_args)
                 ClearValue990340(value);
             }
             details.SetMember(g_name1985230, value);
-            ClearValue990340(value);  // the image gives the last text back here, before the date text goes away
+            ClearValue990340(value);  // the value may still refer to the date text, which goes away first
             result = true;
         }
     }

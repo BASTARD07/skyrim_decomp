@@ -14,24 +14,26 @@
 // TESNPC, ChangeFlags, ChangeFlag, kFace, kRace, race, originalRace, height, TESRace, FaceRelatedData, FaceRelatedData::tintMasks, headParts, faceRelatedData, BGSAttackDataForm, InitializeDataComponent, ClearDataComponent, attackDataMap, PlayerCharacter, GetActorBase, charGenRace: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views, their other bases are counted in the unk members
 // BSTArrayAllocatorFunctor: EXE_RTTI
 // IsFemale: COMMUNITY(meh321/AddressLibraryDatabase@0379cb6, permission); as in the merged skyrim_shared/actors/TESNPC.h
-// BGSColorForm: from the included header, labelled there
+// TESTexture, CopyComponent, a_rhs, textureName: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN; as in the merged bsscript/Actor_6c5220.h, a partial view
+// BGSColorForm, BSFixedString: from the included headers, labelled there
 // SetAttackData takes a BGSAttackDataMap as in the merged TESNPC_3c8410.h, where BGSAttackDataForm_1d1d50.h has a stand-in; MergeHeadPartsFunctor is the HeadPartCollector3cb8b0 of the merged TESNPC_3ca2e0.cpp under its sibling name
 // InitialReserve: CRASHLOGGER_PDB(59818@2026.10.24)
-// QItems, TintMaskLists, TintMaskLists::tintMasks, overlayTintMasks, tintLists, GetDefaultAlpha, SetAttackData, ForEachHeadPart, GetTintAsset, TESRace::flags, FlagBit, kOverlayHeadPartListBit, kOverrideHeadPartListBit, SEX_MALE, SEX_FEMALE, attackDataForm, parts, typeMask, scrapHeap, storage, kPlayerFormID, kHeadPartRoom, g_player3230778, Function73f430, Function73f650, Function3e89d0, Function3bfe40, Function43cc90, the other parameters and local variables, the unk members: GUESS(low) STANDIN
+// QItems, CopyHeadParts, TintMaskLists, TintMaskLists::tintMasks, overlayTintMasks, tintLists, GetDefaultAlpha, a_collected, a_outParts, SetAttackData, ForEachHeadPart, GetTintAsset, TESRace::flags, FlagBit, kOverlayHeadPartListBit, kOverrideHeadPartListBit, SEX_MALE, SEX_FEMALE, attackDataForm, parts, typeMask, scrapHeap, storage, kPlayerFormID, kHeadPartRoom, g_player3230778, Function73f430, Function73f650, Function3e89d0, Function3bfe40, Function43cc90, the other parameters and local variables, the unk members: GUESS(low) STANDIN
 // BSTArrayHeapAllocator::Free, BSScrapArrayAllocator::Free: GUESS(low); as in the merged bscore/BSTArray.h
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
 
-// BSString.h has the array delete of the engine heap.
+#include "../../bscore/BSFixedString.h"
 #include "../../bscore/BSString.h"
 #include "../forms/BGSColorForm.h"
 #include "../forms/TESForm.h"
 
 class BGSAttackDataMap;
 class BGSHeadPart;
-class TESTexture;
+
+// The array delete of the engine heap comes from BSString.h.
 
 // The element count of an engine array and its growth steps.
 class BSTArrayBase
@@ -140,6 +142,19 @@ static_assert(sizeof(BSTArray<void*>) == 0x18, "BSTArray size");
 template <class T>
 using BSScrapArray = BSTArray<T, BSScrapArrayAllocator>;
 
+// The name of a texture file, as part of a form.
+class TESTexture : public BaseFormComponent
+{
+public:
+    ~TESTexture() override;                                 // 00
+    void InitializeDataComponent() override;                // 01
+    void ClearDataComponent() override;                     // 02
+    void CopyComponent(BaseFormComponent* a_rhs) override;  // 03
+
+    BSFixedString textureName;  // 08
+};
+static_assert(sizeof(TESTexture) == 0x10, "TESTexture size");
+
 // One tint that a race offers for the face.
 struct TintAsset
 {
@@ -148,7 +163,7 @@ struct TintAsset
     std::uint16_t index;          // 00
     std::uint8_t  skinTone;       // 02
     std::uint8_t  unk03[5];       // 03
-    std::uint64_t file[2];        // 08, a texture
+    TESTexture    file;           // 08
     BGSColorForm* presetDefault;  // 18
 };
 static_assert(offsetof(TintAsset, presetDefault) == 0x18, "TintAsset::presetDefault offset");
@@ -162,7 +177,7 @@ public:
         kSkinTone = 6
     };
 
-    void*         texture;  // 00
+    TESTexture*   texture;  // 00
     std::uint32_t color;    // 08
     float         alpha;    // 0C
     Type          type;     // 10
@@ -309,6 +324,18 @@ public:
     void ForEachHeadPart(const MergeHeadPartsFunctor& a_functor);                                                                   // callee at 0x3ca2e0
     void Function3bfe40(NiColor& a_color, const TintMask* a_mask, bool a_update, bool a_arg4);                                      // callee at 0x3bfe40, gives the colour of the body
     void SetAlternateHeadPartList(BGSHeadPart** a_parts, std::uint32_t a_count);                                                    // callee at 0x3c8e10
+
+    // Copies the collected head parts into a new list on the heap, none when nothing was collected. Gives back their number.
+    std::uint32_t CopyHeadParts(const BSScrapArray<BGSHeadPart*>& a_collected, BGSHeadPart**& a_outParts)
+    {
+        BGSHeadPart** copy = nullptr;
+        std::uint32_t count = 0;
+        if (a_collected.size) {
+            CopyHeadPartsFrom(a_collected.QItems(), a_collected.size, copy, count);
+        }
+        a_outParts = copy;
+        return count;
+    }
 
     std::uint64_t     unk020[0x21];    // 020
     BGSAttackDataForm attackDataForm;  // 128

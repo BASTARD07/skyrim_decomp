@@ -26,7 +26,7 @@ bool TES::ClearOldestBufferedCell()
             const std::uint32_t gridCount = gridCells->length * gridCells->length;
             for (std::int32_t i = g_uExteriorCellBuffer2077760.data.i - 1; static_cast<std::uint32_t>(i) >= gridCount; --i) {
                 if (exteriorBuffer[i] && !exteriorBuffer[i]->IsStillLoading()) {
-                    if (!IsShown(exteriorBuffer[i])) {
+                    if (!IsCellLoaded(exteriorBuffer[i], true)) {
                         cell = exteriorBuffer[i];
                         exteriorBuffer[i] = nullptr;
                     }
@@ -37,7 +37,7 @@ bool TES::ClearOldestBufferedCell()
     } else {
         const std::uint32_t gridCount = gridCells->length * gridCells->length;
         for (std::int32_t i = g_uExteriorCellBuffer2077760.data.i - 1; static_cast<std::uint32_t>(i) >= gridCount; --i) {
-            if (exteriorBuffer[i] && !IsShown(exteriorBuffer[i]) && !exteriorBuffer[i]->IsStillLoading()) {
+            if (exteriorBuffer[i] && !IsCellLoaded(exteriorBuffer[i], true) && !exteriorBuffer[i]->IsStillLoading()) {
                 cell = exteriorBuffer[i];
                 exteriorBuffer[i] = nullptr;
                 break;
@@ -55,7 +55,7 @@ bool TES::ClearOldestBufferedCell()
         if (!cell) {
             for (std::uint32_t i = 0; i < gridCount; ++i) {
                 TESObjectCELL* candidate = exteriorBuffer[i];
-                if (candidate && !IsShown(candidate) && !candidate->IsStillLoading()) {
+                if (candidate && !IsCellLoaded(candidate, true) && !candidate->IsStillLoading()) {
                     cell = candidate;
                     exteriorBuffer[i] = nullptr;
                     if (TESDataHandler::singleton) {

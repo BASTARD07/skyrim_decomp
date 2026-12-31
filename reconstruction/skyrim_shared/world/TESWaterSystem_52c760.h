@@ -303,9 +303,9 @@ public:
     void TestGeometryVisibility(BSMultiBoundNode* a_node, const NiPoint3& a_viewPoint, BSCullingProcess& a_culler);      // callee at 0x1510c90
 };
 
-// Whether no occluder of the scene hides the volume from the view point; callees at 0x1514e70 and 0x1514ce0.
-bool IsVisiblePastOccluders1514e70(const NiPoint3& a_viewPoint, BSCullingProcess& a_culler, BSMultiBoundShape* a_shape);
-bool IsVisiblePastOccluders1514e70(const NiPoint3& a_viewPoint, BSCullingProcess& a_culler, BSMultiBound* a_bound);
+// Whether no occluder of the scene hides the volume from the view point.
+bool IsVisiblePastOccluders1514e70(const NiPoint3& a_viewPoint, BSCullingProcess& a_culler, BSMultiBoundShape* a_shape);  // callee at 0x1514e70
+bool IsVisiblePastOccluders1514e70(const NiPoint3& a_viewPoint, BSCullingProcess& a_culler, BSMultiBound* a_bound);       // callee at 0x1514ce0
 
 bool NodeInFrustum(NiAVObject* a_object, NiCamera* a_camera);  // callee at 0x224640
 

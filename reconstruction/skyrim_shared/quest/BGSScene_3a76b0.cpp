@@ -16,15 +16,12 @@ inline bool BGSScene::CanActorsRunScene()
     functor.scene = this;
     Function3a8540();
     const BSTArray<std::uint32_t>& sceneActors = actors;
-    const std::uint32_t*           actor = sceneActors.begin();
-    const std::uint32_t* const     last = sceneActors.end();
-    if (actor != last) {
-        do {
-            if (functor(*actor) != CanActorsRunSceneFunctor::kContinue) {
+    if (sceneActors.begin() != sceneActors.end()) {
+        for (const std::uint32_t actor : sceneActors) {
+            if (functor(actor) != CanActorsRunSceneFunctor::kContinue) {
                 break;
             }
-            ++actor;
-        } while (actor != last);
+        }
         canRun = functor.canRun;
     }
     if (unkB5) {

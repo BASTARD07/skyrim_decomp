@@ -10,7 +10,7 @@
 void LockpickingMenu::DamageLockpick()
 {
     float unbreakable = 0.0f;
-    HandleEntryPoint(ENTRY_POINT::kMakeLockpicksUnbreakable, g_player3230778, &unbreakable);
+    HandleEntryPoint(ENTRY_POINT::kMakeLockpicksUnbreakable, PlayerCharacter::GetSingleton(), &unbreakable);
 
     if (unbreakable == 0.0f && pickBreakSeconds == 0.0f) {
         g_pickHealth20baf54 = 0.0f;
@@ -20,7 +20,7 @@ void LockpickingMenu::DamageLockpick()
         }
         if (g_pickHealth20baf54 > kFullPickHealth) {
             g_pickHealth20baf54 = kFullPickHealth;
-        } else if (!(g_pickHealth20baf54 >= 0.0f)) {  // the test is written this way in the cited sibling, too
+        } else if (g_pickHealth20baf54 < 0.0f) {
             g_pickHealth20baf54 = 0.0f;
         }
     }
@@ -44,9 +44,8 @@ void LockpickingMenu::DamageLockpick()
         unk0F8 = 0.0f;
 
         if (g_lockedRef3257ff0) {
-            PlayerCharacter* const player = g_player3230778;
-            player->UseSkill(ActorValue::kLockpicking, GetLockPickBrokenSkillUsage(), g_lockedRef3257ff0, 4);
-            g_player3230778->RemoveItem(g_lockpick31df2b0, 1, ITEM_REMOVE_REASON::kRemove, nullptr, nullptr, nullptr, nullptr);
+            PlayerCharacter::GetSingleton()->UseSkill(ActorValue::kLockpicking, GetLockPickBrokenSkillUsage(), g_lockedRef3257ff0, 4);
+            PlayerCharacter::GetSingleton()->RemoveItem(g_lockpick31df2b0, 1, ITEM_REMOVE_REASON::kRemove, nullptr, nullptr, nullptr, nullptr);
             ++numBrokenPicks;
             g_pickHealth20baf54 = kFullPickHealth;
             if (CheckForLockpickingCrime()) {
@@ -56,7 +55,7 @@ void LockpickingMenu::DamageLockpick()
     } else {
         RotateLockpickModel(BSRandom::GetSingleton()->Float0To1() * 4.0f - 2.0f + pickAngle);
         float angle;
-        if (lockAngle == 0.0f) {
+        if (lockAngle == 0.0f) {  // the lock is at rest: it is shaken further, and to one side only
             angle = BSRandom::GetSingleton()->Float0To1() * 8.0f + lockAngle;
         } else {
             angle = BSRandom::GetSingleton()->Float0To1();

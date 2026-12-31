@@ -10,7 +10,7 @@
 // ReadFormID: COMMUNITY(meh321/AddressLibraryDatabase@0379cb6, permission); as in the merged BGSLoadGameBuffer.h
 // SetInteractionData: COMMUNITY(meh321/AddressLibraryDatabase@0379cb6, permission)
 // kMountMethod, g_invalidHandle219e55c, LookupByID, CreateRefHandle17e4b0, CreateRefHandle17e640, SizeOf32, HandleManager18ff80, value_type, sentinel, table: GUESS(low); as in merged headers that name the same addresses
-// InteractionCreator, InteractionCreatorStorage, InteractionCreatorTable, InteractionFactoryManager, GetSingleton, EntryType, pSentinel, entries, pTable, kEntryCount, InteractionFactoryManager::Create, LoadActorHandle, LoadRefHandle, a_buffer, a_method, a_key, a_elementSize, a_formID, a_out, a_actor, a_ref, a_handle, a_interaction, method, interaction, loaded, creator, created, actorHandle, targetHandle, actorPtr, hash, entry, isSynced, kMemContextInteraction, kFirstVersionWithSync, the unk members: GUESS(low)
+// InteractionCreator, InteractionCreatorStorage, InteractionCreatorTable, InteractionFactoryManager, GetSingleton, EntryType, pSentinel, entries, pTable, kEntryCount, InteractionFactoryManager::Create, LoadActorHandle, LoadRefHandle, a_buffer, a_method, a_key, a_elementSize, a_formID, a_out, SetHandles, a_reference, a_actor, a_ref, a_handle, a_interaction, method, interaction, loaded, creator, created, actorHandle, targetHandle, actorPtr, hash, entry, isSynced, kMemContextInteraction, kFirstVersionWithSync, the unk members: GUESS(low)
 // BSTEventSink, IAnimationGraphManagerHolder, BSAnimationGraphEvent: from the included headers, labelled there
 #pragma once
 
@@ -66,6 +66,13 @@ public:
     };
 
     static void LoadGame(BGSLoadGameBuffer* a_buffer);  // compared: 0x78d190
+
+    // Notes who interacts and with what.
+    void SetHandles(const BSPointerHandle<Actor>& a_actor, const BSPointerHandle<TESObjectREFR>& a_reference)
+    {
+        handle14 = a_actor;
+        handle10 = a_reference;
+    }
 
     virtual void Unk_02();                                 // 02
     virtual void Unk_03();                                 // 03

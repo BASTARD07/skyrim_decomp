@@ -48,6 +48,7 @@ void Actor::InitiateImmediateWarningGuardPackage(ActorHandle ahActorToWarn, cons
     package->packData.packFlags &= ~(kUnkFlag1 | kMustComplete);
     const ObjectRefHandle targetHandle = IsHandleValid(ahOptionalTargetRef) ? ahOptionalTargetRef : CreateRefHandle();
     PackageTarget              target;
+    // BUG: original: the package takes a copy of the empty target here, so the type and the reference set below never reach it.
     package->SetPackageTarget(&target);
     package->procedureType = kGuardWarnProcedure;
     target.SetTargType(kTargetReference);

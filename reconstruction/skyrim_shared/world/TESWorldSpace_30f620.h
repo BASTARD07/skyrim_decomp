@@ -136,7 +136,7 @@ class TESWorldSpace :
 public:
     // The number of the form.
     FormID GetFormID() const { return formID; }
-    // The result is set on purpose: the graph is loaded once more for it. The merged TES_1a2620.h and TESObjectCELL_2bd4b0.h, whose callers drop it, declare none.
+    // Returns the portal graph of the world. The merged TES_1a2620.h and TESObjectCELL_2bd4b0.h, whose callers drop the result, declare none.
     BSPortalGraph* Function30f620();  // compared: 0x30f620
 
     std::uint64_t                                         unk058[27];        // 058

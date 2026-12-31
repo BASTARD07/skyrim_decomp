@@ -54,7 +54,6 @@ void ConeProjectile::CheckEnvironment(float a_delta)
             const hkpWorldRayCastOutput output = collector.hits._data[0];
             const hkpCollidable*        collidable = output.rootCollidable;
             const NiPoint3              hitLocation = start + output.hitFraction * way;
-            // taken part by part: the shared operator- goes through a copy, which gives another order of the steps
             const NiPoint3              difference(start.x - hitLocation.x, start.y - hitLocation.y, start.z - hitLocation.z);
             const float                 distance = sqrtf(difference.SqrLength());
             if (!nearWater || distance <= waterDistance) {

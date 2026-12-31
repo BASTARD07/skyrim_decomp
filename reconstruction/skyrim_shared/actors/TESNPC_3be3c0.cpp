@@ -59,12 +59,8 @@ bool TESNPC::SwitchRace(TESRace* apRace)
 
         race = apRace;
         AddChange(ChangeFlags::kRace);
-        BGSHeadPart** copiedParts = nullptr;
-        std::uint32_t partCount = 0;
-        if (flattenedParts.size) {
-            CopyHeadPartsFrom(static_cast<BGSHeadPart**>(flattenedParts.data), flattenedParts.size, copiedParts, partCount);
-        }
-        BGSHeadPart** const parts = copiedParts;
+        BGSHeadPart**       parts;
+        const std::uint32_t partCount = CopyHeadParts(flattenedParts, parts);
         SetAlternateHeadPartList(parts, partCount);
         if (parts) {
             delete[] parts;
@@ -96,12 +92,9 @@ bool TESNPC::SwitchRace(TESRace* apRace)
         if (!isPlayer || apRace != g_player3230778->charGenRace) {
             BSScrapArray<BGSHeadPart*> flattenedParts(kHeadPartRoom);
             GenerateFlattenedHeadPartArray(flattenedParts);
-            BGSHeadPart** parts = nullptr;
-            std::uint32_t partCount = 0;
-            if (flattenedParts.size) {
-                CopyHeadPartsFrom(static_cast<BGSHeadPart**>(flattenedParts.data), flattenedParts.size, parts, partCount);
-            }
-            SetAlternateHeadPartList(parts, partCount);
+            BGSHeadPart**       parts;
+            const std::uint32_t partCount = CopyHeadParts(flattenedParts, parts);
+            SetAlternateHeadPartList(parts, partCount);  // NOTE: original never gives this copy back, the branch above does
         }
         AddChange(ChangeFlags::kFace);
         if (!originalRace) {

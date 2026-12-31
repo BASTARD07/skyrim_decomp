@@ -175,7 +175,7 @@ class UISaveLoadManager
 {
 public:
     bool PrepSaveGameScreenshot(const FxDelegateArgs& a_args);                         // compared: 0x990340
-    void RequestSaveList(GPtr<GFxMovieView>& a_movie, bool a_setRecentCharacter);  // compared in UISaveLoadManager_98f910.cpp
+    void RequestSaveList(GPtr<GFxMovieView>& a_movie, bool a_setRecentCharacter);  // callee at 0x98f910
     void StartSaveLoadListLoading(GPtr<GFxMovieView>& a_movie);                        // callee at 0x98fb90
 
     std::uint8_t               unk00[0x18];        // 00

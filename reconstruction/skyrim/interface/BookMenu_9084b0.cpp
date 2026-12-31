@@ -7,6 +7,9 @@
 // Adapted bodies: BookMenu::LoadBook, from the cited sibling body
 #include "BookMenu_9084b0.h"
 
+// The first of the loading priorities.
+constexpr IO_TASK_PRIORITY kFirstPriority = static_cast<IO_TASK_PRIORITY>(0);
+
 // Loads the model of the book, puts a copy of it into the menu's scene and finds the page texture and the text surface in it.
 void BookMenu::LoadBook()
 {
@@ -26,9 +29,9 @@ void BookMenu::LoadBook()
     }
     book3D = model->Clone();
     if (book3D) {
-        CreateBackgroundSimpleManager(0, book3D.get(), static_cast<IO_TASK_PRIORITY>(0));
+        CreateBackgroundSimpleManager(0, book3D.get(), kFirstPriority);
     }
-    // From here on the copy is used without another test, as in the image.
+    // NOTE: original uses the copy from here on without another test.
     book3D->local.translate = g_bookPosition3255c70;
     book3D->local.scale = g_bookScale20ba7a0 < 0.0f ? -g_bookScale20ba7a0 : g_bookScale20ba7a0;
     book3D->local.rotate = g_bookRotation3255c80;

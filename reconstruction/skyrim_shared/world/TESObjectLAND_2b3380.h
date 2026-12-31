@@ -3,18 +3,19 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1403a0000_8_f5_mnipoint3copy-nipoint3math-nipoint3ops-nipoint3.cpp:332
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1403a0000_8_f5_mnipoint3copy-nipoint3math-nipoint3ops-nipoint3.cpp:177 (BSLightingShaderProperty::operator new)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141d20000_8_o2.cpp:237 (BSGeometry::SetShaderProperty)
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_00780000_o2.cpp:56886 resembles NiNode::GetAt (not opened while drafting; nothing was adapted from it; CC0-1.0)
-// Adapted bodies: BSLightingShaderProperty::operator new from momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1403a0000_8_f5_mnipoint3copy-nipoint3math-nipoint3ops-nipoint3.cpp:177 (CC0-1.0); NiNode::GetAt from the merged TESObjectLAND_2b2c60.h
+// Adapted bodies: BSLightingShaderProperty::operator new from momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1403a0000_8_f5_mnipoint3copy-nipoint3math-nipoint3ops-nipoint3.cpp:177 (CC0-1.0); BSGeometry::SetShaderProperty from f4blk_141d20000_8_o2.cpp:237 there, as in the merged skyrim_shared/forms/BGSDistantTreeBlock_50b2b0.h; NiNode::GetAt from the merged TESObjectLAND_2b2c60.h
 // TESObjectLAND, LoadedLandData, TESLandTexture, BSGeometry, NiNode, NiAVObject, NiObjectNET, TESWorldSpace, BGSTerrainManager, TES, ShadowSceneNode, BSLightingShaderProperty, BSShaderProperty: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views
 // EShaderPropertyFlag8, kSpecular, kReceiveShadows, kCastShadows, kMultiTextureLandscape, kNoLODLandBlend, GetType, Update, SetupGeometry, SetFlags, SetMaterial, mesh, defQuadTextures, quadTextures, loadedData, textureSet: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // NiObjectNET::name, controllers, extra, alpha, lastRenderPassState, BSShaderProperty::flags, material, children, unk088, unk108, unk00, unk80, a_flag, a_set, a_material, a_time, a_geometry, a_size, a_object: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // MemoryManager, Instance, Allocate, AutoMemContext, Setting, BGSTextureSet, BSLightingShaderMaterialLandscape, NiObject, TESForm, TESFullName, TESModel: from the included headers, labelled there
-// SetLandscapeTextureSet: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
+// SetLandscapeTextureSet, SetShaderProperty: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // TESObjectLAND::flags, NiNode::GetAt, GetWorldTerrainManager: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0); GetWorldTerrainManager as in the merged TESWorldSpace_30de30.h
 // AttachObject, hasLOD: CRASHLOGGER_PDB(59818@2026.10.24)
 // GetWorldSpace, BSGeometry::shaderProperty, childrenSize, Function2b7300, Function2b72e0, kLandMemoryContext, g_defaultTexture3336448, g_defaultLandTexture31def00, g_tes32303b8, g_shadowSceneNode20d68b0: GUESS(low); as the merged units that use them name them
 // g_bEnableLandFade207b980, g_bDrawLandShadows207b838, g_bLandSpecular207b968: OBSERVED; settings objects of the image
-// TESObjectLAND::Function2b3380, kFlagBit3, a_layer, a_textureSet, a_specularPower, a_isSnow, a_makeOwn, a_index, unk0020, unk120, unk10C, unk20, unk2C, unk30, unk40: GUESS(low)
+// TESObjectLAND::Function2b3380, kFlagBit3, a_layer, a_textureSet, a_specularPower, a_isSnow, a_property, a_makeOwn, a_index, unk0020, unk120, unk10C, unk20, unk2C, unk30, unk40: GUESS(low)
 #pragma once
 
 #include <cstddef>
@@ -94,8 +95,17 @@ class NiAVObject : public NiObjectNET
 class BSGeometry : public NiAVObject
 {
 public:
-    std::uint8_t                        unk30[0xF8];     // 030
-    NiPointer<BSLightingShaderProperty> shaderProperty;  // 128
+    // Sets the property that says how the shape is drawn; null leaves the shape without one. The separate copy is at 0x226a00.
+    void SetShaderProperty(BSShaderProperty* a_property)
+    {
+        if (a_property) {
+            a_property->SetupGeometry(this);
+        }
+        shaderProperty = a_property;
+    }
+
+    std::uint8_t                unk30[0xF8];     // 030
+    NiPointer<BSShaderProperty> shaderProperty;  // 128
 };
 static_assert(offsetof(BSGeometry, shaderProperty) == 0x128, "BSGeometry::shaderProperty offset");
 

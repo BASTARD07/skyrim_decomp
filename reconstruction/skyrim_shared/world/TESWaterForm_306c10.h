@@ -138,12 +138,12 @@ template <class T>
 union FormLink
 {
     // Looks up the form for the ID, if there is one. Returns false when the ID stands for no form.
-    bool Resolve(const TESForm* a_owner, FormID& a_formID)
+    bool Resolve(const TESForm* a_owner)
     {
-        a_formID = id;
-        if (a_formID) {
-            TESForm::AddCompileIndex(a_formID, a_owner->GetFile(-1));
-            form = dynamic_cast<T*>(TESForm::LookupByID(a_formID));
+        FormID formID = id;
+        if (formID) {
+            TESForm::AddCompileIndex(formID, a_owner->GetFile(-1));
+            form = dynamic_cast<T*>(TESForm::LookupByID(formID));
             return form != nullptr;
         }
         return true;

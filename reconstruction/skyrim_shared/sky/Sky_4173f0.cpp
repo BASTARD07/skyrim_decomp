@@ -7,7 +7,6 @@
 #include "Sky_4173f0.h"
 
 // Loads the textures of the sky again: those of the clouds, the moons, the sun and its glare, and the model of the stars.
-// The climate gives no texture for a number that it does not know, so the answer is tested, as in the cited sibling body.
 void Sky::ReloadAllTextures()
 {
     constexpr std::uint32_t kMemContextSky = 0x5D;
@@ -47,7 +46,7 @@ void Sky::ReloadAllTextures()
         NiTexture*           texture = nullptr;
         NiPointer<NiTexture> baseTexture;
         const TESTexture*    source = currentClimate->GetTexture(TESClimate::SkyObjects::kSun);
-        if (source && source->textureName.HasValue()) {
+        if (HasFile(source)) {
             path = source->GetDefaultPath();
             path += source->textureName.value;
             BSShaderManager::GetTexture(path.QString(), true, baseTexture, false);
@@ -62,7 +61,7 @@ void Sky::ReloadAllTextures()
 
         property = sun->sunGlare->shaderProperty;
         source = currentClimate->GetTexture(TESClimate::SkyObjects::kSunGlare);
-        if (source && source->textureName.HasValue()) {
+        if (HasFile(source)) {
             path = source->GetDefaultPath();
             path += source->textureName.value;
             NiPointer<NiTexture> glareTexture;

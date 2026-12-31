@@ -1,14 +1,16 @@
 // Source exposure: mixed (community declarations; momusdigital/f4_decomp@ac7151ed and momusdigital/fnv_decomp@2b07cb3e; CrashLogger PDB names; the pinned image listing).
 // Code origin: adapted from the cited sibling bodies, corrected to the pinned image listing
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// Adapted bodies: TESObjectCELL::IsAttachingOrAttached from the merged bsmain/TES_1a18a0.h
+// Adapted bodies: TES::IsCellLoaded from the merged bsmain/TES_1a4170.h and the sibling body of the first line below
+// Sibling source: momusdigital/fnv_decomp@2b07cb3e src/fallout_shared/tes.cpp:2437 (the same function, there under another name)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_140114fe0.cpp:96 (declares TES::IsCellLoaded)
 // TES, gridCells, interiorCell, interiorBuffer, exteriorBuffer, worldSpace, GridArray, GridCellArray, DetachAll, length, TESObjectCELL, cellState, CellState, kAttached, TESWorldSpace, TESDataHandler: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views
 // a_cell: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // IsStillLoading: GUESS(low); after kStillLoading, the community name of the flag
-// TES::ClearOldestBufferedCell: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
+// TES::ClearOldestBufferedCell, TES::IsCellLoaded: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // UnloadCell, singleton: CRASHLOGGER_PDB(59818@2026.10.24)
-// PromoteBufferedCellsNearQueuedGrid, DropHeightDataAndSkyCell, IsAttachingOrAttached, kAttaching: GUESS(low); the names of the merged units
-// IsShown, unk names: GUESS(low)
+// PromoteBufferedCellsNearQueuedGrid, DropHeightDataAndSkyCell, kAttaching: GUESS(low); the names of the merged units
+// kBuffered, a_shownOnly, first, unk names: GUESS(low)
 // g_uInteriorCellBuffer2077748, g_uExteriorCellBuffer2077760: OBSERVED; the names of the settings in the image
 // TESForm, formFlags, TESFullName, TESModel: from the included headers, labelled there
 #pragma once
@@ -30,18 +32,10 @@ class TESObjectCELL : public TESForm, public TESFullName
 public:
     enum class CellState : std::uint8_t
     {
+        kBuffered = 3,
         kAttaching = 6,
         kAttached = 7
     };
-
-    // Whether the cell is part of the shown world, or about to be.
-    bool IsAttachingOrAttached() const
-    {
-        if (cellState < CellState::kAttaching) {
-            return false;
-        }
-        return cellState <= CellState::kAttached;
-    }
 
     bool IsStillLoading() const { return ((formFlags >> 21) & 1) != 0; }
 
@@ -84,8 +78,18 @@ public:
     bool ClearOldestBufferedCell();             // compared: 0x1a19f0
     void PromoteBufferedCellsNearQueuedGrid();  // callee at 0x1a6bf0
 
-    // Whether there is a cell and the world shows it. The siblings ask for the cell again here too: line 387 of the first body, a method that takes the cell in the second.
-    static bool IsShown(const TESObjectCELL* a_cell) { return a_cell && a_cell->IsAttachingOrAttached(); }
+    // Whether a cell is in memory. A cell that is only buffered counts unless the caller asks for the shown ones.
+    bool IsCellLoaded(const TESObjectCELL* a_cell, bool a_shownOnly) const
+    {
+        if (!a_cell) {
+            return false;
+        }
+        const TESObjectCELL::CellState first = a_shownOnly ? TESObjectCELL::CellState::kAttaching : TESObjectCELL::CellState::kBuffered;
+        if (a_cell->cellState < first) {
+            return false;
+        }
+        return a_cell->cellState <= TESObjectCELL::CellState::kAttached;
+    }
 
     std::uint8_t    unk000[0x78];    // 000
     GridCellArray*  gridCells;       // 078

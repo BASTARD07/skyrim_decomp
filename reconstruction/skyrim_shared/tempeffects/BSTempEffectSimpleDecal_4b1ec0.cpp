@@ -1,6 +1,7 @@
 // Source exposure: mixed (the pinned image listing; community headers; CrashLogger PDB names; the public Fallout: New Vegas and Fallout 4 sibling decompilations; the merged headers included or named below, labelled there).
 // Code origin: adapted from the cited sibling body, corrected to the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
+// SPDX-License-Identifier: GPL-3.0-or-later (powerof3/CommonLibSSE declarations; full text: licenses/CommonLibSSE-GPL-3.0.txt)
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e src/fallout_shared/tempeffects/bstempeffectsimpledecal.cpp:1277
 // Recipe: reconstruction/recipes/o2-fpfast-root-includes.json
 // 0x4b1ec0 BSTempEffectSimpleDecal::FinalizeGeometry

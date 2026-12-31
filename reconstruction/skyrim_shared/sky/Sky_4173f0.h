@@ -26,7 +26,7 @@
 // kMoonShadowPath: GUESS(low); as in the merged Sky_418ae0.h
 // gBGSSaveLoadGame: from the included refs/SaveLoadGlobals.h, labelled there; data at 0x3223e18
 // GetTexture as a member of TESClimate: GUESS(low); the end of a longer name in the New Vegas sibling body
-// a_index, FreeText, a_block, a_text, SetBaseTexture, a_baseTexture, BSSkyShaderProperty::textures, g_defaultTexture3336430, a_display, a_bytes, IsFlagSet, a_bit, Function40cdc0, a_weather, kMemContextSky, context, property, texturePtr, baseTexture, glareTexture, texture, source, path, the unk members: GUESS(low)
+// HasFile, a_texture, a_index, FreeText, a_block, a_text, SetBaseTexture, a_baseTexture, BSSkyShaderProperty::textures, g_defaultTexture3336430, a_display, a_bytes, IsFlagSet, a_bit, Function40cdc0, a_weather, kMemContextSky, context, property, texturePtr, baseTexture, glareTexture, texture, source, path, the unk members: GUESS(low)
 // BaseFormComponent: from the included headers, labelled there
 #pragma once
 
@@ -86,6 +86,12 @@ public:
     BSFixedString textureName;  // 08
 };
 static_assert(sizeof(TESTexture) == 0x10, "TESTexture size");
+
+// Whether there is a texture and it names a file.
+inline bool HasFile(const TESTexture* a_texture)
+{
+    return a_texture && a_texture->textureName.HasValue();
+}
 
 // A part of a form that names a model file. Partial view: the later slots are left out.
 class TESModel : public BaseFormComponent

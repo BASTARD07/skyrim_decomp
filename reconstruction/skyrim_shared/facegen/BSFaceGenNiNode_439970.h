@@ -187,11 +187,11 @@ public:
     static constexpr std::int32_t kExpressionCount = 17;
 
     bool GetForceBaseMorphs() const { return faceFlags & kForceBaseMorph; }
-    bool GetInDialogue() const { return (faceFlags >> 6) & 1; }
-    bool GetDisableMorphUpdates() const { return (faceFlags >> 7) & 1; }
-    bool GetForceMorphUpdates() const { return (faceFlags >> 8) & 1; }
-    bool GetAnimationUpdate() const { return (faceFlags >> 2) & 1; }
-    bool GetApplyRotationToParent() const { return (faceFlags >> 4) & 1; }
+    bool GetInDialogue() const { return faceFlags & kInDialogue; }
+    bool GetDisableMorphUpdates() const { return faceFlags & kDisableMorphUpdates; }
+    bool GetForceMorphUpdates() const { return faceFlags & kForceMorphUpdates; }
+    bool GetAnimationUpdate() const { return faceFlags & kAnimationUpdate; }
+    bool GetApplyRotationToParent() const { return faceFlags & kApplyRotationToParent; }
     bool GetSelectiveUpdate() const { return (flags >> 1) & 1; }
 
     void SetFlag(FaceNodeFlags a_flag, bool a_value)

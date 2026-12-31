@@ -7,7 +7,7 @@
 // SetRotate: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // MistMenu, NiObjectNET, NiAVObject, NiNode, BSFadeNode, BSGeometry, BSShaderProperty, NiExtraData, BSInvMarker, BGSImageSpace: EXE_RTTI STANDIN; partial views, declared again because no merged view has the matrix, the clone and the shader property together
 // UI3DSceneManager, ModelHandle, InitLoadScreen3D, Clone, UpdateObjectUpwards, RecalculateWorldTransform, UpdateCollisionObject, FindScabbardNode, GetExtraDataByName, zoom, rotationX, rotationY, rotationZ, shaderProperty: CRASHLOGGER_PDB(59818@2026.10.24)
-// ambientColors, mistModel, mistModelDBHandle, loadScreenDBHandle, cameraPath, cameraPathNode, cameraPathSequence, cameraPathController, logoShaderProperty, loadScreenModel, originalImageSpace, cameraFOV, angleZ, cameraRotate, showMist, showLoadScreen, name, controllers, extra, extraDataSize, parent, parentIndex, collisionObject, NiAVObject::local, world, previousWorld, worldBound, flags, children, kIgnoreFade, currentFade, SetMaterial, NiTransform, NiBound, NiQuaternion, NiUpdateData, NiColor, rotate, translate, scale, center, radius, red, green, blue, time, ImageSpaceManager, BSShaderMaterial, material, AttachChild, w, x, y, z: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views
+// ambientColors, mistModel, mistModelDBHandle, loadScreenDBHandle, cameraPath, cameraPathNode, cameraPathSequence, cameraPathController, logoShaderProperty, loadScreenModel, originalImageSpace, cameraFOV, angleZ, cameraRotate, showMist, showLoadScreen, name, controllers, extra, extraDataSize, parent, parentIndex, collisionObject, NiAVObject::local, world, previousWorld, worldBound, flags, children, kIgnoreFade, currentFade, SetMaterial, NiTransform, NiBound, NiQuaternion, NiUpdateData, NiColor, rotate, translate, scale, center, radius, red, green, blue, time, ImageSpaceBaseData, HDR, eyeAdaptSpeed, bloomBlurRadius, bloomThreshold, bloomScale, receiveBloomThreshold, white, sunlightScale, skyScale, eyeAdaptStrength, Cinematic, saturation, brightness, contrast, Tint, amount, color, DepthOfField, strength, distance, range, skyBlurRadius, hdr, cinematic, tint, depthOfField, ImageSpaceManager, BSShaderMaterial, material, AttachChild, w, x, y, z: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views
 // ToRotation: SIBLING(momusdigital/f3_decomp@f5bac1b5, CC0-1.0); through the merged gamebryo/nimain/NiQuaternion_2fbdf0
 // a_scale, a_rotation, a_translation, Function965e80, ModelEntry, IsReady, kStateMask, kStateLoaded, kStateFailed, state, data, _entry, FromEulerAnglesXYZ, SetImageSpace, Function14eeb00, Function224420, kLoadScreenImageSpace, kDesignAspect, kPi, kMarkerUnit, every other a_ parameter, isLoaded, aspect, correction, halfTurn, child, clone, model, marker, base, rotation, updateData, every unkNN, every global named with its address: GUESS(low); the three first parameters mean what LoadingMenu::SetForegroundModel of the sibling hands on
 #pragma once
@@ -182,10 +182,55 @@ public:
 };
 static_assert(offsetof(BSGeometry, shaderProperty) == 0x128, "BSGeometry::shaderProperty offset");
 
+// The settings of an image space.
+struct ImageSpaceBaseData
+{
+    struct HDR
+    {
+        float eyeAdaptSpeed;          // 00
+        float bloomBlurRadius;        // 04
+        float bloomThreshold;         // 08
+        float bloomScale;             // 0C
+        float receiveBloomThreshold;  // 10
+        float white;                  // 14
+        float sunlightScale;          // 18
+        float skyScale;               // 1C
+        float eyeAdaptStrength;       // 20
+    };
+
+    struct Cinematic
+    {
+        float saturation;  // 0
+        float brightness;  // 4
+        float contrast;    // 8
+    };
+
+    struct Tint
+    {
+        float   amount;  // 00
+        NiColor color;   // 04
+    };
+
+    struct DepthOfField
+    {
+        float         strength;       // 00
+        float         distance;       // 04
+        float         range;          // 08
+        std::uint16_t flags;          // 0C
+        std::uint16_t skyBlurRadius;  // 0E
+    };
+
+    HDR          hdr;           // 00
+    Cinematic    cinematic;     // 24
+    Tint         tint;          // 30
+    DepthOfField depthOfField;  // 40
+};
+static_assert(sizeof(ImageSpaceBaseData) == 0x50, "ImageSpaceBaseData size");
+
 class BGSImageSpace : public TESForm
 {
 public:
-    float data[4];  // 20, the first of its numbers
+    ImageSpaceBaseData data;  // 20
 };
 static_assert(offsetof(BGSImageSpace, data) == 0x20, "BGSImageSpace::data offset");
 
@@ -227,7 +272,7 @@ public:
 class ImageSpaceManager
 {
 public:
-    void Function14eeb00(const void* a_data);  // callee at 0x14eeb00
+    void Function14eeb00(const ImageSpaceBaseData* a_data);  // callee at 0x14eeb00
 };
 
 extern ImageSpaceManager* g_imageSpaceManager33d40a0;  // rva: 0x33d40a0
@@ -265,7 +310,7 @@ public:
     void*             cameraPathController;  // 0E0
     BSShaderProperty* logoShaderProperty;    // 0E8
     BSFadeNode*       loadScreenModel;       // 0F0
-    void*             originalImageSpace;    // 0F8
+    ImageSpaceBaseData* originalImageSpace;    // 0F8
     float             cameraFOV;             // 100
     float             angleZ;                // 104
     float             unk108;                // 108

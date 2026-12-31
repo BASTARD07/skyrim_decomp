@@ -230,7 +230,7 @@ public:
     virtual ~BSXAudio2DataSrc();  // 00
 
     // Opens a sound file and waits for its data. Returns whether the sound can be played.
-    bool DoQueuedSyncOpen(const BSResource::ID& a_fileID);  // compared: 0xcdb780
+    bool DoQueuedSyncOpen(const BSResource::ID& a_fileID);  // callee at 0xcdb780
 
     // Uses the head of the sound once it has arrived. Returns whether the sound can be played.
     bool DoFinishAsyncOpen();  // compared: 0xcdbd80

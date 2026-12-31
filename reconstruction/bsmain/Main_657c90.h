@@ -428,11 +428,12 @@ struct NearerFirst
     bool operator()(const Nearby65fda0& a_left, const Nearby65fda0& a_right) const { return a_left.distance < a_right.distance; }
 };
 
-// Exchanges two entries as raw storage, as the array of the sibling does; an entry is one block of eight bytes.
-inline void Swap(Nearby65fda0& a_left, Nearby65fda0& a_right)
+// Exchanges two elements as raw storage, as the array of the sibling does.
+template <class T>
+inline void Swap(T& a_left, T& a_right)
 {
     std::uint64_t block;
-    static_assert(sizeof(block) == sizeof(Nearby65fda0), "an entry fits the block");
+    static_assert(sizeof(block) == sizeof(T), "an element fits the block");
     std::memcpy(&block, &a_left, sizeof(block));
     std::memcpy(&a_left, &a_right, sizeof(block));
     std::memcpy(&a_right, &block, sizeof(block));

@@ -43,6 +43,7 @@ bool TESWaterSystem::ComputeWaterVisibility(TESWaterObject* a_water, const NiPoi
 
     bool visible;
     if (g_tes32303b8->interiorCell || (currentWorld && (currentWorld->flags & TESWorldSpace::kFixedDimensions))) {
+        // NOTE: original: the fade node is not tested, although it is null when nothing above has set it.
         NiNode* parent = fadeNode->parent;
         if (parent) {
             BSPortalGraphEntry* entry = a_culler->portalGraphEntry;

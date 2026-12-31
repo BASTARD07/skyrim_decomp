@@ -1,7 +1,9 @@
-// Source exposure: mixed (the pinned image listing; the setting name stored in the image; community headers; CrashLogger PDB names; the public Fallout 4 sibling decompilation; the merged headers included below, labelled there).
+// Source exposure: mixed (the pinned image listing; the setting name stored in the image; community headers; CrashLogger PDB names; the public Fallout 4, New Vegas and Fallout 3 sibling decompilations; the merged headers included below, labelled there).
 // Code origin: adapted from the cited sibling body, corrected to the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140640000_d_f4_mnipoint3copy.cpp:183
+// Sibling source: momusdigital/fnv_decomp@2b07cb3e src/fallout_shared/sky/sky.cpp:2780 (the alpha property is let go inside its block)
+// Sibling source: momusdigital/f3_decomp@f5bac1b5 src/fallout_shared/sky/sky.cpp:3551 (the same)
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
 // 0x411970 Sky::Initialize
 // Adapted bodies: Sky::Initialize from the sibling body above (CC0-1.0)
@@ -64,7 +66,6 @@ void Sky::Initialize(BSMultiBoundNode* a_root, BSFogProperty* a_fog)
         SetAlphaBlending(*alpha, true);
         SetNoSorter(*alpha, true);
         root->AttachProperty(alpha);
-        // the image has this store of null before the reference goes
         alpha = nullptr;
     }
 

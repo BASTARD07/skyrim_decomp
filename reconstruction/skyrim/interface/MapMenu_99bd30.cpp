@@ -50,11 +50,7 @@ void MapMenu::AdvanceMovie(float a_interval, std::uint32_t a_currentTime)
         camera.Unk_03(static_cast<NiCamera*>(GetChildAt(g_worldSceneGraph3230740.get(), 0)), position);
         Function99d2d0();
 
-        GFxValue& movieObject = mapMovie;  // the same step as in the merged MapMenu_99e640.cpp
-        if (movieObject.IsObject()) {
-            const GFxValue argument(unk3058D);
-            movieObject.Invoke(g_methodName1987380, nullptr, &argument, 1);
-        }
+        InvokeWith(mapMovie, g_methodName1987380, unk3058D);
         Function153d830();
     }
 

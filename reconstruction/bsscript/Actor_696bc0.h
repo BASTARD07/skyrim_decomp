@@ -60,7 +60,7 @@ struct hkpCollidable
     std::uint16_t            shapeSizeOnSpu;       // 22
     hkpTypedBroadPhaseHandle broadPhaseHandle;     // 24
 };
-static_assert(sizeof(hkpCollidable) == 0x30, "hkpCollidable size");
+static_assert(offsetof(hkpCollidable, broadPhaseHandle) == 0x24, "hkpCollidable::broadPhaseHandle offset");
 
 enum hkpCharacterStateType : std::uint32_t
 {

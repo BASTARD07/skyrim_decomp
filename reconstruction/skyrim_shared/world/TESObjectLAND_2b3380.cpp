@@ -4,7 +4,7 @@
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
 // 0x2b3380 TESObjectLAND::Function2b3380
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1403a0000_8_f5_mnipoint3copy-nipoint3math-nipoint3ops-nipoint3.cpp:332
-// Adapted bodies: TESObjectLAND::Function2b3380, from the end of the sibling's TESObjectLAND::CreateGeometry (CC0-1.0); its test of the property before SetupGeometry is line 491 there
+// Adapted bodies: TESObjectLAND::Function2b3380, from the end of the sibling's TESObjectLAND::CreateGeometry (CC0-1.0)
 // memContext, material, geometry, quad, property, baseTexture, baseTextureSet, defaultTextureSet, layer, texture, textureSet, hasLOD: GUESS(low); names chosen here
 #include "TESObjectLAND_2b3380.h"
 
@@ -45,11 +45,7 @@ bool TESObjectLAND::Function2b3380()
             property->SetFlags(EShaderPropertyFlag8::kCastShadows, g_bDrawLandShadows207b838.data.b);
             property->SetFlags(EShaderPropertyFlag8::kNoLODLandBlend, hasLOD);
             property->SetFlags(EShaderPropertyFlag8::kSpecular, g_bLandSpecular207b968.data.b);
-            // NOTE: original: the property is tested only here, as in the cited sibling body
-            if (property) {
-                property->SetupGeometry(geometry);
-            }
-            geometry->shaderProperty = property;
+            geometry->SetShaderProperty(property);
             g_shadowSceneNode20d68b0->AttachObject(loadedData->mesh[quad]->GetAt(0));
         }
         return true;

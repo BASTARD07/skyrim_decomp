@@ -13,7 +13,7 @@
 // TESModel::GetModel, TESObjectBOOK::inventoryModel, BSResource::ErrorCode, BSModelDB::Demand, BSModelDB::DBTraits::ArgsType, LODmult, texLoadLevel, unk8, unk9, unkA, postProcess, a_modelPath, a_modelOut, a_args: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); as in the merged skyrim_shared/forms/BGSDebris_25f180.h
 // g_book3255c40, g_bookPosition3255c70, g_bookRotation3255c80, g_bookScale20ba7a0, g_uiSceneManager3230a00: GUESS(low); as in the merged units that use these addresses
 // g_defaultBookModel196feb8, g_bookNodeNames20ba7b8, BookMenu::BookNode, kFirstPage, kPageText, kSceneRoot, BookMenu::unk50, BookMenu::unk7C, BookMenu::unk97: GUESS(low)
-// a_child, a_index, args, model, update, page, shader, text, unk2C, unk30, unkB0, unk030, Unk_02 to Unk_35: GUESS(low)
+// kFirstPriority, a_child, a_index, args, model, update, page, shader, text, unk2C, unk30, unkB0, unk030, Unk_02 to Unk_35: GUESS(low)
 // alphaProperty, shaderProperty: CRASHLOGGER_PDB(59818@2026.10.24)
 #pragma once
 

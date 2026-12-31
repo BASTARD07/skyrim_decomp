@@ -59,28 +59,7 @@ BSEventNotifyControl PlayerControls::ProcessEvent(InputEvent* const* a_event, BS
             }
         }
 
-        Function7aeba0(&data.lookInputVec);
-
-        // In a dialogue the view turns away from the speaker only so far, and slower the farther it is.
-        const float angle = g_player3230778->GetDialogueViewingOffsetAngle();
-        if (angle != FLT_MAX) {
-            const bool  firstPerson = g_playerCamera31a5478->IsInFirstPerson();
-            const float softStop = (firstPerson ? g_dialogueSoftStopAngle1P20b8668.GetFloat() : g_dialogueSoftStopAngle3P20b8680.GetFloat()) * kDegToRad;
-            const float hardStop = (firstPerson ? g_dialogueHardStopAngle1P20b8698.GetFloat() : g_dialogueHardStopAngle3P20b86b0.GetFloat()) * kDegToRad;
-            if ((angle > 0.0f && data.lookInputVec.x < 0.0f) || (angle < 0.0f && data.lookInputVec.x > 0.0f)) {
-                const float distance = std::fabs(angle);
-                if (distance > hardStop) {
-                    data.lookInputVec.x = 0.0f;
-                } else if (distance > softStop) {
-                    float share = 0.0f;
-                    if (softStop != hardStop) {
-                        share = 1.0f - (distance - softStop) / (hardStop - softStop);
-                    }
-                    data.lookInputVec.x *= g_outsideDialogueRotationDampen20b86c8.GetFloat() * share;
-                }
-            }
-        }
-
+        DampenTurn();
         Function7b03c0();
         data.unk26 = data.unk26 || data.moveInputVec != g_neutralInput331c658 || data.lookInputVec != g_neutralInput331c658;
         data.prevMoveVec = data.moveInputVec;

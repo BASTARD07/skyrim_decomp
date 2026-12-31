@@ -62,8 +62,8 @@ void ActorMagicCaster::CheckAttachCastingArt()
                 const NiPointer<NiNode> clone(cloneTask->clone);
                 BSFixedString           nodeName;
                 GetCastingString(nodeName);
-                static_cast<NamedNode_5c2190*>(clone.get())->SetName(nodeName);
-                // The cited sibling body tests the pointer here too, at line 1839.
+                SetName(clone.get(), nodeName);  // NOTE: original names the model before it asks whether there is one
+                // Without a model there are no animations to wait for.
                 attach = true;
                 if (clone) {
                     attach = !CreateBackgroundSimpleManager(castingArt->GetModel(), clone.get(), 0);

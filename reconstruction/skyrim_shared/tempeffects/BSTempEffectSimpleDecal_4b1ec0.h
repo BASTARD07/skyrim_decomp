@@ -14,7 +14,7 @@
 // AddDecal: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // AddEffect, AttachObjectToList, AttachBSFadeNode, CreateNodeInstance, a_effect, a_secondary, a_fadeNode, a_skinned, a_parent: GUESS(low); as in merged headers that name the same addresses
 // g_decalManager21a3df8, g_processLists219e570, g_shadowSceneNode20d68b0, g_updateTime219e5f0, g_unk20b2f10, NiRTTI_21a3e10: GUESS(low); as in merged headers
-// Function4b2320, Function4b0dc0, a_geometry, a_textureSet, a_blend: GUESS(low); as in the merged units of those functions
+// Function4b2320, Function4b0dc0, a_geometry, a_textureSet, a_blend: GUESS(low)
 // BSTempEffectNiPtrArray: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); src/f4staging/f4blk_140f10000_9_o2.cpp:1508
 // BSTArray, AddUninitialized, RemoveAll, MoveItems, AddFrom: from the included bscore/BSTArray_ce0980.h, labelled there
 // Append, RemoveAt, a_index, index, g_fadingDecals31eca78, g_fadingDecalCount31eca70, g_permanentDecals31eca90: GUESS(low)

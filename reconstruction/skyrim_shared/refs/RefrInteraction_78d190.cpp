@@ -58,9 +58,7 @@ void RefrInteraction::LoadGame(BGSLoadGameBuffer* a_buffer)
 
     if (interaction && interaction->LoadGameImpl(a_buffer) && actorHandle.handle && targetHandle.handle) {
         interaction->synced = isSynced;
-        RefrInteraction& loaded = *interaction;
-        loaded.handle14 = actorHandle;
-        loaded.handle10 = targetHandle;
+        interaction->SetHandles(actorHandle, targetHandle);
         BSPointerHandleSmartPointer<HandleManager18ff80<Actor>> actorPtr(actorHandle);
         if (actorPtr) {
             actorPtr->extraList.SetInteractionData(interaction);

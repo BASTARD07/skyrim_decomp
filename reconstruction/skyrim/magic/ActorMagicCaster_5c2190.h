@@ -25,7 +25,7 @@
 // RefAttachTechniqueInput::AttachNodes, RunCollisionCommandE, ActorMagicCaster::Function5c0cd0: GUESS(low); as in skyrim/magic/ActorMagicCaster_5c08e0.h
 // BGSArtObject, BGSArtObjectCloneTask, IOManager, FixedStrings, FixedStrings::GetSingleton, magicLeft, magicRight, magicOther: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views
 // CollisionFilter, layerAndFlags, systemGroup, GetCollisionFilterInfo: GUESS(low); as in the merged unit skyrim/papyrus/ObjectReference_a47cb0.h
-// NamedNode_5c2190, NamedNode_5c2190::SetName, a_name: GUESS(low) STANDIN; SetName as in gamebryo/nimain/NiNode_ee1330.h
+// SetName, a_name: GUESS(low); as NiAVObject::SetName in the merged gamebryo/nimain/NiAVObject.cpp
 // Function150db0, Function5564d0, Function5564e0, Function556500, g_ioManager331f570: GUESS(low); names as in the merged units for these addresses
 // refCount, state, clone, unk10, unk000, unk1C, unk3C, unkD8, a_task, a_art, a_wait, a_actor, a_spell, a_root, a_model, a_bit, a_object, a_option, a_intoChildren, a_force, source, spellLight, node, created: GUESS(low)
 // AttachArtNodes, kCloneRequested, kWaitingForArt, kInterruptWaiting, kProcessHigh, CastingFlags::Set: GUESS(low)
@@ -61,12 +61,8 @@ public:
 };
 static_assert(offsetof(FixedStrings, magicLeft) == 0x278, "FixedStrings::magicLeft offset");
 
-// A scene node with a name; the included NiNode lacks this function.
-class NamedNode_5c2190 : public NiNode
-{
-public:
-    void SetName(const BSFixedString& a_name);  // callee at 0xeeac80
-};
+// Gives a scene object its name.
+void SetName(NiAVObject* a_object, const BSFixedString& a_name);  // callee at 0xeeac80; a member of the object in its merged unit, free here because the included class does not declare it
 
 // Art that effects and casters show. Partial view: the bases after the model are left out.
 class BGSArtObject :
