@@ -72,13 +72,13 @@ public:
 static_assert(sizeof(BSString) == 0x10, "BSString size");
 
 // A part of a form that names a texture file.
-class TESTexture
+class TESTexture : public BaseFormComponent
 {
 public:
-    virtual ~TESTexture();                                       // 00
-    virtual void          InitializeDataComponent();             // 01
-    virtual void          ClearDataComponent();                  // 02
-    virtual void          CopyComponent(TESTexture* a_rhs);      // 03
+    ~TESTexture() override;                                      // 00
+    void                  InitializeDataComponent() override;    // 01
+    void                  ClearDataComponent() override;         // 02
+    void                  CopyComponent(BaseFormComponent* a_rhs) override;  // 03
     virtual std::uint32_t GetMaxAllowedSize();                   // 04
     virtual const char*   GetAsNormalFile(BSString& a_out) const;  // 05
     virtual const char*   GetDefaultPath() const;                // 06

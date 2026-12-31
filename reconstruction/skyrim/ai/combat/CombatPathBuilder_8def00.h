@@ -15,7 +15,7 @@
 // CombatPathBuilder and its members: declared in the included header, where the function is Function8def00; the sibling calls it FindCloseEdges
 // ArrayQuickSortFunctor, ArrayQuickSort, ArrayQuickSortRecursive, ArrayPartitionRecursive, FindSorted, SortedFind, Remove, IndexOf, RemoveAt, BSTArrayIterator, FindClosestEdges, NavmeshPointer: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // Pathing, BSPathing: STANDIN EXE_RTTI; partial views as in the merged skyrim_shared/pathfinding/Pathing_4dad80.h
-// NavmeshArray, kNotFound, MoveItems, SwapPointers, IteratorAt, Function4daaa0, g_pathing31df208, g_pathing31ec8d8, item, order, saved, unk08, unk10, low, high, middle, last, pivot, found, foundIndex, index and the parameters: GUESS(low)
+// NavmeshArray, kNotFound, MoveItems, SwapPointers, IteratorAt, Function4daaa0, g_pathing31df208, g_pathing31ec8d8, item, order, saved, unk08, unk10, low, high, middle, pivot, found, foundIndex, index and the parameters: GUESS(low)
 #pragma once
 
 #include <cstddef>

@@ -15,7 +15,7 @@
 // REFREventCallbacks, IEventCallback, SceneResultsCallBack: EXE_RTTI; declared again because the merged bsscript/ConcreteEventCallbackFactory_3a5e40.h has the body of operator new, which this function calls
 // BSIntrusiveRefCounted, BSIntrusiveRefCounted::_refCount: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); declared again because the merged bscore/BSIntrusiveRefCounted.h does not start the count
 // Slot01, Slot02, Slot03, Slot04: GUESS(low); as in the merged bsscript/ConcreteEventCallbackFactory_3a5e40.h
-// SceneResultsCallBack::sceneID (unk10 in the merged ConcreteEventCallbackFactory_3a5e40.h), a_sceneID, a_size, a_actorID, sceneActors, actor, last, callback, CanActorsRunSceneFunctor::scene, CanActorsRunSceneFunctor::kContinue: GUESS(low)
+// SceneResultsCallBack::sceneID (unk10 in the merged ConcreteEventCallbackFactory_3a5e40.h), a_sceneID, a_size, a_actorID, sceneActors, actor, callback, CanActorsRunSceneFunctor::scene, CanActorsRunSceneFunctor::kContinue: GUESS(low)
 // TESSceneEvent, BSTEventSource, ScriptEventSourceHolder: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) EXE_RTTI; partial views, as in the merged BGSScene_3a8320.h
 // BSTEventSource::SendEvent, sinks, pendingRegisters, pendingUnregisters, lock, notifying, a_event: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // GetScriptEventSourceHolder, TESQuest::QRunning: CRASHLOGGER_PDB(59818@2026.10.24)
