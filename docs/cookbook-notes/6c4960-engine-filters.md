@@ -4,19 +4,19 @@
 
 - Function: 0x6c4960 Actor::GetRegenRate6c4960
 - Label: GUESS(low)
-- Outcome: fixed
+- Outcome: unsolved
 - Cause: register-allocation
 - Best score: 675/675 (aligned_matching_bytes)
-- Attempts: 7
+- Attempts: 8
 
 ## What differed
 
-The same size still left initial values scheduled differently and the player comparison reversed.
+Only the redundant multiplier check gave a full match. Without the test 437/675 bytes matched.
 
 ## Spellings tried that did not help
 
-Both FP modes, swapped scaling terms and several placements of the combat multiplier.
+Both FP modes, swapped scaling terms and several placements of the combat multiplier. Removed the last sentinel check.
 
 ## Spelling that fixed it
 
-Use fast FP, keep the base before querying the class, test flags by bit index and declare the multiplier after the two amounts.
+Unsolved. Every case with positive recovery already has a multiplier. Set aside under the dead-test rule.

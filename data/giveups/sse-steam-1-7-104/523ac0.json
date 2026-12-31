@@ -8,7 +8,7 @@
       "tried": [
         "Tried direct append, heap operator new, a typed handle pointer separate from the table value, and an ID wrapper."
       ],
-      "still_differs": "Best 568/665. Missing one store of the temporary ID. Array and lock spills are in different slots.",
+      "still_differs": "Best 568/665. The temporary ID has a shorter lifetime and the array and lock have different cleanup storage.",
       "suspected_cause": "Lifetime of the ID passed to AddUnchecked and exception cleanup storage.",
       "best_similarity": 85.41,
       "similarity_basis": "best aligned matching bytes over the task compares",

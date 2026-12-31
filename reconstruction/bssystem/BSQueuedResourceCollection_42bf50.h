@@ -103,6 +103,7 @@ class EntryHandle42bf50
 public:
     using Entry = typename Database::Entry;
 
+    // Start with no resource entry.
     EntryHandle42bf50() : entry(nullptr) {}
 
     // Takes the entry over.

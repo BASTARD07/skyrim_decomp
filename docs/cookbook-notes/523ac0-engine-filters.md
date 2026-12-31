@@ -11,7 +11,7 @@
 
 ## What differed
 
-Best 568/665. Missing one store of the temporary ID. Array and lock spills are in different slots.
+Best 568/665. The temporary ID has a shorter lifetime and the array and lock have different cleanup storage.
 
 ## Spellings tried that did not help
 
