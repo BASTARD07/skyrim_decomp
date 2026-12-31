@@ -25,7 +25,7 @@ std::uint32_t __stdcall WorkerEntry_10e52b0(void* a_worker)
             GetMonitorStream().Resize(shared.timerBufferSize);
         }
         worker.timerStart = GetMonitorStream().start;
-        MonitorStream_10e52b0& stream = GetMonitorStream();
+        hkMonitorStream_10e52b0& stream = GetMonitorStream();
         worker.timerEnd = stream.current;
 
         worker.wake.acquire();

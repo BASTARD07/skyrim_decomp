@@ -20,10 +20,11 @@ saved registers were still exchanged in the whole function.
 
 - The older compiler: it keeps the test, but no longer inlines the helpers in this unit.
 - A plain placement of one element with a placement form of our own: the test comes back, the second register does not.
-- A counted `for` loop around that placement: every instruction agrees, but the two saved registers are exchanged.
+- A counted `for` or `while` loop around that placement: every instruction agrees, but the two saved registers are exchanged.
 
 ## Spelling that fixed it
 
-Construct through a small helper that runs over a count of one with `do { ... } while (++i < a_count)`, and use a placement
-form of our own (a small struct holding the address) in place of the standard one. The loop disappears, its counter still
-takes a register while the compiler hands them out, and that puts the object in the right one. See `ElementPlace.h`.
+Give the element class its own placement `operator new`, as other Havok classes have: the compiler then keeps the null test.
+Construct through a helper for a row of elements, `if (count > 0) { do { ... } while (--count > 0); }`, the form the merged
+array helpers in `CombatSearchLocation_822d20.h` and `KeyArray_17ffd0.h` also have. Only loops that test at the end put the
+object in the right register. See `GeometryCollector_10abd30.h`.

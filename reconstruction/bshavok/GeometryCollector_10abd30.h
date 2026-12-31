@@ -2,6 +2,7 @@
 // Code origin: original reconstruction from the pinned image listing; the geometry classes come from the included headers.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // GeometryCollector_10abd30, GeometrySource, namePrefix, geometries, sources, userData, materialID, a_object: GUESS(low) STANDIN
+// ConstructElements, ExpandOne, a_place, a_first, a_count, a_array, element: GUESS(low)
 // NiAVObject, NiTriBasedGeom: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN; partial views, the merged declarations of them cannot be included beside the geometry data
 // NiAVObject::name: CRASHLOGGER_PDB(59818@2026.10.24); as in the merged NiAVObject_1054aa0.h
 // spModelData: CRASHLOGGER_PDB(59818@2026.10.24); as in the merged NiGeometry_f0abb0.h
@@ -57,10 +58,35 @@ enum class BSVisitControl : std::uint32_t
 struct GeometrySource
 {
     GeometrySource() : userData(0), materialID(0) {}
+    static void* operator new(std::size_t, void* a_place) { return a_place; }
 
     std::int32_t  userData;    // 00
     std::uint32_t materialID;  // 04
 };
+
+// Runs the default constructor on a row of elements.
+template <class T>
+inline void ConstructElements(T* a_first, std::int32_t a_count)
+{
+    if (a_count > 0) {
+        T* element = a_first;
+        do {
+            new (element) T;
+            ++element;
+        } while (--a_count > 0);
+    }
+}
+
+// Adds an element at the end of an array and answers it, for the caller to fill.
+template <class T>
+inline T& ExpandOne(hkArray<T>& a_array)
+{
+    if (a_array._size == (a_array._capacityAndFlags & hkArray<T>::kCapacityMask)) {
+        hkArrayUtil::_reserveMore(hkContainerHeapAllocator::getAllocator(), &a_array, sizeof(T));
+    }
+    ConstructElements(a_array._data + a_array._size, 1);
+    return a_array._data[a_array._size++];
+}
 
 // A visitor of scene objects. It takes the triangles of each mesh whose name begins with a given text.
 struct GeometryCollector_10abd30

@@ -7,8 +7,6 @@
 // Adapted bodies: PooledName_10abd30::StartsWith, after the merged bshavok/NiAVObject_1054aa0.h
 #include "GeometryCollector_10abd30.h"
 
-#include "ElementPlace.h"
-
 // Adds the triangles of a_object and a note of their source, when it is a mesh with a name that fits. The walk always goes on.
 BSVisitControl GeometryCollector_10abd30::operator()(NiAVObject* a_object)
 {

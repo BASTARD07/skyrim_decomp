@@ -2,7 +2,7 @@
 // Code origin: original reconstruction from the pinned image listing; the mesh classes come from the included header.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // EdgeMap_1150030, EdgeKey, Entry, Bucket, Table, Find, FindIndex, FindBucket, GetHash, GetVertexCode, GetLaneBits: GUESS(low)
-// vertices, key, unk10, value, entries, size, capacityAndFlags, buckets, numBuckets, unk0C, numEntries, table, products, a_edge, a_other, a_key, a_vertex, a_lane, kStartFactor, kEndFactor, kNotFound: GUESS(low)
+// vertices, key, unk10, value, entries, size, capacityAndFlags, buckets, numBuckets, unk0C, table, products, a_edge, a_other, a_key, a_vertex, a_lane, kStartFactor, kEndFactor, kNotFound: GUESS(low)
 // hkgpMeshBase, Edge, Vertex, isValid, start, end, m_source: declared and labelled in the included header
 #pragma once
 
@@ -98,7 +98,7 @@ public:
         Bucket*       buckets;     // 00
         std::uint32_t numBuckets;  // 08
         std::uint32_t unk0C;       // 0C
-        std::int32_t  numEntries;  // 10
+        std::int32_t  unk10;       // 10
     };
 
     void* Find(const hkgpMeshBase::Edge& a_edge) const;  // compared: 0x1150030

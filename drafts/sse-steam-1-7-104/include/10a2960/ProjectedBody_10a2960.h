@@ -6,7 +6,7 @@
 // motionState, inertiaAndMassInv, linearVelocity, angularVelocity: OBSERVED; names and offsets from the image's reflection data of hkpMotion
 // hkMotionState, hkVector4: declared and labelled in the included headers
 // hkMatrix3, col0, col1, col2: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN
-// GetInverseMass, IsPositive, a_value, unk000: GUESS(low)
+// unk000: GUESS(low)
 #pragma once
 
 #include <cstddef>
