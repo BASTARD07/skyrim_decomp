@@ -6,7 +6,7 @@
 // hkLifoAllocator: EXE_RTTI STANDIN; declared again because the merged views over hkReferencedObject_af3a50.h, in hkLifoAllocator_ace230.h and hkLifoAllocator_bf6460.h, leave out the base class and the later members
 // hkpBroadPhaseHandle, hkpTypedBroadPhaseHandle, hkpCdBody, hkpCollidable, hkpBroadPhaseHandlePair, hkpTypedBroadPhaseDispatcher: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN; declared again because hkpWorld_b5ded0.h, which has them, also defines hkpWorld, without this function
 // broadPhase, broadPhaseDispatcher, broadPhaseQuerySize, collidable, broadPhaseHandle, collisionFilterInfo, objectQualityType, ownerOffset, forceCollideOntoPpu, shapeSizeOnSpu, shape, shapeKey, motion, parent, userData, type: OBSERVED; names and offsets from the image's reflection data
-// hkpShape, hkpShapeModifier, hkMotionState, hkWorldOperation, Result, SetShape, UpdateShape, GetMotionState, world, id, a_shape, a_shapeModifier, hkClass, hkStatisticsCollector, hkArrayBase, hkAabbUint32, GetClassType, CalcContentStatistics, a_class: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// hkpShape, hkpShapeModifier, hkMotionState, hkWorldOperation, Result, SetShape, UpdateShape, GetMotionState, world, id, a_shape, a_shapeModifier, hkClass, hkStatisticsCollector, hkAabbUint32, GetClassType, CalcContentStatistics, a_class: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // BroadPhaseType, Capabilities, GetType, GetCapabilityDelegate, AddObject1, AddObject2, AddObjectBatch, RemoveObject, a_cap, a_object, a_aabb, a_pairsOut, a_addObjectList, a_addAabbList, a_newPairs, a_collector: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // Implementation, impl, SlabSize, Cur, End, FirstNonLifoEnd, CachedEmptySlab, SlabAllocator, LargeAllocator, InternalAllocator, BlockFree: CRASHLOGGER_PDB(59818@2026.10.24)
 // hkLocalArray: SIBLING(momusdigital/f3_decomp@f5bac1b5, CC0-1.0) STANDIN; the name and what it does, through hkpCharacterProxy_b9f720.h; declared again for the same reason
@@ -55,8 +55,6 @@ class hkpSimulation;
 class hkpCollisionDispatcher;
 struct hkpProcessCollisionInput;
 struct hkAabbUint32;
-template <class T>
-class hkArrayBase;
 
 namespace hkWorldOperation
 {
