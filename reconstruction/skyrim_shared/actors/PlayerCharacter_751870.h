@@ -1,86 +1,22 @@
 // Source exposure: mixed (community declarations; the pinned image listing; upstream sibling resemblance noted after drafting, not opened).
 // Code origin: original reconstruction from the pinned image listing; names as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// TESForm, TESForm::AddChange, TESObjectREFR, TESObjectREFR::Get3D2, TESObjectREFR::extraList, ExtraDataList, BSReadWriteLock, BSReadWriteLock::_writerThread, BSReadWriteLock::_lock, LockForWrite, UnlockForWrite, BSWriteLockGuard, NiAVObject, bhkCollisionObject, bhkRigidBody, hkpRigidBody, hkpMotion, Actor, Character, PlayerCharacter, PlayerCharacter::StartGrabObject, a_changeFlags, a_lock, a_type, a_ref: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// TESObjectREFR, TESObjectREFR::Get3D2, TESObjectREFR::extraList, ExtraDataList, BSReadWriteLock, BSReadWriteLock::_writerThread, BSReadWriteLock::_lock, LockForWrite, UnlockForWrite, BSWriteLockGuard, NiAVObject, bhkCollisionObject, bhkRigidBody, hkpRigidBody, hkpMotion, Actor, Character, PlayerCharacter, PlayerCharacter::StartGrabObject, a_lock, a_type, a_ref: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // ObjectRefHandle: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // RefPtr17ed00: STANDIN GUESS(low); local alias for the shared handle smart pointer
 // BSPointerHandleManagerInterface, BSPointerHandleSmartPointer, NiPointer, BSPointerHandle, BSHandleRefObject: from skyrim_shared/refs/BSPointerHandleLookup.h, labelled there
-// ExtraDataList::TestFlags172810, ExtraDataList::Function1719a0, ExtraDataList::Function157020, ExtraDataList::Function157020Locked, NiAVObject::Function405a50, bhkCollisionObject::GetRigidBody, bhkRigidBody::Slot00..Slot27, TESForm::Slot01..Slot3A, TESObjectREFR::Slot3B..Slot6F, hkpMotion::GetMass, PlayerCharacter::Function752630, GrabTargetHolder, g_grabTargetHolder31e0b70, g_maxGrabMass20a9548, g_grabStrength1b5bffc, unk00, unk04, unk08, unk10, unk30, unk90, unkA0, unk2B0, unk8D0, unk8D4, unkB04, unkB08, lock, handle, ref, obj3D, colObj, body, mass, guard, a_mask, a_player, a_arg2, a_arg3, a_arg4: GUESS(low)
+// ExtraDataList::TestFlags172810, ExtraDataList::Function1719a0, ExtraDataList::Function157020, ExtraDataList::Function157020Locked, NiAVObject::Function405a50, bhkCollisionObject::GetRigidBody, bhkRigidBody::Slot00..Slot27, TESObjectREFR::Slot3B..Slot6F, hkpMotion::GetMass, PlayerCharacter::Function752630, GrabTargetHolder, g_grabTargetHolder31e0b70, g_maxGrabMass20a9548, g_grabStrength1b5bffc, unk00, unk04, unk08, unk10, unk30, unk90, unkA0, unk2B0, unk8D0, unk8D4, unkB04, unkB08, lock, handle, ref, obj3D, colObj, body, mass, guard, a_mask, a_player, a_arg2, a_arg3, a_arg4: GUESS(low)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140390000_2_f4.cpp:423 resembles BSWriteLockGuard::BSWriteLockGuard (found by the origin check after drafting; not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1400e0000_4_f4.cpp:452 resembles BSWriteLockGuard::~BSWriteLockGuard (found by the origin check after drafting; not opened while drafting; nothing was adapted from it; CC0-1.0)
+// TESForm: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); this class and the types declared with it are labelled in the included skyrim_shared/forms/TESForm.h
+// TESForm::AddChange: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through skyrim_shared/forms/TESForm.h
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
 
 #include "../refs/BSPointerHandleLookup.h"
-
-class TESForm
-{
-public:
-    virtual ~TESForm();                             // 00
-    virtual void Slot01();                          // 01
-    virtual void Slot02();                          // 02
-    virtual void Slot03();                          // 03
-    virtual void Slot04();                          // 04
-    virtual void Slot05();                          // 05
-    virtual void Slot06();                          // 06
-    virtual void Slot07();                          // 07
-    virtual void Slot08();                          // 08
-    virtual void Slot09();                          // 09
-    virtual void AddChange(std::uint32_t a_changeFlags);  // 0A
-    virtual void Slot0B();                          // 0B
-    virtual void Slot0C();                          // 0C
-    virtual void Slot0D();                          // 0D
-    virtual void Slot0E();                          // 0E
-    virtual void Slot0F();                          // 0F
-    virtual void Slot10();                          // 10
-    virtual void Slot11();                          // 11
-    virtual void Slot12();                          // 12
-    virtual void Slot13();                          // 13
-    virtual void Slot14();                          // 14
-    virtual void Slot15();                          // 15
-    virtual void Slot16();                          // 16
-    virtual void Slot17();                          // 17
-    virtual void Slot18();                          // 18
-    virtual void Slot19();                          // 19
-    virtual void Slot1A();                          // 1A
-    virtual void Slot1B();                          // 1B
-    virtual void Slot1C();                          // 1C
-    virtual void Slot1D();                          // 1D
-    virtual void Slot1E();                          // 1E
-    virtual void Slot1F();                          // 1F
-    virtual void Slot20();                          // 20
-    virtual void Slot21();                          // 21
-    virtual void Slot22();                          // 22
-    virtual void Slot23();                          // 23
-    virtual void Slot24();                          // 24
-    virtual void Slot25();                          // 25
-    virtual void Slot26();                          // 26
-    virtual void Slot27();                          // 27
-    virtual void Slot28();                          // 28
-    virtual void Slot29();                          // 29
-    virtual void Slot2A();                          // 2A
-    virtual void Slot2B();                          // 2B
-    virtual void Slot2C();                          // 2C
-    virtual void Slot2D();                          // 2D
-    virtual void Slot2E();                          // 2E
-    virtual void Slot2F();                          // 2F
-    virtual void Slot30();                          // 30
-    virtual void Slot31();                          // 31
-    virtual void Slot32();                          // 32
-    virtual void Slot33();                          // 33
-    virtual void Slot34();                          // 34
-    virtual void Slot35();                          // 35
-    virtual void Slot36();                          // 36
-    virtual void Slot37();                          // 37
-    virtual void Slot38();                          // 38
-    virtual void Slot39();                          // 39
-    virtual void Slot3A();                          // 3A
-
-    std::uint8_t unk08[0x18];  // 08
-};
-static_assert(sizeof(TESForm) == 0x20, "TESForm size");
+#include "../forms/TESForm.h"
 
 class BSReadWriteLock
 {

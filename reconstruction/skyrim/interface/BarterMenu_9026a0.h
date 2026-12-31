@@ -4,27 +4,20 @@
 // BarterMenu, IMenu: EXE_RTTI STANDIN; it is a guess that the function belongs to the menu, since it rebuilds the list that the merged BarterMenu headers have at 30, for the merchant of g_handle3255bc4
 // BarterMenu::itemList, ItemList: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN
 // ItemList::Function904f70: GUESS(low); as in the merged skyrim/interface/ItemList_904150.h
-// TESForm, TESObjectREFR, ActorValueOwner, ActorValueOwner::GetActorValue, PlayerCharacter, GetInventoryChanges, InventoryChanges, TESDataHandler: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN; partial views
+// TESObjectREFR, ActorValueOwner, ActorValueOwner::GetActorValue, PlayerCharacter, GetInventoryChanges, InventoryChanges, TESDataHandler: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN; partial views
 // BarterMenu::Function9026a0, ItemList::Function902cf0, TESDataHandler::Function1c22f0, ItemOwner9026a0, merchantItems, GetMerchantItems: GUESS(low); a merged header calls the data handler's pointer at DB8 a region manager, here it is passed on as a list of items
 // merchant, isMerchant, kValue5D, kValue5E, HasValue, ActorPart98, a_*, owner, MerchantPointer, g_player3230778, g_dataHandler219ded8, g_handle3255bc4: GUESS(low)
 // NiPointer, BSPointerHandle, BSHandleRefObject, HandleManager18ff80, BSPointerHandleSmartPointer: from skyrim_shared/refs/BSPointerHandle_7ec1f0.h, labelled there
+// TESForm: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); this class and the types declared with it are labelled in the included skyrim_shared/forms/TESForm.h
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
 
 #include "skyrim_shared/refs/BSPointerHandle_7ec1f0.h"
+#include "../../skyrim_shared/forms/TESForm.h"
 
 class InventoryChanges;
-
-class TESForm
-{
-public:
-    virtual ~TESForm();  // 00
-
-    std::uint64_t unk08[3];  // 08
-};
-static_assert(sizeof(TESForm) == 0x20, "TESForm size");
 
 // A placed object.
 class TESObjectREFR :

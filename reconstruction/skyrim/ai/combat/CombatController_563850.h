@@ -4,12 +4,13 @@
 // Adapted bodies: CombatController::StartBehavior_563850 from momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1408a0000_2_o2.cpp (CC0-1.0)
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // CombatBehaviorTreeManager, CombatBehaviorTreeManager::GetSingleton, CombatBehaviorTreeManager::FindTree, CombatBehaviorController::Start: CRASHLOGGER_PDB(59818@2026.10.24)
-// CombatController, CombatController::behaviorController, CombatController::attackerHandle, CombatController::ignoringCombat, CombatController::handleCount, CombatController::cachedAttacker, TESForm, TESObjectREFR, Actor, ActorHandle, CombatBehaviorTree, CombatBehaviorTreeNode, CombatBehaviorController: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); only the parts used here are declared
+// CombatController, CombatController::behaviorController, CombatController::attackerHandle, CombatController::ignoringCombat, CombatController::handleCount, CombatController::cachedAttacker, TESObjectREFR, Actor, ActorHandle, CombatBehaviorTree, CombatBehaviorTreeNode, CombatBehaviorController: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); only the parts used here are declared
 // BSPointerHandle, BSPointerHandleManagerInterface, BSHandleRefObject, NiPointer: from skyrim_shared/refs/BSPointerHandleLookup.h, labelled there
 // CombatActorRef, CombatActorLock, CombatController::GetAttackerRef, Actor::Function6af250: the same local types and names as in the merged unit skyrim/ai/combat/CombatActorRef.h
 // CombatController::StartBehavior_563850, unk00 to unk43: GUESS(low); placeholders for the parts not used here and local names
 // CombatBehaviorTree::root: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // BSFixedString: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); declared and labelled in the included bscore/BSFixedString.h
+// TESForm: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); this class and the types declared with it are labelled in the included skyrim_shared/forms/TESForm.h
 #pragma once
 
 #include <cstddef>
@@ -17,15 +18,7 @@
 
 #include "../../../skyrim_shared/refs/BSPointerHandleLookup.h"
 #include "../../../bscore/BSFixedString.h"
-
-class TESForm
-{
-public:
-    virtual ~TESForm();  // 00
-
-    std::uint8_t unk08[0x18];  // 08
-};
-static_assert(sizeof(TESForm) == 0x20, "TESForm size");
+#include "../../../skyrim_shared/forms/TESForm.h"
 
 class TESObjectREFR : public TESForm, public BSHandleRefObject
 {

@@ -35538,6 +35538,7 @@ integrated source (`docs/verification.md`, "Stale acceptances and delta reviews"
 | `unmapped/support/Obj4ba6b0` | `Function4ba6b0` (GUESS) | `sse-steam-1-7-104` / `0x4ba6b0` / 3 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x4ba6b0.json` | matched | full | - |
 | `unmapped/support/FreeFunction_10c0e0` | `Function4bb680` (GUESS) | `sse-steam-1-7-104` / `0x4bb680` / 5 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x4bb680.json` | matched | full | - |
 | `unmapped/support/FreeFunction_10c0e0` | `Function4bb690` (GUESS) | `sse-steam-1-7-104` / `0x4bb690` / 5 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x4bb690.json` | matched | full | - |
+| `skyrim_shared/pathfinding/NavMesh_4b91d0` | `Function4bb6a0` (GUESS) | `sse-steam-1-7-104` / `0x4bb6a0` / 574 | `msvc-19.16.27054-o2-root-includes` | `reports/sse-steam-1-7-104/0x4bb6a0.json` | matched | full | - |
 | `skyrim_shared/pathfinding/NavMesh_4bb8f0` | `Function4bb8f0` (GUESS) | `sse-steam-1-7-104` / `0x4bb8f0` / 28 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x4bb8f0.json` | matched | full | - |
 | `skyrim_shared/pathfinding/NavMesh_4bb920` | `Function4bb920` (GUESS) | `sse-steam-1-7-104` / `0x4bb920` / 620 | `msvc-19.16.27054-o2-root-includes` | `reports/sse-steam-1-7-104/0x4bb920.json` | matched | full | - |
 | `unmapped/support/FreeFunction_4bbba0` | `Function4bbba0` (GUESS) | `sse-steam-1-7-104` / `0x4bbba0` / 600 | `msvc-19.16.27054-o2-root-includes` | `reports/sse-steam-1-7-104/0x4bbba0.json` | matched | full | - |

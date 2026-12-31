@@ -1,13 +1,14 @@
 // Source exposure: mixed (community headers; the image's run-time type information; sibling names and a Fallout 4 symbol file name through merged headers; the pinned image listing; sibling bodies named by the origin check only, not opened).
 // Code origin: original, from the pinned image listing; names as labelled in the header.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// TESUseWeaponPackageData, TESPackageData, TESObjectWEAP, TESForm: EXE_RTTI; Copy is in slot 1 of the table of TESUseWeaponPackageData
+// TESUseWeaponPackageData, TESPackageData, TESObjectWEAP: EXE_RTTI; Copy is in slot 1 of the table of TESUseWeaponPackageData
 // pAttackTarget, pTargetLocation, pWeapon and the members from bAlwaysHit to fVolleyWaitMax: SIBLING(fo4-private@1b765c70, author-permission); as in the merged TESUseWeaponPackageData_4a1770.h
 // PackageLocation, locType, rad, data, PackageTarget, targType, target, value: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // Function4a5d10, Function4a37a0, all parameters and the members not named above: GUESS(low)
 // Adapted bodies: none known. The origin check reports the bodies below as similar; none of those files was opened while drafting and nothing was adapted from them.
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140f50000_3_f4_mbstarray.cpp:32 resembles PackageTarget::operator new (operatornew in the origin check) (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140f50000_3_f4_mbstarray.cpp:24 resembles PackageLocation::operator new (operatornew in the origin check) (not opened while drafting; nothing was adapted from it; CC0-1.0)
+// TESForm: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); this class and the types declared with it are labelled in the included skyrim_shared/forms/TESForm.h
 #pragma once
 
 #include <cstddef>
@@ -15,12 +16,7 @@
 
 #include "bscore/MemoryManager.h"
 #include "skyrim/ai/GuardPackageData_7bbaf0.h"
-
-class TESForm
-{
-public:
-    virtual ~TESForm();  // 00
-};
+#include "../../skyrim_shared/forms/TESForm.h"
 
 class TESObjectWEAP : public TESForm
 {

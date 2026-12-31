@@ -11,10 +11,10 @@
 // BaseExtraList, BaseExtraList::data, BaseExtraList::presence, BaseExtraList::PresenceBitfield, ExtraDataList, ExtraDataList::_extraData, ExtraDataList::_lock: CRASHLOGGER_PDB(59818@2026.10.24); the list has a virtual destructor in this build, so it is 0x20 bytes
 // BSExtraData: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); named only
 // BSReadWriteLock: from bscore/BSReadWriteLock.h, labelled there
-// TESForm, TESForm::sourceFiles, TESForm::formFlags, TESForm::formID, TESForm::inGameFormFlags, TESForm::formType, TESForm::AddChange, FormType, FormType::ActorCharacter, TESObjectREFR, TESObjectREFR::extraList, Actor, Actor::currentProcess, Actor::PutCreatedPackage, PACKAGE_DATA, PACKAGE_DATA::packFlags, PACKAGE_DATA::packType, PACKAGE_DATA::interruptOverrideType, PACKAGE_DATA::maxSpeed, PACKAGE_DATA::foBehaviorFlags, PACKAGE_DATA::packageSpecificFlags, TESPackage, TESPackage::packData, TESPackage::packLoc, TESPackage::packTarg, TESPackage::procedureType, ObjectRefHandle: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views, only the members used here are declared
+// TESObjectREFR, TESObjectREFR::extraList, Actor, Actor::currentProcess, Actor::PutCreatedPackage, PACKAGE_DATA, PACKAGE_DATA::packFlags, PACKAGE_DATA::packType, PACKAGE_DATA::interruptOverrideType, PACKAGE_DATA::maxSpeed, PACKAGE_DATA::foBehaviorFlags, PACKAGE_DATA::packageSpecificFlags, TESPackage, TESPackage::packData, TESPackage::packLoc, TESPackage::packTarg, TESPackage::procedureType, ObjectRefHandle: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views, only the members used here are declared
 // PackageLocation: CRASHLOGGER_PDB(59818@2026.10.24); named with its one callee
 // AIProcess::CreateFollowforEscort, AIProcess::SetTarget, AIProcess::SavePackageToExtraData, AIProcess::SetTarget_MiddleHigh: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); the sibling calls the class AIProcess, here ActorProcess
-// TESForm::AsActor, PackageLocation::SetRadius, PackageTarget, PackageTarget::SetTargType, PackageTarget::SetTargReference, PackageTarget::SetTargValue, PackageTarget::GetTargValue, TESPackage::CreatePackage, TESPackage::SetPackType, TESPackage::SetPackageLocation, TESPackage::SetPackageTarget, TESPackage::CopyAllFlags, TESPackage::GetIsCreated, Actor::IsInSittingSleepingState, Actor::StandUp, Actor::AddFollower: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
+// PackageLocation::SetRadius, PackageTarget, PackageTarget::SetTargType, PackageTarget::SetTargReference, PackageTarget::SetTargValue, PackageTarget::GetTargValue, TESPackage::CreatePackage, TESPackage::SetPackType, TESPackage::SetPackageLocation, TESPackage::SetPackageTarget, TESPackage::CopyAllFlags, TESPackage::GetIsCreated, Actor::IsInSittingSleepingState, Actor::StandUp, Actor::AddFollower: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // ExtraDataList::SetPackageExtra: SYMBOLS(tesv-2013-map); from the merged skyrim_shared/extradata/ExtraDataList_161610.h
 // TESPackage::GetEscortFollowDistance: CRASHLOGGER_PDB(59818@2026.10.24)
 // TESPackage::GetPackageLocation, TESPackage::GetPackageTarget, ActorProcess::SetTimeStamp, ActorProcess::GetTarget, ActorProcess::GetLowProcessFlag, ActorPackage::ClearPackageData, ExtraDataList::GetPackageData, ExtraDataList::SetPackageData, GetRefHandle240f50: GUESS(low)
@@ -23,6 +23,9 @@
 // g_player3230778, g_hour3244174, g_day3244178, g_year324417c, g_month20b6ec8: GUESS(low); the names the merged units use
 // TargetPointer6e9350, currentTarget, packageData, Unk*, unk*, a_* parameter names: GUESS(low)
 // HandleManager17ebe0, NiPointer, BSPointerHandle, BSPointerHandleSmartPointer, BSHandleRefObject: from skyrim_shared/refs/BSPointerHandleLookup.h, labelled there
+// TESForm::AsActor: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); the sibling uses the same name
+// TESForm: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); this class and the types declared with it are labelled in the included skyrim_shared/forms/TESForm.h
+// TESForm::formType, TESForm::AddChange, FormType, FormType::ActorCharacter: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through skyrim_shared/forms/TESForm.h
 #pragma once
 
 #include <cstddef>
@@ -30,6 +33,7 @@
 
 #include "../../bscore/BSReadWriteLock.h"
 #include "../../skyrim_shared/refs/BSPointerHandleLookup.h"
+#include "../../skyrim_shared/forms/TESForm.h"
 
 class Actor;
 class ActorProcess;
@@ -54,88 +58,6 @@ extern float        g_hour3244174;    // data at 0x3244174
 extern std::int8_t  g_day3244178;     // data at 0x3244178
 extern std::int32_t g_year324417c;    // data at 0x324417c
 extern std::int32_t g_month20b6ec8;   // data at 0x20b6ec8
-
-enum class FormType : std::uint8_t
-{
-    ActorCharacter = 0x3E,
-};
-
-class TESForm
-{
-public:
-    virtual ~TESForm();  // 00
-    virtual void Unk01();  // 01
-    virtual void Unk02();  // 02
-    virtual void Unk03();  // 03
-    virtual void Unk04();  // 04
-    virtual void Unk05();  // 05
-    virtual void Unk06();  // 06
-    virtual void Unk07();  // 07
-    virtual void Unk08();  // 08
-    virtual void Unk09();  // 09
-    virtual void AddChange(std::uint32_t a_changeFlags);  // 0A
-
-    virtual void Unk0B();  // 0B
-    virtual void Unk0C();  // 0C
-    virtual void Unk0D();  // 0D
-    virtual void Unk0E();  // 0E
-    virtual void Unk0F();  // 0F
-    virtual void Unk10();  // 10
-    virtual void Unk11();  // 11
-    virtual void Unk12();  // 12
-    virtual void Unk13();  // 13
-    virtual void Unk14();  // 14
-    virtual void Unk15();  // 15
-    virtual void Unk16();  // 16
-    virtual void Unk17();  // 17
-    virtual void Unk18();  // 18
-    virtual void Unk19();  // 19
-    virtual void Unk1A();  // 1A
-    virtual void Unk1B();  // 1B
-    virtual void Unk1C();  // 1C
-    virtual void Unk1D();  // 1D
-    virtual void Unk1E();  // 1E
-    virtual void Unk1F();  // 1F
-    virtual void Unk20();  // 20
-    virtual void Unk21();  // 21
-    virtual void Unk22();  // 22
-    virtual void Unk23();  // 23
-    virtual void Unk24();  // 24
-    virtual void Unk25();  // 25
-    virtual void Unk26();  // 26
-    virtual void Unk27();  // 27
-    virtual void Unk28();  // 28
-    virtual void Unk29();  // 29
-    virtual void Unk2A();  // 2A
-    virtual void Unk2B();  // 2B
-    virtual void Unk2C();  // 2C
-    virtual void Unk2D();  // 2D
-    virtual void Unk2E();  // 2E
-    virtual void Unk2F();  // 2F
-    virtual void Unk30();  // 30
-    virtual void Unk31();  // 31
-    virtual void Unk32();  // 32
-    virtual void Unk33();  // 33
-    virtual void Unk34();  // 34
-    virtual void Unk35();  // 35
-    virtual void Unk36();  // 36
-    virtual void Unk37();  // 37
-    virtual void Unk38();  // 38
-    virtual void Unk39();  // 39
-    virtual void Unk3A();  // 3A
-
-    Actor* AsActor();
-
-    void*         sourceFiles;      // 08
-    std::uint32_t formFlags;        // 10
-    std::uint32_t formID;           // 14
-    std::uint16_t inGameFormFlags;  // 18
-    FormType      formType;         // 1A
-    std::uint8_t  unk1B;            // 1B
-    std::uint32_t unk1C;            // 1C
-};
-static_assert(offsetof(TESForm, formType) == 0x1A, "TESForm::formType offset");
-static_assert(sizeof(TESForm) == 0x20, "TESForm size");
 
 // Where a package takes place.
 class PackageLocation

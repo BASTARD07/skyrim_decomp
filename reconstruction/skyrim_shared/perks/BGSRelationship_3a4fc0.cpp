@@ -6,6 +6,7 @@
 // 0x3a4fc0 BGSRelationship::LoadGame
 // CI hash: 0x3a4fc0 ?LoadGame@BGSRelationship@@UEAAXPEAVBGSLoadFormBuffer@@@Z
 #include "BGSRelationship_3a4fc0.h"
+#include "../forms/BGSLoadFormBuffer_1e5770.h"
 
 // Reads the relationship back from a saved game. One that the game made while running names its characters there and is
 // registered again.

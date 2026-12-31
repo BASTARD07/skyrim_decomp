@@ -4,15 +4,15 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_140843de0.cpp:252 resembles BSTSmallArray::operator[] (named by the origin check; not opened for this change; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140da0000_e_o2.cpp:346 resembles Actor::GetProcessLevel (named by the origin check; not opened for this change; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_140d9f8b0.cpp:534 resembles Actor::ForEachMagicCaster (named by the origin check; not opened for this change; nothing was adapted from it; CC0-1.0)
-// Actor, TESForm, TESObjectREFR, TESNPC, TESBoundObject, SpellItem, MagicItem, BGSDialogueBranch, MagicTarget, ActorValueOwner, ActorState, ActorValueStorage, LocalMap, Modifiers, AIProcess, ProcessLists, CombatController, MovementControllerNPC, BGSSaveLoadGame, BGSSaveFormBuffer: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views, only what this function uses is declared
+// Actor, TESObjectREFR, TESNPC, TESBoundObject, SpellItem, MagicItem, BGSDialogueBranch, MagicTarget, ActorValueOwner, ActorState, ActorValueStorage, LocalMap, Modifiers, AIProcess, ProcessLists, CombatController, MovementControllerNPC, BGSSaveLoadGame, BGSSaveFormBuffer: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views, only what this function uses is declared
 // SaveLoadMagicCasterVisitor, SaveGameMagicCasterVisitor: EXE_RTTI; stand-ins for the classes the run-time type information calls SaveLoadMagicCasterVisitor and SaveGameMagicCasterVisitor
 // AIProcess::SaveGame, hourLastProcessed, dateLastProcessed: CRASHLOGGER_PDB(59818@2026.10.24)
-// TESForm::SaveGame, TESObjectREFR::SaveGame, Actor::SaveGame: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); virtual slot 0x0E of forms
+// TESObjectREFR::SaveGame, Actor::SaveGame: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); virtual slot 0x0E of forms
 // ActorState::SaveGame, MovementControllerNPC::SaveGame, CombatController::SaveGame, ActorValueStorage::SaveGame: GUESS(low) SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); chosen here, and the sibling has the same names; these parts write themselves to the same buffer
 // Modifiers::SaveGame: GUESS(low); named like the other parts
 // SaveDataEndian, SaveForm, SavePowerCooldowns: CRASHLOGGER_PDB(59818@2026.10.24); that source has the first two in the base of the buffer class
 // GetSystemTimeClock, GetKiller, addedSpells: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// criticalStage, currentProcess, myKiller, checkMyDeadBodyTimer, voiceTimer, underWaterTimer, thiefCrimeStamp, actionValue, timerOnAction, movementController, combatController, emotionType, emotionValue, intimidateBribeDayStamp, selectedSpells, selectedPower, boolFlags, avStorage, exclusiveBranch, healthModifiers, magickaModifiers, staminaModifiers, voicePointsModifiers, lastUpdate, lastSeenTime, soundCallBackSet, boolBits, updateTargetTimer, race, equippedWeight, biped, OBJ_REFR, OBJ_REFR::objectReference, weight, processLevel, sourceFiles, formFlags, formID, inGameFormFlags, formType, fileOffset, originalRace, faceNPC, height, OBJ_REFR::angle, OBJ_REFR::location, TESObjectREFR::data, parentCell, loadedData, refScale, modelState, preDestroyed, postUpdateDispelList, MagicTarget::flags, actorState1, actorState2, middleLow, middleHigh, high, cachedValues, numberItemsActivate, essentialDownTimer, deathTime, trackedDamage, lowProcessFlags, saveLoadChanges, BGSSaveLoadGame::flags, currentMinorVersion, actorValues, entries, baseValues, ActorValueStorage::modifiers, dialogueItemTarget, currentCombatTarget, editorLocCoord, editorLocRot, editorLocForm, editorLocation, actorMover, vendorFaction, calculateVendorFactionTimer, magicCasters, armorRating, armorBaseFactorSum: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// criticalStage, currentProcess, myKiller, checkMyDeadBodyTimer, voiceTimer, underWaterTimer, thiefCrimeStamp, actionValue, timerOnAction, movementController, combatController, emotionType, emotionValue, intimidateBribeDayStamp, selectedSpells, selectedPower, boolFlags, avStorage, exclusiveBranch, healthModifiers, magickaModifiers, staminaModifiers, voicePointsModifiers, lastUpdate, lastSeenTime, soundCallBackSet, boolBits, updateTargetTimer, race, equippedWeight, biped, OBJ_REFR, OBJ_REFR::objectReference, weight, processLevel, fileOffset, originalRace, faceNPC, height, OBJ_REFR::angle, OBJ_REFR::location, TESObjectREFR::data, parentCell, loadedData, refScale, modelState, preDestroyed, postUpdateDispelList, MagicTarget::flags, actorState1, actorState2, middleLow, middleHigh, high, cachedValues, numberItemsActivate, essentialDownTimer, deathTime, trackedDamage, lowProcessFlags, saveLoadChanges, BGSSaveLoadGame::flags, currentMinorVersion, actorValues, entries, baseValues, ActorValueStorage::modifiers, dialogueItemTarget, currentCombatTarget, editorLocCoord, editorLocRot, editorLocForm, editorLocation, actorMover, vendorFaction, calculateVendorFactionTimer, magicCasters, armorRating, armorBaseFactorSum: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // TESObjectCELL, TESRace: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); declared only
 // permanent, temporary, damage: GUESS(low); the community header has one array of three here, numbered by kPermanent, kTemporary and kDamage
 // extraData, extraPresence: GUESS(low); the first two members of the extra data list
@@ -30,12 +30,15 @@
 // g_processLists219e570_699230, g_saveLoadGame3223e18_699230: GUESS(low); globals named by address, as in the merged units
 // Slot01 through Slot0D, unk*: GUESS(low); undeclared virtual functions and unknown ranges
 // savedForm, number, elementSize, unused, bits, bit, casterVisitor, casterIndex, proceed: GUESS(low); parameter and local names
+// TESForm: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); this class and the types declared with it are labelled in the included skyrim_shared/forms/TESForm.h
+// TESForm::SaveGame: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); virtual slot 0x0E of forms; through skyrim_shared/forms/TESForm.h
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
 
 #include "skyrim_shared/refs/BSPointerHandleLookup.h"
+#include "../forms/TESForm.h"
 
 class Actor;
 class TESObjectCELL;
@@ -47,35 +50,6 @@ inline bool IsSet_699230(std::uint32_t bits, std::uint32_t bit)
 {
     return ((bits >> bit) & 1) != 0;
 }
-
-class TESForm
-{
-public:
-    virtual ~TESForm();  // 00
-    virtual void Slot01();  // 01
-    virtual void Slot02();  // 02
-    virtual void Slot03();  // 03
-    virtual void Slot04();  // 04
-    virtual void Slot05();  // 05
-    virtual void Slot06();  // 06
-    virtual void Slot07();  // 07
-    virtual void Slot08();  // 08
-    virtual void Slot09();  // 09
-    virtual void Slot0A();  // 0A
-    virtual void Slot0B();  // 0B
-    virtual void Slot0C();  // 0C
-    virtual void Slot0D();  // 0D
-    virtual void SaveGame(BGSSaveFormBuffer* buffer);  // 0E
-
-    void*         sourceFiles;      // 08
-    std::uint32_t formFlags;        // 10
-    std::uint32_t formID;           // 14
-    std::uint16_t inGameFormFlags;  // 18
-    std::uint8_t  formType;         // 1A
-    std::uint8_t  unk1B;            // 1B
-    std::uint32_t unk1C;            // 1C
-};
-static_assert(sizeof(TESForm) == 0x20, "form size");
 
 class TESBoundObject : public TESForm
 {

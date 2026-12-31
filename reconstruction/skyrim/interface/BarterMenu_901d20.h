@@ -4,30 +4,20 @@
 // Adapted bodies: the compared body, from its twin 0x945050 (skyrim/interface/InventoryMenu_945050.cpp)
 // BarterMenu: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN; partial view; that the function belongs to it is a guess, from the merchant that it names
 // BarterMenu::Function901d20, HandleManager18ff80, value_type, a_handle, a_out, g_methodName196f5b8: GUESS(low)
-// TESObjectREFR, TESObjectREFR::GetDisplayFullName, TESForm, PlayerCharacter: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN
+// TESObjectREFR, TESObjectREFR::GetDisplayFullName, PlayerCharacter: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN
 // TESObjectREFR::GetReferenceName: COMMUNITY(meh321/AddressLibraryDatabase@0379cb6, permission); the name merged units use
-// TESForm::unk08, TESForm::unk10, TESForm::unk18, g_merchant3255bc4, g_player3230778: GUESS(low)
+// g_merchant3255bc4, g_player3230778: GUESS(low)
 // BSHandleRefObject, BSPointerHandle, BSPointerHandleLookup, BSPointerHandleSmartPointer, NiPointer: from skyrim_shared/refs/BSPointerHandleLookup.h, labelled there
 // IMenu, FxResponseArgsList, FxDelegate, Function9404e0: from skyrim/interface/FreeFunction_9404e0.h and IMenu_945050.h, labelled there
+// TESForm: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); this class and the types declared with it are labelled in the included skyrim_shared/forms/TESForm.h
 #pragma once
 
 #include <cstddef>
-#include <cstdint>
 
 #include "skyrim/interface/FreeFunction_9404e0.h"
 #include "skyrim/interface/IMenu_945050.h"
 #include "skyrim_shared/refs/BSPointerHandleLookup.h"
-
-class TESForm
-{
-public:
-    virtual ~TESForm();  // 00
-
-    std::uint64_t unk08;  // 08
-    std::uint64_t unk10;  // 10
-    std::uint64_t unk18;  // 18
-};
-static_assert(sizeof(TESForm) == 0x20, "TESForm size");
+#include "../../skyrim_shared/forms/TESForm.h"
 
 class TESObjectREFR : public TESForm, public BSHandleRefObject
 {
