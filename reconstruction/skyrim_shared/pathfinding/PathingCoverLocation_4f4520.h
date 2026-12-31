@@ -4,9 +4,11 @@
 // PathingCoverLocation: EXE_RTTI CRASHLOGGER_PDB(59818@2026.10.24)
 // BSPathingLocation, BSPathingCell: CRASHLOGGER_PDB(59818@2026.10.24)
 // NiPoint3: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through skyrim_shared/pathfinding/BSPathingLocation.h
-// BSPathingLocation::Function11b6cf0, a_location: GUESS(low); the name of the merged unit skyrim_shared/pathfinding/BSPathingLocation_11b66b0.h
+// BSPathingLocation::Function11b6cf0: GUESS(low); the name of the merged unit skyrim_shared/pathfinding/BSPathingLocation_11b66b0.h
+// a_location: GUESS(low); for the draft of this unit
 // PathingCellPtr, CoverPathing, CoverPathing::Function4dae30, ::Function4daf00, g_pathing_31df208, CoverActor, CoverActor::unk00, CoverActor::position: GUESS(low) STANDIN
-// PathingCoverLocation::unk38 to ::unk60, a_actor, a_position, a_source, a_cell: GUESS(low)
+// PathingCoverLocation::unk38 to ::unk60, a_actor, a_position, a_source: GUESS(low)
+// CoverPathing::Function4dae30::a_cell, CoverPathing::Function4daf00::a_cell: GUESS(low)
 // BSNavmeshInfo, BSPathingLocation::location, BSPathingLocation::navMeshInfo, BSPathingLocation::navMeshInfoArray, BSPathingLocation::pathingCell, BSPathingLocation::triangle, BSPathingLocation::flags, BSPathingLocation::clientData: CRASHLOGGER_PDB(59818@2026.10.24); as in the merged header skyrim_shared/pathfinding/BSPathingLocation_11b66b0.h
 // BSNavmeshInfoArray, BSPathingLocation::unk0C, BSPathingLocation::unk2C: GUESS(low)
 #pragma once

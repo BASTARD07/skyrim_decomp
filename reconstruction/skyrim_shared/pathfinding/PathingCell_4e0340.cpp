@@ -9,6 +9,7 @@
 constexpr std::uint8_t kWorldSpaceFormType = 0x47;
 constexpr std::uint8_t kCellFormType = 0x3C;
 
+// Finds the exterior cell in the world space that the pathing cell names; null when the form is not a world space.
 inline TESObjectCELL* GetWorldSpaceCell(PathingCell* a_cell)
 {
     TESForm* form = gPathing4e02f0->LookupForm(a_cell->pathingCellInfo.worldSpaceID);

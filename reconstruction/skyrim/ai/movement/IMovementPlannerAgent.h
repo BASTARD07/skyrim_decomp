@@ -7,7 +7,7 @@
 
 #include "IPipelineStageInterface.h"
 
-// These interfaces use the pipeline stage's destructor in slot 00.
+// The implicit destructor of each interface overrides slot 00 of the pipeline stage.
 class IMovementPlannerAgent : public IPipelineStageInterface
 {
 };
