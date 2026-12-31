@@ -10,7 +10,7 @@
 // pPatrolData, spPathRequest: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); as in the merged BGSProcedurePatrol_47a880.h and BGSProcedurePatrol_47ac50.h
 // IPackageData, BGSPackageDataBool: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) EXE_RTTI; as in the merged BGSProcedureBase_477d50.h
 // BGSNamedPackageData, NameAndFlags, QData: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); as in that header
-// PatrolActorPackageData, BGSProcedurePatrolExecState, BGSAIWorldLocation, BGSAIWorldLocationRefRadius: STANDIN EXE_RTTI; partial views
+// PatrolActorPackageData, BGSProcedurePatrolExecState, IAIWorldLocation, BGSAIWorldLocation, BGSAIWorldLocationRefRadius: STANDIN EXE_RTTI; partial views
 // Actor, currentProcess, TESObjectREFR, TESFurniture, ActorPackage, modifiedPackageFlag, BSPathingRequest: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views
 // DidPathingFail: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0); the name only
 // GetDistanceBetweenSquared: COMMUNITY(meh321/AddressLibraryDatabase@0379cb6, permission)
@@ -94,10 +94,14 @@ public:
 static_assert(offsetof(Actor, currentProcess) == 0xF8, "Actor::currentProcess offset");
 
 // A place that a package names.
-class BGSAIWorldLocation
+class IAIWorldLocation
 {
 public:
-    virtual ~BGSAIWorldLocation();  // 00, callee at 0x447a10
+    virtual ~IAIWorldLocation();  // 00, callee at 0x447a10
+};
+
+class BGSAIWorldLocation : public IAIWorldLocation
+{
 };
 
 // The surroundings of a reference.
