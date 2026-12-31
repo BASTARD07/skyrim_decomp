@@ -74811,6 +74811,7 @@ integrated source (`docs/verification.md`, "Stale acceptances and delta reviews"
 | `unmapped/support/FreeFunction_d3b270` | `Functiond3b270` (GUESS) | `sse-steam-1-7-104` / `0xd3b270` / 106 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0xd3b270.json` | matched | full | - |
 | `thirdparty/scaleform/GFxDisplayList_d3b2e0` | `Functiond3b2e0` (GUESS) | `sse-steam-1-7-104` / `0xd3b2e0` / 215 | `msvc-19.16.27054-o2-noeh` | `reports/sse-steam-1-7-104/0xd3b2e0.json` | matched | full | - |
 | `unmapped/support/DisplayListView_d3b3c0` | `Functiond3b3c0` (GUESS) | `sse-steam-1-7-104` / `0xd3b3c0` / 249 | `msvc-19.16.27054-o2-noeh-root-includes` | `reports/sse-steam-1-7-104/0xd3b3c0.json` | matched | full | - |
+| `unmapped/support/FreeFunction_d3b4c0` | `Functiond3b4c0` (GUESS) | `sse-steam-1-7-104` / `0xd3b4c0` / 502 | `msvc-19.16.27054-o2-noeh` | `reports/sse-steam-1-7-104/0xd3b4c0.json` | matched | full | - |
 | `thirdparty/scaleform/GFxDisplayList_d3aec0` | `Functiond3b6c0` (GUESS) | `sse-steam-1-7-104` / `0xd3b6c0` / 76 | `msvc-19.16.27054-o2-noeh-reconstruction` | `reports/sse-steam-1-7-104/0xd3b6c0.json` | matched | full | - |
 | `thirdparty/scaleform/Arrayd3b710_d3b710` | `Functiond3b710` (GUESS) | `sse-steam-1-7-104` / `0xd3b710` / 154 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0xd3b710.json` | matched | full | - |
 | `unmapped/support/Arrayd3b7b0` | `Functiond3b7b0` (GUESS) | `sse-steam-1-7-104` / `0xd3b7b0` / 187 | `msvc-19.16.27054-o2-noeh` | `reports/sse-steam-1-7-104/0xd3b7b0.json` | matched | full | - |
