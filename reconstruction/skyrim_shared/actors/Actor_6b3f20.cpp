@@ -5,6 +5,8 @@
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-reconstruction.json
 // 0x6b3f20 Actor::ProcessTracking
 // CI hash: 0x6b3f20 ?ProcessTracking@Actor@@QEAAXM@Z
+// 0x6b4ec0 Actor::Function6b4ec0
+// CI hash: 0x6b4ec0 ?Function6b4ec0@Actor@@QEAAXAEAV?$NiPointer@VTESObjectREFR@@@@@Z
 // maxDistance, controller, targetHandle, scene, scriptHandle, scriptTimer, defaultHandle, escorting, detection, faceData, target, targetActor, newTarget, event, lookAt, disabled, lifeState, baseObject, tracking, lookAhead, farthest, radius, outOfRange, strings, highestWeight, best, weight, actor: GUESS(low)
 #include "Actor_6b3f20.h"
 
@@ -26,7 +28,7 @@ inline void Actor::StopHeadTracking()
 }
 
 // Finds the actor nearby that draws the eye most; leaves the target alone when there is none.
-inline void Actor::Function6b4ec0(NiPointer<TESObjectREFR>& a_target)
+void Actor::Function6b4ec0(NiPointer<TESObjectREFR>& a_target)
 {
     float                                                               highestWeight = -1.0f;
     BSPointerHandleSmartPointer<BSPointerHandleManagerInterface<Actor>> best{ ActorHandle() };

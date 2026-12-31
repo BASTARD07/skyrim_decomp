@@ -26,6 +26,20 @@
         "kind": "draft",
         "ref": "drafts/sse-steam-1-7-104/d91f90.cpp"
       }
+    },
+    {
+      "category": "register-schedule",
+      "tried": [
+        "about 10 forms: a barrier or a volatile read passes, and neither is allowed"
+      ],
+      "still_differs": "without the barrier two instructions are swapped",
+      "suspected_cause": "the original reads the value through something the compiler may not move",
+      "model": "claude-code",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
     }
   ]
 }

@@ -1,0 +1,24 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x7e2e50",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "ray of a cone projectile, full match exists, not offered: first lane spread to all four before it is stored: matches, but the spread has no effect",
+        "first lane stored directly, by value, by reference or through a scalar struct: right size, one register differs",
+        "one lane accessor by template: 1176 of 1183 bytes; intrinsic that returns the first lane, or direct store into the point: 1153 bytes",
+        "point from three values, z first, lanes in locals: 1186 bytes; integer shuffle: 1181 bytes"
+      ],
+      "still_differs": "with the plain store the second lane is moved into another register than in the image",
+      "suspected_cause": "not known",
+      "model": "claude-opus-5-6",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

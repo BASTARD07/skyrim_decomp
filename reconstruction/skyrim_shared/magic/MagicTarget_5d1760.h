@@ -14,10 +14,16 @@
 // a_arg, targetKeyword, spell, State, state, value0, value1, unk10: GUESS(low)
 // a_spell as MagicItem**: OBSERVED; the function stores the functor's spell pointer through it
 // a_keyword as const BGSKeyword*: SYMBOLS(tesv-2013-map); the sibling-build functor constructor takes a const keyword pointer
+// Effect: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); declared as in skyrim_shared/magic/MagicItem_6d63e0.h
+// MagicItemTraversalFunctor::operator(): COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); declared as in skyrim/ai/combat/CombatThreatMap_864600.h
+// MagicItemFindFunctor::operator(): GUESS(low); the override of that slot, with the signature of the base class
+// MagicItemFindFunctor::MatchCondition: CRASHLOGGER_PDB(59818@2026.10.24); the name of the function that overrides it
+// MagicItemFindFunctor::Found, MagicItemFindFunctor::kNoIndex: GUESS(low); as in skyrim_shared/magic/MagicItem_151230.h
 #pragma once
 
 #include <cstdint>
 
+struct Effect;
 class ActiveEffect;
 class BGSKeyword;
 class MagicItem;
@@ -78,7 +84,8 @@ public:
     MagicItemTraversalFunctor() : state() {}
 
     // Destroys the functor.
-    virtual ~MagicItemTraversalFunctor() {}
+    virtual ~MagicItemTraversalFunctor() {}  // 00
+    virtual BSContainer::ForEachResult operator()(Effect* a_effect) = 0;  // 01
 
     State state;  // 08
 };
@@ -86,11 +93,20 @@ public:
 class MagicItemFindFunctor : public MagicItemTraversalFunctor
 {
 public:
+    // What the first state word holds until an effect has matched.
+    static constexpr std::uint32_t kNoIndex = 0xFFFFFFFF;
+
     // Clears unk10 and sets the first state word to all bits set.
     MagicItemFindFunctor() : unk10(0)
     {
-        state.value0 = 0xFFFFFFFF;
+        state.value0 = kNoIndex;
     }
+
+    // Tells whether an effect has matched.
+    bool Found() const { return state.value0 < kNoIndex; }
+
+    BSContainer::ForEachResult operator()(Effect* a_effect) override;  // 01, external: 0x152340
+    virtual bool MatchCondition(Effect* a_effect) = 0;  // 02
 
     std::uint32_t unk10;  // 10
 };
@@ -101,7 +117,7 @@ public:
     // Stores the keyword.
     explicit MagicItemFindKeywordFunctor(const BGSKeyword* a_keyword) : targetKeyword(a_keyword) {}
 
-    virtual bool MatchCondition(void* a_arg);
+    bool MatchCondition(Effect* a_arg) override;  // 02, external: 0x153250
 
     const BGSKeyword* targetKeyword;  // 18
 };

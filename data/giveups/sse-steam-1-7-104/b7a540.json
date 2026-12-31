@@ -18,6 +18,23 @@
       "best_code": {
         "kind": "none"
       }
+    },
+    {
+      "category": "control-flow",
+      "tried": [
+        "Sized each output array before cloning. The optional second constraint endpoint was looked up only when needed. The draft grew to 1341 bytes against 1320."
+      ],
+      "still_differs": "The draft saves the source earlier and reverses the branch around the optional endpoint. It also reads list sizes again after allocating temporary action storage and during traversal.",
+      "suspected_cause": "Check which action counts survive the allocation calls before changing the array constructor. The target carries those counts forward. This attempt fell well short of the earlier result.",
+      "best_similarity": 35.76,
+      "similarity_basis": "472/1320 aligned matching bytes in the best local comparison",
+      "model": "gpt-6.3-astra",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "note",
+        "ref": "docs/cookbook-notes/b7a540-physics-system-array.md"
+      }
     }
   ]
 }

@@ -26,20 +26,21 @@
           "/Gy",
           "/showIncludes"
         ],
-        "object_sha256": "a320c79a0356b1593e92be623fd829eed07772324a1a31e148dfdd48aef32301",
+        "object_sha256": "41ce54f6829c818406c253c34cde92c69c806f8dd724695f756027bf367f8420",
         "opened_equals_closure": true,
         "repository_files_opened": [
           "reconstruction/bscore/AutoMemContext.h",
           "reconstruction/bscore/BSSpinLock.h",
           "reconstruction/bscore/BSTArray_3aa130.h",
           "reconstruction/skyrim_shared/world/GarbageCollector_64e070.cpp",
-          "reconstruction/skyrim_shared/world/GarbageCollector_64e070.h"
+          "reconstruction/skyrim_shared/world/GarbageCollector_64e070.h",
+          "reconstruction/unmapped/support/NiPointer.h"
         ]
       }
     }
   },
   "ci_confirmation": {
-    "base_sha": "6b4c07f2b6007300bb46e139f126e280377d4d79",
+    "base_sha": "8b2a907fead456285ff29ecc7af6e191d5ddd4b9",
     "build_id": "sse-steam-1-7-104",
     "compiler_pins_sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf",
     "conclusion": "success",
@@ -50,7 +51,7 @@
       "machine": "maintainer-mac",
       "os": "macos"
     },
-    "head_sha": "6bf59c128283448293c92fe2f5b6f33a7720dde9",
+    "head_sha": "c7ff7737582e59999a276f1f1541b35460eb6252",
     "host_id": "github-windows-native",
     "job": "hash",
     "kind": "pr-check-hash",
@@ -63,10 +64,10 @@
     "recipe_sha256": "923a7ef7ea6d9792a66669014f059f40af29e111b065f2ae6b0a6835d7f4e838",
     "result": "hash-match",
     "run_attempt": 1,
-    "run_id": 53019403680,
+    "run_id": 53036638183,
     "rva": "0x64e780",
     "schema": 2,
-    "source_sha256": "19705f743c06670053db72359754a7eff0813ef6c17ed8330913e5cd8117b598",
+    "source_sha256": "a8cb7e19f624d7008d3137a20a211a97692c17344d65190567198e8468b9a76c",
     "status": "pass",
     "symbols": [
       "?AddCloneReserver@GarbageCollector_64e070@@QEAAXAEBU?$FilePointer_64e070@UBSCloneReserver_64e070@@@@@Z"
@@ -101,7 +102,7 @@
         "candidate": {
           "code_section_sha256": "710d705864e5ce419c46030fb2d23872db232825488f7484dfce0f27f370d01d",
           "code_sections": 3,
-          "object_sha256": "a320c79a0356b1593e92be623fd829eed07772324a1a31e148dfdd48aef32301"
+          "object_sha256": "41ce54f6829c818406c253c34cde92c69c806f8dd724695f756027bf367f8420"
         },
         "comparator": {
           "source_sha256": "6bf71d89b21ea1da2659302269501becec45984942f017f52a1b71d339d08e46",
@@ -183,7 +184,7 @@
         "result": "pass",
         "source": {
           "path": "reconstruction/skyrim_shared/world/GarbageCollector_64e070.cpp",
-          "source_revision": "19705f743c06670053db72359754a7eff0813ef6c17ed8330913e5cd8117b598"
+          "source_revision": "a8cb7e19f624d7008d3137a20a211a97692c17344d65190567198e8468b9a76c"
         },
         "symbol_map_sha256": "3910863f9da0e8d33e75d57eec1e95890a25601a9235f440ea7e7fe87954fa32",
         "target": {
@@ -196,14 +197,15 @@
   ],
   "source": {
     "compiled": "reconstruction/skyrim_shared/world/GarbageCollector_64e070.cpp",
-    "digest": "19705f743c06670053db72359754a7eff0813ef6c17ed8330913e5cd8117b598",
+    "digest": "a8cb7e19f624d7008d3137a20a211a97692c17344d65190567198e8468b9a76c",
     "digest_method": "tu-sha256-v2",
     "translation_unit": [
       "reconstruction/bscore/AutoMemContext.h",
       "reconstruction/bscore/BSSpinLock.h",
       "reconstruction/bscore/BSTArray_3aa130.h",
       "reconstruction/skyrim_shared/world/GarbageCollector_64e070.cpp",
-      "reconstruction/skyrim_shared/world/GarbageCollector_64e070.h"
+      "reconstruction/skyrim_shared/world/GarbageCollector_64e070.h",
+      "reconstruction/unmapped/support/NiPointer.h"
     ]
   },
   "submitter": "staff-member",

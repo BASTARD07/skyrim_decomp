@@ -1,0 +1,133 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "__CxxFrameHandler3": {
+      "rva": 22714324,
+      "size": null
+    },
+    "__std_terminate": {
+      "rva": 22714318,
+      "size": 6
+    },
+    "?FindEntryWithEffect@InventoryChanges@@QEAAPEAVInventoryEntryData@@PEAVEffectSetting@@@Z": {
+      "rva": 2314176,
+      "size": 475
+    },
+    "??_7FindByEffectSettingFunctor@@6B@": {
+      "rva": 25188984,
+      "size": null
+    },
+    "?GetContainer@TESObjectREFR@@QEBAPEAVTESContainer@@XZ": {
+      "rva": 3049056,
+      "size": null
+    },
+    "??_R0?AVAlchemyItem@@@8": {
+      "rva": 34454072,
+      "size": null
+    },
+    "??_R0?AVTESBoundObject@@@8": {
+      "rva": 34454144,
+      "size": null
+    },
+    "__RTDynamicCast": {
+      "rva": 22714330,
+      "size": null
+    },
+    "?Traverse@MagicItem@@QEBAXAEAVMagicItemTraversalFunctor@@@Z": {
+      "rva": 1383696,
+      "size": null
+    },
+    "?HasItem@TESContainer@@QEAA_NPEAVTESBoundObject@@@Z": {
+      "rva": 1968656,
+      "size": null
+    },
+    "??1FindByEffectSettingFunctor@@UEAA@XZ": {
+      "rva": 2359920,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "__CxxFrameHandler3",
+        "rva": "0x15a97d4",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "__std_terminate",
+        "rva": "0x15a97ce",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?FindEntryWithEffect@InventoryChanges@@QEAAPEAVInventoryEntryData@@PEAVEffectSetting@@@Z",
+        "rva": "0x234fc0",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??_7FindByEffectSettingFunctor@@6B@",
+        "rva": "0x1805a78",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?GetContainer@TESObjectREFR@@QEBAPEAVTESContainer@@XZ",
+        "rva": "0x2e8660",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??_R0?AVAlchemyItem@@@8",
+        "rva": "0x20dba38",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??_R0?AVTESBoundObject@@@8",
+        "rva": "0x20dba80",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "__RTDynamicCast",
+        "rva": "0x15a97da",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Traverse@MagicItem@@QEBAXAEAVMagicItemTraversalFunctor@@@Z",
+        "rva": "0x151d10",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?HasItem@TESContainer@@QEAA_NPEAVTESBoundObject@@@Z",
+        "rva": "0x1e0a10",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??1FindByEffectSettingFunctor@@UEAA@XZ",
+        "rva": "0x240270",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

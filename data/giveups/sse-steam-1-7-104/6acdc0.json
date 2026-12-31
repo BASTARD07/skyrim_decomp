@@ -1,0 +1,25 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x6acdc0",
+  "records": [
+    {
+      "category": "control-flow",
+      "tried": [
+        "head tracking check of an actor, a full byte match exists, not offered: later test removed",
+        "later test removed, early test on the local",
+        "early test removed",
+        "early test on the local or on the form type",
+        "the two tests swapped; target tested only before the line-of-sight part"
+      ],
+      "still_differs": "the target is tested although the early return for non-actors has decided it",
+      "suspected_cause": "not known",
+      "model": "claude-opus-5-6",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

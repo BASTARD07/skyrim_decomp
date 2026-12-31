@@ -53,6 +53,20 @@
         "kind": "draft",
         "ref": "drafts/sse-steam-1-7-104/106b6a0.cpp"
       }
+    },
+    {
+      "category": "register-schedule",
+      "tried": [
+        "about 25 forms: helper, ternary, named local, by value"
+      ],
+      "still_differs": "one empty instruction and two registers, a worse form than the earlier record",
+      "suspected_cause": "an inline helper returns the string",
+      "model": "claude-code",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
     }
   ]
 }

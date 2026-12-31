@@ -117,6 +117,10 @@ single forms (#5827):
   A helper that is also given the count is refused: the caller reads the size before the null test, so the test
   can never matter. The test written directly on a member is still refused.
 - A null test on a getter that only returns the address of a member is that test on a member: refused.
+- A general helper in a shared header, or a member of the wrapper class there, that itself tests for null and returns
+  null is not such a getter, with or without an argument, even where it otherwise returns a member's address. A chain
+  of two such steps (`GetShape(GetCollidable(body))`) is allowed, also where the caller cannot reach either test.
+  A helper made for the one function, and the same test written in that function, are still refused (#7335).
 
 Human idioms of the code's era are not fakes: `*dst++ = *src++`, `while (--n)`, one `goto fail`
 cleanup label, a long `switch`, `x = y = 0` for related state, a bug the original shipped (R36).

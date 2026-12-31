@@ -18,6 +18,20 @@
       "best_code": {
         "kind": "none"
       }
+    },
+    {
+      "category": "other",
+      "tried": [
+        "2 forms"
+      ],
+      "still_differs": "the stack frame and the search in the file name, a worse form than the earlier record",
+      "suspected_cause": "an inline string class",
+      "model": "claude-code",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
     }
   ]
 }

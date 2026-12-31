@@ -12,10 +12,7 @@
 #include "../../skyrim/interface/UI_SettingRow1604c00.h"
 #include "../../skyrim/interface/UI_Text2.h"
 
-// noinline: 0x10d1b0 is called out of line in the image
-extern template std::string& std::string::assign(const char*, std::size_t);
-
-// noinline: 0x114530 is called out of line in the image
+// noinline: compared callee 0x114530, the standard library's append, which std/StdString_10cbc0.cpp compiles.
 extern template std::string& std::string::append(const char*, std::size_t);
 
 extern const char g_skippedKey[];  // data at 0x1b5aea0

@@ -1,0 +1,27 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x8abcf0",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "start of a perch attack in combat: swap by operator pair, items pointer, references, swapped arguments, size_t index, byte offsets, memcpy and standard swap",
+        "swap member on array and on pointer; decrement place; while loop; temporary by value; random number helper",
+        "shuffle over the array, the scrap array and an own class",
+        "bone lookup: strings reference first, pointer accessor, member-style call, root local, 3D accessor",
+        "bone lookup helper that takes root and name: right, but exists only for the bytes, left out",
+        "thread and controller as locals and by getters; inventory getter and helper; direct chain",
+        "visitor as lambda (far off); two compiler recipes (no change)"
+      ],
+      "still_differs": "base and index are swapped in the swap of the shuffle; argument order of the bone lookup; one scratch register when the controller of the running thread is read",
+      "suspected_cause": "not known",
+      "model": "claude-opus-5-6",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

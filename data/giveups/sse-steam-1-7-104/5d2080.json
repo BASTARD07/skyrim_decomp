@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x5d2080",
+  "records": [
+    {
+      "category": "control-flow",
+      "tried": [
+        "update of the effects on a magic target, full match exists, not offered: no null test of the actor: 18 bytes short",
+        "null test after the cast of the object itself: matches"
+      ],
+      "still_differs": "the image tests the actor for null although it is the object itself; no shared function that carries the test was found",
+      "suspected_cause": "an inlined general conversion or accessor that was not identified",
+      "model": "claude-opus-5-6",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

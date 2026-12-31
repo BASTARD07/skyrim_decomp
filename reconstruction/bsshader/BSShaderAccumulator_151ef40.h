@@ -9,10 +9,8 @@
 
 #include <cstddef>
 
-class NiCamera;
+#include "BSShaderAccumulator_15206a0.h"
 
-void SaveWorldCameraProjection();
-void UpdateWorldCameraProjection();
 int GetImageSpaceRenderTarget_TAAMASK_SSRMASK_SWAP();
 void ExecuteSSAO();
 
@@ -85,25 +83,6 @@ static_assert(offsetof(RendererShadowState, alphaThreshold) == 0xB8, "alphaThres
 
 extern RendererShadowState shadowState;
 
-struct GeometryGroup
-{
-    unsigned char unrecovered000[0x26];
-    unsigned char flags;
-
-    void RenderGroup(unsigned int renderFlags);
-};
-static_assert(offsetof(GeometryGroup, flags) == 0x26, "flags offset");
-
-class BSBatchRenderer
-{
-public:
-    unsigned char unrecovered000[0x70];
-    GeometryGroup* geometryGroups[16];
-
-    bool HasActivePassIndexInRange(unsigned int firstPass, unsigned int lastPass) const;
-};
-static_assert(offsetof(BSBatchRenderer, geometryGroups) == 0x70, "geometryGroups offset");
-
 struct RenderTargetManager
 {
     void SetRenderTarget(int slot, int target, unsigned int mode, bool clear);
@@ -160,25 +139,3 @@ struct ImageSpaceManager
 };
 static_assert(offsetof(ImageSpaceManager, unk1F0) == 0x1F0, "unk1F0 offset");
 extern ImageSpaceManager* g_imageSpaceManager;
-
-class BSShaderAccumulator
-{
-public:
-    unsigned char unrecovered000[0x10];
-    NiCamera* camera;
-    unsigned char unrecovered018[0x44];
-    bool useEqualDepthTest;
-    unsigned char unrecovered05D[0xD3];
-    BSBatchRenderer* batchRenderer;
-
-    void RenderBatches(unsigned int first, unsigned int last, unsigned int flags, int group);
-    void RenderDecalPasses(unsigned int renderFlags);
-    void RenderDecalPassesAlt(unsigned int renderFlags);
-    void FinishAccumulatingCommonPasses(unsigned int renderFlags);
-
-private:
-    void RenderGeometryGroup(int index, unsigned int renderFlags);
-};
-static_assert(offsetof(BSShaderAccumulator, camera) == 0x10, "camera offset");
-static_assert(offsetof(BSShaderAccumulator, useEqualDepthTest) == 0x5C, "useEqualDepthTest offset");
-static_assert(offsetof(BSShaderAccumulator, batchRenderer) == 0x130, "batchRenderer offset");

@@ -14,7 +14,7 @@
 // GetWidth, GetHeight: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the community getters take the absolute distance, plain differences here
 // BSRenderPass, BSBatchRenderer, SetupAndDrawPass, ClearBSShaders, GetThreadRenderContextLock, RenderTargetManager, SetDepthStencilRenderTarget: CRASHLOGGER_PDB(59818@2026.10.24)
 // BSShader::MakeRenderPass: CRASHLOGGER_PDB(59818@2026.10.24)
-// a_property, a_geometry, a_numLights, a_lights: COMMUNITY(powerof3/CommonLibSSE@654e55f, GPL-3.0); the parameter types are those of the merged bsshader/BSShader_1555820.h too, which defines MakeRenderPass
+// a_property, a_geometry, a_numLights, a_lights: COMMUNITY(powerof3/CommonLibSSE@654e55f, GPL-3.0); the parameter types are those of the merged bsshader/BSShader_1555820.h too, which declares MakeRenderPass
 // a_passEnum: GUESS(low); as in that merged header
 // BSLight, BSShaderProperty: EXE_RTTI
 // ClearRenderPass: COMMUNITY(powerof3/CommonLibSSE@654e55f, GPL-3.0); as in the solved BSImagespaceShader_1565090.h
@@ -26,12 +26,13 @@
 // SetRenderTarget: GUESS(low); the name of the merged skyrim_shared/forms/TESImagespaceManager_14edbf0.h
 // Function15550b0, scissorRect, HasScissor, SetScissorMode, RendererShadowState, dirtyFlags, scissorMode: GUESS(low)
 // g_shaderParam3698a80, g_defaultShaderParam3698ab0, g_clearMainTarget3336401, g_renderTargetManager3335600, g_shadowState20cfc00: GUESS(low)
-// g_imageSpaceManager33d40a0: GUESS(low); as in the merged skyrim_shared/world/ImageSpaceModifierInstanceDOF_2a4820.h; the merged console commands call it g_global333d40a0, with a placeholder type
+// g_imageSpaceManager33d40a0: GUESS(low); as in the merged skyrim_shared/world/ImageSpaceModifierInstanceDOF_2a4820.h
 // target, clear, color, scissor, pass, guard, kTechnique, kClearMode, kNoTarget, kScissorDirtyBit, unk04, unk24, a_target, a_other: GUESS(low)
 // ImageSpaceShaderParam::unk08, ImageSpaceManager::unk00, ImageSpaceEffect::unk09: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // a_mode, a_slice: COMMUNITY(powerof3/CommonLibSSE@654e55f, GPL-3.0)
-// Every other name comes from an included header and is labelled there.
 #pragma once
+
+#include "ImageSpaceEffectParam.h"
 
 #include <cstddef>
 #include <cstdint>
@@ -53,12 +54,6 @@ struct NiColorA
     float green;  // 04
     float blue;   // 08
     float alpha;  // 0C
-};
-
-class ImageSpaceEffectParam
-{
-public:
-    virtual ~ImageSpaceEffectParam();  // 00
 };
 
 // Partial view of the shader parameter: whether the target is cleared first, and with which colour.

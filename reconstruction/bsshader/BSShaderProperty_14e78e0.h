@@ -3,7 +3,7 @@
 // Adapted bodies: none.
 // SPDX-License-Identifier: CC0-1.0
 // BSShaderProperty, RenderPassArray, AppendNew, BSRenderPass, BSShader, BSGeometry, BSLight, MakeRenderPass, SetNext, next, head, AutoMemContext: CRASHLOGGER_PDB(59818@2026.10.24)
-// g_memoryContext_tls_0x768, renderPassMemoryContext: GUESS(low)
+// renderPassMemoryContext: GUESS(low)
 #pragma once
 
 class BSGeometry;
@@ -48,5 +48,3 @@ public:
             BSLight* light3);
     };
 };
-
-extern __declspec(thread) unsigned int g_memoryContext_tls_0x768;

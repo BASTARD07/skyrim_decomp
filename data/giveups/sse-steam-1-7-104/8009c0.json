@@ -18,6 +18,26 @@
       "best_code": {
         "kind": "none"
       }
+    },
+    {
+      "category": "register-schedule",
+      "tried": [
+        "loop over a hit array, same length of 1067 bytes, 255 to 256 of 266 instructions: reference to the array and to the hit; pointer to the points before the call",
+        "subscript, reversed subscript, pointer addition, begin, address-of, 64-bit index",
+        "collector getters for hit, contact, key and collidable; free accessor templates; getters on the point",
+        "separate direction local; reused collidable; separate normal copy",
+        "lane conversion by value, out parameter, scale argument, constant and global scale, template, constructor",
+        "lane conversion by lane struct with switch, vector type access, scalar cast, named lanes, whole copy",
+        "lane conversion by four load and set forms, by-value vector, aligned store"
+      ],
+      "still_differs": "base and index are swapped in eight reads of the hit array; one lane conversion agrees only with a helper that stores the lane and reads it back, probably code nobody would write",
+      "suspected_cause": "not known; the same base and index order is a known obstacle in other functions of the project",
+      "model": "claude-opus-5-6",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
     }
   ]
 }
