@@ -34,8 +34,8 @@
       "strikes": 0,
       "auto_merge_eligible": true,
       "label": null,
-      "verified_matches": 8725,
-      "matched_bytes": 758968
+      "verified_matches": 8727,
+      "matched_bytes": 760131
     },
     "bastard07": {
       "handle": "bastard07",
@@ -160,8 +160,8 @@
       "strikes": 0,
       "auto_merge_eligible": true,
       "label": null,
-      "verified_matches": 487,
-      "matched_bytes": 172711
+      "verified_matches": 498,
+      "matched_bytes": 176103
     },
     "durakstoneeater": {
       "handle": "durakstoneeater",
@@ -205,8 +205,8 @@
       "strikes": 0,
       "auto_merge_eligible": true,
       "label": null,
-      "verified_matches": 503,
-      "matched_bytes": 276027
+      "verified_matches": 509,
+      "matched_bytes": 283037
     },
     "godschildgaming": {
       "handle": "godschildgaming",
@@ -280,6 +280,15 @@
       "verified_matches": 53,
       "matched_bytes": 27417
     },
+    "moppy771": {
+      "handle": "moppy771",
+      "false_claims": 0,
+      "strikes": 0,
+      "auto_merge_eligible": true,
+      "label": null,
+      "verified_matches": 4,
+      "matched_bytes": 1968
+    },
     "moreirapenna2": {
       "handle": "moreirapenna2",
       "false_claims": 0,
@@ -349,8 +358,8 @@
       "strikes": 0,
       "auto_merge_eligible": true,
       "label": null,
-      "verified_matches": 886,
-      "matched_bytes": 32000
+      "verified_matches": 887,
+      "matched_bytes": 32502
     },
     "re1010": {
       "handle": "re1010",
@@ -412,8 +421,8 @@
       "strikes": 0,
       "auto_merge_eligible": true,
       "label": null,
-      "verified_matches": 328,
-      "matched_bytes": 12177
+      "verified_matches": 329,
+      "matched_bytes": 12749
     },
     "sirenbrink": {
       "handle": "sirenbrink",
@@ -601,8 +610,8 @@
       "strikes": 0,
       "auto_merge_eligible": true,
       "label": null,
-      "verified_matches": 322,
-      "matched_bytes": 48650
+      "verified_matches": 324,
+      "matched_bytes": 50093
     }
   }
 }

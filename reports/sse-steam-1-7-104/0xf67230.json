@@ -13,7 +13,7 @@
       "_CL_"
     ],
     "hosts": {
-      "homelab-wine": {
+      "mac-wine": {
         "command_flags": [
           "/nologo",
           "/c",
@@ -27,7 +27,7 @@
           "/Ireconstruction",
           "/showIncludes"
         ],
-        "object_sha256": "0e4508e2a45d2cac08ec43587dea961eaa00ed244eaa4060026ce0d16f066d32",
+        "object_sha256": "271a25c98d682e243f4843d1013eca9108006b4dbb7b2d46ba068313317ae0f7",
         "opened_equals_closure": true,
         "repository_files_opened": [
           "reconstruction/bscore/BSFixedString.h",
@@ -72,6 +72,7 @@
           "reconstruction/gamebryo/nimain/NiStaticDataManager_eaec20.h",
           "reconstruction/gamebryo/nimain/NiStringPalette_f885a0.h",
           "reconstruction/gamebryo/nimain/NiUVData_f89950.h",
+          "reconstruction/generated/crashlogger_pdb/types/NiColorA.h",
           "reconstruction/unmapped/support/Ownerf671f0_f671f0.h",
           "reconstruction/unmapped/support/Ownerf671f0_f67230.cpp",
           "reconstruction/unmapped/support/Ownerf671f0_f67230.h"
@@ -80,18 +81,18 @@
     }
   },
   "ci_confirmation": {
-    "base_sha": "3aac4d9ee9c24f84df6fd2162c5200e2a84b2b9a",
+    "base_sha": "8fcf844a9df5043f6be8b9d0a74677593f17ed1e",
     "build_id": "sse-steam-1-7-104",
     "compiler_pins_sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf",
     "conclusion": "success",
     "event": "pull_request",
     "first_host": {
-      "host_id": "homelab-wine",
+      "host_id": "mac-wine",
       "loader": "wine",
-      "machine": "homelab-podman",
-      "os": "linux"
+      "machine": "maintainer-mac",
+      "os": "macos"
     },
-    "head_sha": "f7c185347608cfd6c4c4dcfcd70d62cd82c5c65c",
+    "head_sha": "9b7273db7b80aa2fcd4a7ebc4ac3faf5681fd1b2",
     "host_id": "github-windows-native",
     "job": "hash",
     "kind": "pr-check-hash",
@@ -104,10 +105,10 @@
     "recipe_sha256": "b1119bb6d7e96bcd776dd4e4ac598fb74441d25e055ecd1c733a71482655bcfc",
     "result": "hash-match",
     "run_attempt": 1,
-    "run_id": 52974725336,
+    "run_id": 53004917425,
     "rva": "0xf67230",
     "schema": 2,
-    "source_sha256": "dfed867766984b0445763b7f181b6a471d62a42e4d5d6c929720b2f056ee0fa1",
+    "source_sha256": "33d588578680eaca1df140802d770688bcc88a455fa9da34f34c52c0d19e0e47",
     "status": "pass",
     "symbols": [
       "?Callbackf67230@Ownerf671f0@@SAXXZ"
@@ -136,14 +137,14 @@
   "reproduction": "Compile with the pinned recipe and compare with tools/verifier/attempt on a registered first host; the second host is the pr-check.yml hash job of the recorded run, which compiles the same source and checks the published target hashes.",
   "runs": [
     {
-      "compared_on": "homelab-wine",
-      "compiled_on": "homelab-wine",
+      "compared_on": "mac-wine",
+      "compiled_on": "mac-wine",
       "report": {
         "acceptance": "not-evaluated",
         "candidate": {
           "code_section_sha256": "763f3a7b41a281c7fd345ef6930b993478d7df05c5475996caf9b6ece3009402",
           "code_sections": 1,
-          "object_sha256": "0e4508e2a45d2cac08ec43587dea961eaa00ed244eaa4060026ce0d16f066d32"
+          "object_sha256": "271a25c98d682e243f4843d1013eca9108006b4dbb7b2d46ba068313317ae0f7"
         },
         "comparator": {
           "source_sha256": "6bf71d89b21ea1da2659302269501becec45984942f017f52a1b71d339d08e46",
@@ -208,7 +209,7 @@
         "result": "pass",
         "source": {
           "path": "reconstruction/unmapped/support/Ownerf671f0_f67230.cpp",
-          "source_revision": "dfed867766984b0445763b7f181b6a471d62a42e4d5d6c929720b2f056ee0fa1"
+          "source_revision": "33d588578680eaca1df140802d770688bcc88a455fa9da34f34c52c0d19e0e47"
         },
         "symbol_map_sha256": "64916d7d0ddf0ca791a8906d1e45c12e2c7149d3f20a843e11748801d15233d8",
         "target": {
@@ -221,7 +222,7 @@
   ],
   "source": {
     "compiled": "reconstruction/unmapped/support/Ownerf671f0_f67230.cpp",
-    "digest": "dfed867766984b0445763b7f181b6a471d62a42e4d5d6c929720b2f056ee0fa1",
+    "digest": "33d588578680eaca1df140802d770688bcc88a455fa9da34f34c52c0d19e0e47",
     "digest_method": "tu-sha256-v2",
     "translation_unit": [
       "reconstruction/bscore/BSFixedString.h",
@@ -266,6 +267,7 @@
       "reconstruction/gamebryo/nimain/NiStaticDataManager_eaec20.h",
       "reconstruction/gamebryo/nimain/NiStringPalette_f885a0.h",
       "reconstruction/gamebryo/nimain/NiUVData_f89950.h",
+      "reconstruction/generated/crashlogger_pdb/types/NiColorA.h",
       "reconstruction/unmapped/support/Ownerf671f0_f671f0.h",
       "reconstruction/unmapped/support/Ownerf671f0_f67230.cpp",
       "reconstruction/unmapped/support/Ownerf671f0_f67230.h"
