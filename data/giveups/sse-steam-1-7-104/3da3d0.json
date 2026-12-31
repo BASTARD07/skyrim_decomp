@@ -31,6 +31,22 @@
       "best_code": {
         "kind": "none"
       }
+    },
+    {
+      "category": "eh-frame",
+      "tried": [
+        "Compared shared partition, a scoped topic array, narrow flag testing and single or separate exits around the file walk."
+      ],
+      "still_differs": "Keeping cleanup on one path fixes the unwind states and all but the initial partition test and alignment.",
+      "suspected_cause": "The original partition may enter its outer loop directly after checking the sort bounds.",
+      "best_similarity": 98.12,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
     }
   ]
 }

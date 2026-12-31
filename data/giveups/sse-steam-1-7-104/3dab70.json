@@ -35,6 +35,22 @@
       "best_code": {
         "kind": "none"
       }
+    },
+    {
+      "category": "eh-frame",
+      "tried": [
+        "Bound the known separate deletion routine, signed index test, helper, iterator removal, and an enum getter."
+      ],
+      "still_differs": "Array pointer register and unwind save slots still differ at equal length.",
+      "suspected_cause": "Register allocation across the inlined array search and removal.",
+      "best_similarity": 83.28,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
     }
   ]
 }
