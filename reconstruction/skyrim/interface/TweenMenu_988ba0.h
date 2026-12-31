@@ -3,7 +3,7 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Adapted bodies: FxResponseArgsBase and FxResponseArgs through skyrim/interface/FxDelegateArgs_988710.h, from CharmedBaryon/CommonLibSSE-NG@b93280e include/RE/F/FxResponseArgs.h (MIT); the construction and destruction of GFxValue (ReleaseManagedValue) through skyrim/interface/GFxValue_9187f0.h, from src/RE/G/GFxValue.cpp of the same revision (MIT)
 // TweenMenu: EXE_RTTI STANDIN; partial view with only what the function uses
-// TweenMenu::Function988ba0, a_choice, TweenMenu::uiMovie, TweenMenu::model, TweenMenu::unk48, TweenMenu::unk4C, TweenChoice, kChoiceSkills, kChoiceMagic, kChoiceItems, kChoiceMap, TweenModel, TweenModel::entry, IsSettled, a_entry, kLoadedFadeSeconds, kFadeSeconds: GUESS(low)
+// TweenMenu::Function988ba0, a_choice, TweenMenu::uiMovie, TweenMenu::model, TweenMenu::unk48, TweenMenu::unk4C, TweenChoice, kFirstCameraMode, kChoiceSkills, kChoiceMagic, kChoiceItems, kChoiceMap, TweenModel, TweenModel::entry, IsSettled, a_entry, kLoadedFadeSeconds, kFadeSeconds: GUESS(low)
 // GFxMovieView, GFxMovieView::HandleEvent, GFxEvent: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN
 // UI_MESSAGE_TYPE, UI_MESSAGE_TYPE::kShow, UI_MESSAGE_TYPE::kHide, UIMessageQueue, UIMessageQueue::AddMessage, IUIMessageData, RefHandle, TESObjectREFR, SendUIMessage, a_menuName, a_type, a_data, a_ref: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN
 // SendUIMessage::SendRefHandle, Function98dd00, a_fadingOut, a_blackFade, a_duration, a_arg4, a_delay: GUESS(low); as the merged units name them
@@ -123,7 +123,7 @@ public:
 class Object32113e8
 {
 public:
-    void Invoke(std::int32_t a_arg1);  // callee at 0xa66fe0
+    void Invoke(std::int32_t a_arg1);  // callee at 0xa66fe0; main compares it as an empty function without parameters
 };
 
 // A model that is loaded in the background.
@@ -140,6 +140,9 @@ enum TweenChoice : std::uint32_t
     kChoiceItems = 3,
     kChoiceMap = 4
 };
+
+// What is added to the choice for the camera.
+constexpr std::uint32_t kFirstCameraMode = 4;
 
 constexpr float kLoadedFadeSeconds = 0.5f;
 constexpr float kFadeSeconds = 1.0f;

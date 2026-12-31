@@ -7,9 +7,9 @@
 // BSPlatform::BSAsyncRequestBase, BSPlatform::BSAsyncRequest, BSPlatform::BNetResult: EXE_RTTI STANDIN; as in the merged unmapped/support/FreeFunction_132f5d0.h
 // Target12c24e0, Payload12c24e0: GUESS(low) STANDIN; the names of unmapped/support/Obj12c24e0.h, whose views do not have the members used here
 // ContentRecord125cf90, ContentRecords12c18c0, ContentListReply12c18c0, ContentArray12c18c0: GUESS(low) STANDIN
-// requestId, holder, result, info, unk448, data, release, unk0000, unk00, items, first, last, size, begin, end, unk08, callback, LogResponse_12b1ec0, FindRequest_12b2b60, LookupCode_12b4840, RemoveRequest_12b2ef0, a_id, a_result, a_info, a_params: GUESS(low)
+// Holder12c18c0, unk07C0, unk07C1, unk07C2, unk07C3, unk07C4, unk07C7, unk07C8, unk07D0, unk5748, unk5750, requestId, holder, result, info, unk448, data, release, unk0000, unk00, items, first, last, size, begin, end, unk08, callback, LogResponse_12b1ec0, FindRequest_12b2b60, LookupCode_12b4840, RemoveRequest_12b2ef0, a_id, a_result, a_info, a_params: GUESS(low)
 // BSPlatform::BSUserContent, BSTArray, BSTArrayHeapAllocator: from bscore/BSUserContent_584ba0.h and the headers it includes; bnet::HttpResponseInfo: from unmapped/support/Callback.h; labelled there
-// BSTArray::AddUnchecked: SIBLING(fo4-private@1b765c70, author-permission); as bscore/BSTArray_ce0a20.h labels the body it follows
+// BSTArray::AddUnchecked: GUESS(low); as bscore/BSTArray_ce0a20.h labels the name; the body it follows is named under Adapted bodies
 #pragma once
 
 #include <cstddef>
@@ -19,10 +19,21 @@
 #include "bscore/BSUserContent_584ba0.h"
 #include "unmapped/support/Callback.h"
 
-// What the online service says about one piece of user content.
+// What the online service says about one piece of user content. The members are those of the merged unmapped/support/BSUserContent_125cf90.h,
+// whose function reads up to 0x5750; the loop here steps by 0x5768.
 struct ContentRecord125cf90
 {
-    std::uint64_t unk0000[0xAED];  // 0000
+    std::uint64_t unk0000[0xF8];   // 0000
+    std::uint8_t  unk07C0;         // 07C0
+    bool          unk07C1;         // 07C1
+    std::uint8_t  unk07C2;         // 07C2
+    bool          unk07C3;         // 07C3
+    std::uint8_t  unk07C4[3];      // 07C4
+    bool          unk07C7;         // 07C7
+    bool          unk07C8;         // 07C8
+    std::uint64_t unk07D0[0x9EF];  // 07D0
+    std::uint64_t unk5748;         // 5748
+    std::uint64_t unk5750[3];      // 5750
 };
 static_assert(sizeof(ContentRecord125cf90) == 0x5768, "the step between two records");
 

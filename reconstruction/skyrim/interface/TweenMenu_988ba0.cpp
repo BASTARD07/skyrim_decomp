@@ -40,6 +40,8 @@ void TweenMenu::Function988ba0(std::uint32_t a_choice)
     Function117a9d0(uiMovie, g_name1848da8, answer);
     g_menuControls31dfd78->SetKeyRepeatRates(unk48, unk4C);
     uiMovie->HandleEvent(g_event20bbab0);
-    g_playerCamera31a5478->Function8f99c0(static_cast<std::int16_t>(a_choice + 4));
+    // The image adds the two as 16-bit numbers and widens the sum for the call.
+    const std::int16_t cameraMode = static_cast<std::int16_t>(a_choice + kFirstCameraMode);
+    g_playerCamera31a5478->Function8f99c0(cameraMode);
     g_object32113e8->Invoke(0);
 }

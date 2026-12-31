@@ -4,8 +4,9 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // BGSProcedureWanderExecState, IAIWorldLocation: EXE_RTTI STANDIN; partial views
 // TES, TES::GetWaterHeight: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN; partial view
-// IAIWorldLocation::IsInSameSpaceAs, IAIWorldLocation::GetLocation, IAIWorldLocation::GetCell, IAIWorldLocation::GetWorldSpace, IAIWorldLocation::GetRadius: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); as in the merged skyrim/ai/BGSProcedureFlee_469970.h
-// HandleState123, location, unk10, pathRequest, g_tes32303b8, Slot00, Slot01, Slot02, Slot04, Slot05, Slot06, a_context, a_rideHorse, a_actor, a_position, a_cell: GUESS(low)
+// IAIWorldLocation::IsInSameSpaceAs: GUESS(low); as in the merged skyrim/ai/BGSProcedureFlee_469970.h
+// IAIWorldLocation::GetLocation, IAIWorldLocation::GetCell, IAIWorldLocation::GetWorldSpace, IAIWorldLocation::GetRadius: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); as in the merged skyrim/ai/BGSProcedureFlee_469970.h
+// SetFlag, a_attributes, a_flag, a_set, kSwimmingBit, kGoalKindPoint, kPathingMemoryContext, HandleState123, location, delayTimer, pathRequest, g_tes32303b8, Slot00, Slot01, Slot02, Slot04, Slot05, Slot06, a_context, a_rideHorse, a_actor, a_position, a_cell: GUESS(low)
 // Adapted bodies: none of this unit's own; through the included headers, AutoMemContext::AutoMemContext and ~AutoMemContext from momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_005e0000_o2.cpp:27019 and the NiPoint3 members of momusdigital/f4_decomp@ac7151ed include/NiPoint3.h:54 (both CC0-1.0), which stand in bscore/AutoMemContext.h and gamebryo/nimain/NiPoint3_f23b90.h
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_005e0000_o2.cpp:27019
 // Sibling source: momusdigital/f4_decomp@ac7151ed include/NiPoint3.h:54
@@ -52,8 +53,8 @@ public:
     void HandleState123(BGSProcessContext& a_context, bool a_rideHorse);  // compared: 0x495d10
 
     IAIWorldLocation*               location;      // 08; where to wander to
-    float                           unk10;          // 10
+    float                           delayTimer;          // 10
     BSTSmartPointer<PathingRequest> pathRequest;  // 18
 };
-static_assert(offsetof(BGSProcedureWanderExecState, unk10) == 0x10, "BGSProcedureWanderExecState::unk10 offset");
+static_assert(offsetof(BGSProcedureWanderExecState, delayTimer) == 0x10, "BGSProcedureWanderExecState::delayTimer offset");
 static_assert(offsetof(BGSProcedureWanderExecState, pathRequest) == 0x18, "BGSProcedureWanderExecState::pathRequest offset");

@@ -27,7 +27,7 @@ void BGSProcedureWanderExecState::HandleState123(BGSProcessContext& a_context, b
 {
     constexpr std::uint32_t kPathingMemoryContext = 0x4E;
     constexpr std::uint8_t  kGoalKindPoint = 2;
-    constexpr std::uint32_t kSwimmingBit = 0x20;
+    constexpr std::uint32_t kSwimmingBit = 0x20;  // guess: the function that sets it is taken for the test for swimming
 
     Actor* const actor = a_context.rParams.pActor;
     if (location && !actor->IsPathing() && !location->IsInSameSpaceAs(actor) && !BGSProcedureBase::MountOrDismountHorse(a_context, a_rideHorse)) {
@@ -44,7 +44,7 @@ void BGSProcedureWanderExecState::HandleState123(BGSProcessContext& a_context, b
         pathRequest->goal.SetGoalKind(kGoalKindPoint);
         SetFlag(pathRequest->actorAttributes, kSwimmingBit, actor->Function674540());
         if (actor->SetPathfindingGoal(pathRequest)) {
-            unk10 = Function41d990(actor->Function679c80());
+            delayTimer = Function41d990(actor->Function679c80());
         }
     }
 }

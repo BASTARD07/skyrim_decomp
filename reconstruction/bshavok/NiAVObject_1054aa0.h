@@ -10,8 +10,6 @@
 // ConvertTriShapesToBSTriShape: CRASHLOGGER_PDB(59818@2026.10.24); a member function of NiNode there
 // PooledName_1054aa0: GUESS(low) STANDIN; a view of the engine's pooled strings
 // GetLength, StartsWith, own, start, CollectEmitterMeshes: GUESS(low)
-// NiAVObject::GetBoneFromName: COMMUNITY(meh321/AddressLibraryDatabase@0379cb6, permission); the name and signature of the merged gamebryo/nimain/NiAVObject.h
-// a_root, a_name, a_flag: GUESS(low)
 // NiRTTILink, NiAVObject::unk3C, NiAVObject::unk48, NiNode::unk110, NiNode::unk120, NiNode::childrenSize, NiRTTILink::parent, bhkNiCollisionObject::unk1A, bhkNiCollisionObject::unk1C: GUESS(low) STANDIN
 // NiRTTI_bhkCollisionObject, NiRTTI_bhkRigidBody, IsKindOf, CastToCollisionObject, CastToRigidBody, WithLayer, SetCollisionLayerVisitor, SetCollisionLayerVisitor::layer: GUESS(low)
 // SlotNN: GUESS(low) STANDIN; the unnamed slots of the tables
@@ -25,7 +23,6 @@
 #include <cstdint>
 #include <cstring>
 
-class BSFixedString;
 class NiAVObject;
 class NiDefaultAVObjectPalette;
 class NiExtraData;
@@ -97,9 +94,6 @@ static_assert(sizeof(PooledName_1054aa0) == 0x8, "PooledName_1054aa0 size");
 class NiAVObject : public NiObject
 {
 public:
-    // Looks a named bone up in the subtree of a root.
-    static NiAVObject* GetBoneFromName(NiAVObject* a_root, const BSFixedString& a_name, bool a_flag);  // callee at 0xfddac0
-
     // Writes the emitter meshes under this object into a list. The merged gamebryo/nimain/NiAVObject_101a9e0.h compares it.
     void CollectEmitterMeshes(EmitterMeshPair* a_pairs, std::uint32_t* a_pairCount);  // callee at 0x101a9e0
 
