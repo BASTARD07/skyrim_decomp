@@ -1,0 +1,28 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/cc74a6e7c4662ffed30a1cf9678041389e3cb74c237e44a26e215cffffd0fe6c.json",
+  "versions": [
+    {
+      "sha256": "cc74a6e7c4662ffed30a1cf9678041389e3cb74c237e44a26e215cffffd0fe6c",
+      "base": null,
+      "added": [
+        "?Functione04e00@@YAPEAVImageResource_e04e00@@PEAXPEAUResourceLib_e04e00@@0PEAVImageCreator_e04e00@@_K3_N@Z",
+        "?g_keyInterface_e04e00@@3VKeyInterface_e04e00@@A",
+        "??0ResourceKey_e04e00@@QEAA@PEAVKeyInterface_e04e00@@PEAX@Z",
+        "?BindResourceKey@ResourceLib_e04e00@@QEAAHPEAUBindHandle_e04e00@@AEBUResourceKey_e04e00@@@Z",
+        "?LoadImage_e04710@@YAPEAVGRefCountNTSImpl@@PEAX0PEAVHeap_e04e00@@@Z",
+        "??_7GRefCountImplCore@@6B@",
+        "??_7ImageResource_e04e00@@6B@",
+        "??0ResourceKey_e04e00@@QEAA@XZ",
+        "?Release@GRefCountNTSImpl@@QEAAXXZ",
+        "??4ResourceKey_e04e00@@QEAAAEAU0@AEBU0@@Z",
+        "?ResolveResource_e04e00@@YAXPEAX0@Z",
+        "?g_errStr_e04e00@@3QBDB",
+        "?CancelResolve_e04e00@@YAXPEAXPEBD@Z",
+        "?WaitForResolve@BindHandle_e04e00@@QEAAPEAXXZ",
+        "?ReleaseWaiter_e04e00@@YAXPEAX@Z",
+        "?ReleaseRes_e04e00@@YAXPEAX@Z"
+      ]
+    }
+  ]
+}
