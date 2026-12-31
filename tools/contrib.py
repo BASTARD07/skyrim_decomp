@@ -4435,7 +4435,7 @@ def _run_compare(ctx, ident, root, retry, quiet, draft_rva, timer):
     built = compile_unit(ctx, root, task['compiled'], recipe, out, tool)
     timer.lap('compile')
     objdump = find_objdump(ctx)
-    _, bind_lines = bind_attempt(root, tdir, out, exe, objdump)
+    bind_report, bind_lines = bind_attempt(root, tdir, out, exe, objdump)
     timer.lap('bind')
     task = json.loads((tdir / 'task.json').read_text())
     name_advisories = helper_name_advisories(ctx, root, tdir, task, out / 'candidate.obj')
@@ -4476,6 +4476,13 @@ def _run_compare(ctx, ident, root, retry, quiet, draft_rva, timer):
                 disasm.write_side_by_side(fdir / 'side-by-side.txt', objdump, exe, built['object'], fn['symbol'],
                                           rva, fn['size'])
     timer.lap('results')
+    binding_advisories = []
+    if any(r['result'] != 'pass' for r in results):
+        try:
+            import auto_hints
+            binding_advisories = auto_hints.position_advisories(root, task, out, bind_report)
+        except Exception:  # an advisory check must never stop `compare`
+            pass
     with timer.phase('retry'):
         retry_notes = retry_under_alternatives(ctx, root, tdir, task, recipe, results, exe, target, tool, out) if retry else []
     first = json.loads((out / f'0x{parse_rva(task["functions"][0]["rva"]):x}' / 'report.json').read_text())
@@ -4493,6 +4500,7 @@ def _run_compare(ctx, ident, root, retry, quiet, draft_rva, timer):
                'contract_version': first.get('contract_version'), 'functions': results,
                'refused_headers': refused, 'refused_source': refused_code, 'stale_ci_hashes': stale_hashes,
                'name_advisories': name_advisories, 'pdb_advisories': warnings,
+               'binding_advisories': binding_advisories,
                'bind': [line.strip() for line in bind_lines], 'retry': retry_notes, 'practice': task.get('contrib', {}).get('practice', False),
                'private_dir': str(out)}
     passed = sum(r['result'] == 'pass' for r in results)
@@ -4525,7 +4533,7 @@ def _run_compare(ctx, ident, root, retry, quiet, draft_rva, timer):
         say('  ' + line)
     for line in bind_lines:
         say(line)
-    for line in name_advisories:
+    for line in name_advisories + binding_advisories:
         say(line)
     if objdump:
         for r in results:

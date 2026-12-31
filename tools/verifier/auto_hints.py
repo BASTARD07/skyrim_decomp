@@ -114,6 +114,40 @@ def choose(votes, allowed=None):
     return best, None
 
 
+def position_advisories(repo, task, dest, report):
+    """A line for each reference `bind` placed by position alone that the alignment speaks against.
+
+    `report` is the bind report and `dest` the attempt directory, for a comparison that failed. A line needs
+    two or more votes, all for one other RVA that the pack lists for a function that voted for it. It changes
+    no map, hint or verdict: the alignment can be the one that is wrong.
+    """
+    votes, listed = {}, {}
+    for fn in task['functions']:
+        pairs = read_pairs(Path(dest) / f'0x{bind.parse_rva(fn["rva"]):x}')
+        if pairs is None:
+            continue
+        known = known_targets(repo, {'functions': [fn]})
+        for name, found in (pairs.get('references') or {}).items():
+            for value, count in found.items():
+                value = int(value, 16)
+                into = votes.setdefault(name, {})
+                into[value] = into.get(value, 0) + int(count)
+                if value in known:
+                    listed.setdefault(name, set()).add(value)
+    lines = []
+    for row in report.get('references') or []:
+        name = row.get('symbol')
+        if row.get('how') not in ('position', 'object lifetime position') or len(votes.get(name, {})) != 1:
+            continue
+        ((value, count),) = votes[name].items()
+        bound = bind.parse_rva(row['rva'])
+        if count >= 2 and value != bound and value in listed.get(name, ()):
+            lines.append(f'binding advisory (no verdict change): {align.display_name(name)} was bound to {bound:#x} '
+                         f'by position, but {count} aligned instructions point to {value:#x}; check the source and '
+                         f'the binding (a line in bind-hints.json sets it; the alignment can be wrong too)')
+    return lines
+
+
 def value_named(name):
     """True for a name the compiler derives from the data's value (a pool constant, a string literal)."""
     return literal_content.value_kind(name) is not None

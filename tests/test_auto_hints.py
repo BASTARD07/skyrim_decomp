@@ -198,6 +198,30 @@ class Derive(unittest.TestCase):
             'changed': {'rva': 0x7000, 'size': None}, 'given': {'rva': 0x1, 'size': None}}})
         self.assertEqual(auto_hints.forget(tdir), [])
 
+    def advise(self, a, b=None, listed=(0x5000, 0x6000), how='position'):
+        """Advice lines for g_a bound to 0x5000 by `how` and g_b hinted to the same target."""
+        pairs = {'references': {'g_a': a, 'g_b': b or {'0x5000': 6}}, 'thread_locals': {}}
+        repo, tdir, dest = make_task(tempfile.mkdtemp(dir=self.tmp.name), list(listed), with_pairs=pairs)
+        report = {'references': [{'symbol': 'g_a', 'rva': '0x5000', 'how': how},
+                                 {'symbol': 'g_b', 'rva': '0x5000', 'how': 'hint'}]}
+        before = {p.name: p.read_bytes() for p in tdir.iterdir() if p.is_file()}
+        task = json.loads((tdir / 'task.json').read_text())
+        lines = auto_hints.position_advisories(repo, task, dest, report)
+        self.assertEqual({p.name: p.read_bytes() for p in tdir.iterdir() if p.is_file()}, before)
+        return lines
+
+    def test_a_position_binding_the_alignment_contradicts_is_advised_once(self):
+        (line,) = self.advise({'0x6000': 3})
+        self.assertIn('g_a was bound to 0x5000 by position', line)
+        self.assertIn('3 aligned instructions point to 0x6000', line)
+
+    def test_no_advice_on_weak_split_unlisted_or_stated_evidence(self):
+        self.assertEqual(self.advise({'0x6000': 1}), [])
+        self.assertEqual(self.advise({'0x6000': 3, '0x5000': 1}), [])
+        self.assertEqual(self.advise({'0x6000': 3}, listed=[0x5000]), [])
+        self.assertEqual(self.advise({'0x6000': 3}, how='hint'), [])
+        self.assertEqual(self.advise({'0x5000': 3}), [])
+
     def test_disagreeing_votes_write_nothing(self):
         pairs = {'references': {'g_a': {'0x5000': 1, '0x6000': 1}}, 'thread_locals': {}}
         repo, tdir, dest = make_task(self.tmp.name, [0x5000, 0x6000], with_pairs=pairs)
