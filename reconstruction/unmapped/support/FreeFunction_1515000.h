@@ -9,7 +9,8 @@
 // BSMBCullResult, kCullUntested, kCullVisible, kCullCulled, kCullOccluded: from gamebryo/nimain/BSMultiBoundRoom_fce130.h. world, translate: from gamebryo/nimain/NiAVObject.h
 // CachedBoundShape_1515000: GUESS(low) STANDIN
 // BoundColor_1515000, cullResult, g_boundColors_1515000, SetCullResult, result: GUESS(low)
-// output, inFrustum, shape, viewPoint, visible, item, entry, isPlane, state, plane, box, active: GUESS(low)
+// item, entry, state, plane, active: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); the occluder walk
+// output, inFrustum, shape, viewPoint, visible, isPlane, box: GUESS(low)
 #pragma once
 
 #include <cstddef>
@@ -21,7 +22,7 @@
 
 extern const NiColorA g_boundColors_1515000[4];  // data at 0x20cf760
 
-// Extend the shared shape interface with the cached result used by this view.
+// The bound shape with its cached result. Every shape has the field; the view in bsshader/FreeFunction_1514e70.h ends before it.
 class CachedBoundShape_1515000 : public BoundShape1514e70
 {
 public:

@@ -17,6 +17,7 @@ void BSSimpleList<ActiveEffect*>::InsertSorted(ActiveEffect* a_item, CompareEffe
 
     bool inserted = false;
     BSSimpleList* previous = nullptr;
+    // The walk has the same condition as InsertAtPosition: until the item is in place or the list ends.
     auto* link = this;
     while (link && !inserted) {
         if (!link->m_item) {

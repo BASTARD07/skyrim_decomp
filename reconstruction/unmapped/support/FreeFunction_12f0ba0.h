@@ -31,4 +31,4 @@ bnet::UniquePtr<UploadRequest_12f0ba0> BuildRequest_1342b60(std::uint64_t a_unk0
 UploadOperation_12f0ba0* Callee1343350(void* a_memory, bnet::UniquePtr<UploadRequest_12f0ba0>&& a_request, const void* a_data, std::uint64_t a_unk18, const CallbackQueues& a_queues);  // external: 0x1343350
 void ConditionalCallAt12d7080(void* a_operation);  // external: 0x12d7080
 
-bnet::AsyncOperationProxy Submit_12f0ba0(const Upload12e9730& a_upload, const Callback12e9730& a_callback);  // compared: 0x12f0ba0
+// Submit_12f0ba0 compared: 0x12f0ba0, declared in unmapped/support/FreeFunction_12e9730.h

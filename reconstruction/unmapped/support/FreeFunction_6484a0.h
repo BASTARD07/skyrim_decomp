@@ -1,5 +1,5 @@
-// Source exposure: mixed (the pinned image listing; community headers and Fallout 4 sibling sources through the included headers).
-// Code origin: original reconstruction from the pinned image listing and shared declarations.
+// Source exposure: mixed (the pinned image listing; community headers, CrashLogger PDB names and Fallout 4 sibling sources through the included headers).
+// Code origin: original declaration; the adapted steps are named in the source file.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // BSFixedString, FixedString260: from bscore/BSFixedString.h and skyrim_shared/saveload/BGSSaveLoadManager.h, labelled there
 // TESFile, g_dataHandler219ded8, g_pathFormat17f6430, StaticSingleton: from skyrim_shared/saveload/BGSSaveLoadManager_6273f0.h, labelled there

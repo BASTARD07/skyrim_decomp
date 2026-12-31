@@ -5,7 +5,7 @@
 // unk08, unk10, unk18, unk20, unk28, unk30, unk38, unk40, unk60, unk68, unk6A, unk6D, FindNearestAvoidRef, a_source: GUESS(low)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1406d0000_3_o2.cpp:1690
 // AvoidRefsA, bUseDynamicGoalLocation, bForgetDeadThreats: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); from skyrim/ai/BGSProcedureFlee_469970.h
-// BSPointerHandle, TESObjectREFR: from BSPointerHandleManagerInterface.h, labelled there
+// BSPointerHandle: from BSPointerHandleManagerInterface.h, labelled there. TESObjectREFR: from Actor.h, labelled there
 // BSTArray, BSTArrayHeapAllocator: from bscore/BSTArray_ce0a20.h, labelled there
 #pragma once
 
