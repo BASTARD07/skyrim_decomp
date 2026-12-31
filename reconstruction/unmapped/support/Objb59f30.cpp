@@ -24,6 +24,8 @@ void Objb59f30::Functionb59f30(Entryb59f30* entries, int count, Objbf96b0* queue
     job.batch = 64;
     job.done = done;
     job.fallback = fallback;
+    // NOTE: original appears to expect a positive count. With no entries this still
+    // counts one pending job and waits on the semaphore without submitting any work.
     *pending = (count - 1) / job.batch + 1;
     job.entries = entries;
     job.count = count;
