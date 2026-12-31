@@ -1,44 +1,5 @@
 {
  "facts": {
-  "0x7e9810": {
-   "crashlogger": {
-    "label": "CRASHLOGGER_PDB(59818@2026.10.24)",
-    "size": 393
-   }
-  },
-  "0x7e9aa0": {
-   "crashlogger": {
-    "label": "CRASHLOGGER_PDB(59818@2026.10.24)"
-   }
-  },
-  "0x7ea3d0": {
-   "crashlogger": {
-    "class": "FlameProjectile",
-    "label": "CRASHLOGGER_PDB(59818@2026.10.24)",
-    "name": "FlameProjectile::UpdateImpl",
-    "size": 875
-   }
-  },
-  "0x7ea750": {
-   "crashlogger": {
-    "label": "CRASHLOGGER_PDB(59818@2026.10.24)",
-    "size": 1992
-   }
-  },
-  "0x7eb270": {
-   "crashlogger": {
-    "label": "CRASHLOGGER_PDB(59818@2026.10.24)",
-    "size": 426
-   }
-  },
-  "0x7ebb80": {
-   "crashlogger": {
-    "class": "GrenadeProjectile",
-    "label": "CRASHLOGGER_PDB(59818@2026.10.24)",
-    "name": "GrenadeProjectile::UpdateImpl",
-    "size": 434
-   }
-  },
   "0x7ebe00": {
    "crashlogger": {
     "label": "CRASHLOGGER_PDB(59818@2026.10.24)",
@@ -9850,6 +9811,42 @@
    "crashlogger": {
     "label": "CRASHLOGGER_PDB(59818@2026.10.24)",
     "size": 336
+   }
+  },
+  "0xb92300": {
+   "crashlogger": {
+    "label": "CRASHLOGGER_PDB(59818@2026.10.24)",
+    "size": 285
+   }
+  },
+  "0xb92430": {
+   "crashlogger": {
+    "label": "CRASHLOGGER_PDB(59818@2026.10.24)",
+    "size": 1901
+   }
+  },
+  "0xb92e60": {
+   "crashlogger": {
+    "label": "CRASHLOGGER_PDB(59818@2026.10.24)",
+    "size": 4832
+   }
+  },
+  "0xb94240": {
+   "crashlogger": {
+    "label": "CRASHLOGGER_PDB(59818@2026.10.24)",
+    "size": 70
+   }
+  },
+  "0xb94290": {
+   "crashlogger": {
+    "label": "CRASHLOGGER_PDB(59818@2026.10.24)",
+    "size": 769
+   }
+  },
+  "0xb94660": {
+   "crashlogger": {
+    "label": "CRASHLOGGER_PDB(59818@2026.10.24)",
+    "size": 652
    }
   }
  }
