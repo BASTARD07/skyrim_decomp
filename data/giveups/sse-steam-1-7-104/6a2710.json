@@ -24,6 +24,20 @@
       "best_code": {
         "kind": "none"
       }
+    },
+    {
+      "category": "register-schedule",
+      "tried": [
+        "about 30 forms with temporaries, references and named locals"
+      ],
+      "still_differs": "stack places and the time of two stores, a worse form than the earlier record",
+      "suspected_cause": "the minimum and maximum of two points are helpers",
+      "model": "claude-code",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
     }
   ]
 }

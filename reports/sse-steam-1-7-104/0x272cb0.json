@@ -27,7 +27,7 @@
           "/Ireconstruction",
           "/showIncludes"
         ],
-        "object_sha256": "53c28875e5f5a42e8cfbcb26490f1fe21f12ed3fe0f4784a4ca36ab784133f8e",
+        "object_sha256": "53aa57788446fc0d74134eae033bf09e65b987bc4dedc006bed424658780b82f",
         "opened_equals_closure": true,
         "repository_files_opened": [
           "reconstruction/bscore/AutoMemContext.h",
@@ -40,6 +40,7 @@
           "reconstruction/bssystem/QueuedPromoteQuestTask_3e0a50.h",
           "reconstruction/declarations/BSTEventSink.h",
           "reconstruction/declarations/BaseFormComponent.h",
+          "reconstruction/skyrim_shared/inventory/InventoryEntryData.h",
           "reconstruction/skyrim_shared/inventory/InventoryEntryData_2284d0.h",
           "reconstruction/skyrim_shared/magic/TESLevSpell_272cb0.cpp",
           "reconstruction/skyrim_shared/magic/TESLevSpell_272cb0.h",
@@ -52,7 +53,7 @@
     }
   },
   "ci_confirmation": {
-    "base_sha": "236e019c19d4646c359f1346e16616a1f1e1b700",
+    "base_sha": "6ffcb957674e40a639c57469d161a8dd7fd3fcec",
     "build_id": "sse-steam-1-7-104",
     "compiler_pins_sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf",
     "conclusion": "success",
@@ -63,7 +64,7 @@
       "machine": "homelab-podman",
       "os": "linux"
     },
-    "head_sha": "0d61eb630aaac59bee1ad5e917446e3391ad9b19",
+    "head_sha": "c5743f2a72ee8f8463fbad98322c2461c27ed771",
     "host_id": "github-windows-native",
     "job": "hash",
     "kind": "pr-check-hash",
@@ -76,10 +77,10 @@
     "recipe_sha256": "b1119bb6d7e96bcd776dd4e4ac598fb74441d25e055ecd1c733a71482655bcfc",
     "result": "hash-match",
     "run_attempt": 1,
-    "run_id": 52885960046,
+    "run_id": 53027709694,
     "rva": "0x272cb0",
     "schema": 2,
-    "source_sha256": "8db624e5325eed26dfc75c5a3b703b639d6e73ad47a1552d9a09ebbfbc15c279",
+    "source_sha256": "f1a278dd29b1fc65f66bdf05c210ec9bde69c5ee20598695d94dd4e781b02fae",
     "status": "pass",
     "symbols": [
       "?Function272cb0@TESLevSpell@@QEAAPEAV?$BSSimpleList@PEAVSpellItem@@@@PEAVActor@@@Z"
@@ -115,7 +116,7 @@
         "candidate": {
           "code_section_sha256": "e78804475ab8bb0aa37723e4165c8754282af36837ccac379c221245a426e929",
           "code_sections": 1,
-          "object_sha256": "53c28875e5f5a42e8cfbcb26490f1fe21f12ed3fe0f4784a4ca36ab784133f8e"
+          "object_sha256": "53aa57788446fc0d74134eae033bf09e65b987bc4dedc006bed424658780b82f"
         },
         "comparator": {
           "source_sha256": "6bf71d89b21ea1da2659302269501becec45984942f017f52a1b71d339d08e46",
@@ -196,7 +197,7 @@
         "result": "pass",
         "source": {
           "path": "reconstruction/skyrim_shared/magic/TESLevSpell_272cb0.cpp",
-          "source_revision": "8db624e5325eed26dfc75c5a3b703b639d6e73ad47a1552d9a09ebbfbc15c279"
+          "source_revision": "f1a278dd29b1fc65f66bdf05c210ec9bde69c5ee20598695d94dd4e781b02fae"
         },
         "symbol_map_sha256": "69248cc9230caf9074bfd10ef1d8d4478bfbb80033f4954825459feecb7eb514",
         "target": {
@@ -209,7 +210,7 @@
   ],
   "source": {
     "compiled": "reconstruction/skyrim_shared/magic/TESLevSpell_272cb0.cpp",
-    "digest": "8db624e5325eed26dfc75c5a3b703b639d6e73ad47a1552d9a09ebbfbc15c279",
+    "digest": "f1a278dd29b1fc65f66bdf05c210ec9bde69c5ee20598695d94dd4e781b02fae",
     "digest_method": "tu-sha256-v2",
     "translation_unit": [
       "reconstruction/bscore/AutoMemContext.h",
@@ -222,6 +223,7 @@
       "reconstruction/bssystem/QueuedPromoteQuestTask_3e0a50.h",
       "reconstruction/declarations/BSTEventSink.h",
       "reconstruction/declarations/BaseFormComponent.h",
+      "reconstruction/skyrim_shared/inventory/InventoryEntryData.h",
       "reconstruction/skyrim_shared/inventory/InventoryEntryData_2284d0.h",
       "reconstruction/skyrim_shared/magic/TESLevSpell_272cb0.cpp",
       "reconstruction/skyrim_shared/magic/TESLevSpell_272cb0.h",

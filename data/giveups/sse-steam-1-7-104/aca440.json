@@ -1,0 +1,24 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0xaca440",
+  "records": [
+    {
+      "category": "eh-frame",
+      "tried": [
+        "Used scoped scratch buffers for the pose arrays and the shared driver interface. The body reached the target length but the cleanup ranges still differed."
+      ],
+      "still_differs": "Both bodies span 2187 bytes. Each has eight unwind entries, but only one range lines up. A read of a bone index for pose matching precedes several register saves in the draft.",
+      "suspected_cause": "Compare the start and end of each cleanup range before adding destructors. Seven unmatched ranges here do not imply seven missing cleanups. Check the first displaced read and the intervening branches first.",
+      "best_similarity": 62.28,
+      "similarity_basis": "1362/2187 aligned matching bytes in the best local comparison",
+      "model": "gpt-6.3-astra",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "note",
+        "ref": "docs/cookbook-notes/aca440-ragdoll-driver-update.md"
+      }
+    }
+  ]
+}

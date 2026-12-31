@@ -1,4 +1,4 @@
-// Source exposure: community-headers
+// Source exposure: mixed (community declarations, CrashLogger names and the cited sibling source).
 // Code origin: original reconstruction from the pinned image listing; names and prototypes as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // ValueModifierEffect, ClearTargetImpl, ShouldModifyOnFinish, Finish, flags: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
@@ -8,56 +8,9 @@
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_004e0000_o2.cpp:49422 (TestBit, shape only)
 #pragma once
 
-#include <cstdint>
+#include "ValueModifierEffect_5e7000.h"
 
 inline bool TestBit(std::uint32_t a_flags, std::uint32_t a_bit)
 {
     return ((a_flags >> a_bit) & 1) != 0;
 }
-
-class ActiveEffect
-{
-public:
-    virtual void unk00();
-    virtual void unk01();
-    virtual void unk02();
-    virtual void unk03();
-    virtual void unk04();
-    virtual void unk05();
-    virtual void unk06();
-    virtual void unk07();
-    virtual void unk08();
-    virtual void unk09();
-    virtual void unk0A();
-    virtual void unk0B();
-    virtual void unk0C();
-    virtual void unk0D();
-    virtual void unk0E();
-    virtual void unk0F();
-    virtual void unk10();
-    virtual void unk11();
-    virtual void ClearTargetImpl();  // 12
-    virtual ~ActiveEffect();         // 13
-    virtual void unk14();            // 14
-    virtual void Finish();           // 15
-    virtual void unk16();
-    virtual void unk17();
-    virtual void unk18();
-
-    unsigned char pad08[0x74];  // 08
-    std::uint32_t flags;        // 7C
-};
-
-class ValueModifierEffect : public ActiveEffect
-{
-public:
-    ~ValueModifierEffect() override;  // 13
-    virtual void unk19();
-    virtual void unk1A();
-    virtual void unk1B();
-    virtual void unk1C();
-    virtual void unk1D();
-    virtual bool ShouldModifyOnFinish() const;  // 1E
-
-    void ClearTargetImpl() override;  // 12 (compared: 0x5e6e50)
-};

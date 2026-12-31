@@ -1,8 +1,8 @@
-// Source exposure: mixed (community declarations; CrashLogger PDB names; the image's run-time type information; the pinned image listing).
+// Source exposure: mixed (community declarations; CrashLogger PDB names; the image's run-time type information; the pinned image listing, community and sibling sources through skyrim_shared/pathfinding/BSPathingLocation.h).
 // Code origin: original reconstruction from the pinned image listing; names as labelled in the header
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
-// Adapted bodies: none
+// Adapted bodies: none in this file. The counted pointer is defined and credited in bscore/BSScrapArray.h.
 // 0x4f4520 PathingCoverLocation::PathingCoverLocation
 // CI hash: 0x4f4520 ??0PathingCoverLocation@@QEAA@AEBUNiPoint3@@PEBX@Z
 #include "PathingCoverLocation_4f4520.h"

@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/ab49d6ba26a42f16eb95cf0719eb6d02f5b70b53d93f2a33f39ec026f6dddccd.json",
+  "versions": [
+    {
+      "sha256": "ab49d6ba26a42f16eb95cf0719eb6d02f5b70b53d93f2a33f39ec026f6dddccd",
+      "base": null,
+      "added": [
+        "__xmm@000000000000000f0000000000000000",
+        "__imp__invalid_parameter_noinfo_noreturn",
+        "__CxxFrameHandler3",
+        "?ShowSkipped@UI_DialogDownloadCC@@QEAAXW4MARKETPLACE_EVENT_TYPE@MarketplaceEvent@@AEAV?$vector@TMarketplaceEventDetail@MarketplaceEvent@@V?$allocator@TMarketplaceEventDetail@MarketplaceEvent@@@std@@@std@@W4MARKETPLACE_REQUEST_RESULT@3@@Z",
+        "?assign@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QEAAAEAV12@QEBD_K@Z",
+        "?g_skippedKey@@3QBDB",
+        "?Localise@@YAPEBDPEBD@Z",
+        "?append@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QEAAAEAV12@QEBD_K@Z",
+        "?SetText@UI_Text2@@QEAAXAEBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@Z",
+        "??3@YAXPEAX_K@Z",
+        "??1?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QEAA@XZ"
+      ]
+    }
+  ]
+}

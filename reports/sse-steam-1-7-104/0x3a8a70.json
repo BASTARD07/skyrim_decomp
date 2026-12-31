@@ -26,7 +26,7 @@
           "/Gy",
           "/showIncludes"
         ],
-        "object_sha256": "53f9f53460a66e2703626f0b2e8ab341cb71133b107ed6aec0f7a0104bfee8ce",
+        "object_sha256": "0753aec0d67b9b73bd89f8e662393edc286c1f27bdd3a156ae577189307a0770",
         "opened_equals_closure": true,
         "repository_files_opened": [
           "reconstruction/bscore/BSScrapArray.h",
@@ -38,7 +38,7 @@
     }
   },
   "ci_confirmation": {
-    "base_sha": "1aeb9a0edf24dc64a566cf2d86e3864c45d406f5",
+    "base_sha": "7a28b40ba5e8349a90b9289e3265664c0aff2f58",
     "build_id": "sse-steam-1-7-104",
     "compiler_pins_sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf",
     "conclusion": "success",
@@ -49,7 +49,7 @@
       "machine": "maintainer-mac",
       "os": "macos"
     },
-    "head_sha": "e0b097ec3bf885078a491d4af50c105580030435",
+    "head_sha": "ef5191f7d61b908aa82b4057196bf829ba845a78",
     "host_id": "github-windows-native",
     "job": "hash",
     "kind": "pr-check-hash",
@@ -62,10 +62,10 @@
     "recipe_sha256": "923a7ef7ea6d9792a66669014f059f40af29e111b065f2ae6b0a6835d7f4e838",
     "result": "hash-match",
     "run_attempt": 1,
-    "run_id": 53021404903,
+    "run_id": 53045756831,
     "rva": "0x3a8a70",
     "schema": 2,
-    "source_sha256": "bc5c2c2022a93772ad342282f3cbb54f4f58ed8f0b579cedc36d6bfd1c85a058",
+    "source_sha256": "91075901525c6262663d0c0e0afe6d9bcd37c1e162bc73100fb1d2c2bade73b0",
     "status": "pass",
     "symbols": [
       "?Function3a8a70@BGSScene@@QEAAXXZ"
@@ -100,7 +100,7 @@
         "candidate": {
           "code_section_sha256": "6dd17b62f37758b964c71d5ab39a469011ddbe8727da4f2cabe6ebc068489e3d",
           "code_sections": 1,
-          "object_sha256": "53f9f53460a66e2703626f0b2e8ab341cb71133b107ed6aec0f7a0104bfee8ce"
+          "object_sha256": "0753aec0d67b9b73bd89f8e662393edc286c1f27bdd3a156ae577189307a0770"
         },
         "comparator": {
           "source_sha256": "6bf71d89b21ea1da2659302269501becec45984942f017f52a1b71d339d08e46",
@@ -163,7 +163,7 @@
         "result": "pass",
         "source": {
           "path": "reconstruction/skyrim_shared/quest/BGSScene_3a8a70.cpp",
-          "source_revision": "bc5c2c2022a93772ad342282f3cbb54f4f58ed8f0b579cedc36d6bfd1c85a058"
+          "source_revision": "91075901525c6262663d0c0e0afe6d9bcd37c1e162bc73100fb1d2c2bade73b0"
         },
         "symbol_map_sha256": "8ed1c4656387cb535bd223cf2ed846dd574b5f644d71f1757b4d558ea6e9941b",
         "target": {
@@ -176,7 +176,7 @@
   ],
   "source": {
     "compiled": "reconstruction/skyrim_shared/quest/BGSScene_3a8a70.cpp",
-    "digest": "bc5c2c2022a93772ad342282f3cbb54f4f58ed8f0b579cedc36d6bfd1c85a058",
+    "digest": "91075901525c6262663d0c0e0afe6d9bcd37c1e162bc73100fb1d2c2bade73b0",
     "digest_method": "tu-sha256-v2",
     "translation_unit": [
       "reconstruction/bscore/BSScrapArray.h",

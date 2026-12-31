@@ -3,10 +3,11 @@
 // Code origin: original reconstruction from the pinned image listing.
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
 // 0x1498000 Function1498000
+// CI hash: 0x1498000 ?Function1498000@@YAXAEAUPointer_1498000@@AEBVBSFixedString@@IAEBUMap_1498000@@@Z
 // Adapted bodies: none
 #include "FreeFunction_1498000.h"
 
-// Builds a shared object holding one variable per map entry, under the script binding allocation context.
+// Makes a shared object with one variable for each entry of the map. The memory is counted under context 0x18.
 void Function1498000(Pointer_1498000& a_out, const BSFixedString& a_name, std::uint32_t a_state, const Map_1498000& a_map)
 {
     const AutoMemContext context(0x18);

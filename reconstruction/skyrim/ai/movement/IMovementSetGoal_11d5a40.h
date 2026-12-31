@@ -8,17 +8,12 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // IMovementSetGoal: EXE_RTTI
 // IMovementInterface: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) EXE_RTTI
-// IMovementInterface: STANDIN EXE_RTTI; only the members and destructors the function needs
+// IMovementInterface: STANDIN EXE_RTTI; only the constructor and virtual destructor are needed
 #pragma once
 
 #include "../../../skyrim_shared/pathfinding/PathingObjectPointer.h"
 
-struct IMovementInterface
-{
-public:
-    IMovementInterface();
-    virtual ~IMovementInterface();
-};
+#include "IMovementInterface.h"
 
 class IMovementSetGoal : public IMovementInterface
 {

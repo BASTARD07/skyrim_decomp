@@ -1,0 +1,24 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/b5bd4a4abb8b07fabb1341332f68e2842012ecac8aca2e6933ee00ed8068242c.json",
+  "versions": [
+    {
+      "sha256": "b5bd4a4abb8b07fabb1341332f68e2842012ecac8aca2e6933ee00ed8068242c",
+      "base": null,
+      "added": [
+        "__imp__errno",
+        "__imp__invalid_parameter_noinfo",
+        "__CxxFrameHandler3",
+        "__std_terminate",
+        "?Func2@BGSMultiTechniqueAttach@@UEAA_NAEAUAttachTechniqueInput@BSAttachTechniques@@@Z",
+        "??_7DetachPolicy@BGSMultiTechniqueAttach@@6B@",
+        "?SizeOf64@CRC32Calculator@@SAXAEAI_K@Z",
+        "?Free@BSTArrayHeapAllocator@@QEAAXXZ",
+        "??1BSTArrayBase@@QEAA@XZ",
+        "??1BSTArrayHeapAllocator@@QEAA@XZ",
+        "??3@YAXPEAX_K@Z",
+        "??1DetachPolicy@BGSMultiTechniqueAttach@@UEAA@XZ"
+      ]
+    }
+  ]
+}

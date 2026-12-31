@@ -2,6 +2,7 @@
 // Source exposure: binary-analysis (the pinned image listing only).
 // Code origin: original reconstruction from the pinned image listing.
 // WideStringSlice, FixedWideString, IsLessThan, data, chars, length, a_rhs: GUESS(low) STANDIN
+// IsLessThanBounded: GUESS(low)
 #pragma once
 
 #include <cstddef>
@@ -19,6 +20,7 @@ class FixedWideString
 {
 public:
     bool IsLessThan(const WideStringSlice* a_rhs) const;
+    bool IsLessThanBounded(const WideStringSlice* a_rhs) const;  // compared: 0xe4ef70
 
     std::uint16_t chars[0x18];  // 00
     std::uint8_t length;        // 30

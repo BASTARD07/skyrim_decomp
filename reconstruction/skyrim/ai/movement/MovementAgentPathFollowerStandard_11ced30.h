@@ -8,6 +8,8 @@
 // Point3, x, y, z, IMovementState, IMovementState::GetValue, PathData, PathData::unkA0, PathData::Function11d9050, PathData::Function11d9020, PathData::Steer, lockE8, unkD8, unkF0, unk100, a_from, a_speed, a_goal, a_context, noVertical: GUESS(low)
 #pragma once
 
+#include "IMovementPlannerAgent.h"
+
 #include <cstddef>
 #include <cstdint>
 
@@ -70,19 +72,6 @@ public:
 };
 static_assert(sizeof(MovementAgent) == 0x18, "MovementAgent size");
 static_assert(offsetof(MovementAgent, movementState) == 0x10, "MovementAgent::movementState offset");
-
-// The two bases before the query interface; only their place in the object is used.
-class IMovementPlannerAgent
-{
-public:
-    virtual ~IMovementPlannerAgent();
-};
-
-class IMovementPathManagerAgent
-{
-public:
-    virtual ~IMovementPathManagerAgent();
-};
 
 // The query-path interface subobject at +0x28 of the agent, through which the function is reached.
 class IMovementQueryPathFollowing

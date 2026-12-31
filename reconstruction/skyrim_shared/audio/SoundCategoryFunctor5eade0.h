@@ -21,7 +21,8 @@ class BSSoundHandle
 {
 public:
     // The merged unit of the callee, bsaudio/BSSoundHandle_cc9790.h, calls it Functioncc9790 and takes the first parameter for a scene object.
-    void SetSoundCategory(BSISoundCategory* a_category, std::uint16_t a_fadeMilliseconds);  // callee at 0xcc9790
+    // guess: const, because the callee changes nothing in the handle and 0x5e8b80 calls it on entries that it only reads.
+    void SetSoundCategory(BSISoundCategory* a_category, std::uint16_t a_fadeMilliseconds) const;  // callee at 0xcc9790
 
     std::uint32_t soundID;        // 00
     bool          assumeSuccess;  // 04

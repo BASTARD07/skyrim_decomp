@@ -1,7 +1,7 @@
 // Source exposure: binary-analysis (the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
-// Context_1194a80, Manager_1194a80, CriticalSection_1194a80, AutoLock_1194a80, g_mgr_1194a80, Function1194a80, Alloc_1194860, Register_11a65c0, debugInfo, lockCount, recursionCount, owningThread, lockSemaphore, spinCount, unk00, unk000, unk20, unk28, unk888, cs: GUESS(low) STANDIN
+// Context_1194a80, Manager_1194a80, CriticalSection_1194a80, AutoLock_1194a80, g_mgr333fdf0, Function1194a80, Alloc_1194860, Register_11a65c0, debugInfo, lockCount, recursionCount, owningThread, lockSemaphore, spinCount, unk00, unk000, unk20, unk28, unk888, cs: GUESS(low) STANDIN
 // Adapted bodies: none.
 #pragma once
 
@@ -47,7 +47,7 @@ struct Manager_1194a80
 };
 static_assert(offsetof(Manager_1194a80, unk888) == 0x888, "Manager_1194a80::unk888 offset");
 
-extern Manager_1194a80* g_mgr_1194a80;
+extern Manager_1194a80* g_mgr333fdf0;  // data at 0x333fdf0
 
 // Allocator context storing alignment and granularity metadata.
 struct Context_1194a80

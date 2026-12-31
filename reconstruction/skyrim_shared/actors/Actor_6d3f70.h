@@ -25,6 +25,8 @@
 // MagicItem::Slot*, TESObjectREFR::Slot*, unk*: GUESS(low); purpose unknown
 #pragma once
 
+#include "IPostAnimationChannelUpdateFunctor_73c5c0.h"
+#include "ActorValueOwner_675110.h"
 #include <cstddef>
 #include <cstdint>
 
@@ -203,13 +205,6 @@ public:
 };
 static_assert(sizeof(MagicTarget) == 0x18, "MagicTarget size");
 
-// Partial view: the slots after the first are left out.
-class ActorValueOwner
-{
-public:
-    virtual ~ActorValueOwner();  // 00
-};
-
 // Partial view: the movement bases and the slots after the first are left out.
 class ActorState
 {
@@ -226,13 +221,6 @@ class IAnimationGraphManagerHolder
 {
 public:
     virtual ~IAnimationGraphManagerHolder();  // 00
-};
-
-// Partial view: the slots after the first are left out.
-class IPostAnimationChannelUpdateFunctor
-{
-public:
-    virtual ~IPostAnimationChannelUpdateFunctor();  // 00
 };
 
 // The pieces of extra data and which kinds there are.

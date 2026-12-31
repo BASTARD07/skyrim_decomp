@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/ef51bfd79a25c30b9f4d152bee31746e8a9481a9f3b8ec56938a62df1f7de677.json",
+  "versions": [
+    {
+      "sha256": "ef51bfd79a25c30b9f4d152bee31746e8a9481a9f3b8ec56938a62df1f7de677",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "?FindClip53fa80@@YA_NAEBUOwner53f9d0@@AEBQEBX1AEAUClipPair53fa80@@@Z",
+        "?Find@?$Map5414f0@VShared5414f0@@@@QEBA_NAEBQEBXAEAV?$BSTSmartPointer@VShared5414f0@@@@@Z",
+        "?HashKeyce25f0@@YAXPEAIPEBX@Z",
+        "??1BSTArray_1c6510@@QEAA@XZ",
+        "??1Part540f60@@QEAA@XZ",
+        "??1ScatterTable_3eb420@@QEAA@XZ",
+        "??3@YAXPEAX_K@Z",
+        "??1?$BSTSmartPointer@VShared5414f0@@@@QEAA@XZ"
+      ]
+    }
+  ]
+}

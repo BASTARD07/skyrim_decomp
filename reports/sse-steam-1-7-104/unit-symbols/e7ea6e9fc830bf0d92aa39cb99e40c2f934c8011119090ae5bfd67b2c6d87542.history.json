@@ -1,0 +1,20 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/e7ea6e9fc830bf0d92aa39cb99e40c2f934c8011119090ae5bfd67b2c6d87542.json",
+  "versions": [
+    {
+      "sha256": "e7ea6e9fc830bf0d92aa39cb99e40c2f934c8011119090ae5bfd67b2c6d87542",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "__std_terminate",
+        "??_GNiPSysEmitterCtlrData@@UEAAPEAXI@Z",
+        "??_7NiPSysEmitterCtlrData@@6B@",
+        "?g_keyDeleteFunctions@@3PAY05P6AXPEAX@ZA",
+        "??_7NiRefObject@@6B@",
+        "??3@YAXPEAX_K@Z",
+        "?ms_totalObjects@NiRefObject@@2JC"
+      ]
+    }
+  ]
+}

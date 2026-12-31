@@ -11,8 +11,8 @@ struct ArrayStorage144660
     ArrayStorage144660();   // callee at 0xce0cb0
     ~ArrayStorage144660();  // callee at 0xce0f30
 
-    void* data;
-    std::uint32_t capacity;
+    void* data;              // 00
+    std::uint32_t capacity;  // 08
 };
 static_assert(sizeof(ArrayStorage144660) == 0x10, "array storage size");
 
@@ -20,7 +20,7 @@ struct ArrayCount144660
 {
     ArrayCount144660();  // callee at 0xce0970
 
-    std::uint32_t size;
+    std::uint32_t size;  // 00
 };
 
 class Owner144660
@@ -28,6 +28,6 @@ class Owner144660
 public:
     Owner144660();  // compared: 0x144660
 
-    ArrayStorage144660 storage;
-    ArrayCount144660 count;
+    ArrayStorage144660 storage;  // 00
+    ArrayCount144660 count;      // 10
 };

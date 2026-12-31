@@ -9,6 +9,8 @@
 // Function150b630, Function1553df0, Function1554150, Function1554270, Function1554310, HeapInstance, Resize, StoreAt, ItemAt, GetWidth, GetHeight, g_memoryManager369a810, g_memoryManagerState369ac98, items, slotCapacity, endIndex, filledCount, growBy, width, height, ImageSpaceTexture::unk00, unk0C, unk14C, unk50, unk90, textures, kPassCount, kTextureCount, kCopyPass, kFirstBlurPass, kSecondBlurPass, kDoubleVisionPass, kOutputTexture, kInputTexture, kWorkTexture2, kWorkTexture3, kWorkTexture4: GUESS(low)
 #pragma once
 
+#include "ImageSpaceEffectParam.h"
+
 #include <cstddef>
 #include <cstdint>
 
@@ -89,12 +91,6 @@ public:
     std::uint16_t growBy;
 };
 static_assert(sizeof(NiTPrimitiveArray<void*>) == 0x18, "a primitive array takes 0x18 bytes");
-
-class ImageSpaceEffectParam
-{
-public:
-    virtual ~ImageSpaceEffectParam();
-};
 
 class ImageSpaceShaderParam : public ImageSpaceEffectParam
 {

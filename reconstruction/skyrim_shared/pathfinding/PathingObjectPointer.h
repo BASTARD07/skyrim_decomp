@@ -9,7 +9,7 @@
 // BSPathingRequest, IMovementPlayIdleResult: EXE_RTTI STANDIN; partial views
 // BSPathingRequest::unk48, BSPathingRequest::unkD4, unk34: GUESS(low)
 // BSPathingStart, start, tangent: CRASHLOGGER_PDB(59818@2026.10.24)
-// BSPathingLocation, location: from BSPathingNode.h, labelled there
+// BSPathingLocation, location: from skyrim_shared/pathfinding/BSPathingNode.h, labelled there
 // BSPathingSolution, BSPathingRequest::GetType, BSPathingRequest::CopyTo, BSPathingRequest::Write: CRASHLOGGER_PDB(59818@2026.10.24)
 // BSPathingNode, BSVirtualPathingNode, virtualPathingNodes, firstLoadedVirtualNodeIndex, lastLoadedVirtualNodeIndex, currentPathingNodes, bIncompletePath, bRequestGoalUnused: CRASHLOGGER_PDB(59818@2026.10.24)
 // BSTSmallArrayHeapAllocator, capacity, heap, local: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
@@ -82,7 +82,6 @@ private:
 };
 static_assert(sizeof(BSPathingRequest) == 0x100, "BSPathingRequest size in the PDB");
 
-struct BSPathingNode;
 struct BSVirtualPathingNode;
 
 // The storage of a small array: inline elements, or a heap block once they no longer fit.

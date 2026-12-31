@@ -1,0 +1,26 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x869540",
+  "records": [
+    {
+      "category": "control-flow",
+      "tried": [
+        "straight path check in combat, 1255 of 1234 bytes: nested ifs and continue; named and temporary sphere",
+        "dot product as expression in both orders, by helper with temporary or local",
+        "standard minimum in both orders; fmin; ternary; if with each comparison and negated; else-return",
+        "minimum helpers by value and reference, with early return; limit-to-reference helper",
+        "sign of the difference by if, ternary, early return and reference; reversed difference",
+        "bool local; swap; precise floating point"
+      ],
+      "still_differs": "the second minimum stays a compare, a branch and a copy in the image; the place kept on the stack is the return flag in one version and the two point parameters in the other",
+      "suspected_cause": "not known",
+      "model": "claude-opus-5-6",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

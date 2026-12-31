@@ -1,5 +1,7 @@
 // Source exposure: mixed (names and declarations from community headers; the listing of the pinned
 // image).
+// Code origin: original reconstruction from the pinned image listing.
+// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Adapted bodies: none
 // 0x14e760 EnchantmentItem::GetChunkID
 // 0x14e790 EnchantmentItem::GetDataSize
@@ -21,5 +23,5 @@ std::uint32_t EnchantmentItem::GetDataSize() const
 // RVA 0x14e780, 8 bytes: the data block starts at +0x90.
 const MagicItem::Data* EnchantmentItem::GetData1() const
 {
-    return reinterpret_cast<const MagicItem::Data*>(unknown90);
+    return &data;
 }

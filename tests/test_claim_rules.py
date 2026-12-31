@@ -157,12 +157,12 @@ class BeforeTheDate(unittest.TestCase):
         self.assertFalse(claims.live(draft, NOW))
         self.assertTrue(claims.live(dict(draft, draft=False), NOW))
 
-    def test_the_date_is_saturday_noon_in_new_york(self):
+    def test_the_date_is_tuesday_noon_in_new_york(self):
         with unittest.mock.patch.object(claims, 'RULES_FROM', claims.RULES_FROM):
             mock.stop()
             try:
-                self.assertEqual(claims.RULES_FROM, datetime(2027, 1, 2, 17, tzinfo=timezone.utc))
-                self.assertEqual(claims.RULES_FROM.weekday(), 5)
+                self.assertEqual(claims.RULES_FROM, datetime(2027, 1, 5, 17, tzinfo=timezone.utc))
+                self.assertEqual(claims.RULES_FROM.weekday(), 1)
             finally:
                 mock.start()
 

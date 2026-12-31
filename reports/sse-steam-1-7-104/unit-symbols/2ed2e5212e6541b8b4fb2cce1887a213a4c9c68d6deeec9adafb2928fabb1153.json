@@ -1,0 +1,133 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "?Function93b0b0@@YAIPEAUQuestTable_93b0b0@@PEAUMarkerList_93b0b0@@@Z": {
+      "rva": 9679024,
+      "size": 474
+    },
+    "?g_showQuestMarkers_93b0b0@@3_NA": {
+      "rva": 34326368,
+      "size": null
+    },
+    "?IsRunning@Quest_93b0b0@@QEAA_NXZ": {
+      "rva": 3999520,
+      "size": null
+    },
+    "?FindReferenceHandle@Target_93b0b0@@QEAA?AUHandle_93b0b0@@PEAXPEAUQuest_93b0b0@@@Z": {
+      "rva": 4074464,
+      "size": null
+    },
+    "?IsUsable@Handle_93b0b0@@QEAA_NXZ": {
+      "rva": 10066944,
+      "size": null
+    },
+    "?Passes@Array_93b0b0@@QEAA_NXZ": {
+      "rva": 10069408,
+      "size": null
+    },
+    "?g_allowAllQuestTypes_93b0b0@@3_NA": {
+      "rva": 52792720,
+      "size": null
+    },
+    "?g_secondaryPriority_93b0b0@@3IA": {
+      "rva": 52782764,
+      "size": null
+    },
+    "?g_primaryOnlyPriority_93b0b0@@3IA": {
+      "rva": 52782760,
+      "size": null
+    },
+    "?FindTrackingHandle@Target_93b0b0@@QEAA?AUHandle_93b0b0@@PEAUQuest_93b0b0@@@Z": {
+      "rva": 4074736,
+      "size": null
+    },
+    "?AddMarker_93b0b0@@YAXPEAUMarkerList_93b0b0@@0PEAUMarkerStorage_93b0b0@@AEBUHandle_93b0b0@@I@Z": {
+      "rva": 9684288,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "?Function93b0b0@@YAIPEAUQuestTable_93b0b0@@PEAUMarkerList_93b0b0@@@Z",
+        "rva": "0x93b0b0",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_showQuestMarkers_93b0b0@@3_NA",
+        "rva": "0x20bc760",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?IsRunning@Quest_93b0b0@@QEAA_NXZ",
+        "rva": "0x3d0720",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?FindReferenceHandle@Target_93b0b0@@QEAA?AUHandle_93b0b0@@PEAXPEAUQuest_93b0b0@@@Z",
+        "rva": "0x3e2be0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?IsUsable@Handle_93b0b0@@QEAA_NXZ",
+        "rva": "0x999c00",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Passes@Array_93b0b0@@QEAA_NXZ",
+        "rva": "0x99a5a0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_allowAllQuestTypes_93b0b0@@3_NA",
+        "rva": "0x3258d90",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_secondaryPriority_93b0b0@@3IA",
+        "rva": "0x32566ac",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_primaryOnlyPriority_93b0b0@@3IA",
+        "rva": "0x32566a8",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?FindTrackingHandle@Target_93b0b0@@QEAA?AUHandle_93b0b0@@PEAUQuest_93b0b0@@@Z",
+        "rva": "0x3e2cf0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?AddMarker_93b0b0@@YAXPEAUMarkerList_93b0b0@@0PEAUMarkerStorage_93b0b0@@AEBUHandle_93b0b0@@I@Z",
+        "rva": "0x93c540",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

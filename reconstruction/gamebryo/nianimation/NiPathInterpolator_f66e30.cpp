@@ -1,5 +1,5 @@
-// Origin: adapted NiBinaryStream prefix declarations from CommonLibSSE-NG, MIT, b93280e832f263dbef44e44cbe2936622a02f91a.
-// Source exposure: mixed (local binary analysis and pinned public declarations).
+// Code origin: The draft used CommonLibSSE-NG declarations (b93280e832f263dbef44e44cbe2936622a02f91a, MIT). The stream is declared in bssystem/NiBinaryStream.h.
+// Source exposure: mixed (CrashLogger PDB layout and community declarations through bssystem/NiBinaryStream.h; local binary analysis and pinned public declarations).
 // NiPathInterpolator: STANDIN GUESS(low)
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // 0xf66e30 NiPathInterpolator::Functionf66e30

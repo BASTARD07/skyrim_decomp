@@ -12,6 +12,8 @@
 // Character::Function673f30, ExtraDataList::Function172ec0, ExtraDataList::Function172ef0, TESObjectREFR::baseObject, unk*, pad*: GUESS(low)
 #pragma once
 
+#include "ActorValueOwner_675110.h"
+#include "MagicTarget_73c5c0.h"
 #include <cstdint>
 #include "../../bscore/BSReadWriteLock.h"
 #include "../forms/TESForm_6b3a20.h"
@@ -86,21 +88,6 @@ public:
     ExtraDataList extraList;
     // 90
     std::uint8_t unk90[0x10];
-};
-
-class MagicTarget
-{
-public:
-    virtual ~MagicTarget();
-
-    // 08
-    std::uint8_t unk08[0x10];
-};
-
-class ActorValueOwner
-{
-public:
-    virtual ~ActorValueOwner();
 };
 
 enum class ACTOR_LIFE_STATE : std::uint32_t

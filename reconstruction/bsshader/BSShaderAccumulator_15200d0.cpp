@@ -8,19 +8,6 @@
 // 0x15200d0 BSShaderAccumulator::FinishAccumulatingMode22_BloodDecalPass
 #include "BSShaderAccumulator_15200d0.h"
 
-inline void BSShaderAccumulator::RenderGeometryGroup(int index, unsigned int renderFlags)
-{
-    const unsigned int lastPass = 0x5C006074u;
-    GeometryGroup* group = batchRenderer->geometryGroups[index];
-    if (group) {
-        if ((group->flags & 1u) > 0u) {
-            group->RenderGroup(renderFlags);
-        } else {
-            RenderBatches(1u, lastPass, renderFlags, index);
-        }
-    }
-}
-
 void BSShaderAccumulator::FinishAccumulatingMode22_BloodDecalPass(unsigned int renderFlags)
 {
     if (!camera) {

@@ -1,0 +1,27 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x55cdf0",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "rotation of the dragon camera, 317 of 319 instructions: handle from the member, named copy, by assignment, by brace, from the number, as temporary",
+        "handle getter by value, const value, reference, and none; handle class with own copy constructor or get function",
+        "lookup by call, by value, from the getter temporary; smart pointer constructor by value; helper that returns the pointer",
+        "player pointer as local inside, outside, only for the flag, and as global",
+        "two early returns: 11 exception states against 7; one enclosing test: 7 states in a local check, not scored",
+        "glide: zero case first (needed), points or numbers, two calls, ternaries, helpers, progress local, sums in three orders",
+        "limit as a static constant copied from a setting (needed), extern constant or variable, local maximum, clamp helper"
+      ],
+      "still_differs": "the handle of the locked target is copied to the stack through another scratch register",
+      "suspected_cause": "suspected: the form of the handle getter or smart pointer in the original",
+      "model": "claude-opus-5-6",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

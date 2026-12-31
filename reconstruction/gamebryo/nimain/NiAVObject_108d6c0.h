@@ -7,14 +7,7 @@
 #pragma once
 
 #include "NiAVObject_eeae90.h"
-
-// One entry of the engine's own run-time type chain.
-class NiRTTI
-{
-public:
-    const char*   name;      // 00
-    const NiRTTI* baseRTTI;  // 08
-};
+#include "NiRTTI_805e0.h"
 
 // The type entry of bhkBlendCollisionObject, the object at RVA 0x33379f0.
 extern NiRTTI NiRTTI_bhkBlendCollisionObject;

@@ -4,7 +4,7 @@
 // Adapted bodies: ActorMagicCaster::LoadGame from momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140c50000_4_o2.cpp (CC0-1.0)
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // ActorMagicCaster, MagicCaster, TESForm, BGSArtObject: EXE_RTTI
-// ActorMagicCaster::loadGameSubBuffer, ActorMagicCaster::castingArt, ActorMagicCaster::weaponEnchantmentController, ActorMagicCaster::costCharged, ActorMagicCaster::castingSource, ActorMagicCaster::flags, MagicCaster::currentSpell, MagicCaster::LoadGame, ActorMagicCaster::LoadGame, BGSLoadGameBuffer, BGSLoadGameSubBuffer, BGSLoadGameSubBuffer::buffer, MagicItem, TESForm::LookupByID: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); only the parts used here are declared
+// ActorMagicCaster::loadGameSubBuffer, ActorMagicCaster::castingArt, ActorMagicCaster::weaponEnchantmentController, ActorMagicCaster::costCharged, ActorMagicCaster::castingSource, ActorMagicCaster::flags, MagicCaster::currentSpell, MagicCaster::LoadGame, ActorMagicCaster::LoadGame, BGSLoadGameBuffer, BGSLoadGameSubBuffer, BGSLoadGameSubBuffer::buffer, MagicItem, TESForm::LookupByID: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); MagicCaster is declared in skyrim/magic/MagicCaster_5cd200.h
 // BGSLoadGameBuffer::LoadDataEndian: CRASHLOGGER_PDB(59818@2026.10.24)
 // BGSLoadGameBuffer::ReadFormID: name from the merged units that call the same function
 // BGSLoadGameSubBuffer::FreeBuffer: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
@@ -12,6 +12,8 @@
 // AutoMemContext, MemoryManager: from bscore/AutoMemContext.h and bscore/MemoryManager.h, labelled there
 // ReleaseMemory, kLoadingMemoryContext, kLastHandSource, kUpdateCastingArt, kCastingArtReady, Slot00 to Slot18, unk08 to unk48: GUESS(low); placeholders for the parts not used here and local names
 #pragma once
+
+#include "MagicCaster_5cd200.h"
 
 #include <cstddef>
 #include <cstdint>
@@ -62,43 +64,6 @@ public:
 
     char* buffer;  // 00
 };
-
-class MagicCaster
-{
-public:
-    virtual void Slot00();  // 00
-    virtual void Slot01();  // 01
-    virtual void Slot02();  // 02
-    virtual void Slot03();  // 03
-    virtual void Slot04();  // 04
-    virtual void Slot05();  // 05
-    virtual void Slot06();  // 06
-    virtual void Slot07();  // 07
-    virtual void Slot08();  // 08
-    virtual void Slot09();  // 09
-    virtual void Slot0A();  // 0A
-    virtual void Slot0B();  // 0B
-    virtual void Slot0C();  // 0C
-    virtual void Slot0D();  // 0D
-    virtual void Slot0E();  // 0E
-    virtual void Slot0F();  // 0F
-    virtual void Slot10();  // 10
-    virtual void Slot11();  // 11
-    virtual void Slot12();  // 12
-    virtual void Slot13();  // 13
-    virtual void Slot14();  // 14
-    virtual void Slot15();  // 15
-    virtual void Slot16();  // 16
-    virtual void Slot17();  // 17
-    virtual void Slot18();  // 18
-    virtual void LoadGame(BGSLoadGameBuffer* a_buffer);  // 19; callee at 0x5cd540, declared only
-
-    std::uint8_t unk08[0x20];   // 08
-    MagicItem*   currentSpell;  // 28
-    std::uint8_t unk30[0x18];   // 30
-};
-static_assert(offsetof(MagicCaster, currentSpell) == 0x28, "MagicCaster::currentSpell offset");
-static_assert(sizeof(MagicCaster) == 0x48, "MagicCaster size");
 
 class ActorMagicCaster : public MagicCaster
 {

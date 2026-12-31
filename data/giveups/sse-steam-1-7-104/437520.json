@@ -18,6 +18,23 @@
       "best_code": {
         "kind": "none"
       }
+    },
+    {
+      "category": "register-schedule",
+      "tried": [
+        "Tried explicit groups of four in the dense tail and a nullable run pointer followed by a separate loop test."
+      ],
+      "still_differs": "The closest version checks for runs once before looking up the run stream and uses a post-tested loop. It consumes three short components with individual pointer increments per vertex, processes runs in groups of four and leaves the dense tail scalar.",
+      "suspected_cause": "This combination reached target length and tied the earlier alignment. The product locating the run stream still uses a different temporary, just as in the dynamic morph. The two changes were tested together.",
+      "best_similarity": 99.37,
+      "similarity_basis": "1111/1118 aligned matching bytes in the best local comparison",
+      "model": "gpt-6.3-astra",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "note",
+        "ref": "docs/cookbook-notes/437520-morph-value-index.md"
+      }
     }
   ]
 }

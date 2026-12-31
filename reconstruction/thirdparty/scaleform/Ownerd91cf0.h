@@ -1,7 +1,7 @@
 // Source exposure: mixed (the pinned image listing; CommonLibSSE-NG declarations; sibling decompilations, for a resemblance).
 // Code origin: original reconstruction from the pinned image listing.
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_142060000_b_f4.cpp:54 resembles WeakProxy::Release (found by the origin check; not opened while drafting; nothing was adapted from it; CC0-1.0)
-// Ownerd91cf0, Functiond91cf0, WeakProxy, WeakPointer, Resolve, proxy, refCount, weak, object, unk00, resolved, held, result: GUESS(low)
+// Ownerd91cf0, Functiond91cf0, WeakProxy, WeakPointer, Resolve, proxy, refCount, weak, object, unk00, resolved, result, PlainPointer, a_pointer: GUESS(low)
 // GMemoryHeap, g_globalHeap, Free, GRefCountNTSImpl, GPtr, Release: from GRefCountImplCore.h, labelled there
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 #pragma once
@@ -44,6 +44,12 @@ struct WeakPointer
 
     WeakProxy* proxy;  // 00
 };
+
+// The plain pointer of a counted one. guess: the counted pointer comes by value.
+inline GRefCountNTSImpl* PlainPointer(GPtr<GRefCountNTSImpl> a_pointer)
+{
+    return a_pointer.get();
+}
 
 class Ownerd91cf0
 {

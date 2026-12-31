@@ -20,6 +20,20 @@
       "best_code": {
         "kind": "none"
       }
+    },
+    {
+      "category": "register-schedule",
+      "tried": [
+        "about 15 forms of the search and the map"
+      ],
+      "still_differs": "registers, stack places and the start of the function, a worse form than the earlier record",
+      "suspected_cause": "the map of visited rooms has another shape",
+      "model": "claude-code",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
     }
   ]
 }

@@ -4,9 +4,10 @@
 // PlayerCharacter, Character, Actor, TESQuest: EXE_RTTI
 // BGSQuestObjective, BGSInstancedQuestObjective: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // ownerQuest, IsActive, instanceID: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// PlayerCharacter::HasShownObjective74ac80, ObjectiveList74ac80, entries, capacity, count, empty, begin, end, objective, state, OwningQuest, kMiscQuestType, questType, kDisplayedState, g_flag3258d90, gap00, gap000, gap0C, result, instance: GUESS(low)
+// PlayerCharacter::HasShownObjective74ac80, ObjectiveList74ac80, entries, capacity, count, empty, begin, end, objective, state, OwningQuest, kMiscQuestType, questType, kDisplayedState, g_flag3258d90, gap00, gap000, gap2B8, gap0C, result, instance: GUESS(low)
 #pragma once
 
+#include "Actor_6d32c0.h"
 #include <cstddef>
 #include <cstdint>
 
@@ -58,10 +59,6 @@ struct ObjectiveList74ac80
 
 extern bool g_flag3258d90;
 
-class Actor
-{
-};
-
 class Character : public Actor
 {
 };
@@ -73,7 +70,7 @@ public:
     // count only while the global flag is set and the objective is in the displayed state.
     bool HasShownObjective74ac80();
 
-    std::uint8_t gap000[0x590];
+    std::uint8_t gap2B8[0x590 - sizeof(Character)];
     // 0x590
     ObjectiveList74ac80 objectives;
 };
