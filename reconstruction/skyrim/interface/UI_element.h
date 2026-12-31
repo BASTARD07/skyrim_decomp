@@ -2,7 +2,7 @@
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
 // UI_element: EXE_RTTI
-// UIPoint, a_x, a_y, x, y, a_other, UIRect, left, top, right, bottom, a_left, a_top, a_right, a_bottom, Set, Contains, a_point, Corner, Width, Height, UIHit, element, id, childIndex, unk10, kind, direction, kPlainKind, a_parent, a_id, a_bounds, Reset, Draw, Tick, a_elapsed, HitTest, a_hit, SetVisible, a_visible, SetActive, a_active, MoveCentre, SetBounds, SetParent, Unknown0A, RemoveChild, a_child, AddChild, FromScreen, local, above, parent, corner, bounds, visible, active, hittable, owner, children: GUESS(low)
+// UIPoint, a_x, a_y, x, y, a_other, UIRect, left, top, right, bottom, a_left, a_top, a_right, a_bottom, Set, Contains, a_point, Corner, Width, Height, UIHit, element, id, childIndex, unk10, kind, direction, kPlainKind, a_parent, a_id, a_bounds, Reset, Draw, Tick, a_elapsed, HitTest, a_hit, SetVisible, a_visible, SetActive, a_active, MoveCentre, SetBounds, SetParent, Unknown0A, RemoveChild, a_child, AddChild, GetRect, FromScreen, local, above, parent, corner, bounds, visible, active, hittable, owner, children: GUESS(low)
 #pragma once
 
 #include <cstddef>
@@ -105,6 +105,8 @@ public:
     virtual void  RemoveChild(UI_element* a_child);                         // 0D
 
     void AddChild(UI_element* a_child);
+
+    UIRect GetRect() const { return bounds; }
 
     // The point as seen from the element above this one.
     UIPoint FromScreen(const UIPoint& a_point) const

@@ -493,7 +493,14 @@ struct BSNavmeshMath
 {
     // Gives the point where a line through two points crosses a segment; false when they do not meet.
     static bool LineSegmentToLine2DIntersection(const NiPoint3& a_segmentStart, const NiPoint3& a_segmentEnd, const NiPoint3& a_from, const NiPoint3& a_to,
-        NiPoint3& a_hitOut);  // callee at 0x11fb1a0
+        NiPoint3* a_hitOut);  // compared: 0x11fb1a0
+
+    // Path distance queries always ask for the crossing point.
+    static bool LineSegmentToLine2DIntersection(const NiPoint3& a_segmentStart, const NiPoint3& a_segmentEnd, const NiPoint3& a_from, const NiPoint3& a_to,
+        NiPoint3& a_hitOut)
+    {
+        return LineSegmentToLine2DIntersection(a_segmentStart, a_segmentEnd, a_from, a_to, &a_hitOut);
+    }
 };
 
 // Moves the elements behind a removed range down over it.
