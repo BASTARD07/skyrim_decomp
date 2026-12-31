@@ -18,6 +18,7 @@
 #include <cstdint>
 
 #include "skyrim_shared/forms/TESForm.h"
+#include "../forms/TESDataHandler_1e6010.h"
 
 // The engine heap.
 class MemoryManager

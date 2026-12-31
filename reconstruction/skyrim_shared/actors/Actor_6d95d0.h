@@ -3,12 +3,13 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // BSSoundHandle: from bsaudio/BSSoundHandle_164a40.h; labelled there
 // Actor::TrapSoul, Actor::GetSoul, Actor::GetSoulLevel, Actor::OwnerIsNPC, MagicFormulas::GetActorSoulLevel, TESSoulGem::GetSoulLevelValue: CRASHLOGGER_PDB(59818@2026.10.24)
-// ExtraDataList::GetInventoryChanges, InventoryChanges::VisitInventory, InventoryChanges::RemoveItem, BSAudioManager::BuildSoundDataFromDescriptor, BGSDefaultObjectManager::GetDefaultObject, GetEventSource: CRASHLOGGER_PDB(59818@2026.10.24)
+// ExtraDataList::GetInventoryChanges, InventoryChanges::VisitInventory, InventoryChanges::RemoveItem, BSAudioManager::BuildSoundDataFromDescriptor, GetEventSource: CRASHLOGGER_PDB(59818@2026.10.24); GetEventSource is listed on SoulsTrapped and declared here as a function template
+// BGSDefaultObjectManager::GetDefaultObject: COMMUNITY(meh321/AddressLibraryDatabase@0379cb6, permission); as declared in skyrim_shared/forms/BGSDefaultObjectManager_6a4840.h
 // InventoryChanges::FindBestSoulGemVisitor, InventoryChanges::IItemChangeVisitor: EXE_RTTI
 // IItemChangeVisitor::Visit, a_entryData: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// TESForm, TESForm::formType, TESBoundObject, TESObjectREFR, TESObjectREFR::extraList, TESObjectREFR::IsDead, a_notEssential, Actor, Actor::GetLevel, Actor::currentProcess: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN; partial views; NG places currentProcess at 0F0, this build has it at 0F8
+// TESBoundObject, TESObjectREFR, TESObjectREFR::extraList, TESObjectREFR::IsDead, a_notEssential, Actor, Actor::GetLevel, Actor::currentProcess: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN; partial views; NG places currentProcess at 0F0, this build has it at 0F8
 // AIProcess, ExtraDataList, InventoryChanges, InventoryEntryData, InventoryEntryData::object, InventoryEntryData::extraLists, InventoryEntryData::countDelta, BSSimpleList, BSAudioManager, NiPoint3: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN
-// TESSoulGem, TESSoulGem::linkedSoulGem, TESSoulGem::currentSoul, TESSoulGem::soulCapacity, TESSoulGem::GetMaximumCapacity, SOUL_LEVEL, SOUL_LEVEL::kNone, FormType, FormType::SoundRecord, BGSSoundDescriptorForm, BSISoundDescriptor: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN; partial views
+// TESSoulGem, TESSoulGem::linkedSoulGem, TESSoulGem::currentSoul, TESSoulGem::soulCapacity, TESSoulGem::GetMaximumCapacity, SOUL_LEVEL, SOUL_LEVEL::kNone, BGSSoundDescriptorForm, BSISoundDescriptor: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN; partial views
 // SoulsTrapped, SoulsTrapped::Event, SoulsTrapped::Event::trapper, SoulsTrapped::Event::target, BSTEventSource, BSTEventSource::SendEvent, a_event: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN
 // AIProcess::Function728560, AIProcess::Function728580: GUESS(low); by their use here, the first marks the soul as taken and the second tells whether it was
 // InventoryChanges::Function22c310, InventoryChanges::Function22cd20, InventoryChanges::Function234120, InventoryEntryData::Function22a010, BSAudioManager::Functioncca610: GUESS(low); as in merged units
@@ -17,97 +18,25 @@
 // a_reference, a_reason, a_extraList, a_moveTo, a_dropLocation, a_rotation, a_unk, a_visitor, a_level, a_isNpc, a_handle, a_sound, a_text, a_cancelIfAlreadyQueued, a_size: GUESS(low)
 // Slot*, unk*: GUESS(low)
 // SoulsTrapped::SendEvent, a_trapper, a_arg2, a_arg3, a_count, a_entry, a_flags, a_id, a_item, a_object, a_target: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// TESForm: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); this class and the types declared with it are labelled in the included skyrim_shared/forms/TESForm.h
+// TESForm::formType, FormType, FormType::SoundRecord: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through skyrim_shared/forms/TESForm.h
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
 
 #include "../../bsaudio/BSSoundHandle_164a40.h"
+#include "../forms/TESForm.h"
 
 class Actor;
 class ExtraDataList;
 class InventoryChanges;
 struct NiPoint3;
 
-enum class FormType : std::uint8_t
-{
-    SoundRecord = 0x80
-};
-
 enum class SOUL_LEVEL
 {
     kNone = 0
 };
-
-class TESForm
-{
-public:
-    virtual ~TESForm();  // 00
-    virtual void Slot01();  // 01
-    virtual void Slot02();  // 02
-    virtual void Slot03();  // 03
-    virtual void Slot04();  // 04
-    virtual void Slot05();  // 05
-    virtual void Slot06();  // 06
-    virtual void Slot07();  // 07
-    virtual void Slot08();  // 08
-    virtual void Slot09();  // 09
-    virtual void Slot0A();  // 0A
-    virtual void Slot0B();  // 0B
-    virtual void Slot0C();  // 0C
-    virtual void Slot0D();  // 0D
-    virtual void Slot0E();  // 0E
-    virtual void Slot0F();  // 0F
-    virtual void Slot10();  // 10
-    virtual void Slot11();  // 11
-    virtual void Slot12();  // 12
-    virtual void Slot13();  // 13
-    virtual void Slot14();  // 14
-    virtual void Slot15();  // 15
-    virtual void Slot16();  // 16
-    virtual void Slot17();  // 17
-    virtual void Slot18();  // 18
-    virtual void Slot19();  // 19
-    virtual void Slot1A();  // 1A
-    virtual void Slot1B();  // 1B
-    virtual void Slot1C();  // 1C
-    virtual void Slot1D();  // 1D
-    virtual void Slot1E();  // 1E
-    virtual void Slot1F();  // 1F
-    virtual void Slot20();  // 20
-    virtual void Slot21();  // 21
-    virtual void Slot22();  // 22
-    virtual void Slot23();  // 23
-    virtual void Slot24();  // 24
-    virtual void Slot25();  // 25
-    virtual void Slot26();  // 26
-    virtual void Slot27();  // 27
-    virtual void Slot28();  // 28
-    virtual void Slot29();  // 29
-    virtual void Slot2A();  // 2A
-    virtual void Slot2B();  // 2B
-    virtual void Slot2C();  // 2C
-    virtual void Slot2D();  // 2D
-    virtual void Slot2E();  // 2E
-    virtual void Slot2F();  // 2F
-    virtual void Slot30();  // 30
-    virtual void Slot31();  // 31
-    virtual void Slot32();  // 32
-    virtual void Slot33();  // 33
-    virtual void Slot34();  // 34
-    virtual void Slot35();  // 35
-    virtual void Slot36();  // 36
-    virtual void Slot37();  // 37
-    virtual void Slot38();  // 38
-    virtual void Slot39();  // 39
-    virtual void Slot3A();  // 3A
-
-    std::uint8_t unk08[0x12];  // 08
-    FormType     formType;     // 1A
-    std::uint8_t unk1B[0x5];   // 1B
-};
-static_assert(offsetof(TESForm, formType) == 0x1A, "TESForm::formType offset");
-static_assert(sizeof(TESForm) == 0x20, "TESForm size");
 
 class TESBoundObject : public TESForm
 {

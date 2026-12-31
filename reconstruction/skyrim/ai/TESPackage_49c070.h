@@ -2,7 +2,7 @@
 // Code origin: the body is adapted from the Fallout 4 decompilation; layout, offsets and callees come from the pinned image listing.
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140710000_c_f2.cpp:121
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// TESPackage, TESForm, TESObjectREFR, Actor: EXE_RTTI
+// TESPackage, TESObjectREFR, Actor: EXE_RTTI
 // TESPackage::IsTargetAtLocation, TESPackage::GetLocationWorld, TESPackage::GetLocationCell, TESPackage::GetLocationRadius, TESPackage::GetLocationReference, TESPackage::GetLocationCoord, PackageLocation::IsRefAtLocationTrigger, NiPoint3::IsWithinXY, Actor::GetCurrentTarget: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // TESPackage::packLoc, PackageLocation, TESObjectREFR::parentCell, TESObjectREFR::GetWorldspace, TESObjectCELL, TESObjectCELL::cellFlags, TESObjectCELL::IsInteriorCell, TESWorldSpace, NiPoint3, NiPoint3::x, NiPoint3::y, NiPoint3::z: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // g_defaultLocationRadius20a0280, TESObjectREFR::unk30, TESObjectCELL::unk00, TESPackage::unk20, ObjectRefHandle, ObjectRefHandlePtr, kInteriorFlag, a_point: GUESS(low)
@@ -11,7 +11,7 @@
 // a_actor: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // TESObjectREFR::location: GUESS(low); CommonLibSSE-NG has it as data.location
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1403a0000_0_f5_mnipoint2.cpp:98 resembles TESObjectCELL::IsInteriorCell (found by the origin check after drafting; nothing was adapted from it; CC0-1.0)
-// TESForm::sourceFiles, TESForm::formFlags, TESForm::formID, TESForm::inGameFormFlags, TESForm::formType: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// TESForm: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); this class and the types declared with it are labelled in the included skyrim_shared/forms/TESForm.h
 #pragma once
 
 #include <cmath>
@@ -19,6 +19,7 @@
 #include <cstdint>
 
 #include "../../skyrim_shared/refs/BSPointerHandleLookup.h"
+#include "../../skyrim_shared/forms/TESForm.h"
 
 class TESWorldSpace;
 
@@ -31,19 +32,6 @@ struct NiPoint3
     float y;  // 4
     float z;  // 8
 };
-
-class TESForm
-{
-public:
-    virtual ~TESForm();  // 00
-
-    void* sourceFiles;              // 08
-    std::uint32_t formFlags;        // 10
-    std::uint32_t formID;           // 14
-    std::uint16_t inGameFormFlags;  // 18
-    std::uint8_t formType;          // 1A
-};
-static_assert(sizeof(TESForm) == 0x20, "TESForm size");
 
 class TESObjectCELL
 {

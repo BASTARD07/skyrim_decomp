@@ -17,6 +17,22 @@
       "best_code": {
         "kind": "none"
       }
+    },
+    {
+      "category": "eh-frame",
+      "tried": [
+        "constructor, assignment, getter and helper forms, every recipe"
+      ],
+      "still_differs": "only the frame: saved registers and one home slot; 307 against 291 bytes",
+      "suspected_cause": "the layout of the functor",
+      "best_similarity": 38.83,
+      "similarity_basis": "aligned matching bytes of the last compare",
+      "model": "claude-sonnet-5-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
     }
   ]
 }

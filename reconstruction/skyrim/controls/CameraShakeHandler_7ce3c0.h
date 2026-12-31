@@ -10,7 +10,7 @@
 // TESObjectREFR::data, OBJ_REFR::location: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); data at 0x40 with location at 0x14, as in RE/T/TESObjectREFR.h
 // ShakeCamera, a_strength, a_position, a_duration: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the free function and its parameters, as INDEX.md lists 0x5584a0
 // atof: OBSERVED; the image imports it from the C runtime
-// TESObjectREFR::unk00, OBJ_REFR::unk00, a_text, strength: GUESS(low)
+// TESObjectREFR::unk00, a_text, strength: GUESS(low)
 // BSFixedString, BSFixedString::HasValue, BSFixedString::value: from bscore/BSFixedString.h, labelled there
 #pragma once
 

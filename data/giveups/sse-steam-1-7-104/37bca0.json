@@ -18,6 +18,22 @@
       "best_code": {
         "kind": "none"
       }
+    },
+    {
+      "category": "inline-set",
+      "tried": [
+        "about 100 forms of the text comparison"
+      ],
+      "still_differs": "the original unrolls the comparisons of 3 and 1 letters and loops for 6 and 7; 376 against 357 bytes",
+      "suspected_cause": "the comparison helper",
+      "best_similarity": 61.06,
+      "similarity_basis": "aligned matching bytes of the last compare",
+      "model": "claude-sonnet-5-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
     }
   ]
 }

@@ -29,6 +29,7 @@
 // VirtualMachine::SaveFunctionMessages: GUESS(low) SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); name chosen here, body adapted from the file named in VirtualMachine_14c1780.cpp
 // BSStorage: from bscore/BSStorage.h, labelled there
 // AttachedScript::operator=: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// VirtualMachine::SaveRunningStacks: GUESS(low)
 #pragma once
 
 #include "bsscript/LinkerProcessor_14de860.h"
@@ -262,6 +263,8 @@ namespace BSScript
             bool PopFunctionMessage(FunctionMessage* a_message);  // compared: 0x14bd970
             // Writes the number of waiting function messages and the two message queues to the storage.
             bool SaveFunctionMessages(BSStorage& a_storage);  // compared: 0x14c1780
+            // guess: writes the next stack ID, the number of running stacks and the stacks to the storage (bsscript/VirtualMachine_14c0040.h).
+            bool SaveRunningStacks(BSStorage& a_storage);  // compared: 0x14c0040
 
             // The slots of the binding interface.
             bool TypeCanBeBound(const BSFixedString& a_className, VMHandle a_handle) override;                                          // 02, compared: 0x14b4e00

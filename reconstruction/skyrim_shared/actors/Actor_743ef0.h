@@ -13,9 +13,9 @@
 // HandleEntry, HandleEntry::IsCurrent, HandleEntry::flags, kAgeMask, kInUseBit, kIndexMask, kIndexShift, g_handleTable: GUESS(low); from skyrim_shared/refs/BSPointerHandle_2676c0.h
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Setting: from bsmain/Setting_116fda0.h, labelled there
-// PlayerCharacter, Actor, TESObjectREFR, TESForm, BSHandleRefObject, MagicTarget, ActorValueOwner, ActorState, ProcessLists, TESObjectCELL, BGSLocation, NiPointer, BSPointerHandle, ActorHandle: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views, only what this function uses is declared
+// PlayerCharacter, Actor, TESObjectREFR, BSHandleRefObject, MagicTarget, ActorValueOwner, ActorState, ProcessLists, TESObjectCELL, BGSLocation, NiPointer, BSPointerHandle, ActorHandle: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views, only what this function uses is declared
 // BSHandleRefObject::IncRefCount, BSHandleRefObject::DecRefCount, BSHandleRefObject::DeleteThis, BSHandleRefObject::kRefCountMask, NiPointer::operator=: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// MagicTarget::postUpdateDispelList, MagicTarget::flags, TESForm::sourceFiles, TESForm::formFlags, TESForm::formID, TESForm::inGameFormFlags, TESForm::formType, TESObjectREFR::parentCell, TESObjectCELL::cellFlags, Actor::boolFlags, BGSLocation::cleared, FormType, FormType::Faction, TESObjectREFR::IsDead, Actor::IsInMidair, Actor::IsTrespassing, TESObjectREFR::CreateRefHandle, TESObjectREFR::GetCurrentLocation: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the offsets come from the listing
+// MagicTarget::postUpdateDispelList, MagicTarget::flags, TESObjectREFR::parentCell, TESObjectCELL::cellFlags, Actor::boolFlags, BGSLocation::cleared, TESObjectREFR::IsDead, Actor::IsInMidair, Actor::IsTrespassing, TESObjectREFR::CreateRefHandle, TESObjectREFR::GetCurrentLocation: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the offsets come from the listing
 // PlayerCharacter::CanSleepWait: CRASHLOGGER_PDB(59818@2026.10.24); CrashLogger lists it under Actor, but it reads a member past the end of Actor
 // Actor::IsOnFlyingMount, ActorState::DoGetMoveModeBits, TESObjectCELL::GetCantWaitHere, TESObjectREFR::GetOwner, TESObjectREFR::IsAnOwner, ProcessLists::AreHostileActorsNear, MagicTarget::HasMagicEffectThatCausesDamage: CRASHLOGGER_PDB(59818@2026.10.24)
 // ProcessLists::IsActorTargetingREFinPackage, ProcessLists::GetActorRefInHigh: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); as the merged units of the callees name them
@@ -23,7 +23,9 @@
 // g_noWaitDefaultSetting, g_noWaitTrespassSetting, g_noWaitWarnedSetting, g_noWaitHostileNearSetting, g_noWaitInAirSetting, g_noWaitInCellSetting, g_noWaitTakingDamageSetting, g_noWaitDuringAlarmSetting, g_noSleepDefaultSetting, g_noSleepTrespassSetting, g_noSleepWarnedSetting, g_noSleepHostileNearSetting, g_noSleepInAirSetting, g_noSleepInCellSetting, g_noSleepTakingDamageSetting, g_noSleepDuringAlarmSetting, g_noSleepOwnedBedSetting, g_objectInUseSetting: GUESS(low)
 // TESNPC, TESFaction: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); form types without members of their own here
 // ActorPointer_743ef0, BSHandleRefObject::refCount, ShowRefusal, g_menuCancelSound1b58f80, RefrDispatcher_743ef0::GetSingleton, Attach, IsGettingOffMount, IsWarnedToLeave, IsWaitingBlocked, kTrespassingBit, kGettingOffMountBit, kWarnToLeaveBit, kWaitingBlockedBit, kAlarm, kSwimming, ptr, handle: GUESS(low)
-// sleeping, sleepMessage, waitMessage, value, index, age, entry, out, bed, rhs, target, old, reference, packageType, onlyHigh, buffer, npc, faction, mustDetect, nearest, candidate, useFaction, requiresOwner, unreserved, notEssential, modeBits, text, sound, cancelIfAlreadyQueued, Slot01 to Slot98, unk*: GUESS(low)
+// sleeping, sleepMessage, waitMessage, value, index, age, entry, out, bed, rhs, target, old, reference, packageType, onlyHigh, buffer, npc, faction, mustDetect, nearest, candidate, useFaction, requiresOwner, unreserved, notEssential, modeBits, text, sound, cancelIfAlreadyQueued, Slot3B to Slot98, unk*: GUESS(low)
+// TESForm: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); this class and the types declared with it are labelled in the included skyrim_shared/forms/TESForm.h
+// TESForm::formType, FormType, FormType::Faction: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through skyrim_shared/forms/TESForm.h
 #pragma once
 
 #include <cstddef>
@@ -31,6 +33,7 @@
 #include <intrin.h>
 
 #include "../../bsmain/Setting_116fda0.h"
+#include "../forms/TESForm.h"
 
 class Actor;
 
@@ -142,85 +145,6 @@ class ActorPointer_743ef0 : public NiPointer<Actor>
 public:
     explicit ActorPointer_743ef0(const ActorHandle& handle) { BSPointerHandleManagerInterface<Actor>::GetSmartPointer(handle, *this); }
 };
-
-enum class FormType : std::uint8_t
-{
-    Faction = 0x0B
-};
-
-class TESForm
-{
-public:
-    virtual ~TESForm();  // 00
-    virtual void Slot01();  // 01
-    virtual void Slot02();  // 02
-    virtual void Slot03();  // 03
-    virtual void Slot04();  // 04
-    virtual void Slot05();  // 05
-    virtual void Slot06();  // 06
-    virtual void Slot07();  // 07
-    virtual void Slot08();  // 08
-    virtual void Slot09();  // 09
-    virtual void Slot0A();  // 0A
-    virtual void Slot0B();  // 0B
-    virtual void Slot0C();  // 0C
-    virtual void Slot0D();  // 0D
-    virtual void Slot0E();  // 0E
-    virtual void Slot0F();  // 0F
-    virtual void Slot10();  // 10
-    virtual void Slot11();  // 11
-    virtual void Slot12();  // 12
-    virtual void Slot13();  // 13
-    virtual void Slot14();  // 14
-    virtual void Slot15();  // 15
-    virtual void Slot16();  // 16
-    virtual void Slot17();  // 17
-    virtual void Slot18();  // 18
-    virtual void Slot19();  // 19
-    virtual void Slot1A();  // 1A
-    virtual void Slot1B();  // 1B
-    virtual void Slot1C();  // 1C
-    virtual void Slot1D();  // 1D
-    virtual void Slot1E();  // 1E
-    virtual void Slot1F();  // 1F
-    virtual void Slot20();  // 20
-    virtual void Slot21();  // 21
-    virtual void Slot22();  // 22
-    virtual void Slot23();  // 23
-    virtual void Slot24();  // 24
-    virtual void Slot25();  // 25
-    virtual void Slot26();  // 26
-    virtual void Slot27();  // 27
-    virtual void Slot28();  // 28
-    virtual void Slot29();  // 29
-    virtual void Slot2A();  // 2A
-    virtual void Slot2B();  // 2B
-    virtual void Slot2C();  // 2C
-    virtual void Slot2D();  // 2D
-    virtual void Slot2E();  // 2E
-    virtual void Slot2F();  // 2F
-    virtual void Slot30();  // 30
-    virtual void Slot31();  // 31
-    virtual void Slot32();  // 32
-    virtual void Slot33();  // 33
-    virtual void Slot34();  // 34
-    virtual void Slot35();  // 35
-    virtual void Slot36();  // 36
-    virtual void Slot37();  // 37
-    virtual void Slot38();  // 38
-    virtual void Slot39();  // 39
-    virtual void Slot3A();  // 3A
-
-    void*         sourceFiles;      // 08
-    std::uint32_t formFlags;        // 10
-    std::uint32_t formID;           // 14
-    std::uint16_t inGameFormFlags;  // 18
-    FormType      formType;         // 1A
-    std::uint8_t  unk1B;            // 1B
-    std::uint32_t unk1C;            // 1C
-};
-static_assert(offsetof(TESForm, formType) == 0x1A, "TESForm::formType offset");
-static_assert(sizeof(TESForm) == 0x20, "TESForm size");
 
 class TESNPC : public TESForm
 {

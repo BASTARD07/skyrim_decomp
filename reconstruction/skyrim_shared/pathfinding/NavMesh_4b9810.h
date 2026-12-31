@@ -5,10 +5,10 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140390000_2_f4.cpp:434 resembles BSReadLockGuard::BSReadLockGuard (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1409c0000_e_f4.cpp:500 resembles BSReadLockGuard::~BSReadLockGuard (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140380000_0_f4.cpp:522 resembles BSWriteLockGuard::BSWriteLockGuard (not opened while drafting; nothing was adapted from it; CC0-1.0)
-// NavMesh, BSNavmesh, TESChildCell, TESForm, TESObjectREFR, BSPathingDoor, PathingDoor, ExtraNavMeshPortal: EXE_RTTI STANDIN; partial views with the members this unit uses
+// NavMesh, BSNavmesh, TESChildCell, TESObjectREFR, BSPathingDoor, PathingDoor, ExtraNavMeshPortal: EXE_RTTI STANDIN; partial views with the members this unit uses
 // DeleteDoorPortalFromArray, GetDoorPortalArrayIndex, QDoor: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // vertices, triangles, BSNavmeshTriangleDoorPortal, door, owningTriangleIndex, extraEdgeInfo, doorPortals: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// QNavmeshID, GetSaveParentCell, sourceFiles, formFlags, formID, inGameFormFlags, formType, extraList: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// QNavmeshID, GetSaveParentCell, extraList: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // portal, kNavMeshPortal: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the first is NAVMESH_PORTAL there
 // BSReadWriteLock, LockForRead, LockForWrite, UnlockForRead, UnlockForWrite, _writerThread, _lock, BSReadLockGuard, BSWriteLockGuard: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); as in the merged bscore/BSReadWriteLock.h, with the evidence for the volatile word
 // BSExtraData, BaseExtraList: EXE_RTTI STANDIN; as in the merged extradata/ExtraDataList_2f3bf0.h
@@ -26,6 +26,8 @@
 // RemoveFast: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // BSNavmeshTriangle, navMeshID: CRASHLOGGER_PDB(59818@2026.10.24)
 // NavMeshPortalData, triIndex: GUESS(low)
+// TESForm: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); this class and the types declared with it are labelled in the included skyrim_shared/forms/TESForm.h
+// TESForm::formID: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through skyrim_shared/forms/TESForm.h
 #pragma once
 
 #include <cstddef>
@@ -33,6 +35,7 @@
 
 #include "../../bscore/BSTArray_ce0a20.h"
 #include "../refs/BSPointerHandleLookup.h"
+#include "../forms/TESForm.h"
 
 class TESObjectREFR;
 using ObjectRefHandle = BSPointerHandle<TESObjectREFR>;
@@ -139,23 +142,6 @@ public:
     mutable BSReadWriteLock _lock;       // 18
 };
 static_assert(sizeof(ExtraDataList) == 0x20, "ExtraDataList size");
-
-// A record of the game data.
-class TESForm
-{
-public:
-    virtual ~TESForm();  // 00
-
-    void*         sourceFiles;      // 08
-    std::uint32_t formFlags;        // 10
-    std::uint32_t formID;           // 14
-    std::uint16_t inGameFormFlags;  // 18
-    std::uint8_t  formType;         // 1A
-    std::uint8_t  unk1B;            // 1B
-    std::uint32_t unk1C;            // 1C
-};
-static_assert(offsetof(TESForm, formID) == 0x14, "TESForm::formID offset");
-static_assert(sizeof(TESForm) == 0x20, "TESForm size");
 
 // An object placed in the world.
 class TESObjectREFR : public TESForm, public BSHandleRefObject

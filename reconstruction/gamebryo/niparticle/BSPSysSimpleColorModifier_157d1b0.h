@@ -6,13 +6,13 @@
 #pragma once
 
 #include <cstddef>
-#include <cstdint>
 #include "NiPSysModifier.h"
 
 static_assert(sizeof(NiPSysModifier) == 0x30, "NiPSysModifier size");
 
-struct NiColorA
+class NiColorA
 {
+public:
     bool operator==(const NiColorA& a_rhs) const;
 
     float r;

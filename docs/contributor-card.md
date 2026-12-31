@@ -56,8 +56,11 @@ for a split unit, or `FreeFunction_<rva>.cpp` for a free function, in an area fr
 private log, `<private store>/contrib/timings/compare.jsonl`; `python3 tools/phase_timer.py <log> compare`
 shows median and p90 per phase.
 
-Claims lapse 24 hours after your last activity, but not while an open PR of yours that is not a draft links them; such
-a PR holds its functions until it is merged or closed (a draft idle for 24 hours holds nothing). When
+Until 12:00 PM New York time on Saturday, January 2, 2027, claims lapse 24 hours after your last activity, but not while
+an open PR of yours that is not a draft links them (a draft idle for 24 hours holds nothing). From then on a claim
+lapses 24 hours after it was opened, comments and edits do not renew it, you cannot claim the same functions again for
+24 hours after it closes, one account holds at most 1,000 unmatched functions, and only an open PR that is not a draft
+holds functions longer (those in its claim block, until it is merged or closed). When
 the bot's status leaves the PR waiting on you (it ends with a "Fix deadline" line), do what it asks within 24 hours
 (push a fix, or post the self-review or claim link it names) or the bot closes the PR and frees its functions.
 Bot-side failures never count. Details: docs/go.md, "Fix deadline".

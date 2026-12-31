@@ -16,7 +16,7 @@
 // TESPackage::GetDialogueDoNotControlTarget: CRASHLOGGER_PDB(59818@2026.10.24)
 // DialoguePackage::GetActorStartedConversation, DialoguePackage::GetTargetOfConversation: GUESS(low); as in the merged skyrim/ai/AIProcess_7146e0.h
 // ActorProcess, ActorProcess::ClearRunOncePackage, ActorProcess::StopCurrentIdle: CRASHLOGGER_PDB(59818@2026.10.24) STANDIN; partial view
-// ActorProcess::GetPackageThatIsRunning: CRASHLOGGER_PDB(59818@2026.10.24) COMMUNITY(meh321/AddressLibraryDatabase@0379cb6, permission)
+// ActorProcess::GetPackageThatIsRunning: COMMUNITY(meh321/AddressLibraryDatabase@0379cb6, permission)
 // ActorProcess::GetHeadtrackTarget, HeadtrackType, kDialogue, SetDefaultHeadtrackTarget: GUESS(low); after the merged units of these addresses
 // ClearLipAnim: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // ActorProcess::GetRunOncePackage, RestorePackage, ClearDialogueHeadtrackTarget, Function6f51e0, package: GUESS(low); the first two after the merged skyrim_shared/actors/Actor_687080.h
@@ -52,8 +52,9 @@ using ObjectRefPtr17ed00 = BSPointerHandleSmartPointer<BSPointerHandleManagerInt
 
 static_assert(sizeof(NiPoint3) == 0xC, "NiPoint3 size");
 
-struct ExtraDataList
+class ExtraDataList
 {
+public:
     void*         unk00;  // 00
     void*         unk08;  // 08
     std::uint32_t unk10;  // 10

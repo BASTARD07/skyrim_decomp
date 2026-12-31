@@ -4,7 +4,8 @@
 // Adapted bodies: none declared; tools/check_origin.py reports none above its threshold (0.75)
 // at CommonLibSSE-NG b93280e, powerof3/CommonLibSSE 654e55f and momusdigital/fnv_decomp 91e1b6e8.
 // InventoryChanges, IItemChangeVisitor, InventoryEntryData: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// InventoryUtils, ItemFilter, TESForm, FormType, ExtraDataList, ExtraDataList::IsWorn, TESBoundObject, BSTArray, BSTArrayHeapAllocator: declared and labelled in the included ItemFilter.h, forms/TESForm.h, forms/TESContainer.h and bscore/BSTArray_ce0a20.h
+// InventoryUtils, ItemFilter, TESForm, FormType, TESBoundObject, BSTArray, BSTArrayHeapAllocator: declared and labelled in the included ItemFilter.h, forms/TESForm.h, forms/TESContainer.h and bscore/BSTArray_ce0a20.h
+// ExtraDataList, ExtraDataList::IsWorn: declared and labelled in forms/ExtraDataList_1e1fd0.h
 #pragma once
 
 #include <cstdint>

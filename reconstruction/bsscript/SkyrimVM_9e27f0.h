@@ -4,6 +4,7 @@
 // SkyrimVM, ScriptEventSourceHolder, GetSingleton, BSTEventSink, BSTEventSource, AddEventSink, IFreezeQuery, IStackCallbackSaveInterface: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); known TES event names
 // sinks, pendingRegisters, pendingUnregisters, lock, notifying, BSTArray: CRASHLOGGER_PDB(59818@2026.10.24)
 // BSSpinLock: CRASHLOGGER_PDB(59818@2026.10.24); the PDB has the same class; declared in the included bscore/BSSpinLock.h
+// BSSpinLock: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); declared in the included bscore/BSSpinLock.h
 // data, capacity, size, unk0C, unk14: GUESS(low)
 // TESAmiiboTouchEvent, TESAmiiboForcedStopDetectionEvent: EXE_RTTI
 // RegisterEventSinks, MemoryContextScope, gMemoryContext_tls_0x768: GUESS(low); source member names

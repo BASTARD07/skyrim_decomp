@@ -12,6 +12,7 @@
 // 0x234340 InventoryChanges::Function234340
 // CI hash: 0x234340 ?Function234340@InventoryChanges@@QEAA_NXZ
 #include "InventoryChanges.h"
+#include "../forms/ExtraDataList_1e1fd0.h"
 
 // The community name for RVA 0x22b710 (InventoryChanges::GetItemCount) does not fit a function
 // that only stores a vftable pointer; the destructor identity is labelled in the header.

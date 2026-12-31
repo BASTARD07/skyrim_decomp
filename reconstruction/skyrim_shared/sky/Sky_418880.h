@@ -2,7 +2,7 @@
 // Code origin: original reconstruction from the pinned image listing, except the two array helpers listed under Adapted bodies; names as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Sky, Sky::currentWeather, Sky::lastWeather, Sky::defaultWeather, Sky::overrideWeather, Sky::clouds, Sky::currentGameHour, Sky::lastWeatherUpdate, Sky::currentWeatherPct, Sky::flags, Sky::Mode, kNone, kInterior, kSkyDomeOnly, kFull, Sky::ResetWeather, NiTexture::IncRefCount, kWorldMapWeather: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// TESWeather, Calendar, Calendar::GetHour, NiTexture, NiPointer, Clouds, Clouds::clouds, Clouds::numLayers: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views
+// TESWeather, Calendar, Calendar::GetHour, NiTexture, Clouds, Clouds::clouds, Clouds::numLayers: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views
 // Sky::storedWorldMapCloudTextures, Sky::Update, shaderProperty: CRASHLOGGER_PDB(59818@2026.10.24)
 // Sky::SetMode: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0); as in the merged bsmain/TES_1a3f40.h
 // Sky::PerformWeatherStateOp, Sky::WeatherStateOperation, WSO_SAVE, WSO_LOAD, WSO_CLEAR: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); as in the merged skyrim_shared/sky/Sky_4181d0.h
@@ -11,14 +11,15 @@
 // BSTArray, BSTArrayBase, BSTArrayHeapAllocator, BSTArrayAllocatorFunctor: from bscore/BSTArray_ce0a20.h, labelled there; BGSDefaultObjectManager, TESForm: from skyrim_shared/world/BGSDefaultObjectManager.h, labelled there
 // Sky::Function418880, Sky::Function415660, WeatherWatcher21a36f0, watchedWeather, g_weatherWatcher21a36f0, g_calendar21a05d0, kWeatherForced, kWeatherChanged: GUESS(low); all but the first as in the merged skyrim_shared/sky/Sky_415540.h
 // CloudGeometry, CloudShaderProperty: STANDIN GUESS(low); partial views of the mesh and the shader property of a cloud layer
-// TextureArray, GetWorldMapWeather, NiTexture::refCount, ptr, item, index, a_object, a_source, a_start, a_count, a_delta, a_mode, a_operation, unk*: GUESS(low)
-// Adapted bodies: TextureArray::AddFrom from fo4-private@1b765c70 src/BSCore/BSTArray.h:332 (BSTArray::Add) and TextureArray::BuildItems from fo4-private@1b765c70 src/BSCore/BSTArray.h:427 (ConstructDefaultItems), both author-permission and both through BSTArray::Add and BSTArray::ConstructItems of the merged bscore/BSTArray_ce0a20.h, changed to take a plain texture pointer. No other body is known to be adapted. The origin check reports the small helpers NiTexture::IncRefCount and NiPointer::NiPointer as similar to the sibling bodies cited below; those files were not opened while drafting and nothing was adapted from them.
+// TextureArray, GetWorldMapWeather, NiTexture::refCount, item, index, a_source, a_start, a_count, a_delta, a_mode, a_operation, unk*: GUESS(low)
+// Adapted bodies: TextureArray::AddFrom from fo4-private@1b765c70 src/BSCore/BSTArray.h:332 (BSTArray::Add) and TextureArray::BuildItems from fo4-private@1b765c70 src/BSCore/BSTArray.h:427 (ConstructDefaultItems), both author-permission and both through BSTArray::Add and BSTArray::ConstructItems of the merged bscore/BSTArray_ce0a20.h, changed to take a plain texture pointer. NiTexture::IncRefCount and the former NiPointer constructor resemble the cited sibling bodies. gamebryo/nimain/NiPointer.h supplies its own original constructors.
 // Sibling source: fo4-private@1b765c70 src/BSCore/BSTArray.h:332
 // Sibling source: fo4-private@1b765c70 src/BSCore/BSTArray.h:427
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140640000_c_f4.cpp:168 (declares Sky::WeatherStateOperation; no body taken)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1404c0000_3_f4.cpp:496 (NiTexture::IncRefCount resembles it, found by the origin check after drafting; not opened while drafting; nothing was adapted from it; CC0-1.0)
-// Sibling source: momusdigital/f3_decomp@f5bac1b5 src/bsshader/imagespaceshadermenuunpack.cpp:31 (NiPointer::NiPointer resembles it, found by the origin check after drafting; not opened while drafting; nothing was adapted from it; CC0-1.0)
-// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_1402fad30.cpp:113 (NiPointer::NiPointer resembles it, found by the origin check after drafting; not opened while drafting; nothing was adapted from it; CC0-1.0)
+// Sibling source: momusdigital/f3_decomp@f5bac1b5 src/bsshader/imagespaceshadermenuunpack.cpp:31 (the former NiPointer::NiPointer resembles it, found by the origin check after drafting; not opened while drafting; nothing was adapted from it; CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_1402fad30.cpp:113 (the former NiPointer::NiPointer resembles it, found by the origin check after drafting; not opened while drafting; nothing was adapted from it; CC0-1.0)
+// NiPointer: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through gamebryo/nimain/NiPointer.h
 #pragma once
 
 #include <intrin.h>
@@ -28,6 +29,7 @@
 
 #include "bscore/BSTArray_ce0a20.h"
 #include "skyrim_shared/world/BGSDefaultObjectManager.h"
+#include "../../gamebryo/nimain/NiPointer.h"
 
 class TESWeather : public TESForm
 {
@@ -71,23 +73,6 @@ public:
     }
 
     long refCount;  // 08
-};
-
-// A counted pointer to an object that several owners share.
-template <class T>
-class NiPointer
-{
-public:
-    // Holds an object, or none.
-    NiPointer(T* a_object) : ptr(a_object)
-    {
-        if (ptr) {
-            ptr->IncRefCount();
-        }
-    }
-
-private:
-    T* ptr;  // 00
 };
 
 // A growing list of shared textures that takes plain texture pointers.

@@ -27,7 +27,7 @@
 // Community source: CharmedBaryon/CommonLibSSE-NG@b93280e src/RE/N/NiPoint3.cpp:33 resembles NiPoint3::operator-; CharmedBaryon/CommonLibSSE-NG@b93280e src/RE/N/NiPoint3.cpp:58 resembles NiPoint3::operator+=; CharmedBaryon/CommonLibSSE-NG@b93280e src/RE/H/hkpWorldObject.cpp:8 resembles hkpWorldObject::GetCollidable; powerof3/CommonLibSSE@654e55f src/RE/A/Actor.cpp:380 resembles Actor::GetCharController; CharmedBaryon/CommonLibSSE-NG@b93280e include/RE/B/BGSDefaultObjectManager.h:1028 resembles BGSDefaultObjectManager::GetObject; powerof3/CommonLibSSE@654e55f include/RE/B/BGSDefaultObjectManager.h:476 resembles BGSDefaultObjectManager::GetObject; CharmedBaryon/CommonLibSSE-NG@b93280e include/RE/N/NiMatrix3.h:11 resembles NiMatrix3::NiMatrix3 (found by the origin check after drafting; short helpers, no adaptation from them is known; CommonLibSSE-NG is MIT, powerof3/CommonLibSSE is GPL-3.0)
 // BSFixedString: from bscore/BSFixedString.h; BSTEventSource, BSTEventSink, BSEventNotifyControl: from bscore/BSTEventSource_675110.h; BSTHashMap: from bscore/BSTHashMap_3dad50.h; labelled there
 // Actor::Move: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// TESForm, TESObjectREFR, Actor, MagicTarget, ActorValueOwner, ActorState, IPostAnimationChannelUpdateFunctor, IAnimationGraphManagerHolder, BSHandleRefObject, NiRefObject, NiObject, NiAVObject, BSFadeNode, bhkRefObject, bhkSerializable, bhkWorldObject, bhkWorld, bhkCharacterRigidBody, bhkCharacterController, bhkCharRigidBodyController, hkReferencedObject, hkpWorldObject, hkpRigidBody, hkpMotion, hkpCharacterRigidBody, hkpCharacterRigidBodyListener, hkpCharacterContext, ahkpWorld, TESObjectCELL, TESRace, BGSAction, BGSDefaultObjectManager, ActionInput, BGSActionData, TESActionData, Setting: STANDIN EXE_RTTI; partial views, only what the compared code uses is declared
+// TESObjectREFR, Actor, MagicTarget, ActorValueOwner, ActorState, IPostAnimationChannelUpdateFunctor, IAnimationGraphManagerHolder, BSHandleRefObject, NiRefObject, NiObject, NiAVObject, BSFadeNode, bhkRefObject, bhkSerializable, bhkWorldObject, bhkWorld, bhkCharacterRigidBody, bhkCharacterController, bhkCharRigidBodyController, hkReferencedObject, hkpWorldObject, hkpRigidBody, hkpMotion, hkpCharacterRigidBody, hkpCharacterRigidBodyListener, hkpCharacterContext, ahkpWorld, TESObjectCELL, TESRace, BGSAction, BGSDefaultObjectManager, ActionInput, BGSActionData, TESActionData, Setting: STANDIN EXE_RTTI; partial views, only what the compared code uses is declared
 // NiCamera, bhkRigidBody, BSAnimationGraphEvent, BSTransformDeltaEvent, bhkCharacterMoveFinishEvent: EXE_RTTI
 // NiPoint3, NiMatrix3, NiMatrix3::entry, OBJ_REFR, objectReference, angle, location, LOADED_REF_DATA, ActionOutput, PlayerControls, VATS, VATSCommand, VATS_MODE, kKillCam, TES, interiorCell, FixedStrings, velocityZ, hkVector4, quad, hkQuaternion, vec, hkpCollidable, hkpTypedBroadPhaseHandle, hkpCharacterStateManager, hkpCharacterStateType: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views, only what the compared code uses is declared
 // NiQuaternion, CFilter::filter, bhkCharacterController::GetWorldImpl, VATS::mode, hkpCharacterRigidBody::listener: COMMUNITY(powerof3/CommonLibSSE@654e55f, GPL-3.0)
@@ -36,7 +36,7 @@
 // ActorState2, staggered, ACTOR_LIFE_STATE::kRestrained, kActionStaggerStart, staggerMagnitude, staggerDirection: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // GetPolarAngle: CRASHLOGGER_PDB(59818@2026.10.24)
 // Actor::Function69fc00, ActorProcess::Function7286f0, a_magnitude, a_aggressor: GUESS(low)
-// data, parentCell, loadedData, formFlags, formID, inGameFormFlags, formType, sourceFiles, currentProcess, race, actorState1, actorState2, ActorState1, ActorState1::*, SIT_SLEEP_STATE, kNormal, FLY_STATE, kNone, kPerching, objects, objectInit, DEFAULT_OBJECT, kActionFall, kActionLand, kTotal, source, target, action, animEvent, targetAnimEvent, result, sequence, animObjIdle, sequenceIndex, flags, name, MagicTarget::postUpdateDispelList, MagicTarget::flags, stateManager, maxLinearAcceleration, maxLinearVelocity, gain, CFilter::kLayerMask, ForEachResult::kStop, ForEachResult::kContinue: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// data, parentCell, loadedData, currentProcess, race, actorState1, actorState2, ActorState1, ActorState1::*, SIT_SLEEP_STATE, kNormal, FLY_STATE, kNone, kPerching, objects, objectInit, DEFAULT_OBJECT, kActionFall, kActionLand, kTotal, source, target, action, animEvent, targetAnimEvent, result, sequence, animObjIdle, sequenceIndex, flags, name, MagicTarget::postUpdateDispelList, MagicTarget::flags, stateManager, maxLinearAcceleration, maxLinearVelocity, gain, CFilter::kLayerMask, ForEachResult::kStop, ForEachResult::kContinue: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // referencedObject, serializable, userData, memSizeAndFlags, referenceCount, world, collidable, broadPhaseHandle, collisionFilterInfo, ownerOffset, shape, shapeKey, motion, parent, forceCollideOntoPpu, shapeSizeOnSpu, objectQualityType, forwardVec, stepInfo, outVelocity, context, wantState, pitchMult, scale, swimFloatHeight, kOnGround, kJumping, kInAir, kSwimming: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // ActorProcess, BGSFootIkRaycastInterfaceDB, charRigidBody, DoGetMoveModeBits, IsOk, activate, GetBhkWorld, SetGraphVariable, ACTOR_LIFE_STATE, CFilter, ActionInput::priority, hkpCharacterContext::characterType, hkpCharacterContext::currentState, hkpCharacterContext::previousState, hkpCharacterContext::filterEnable: CRASHLOGGER_PDB(59818@2026.10.24)
 // NiPoint3::ZERO: SIBLING(momusdigital/f3_decomp@f5bac1b5, CC0-1.0)
@@ -47,6 +47,8 @@
 // afDeltaTime, arDeltaMove, MoveData, MOVE_RESULTS, MOVE_RESULT_MOVED, MOVE_RESULT_NOT_MOVED, ACTIONPRIORITY, kTryAction, WorldLock, WorldLock::*, WorldLockMode, kRead, kWrite, kReleased, CharacterBump, HandleBumpFunctor, HandleBumps, ForEachResult, bumps, HolderSlot0E, NeedsListener, SetListener, Stop, GetCharacterBody, GetRigidBody, GetCollisionFilter, GetLayer, HasNoCharacterCollision, ClearNoCharacterCollision, IsOffLimits, IsImmobile, IsRaceImmobile, IsFlagSet, movementBits, havokObject, GetReal, ToNiPoint3, ToHkVector4, ToHkQuaternion, AdvancePosition, GetRightAxis, GetForwardAxis: GUESS(low)
 // kWorldToHavok, kHavokToWorld, kBroadPhaseEntity, kLayerCharController, kNoCharacterCollisionBit, kSupportedBit, kResetPositionBit, kKeepHeightBit, kHeadingSpaceBit, kNoSimBit, kImmobilePlayer, kPitchAndRoll, kOffLimitsBit, kImmobileBit, kMoveModeSwimming, kState9, time, displacement, speed, update, position: GUESS(low)
 // SlotNN, unkNN, FunctionNN, the other parameters: GUESS(low)
+// TESForm: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); this class and the types declared with it are labelled in the included skyrim_shared/forms/TESForm.h
+// TESForm::formFlags: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through skyrim_shared/forms/TESForm.h
 #pragma once
 
 #include <cmath>
@@ -57,6 +59,7 @@
 #include "bscore/BSFixedString.h"
 #include "bscore/BSTEventSource_675110.h"
 #include "bscore/BSTHashMap_3dad50.h"
+#include "../forms/TESForm.h"
 
 class Actor;
 class ActorProcess;
@@ -482,7 +485,6 @@ public:
     NiPoint3 position;  // 00
 };
 
-
 // What a controller is told about one move.
 struct MoveData
 {
@@ -617,30 +619,6 @@ public:
 static_assert(offsetof(bhkCharRigidBodyController, charRigidBody) == 0x340, "charRigidBody offset");
 
 // ---- references and actors ----
-
-class TESForm
-{
-public:
-    virtual ~TESForm();  // 00
-    virtual void Slot01(); virtual void Slot02(); virtual void Slot03(); virtual void Slot04(); virtual void Slot05(); virtual void Slot06();
-    virtual void Slot07(); virtual void Slot08(); virtual void Slot09(); virtual void Slot0A(); virtual void Slot0B(); virtual void Slot0C();
-    virtual void Slot0D(); virtual void Slot0E(); virtual void Slot0F(); virtual void Slot10(); virtual void Slot11(); virtual void Slot12();
-    virtual void Slot13(); virtual void Slot14(); virtual void Slot15(); virtual void Slot16(); virtual void Slot17(); virtual void Slot18();
-    virtual void Slot19(); virtual void Slot1A(); virtual void Slot1B(); virtual void Slot1C(); virtual void Slot1D(); virtual void Slot1E();
-    virtual void Slot1F(); virtual void Slot20(); virtual void Slot21(); virtual void Slot22(); virtual void Slot23(); virtual void Slot24();
-    virtual void Slot25(); virtual void Slot26(); virtual void Slot27(); virtual void Slot28(); virtual void Slot29(); virtual void Slot2A();
-    virtual void Slot2B(); virtual void Slot2C(); virtual void Slot2D(); virtual void Slot2E(); virtual void Slot2F(); virtual void Slot30();
-    virtual void Slot31(); virtual void Slot32(); virtual void Slot33(); virtual void Slot34(); virtual void Slot35(); virtual void Slot36();
-    virtual void Slot37(); virtual void Slot38(); virtual void Slot39(); virtual void Slot3A();
-
-    void*         sourceFiles;      // 08
-    std::uint32_t formFlags;        // 10
-    std::uint32_t formID;           // 14
-    std::uint16_t inGameFormFlags;  // 18
-    std::uint8_t  formType;         // 1A
-    std::uint32_t unk1C;            // 1C
-};
-static_assert(sizeof(TESForm) == 0x20, "TESForm size");
 
 class TESObjectCELL : public TESForm
 {

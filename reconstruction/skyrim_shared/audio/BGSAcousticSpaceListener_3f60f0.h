@@ -1,26 +1,28 @@
-// Source exposure: mixed (community declarations; CrashLogger PDB names; the pinned image listing).
+// Source exposure: mixed (community declarations; CrashLogger PDB names; the pinned image listing, sibling sources, RTTI).
 // Code origin: original reconstruction from the pinned image listing; names as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // SPDX-License-Identifier: GPL-3.0-or-later (powerof3/CommonLibSSE declarations; full text: licenses/CommonLibSSE-GPL-3.0.txt)
-// BGSAcousticSpaceListener, bhkEntityListener, hkpEntityListener, TESObjectREFR, BGSAcousticSpace: EXE_RTTI
+// BGSAcousticSpaceListener, bhkEntityListener, hkpEntityListener, BGSAcousticSpace: EXE_RTTI
 // BGSAcousticSpaceListener::Update, BGSAcousticSpace::Deactivate: CRASHLOGGER_PDB(59818@2026.10.24)
 // BGSAcousticSpaceListener::unk08, BGSAcousticSpaceListener::spaces, hkpEntityListener::Slot01, hkpEntityListener::Slot02, hkpEntityListener::Slot03, hkpEntityListener::Slot04, hkpEntityListener::Slot05, a_space: GUESS(low)
 // a_delta: COMMUNITY(powerof3/CommonLibSSE@654e55f, GPL-3.0)
 // SpaceCount, SpaceCount::handle, SpaceCount::frames, SpaceCountEntry, SpaceCountEntry::value, SpaceCountEntry::next, HashKeyce2570, a_hash, a_key: GUESS(low)
 // SpaceCountMap, SpaceCountMap::unk00, SpaceCountMap::capacity, SpaceCountMap::freeCount, SpaceCountMap::lastFree, SpaceCountMap::sentinel, SpaceCountMap::unk18, SpaceCountMap::entries, SpaceCountMap::begin, SpaceCountMap::end, SpaceCountMap::Erase: GUESS(low)
 // SpaceCountMap::iterator, SpaceCountMap::iterator::iterator, SpaceCountMap::iterator::entry, SpaceCountMap::iterator::last, SpaceCountMap::iterator::SkipEmpty, SpaceCountMap::iterator::Next, SpaceCountMap::iterator::Get, SpaceCountMap::iterator::Set, a_position, a_value, a_handle, a_frames: GUESS(low)
-// TESObjectREFR::unk30, SpaceRefPtr: GUESS(low)
+// SpaceRefPtr: GUESS(low)
 // TESBoundObject: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// TESObjectREFR::baseObject: GUESS(low); CommonLibSSE-NG calls it data.objectReference
-// HandleManager17ebe0, BSPointerHandleSmartPointer, BSPointerHandle, BSHandleRefObject: from skyrim_shared/refs/BSPointerHandleLookup.h, labelled there
-// TESForm: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); this class and the types declared with it are labelled in the included skyrim_shared/forms/TESForm.h
+// TESForm: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through skyrim_shared/forms/TESForm.h
+// TESObjectREFR: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) EXE_RTTI; through skyrim_shared/refs/TESObjectREFR_2e6f30.h
+// HandleManager17ebe0, BSPointerHandleSmartPointer, BSPointerHandle: from skyrim_shared/refs/BSPointerHandleLookup.h, labelled there
+// BSHandleRefObject: from skyrim_shared/refs/BSHandleRefObject.h, labelled there
 #pragma once
+
+#include "../refs/TESObjectREFR_2e6f30.h"
 
 #include <cstddef>
 #include <cstdint>
 
 #include "../refs/BSPointerHandleLookup.h"
-#include "../forms/TESForm.h"
 
 static_assert(sizeof(TESForm) == 0x20, "TESForm size");
 
@@ -33,14 +35,6 @@ class BGSAcousticSpace : public TESBoundObject
 public:
     static void Deactivate(BGSAcousticSpace* a_space);  // callee at 0x5e9880, declared only
 };
-
-class TESObjectREFR : public TESForm, public BSHandleRefObject
-{
-public:
-    std::uint8_t    unk30[0x10];  // 30
-    TESBoundObject* baseObject;   // 40
-};
-static_assert(offsetof(TESObjectREFR, baseObject) == 0x40, "TESObjectREFR::baseObject offset");
 
 using SpaceRefPtr = BSPointerHandleSmartPointer<HandleManager17ebe0<TESObjectREFR>>;
 

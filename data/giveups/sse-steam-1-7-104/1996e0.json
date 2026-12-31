@@ -18,6 +18,22 @@
       "best_code": {
         "kind": "none"
       }
+    },
+    {
+      "category": "layout-unknown",
+      "tried": [
+        "a functor on the reference table"
+      ],
+      "still_differs": "a level byte is read by a shift of a 64 bit value; 465 against 472 bytes",
+      "suspected_cause": "the value class of the table",
+      "best_similarity": 55.51,
+      "similarity_basis": "aligned matching bytes of the last compare",
+      "model": "claude-sonnet-5-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
     }
   ]
 }

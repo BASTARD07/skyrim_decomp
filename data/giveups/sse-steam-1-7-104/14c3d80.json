@@ -18,6 +18,22 @@
       "best_code": {
         "kind": "none"
       }
+    },
+    {
+      "category": "register-schedule",
+      "tried": [
+        "ForEach of the static message queue under its lock"
+      ],
+      "still_differs": "the test of the lock exchange, one more copy of the status and two slots; 407 of 411 bytes",
+      "suspected_cause": "the lock class of the queue",
+      "best_similarity": 27.25,
+      "similarity_basis": "aligned matching bytes of the last compare",
+      "model": "claude-sonnet-5-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
     }
   ]
 }

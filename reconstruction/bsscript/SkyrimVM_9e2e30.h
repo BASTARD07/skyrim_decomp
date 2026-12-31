@@ -13,6 +13,7 @@
 // BSTEventSource, ScriptEventSourceHolder, GetSingleton: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // sinks, pendingRegisters, pendingUnregisters, lock, notifying, BSTArray: CRASHLOGGER_PDB(59818@2026.10.24); as in the merged bsscript/SkyrimVM_9e27f0.h
 // BSSpinLock: CRASHLOGGER_PDB(59818@2026.10.24); the PDB has the same class; declared in the included bscore/BSSpinLock.h
+// BSSpinLock: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); declared in the included bscore/BSSpinLock.h
 // data, capacity, size, unk0C, unk14: GUESS(low)
 // SkyrimVM::UnregisterScriptEventSinks, SkyrimVM::UnregisterScriptEvent, BSTEventSource::DetachSink, UnmodelledSinkRegion: GUESS(low); event source member names
 #pragma once

@@ -8,7 +8,10 @@
 // BufAlloc: CRASHLOGGER_PDB(59818@2026.10.24); the slot name of the included hkMemoryAllocator_aaa830.h
 // a_reqNumBytesInOut: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // Allocate10e3660, a_bytes, a_got, HandleFailedAllocation_cdde40, a_manager, a_heap, a_attempt, a_retry, GetBlockSize_cddb50, a_block, a_aligned: GUESS(low); as in the merged bhkThreadMemorySource_10e1ae0.h
-// hkMemoryAllocator: from bshavok/hkMemoryAllocator_aaa830.h; BSCriticalSection, BSAutoLock: from bscore/BSCriticalSection_5eec80.h; MemoryManager: from bscore/MemoryManager.h; labelled there
+// hkMemoryAllocator: from bshavok/hkMemoryAllocator_aaa830.h; BSCriticalSection, BSAutoLock: from bscore/BSCriticalSection_5eec80.h; MemoryManager, Instance, Allocate: from bscore/MemoryManager.h; labelled there
+// GetAllocatedSize: CRASHLOGGER_PDB(59818@2026.10.24); the name of the slot in bshavok/hkMemoryAllocator_aaa830.h
+// a_obj, a_numBytes: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); as in bshavok/hkMemoryAllocator_aaa830.h
+// unk38, regionBegin, unk80, regionEnd: GUESS(low)
 #pragma once
 
 #include <cstddef>
@@ -31,11 +34,18 @@ class bhkThreadMemorySource : public hkMemoryAllocator, public IMemoryHeap
 {
 public:
     void* BufAlloc(std::int32_t& a_reqNumBytesInOut) override;  // 03, compared: 0x10e1c80
+    int GetAllocatedSize(const void* a_obj, int a_numBytes) override;  // 09, compared: 0x10e22a0
 
 private:
     void* Allocate10e3660(std::size_t a_bytes, std::int32_t& a_got);  // callee at 0x10e3660
 
     BSCriticalSection lock;  // 10
+
+public:
+    std::uint8_t unk38[0x40];  // 38
+    const void*  regionBegin;  // 78
+    std::uint8_t unk80[0x20];  // 80
+    const void*  regionEnd;    // A0
 };
 
 std::uint32_t HandleFailedAllocation_cdde40(MemoryManager* a_manager, IMemoryHeap* a_heap, std::uint32_t a_attempt, bool* a_retry);  // callee at 0xcdde40

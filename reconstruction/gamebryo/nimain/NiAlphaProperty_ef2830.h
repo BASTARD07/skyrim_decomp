@@ -1,7 +1,8 @@
 // Source exposure: mixed (community headers; the pinned image listing; CrashLogger PDB names).
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// NiAlphaProperty, NiProperty, alphaFlags, alphaThreshold, iStr, ReadValue: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// NiAlphaProperty, NiProperty, alphaFlags, alphaThreshold, iStr: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// ReadValue: GUESS(low); through gamebryo/nimain/NiStream_f06bd0.h
 // NiBinaryStream: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through gamebryo/nimain/NiStream_f06bd0.h
 // NiStream: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through gamebryo/nimain/NiStream_f06bd0.h
 // NiAlphaProperty::LoadBinary: CRASHLOGGER_PDB(59818@2026.10.24)

@@ -1,12 +1,12 @@
-// Source exposure: mixed (sibling sources; sibling symbol map; community declarations; CrashLogger PDB names; the image's run-time type information; the pinned image listing; the sources the included headers name).
+// Source exposure: mixed (sibling sources; sibling symbol map; community declarations; CrashLogger PDB names; the image's run-time type information; the pinned image listing; the sources the included headers name, public Fallout 4 sibling helpers through the shared header).
 // Code origin: declarations and inline helpers written from the pinned image listing, except the bodies listed under Adapted bodies; names as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// Adapted bodies: NiPointer::~NiPointer, NiPointer::Acquire and NiPointer::Release, from the merged gamebryo/nimain/NiPointer_f54030.h; TESWorldSpace::GetCell, from TESWorldSpace::Function1b4b50 in the merged skyrim_shared/world/TESWorldSpace_1b4b50.h; DebugTextPrinterFunctor and its constructor, from the first sibling file below (CC0-1.0)
+// Adapted bodies: TESWorldSpace::GetCell follows TESWorldSpace::Function1b4b50 in skyrim_shared/world/TESWorldSpace_1b4b50.h. DebugTextPrinterFunctor and its constructor follow the first sibling file below (CC0-1.0). gamebryo/nimain/NiPointer_194880.h supplies the NiPointer constructors, assignments, destructor, Acquire and Release adapted from the public Fallout 4 sibling.
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140750000_8_f4.cpp:325
-// Sibling source: momusdigital/f4_decomp@ac7151ed include/NiPointer.h:19 resembles NiPointer::NiPointer (found by the origin check; nothing was adapted from it; CC0-1.0)
-// Sibling source: momusdigital/f3_decomp@f5bac1b5 src/gamebryo2.2/corelibs/niconsolerenderer/nid3dshaderconstantmap_decls.h:172 resembles NiPointer::~NiPointer (found by the origin check; nothing was adapted from it; CC0-1.0)
-// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1402b0000_c_f4.cpp:40 resembles NiPointer::~NiPointer (found by the origin check; nothing was adapted from it; CC0-1.0)
-// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140190000_6_o2.cpp:494 resembles NiPointer::Acquire and NiPointer::Release (found by the origin check; nothing was adapted from it; CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed include/NiPointer.h:19 resembles the former NiPointer::NiPointer (found by the origin check; nothing was adapted from it; CC0-1.0)
+// Sibling source: momusdigital/f3_decomp@f5bac1b5 src/gamebryo2.2/corelibs/niconsolerenderer/nid3dshaderconstantmap_decls.h:172 resembles the former NiPointer::~NiPointer (found by the origin check; nothing was adapted from it; CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1402b0000_c_f4.cpp:40 resembles the former NiPointer::~NiPointer (found by the origin check; nothing was adapted from it; CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140190000_6_o2.cpp:494 resembles the former NiPointer::Acquire and NiPointer::Release (found by the origin check; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_140d3dc10.cpp:618 resembles BSTSmartPointer::BSTSmartPointer (found by the origin check; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_14074c1f0.cpp:42 resembles BSTSmartPointer::~BSTSmartPointer (found by the origin check; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140da0000_c_o2.cpp:709 resembles BSTSmartPointer::Release (found by the origin check; nothing was adapted from it; CC0-1.0)
@@ -17,7 +17,7 @@
 // IDebugText::PrintX, IDebugText::Func4_140ED1A40, IDebugText::Func5_140ED1AC0: CRASHLOGGER_PDB(59818@2026.10.24); members of DebugText there
 // TESObjectCELL::GetDataXandY: CRASHLOGGER_PDB(59818@2026.10.24); as in the merged bsmain/AddCellGrassTask_19edb0.h
 // TES::GetCurrentCell: SYMBOLS(fo4-pdb); as in the merged bsmain/TES_1a0180.h
-// NiPointer, NiPointer::_ptr, BSTSmartPointer, formFlags, formID, GetFormID, cellFlags, worldSpace, IsInteriorCell, cellMap, a_rhs: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// BSTSmartPointer, formFlags, formID, GetFormID, cellFlags, worldSpace, IsInteriorCell, cellMap, a_rhs: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // BSNavmeshObstacleUndoData::STATE, kActive, kWantToUndo, kUndone, kDeleted, eState: GUESS(low); after the texts printed for the values
 // PrintDebugText4d6370, Function1178b40, Function1178c60, GetNavMeshes, NavMeshArray::GetAt, NavMeshArray::size, meshes, owner, refCount: GUESS(low)
 // g_tes32303b8, g_suppressCellCreation_tls_0x5d8, TESForm::HasFlag3, kFlag3, kInterior, TESWorldSpace::GetCell: GUESS(low)
@@ -25,6 +25,7 @@
 // BSTSmartPointer::Acquire, BSTSmartPointer::Release, ptr, text, key, cell, guard, a_text, a_column, a_lines, a_row, a_color, a_format, a_args, a_extra, a_x, a_y, a_cellX, a_cellY, a_index, a_object: GUESS(low)
 // BSNavmesh::unk10, TESForm::unk08, TESForm::unk18, TESObjectCELL::unk20, unk42, unk48, TESWorldSpace::unk20, NavMeshObstacleManager::unk000, unk040: GUESS(low); placeholders, purpose unknown
 // BSReadWriteLock, BSReadLockGuard, g_lock31df4d0: from bscore/BSReadWriteLock_ef20.h; BSTArray: from bscore/BSTArray_3def40.h; BSTHashMap: from bscore/BSTHashMap_3d5c70.h; NiRefObject: from gamebryo/nimain/NiRefObject_435d30.h; labelled there
+// NiPointer: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through gamebryo/nimain/NiPointer_194880.h
 #pragma once
 
 #include <cstddef>
@@ -35,42 +36,10 @@
 #include "../../bscore/BSTArray_3def40.h"
 #include "../../bscore/BSTHashMap_3d5c70.h"
 #include "../../gamebryo/nimain/NiRefObject_435d30.h"
+#include "../../gamebryo/nimain/NiPointer_194880.h"
 
 class NavMesh;
 class TESWorldSpace;
-
-// Holds one reference to an object that counts its holders itself.
-template <class T>
-class NiPointer
-{
-public:
-    // Shares the object another pointer holds.
-    NiPointer(const NiPointer& a_rhs) : _ptr(a_rhs._ptr) { _ptr = Acquire(a_rhs._ptr); }
-    // Drops the reference.
-    ~NiPointer() { Release(_ptr); }
-
-    T* operator->() const { return _ptr; }
-
-    T* _ptr;  // 00
-
-private:
-    // Counts this pointer in at an object, if there is one.
-    static T* Acquire(T* a_object)
-    {
-        if (a_object) {
-            a_object->IncRefCount();
-        }
-        return a_object;
-    }
-
-    // Counts this pointer out at an object, if there is one.
-    static void Release(T* a_object)
-    {
-        if (a_object) {
-            a_object->DecRefCount();
-        }
-    }
-};
 
 // Prints lines of text on the screen, for debugging. The lines go to one of several columns.
 class IDebugText

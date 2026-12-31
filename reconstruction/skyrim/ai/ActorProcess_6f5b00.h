@@ -6,6 +6,7 @@
 // ActorPackage::packageLock, ActorPackage::package, ActorPackage::data, ActorPackage::target, ActorPackage::currentProcedureIndex, ActorPackage::packageStartTime, ActorPackage::modifiedInterruptFlag, ActorPackage::actorPackageFlags: CRASHLOGGER_PDB(59818@2026.10.24); target is kept as the plain handle value
 // ActorPackageData, TESPackage: CRASHLOGGER_PDB(59818@2026.10.24)
 // BSSpinLock: CRASHLOGGER_PDB(59818@2026.10.24); the PDB has the same class; declared in the included bscore/BSSpinLock.h
+// BSSpinLock: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); declared in the included bscore/BSSpinLock.h
 // ActorProcess::middleLow, ActorProcess::middleHigh, MiddleLowProcessData, MiddleHighProcessData: CRASHLOGGER_PDB(59818@2026.10.24)
 // ActorPackage::kPreferredSpeedBit: GUESS(low); the number of the bit that the community headers call the preferred speed flag of a package
 // ActorProcess::GetCurrentPackage: CRASHLOGGER_PDB(59818@2026.10.24)

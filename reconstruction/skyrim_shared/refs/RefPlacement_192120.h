@@ -2,18 +2,19 @@
 // Code origin: original reconstruction from the pinned image listing; the last part has the form of the merged 0x8ae8c0 (reconstruction/skyrim/ai/combat/Owner8ae8c0.cpp)
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // BGSLoadGameBuffer: CRASHLOGGER_PDB(59818@2026.10.24) STANDIN; partial view, only what this function reads
-// BGSLoadGameBuffer::LoadDataEndian, BGSLoadGameBuffer::ReadFormIdFromBuffer, TESForm::LookupFormById: CRASHLOGGER_PDB(59818@2026.10.24); the last two without the number the name list puts behind them
-// NiPoint3, NiPoint3::x, NiPoint3::y, NiPoint3::z, TESForm, TESObjectREFR: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); only the bases are declared
+// BGSLoadGameBuffer::LoadDataEndian, ReadFormIdFromBuffer: CRASHLOGGER_PDB(59818@2026.10.24); the latter is listed on TempLoadGameBuffer with a numeric suffix and declared here on BGSLoadGameBuffer
+// NiPoint3, NiPoint3::x, NiPoint3::y, NiPoint3::z, TESObjectREFR: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); only the bases are declared
 // BSHandleRefObject, BSPointerHandle: from BSPointerHandleSmartPointer.h, labelled there
 // RefPlacement, RefPlacement::LoadGame, RefPlacement::reference, RefPlacement::position, RefPlacement::angle, RefPlacement::unk1C, HandleFor, CreateRefHandle17e640, g_nullHandle219e55c, a_*, handle, formID: GUESS(low); the record has the layout of the one the merged 0x192040 writes
-// TESForm::sourceFiles, formFlags, formID, inGameFormFlags, formType: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); NG wraps the file pointer in a class of its own
-// TESForm::unk1B, unk1C: GUESS(low)
+// TESForm::LookupFormById: CRASHLOGGER_PDB(59818@2026.10.24); without the number the name list puts behind it
+// TESForm: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); this class and the types declared with it are labelled in the included skyrim_shared/forms/TESForm.h
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
 
 #include "BSPointerHandleSmartPointer.h"
+#include "../forms/TESForm.h"
 
 class BGSLoadGameBuffer
 {
@@ -21,23 +22,6 @@ public:
     void LoadDataEndian(void* a_data, std::uint32_t a_size, std::uint32_t a_swapSize);  // callee at 0x637e70
     void ReadFormIdFromBuffer(std::uint32_t* a_formID);                                // callee at 0x637ab0
 };
-
-class TESForm
-{
-public:
-    virtual ~TESForm();  // 00
-
-    static TESForm* LookupFormById(std::uint32_t a_formID);  // callee at 0x1e5860
-
-    void*         sourceFiles;      // 08
-    std::uint32_t formFlags;        // 10
-    std::uint32_t formID;           // 14
-    std::uint16_t inGameFormFlags;  // 18
-    std::uint8_t  formType;         // 1A
-    std::uint8_t  unk1B;            // 1B
-    std::uint32_t unk1C;            // 1C
-};
-static_assert(sizeof(TESForm) == 0x20, "TESForm size");
 
 class TESObjectREFR : public TESForm, public BSHandleRefObject
 {
