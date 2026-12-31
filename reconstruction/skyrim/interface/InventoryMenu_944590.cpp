@@ -1,5 +1,5 @@
 // Source exposure: mixed (community declarations; CrashLogger PDB names; the executable's run-time type information; the pinned image listing; the sources of the included headers, named there).
-// Code origin: drafted from the pinned image listing; names as labelled in the header
+// Code origin: drafted from the pinned image listing, except the bodies named under Adapted bodies; names as labelled in the header
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Recipe: reconstruction/recipes/o2-fpfast-root-includes.json
 // 0x944590 InventoryMenu::Function944590

@@ -37,6 +37,7 @@
 class TESWorldSpace;
 
 // Takes the lock for the scope of the guard. Its body stands here as BSSpinLock::Lock does in the merged AnimationFileManagerSingleton_be79c0.h.
+// noexcept: the included header declares it so; this body only takes a spin lock and cannot throw
 // noinline: own body at 0x199fa0, compared in bscore/BSSpinLockGuard_199fa0.cpp; the image calls that body here instead of taking the lock in place
 __declspec(noinline) inline BSSpinLockGuard::BSSpinLockGuard(BSSpinLock& a_lock) noexcept :
     _lock(&a_lock)

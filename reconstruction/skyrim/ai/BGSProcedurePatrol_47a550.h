@@ -17,7 +17,7 @@
 // GetDistanceBetweenSquared: COMMUNITY(meh321/AddressLibraryDatabase@0379cb6, permission)
 // ActorProcess, GetCurrentPackage: STANDIN CRASHLOGGER_PDB(59818@2026.10.24); partial view
 // CanSleep, IsRefAtLocation, ComputeSpeedIndex, SetMovementSpeed: GUESS(medium); the names the merged units give these addresses
-// Function47a550, Function47a480, Function47c4a0, Function7bc520, GetPathingRequest6a5bc0, ExecStateFactory, Create, ExecStateFactories, CreateState, Get45adc0, Find45d070, g_execStateKind31ec960, g_patrolArrivalPadding20a0f70, PatrolFurniture: GUESS(low); as in the merged patrol units
+// Function47a550, Function47a480, Function47c4a0, Function7bc520, GetPathingRequest6a5bc0, ExecStateFactory, Create, ExecStateFactories, CreateState, Get45adc0, Find45d070, g_execStateKind31ec960, g_fAIPatrolHysteresisWidth20a0f68, PatrolFurniture: GUESS(low); as in the merged patrol units
 // bPathingActive, objectReference, ref, radius, height, angleTolerance, preferSoftPathing, HasPreferredSpeed, kPreferredSpeedBit, kRepeatParam, GetBoolParam, GetPatrolArrivalPadding, Slot00, unk*: GUESS(low)
 // a_context, a_place, a_rideHorse, a_flag, a_repeat, a_wrap, a_index, a_kind, a_target, a_type, a_reference, a_ref, a_radius, a_height, a_request, a_actor, a_speedIndex, a_checkAlwaysRun, a_ignoreDisabled, a_ignoreWorldspace, a_distanceSq, a_shortDistSq, a_longDistSq, a_alarmCombat, a_pureTravel: GUESS(low)
 // pSitSleepState, furniture, pTarget, bAtRef, IsPathingComplete: GUESS(low)
@@ -29,6 +29,7 @@
 
 #include "bscore/BSIntrusiveRefCounted.h"
 #include "bscore/BSTSmartPointer_194880.h"
+#include "bsmain/Setting_116fda0.h"
 #include "skyrim/ai/BGSProcedureBase_485e60.h"
 #include "skyrim/ai/BSPointerHandleManagerInterface.h"
 #include "skyrim_shared/forms/TESForm_3f2180.h"
@@ -198,7 +199,7 @@ public:
 };
 
 extern const void* const g_execStateKind31ec960;         // data at 0x31ec960
-extern float             g_patrolArrivalPadding20a0f70;  // data at 0x20a0f70
+extern Setting           g_fAIPatrolHysteresisWidth20a0f68;  // data at 0x20a0f68
 
 // What a running patrol remembers between steps.
 class BGSProcedurePatrolExecState : public BGSTypedItem<BGSProcedurePatrolExecState, IProcedureTreeExecState>

@@ -181,7 +181,7 @@ public:
 // The word that tells the physics what a body collides with.
 struct CollisionFilterInfo
 {
-    explicit CollisionFilterInfo(std::uint32_t a_value) : value(a_value) {}
+    explicit CollisionFilterInfo(std::uint32_t a_value);  // declared only; with a constructor the caller passes the place for the result
 
     // The group whose members do not collide with each other.
     std::uint16_t GetGroup() const { return static_cast<std::uint16_t>(value >> 16); }

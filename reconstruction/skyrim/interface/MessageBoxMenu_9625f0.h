@@ -14,7 +14,8 @@
 // MessageBoxMenu::CreateMessage, MessageBoxMenu::Create, MessageBoxMenu::QueueMessage: CRASHLOGGER_PDB(59818@2026.10.24)
 // BSTArray::Add, IMenu: from the included headers, labelled there
 // BSIntrusiveRefCounted, IncRef, DecRef, _refCount, BSTSmartPointer, _ptr, a_rhs, a_message, IMessageBoxCallback::Run, IMessageBoxCallback::Message, IMessageBoxCallback::unk0C, a_msg, MessageBoxData::bodyText, MessageBoxData::buttonText, MessageBoxData::unk38, MessageBoxData::unk3C, MessageBoxData::callback, MessageBoxData::unk48, MessageBoxData::unk4C, MessageBoxData::unk4D, MessageBoxData::unk4E, MessageBoxData::unk4F, IUIMessageData::unk08, TES::unk138: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// MessageText9625f0, ButtonTexts9625f0, AddText, AddTexts, MessageBoxFunction, OldMessageBoxCallback::function, IUIMessageData::unk09, TES::unk137, held, old, a_function, a_size, a_text, a_first, a_rest, a_body, a_buttonTexts, a_callback, a_unk3, a_type, a_unk5, a_button, every global named after its address: GUESS(low)
+// MessageText9625f0, ButtonTexts9625f0: GUESS(low) STANDIN; the included string and array with copying
+// AddText, AddTexts, MessageBoxFunction, OldMessageBoxCallback::function, IUIMessageData::unk09, TES::unk137, held, old, a_function, a_size, a_text, a_first, a_rest, a_body, a_buttonTexts, a_callback, a_unk3, a_type, a_unk5, a_button, every global named after its address: GUESS(low)
 #pragma once
 
 #include <cstdarg>

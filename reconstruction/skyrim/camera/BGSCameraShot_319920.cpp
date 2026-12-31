@@ -5,7 +5,7 @@
 // 0x319920 BGSCameraShot::Update
 // Adapted bodies: BGSCameraShot::Update from the cited sibling body
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e src/fallout_shared/bgscamerashot.cpp:867 (BGSCameraShot::Update)
-// updateData, position, reference, rotation, offset, isFirstUpdate, sound, shotCamera, shotFrustum, worldCamera, frustum, widthScale: GUESS(low)
+// updateData, position, reference, rotation, offset, isFirstUpdate, sound, shotCamera, shotFrustum, worldCamera, frustum, widthScale, kShotSoundFlags: GUESS(low)
 #include "BGSCameraShot_319920.h"
 
 // Moves the player's camera along the shot, gives the world the shot's view, and notes when the camera gets too close.
@@ -59,8 +59,9 @@ void BGSCameraShot::Update(float a_time)
                     g_shotUnk31df564 = 0.0f;
                 } else {
                     if (isFirstUpdate && !g_shotSoundPlaying31df561) {
-                        BSSoundHandle sound;
-                        BSAudioManager::GetSingleton()->GetSoundHandleByName(&sound, kShotEnterSound182d5c0, 0x1A);
+                        constexpr std::uint32_t kShotSoundFlags = 0x1A;  // meaning unknown
+                        BSSoundHandle           sound;
+                        BSAudioManager::GetSingleton()->GetSoundHandleByName(&sound, kShotEnterSound182d5c0, kShotSoundFlags);
                         sound.Play();
                     }
                     g_shotUnk31df568 = (a_time - g_shotUnk31df564) / g_shotDuration31df56c;

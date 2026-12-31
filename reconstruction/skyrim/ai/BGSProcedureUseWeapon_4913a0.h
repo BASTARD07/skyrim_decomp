@@ -67,7 +67,7 @@ public:
 };
 static_assert(offsetof(Actor, currentProcess) == 0xF8, "Actor::currentProcess offset");
 
-// Finds the object that a handle names.
+// Finds the object that a handle names. The included BSPointerHandleManagerInterface::Lookup leaves a stale handle as it is; this one empties it.
 class ObjectRefHandles
 {
 public:

@@ -26,7 +26,7 @@ namespace BSScript
                 }
 
                 BSTSmartPointer<ObjectTypeInfo> parent;
-                parent = type->parentTypeInfo;
+                GetParentType(*type.get(), parent);
                 if (parent) {
                     CheckOverriddenFunction checkFunction = { this, type.get(), false };
                     ForEachMemberFunction(type.get(), checkFunction, kParentsLast);

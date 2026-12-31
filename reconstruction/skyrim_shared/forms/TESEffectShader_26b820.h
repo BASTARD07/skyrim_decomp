@@ -356,7 +356,7 @@ public:
     // guess: the place among the children of the scene root that is kept for the particle shaders
     static constexpr std::uint32_t kParticleNodeIndex = 7;
 
-    // Builds a particle shader with its geometry, or hands out the shared one when that is asked for and there.
+    // The types of the first two parameters are not known; they are only handed on. Builds a particle shader with its geometry, or hands out the shared one when that is asked for and there.
     BSParticleShaderProperty* Function26b820(void* a_first, void* a_second, bool a_shared);  // compared: 0x26b820
 
     // guess: gives the new parts the settings of this effect.

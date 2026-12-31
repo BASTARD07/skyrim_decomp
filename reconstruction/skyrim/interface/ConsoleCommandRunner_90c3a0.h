@@ -96,7 +96,7 @@ struct ConsoleCommand
 };
 static_assert(offsetof(ConsoleCommand, kConditionScript) == 0x80, "ConsoleCommand::kConditionScript offset");
 
-extern Actor*          g_actor31df300;             // rva: 0x31df300, the player
+extern Actor*          g_actor31df300;             // rva: 0x31df300, guess: the player
 extern ConsoleLog*     g_31dfb70;                  // rva: 0x31dfb70
 extern ScriptCompiler* g_consoleCompiler3255e38;   // rva: 0x3255e38
 extern const char      g_commandLineFormat1970dc8[];  // rva: 0x1970dc8, a name, a form ID and the command

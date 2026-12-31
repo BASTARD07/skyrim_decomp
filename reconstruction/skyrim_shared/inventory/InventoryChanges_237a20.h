@@ -43,7 +43,7 @@ public:
         }
 
         InventoryEntryData* const entry = node->item;
-        if (!entry || a_refFormID == 0) {
+        if (a_refFormID == 0) {
             return entry;
         }
 

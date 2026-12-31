@@ -39,6 +39,6 @@ void BSXAudio2GameSound::OutputModelChangedImpl()
             g_xAudio2Audio3273b28->SetMonitorMix(sourceVoice, BSAudioMonitor::Request(monitor, level));
         }
 
-        sub_140BF9B70(volume);
+        Functioncd5ab0(volume);
     }
 }

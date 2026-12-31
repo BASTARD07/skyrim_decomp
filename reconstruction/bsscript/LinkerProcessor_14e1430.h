@@ -11,7 +11,7 @@
 // IObjectProcessor, LinkerProcessor, Clone, SetLoader, Process, ILoader, IVirtualMachine, vm, errorHandler, loader, allowRelinking, loadedParents, objectsToTypecheck, processQueue, classMap, a_loader, a_className: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); as in bsscript/LinkerProcessor_14de860.h
 // ForEachResult, kStop, kContinue: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // CheckOverriddenFunction, CheckStateFunction, emptyStateName33d3b50, ClassMap, type, a_function: GUESS(low); as in bsscript/LinkerProcessor_14e1790.h
-// CheckProperty, CheckNamedState, FindClass, ForEachMemberFunction, ForEachNamedState, linker, className, failed, check: GUESS(low)
+// CheckProperty, CheckNamedState, FindClass, GetParentType, a_parent, ForEachMemberFunction, ForEachNamedState, linker, className, failed, check: GUESS(low)
 // a_linker, a_name, a_info, a_type, a_functor, a_parents, a_stateName, a_classes: GUESS(low)
 // ObjectTypeInfo, GetCRC32 and the other names: from the included header and those it includes, labelled there
 #pragma once
@@ -172,6 +172,12 @@ namespace BSScript
         if (a_type->IsLinkedValid()) {
             a_type->linkedValid = ObjectTypeInfo::kLinkedInvalid;
         }
+    }
+
+    // Hands out the class that a_type extends, or nothing.
+    inline void GetParentType(const ObjectTypeInfo& a_type, BSTSmartPointer<ObjectTypeInfo>& a_parent)
+    {
+        a_parent = a_type.parentTypeInfo;
     }
 
     // Copies out the class of that name; without one a_type stays as it is.

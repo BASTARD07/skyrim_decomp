@@ -282,14 +282,11 @@ namespace BSTLocklessQueue
         // The number of elements that wait.
         std::int32_t GetPendingCount() const
         {
-            struct RawIndices
-            {
-                std::uint32_t end;
-                std::uint32_t start;
-            };
-            const RawIndices   raw = { static_cast<std::uint32_t>(uiQueueEnd), static_cast<std::uint32_t>(uiQueueStart) };
-            const std::int32_t start = raw.start & kPlaceMask;
-            const std::int32_t end = raw.end & kPlaceMask;
+            // Both counters are read before either is cut down to its place.
+            const std::int32_t queueEnd = uiQueueEnd;
+            const std::int32_t queueStart = uiQueueStart;
+            const std::int32_t start = queueStart & kPlaceMask;
+            const std::int32_t end = queueEnd & kPlaceMask;
             if (end >= start) {
                 return end - start;
             }

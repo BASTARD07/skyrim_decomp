@@ -7,5 +7,5 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141250000_f_o2.cpp:86
 #include "ConsoleCommandRunner_90c3a0.h"
 
-// Runs the command on every reference of the cell that meets the condition, the player aside.
+// Runs the command on every reference of the cell that meets the condition, except the one in 0x31df300 (guess: the player).
 template BSContainer::ForEachResult ForEachReference<ConsoleCommandRunner>(TESObjectCELL_1abd40& a_cell, ConsoleCommandRunner& a_func);

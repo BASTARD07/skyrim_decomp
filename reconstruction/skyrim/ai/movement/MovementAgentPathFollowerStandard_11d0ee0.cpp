@@ -6,7 +6,7 @@
 // Adapted bodies: MovementAgentPathFollowerStandard::Function11d0ee0 from PickPathStartIdle of the cited sibling; on main that name belongs to 0x11d0d60
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_142500000_9_f2.cpp:195
 // result, state, obstacles, idleData, correction, parameters, distance, actorRadius, tightTurn, blocked, speed: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
-// selectIdle, turnRadius, mover: GUESS(low)
+// selectIdle, turnRadius: GUESS(low)
 #include "MovementAgentPathFollowerStandard_11d0ee0.h"
 
 // Looks for an idle animation that starts the path at the speed of the request, and keeps the one that was found.

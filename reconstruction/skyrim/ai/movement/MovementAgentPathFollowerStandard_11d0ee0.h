@@ -1,7 +1,7 @@
 // Source exposure: mixed (sibling sources; CrashLogger PDB names; community declarations through the included headers; the image's run-time type information; the pinned image listing).
-// Code origin: declarations and the bodies named under Adapted bodies; names as labelled below, layouts checked against the pinned image listing
+// Code origin: declarations, the bodies named under Adapted bodies, and IsOnSameNavmesh, drafted from the pinned image listing; names as labelled below, layouts checked against the pinned image listing
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// Adapted bodies: BSPathingLocation::GetNavmesh from f4blk_140760000_a_f4.cpp:236; IsUsingDetailedPath and PathIdleData::operator new from the merged skyrim/ai/movement/MovementAgentPathFollowerStandard_11cee90.h and _11d0d60.h
+// Adapted bodies: StartLoadedPathCompleteState from f4blk_142500000_4_f4.cpp:229; BSPathingLocation::GetNavmesh from f4blk_140760000_a_f4.cpp:236; IsUsingDetailedPath and PathIdleData::operator new from the merged skyrim/ai/movement/MovementAgentPathFollowerStandard_11cee90.h and _11d0d60.h
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_142500000_9_f2.cpp:195 (the class that owns PickPathStartIdle; names)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_142500000_5_f4.cpp:545 (the path states and GetCurrentGoalAndRadius; names)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_142500000_4_f4.cpp:229 (the state members and StartLoadedPathCompleteState; names)

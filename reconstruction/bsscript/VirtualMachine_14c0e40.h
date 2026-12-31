@@ -6,7 +6,7 @@
 // WriteArrayTableFunctor, WriteArrayTableFunctor::rkStorage, WriteArrayTableFunctor::rkSaveLoad, WriteArrayTableFunctor::rkVM, WriteArrayTableFunctor::bSuccess, akStorage, akSaveLoad, akVM: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // VirtualMachine_14c0e40: GUESS(low) STANDIN; partial view of the script machine, which has more bases and members than the function uses
 // arrays: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); there in the full VirtualMachine
-// WriteArrays, Function14c33e0, a_arrays, a_functor, unk0020, g_str_1b2b3c0: GUESS(low)
+// WriteArrays, WriteArrayTable, Function14c33e0, a_arrays, a_functor, unk0020, g_str_1b2b3c0: GUESS(low)
 #pragma once
 
 #include <cstddef>
@@ -51,6 +51,14 @@ namespace BSScript
         {
         public:
             bool WriteArrays(BSStorage& akStorage);  // compared: 0x14c0e40
+
+            // Writes each array of the list; false when a write failed.
+            bool WriteArrayTable(BSStorage& akStorage) const
+            {
+                WriteArrayTableFunctor kwriteFunctor(akStorage, *this, *this);
+                Function14c33e0(arrays, kwriteFunctor);
+                return kwriteFunctor.bSuccess;
+            }
 
             std::uint8_t                     unk0020[0x93E8];  // 0020
             BSTArray<BSTSmartPointer<Array>> arrays;           // 9408

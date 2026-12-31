@@ -57,7 +57,7 @@ struct SoundDestroyer
 // Is shown each entry of a table that is emptied, and does nothing with it. The table header only declares it; the empty bodies are
 // those of the merged unmapped/leaves/Leafcd34f0.cpp and Leafcd3500.cpp.
 template <class K, class V>
-void BSTScatterTable<K, V>::NoOpFunctor(const K&, const V&)  // own bodies at 0xcd34f0 (movingSounds) and 0xcd3500 (objectOutputOverrides)
+inline void BSTScatterTable<K, V>::NoOpFunctor(const K&, const V&)  // own bodies at 0xcd34f0 (movingSounds) and 0xcd3500 (objectOutputOverrides)
 {
 }
 

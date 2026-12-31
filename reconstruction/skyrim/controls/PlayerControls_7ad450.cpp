@@ -25,6 +25,7 @@ PlayerControls::PlayerControls() :
     notifyingHandlers(false),
     unk1DC(0)
 {
+    // NOTE: original gives blockPlayerInput no first value.
     g_inputDeviceManager3204b30->AddEventSink(this);
     g_ui219e5c0->menuOpenCloseEventSource.AddEventSink(this);
     g_ui219e5c0->menuModeChangeEventSource.AddEventSink(this);

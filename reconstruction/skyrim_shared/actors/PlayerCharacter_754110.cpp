@@ -25,7 +25,8 @@ void PlayerCharacter::DestroyMouseSprings()
         }
     }
     grabSpring.Clear(true);
-    RemoveTracked(4, nullptr);
+    constexpr std::int32_t kGrabSlot = 4;  // guess: the slot of what is held
+    RemoveTracked(kGrabSlot, nullptr);
     grabType = GrabbingType::kNone;
     grabObjectWeight = 0.0f;
 

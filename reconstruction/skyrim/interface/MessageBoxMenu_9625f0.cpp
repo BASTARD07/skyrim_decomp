@@ -39,7 +39,7 @@ bool MessageBoxMenu::CreateMessage(const char* a_text, MessageBoxFunction a_call
     if (g_tes32303b8 && !g_tes32303b8->unk137 && !g_tes32303b8->unk138) {
         const MessageText9625f0 text(a_text);
         ButtonTexts9625f0       buttons;
-        // NOTE: original does not end this list with va_end.
+        // NOTE: original does not end this list with va_end; with it, the exception data of the function differs.
         std::va_list rest;
         va_start(rest, a_button);
         buttons.AddTexts(a_button, rest);

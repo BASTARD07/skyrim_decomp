@@ -8,13 +8,14 @@
 // ComputeCurrentMovementDirection, ComputeCurrentPathDirection, PathFollowerStateUpdateData, CurrentLocation, CurrentEuler, spRequest, spPath, rMovementState, pRegisterInterface, rCurrentPointOnPath, fCurrentParameter: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // IMovementState: EXE_RTTI STANDIN; partial view
 // fTimeDelta, GetRadius: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); GetRadius as in skyrim/ai/movement/MovementAgentPathFollowerStandard_11d0ee0.h
-// a_update, a_direction, a_solution, a_offset, a_parameter, a_pointOnPath, Slot01, Slot02, Slot03, Slot04, Slot05, Slot06, Slot07, Slot08, kMinDistance, GetBlendRadii, g_minSqrDistance18c1508, g_blendRadii20d4cf0, g_zeroPoint331c458, offset, pointOnPath, parameter, pathDirection, ahead, back, distance, share, rest, sqrDistance, found: GUESS(low)
+// a_update, a_direction, a_solution, a_offset, a_parameter, a_pointOnPath, Slot01, Slot02, Slot03, Slot04, Slot05, Slot06, Slot07, Slot08, kMinDistance, g_minSqrDistance18c1508, g_fDistFromPathForFollowingRadiusMult20d4ce8, g_zeroPoint331c458, offset, pointOnPath, parameter, pathDirection, ahead, back, distance, share, rest, sqrDistance, found: GUESS(low)
 // BSPathingSolution, NiPoint3: from the included headers, labelled there
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
 
+#include "bsmain/Setting_116fda0.h"
 #include "skyrim_shared/pathfinding/Pathing_4d8700.h"
 
 class BSPathingRequest;
@@ -22,7 +23,7 @@ class IMovementControllerRegisterInterface;
 
 extern const NiPoint3 g_zeroPoint331c458;  // data at 0x331c458
 extern const float    g_minSqrDistance18c1508;  // data at 0x18c1508
-extern float          g_blendRadii20d4cf0;  // data at 0x20d4cf0, guess: how many radii off the path an actor heads straight back to it
+extern Setting        g_fDistFromPathForFollowingRadiusMult20d4ce8;  // data at 0x20d4ce8
 
 // How an actor moves. Partial view up to the radius.
 struct IMovementState

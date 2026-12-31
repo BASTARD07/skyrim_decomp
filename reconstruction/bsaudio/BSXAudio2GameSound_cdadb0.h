@@ -13,7 +13,8 @@
 // IXAudio2Voice, IXAudio2SourceVoice, IXAudio2MasteringVoice, IXAudio2VoiceCallback, OnVoiceProcessingPassStart, requests, volume, outputModel, src, sourceVoice, dspSettings, nChannels: CRASHLOGGER_PDB(59818@2026.10.24)
 // X3DAUDIO_DSP_SETTINGS and its members: CRASHLOGGER_PDB(59818@2026.10.24)
 // SetMonitorMix, a_voice, a_mix: GUESS(low); as in unmapped/support/MonitorMixer_cd7ad0.h
-// sub_140BF9B70, a_volume, g_xAudio2Audio3273b28: GUESS(low); as in the merged units of this class
+// Functioncd5ab0: GUESS(low); the merged units of this class call it sub_140BF9B70
+// a_volume, g_xAudio2Audio3273b28: GUESS(low); as in the merged units of this class
 // QReverbVoicecd7620, QLevel, Clamp, kFullLevel, kStereo, formatTag, VoiceSlot00 to VoiceSlot0F (VoiceSlot06 and VoiceSlot0C among them), unk fields, g_monoLevels1a20eb8, g_stereoLevels1a20ed0, the other parameters: GUESS(low)
 // AutoScrapBuffer, kScratchAlignment, BSTSmallArray: from the included headers, labelled there
 #pragma once
@@ -155,7 +156,7 @@ public:
     void OutputModelChangedImpl() override;  // 00; compared: 0xcdadb0
     ~BSXAudio2GameSound() override;          // 01
 
-    void sub_140BF9B70(float a_volume);  // callee at 0xcd5ab0
+    void Functioncd5ab0(float a_volume);  // callee at 0xcd5ab0
 
     BSXAudio2DataSrc*     src;          // 0D0
     std::uint64_t         unkD8[10];    // 0D8

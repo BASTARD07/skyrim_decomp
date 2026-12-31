@@ -13,7 +13,7 @@
 // ScriptEventSourceHolder, a_ref, TESGrabReleaseEvent::ref, TESGrabReleaseEvent::grabbed: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // TESGrabReleaseEvent: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); its constructor as in the merged bsscript/ScriptEventSourceHolder_772a90.h
 // GetScriptEventSourceHolder, Character::UpdateCachedValueData_1405ED420, Character::UpdateMovementSpeed: CRASHLOGGER_PDB(59818@2026.10.24)
-// RemoveTracked, a_slot, a_reference: GUESS(low); the function as in the merged skyrim_shared/actors/PlayerCharacter_756e50.h
+// RemoveTracked, kGrabSlot, a_slot, a_reference: GUESS(low); the function as in the merged skyrim_shared/actors/PlayerCharacter_756e50.h
 // GrabSpringArray, Clear, a_free, GetRigidBody, SendGrabReleaseEvent, grabReleaseEvent, event, a_grabbed, kGrabSpringContext, unk*: GUESS(low)
 #pragma once
 

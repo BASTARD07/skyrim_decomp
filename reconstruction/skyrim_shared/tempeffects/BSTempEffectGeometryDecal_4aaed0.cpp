@@ -3,7 +3,7 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
 // 0x4aaed0 BSTempEffectGeometryDecal::BSTempEffectGeometryDecal
-// Adapted bodies: BSTempEffectGeometryDecal::BSTempEffectGeometryDecal, LoadRotation4aaed0 and StoreRotation4aaed0 from momusdigital/f4_decomp@ac7151ed src/f4global/f4g_140730720.cpp:293 (CC0-1.0).
+// Adapted bodies: BSTempEffectGeometryDecal::BSTempEffectGeometryDecal, LoadRotation4aaed0 and StoreRotation4aaed0 from momusdigital/f4_decomp@ac7151ed src/f4global/f4g_140730720.cpp:312 (CC0-1.0).
 #include "BSTempEffectGeometryDecal_4aaed0.h"
 
 using namespace DirectX;

@@ -20,6 +20,7 @@ void QueuedPromoteLargeReferencesTask::PostProcess()
     for (std::uint32_t i = 0; i < PromotedRefsArray.QSize(); ++i) {
         const ObjectRefPtr ref(PromotedRefsArray.QItems()[i]);
         if (ref) {
+            // NOTE: original asks whether the reference is a large one here and does not use the answer.
             ref->Function290e50();
             ref->extraList.AddLargeRefOwnerCell(cell, uiCellKey);
             if (world && ref->IsDisabledOrDeleted()) {

@@ -7,11 +7,6 @@
 #include "PathFollowerStateFollowPathToParameter_1246500.h"
 
 #include <cmath>
-// guess: how many radii off the path an actor heads straight back to it.
-static inline float GetBlendRadii()
-{
-    return g_blendRadii20d4cf0;
-}
 
 // Works out which way the actor should go: along the path, and the more back to it the farther it is off. False when there is no way to go.
 bool PathFollowerStateFollowPathToParameter::ComputeCurrentMovementDirection(const PathFollowerStateUpdateData& a_update, NiPoint3& a_direction)
@@ -30,7 +25,7 @@ bool PathFollowerStateFollowPathToParameter::ComputeCurrentMovementDirection(con
         const float    distance = std::sqrt(ahead.SqrLength());
         if (distance > kMinDistance) {
             const NiPoint3 back = ahead * (1.0f / distance);
-            float          share = distance / (GetBlendRadii() * a_update.rMovementState.GetRadius());
+            float          share = distance / (g_fDistFromPathForFollowingRadiusMult20d4ce8.GetFloat() * a_update.rMovementState.GetRadius());
             if (share < 0.0f) {
                 share = 0.0f;
             }
