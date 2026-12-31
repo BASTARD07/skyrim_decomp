@@ -1,4 +1,4 @@
-// Source exposure: mixed (pinned image and community, sibling and CrashLogger PDB declarations through shared headers).
+// Source exposure: mixed (pinned image and community and sibling declarations through shared headers).
 // Code origin: original reconstruction.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
