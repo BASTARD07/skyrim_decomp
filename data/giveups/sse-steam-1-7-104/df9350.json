@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0xdf9350",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "Tried a shared resource binding, separate handle resolution, a region constructor and a copied resource identifier."
+      ],
+      "still_differs": "The candidate matches the size and aligns 507 of 516 bytes. Only the handle and ID initialization order still differs.",
+      "suspected_cause": "The compiler may form the identifier temporary at a different point in the loader call.",
+      "best_similarity": 98.26,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

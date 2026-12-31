@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0xd87af0",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "Used a typed receiver conversion and counted string temporaries around a Boolean stack push and dispatch."
+      ],
+      "still_differs": "The receiver and environment are saved in a different order before the two conversions.",
+      "suspected_cause": "The two calls may originally have obtained their arguments through different accessors.",
+      "best_similarity": 39.32,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}
