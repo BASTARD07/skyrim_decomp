@@ -1,6 +1,6 @@
 // Source exposure: mixed (the Fallout 4 sibling, through the merged combat group unit; community declarations; CrashLogger PDB names; the pinned image listing; through the included headers what they name).
 // Code origin: adapted in part; see Adapted bodies.
-// Adapted bodies: CombatController::MakeActorRef, GetAttacker, GetTarget, CombatActorRef and CombatActorLock from the merged skyrim/ai/combat/CombatController.h (MIT)
+// Adapted bodies: CombatController::MakeActorRef, GetAttacker, GetTarget, CombatActorRef and CombatActorLock from the merged skyrim/ai/combat/CombatController.h (MIT); NiPointer::~NiPointer, NiPointer::operator=(T*), NiRefObject::IncRefCount and NiRefObject::DecRefCount, with the form of CharmedBaryon/CommonLibSSE-NG@b93280e src/RE/N/NiRefObject.cpp and include/RE/N/NiSmartPointer.h (MIT) and of the sibling files that gamebryo/nimain/NiPointer.h names, where they stand
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // CombatSearchInfo, CombatSearchInfo::searcher, CombatSearchInfo::type, CombatSearchInfo::radius, CombatSearchInfo::height, CombatSearchInfo::coverLevel, CombatSearchInfo::eyeCoverLevel, CombatSearchInfo::unk14, CombatSearchInfo::unk18, CombatSearchInfo::attackerPosition, CombatSearchInfo::targetPosition, CombatSearchInfo::lastSeenLocations, CombatSearchInfo::aimController, a_controller, a_type, a_value14, a_value18, kSearchPlaceMaxAge: GUESS(low)
 // CombatController, combatGroup, attackerHandle, targetHandle, currentAimController, handleCount, cachedAttacker, cachedTarget: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial view
@@ -72,7 +72,7 @@ class Actor : public TESObjectREFR
 public:
     float GetBoundRadius() const;                   // callee at 0x685900
     float GetHeight() const;                        // callee at 0x685a30
-    bool  UsesEyeHeight685bc0() const;              // callee at 0x685bc0
+    bool  UsesEyeHeight685bc0() const;              // callee at 0x685bc0; main records it without a result, this caller reads one
     float GetEyeHeight685b30(bool a_fromEyes) const;  // callee at 0x685b30
 };
 

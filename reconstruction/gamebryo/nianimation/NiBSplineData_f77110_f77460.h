@@ -13,7 +13,7 @@
 
 // Turns packed 16-bit values back into floats; only the target count bounds the walk.
 // noinline: own body at 0x156b200 (compiled in unmapped/support/Unpacker_156b200.cpp); the image calls it here out of line.
-__declspec(noinline) void Unpacker_156b200::Expand(const std::int16_t* a_source, std::uint32_t a_sourceCount, float a_offset, float a_halfRange, float* a_target, std::uint32_t a_targetCount)
+__declspec(noinline) inline void Unpacker_156b200::Expand(const std::int16_t* a_source, std::uint32_t a_sourceCount, float a_offset, float a_halfRange, float* a_target, std::uint32_t a_targetCount)
 {
     const float scale = a_halfRange * (1.0f / 32767.0f);
     for (std::uint32_t i = 0; i < a_targetCount; ++i) {

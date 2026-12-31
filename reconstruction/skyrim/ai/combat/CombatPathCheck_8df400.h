@@ -7,13 +7,14 @@
 // CombatMathUtilities, CombatMathUtilities::Shape, CombatMathUtilities::LineSegment, CombatMathUtilities::Sphere, LineSegment::Set, LineSegment::Start, LineSegment::Vector, LineSegment::fSquaredLength, Sphere::Center, Sphere::fRadius, arCenter: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); as in the merged skyrim/ai/combat/CombatAreaRadius_80e900.h
 // Shape::kind, a_kind, a_start, a_vector, a_radius, g_value32049a0: GUESS(low); as in that unit
 // Function565530: GUESS(low); the name of the merged unit unmapped/wrappers/FreeFunction_565530.cpp
-// BSPathingRequest, BSPathingAvoidNode, avoidNodeArray, center, radius: CRASHLOGGER_PDB(59818@2026.10.24); partial views
+// BSPathingRequest, BSPathingAvoidNode, avoidNodeArray, center, BSPathingRequest::radius: CRASHLOGGER_PDB(59818@2026.10.24); partial views
+// BSPathingAvoidNode::radius: GUESS(low); the PDB has the name of this class only
 // BSPathingAvoidNodeArray: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // BSPathingAvoidNodeArray::capacity, agentRadius, BSPathingAvoidNode::point, items, size, data: GUESS(low)
 // BSPathingLocation, location, BSPathing, BSPathing::CheckLineOfSightFilter, Pathing: EXE_RTTI CRASHLOGGER_PDB(59818@2026.10.24); partial views
 // Pathing::Function11bb220, g_instance31ec8d8: GUESS(low); as in the merged skyrim_shared/pathfinding/Pathing_11bb220.h
 // CheckNavmeshPathFilter: EXE_RTTI
-// CheckNavmeshPathFilter::data, FilterRequest8e4470, SetRequest, unk08, unk09, unk0A, unk0B: GUESS(low)
+// BSPathing::CheckLineOfSightFilter::CheckTriangle, CheckNavmeshPathFilter::CheckTriangle, CheckNavmeshPathFilter::data, FilterRequest8e4470, SetRequest, unk08, unk09, unk0A, unk0B: GUESS(low)
 // Community source: CharmedBaryon/CommonLibSSE-NG@b93280e src/RE/N/NiPoint3.cpp:33 resembles NiPoint3::operator- (found by the origin check; not opened; nothing was adapted from it; MIT)
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e src/bsmenu/tile_ob1_variant.cpp:1386 resembles NiPoint3::operator- (found by the origin check; not opened; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/bsshader/bsshaderbloodsplatter.cpp:258 resembles NiPoint3::operator- (found by the origin check; not opened; nothing was adapted from it; CC0-1.0)

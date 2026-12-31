@@ -93,7 +93,7 @@ float Function120e620(const NiPoint3& a_first, const NiPoint3& a_second);  // ca
 
 extern bool g_selectAlways20d4aa8;  // data at 0x20d4aa8
 
-// The movement an idle is wanted for.
+// The movement an idle is wanted for; the same members as in the merged skyrim/ai/movement/PathStartIdleSelector_1234c40.h.
 struct IdleSelectionMovementData
 {
     std::uint32_t type;                    // 00

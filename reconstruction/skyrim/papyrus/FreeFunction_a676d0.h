@@ -81,7 +81,8 @@ public:
 };
 
 // A script event name. The constructor reports a missing text, for callers that pass a pointer; the callers here pass arrays.
-// The report is taken over from the merged bsscript/SkyrimVM_9ddd80.h.
+// The report is a guess taken over from the merged bsscript/SkyrimVM_9ddd80.h. That a call which can throw stood after the string was
+// made is seen in the image: a step of the exception state ends right after each of the three strings.
 void ReportMissingEventName();
 
 class ScriptEventName : public BSFixedString
@@ -113,16 +114,20 @@ namespace BSScript
 {
     struct StaticFunctionTag;
 
+    class ArgumentList;
+
     class IFunctionArguments
     {
     public:
-        virtual ~IFunctionArguments();  // 00
+        virtual ~IFunctionArguments();                             // 00
+        virtual bool operator()(ArgumentList& a_output) const = 0;  // 01
     };
 
     class ZeroFunctionArguments : public IFunctionArguments
     {
     public:
-        ~ZeroFunctionArguments() override;  // 00, body at 0x1496cf0
+        ~ZeroFunctionArguments() override;                        // 00, body at 0x1496cf0
+        bool operator()(ArgumentList& a_output) const override;  // 01
     };
 
     class IStackCallbackFunctor : public BSIntrusiveRefCounted

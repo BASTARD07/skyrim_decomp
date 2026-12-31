@@ -4,7 +4,7 @@
 // Recipe: reconstruction/recipes/o2-fpfast-root-includes.json
 // 0x563b50 CombatController::UpdateCurrentAim
 // CI hash: 0x563b50 ?UpdateCurrentAim@CombatController@@QEAAXXZ
-// Adapted bodies: UpdateAimControllers from the merged skyrim/ai/combat/CombatController563a50.cpp; those named in the .h
+// Adapted bodies: UpdateAimControllers from the merged skyrim/ai/combat/CombatController563a50.cpp; those named in the .h; BSSpinLockGuard::~BSSpinLockGuard and BSSpinLock::Unlock from CharmedBaryon/CommonLibSSE-NG@b93280e src/RE/B/BSAtomic.cpp (MIT), which stand in bscore/BSSpinLockGuard_199fa0.h and bscore/BSSpinLock.h; NiPointer::~NiPointer and NiRefObject::DecRefCount, with the form of CharmedBaryon/CommonLibSSE-NG@b93280e src/RE/N/NiRefObject.cpp and include/RE/N/NiSmartPointer.h (MIT) and of the sibling files that gamebryo/nimain/NiPointer.h names, where they stand; BSTArray::operator[] with the form of CharmedBaryon/CommonLibSSE-NG@b93280e include/RE/B/BSTArray.h:469 (MIT), which stands in bscore/BSTArray_ce0a20.h
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e src/bsshader/debugshader.cpp:959 resembles Larger (found by the origin check; not opened; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/bsshader/debugshader.cpp:1023 resembles Larger (found by the origin check; not opened; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140660000_8_f2.cpp:17 resembles Larger (found by the origin check; not opened; nothing was adapted from it; CC0-1.0)
@@ -61,8 +61,7 @@ inline void CombatController::UpdateLooking()
     const CombatActorLock attacker(GetAttacker());
     Actor* const          actor = attacker.actor;
     if (actor) {
-        CombatAimController* const aim = previousAimController;
-        if (aim && !aim->IsFlagSet(kBlockingBit)) {
+        if (previousAimController && !previousAimController->IsFlagSet(kBlockingBit)) {
             float tolerance = actor->race->aimAngleTolerance;
             if (!(tolerance > g_value20a0e80)) {
                 tolerance = g_value20a0e80;

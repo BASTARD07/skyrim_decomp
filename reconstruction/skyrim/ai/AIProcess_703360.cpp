@@ -1,10 +1,10 @@
 // Source exposure: mixed (the pinned image listing; community declarations; merged units; a public Fallout 4 sibling location that the origin check names, not opened).
-// Code origin: original reconstruction from the pinned image listing; names as labelled in the header
+// Code origin: original reconstruction from the pinned image listing, except the helpers named under Adapted bodies; names as labelled in the header
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
 // 0x703360 AIProcess::Function703360
 // CI hash: 0x703360 ?Function703360@AIProcess@@QEAA_NPEAVActor@@IPEAVTESActionData@@_N@Z
-// Adapted bodies: BSTSmartPointer::Reset and BSIntrusiveRefCounted::DecRef, as in the merged bscore/BSTSmartPointer.h
+// Adapted bodies: BSTSmartPointer::Reset and BSIntrusiveRefCounted::DecRef, as in the merged bscore/BSTSmartPointer.h; BSSpinLockGuard::~BSSpinLockGuard and BSSpinLock::Unlock from CharmedBaryon/CommonLibSSE-NG@b93280e src/RE/B/BSAtomic.cpp (MIT), which stand in bscore/BSSpinLockGuard_199fa0.h and bscore/BSSpinLock.h; AutoMemContext::AutoMemContext, similar to momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_005e0000_o2.cpp:27019 (CC0-1.0), which stands in bscore/AutoMemContext.h
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141000000_d_f4.cpp:36 resembles BSIntrusiveRefCounted::DecRef (found by the origin check after drafting; not opened; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_142730000_c_f4.cpp:55 resembles BSTSmartPointer::Reset (found by the origin check after drafting; not opened; nothing was adapted from it; CC0-1.0)
 #include "AIProcess_703360.h"
