@@ -13,7 +13,7 @@
       "_CL_"
     ],
     "hosts": {
-      "homelab-wine": {
+      "mac-wine": {
         "command_flags": [
           "/nologo",
           "/c",
@@ -26,13 +26,19 @@
           "/Gy",
           "/showIncludes"
         ],
-        "object_sha256": "f466056f28c5f13792f4c319e9453358bebfba3f4501c1232e9e0be319c88ffa",
+        "object_sha256": "82c7d8d5e6f414801b4ef580ea77cf40bb6a547d534010eb9fc7abd193881c43",
         "opened_equals_closure": true,
         "repository_files_opened": [
           "reconstruction/bscore/BSFixedString.h",
+          "reconstruction/bscore/BSTHashMap_3d90a0.h",
+          "reconstruction/bscore/BSTScatterTable.h",
+          "reconstruction/bscore/BSTScatterTableKernel_12b7770.h",
+          "reconstruction/bscore/MemoryManager.h",
           "reconstruction/gamebryo/nimain/NiAVObject.h",
           "reconstruction/gamebryo/nimain/NiObject.h",
+          "reconstruction/gamebryo/nimain/NiPointer_2fbd10.h",
           "reconstruction/gamebryo/nimain/NiRefObject.h",
+          "reconstruction/gamebryo/nimain/SceneObjectRef.h",
           "reconstruction/skyrim_shared/world/TESWaterSystem.cpp",
           "reconstruction/skyrim_shared/world/TESWaterSystem.h"
         ]
@@ -40,18 +46,18 @@
     }
   },
   "ci_confirmation": {
-    "base_sha": "3aac4d9ee9c24f84df6fd2162c5200e2a84b2b9a",
+    "base_sha": "8fcf844a9df5043f6be8b9d0a74677593f17ed1e",
     "build_id": "sse-steam-1-7-104",
     "compiler_pins_sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf",
     "conclusion": "success",
     "event": "pull_request",
     "first_host": {
-      "host_id": "homelab-wine",
+      "host_id": "mac-wine",
       "loader": "wine",
-      "machine": "homelab-podman",
-      "os": "linux"
+      "machine": "maintainer-mac",
+      "os": "macos"
     },
-    "head_sha": "f7c185347608cfd6c4c4dcfcd70d62cd82c5c65c",
+    "head_sha": "47fa5fd838e20e9b8b4544155c920261318d9c36",
     "host_id": "github-windows-native",
     "job": "hash",
     "kind": "pr-check-hash",
@@ -64,10 +70,10 @@
     "recipe_sha256": "923a7ef7ea6d9792a66669014f059f40af29e111b065f2ae6b0a6835d7f4e838",
     "result": "hash-match",
     "run_attempt": 1,
-    "run_id": 52974725336,
+    "run_id": 53010932373,
     "rva": "0x52c660",
     "schema": 2,
-    "source_sha256": "438d25366a7c3471aabc13c024520c0166529010ea25c5552a82148ba83d5d06",
+    "source_sha256": "c816df43caea02c0988a074815a5a05ff6e06822bffb2ca43e97dc52549f89af",
     "status": "pass",
     "symbols": [
       "?Function52c660@TESWaterSystem@@QEAAXPEAX@Z"
@@ -95,14 +101,14 @@
   "reproduction": "Compile with the pinned recipe and compare with tools/verifier/attempt on a registered first host; the second host is the pr-check.yml hash job of the recorded run, which compiles the same source and checks the published target hashes.",
   "runs": [
     {
-      "compared_on": "homelab-wine",
-      "compiled_on": "homelab-wine",
+      "compared_on": "mac-wine",
+      "compiled_on": "mac-wine",
       "report": {
         "acceptance": "not-evaluated",
         "candidate": {
           "code_section_sha256": "5a662a5a6aa855f250cfc9572540aaa58467efef04dcbd75b1251a57b988d9f0",
           "code_sections": 1,
-          "object_sha256": "f466056f28c5f13792f4c319e9453358bebfba3f4501c1232e9e0be319c88ffa"
+          "object_sha256": "82c7d8d5e6f414801b4ef580ea77cf40bb6a547d534010eb9fc7abd193881c43"
         },
         "comparator": {
           "source_sha256": "6bf71d89b21ea1da2659302269501becec45984942f017f52a1b71d339d08e46",
@@ -163,7 +169,7 @@
         "result": "pass",
         "source": {
           "path": "reconstruction/skyrim_shared/world/TESWaterSystem.cpp",
-          "source_revision": "438d25366a7c3471aabc13c024520c0166529010ea25c5552a82148ba83d5d06"
+          "source_revision": "c816df43caea02c0988a074815a5a05ff6e06822bffb2ca43e97dc52549f89af"
         },
         "symbol_map_sha256": "96d6426ab61c66c346d82b907843d0d0b25509d4caae35fa71301a6d2be47f1d",
         "target": {
@@ -176,13 +182,19 @@
   ],
   "source": {
     "compiled": "reconstruction/skyrim_shared/world/TESWaterSystem.cpp",
-    "digest": "438d25366a7c3471aabc13c024520c0166529010ea25c5552a82148ba83d5d06",
+    "digest": "c816df43caea02c0988a074815a5a05ff6e06822bffb2ca43e97dc52549f89af",
     "digest_method": "tu-sha256-v2",
     "translation_unit": [
       "reconstruction/bscore/BSFixedString.h",
+      "reconstruction/bscore/BSTHashMap_3d90a0.h",
+      "reconstruction/bscore/BSTScatterTable.h",
+      "reconstruction/bscore/BSTScatterTableKernel_12b7770.h",
+      "reconstruction/bscore/MemoryManager.h",
       "reconstruction/gamebryo/nimain/NiAVObject.h",
       "reconstruction/gamebryo/nimain/NiObject.h",
+      "reconstruction/gamebryo/nimain/NiPointer_2fbd10.h",
       "reconstruction/gamebryo/nimain/NiRefObject.h",
+      "reconstruction/gamebryo/nimain/SceneObjectRef.h",
       "reconstruction/skyrim_shared/world/TESWaterSystem.cpp",
       "reconstruction/skyrim_shared/world/TESWaterSystem.h"
     ]

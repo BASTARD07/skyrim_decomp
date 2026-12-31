@@ -13,7 +13,7 @@
       "_CL_"
     ],
     "hosts": {
-      "homelab-wine": {
+      "mac-wine": {
         "command_flags": [
           "/nologo",
           "/c",
@@ -27,32 +27,38 @@
           "/Ireconstruction",
           "/showIncludes"
         ],
-        "object_sha256": "5f2e3781cd7e5e1616a6ce3ac68b306051b2941c1ff69340c0c3507c263e038c",
+        "object_sha256": "043c1e548af02d13dc3d42b0df5246549cf10c67f4c3a3c3d8803ac47062620e",
         "opened_equals_closure": true,
         "repository_files_opened": [
           "reconstruction/bscore/BSFixedString.h",
+          "reconstruction/bscore/BSTHashMap_3d90a0.h",
+          "reconstruction/bscore/BSTScatterTable.h",
+          "reconstruction/bscore/BSTScatterTableKernel_12b7770.h",
+          "reconstruction/bscore/MemoryManager.h",
           "reconstruction/gamebryo/nimain/NiAVObject.h",
           "reconstruction/gamebryo/nimain/NiObject.h",
           "reconstruction/gamebryo/nimain/NiPointLight.cpp",
           "reconstruction/gamebryo/nimain/NiPointLight.h",
-          "reconstruction/gamebryo/nimain/NiRefObject.h"
+          "reconstruction/gamebryo/nimain/NiPointer_2fbd10.h",
+          "reconstruction/gamebryo/nimain/NiRefObject.h",
+          "reconstruction/gamebryo/nimain/SceneObjectRef.h"
         ]
       }
     }
   },
   "ci_confirmation": {
-    "base_sha": "3aac4d9ee9c24f84df6fd2162c5200e2a84b2b9a",
+    "base_sha": "8fcf844a9df5043f6be8b9d0a74677593f17ed1e",
     "build_id": "sse-steam-1-7-104",
     "compiler_pins_sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf",
     "conclusion": "success",
     "event": "pull_request",
     "first_host": {
-      "host_id": "homelab-wine",
+      "host_id": "mac-wine",
       "loader": "wine",
-      "machine": "homelab-podman",
-      "os": "linux"
+      "machine": "maintainer-mac",
+      "os": "macos"
     },
-    "head_sha": "f7c185347608cfd6c4c4dcfcd70d62cd82c5c65c",
+    "head_sha": "47fa5fd838e20e9b8b4544155c920261318d9c36",
     "host_id": "github-windows-native",
     "job": "hash",
     "kind": "pr-check-hash",
@@ -65,10 +71,10 @@
     "recipe_sha256": "a6df3f3f1af44ec7ba9c6e181357718ee3fa4577d33abb58c3176ae33fd52d2c",
     "result": "hash-match",
     "run_attempt": 1,
-    "run_id": 52974725336,
+    "run_id": 53010932373,
     "rva": "0xefe1f0",
     "schema": 2,
-    "source_sha256": "843662f701ddb19a806a3ac8ce56c34815e11dd3bede65444bec0f646b681771",
+    "source_sha256": "55d44edd21fc34feba6d09e31aeb798162871f54b28d009f5061b76cdf090062",
     "status": "pass",
     "symbols": [
       "?LoadBinary@NiPointLight@@UEAAXAEAVNiStream@@@Z"
@@ -96,14 +102,14 @@
   "reproduction": "Compile with the pinned recipe and compare with tools/verifier/attempt on a registered first host; the second host is the pr-check.yml hash job of the recorded run, which compiles the same source and checks the published target hashes.",
   "runs": [
     {
-      "compared_on": "homelab-wine",
-      "compiled_on": "homelab-wine",
+      "compared_on": "mac-wine",
+      "compiled_on": "mac-wine",
       "report": {
         "acceptance": "not-evaluated",
         "candidate": {
           "code_section_sha256": "eb3cabcc2f8a6844ca981bfb7efb92e29afd45bf669210223da4650f57257e23",
           "code_sections": 1,
-          "object_sha256": "5f2e3781cd7e5e1616a6ce3ac68b306051b2941c1ff69340c0c3507c263e038c"
+          "object_sha256": "043c1e548af02d13dc3d42b0df5246549cf10c67f4c3a3c3d8803ac47062620e"
         },
         "comparator": {
           "source_sha256": "6bf71d89b21ea1da2659302269501becec45984942f017f52a1b71d339d08e46",
@@ -167,7 +173,7 @@
         "result": "pass",
         "source": {
           "path": "reconstruction/gamebryo/nimain/NiPointLight.cpp",
-          "source_revision": "843662f701ddb19a806a3ac8ce56c34815e11dd3bede65444bec0f646b681771"
+          "source_revision": "55d44edd21fc34feba6d09e31aeb798162871f54b28d009f5061b76cdf090062"
         },
         "symbol_map_sha256": "882d0d6b21d8d58b738674a8468030ab3e295fad2c557aeb24c3712ecc2d582b",
         "target": {
@@ -180,15 +186,21 @@
   ],
   "source": {
     "compiled": "reconstruction/gamebryo/nimain/NiPointLight.cpp",
-    "digest": "843662f701ddb19a806a3ac8ce56c34815e11dd3bede65444bec0f646b681771",
+    "digest": "55d44edd21fc34feba6d09e31aeb798162871f54b28d009f5061b76cdf090062",
     "digest_method": "tu-sha256-v2",
     "translation_unit": [
       "reconstruction/bscore/BSFixedString.h",
+      "reconstruction/bscore/BSTHashMap_3d90a0.h",
+      "reconstruction/bscore/BSTScatterTable.h",
+      "reconstruction/bscore/BSTScatterTableKernel_12b7770.h",
+      "reconstruction/bscore/MemoryManager.h",
       "reconstruction/gamebryo/nimain/NiAVObject.h",
       "reconstruction/gamebryo/nimain/NiObject.h",
       "reconstruction/gamebryo/nimain/NiPointLight.cpp",
       "reconstruction/gamebryo/nimain/NiPointLight.h",
-      "reconstruction/gamebryo/nimain/NiRefObject.h"
+      "reconstruction/gamebryo/nimain/NiPointer_2fbd10.h",
+      "reconstruction/gamebryo/nimain/NiRefObject.h",
+      "reconstruction/gamebryo/nimain/SceneObjectRef.h"
     ]
   },
   "submitter": "v-macrev",
