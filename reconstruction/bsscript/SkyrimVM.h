@@ -231,6 +231,7 @@ public:
 
     void RelayEvent(std::uint64_t handle, BSFixedString* eventName, BSScript::IFunctionArguments* args, ISendEventFilter* filter);
 
+    // Sends an event to the scripts of a handle, then relays it without a filter.
     void SendAndRelayEvent(std::uint64_t handle, BSFixedString* eventName, BSScript::IFunctionArguments* args)
     {
         impl->SendEvent(handle, *eventName, args);

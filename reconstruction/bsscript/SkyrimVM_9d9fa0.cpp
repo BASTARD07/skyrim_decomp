@@ -1,8 +1,8 @@
 // Source exposure: mixed (pinned image listing and labelled declarations; 2013 map names).
-// Code origin: original function body from the pinned image.
+// Code origin: original reconstruction from the pinned image.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // 0x9d9fa0 SkyrimVM::UnregisterForAllLOS
-// Adapted bodies: none in this file. The header credits the included allocation and lock helpers.
+// Adapted bodies: none
 #include "SkyrimVM_9d9fa0.h"
 
 // Removes every line-of-sight registration of a script handle.

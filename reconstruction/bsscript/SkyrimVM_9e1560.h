@@ -5,7 +5,7 @@
 // SkyrimVM::impl, SkyrimVM::RelayEvent: CRASHLOGGER_PDB(59818@2026.10.24)
 // BSFixedString, VMHandle, BSScript::IVirtualMachine, BSScript::IFunctionArguments, SendEvent, RelayEvent, ISendEventFilter, BSScript::IObjectHandlePolicy, GetObjectHandlePolicy, GetHandleForObject, HandleIsType, IsHandleObjectAvailable, EmptyHandle, BSHandleRefObject, DeleteThis: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // TESObjectREFR, Actor, BSScript::SingleActorArgument: EXE_RTTI
-// ScriptArgumentArray, ScriptMemoryContext, g_memoryContext_tls_0x768, SlotNN, entry, SendVampireFeedEvent, formType, ReferencePtr, Acquire, AddRef, Release, handleRef, reference, vm, previous, refCount, ScriptEventName, ReportMissingEventName: GUESS(low)
+// ScriptArgumentArray, ScriptMemoryContext, g_memoryContext_tls_0x768, SlotNN, SendVampireFeedEvent, formType, ReferencePtr, Acquire, AddRef, Release, handleRef, reference, vm, previous, refCount, ScriptEventName, ReportMissingEventName: GUESS(low)
 // SkyrimVM::handlePolicy: CRASHLOGGER_PDB(59818@2026.10.24)
 #pragma once
 

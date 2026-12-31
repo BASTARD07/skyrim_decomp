@@ -14,6 +14,7 @@ void ReportMissingEventName();
 class ScriptEventName : public BSFixedString
 {
 public:
+    // Pools the name and reports a missing one.
     explicit ScriptEventName(const char* a_name) : BSFixedString(a_name)
     {
         if (!a_name) {

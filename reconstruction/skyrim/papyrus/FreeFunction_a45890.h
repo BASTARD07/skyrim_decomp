@@ -6,12 +6,28 @@
 // TESObjectREFR: STANDIN CRASHLOGGER_PDB(59818@2026.10.24)
 // IAnimationGraphManagerHolder: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // BSFixedString::_data, BSFixedString::c_str, IAnimationGraphManagerHolder::NotifyAnimationGraph, IAnimationGraphManagerHolder::GetGraphVariableImpl1, IAnimationGraphManagerHolder::GetGraphVariableImpl2, IAnimationGraphManagerHolder::GetGraphVariableImpl3, IAnimationGraphManagerHolder::SetGraphVariableBool, IAnimationGraphManagerHolder::SetGraphVariableInt, IAnimationGraphManagerHolder::SetGraphVariableFloat, TESObjectREFR::formType: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// BSFixedString::ReleaseEntry, CharT, a_other, IAnimationGraphManagerHolder::Slot02, IAnimationGraphManagerHolder::Slot03, IAnimationGraphManagerHolder::Slot04, IAnimationGraphManagerHolder::Slot05, IAnimationGraphManagerHolder::Slot06, IAnimationGraphManagerHolder::Slot07, IAnimationGraphManagerHolder::Slot08, IAnimationGraphManagerHolder::Slot09, IAnimationGraphManagerHolder::Slot0A, IAnimationGraphManagerHolder::Slot0B, IAnimationGraphManagerHolder::Slot0C, IAnimationGraphManagerHolder::Slot0D, IAnimationGraphManagerHolder::Slot0E, IAnimationGraphManagerHolder::Slot0F, TESObjectREFR::animHolder, eventName, variableName, out, value, unk00, unk1B, FormatBuffer, LogObjectError, vm, stackId, self, varName, ok, buf, size, fmt, message, severity, g_msg19ab290: GUESS(low)
-// Adapted bodies: none in this file. The string helpers are credited in bsscript/BSFixedString_14b2c00.h.
+// BSFixedString: :ReleaseEntry, CharT, other, IAnimationGraphManagerHolder::Slot02, IAnimationGraphManagerHolder::Slot03, IAnimationGraphManagerHolder::Slot04, IAnimationGraphManagerHolder::Slot05, IAnimationGraphManagerHolder::Slot06, IAnimationGraphManagerHolder::Slot07, IAnimationGraphManagerHolder::Slot08, IAnimationGraphManagerHolder::Slot09, IAnimationGraphManagerHolder::Slot0A, IAnimationGraphManagerHolder::Slot0B, IAnimationGraphManagerHolder::Slot0C, IAnimationGraphManagerHolder::Slot0D, IAnimationGraphManagerHolder::Slot0E, IAnimationGraphManagerHolder::Slot0F, TESObjectREFR::animHolder, eventName, variableName, out, value, unk00, unk1B, FormatBuffer, LogObjectError, vm, stackId, self, varName, ok, buf, size, fmt, message, severity, g_msg19ab290: GUESS(low)
+// Adapted bodies: none
+// Origin note: BSFixedString::~BSFixedString resembles CharmedBaryon/CommonLibSSE-NG@b93280e include/RE/B/BSFixedString.h:58 (MIT); that file was not opened while drafting and nothing was adapted from it.
 #pragma once
 #include <cstddef>
 #include <cstdint>
-#include "../../bsscript/BSFixedString_14b2c00.h"
+
+// The pooled string handle, under its PDB spelling BSFixedString<char>. The destructor is inline: the
+// function releases the entry directly on the normal path, and the cleanup on the exception path goes
+// through the destructor's own out-of-line copy.
+template <class CharT>
+class BSFixedString {
+public:
+    BSFixedString(const BSFixedString& other);  // external
+    ~BSFixedString() { ReleaseEntry(); }
+
+    void         ReleaseEntry() noexcept;  // external
+    const CharT* c_str() const { return _data; }
+
+    const CharT* _data;
+};
+static_assert(sizeof(BSFixedString<char>) == 0x08, "BSFixedString size is 0x08");
 
 // The animation graph interface of a reference. Only the members this family calls are named.
 class IAnimationGraphManagerHolder {

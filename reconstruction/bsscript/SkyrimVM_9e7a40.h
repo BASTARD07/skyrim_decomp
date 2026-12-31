@@ -5,7 +5,7 @@
 // IVirtualMachine, IFunctionArguments, BSFixedString: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // MemoryContextScope, g_memoryContext_tls_0x768, saved, kScriptMemoryContext: GUESS(low)
 // SendEvent: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// SleepStopArguments, Send, vm, ScriptEventName, ReportMissingEventName, entry, eventName: GUESS(low); IVirtualMachine unnamed slots
+// SleepStopArguments, Send, vm, ScriptEventName, ReportMissingEventName, eventName: GUESS(low); IVirtualMachine unnamed slots
 #pragma once
 
 #include "ScriptEventName.h"

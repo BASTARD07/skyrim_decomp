@@ -7,7 +7,7 @@
 // BSTSmartPointer, BSTEventSource, ProcessEvent, IVirtualMachine, SendEvent, BSFixedString, BSScrapArray, Variable, IFunctionArguments, its call operator, RelayEvent, SendAndRelayEvent, kContinue, ISendEventFilter, formID, loaded, HandlePolicy: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // BSTEventSink: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through bscore/BSTEventSink.h
 // BSEventNotifyControl: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through bscore/BSTEventSink.h
-// BSTSmartPointer::pointer, unmodelled ranges, slot placeholders, SkyrimVMEventPrefix, ScriptMemoryScope, scriptMemoryContext_tls_0x768, previous, kScriptEventContext, GetHandleForFormID, OnObjectUnloaded, local event-name identifiers, ScriptEventName, ReportMissingEventName: GUESS(low)
+// BSTSmartPointer::pointer, unmodelled ranges, slot placeholders, SkyrimVMEventPrefix, ScriptMemoryScope, kScriptEventContext, GetHandleForFormID, OnObjectUnloaded, local event-name identifiers, ScriptEventName, ReportMissingEventName: GUESS(low)
 // ZeroFunctionArguments: EXE_RTTI
 #pragma once
 

@@ -1,6 +1,8 @@
 // Source exposure: mixed (community headers; CrashLogger PDB names and layouts; sibling decompilation code; the pinned image listing).
 // Code origin: original declarations from the pinned image listing; names as labelled below.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
+// Community source: CharmedBaryon/CommonLibSSE-NG@b93280e include/RE/B/BSFixedString.h:58 resembles BSFixedString::~BSFixedString (found by the origin check after drafting; not opened while drafting, nothing was adapted from it; MIT)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140010000_d_f4.cpp:14 (similar body: BSFixedString::~BSFixedString, CC0-1.0; found by the origin check after drafting, not opened while drafting, nothing adapted)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_14124b860.cpp:63 (similar body: BSTSmartPointer::BSTSmartPointer, CC0-1.0; found by the origin check after drafting, not opened while drafting, nothing adapted)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_140d25480.cpp:42 (similar body: BSTSmartPointer::~BSTSmartPointer, CC0-1.0; found by the origin check after drafting, not opened while drafting, nothing adapted)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_14074c1f0.cpp:43 (similar body: BSTSmartPointer::operator=, CC0-1.0; found by the origin check after drafting, not opened while drafting, nothing adapted)
@@ -8,21 +10,40 @@
 // VMHandle, VMTypeID, BSFixedString, BSTSmartPointer, IncRef, BSScript, ErrorLogger, ObjectTypeInfo, refCount, GetName, GetParent, parentTypeInfo, docString, Object, GetHandle, GetTypeInfo, IObjectHandlePolicy, HandleIsType, a_typeID, a_handle, IsHandleObjectAvailable, EmptyHandle, ObjectBindPolicy, BindObject, a_objectPtr, IVirtualMachine, SetLinkedCallback, TraceStack, FormatAndPostMessage, Update, UpdateTasklets, SetOverstressed, IsCompletelyFrozen, RegisterObjectType, GetScriptObjectType1, GetScriptObjectType2, a_out, GetScriptObjectTypeNoLoad1, GetScriptObjectTypeNoLoad2, GetTypeIDForScriptObject, a_className, GetScriptObjectsWithATypeID, GetParentNativeType, TypeIsValid, ReloadType, TasksToJobs, CalculateFullReloadList, CreateObject1, CreateObject2, a_result, CreateArray1, CreateArray2, BindNativeMethod, SetCallableFromTasklets1, SetCallableFromTasklets2, ForEachBoundObject, FindBoundObject, MoveBoundObjects, ResetAllBoundObjects, CastObject, a_fromObjPtr, a_toTypeInfoPtr, a_toObjPtr, SetPropertyValue, GetPropertyValue, GetVariableValue1, GetVariableValue2, SendEvent, SendEventAll, DispatchStaticCall, DispatchMethodCall1, DispatchMethodCall2, DispatchUnboundMethodCall, IsWaitingOnLatent, ReturnFromLatent, GetErrorLogger, GetObjectHandlePolicy1, GetObjectHandlePolicy2, GetObjectBindPolicy1, Internal, VirtualMachine, handlePolicy, objectBindPolicy, name, type: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // _data: CRASHLOGGER_PDB(59818@2026.10.24)
 // Release: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
-// ObjectTypeInfo::data, unk00, unk20, a_other, ReleaseEntry, c_str, _ptr, a_rhs, old, last, a_owned, a_type, Function1492d30, a_names, unk04, a_object, unk08: GUESS(low)
+// ObjectTypeInfo::data, unk00, unk20, a_other, ReleaseEntry, a_left, a_right, c_str, _ptr, a_rhs, old, last, a_owned, a_type, Function1492d30, a_names, unk04, a_object, unk08: GUESS(low)
 // Function385410: from the included header, labelled there
-// BSFixedString::~BSFixedString: from bsscript/BSFixedString_14b2c00.h, credited there
+// Partial declarations for this unit: other units of these classes still keep their own (open R1 work).
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
 #include <intrin.h>
 
-#include "BSFixedString_14b2c00.h"
 #include "../bscore/BSScrapArray_9c5200.h"
 #include "../unmapped/support/FreeFunction_385410.h"
 
 using VMHandle = std::uint64_t;
 using VMTypeID = std::uint32_t;
+
+// The handle of a pooled string, under its PDB spelling BSFixedString<char>.
+template <class CharT>
+class BSFixedString
+{
+public:
+    BSFixedString(const BSFixedString& a_other);  // callee at 0xeb1040
+    ~BSFixedString() { ReleaseEntry(); }
+
+    // Equal pooled strings share one text.
+    friend bool operator==(const BSFixedString& a_left, const BSFixedString& a_right) { return a_left._data == a_right._data; }
+
+    const CharT* c_str() const { return _data; }
+
+private:
+    // noexcept: the exception data of 0x14a1a00 has a terminate state, which belongs to the release of a string there
+    void ReleaseEntry() noexcept;  // callee at 0xeb1100
+
+    const CharT* _data;  // 00
+};
 
 // Holds one reference to an intrusively counted object.
 template <class T>

@@ -5,7 +5,7 @@
 // SkyrimVM::impl, SkyrimVM::RelayEvent: CRASHLOGGER_PDB(59818@2026.10.24)
 // BSFixedString, VMHandle, BSScript::IVirtualMachine, BSScript::IFunctionArguments, SendEvent, RelayEvent, ISendEventFilter: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // BSScript::ZeroFunctionArguments: EXE_RTTI
-// SendCellLoadEvent, ScriptMemoryContext, g_memoryContext_tls_0x768, ScriptArgumentArray, ScriptEventName, ReportMissingEventName, SlotNN, entry, previous: GUESS(low)
+// SendCellLoadEvent, ScriptMemoryContext, g_memoryContext_tls_0x768, ScriptArgumentArray, ScriptEventName, ReportMissingEventName, SlotNN, previous: GUESS(low)
 #pragma once
 
 #include "ScriptEventName.h"
