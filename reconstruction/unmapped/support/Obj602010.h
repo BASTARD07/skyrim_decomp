@@ -10,6 +10,7 @@
 
 struct Sample602010
 {
+    // Copy both points and start with an empty list.
     Sample602010(float value, const NiPoint3& a, const NiPoint3& b) :
         weight(value), first(a), second(b) {}
 
@@ -21,7 +22,7 @@ struct Sample602010
 
 static_assert(sizeof(Sample602010) == 0x38, "sample stride");
 
-// The append helper allocates one sample and copies its array of four-byte elements.
+// The caller passes a destination and one sample, and returns the resulting index.
 std::uint32_t AddSample602010(BSTArray_ce0cb0<Sample602010>& destination, const Sample602010& sample);  // callee at 0x6036b0
 
 struct Group602010
@@ -37,8 +38,13 @@ struct Obj602010
 {
     std::uint32_t Function602010(const void* key, float weight, const NiPoint3& first, const NiPoint3& second);
 
+    // The first group in the array.
     Group602010* GroupData() { return static_cast<Group602010*>(groups.data); }
+
+    // Number of groups available for lookup.
     std::uint32_t GroupCount() const { return groups.size; }
+
+    // Return the first matching index or the missing index sentinel.
     std::uint32_t FindGroup(const void* key)
     {
         std::uint32_t found = 0xFFFFFFFF;
