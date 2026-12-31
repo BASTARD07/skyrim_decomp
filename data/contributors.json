@@ -205,8 +205,8 @@
       "strikes": 0,
       "auto_merge_eligible": true,
       "label": null,
-      "verified_matches": 470,
-      "matched_bytes": 245346
+      "verified_matches": 482,
+      "matched_bytes": 258606
     },
     "godschildgaming": {
       "handle": "godschildgaming",
@@ -601,8 +601,8 @@
       "strikes": 0,
       "auto_merge_eligible": true,
       "label": null,
-      "verified_matches": 294,
-      "matched_bytes": 28166
+      "verified_matches": 295,
+      "matched_bytes": 28827
     }
   }
 }
