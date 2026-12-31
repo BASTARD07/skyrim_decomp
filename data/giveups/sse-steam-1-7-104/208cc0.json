@@ -18,6 +18,22 @@
       "best_code": {
         "kind": "none"
       }
+    },
+    {
+      "category": "register-schedule",
+      "tried": [
+        "5 forms with a paged queue whose append is an inline member"
+      ],
+      "still_differs": "two stack places, one zero and one saved register",
+      "suspected_cause": "not known",
+      "best_similarity": 90.0,
+      "similarity_basis": "share of equal instructions in a local variant checker",
+      "model": "claude-code",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
     }
   ]
 }

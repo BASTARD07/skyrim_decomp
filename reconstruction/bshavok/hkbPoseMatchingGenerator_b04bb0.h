@@ -1,21 +1,24 @@
-// Source exposure: mixed (the pinned image listing, its run-time type information and its reflection data; CommonLibSSE-NG declarations; CrashLogger PDB names; names from the 2013 symbol map and sibling sources through hkReferencedObject_af3a50.h).
+// Source exposure: mixed (the pinned image listing, its run-time type information and its reflection data; CommonLibSSE-NG declarations; CrashLogger PDB names; names from the 2013 symbol map and sibling sources through bshavok/hkReferencedObject_af3a50.h).
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// hkbPoseMatchingGenerator, hkbBlenderGenerator: EXE_RTTI STANDIN; declared again because no merged view of the two (hkbPoseMatchingGenerator_b049b0.h, hkbPoseMatchingGenerator_b040c0.h) declares UpdateSync together with typed children and child states
+// hkbPoseMatchingGenerator, hkbBlenderGenerator: EXE_RTTI STANDIN
 // UpdateSync: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the name of hkbGenerator slot 0x19, which this function fills; the output parameter is read from the listing and is not declared there
 // hkbBlenderGenerator::updateSync: CRASHLOGGER_PDB(59818@2026.10.24)
-// hkbBlenderGeneratorChild: EXE_RTTI STANDIN; declared again because hkbBlenderGenerator_b01500.h, which has the same members, also declares hkbBlenderGenerator
+// hkbBlenderGeneratorChild: EXE_RTTI STANDIN
 // referencePoseWeightThreshold, blendParameter, minCyclicBlendParameter, maxCyclicBlendParameter, indexOfSyncMasterChild, flags, subtractLastChild, children, childrenInternalStates, sortedChildren, endIntervalWeight, numActiveChildren, beginIntervalIndex, endIntervalIndex, initSync, doSubtractiveBlend, isActive, syncNextFrame, generator, boneWeights, weight, worldFromModelWeight: OBSERVED; member names and offsets in the image's reflection data
 // worldFromModelRotation, blendSpeed, minSpeedToSwitch, minSwitchTimeNoError, minSwitchTimeFullError, startPlayingEventId, startMatchingEventId, rootBoneIndex, otherBoneIndex, anotherBoneIndex, pelvisIndex, mode, currentMatch, bestMatch, timeSinceBetterMatch, error, resetCurrentMatchLocalTime, poseMatchingUtility: OBSERVED; member names and offsets in the image's reflection data
 // syncPoints, baseFrequency, localTime, playbackSpeed, numSyncPoints, isCyclic, isMirrored, isAdditive: OBSERVED; member names and offsets in the image's reflection data
-// hkbGeneratorSyncInfo, hkbNodeInfo: STANDIN CRASHLOGGER_PDB(59818@2026.10.24); declared again because BSiStateTaggingGenerator_bb5830.h leaves localTime and playbackSpeed unnamed
-// hkbContext, hkbCharacter, hkbBehaviorGraph, character, behaviorGraph, activeNodes, activeNodeTemplateToIndexMap: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); declared again because the merged BSiStateTaggingGenerator_bb5830.h has them on the node classes of hkbNode.h, which cannot stand beside those used here
+// hkbGeneratorSyncInfo, hkbNodeInfo: STANDIN CRASHLOGGER_PDB(59818@2026.10.24)
+// hkbContext, hkbCharacter, hkbBehaviorGraph, character, behaviorGraph, activeNodes, activeNodeTemplateToIndexMap: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // GetNodeClone: GUESS(low); as in hkbEventQueue.h
 // Functionacdfe0: GUESS(low); CrashLogger has only a placeholder name of hkbBehaviorGraph for it
 // GetWithDefault: GUESS(low); as in hkPointerMap_acaf10.h
 // SyncPoint_b04bb0, NodeIndexMap_b04bb0, ChildInternalState: STANDIN GUESS(low)
-// Reset, Resolve, GetNodeInfo, kCloneStateClone, kModePlay, id, time, elements, numElements, hashMod, syncInfo, sharedIndex, isShared, index, nodes, graph, unk00, unk48, unk50, unk6C, unk8A, a_context, a_nodeInfo, a_info, a_node, a_default, a_generator, a_localTime, a_playbackSpeed: GUESS(low)
+// Reset, Resolve, GetNodeInfo, kCloneStateClone, kModePlay, id, time, elements, numElements, hashMod, syncInfo, sharedIndex, isShared, index, nodes, graph, unk48, unk50, unk6C, unk8A, a_context, a_nodeInfo, a_info, a_node, a_default, a_generator, a_localTime, a_playbackSpeed: GUESS(low)
 #pragma once
+
+#include "hkbCharacter.h"
+#include "hkbContext.h"
 
 #include <cstddef>
 #include <cstdint>
@@ -112,20 +115,6 @@ public:
     NodeIndexMap_b04bb0*  activeNodeTemplateToIndexMap;  // A0
 };
 static_assert(offsetof(hkbBehaviorGraph, activeNodes) == 0x98, "hkbBehaviorGraph::activeNodes offset");
-
-class hkbCharacter
-{
-public:
-    std::uint8_t      unk00[0x58];    // 00
-    hkbBehaviorGraph* behaviorGraph;  // 58
-};
-static_assert(offsetof(hkbCharacter, behaviorGraph) == 0x58, "hkbCharacter::behaviorGraph offset");
-
-class hkbContext
-{
-public:
-    hkbCharacter* character;  // 00
-};
 
 // One of the generators that a blender generator mixes.
 class hkbBlenderGeneratorChild : public hkbBindable

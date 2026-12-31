@@ -1,4 +1,4 @@
-// Source exposure: mixed (pinned image and cited public declarations).
+// Source exposure: mixed (community declarations and CrashLogger PDB layout through gamebryo/niparticle/NiPSysModifier_fa12b0.h; pinned image and cited public declarations).
 // Code origin: original implementation using the observed cleanup and partial layouts.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // BSWindModifier: EXE_RTTI
@@ -8,17 +8,7 @@
 
 #include <cstdint>
 
-class NiPSysModifier
-{
-public:
-    NiPSysModifier();
-    virtual ~NiPSysModifier();
-
-protected:
-    std::uint8_t padding08[0x10];
-    std::uint32_t order;
-    std::uint8_t padding1C[0x14];
-};
+#include "../niparticle/NiPSysModifier_fa12b0.h"
 
 class BSWindModifier : public NiPSysModifier
 {

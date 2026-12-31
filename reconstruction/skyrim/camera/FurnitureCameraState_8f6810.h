@@ -7,38 +7,15 @@
 // TESCameraState, TESCameraState::camera, TESCamera, PlayerCamera, TESForm, TESObjectREFR, Actor, Actor::SetRotationX, NiRefObject, NiRefObject::DeleteThis, BSHandleRefObject, BSHandleRefObject::kRefCountMask: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // NiRefObject::~NiRefObject, TESForm::~TESForm, TESCamera::~TESCamera, TESCameraState::~TESCameraState: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // ActorPointer, ActorPointer::~ActorPointer, ActorPointer::pointer, NiRefObject::refCount, PlayerCamera::Function8fb240, PlayerCamera::SetAllowAutoVanityMode, FurnitureCameraState::savedAutoVanityMode: GUESS(low)
-// TESForm::unknown08, TESCameraState::unknown08, TESCameraState::unknown18, FurnitureCameraState::unknown24: GUESS(low)
+// FurnitureCameraState::unknown24: GUESS(low)
+// TESCameraState: EXE_RTTI; through skyrim/camera/TESCameraState_8f3810.h
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
 
-class NiRefObject
-{
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
-    // volatile: the community declaration uses an atomic reference counter at this field.
-    volatile long refCount;
-};
-
-class BSHandleRefObject : public NiRefObject
-{
-public:
-    static constexpr long kRefCountMask = 0x3FF;
-};
-
-class TESForm
-{
-public:
-    virtual ~TESForm();
-
-    std::uint64_t unknown08[3];
-};
-
-class TESObjectREFR : public TESForm, public BSHandleRefObject
-{
-};
+#include "TESCameraState_8f3810.h"
+#include "TESObjectREFR_8f3770.h"
 
 class Actor : public TESObjectREFR
 {
@@ -46,35 +23,11 @@ public:
     void SetRotationX(float angle);
 };
 
-struct ActorPointer
-{
-    ~ActorPointer();
-    Actor* pointer;
-};
-
-class TESCamera
-{
-public:
-    virtual ~TESCamera();
-};
-
 class PlayerCamera : public TESCamera
 {
 public:
     bool Function8fb240(ActorPointer& target) const;
     void SetAllowAutoVanityMode(bool allow);
-};
-
-class TESCameraState
-{
-public:
-    virtual ~TESCameraState();
-    virtual void Begin();
-    virtual void End();
-
-    std::uint64_t unknown08;
-    TESCamera* camera;
-    std::uint64_t unknown18;
 };
 
 class FurnitureCameraState : public TESCameraState

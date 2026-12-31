@@ -27,7 +27,7 @@
           "/Ireconstruction",
           "/showIncludes"
         ],
-        "object_sha256": "a793da907a858251c45f49daf6c3bd90836e427de2dd0f16d94e7ef32a62f8ad",
+        "object_sha256": "83e140623616be7ad4e47c61dbb5ddb53918a723b6a6af7a761958cd62962c78",
         "opened_equals_closure": true,
         "repository_files_opened": [
           "reconstruction/bsaudio/BSSoundHandle_164a40.h",
@@ -63,7 +63,7 @@
     }
   },
   "ci_confirmation": {
-    "base_sha": "7d4ddaa1cd46e0db266c2dae0b7ae2e5001247b2",
+    "base_sha": "decf8e16b1114745f1f52a5431e411ddfbe1e08e",
     "build_id": "sse-steam-1-7-104",
     "compiler_pins_sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf",
     "conclusion": "success",
@@ -74,7 +74,7 @@
       "machine": "homelab-podman",
       "os": "linux"
     },
-    "head_sha": "8c5b281dd365b714d5006dd06ec5a287201f62f0",
+    "head_sha": "da5e6bf1b2cc043bcc7e9fb38dea4867cf1d74e6",
     "host_id": "github-windows-native",
     "job": "hash",
     "kind": "pr-check-hash",
@@ -87,10 +87,10 @@
     "recipe_sha256": "a6df3f3f1af44ec7ba9c6e181357718ee3fa4577d33abb58c3176ae33fd52d2c",
     "result": "hash-match",
     "run_attempt": 1,
-    "run_id": 53032532249,
+    "run_id": 53048015473,
     "rva": "0x8f4530",
     "schema": 2,
-    "source_sha256": "c101a3f354dc0aacb977d76ad2cd43af39d6d31758c31d675e4fc27c73d85ebf",
+    "source_sha256": "49a5b17c75c0cd910ca32bcafb10345b9edb90a45a8143f314cd477bff173b53",
     "status": "pass",
     "symbols": [
       "?UpdateTranslation@BleedoutCameraState@@QEBA_NAEAVNiPoint3@@AEBVNiMatrix3@@@Z"
@@ -126,7 +126,7 @@
         "candidate": {
           "code_section_sha256": "74203bc568cfe8412ca26eae9d7799ac16c730ad304fcd8853b3313c63988091",
           "code_sections": 2,
-          "object_sha256": "a793da907a858251c45f49daf6c3bd90836e427de2dd0f16d94e7ef32a62f8ad"
+          "object_sha256": "83e140623616be7ad4e47c61dbb5ddb53918a723b6a6af7a761958cd62962c78"
         },
         "comparator": {
           "source_sha256": "6bf71d89b21ea1da2659302269501becec45984942f017f52a1b71d339d08e46",
@@ -213,7 +213,7 @@
         "result": "pass",
         "source": {
           "path": "reconstruction/skyrim/camera/BleedoutCameraState_8f4530.cpp",
-          "source_revision": "c101a3f354dc0aacb977d76ad2cd43af39d6d31758c31d675e4fc27c73d85ebf"
+          "source_revision": "49a5b17c75c0cd910ca32bcafb10345b9edb90a45a8143f314cd477bff173b53"
         },
         "symbol_map_sha256": "5df578d4340554144f277a759eace7cf983ee9cf6a06153a2ef3a00b956749fa",
         "target": {
@@ -226,7 +226,7 @@
   ],
   "source": {
     "compiled": "reconstruction/skyrim/camera/BleedoutCameraState_8f4530.cpp",
-    "digest": "c101a3f354dc0aacb977d76ad2cd43af39d6d31758c31d675e4fc27c73d85ebf",
+    "digest": "49a5b17c75c0cd910ca32bcafb10345b9edb90a45a8143f314cd477bff173b53",
     "digest_method": "tu-sha256-v2",
     "translation_unit": [
       "reconstruction/bsaudio/BSSoundHandle_164a40.h",

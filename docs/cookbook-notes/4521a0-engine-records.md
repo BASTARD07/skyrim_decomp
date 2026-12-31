@@ -1,10 +1,10 @@
-# 0x4521a0 Obj4521a0::Function4521a0
+# 0x4521a0 Function4521a0
 
 <!-- tags: wall/register-schedule -->
 
-- Function: 0x4521a0 Obj4521a0::Function4521a0
+- Function: 0x4521a0 Function4521a0
 - Label: GUESS(low)
-- Outcome: unsolved
+- Outcome: fixed
 - Cause: register-allocation
 - Best score: 517/564 (aligned_matching_bytes)
 - Attempts: 5
@@ -19,4 +19,4 @@ Two shared item layouts, explicit assignment, array indexing, reversed compariso
 
 ## Spelling that fixed it
 
-Unsolved. Loop induction and register allocation around the local static generator.
+The merged item class with its copy assignment, an array accessor that gives a reference, one held item, and the random generator as a static object inside the loop.

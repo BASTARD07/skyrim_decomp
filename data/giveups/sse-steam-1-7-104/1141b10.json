@@ -17,6 +17,20 @@
       "best_code": {
         "kind": "none"
       }
+    },
+    {
+      "category": "register-schedule",
+      "tried": [
+        "4 forms with local triangle and edge types"
+      ],
+      "still_differs": "large parts of the edge handling, a worse form than the earlier record",
+      "suspected_cause": "not known",
+      "model": "claude-code",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
     }
   ]
 }

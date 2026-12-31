@@ -3,7 +3,7 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // BSBoneLODExtraData: EXE_RTTI
 // NiExtraData, NiExtraData::name, NiExtraData::SetName, MemoryManager, Allocate: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// BoneLODPartA, BoneLODPartB, BoneLODLists, CreateObject, first, second, block, room, unk0C, count, unk04, unk08, lists, g_fixedString332fe80, g_fixedString331d820: GUESS(low); named after the matched pair 0xf7c030 / 0xf7c3d0, whose names are guesses too
+// BoneLODPartA, BoneLODPartB, BoneLODLists, CreateObject, first, second, block, room, unk0C, count, unk04, lists, g_fixedString332fe80, g_fixedString331d820: GUESS(low); named after the matched pair 0xf7c030 / 0xf7c3d0, whose names are guesses too
 // BSFixedString: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); declared and labelled in the included bscore/BSFixedString.h
 #pragma once
 
@@ -12,18 +12,8 @@
 
 #include "bscore/MemoryManager.h"
 #include "../../bscore/BSFixedString.h"
+#include "NiExtraData_ef9840.h"
 
-class NiExtraData
-{
-public:
-    NiExtraData();
-    virtual ~NiExtraData();
-
-    void SetName(const BSFixedString& a_name);
-
-    std::uint64_t unk08;  // 08
-    BSFixedString name;   // 10
-};
 static_assert(sizeof(NiExtraData) == 0x18, "NiExtraData size");
 
 // Allocator and capacity half of the marker array; built out of line.

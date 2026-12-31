@@ -1,0 +1,24 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/332640ad008064e28ff3ef63ecccde32c3215916434e31c27171742e52cb1f4d.json",
+  "versions": [
+    {
+      "sha256": "332640ad008064e28ff3ef63ecccde32c3215916434e31c27171742e52cb1f4d",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "__std_terminate",
+        "??_GSleepWaitMenu@@UEAAPEAXI@Z",
+        "??_7SleepWaitMenu@@6B@",
+        "?DecrementBlurCount@UIBlurManager@@QEAAXXZ",
+        "?kModeName197f558@@3QBDB",
+        "?PopHUDMode@SendHUDMessage@@YAXPEBD@Z",
+        "?ObjectRelease@ObjectInterface@GFxValue@@QEAAXPEAV2@PEAX@Z",
+        "??1IMenu@@UEAA@XZ",
+        "?g_globalHeap@@3PEAVGMemoryHeap@@EA",
+        "?__global_delete@@YAXPEAX_K@Z",
+        "?g_uiBlurManagerInstance@@3PEAVUIBlurManager@@EA"
+      ]
+    }
+  ]
+}

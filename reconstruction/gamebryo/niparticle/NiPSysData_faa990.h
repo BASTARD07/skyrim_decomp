@@ -1,4 +1,4 @@
-// Source exposure: mixed (community headers; the public Fallout 4 and Fallout New Vegas sibling decompilations; CrashLogger PDB names; the pinned image listing; the merged units named below).
+// Source exposure: mixed (community headers; the public Fallout 4 and Fallout New Vegas sibling decompilations; CrashLogger PDB names; the pinned image listing; the Fallout 4 symbol file (fo4-pdb)).
 // Code origin: adapted from the Fallout 4 sibling body named in the unit; the order of the copies and the offsets are read from the pinned image listing
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141c60000_3_f4.cpp:152
@@ -6,23 +6,27 @@
 // NiPSysData::CopyMembers, a_cloning: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // NiCloningProcess, NiBound, center, radius, NiPoint3, x, y, z, NiQuaternion, NiQuaternion::w, NiColorA, red, green, blue, alpha, hasRotations, maxNumVertices, bound, rotations, positions, color, radii, sizes, rotationAngles, rotationAxes, subtextureOffsets, subTextureOffsetsCount, aspectRatio, speedToAspectAspect2, speedToAspectAspect1, speedToAspectSpeed2, numVertices, textureIndices, particleInfo, rotationSpeeds, addedParticleCount, addedParticlesBase: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN; partial views
 // NiParticleInfo, NiParticleInfo::NiParticleInfo: CRASHLOGGER_PDB(59818@2026.10.24)
-// NiPSysData::Functionf14ca0, NiPSysData::Functionf14c70, NiPSysData::Functionf14c40, NiPSysData::Functionf14d10, NiPSysData::Functionf14d40: GUESS(low); the names of the merged units skyrim niparticle/NiPSysData_f14c40.h and its neighbours, each a view of its own
+// NiPSysData::Functionf14ca0, NiPSysData::Functionf14c70, NiPSysData::Functionf14c40, NiPSysData::Functionf14d10, NiPSysData::Functionf14d40: GUESS(low); array setters named by address
 // NiPSysData::Functionf14db0: GUESS(low)
-// NiPSysData::SetSubtextureOffsets: GUESS(low); as the merged unit gamebryo/niparticle/NiPSysData_f14df0.h
-// NiMalloc, NiFree: GUESS(low); as the merged unit gamebryo/nimain/NiKeyframeManager_f7db10.h declares them
+// NiPSysData::SetSubtextureOffsets: GUESS(low)
+// NiMalloc, NiFree: GUESS(low)
 // NiMemObject: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0)
 // Set, SetAspectRatio, SetSpeedToAspectAspect2, SetSpeedToAspectAspect1, SetSpeedToAspectSpeed2: GUESS(low)
 // unk*, a_size, a_block, a_center, a_radius, a_dest, a_ratio, a_value, a_rotations, a_sizes, a_radii, a_angles, a_axes, a_indices, a_offsets, a_count: GUESS(low)
 // NiParticlesData, velocity, age, lifespan, lastUpdate, unk18, unk1A: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // ClearPoints, a_points: GUESS(low)
+// NiParticlesData, NiPSysData, radii, sizes, rotations, rotationAngles, rotationAxes, textureIndices, subtextureOffsets, subTextureOffsetsCount, particleInfo, rotationSpeeds, maxNumVertices, numVertices, addedParticleCount, addedParticlesBase: CRASHLOGGER_PDB(59818@2026.10.24)
+// NiPSysData::~NiPSysData, NiParticlesData::~NiParticlesData: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// MemoryManager::Instance: SYMBOLS(fo4-pdb)
+// Functionfa3e20: GUESS(low)
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
 #include <cstring>
 
-#include "bscore/MemoryManager.h"
-#include "gamebryo/nimain/NiObject.h"
+#include "../../bscore/MemoryManager.h"
+#include "../nimain/NiObject.h"
 
 class NiCloningProcess;
 
@@ -116,6 +120,8 @@ static_assert(sizeof(NiParticleInfo) == 0x20, "NiParticleInfo size");
 class NiParticlesData : public NiObject
 {
 public:
+    ~NiParticlesData() override;
+
     // Takes the ratio of the particle texture.
     void SetAspectRatio(float a_ratio) { aspectRatio = a_ratio; }
     // Each takes one of the numbers that stretch a particle by its speed.
@@ -157,6 +163,10 @@ static_assert(sizeof(NiParticlesData) == 0x90, "NiParticlesData size");
 class NiPSysData : public NiParticlesData
 {
 public:
+    ~NiPSysData() override;
+
+    // Reserve a slot for the next particle.
+    std::uint16_t Functionfa3e20();  // compared: 0xfa3e20
     void CopyMembers(NiPSysData* a_dest, NiCloningProcess& a_cloning);  // compared: 0xfaa990
 
     // Each of these takes an array in place of the one held before.
@@ -175,4 +185,7 @@ public:
     std::uint32_t   unkA4;                   // A4
 };
 static_assert(offsetof(NiPSysData, particleInfo) == 0x90, "NiPSysData::particleInfo offset");
+static_assert(offsetof(NiPSysData, rotationSpeeds) == 0x98, "rotation speed array");
+static_assert(offsetof(NiPSysData, addedParticleCount) == 0xA0, "added particle count");
+static_assert(offsetof(NiPSysData, addedParticlesBase) == 0xA2, "first added particle");
 static_assert(sizeof(NiPSysData) == 0xA8, "NiPSysData size");

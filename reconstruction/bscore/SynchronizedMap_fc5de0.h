@@ -8,8 +8,9 @@
 // SynchronizedMap, BSTask, NiPointer: EXE_RTTI STANDIN; the class is named SynchronizedMap<__int64, NiPointer<BSTask>> in the type information
 // ScanForDeletedNodes, GetNextDelete, SetNextDelete, GetMaxThreads: SYMBOLS(tesv-2013-map); the names the merged queue header gives the same steps
 // MapNode, MapInterface: GUESS(low) STANDIN; a node of the map and the access of one thread to it
-// kHazardsPerThread, Slot02..Slot09, hazardPointers, unk10, unk18, deleteBatchSize, interfaceManager, key, value, nextDelete, next, map, deletedNodes, deletedCount, references, unk0C, object, held, remaining, sharedHazards: GUESS(low)
+// kHazardsPerThread, Slot02..Slot09, hazardPointers, unk10, unk18, a_currentKey, deleteBatchSize, interfaceManager, key, value, nextDelete, next, map, deletedNodes, deletedCount, references, unk0C, object, held, remaining, sharedHazards: GUESS(low)
 // hazardCount, hazardBytes, buffer, hazards, keptNodes, keptCount, node, inUse, i, context, a_key, a_node, a_index: GUESS(low)
+// HazardSlot, kNextHazard, kCurrentHazard, kPreviousHazard, PublishHazard, SetPredecessor, a_slot, a_predecessor: GUESS(low)
 // MapLink, GetNode, GetBits, SetMarked, CompareAndSwap, kMark, bits, Find, Remove, DeleteNode, ClearHazards, previous, current, Slot0A..Slot0F, a_object, a_marked, a_link, a_new, a_old, a_bucket, replaced, unmarked, marked, removed: GUESS(low)
 // AutoMemContext, AutoScrapBuffer, InterfacedClass, AllocateInterface, ThreadSpecificInterfaceManager: from unmapped/support/SynchronizedQueue_19e980.h and the headers it includes, labelled there
 #pragma once
@@ -87,6 +88,7 @@ public:
     class MapLink
     {
     public:
+        // Store the node and its deletion mark together.
         MapLink(MapNode* a_node, bool a_marked) : bits(reinterpret_cast<std::int64_t>(a_node))
         {
             SetMarked(a_marked);
@@ -95,6 +97,7 @@ public:
         // The node behind the link, without the mark.
         MapNode* GetNode() const { return reinterpret_cast<MapNode*>(bits & ~kMark); }
 
+        // Change the deletion mark without changing the node.
         void SetMarked(bool a_marked)
         {
             if (a_marked) {
@@ -116,6 +119,7 @@ public:
             return replaced;
         }
 
+        // Return the complete link for a comparison.
         std::int64_t GetBits() const { return bits; }
 
         static constexpr std::int64_t kMark = 1;
@@ -152,9 +156,31 @@ public:
     public:
         void ScanForDeletedNodes();  // compared: 0xfc5de0
         // Looks for the key in one bucket and sets previous, current and next.
-        bool Find(std::uint32_t a_bucket, const Key& a_key);  // callee at 0xfc49c0
+        bool Find(std::uint32_t a_bucket, const Key& a_key);  // compared: 0xfc49c0
         // Takes the entry of a key out of one bucket; false when there is none.
         bool Remove(std::uint32_t a_bucket, const Key& a_key);  // compared: 0xfc5c60
+
+        enum HazardSlot
+        {
+            kNextHazard,
+            kCurrentHazard,
+            kPreviousHazard
+        };
+
+        // Publish a protected node before checking whether its link changed.
+        void PublishHazard(HazardSlot a_slot, MapNode* a_node)
+        {
+            *hazards[a_slot] = a_node;
+            // Other threads must see the hazard before the link is checked.
+            _mm_mfence();
+        }
+
+        // Protect the predecessor while its link serves as the next point of removal.
+        void SetPredecessor(const MapLink& a_predecessor)
+        {
+            previous = &a_predecessor.GetNode()->next;
+            PublishHazard(kPreviousHazard, a_predecessor.GetNode());
+        }
 
         // Puts a removed node on the list of those that wait to be freed.
         void DeleteNode(MapNode* a_node)
@@ -170,9 +196,9 @@ public:
         // Announces no node any more.
         void ClearHazards()
         {
-            *hazards[0] = nullptr;
-            *hazards[1] = nullptr;
-            *hazards[2] = nullptr;
+            *hazards[kNextHazard] = nullptr;
+            *hazards[kCurrentHazard] = nullptr;
+            *hazards[kPreviousHazard] = nullptr;
         }
 
         SynchronizedMap* map;           // 00
@@ -197,8 +223,8 @@ public:
     virtual void Slot09(Key a_key);  // 09
     virtual void Slot0A();           // 0A
     virtual void Slot0B();           // 0B
-    virtual void Slot0C();           // 0C
-    virtual void Slot0D();           // 0D
+    virtual bool Slot0C(Key a_currentKey, const Key& a_key);  // 0C
+    virtual bool Slot0D(Key a_currentKey, const Key& a_key);  // 0D
     virtual void Slot0E();           // 0E
     virtual void Slot0F();           // 0F
 
@@ -210,7 +236,7 @@ public:
     // volatile: threads share the map without a lock, and the merged queue header declares the same member volatile
     MapNode** volatile hazardPointers;                               // 08
     std::uint64_t unk10;                                             // 10
-    std::uint64_t unk18;                                             // 18
+    MapLink* unk18;                                                  // 18, guess: the first link of every bucket
     std::uint32_t deleteBatchSize;                                   // 20
     ThreadSpecificInterfaceManager<MapInterface>* interfaceManager;  // 28
 };

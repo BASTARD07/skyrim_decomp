@@ -20,6 +20,22 @@
       "best_code": {
         "kind": "none"
       }
+    },
+    {
+      "category": "register-schedule",
+      "tried": [
+        "30 forms of the loops, the locals and the parameters, next to the merged type collector"
+      ],
+      "still_differs": "two registers",
+      "suspected_cause": "The shape of the inner loop.",
+      "best_similarity": 79.0,
+      "similarity_basis": "share of equal instructions in a local variant checker",
+      "model": "claude-code",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
     }
   ]
 }

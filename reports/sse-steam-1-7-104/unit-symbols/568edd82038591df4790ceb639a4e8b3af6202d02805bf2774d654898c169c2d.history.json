@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/568edd82038591df4790ceb639a4e8b3af6202d02805bf2774d654898c169c2d.json",
+  "versions": [
+    {
+      "sha256": "568edd82038591df4790ceb639a4e8b3af6202d02805bf2774d654898c169c2d",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "__std_terminate",
+        "?CopyArrayElements@@YAXAEBVSimpleValue@BoundScript@BSScript@@AEAV?$BSScrapArray@VSimpleValue@BoundScript@BSScript@@@@@Z",
+        "?Clear@SimpleValue@BoundScript@BSScript@@QEAAXXZ",
+        "?Deallocate@BSScrapArrayAllocator@@QEAAXXZ",
+        "?Allocate@BSScrapArrayAllocator@@QEAA_NII@Z",
+        "?Reallocate@BSScrapArrayAllocator@@QEAA_NIIIII@Z",
+        "?ConstructItems@?$BSScrapArray@VSimpleValue@BoundScript@BSScript@@@@QEAAXII@Z",
+        "?DestroyItems@?$BSScrapArray@VSimpleValue@BoundScript@BSScript@@@@QEAAXII@Z",
+        "??4BSFixedString@@QEAAAEAV0@AEBV0@@Z",
+        "??0BSFixedString@@QEAA@AEBV0@@Z"
+      ]
+    }
+  ]
+}

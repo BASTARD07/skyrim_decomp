@@ -1,0 +1,227 @@
+{
+  "build": {
+    "added_flags": [
+      "/showIncludes"
+    ],
+    "claim": "Build facts are self-reported by each compile host (tools/verifier/unit_build.py build record). tools/check.py verifies only that they are present and consistent with the runs and the translation unit.",
+    "cleared_environment": [
+      "CL",
+      "EXTERNAL_INCLUDE",
+      "INCLUDE",
+      "LIB",
+      "LIBPATH",
+      "_CL_"
+    ],
+    "hosts": {
+      "mac-wine": {
+        "command_flags": [
+          "/nologo",
+          "/c",
+          "/O2",
+          "/MD",
+          "/GS-",
+          "/EHsc",
+          "/GR",
+          "/fp:precise",
+          "/Gy",
+          "/Ireconstruction",
+          "/showIncludes"
+        ],
+        "object_sha256": "c485ddf9b15a7d6526a5d1f9787390f706eb1b869888f1539913cd762597f50d",
+        "opened_equals_closure": true,
+        "repository_files_opened": [
+          "reconstruction/bscore/BSTArray_ce0a20.h",
+          "reconstruction/bscore/BSTHashMap4b6800.h",
+          "reconstruction/gamebryo/nimain/NiPointer_f54030.h",
+          "reconstruction/gamebryo/nimain/NiRefObject_435d30.h",
+          "reconstruction/skyrim_shared/forms/BGSMultiTechniqueAttach_1f6f50.cpp",
+          "reconstruction/skyrim_shared/forms/BGSMultiTechniqueAttach_1f6f50.h"
+        ]
+      }
+    }
+  },
+  "ci_confirmation": {
+    "base_sha": "dc56c7f0ded5e29a209751b792d641a8f379b5ca",
+    "build_id": "sse-steam-1-7-104",
+    "compiler_pins_sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf",
+    "conclusion": "success",
+    "event": "pull_request",
+    "first_host": {
+      "host_id": "mac-wine",
+      "loader": "wine",
+      "machine": "maintainer-mac",
+      "os": "macos"
+    },
+    "head_sha": "275ae7dd0a2e0c789822801119c497061d0a78e8",
+    "host_id": "github-windows-native",
+    "job": "hash",
+    "kind": "pr-check-hash",
+    "layout_sha256": "66c1ddfb9752407a1cc329132445c8311ebcaeb12c4a93451251cb051e7b7796",
+    "loader": "native",
+    "machine": "github-hosted-windows",
+    "map_status": "pass",
+    "normalized_sha256": "c94a8f029260bcfbc4b73cd18bc7cb035622a32cdb37b56cf8677d62e1dcece4",
+    "os": "windows",
+    "recipe_sha256": "b1119bb6d7e96bcd776dd4e4ac598fb74441d25e055ecd1c733a71482655bcfc",
+    "result": "hash-match",
+    "run_attempt": 1,
+    "run_id": 53037119474,
+    "rva": "0x1f6f50",
+    "schema": 2,
+    "source_sha256": "12009edba925b7b90718a6ae326037dd1328e37c5574c0a8875e1dd9bb4ccda8",
+    "status": "pass",
+    "symbols": [
+      "?Func2@BGSMultiTechniqueAttach@@UEAA_NAEAUAttachTechniqueInput@BSAttachTechniques@@@Z"
+    ],
+    "target": {
+      "extraction": "linked-reference-inference",
+      "layout_sha256": "66c1ddfb9752407a1cc329132445c8311ebcaeb12c4a93451251cb051e7b7796",
+      "normalized_sha256": "c94a8f029260bcfbc4b73cd18bc7cb035622a32cdb37b56cf8677d62e1dcece4",
+      "rva": 2060112,
+      "size": 554
+    },
+    "toolset": "MATCH",
+    "unit": "reconstruction/skyrim_shared/forms/BGSMultiTechniqueAttach_1f6f50.cpp",
+    "workflow": ".github/workflows/pr-check.yml"
+  },
+  "drafter_model": "Claude Code",
+  "function_id": "sse-steam-1-7-104-0x1f6f50",
+  "match_record_schema": 2,
+  "notes": [
+    "Second host: the pr-check hash job (target-hash commitments, no game bytes in CI); the first host's comparator report is verbatim."
+  ],
+  "recipe": {
+    "path": "reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json",
+    "sha256": "b1119bb6d7e96bcd776dd4e4ac598fb74441d25e055ecd1c733a71482655bcfc"
+  },
+  "reproduction": "Compile with the pinned recipe and compare with tools/verifier/attempt on a registered first host; the second host is the pr-check.yml hash job of the recorded run, which compiles the same source and checks the published target hashes.",
+  "runs": [
+    {
+      "compared_on": "mac-wine",
+      "compiled_on": "mac-wine",
+      "report": {
+        "acceptance": "not-evaluated",
+        "candidate": {
+          "code_section_sha256": "cc478282cc49f8c0dc342fc13087219b4c41ecc9236938c6e83b98fc33906d9d",
+          "code_sections": 2,
+          "object_sha256": "c485ddf9b15a7d6526a5d1f9787390f706eb1b869888f1539913cd762597f50d"
+        },
+        "comparator": {
+          "source_sha256": "6bf71d89b21ea1da2659302269501becec45984942f017f52a1b71d339d08e46",
+          "version": "0.6.1-runtime"
+        },
+        "contract_version": 2,
+        "coverage": {
+          "aliases_declared": [],
+          "code_bytes_by_reference": 36,
+          "code_bytes_exact": 518,
+          "code_bytes_total": 554,
+          "eh": {
+            "bytes": 140,
+            "handlers": {
+              "__CxxFrameHandler3": 1
+            },
+            "int_fields": 15,
+            "ref_fields": 15,
+            "structures": {
+              "funcinfo": 1,
+              "ip_to_state": 6,
+              "unwind_map_entry": 3
+            },
+            "type_names_compared": 0
+          },
+          "funclet_bytes_by_reference": 4,
+          "funclet_bytes_exact": 8,
+          "funclet_bytes_total": 12,
+          "funclet_end_evidence": {
+            "funclet-entry": 1
+          },
+          "funclet_ranges": [
+            [
+              23287552,
+              12
+            ]
+          ],
+          "funclet_sections": 1,
+          "relocations_by_type": {
+            "REL32": 10
+          },
+          "runtime_actions": [
+            {
+              "iat_rva": 24939104,
+              "import": "__std_terminate",
+              "module": "vcruntime140.dll",
+              "rva": 22714318,
+              "size": 6,
+              "symbol": "__std_terminate"
+            }
+          ],
+          "self_rva_fields": 0,
+          "unwind": "covered",
+          "unwind_bytes_exact": 20,
+          "unwind_chained_entries": 0,
+          "unwind_entries": 1
+        },
+        "detail": "all contract v2 checks passed",
+        "function": {
+          "build_id": "sse-steam-1-7-104",
+          "rva": 2060112,
+          "size": 554,
+          "symbol": "?Func2@BGSMultiTechniqueAttach@@UEAA_NAEAUAttachTechniqueInput@BSAttachTechniques@@@Z"
+        },
+        "reason": "all-checks-passed",
+        "recipe": {
+          "compiler_binary_sha256": "5d118b3d66dd574616ea5be3b74d20793a4f37a0fa067cf09c52388a8c492e7e",
+          "compiler_version": "19.16.27054 for x64 (toolset dir 14.16.27023, VS 2017 15.9.85 manifest)",
+          "flags": [
+            "/nologo",
+            "/c",
+            "/O2",
+            "/MD",
+            "/GS-",
+            "/EHsc",
+            "/GR",
+            "/fp:precise",
+            "/Gy",
+            "/Ireconstruction"
+          ],
+          "recipe_sha256": "b1119bb6d7e96bcd776dd4e4ac598fb74441d25e055ecd1c733a71482655bcfc"
+        },
+        "report_schema": 1,
+        "result": "pass",
+        "source": {
+          "path": "reconstruction/skyrim_shared/forms/BGSMultiTechniqueAttach_1f6f50.cpp",
+          "source_revision": "12009edba925b7b90718a6ae326037dd1328e37c5574c0a8875e1dd9bb4ccda8"
+        },
+        "symbol_map_sha256": "b5bd4a4abb8b07fabb1341332f68e2842012ecac8aca2e6933ee00ed8068242c",
+        "target": {
+          "expected_image_sha256": "846efccf0c1374d71f892907f46549560f2fcb0a75cb87a3eed438baa0f1402f",
+          "image_sha256": "846efccf0c1374d71f892907f46549560f2fcb0a75cb87a3eed438baa0f1402f"
+        },
+        "task_id": "sse-steam-1-7-104-0x1f6f50"
+      }
+    }
+  ],
+  "source": {
+    "compiled": "reconstruction/skyrim_shared/forms/BGSMultiTechniqueAttach_1f6f50.cpp",
+    "digest": "12009edba925b7b90718a6ae326037dd1328e37c5574c0a8875e1dd9bb4ccda8",
+    "digest_method": "tu-sha256-v2",
+    "translation_unit": [
+      "reconstruction/bscore/BSTArray_ce0a20.h",
+      "reconstruction/bscore/BSTHashMap4b6800.h",
+      "reconstruction/gamebryo/nimain/NiPointer_f54030.h",
+      "reconstruction/gamebryo/nimain/NiRefObject_435d30.h",
+      "reconstruction/skyrim_shared/forms/BGSMultiTechniqueAttach_1f6f50.cpp",
+      "reconstruction/skyrim_shared/forms/BGSMultiTechniqueAttach_1f6f50.h"
+    ]
+  },
+  "submitter": "dunwich",
+  "symbol_map": {
+    "path": "reports/sse-steam-1-7-104/unit-symbols/b5bd4a4abb8b07fabb1341332f68e2842012ecac8aca2e6933ee00ed8068242c.json",
+    "sha256": "b5bd4a4abb8b07fabb1341332f68e2842012ecac8aca2e6933ee00ed8068242c"
+  },
+  "toolchain_pin": {
+    "path": "tools/verifier/pinned.sha256",
+    "sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf"
+  }
+}

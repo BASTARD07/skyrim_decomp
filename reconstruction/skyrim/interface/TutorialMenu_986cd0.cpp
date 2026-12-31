@@ -9,5 +9,5 @@
 // Does its own cleanup, then destroys the member at 0x30, then hands over to IMenu.
 TutorialMenu::~TutorialMenu()
 {
-    g_global3230018->DecrementBlurCount();
+    g_uiBlurManagerInstance->DecrementBlurCount();
 }

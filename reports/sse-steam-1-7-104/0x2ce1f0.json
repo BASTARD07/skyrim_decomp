@@ -28,7 +28,7 @@
           "reconstruction",
           "/showIncludes"
         ],
-        "object_sha256": "a3978184104723265f139d4e53404d6a09bb50bd7e623c79bf6b5517d92bbff3",
+        "object_sha256": "bcfef99ee6ed868c539e79b73e677f5f037da18a5ad3d9af3e3768527ffaebfe",
         "opened_equals_closure": true,
         "repository_files_opened": [
           "reconstruction/bscore/BSScrapArray.h",
@@ -42,7 +42,7 @@
     }
   },
   "ci_confirmation": {
-    "base_sha": "1aeb9a0edf24dc64a566cf2d86e3864c45d406f5",
+    "base_sha": "7a28b40ba5e8349a90b9289e3265664c0aff2f58",
     "build_id": "sse-steam-1-7-104",
     "compiler_pins_sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf",
     "conclusion": "success",
@@ -53,7 +53,7 @@
       "machine": "maintainer-mac",
       "os": "macos"
     },
-    "head_sha": "e0b097ec3bf885078a491d4af50c105580030435",
+    "head_sha": "ef5191f7d61b908aa82b4057196bf829ba845a78",
     "host_id": "github-windows-native",
     "job": "hash",
     "kind": "pr-check-hash",
@@ -66,10 +66,10 @@
     "recipe_sha256": "1698d9007b615136ca0b49cc9429352698c68e3ff6b29a322f01b867d3d843d2",
     "result": "hash-match",
     "run_attempt": 1,
-    "run_id": 53021404903,
+    "run_id": 53045756831,
     "rva": "0x2ce1f0",
     "schema": 2,
-    "source_sha256": "59617da2038cf01426c1fbb6c252fc91dbc061038fd4b30a006a8cd3ee5c18b2",
+    "source_sha256": "8ae7e0c203fc835cc86764f49ad53ee8d70462a8bd4cbeae8ff869ba1b5eda85",
     "status": "pass",
     "symbols": [
       "??$ForEachImpl@V?$Shim@V?$MapMarkerCollector@V?$BSScrapArray@VObjectRefHandle@@@@@@@CellReferenceTable@@@CellReferenceTable@@QEBA?AW4ForEachResult@BSContainer@@AEAV?$Shim@V?$MapMarkerCollector@V?$BSScrapArray@VObjectRefHandle@@@@@@@0@@Z"
@@ -85,10 +85,13 @@
     "unit": "reconstruction/skyrim_shared/world/CellReferenceTable_2ce040.cpp",
     "workflow": ".github/workflows/pr-check.yml"
   },
-  "drafter_model": "claude-sonnet-5-6",
+  "drafter_model": "gemini-neon",
   "function_id": "sse-steam-1-7-104-0x2ce1f0",
   "match_record_schema": 2,
   "matchers": [
+    {
+      "handle": "kobabyte"
+    },
     {
       "handle": "camerongbell"
     },
@@ -113,7 +116,7 @@
         "candidate": {
           "code_section_sha256": "18af15acea24be52c17e566b4d17359426afbbf793a259367d872054e51f48af",
           "code_sections": 3,
-          "object_sha256": "a3978184104723265f139d4e53404d6a09bb50bd7e623c79bf6b5517d92bbff3"
+          "object_sha256": "bcfef99ee6ed868c539e79b73e677f5f037da18a5ad3d9af3e3768527ffaebfe"
         },
         "comparator": {
           "source_sha256": "6bf71d89b21ea1da2659302269501becec45984942f017f52a1b71d339d08e46",
@@ -205,7 +208,7 @@
         "result": "pass",
         "source": {
           "path": "reconstruction/skyrim_shared/world/CellReferenceTable_2ce040.cpp",
-          "source_revision": "59617da2038cf01426c1fbb6c252fc91dbc061038fd4b30a006a8cd3ee5c18b2"
+          "source_revision": "8ae7e0c203fc835cc86764f49ad53ee8d70462a8bd4cbeae8ff869ba1b5eda85"
         },
         "symbol_map_sha256": "76870dde0b3adbbdb027d8da0b178264324a2a729e4b09ac08a39bffee750ec3",
         "target": {
@@ -218,7 +221,7 @@
   ],
   "source": {
     "compiled": "reconstruction/skyrim_shared/world/CellReferenceTable_2ce040.cpp",
-    "digest": "59617da2038cf01426c1fbb6c252fc91dbc061038fd4b30a006a8cd3ee5c18b2",
+    "digest": "8ae7e0c203fc835cc86764f49ad53ee8d70462a8bd4cbeae8ff869ba1b5eda85",
     "digest_method": "tu-sha256-v2",
     "translation_unit": [
       "reconstruction/bscore/BSScrapArray.h",
@@ -229,7 +232,7 @@
       "reconstruction/unmapped/support/FreeFunction_1e0bf0.h"
     ]
   },
-  "submitter": "camerongbell",
+  "submitter": "kobabyte",
   "symbol_map": {
     "path": "reports/sse-steam-1-7-104/unit-symbols/76870dde0b3adbbdb027d8da0b178264324a2a729e4b09ac08a39bffee750ec3.json",
     "sha256": "76870dde0b3adbbdb027d8da0b178264324a2a729e4b09ac08a39bffee750ec3"

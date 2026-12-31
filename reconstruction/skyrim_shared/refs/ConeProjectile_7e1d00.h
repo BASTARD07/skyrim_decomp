@@ -1,8 +1,11 @@
-// Source exposure: mixed (pinned image listing; CrashLogger PDB names and layout).
-// Code origin: original, from the pinned image listing; callee and field names also from the CrashLogger PDB.
+// Source exposure: mixed (pinned image listing, community declarations; CrashLogger PDB names and layout).
+// Code origin: original, from the pinned image listing, community declarations; callee and field names also from the CrashLogger PDB.
 // ConeProjectile, Projectile, ConeProjectile::ReadFromSaveGame_140735840, Projectile::ReadFromSaveGame, BGSLoadGameBuffer::LoadDataEndian, impactResult, environmentTimer, coneAngleTangent, initialCollisionSphereRadius, origin, NiPoint3: CRASHLOGGER_PDB(59818@2026.10.24)
-// unk08: GUESS(low)
+// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
+// NiPoint3: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through gamebryo/nimain/NiTransform_73c5c0.h
 #pragma once
+
+#include "Projectile_7e1e60.h"
 
 #include <cstddef>
 #include <cstdint>
@@ -13,23 +16,7 @@ public:
     void LoadDataEndian(void* a_data, std::uint32_t a_size, std::uint32_t a_endian);
 };
 
-struct NiPoint3
-{
-    float x;
-    float y;
-    float z;
-};
 static_assert(sizeof(NiPoint3) == 0xC, "NiPoint3 size");
-
-class Projectile
-{
-public:
-    virtual ~Projectile();
-    void ReadFromSaveGame(BGSLoadGameBuffer* a_buffer);
-
-    std::uint8_t unk08[0x1D8];
-};
-static_assert(sizeof(Projectile) == 0x1E0, "Projectile size");
 
 class ConeProjectile : public Projectile
 {

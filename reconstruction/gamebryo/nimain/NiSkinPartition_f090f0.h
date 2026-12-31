@@ -1,43 +1,22 @@
 // Source exposure: mixed (community headers, symbol tables, and pinned-image analysis).
-// Code origin: declarations and layout from community headers and pinned-image analysis; a partial view of NiSkinPartition. The NiRefObject destructor body is adapted from CommonLibSSE-NG.
-// Adapted bodies: NiRefObject::~NiRefObject (CharmedBaryon/CommonLibSSE-NG@b93280e src/RE/N/NiRefObject.cpp, MIT).
+// Code origin: declarations and layout from community headers and pinned-image analysis; a partial view of NiSkinPartition.
+// NiRefObject::~NiRefObject: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); for the draft of this unit (src/RE/N/NiRefObject.cpp). The body compiled here is in gamebryo/nianimation/NiInterpolator.h, credited there.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // NiSkinPartition, NiSkinPartition::Partition, NiSkinPartition::numPartitions, ::partitions, ::vertexCount, ::unk24, NiObject, NiRefObject, NiRefObject::DeleteThis: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // NiSkinPartition::dtor_deleting: CRASHLOGGER_PDB(59818@2026.10.24)
-// NiSkinPartition::Partition::~Partition: CRASHLOGGER_PDB(59818@2026.10.24) GUESS(low)
+// NiSkinPartition::Partition::~Partition: CRASHLOGGER_PDB(59818@2026.10.24)
+// NiSkinPartition::Partition::~Partition: GUESS(low); for the draft of this unit
 // NiRefObject::ms_totalObjects, unk14: GUESS(low)
-
+// Adapted bodies: none in this file. Reference counting is in gamebryo/nianimation/NiInterpolator.h, credited there.
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
-#include <intrin.h>
 
-// RULE-EXCEPTION: R1, NiRefObject, NiObject and NiSkinPartition here are partial views. This unit defines the NiRefObject destructor body, which
-// decrements the live-object count as in CommonLibSSE-NG src/RE/N/NiRefObject.cpp (written with an intrinsic); the shared NiObject.h only declares it.
-class NiRefObject
-{
-public:
-    virtual ~NiRefObject()
-    {
-        // Intrinsic: _InterlockedDecrement updates the global NiRefObject live-object count atomically.
-        _InterlockedDecrement(&ms_totalObjects);
-    }
+#include "../nianimation/NiInterpolator.h"
 
-    virtual void DeleteThis();
-
-    // volatile: _InterlockedDecrement operates on a volatile long global counter.
-    static volatile long ms_totalObjects;
-
-    std::uint32_t _refCount{ 0 };  // 08
-};
 static_assert(sizeof(NiRefObject) == 0x10, "NiRefObject size");
 
-class NiObject : public NiRefObject
-{
-public:
-    ~NiObject() override = default;
-};
 static_assert(sizeof(NiObject) == 0x10, "NiObject size");
 
 class NiSkinPartition : public NiObject

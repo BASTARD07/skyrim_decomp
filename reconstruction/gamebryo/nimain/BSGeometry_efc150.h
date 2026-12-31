@@ -1,29 +1,21 @@
-// Source exposure: mixed (community declarations; CrashLogger PDB names; the pinned image listing).
+// Source exposure: mixed (CrashLogger PDB layout and community declarations through bssystem/NiBinaryStream.h; community declarations; CrashLogger PDB names; the pinned image listing).
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Code origin: original reconstruction from pinned-image observations and community headers.
 // BSGeometry, BSGeometry::~BSGeometry, BSGeometry::GetRTTI, BSGeometry::AsGeometry, BSGeometry::LoadBinary, BSGeometry::LinkObject, BSGeometry::RegisterStreamables, BSGeometry::SaveBinary, BSGeometry::IsEqual, BSGeometry::ProcessClone, BSGeometry::PostLinkObject, BSGeometry::AttachProperty, BSGeometry::SetSelectiveUpdateFlags, BSGeometry::UpdateDownwardPass, BSGeometry::UpdateSelectedDownwardPass, BSGeometry::UpdateRigidDownwardPass, BSGeometry::UpdateWorldBound, BSGeometry::OnVisible, BSGeometry::AsMultiIndexTriShape, BSGeometry::AsSkinnedDecalTriShape, BSGeometry::Unk_37, NiBinaryStream, NiStream, NiStream::iStr, NiPoint3, NiBound, modelBound, center, radius, vertexDesc: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // NiStream::AddLinkID: CRASHLOGGER_PDB(59818@2026.10.24)
 // BSMultiIndexTriShape, BSSkinnedDecalTriShape, NiBinaryStream, NiStream, NiPoint3, NiBound: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// absoluteCurrentPos, readFn, vptr, g_zeroPoint, LoadBinaryFields, ResetBound, unknown00, unknown0C, unknown120, unknown150: GUESS(low)
+// g_zeroPoint, LoadBinaryFields, ResetBound, unknown00, unknown120, unknown150: GUESS(low)
 #pragma once
 
 #include <cstdint>
 #include "declarations/NiAVObject.h"
 #include "NiPoint3_fe54f0.h"
+#include "../../bssystem/NiBinaryStream.h"
 
 class BSMultiIndexTriShape;
 class BSSkinnedDecalTriShape;
 
 extern const NiPoint3 g_zeroPoint;
-
-class NiBinaryStream
-{
-public:
-    void* vptr;                               // 00
-    std::uint32_t absoluteCurrentPos;         // 08
-    std::uint32_t unknown0C;                  // 0C
-    std::uint32_t (*readFn)(NiBinaryStream*, void*, std::uint32_t, std::uint32_t*, std::uint32_t);  // 10
-};
 
 class NiStream
 {

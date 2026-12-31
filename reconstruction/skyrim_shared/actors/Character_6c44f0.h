@@ -1,11 +1,15 @@
-// Source exposure: mixed (community headers; the pinned image listing).
-// Code origin: original; the listing and CrashLogger PDB declarations only
-// SPDX-License-Identifier: CC0-1.0
+// Source exposure: mixed (community headers, CrashLogger PDB names and the pinned image listing).
+// Code origin: original reconstruction from the pinned image listing with the included declarations
+// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
+// The original contributions to this file are CC0-1.0.
 // ActorValueOwner, ActorProcess, Character, Actor::currentProcess, Character::sub_140620550: CRASHLOGGER_PDB(59818@2026.10.24)
-// CachedValuesData, ActorProcess::cachedValues, ActorValueOwner::GetActorValue, ActorValueOwner::GetPermanentActorValue: GUESS(low)
-// CachedValuesData::unk00, CachedValuesData::flags, ActorProcess::unk00, Character::unk00, Character::unkC0: GUESS(low)
+// CachedValuesData, ActorProcess::cachedValues: GUESS(low)
+// CachedValuesData::unk00, CachedValuesData::flags, ActorProcess::unk00, TESObjectREFRBase, TESObjectREFRBase::unk08, Character::unkC0: GUESS(low)
+// ActorValueOwner::GetActorValue, ActorValueOwner::GetPermanentActorValue: GUESS(low); for the draft of this unit
+// ActorValueOwner::GetActorValue, ActorValueOwner::GetPermanentActorValue: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through skyrim_shared/actors/ActorValueOwner_6c61b0.h
 #pragma once
 
+#include "ActorValueOwner_6c61b0.h"
 #include <cstddef>
 #include <cstdint>
 
@@ -23,14 +27,6 @@ public:
     CachedValuesData* cachedValues;  // 0x50
 };
 static_assert(offsetof(ActorProcess, cachedValues) == 0x50, "ActorProcess::cachedValues offset");
-
-class ActorValueOwner
-{
-public:
-    virtual ~ActorValueOwner();
-    virtual float GetActorValue(std::int32_t a_av) const;           // 0x01 (0x08)
-    virtual float GetPermanentActorValue(std::int32_t a_av) const;  // 0x02 (0x10)
-};
 
 class TESObjectREFRBase
 {

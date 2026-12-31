@@ -19,6 +19,20 @@
       "best_code": {
         "kind": "none"
       }
+    },
+    {
+      "category": "register-schedule",
+      "tried": [
+        "about 14 forms of the search, the hit flag and the node kinds"
+      ],
+      "still_differs": "registers, and a shared end that the original does not have, a worse form than the earlier record",
+      "suspected_cause": "the nodes are made by one function template",
+      "model": "claude-code",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
     }
   ]
 }

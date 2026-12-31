@@ -16,6 +16,7 @@
 // BSPointerHandleSmartPointer: STANDIN SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); through skyrim_shared/refs/BSPointerHandleLookup.h
 #pragma once
 
+#include "AIProcess_66fc60.h"
 #include "Actor_6d32c0.h"
 
 #include <cstddef>
@@ -24,12 +25,6 @@
 static_assert(sizeof(TESForm) == 0x20, "TESForm size");
 
 using ObjectRefHandle = BSPointerHandle<TESObjectREFR>;
-
-class AIProcess
-{
-public:
-    void Function728620(bool a_flag, Actor* a_actor);  // compared callee: 0x728620
-};
 
 static_assert(offsetof(Actor, currentProcess) == 0xF8, "Actor::currentProcess offset");
 static_assert(offsetof(Actor, myKiller) == 0x108, "Actor::myKiller offset");

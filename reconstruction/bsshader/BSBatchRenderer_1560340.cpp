@@ -1,31 +1,16 @@
-// Source exposure: mixed (pinned-image listing and community declarations).
-// Code origin: original reconstruction from the local listing.
-// AutoMemContext::AutoMemContext: SIBLING(momusdigital/f3_decomp@f5bac1b5, CC0-1.0)
-// Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_005e0000_o2.cpp:27019 (allocation-context save and install).
+// Source exposure: mixed (pinned-image listing and community declarations, Fallout 3 sibling guard in the draft).
+// Code origin: reconstructed from the local listing with the shared allocation context guard.
+// Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_005e0000_o2.cpp:27019 (allocation context guard in the draft, CC0-1.0)
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // BSBatchRenderer, SetupAndDrawPass, AutoMemContext, BSRenderPass, BSShaderProperty, material, lodMode, flags02: CRASHLOGGER_PDB(59818@2026.10.24)
-// SetupPassTechnique, currentShader, currentTechnique, currentMaterial, requestedTechnique, forceSkinning, DrawUnskinnedGeometry, g_memoryContext_tls_0x768, forceSetupTechnique, customDrawFlag, renderMemoryContext: GUESS(low)
+// SetupPassTechnique, currentShader, currentTechnique, currentMaterial, requestedTechnique, forceSkinning, DrawUnskinnedGeometry, forceSetupTechnique, customDrawFlag, renderMemoryContext: GUESS(low)
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-reconstruction.json
 // 0x1560340 BSBatchRenderer::SetupAndDrawPass
 // CI hash: 0x1560340 ?SetupAndDrawPass@BSBatchRenderer@@SAXPEAUBSRenderPass@@I_NI@Z
+// Adapted bodies: none in this file. The allocation context guard is in bscore/AutoMemContext.h, credited there.
+// AutoMemContext::AutoMemContext: SIBLING(momusdigital/f3_decomp@f5bac1b5, CC0-1.0); for the draft of this unit; the guard is in bscore/AutoMemContext.h, credited there
 #include "BSBatchRenderer_1560340.h"
-
-class AutoMemContext
-{
-public:
-    explicit AutoMemContext(unsigned int context) : previous(g_memoryContext_tls_0x768)
-    {
-        g_memoryContext_tls_0x768 = context;
-    }
-
-    ~AutoMemContext()
-    {
-        g_memoryContext_tls_0x768 = previous;
-    }
-
-private:
-    unsigned int previous;
-};
+#include "../bscore/AutoMemContext.h"
 
 static void DrawUnskinnedGeometry(BSRenderPass* pass, bool alpha, unsigned int flags)
 {

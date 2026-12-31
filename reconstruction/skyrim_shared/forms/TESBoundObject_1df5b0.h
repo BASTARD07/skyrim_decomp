@@ -9,6 +9,7 @@
 #pragma once
 
 #include <cstdint>
+#include "TESObjectDOOR_28577c.h"
 #include <cstddef>
 #include "../../bscore/BSFixedString.h"
 
@@ -61,19 +62,6 @@ class TESIcon : public TESTexture
 public:
     ~TESIcon() override;
 };
-
-class TESModelTextureSwap
-{
-public:
-    virtual ~TESModelTextureSwap();
-    std::uint64_t unk08;  // 08
-    std::uint64_t unk10;  // 10
-    std::uint64_t unk18;  // 18
-    std::uint64_t unk20;  // 20
-    std::uint64_t unk28;  // 28
-    std::uint64_t unk30;  // 30
-};
-static_assert(sizeof(TESModelTextureSwap) == 0x38, "model texture swap size");
 
 class TESBipedModelForm
 {

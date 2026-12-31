@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/7b8c08cbf538d5c5cf02f39a9b6ec603ce468a70c68919024f9f73dc8167c1b2.json",
+  "versions": [
+    {
+      "sha256": "7b8c08cbf538d5c5cf02f39a9b6ec603ce468a70c68919024f9f73dc8167c1b2",
+      "base": null,
+      "added": [
+        "?FindText1179800@@YAPEBDPEBVDebugText@@MMH@Z",
+        "?pDebugTextList@@3PAUDebugTextData@@A",
+        "??_C@_00CNPNBAHC@@"
+      ]
+    }
+  ]
+}

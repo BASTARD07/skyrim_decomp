@@ -1,0 +1,45 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "?Merge@FreeBin_11a5ba0@@QEAAXPEAUFreeNode_11a5ba0@@_K_N2@Z": {
+      "rva": 18421440,
+      "size": 433
+    },
+    "?Pull@FreeBin_1191880@@QEAAXPEAE@Z": {
+      "rva": 18421888,
+      "size": null
+    },
+    "?Insert@TreeBin_1192170@@QEAAXPEAUBinTNode@@@Z": {
+      "rva": 18424176,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "?Merge@FreeBin_11a5ba0@@QEAAXPEAUFreeNode_11a5ba0@@_K_N2@Z",
+        "rva": "0x11916c0",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Pull@FreeBin_1191880@@QEAAXPEAE@Z",
+        "rva": "0x1191880",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Insert@TreeBin_1192170@@QEAAXPEAUBinTNode@@@Z",
+        "rva": "0x1192170",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

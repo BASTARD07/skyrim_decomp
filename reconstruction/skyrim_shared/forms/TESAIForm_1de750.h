@@ -13,14 +13,9 @@
 #include <cstddef>
 #include <cstdint>
 
-class BaseFormComponent
-{
-public:
-    virtual ~BaseFormComponent();                          // 00, callee at 0x146400
-    virtual void InitializeDataComponent();                // 01
-    virtual void ClearDataComponent();                     // 02
-    virtual void CopyComponent(BaseFormComponent* a_rhs);  // 03
-};
+#include "BaseFormComponent.h"
+
+// BaseFormComponent::~BaseFormComponent: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); slot 00, callee at 0x146400
 static_assert(sizeof(BaseFormComponent) == 0x8, "BaseFormComponent size");
 
 // How an actor behaves by default. The levels are packed into the first word.
@@ -50,7 +45,6 @@ struct PackageList
 };
 static_assert(sizeof(PackageList) == 0x10, "PackageList size");
 
-// The merged TESAIForm.h has no constructor for its package list, so it cannot express this constructor.
 class TESAIForm : public BaseFormComponent
 {
 public:

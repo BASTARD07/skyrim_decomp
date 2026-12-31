@@ -6,30 +6,20 @@
 // GFxMovie, GFxMovie::IsAvailable, GFxMovieView, a_pathToVar, GFxValue, GFxValue::ObjectInterface, GFxValue::_objectInterface, GFxValue::_type, GFxValue::_value, GFxValue::ValueType, ValueType::kBoolean, ValueType::kNumber, GFxValue::SetNumber, GFxValue::SetBoolean, ValueUnion, ValueUnion::number, ValueUnion::boolean, ValueUnion::obj: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // InterfaceStrings, InterfaceStrings::cursorMenu, BSFixedString, UI, UI::IsMenuOpen, UIMessageQueue, UIMessageQueue::AddMessage, UI_MESSAGE_TYPE, IUIMessageData, BSInputDeviceManager: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // GFxMovieView::InvokeNoReturn, GFxValue::ObjectInterface::ObjectRelease: CRASHLOGGER_PDB(59818@2026.10.24)
-// BSInputDeviceManager::Functioncf97b0: GUESS(low); as the merged unit bsinput/BSInputDeviceManager_cf97b0.h names it
-// g_inputDeviceManager3204b30, g_ui219e5c0, g_uiMessageQueue21a05c0, g_interfaceStrings21a05c8: GUESS(low); the names other merged units give these globals
+// g_inputDeviceManager3204b30, g_ui219e5c0, g_uiMessageQueue21a05c0: GUESS(low); the names other merged units give these globals
 // IMenu::Function116ef00, IMenu::RefreshCursor116ef00, IMenu::kCursorContext116ef00, g_setPlatformMethod1a9a238, IMenu::MenuFlag, MenuFlag::kUsesCursor, MenuFlag::kUpdateUsesCursor: GUESS(low); the flag values are those of NG's IMenu flags, whose enum body was not read
 // UI_MESSAGE_TYPE::kUpdate, UI_MESSAGE_TYPE::kShow, UI_MESSAGE_TYPE::kHide, a_args, a_count, a_menuName, a_type, a_data, a_value: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); names only, the enum values are the ones this function passes
-// a_movie, a_gamepad, a_number, a_boolean, a_name, a_object, FxDelegateHandler::unk08, IMenu::unk19, IMenu::unk1A, IMenu::unk24, GFxValue::unk0C, InterfaceStrings::unk000, InterfaceStrings::unk0C0, GFxMovie::Slot01 to GFxMovie::Slot09: GUESS(low)
+// a_movie, a_gamepad, a_number, a_boolean, a_name, a_object, FxDelegateHandler::unk08, IMenu::unk19, IMenu::unk1A, IMenu::unk24, GFxValue::unk0C, GFxMovie::Slot01 to GFxMovie::Slot09: GUESS(low)
+// liveInstance: GUESS(low); through skyrim/interface/InterfaceStrings_660a60.h at RVA 0x21a05c8
+// BSInputDeviceManager::Functioncf97b0: GUESS(low); callee at 0xcf97b0, possibly checks for a gamepad
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
 
-class BSFixedString
-{
-public:
-    const char* data;  // 00
-};
+#include "../../bsinput/BSInputDeviceManager_cf97b0.h"
+#include "InterfaceStrings_660a60.h"
 
-// The names of the game's menus; only the cursor menu's is used here.
-class InterfaceStrings
-{
-public:
-    std::uint8_t  unk000[0xB8];  // 000
-    BSFixedString cursorMenu;    // 0B8
-    std::uint8_t  unk0C0[0x8];   // 0C0
-};
 static_assert(offsetof(InterfaceStrings, cursorMenu) == 0xB8, "InterfaceStrings::cursorMenu offset");
 
 class IUIMessageData;
@@ -56,17 +46,9 @@ public:
     bool IsMenuOpen(const BSFixedString& a_menuName) const;  // external: 0x1169530
 };
 
-// The input devices; only its method is used here.
-class BSInputDeviceManager
-{
-public:
-    bool Functioncf97b0();  // external: 0xcf97b0; guess: whether a gamepad is in use
-};
-
 extern BSInputDeviceManager* g_inputDeviceManager3204b30;  // data at 0x3204b30
 extern UI*                   g_ui219e5c0;                  // data at 0x219e5c0
 extern UIMessageQueue*       g_uiMessageQueue21a05c0;      // data at 0x21a05c0
-extern InterfaceStrings*     g_interfaceStrings21a05c8;    // data at 0x21a05c8
 extern const char            g_setPlatformMethod1a9a238[]; // rva: 0x1a9a238
 
 // A script value; a managed one holds a reference that its object interface gives back.

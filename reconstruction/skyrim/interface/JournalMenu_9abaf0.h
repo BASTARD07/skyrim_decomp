@@ -14,13 +14,16 @@
 // Unk11696e0, Unk11696e0::Function11696e0: GUESS(low); as in unmapped/leaves/Unk11696e0_11696e0.cpp
 // UI3DSceneManager_98ad10, ActivateLightScheme, a_scheme: GUESS(low) STANDIN; as in skyrim/interface/UI3DSceneManager_98ad10.h
 // Function9ad7b0, a_tab, a_view, a_delegate, a_sink, a_handler, eventSource, unk0D, unkE1: GUESS(low)
-// g_scaleformManager369b060, g_ui219e5c0, g_ui3DSceneManager3230a00, g_menuControls31dfd78, g_uiBlurManager3230018, g_journalMovieName1989e40, g_journalModeName1989e50: GUESS(low)
+// g_scaleformManager369b060, g_ui219e5c0, g_ui3DSceneManager3230a00, g_menuControls31dfd78, g_journalMovieName1989e40, g_journalModeName1989e50: GUESS(low)
 // IMenu, JournalTab, Journal_QuestsTab, BSTEventSink, GPtr, GFxMovieView, FxDelegate, CallbackProcessor: from the included headers, labelled there
+// UIBlurManager, UIBlurManager::IncrementBlurCount: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); in skyrim/interface/UIBlurManager.h, callee at 0x98ca60
+// g_uiBlurManagerInstance: GUESS(low); through skyrim/interface/UIBlurManager.h at RVA 0x3230018
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
 
+#include "UIBlurManager.h"
 #include "../../bscore/BSTEventSink.h"
 #include "IMenu.h"
 #include "Journal_QuestsTab_9a1450.h"
@@ -150,12 +153,6 @@ public:
     static void PushHUDMode(const char* a_modeName);  // callee at 0x935090
 };
 
-class UIBlurManager
-{
-public:
-    void IncrementBlurCount();  // callee at 0x98ca60
-};
-
 // Hands a page the movie and registers its callbacks.
 void Function9ad7b0(JournalTab* a_tab, GPtr<GFxMovieView>& a_view, GPtr<FxDelegate>& a_delegate);  // callee at 0x9ad7b0
 
@@ -163,7 +160,6 @@ extern BSScaleformManager* g_scaleformManager369b060;  // 0x369b060
 extern Unk11696e0* g_ui219e5c0;                        // 0x219e5c0
 extern UI3DSceneManager_98ad10* g_ui3DSceneManager3230a00;    // 0x3230a00
 extern MenuControls* g_menuControls31dfd78;            // 0x31dfd78
-extern UIBlurManager* g_uiBlurManager3230018;          // 0x3230018
 extern const char g_journalMovieName1989e40[];         // data at 0x1989e40
 extern const char g_journalModeName1989e50[];          // data at 0x1989e50
 

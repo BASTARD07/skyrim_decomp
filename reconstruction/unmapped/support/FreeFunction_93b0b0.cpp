@@ -1,7 +1,8 @@
-// Source exposure: mixed (pinned image listing; CrashLogger PDB names; bscore/BSTHashMap_1200650.h iterator).
+// Source exposure: mixed (pinned image listing; CrashLogger PDB names; bscore/BSTHashMap_1200650.h iterator; sibling sources named by the origin check in the header).
 // Code origin: original reconstruction from the pinned image listing, except the bodies named under Adapted bodies.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // 0x93b0b0 Function93b0b0
+// CI hash: 0x93b0b0 ?Function93b0b0@@YAIPEAUQuestTable_93b0b0@@PEAUMarkerList_93b0b0@@@Z
 // Adapted bodies: QuestTable_93b0b0 begin, end and iterator step follow the iterator in bscore/BSTHashMap_1200650.h
 #include "FreeFunction_93b0b0.h"
 

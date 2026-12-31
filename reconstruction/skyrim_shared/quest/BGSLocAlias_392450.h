@@ -3,6 +3,7 @@
 // Adapted bodies: BGSLocAlias::~BGSLocAlias, from BGSLocAlias::~BGSLocAlias (momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140560000_a_f4.cpp:158, CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140560000_a_f4.cpp:158
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
+// BGSLocAlias::~BGSLocAlias: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // BGSLocAlias, BGSBaseAlias: EXE_RTTI
 // TESCondition, BGSBaseAlias::aliasName, BGSBaseAlias::owningQuest, BGSBaseAlias::aliasID, BGSBaseAlias::flags, BGSBaseAlias::fillType: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // BGSLocAlias::forcedLocation, BGSLocAlias::forcedFromAlias, BGSLocAlias::forcedAliasFilter, BGSLocAlias::forcedFromEvent, BGSLocAlias::forcedEventData, BGSLocAlias::externalQuest, BGSLocAlias::externalAlias: GUESS(low); pForcedLoc, uiForcedFromAlias, pForcedFromAliasFilter, uiForcedFromEvent, uiForcedEventData, pExternalQuest and uiExternalAlias in momusdigital/f4_decomp; fitted to the offsets of this build
@@ -12,23 +13,14 @@
 // BSFixedString: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); declared and labelled in the included bscore/BSFixedString.h
 #pragma once
 
+#include "../forms/TESCondition_4a6810.h"
+
 #include <cstddef>
 #include <cstdint>
 #include <cstring>
 #include "../../bscore/BSFixedString.h"
 
 class TESQuest;
-
-// The conditions of an alias.
-class TESCondition
-{
-public:
-    TESCondition();   // callee at 0x4a67f0
-    ~TESCondition();  // callee at 0x4a6810
-
-    void* head;  // 00
-};
-static_assert(sizeof(TESCondition) == 0x8, "TESCondition size");
 
 class BGSBaseAlias
 {

@@ -24,6 +24,20 @@
         "kind": "local",
         "ref": ".local/giveups/sse-steam-1-7-104/5ca670/1"
       }
+    },
+    {
+      "category": "register-schedule",
+      "tried": [
+        "6 forms of the handle getter, plain pointer locals and separate calls per branch"
+      ],
+      "still_differs": "one reload, the shared end of the last call and the saved registers, a worse form than the earlier record",
+      "suspected_cause": "not known",
+      "model": "claude-code",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
     }
   ]
 }

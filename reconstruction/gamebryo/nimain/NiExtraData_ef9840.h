@@ -4,18 +4,11 @@
 // NiExtraData: EXE_RTTI
 // NiExtraData::name, ::LoadBinary, ::SaveBinary, ::SetName: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // CopyMembers: GUESS(low)
+// BSFixedString, BSFixedString::_data: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the string pointer is value in bscore/BSFixedString.h
 #pragma once
 
+#include "../../bscore/BSFixedString.h"
 #include "bssystem/NiStream_19e930.h"
-
-// BSFixedString, BSFixedString::_data: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-class BSFixedString
-{
-public:
-    ~BSFixedString();
-    BSFixedString& operator=(const BSFixedString& other);
-    const char* _data;
-};
 
 class NiExtraData : public NiObject
 {
@@ -28,5 +21,6 @@ public:
     void SetName(const BSFixedString& a_name);
 
 private:
-    BSFixedString name;
+    BSFixedString name;  // 10
 };
+static_assert(sizeof(NiExtraData) == 0x18, "NiExtraData size");

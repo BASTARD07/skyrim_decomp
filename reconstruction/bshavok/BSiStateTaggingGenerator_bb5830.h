@@ -7,14 +7,16 @@
 // BSiStateTaggingGenerator::unk48, BSiStateTaggingGenerator::child: GUESS(low); a generator that this one passes on
 // hkbContext, hkbCharacter, hkbBehaviorGraph: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); only the members this function uses are named
 // character, behaviorGraph, activeNodes, activeNodeTemplateToIndexMap: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// hkbCharacter::unk00, hkbBehaviorGraph::unk48: GUESS(low)
+// hkbBehaviorGraph::unk48: GUESS(low)
 // hkbBehaviorGraph::Functionace660: GUESS(low); CrashLogger gives this address no real name
 // hkbBehaviorGraph::GetNodeInfo, CopyNodeSync, a_node, graph, index, nodes, found: GUESS(low)
 // hkbNodeInfo: STANDIN CRASHLOGGER_PDB(59818@2026.10.24); the element type of the active node array there, without its members
 // syncInfo, sharedIndex, isShared, hkbNodeInfo::unk50, hkbNodeInfo::unk6C, hkbNodeInfo::unk8A: GUESS(low)
 // hkbGeneratorSyncInfo, unk4E, unk4F: STANDIN GUESS(low); what a generator reports so that others can run in step with it
-// kCloneStateClone: GUESS(low); the value CommonLibSSE-NG calls CloneState::kClone
-// Functionadc030, a_generator, a_out: GUESS(low); CrashLogger names this address hkbGenerator::UpdateSync
+// CloneState::kClone: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// kCloneStateClone: GUESS(low); local name for CloneState::kClone
+// hkbGenerator::UpdateSync: CRASHLOGGER_PDB(59818@2026.10.24); name at 0xadc030
+// Functionadc030, a_generator, a_out: GUESS(low)
 // hkbGenerator, hkbNode, cloneState: from bshavok/hkbGenerator.h and bshavok/hkbNode.h, labelled there
 // hkArray: from bshavok/hkArray.h, labelled there
 // Mapb2ebd0: from bshavok/hkVtableClassRegistry_b2ebd0.h, labelled there
@@ -23,6 +25,9 @@
 // SyncMarker, SyncSpan: GUESS(low) STANDIN
 // FindSpan, a_time, a_span, id, time, first, second, fraction, frequency, markers, unk44, markerCount, looping: GUESS(low)
 #pragma once
+
+#include "hkbCharacter.h"
+#include "hkbContext.h"
 
 #include <cstddef>
 #include <cstdint>
@@ -101,21 +106,7 @@ public:
 static_assert(offsetof(hkbBehaviorGraph, activeNodes) == 0x98, "hkbBehaviorGraph activeNodes offset");
 static_assert(offsetof(hkbBehaviorGraph, activeNodeTemplateToIndexMap) == 0xA0, "hkbBehaviorGraph activeNodeTemplateToIndexMap offset");
 
-class hkbCharacter
-{
-public:
-    std::uint8_t      unk00[0x58];    // 00
-    hkbBehaviorGraph* behaviorGraph;  // 58
-};
-static_assert(offsetof(hkbCharacter, behaviorGraph) == 0x58, "hkbCharacter behaviorGraph offset");
-
-class hkbContext
-{
-public:
-    hkbCharacter* character;  // 00
-};
-
-// Callee at 0xadc030, which reports the default info of a generator. The merged FreeFunction_adc030.h types its output
+// Callee at 0xadc030, which reports the default info of a generator. unmapped/support/FreeFunction_adc030.h types its output
 // as four floats at the end; the last of them is four separate bytes here.
 void Functionadc030(const void* a_generator, const void* a_context, hkbGeneratorSyncInfo* a_out);
 

@@ -1,5 +1,5 @@
 // Source exposure: mixed (the pinned image listing and its RTTI; CrashLogger PDB names; community declarations through the included header).
-// Code origin: original reconstruction from the pinned image listing; the base class and the stream come from the merged header of 0xefc150.
+// Code origin: ReadValues follows the cited local SaveBinaryValue implementation. The geometry loader follows the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
 // 0x1571020 BSDynamicLines_1571020::LoadBinary

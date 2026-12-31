@@ -28,19 +28,6 @@ inline void SetDepthBiasMode(unsigned int mode)
     }
 }
 
-inline void BSShaderAccumulator::RenderGeometryGroup(int index, unsigned int renderFlags)
-{
-    const unsigned int lastPass = 0x5C006074u;
-    GeometryGroup* group = batchRenderer->geometryGroups[index];
-    if (group) {
-        if ((group->flags & 1u) > 0u) {
-            group->RenderGroup(renderFlags);
-        } else {
-            RenderBatches(1, lastPass, renderFlags, index);
-        }
-    }
-}
-
 void BSShaderAccumulator::RenderDecalPasses(unsigned int renderFlags)
 {
     if (!drawDecals) {

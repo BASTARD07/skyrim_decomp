@@ -20,14 +20,14 @@ void TESObjectBOOK::InitItemImpl()
         std::uint32_t id = static_cast<std::uint32_t>(reinterpret_cast<std::uintptr_t>(inventoryModel));
         if (id != 0) {
             AddCompileIndex(id, GetFile(-1));
-            inventoryModel = dynamic_cast<TESObjectSTAT*>(LookupByID(id));
+            inventoryModel = dynamic_cast<TESObjectSTAT*>(LookupFormById(id));
         }
 
         if (data.flags & OBJ_BOOK::kTeachesSpell) {
             id = data.teaches.formID;
             if (id != 0) {
                 AddCompileIndex(id, GetFile(-1));
-                data.teaches.spell = dynamic_cast<SpellItem*>(LookupByID(id));
+                data.teaches.spell = dynamic_cast<SpellItem*>(LookupFormById(id));
             }
         } else if (data.flags & OBJ_BOOK::kAdvancesActorValue) {
             const std::uint32_t skillIndex = data.teaches.actorValueToAdvance - kFirstBookSkill;

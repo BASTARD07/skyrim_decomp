@@ -1,13 +1,15 @@
-// Source exposure: mixed (CrashLogger PDB names; pinned-image observations).
+// Source exposure: mixed (community declarations through gamebryo/nimain/BSXFlags.h; CrashLogger PDB names; pinned-image observations).
 // Code origin: original reconstruction from the pinned-image listing and CrashLogger PDB names
 // SPDX-License-Identifier: CC0-1.0
 // NiAVObject, BSXFlags, NiIntegerExtraData: EXE_RTTI
 // SetHavokFrictionRecursive, GetBSXFlags, VisitCollisionObjectTree: CRASHLOGGER_PDB(59818@2026.10.24)
-// FrictionWalkParams, FrictionWalkCallback, g_frictionWalkCallback20d1730, context, recurse, mode, friction, gap09, gap14, flagWord, kHasHavokBit, gap08, top, includeChildren, force, bsx, params: GUESS(low)
+// FrictionWalkParams, FrictionWalkCallback, g_frictionWalkCallback20d1730, context, recurse, mode, friction, gap09, gap14, top, includeChildren, force, params: GUESS(low)
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
+
+#include "BSXFlags.h"
 
 class bhkWorldObject;
 
@@ -32,20 +34,6 @@ using FrictionWalkCallback = void (*)(bhkWorldObject*, FrictionWalkParams*);
 
 // callback this walk installs; a writable data pointer, tested before use
 extern FrictionWalkCallback g_frictionWalkCallback20d1730;
-
-class NiIntegerExtraData
-{
-public:
-    std::uint8_t  gap08[0x18];
-    // 18
-    std::uint32_t flagWord;
-};
-
-class BSXFlags : public NiIntegerExtraData
-{
-public:
-    static constexpr std::uint32_t kHasHavokBit = 0x2;
-};
 
 class NiAVObject
 {

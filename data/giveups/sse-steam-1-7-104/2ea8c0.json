@@ -1,0 +1,27 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x2ea8c0",
+  "records": [
+    {
+      "category": "control-flow",
+      "tried": [
+        "release of the 3D related data of a reference, 317 of 319 instructions, 313 agree: handle local by copy, assignment and const reference",
+        "switch and else-if with returns or result local; early returns; default branch; nested conditional, null first",
+        "repeated null tests, in a helper and in place; null test in the caller; inverted test; do-while with break",
+        "two and three cast helpers; cast template with two chained casts; projectile cast first; type predicate",
+        "out and reference parameter; bool local; bool wrapper; local type; three inline levels with a bool method",
+        "helper taking the reference; forced inline; fast floats; 64-bit and unsigned loop index",
+        "handle creator 0x17e640 declared only (257 equal) and with a visible stand-in body (best)"
+      ],
+      "still_differs": "the decal texture lookup of the image keeps a zero for the null path and tests it again, ours jumps past that test",
+      "suspected_cause": "suspected: another inline level in the original uses up the null test; the forms with one brought extra code",
+      "model": "claude-opus-5-6",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

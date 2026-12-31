@@ -1,4 +1,4 @@
-// Source exposure: mixed (pinned image and cited public declarations).
+// Source exposure: mixed (CrashLogger PDB layout and sibling declaration through gamebryo/nimain/NiQuaternion_ef8d30.h; pinned image and cited public declarations).
 // Code origin: original reconstruction from the pinned transform spline code.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // NiBSplineTransformInterpolator: EXE_RTTI
@@ -10,14 +10,7 @@
 
 #include "NiBSplineInterpolator_f77f50.h"
 #include "../nimain/NiPoint3_2dfa60.h"
-
-struct NiQuaternion
-{
-    float w;
-    float x;
-    float y;
-    float z;
-};
+#include "../nimain/NiQuaternion_ef8d30.h"
 
 struct NiQuatTransform
 {

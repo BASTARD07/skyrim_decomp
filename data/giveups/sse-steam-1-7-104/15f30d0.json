@@ -20,6 +20,24 @@
       "best_code": {
         "kind": "none"
       }
+    },
+    {
+      "category": "eh-frame",
+      "tried": [
+        "storage space display, a full byte match exists, not offered: no block; block around the numbers only; around everything after the texts; two nested blocks",
+        "helper returning a string; number struct",
+        "copy initialisation, braces, one declaration, references to temporaries",
+        "default construction, then assignment, for both and for each one",
+        "free size limited by a method"
+      ],
+      "still_differs": "only a bare inner block gives the clean-up order of the second text; the exception table shows an inner scope, but no real scope object was found",
+      "suspected_cause": "suspected: an inlined helper or a scope object of the original",
+      "model": "claude-opus-5-6",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
     }
   ]
 }

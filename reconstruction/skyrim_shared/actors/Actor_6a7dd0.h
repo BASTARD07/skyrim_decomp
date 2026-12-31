@@ -5,7 +5,7 @@
 // AIProcess, AIProcess::cachedValues: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // CachedValues::cachedWalkSpeed, CachedValues::cachedRunSpeed, CachedValues::cachedJogSpeed, CachedValues::cachedFastWalkSpeed, CachedValues::flags: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // Actor::UpdateCachedWalkSpeed, Actor::UpdateCachedFastWalkSpeed, Actor::UpdateCachedJogSpeed, Actor::UpdateCachedRunSpeed: GUESS(low); the functions at 0x6a7c90, 0x6a7ce0, 0x6a7d30 and 0x6a7d80, expanded in place here
-// CachedValues::kFastWalkSpeed, CachedValues::kJogSpeed, CachedValues::kWalkSpeed, CachedValues::kRunSpeed, CachedValues::unk00, CachedValues::unk28, AIProcess::unk00: GUESS(low)
+// CachedValues::kFastWalkSpeed, CachedValues::kJogSpeed, CachedValues::kWalkSpeed, CachedValues::kRunSpeed, CachedValues::unk00, CachedValues::unk28: GUESS(low)
 // CachedValues::Flags: GUESS(low); the bits this function sets
 // CachedValues: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial view, only what this function reads
 // Actor::PrecacheData, Actor::ComputeWidth, Actor::ComputeLength, Actor::ComputeForwardLength: CRASHLOGGER_PDB(59818@2026.10.24); through skyrim_shared/actors/Actor_6d32c0.h
@@ -14,6 +14,7 @@
 // Actor: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) EXE_RTTI; through skyrim_shared/actors/Actor_6d32c0.h
 #pragma once
 
+#include "AIProcess_66fc60.h"
 #include "Actor_6d32c0.h"
 
 #include <cstddef>
@@ -41,12 +42,6 @@ struct CachedValues
 static_assert(offsetof(CachedValues, cachedWalkSpeed) == 0x18, "CachedValues::cachedWalkSpeed offset");
 static_assert(offsetof(CachedValues, flags) == 0x2C, "CachedValues::flags offset");
 
-class AIProcess
-{
-public:
-    std::uint8_t  unk00[0x50];   // 00
-    CachedValues* cachedValues;  // 50
-};
 static_assert(offsetof(AIProcess, cachedValues) == 0x50, "AIProcess::cachedValues offset");
 
 static_assert(offsetof(Actor, currentProcess) == 0xF8, "Actor::currentProcess offset");

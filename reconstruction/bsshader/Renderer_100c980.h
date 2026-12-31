@@ -4,15 +4,19 @@
 // BSGraphics, Renderer, DrawParticleShaderDynamicTriShape, MapDynamicBuffer: CRASHLOGGER_PDB(59818@2026.10.24)
 // VertexShader, RendererShadowState, stateUpdateFlags, vertexDesc, currentVertexShader, topology: STANDIN COMMUNITY(powerof3/CommonLibSSE@654e55f, GPL-3.0)
 // InputLayoutEntry, InputLayoutMap, Insert, SetAt, Find, bytecodeLength, shaderBytecode, CopyBytes, UpdateRendererState, ComputeKeyHash, g_device, g_rendererContext, g_shadowState, g_inputLayoutMap, g_dynamicBuffers, g_currentDynamicBufferIndex, g_particleIndexBuffer, g_particleInputLayout, unknown00, unknown04, unknown14, unknown18, unknown50, unknown350: GUESS(low)
-// ID3D11Device, ID3D11DeviceContext, ID3D11Resource, ID3D11Buffer, ID3D11InputLayout, D3D11_INPUT_ELEMENT_DESC, DXGI_FORMAT, D3D11_INPUT_CLASSIFICATION: GUESS(low) STANDIN
+// ID3D11Device, ID3D11Buffer, ID3D11InputLayout, D3D11_INPUT_ELEMENT_DESC, DXGI_FORMAT, D3D11_INPUT_CLASSIFICATION: GUESS(low) STANDIN
+// ID3D11DeviceContext, ID3D11Resource: GUESS(low) STANDIN
+// DrawIndexedTriangleList, DrawIndexedTriangleListWithIndexBuffer, DrawIndexedInstancedTriangles, TriShape, TriShape::vertexBuffer, TriShape::indexBuffer, TriShape::vertexDesc: CRASHLOGGER_PDB(59818@2026.10.24)
+// DrawIndexedTriangleListDynamicStreamFromShape, DrawStripParticles, DrawLines, DrawDynamicLines, DrawLinesDynamicStream: CRASHLOGGER_PDB(59818@2026.10.24)
+// DynamicTriShape, LineShape, DynamicLineShape, IndexBuffer, InstanceBuffer, buffer, dataOffset, g_stripParticleInputLayout, DrawTriangleListWithDynamicStream: GUESS(low); draw parameters and buffer accesses
+// DynamicTriShape::vertexBuffer, DynamicTriShape::indexBuffer, LineShape::vertexBuffer, LineShape::indexBuffer, DynamicLineShape::vertexBuffer, DynamicLineShape::indexBuffer: GUESS(low); input streams
+// kDirtyVertexDesc, kDirtyPrimitiveTopology, kTopologyTriangleList, kTopologyTriangleStrip, kTopologyLineList: GUESS(low); state flags and topology values
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
 
-struct ID3D11Resource;
-struct ID3D11Buffer;
-struct ID3D11InputLayout;
+#include "ID3D11DeviceContext_100a4c0.h"
 
 enum DXGI_FORMAT : std::uint32_t
 {
@@ -61,38 +65,6 @@ struct ID3D11Device
                                    ID3D11InputLayout** a_inputLayout) = 0;  // 11
 };
 
-// Minimal opaque D3D11 device-context prefix exposing observed virtual slots up to slot 20.
-struct ID3D11DeviceContext
-{
-    virtual void UnknownSlot0() = 0;
-    virtual void UnknownSlot1() = 0;
-    virtual void UnknownSlot2() = 0;
-    virtual void UnknownSlot3() = 0;
-    virtual void UnknownSlot4() = 0;
-    virtual void UnknownSlot5() = 0;
-    virtual void UnknownSlot6() = 0;
-    virtual void UnknownSlot7() = 0;
-    virtual void UnknownSlot8() = 0;
-    virtual void UnknownSlot9() = 0;
-    virtual void UnknownSlot10() = 0;
-    virtual void UnknownSlot11() = 0;
-    virtual void DrawIndexed(std::uint32_t a_indexCount, std::uint32_t a_startIndexLocation,
-                             std::int32_t a_baseVertexLocation) = 0;  // 12
-    virtual void UnknownSlot13() = 0;
-    virtual void UnknownSlot14() = 0;
-    virtual void Unmap(ID3D11Resource* a_resource, std::uint32_t a_subresource) = 0;  // 15
-    virtual void UnknownSlot16() = 0;
-    virtual void IASetInputLayout(ID3D11InputLayout* a_inputLayout) = 0;  // 17
-    virtual void IASetVertexBuffers(std::uint32_t a_startSlot, std::uint32_t a_numBuffers,
-                                    ID3D11Buffer* const* a_vertexBuffers, const std::uint32_t* a_strides,
-                                    const std::uint32_t* a_offsets) = 0;  // 18
-    virtual void IASetIndexBuffer(ID3D11Buffer* a_indexBuffer, DXGI_FORMAT a_format,
-                                  std::uint32_t a_offset) = 0;  // 19
-    virtual void DrawIndexedInstanced(std::uint32_t a_indexCountPerInstance, std::uint32_t a_instanceCount,
-                                      std::uint32_t a_startIndexLocation, std::int32_t a_baseVertexLocation,
-                                      std::uint32_t a_startInstanceLocation) = 0;  // 20
-};
-
 void CopyBytes(void* a_destination, std::size_t a_destinationSize, const void* a_source, std::size_t a_count);
 void UpdateRendererState(bool a_isCompute);
 void ComputeKeyHash(std::uint32_t* a_hash, std::uint64_t a_key);
@@ -102,6 +74,8 @@ namespace BSGraphics
     constexpr std::uint32_t kDirtyVertexDesc = 0x400;
     constexpr std::uint32_t kDirtyPrimitiveTopology = 0x800;
     constexpr std::uint32_t kTopologyTriangleList = 4;
+    constexpr std::uint32_t kTopologyTriangleStrip = 5;
+    constexpr std::uint32_t kTopologyLineList = 2;
 
     struct VertexShader
     {
@@ -187,11 +161,78 @@ namespace BSGraphics
     extern std::uint32_t        g_currentDynamicBufferIndex;
     extern ID3D11Buffer*        g_particleIndexBuffer;
     extern ID3D11InputLayout*   g_particleInputLayout;
+    extern ID3D11InputLayout*   g_stripParticleInputLayout;
+
+    struct TriShape
+    {
+        ID3D11Buffer* vertexBuffer;  // 00
+        ID3D11Buffer* indexBuffer;   // 08
+        std::uint64_t vertexDesc;    // 10
+    };
+    static_assert(offsetof(TriShape, indexBuffer) == 0x08, "indexBuffer offset");
+    static_assert(offsetof(TriShape, vertexDesc) == 0x10, "vertexDesc offset");
+
+    struct IndexBuffer
+    {
+        ID3D11Buffer* buffer;  // 00
+    };
+
+    struct InstanceBuffer
+    {
+        ID3D11Buffer* buffer;  // 00
+    };
+
+    struct DynamicTriShape
+    {
+        ID3D11Buffer* vertexBuffer;  // 00
+        ID3D11Buffer* indexBuffer;   // 08
+        std::uint64_t vertexDesc;    // 10
+        std::uint32_t dataOffset;    // 18
+    };
+    static_assert(offsetof(DynamicTriShape, indexBuffer) == 0x08, "indexBuffer offset");
+    static_assert(offsetof(DynamicTriShape, vertexDesc) == 0x10, "vertexDesc offset");
+    static_assert(offsetof(DynamicTriShape, dataOffset) == 0x18, "dataOffset offset");
+
+    struct LineShape
+    {
+        ID3D11Buffer* vertexBuffer;  // 00
+        ID3D11Buffer* indexBuffer;   // 08
+        std::uint64_t vertexDesc;    // 10
+    };
+    static_assert(offsetof(LineShape, indexBuffer) == 0x08, "indexBuffer offset");
+    static_assert(offsetof(LineShape, vertexDesc) == 0x10, "vertexDesc offset");
+
+    struct DynamicLineShape
+    {
+        ID3D11Buffer* vertexBuffer;  // 00
+        ID3D11Buffer* indexBuffer;   // 08
+        std::uint64_t vertexDesc;    // 10
+        std::uint32_t dataOffset;    // 18
+    };
+    static_assert(offsetof(DynamicLineShape, indexBuffer) == 0x08, "indexBuffer offset");
+    static_assert(offsetof(DynamicLineShape, vertexDesc) == 0x10, "vertexDesc offset");
+    static_assert(offsetof(DynamicLineShape, dataOffset) == 0x18, "dataOffset offset");
 
     class Renderer
     {
     public:
         void* MapDynamicBuffer(std::uint32_t a_size, std::uint32_t* a_offset);
-        void  DrawParticleShaderDynamicTriShape(const void* a_vertexData, std::uint32_t a_vertexCount);
+        void DrawIndexedTriangleList(TriShape* a_shape, std::uint32_t a_startIndex, std::uint32_t a_triangleCount);
+        void DrawIndexedTriangleListWithIndexBuffer(TriShape* a_shape, std::uint32_t a_startIndex,
+                                                    std::uint32_t a_triangleCount, IndexBuffer* a_indexBuffer);
+        void DrawIndexedInstancedTriangles(TriShape* a_shape, std::uint32_t a_startIndex,
+                                           std::uint32_t a_triangleCount, std::uint32_t a_instanceCount,
+                                           std::uint64_t a_vertexDesc, InstanceBuffer* a_instanceBuffer);
+        void DrawIndexedTriangleListDynamicStreamFromShape(DynamicTriShape* a_shape, void* a_unused,
+                                                           std::uint32_t a_startIndex, std::uint32_t a_triangleCount);
+        void DrawTriangleListWithDynamicStream(DynamicTriShape* a_shape, void*, std::uint32_t a_startIndex,
+                                               std::uint32_t a_triangleCount, std::uint32_t a_dynamicOffset);  // compared: 0x100c850
+        void DrawParticleShaderDynamicTriShape(const void* a_vertexData, std::uint32_t a_vertexCount);
+        void DrawStripParticles(const void* a_vertexData, std::uint32_t a_vertexCount,
+                                 const void* a_indexData, std::uint32_t a_indexCount);
+        void DrawLines(LineShape* a_shape, std::uint32_t a_lineCount);
+        void DrawDynamicLines(DynamicLineShape* a_shape, std::uint32_t a_startIndex, std::uint32_t a_lineCount);
+        void DrawLinesDynamicStream(LineShape* a_shape, std::uint32_t a_dynamicOffset,
+                                    std::uint32_t a_startIndex, std::uint32_t a_lineCount);
     };
 }

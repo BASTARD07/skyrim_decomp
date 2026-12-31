@@ -13,7 +13,7 @@
       "_CL_"
     ],
     "hosts": {
-      "mac-wine": {
+      "homelab-wine": {
         "command_flags": [
           "/nologo",
           "/c",
@@ -28,11 +28,12 @@
           "reconstruction",
           "/showIncludes"
         ],
-        "object_sha256": "e03ec18a7da8391b9990ed14e5b5c2f9cf857d004bd515ab83f2e96734b313db",
+        "object_sha256": "e7746a41943d560c90b29584470361fdafe5fc8581b5e5685de3cf47d46edfcb",
         "opened_equals_closure": true,
         "repository_files_opened": [
           "reconstruction/bscore/BSTArray_3aa130.h",
           "reconstruction/gamebryo/nimain/NiAVObject_1d4ae0.h",
+          "reconstruction/gamebryo/nimain/NiRTTI_805e0.h",
           "reconstruction/skyrim_shared/forms/BGSDestructibleObjectForm.h",
           "reconstruction/skyrim_shared/forms/BGSDestructibleObjectForm_1d4760.h",
           "reconstruction/skyrim_shared/forms/BGSDestructibleObjectForm_1d49c0.cpp",
@@ -42,18 +43,18 @@
     }
   },
   "ci_confirmation": {
-    "base_sha": "6b4c07f2b6007300bb46e139f126e280377d4d79",
+    "base_sha": "4ac2ce96242b2a9a9824fd630a7dd6dc8c4c7484",
     "build_id": "sse-steam-1-7-104",
     "compiler_pins_sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf",
     "conclusion": "success",
     "event": "pull_request",
     "first_host": {
-      "host_id": "mac-wine",
+      "host_id": "homelab-wine",
       "loader": "wine",
-      "machine": "maintainer-mac",
-      "os": "macos"
+      "machine": "homelab-podman",
+      "os": "linux"
     },
-    "head_sha": "6bf59c128283448293c92fe2f5b6f33a7720dde9",
+    "head_sha": "be2668301e980efbfb954feca3fff9e6a8d225df",
     "host_id": "github-windows-native",
     "job": "hash",
     "kind": "pr-check-hash",
@@ -66,10 +67,10 @@
     "recipe_sha256": "1698d9007b615136ca0b49cc9429352698c68e3ff6b29a322f01b867d3d843d2",
     "result": "hash-match",
     "run_attempt": 1,
-    "run_id": 53019403680,
+    "run_id": 53034741285,
     "rva": "0x1d49c0",
     "schema": 2,
-    "source_sha256": "ce90fad91795c3967dd8530fb58aaeb3491931dcbde8f181c97c6cb33ba889e8",
+    "source_sha256": "fcb52827193fb62e1d0c58d07092ddb617683c16303278c3e016140ec9a96869",
     "status": "pass",
     "symbols": [
       "?CollectDebrisNodes@BGSDestructibleObjectForm_1d49c0@@QEAAXPEAVNiAVObject@@IAEAV?$BSTArray@PEAVBSRangeNode@@VBSTArrayHeapAllocator@@@@@Z"
@@ -98,14 +99,14 @@
   "reproduction": "Compile with the pinned recipe and compare with tools/verifier/attempt on a registered first host; the second host is the pr-check.yml hash job of the recorded run, which compiles the same source and checks the published target hashes.",
   "runs": [
     {
-      "compared_on": "mac-wine",
-      "compiled_on": "mac-wine",
+      "compared_on": "homelab-wine",
+      "compiled_on": "homelab-wine",
       "report": {
         "acceptance": "not-evaluated",
         "candidate": {
           "code_section_sha256": "cb37c7249d0b79a43e313ecf3b8edd1854bf4f9ab492b4ef061d9507ab9d0667",
           "code_sections": 2,
-          "object_sha256": "e03ec18a7da8391b9990ed14e5b5c2f9cf857d004bd515ab83f2e96734b313db"
+          "object_sha256": "e7746a41943d560c90b29584470361fdafe5fc8581b5e5685de3cf47d46edfcb"
         },
         "comparator": {
           "source_sha256": "6bf71d89b21ea1da2659302269501becec45984942f017f52a1b71d339d08e46",
@@ -183,7 +184,7 @@
         "result": "pass",
         "source": {
           "path": "reconstruction/skyrim_shared/forms/BGSDestructibleObjectForm_1d49c0.cpp",
-          "source_revision": "ce90fad91795c3967dd8530fb58aaeb3491931dcbde8f181c97c6cb33ba889e8"
+          "source_revision": "fcb52827193fb62e1d0c58d07092ddb617683c16303278c3e016140ec9a96869"
         },
         "symbol_map_sha256": "8fe9783ee3f398e26adfc8935b20119c198305df7b3ab721c7b35ae424e5e916",
         "target": {
@@ -196,11 +197,12 @@
   ],
   "source": {
     "compiled": "reconstruction/skyrim_shared/forms/BGSDestructibleObjectForm_1d49c0.cpp",
-    "digest": "ce90fad91795c3967dd8530fb58aaeb3491931dcbde8f181c97c6cb33ba889e8",
+    "digest": "fcb52827193fb62e1d0c58d07092ddb617683c16303278c3e016140ec9a96869",
     "digest_method": "tu-sha256-v2",
     "translation_unit": [
       "reconstruction/bscore/BSTArray_3aa130.h",
       "reconstruction/gamebryo/nimain/NiAVObject_1d4ae0.h",
+      "reconstruction/gamebryo/nimain/NiRTTI_805e0.h",
       "reconstruction/skyrim_shared/forms/BGSDestructibleObjectForm.h",
       "reconstruction/skyrim_shared/forms/BGSDestructibleObjectForm_1d4760.h",
       "reconstruction/skyrim_shared/forms/BGSDestructibleObjectForm_1d49c0.cpp",

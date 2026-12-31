@@ -1,7 +1,7 @@
+// Code origin: original reconstruction from the pinned image listing, with names from the included header.
 // Source exposure: mixed (names and declarations from community headers; the listing of the pinned
 // image).
-// Adapted bodies: none (write "none" when attempt prints no "origin advice" line;
-// otherwise name each adapted body, its upstream file, revision and licence).
+// Adapted bodies: none.
 // 0x315990 BGSAcousticSpace::InitializeData
 #include "BGSAcousticSpace.h"
 

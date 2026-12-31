@@ -26,27 +26,34 @@
           "/Gy",
           "/showIncludes"
         ],
-        "object_sha256": "57001e72940b596b188c4ce23700fb395cb5648f5aea2f4c1d0d16718b749020",
+        "object_sha256": "b1b883fe62b4bbd871a45608620320438b24b90c10a94eb29b23bfabe37ed8a4",
         "opened_equals_closure": true,
         "repository_files_opened": [
+          "reconstruction/bsaudio/BSSoundHandle_164a40.h",
           "reconstruction/bscore/BSReadWriteLock.h",
+          "reconstruction/bscore/BSSimpleList_183090.h",
+          "reconstruction/bscore/BSSpinLock.h",
           "reconstruction/bscore/BSTEventSink.h",
+          "reconstruction/bscore/BSTSmartPointer_194880.h",
+          "reconstruction/bscore/MemoryManager.h",
           "reconstruction/gamebryo/nianimation/IAnimationGraphManagerHolder_194880.h",
-          "reconstruction/gamebryo/nimain/NiPoint3_f23b90.h",
-          "reconstruction/skyrim_shared/forms/BaseFormComponent.h",
-          "reconstruction/skyrim_shared/forms/ExtraDataList_1e1fd0.h",
-          "reconstruction/skyrim_shared/forms/TESForm.h",
-          "reconstruction/skyrim_shared/refs/BSHandleRefObject.h",
-          "reconstruction/skyrim_shared/refs/BSPointerHandleLookup.h",
+          "reconstruction/gamebryo/nimain/NiObject_150ed00.h",
+          "reconstruction/gamebryo/nimain/NiPointer_194880.h",
+          "reconstruction/gamebryo/nimain/NiTransform_73c5c0.h",
+          "reconstruction/skyrim_shared/extradata/ExtraDataList_2ff700.h",
+          "reconstruction/skyrim_shared/forms/TESForm_2e1810.h",
+          "reconstruction/skyrim_shared/refs/BSPointerHandle_194880.h",
           "reconstruction/skyrim_shared/refs/FreeFunction_7f8780.cpp",
           "reconstruction/skyrim_shared/refs/FreeFunction_7f8780.h",
-          "reconstruction/skyrim_shared/refs/TESObjectREFR_2e6f30.h"
+          "reconstruction/skyrim_shared/refs/OBJ_REFR_2e1810.h",
+          "reconstruction/skyrim_shared/refs/Projectile_7e1e60.h",
+          "reconstruction/skyrim_shared/refs/TESObjectREFR_194880.h"
         ]
       }
     }
   },
   "ci_confirmation": {
-    "base_sha": "5d307461573c7908ea5bbf95d146e558a07621a0",
+    "base_sha": "decf8e16b1114745f1f52a5431e411ddfbe1e08e",
     "build_id": "sse-steam-1-7-104",
     "compiler_pins_sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf",
     "conclusion": "success",
@@ -57,7 +64,7 @@
       "machine": "homelab-podman",
       "os": "linux"
     },
-    "head_sha": "21da7de2eef41d440b150a78c11ac76da860cd86",
+    "head_sha": "da5e6bf1b2cc043bcc7e9fb38dea4867cf1d74e6",
     "host_id": "github-windows-native",
     "job": "hash",
     "kind": "pr-check-hash",
@@ -70,10 +77,10 @@
     "recipe_sha256": "923a7ef7ea6d9792a66669014f059f40af29e111b065f2ae6b0a6835d7f4e838",
     "result": "hash-match",
     "run_attempt": 1,
-    "run_id": 52897243518,
+    "run_id": 53048015473,
     "rva": "0x7f8780",
     "schema": 2,
-    "source_sha256": "e48f36a93ff22404f31c5fb9c53ee250bf8c019d073b5514a483d89684fb4966",
+    "source_sha256": "f52cab6a7329bd54b9c5324a323d4b885a9744510821f8cbc05ec57977ebef92",
     "status": "pass",
     "symbols": [
       "?Function7f8780@@YAIPEAXAEBV?$BSPointerHandle@VProjectile@@@@@Z"
@@ -109,7 +116,7 @@
         "candidate": {
           "code_section_sha256": "1dc837aa2b0f310cf9bdcbb189edc95892d5d836342ef9f6d1732a4286b10da1",
           "code_sections": 3,
-          "object_sha256": "57001e72940b596b188c4ce23700fb395cb5648f5aea2f4c1d0d16718b749020"
+          "object_sha256": "b1b883fe62b4bbd871a45608620320438b24b90c10a94eb29b23bfabe37ed8a4"
         },
         "comparator": {
           "source_sha256": "6bf71d89b21ea1da2659302269501becec45984942f017f52a1b71d339d08e46",
@@ -200,7 +207,7 @@
         "result": "pass",
         "source": {
           "path": "reconstruction/skyrim_shared/refs/FreeFunction_7f8780.cpp",
-          "source_revision": "e48f36a93ff22404f31c5fb9c53ee250bf8c019d073b5514a483d89684fb4966"
+          "source_revision": "f52cab6a7329bd54b9c5324a323d4b885a9744510821f8cbc05ec57977ebef92"
         },
         "symbol_map_sha256": "d0c211facfd58e6623999eb156ec9313f768755c7d324eb7d985fb43f9b6fe39",
         "target": {
@@ -213,21 +220,28 @@
   ],
   "source": {
     "compiled": "reconstruction/skyrim_shared/refs/FreeFunction_7f8780.cpp",
-    "digest": "e48f36a93ff22404f31c5fb9c53ee250bf8c019d073b5514a483d89684fb4966",
+    "digest": "f52cab6a7329bd54b9c5324a323d4b885a9744510821f8cbc05ec57977ebef92",
     "digest_method": "tu-sha256-v2",
     "translation_unit": [
+      "reconstruction/bsaudio/BSSoundHandle_164a40.h",
       "reconstruction/bscore/BSReadWriteLock.h",
+      "reconstruction/bscore/BSSimpleList_183090.h",
+      "reconstruction/bscore/BSSpinLock.h",
       "reconstruction/bscore/BSTEventSink.h",
+      "reconstruction/bscore/BSTSmartPointer_194880.h",
+      "reconstruction/bscore/MemoryManager.h",
       "reconstruction/gamebryo/nianimation/IAnimationGraphManagerHolder_194880.h",
-      "reconstruction/gamebryo/nimain/NiPoint3_f23b90.h",
-      "reconstruction/skyrim_shared/forms/BaseFormComponent.h",
-      "reconstruction/skyrim_shared/forms/ExtraDataList_1e1fd0.h",
-      "reconstruction/skyrim_shared/forms/TESForm.h",
-      "reconstruction/skyrim_shared/refs/BSHandleRefObject.h",
-      "reconstruction/skyrim_shared/refs/BSPointerHandleLookup.h",
+      "reconstruction/gamebryo/nimain/NiObject_150ed00.h",
+      "reconstruction/gamebryo/nimain/NiPointer_194880.h",
+      "reconstruction/gamebryo/nimain/NiTransform_73c5c0.h",
+      "reconstruction/skyrim_shared/extradata/ExtraDataList_2ff700.h",
+      "reconstruction/skyrim_shared/forms/TESForm_2e1810.h",
+      "reconstruction/skyrim_shared/refs/BSPointerHandle_194880.h",
       "reconstruction/skyrim_shared/refs/FreeFunction_7f8780.cpp",
       "reconstruction/skyrim_shared/refs/FreeFunction_7f8780.h",
-      "reconstruction/skyrim_shared/refs/TESObjectREFR_2e6f30.h"
+      "reconstruction/skyrim_shared/refs/OBJ_REFR_2e1810.h",
+      "reconstruction/skyrim_shared/refs/Projectile_7e1e60.h",
+      "reconstruction/skyrim_shared/refs/TESObjectREFR_194880.h"
     ]
   },
   "submitter": "unwit1",

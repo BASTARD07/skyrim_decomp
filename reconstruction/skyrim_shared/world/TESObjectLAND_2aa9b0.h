@@ -5,7 +5,10 @@
 // NiPoint3, NiPoint3::x, NiPoint3::y, NiPoint3::z, OBJ_LAND, flags, data: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // TESObjectLAND::Function2aa9b0, TESObjectLAND::Function2aeef0, LandReadBuffer, unk00, unk08, unk10, unk18, unk20, unk28, point, unk3C, unk40, unk48, a_source, a_buffer, a_kind, scratch, kFlagLoaded: GUESS(low)
 // TESForm: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); this class and the types declared with it are labelled in the included skyrim_shared/forms/TESForm.h
+// Adapted bodies: none in this header. The point operations are in gamebryo/nimain/NiPoint3_2dfa60.h, credited there.
 #pragma once
+
+#include "../../gamebryo/nimain/NiPoint3_2dfa60.h"
 
 #include <cstddef>
 #include <cstdint>
@@ -16,13 +19,6 @@ class TESFile;
 struct OBJ_LAND
 {
     std::uint32_t flags;  // 0
-};
-
-struct NiPoint3
-{
-    float x{ 0.0f };  // 0
-    float y{ 0.0f };  // 4
-    float z{ 0.0f };  // 8
 };
 
 // Scratch space the reader fills; only its point starts out cleared.

@@ -1,0 +1,204 @@
+{
+  "build": {
+    "added_flags": [
+      "/showIncludes"
+    ],
+    "claim": "Build facts are self-reported by each compile host (tools/verifier/unit_build.py build record). tools/check.py verifies only that they are present and consistent with the runs and the translation unit.",
+    "cleared_environment": [
+      "CL",
+      "EXTERNAL_INCLUDE",
+      "INCLUDE",
+      "LIB",
+      "LIBPATH",
+      "_CL_"
+    ],
+    "hosts": {
+      "homelab-wine": {
+        "command_flags": [
+          "/nologo",
+          "/c",
+          "/O2",
+          "/MD",
+          "/GS-",
+          "/EHsc",
+          "/GR",
+          "/fp:precise",
+          "/Gy",
+          "/Ireconstruction",
+          "/showIncludes"
+        ],
+        "object_sha256": "a173e99f917f37d39bc152fd6a22e0097ad4e20a0ab8fbe0d83693dff2a24a39",
+        "opened_equals_closure": true,
+        "repository_files_opened": [
+          "reconstruction/bscore/BSFixedString.h",
+          "reconstruction/skyrim/controls/InputEvent_961dd0.h",
+          "reconstruction/skyrim/interface/IMenu.h",
+          "reconstruction/skyrim/interface/LockpickingMenu_94d700.cpp",
+          "reconstruction/skyrim/interface/LockpickingMenu_94d700.h",
+          "reconstruction/skyrim/interface/LockpickingMenu_94d7d0.h"
+        ]
+      }
+    }
+  },
+  "ci_confirmation": {
+    "base_sha": "da37b17f147b4f419924968f9818709faaf53786",
+    "build_id": "sse-steam-1-7-104",
+    "compiler_pins_sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf",
+    "conclusion": "success",
+    "event": "pull_request",
+    "first_host": {
+      "host_id": "homelab-wine",
+      "loader": "wine",
+      "machine": "homelab-podman",
+      "os": "linux"
+    },
+    "head_sha": "1af95e254674fa1f25fd7c657f1641cb9c6f2682",
+    "host_id": "github-windows-native",
+    "job": "hash",
+    "kind": "pr-check-hash",
+    "layout_sha256": "04e0e99c3a8e3161c4c983a31223820683787431ef241eb0a4e96239f1ced471",
+    "loader": "native",
+    "machine": "github-hosted-windows",
+    "map_status": "pass",
+    "normalized_sha256": "51f2e4ab2fe156cb706907ad68b4055d68533e230d1ee0fd097ca1d5454d003a",
+    "os": "windows",
+    "recipe_sha256": "b1119bb6d7e96bcd776dd4e4ac598fb74441d25e055ecd1c733a71482655bcfc",
+    "result": "hash-match",
+    "run_attempt": 1,
+    "run_id": 53037137710,
+    "rva": "0x94d700",
+    "schema": 2,
+    "source_sha256": "cccd998323fb723f9d2e1b0ee71bd66d88fbe0524f8ad47aca6dc7b4e5ba39ac",
+    "status": "pass",
+    "symbols": [
+      "?ProcessThumbstick@LockpickingMenu_94d700@@UEAA_NPEAVThumbstickEvent_94d700@@@Z"
+    ],
+    "target": {
+      "extraction": "linked-reference-inference",
+      "layout_sha256": "04e0e99c3a8e3161c4c983a31223820683787431ef241eb0a4e96239f1ced471",
+      "normalized_sha256": "51f2e4ab2fe156cb706907ad68b4055d68533e230d1ee0fd097ca1d5454d003a",
+      "rva": 9754368,
+      "size": 196
+    },
+    "toolset": "MATCH",
+    "unit": "reconstruction/skyrim/interface/LockpickingMenu_94d700.cpp",
+    "workflow": ".github/workflows/pr-check.yml"
+  },
+  "drafter_model": "claude-opus-5-6, claude-sonnet-5-6 and claude-haiku-5-5",
+  "function_id": "sse-steam-1-7-104-0x94d700",
+  "match_record_schema": 2,
+  "notes": [
+    "Second host: the pr-check hash job (target-hash commitments, no game bytes in CI); the first host's comparator report is verbatim."
+  ],
+  "recipe": {
+    "path": "reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json",
+    "sha256": "b1119bb6d7e96bcd776dd4e4ac598fb74441d25e055ecd1c733a71482655bcfc"
+  },
+  "reproduction": "Compile with the pinned recipe and compare with tools/verifier/attempt on a registered first host; the second host is the pr-check.yml hash job of the recorded run, which compiles the same source and checks the published target hashes.",
+  "runs": [
+    {
+      "compared_on": "homelab-wine",
+      "compiled_on": "homelab-wine",
+      "report": {
+        "acceptance": "not-evaluated",
+        "candidate": {
+          "code_section_sha256": "5c3161fb88cb5b48c13a68eaec44bb7d025b7495329dffb49bfc03544b9365d2",
+          "code_sections": 1,
+          "object_sha256": "a173e99f917f37d39bc152fd6a22e0097ad4e20a0ab8fbe0d83693dff2a24a39"
+        },
+        "comparator": {
+          "source_sha256": "6bf71d89b21ea1da2659302269501becec45984942f017f52a1b71d339d08e46",
+          "version": "0.6.1-runtime"
+        },
+        "contract_version": 2,
+        "coverage": {
+          "aliases_declared": [],
+          "code_bytes_by_reference": 24,
+          "code_bytes_exact": 172,
+          "code_bytes_total": 196,
+          "eh": {
+            "bytes": 12,
+            "handlers": {},
+            "int_fields": 0,
+            "ref_fields": 0,
+            "structures": {},
+            "type_names_compared": 0
+          },
+          "funclet_bytes_by_reference": 0,
+          "funclet_bytes_exact": 0,
+          "funclet_bytes_total": 0,
+          "funclet_end_evidence": {},
+          "funclet_ranges": [],
+          "funclet_sections": 0,
+          "relocations_by_type": {
+            "REL32": 6
+          },
+          "self_rva_fields": 0,
+          "unwind": "covered",
+          "unwind_bytes_exact": 12,
+          "unwind_chained_entries": 0,
+          "unwind_entries": 1
+        },
+        "detail": "all contract v2 checks passed",
+        "function": {
+          "build_id": "sse-steam-1-7-104",
+          "rva": 9754368,
+          "size": 196,
+          "symbol": "?ProcessThumbstick@LockpickingMenu_94d700@@UEAA_NPEAVThumbstickEvent_94d700@@@Z"
+        },
+        "reason": "all-checks-passed",
+        "recipe": {
+          "compiler_binary_sha256": "5d118b3d66dd574616ea5be3b74d20793a4f37a0fa067cf09c52388a8c492e7e",
+          "compiler_version": "19.16.27054 for x64 (toolset dir 14.16.27023, VS 2017 15.9.85 manifest)",
+          "flags": [
+            "/nologo",
+            "/c",
+            "/O2",
+            "/MD",
+            "/GS-",
+            "/EHsc",
+            "/GR",
+            "/fp:precise",
+            "/Gy",
+            "/Ireconstruction"
+          ],
+          "recipe_sha256": "b1119bb6d7e96bcd776dd4e4ac598fb74441d25e055ecd1c733a71482655bcfc"
+        },
+        "report_schema": 1,
+        "result": "pass",
+        "source": {
+          "path": "reconstruction/skyrim/interface/LockpickingMenu_94d700.cpp",
+          "source_revision": "cccd998323fb723f9d2e1b0ee71bd66d88fbe0524f8ad47aca6dc7b4e5ba39ac"
+        },
+        "symbol_map_sha256": "9a5754aab5af8c9df963d12d249c5afe2435385079b56d2fd81022d9b2d2f4cc",
+        "target": {
+          "expected_image_sha256": "846efccf0c1374d71f892907f46549560f2fcb0a75cb87a3eed438baa0f1402f",
+          "image_sha256": "846efccf0c1374d71f892907f46549560f2fcb0a75cb87a3eed438baa0f1402f"
+        },
+        "task_id": "sse-steam-1-7-104-0x94d700"
+      }
+    }
+  ],
+  "source": {
+    "compiled": "reconstruction/skyrim/interface/LockpickingMenu_94d700.cpp",
+    "digest": "cccd998323fb723f9d2e1b0ee71bd66d88fbe0524f8ad47aca6dc7b4e5ba39ac",
+    "digest_method": "tu-sha256-v2",
+    "translation_unit": [
+      "reconstruction/bscore/BSFixedString.h",
+      "reconstruction/skyrim/controls/InputEvent_961dd0.h",
+      "reconstruction/skyrim/interface/IMenu.h",
+      "reconstruction/skyrim/interface/LockpickingMenu_94d700.cpp",
+      "reconstruction/skyrim/interface/LockpickingMenu_94d700.h",
+      "reconstruction/skyrim/interface/LockpickingMenu_94d7d0.h"
+    ]
+  },
+  "submitter": "unwit1",
+  "symbol_map": {
+    "path": "reports/sse-steam-1-7-104/unit-symbols/9a5754aab5af8c9df963d12d249c5afe2435385079b56d2fd81022d9b2d2f4cc.json",
+    "sha256": "9a5754aab5af8c9df963d12d249c5afe2435385079b56d2fd81022d9b2d2f4cc"
+  },
+  "toolchain_pin": {
+    "path": "tools/verifier/pinned.sha256",
+    "sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf"
+  }
+}

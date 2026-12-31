@@ -1,4 +1,4 @@
-// Source exposure: mixed (the pinned image listing; through hkpCdBody_b3fce0.h, the sources named there).
+// Source exposure: mixed (the pinned image listing; through bshavok/hkpCdBody_b3fce0.h, the sources named there).
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
 // SetReference, MakeOwner, SetSize, SetSub, SetAdd, SetMul, SetSizeUninitialized, IsOk, NumQuads, kOwnsData, data, size, flags, AllocateElements, FreeElements: GUESS(low); offsets and sizes are from the listing
@@ -28,7 +28,8 @@ public:
 
     static constexpr std::int32_t kOwnsData = static_cast<std::int32_t>(0x80000000);
 
-    std::int32_t NumQuads() const { return (size + 3) >> 2; }
+    // Number of four-lane vectors needed for all the elements.
+    inline std::int32_t NumQuads() const { return (size + 3) >> 2; }
 
     hkVector4*   data;   // 00
     std::int32_t size;   // 08

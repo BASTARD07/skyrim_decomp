@@ -1,11 +1,11 @@
-// Source exposure: mixed (community declarations; CrashLogger PDB names; the pinned image listing).
+// Source exposure: mixed (Fallout 3 sibling resemblance only, source not opened; community declarations; CrashLogger PDB names; the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing; names as labelled below.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // BSFadeNode, NiAVObject, NiTimeController, NiControllerManager, NiControllerSequence, NiTextKeyExtraData: EXE_RTTI
 // NiRTTI, BSFixedString, GetRTTI, baseRTTI, name, controllers, textKeys, GetSequenceByName, stringMap: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // CRC32Calculator, SizeOf64: CRASHLOGGER_PDB(59818@2026.10.24)
 // NiRTTI_NiControllerManager: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) OBSERVED; the RTTI object the manager's GetRTTI returns, bound by position
-// Function224830, SequenceKey, SequenceTable, SequenceEntry, Lookup, IsKindOf, keyCount, keyList, entryData, tableCapacity, tableSentinel, tableEntries, link, value, key, found, hash, entry, manager, animSequence, top, sequenceName, keyPrefix, prefixLength, rtti, wanted, i, lookupKey, handle, NiTextKey, time, text, Slot00, Slot01, gap00, gap08, gap10, gap20, gap28, gap40, gap48, gap74, gap80, gap90, gapA0, gapC, gap14, out: GUESS(low)
+// Function224830, SequenceKey, SequenceTable, SequenceEntry, Lookup, IsKindOf, keyCount, keyList, entryData, tableCapacity, tableSentinel, tableEntries, link, value, key, found, hash, entry, manager, animSequence, top, sequenceName, keyPrefix, prefixLength, rtti, wanted, i, lookupKey, handle, NiTextKey, time, text, Slot01, gap00, gap08, gap10, gap20, out: GUESS(low)
 // Adapted bodies: none taken; resemblance only: NiTimeController::IsKindOf (momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_00680000_o2.cpp:33842, CC0-1.0), written independently; the sibling body was not opened.
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_00680000_o2.cpp:33842 (a runtime type chain walk)
 #pragma once
@@ -13,6 +13,8 @@
 #include <cstddef>
 #include <cstdint>
 #include <cstring>
+
+#include "NiRTTI_805e0.h"
 
 class BSFixedString
 {
@@ -44,14 +46,6 @@ class CRC32Calculator
 {
 public:
     static void SizeOf64(std::uint32_t& hash, std::uint64_t value);
-};
-
-class NiRTTI
-{
-public:
-    const char*   name;
-    // 08
-    const NiRTTI* baseRTTI;
 };
 
 class NiTimeController

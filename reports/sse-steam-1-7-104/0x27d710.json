@@ -27,7 +27,7 @@
           "/Ireconstruction",
           "/showIncludes"
         ],
-        "object_sha256": "d6acee27bb221bd3d2ce60d19af918ea7a227676d516d740ecd2fb98d256710f",
+        "object_sha256": "6fa816bbab51b8c38544de398506fedb0ec225533d0a808299cb9507eaa0e88d",
         "opened_equals_closure": true,
         "repository_files_opened": [
           "reconstruction/bscore/BSScrapArray.h",
@@ -38,7 +38,7 @@
     }
   },
   "ci_confirmation": {
-    "base_sha": "1aeb9a0edf24dc64a566cf2d86e3864c45d406f5",
+    "base_sha": "7a28b40ba5e8349a90b9289e3265664c0aff2f58",
     "build_id": "sse-steam-1-7-104",
     "compiler_pins_sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf",
     "conclusion": "success",
@@ -49,7 +49,7 @@
       "machine": "maintainer-mac",
       "os": "macos"
     },
-    "head_sha": "e0b097ec3bf885078a491d4af50c105580030435",
+    "head_sha": "ef5191f7d61b908aa82b4057196bf829ba845a78",
     "host_id": "github-windows-native",
     "job": "hash",
     "kind": "pr-check-hash",
@@ -62,10 +62,10 @@
     "recipe_sha256": "b1119bb6d7e96bcd776dd4e4ac598fb74441d25e055ecd1c733a71482655bcfc",
     "result": "hash-match",
     "run_attempt": 1,
-    "run_id": 53021404903,
+    "run_id": 53045756831,
     "rva": "0x27d710",
     "schema": 2,
-    "source_sha256": "d01b98ce0bb9553a4ef35b45dc1212de10e386718d827cd9099c8f4dbfcf00bc",
+    "source_sha256": "fe5683ed49873c897204ef242dc890f07636ef549a1decb37c6ca221cc999577",
     "status": "pass",
     "symbols": [
       "??0TESObjectARMO@@QEAA@XZ"
@@ -101,7 +101,7 @@
         "candidate": {
           "code_section_sha256": "eb2f6b4829c4ac91f3fd37769a1315767024751fd96ed2066216d34134477a34",
           "code_sections": 17,
-          "object_sha256": "d6acee27bb221bd3d2ce60d19af918ea7a227676d516d740ecd2fb98d256710f"
+          "object_sha256": "6fa816bbab51b8c38544de398506fedb0ec225533d0a808299cb9507eaa0e88d"
         },
         "comparator": {
           "source_sha256": "6bf71d89b21ea1da2659302269501becec45984942f017f52a1b71d339d08e46",
@@ -239,7 +239,7 @@
         "result": "pass",
         "source": {
           "path": "reconstruction/skyrim_shared/forms/TESObjectARMO_27d710.cpp",
-          "source_revision": "d01b98ce0bb9553a4ef35b45dc1212de10e386718d827cd9099c8f4dbfcf00bc"
+          "source_revision": "fe5683ed49873c897204ef242dc890f07636ef549a1decb37c6ca221cc999577"
         },
         "symbol_map_sha256": "3c416e90bed11c79c583f420ef5055e54a40f17045c93aa877989cf65142c943",
         "target": {
@@ -252,7 +252,7 @@
   ],
   "source": {
     "compiled": "reconstruction/skyrim_shared/forms/TESObjectARMO_27d710.cpp",
-    "digest": "d01b98ce0bb9553a4ef35b45dc1212de10e386718d827cd9099c8f4dbfcf00bc",
+    "digest": "fe5683ed49873c897204ef242dc890f07636ef549a1decb37c6ca221cc999577",
     "digest_method": "tu-sha256-v2",
     "translation_unit": [
       "reconstruction/bscore/BSScrapArray.h",
