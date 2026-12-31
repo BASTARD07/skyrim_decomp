@@ -7749,18 +7749,28 @@ class Bot:
                 and self.rules_moved(pr['number'], pr['headRefOid']))
 
     def units_ci_never_saw(self, head, state, units):
-        """The units with a function that the finished CI run has no row for, because main got the unit after the branch.
+        """The units with a function that the finished CI run has no row for, because main moved after the branch did.
 
         The bot's own tree has today's main, so it finds accepted functions there that the PR's change reaches and that
-        a run of the older branch could not compile. No row is no mismatch: a run of a newer head has one."""
+        a run of the older branch could not know about: main got the unit since, or a header of main now includes one
+        that the PR changes. No row is no mismatch: a run of a newer head has one."""
         ci = state.get('ci') or {}
         seen = ci.get('map')
         if not seen or ci.get('skipped') or self.dry_run:
             return []
-        return [cpp for cpp, rvas in sorted(units.items()) if any(str(r) not in seen for r in rvas)
-                and (self.tree / cpp).is_file()
-                and self.run(['git', 'cat-file', '-e', f'{head}^{{commit}}'], check=False).returncode == 0
-                and self.run(['git', 'cat-file', '-e', f'{head}:{cpp}'], check=False).returncode]
+        missing = [cpp for cpp, rvas in sorted(units.items()) if any(str(r) not in seen for r in rvas)
+                   and (self.tree / cpp).is_file()]
+        if not missing or self.run(['git', 'cat-file', '-e', f'{head}^{{commit}}'], check=False).returncode:
+            return []
+        return [cpp for cpp in missing if not self.same_sources(head, cpp)]
+
+    def same_sources(self, head, cpp):
+        """True when every file the unit compiles from in the bot's tree has the same bytes at `head`."""
+        names = sorted(check_source_digest.fresh_closure(self.tree, cpp))
+        listed = self.run(['git', 'ls-tree', '-r', '-z', head, '--', *names]).stdout.decode().split('\0')
+        at_head = {name: meta.split()[2] for meta, name in (row.split('\t', 1) for row in listed if row)}
+        here = self.run(['git', 'hash-object', '--no-filters', '--', *(str(self.tree / n) for n in names)]).stdout
+        return [at_head.get(n) for n in names] == here.decode().split()
 
     def refresh_base(self, number, head):
         """True when main was merged into the PR's branch, which gives CI a new head and a current base."""
