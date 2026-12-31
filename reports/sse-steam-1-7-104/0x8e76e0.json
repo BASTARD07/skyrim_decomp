@@ -28,7 +28,7 @@
           "reconstruction",
           "/showIncludes"
         ],
-        "object_sha256": "59afb53e98b97cfbde58ed43cfa81182f96794bea72e26c84ece686ae9b6fdef",
+        "object_sha256": "c2a56ead8699ccf2089087e3bcae6e061cdce39d0dabded7dac4ebb06fdecda5",
         "opened_equals_closure": true,
         "repository_files_opened": [
           "reconstruction/bscore/BSScrapArrayAllocator.h",
@@ -43,7 +43,7 @@
     }
   },
   "ci_confirmation": {
-    "base_sha": "8fcf844a9df5043f6be8b9d0a74677593f17ed1e",
+    "base_sha": "8b2a907fead456285ff29ecc7af6e191d5ddd4b9",
     "build_id": "sse-steam-1-7-104",
     "compiler_pins_sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf",
     "conclusion": "success",
@@ -54,7 +54,7 @@
       "machine": "maintainer-mac",
       "os": "macos"
     },
-    "head_sha": "47fa5fd838e20e9b8b4544155c920261318d9c36",
+    "head_sha": "c7ff7737582e59999a276f1f1541b35460eb6252",
     "host_id": "github-windows-native",
     "job": "hash",
     "kind": "pr-check-hash",
@@ -67,10 +67,10 @@
     "recipe_sha256": "d3b77ebfa44411a6c999e79068c1f0b70b8c41803da5a354f306ee41714b3217",
     "result": "hash-match",
     "run_attempt": 1,
-    "run_id": 53010932373,
+    "run_id": 53036638183,
     "rva": "0x8e76e0",
     "schema": 2,
-    "source_sha256": "0fb0ddd0b313bfd253eca860a08b9352fdb76ddab4ade9c58f6c92fba63bad90",
+    "source_sha256": "4f5ea2fef2b263b5fbb8d883a54f3ddd8c1c5d82c0c05e6cc014930a1a4ec2a5",
     "status": "pass",
     "symbols": [
       "?AddNeighbor@?$CombatNavmeshSearchT@VCombatPathingGoalPolicyLocation@@VCombatPathingSearchPolicyStandard@@@@UEAAXAEBUBSFastNavmeshTriLocation@@AEBUBSFastNavmeshEdgeHandle@@PEAU?$AStarNode@UBSFastNavmeshTriLocation@@UBSFastNavmeshEdgeHandle@@@@M@Z"
@@ -114,7 +114,7 @@
         "candidate": {
           "code_section_sha256": "40fb735cce8f7f7571015426c1ea6b8e728ec1fa456547e15b3d3f36f7c5eb31",
           "code_sections": 1,
-          "object_sha256": "59afb53e98b97cfbde58ed43cfa81182f96794bea72e26c84ece686ae9b6fdef"
+          "object_sha256": "c2a56ead8699ccf2089087e3bcae6e061cdce39d0dabded7dac4ebb06fdecda5"
         },
         "comparator": {
           "source_sha256": "6bf71d89b21ea1da2659302269501becec45984942f017f52a1b71d339d08e46",
@@ -179,7 +179,7 @@
         "result": "pass",
         "source": {
           "path": "reconstruction/skyrim/ai/combat/CombatNavmeshSearchT_8e76e0.cpp",
-          "source_revision": "0fb0ddd0b313bfd253eca860a08b9352fdb76ddab4ade9c58f6c92fba63bad90"
+          "source_revision": "4f5ea2fef2b263b5fbb8d883a54f3ddd8c1c5d82c0c05e6cc014930a1a4ec2a5"
         },
         "symbol_map_sha256": "d00de286a002e4594ea8b28ff5abe6742793ea78922091ccede0e7a9a7d57325",
         "target": {
@@ -192,7 +192,7 @@
   ],
   "source": {
     "compiled": "reconstruction/skyrim/ai/combat/CombatNavmeshSearchT_8e76e0.cpp",
-    "digest": "0fb0ddd0b313bfd253eca860a08b9352fdb76ddab4ade9c58f6c92fba63bad90",
+    "digest": "4f5ea2fef2b263b5fbb8d883a54f3ddd8c1c5d82c0c05e6cc014930a1a4ec2a5",
     "digest_method": "tu-sha256-v2",
     "translation_unit": [
       "reconstruction/bscore/BSScrapArrayAllocator.h",

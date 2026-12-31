@@ -1,5 +1,5 @@
 // Source exposure: mixed (community declarations; CrashLogger PDB names; the pinned image listing).
-// Code origin: original reconstruction from the pinned image listing; the form follows the matched 0x100d3f0 (reconstruction/bsshader/Renderer_100d3f0.cpp).
+// Code origin: adapted from the matched 0x100d3f0 (reconstruction/bsshader/Renderer_100d3f0.cpp).
 // SPDX-License-Identifier: GPL-3.0-or-later (powerof3/CommonLibSSE declarations; full text: licenses/CommonLibSSE-GPL-3.0.txt)
 // 0x100c850 BSGraphics::Renderer::DrawTriangleListWithDynamicStream
 // Adapted bodies: the compared body, from its twin 0x100d3f0 (reconstruction/bsshader/Renderer_100d3f0.cpp)

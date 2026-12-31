@@ -2,14 +2,12 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Code origin: original; the listing and community declarations only
 // Adapted bodies: none
-// Actor::Function6a2da0 Actor::Function6a2e20 NiPoint3 g_distanceLimitSquared: GUESS(low)
+// Actor::Function6a2da0 Actor::Function6a2e20 g_distanceLimitSquared: GUESS(low)
+// NiPoint3: GUESS(low); for the draft of this unit
+// NiPoint3, x, y, z: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through gamebryo/nimain/NiPoint3_fe54f0.h
 #pragma once
-struct NiPoint3
-{
-    float x;
-    float y;
-    float z;
-};
+
+#include "../../gamebryo/nimain/NiPoint3_fe54f0.h"
 
 extern float g_distanceLimitSquared;
 

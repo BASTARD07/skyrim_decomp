@@ -11,6 +11,8 @@
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/gamebryo2.2/corelibs/niconsolerenderer/nivbset.cpp:447
 #pragma once
 
+#include "ImageSpaceEffectParam.h"
+
 #include <cstdint>
 #include <cstddef>
 
@@ -20,12 +22,6 @@ public:
     ~ImageSpaceTexture();  // callee at 0x1554ed0, not compared here
 
     std::uint8_t unk00[0x20];
-};
-
-class ImageSpaceEffectParam
-{
-public:
-    virtual ~ImageSpaceEffectParam();
 };
 
 // The array frees its storage through the callee at 0xeaca30.

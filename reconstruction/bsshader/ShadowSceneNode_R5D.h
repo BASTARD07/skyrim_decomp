@@ -1,15 +1,12 @@
-// Source exposure: mixed (community headers, sibling declarations, the Fallout 4 sibling, named by the origin check only, and the pinned image listing).
+// Source exposure: mixed (community headers, sibling declarations, CrashLogger PDB names, Fallout 4 sibling resemblances, and the pinned image listing).
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // BSLight, BSShadowLight, BSSpinLock, LIGHT_CREATE_PARAMS: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // frustumCull, shadowmapIndex, dynamic, portalStrict, affectLand, affectWater, lodFade, shadowLight, sceneGraphIndex, shadowBiasScale: CRASHLOGGER_PDB(59818@2026.10.24)
 // BSShadowFrustumLight and BSShadowParabolicLight constructors, the memory helper, g_niDirectionalLightRTTI, g_niPointLightRTTI: GUESS(low); shapes measured from the listing
 // view structs, padding: GUESS(low); shapes measured from the listing
 // BSAutoLock: SIBLING(fo4-private@1b765c70, author-permission) STANDIN; the name and the lock-guard shape
-// NiPoint3, NiPlane: SIBLING(momusdigital/f3_decomp@f5bac1b5, CC0-1.0) STANDIN; bodies listed below
-// MemoryContextScope: GUESS(low); the scope destructor body is listed below
+// NiPoint3, NiPlane: SIBLING(momusdigital/f3_decomp@f5bac1b5, CC0-1.0) STANDIN
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_008e0000_o2.cpp:22380 (NiPoint3 operator=, a member-wise copy)
-// Sibling source: momusdigital/fnv_decomp@2b07cb3e src/staging/blk_00c80000_o2.cpp:5505 (scope destructor)
-// Sibling source: momusdigital/f3_decomp@f5bac1b5 src/staging/blk_00c80000_o2.cpp:6643 (scope destructor)
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e src/bsmenu/tile3d.cpp:33 (NiPointer constructor)
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_00420000_o2.cpp:46326 (NiTPointerList GetNext)
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 include/layout_support.h:375 (NiPointer constructor)
@@ -17,20 +14,31 @@
 // ShadowSceneNode: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // activeLights, shadowCasterLights, sceneGraphIndex: CRASHLOGGER_PDB(59818@2026.10.24)
 // queue arrays, padding: GUESS(low); shapes measured from the listing
-// Code origin: original reconstruction from the pinned image listing; the sibling container shapes (BSTArray, NiPointer) are named in the units that include this
-// Adapted bodies: BSShaderAccumulator::operator new (momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_00680000_o2.cpp:17866, CC0-1.0), NiPointer::NiPointer (momusdigital/fnv_decomp@2b07cb3e src/bsmenu/tile3d.cpp:33, CC0-1.0)
-// Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_00680000_o2.cpp:17866 (BSShaderAccumulator operatornew: the class allocation forwarded to the engine allocator)
+// Code origin: reconstruction from the pinned image listing with adapted sibling helpers credited here and in the included headers.
+// Adapted bodies: NiPointer::NiPointer (momusdigital/fnv_decomp@2b07cb3e src/bsmenu/tile3d.cpp:33, CC0-1.0)
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/bssystem/archive.cpp:2585 (NiPointer constructor)
-// Sibling source: momusdigital/f4_decomp@ac7151ed include/NiPointer.h:19 resembles NiPointer::NiPointer (named by the origin check, without opening that file; whether the original draft used it is not recorded; CC0-1.0)
-// Sibling source: momusdigital/f4_decomp@ac7151ed include/NiPointer.h:20 resembles NiPointer::~NiPointer (named by the origin check, without opening that file; whether the original draft used it is not recorded; CC0-1.0)
-// Sibling source: momusdigital/f4_decomp@ac7151ed include/NiPointer.h:23 resembles NiPointer::operator= (named by the origin check, without opening that file; whether the original draft used it is not recorded; CC0-1.0)
-// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140190000_6_o2.cpp:494 resembles NiPointer::Acquire (named by the origin check, without opening that file; whether the original draft used it is not recorded; CC0-1.0)
-// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140190000_6_o2.cpp:502 resembles NiPointer::Release (named by the origin check, without opening that file; whether the original draft used it is not recorded; CC0-1.0)
-// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140340000_0_o2.cpp:1011 resembles BSAutoLock::~BSAutoLock (named by the origin check, without opening that file; whether the original draft used it is not recorded; CC0-1.0)
-// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140e20000_9_o2.cpp:299 resembles NiPointer::NiPointer (named by the origin check, without opening that file; whether the original draft used it is not recorded; CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed include/NiPointer.h:19 resembles NiPointer::NiPointer (source unopened, CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed include/NiPointer.h:20 resembles NiPointer::~NiPointer (source unopened, CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed include/NiPointer.h:23 resembles NiPointer::operator= (source unopened, CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140190000_6_o2.cpp:494 resembles NiPointer::Acquire (source unopened, CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140190000_6_o2.cpp:502 resembles NiPointer::Release (source unopened, CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140e20000_9_o2.cpp:299 resembles NiPointer::NiPointer (source unopened, CC0-1.0)
 // BSCompoundFrustum, BSMultiBoundRoom, BSPortal: CRASHLOGGER_PDB(59818@2026.10.24); the members read here and the methods are guesses
-// Shared by the shadow units: the light, array and scope classes, here or in the included headers, sit ahead of ShadowSceneNode
-// ShadowSceneNode_R5D: GUESS(low); the unit name only; the shadow declarations of the fifth round, batch D, a header of its own so the units merged against the earlier headers keep their closure
+// ShadowSceneNode_R5D: GUESS(low); the unit name
+// NiPointer::NiPointer, NiPointer::~NiPointer: SIBLING(momusdigital/f3_decomp@f5bac1b5, CC0-1.0) STANDIN
+// NiPointer::NiPointer: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0) STANDIN
+// NiCamera, NiLight, BSShaderAccumulator, BSCullingProcess: GUESS(low); names used in the shadow passes
+// ShadowLightTail: GUESS(low); the member at 528 of a shadow light, destroyed out of line
+// NiMatrix3, NiFrustum, UpdateTimeFlags: GUESS(low); shapes measured from the listing
+// MemoryContextScope::~MemoryContextScope: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0); for the draft of this unit, body in CullBound_10dfb0.h
+// MemoryContextScope::~MemoryContextScope: SIBLING(momusdigital/f3_decomp@f5bac1b5, CC0-1.0); for the draft of this unit, body in CullBound_10dfb0.h
+// BSShaderAccumulator::operator new: SIBLING(momusdigital/f3_decomp@f5bac1b5, CC0-1.0); for the draft of this unit, body in BSShaderAccumulator_1581e90.h
+// ShadowmapDescriptor: CRASHLOGGER_PDB(59818@2026.10.24)
+// BSShadowLight::Data: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// camera, shaderAccumulator, cullingMode, renderTarget, shadowmapIndex, clipPlanes: CRASHLOGGER_PDB(59818@2026.10.24)
+// NiFrustumPlanes, NiCullingProcess, BSOcclusionShape layouts: CRASHLOGGER_PDB(59818@2026.10.24)
+// NiCullingProcess::SetFrustum: CRASHLOGGER_PDB(59818@2026.10.24)
+// ~BSCullingProcess at slot 15: CRASHLOGGER_PDB(59818@2026.10.24)
 #pragma once
 
 class ShadowSceneNode_R5D
@@ -41,16 +49,8 @@ class ShadowSceneNode_R5D
 #include <intrin.h>
 #include <new>
 #include "declarations/NiNode.h"
-#include "declarations/NiRefObject.h"
 #include "CullBound_10dfb0.h"
 #include "BSTArrayAllocatorFunctor_150c000.h"
-
-class BSLight;
-class BSPortalGraph;
-class BSLensFlareRenderData;
-struct BSPortal;
-class BSGeometryListCullingProcess;
-struct NiRTTIView;
 
 // BSSpinLock: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 extern "C" __declspec(dllimport) unsigned long __stdcall GetCurrentThreadId();
@@ -64,24 +64,11 @@ public:
     std::uint32_t lockCount;
 };
 
-// BSAutoLock: SIBLING(fo4-private@1b765c70, author-permission) STANDIN; the constructor is out of line, the destructor releases inline
-class BSAutoLock
-{
-public:
-    explicit BSAutoLock(BSSpinLock* a_lock) noexcept;
-    ~BSAutoLock()
-    {
-        if (lock) {
-            lock->Unlock();
-        }
-    }
+#include "BSAutoLock.h"
 
-    BSSpinLock* lock;
-};
+struct BSPortalGraph;
+class BSGeometryListCullingProcess;
 
-// NiPointer: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// m_pObject: SIBLING(momusdigital/f3_decomp@f5bac1b5, CC0-1.0)
-// Acquire, Release, copy shape: GUESS(low); two stores of the pointer in the copy constructor
 // NiAddRef, NiReleaseRef: GUESS(low); every counted object shares the reference count of its NiRefObject base
 template <class T>
 inline void NiAddRef(T* a_object)
@@ -95,6 +82,9 @@ inline void NiReleaseRef(T* a_object)
     static_cast<NiRefCounted*>(static_cast<NiRefObject*>(a_object))->DecRefCount();
 }
 
+// NiPointer: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// m_pObject: SIBLING(momusdigital/f3_decomp@f5bac1b5, CC0-1.0)
+// Acquire, Release, copy shape: GUESS(low); two stores of the pointer in the copy constructor
 template <class T>
 class NiPointer
 {
@@ -138,9 +128,9 @@ public:
     T* m_pObject;
 };
 
-class NiCamera;
+struct BSPortal;
 class BSMultiBoundRoom;
-class CullableObject;
+class NiCamera;
 
 // BSCompoundFrustum: CRASHLOGGER_PDB(59818@2026.10.24); only the operator count is a member here, the methods are guesses
 class BSCompoundFrustum
@@ -175,46 +165,7 @@ public:
     bool openAllowed;  // 130
 };
 
-// BSCullingProcess: GUESS(low); the lower slots are placeholders
-// ~BSCullingProcess at slot 15: CRASHLOGGER_PDB(59818@2026.10.24)
-class BSCullingProcess
-{
-public:
-    virtual void Unk_00();  // 00
-    virtual void Unk_01();  // 01
-    virtual void Unk_02();  // 02
-    virtual void Unk_03();  // 03
-    virtual void Unk_04();  // 04
-    virtual void Unk_05();  // 05
-    virtual void Unk_06();  // 06
-    virtual void Unk_07();  // 07
-    virtual void Unk_08();  // 08
-    virtual void Unk_09();  // 09
-    virtual void Unk_0A();  // 0A
-    virtual void Unk_0B();  // 0B
-    virtual void Unk_0C();  // 0C
-    virtual void Unk_0D();  // 0D
-    virtual void Unk_0E();  // 0E
-    virtual void Unk_0F();  // 0F
-    virtual void Unk_10();  // 10
-    virtual void Unk_11();  // 11
-    virtual void Unk_12();  // 12
-    virtual void Unk_13();  // 13
-    virtual void Unk_14();  // 14
-    virtual ~BSCullingProcess();  // 15
-
-    std::uint8_t unknown08[0x10];
-    NiCamera* camera;  // 18
-    // Prepare, TestSharedNode: GUESS(low); the image calls them on the process with these arguments
-    void Prepare();
-    bool TestSharedNode(const CullableObject* a_node);
-
-    std::uint8_t unknown20[0x30190 - 0x20];
-    BSCompoundFrustumCache* unk30190;  // 30190
-    std::uint32_t cullMode;  // 30198
-    std::uint8_t unknown3019C[4];
-    BSMultiBoundRoom* unk301A0;  // 301A0
-};
+#include "BSCullingProcess_1581e90.h"
 
 // NiPoint3: SIBLING(momusdigital/f3_decomp@f5bac1b5, CC0-1.0) STANDIN
 struct NiPoint3
@@ -233,18 +184,6 @@ struct NiPoint3
     float x;
     float y;
     float z;
-};
-
-// NiMatrix3, NiFrustum, UpdateTimeFlags: GUESS(low); shapes measured from the listing
-struct NiFrustum
-{
-    float left;  // 00
-    float right;  // 04
-    float top;  // 08
-    float bottom;  // 0C
-    float nearPlane;  // 10
-    float farPlane;  // 14
-    std::uint32_t ortho;  // 18
 };
 
 // MemoryManager: STANDIN GUESS(low); the allocator object the image reads at 0x369a810, with its once-init guard at 0x369ac98
@@ -276,69 +215,9 @@ inline void* AllocateGameObject(std::size_t a_size)
     return g_memoryManager.Allocate(static_cast<std::uint32_t>(a_size), 0, false);
 }
 
-// NiCamera, BSShaderAccumulator, NiLight: GUESS(low); counted objects the descriptor holds, only the fields the shadow code reads are named
-class NiCamera : public NiRefCounted
-{
-public:
-    void SetFrustum(const NiFrustum& a_frustum);
-    void UpdateObjectUpwards(UpdateTimeFlags* a_data);
-
-    std::uint8_t unknown10[0x48 - 0x10];
-    NiMatrix3 worldRotate;  // 48
-    NiPoint3 worldTranslate;  // 6C
-    std::uint8_t unknown78[0xA0 - 0x78];
-    NiPoint3 worldPosition;  // A0
-    std::uint8_t unknownAC[0x150 - 0xAC];
-    NiFrustum frustum;  // 150
-    std::uint8_t unknown16C[4];
-};
-
-class BSShaderAccumulator : public NiRefCounted
-{
-public:
-    explicit BSShaderAccumulator(std::uint32_t a_mode);
-    static void* operator new(std::size_t a_size) throw() { return AllocateGameObject(a_size); }
-    void AccumulateSceneGraph(NiAVObject* a_root, bool a_filter);
-
-    std::uint8_t unknown10[0x12C - 0x10];
-    bool unk12C;  // 12C
-    bool unk12D;  // 12D
-    bool unk12E;  // 12E
-    std::uint8_t unknown12F[0x148 - 0x12F];
-    const void* unk148;  // 148
-    std::uint32_t unk150;  // 150
-    std::uint8_t unknown154[0x160 - 0x154];
-    std::uint32_t passIndex;  // 160
-    std::uint32_t passMask;  // 164
-    std::uint32_t unk168;  // 168
-    std::uint8_t unknown16C[0x180 - 0x16C];
-};
-static_assert(sizeof(BSShaderAccumulator) == 0x180, "BSShaderAccumulator size");
-
-class NiLight : public NiRefCounted
-{
-public:
-    virtual const NiRTTIView* GetRTTI() const;  // 02
-    std::uint8_t unknown10[0x48 - 0x10];
-    NiMatrix3 worldRotate;  // 48
-    NiPoint3 worldTranslate;  // 6C
-    std::uint8_t unknown78[0xA0 - 0x78];
-    NiPoint3 boundCenter;  // A0
-    std::uint8_t unknownAC[0xF4 - 0xAC];
-    std::uint32_t flags;  // F4
-    std::uint8_t unknownF8[0x110 - 0xF8];
-    NiColor ambient;  // 110
-    NiColor diffuse;  // 11C
-    float unknown128;  // 128
-    std::uint8_t unknown12C[0x134 - 0x12C];
-    float radius;  // 134
-    std::uint8_t unknown138[0x158 - 0x138];
-    void UpdateObjectUpwards(UpdateTimeFlags* a_data);
-
-    NiLight();
-    static void* operator new(std::size_t a_size) throw() { return AllocateGameObject(a_size); }
-};
-static_assert(sizeof(NiLight) == 0x158, "NiLight size");
+#include "NiCamera_1581e90.h"
+#include "BSShaderAccumulator_1581e90.h"
+#include "NiLight_1581e90.h"
 
 // NiFrustumPlanes, NiCullingProcess, BSOcclusionShape layouts: CRASHLOGGER_PDB(59818@2026.10.24)
 // NiFrustumPlanes(): GUESS(low); every plane starts active
@@ -354,25 +233,6 @@ public:
     std::uint32_t unk6C;  // 6C
 };
 static_assert(sizeof(NiFrustumPlanes) == 0x70, "NiFrustumPlanes size");
-
-class NiVisibleArray;
-
-// NiCullingProcess::SetFrustum: CRASHLOGGER_PDB(59818@2026.10.24)
-// NiCullingProcess::NiCullingProcess, NiCullingProcess::~NiCullingProcess: GUESS(low)
-class NiCullingProcess
-{
-public:
-    explicit NiCullingProcess(NiVisibleArray* a_visibleSet);
-    virtual ~NiCullingProcess();
-
-    void SetFrustum(const NiFrustum& a_frustum);
-
-    bool useVirtualAppend;  // 08
-    NiVisibleArray* visibleSet;  // 10
-    NiCamera* camera;  // 18
-    std::uint8_t unknown20[0x128 - 0x20];
-};
-static_assert(sizeof(NiCullingProcess) == 0x128, "NiCullingProcess size");
 
 // BSOcclusionShape::IsOcclusionPlane at slot 25: GUESS(low)
 class BSOcclusionShape : public NiObject
@@ -421,49 +281,7 @@ public:
     std::uint32_t pad14;  // 14
 };
 
-// ShadowmapDescriptor: CRASHLOGGER_PDB(59818@2026.10.24)
-// BSShadowLight::Data: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// camera, shaderAccumulator, cullingMode, renderTarget, shadowmapIndex, clipPlanes: CRASHLOGGER_PDB(59818@2026.10.24)
-// unkBC, unkC0, unkC4, unkC8, unkCC, unkD0, unkD4, unkD8, unkDC, unkE8, unkE9: GUESS(low)
-struct ShadowmapDescriptor
-{
-    ShadowmapDescriptor();
-    ~ShadowmapDescriptor() noexcept;
-
-    float lightTransform[16];  // 00
-    NiPointer<NiCamera> camera;  // 40
-    NiPointer<BSShaderAccumulator> shaderAccumulator;  // 48
-    std::uint32_t cullingMode;  // 50
-    std::int32_t renderTarget;  // 54
-    std::uint32_t shadowmapIndex;  // 58
-    NiPlane clipPlanes[6];  // 5C
-    std::uint32_t unkBC;  // BC
-    std::uint32_t unkC0;  // C0
-    std::uint32_t unkC4;  // C4
-    std::uint32_t unkC8;  // C8
-    float unkCC;  // CC
-    std::uint32_t unkD0;  // D0
-    std::uint32_t unkD4;  // D4
-    std::uint32_t unkD8;  // D8
-    std::uint32_t unkDC;  // DC
-    BSCullingProcess* cullingProcess;  // E0
-    std::uint8_t unkE8;  // E8
-    std::uint8_t unkE9;  // E9
-    std::uint8_t padEA[6];  // EA
-};
-static_assert(sizeof(ShadowmapDescriptor) == 0xF0, "ShadowmapDescriptor size");
-
-// ShadowLightTail: GUESS(low); the member at 528 of a shadow light, destroyed out of line
-struct ShadowLightTail
-{
-    ~ShadowLightTail();
-    std::uint8_t unknown00[0x540 - 0x528];
-    float shadowBiasScale;  // 18
-    std::uint8_t unknown1C[0x554 - 0x544];
-    std::uint32_t sceneGraphIndex;  // 2C
-    bool focusEnabled;  // 30
-    std::uint8_t unknown31[0x560 - 0x559];
-};
+#include "NiCullingProcess_1581e90.h"
 
 // BSLensFlareSpriteRenderData, BSLensFlareRenderData: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the sprite class is only named there, its texture slot is a guess
 class BSLensFlareSpriteRenderData : public NiRefCounted
@@ -522,36 +340,7 @@ public:
 };
 static_assert(sizeof(BSLight) == 0x140, "BSLight size");
 
-class BSShadowLight : public BSLight
-{
-public:
-    ~BSShadowLight() override;  // 00
-    virtual void Unk_04();  // 04
-    virtual void Unk_05();  // 05
-    virtual void Unk_06();  // 06
-    virtual void Unk_07();  // 07
-    virtual void Unk_08();  // 08
-    virtual void Unk_09() = 0;  // 09
-    virtual void Unk_0A() = 0;  // 0A
-    virtual void Unk_0B();  // 0B
-    virtual void Unk_0C();  // 0C
-
-    void ReturnShadowmaps();
-    void AccumulateShadow(ShadowmapDescriptor* a_descriptor, const std::uint32_t* a_cascade, const void* a_data, std::uint32_t a_count);
-    void RenderShadowmap(ShadowmapDescriptor* a_descriptor, std::uint32_t* a_arg, std::uint32_t a_flags);
-    // noinline: the engine calls this out of line from SetShadowmapCount
-    __declspec(noinline) void ReleaseShadowmapDescriptor(std::uint32_t a_index);
-    void SetShadowmapCount(std::uint32_t a_count);
-
-    std::uint32_t shadowMapCount;  // 140
-    std::uint32_t unknown144;  // 144
-    BSTArray<ShadowmapDescriptor> shadowmapDescriptors;  // 148
-    ShadowmapDescriptor focusShadowmapDescriptors[4];  // 160
-    std::uint32_t shadowmapIndex;  // 520
-    std::uint8_t unknown524[4];
-    ShadowLightTail tail;  // 528
-};
-static_assert(sizeof(BSShadowLight) == 0x560, "BSShadowLight size");
+#include "BSShadowLight_1581e90.h"
 
 class BSShadowFrustumLight : public BSShadowLight
 {
@@ -585,25 +374,7 @@ public:
     __declspec(noinline) void RenderCascade(ShadowmapDescriptor* a_descriptor, void* a_arg, std::uint32_t a_flags);
 };
 
-class BSShadowDirectionalLight : public BSShadowLight
-{
-public:
-    ~BSShadowDirectionalLight() override;  // 00
-    void Accumulate(const std::uint32_t* a_cascade);
-    void Render(std::uint32_t* a_arg);
-    void ReturnShadowmaps();
-    void SetupFocusShadowAccumulators();
-    void TransformClipSpacePlanes(const void* a_arg1, const void* a_arg2);
-    void UpdateSunDirection(NiPoint3* a_out);
-
-    NiPoint3 sunDirection;  // 560
-    std::uint8_t unknown56C[0x578 - 0x56C];
-    NiPointer<NiCamera> cascadeCamera;  // 578
-    BSTArray<BSCullingProcess*> cullingProcesses;  // 580
-    std::uint8_t unknown598[0x5B0 - 0x598];
-    float sunDirectionTime;  // 5B0
-    std::uint32_t sunDirectionMode;  // 5B4
-};
+#include "BSShadowDirectionalLight_1581e90.h"
 
 // The engine keeps the destructor of a light array as its own function that the owners call
 template <>
@@ -627,7 +398,7 @@ struct ShadowObjectArray
     std::uint32_t pad14;
 };
 
-// CullableObject, BSMultiBoundRoom: GUESS(low); a scene object seen through its flags word, the visibility entry point at slot 34 and the portal list of a room
+// CullableObject, BSMultiBoundRoom layout: GUESS(low); a scene object seen through its flags word, the visibility entry point at slot 34 and the portal list of a room
 // OnVisible, flags: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the image passes a second argument to OnVisible that NG does not declare
 class CullableObject : public NiRefCounted
 {
@@ -854,7 +625,8 @@ extern float g_cullBlendScale;
 extern float g_cullBlendValue;
 
 // BSShaderManagerState: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the community State class, only the scene node table is declared
-// g_shaderManagerState, ProcessQueuedLights: GUESS(low); the CrashLogger name of the method is ProcessQueuedLights
+// g_shaderManagerState: GUESS(low)
+// ProcessQueuedLights: CRASHLOGGER_PDB(59818@2026.10.24)
 struct BSShaderManagerState
 {
     ShadowSceneNode* shadowSceneNode[4];  // 000
@@ -864,7 +636,7 @@ extern BSShaderManagerState g_shaderManagerState;
 // SetShadowSceneNode: CRASHLOGGER_PDB(59818@2026.10.24); the CrashLogger name is BSShaderManager::SetShadowSceneNode, declared as a free function here
 void SetShadowSceneNode(std::uint32_t a_index, ShadowSceneNode* a_node);
 
-// BSPortal: GUESS(low); a portal seen from the culling code: its two rooms and the shared node
+// entranceRoom, exitRoom, portalSharedNode: GUESS(low); rooms linked by the portal
 struct BSPortal
 {
     std::uint8_t unknown00[0x118];

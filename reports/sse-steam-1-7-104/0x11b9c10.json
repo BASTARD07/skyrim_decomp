@@ -13,7 +13,7 @@
       "_CL_"
     ],
     "hosts": {
-      "mac-wine": {
+      "homelab-wine": {
         "command_flags": [
           "/nologo",
           "/c",
@@ -27,7 +27,7 @@
           "/Ireconstruction",
           "/showIncludes"
         ],
-        "object_sha256": "6018aab59571838aa08114488af7d12efa9fc681b99d8776e385b5b0fb72b487",
+        "object_sha256": "e2eb3ed210fbacb6e10da1b395d6a2dd2226fc41819428ab5e3728dad1b2d7ee",
         "opened_equals_closure": true,
         "repository_files_opened": [
           "reconstruction/bscore/AutoMemContext.h",
@@ -44,18 +44,18 @@
     }
   },
   "ci_confirmation": {
-    "base_sha": "1aeb9a0edf24dc64a566cf2d86e3864c45d406f5",
+    "base_sha": "301129285ce7953575bdb10260b4b3aa2c86c68d",
     "build_id": "sse-steam-1-7-104",
     "compiler_pins_sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf",
     "conclusion": "success",
     "event": "pull_request",
     "first_host": {
-      "host_id": "mac-wine",
+      "host_id": "homelab-wine",
       "loader": "wine",
-      "machine": "maintainer-mac",
-      "os": "macos"
+      "machine": "homelab-podman",
+      "os": "linux"
     },
-    "head_sha": "e0b097ec3bf885078a491d4af50c105580030435",
+    "head_sha": "8047aea0b9e6a596b63ead6403be5c507d01b928",
     "host_id": "github-windows-native",
     "job": "hash",
     "kind": "pr-check-hash",
@@ -68,10 +68,10 @@
     "recipe_sha256": "b1119bb6d7e96bcd776dd4e4ac598fb74441d25e055ecd1c733a71482655bcfc",
     "result": "hash-match",
     "run_attempt": 1,
-    "run_id": 53021404903,
+    "run_id": 53026331186,
     "rva": "0x11b9c10",
     "schema": 2,
-    "source_sha256": "6518257a4bf6e86f565fe64a38b6933de9fa6d326e169e3869b938f8f14ada0a",
+    "source_sha256": "e135c2e73c6228f44bc8a0129828c5a8dd85bc7a678dd8f19461f250c896b56f",
     "status": "pass",
     "symbols": [
       "?Function11b9c10@Pathing@@QEAA_NAEBV?$BSTSmartPointer@VBSNavmesh@@@@AEBUNiPoint3@@MAEAUBSNavmeshEdgeLocation@@@Z"
@@ -100,14 +100,14 @@
   "reproduction": "Compile with the pinned recipe and compare with tools/verifier/attempt on a registered first host; the second host is the pr-check.yml hash job of the recorded run, which compiles the same source and checks the published target hashes.",
   "runs": [
     {
-      "compared_on": "mac-wine",
-      "compiled_on": "mac-wine",
+      "compared_on": "homelab-wine",
+      "compiled_on": "homelab-wine",
       "report": {
         "acceptance": "not-evaluated",
         "candidate": {
           "code_section_sha256": "fa0390617cad9b4f98102857a03c8ff125ac426535bda314d23b1a715c26ff3b",
           "code_sections": 3,
-          "object_sha256": "6018aab59571838aa08114488af7d12efa9fc681b99d8776e385b5b0fb72b487"
+          "object_sha256": "e2eb3ed210fbacb6e10da1b395d6a2dd2226fc41819428ab5e3728dad1b2d7ee"
         },
         "comparator": {
           "source_sha256": "6bf71d89b21ea1da2659302269501becec45984942f017f52a1b71d339d08e46",
@@ -190,7 +190,7 @@
         "result": "pass",
         "source": {
           "path": "reconstruction/skyrim_shared/pathfinding/Pathing_11b9c10.cpp",
-          "source_revision": "6518257a4bf6e86f565fe64a38b6933de9fa6d326e169e3869b938f8f14ada0a"
+          "source_revision": "e135c2e73c6228f44bc8a0129828c5a8dd85bc7a678dd8f19461f250c896b56f"
         },
         "symbol_map_sha256": "f4dba9b3692844de1057e44d48b399f60a54f844df0c29fb332aa7afbc98d74f",
         "target": {
@@ -203,7 +203,7 @@
   ],
   "source": {
     "compiled": "reconstruction/skyrim_shared/pathfinding/Pathing_11b9c10.cpp",
-    "digest": "6518257a4bf6e86f565fe64a38b6933de9fa6d326e169e3869b938f8f14ada0a",
+    "digest": "e135c2e73c6228f44bc8a0129828c5a8dd85bc7a678dd8f19461f250c896b56f",
     "digest_method": "tu-sha256-v2",
     "translation_unit": [
       "reconstruction/bscore/AutoMemContext.h",

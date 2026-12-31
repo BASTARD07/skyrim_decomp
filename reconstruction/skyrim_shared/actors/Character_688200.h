@@ -5,15 +5,9 @@
 // Character::Function688200, Character::Function69ff80, Character::Function687cd0, Character::Function2f40e0, AIProcess::Function6f5120, AIProcess::Function6f5140, Unk6f5140, Unk6f5140::Function49a190, g_209f5d8, g_3275608, unk00, unkAE8, IsFartherThan: STANDIN GUESS(low)
 #pragma once
 
+#include "../../gamebryo/nimain/NiPoint3_fe54f0.h"
 #include <cstddef>
 #include <cstdint>
-
-struct NiPoint3
-{
-    float x;  // 00
-    float y;  // 04
-    float z;  // 08
-};
 
 class Character;
 class PlayerCharacter;

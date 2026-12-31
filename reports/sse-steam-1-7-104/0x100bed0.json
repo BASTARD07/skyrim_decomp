@@ -1,0 +1,200 @@
+{
+  "build": {
+    "added_flags": [
+      "/showIncludes"
+    ],
+    "claim": "Build facts are self-reported by each compile host (tools/verifier/unit_build.py build record). tools/check.py verifies only that they are present and consistent with the runs and the translation unit.",
+    "cleared_environment": [
+      "CL",
+      "EXTERNAL_INCLUDE",
+      "INCLUDE",
+      "LIB",
+      "LIBPATH",
+      "_CL_"
+    ],
+    "hosts": {
+      "homelab-wine": {
+        "command_flags": [
+          "/nologo",
+          "/c",
+          "/O2",
+          "/MD",
+          "/GS-",
+          "/EHsc",
+          "/GR",
+          "/fp:precise",
+          "/Gy",
+          "/showIncludes"
+        ],
+        "object_sha256": "8f28e84f5c2bd17f2b6fd7a28a32e35b9d91e1de8143e0d629a72685acc7d091",
+        "opened_equals_closure": true,
+        "repository_files_opened": [
+          "reconstruction/bsshader/ID3D11DeviceContext_100a4c0.h",
+          "reconstruction/bsshader/Renderer_100bed0.cpp",
+          "reconstruction/bsshader/Renderer_100bed0.h",
+          "reconstruction/bsshader/Renderer_100c980.h"
+        ]
+      }
+    }
+  },
+  "ci_confirmation": {
+    "base_sha": "56b5bc1855a305d960d5d390a37faa59ddde3533",
+    "build_id": "sse-steam-1-7-104",
+    "compiler_pins_sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf",
+    "conclusion": "success",
+    "event": "pull_request",
+    "first_host": {
+      "host_id": "homelab-wine",
+      "loader": "wine",
+      "machine": "homelab-podman",
+      "os": "linux"
+    },
+    "head_sha": "a339b79457a52631df32aeed1f650c86dc465beb",
+    "host_id": "github-windows-native",
+    "job": "hash",
+    "kind": "pr-check-hash",
+    "layout_sha256": "a3b801cb32e5d13e9674f5e25049423be1820a82c466de9672a661093825a114",
+    "loader": "native",
+    "machine": "github-hosted-windows",
+    "map_status": "pass",
+    "normalized_sha256": "47b56182573a35d107991f7214f9d2dca127580fa4cce8056d56c572bdc20a3c",
+    "os": "windows",
+    "recipe_sha256": "923a7ef7ea6d9792a66669014f059f40af29e111b065f2ae6b0a6835d7f4e838",
+    "result": "hash-match",
+    "run_attempt": 1,
+    "run_id": 53027920739,
+    "rva": "0x100bed0",
+    "schema": 2,
+    "source_sha256": "85eebad0047cf4cf6cdd93fac79ed392522a279ca1bc5e25ad36996beebd90fa",
+    "status": "pass",
+    "symbols": [
+      "?DrawIndexedInstancedTriangles@Renderer@BSGraphics@@QEAAXPEAUTriShape@2@III_KPEAUInstanceBuffer@2@@Z"
+    ],
+    "target": {
+      "extraction": "linked-reference-inference",
+      "layout_sha256": "a3b801cb32e5d13e9674f5e25049423be1820a82c466de9672a661093825a114",
+      "normalized_sha256": "47b56182573a35d107991f7214f9d2dca127580fa4cce8056d56c572bdc20a3c",
+      "rva": 16826064,
+      "size": 289
+    },
+    "toolset": "MATCH",
+    "unit": "reconstruction/bsshader/Renderer_100bed0.cpp",
+    "workflow": ".github/workflows/pr-check.yml"
+  },
+  "drafter_model": "gemini-4-neon",
+  "function_id": "sse-steam-1-7-104-0x100bed0",
+  "match_record_schema": 2,
+  "notes": [
+    "Second host: the pr-check hash job (target-hash commitments, no game bytes in CI); the first host's comparator report is verbatim."
+  ],
+  "recipe": {
+    "path": "reconstruction/recipes/msvc-19.16.27054-o2.json",
+    "sha256": "923a7ef7ea6d9792a66669014f059f40af29e111b065f2ae6b0a6835d7f4e838"
+  },
+  "reproduction": "Compile with the pinned recipe and compare with tools/verifier/attempt on a registered first host; the second host is the pr-check.yml hash job of the recorded run, which compiles the same source and checks the published target hashes.",
+  "runs": [
+    {
+      "compared_on": "homelab-wine",
+      "compiled_on": "homelab-wine",
+      "report": {
+        "acceptance": "not-evaluated",
+        "candidate": {
+          "code_section_sha256": "b0925f368ec386dab00ff0eb3ca54a201de3b62fc5a6d37e7a9defbfe4696973",
+          "code_sections": 1,
+          "object_sha256": "8f28e84f5c2bd17f2b6fd7a28a32e35b9d91e1de8143e0d629a72685acc7d091"
+        },
+        "comparator": {
+          "source_sha256": "6bf71d89b21ea1da2659302269501becec45984942f017f52a1b71d339d08e46",
+          "version": "0.6.1-runtime"
+        },
+        "contract_version": 2,
+        "coverage": {
+          "aliases_declared": [],
+          "code_bytes_by_reference": 44,
+          "code_bytes_exact": 245,
+          "code_bytes_total": 289,
+          "eh": {
+            "bytes": 20,
+            "handlers": {},
+            "int_fields": 0,
+            "ref_fields": 0,
+            "structures": {},
+            "type_names_compared": 0
+          },
+          "funclet_bytes_by_reference": 0,
+          "funclet_bytes_exact": 0,
+          "funclet_bytes_total": 0,
+          "funclet_end_evidence": {},
+          "funclet_ranges": [],
+          "funclet_sections": 0,
+          "relocations_by_type": {
+            "REL32": 9,
+            "REL32_1": 1,
+            "REL32_4": 1
+          },
+          "self_rva_fields": 0,
+          "unwind": "covered",
+          "unwind_bytes_exact": 20,
+          "unwind_chained_entries": 0,
+          "unwind_entries": 1
+        },
+        "detail": "all contract v2 checks passed",
+        "function": {
+          "build_id": "sse-steam-1-7-104",
+          "rva": 16826064,
+          "size": 289,
+          "symbol": "?DrawIndexedInstancedTriangles@Renderer@BSGraphics@@QEAAXPEAUTriShape@2@III_KPEAUInstanceBuffer@2@@Z"
+        },
+        "reason": "all-checks-passed",
+        "recipe": {
+          "compiler_binary_sha256": "5d118b3d66dd574616ea5be3b74d20793a4f37a0fa067cf09c52388a8c492e7e",
+          "compiler_version": "19.16.27054 for x64 (toolset dir 14.16.27023, VS 2017 15.9.85 manifest)",
+          "flags": [
+            "/nologo",
+            "/c",
+            "/O2",
+            "/MD",
+            "/GS-",
+            "/EHsc",
+            "/GR",
+            "/fp:precise",
+            "/Gy"
+          ],
+          "recipe_sha256": "923a7ef7ea6d9792a66669014f059f40af29e111b065f2ae6b0a6835d7f4e838"
+        },
+        "report_schema": 1,
+        "result": "pass",
+        "source": {
+          "path": "reconstruction/bsshader/Renderer_100bed0.cpp",
+          "source_revision": "85eebad0047cf4cf6cdd93fac79ed392522a279ca1bc5e25ad36996beebd90fa"
+        },
+        "symbol_map_sha256": "a639aeb6e405c19052177dd08d0471074f4a58d66590a8da89a3f63bd9cb63a3",
+        "target": {
+          "expected_image_sha256": "846efccf0c1374d71f892907f46549560f2fcb0a75cb87a3eed438baa0f1402f",
+          "image_sha256": "846efccf0c1374d71f892907f46549560f2fcb0a75cb87a3eed438baa0f1402f"
+        },
+        "task_id": "sse-steam-1-7-104-0x100bed0"
+      }
+    }
+  ],
+  "source": {
+    "compiled": "reconstruction/bsshader/Renderer_100bed0.cpp",
+    "digest": "85eebad0047cf4cf6cdd93fac79ed392522a279ca1bc5e25ad36996beebd90fa",
+    "digest_method": "tu-sha256-v2",
+    "translation_unit": [
+      "reconstruction/bsshader/ID3D11DeviceContext_100a4c0.h",
+      "reconstruction/bsshader/Renderer_100bed0.cpp",
+      "reconstruction/bsshader/Renderer_100bed0.h",
+      "reconstruction/bsshader/Renderer_100c980.h"
+    ]
+  },
+  "submitter": "aivv73",
+  "symbol_map": {
+    "path": "reports/sse-steam-1-7-104/unit-symbols/a639aeb6e405c19052177dd08d0471074f4a58d66590a8da89a3f63bd9cb63a3.json",
+    "sha256": "a639aeb6e405c19052177dd08d0471074f4a58d66590a8da89a3f63bd9cb63a3"
+  },
+  "toolchain_pin": {
+    "path": "tools/verifier/pinned.sha256",
+    "sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf"
+  }
+}

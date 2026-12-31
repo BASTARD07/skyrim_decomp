@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/204d70e2f462287cf178aa79dc4c8761553b8c3d308ca071019824ce2835ec92.json",
+  "versions": [
+    {
+      "sha256": "204d70e2f462287cf178aa79dc4c8761553b8c3d308ca071019824ce2835ec92",
+      "base": null,
+      "added": [
+        "?IsOfferEnough758680@PlayerCharacter@@QEAA_NPEAVActor@@I@Z",
+        "?g_offerBase209f3f8@@3HA",
+        "?g_offerScale209f410@@3MA",
+        "?GetRelationshipLevel@BGSRelationship@@SAHPEAVTESNPC@@0@Z",
+        "?g_rankThreshold209a548@@3PAHA",
+        "?GetActorBase@Actor@@QEAAPEAVTESNPC@@XZ"
+      ]
+    }
+  ]
+}

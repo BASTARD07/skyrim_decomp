@@ -5,8 +5,13 @@
 // BSGraphics, Renderer, WindowSizeChanged, CreateSwapChainRenderTargetView, UpdateViewPort: CRASHLOGGER_PDB(59818@2026.10.24)
 // RendererWindow, RendererData, RenderTargetData, DepthStencilData, RenderTargetManager, State, hWnd, windowWidth, windowHeight, swapChain, renderView, resourceView, isNotWindowed, renderWindows, renderTargets, depthStencils, texture, textureCopy, RTV, SRV, SRVCopy, UAV, views, readOnlyViews, depthSRV, stencilSRV, data: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // RendererShadowState: STANDIN COMMUNITY(powerof3/CommonLibSSE@654e55f, GPL-3.0)
-// Win32Rect, IUnknown, ID3D11Texture2D, ID3D11RenderTargetView, ID3D11ShaderResourceView, ID3D11UnorderedAccessView, ID3D11DepthStencilView, IDXGIOutput, IDXGISwapChain, ID3D11DeviceContext, NiRectFloat, Viewport, ResetState, GetCubeMapWidth, GetCubeMapHeight, GetRenderTargetWidth, GetRenderTargetHeight, g_rendererContext, g_windowSizeChangedCallback, g_state, g_renderTargetManager, g_shadowState, unorderedAccessView, dynamicResScaleX, dynamicResScaleY, dynamicResDisabled, dirtyStateFlags, activeCubeMapTarget, viewport, normalizedViewport, topLeftX, topLeftY, width, height, left, right, top, bottom, unknown00, unknown04, unknown08, unknown20, unknown40, unknown44, unknown80, unknown11C: GUESS(low) STANDIN
+// Win32Rect, IUnknown, ID3D11Texture2D, ID3D11RenderTargetView, ID3D11ShaderResourceView, ID3D11UnorderedAccessView, ID3D11DepthStencilView, IDXGIOutput, IDXGISwapChain, NiRectFloat, Viewport, ResetState, GetCubeMapWidth, GetCubeMapHeight, GetRenderTargetWidth, GetRenderTargetHeight, g_rendererContext, g_windowSizeChangedCallback, g_state, g_renderTargetManager, g_shadowState, unorderedAccessView, dynamicResScaleX, dynamicResScaleY, dynamicResDisabled, dirtyStateFlags, activeCubeMapTarget, viewport, normalizedViewport, topLeftX, topLeftY, width, height, left, right, top, bottom, unknown00, unknown04, unknown08, unknown20, unknown40, unknown44, unknown80, unknown11C: GUESS(low) STANDIN
+// ID3D11DeviceContext: GUESS(low) STANDIN
 #pragma once
+
+#include "RenderTargetData.h"
+
+#include "ID3D11DeviceContext_100a4c0.h"
 
 #include <cstddef>
 #include <cstdint>
@@ -51,122 +56,6 @@ struct IDXGISwapChain
     virtual void UnknownSlot12() = 0;
     virtual long ResizeBuffers(std::uint32_t a_bufferCount, std::uint32_t a_width, std::uint32_t a_height,
                                std::uint32_t a_newFormat, std::uint32_t a_swapChainFlags) = 0;  // 13
-};
-
-struct ID3D11DeviceContext
-{
-    virtual void UnknownSlot0() = 0;
-    virtual void UnknownSlot1() = 0;
-    virtual void UnknownSlot2() = 0;
-    virtual void UnknownSlot3() = 0;
-    virtual void UnknownSlot4() = 0;
-    virtual void UnknownSlot5() = 0;
-    virtual void UnknownSlot6() = 0;
-    virtual void UnknownSlot7() = 0;
-    virtual void UnknownSlot8() = 0;
-    virtual void UnknownSlot9() = 0;
-    virtual void UnknownSlot10() = 0;
-    virtual void UnknownSlot11() = 0;
-    virtual void UnknownSlot12() = 0;
-    virtual void UnknownSlot13() = 0;
-    virtual void UnknownSlot14() = 0;
-    virtual void UnknownSlot15() = 0;
-    virtual void UnknownSlot16() = 0;
-    virtual void UnknownSlot17() = 0;
-    virtual void UnknownSlot18() = 0;
-    virtual void UnknownSlot19() = 0;
-    virtual void UnknownSlot20() = 0;
-    virtual void UnknownSlot21() = 0;
-    virtual void UnknownSlot22() = 0;
-    virtual void UnknownSlot23() = 0;
-    virtual void UnknownSlot24() = 0;
-    virtual void UnknownSlot25() = 0;
-    virtual void UnknownSlot26() = 0;
-    virtual void UnknownSlot27() = 0;
-    virtual void UnknownSlot28() = 0;
-    virtual void UnknownSlot29() = 0;
-    virtual void UnknownSlot30() = 0;
-    virtual void UnknownSlot31() = 0;
-    virtual void UnknownSlot32() = 0;
-    virtual void UnknownSlot33() = 0;
-    virtual void UnknownSlot34() = 0;
-    virtual void UnknownSlot35() = 0;
-    virtual void UnknownSlot36() = 0;
-    virtual void UnknownSlot37() = 0;
-    virtual void UnknownSlot38() = 0;
-    virtual void UnknownSlot39() = 0;
-    virtual void UnknownSlot40() = 0;
-    virtual void UnknownSlot41() = 0;
-    virtual void UnknownSlot42() = 0;
-    virtual void UnknownSlot43() = 0;
-    virtual void UnknownSlot44() = 0;
-    virtual void UnknownSlot45() = 0;
-    virtual void UnknownSlot46() = 0;
-    virtual void UnknownSlot47() = 0;
-    virtual void UnknownSlot48() = 0;
-    virtual void UnknownSlot49() = 0;
-    virtual void UnknownSlot50() = 0;
-    virtual void UnknownSlot51() = 0;
-    virtual void UnknownSlot52() = 0;
-    virtual void UnknownSlot53() = 0;
-    virtual void UnknownSlot54() = 0;
-    virtual void UnknownSlot55() = 0;
-    virtual void UnknownSlot56() = 0;
-    virtual void UnknownSlot57() = 0;
-    virtual void UnknownSlot58() = 0;
-    virtual void UnknownSlot59() = 0;
-    virtual void UnknownSlot60() = 0;
-    virtual void UnknownSlot61() = 0;
-    virtual void UnknownSlot62() = 0;
-    virtual void UnknownSlot63() = 0;
-    virtual void UnknownSlot64() = 0;
-    virtual void UnknownSlot65() = 0;
-    virtual void UnknownSlot66() = 0;
-    virtual void UnknownSlot67() = 0;
-    virtual void UnknownSlot68() = 0;
-    virtual void UnknownSlot69() = 0;
-    virtual void UnknownSlot70() = 0;
-    virtual void UnknownSlot71() = 0;
-    virtual void UnknownSlot72() = 0;
-    virtual void UnknownSlot73() = 0;
-    virtual void UnknownSlot74() = 0;
-    virtual void UnknownSlot75() = 0;
-    virtual void UnknownSlot76() = 0;
-    virtual void UnknownSlot77() = 0;
-    virtual void UnknownSlot78() = 0;
-    virtual void UnknownSlot79() = 0;
-    virtual void UnknownSlot80() = 0;
-    virtual void UnknownSlot81() = 0;
-    virtual void UnknownSlot82() = 0;
-    virtual void UnknownSlot83() = 0;
-    virtual void UnknownSlot84() = 0;
-    virtual void UnknownSlot85() = 0;
-    virtual void UnknownSlot86() = 0;
-    virtual void UnknownSlot87() = 0;
-    virtual void UnknownSlot88() = 0;
-    virtual void UnknownSlot89() = 0;
-    virtual void UnknownSlot90() = 0;
-    virtual void UnknownSlot91() = 0;
-    virtual void UnknownSlot92() = 0;
-    virtual void UnknownSlot93() = 0;
-    virtual void UnknownSlot94() = 0;
-    virtual void UnknownSlot95() = 0;
-    virtual void UnknownSlot96() = 0;
-    virtual void UnknownSlot97() = 0;
-    virtual void UnknownSlot98() = 0;
-    virtual void UnknownSlot99() = 0;
-    virtual void UnknownSlot100() = 0;
-    virtual void UnknownSlot101() = 0;
-    virtual void UnknownSlot102() = 0;
-    virtual void UnknownSlot103() = 0;
-    virtual void UnknownSlot104() = 0;
-    virtual void UnknownSlot105() = 0;
-    virtual void UnknownSlot106() = 0;
-    virtual void UnknownSlot107() = 0;
-    virtual void UnknownSlot108() = 0;
-    virtual void UnknownSlot109() = 0;
-    virtual void ClearState() = 0;  // 110
-    virtual void Flush() = 0;       // 111
 };
 
 extern "C"
@@ -251,17 +140,6 @@ namespace BSGraphics
     static_assert(offsetof(RendererWindow, renderView) == 0x30, "renderView offset");
     static_assert(offsetof(RendererWindow, resourceView) == 0x38, "resourceView offset");
     static_assert(offsetof(RendererWindow, unorderedAccessView) == 0x48, "unorderedAccessView offset");
-
-    struct RenderTargetData
-    {
-        ID3D11Texture2D*           texture;      // 00
-        ID3D11Texture2D*           textureCopy;  // 08
-        ID3D11RenderTargetView*    RTV;          // 10
-        ID3D11ShaderResourceView*  SRV;          // 18
-        ID3D11ShaderResourceView*  SRVCopy;      // 20
-        ID3D11UnorderedAccessView* UAV;          // 28
-    };
-    static_assert(sizeof(RenderTargetData) == 0x30, "RenderTargetData size");
 
     struct DepthStencilData
     {

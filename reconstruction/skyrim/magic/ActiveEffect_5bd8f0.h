@@ -1,11 +1,13 @@
-// Source exposure: mixed (the pinned image listing; sibling sources; community declarations; CrashLogger PDB names through a merged unit; the image's run-time type information and class tables).
+// Source exposure: mixed (the pinned image listing; sibling sources and sibling symbol files; community declarations; CrashLogger PDB names through a merged unit; the image's run-time type information and class tables).
 // Code origin: drafted from the pinned image listing and adapted from the cited sibling body
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140c50000_0_f4.cpp:731
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140c50000_0_f4.cpp:1095
 // ActiveEffect::DoStandardCustomSkillUsage, ActiveEffect::CheckSkillUseConditions, ActiveEffect::GetCasterHandle, ActiveEffect::IsFlag80000Set, EffectArchetypes, EffectArchetypes::IsFlagSet: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
-// ArchetypeInfo2076028, ArchetypeInfo2076028::flags, ArchetypeInfo2076028::unk04, g_archetypeInfo2076028, a_archetype, a_flagIndex, kUsesSkillFlag: GUESS(low); as in the merged skyrim/magic/ActiveEffect_5bdb00.h
-// a_secondsElapsed, kSkillUsedBit, CasterPointer, casterRef, usage, EffectSetting::unk58: GUESS(low)
+// ArchetypeInfo2076028, ArchetypeInfo2076028::flags, ArchetypeInfo2076028::unk04, g_archetypeInfo2076028, a_archetype, a_flagIndex: GUESS(low); as in skyrim/magic/ActiveEffect_5bdb00.h
+// kUsesSkillFlag: GUESS(low); as in skyrim/magic/ActiveEffect_5bdb00.cpp
+// a_secondsElapsed, kSkillUsedBit, CasterPointer, casterRef, usage: GUESS(low)
+// EffectSetting::filterValidationFunction, EffectSetting::filterValidationItem: GUESS(low); names for the two pointers before the setting data
 // MagicItem, MagicItem::GetCastingType, MagicItem::GetSkillUsageData, SkillUsageData, SkillUsageData::effect, SkillUsageData::skill, SkillUsageData::magnitude, SkillUsageData::custom, a_data, CastingType, CastingType::kConcentration: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // EffectSetting, EffectSettingData, EffectSetting::data, EffectSettingData::flags, EffectSettingData::baseCost, EffectSettingData::associatedForm, EffectSettingData::associatedSkill, EffectSettingData::resistVariable, EffectSettingData::numCounterEffects, EffectSettingData::light, EffectSettingData::taperWeight, EffectSettingData::effectShader, EffectSettingData::enchantShader, EffectSettingData::minimumSkill, EffectSettingData::spellmakingArea, EffectSettingData::spellmakingChargeTime, EffectSettingData::taperCurve, EffectSettingData::taperDuration, EffectSettingData::secondAVWeight, EffectSettingData::archetype, TESObjectLIGH, TESEffectShader: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // Effect, EffectItem, Effect::effectItem, EffectItem::magnitude, EffectItem::area, EffectItem::duration, Effect::baseEffect, Effect::cost: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
@@ -15,16 +17,22 @@
 // QueuedFile: EXE_RTTI
 // BGSMenuDisplayObject, BGSMenuDisplayObject::menuDispObject: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) EXE_RTTI; partial view
 // SkillUsageData::unk11, SkillUsageData::unk12, SkillUsageData::unk14, EffectSettingData::unk1A, EffectSettingData::unk1C, EffectSettingData::unk2C, Effect::unk0C, Effect::unk1C, ActiveEffect::unk86, ActiveEffect::unk8C, BSSoundHandle::unk05, BSSoundHandle::unk06: GUESS(low); filler words, called pad there in the community headers
-// Adapted bodies: ActiveEffect::CheckSkillUseConditions, GetCasterHandle, IsFlag80000Set and EffectArchetypes::IsFlagSet, from f4blk_140c50000_0_f4.cpp:1095 and the merged skyrim/magic/ActiveEffect_5bdb00.h.
+// Adapted bodies: ActiveEffect::CheckSkillUseConditions, GetCasterHandle, IsFlag80000Set and EffectArchetypes::IsFlagSet, from f4blk_140c50000_0_f4.cpp:1095 and skyrim/magic/ActiveEffect_5bdb00.h for the inline helpers.
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_14113b090.cpp:94 resembles IsFlagSet (not opened while drafting; nothing was adapted from it; CC0-1.0)
-// Effect::GetMagnitude, ActiveEffect::GetBaseObject: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// ActiveEffect::GetMagnitude, ActiveEffect::Dispel, a_force, Effect::GetMagnitude, ActiveEffect::GetBaseObject: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // Actor, TESObjectREFR, TESBoundObject, TESFullName, BGSKeywordForm, MagicTarget, ActorValue, NiPoint3: from bsscript/Actor_6c5220.h, labelled there
-// BSPointerHandle, BSPointerHandleSmartPointer, BSPointerHandleManagerInterface, NiPointer: declared and labelled in the included headers
+// BSPointerHandle, BSPointerHandleSmartPointer, BSPointerHandleManagerInterface, NiPointer: from skyrim_shared/refs/BSPointerHandleLookup.h, labelled there
 // MagicItem::GetSpellType, SpellType, kPower, kLesserPower, MagicItem::IsPoison, PreloadableVisitor, VisitModel, VisitWeapon, a_model, a_weapon, a_visitor, effects, hostileCount, avEffectSetting, preloadCount, preloadedItem, primaryAV, projectileBase, BGSProjectile, TESModel, TESObjectWEAP: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // MagicItem::SetCostliestEffect: CRASHLOGGER_PDB(59818@2026.10.24); as in the merged unmapped/support/MagicItem_150aa0.h, GetAVEffect in CommonLibSSE-NG
 // MagicItem::Preload: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // MagicItem::Function150df0, MagicItem::Function150e80, a_flag, EffectArray, EffectArray::data, EffectArray::capacity, EffectArray::size, unkNN: GUESS(low)
 // HandleEvent, GetElapsedTime, GetScale, SwitchAttachedRoot, GetSourcePosition, GetUseSourcePosition, GetNoInitialFlare, GetEffectPersists, GetGoryVisuals, RemoveHitEffect, GetTargetReference, GetHitEffectArt, GetHitEffectShader, GetManagerHandlesSaveLoad, GetAttachRoot, GetParticleAttachExtent, GetUseParticleAttachExtent, GetDoParticles, GetParticlesUseLocalSpace, GetUseRootWorldRotate, GetIsRootActor, GetClearWhenCellIsUnloaded, EffectShouldFaceTarget, GetFacingTarget, GetShaderUseParentCell, EffectAttachesToCamera, EffectRotatesWithCamera, GetAllowTargetRoot, IsReadyForAttach, SetWindPoint, GetWindPoint, GetAllowNo3D, SaveGame, LoadGame, a_event, a_root, a_attachRoot, a_refEffect, a_point, a_buf: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// MagicItem::SetCastingType, MagicItem::SetDelivery, MagicItem::GetDelivery, a_type, a_delivery, MagicSystem::Delivery, kConstantEffect, kFireAndForget, CastingType::kScroll, kTouch, kAimed, kTargetActor, kSelf, kTargetLocation, kSpell, kDisease, kAbility, kLeveledSpell, kAddiction, kScroll: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// MagicItem::GetChunkID, MagicItem::GetData1, MagicItem::GetDataSize, MagicItem::Data, costOverride, flags: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// MagicItem::IsValidEnchantmentForWeapon: CRASHLOGGER_PDB(59818@2026.10.24) SYMBOLS(fo4-pdb); the name is attributed to EnchantmentItem
+// MagicItem::FindEffectMatchingDefault, MagicItem::VisitEffects, EffectVisitor, visitor, ActiveEffect::Function5baf80, ActiveEffect::kConcentratedSelfFlag, ActiveEffect::kPersistentFlag, EffectSetting::EffectSettingData::HasFlag25: GUESS(low)
+// ActiveEffect, ActiveEffect::GetTaperedMagnitude: CRASHLOGGER_PDB(59818@2026.10.24)
+// ActiveEffect, MagicItem, EffectSetting: EXE_RTTI
 #pragma once
 
 #include <cstddef>
@@ -48,6 +56,7 @@ class BSSimpleList;
 
 class ActiveEffect;
 class EffectSetting;
+class EffectVisitor;
 class BGSProjectile;
 class NiNode;
 class QueuedFile;
@@ -61,12 +70,29 @@ namespace MagicSystem
     enum class CastingSource : std::uint32_t;
     enum class CastingType : std::int32_t
     {
-        kConcentration = 2
+        kConstantEffect = 0,
+        kFireAndForget = 1,
+        kConcentration = 2,
+        kScroll = 3
+    };
+    enum class Delivery : std::int32_t
+    {
+        kSelf = 0,
+        kTouch = 1,
+        kAimed = 2,
+        kTargetActor = 3,
+        kTargetLocation = 4
     };
     enum class SpellType : std::uint32_t
     {
+        kSpell = 0,
+        kDisease = 1,
         kPower = 2,
-        kLesserPower = 3
+        kLesserPower = 3,
+        kAbility = 4,
+        kLeveledSpell = 9,
+        kAddiction = 10,
+        kScroll = 13
     };
 }
 
@@ -159,6 +185,12 @@ static_assert(sizeof(BSSoundHandle) == 0xC, "BSSoundHandle size");
 class MagicItem : public TESBoundObject, public TESFullName, public BGSKeywordForm
 {
 public:
+    struct Data
+    {
+        std::int32_t  costOverride;  // 00
+        std::uint32_t flags;         // 04
+    };
+
     // What a spell teaches: the effect that decides, the skill and how much use it counts.
     struct SkillUsageData
     {
@@ -177,12 +209,24 @@ public:
     virtual void Unk_47(); virtual void Unk_48(); virtual void Unk_49(); virtual void Unk_4A(); virtual void Unk_4B(); virtual void Unk_4C();
     virtual void Unk_4D(); virtual void Unk_4E(); virtual void Unk_4F(); virtual void Unk_50(); virtual void Unk_51(); virtual void Unk_52();
     virtual MagicSystem::SpellType GetSpellType() const = 0;  // 53
-    virtual void Unk_54();
+    virtual void SetCastingType(MagicSystem::CastingType a_type);  // 54
     virtual MagicSystem::CastingType GetCastingType() const;  // 55
-    virtual void Unk_56(); virtual void Unk_57(); virtual void Unk_58(); virtual void Unk_59(); virtual void Unk_5A(); virtual void Unk_5B();
+    virtual void SetDelivery(MagicSystem::Delivery a_delivery);  // 56
+    virtual MagicSystem::Delivery GetDelivery() const;  // 57
+    virtual void Unk_58(); virtual void Unk_59(); virtual void Unk_5A(); virtual void Unk_5B();
     virtual void Unk_5C(); virtual void Unk_5D(); virtual void Unk_5E(); virtual void Unk_5F();
     virtual bool GetSkillUsageData(SkillUsageData& a_data) const;  // 60
     virtual bool IsPoison() const;                                 // 61
+    virtual void Unk_62(); virtual void Unk_63(); virtual void Unk_64(); virtual void Unk_65(); virtual void Unk_66(); virtual void Unk_67();
+    virtual std::uint32_t GetChunkID() = 0;  // 68
+    virtual void Unk_69(); virtual void Unk_6A(); virtual void Unk_6B();
+    virtual const Data* GetData1() const = 0;  // 6C
+    virtual void Unk_6D();
+    virtual std::uint32_t GetDataSize() const = 0;  // 6E
+
+    bool IsValidEnchantmentForWeapon() const;   // compared: 0x14e7f0
+    Effect* FindEffectMatchingDefault();        // compared: 0x151990
+    void VisitEffects(EffectVisitor* visitor);  // compared: 0x151d10
 
     // Is shown everything that can be loaded ahead of time.
     class PreloadableVisitor
@@ -216,6 +260,9 @@ public:
     std::uint32_t               unk84;            // 84
     BSTSmartPointer<QueuedFile> preloadedItem;    // 88
 };
+static_assert(offsetof(MagicItem, effects) == 0x58, "MagicItem::effects offset");
+static_assert(offsetof(MagicItem::EffectArray, capacity) == 0x08, "effect capacity offset");
+static_assert(offsetof(MagicItem::EffectArray, size) == 0x10, "effect count offset");
 static_assert(offsetof(MagicItem, preloadCount) == 0x80, "MagicItem::preloadCount offset");
 static_assert(sizeof(MagicItem) == 0x90, "MagicItem size");
 
@@ -236,6 +283,9 @@ class EffectSetting :
 public:
     struct EffectSettingData
     {
+        // Returns bit 25 of flags.
+        bool HasFlag25() const { return (flags >> 25) & 1; }
+
         std::uint32_t   flags;                  // 00
         float           baseCost;               // 04
         TESForm*        associatedForm;         // 08
@@ -260,8 +310,9 @@ public:
         BGSProjectile*  projectileBase;         // 60
     };
 
-    std::uint64_t     unk58[2];  // 58
-    EffectSettingData data;      // 68
+    void*             filterValidationFunction;  // 58
+    void*             filterValidationItem;      // 60
+    EffectSettingData data;                      // 68
 };
 static_assert(offsetof(EffectSetting, data) == 0x68, "EffectSetting::data offset");
 
@@ -336,6 +387,11 @@ public:
     // Turns the use of a spell with a custom rule into use of its skill: once, or for as long as a held spell is cast.
     void DoStandardCustomSkillUsage(float a_secondsElapsed);  // compared: 0x5bd8f0
 
+    static float GetTaperedMagnitude(float a_magnitude, float a_elapsed, float a_duration, float a_taperWeight, float a_taperCurve);  // compared: 0x4220e0
+    void Function5baf80();  // compared: 0x5baf80
+
+    float GetMagnitude() const;  // callee at 0x5bb0a0
+    void Dispel(bool a_force);
     const EffectSetting* GetBaseObject() const;  // callee at 0x5bb090
 
     // The handle of the caster, by value.
@@ -357,6 +413,8 @@ public:
         return false;
     }
 
+    static constexpr std::uint32_t kConcentratedSelfFlag = 1u << 13;
+    static constexpr std::uint32_t kPersistentFlag = 1u << 14;
     static constexpr std::uint32_t kUsesSkillFlag = 7;  // bit of the archetype flags
     static constexpr std::uint32_t kSkillUsedBit = 19;  // bit of the effect's own flags
 
@@ -382,5 +440,6 @@ public:
 };
 static_assert(offsetof(ActiveEffect, spell) == 0x40, "ActiveEffect::spell offset");
 static_assert(offsetof(ActiveEffect, target) == 0x50, "ActiveEffect::target offset");
+static_assert(offsetof(ActiveEffect, duration) == 0x74, "ActiveEffect::duration offset");
 static_assert(offsetof(ActiveEffect, flags) == 0x7C, "ActiveEffect::flags offset");
 static_assert(sizeof(ActiveEffect) == 0x90, "ActiveEffect size");

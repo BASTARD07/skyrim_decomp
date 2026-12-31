@@ -27,9 +27,11 @@
           "/Ireconstruction",
           "/showIncludes"
         ],
-        "object_sha256": "f3bbdc3d7ab5bb4b9f56d1180cd6dd847b18d2ff0b116107eca12fed6f6b06bb",
+        "object_sha256": "558fe1e870b06b5dd67cf1b380b72294d96ce26798234a1a93ac36d9c6323fba",
         "opened_equals_closure": true,
         "repository_files_opened": [
+          "reconstruction/bsshader/BSLight_15768e0.h",
+          "reconstruction/bsshader/BSLight_1577100.h",
           "reconstruction/bsshader/BSLight_1577480.cpp",
           "reconstruction/bsshader/BSLight_1577480.h",
           "reconstruction/declarations/NiRefObject.h",
@@ -39,7 +41,7 @@
     }
   },
   "ci_confirmation": {
-    "base_sha": "b149019da843f28ae3be863ade4f5bec2cb62fac",
+    "base_sha": "56b5bc1855a305d960d5d390a37faa59ddde3533",
     "build_id": "sse-steam-1-7-104",
     "compiler_pins_sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf",
     "conclusion": "success",
@@ -50,7 +52,7 @@
       "machine": "homelab-podman",
       "os": "linux"
     },
-    "head_sha": "2feaaa2994fdce5fe158c79a17fac578e2b0716f",
+    "head_sha": "6d98faa8445683fb1c1660414486841c49e0885a",
     "host_id": "github-windows-native",
     "job": "hash",
     "kind": "pr-check-hash",
@@ -63,10 +65,10 @@
     "recipe_sha256": "a6df3f3f1af44ec7ba9c6e181357718ee3fa4577d33abb58c3176ae33fd52d2c",
     "result": "hash-match",
     "run_attempt": 1,
-    "run_id": 52894241581,
+    "run_id": 53035201151,
     "rva": "0x1577480",
     "schema": 2,
-    "source_sha256": "2a0124efd55d57115d81085de58f7db9a3b1ee24acf2f9f8824def63b728ab25",
+    "source_sha256": "f70b4d7ffa84ca31182d73ebf13fda2e7b31cf9841ff4bdea5129cd11c61be2b",
     "status": "pass",
     "symbols": [
       "?AttachSubtree@BSLight@@QEAAXPEAVNiAVObject@@PEAVBSCullingProcess@@_N@Z"
@@ -101,7 +103,7 @@
         "candidate": {
           "code_section_sha256": "1ff8bdfa6455807e70d156ccb4d868cbe095f8f3f356e0089696612f4d2eedb6",
           "code_sections": 1,
-          "object_sha256": "f3bbdc3d7ab5bb4b9f56d1180cd6dd847b18d2ff0b116107eca12fed6f6b06bb"
+          "object_sha256": "558fe1e870b06b5dd67cf1b380b72294d96ce26798234a1a93ac36d9c6323fba"
         },
         "comparator": {
           "source_sha256": "6bf71d89b21ea1da2659302269501becec45984942f017f52a1b71d339d08e46",
@@ -165,7 +167,7 @@
         "result": "pass",
         "source": {
           "path": "reconstruction/bsshader/BSLight_1577480.cpp",
-          "source_revision": "2a0124efd55d57115d81085de58f7db9a3b1ee24acf2f9f8824def63b728ab25"
+          "source_revision": "f70b4d7ffa84ca31182d73ebf13fda2e7b31cf9841ff4bdea5129cd11c61be2b"
         },
         "symbol_map_sha256": "c2bda08d15cd0d2e9abab6273f82d131459045adc4e4bb989a8353ae053ae841",
         "target": {
@@ -178,9 +180,11 @@
   ],
   "source": {
     "compiled": "reconstruction/bsshader/BSLight_1577480.cpp",
-    "digest": "2a0124efd55d57115d81085de58f7db9a3b1ee24acf2f9f8824def63b728ab25",
+    "digest": "f70b4d7ffa84ca31182d73ebf13fda2e7b31cf9841ff4bdea5129cd11c61be2b",
     "digest_method": "tu-sha256-v2",
     "translation_unit": [
+      "reconstruction/bsshader/BSLight_15768e0.h",
+      "reconstruction/bsshader/BSLight_1577100.h",
       "reconstruction/bsshader/BSLight_1577480.cpp",
       "reconstruction/bsshader/BSLight_1577480.h",
       "reconstruction/declarations/NiRefObject.h",

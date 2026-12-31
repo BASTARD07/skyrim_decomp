@@ -18,6 +18,20 @@
       "best_code": {
         "kind": "none"
       }
+    },
+    {
+      "category": "register-schedule",
+      "tried": [
+        "about 14 forms of a new draft"
+      ],
+      "still_differs": "the start of the function, three registers and two stack places, a worse form than the earlier record",
+      "suspected_cause": "the manifold is made by a constructor with an open tail",
+      "model": "claude-code",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
     }
   ]
 }

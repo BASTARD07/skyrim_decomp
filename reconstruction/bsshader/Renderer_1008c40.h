@@ -1,9 +1,9 @@
-// Source exposure: mixed (community declarations; CrashLogger PDB names; the pinned image listing; declarations of bscore/AbstractHeap_cebe70.h and unmapped/support/FreeFunction_10149a0.h, labelled there; FO4 sibling, which the origin check alone names).
+// Source exposure: mixed (community declarations; CrashLogger PDB names; the pinned image listing; declarations from bscore/AbstractHeap_cebe70.h and unmapped/support/FreeFunction_10149a0.h; Fallout 4 sibling resemblance).
 // Code origin: original reconstruction from the pinned image listing and community headers.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // SPDX-License-Identifier: GPL-3.0-or-later (powerof3/CommonLibSSE declarations; full text: licenses/CommonLibSSE-GPL-3.0.txt)
-// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_142040000_3_o2.cpp:172 resembles RendererShadowState::SetAlphaBlendMode (short helper, reported by the origin check; nothing was adapted from it; CC0-1.0)
-// Adapted bodies: none known. The origin check reports RendererShadowState::SetAlphaBlendMode as similar to momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_142040000_3_o2.cpp:172 (CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_142040000_3_o2.cpp:172 resembles RendererShadowState::SetAlphaBlendMode (short helper, nothing was adapted from it; CC0-1.0)
+// Adapted bodies: none known.
 // BSGraphics, Renderer, KillWindow, UpdateRenderTargetsAndStates: CRASHLOGGER_PDB(59818@2026.10.24)
 // RendererWindow, RenderTargetData, DepthStencilData, RendererData, CubemapRenderTargetData, hWnd, windowX, windowY, windowWidth, windowHeight, swapChain, renderView, resourceView, texture, textureCopy, RTV, SRV, SRVCopy, UAV, views, readOnlyViews, depthSRV, stencilSRV, cubeSideRTV, adapter, desiredRefreshRate, actualRefreshRate, scaleMode, scanlineOrdering, isNotWindowed, fullScreen, borderlessDisplay, readOnlyDepth, instantiated, requestedWindowSizeChange, newWidth, newHeight, presentInterval, forwarder, context, renderWindows, renderTargets, depthStencils, cubemapRenderTargets, texture3DRenderTargets, clearColor, clearStencil, lock, data: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // RendererShadowState, depthStencilDepthMode, depthStencilDepthModePrevious, depthStencilStencilMode, stencilRef, rasterStateDepthBiasMode, DIRTY_RENDERTARGET, DIRTY_DEPTH_MODE, DIRTY_DEPTH_STENCILREF_MODE, DIRTY_RASTER_DEPTH_BIAS: STANDIN COMMUNITY(powerof3/CommonLibSSE@654e55f, GPL-3.0)
@@ -11,8 +11,13 @@
 // UpdateViewPort, SetClearColors, ClearRenderTargetViewNone, UpdateOrAssignCSUnorderedAccessView, UpdateOrAssignShadowCSTexture: CRASHLOGGER_PDB(59818@2026.10.24); without parameters
 // SetDepthStencilRenderTarget, SetAlphaBlendMode, SetTextureAddressMode, SetTextureFilterMode, DIRTY_ALPHA_BLEND, depthStencilTarget, depthStencilSlice, depthStencilMode, alphaBlendMode, unknown40, unknown6C, unknownAC: GUESS(low)
 // SetClearColorFromArray, SetComputeSamplerMode, UpdateComputeConstants, a_target, a_slice, a_width, a_height, a_fullResolution, a_red, a_green, a_blue, a_alpha, a_address, a_filter, a_data, a_size: GUESS(low)
-// IUnknown, IDXGISwapChain, ID3D11Texture2D, ID3D11RenderTargetView, ID3D11ShaderResourceView, ID3D11DepthStencilView, ID3D11UnorderedAccessView, ID3D11DeviceContext, g_rendererContext, g_shadowState, psResourceModifiedBits, psSamplerModifiedBits, textureAddressMode, textureFilterMode, psResourceViews, RefreshRate, numerator, denominator, resourceViewCopy, unorderedAccessView, unk25, unknown00, unknown0C, unknown13C, ClearTables: GUESS(low) STANDIN
+// IUnknown, IDXGISwapChain, ID3D11Texture2D, ID3D11RenderTargetView, ID3D11ShaderResourceView, ID3D11DepthStencilView, ID3D11UnorderedAccessView, g_rendererContext, g_shadowState, psResourceModifiedBits, psSamplerModifiedBits, textureAddressMode, textureFilterMode, psResourceViews, RefreshRate, numerator, denominator, resourceViewCopy, unorderedAccessView, unk25, unknown00, unknown0C, unknown13C, ClearTables: GUESS(low) STANDIN
+// ID3D11DeviceContext: GUESS(low) STANDIN
 #pragma once
+
+#include "RenderTargetData.h"
+
+#include "ID3D11DeviceContext_100a4c0.h"
 
 #include <cstddef>
 #include <cstdint>
@@ -34,46 +39,6 @@ struct ID3D11RenderTargetView : IUnknown {};
 struct ID3D11ShaderResourceView : IUnknown {};
 struct ID3D11DepthStencilView : IUnknown {};
 struct ID3D11UnorderedAccessView : IUnknown {};
-
-struct ID3D11DeviceContext
-{
-    virtual void UnknownSlot0() = 0;
-    virtual void UnknownSlot1() = 0;
-    virtual void UnknownSlot2() = 0;
-    virtual void UnknownSlot3() = 0;
-    virtual void UnknownSlot4() = 0;
-    virtual void UnknownSlot5() = 0;
-    virtual void UnknownSlot6() = 0;
-    virtual void UnknownSlot7() = 0;
-    virtual void UnknownSlot8() = 0;
-    virtual void UnknownSlot9() = 0;
-    virtual void UnknownSlot10() = 0;
-    virtual void UnknownSlot11() = 0;
-    virtual void UnknownSlot12() = 0;
-    virtual void UnknownSlot13() = 0;
-    virtual void UnknownSlot14() = 0;
-    virtual void UnknownSlot15() = 0;
-    virtual void UnknownSlot16() = 0;
-    virtual void UnknownSlot17() = 0;
-    virtual void UnknownSlot18() = 0;
-    virtual void UnknownSlot19() = 0;
-    virtual void UnknownSlot20() = 0;
-    virtual void UnknownSlot21() = 0;
-    virtual void UnknownSlot22() = 0;
-    virtual void UnknownSlot23() = 0;
-    virtual void UnknownSlot24() = 0;
-    virtual void UnknownSlot25() = 0;
-    virtual void UnknownSlot26() = 0;
-    virtual void UnknownSlot27() = 0;
-    virtual void UnknownSlot28() = 0;
-    virtual void UnknownSlot29() = 0;
-    virtual void UnknownSlot30() = 0;
-    virtual void UnknownSlot31() = 0;
-    virtual void UnknownSlot32() = 0;
-    virtual void OMSetRenderTargets(std::uint32_t a_numViews,
-                                    ID3D11RenderTargetView* const* a_renderTargetViews,
-                                    ID3D11DepthStencilView* a_depthStencilView) = 0;  // 33
-};
 
 extern "C"
 {
@@ -117,17 +82,6 @@ namespace BSGraphics
     static_assert(offsetof(RendererWindow, swapChain) == 0x18, "swapChain offset");
     static_assert(offsetof(RendererWindow, renderView) == 0x30, "renderView offset");
     static_assert(offsetof(RendererWindow, resourceView) == 0x38, "resourceView offset");
-
-    struct RenderTargetData
-    {
-        ID3D11Texture2D*           texture;      // 00
-        ID3D11Texture2D*           textureCopy;  // 08
-        ID3D11RenderTargetView*    RTV;          // 10
-        ID3D11ShaderResourceView*  SRV;          // 18
-        ID3D11ShaderResourceView*  SRVCopy;      // 20
-        ID3D11UnorderedAccessView* UAV;          // 28
-    };
-    static_assert(sizeof(RenderTargetData) == 0x30, "RenderTargetData size");
 
     struct DepthStencilData
     {

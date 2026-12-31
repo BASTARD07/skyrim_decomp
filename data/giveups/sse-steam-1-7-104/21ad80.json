@@ -18,6 +18,26 @@
       "best_code": {
         "kind": "none"
       }
+    },
+    {
+      "category": "register-schedule",
+      "tried": [
+        "biped animation of an actor, 613 of 616 bytes, 119 of 147 instructions: slot by reference and by index",
+        "two load calls by conditional and if/else (right); one load call with a conditional or if-chosen 3D root",
+        "player pointer as local before the test or in the branch, as reference, or read from the global each time",
+        "reference pointer as its own local, raw, non-const; comparison swapped, negated, by operator, accessor and player helper",
+        "first-person flag, 3D object and item as locals; helper that returns the 3D of the player, two ways",
+        "clone pointer by reference and as local; handle direct, as local and as temporary (right)",
+        "one enclosing test in place of the early return; else chain"
+      ],
+      "still_differs": "same instructions, but the saved registers and the load order of the player pointer differ",
+      "suspected_cause": "suspected: the register priority of the player pointer",
+      "model": "claude-opus-5-6",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
     }
   ]
 }

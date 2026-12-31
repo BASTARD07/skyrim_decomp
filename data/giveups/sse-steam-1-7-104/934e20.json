@@ -48,6 +48,22 @@
       "best_code": {
         "kind": "none"
       }
+    },
+    {
+      "category": "register-schedule",
+      "tried": [
+        "about 45 forms of the iterator, the loop and early returns"
+      ],
+      "still_differs": "the order of one store and one load, and the order of the saved registers",
+      "suspected_cause": "the listener loop runs in an iterator class of its own",
+      "best_similarity": 96.0,
+      "similarity_basis": "share of equal instructions in a local variant checker",
+      "model": "claude-code",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
     }
   ]
 }

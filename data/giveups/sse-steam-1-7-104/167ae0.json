@@ -72,6 +72,22 @@
         "kind": "note",
         "ref": "docs/cookbook-notes/167ae0-handle-local-slots.md"
       }
+    },
+    {
+      "category": "register-schedule",
+      "tried": [
+        "about 12 forms of the published draft"
+      ],
+      "still_differs": "three stack places",
+      "suspected_cause": "the handle comes from a helper with a temporary",
+      "best_similarity": 93.0,
+      "similarity_basis": "share of equal instructions in a local variant checker",
+      "model": "claude-code",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
     }
   ]
 }

@@ -26,6 +26,9 @@
 // Partial views of its own: TESObjectREFR_6b2000.h, which declares this method, lacks the process methods, the body parts and the race settings used here.
 #pragma once
 
+#include "ActorValueOwner_675110.h"
+#include "IPostAnimationChannelUpdateFunctor_73c5c0.h"
+#include "MagicTarget_73c5c0.h"
 #include <cstddef>
 #include <cstdint>
 
@@ -171,23 +174,6 @@ public:
 };
 static_assert(sizeof(TESObjectREFR) == 0xA0, "TESObjectREFR size");
 
-// The base of what spells can act on.
-class MagicTarget
-{
-public:
-    virtual ~MagicTarget();  // 00
-
-    std::uint64_t unk08;  // 08
-    std::uint64_t unk10;  // 10
-};
-
-// The base of what has actor values.
-class ActorValueOwner
-{
-public:
-    virtual ~ActorValueOwner();  // 00
-};
-
 // How an actor stands and what it does.
 class ActorState
 {
@@ -196,13 +182,6 @@ public:
 
     std::uint32_t actorState1;  // 08
     std::uint32_t actorState2;  // 0C
-};
-
-// Called after the animation channels are updated.
-class IPostAnimationChannelUpdateFunctor
-{
-public:
-    virtual ~IPostAnimationChannelUpdateFunctor();  // 00
 };
 
 class AIProcess;

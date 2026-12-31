@@ -37,6 +37,20 @@
       "best_code": {
         "kind": "none"
       }
+    },
+    {
+      "category": "register-schedule",
+      "tried": [
+        "more than 100 forms of the transform class, helpers and loops"
+      ],
+      "still_differs": "a temporary with a block copy, and two values read before the loop, a worse form than the earlier record",
+      "suspected_cause": "the multiplication writes its result straight into the place",
+      "model": "claude-code",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
     }
   ]
 }

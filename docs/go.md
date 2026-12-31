@@ -160,7 +160,7 @@ claim is what stops someone else spending those hours on the same function. So t
   long as you leave their name and code unchanged. Claim one before you work on it, also when the fix
   is in a header, a helper or the recipe.
 
-**The claim rules change at 12:00 PM New York time on Saturday, January 2, 2027.**
+**The claim rules change at 12:00 PM New York time on Tuesday, January 5, 2027.**
 
 Until then, a claim lapses 24 hours after your last activity on it. It does not lapse while a PR of yours that links
 it (`Claim: #<issue>`) is open and not a draft, however long the review takes. Once `submit` has opened the PR, the PR
@@ -205,7 +205,7 @@ A status that says the bot is at fault never counts: a host failure, the error b
 its own scan, a review answer it could not read, a claim issue it could not read, a merge of main it failed to make,
 or a byte mismatch on one of its hosts. Neither does a status that leaves nothing for you to fix. A status that
 changes starts the 24 hours again. After a close, claim the functions again and open a new PR; someone else may claim them
-first. From January 2, 2027 you cannot claim them until 24 hours after your earlier claim on them closed.
+first. From January 5, 2027 you cannot claim them until 24 hours after your earlier claim on them closed.
 
 `./sr next` hides functions that another person's live claim holds, but it reads the claims from a
 cache up to 10 minutes old, so a function claimed in the last few minutes can still be offered. Every

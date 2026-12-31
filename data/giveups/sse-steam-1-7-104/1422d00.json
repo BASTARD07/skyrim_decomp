@@ -20,6 +20,20 @@
       "best_code": {
         "kind": "none"
       }
+    },
+    {
+      "category": "other",
+      "tried": [
+        "2 forms"
+      ],
+      "still_differs": "the copy of the session, the order of the queue steps and the frame, a worse form than the earlier record",
+      "suspected_cause": "the callee returns an object that is only moved",
+      "model": "claude-code",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
     }
   ]
 }

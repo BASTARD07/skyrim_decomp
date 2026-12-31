@@ -9,6 +9,8 @@
 // ActorState::GetMaxSpeeds685cd0, FlightPhase685cd0, kGrounded, kPerched, Setting::floatValue, g_flightTurnSpeed20a0398, g_groundTurnSpeed20a03b0, Slot*, unk*: GUESS(low)
 #pragma once
 
+#include "ActorValueOwner_675110.h"
+#include "MagicTarget_73c5c0.h"
 #include <cstdint>
 
 namespace Movement
@@ -75,21 +77,6 @@ public:
 
     // 08
     std::uint8_t unk08[0x98];
-};
-
-class MagicTarget
-{
-public:
-    virtual ~MagicTarget();
-
-    // 08
-    std::uint8_t unk08[0x10];
-};
-
-class ActorValueOwner
-{
-public:
-    virtual ~ActorValueOwner();
 };
 
 enum class FlightPhase685cd0 : std::uint32_t
