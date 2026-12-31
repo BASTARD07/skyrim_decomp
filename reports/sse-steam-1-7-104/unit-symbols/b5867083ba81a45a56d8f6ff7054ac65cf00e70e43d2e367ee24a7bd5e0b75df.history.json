@@ -1,0 +1,30 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/b5867083ba81a45a56d8f6ff7054ac65cf00e70e43d2e367ee24a7bd5e0b75df.json",
+  "versions": [
+    {
+      "sha256": "b5867083ba81a45a56d8f6ff7054ac65cf00e70e43d2e367ee24a7bd5e0b75df",
+      "base": null,
+      "added": [
+        "__imp_GetCurrentThreadId",
+        "__CxxFrameHandler3",
+        "?Function14b1a80@@YAXPEAUOwner_14b1a80@@PEAUSet_14b1a80@@PEAX@Z",
+        "?Lock@BSSpinLock@@QEAAXI@Z",
+        "??0ScrapAlloc_14b1a80@@QEAA@XZ",
+        "?Allocate@ScrapAlloc_14b1a80@@QEAAPEAX_K@Z",
+        "?g_sentinel_14b1a80@@3EA",
+        "?Function14c3f20@Field160_14b1a80@@QEAAXPEAPEAUHashMap_14b1a80@@@Z",
+        "?Process_14cac60@Functor_14b1a80@@QEAAXPEAUSetEntry_14b1a80@@@Z",
+        "??1Table_14b1a80@@QEAA@XZ",
+        "??1BTreePolicy_14b1a80@@QEAA@XZ",
+        "??1ScopedCtx_147420@@QEAA@XZ",
+        "??1BSSpinLockGuard@@QEAA@XZ",
+        "??1Functor_14b1a80@@QEAA@XZ",
+        "??1ScrapSet_14b1a80@@QEAA@XZ",
+        "??1HashMap_14b1a80@@QEAA@XZ",
+        "??1ScrapAlloc_14b1a80@@QEAA@XZ",
+        "?g_tlsMemCtx@@3IA"
+      ]
+    }
+  ]
+}

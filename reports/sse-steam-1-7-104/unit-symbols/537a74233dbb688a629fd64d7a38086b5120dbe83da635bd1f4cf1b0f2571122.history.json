@@ -1,0 +1,34 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/537a74233dbb688a629fd64d7a38086b5120dbe83da635bd1f4cf1b0f2571122.json",
+  "versions": [
+    {
+      "sha256": "537a74233dbb688a629fd64d7a38086b5120dbe83da635bd1f4cf1b0f2571122",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "?ProcessEvent@SkyrimVM@@UEAA?AW4BSEventNotifyControl@@PEBUTESMoveAttachDetachEvent@@PEAV?$BSTEventSource@UTESMoveAttachDetachEvent@@@@@Z",
+        "_Init_thread_epoch",
+        "?attachedEvent@?1??ProcessEvent@SkyrimVM@@UEAA?AW4BSEventNotifyControl@@PEBUTESMoveAttachDetachEvent@@PEAV?$BSTEventSource@UTESMoveAttachDetachEvent@@@@@Z@4VScriptEventName@@A",
+        "?$TSS0@?1??ProcessEvent@SkyrimVM@@UEAA?AW4BSEventNotifyControl@@PEBUTESMoveAttachDetachEvent@@PEAV?$BSTEventSource@UTESMoveAttachDetachEvent@@@@@Z@4HA",
+        "?detachedEvent@?1??ProcessEvent@SkyrimVM@@UEAA?AW4BSEventNotifyControl@@PEBUTESMoveAttachDetachEvent@@PEAV?$BSTEventSource@UTESMoveAttachDetachEvent@@@@@Z@4VScriptEventName@@A",
+        "?$TSS1@?1??ProcessEvent@SkyrimVM@@UEAA?AW4BSEventNotifyControl@@PEBUTESMoveAttachDetachEvent@@PEAV?$BSTEventSource@UTESMoveAttachDetachEvent@@@@@Z@4HA",
+        "??_7ZeroFunctionArguments@BSScript@@6B@",
+        "?RelayEvent@SkyrimVM@@QEAAX_KPEAVBSFixedString@@PEAVIFunctionArguments@BSScript@@PEAUISendEventFilter@1@@Z",
+        "??1ZeroFunctionArguments@BSScript@@UEAA@XZ",
+        "_Init_thread_header",
+        "??_C@_0BD@FAINJICM@OnDetachedFromCell@",
+        "??0BSFixedString@@QEAA@PEBD@Z",
+        "??__FdetachedEvent@?1??ProcessEvent@SkyrimVM@@UEAA?AW4BSEventNotifyControl@@PEBUTESMoveAttachDetachEvent@@PEAV?$BSTEventSource@UTESMoveAttachDetachEvent@@@@@Z@YAXXZ",
+        "atexit",
+        "_Init_thread_footer",
+        "??_C@_0BB@BCLBEIK@OnAttachedToCell@",
+        "??__FattachedEvent@?1??ProcessEvent@SkyrimVM@@UEAA?AW4BSEventNotifyControl@@PEBUTESMoveAttachDetachEvent@@PEAV?$BSTEventSource@UTESMoveAttachDetachEvent@@@@@Z@YAXXZ",
+        "_Init_thread_abort",
+        "??1ScriptMemoryScope@@QEAA@XZ",
+        "??1BSFixedString@@QEAA@XZ",
+        "?g_memoryContext_tls_0x768@@3IA"
+      ]
+    }
+  ]
+}

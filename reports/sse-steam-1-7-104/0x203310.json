@@ -13,7 +13,7 @@
       "_CL_"
     ],
     "hosts": {
-      "homelab-wine": {
+      "mac-wine": {
         "command_flags": [
           "/nologo",
           "/c",
@@ -26,13 +26,19 @@
           "/Gy",
           "/showIncludes"
         ],
-        "object_sha256": "e60341cc8cea00f3725c913de2f304050eb157be15014834eb5bef34dcef622f",
+        "object_sha256": "c2147403cddf439db0e5e0e8d0d7855a002b4fbac69de9f3d664ca06ba9e5eaf",
         "opened_equals_closure": true,
         "repository_files_opened": [
           "reconstruction/bscore/BSFixedString.h",
+          "reconstruction/bscore/BSTHashMap_3d90a0.h",
+          "reconstruction/bscore/BSTScatterTable.h",
+          "reconstruction/bscore/BSTScatterTableKernel_12b7770.h",
+          "reconstruction/bscore/MemoryManager.h",
           "reconstruction/gamebryo/nimain/NiAVObject.h",
           "reconstruction/gamebryo/nimain/NiObject.h",
+          "reconstruction/gamebryo/nimain/NiPointer_2fbd10.h",
           "reconstruction/gamebryo/nimain/NiRefObject.h",
+          "reconstruction/gamebryo/nimain/SceneObjectRef.h",
           "reconstruction/skyrim_shared/tempeffects/BGSDecalNode_203310.cpp",
           "reconstruction/skyrim_shared/tempeffects/BGSDecalNode_203310.h"
         ]
@@ -40,18 +46,18 @@
     }
   },
   "ci_confirmation": {
-    "base_sha": "3aac4d9ee9c24f84df6fd2162c5200e2a84b2b9a",
+    "base_sha": "8fcf844a9df5043f6be8b9d0a74677593f17ed1e",
     "build_id": "sse-steam-1-7-104",
     "compiler_pins_sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf",
     "conclusion": "success",
     "event": "pull_request",
     "first_host": {
-      "host_id": "homelab-wine",
+      "host_id": "mac-wine",
       "loader": "wine",
-      "machine": "homelab-podman",
-      "os": "linux"
+      "machine": "maintainer-mac",
+      "os": "macos"
     },
-    "head_sha": "f7c185347608cfd6c4c4dcfcd70d62cd82c5c65c",
+    "head_sha": "47fa5fd838e20e9b8b4544155c920261318d9c36",
     "host_id": "github-windows-native",
     "job": "hash",
     "kind": "pr-check-hash",
@@ -64,10 +70,10 @@
     "recipe_sha256": "923a7ef7ea6d9792a66669014f059f40af29e111b065f2ae6b0a6835d7f4e838",
     "result": "hash-match",
     "run_attempt": 1,
-    "run_id": 52974725336,
+    "run_id": 53010932373,
     "rva": "0x203310",
     "schema": 2,
-    "source_sha256": "e7c39c0f0c42a12534af79e53f508465c6e6e248a5ef834b9b09ec0edf887271",
+    "source_sha256": "ecac273e95123d046555bd8c920e5fc9363e29f585173b069b57291e9f827183",
     "status": "pass",
     "symbols": [
       "?Function203310@BGSDecalNode@@QEAAXXZ"
@@ -95,14 +101,14 @@
   "reproduction": "Compile with the pinned recipe and compare with tools/verifier/attempt on a registered first host; the second host is the pr-check.yml hash job of the recorded run, which compiles the same source and checks the published target hashes.",
   "runs": [
     {
-      "compared_on": "homelab-wine",
-      "compiled_on": "homelab-wine",
+      "compared_on": "mac-wine",
+      "compiled_on": "mac-wine",
       "report": {
         "acceptance": "not-evaluated",
         "candidate": {
           "code_section_sha256": "2724e6b7dd0be1d441d00ee9540f16e8a12fd0e5ad31650d98d6f0991cd12198",
           "code_sections": 1,
-          "object_sha256": "e60341cc8cea00f3725c913de2f304050eb157be15014834eb5bef34dcef622f"
+          "object_sha256": "c2147403cddf439db0e5e0e8d0d7855a002b4fbac69de9f3d664ca06ba9e5eaf"
         },
         "comparator": {
           "source_sha256": "6bf71d89b21ea1da2659302269501becec45984942f017f52a1b71d339d08e46",
@@ -165,7 +171,7 @@
         "result": "pass",
         "source": {
           "path": "reconstruction/skyrim_shared/tempeffects/BGSDecalNode_203310.cpp",
-          "source_revision": "e7c39c0f0c42a12534af79e53f508465c6e6e248a5ef834b9b09ec0edf887271"
+          "source_revision": "ecac273e95123d046555bd8c920e5fc9363e29f585173b069b57291e9f827183"
         },
         "symbol_map_sha256": "ca783dbeb7668c6802bf5e32236851006542df93ae4a0822aad2ffa0f8246dfd",
         "target": {
@@ -178,13 +184,19 @@
   ],
   "source": {
     "compiled": "reconstruction/skyrim_shared/tempeffects/BGSDecalNode_203310.cpp",
-    "digest": "e7c39c0f0c42a12534af79e53f508465c6e6e248a5ef834b9b09ec0edf887271",
+    "digest": "ecac273e95123d046555bd8c920e5fc9363e29f585173b069b57291e9f827183",
     "digest_method": "tu-sha256-v2",
     "translation_unit": [
       "reconstruction/bscore/BSFixedString.h",
+      "reconstruction/bscore/BSTHashMap_3d90a0.h",
+      "reconstruction/bscore/BSTScatterTable.h",
+      "reconstruction/bscore/BSTScatterTableKernel_12b7770.h",
+      "reconstruction/bscore/MemoryManager.h",
       "reconstruction/gamebryo/nimain/NiAVObject.h",
       "reconstruction/gamebryo/nimain/NiObject.h",
+      "reconstruction/gamebryo/nimain/NiPointer_2fbd10.h",
       "reconstruction/gamebryo/nimain/NiRefObject.h",
+      "reconstruction/gamebryo/nimain/SceneObjectRef.h",
       "reconstruction/skyrim_shared/tempeffects/BGSDecalNode_203310.cpp",
       "reconstruction/skyrim_shared/tempeffects/BGSDecalNode_203310.h"
     ]

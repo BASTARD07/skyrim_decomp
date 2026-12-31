@@ -5,7 +5,7 @@
 // 0x5988a0 Function5988a0
 // CI hash: 0x5988a0 ?Function5988a0@@YAXUInfo_5988a0@@PEAX@Z
 // Adapted bodies: the part before the lookup, from Function598020 of the merged FreeFunction_598020.cpp (MIT)
-// steps, share, arguments, percent: GUESS(low)
+// steps, share, arguments: GUESS(low)
 #include "FreeFunction_5988a0.h"
 
 // The event gets the progress in percent and the second text.
@@ -31,14 +31,11 @@ void Function5988a0(Info_5988a0 a_info, void* a_callback)
         const std::uint32_t steps = ++g_steps3210fc0;
         if (steps > 2) {
             const float share = static_cast<float>(steps - 1) / static_cast<float>(g_stepCount3210fc8);
-            std::vector<const char*> arguments;
-            EventArgument5988a0      percent;
-            percent.number = static_cast<std::uint32_t>(share * kPercent);
-            // NOTE: original hands over every argument as a text; for the number only the lower half of the word is set
-            arguments.push_back(percent.text);
+            std::vector<EventArgument5988a0> arguments;
+            arguments.push_back(EventArgument5988a0(static_cast<std::uint32_t>(share * kPercent)));
             // literal: OBSERVED; empty string
-            arguments.push_back(g_unk3210f60.str18.pString ? g_unk3210f60.str18.pString : "");
-            SendEvent_598760(kProgressEvent, arguments, false);
+            arguments.push_back(EventArgument5988a0(g_unk3210f60.str18.pString ? g_unk3210f60.str18.pString : ""));
+            SendEvent5988a0(kProgressEvent, arguments, false);
         }
     }
 }

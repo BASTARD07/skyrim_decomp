@@ -1,507 +1,5 @@
 {
  "facts": {
-  "0x117e640": {
-   "crashlogger": {
-    "label": "CRASHLOGGER_PDB(59818@2026.10.24)",
-    "size": 2597
-   }
-  },
-  "0x117f8a0": {
-   "crashlogger": {
-    "label": "CRASHLOGGER_PDB(59818@2026.10.24)",
-    "size": 1718
-   }
-  },
-  "0x117ff60": {
-   "crashlogger": {
-    "label": "CRASHLOGGER_PDB(59818@2026.10.24)",
-    "size": 1618
-   }
-  },
-  "0x11806d0": {
-   "crashlogger": {
-    "label": "CRASHLOGGER_PDB(59818@2026.10.24)",
-    "size": 131
-   }
-  },
-  "0x1180d70": {
-   "crashlogger": {
-    "label": "CRASHLOGGER_PDB(59818@2026.10.24)",
-    "size": 486
-   }
-  },
-  "0x1180f60": {
-   "crashlogger": {
-    "label": "CRASHLOGGER_PDB(59818@2026.10.24)",
-    "size": 207
-   }
-  },
-  "0x1182f20": {
-   "crashlogger": {
-    "label": "CRASHLOGGER_PDB(59818@2026.10.24)",
-    "name": "GFxDrawText::ProcessImageTags",
-    "size": 1582
-   }
-  },
-  "0x11838a0": {
-   "crashlogger": {
-    "label": "CRASHLOGGER_PDB(59818@2026.10.24)",
-    "name": "GFxDrawTextImpl::SetFilters",
-    "size": 1094
-   }
-  },
-  "0x1184870": {
-   "crashlogger": {
-    "label": "CRASHLOGGER_PDB(59818@2026.10.24)",
-    "size": 849
-   }
-  },
-  "0x1185150": {
-   "crashlogger": {
-    "label": "CRASHLOGGER_PDB(59818@2026.10.24)",
-    "size": 496
-   }
-  },
-  "0x11853b0": {
-   "crashlogger": {
-    "label": "CRASHLOGGER_PDB(59818@2026.10.24)",
-    "size": 319
-   }
-  },
-  "0x11855b0": {
-   "crashlogger": {
-    "label": "CRASHLOGGER_PDB(59818@2026.10.24)",
-    "size": 1208
-   }
-  },
-  "0x1186210": {
-   "crashlogger": {
-    "label": "CRASHLOGGER_PDB(59818@2026.10.24)",
-    "size": 371
-   }
-  },
-  "0x11863d0": {
-   "crashlogger": {
-    "label": "CRASHLOGGER_PDB(59818@2026.10.24)",
-    "size": 604
-   }
-  },
-  "0x11866d0": {
-   "crashlogger": {
-    "label": "CRASHLOGGER_PDB(59818@2026.10.24)",
-    "size": 618
-   }
-  },
-  "0x1186940": {
-   "crashlogger": {
-    "label": "CRASHLOGGER_PDB(59818@2026.10.24)",
-    "size": 105
-   }
-  },
-  "0x1186bd0": {
-   "crashlogger": {
-    "label": "CRASHLOGGER_PDB(59818@2026.10.24)",
-    "size": 1518
-   }
-  },
-  "0x1187710": {
-   "crashlogger": {
-    "label": "CRASHLOGGER_PDB(59818@2026.10.24)",
-    "size": 769
-   }
-  },
-  "0x11884f0": {
-   "crashlogger": {
-    "label": "CRASHLOGGER_PDB(59818@2026.10.24)",
-    "size": 676
-   }
-  },
-  "0x1188870": {
-   "crashlogger": {
-    "class": "BSEffectShaderProperty",
-    "convention": "fastcall",
-    "label": "CRASHLOGGER_PDB(59818@2026.10.24)",
-    "name": "BSEffectShaderProperty::PostLinkObject",
-    "prototype": "void (BSEffectShaderProperty*, NiStream*)",
-    "size": 2142
-   }
-  },
-  "0x1189430": {
-   "crashlogger": {
-    "label": "CRASHLOGGER_PDB(59818@2026.10.24)",
-    "size": 1041
-   }
-  },
-  "0x1189cf0": {
-   "crashlogger": {
-    "class": "BSEffectShaderProperty",
-    "convention": "fastcall",
-    "label": "CRASHLOGGER_PDB(59818@2026.10.24)",
-    "name": "BSEffectShaderProperty::GetWaterFogPassList",
-    "prototype": "void (BSEffectShaderProperty*, BSGeometry*)",
-    "size": 1026
-   }
-  },
-  "0x118a100": {
-   "crashlogger": {
-    "class": "BSEffectShaderProperty",
-    "convention": "fastcall",
-    "label": "CRASHLOGGER_PDB(59818@2026.10.24)",
-    "name": "BSEffectShaderProperty::GetMaterialType",
-    "prototype": "Type_bad13f76 (BSEffectShaderProperty*)",
-    "size": 3427
-   }
-  },
-  "0x118ae70": {
-   "crashlogger": {
-    "label": "CRASHLOGGER_PDB(59818@2026.10.24)",
-    "size": 1190
-   }
-  },
-  "0x118b320": {
-   "crashlogger": {
-    "class": "BSEffectShaderProperty",
-    "convention": "fastcall",
-    "label": "CRASHLOGGER_PDB(59818@2026.10.24)",
-    "name": "BSEffectShaderProperty::CanMerge",
-    "prototype": "bool (BSEffectShaderProperty*, BSShaderProperty_a291ab3c*)",
-    "size": 683
-   }
-  },
-  "0x118b790": {
-   "crashlogger": {
-    "label": "CRASHLOGGER_PDB(59818@2026.10.24)",
-    "size": 587
-   }
-  },
-  "0x118bd20": {
-   "crashlogger": {
-    "label": "CRASHLOGGER_PDB(59818@2026.10.24)",
-    "size": 454
-   }
-  },
-  "0x118c140": {
-   "crashlogger": {
-    "class": "BSEffectShaderProperty",
-    "convention": "fastcall",
-    "label": "CRASHLOGGER_PDB(59818@2026.10.24)",
-    "name": "BSEffectShaderProperty::AsSubIndexTriShape",
-    "prototype": "BSSubIndexTriShape*(BSMultiIndexTriShape*)",
-    "size": 380
-   }
-  },
-  "0x118c300": {
-   "crashlogger": {
-    "label": "CRASHLOGGER_PDB(59818@2026.10.24)",
-    "size": 1763
-   }
-  },
-  "0x118cae0": {
-   "crashlogger": {
-    "label": "CRASHLOGGER_PDB(59818@2026.10.24)",
-    "size": 1967
-   }
-  },
-  "0x118d350": {
-   "crashlogger": {
-    "label": "CRASHLOGGER_PDB(59818@2026.10.24)",
-    "size": 570
-   }
-  },
-  "0x118d610": {
-   "crashlogger": {
-    "label": "CRASHLOGGER_PDB(59818@2026.10.24)",
-    "size": 148
-   }
-  },
-  "0x118d830": {
-   "crashlogger": {
-    "label": "CRASHLOGGER_PDB(59818@2026.10.24)",
-    "size": 364
-   }
-  },
-  "0x118daa0": {
-   "crashlogger": {
-    "class": "BSEffectShaderProperty",
-    "convention": "fastcall",
-    "label": "CRASHLOGGER_PDB(59818@2026.10.24)",
-    "name": "BSEffectShaderProperty::SaveBinary",
-    "prototype": "void (BSEffectShaderProperty*, NiStream*)",
-    "size": 865
-   }
-  },
-  "0x118de10": {
-   "crashlogger": {
-    "label": "CRASHLOGGER_PDB(59818@2026.10.24)",
-    "size": 372
-   }
-  },
-  "0x118e0a0": {
-   "crashlogger": {
-    "class": "BSEffectShaderProperty",
-    "convention": "fastcall",
-    "label": "CRASHLOGGER_PDB(59818@2026.10.24)",
-    "name": "BSEffectShaderProperty::RegisterStreamables",
-    "prototype": "bool (BSEffectShaderProperty*, NiStream*)",
-    "size": 1397
-   }
-  },
-  "0x118e620": {
-   "crashlogger": {
-    "class": "BSEffectShaderProperty",
-    "convention": "fastcall",
-    "label": "CRASHLOGGER_PDB(59818@2026.10.24)",
-    "name": "BSEffectShaderProperty::IsEqual",
-    "prototype": "bool (BSEffectShaderProperty*, NiObject_de5bc370*)",
-    "size": 1118
-   }
-  },
-  "0x118eaf0": {
-   "crashlogger": {
-    "label": "CRASHLOGGER_PDB(59818@2026.10.24)",
-    "size": 209
-   }
-  },
-  "0x118ee80": {
-   "crashlogger": {
-    "class": "BSEffectShaderProperty",
-    "convention": "fastcall",
-    "label": "CRASHLOGGER_PDB(59818@2026.10.24)",
-    "name": "BSEffectShaderProperty::ProcessClone",
-    "prototype": "void (BSEffectShaderProperty*, NiCloningProcess*)",
-    "size": 993
-   }
-  },
-  "0x118fc70": {
-   "crashlogger": {
-    "label": "CRASHLOGGER_PDB(59818@2026.10.24)",
-    "size": 390
-   }
-  },
-  "0x1190540": {
-   "crashlogger": {
-    "label": "CRASHLOGGER_PDB(59818@2026.10.24)",
-    "size": 1011
-   }
-  },
-  "0x1190fe0": {
-   "crashlogger": {
-    "label": "CRASHLOGGER_PDB(59818@2026.10.24)",
-    "size": 110
-   }
-  },
-  "0x11916c0": {
-   "crashlogger": {
-    "label": "CRASHLOGGER_PDB(59818@2026.10.24)",
-    "size": 433
-   }
-  },
-  "0x1191940": {
-   "crashlogger": {
-    "label": "CRASHLOGGER_PDB(59818@2026.10.24)",
-    "size": 392
-   }
-  },
-  "0x1191ad0": {
-   "crashlogger": {
-    "label": "CRASHLOGGER_PDB(59818@2026.10.24)",
-    "size": 753
-   }
-  },
-  "0x1191dd0": {
-   "crashlogger": {
-    "label": "CRASHLOGGER_PDB(59818@2026.10.24)",
-    "size": 494
-   }
-  },
-  "0x11928c0": {
-   "crashlogger": {
-    "label": "CRASHLOGGER_PDB(59818@2026.10.24)",
-    "size": 175
-   }
-  },
-  "0x1192970": {
-   "crashlogger": {
-    "label": "CRASHLOGGER_PDB(59818@2026.10.24)",
-    "size": 491
-   }
-  },
-  "0x1192b60": {
-   "crashlogger": {
-    "label": "CRASHLOGGER_PDB(59818@2026.10.24)",
-    "size": 289
-   }
-  },
-  "0x11932f0": {
-   "crashlogger": {
-    "label": "CRASHLOGGER_PDB(59818@2026.10.24)",
-    "size": 1058
-   }
-  },
-  "0x1193770": {
-   "crashlogger": {
-    "label": "CRASHLOGGER_PDB(59818@2026.10.24)",
-    "size": 581
-   }
-  },
-  "0x11939c0": {
-   "crashlogger": {
-    "label": "CRASHLOGGER_PDB(59818@2026.10.24)",
-    "size": 514
-   }
-  },
-  "0x1194860": {
-   "crashlogger": {
-    "label": "CRASHLOGGER_PDB(59818@2026.10.24)",
-    "size": 543
-   }
-  },
-  "0x1194c90": {
-   "crashlogger": {
-    "label": "CRASHLOGGER_PDB(59818@2026.10.24)",
-    "size": 648
-   }
-  },
-  "0x11955e0": {
-   "crashlogger": {
-    "label": "CRASHLOGGER_PDB(59818@2026.10.24)",
-    "size": 632
-   }
-  },
-  "0x1195e10": {
-   "crashlogger": {
-    "label": "CRASHLOGGER_PDB(59818@2026.10.24)",
-    "size": 488
-   }
-  },
-  "0x1196120": {
-   "crashlogger": {
-    "label": "CRASHLOGGER_PDB(59818@2026.10.24)",
-    "size": 812
-   }
-  },
-  "0x1196a30": {
-   "crashlogger": {
-    "label": "CRASHLOGGER_PDB(59818@2026.10.24)",
-    "size": 77
-   }
-  },
-  "0x1198f50": {
-   "crashlogger": {
-    "label": "CRASHLOGGER_PDB(59818@2026.10.24)",
-    "name": "png_convert_from_time_t",
-    "size": 80
-   }
-  },
-  "0x11991e0": {
-   "crashlogger": {
-    "label": "CRASHLOGGER_PDB(59818@2026.10.24)",
-    "size": 220
-   }
-  },
-  "0x11a3f40": {
-   "crashlogger": {
-    "label": "CRASHLOGGER_PDB(59818@2026.10.24)",
-    "size": 206
-   }
-  },
-  "0x11a4060": {
-   "crashlogger": {
-    "label": "CRASHLOGGER_PDB(59818@2026.10.24)",
-    "size": 206
-   }
-  },
-  "0x11a43b0": {
-   "crashlogger": {
-    "label": "CRASHLOGGER_PDB(59818@2026.10.24)",
-    "size": 224
-   }
-  },
-  "0x11a4490": {
-   "crashlogger": {
-    "label": "CRASHLOGGER_PDB(59818@2026.10.24)",
-    "size": 269
-   }
-  },
-  "0x11a45a0": {
-   "crashlogger": {
-    "label": "CRASHLOGGER_PDB(59818@2026.10.24)",
-    "size": 269
-   }
-  },
-  "0x11a47d0": {
-   "crashlogger": {
-    "label": "CRASHLOGGER_PDB(59818@2026.10.24)",
-    "size": 503
-   }
-  },
-  "0x11a4d50": {
-   "crashlogger": {
-    "label": "CRASHLOGGER_PDB(59818@2026.10.24)",
-    "size": 283
-   }
-  },
-  "0x11a5390": {
-   "crashlogger": {
-    "label": "CRASHLOGGER_PDB(59818@2026.10.24)",
-    "name": "Scaleform::HeapPT::Granulator::VisitMem(Scaleform::Heap::MemVisitor*,Scaleform::Heap::MemVisitor::Category,Scaleform::Heap::MemVisitor::Category)",
-    "size": 15
-   }
-  },
-  "0x11a5a30": {
-   "crashlogger": {
-    "label": "CRASHLOGGER_PDB(59818@2026.10.24)",
-    "size": 359
-   }
-  },
-  "0x11a5db0": {
-   "crashlogger": {
-    "label": "CRASHLOGGER_PDB(59818@2026.10.24)",
-    "size": 844
-   }
-  },
-  "0x11a6260": {
-   "crashlogger": {
-    "label": "CRASHLOGGER_PDB(59818@2026.10.24)",
-    "size": 354
-   }
-  },
-  "0x11a7020": {
-   "crashlogger": {
-    "label": "CRASHLOGGER_PDB(59818@2026.10.24)",
-    "size": 74
-   }
-  },
-  "0x11a7070": {
-   "crashlogger": {
-    "label": "CRASHLOGGER_PDB(59818@2026.10.24)",
-    "size": 73
-   }
-  },
-  "0x11aae80": {
-   "crashlogger": {
-    "label": "CRASHLOGGER_PDB(59818@2026.10.24)",
-    "size": 447
-   }
-  },
-  "0x11ac3e0": {
-   "crashlogger": {
-    "label": "CRASHLOGGER_PDB(59818@2026.10.24)",
-    "size": 1124
-   }
-  },
-  "0x11b0850": {
-   "crashlogger": {
-    "label": "CRASHLOGGER_PDB(59818@2026.10.24)",
-    "size": 251
-   }
-  },
-  "0x11b0950": {
-   "crashlogger": {
-    "label": "CRASHLOGGER_PDB(59818@2026.10.24)",
-    "size": 410
-   }
-  },
   "0x11b0ed0": {
    "crashlogger": {
     "label": "CRASHLOGGER_PDB(59818@2026.10.24)",
@@ -662,12 +160,6 @@
    "crashlogger": {
     "label": "CRASHLOGGER_PDB(59818@2026.10.24)",
     "size": 720
-   }
-  },
-  "0x11c74c0": {
-   "crashlogger": {
-    "label": "CRASHLOGGER_PDB(59818@2026.10.24)",
-    "size": 675
    }
   },
   "0x11c7770": {
@@ -1254,12 +746,6 @@
     "size": 754
    }
   },
-  "0x11ff100": {
-   "crashlogger": {
-    "label": "CRASHLOGGER_PDB(59818@2026.10.24)",
-    "size": 1058
-   }
-  },
   "0x11ff560": {
    "crashlogger": {
     "convention": "thiscall",
@@ -1526,12 +1012,6 @@
    "crashlogger": {
     "label": "CRASHLOGGER_PDB(59818@2026.10.24)",
     "size": 3302
-   }
-  },
-  "0x12158a0": {
-   "crashlogger": {
-    "label": "CRASHLOGGER_PDB(59818@2026.10.24)",
-    "size": 1777
    }
   },
   "0x1216720": {
@@ -2061,12 +1541,6 @@
    "crashlogger": {
     "label": "CRASHLOGGER_PDB(59818@2026.10.24)",
     "size": 263
-   }
-  },
-  "0x1248700": {
-   "crashlogger": {
-    "label": "CRASHLOGGER_PDB(59818@2026.10.24)",
-    "size": 747
    }
   },
   "0x1248a00": {
@@ -2871,12 +2345,6 @@
     "size": 238
    }
   },
-  "0x129c820": {
-   "crashlogger": {
-    "label": "CRASHLOGGER_PDB(59818@2026.10.24)",
-    "size": 1013
-   }
-  },
   "0x129cc20": {
    "crashlogger": {
     "label": "CRASHLOGGER_PDB(59818@2026.10.24)",
@@ -3511,12 +2979,6 @@
     "size": 1485
    }
   },
-  "0x1306ce0": {
-   "crashlogger": {
-    "label": "CRASHLOGGER_PDB(59818@2026.10.24)",
-    "size": 538
-   }
-  },
   "0x1306f00": {
    "crashlogger": {
     "label": "CRASHLOGGER_PDB(59818@2026.10.24)",
@@ -3719,12 +3181,6 @@
    "crashlogger": {
     "label": "CRASHLOGGER_PDB(59818@2026.10.24)",
     "size": 1257
-   }
-  },
-  "0x132f940": {
-   "crashlogger": {
-    "label": "CRASHLOGGER_PDB(59818@2026.10.24)",
-    "size": 775
    }
   },
   "0x1330360": {
@@ -3991,12 +3447,6 @@
    "crashlogger": {
     "label": "CRASHLOGGER_PDB(59818@2026.10.24)",
     "size": 189
-   }
-  },
-  "0x136d180": {
-   "crashlogger": {
-    "label": "CRASHLOGGER_PDB(59818@2026.10.24)",
-    "size": 1076
    }
   },
   "0x136e1f0": {
@@ -5583,12 +5033,6 @@
     "size": 125
    }
   },
-  "0x1438f40": {
-   "crashlogger": {
-    "label": "CRASHLOGGER_PDB(59818@2026.10.24)",
-    "size": 441
-   }
-  },
   "0x1439940": {
    "crashlogger": {
     "label": "CRASHLOGGER_PDB(59818@2026.10.24)",
@@ -6982,12 +6426,6 @@
     "size": 406
    }
   },
-  "0x14b1a80": {
-   "crashlogger": {
-    "label": "CRASHLOGGER_PDB(59818@2026.10.24)",
-    "size": 559
-   }
-  },
   "0x14b1d20": {
    "crashlogger": {
     "label": "CRASHLOGGER_PDB(59818@2026.10.24)",
@@ -7387,12 +6825,6 @@
    "crashlogger": {
     "label": "CRASHLOGGER_PDB(59818@2026.10.24)",
     "size": 475
-   }
-  },
-  "0x14c91e0": {
-   "crashlogger": {
-    "label": "CRASHLOGGER_PDB(59818@2026.10.24)",
-    "size": 575
    }
   },
   "0x14c9aa0": {
@@ -7916,12 +7348,6 @@
    "crashlogger": {
     "label": "CRASHLOGGER_PDB(59818@2026.10.24)",
     "size": 140
-   }
-  },
-  "0x152dcd0": {
-   "crashlogger": {
-    "label": "CRASHLOGGER_PDB(59818@2026.10.24)",
-    "size": 422
    }
   },
   "0x152de80": {
@@ -9261,6 +8687,540 @@
    "crashlogger": {
     "label": "CRASHLOGGER_PDB(59818@2026.10.24)",
     "name": "thunk_API-MS-WIN-CRT-MATH-L1-1-0.DLL::fmodf"
+   }
+  },
+  "0x15a98b2": {
+   "crashlogger": {
+    "label": "CRASHLOGGER_PDB(59818@2026.10.24)",
+    "name": "thunk_API-MS-WIN-CRT-STDIO-L1-1-0.DLL::fclose"
+   }
+  },
+  "0x15a98be": {
+   "crashlogger": {
+    "label": "CRASHLOGGER_PDB(59818@2026.10.24)",
+    "name": "thunk_API-MS-WIN-CRT-CONVERT-L1-1-0.DLL::atoi"
+   }
+  },
+  "0x15a98ca": {
+   "crashlogger": {
+    "label": "CRASHLOGGER_PDB(59818@2026.10.24)",
+    "name": "thunk_API-MS-WIN-CRT-MATH-L1-1-0.DLL::powf"
+   }
+  },
+  "0x15a98e2": {
+   "crashlogger": {
+    "label": "CRASHLOGGER_PDB(59818@2026.10.24)",
+    "name": "thunk_API-MS-WIN-CRT-STRING-L1-1-0.DLL::strncmp"
+   }
+  },
+  "0x15a98e8": {
+   "crashlogger": {
+    "label": "CRASHLOGGER_PDB(59818@2026.10.24)",
+    "name": "thunk_API-MS-WIN-CRT-MATH-L1-1-0.DLL::cosf"
+   }
+  },
+  "0x15a98ee": {
+   "crashlogger": {
+    "label": "CRASHLOGGER_PDB(59818@2026.10.24)",
+    "name": "thunk_API-MS-WIN-CRT-MATH-L1-1-0.DLL::sinf"
+   }
+  },
+  "0x15a98f4": {
+   "crashlogger": {
+    "label": "CRASHLOGGER_PDB(59818@2026.10.24)",
+    "name": "thunk_API-MS-WIN-CRT-CONVERT-L1-1-0.DLL::strtoul"
+   }
+  },
+  "0x15a98fa": {
+   "crashlogger": {
+    "label": "CRASHLOGGER_PDB(59818@2026.10.24)",
+    "name": "thunk_API-MS-WIN-CRT-MATH-L1-1-0.DLL::acosf"
+   }
+  },
+  "0x15a9900": {
+   "crashlogger": {
+    "label": "CRASHLOGGER_PDB(59818@2026.10.24)",
+    "name": "thunk_API-MS-WIN-CRT-MATH-L1-1-0.DLL::asinf"
+   }
+  },
+  "0x15a9906": {
+   "crashlogger": {
+    "label": "CRASHLOGGER_PDB(59818@2026.10.24)",
+    "name": "thunk_API-MS-WIN-CRT-STDIO-L1-1-0.DLL::__stdio_common_vsscanf"
+   }
+  },
+  "0x15a990c": {
+   "crashlogger": {
+    "label": "CRASHLOGGER_PDB(59818@2026.10.24)",
+    "name": "thunk_API-MS-WIN-CRT-STRING-L1-1-0.DLL::strcmp"
+   }
+  },
+  "0x15a9912": {
+   "crashlogger": {
+    "label": "CRASHLOGGER_PDB(59818@2026.10.24)",
+    "name": "thunk_API-MS-WIN-CRT-STDIO-L1-1-0.DLL::__acrt_iob_func"
+   }
+  },
+  "0x15a9918": {
+   "crashlogger": {
+    "label": "CRASHLOGGER_PDB(59818@2026.10.24)",
+    "name": "thunk_API-MS-WIN-CRT-STDIO-L1-1-0.DLL::__stdio_common_vfprintf"
+   }
+  },
+  "0x15a991e": {
+   "crashlogger": {
+    "label": "CRASHLOGGER_PDB(59818@2026.10.24)",
+    "name": "thunk_API-MS-WIN-CRT-STRING-L1-1-0.DLL::isdigit"
+   }
+  },
+  "0x15a9924": {
+   "crashlogger": {
+    "label": "CRASHLOGGER_PDB(59818@2026.10.24)",
+    "name": "thunk_API-MS-WIN-CRT-CONVERT-L1-1-0.DLL::atof"
+   }
+  },
+  "0x15a9936": {
+   "crashlogger": {
+    "label": "CRASHLOGGER_PDB(59818@2026.10.24)",
+    "name": "thunk_API-MS-WIN-CRT-MATH-L1-1-0.DLL::atanf"
+   }
+  },
+  "0x15a993c": {
+   "crashlogger": {
+    "label": "CRASHLOGGER_PDB(59818@2026.10.24)",
+    "name": "thunk_API-MS-WIN-CRT-MATH-L1-1-0.DLL::logf"
+   }
+  },
+  "0x15a9942": {
+   "crashlogger": {
+    "label": "CRASHLOGGER_PDB(59818@2026.10.24)",
+    "name": "thunk_API-MS-WIN-CRT-MATH-L1-1-0.DLL::tanf"
+   }
+  },
+  "0x15a996c": {
+   "crashlogger": {
+    "label": "CRASHLOGGER_PDB(59818@2026.10.24)",
+    "name": "thunk_API-MS-WIN-CRT-MATH-L1-1-0.DLL::atan2f"
+   }
+  },
+  "0x15a9972": {
+   "crashlogger": {
+    "label": "CRASHLOGGER_PDB(59818@2026.10.24)",
+    "name": "thunk_API-MS-WIN-CRT-MATH-L1-1-0.DLL::expf"
+   }
+  },
+  "0x15a997e": {
+   "crashlogger": {
+    "label": "CRASHLOGGER_PDB(59818@2026.10.24)",
+    "name": "thunk_API-MS-WIN-CRT-CONVERT-L1-1-0.DLL::mbstowcs_s"
+   }
+  },
+  "0x15a998a": {
+   "crashlogger": {
+    "label": "CRASHLOGGER_PDB(59818@2026.10.24)",
+    "name": "thunk_API-MS-WIN-CRT-CONVERT-L1-1-0.DLL::strtol"
+   }
+  },
+  "0x15a99a8": {
+   "crashlogger": {
+    "label": "CRASHLOGGER_PDB(59818@2026.10.24)",
+    "name": "thunk_API-MS-WIN-CRT-STDIO-L1-1-0.DLL::fflush"
+   }
+  },
+  "0x15a99c6": {
+   "crashlogger": {
+    "label": "CRASHLOGGER_PDB(59818@2026.10.24)",
+    "name": "thunk_API-MS-WIN-CRT-STDIO-L1-1-0.DLL::fread"
+   }
+  },
+  "0x15a99d8": {
+   "crashlogger": {
+    "label": "CRASHLOGGER_PDB(59818@2026.10.24)",
+    "name": "thunk_API-MS-WIN-CRT-STDIO-L1-1-0.DLL::fwrite"
+   }
+  },
+  "0x15a99fc": {
+   "crashlogger": {
+    "label": "CRASHLOGGER_PDB(59818@2026.10.24)",
+    "name": "thunk_API-MS-WIN-CRT-RUNTIME-L1-1-0.DLL::abort"
+   }
+  },
+  "0x15a9a02": {
+   "crashlogger": {
+    "label": "CRASHLOGGER_PDB(59818@2026.10.24)",
+    "name": "thunk_API-MS-WIN-CRT-HEAP-L1-1-0.DLL::free"
+   }
+  },
+  "0x15a9a08": {
+   "crashlogger": {
+    "label": "CRASHLOGGER_PDB(59818@2026.10.24)",
+    "name": "thunk_API-MS-WIN-CRT-HEAP-L1-1-0.DLL::malloc"
+   }
+  },
+  "0x15a9a1a": {
+   "crashlogger": {
+    "label": "CRASHLOGGER_PDB(59818@2026.10.24)",
+    "name": "thunk_API-MS-WIN-CRT-CONVERT-L1-1-0.DLL::strtod"
+   }
+  },
+  "0x15a9a20": {
+   "crashlogger": {
+    "label": "CRASHLOGGER_PDB(59818@2026.10.24)",
+    "name": "thunk_API-MS-WIN-CRT-STRING-L1-1-0.DLL::strncpy"
+   }
+  },
+  "0x15a9a2c": {
+   "crashlogger": {
+    "label": "CRASHLOGGER_PDB(59818@2026.10.24)",
+    "name": "thunk_API-MS-WIN-CRT-STDIO-L1-1-0.DLL::fseek"
+   }
+  },
+  "0x15a9a32": {
+   "crashlogger": {
+    "label": "CRASHLOGGER_PDB(59818@2026.10.24)",
+    "name": "thunk_API-MS-WIN-CRT-STDIO-L1-1-0.DLL::ftell"
+   }
+  },
+  "0x15a9a3e": {
+   "crashlogger": {
+    "label": "CRASHLOGGER_PDB(59818@2026.10.24)",
+    "name": "thunk_API-MS-WIN-CRT-MATH-L1-1-0.DLL::log10f"
+   }
+  },
+  "0x15a9a44": {
+   "crashlogger": {
+    "label": "CRASHLOGGER_PDB(59818@2026.10.24)",
+    "name": "thunk_API-MS-WIN-CRT-MATH-L1-1-0.DLL::cos"
+   }
+  },
+  "0x15a9a4a": {
+   "crashlogger": {
+    "label": "CRASHLOGGER_PDB(59818@2026.10.24)",
+    "name": "thunk_API-MS-WIN-CRT-MATH-L1-1-0.DLL::sin"
+   }
+  },
+  "0x15a9a50": {
+   "crashlogger": {
+    "label": "CRASHLOGGER_PDB(59818@2026.10.24)",
+    "name": "thunk_API-MS-WIN-CRT-MATH-L1-1-0.DLL::floorf"
+   }
+  },
+  "0x15a9a68": {
+   "crashlogger": {
+    "label": "CRASHLOGGER_PDB(59818@2026.10.24)",
+    "name": "thunk_API-MS-WIN-CRT-RUNTIME-L1-1-0.DLL::exit"
+   }
+  },
+  "0x15a9a6e": {
+   "crashlogger": {
+    "label": "CRASHLOGGER_PDB(59818@2026.10.24)",
+    "name": "thunk_API-MS-WIN-CRT-MATH-L1-1-0.DLL::floor"
+   }
+  },
+  "0x15a9a74": {
+   "crashlogger": {
+    "label": "CRASHLOGGER_PDB(59818@2026.10.24)",
+    "name": "thunk_API-MS-WIN-CRT-MATH-L1-1-0.DLL::fmod"
+   }
+  },
+  "0x15a9a7a": {
+   "crashlogger": {
+    "label": "CRASHLOGGER_PDB(59818@2026.10.24)",
+    "name": "thunk_API-MS-WIN-CRT-MATH-L1-1-0.DLL::sqrtf"
+   }
+  },
+  "0x15a9a80": {
+   "crashlogger": {
+    "label": "CRASHLOGGER_PDB(59818@2026.10.24)",
+    "name": "thunk_API-MS-WIN-CRT-STRING-L1-1-0.DLL::wcscat_s"
+   }
+  },
+  "0x15a9a86": {
+   "crashlogger": {
+    "label": "CRASHLOGGER_PDB(59818@2026.10.24)",
+    "name": "thunk_API-MS-WIN-CRT-STRING-L1-1-0.DLL::wcscpy_s"
+   }
+  },
+  "0x15a9a8c": {
+   "crashlogger": {
+    "label": "CRASHLOGGER_PDB(59818@2026.10.24)",
+    "name": "thunk_API-MS-WIN-CRT-STRING-L1-1-0.DLL::wcsncpy_s"
+   }
+  },
+  "0x15a9a98": {
+   "crashlogger": {
+    "label": "CRASHLOGGER_PDB(59818@2026.10.24)",
+    "name": "thunk_API-MS-WIN-CRT-LOCALE-L1-1-0.DLL::localeconv"
+   }
+  },
+  "0x15a9a9e": {
+   "crashlogger": {
+    "label": "CRASHLOGGER_PDB(59818@2026.10.24)",
+    "name": "thunk_API-MS-WIN-CRT-MATH-L1-1-0.DLL::sqrt"
+   }
+  },
+  "0x15a9aa4": {
+   "crashlogger": {
+    "label": "CRASHLOGGER_PDB(59818@2026.10.24)",
+    "name": "thunk_API-MS-WIN-CRT-MATH-L1-1-0.DLL::atan2"
+   }
+  },
+  "0x15a9aaa": {
+   "crashlogger": {
+    "label": "CRASHLOGGER_PDB(59818@2026.10.24)",
+    "name": "thunk_API-MS-WIN-CRT-STRING-L1-1-0.DLL::wcscoll"
+   }
+  },
+  "0x15a9ab0": {
+   "crashlogger": {
+    "label": "CRASHLOGGER_PDB(59818@2026.10.24)",
+    "name": "thunk_API-MS-WIN-CRT-STRING-L1-1-0.DLL::_wcsicoll"
+   }
+  },
+  "0x15a9ab6": {
+   "crashlogger": {
+    "label": "CRASHLOGGER_PDB(59818@2026.10.24)",
+    "name": "thunk_API-MS-WIN-CRT-STDIO-L1-1-0.DLL::__stdio_common_vsnprintf_s"
+   }
+  },
+  "0x15a9abc": {
+   "crashlogger": {
+    "label": "CRASHLOGGER_PDB(59818@2026.10.24)",
+    "name": "thunk_API-MS-WIN-CRT-STRING-L1-1-0.DLL::strcspn"
+   }
+  },
+  "0x15a9ac2": {
+   "crashlogger": {
+    "label": "CRASHLOGGER_PDB(59818@2026.10.24)",
+    "name": "thunk_API-MS-WIN-CRT-STRING-L1-1-0.DLL::strspn"
+   }
+  },
+  "0x15a9ac8": {
+   "crashlogger": {
+    "label": "CRASHLOGGER_PDB(59818@2026.10.24)",
+    "name": "thunk_API-MS-WIN-CRT-CONVERT-L1-1-0.DLL::_strtoui64"
+   }
+  },
+  "0x15a9ace": {
+   "crashlogger": {
+    "label": "CRASHLOGGER_PDB(59818@2026.10.24)",
+    "name": "thunk_API-MS-WIN-CRT-STRING-L1-1-0.DLL::isspace"
+   }
+  },
+  "0x15a9ad4": {
+   "crashlogger": {
+    "label": "CRASHLOGGER_PDB(59818@2026.10.24)",
+    "name": "thunk_API-MS-WIN-CRT-MATH-L1-1-0.DLL::ceilf"
+   }
+  },
+  "0x15a9ada": {
+   "crashlogger": {
+    "label": "CRASHLOGGER_PDB(59818@2026.10.24)",
+    "name": "thunk_API-MS-WIN-CRT-MATH-L1-1-0.DLL::acos"
+   }
+  },
+  "0x15a9ae0": {
+   "crashlogger": {
+    "label": "CRASHLOGGER_PDB(59818@2026.10.24)",
+    "name": "thunk_API-MS-WIN-CRT-MATH-L1-1-0.DLL::asin"
+   }
+  },
+  "0x15a9ae6": {
+   "crashlogger": {
+    "label": "CRASHLOGGER_PDB(59818@2026.10.24)",
+    "name": "thunk_API-MS-WIN-CRT-MATH-L1-1-0.DLL::atan"
+   }
+  },
+  "0x15a9aec": {
+   "crashlogger": {
+    "label": "CRASHLOGGER_PDB(59818@2026.10.24)",
+    "name": "thunk_API-MS-WIN-CRT-MATH-L1-1-0.DLL::ceil"
+   }
+  },
+  "0x15a9af2": {
+   "crashlogger": {
+    "label": "CRASHLOGGER_PDB(59818@2026.10.24)",
+    "name": "thunk_API-MS-WIN-CRT-MATH-L1-1-0.DLL::exp"
+   }
+  },
+  "0x15a9af8": {
+   "crashlogger": {
+    "label": "CRASHLOGGER_PDB(59818@2026.10.24)",
+    "name": "thunk_API-MS-WIN-CRT-MATH-L1-1-0.DLL::log"
+   }
+  },
+  "0x15a9afe": {
+   "crashlogger": {
+    "label": "CRASHLOGGER_PDB(59818@2026.10.24)",
+    "name": "thunk_API-MS-WIN-CRT-MATH-L1-1-0.DLL::pow"
+   }
+  },
+  "0x15a9b04": {
+   "crashlogger": {
+    "label": "CRASHLOGGER_PDB(59818@2026.10.24)",
+    "name": "thunk_API-MS-WIN-CRT-MATH-L1-1-0.DLL::tan"
+   }
+  },
+  "0x15a9b0a": {
+   "crashlogger": {
+    "label": "CRASHLOGGER_PDB(59818@2026.10.24)",
+    "name": "thunk_API-MS-WIN-CRT-TIME-L1-1-0.DLL::_ftime64"
+   }
+  },
+  "0x15a9b10": {
+   "crashlogger": {
+    "label": "CRASHLOGGER_PDB(59818@2026.10.24)",
+    "name": "thunk_API-MS-WIN-CRT-CONVERT-L1-1-0.DLL::_itoa_s"
+   }
+  },
+  "0x15a9b16": {
+   "crashlogger": {
+    "label": "CRASHLOGGER_PDB(59818@2026.10.24)",
+    "name": "thunk_API-MS-WIN-CRT-RUNTIME-L1-1-0.DLL::_beginthreadex"
+   }
+  },
+  "0x15a9b1c": {
+   "crashlogger": {
+    "label": "CRASHLOGGER_PDB(59818@2026.10.24)",
+    "name": "thunk_API-MS-WIN-CRT-RUNTIME-L1-1-0.DLL::_endthreadex"
+   }
+  },
+  "0x15a9b22": {
+   "crashlogger": {
+    "label": "CRASHLOGGER_PDB(59818@2026.10.24)",
+    "name": "thunk_API-MS-WIN-CRT-STRING-L1-1-0.DLL::isxdigit"
+   }
+  },
+  "0x15a9b34": {
+   "crashlogger": {
+    "label": "CRASHLOGGER_PDB(59818@2026.10.24)",
+    "name": "thunk_API-MS-WIN-CRT-STDIO-L1-1-0.DLL::_wfopen_s"
+   }
+  },
+  "0x15a9b3a": {
+   "crashlogger": {
+    "label": "CRASHLOGGER_PDB(59818@2026.10.24)",
+    "name": "thunk_API-MS-WIN-CRT-STDIO-L1-1-0.DLL::rewind"
+   }
+  },
+  "0x15a9b40": {
+   "crashlogger": {
+    "label": "CRASHLOGGER_PDB(59818@2026.10.24)",
+    "name": "thunk_API-MS-WIN-CRT-FILESYSTEM-L1-1-0.DLL::_wstat64"
+   }
+  },
+  "0x15a9b82": {
+   "crashlogger": {
+    "label": "CRASHLOGGER_PDB(59818@2026.10.24)",
+    "name": "thunk_API-MS-WIN-CRT-TIME-L1-1-0.DLL::_gmtime64"
+   }
+  },
+  "0x15a9ba0": {
+   "crashlogger": {
+    "label": "CRASHLOGGER_PDB(59818@2026.10.24)",
+    "name": "thunk_API-MS-WIN-CRT-STDIO-L1-1-0.DLL::__stdio_common_vswprintf"
+   }
+  },
+  "0x15a9bca": {
+   "crashlogger": {
+    "label": "CRASHLOGGER_PDB(59818@2026.10.24)",
+    "name": "thunk_API-MS-WIN-CRT-STDIO-L1-1-0.DLL::__stdio_common_vswscanf"
+   }
+  },
+  "0x15a9be8": {
+   "crashlogger": {
+    "label": "CRASHLOGGER_PDB(59818@2026.10.24)",
+    "name": "thunk_API-MS-WIN-CRT-RUNTIME-L1-1-0.DLL::_seh_filter_dll"
+   }
+  },
+  "0x15a9bee": {
+   "crashlogger": {
+    "label": "CRASHLOGGER_PDB(59818@2026.10.24)",
+    "name": "thunk_API-MS-WIN-CRT-RUNTIME-L1-1-0.DLL::_configure_narrow_argv"
+   }
+  },
+  "0x15a9bf4": {
+   "crashlogger": {
+    "label": "CRASHLOGGER_PDB(59818@2026.10.24)",
+    "name": "thunk_API-MS-WIN-CRT-RUNTIME-L1-1-0.DLL::_initialize_narrow_environment"
+   }
+  },
+  "0x15a9bfa": {
+   "crashlogger": {
+    "label": "CRASHLOGGER_PDB(59818@2026.10.24)",
+    "name": "thunk_API-MS-WIN-CRT-RUNTIME-L1-1-0.DLL::_initialize_onexit_table"
+   }
+  },
+  "0x15a9c00": {
+   "crashlogger": {
+    "label": "CRASHLOGGER_PDB(59818@2026.10.24)",
+    "name": "thunk_API-MS-WIN-CRT-RUNTIME-L1-1-0.DLL::_register_onexit_function"
+   }
+  },
+  "0x15a9c06": {
+   "crashlogger": {
+    "label": "CRASHLOGGER_PDB(59818@2026.10.24)",
+    "name": "thunk_API-MS-WIN-CRT-RUNTIME-L1-1-0.DLL::_execute_onexit_table"
+   }
+  },
+  "0x15a9c0c": {
+   "crashlogger": {
+    "label": "CRASHLOGGER_PDB(59818@2026.10.24)",
+    "name": "thunk_API-MS-WIN-CRT-RUNTIME-L1-1-0.DLL::_crt_atexit"
+   }
+  },
+  "0x15a9c18": {
+   "crashlogger": {
+    "label": "CRASHLOGGER_PDB(59818@2026.10.24)",
+    "name": "thunk_API-MS-WIN-CRT-RUNTIME-L1-1-0.DLL::_cexit"
+   }
+  },
+  "0x15a9c1e": {
+   "crashlogger": {
+    "label": "CRASHLOGGER_PDB(59818@2026.10.24)",
+    "name": "thunk_API-MS-WIN-CRT-RUNTIME-L1-1-0.DLL::terminate"
+   }
+  },
+  "0x15a9c24": {
+   "crashlogger": {
+    "label": "CRASHLOGGER_PDB(59818@2026.10.24)",
+    "name": "thunk_API-MS-WIN-CRT-RUNTIME-L1-1-0.DLL::_seh_filter_exe"
+   }
+  },
+  "0x15a9c2a": {
+   "crashlogger": {
+    "label": "CRASHLOGGER_PDB(59818@2026.10.24)",
+    "name": "thunk_API-MS-WIN-CRT-RUNTIME-L1-1-0.DLL::_set_app_type"
+   }
+  },
+  "0x15a9c30": {
+   "crashlogger": {
+    "label": "CRASHLOGGER_PDB(59818@2026.10.24)",
+    "name": "thunk_API-MS-WIN-CRT-MATH-L1-1-0.DLL::__setusermatherr"
+   }
+  },
+  "0x15a9c36": {
+   "crashlogger": {
+    "label": "CRASHLOGGER_PDB(59818@2026.10.24)",
+    "name": "thunk_API-MS-WIN-CRT-RUNTIME-L1-1-0.DLL::_get_narrow_winmain_command_line"
+   }
+  },
+  "0x15a9c3c": {
+   "crashlogger": {
+    "label": "CRASHLOGGER_PDB(59818@2026.10.24)",
+    "name": "thunk_API-MS-WIN-CRT-RUNTIME-L1-1-0.DLL::_initterm"
+   }
+  },
+  "0x15a9c42": {
+   "crashlogger": {
+    "label": "CRASHLOGGER_PDB(59818@2026.10.24)",
+    "name": "thunk_API-MS-WIN-CRT-RUNTIME-L1-1-0.DLL::_initterm_e"
+   }
+  },
+  "0x15a9c48": {
+   "crashlogger": {
+    "label": "CRASHLOGGER_PDB(59818@2026.10.24)",
+    "name": "thunk_API-MS-WIN-CRT-RUNTIME-L1-1-0.DLL::_exit"
    }
   }
  }

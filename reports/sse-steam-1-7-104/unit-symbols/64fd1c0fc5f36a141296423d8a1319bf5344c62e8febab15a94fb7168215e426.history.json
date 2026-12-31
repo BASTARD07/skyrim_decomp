@@ -1,0 +1,20 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/64fd1c0fc5f36a141296423d8a1319bf5344c62e8febab15a94fb7168215e426.json",
+  "versions": [
+    {
+      "sha256": "64fd1c0fc5f36a141296423d8a1319bf5344c62e8febab15a94fb7168215e426",
+      "base": null,
+      "added": [
+        "?Pick@Objf207c0@@SA_NAEBUNiPoint3@@0AEAUQuery@1@PEAVNiAVObject@@@Z",
+        "?RayHitsBound@Ownerf25140@@SA_NAEBVNiAVObject@@AEBUNiPoint3@@1@Z",
+        "?PickNode@Objf207c0@@SA_NAEBUNiPoint3@@0AEAUQuery@1@PEAVNiAVObject@@@Z",
+        "?g_geometryType@@3VNiRTTI@@B",
+        "?g_handler@@3PEAUHandler@Objf207c0@@EA",
+        "?AddHit@Query@Objf207c0@@QEAAPEAUHit@2@PEAVNiAVObject@@@Z",
+        "?g_testMarkers@@3_NA",
+        "?g_markerType@@3VNiRTTI@@B"
+      ]
+    }
+  ]
+}

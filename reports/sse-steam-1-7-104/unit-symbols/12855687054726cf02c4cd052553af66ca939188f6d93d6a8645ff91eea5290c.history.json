@@ -1,0 +1,31 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/12855687054726cf02c4cd052553af66ca939188f6d93d6a8645ff91eea5290c.json",
+  "versions": [
+    {
+      "sha256": "12855687054726cf02c4cd052553af66ca939188f6d93d6a8645ff91eea5290c",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "__std_terminate",
+        "?Function8bc7f0@@YAXPEAV?$NiPointer@VCombatPath_8bc7f0@@@@@Z",
+        "?g_currentThread_tls_0x6a0@@3PEAVCombatBehaviorThread@@EA",
+        "?GetSmartPointer@?$BSPointerHandleManagerInterface@VActor@@@@SA_NAEBV?$BSPointerHandle@VActor@@@@AEAV?$NiPointer@VActor@@@@@Z",
+        "?g_zeroPoint331c458_8bc7f0@@3UNiPoint3_8bc7f0@@B",
+        "?g_memoryManagerState@@3IA",
+        "?g_memoryManager@@3VMemoryManager@@A",
+        "?SetUpOnce@MemoryManager@@QEAAXPEAI@Z",
+        "?Allocate@MemoryManager@@QEAAPEAX_KH_N@Z",
+        "??0CombatPath_8bc7f0@@QEAA@PEAVActor@@@Z",
+        "??_7CombatPathT_8bc7f0@@6B@",
+        "?BuildRequest8da190@CombatPath_8bc7f0@@QEAAXXZ",
+        "?SetSpeed8d95e0@CombatPath_8bc7f0@@QEAAXI@Z",
+        "?Start8d9000@CombatPath_8bc7f0@@QEAAXXZ",
+        "??1CombatActorLock@@QEAA@XZ",
+        "??3@YAXPEAX_K@Z",
+        "??1CombatPathRequestGeneric_8bc7f0@@QEAA@XZ",
+        "??1?$NiPointer@VActor@@@@QEAA@XZ"
+      ]
+    }
+  ]
+}

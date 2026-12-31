@@ -3,6 +3,7 @@
 // Code origin: original reconstruction from the pinned image listing; see Adapted bodies in FreeFunction_9c33f0.h.
 // guard, nameBuf, len, i, log, now, msgBuf: GUESS(low)
 // 0x9c33f0 StartStackLog_9c33f0
+// CI hash: 0x9c33f0 ?StartStackLog_9c33f0@@YAXPEAUProfiler_9c33f0@@I@Z
 
 #include "FreeFunction_9c33f0.h"
 

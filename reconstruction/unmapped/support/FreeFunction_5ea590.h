@@ -1,8 +1,9 @@
 // Source exposure: mixed (community headers, CrashLogger PDB names, 2013 symbol map names, and the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// BSSoundHandle_5ea590, BSAudioUtil_5ea590, FadeOutAndRelease, ClampFadeTimeSeconds, g_fadeSeconds20b4ad8, ScatterEntry_5ea590, ScatterTable_5ea590, ScatterIterator_5ea590, SubEntryPtr_5ea590, SubEntry_5ea590, SubList_5ea590, Allocator5ea590, Target5ea590, Function5ea590, QItems, Find, Allocate, Reallocate, QBuffer, QAllocSize, unk00, unk04, unk08, unk0C, unk18, unk20, key, value, next, ptr, id, data, capacity, size, entries, sentinel, pBuffer, iAllocSize, entry, last, first, found, count, it, end, sound, a_table, a_out, a_seconds, a_fadeMs, a_id, a_entry, a_last, a_other, a_count, a_itemSize, a_newCount, a_frontCount, a_shift, a_backCount: GUESS(low) STANDIN
-// BSTArray, BSTArrayBase, BSTArrayAllocatorFunctor, Add, AddUninitialized, kNoIndex: from bscore/BSTArray_ce0a20.h, labelled there
+// BSSoundHandle_5ea590, BSAudioUtil_5ea590, g_fadeSeconds20b4ad8, ScatterEntry_5ea590, ScatterTable_5ea590, ScatterIterator_5ea590, SubEntryPtr_5ea590, SubEntry_5ea590, SubList_5ea590, Target5ea590, Function5ea590, QItems, Find, unk00, unk04, unk08, unk0C, unk18, unk20, key, value, next, ptr, id, data, capacity, size, entries, sentinel, entry, last, first, found, count, it, end, sound, a_table, a_out, a_seconds, a_fadeMs, a_id, a_entry, a_last, a_other: GUESS(low) STANDIN
+// FadeOutAndRelease, ClampFadeTimeSeconds: CRASHLOGGER_PDB(59818@2026.10.24)
+// BSTArray, BSTArrayBase, BSScrapArrayAllocator, Add, AddUninitialized, kNoIndex: from bscore/BSTArray_ce0a20.h, labelled there
 #pragma once
 
 #include <cstddef>
@@ -129,25 +130,8 @@ struct SubList_5ea590
 };
 static_assert(offsetof(SubList_5ea590, size) == 0x10, "SubList_5ea590::size offset");
 
-// Stand-in heap allocator whose layout begins with a vtable pointer before buffer and capacity.
-class Allocator5ea590
-{
-public:
-    virtual ~Allocator5ea590();  // 00
-
-    bool Allocate(std::uint32_t a_count, std::uint32_t a_itemSize);
-    bool Reallocate(std::uint32_t a_newCount, std::uint32_t a_frontCount, std::uint32_t a_shift, std::uint32_t a_backCount, std::uint32_t a_itemSize);
-
-    void*         QBuffer() const { return pBuffer; }
-    std::uint32_t QAllocSize() const { return iAllocSize; }
-
-    void*         pBuffer;     // 08
-    std::uint32_t iAllocSize;  // 10
-};
-static_assert(sizeof(Allocator5ea590) == 0x18, "Allocator5ea590 size");
-
-// Stand-in target object inheriting a vtable-prefixed BSTArray followed by the active entry list.
-struct Target5ea590 : BSTArray<std::uint32_t, Allocator5ea590>
+// Stand-in target object: a scratch array of sound keys, followed by the active entry list.
+struct Target5ea590 : BSTArray<std::uint32_t, BSScrapArrayAllocator>
 {
     SubList_5ea590* unk20;  // 20
 };

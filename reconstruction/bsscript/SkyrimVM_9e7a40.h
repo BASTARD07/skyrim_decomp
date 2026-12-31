@@ -5,36 +5,11 @@
 // IVirtualMachine, IFunctionArguments, BSFixedString: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // MemoryContextScope, g_memoryContext_tls_0x768, saved, kScriptMemoryContext: GUESS(low)
 // SendEvent: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// SleepStopArguments, Send, vm, ScriptEventName, ReportMissingEventName, entry, eventName: GUESS(low); IVirtualMachine unnamed slots
+// SleepStopArguments, Send, vm, ScriptEventName, ReportMissingEventName, eventName: GUESS(low); IVirtualMachine unnamed slots
 #pragma once
 
+#include "ScriptEventName.h"
 #include <cstdint>
-
-class BSFixedString
-{
-public:
-    explicit BSFixedString(const char* a_text);
-    ~BSFixedString();
-
-private:
-    const char* entry;  // 00
-};
-
-void ReportMissingEventName();
-
-// A script event name. The missing-name check is folded away when the name is a literal.
-class ScriptEventName :
-    public BSFixedString
-{
-public:
-    explicit ScriptEventName(const char* a_name) :
-        BSFixedString(a_name)
-    {
-        if (!a_name) {
-            ReportMissingEventName();
-        }
-    }
-};
 
 class IFunctionArguments
 {

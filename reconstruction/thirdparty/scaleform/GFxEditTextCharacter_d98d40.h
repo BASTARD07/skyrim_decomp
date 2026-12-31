@@ -2,21 +2,12 @@
 // Code origin: original reconstruction from the pinned image listing; names as labelled below
 // SPDX-License-Identifier: CC0-1.0
 // GFxEditTextCharacter, GFxMovieRoot, GFxMovieRoot::flags, Scaleform::Render::Text::DocView: CRASHLOGGER_PDB(59818@2026.10.24)
-// GFxEditTextCharacter::Functiond98d40, GFxEditTextCharacter::GetMovieRoot, GFxEditTextCharacter::unk08, GFxEditTextCharacter::document, Slot01 through Slot20, GFxMovieRoot::unk0000, DocView::unk000, DocView::layoutHelper, TextLayoutHelperd98d40, TextLayoutHelperd98d40::Functione53470, kNeedsRedisplayd98d40: GUESS(low)
+// GFxEditTextCharacter::Functiond98d40, GFxEditTextCharacter::GetMovieRoot, GFxEditTextCharacter::unk08, GFxEditTextCharacter::document, Slot01 through Slot20, DocView::unk000, DocView::layoutHelper, TextLayoutHelperd98d40, TextLayoutHelperd98d40::Functione53470, kNeedsRedisplayd98d40: GUESS(low)
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
-
-class GFxMovieRoot
-{
-public:
-    std::uint8_t unk0000[0x25e0];
-    // 25e0
-    std::uint32_t flags;
-};
-
-static_assert(0x25e0 == offsetof(GFxMovieRoot, flags), "movie root flag word sits at 0x25e0");
+#include "GFxMovieRoot_d4b680.h"
 
 class TextLayoutHelperd98d40
 {

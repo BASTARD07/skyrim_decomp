@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0xe0cc70",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "Tried a scaling grid tag reader with a bounds constructor, a grid setter and both raw and wrapped resource IDs."
+      ],
+      "still_differs": "Best 446/593. The tag ID occupies a different register. Buffer reads differ in scheduling before the bounds call.",
+      "suspected_cause": "The stream read expression and resource ID lifetime may affect register assignment.",
+      "best_similarity": 75.21,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

@@ -13,7 +13,7 @@
       "_CL_"
     ],
     "hosts": {
-      "homelab-wine": {
+      "mac-wine": {
         "command_flags": [
           "/nologo",
           "/c",
@@ -26,9 +26,10 @@
           "/Gy",
           "/showIncludes"
         ],
-        "object_sha256": "c5f8a31d20756ca33921f1558d0489d5794ff0cf414ab6e209f75839e61fc40d",
+        "object_sha256": "948b923a8250ab2c5627ed5801e58e52210346b8823e0de9d0bdfc376406bc03",
         "opened_equals_closure": true,
         "repository_files_opened": [
+          "reconstruction/bscore/BSFixedString.h",
           "reconstruction/gamebryo/nimain/NiObject.h",
           "reconstruction/gamebryo/nimain/NiRefObject.h",
           "reconstruction/gamebryo/niparticle/NiPSysMeshUpdateModifier_fa18c0.cpp",
@@ -38,18 +39,18 @@
     }
   },
   "ci_confirmation": {
-    "base_sha": "3aac4d9ee9c24f84df6fd2162c5200e2a84b2b9a",
+    "base_sha": "8fcf844a9df5043f6be8b9d0a74677593f17ed1e",
     "build_id": "sse-steam-1-7-104",
     "compiler_pins_sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf",
     "conclusion": "success",
     "event": "pull_request",
     "first_host": {
-      "host_id": "homelab-wine",
+      "host_id": "mac-wine",
       "loader": "wine",
-      "machine": "homelab-podman",
-      "os": "linux"
+      "machine": "maintainer-mac",
+      "os": "macos"
     },
-    "head_sha": "f7c185347608cfd6c4c4dcfcd70d62cd82c5c65c",
+    "head_sha": "47fa5fd838e20e9b8b4544155c920261318d9c36",
     "host_id": "github-windows-native",
     "job": "hash",
     "kind": "pr-check-hash",
@@ -62,10 +63,10 @@
     "recipe_sha256": "923a7ef7ea6d9792a66669014f059f40af29e111b065f2ae6b0a6835d7f4e838",
     "result": "hash-match",
     "run_attempt": 1,
-    "run_id": 52974725336,
+    "run_id": 53010932373,
     "rva": "0xfa18c0",
     "schema": 2,
-    "source_sha256": "e7269671b1e02fb09b6c44e6df2a9c6a8c2a8cf0a9e1c319ef97455c71a29d67",
+    "source_sha256": "948b5252b01c308d74ff7c44de248245ae38285a24a0713ff10480673d3002a9",
     "status": "pass",
     "symbols": [
       "?RegisterStreamables@NiPSysMeshUpdateModifier@@UEAA_NAEAVNiStream@@@Z"
@@ -93,14 +94,14 @@
   "reproduction": "Compile with the pinned recipe and compare with tools/verifier/attempt on a registered first host; the second host is the pr-check.yml hash job of the recorded run, which compiles the same source and checks the published target hashes.",
   "runs": [
     {
-      "compared_on": "homelab-wine",
-      "compiled_on": "homelab-wine",
+      "compared_on": "mac-wine",
+      "compiled_on": "mac-wine",
       "report": {
         "acceptance": "not-evaluated",
         "candidate": {
           "code_section_sha256": "3f8d0f0b3747852797cf0e6108853ce3e1acb131161322d01070fc9d955a1abb",
           "code_sections": 1,
-          "object_sha256": "c5f8a31d20756ca33921f1558d0489d5794ff0cf414ab6e209f75839e61fc40d"
+          "object_sha256": "948b923a8250ab2c5627ed5801e58e52210346b8823e0de9d0bdfc376406bc03"
         },
         "comparator": {
           "source_sha256": "6bf71d89b21ea1da2659302269501becec45984942f017f52a1b71d339d08e46",
@@ -163,7 +164,7 @@
         "result": "pass",
         "source": {
           "path": "reconstruction/gamebryo/niparticle/NiPSysMeshUpdateModifier_fa18c0.cpp",
-          "source_revision": "e7269671b1e02fb09b6c44e6df2a9c6a8c2a8cf0a9e1c319ef97455c71a29d67"
+          "source_revision": "948b5252b01c308d74ff7c44de248245ae38285a24a0713ff10480673d3002a9"
         },
         "symbol_map_sha256": "ac4970de7d9190de6ef22c85553588639599dcbe94cda5c520cebfdf61505537",
         "target": {
@@ -176,9 +177,10 @@
   ],
   "source": {
     "compiled": "reconstruction/gamebryo/niparticle/NiPSysMeshUpdateModifier_fa18c0.cpp",
-    "digest": "e7269671b1e02fb09b6c44e6df2a9c6a8c2a8cf0a9e1c319ef97455c71a29d67",
+    "digest": "948b5252b01c308d74ff7c44de248245ae38285a24a0713ff10480673d3002a9",
     "digest_method": "tu-sha256-v2",
     "translation_unit": [
+      "reconstruction/bscore/BSFixedString.h",
       "reconstruction/gamebryo/nimain/NiObject.h",
       "reconstruction/gamebryo/nimain/NiRefObject.h",
       "reconstruction/gamebryo/niparticle/NiPSysMeshUpdateModifier_fa18c0.cpp",

@@ -1,10 +1,10 @@
 // Source exposure: mixed (the pinned image listing; community headers, sibling symbol-file names and sibling game-code names through FreeFunction_598020.h).
 // Code origin: original reconstruction from the pinned image listing; it follows the merged 0x598020, which does the same with other globals.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// Info_5988a0, EventArgument5988a0, number, text, kPercent, kState101, kProgressEvent: GUESS(low)
+// Info_5988a0, EventArgument5988a0, SendEvent5988a0, number, text, a_number, a_text, a_id, a_arguments, a_flag, kPercent, kState101, kProgressEvent: GUESS(low)
 // g_lastPercent3210fbc, g_text3210f50, g_unk3210f60, g_callback20b43c0, g_steps3210fc0, g_stepCount3210fc8, g_table32049c0: GUESS(low); g_lastPercent3210fbc as in the merged FreeFunction_5985d0.h
 // Function5988a0, a_info, a_callback: GUESS(low)
-// Text_598020, Info_598020, Handler_598020, Function598760, SendEvent_598760, Table5f3e70, Function5f3e70: from the included headers, labelled there
+// Text_598020, Info_598020, Handler_598020, Function598760, Table5f3e70, Function5f3e70: from the included headers, labelled there
 #pragma once
 
 #include "FreeFunction_598020.h"
@@ -20,9 +20,17 @@ struct Info_5988a0 : public Info_598020
 // An argument of an event: a number or a text.
 union EventArgument5988a0
 {
+    explicit EventArgument5988a0(std::uint32_t a_number) : number(a_number) {}
+    explicit EventArgument5988a0(const char* a_text) : text(a_text) {}
+
     std::uint32_t number;
     const char*   text;
 };
+static_assert(sizeof(EventArgument5988a0) == 0x8, "EventArgument5988a0 size");
+
+// guess: the event itself says which of its arguments are numbers. The merged FreeFunction_598760.h declares the same function
+// for events that have only texts.
+void SendEvent5988a0(std::uint32_t a_id, std::vector<EventArgument5988a0>& a_arguments, bool a_flag);  // callee at 0x15bb460
 
 constexpr float         kPercent = 100.0f;
 constexpr std::int32_t  kState101 = 0x101;     // guess: what the lookup answers while the entry is being worked on

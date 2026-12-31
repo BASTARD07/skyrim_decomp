@@ -4,13 +4,13 @@
   "rva": "0xd34090",
   "records": [
     {
-      "category": "register-schedule",
+      "category": "other",
       "tried": [
         "a method with the merged movie view",
         "about 1200 forms of helpers, temporaries and store orders"
       ],
-      "still_differs": "14 bytes too long; only the last four float expressions differ, their form is not found yet",
-      "suspected_cause": "unknown",
+      "still_differs": "a later draft has equal bytes, but it needs a request for the viewport whose answer nobody uses (#5827)",
+      "suspected_cause": "a leftover of the original source",
       "best_similarity": 39.59,
       "similarity_basis": "aligned matching bytes of the last compare",
       "model": "claude-sonnet-5-6",

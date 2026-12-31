@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/9a8208a78125d995fb8565e2f1a6e29d17ab49bef3f81046689ff998c97b08a9.json",
+  "versions": [
+    {
+      "sha256": "9a8208a78125d995fb8565e2f1a6e29d17ab49bef3f81046689ff998c97b08a9",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "?Function5ea590@@YAHPEBUScatterTable_5ea590@@PEAUTarget5ea590@@@Z",
+        "??_7?$BSTArrayAllocatorFunctor@VBSScrapArrayAllocator@@@@6B@",
+        "?g_fadeSeconds20b4ad8@@3MA",
+        "?ClampFadeTimeSeconds@BSAudioUtil_5ea590@@SAGM@Z",
+        "?FadeOutAndRelease@BSSoundHandle_5ea590@@QEAA_NG@Z",
+        "?AddUninitialized@BSTArrayBase@@QEAAIAEBVIAllocatorFunctor@1@II@Z",
+        "??_7IAllocatorFunctor@BSTArrayBase@@6B@",
+        "??1?$BSTArrayAllocatorFunctor@VBSScrapArrayAllocator@@@@UEAA@XZ"
+      ]
+    }
+  ]
+}

@@ -5,39 +5,14 @@
 // SkyrimVM::impl, SkyrimVM::RelayEvent: CRASHLOGGER_PDB(59818@2026.10.24)
 // BSFixedString, VMHandle, BSScript::IVirtualMachine, BSScript::IFunctionArguments, SendEvent, RelayEvent, ISendEventFilter: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // BSScript::ZeroFunctionArguments: EXE_RTTI
-// SendCellLoadEvent, ScriptMemoryContext, g_memoryContext_tls_0x768, ScriptArgumentArray, ScriptEventName, ReportMissingEventName, SlotNN, entry, previous: GUESS(low)
+// SendCellLoadEvent, ScriptMemoryContext, g_memoryContext_tls_0x768, ScriptArgumentArray, ScriptEventName, ReportMissingEventName, SlotNN, previous: GUESS(low)
 #pragma once
 
+#include "ScriptEventName.h"
 #include <cstdint>
 
 using VMHandle = std::uint64_t;
 class ScriptArgumentArray;
-
-class BSFixedString
-{
-public:
-    explicit BSFixedString(const char* a_text);
-    ~BSFixedString();
-
-private:
-    const char* entry;  // 00
-};
-
-void ReportMissingEventName();
-
-// A script event name. The missing-name check is folded away when the name is a literal.
-class ScriptEventName :
-    public BSFixedString
-{
-public:
-    explicit ScriptEventName(const char* a_name) :
-        BSFixedString(a_name)
-    {
-        if (!a_name) {
-            ReportMissingEventName();
-        }
-    }
-};
 
 extern __declspec(thread) std::uint32_t g_memoryContext_tls_0x768;
 

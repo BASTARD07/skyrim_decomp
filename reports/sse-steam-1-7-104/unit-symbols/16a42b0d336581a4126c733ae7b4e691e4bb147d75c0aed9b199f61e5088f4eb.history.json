@@ -1,0 +1,31 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/16a42b0d336581a4126c733ae7b4e691e4bb147d75c0aed9b199f61e5088f4eb.json",
+  "versions": [
+    {
+      "sha256": "16a42b0d336581a4126c733ae7b4e691e4bb147d75c0aed9b199f61e5088f4eb",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "?ProcessEvent@SkyrimVM@@UEAA?AW4BSEventNotifyControl@@PEBUTESMagicWardHitEvent@@PEAV?$BSTEventSource@UTESMagicWardHitEvent@@@@@Z",
+        "_Init_thread_epoch",
+        "?$TSS0@?1??ProcessEvent@SkyrimVM@@UEAA?AW4BSEventNotifyControl@@PEBUTESMagicWardHitEvent@@PEAV?$BSTEventSource@UTESMagicWardHitEvent@@@@@Z@4HA",
+        "??_7MagicWardHitArguments@@6B@",
+        "?eventName@?1??ProcessEvent@SkyrimVM@@UEAA?AW4BSEventNotifyControl@@PEBUTESMagicWardHitEvent@@PEAV?$BSTEventSource@UTESMagicWardHitEvent@@@@@Z@4VScriptEventName@@A",
+        "?RelayEvent@SkyrimVM@@QEAAX_KPEAVBSFixedString@@PEAVIFunctionArguments@BSScript@@PEAUISendEventFilter@1@@Z",
+        "??1IFunctionArguments@BSScript@@UEAA@XZ",
+        "_Init_thread_header",
+        "??_C@_09ONOKGNNE@OnWardHit@",
+        "??0BSFixedString@@QEAA@PEBD@Z",
+        "??__FeventName@?1??ProcessEvent@SkyrimVM@@UEAA?AW4BSEventNotifyControl@@PEBUTESMagicWardHitEvent@@PEAV?$BSTEventSource@UTESMagicWardHitEvent@@@@@Z@YAXXZ",
+        "atexit",
+        "_Init_thread_footer",
+        "_Init_thread_abort",
+        "??1ScriptMemoryScope@@QEAA@XZ",
+        "??1MagicWardHitArguments@@UEAA@XZ",
+        "??1BSFixedString@@QEAA@XZ",
+        "?g_memoryContext_tls_0x768@@3IA"
+      ]
+    }
+  ]
+}

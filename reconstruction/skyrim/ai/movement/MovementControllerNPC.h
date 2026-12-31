@@ -95,6 +95,11 @@ public:
     virtual void SetFlag(std::int32_t a_value);   // 08
 };
 
+// TESForm: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); name in skyrim_shared/world/BGSDefaultObjectManager.h
+// MovementEvent, Function798bb0, a_event: GUESS(low); names credited in MovementControllerNPC_798bb0.h
+class TESForm;
+enum class MovementEvent : std::int32_t;
+
 class MovementControllerNPC {
 public:
     virtual ~MovementControllerNPC();  // 00
@@ -111,11 +116,13 @@ public:
     virtual void Unk_0B();             // 0B
     virtual void Unk_0C();             // 0C
     virtual void Unk_0D();             // 0D
-    virtual void Unk_0E();             // 0E
+    // Unk_0E return type: OBSERVED; tests whether the controller byte is zero
+    virtual bool Unk_0E();             // 0E
     virtual std::uint8_t Unk_0F();     // 0F; compared: 0x796ac0
 
     void Function796460();  // 0x796460
     void Function798450();  // 0x798450
+    TESForm* Function798bb0(MovementEvent a_event);  // compared: 0x798bb0
 
     std::uint32_t unknown08;  // 08
     std::uint32_t unknown0C;  // 0C

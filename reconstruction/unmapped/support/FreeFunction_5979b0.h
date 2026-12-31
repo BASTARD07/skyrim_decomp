@@ -1,8 +1,9 @@
-// Source exposure: mixed (the pinned image listing; included project header with community declarations).
+// Source exposure: mixed (the pinned image listing; included project header with community declarations; the public Fallout 4 sibling, for a resemblance only).
 // Code origin: original reconstruction from the pinned image listing; BSString operator== follows unmapped/support/ContentRecord_a75d30.h.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Adapted bodies: operator== on BSString follows unmapped/support/ContentRecord_a75d30.h (MIT).
 // Function5979b0, Message_5979b0, Request_5979b0, Entry_5979b0, EntryArray_5979b0, Format_5979b0, Submit_5979b0, MoveElements_5979b0, g_entries_5979b0, g_current_5979b0: GUESS(low) STANDIN
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1400c0000_4_o2.cpp:968 resembles operator== (found by the similarity check, which measures likeness and not origin; a one-line comparison that hands over to another one; CC0-1.0)
 #pragma once
 
 #include <cstddef>

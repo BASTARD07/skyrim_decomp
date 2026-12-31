@@ -1,30 +1,16 @@
-// Source exposure: mixed (the pinned image listing).
+// Source exposure: mixed (community headers; the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing; names as labelled below
 // TimelineSnapshot: STANDIN GUESS(low)
-// TimelineSnapshot::~TimelineSnapshot, TimelineSnapshot::firstPage, TimelineSnapshot::freeNodes, TimelineSnapshot::buffer, TimelineSnapshot::nodes, SnapshotPage, SnapshotPage::next, SnapshotNode, SnapshotNode::prev, SnapshotNode::next, SnapshotNodeList, SnapshotNodeList::prev, SnapshotNodeList::next, GMemoryHeap, GMemoryHeap::Slot01, GMemoryHeap::Slot02, GMemoryHeap::Slot03, GMemoryHeap::Slot04, GMemoryHeap::Slot05, GMemoryHeap::Slot06, GMemoryHeap::Slot07, GMemoryHeap::Slot08, GMemoryHeap::Slot09, GMemoryHeap::Slot0A, GMemoryHeap::Slot0B, GMemoryHeap::Free, g_globalHeap3275ae0, block, unk00, unk08, unk20, unk30: GUESS(low)
+// TimelineSnapshot::~TimelineSnapshot, TimelineSnapshot::firstPage, TimelineSnapshot::freeNodes, TimelineSnapshot::buffer, TimelineSnapshot::nodes, SnapshotPage, SnapshotPage::next, SnapshotNode, SnapshotNode::prev, SnapshotNode::next, SnapshotNodeList, SnapshotNodeList::prev, SnapshotNodeList::next, block, unk00, unk08, unk20, unk30: GUESS(low)
+// GMemoryHeap, GMemoryHeap::Free: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through bsscaleform/GMemoryHeap_3275ae0.h
+// g_globalHeap3275ae0: GUESS(low); through bsscaleform/GMemoryHeap_3275ae0.h
 // Adapted bodies: none
+// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 #pragma once
+
+#include "../../bsscaleform/GMemoryHeap_3275ae0.h"
 #include <cstddef>
 #include <cstdint>
-
-class GMemoryHeap {
-public:
-    virtual ~GMemoryHeap() = default;
-    virtual void Slot01();
-    virtual void Slot02();
-    virtual void Slot03();
-    virtual void Slot04();
-    virtual void Slot05();
-    virtual void Slot06();
-    virtual void Slot07();
-    virtual void Slot08();
-    virtual void Slot09();
-    virtual void Slot0A();
-    virtual void Slot0B();
-    virtual void Free(void* block);
-};
-
-extern GMemoryHeap* g_globalHeap3275ae0;
 
 struct SnapshotPage {
     std::uint8_t  unk00[0x1450];

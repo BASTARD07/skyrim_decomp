@@ -2,23 +2,14 @@
 // Code origin: original reconstruction from the pinned image listing; names as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // GFxMovieRoot, GFxMovieRoot::SetPerspective3D, GFxMovieRoot::heap, GFxMovieRoot::levels, GFxMovieRoot::levelCount, GFxMovieRoot::perspective3D, GMatrix3D, DisplayObjectBase, DisplayObjectBase::EnsureMatrix3D: CRASHLOGGER_PDB(59818@2026.10.24)
-// LevelEntry, LevelEntry::unk00, LevelEntry::character, unk00 to unk30, unk50 to unkF8, unk108, GMatrix3D::Functiond02350, GMatrix3D::cells, GMemoryHeap::slot00 to slot09, unknown, tagInfo, matrixIn, stored, i: GUESS(low)
-// GMemoryHeap, GMemoryHeap::Alloc: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); declaration only, the slot-0x0A Alloc taking a size and an alignment
+// LevelEntry, LevelEntry::unk00, LevelEntry::character, unk00 to unk30, unk50 to unkF8, unk108, GMatrix3D::Functiond02350, GMatrix3D::cells, unknown, tagInfo, matrixIn, stored, i: GUESS(low)
+// GMemoryHeap, GMemoryHeap::Alloc: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // Adapted bodies: none
 #pragma once
 
+#include "../../bsscaleform/GMemoryHeap.h"
 #include <cstddef>
 #include <cstdint>
-
-class GMemoryHeap
-{
-public:
-    virtual void slot00(); virtual void slot01(); virtual void slot02(); virtual void slot03();
-    virtual void slot04(); virtual void slot05(); virtual void slot06(); virtual void slot07();
-    virtual void slot08(); virtual void slot09();
-    // slot 0x0A
-    virtual void* Alloc(std::size_t bytes, std::size_t alignment);
-};
 
 // A 4 by 4 float matrix stored row by row.
 struct GMatrix3D
