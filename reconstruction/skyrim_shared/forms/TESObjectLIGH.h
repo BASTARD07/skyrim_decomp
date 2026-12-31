@@ -1,4 +1,5 @@
-// Source exposure: mixed (names and declarations from community headers; base classes, sizes and
+// Code origin: community declarations and project stand-ins for the bases.
+// Source exposure: mixed (community headers and the pinned image listing).
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // TESObjectLIGH: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) EXE_RTTI
 // TESObject, TESBoundObject, TESBoundAnimObject: STANDIN EXE_RTTI
@@ -12,7 +13,7 @@
 #pragma once
 
 #include <cstdint>
-#include "TESForm.h"
+#include "TESObject.h"
 
 class BGSSaveFormBuffer;
 class TESObjectLIGH;
@@ -25,11 +26,6 @@ inline bool TestBit(std::uint32_t a_flags, std::uint32_t a_bit)
 {
     return ((a_flags >> a_bit) & 1) != 0;
 }
-
-class TESObject : public TESForm
-{
-public:
-};
 
 class TESBoundObject : public TESObject
 {

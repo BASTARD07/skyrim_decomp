@@ -1,6 +1,10 @@
-// Source exposure: mixed
-// Origin: original reconstruction from independently decoded target and anonymous sibling.
-// TESModel, BaseFormComponent, GetModel, SetModel: GUESS(low); dispatch slots corroborated by target.
+// Source exposure: mixed (community declarations, fo4-private sibling source and the pinned image listing).
+// Code origin: partial declarations for the sibling adaptations credited in the implementation.
+// TESModel::CopyComponent: SIBLING(fo4-private@1b765c70, author-permission)
+// BaseFormComponent: GUESS(low); for the draft of this unit
+// BaseFormComponent: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through skyrim_shared/forms/BaseFormComponent.h
+// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
+// TESModel, GetModel, SetModel: GUESS(low); dispatch slots corroborated by target.
 /*
 MIT License
 
@@ -26,4 +30,6 @@ SOFTWARE.
 
 */
 #pragma once
-class BaseFormComponent { public: virtual ~BaseFormComponent(); virtual void InitializeDataComponent()=0; virtual void ClearDataComponent()=0; virtual void CopyComponent(BaseFormComponent*); }; class TESModel: public BaseFormComponent { public: void CopyComponent(BaseFormComponent*) override; virtual const char* GetModel() const; virtual void SetModel(const char*); };
+#include "BaseFormComponent.h"
+
+class TESModel: public BaseFormComponent { public: void CopyComponent(BaseFormComponent*) override; virtual const char* GetModel() const; virtual void SetModel(const char*); };

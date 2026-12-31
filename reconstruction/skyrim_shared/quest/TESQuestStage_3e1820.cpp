@@ -1,5 +1,5 @@
 // Source exposure: mixed (the pinned image listing; community declarations; list helper bodies read from the fnv_decomp sibling).
-// Code origin: original reconstruction from the pinned image listing; the list template follows the merged skyrim_shared/quest/TESQuest_3daf90.h, the sibling bodies are cited below.
+// Code origin: stage code from the pinned image listing, with list helpers adapted from the FNV sibling as in skyrim_shared/quest/TESQuest_3daf90.h.
 // Adapted bodies: BSSimpleList::RemoveHead, BSSimpleList::IsEmpty and BSSimpleList::~BSSimpleList follow momusdigital/fnv_decomp@2b07cb3e src/bscore/bssimplelist.inl (CC0-1.0).
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e src/bscore/bssimplelist.inl:54 (IsEmpty; adapted; CC0-1.0)
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e src/bscore/bssimplelist.inl:75 (~BSSimpleList; adapted; CC0-1.0)

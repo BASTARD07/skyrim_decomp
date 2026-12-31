@@ -13,21 +13,9 @@
 
 namespace ReconstructedTESObjectWEAP {
 
-
-#include <cstdint>
-#include "TESForm.h"
+#include "TESBoundAnimObject.h"
 
 class BGSImpactDataSet;
-
-class TESObject : public TESForm
-{
-public:
-};
-
-class TESBoundObject : public TESObject
-{
-public:
-};
 
 class TESObjectWEAP : public TESBoundObject
 {
@@ -72,6 +60,5 @@ public:
     std::uint8_t unknown21C[4];  // 210
 };
 static_assert(sizeof(TESObjectWEAP) == 0x220, "TESObjectWEAP size");
-
 
 }
