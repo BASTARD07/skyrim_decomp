@@ -3,8 +3,8 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // 0x6ea800 ActorProcess::Function6ea800
 // Adapted bodies: none
-// Resembles CharmedBaryon/CommonLibSSE-NG@b93280e include/RE/N/NiSmartPointer.h:75 (found by the author's similarity scan after drafting; the body was not opened while drafting; nothing was adapted from it)
-// Resembles CharmedBaryon/CommonLibSSE-NG@b93280e src/RE/B/BSHandleRefObject.cpp:12 (found by the author's similarity scan after drafting; the body was not opened while drafting; nothing was adapted from it)
+// Resembles CharmedBaryon/CommonLibSSE-NG@b93280e include/RE/N/NiSmartPointer.h:75 (found by the author's similarity scan after drafting; the body was not opened while drafting; nothing was adapted from it); NiPointer is in the included gamebryo/nimain/NiPointer.h
+// Resembles CharmedBaryon/CommonLibSSE-NG@b93280e src/RE/B/BSHandleRefObject.cpp:12 (found by the author's similarity scan after drafting; the body was not opened while drafting; nothing was adapted from it); BSHandleRefObject is in the included skyrim_shared/refs/BSHandleRefObject.h
 #include "ActorProcess_6ea800.h"
 
 void ActorProcess::Function6ea800(Actor* actor)

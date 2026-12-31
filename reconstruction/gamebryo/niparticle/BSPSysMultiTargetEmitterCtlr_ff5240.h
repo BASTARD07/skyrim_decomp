@@ -1,57 +1,25 @@
-// Source exposure: mixed (CrashLogger PDB names; FO4 program database names; the pinned image listing).
+// Source exposure: mixed (FNV sibling, not opened while drafting; Fallout 3 sibling, not opened while drafting; FO4 PDB; CrashLogger PDB names; the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing; names as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// BSPSysMultiTargetEmitterCtlr, NiPSysEmitterCtlr, NiPSysModifierCtlr, NiRefObject, NiInterpolator: EXE_RTTI
+// BSPSysMultiTargetEmitterCtlr, NiPSysEmitterCtlr, NiPSysModifierCtlr, NiInterpolator: EXE_RTTI
 // pMasterParticleSystem, BSMasterParticleSystem: SYMBOLS(fo4-pdb)
-// NiRefObject::DeleteThis, NiPointer: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// NiPSysModifierCtlr::pad08, NiPSysEmitterCtlr::visibilityInterpolator, NiPSysEmitterCtlr::pad68, BSPSysMultiTargetEmitterCtlr::pad78, BSPSysMultiTargetEmitterCtlr::emitterStorage, BSPSysMultiTargetEmitterCtlr::pad88, NiRefObject::pad0C, NiPointer::object, EmitterStorageff5240, EmitterStorageff5240::data, FreeStorageeaca30: GUESS(low); the callee at 0xeaca30 releases a heap block
-// Adapted bodies: NiPointer::~NiPointer and NiRefObject::DecRefCount resemble the sibling bodies cited below (CC0-1.0). The drafting transcript shows no sibling file and no community body for them was opened for this unit; they were written from the pinned image listing, with the named count of cookbook rule 29.
-// Sibling source: momusdigital/f3_decomp@f5bac1b5 src/bsshader/bsshaderpplightingproperty.cpp:2278
-// Sibling source: momusdigital/f3_decomp@f5bac1b5 src/bsshader/distantlodshader_decls.h:25
-// Sibling source: momusdigital/fnv_decomp@2b07cb3e src/bsmenu/debugtext_ob1_variant.cpp:1535
-// Sibling source: momusdigital/fnv_decomp@2b07cb3e src/bsshader/boltshader.cpp:31
-// NiRefObject::refCount: GUESS(low); NG names this counter _refCount
+// NiPSysModifierCtlr::pad08, NiPSysEmitterCtlr::visibilityInterpolator, NiPSysEmitterCtlr::pad68, BSPSysMultiTargetEmitterCtlr::pad78, BSPSysMultiTargetEmitterCtlr::emitterStorage, BSPSysMultiTargetEmitterCtlr::pad88, EmitterStorageff5240, EmitterStorageff5240::data, FreeStorageeaca30: GUESS(low); the callee at 0xeaca30 releases a heap block
+// Adapted bodies: NiPointer::~NiPointer and NiRefObject::DecRefCount resemble the sibling bodies cited below (CC0-1.0). The drafting transcript shows no sibling file and no community body for them was opened for this unit; they were written from the pinned image listing, with the named count of cookbook rule 29. NiRefObject is in the included gamebryo/nimain/NiRefObject.h; NiPointer is in the included gamebryo/nimain/NiPointer.h
+// Sibling source: momusdigital/f3_decomp@f5bac1b5 src/bsshader/bsshaderpplightingproperty.cpp:2278; NiRefObject is in the included gamebryo/nimain/NiRefObject.h; NiPointer is in the included gamebryo/nimain/NiPointer.h
+// Sibling source: momusdigital/f3_decomp@f5bac1b5 src/bsshader/distantlodshader_decls.h:25; NiRefObject is in the included gamebryo/nimain/NiRefObject.h; NiPointer is in the included gamebryo/nimain/NiPointer.h
+// Sibling source: momusdigital/fnv_decomp@2b07cb3e src/bsmenu/debugtext_ob1_variant.cpp:1535; NiRefObject is in the included gamebryo/nimain/NiRefObject.h; NiPointer is in the included gamebryo/nimain/NiPointer.h
+// Sibling source: momusdigital/fnv_decomp@2b07cb3e src/bsshader/boltshader.cpp:31; NiRefObject is in the included gamebryo/nimain/NiRefObject.h; NiPointer is in the included gamebryo/nimain/NiPointer.h
+// NiRefObject: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) EXE_RTTI; through gamebryo/nimain/NiRefObject.h
+// NiPointer: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through gamebryo/nimain/NiPointer.h
 #pragma once
 
-#include <intrin.h>
-
 #include <cstdint>
+#include "../nimain/NiPointer.h"
 
 void FreeStorageeaca30(void* a_storage);
 
-class NiRefObject
-{
-public:
-    virtual ~NiRefObject();     // 00
-    virtual void DeleteThis();  // 01
-
-    void DecRefCount()
-    {
-        if (_InterlockedDecrement(reinterpret_cast<volatile long*>(&refCount)) == 0) {  // the reference count is an interlocked counter
-            DeleteThis();
-        }
-    }
-
-    std::uint32_t refCount;  // 08
-    std::uint32_t pad0C;     // 0C
-};
-
 class NiInterpolator : public NiRefObject
 {
-};
-
-template <class T>
-class NiPointer
-{
-public:
-    ~NiPointer()
-    {
-        if (object) {
-            object->DecRefCount();
-        }
-    }
-
-    T* object;  // 00
 };
 
 struct EmitterStorageff5240

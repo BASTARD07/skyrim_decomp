@@ -9,9 +9,9 @@
 // CI hash: 0x185530 ??0ExtraEditorRefMoveData@@QEAA@PEBVTESObjectREFR@@@Z
 // Adapted bodies: none known. The origin check reports NiPoint3::operator= as similar to
 // momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_008e0000_o2.cpp:22380 (CC0-1.0); that file was not opened while
-// drafting and nothing was adapted from it.
+// drafting and nothing was adapted from it. NiPoint3 is in the included gamebryo/nimain/NiPoint3_2dfa60.h
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_008e0000_o2.cpp:22380 resembles
-// NiPoint3::operator= (not opened while drafting; nothing was adapted from it; CC0-1.0)
+// NiPoint3::operator= (not opened while drafting; nothing was adapted from it; CC0-1.0); NiPoint3 is in the included gamebryo/nimain/NiPoint3_2dfa60.h
 #include "ExtraEditorRefMoveData_185530.h"
 
 // Records the angles and location of the reference, if there is one.

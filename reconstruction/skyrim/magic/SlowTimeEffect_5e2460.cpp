@@ -4,7 +4,7 @@
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-reconstruction.json
 // 0x5e2460 SlowTimeEffect::SlowTimeEffect
 // CI hash: 0x5e2460 ??0SlowTimeEffect@@QEAA@PEAVActor@@PEAVMagicItem@@PEAVEffect@@@Z
-// Adapted bodies: BSSoundHandle::BSSoundHandle, in the header, from CharmedBaryon/CommonLibSSE-NG@b93280e src/RE/B/BSSoundHandle.cpp:7 (MIT); the padding members are left out.
+// Adapted bodies: BSSoundHandle::BSSoundHandle, in the header, from CharmedBaryon/CommonLibSSE-NG@b93280e src/RE/B/BSSoundHandle.cpp:7 (MIT); the padding members are left out. BSSoundHandle is in the included bsaudio/BSSoundHandle_164a40.h
 #include "SlowTimeEffect_5e2460.h"
 
 // Passes the arguments to the base and starts without a sound.

@@ -1,49 +1,21 @@
-// Source exposure: mixed (local pinned-image analysis and community PDB facts).
+// Source exposure: mixed (FNV sibling; Fallout 3 sibling; local pinned-image analysis and community PDB facts).
 // Code origin: original reconstruction from the contributor-owned image.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// BSCullingProcess, ClearCollectedGeometry, NiAVObject, NiRefObject, NiPointer, alphaGroups, alphaGroupIndex: CRASHLOGGER_PDB(59818@2026.10.24)
-// DeleteThis, DecRefCount: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// NiPointer::~NiPointer, NiRefObject::DecRefCount: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0) SIBLING(momusdigital/f3_decomp@f5bac1b5, CC0-1.0)
-// Sibling source: momusdigital/fnv_decomp@2b07cb3e src/bsmenu/debugtext_ob1_variant.cpp:1535 (same null-checked release)
-// Sibling source: momusdigital/f3_decomp@f5bac1b5 src/bsshader/imagespaceshadermenuunpack.cpp:36 (same null-checked release)
-// Sibling source: momusdigital/fnv_decomp@2b07cb3e include/NiRefObject_inline.h:32 (interlocked decrement and DeleteThis)
-// Sibling source: momusdigital/f3_decomp@f5bac1b5 src/bssystem/archive.cpp:7827 (interlocked decrement and DeleteThis)
+// BSCullingProcess, ClearCollectedGeometry, NiAVObject, alphaGroups, alphaGroupIndex: CRASHLOGGER_PDB(59818@2026.10.24)
+// Sibling source: momusdigital/fnv_decomp@2b07cb3e src/bsmenu/debugtext_ob1_variant.cpp:1535 (same null-checked release); NiPointer is in the included gamebryo/nimain/NiPointer.h
+// Sibling source: momusdigital/f3_decomp@f5bac1b5 src/bsshader/imagespaceshadermenuunpack.cpp:36 (same null-checked release); NiPointer is in the included gamebryo/nimain/NiPointer.h
+// Sibling source: momusdigital/fnv_decomp@2b07cb3e include/NiRefObject_inline.h:32 (interlocked decrement and DeleteThis); NiRefObject is in the included gamebryo/nimain/NiRefObject.h
+// Sibling source: momusdigital/f3_decomp@f5bac1b5 src/bssystem/archive.cpp:7827 (interlocked decrement and DeleteThis); NiRefObject is in the included gamebryo/nimain/NiRefObject.h
 // AlphaGroupChunk, AlphaGroupQueue, AlphaGroupArray, CollectedGeometryArray, unrecovered00000, unrecovered00140: GUESS(low) STANDIN
+// NiPointer: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through gamebryo/nimain/NiPointer.h
+// NiRefObject: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) EXE_RTTI; through gamebryo/nimain/NiRefObject.h
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
-#include <intrin.h>
-
-class NiRefObject {
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
-    long refCount;
-
-    void DecRefCount()
-    {
-        // Only the last thread releasing a reference destroys the object.
-        const std::uint32_t remaining = _InterlockedDecrement(&refCount);
-        if (remaining == 0) {
-            DeleteThis();
-        }
-    }
-};
+#include "NiPointer.h"
 
 class NiAVObject : public NiRefObject {};
-
-template <class T>
-struct NiPointer {
-    T* ptr;
-
-    ~NiPointer()
-    {
-        if (ptr) {
-            ptr->DecRefCount();
-        }
-    }
-};
 
 struct CollectedGeometryArray {
     NiPointer<NiAVObject>* data;

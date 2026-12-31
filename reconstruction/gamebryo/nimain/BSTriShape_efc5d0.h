@@ -2,14 +2,15 @@
 // Code origin: original reconstruction from pinned-image observations and community headers.
 // Adapted bodies: none
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// NiProperty, NiSkinInstance, NiPointer, BSTriShape: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// NiPointer::~NiPointer: SIBLING(momusdigital/f3_decomp@f5bac1b, CC0-1.0)
-// BaseEe0890, SharedBlock140, refCount, pointer, unknown08, unknown110, unknown138, unknown140, unknown148, unknown158: GUESS(low)
-// Sibling source: momusdigital/f3_decomp@f5bac1b src/f3staging/f3blk_004c0000_o2.cpp:18771 resembles NiPointer::~NiPointer (not opened while drafting; nothing was adapted from it; CC0-1.0)
+// NiProperty, NiSkinInstance, BSTriShape: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// BaseEe0890, SharedBlock140, refCount, unknown08, unknown110, unknown138, unknown140, unknown148, unknown158: GUESS(low)
+// Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_004c0000_o2.cpp:18771 resembles NiPointer::~NiPointer (not opened while drafting; nothing was adapted from it; CC0-1.0); NiPointer is in the included gamebryo/nimain/NiPointer.h
+// NiPointer: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through gamebryo/nimain/NiPointer.h
 #pragma once
 
 #include <cstdint>
 #include <intrin.h>
+#include "NiPointer.h"
 
 class NiProperty
 {
@@ -45,21 +46,6 @@ public:
     }
 
     std::uint32_t refCount;  // 08
-};
-
-template <class T>
-class NiPointer
-{
-public:
-    ~NiPointer()
-    {
-        T* ptr = pointer;
-        if (ptr) {
-            ptr->DecRefCount();
-        }
-    }
-
-    T* pointer;  // 00
 };
 
 struct SharedBlock140

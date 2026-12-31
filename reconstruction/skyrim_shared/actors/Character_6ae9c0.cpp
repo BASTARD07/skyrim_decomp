@@ -2,7 +2,7 @@
 // Code origin: original reconstruction from the pinned image listing; names as labelled in the header.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // 0x6ae9c0 Character::Function6ae9c0
-// Adapted bodies: none known. The origin check reports BSHandleRefObject::DecRefCount as similar to momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140020000_3_o2.cpp:828 and NiPointer::~NiPointer as similar to momusdigital/fnv_decomp@2b07cb3e src/bsmenu/debugtext_ob1_variant.cpp:1535, momusdigital/f3_decomp@f5bac1b5 src/bssystem/archive.cpp:2513 and momusdigital/f4_decomp@ac7151ed src/f4global/f4g_140343840.cpp:48 (CC0-1.0); those files were not opened while drafting; nothing was adapted from them.
+// Adapted bodies: none known. The origin check reports BSHandleRefObject::DecRefCount as similar to momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140020000_3_o2.cpp:828 and NiPointer::~NiPointer as similar to momusdigital/fnv_decomp@2b07cb3e src/bsmenu/debugtext_ob1_variant.cpp:1535, momusdigital/f3_decomp@f5bac1b5 src/bssystem/archive.cpp:2513 and momusdigital/f4_decomp@ac7151ed src/f4global/f4g_140343840.cpp:48 (CC0-1.0); those files were not opened while drafting; nothing was adapted from them. NiPointer is in the included gamebryo/nimain/NiPointer_194880.h
 // previous, flying, state, controller, world, flagged, rider, angle, startsFlying, stopsFlying: GUESS(low); local names
 #include "Character_6ae9c0.h"
 

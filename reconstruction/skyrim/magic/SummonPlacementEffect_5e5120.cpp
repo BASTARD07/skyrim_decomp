@@ -4,7 +4,7 @@
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-reconstruction.json
 // 0x5e5120 SummonPlacementEffect::SummonPlacementEffect
 // CI hash: 0x5e5120 ??0SummonPlacementEffect@@QEAA@XZ
-// Adapted bodies: NiPoint3::NiPoint3 is similar to CommonLibSSE-NG@b93280e include/RE/N/NiPoint3.h (MIT).
+// Adapted bodies: NiPoint3::NiPoint3 is similar to CommonLibSSE-NG@b93280e include/RE/N/NiPoint3.h (MIT). NiPoint3 is in the included gamebryo/nimain/NiPoint3_2dfa60.h
 #include "SummonPlacementEffect_5e5120.h"
 
 // Sets a new object to its starting values.

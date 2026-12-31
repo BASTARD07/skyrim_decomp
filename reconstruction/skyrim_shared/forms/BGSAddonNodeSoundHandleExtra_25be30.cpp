@@ -4,7 +4,7 @@
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-reconstruction.json
 // 0x25be30 BGSAddonNodeSoundHandleExtra::BGSAddonNodeSoundHandleExtra
 // CI hash: 0x25be30 ??0BGSAddonNodeSoundHandleExtra@@QEAA@XZ
-// Adapted bodies: BSSoundHandle::BSSoundHandle is similar to CommonLibSSE-NG@b93280e src/RE/B/BSSoundHandle.cpp (MIT).
+// Adapted bodies: BSSoundHandle::BSSoundHandle is similar to CommonLibSSE-NG@b93280e src/RE/B/BSSoundHandle.cpp (MIT). BSSoundHandle is in the included bsaudio/BSSoundHandle_164a40.h
 #include "BGSAddonNodeSoundHandleExtra_25be30.h"
 
 // Sets a new object to its starting values.

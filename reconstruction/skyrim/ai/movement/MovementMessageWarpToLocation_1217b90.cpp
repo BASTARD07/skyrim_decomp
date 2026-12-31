@@ -4,7 +4,7 @@
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-reconstruction.json
 // 0x1217b90 MovementMessageWarpToLocation::MovementMessageWarpToLocation
 // CI hash: 0x1217b90 ??0MovementMessageWarpToLocation@@QEAA@XZ
-// Adapted bodies: NiPoint3::NiPoint3 is similar to CommonLibSSE-NG@b93280e include/RE/N/NiPoint3.h (MIT).
+// Adapted bodies: NiPoint3::NiPoint3 is similar to CommonLibSSE-NG@b93280e include/RE/N/NiPoint3.h (MIT). NiPoint3 is in the included gamebryo/nimain/NiPoint3_2dfa60.h
 #include "MovementMessageWarpToLocation_1217b90.h"
 
 // Sets a new object to its starting values.

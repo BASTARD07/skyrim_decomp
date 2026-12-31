@@ -1,12 +1,11 @@
-// Source exposure: mixed (names and declarations from community headers; base classes, sizes and
+// Source exposure: mixed (FO4 PDB; names and declarations from community headers; base classes, sizes and
 // 0x5dc660 compared function
 // Code origin: original reconstruction from binary analysis; no external implementation code copied.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // ActiveEffectReferenceEffectController: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) EXE_RTTI
 // ReferenceEffectController: STANDIN EXE_RTTI
 // ActiveEffectReferenceEffectController::GetElapsedTime, ActiveEffectReferenceEffectController::GetNoInitialFlare, ActiveEffectReferenceEffectController::GetSourcePosition, ActiveEffectReferenceEffectController::GetEffectPersists, ActiveEffectReferenceEffectController::GetGoryVisuals, ActiveEffectReferenceEffectController::GetHitEffectShader, ActiveEffectReferenceEffectController::GetHitEffectArt: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// NiPoint3, TESEffectShader, BGSArtObject: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// NiPoint3: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); three floats only
+// TESEffectShader, BGSArtObject: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // ActiveEffectReferenceEffectController::SetTarget: COMMUNITY(meh321/AddressLibraryDatabase@0379cb6, permission)
 // ReferenceEffectController::~ReferenceEffectController, unknown08: GUESS(low)
 // ActiveEffectOwner, ActiveEffectSourceNode, ReferenceEffectRefData, ReferenceTarget: GUESS(low)
@@ -18,21 +17,16 @@
 // ActiveEffectReferenceEffectController::EffectShouldFaceTarget: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) CRASHLOGGER_PDB(59818@2026.10.24) SYMBOLS(fo4-pdb)
 // ActiveEffectOwner::target: GUESS(low); the effect's target pointer at 0x50, NG has it as ActiveEffect::target
 // ReferenceEffectRefData::art, EffectArtData, EffectArtData::flags: GUESS(low); pointer at 0x120 and its flag byte at 0x30
+// NiPoint3: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through gamebryo/nimain/NiPoint3_2dfa60.h
 #pragma once
 
 #include <cstdint>
 #include <cstddef>
+#include "../../gamebryo/nimain/NiPoint3_2dfa60.h"
 
 class TESEffectShader;
 class BGSArtObject;
 
-class NiPoint3
-{
-public:
-    float x;
-    float y;
-    float z;
-};
 static_assert(sizeof(NiPoint3) == 0xC, "NiPoint3 size");
 
 class ReferenceEffectController

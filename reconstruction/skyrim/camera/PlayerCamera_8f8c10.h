@@ -1,31 +1,18 @@
-// Source exposure: mixed (community headers; the pinned image listing).
+// Source exposure: mixed (Fallout 3 sibling; community headers; the pinned image listing).
 // Code origin: written from the listing, CommonLibSSE-NG declarations and CrashLogger PDB declarations; see Adapted bodies
-// Adapted bodies: NiPoint3::operator=, treated as adapted: the origin check reports similarity to the sibling bodies cited below (CC0-1.0).
-// Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_008e0000_o2.cpp:22380
+// Adapted bodies: NiPoint3::operator=, treated as adapted: the origin check reports similarity to the sibling bodies cited below (CC0-1.0). NiPoint3 is in the included gamebryo/nimain/NiPoint3_2dfa60.h
+// Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_008e0000_o2.cpp:22380; NiPoint3 is in the included gamebryo/nimain/NiPoint3_2dfa60.h
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// PlayerCamera, GetFirstPersonNodePosition_14084B030, NiPoint3, x, y, z: CRASHLOGGER_PDB(59818@2026.10.24)
+// PlayerCamera, GetFirstPersonNodePosition_14084B030: CRASHLOGGER_PDB(59818@2026.10.24)
 // PlayerCamera::cameraStates, FirstPersonState::firstPersonCameraObj: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // CameraNode8f8c10, FirstPersonState8f8c10, g_zeroPoint8f8c10, unk00, unk58, unkA0: GUESS(low)
 // 0x8f8c10 PlayerCamera::GetFirstPersonNodePosition_14084B030
+// NiPoint3: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through gamebryo/nimain/NiPoint3_2dfa60.h
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
-
-struct NiPoint3
-{
-    NiPoint3& operator=(const NiPoint3& a_rhs)
-    {
-        x = a_rhs.x;
-        y = a_rhs.y;
-        z = a_rhs.z;
-        return *this;
-    }
-
-    float x;
-    float y;
-    float z;
-};
+#include "../../gamebryo/nimain/NiPoint3_2dfa60.h"
 
 struct CameraNode8f8c10
 {

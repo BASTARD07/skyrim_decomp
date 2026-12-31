@@ -3,7 +3,7 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
 // 0xff2f30 BSMultiBoundNode::Functionff2f30
-// Adapted bodies: CharmedBaryon/CommonLibSSE-NG@b93280e: NiPointer::operator-> (include/RE/N/NiSmartPointer.h:166, MIT)
+// Adapted bodies: CharmedBaryon/CommonLibSSE-NG@b93280e: NiPointer::operator-> (include/RE/N/NiSmartPointer.h:166, MIT); NiPointer is in the included gamebryo/nimain/NiPointer.h
 #include "BSMultiBoundNode_ff2f30.h"
 
 // Returns what the occlusion test of the bound's shape returns for the same three arguments.

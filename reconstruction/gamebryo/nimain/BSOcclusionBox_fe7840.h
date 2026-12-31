@@ -21,14 +21,15 @@
 // Resemblance (common short forms): momusdigital/f4_decomp@ac7151ed include/NiPoint3.h:54 (NiPoint3::operator=, operator+, operator-, operator*, Dot), src/f4staging/f4blk_142970000_7_f2.cpp:29 (NiPlane::Distance), src/f4global/f4g_141cc81d0.cpp:65 (NiFrustumPlanes::EnablePlane), src/f4staging/f4blk_141bc0000_4_f2.cpp:28 (NiFrustumPlanes::DisablePlane); momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_00460000_o2.cpp:16019 (NiPlane::Distance).
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // BSOcclusionBox, BSOcclusionShape, BSMultiBoundShape, PruneFrustumPlanes, QuadIntersectsPlanes, NiPoint3, NiMatrix3, NiFrustumPlanes, NiPlane, translation, rotation, visibilityState, updateFacesOrVertices, size, frustumPlanes, corners, unused194, boundShape, unused1A0, unused1A8, facePlaneSlots, silhouetteIndices, silhouetteCount: CRASHLOGGER_PDB(59818@2026.10.24)
-// NiObject, NiRefObject: STANDIN CRASHLOGGER_PDB(59818@2026.10.24)
 // normal, constant, cullingPlanes, activePlanes, basePlaneStates, unk68, unk6C, entry: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// Distance, HasActivePlane, EnablePlane, DisablePlane, kPlaneCount, g_frustumPlanes, refCount, unk0C: GUESS(low)
+// Distance, HasActivePlane, EnablePlane, DisablePlane, kPlaneCount, g_frustumPlanes: GUESS(low)
 // Dot: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// NiObject: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) EXE_RTTI; through gamebryo/nimain/NiObject.h
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
+#include "NiObject.h"
 
 struct BSMultiBoundShape;
 
@@ -104,19 +105,6 @@ struct NiFrustumPlanes
 static_assert(sizeof(NiFrustumPlanes) == 0x70, "NiFrustumPlanes size");
 
 extern NiFrustumPlanes g_frustumPlanes;  // data at 0x332de60
-
-class NiRefObject
-{
-public:
-    virtual ~NiRefObject();
-
-    std::uint32_t refCount;
-    std::uint32_t unk0C;
-};
-
-class NiObject : public NiRefObject
-{
-};
 
 class BSOcclusionShape : public NiObject
 {

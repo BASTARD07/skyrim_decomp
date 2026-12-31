@@ -1,57 +1,20 @@
-// Source exposure: mixed (community headers; executable RTTI; the pinned image listing; a private decompiler hint for the callee at 0x21eab0).
+// Source exposure: mixed (FNV sibling, not opened while drafting; Fallout 3 sibling, not opened while drafting; community headers; executable RTTI; the pinned image listing; a private decompiler hint for the callee at 0x21eab0).
 // Code origin: original reconstruction from the pinned image listing; names as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// BSTSmallArrayHeapAllocator::data, NiRefObject, NiRefObject::DeleteThis, NiRefObject::DecRefCount, NiPointer, BSTArrayBase, BSTArrayBase::_size, BSTSmallArrayHeapAllocator::_capacity, BSTSmallArrayHeapAllocator::_local: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// BSTSmallArrayHeapAllocator::data, BSTArrayBase, BSTArrayBase::_size, BSTSmallArrayHeapAllocator::_capacity, BSTSmallArrayHeapAllocator::_local: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // OwnedEntryHolder2dd590, OwnedEntryHolder2dd590::entries, OwnedEntryHolder2dd590::unk18, OwnedEntryHolder2dd590::part30, OwnedEntryHolder2dd590::first68, OwnedEntryHolder2dd590::second70: GUESS(low)
 // OwnedEntryArray2dd590, OwnedEntryArray2dd590::DeleteAll, BSTSmallArrayHeapAllocator, BSTSmallArrayHeapAllocator::ReleaseHeap, BSTSmallArrayHeapAllocator::heapEntries, BSTSmallArrayHeapAllocator::localEntry: GUESS(low)
-// Part21eab0, Part21eab0::Block, Part21eab0::headBlock, Part21eab0::tailLink, Part21eab0::writeBlock, Part21eab0::spareBlocks, Part21eab0::writeSlot, Part21eab0::readSlot, Part21eab0::count, Part21eab0::unk34, NiRefObject::refCount, NiRefObject::unk0C, NiPointer::ptr, remaining: GUESS(low)
-// Adapted bodies: none known. The header's DecRefCount follows, same shape, CharmedBaryon/CommonLibSSE-NG@b93280e src/RE/N/NiRefObject.cpp:28 (MIT); that body was not opened. The origin check reports NiPointer::~NiPointer as similar to momusdigital/f3_decomp@f5bac1b5 src/bsshader/imagespaceshadermenuunpack.cpp:36 and momusdigital/fnv_decomp@2b07cb3e src/bsmenu/debugtext_ob1_variant.cpp:1535 (CC0-1.0); those files were not opened while drafting; nothing was adapted from them.
-// Sibling source: momusdigital/f3_decomp@f5bac1b5 src/bsshader/imagespaceshadermenuunpack.cpp:36 (NiPointer::~NiPointer resembles it; found by the author's similarity scan after drafting; the body was not opened while drafting; nothing was adapted from it; CC0-1.0)
-// Sibling source: momusdigital/fnv_decomp@2b07cb3e src/bsmenu/debugtext_ob1_variant.cpp:1535 (NiPointer::~NiPointer resembles it; found by the author's similarity scan after drafting; the body was not opened while drafting; nothing was adapted from it; CC0-1.0)
+// Part21eab0, Part21eab0::Block, Part21eab0::headBlock, Part21eab0::tailLink, Part21eab0::writeBlock, Part21eab0::spareBlocks, Part21eab0::writeSlot, Part21eab0::readSlot, Part21eab0::count, Part21eab0::unk34: GUESS(low)
+// Adapted bodies: none known. The header's DecRefCount follows, same shape, CharmedBaryon/CommonLibSSE-NG@b93280e src/RE/N/NiRefObject.cpp:28 (MIT); that body was not opened. The origin check reports NiPointer::~NiPointer as similar to momusdigital/f3_decomp@f5bac1b5 src/bsshader/imagespaceshadermenuunpack.cpp:36 and momusdigital/fnv_decomp@2b07cb3e src/bsmenu/debugtext_ob1_variant.cpp:1535 (CC0-1.0); those files were not opened while drafting; nothing was adapted from them. NiRefObject is in the included gamebryo/nimain/NiRefObject.h; NiPointer is in the included gamebryo/nimain/NiPointer.h
+// Sibling source: momusdigital/f3_decomp@f5bac1b5 src/bsshader/imagespaceshadermenuunpack.cpp:36 (NiPointer::~NiPointer resembles it; found by the author's similarity scan after drafting; the body was not opened while drafting; nothing was adapted from it; CC0-1.0); NiPointer is in the included gamebryo/nimain/NiPointer.h
+// Sibling source: momusdigital/fnv_decomp@2b07cb3e src/bsmenu/debugtext_ob1_variant.cpp:1535 (NiPointer::~NiPointer resembles it; found by the author's similarity scan after drafting; the body was not opened while drafting; nothing was adapted from it; CC0-1.0); NiPointer is in the included gamebryo/nimain/NiPointer.h
+// NiRefObject: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) EXE_RTTI; through gamebryo/nimain/NiRefObject.h
+// NiPointer: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through gamebryo/nimain/NiPointer.h
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
-#include <intrin.h>
-
-
-class NiRefObject
-{
-public:
-    virtual ~NiRefObject();     // 00
-    virtual void DeleteThis();  // 01
-
-    // Drops one reference; the last one deletes the object.
-    void DecRefCount()
-    {
-        // atomic decrement shared with other threads
-        const long remaining = _InterlockedDecrement(&refCount);
-        if (remaining == 0) {
-            DeleteThis();
-        }
-    }
-
-    // 08
-    // volatile: changed with an interlocked decrement in DecRefCount
-    volatile long refCount;
-    // 0C
-    std::uint32_t unk0C;
-};
-
-template <class T>
-class NiPointer
-{
-public:
-    ~NiPointer()
-    {
-        if (ptr) {
-            ptr->DecRefCount();
-        }
-    }
-
-    // 00
-    T* ptr;
-};
+#include "../gamebryo/nimain/NiPointer.h"
 
 class BSTSmallArrayHeapAllocator
 {

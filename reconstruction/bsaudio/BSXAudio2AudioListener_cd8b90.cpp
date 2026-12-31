@@ -4,7 +4,7 @@
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-reconstruction.json
 // 0xcd8b90 BSXAudio2AudioListener::BSXAudio2AudioListener
 // CI hash: 0xcd8b90 ??0BSXAudio2AudioListener@@QEAA@XZ
-// Adapted bodies: NiPoint3::NiPoint3 is similar to CommonLibSSE-NG@b93280e include/RE/N/NiPoint3.h (MIT).
+// Adapted bodies: NiPoint3::NiPoint3 is similar to CommonLibSSE-NG@b93280e include/RE/N/NiPoint3.h (MIT). NiPoint3 is in the included gamebryo/nimain/NiPoint3_2dfa60.h
 #include "BSXAudio2AudioListener_cd8b90.h"
 
 // Sets a new object to its starting values.

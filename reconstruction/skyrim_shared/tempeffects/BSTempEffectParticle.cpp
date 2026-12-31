@@ -1,3 +1,4 @@
+// Code origin: original, from the pinned image listing; names as labelled below.
 // Source exposure: mixed (names and declarations from community headers; the listing of the pinned
 // image; the public Fallout 4 sibling, named by the origin check only).
 // Adapted bodies: none (write "none" when attempt prints no "origin advice" line;
