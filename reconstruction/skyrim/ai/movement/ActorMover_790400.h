@@ -1,19 +1,16 @@
 // Source exposure: mixed (names and declarations from the sibling momusdigital/f4_decomp@ac7151ed; community headers; CrashLogger PDB names; the executable's run-time type information; the pinned image listing).
 // Code origin: declarations and inline helpers as in reconstruction/skyrim/ai/movement/ActorMover_790c30.h, which adapted them from the sibling momusdigital/f4_decomp@ac7151ed; the rest is original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: GPL-3.0-or-later (powerof3/CommonLibSSE declarations; full text: licenses/CommonLibSSE-GPL-3.0.txt)
-// ActorMover, BSPathingRequest, PathingRequestStopMoving, IMovementParameters, MovementParameters, BSIntrusiveRefCounted, IMovementQueryPathingState, MovementControllerNPC, Actor: EXE_RTTI
+// ActorMover, BSPathingRequest, PathingRequestStopMoving, IMovementParameters, MovementParameters, BSIntrusiveRefCounted, IMovementQueryPathingState, MovementControllerNPC: EXE_RTTI
 // PathingRequestStopMoving::PathingRequestStopMoving, BSPathingRequest::SetActorAvoidanceParametersNoActor: CRASHLOGGER_PDB(59818@2026.10.24)
 // tangent, zDelta, goalRadius, normalizeSpeedAtGoal, targetPoint, targetAngleTolerance, defaultParameters, location, navMeshInfo, navMeshInfoArray, pathingCell, triangle, flags, BSNavmeshInfo, BSPathingCell: CRASHLOGGER_PDB(59818@2026.10.24)
 // BSPathingRequest::GetType: COMMUNITY(powerof3/CommonLibSSE@654e55f, GPL-3.0)
-// pActor, QMovementControllerNPC, IMovementQueryPathingState::GetCurrentRequest: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
+// pActor, IMovementQueryPathingState::GetCurrentRequest: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // BSPathingLocation, uiClientData, BSPathingStart, BSPathingGoal, SetLocation, SetOrigin, SetDestination, Pathing, MakePathingLocation, Start, Goal, Location: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
-// IMovementInterface, RegisterInterface, GetInterface, IMovementSetGoal, SetGoal, BSTSmartPointer, Acquire, Release, GetPtr, pPtr, IncRef, DecRef, uiRefCount: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
+// RegisterInterface, GetInterface, IMovementSetGoal, SetGoal, BSTSmartPointer, Acquire, Release, GetPtr, pPtr, IncRef, DecRef, uiRefCount: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // ActorMover::RequestStopMoving, afDecelerationScale, PathingRequestStopMoving::GetStaticType, BSPathingRequest::SetDefaultParameters: GUESS(low)
-// Actor::Function6861a0, Function6861e0, Function686220: GUESS(low); the names the compared units skyrim_shared/actors/Character_*.h use
 // MovementParameters::param10, param14, param18, param1C, param20, GetParam<offset>: GUESS(low); the values as in unmapped/support/BSTDerivedCreator_MovementParameters_IMovementParameters__78f990.h
 // unk<offset>, g_pathing31df208, af<number>: GUESS(low); names chosen here
-// MemoryManager: from bscore/MemoryManager.h, labelled there
-// BSFixedString: from bscore/BSFixedString.h, labelled there
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_140404b30.cpp:57 holds the same helper as BSTSmartPointer::~BSTSmartPointer (as recorded in ActorMover_790c30.h; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_1405416b0.cpp:34 holds the same helper as BSTSmartPointer::Release (as recorded in ActorMover_790c30.h; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_1401620f0.cpp:122 holds the same helper as BSIntrusiveRefCounted::IncRef (found by the origin check after drafting; CC0-1.0)
@@ -27,7 +24,15 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140850000_3_o2.cpp:358 holds the same helper as MovementControllerNPC::DecRef (as recorded in ActorMover_790c30.h; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140ec0000_d_f4.cpp:291 holds the same helper as MovementControllerNPC::IncRef (as recorded in ActorMover_790c30.h; CC0-1.0)
 // arspRequest, TypeString: GUESS(low)
+// Actor: EXE_RTTI; through skyrim_shared/actors/Actor_6d32c0.h
+// QMovementControllerNPC: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); the name this unit was drafted with; declared in the included skyrim_shared/actors/Actor_6d32c0.h, which names its own source
+// IMovementInterface: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); the name this unit was drafted with; declared in the included skyrim/ai/movement/IMovementState_122cb80.h, which names its own source
+// Actor::Function6861a0, Function6861e0, Function686220: GUESS(low); through skyrim_shared/actors/Actor_6d32c0.h
+// MemoryManager: from bscore/MemoryManager.h, labelled there
+// BSFixedString: from bscore/BSFixedString.h, labelled there
 #pragma once
+
+#include "../../../skyrim_shared/actors/Actor_6d32c0.h"
 
 #include <cstddef>
 #include <cstdint>
@@ -36,7 +41,6 @@
 #include "bscore/BSFixedString.h"
 #include "bscore/MemoryManager.h"
 
-class Actor;
 class BSNavmeshInfo;
 class BSPathingCell;
 
@@ -234,12 +238,6 @@ public:
 
 extern Pathing* g_pathing31df208;  // external: 0x31df208
 
-class IMovementInterface
-{
-public:
-    virtual ~IMovementInterface();  // 0
-};
-
 // Tells what a movement controller does about its path. Partial view: the later virtual functions are left out.
 class IMovementQueryPathingState : public IMovementInterface
 {
@@ -271,17 +269,6 @@ public:
     long DecRef() { return _InterlockedDecrement(&uiRefCount); }  // atomic: other threads release references too
 
     long uiRefCount;  // 08
-};
-
-// Only the functions this unit calls are declared.
-class Actor
-{
-public:
-    const BSTSmartPointer<MovementControllerNPC>& QMovementControllerNPC() const;  // external: 0x6a51b0
-
-    float Function6861a0();  // external: 0x6861a0
-    float Function6861e0();  // external: 0x6861e0
-    float Function686220();  // external: 0x686220
 };
 
 // Sends an actor's wishes to the movement system.

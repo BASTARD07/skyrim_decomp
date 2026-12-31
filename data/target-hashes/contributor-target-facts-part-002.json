@@ -1,17 +1,5 @@
 {
  "facts": {
-  "0x7f7810": {
-   "crashlogger": {
-    "label": "CRASHLOGGER_PDB(59818@2026.10.24)",
-    "size": 652
-   }
-  },
-  "0x7f7ab0": {
-   "crashlogger": {
-    "label": "CRASHLOGGER_PDB(59818@2026.10.24)",
-    "size": 432
-   }
-  },
   "0x7f7de0": {
    "crashlogger": {
     "label": "CRASHLOGGER_PDB(59818@2026.10.24)",
@@ -421,12 +409,6 @@
    "crashlogger": {
     "label": "CRASHLOGGER_PDB(59818@2026.10.24)",
     "size": 694
-   }
-  },
-  "0x813880": {
-   "crashlogger": {
-    "label": "CRASHLOGGER_PDB(59818@2026.10.24)",
-    "size": 608
    }
   },
   "0x813d70": {
@@ -2102,12 +2084,6 @@
    "crashlogger": {
     "label": "CRASHLOGGER_PDB(59818@2026.10.24)",
     "size": 937
-   }
-  },
-  "0x8df400": {
-   "crashlogger": {
-    "label": "CRASHLOGGER_PDB(59818@2026.10.24)",
-    "size": 613
    }
   },
   "0x8df780": {
@@ -9477,12 +9453,6 @@
     "size": 1970
    }
   },
-  "0xb8a6f0": {
-   "crashlogger": {
-    "label": "CRASHLOGGER_PDB(59818@2026.10.24)",
-    "size": 207
-   }
-  },
   "0xb8a870": {
    "crashlogger": {
     "label": "CRASHLOGGER_PDB(59818@2026.10.24)",
@@ -9505,12 +9475,6 @@
    "crashlogger": {
     "label": "CRASHLOGGER_PDB(59818@2026.10.24)",
     "size": 236
-   }
-  },
-  "0xb8cb50": {
-   "crashlogger": {
-    "label": "CRASHLOGGER_PDB(59818@2026.10.24)",
-    "size": 234
    }
   },
   "0xb8cd10": {
@@ -9861,6 +9825,45 @@
     "label": "CRASHLOGGER_PDB(59818@2026.10.24)",
     "name": "ahkpCharacterProxy::sub_140AC3300",
     "size": 314
+   }
+  },
+  "0xba1b50": {
+   "crashlogger": {
+    "label": "CRASHLOGGER_PDB(59818@2026.10.24)",
+    "size": 125
+   }
+  },
+  "0xba1f80": {
+   "crashlogger": {
+    "label": "CRASHLOGGER_PDB(59818@2026.10.24)",
+    "size": 1778
+   }
+  },
+  "0xba2790": {
+   "crashlogger": {
+    "label": "CRASHLOGGER_PDB(59818@2026.10.24)",
+    "name": "hkpAngularDashpotAction::Func3_140AC41A0",
+    "size": 565
+   }
+  },
+  "0xba2aa0": {
+   "crashlogger": {
+    "label": "CRASHLOGGER_PDB(59818@2026.10.24)",
+    "name": "hkpDashpotAction::Func3_140AC44B0",
+    "size": 377
+   }
+  },
+  "0xba3030": {
+   "crashlogger": {
+    "label": "CRASHLOGGER_PDB(59818@2026.10.24)",
+    "name": "hkpReorientAction::Func3_140AC4A40",
+    "size": 842
+   }
+  },
+  "0xba3470": {
+   "crashlogger": {
+    "label": "CRASHLOGGER_PDB(59818@2026.10.24)",
+    "size": 149
    }
   }
  }

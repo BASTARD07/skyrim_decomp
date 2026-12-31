@@ -1,29 +1,24 @@
-// Source exposure: mixed (community declarations; the pinned image listing).
+// Source exposure: mixed (community declarations; the pinned image listing, RTTI).
 // Code origin: original reconstruction from the pinned image listing; names as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// Actor, ActorHandle: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// BSPointerHandle, BSPointerHandle::_handle: from the merged header BSPointerHandleSmartPointer.h, labelled there
-// SmallArrayHolder7dbdc0, SmallArrayHolder7dbdc0::array, SmallArrayAllocator7dbdc0::Storage: from the merged header SmallArrayHolder7dbdc0_7dbdc0.h, labelled there
-// Actor::CreateHandle687400: GUESS(low); the name of the merged CombatGroup_821330.h
+// ActorHandle: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // gNullHandle: COMMUNITY(meh321/AddressLibraryDatabase@0379cb6, permission); as in skyrim_shared/world/BGSLocation.h
 // Entry7dc630, Entry7dc630::unk00, Entry7dc630::actor, Entry7dc630::unk1C, GetEntry7dc630, Function7dc630, Function7dc760, a_holder, a_index, a_actor, handle, found: GUESS(low)
+// Actor: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) EXE_RTTI; through skyrim_shared/actors/Actor_6d32c0.h
+// Actor::GetHandle: GUESS(low); through skyrim_shared/actors/Actor_6d32c0.h
+// SmallArrayHolder7dbdc0, SmallArrayHolder7dbdc0::array, SmallArrayAllocator7dbdc0::Storage: GUESS(low); through unmapped/support/SmallArrayHolder7dbdc0_7dbdc0.h
+// BSPointerHandle: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through skyrim_shared/refs/BSPointerHandleLookup.h
+// BSPointerHandle::handle: STANDIN GUESS(low); through skyrim_shared/refs/BSPointerHandleLookup.h
 #pragma once
+
+#include "../../skyrim_shared/actors/Actor_6d32c0.h"
 
 #include <cstddef>
 #include <cstdint>
 
-#include "../../skyrim_shared/refs/BSPointerHandleSmartPointer.h"
 #include "SmallArrayHolder7dbdc0_7dbdc0.h"
 
-class Actor;
 using ActorHandle = BSPointerHandle<Actor>;
-
-class Actor
-{
-public:
-    // Returns the handle that names this actor.
-    ActorHandle CreateHandle687400();  // callee at 0x687400
-};
 
 // The handle that names nothing.
 extern std::uint32_t gNullHandle;  // data at 0x219e55c
