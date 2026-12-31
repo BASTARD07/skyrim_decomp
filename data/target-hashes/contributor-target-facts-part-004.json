@@ -2112,12 +2112,6 @@
     "size": 906
    }
   },
-  "0x10c8d20": {
-   "crashlogger": {
-    "label": "CRASHLOGGER_PDB(59818@2026.10.24)",
-    "size": 570
-   }
-  },
   "0x10c9330": {
    "crashlogger": {
     "label": "CRASHLOGGER_PDB(59818@2026.10.24)",
@@ -4747,28 +4741,35 @@
     "size": 1080
    }
   },
-  "0xe3c060": {
+  "0x1158730": {
    "crashlogger": {
     "label": "CRASHLOGGER_PDB(59818@2026.10.24)",
-    "size": 230
+    "size": 1752
    }
   },
-  "0xe3c150": {
+  "0x1158e10": {
    "crashlogger": {
     "label": "CRASHLOGGER_PDB(59818@2026.10.24)",
-    "size": 222
+    "size": 1107
    }
   },
-  "0xe3c230": {
+  "0x1159280": {
    "crashlogger": {
     "label": "CRASHLOGGER_PDB(59818@2026.10.24)",
-    "size": 205
+    "name": "hkCrc32StreamWriter::sub_140EAE280",
+    "size": 701
    }
   },
-  "0xe3c400": {
+  "0x1159550": {
    "crashlogger": {
     "label": "CRASHLOGGER_PDB(59818@2026.10.24)",
-    "size": 769
+    "size": 820
+   }
+  },
+  "0x1159890": {
+   "crashlogger": {
+    "label": "CRASHLOGGER_PDB(59818@2026.10.24)",
+    "size": 144
    }
   },
   "0xe3c730": {
