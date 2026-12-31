@@ -29,7 +29,9 @@
 // Function1051cc0: GUESS(low); from its address, as in the merged unmapped/support/FreeFunction_1051cc0.h; that it finds the collection of shapes in a collidable is a guess
 // HitArray7e2e50, storage, kDontDeallocate, kHitCapacity, kFirstFreeGroup, kInvalidShapeKey, ToHavok, GetReal, ToNiPoint3, SetStart, SetCollector, g_collisionFilter21a3e00: GUESS(low)
 // point, real, result, a_point, a_vector, a_start, a_collector, a_shapeKey, a_normal, a_material, a_bodySize, packed, unk*: GUESS(low)
-// TESObjectREFR, data, parentCell, formType, NiPoint3, Setting, bhkSphereShape, bhkSerializable, hkReferencedObject, GetRadius, kHavokScale, hkArray, getAllocator, _mm_store_ss, hkContainerHeapAllocator, BSPointerHandle, BSPointerHandleSmartPointer: from the included headers, labelled there
+// TESObjectREFR, data, parentCell, formType, NiPoint3, Setting, bhkSphereShape, bhkSerializable, hkReferencedObject, GetRadius, kHavokScale, hkArray, _mm_store_ss, hkMemoryAllocator, BSPointerHandle, BSPointerHandleSmartPointer: from the included headers, labelled there
+// hkContainerTempAllocator, hkContainerTempAllocator::Allocator: EXE_RTTI STANDIN; as in the merged bshavok/hkOwnedArraybd85e0.h
+// s_alloc, getAllocator: GUESS(low); as in the merged bshavok/hkOwnedArraybd85e0.h
 // TESFullName, fullName, GetFullNameLength, GetFullName: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 #pragma once
 
@@ -43,7 +45,7 @@
 #include "bsmain/Setting_116fda0.h"
 #include "bshavok/hkArray.h"
 #include "bshavok/hkArrayUtil.h"
-#include "bshavok/hkContainerHeapAllocator.h"
+#include "bshavok/hkMemoryAllocator_aaa830.h"
 #include "TESObjectREFR_2e6f30.h"
 #include "BSPointerHandleLookup.h"
 
@@ -183,6 +185,17 @@ struct hkpWorldRayCastOutput : public hkpShapeRayCastOutput
 };
 static_assert(sizeof(hkpWorldRayCastOutput) == 0x60, "hkpWorldRayCastOutput size");
 
+// The allocator of the short-lived containers: one global object, handed out as a plain memory allocator.
+struct hkContainerTempAllocator
+{
+    struct Allocator : hkMemoryAllocator
+    {
+    };
+
+    static Allocator s_alloc;  // data at 0x20bce00
+    static hkMemoryAllocator& getAllocator() { return s_alloc; }
+};
+
 // An array with room for eight hits in place; it gives its storage back when it owns it.
 struct HitArray7e2e50 : hkArray<hkpWorldRayCastOutput>
 {
@@ -193,7 +206,7 @@ struct HitArray7e2e50 : hkArray<hkpWorldRayCastOutput>
     {
         _size = 0;
         if (_capacityAndFlags >= 0) {
-            hkContainerHeapAllocator::getAllocator().BufFree(_data, (_capacityAndFlags & hkArrayUtil::kCapacityMask) * static_cast<int>(sizeof(hkpWorldRayCastOutput)));
+            hkContainerTempAllocator::getAllocator().BufFree(_data, (_capacityAndFlags & hkArrayUtil::kCapacityMask) * static_cast<int>(sizeof(hkpWorldRayCastOutput)));
         }
         _data = nullptr;
         _capacityAndFlags = kDontDeallocate;

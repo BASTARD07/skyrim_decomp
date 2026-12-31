@@ -13,7 +13,7 @@
 // NiRefObject, hkBaseObject, hkReferencedObject, hkpWorldObject, hkpEntity, bhkRefObject, bhkSerializable, bhkWorldObject, bhkEntity, NiCollisionObject, bhkNiCollisionObject: EXE_RTTI STANDIN; partial views, the bases as the run-time type information of the image gives them
 // memSizeAndFlags, referenceCount, world, sceneObject, bhkNiCollisionObject::flags, bhkNiCollisionObject::body: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // HasFlag, BSRandom, Generator, Float: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); as in the merged units named above
-// GetCollidable, GetCollisionFilter, GetLayer, IsPart, kShieldPart, GetMaterial, IsKindOf, AsActor, AsRigidBody, NiRTTI_bhkRigidBody, GetGenerator, GetRandomNumber, kGeneratorValues, kStep, a_min, a_max, auiMax, values, position, seeded, refCount, collisionFilterInfo, kShieldHit, HandleSpellImpact, Function5cab50, Function7f70a0, Function7fe1a0, sub_140632180, a_hitSpell, a_perkUser, a_weaponForm, kArrowsStickBit, GuardGlobal_323042c, ObjectRefHandle, ObjectRefPtr, Unk<slot>, unk<offset> and the other parameters: GUESS(low)
+// GetCollidable, GetCollisionFilter, GetLayer, IsPart, kShieldPart, GetMaterial, IsKindOf, AsActor, AsRigidBody, g_bhkRigidBodyRTTI3337678, GetGenerator, GetRandomNumber, kGeneratorValues, kStep, a_min, a_max, auiMax, values, position, seeded, refCount, collisionFilterInfo, kShieldHit, HandleSpellImpact, Function5cab50, Function7f70a0, Function7fe1a0, sub_140632180, a_hitSpell, a_perkUser, a_weaponForm, kArrowsStickBit, GuardGlobal_323042c, ObjectRefHandle, ObjectRefPtr, Unk<slot>, unk<offset> and the other parameters: GUESS(low)
 // TESForm, FormType, ActorCharacter, BSTEventSink, IAnimationGraphManagerHolder, BSAnimationGraphEvent: from the included headers, labelled there
 #pragma once
 
@@ -127,7 +127,7 @@ struct NiRTTI
     const NiRTTI* baseRTTI;  // 08
 };
 
-extern const NiRTTI NiRTTI_bhkRigidBody;  // data at 0x3337678; its name string is the class name
+extern const NiRTTI g_bhkRigidBodyRTTI3337678;  // data at 0x3337678; its name string is the class name
 
 // An object that counts its owners.
 class NiRefObject
@@ -290,7 +290,7 @@ static_assert(offsetof(bhkRigidBody, referencedObject) == 0x10, "bhkRigidBody::r
 // The object as a physics body, or null when it is something else.
 inline bhkRigidBody* AsRigidBody(NiObject* a_object)
 {
-    return a_object->IsKindOf(&NiRTTI_bhkRigidBody) ? static_cast<bhkRigidBody*>(a_object) : nullptr;
+    return a_object->IsKindOf(&g_bhkRigidBodyRTTI3337678) ? static_cast<bhkRigidBody*>(a_object) : nullptr;
 }
 
 // Joins a scene object to something that follows it.

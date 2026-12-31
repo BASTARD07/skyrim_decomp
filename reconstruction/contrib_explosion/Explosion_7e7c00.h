@@ -11,7 +11,9 @@
 // kIgnoreLOSCheck: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); there a mask in the enum Flag, here the place of that bit
 // hkpAllRayHitTempCollector, hkpRayHitCollector: EXE_RTTI STANDIN; as in the merged skyrim_shared/refs/ConeProjectile_7e2c80.h. The constructor at 0x6b9ee0 stores the table of hkpAllRayHitTempCollector, although the merged unit of that address names the class hkpAllRayHitCollector
 // GetbhkWorld: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); as in the merged skyrim_shared/world/TESObjectCELL.h
-// Setting, GetFloat, getAllocator, BufFree, kDontDeallocate: from the included bsmain/Setting_116fda0.h, bshavok/hkContainerHeapAllocator.h and bshavok/hkArray.h, labelled there
+// Setting, GetFloat, BufFree, kDontDeallocate: from the included bsmain/Setting_116fda0.h, bshavok/hkMemoryAllocator_aaa830.h and bshavok/hkArray.h, labelled there
+// hkContainerTempAllocator, hkContainerTempAllocator::Allocator: EXE_RTTI STANDIN; as in the merged bshavok/hkOwnedArraybd85e0.h
+// s_alloc, getAllocator: GUESS(low); as in the merged bshavok/hkOwnedArraybd85e0.h
 // g_fExplosionLOSBufferDistance20a9d20, g_fExplosionLOSBuffer20a9ca8: OBSERVED; the names that the setting objects of the image carry
 // hits, AddRayHit, a_body: COMMUNITY(powerof3/CommonLibSSE@654e55f, GPL-3.0)
 // earlyOutHitFraction: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
@@ -26,7 +28,7 @@
 #include <cstdint>
 
 #include "bshavok/hkArray.h"
-#include "bshavok/hkContainerHeapAllocator.h"
+#include "bshavok/hkMemoryAllocator_aaa830.h"
 #include "bsmain/Setting_116fda0.h"
 #include "skyrim_shared/refs/BSPointerHandleLookup.h"
 #include "skyrim_shared/refs/ConeProjectile_7e2920.h"
@@ -100,6 +102,17 @@ public:
     bhkWorld* GetbhkWorld() const;  // callee at 0x2be9b0
 };
 
+// The allocator of the short-lived containers: one global object, handed out as a plain memory allocator.
+struct hkContainerTempAllocator
+{
+    struct Allocator : hkMemoryAllocator
+    {
+    };
+
+    static Allocator s_alloc;  // data at 0x20bce00
+    static hkMemoryAllocator& getAllocator() { return s_alloc; }
+};
+
 // The hits of one ray. The first eight have a place inside the array itself.
 struct RayHitArray : public hkArray<hkpWorldRayCastOutput>
 {
@@ -107,7 +120,7 @@ struct RayHitArray : public hkArray<hkpWorldRayCastOutput>
     {
         _size = 0;
         if (_capacityAndFlags >= 0) {
-            hkContainerHeapAllocator::getAllocator().BufFree(_data, (_capacityAndFlags & 0x3FFFFFFF) * static_cast<int>(sizeof(hkpWorldRayCastOutput)));
+            hkContainerTempAllocator::getAllocator().BufFree(_data, (_capacityAndFlags & 0x3FFFFFFF) * static_cast<int>(sizeof(hkpWorldRayCastOutput)));
         }
         _data = nullptr;
         _capacityAndFlags = kDontDeallocate;
