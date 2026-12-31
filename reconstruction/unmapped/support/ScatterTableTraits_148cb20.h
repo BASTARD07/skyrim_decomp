@@ -5,6 +5,8 @@
 // BSScript::BoundScript::SimpleValue: CRASHLOGGER_PDB(59818@2026.10.24) STANDIN; it names functions of the class, not the two copy functions here
 // KeyType, ValueType, EntryType, HashPolicy, StorageType: from the included header, labelled there
 // SimpleValue::Type, kString, kObjectArray, kStringArray, kLastArray, AllocateElements1497af0, GetType, IsArray, GetElementCount, GetText, a_count: GUESS(low)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_1426fe2a0.cpp:54 resembles SimpleValue::~SimpleValue (not opened while drafting; nothing was adapted from it; CC0-1.0)
+// SimpleValue::~SimpleValue, SimpleValue::Clear, SimpleValue::numbers, SimpleValue::reals, kObjectHandle, kNumber, kReal, kFlag, kIntArray, kFloatArray, kBoolArray: GUESS(low)
 #pragma once
 
 #include "../../bscore/BSTScatterTable.h"
@@ -42,9 +44,16 @@ namespace BSScript
             // The types of value that this class treats in a special way.
             enum Type : std::uint32_t
             {
+                kObjectHandle = 1,
                 kString = 2,
+                kNumber = 3,
+                kReal = 4,
+                kFlag = 5,
                 kObjectArray = 11,
                 kStringArray = 12,
+                kIntArray = 13,
+                kFloatArray = 14,
+                kBoolArray = 15,
                 kLastArray = 15
             };
 
@@ -59,6 +68,10 @@ namespace BSScript
 
             SimpleValue(const SimpleValue& a_other);             // compared: 0x1497140, in SimpleValue_1497140.cpp
             SimpleValue& operator=(const SimpleValue& a_other);  // callee at 0x1497290, declared only
+            ~SimpleValue() { Clear(); }
+
+            // Releases what the value holds.
+            void Clear();  // callee at 0x1497c50
 
             // Makes room for a_count elements and stores the count.
             void AllocateElements1497af0(std::uint32_t a_count);  // callee at 0x1497af0
@@ -76,6 +89,7 @@ namespace BSScript
 
             // The value as a pooled string.
             const BSFixedString& GetText() const { return reinterpret_cast<const BSFixedString&>(value); }
+            BSFixedString& GetText() { return reinterpret_cast<BSFixedString&>(value); }
 
             // guess: the type and a second half of unknown use share one 32-bit word
             std::uint32_t type : 16;   // 00
@@ -87,6 +101,8 @@ namespace BSScript
                 std::uint64_t* objectHandles;  // type 0B: the handles of the objects
                 BSFixedString* texts;          // type 0C
                 ElementValue*  elementValues;  // types 0D to 0F
+                std::int32_t*  numbers;        // type 0D, read four bytes apart
+                float*         reals;          // type 0E, read four bytes apart
             };  // 10
         };
         static_assert(sizeof(SimpleValue) == 0x18, "SimpleValue size");
