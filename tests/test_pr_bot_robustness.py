@@ -3265,7 +3265,7 @@ class PoolTests(WorkDir):
         bot = FakeBot(self.work)
         seen = {}
 
-        def fake_sweep(gh, public):
+        def fake_sweep(gh, public, root):
             seen['public'] = public
             return [9], [10]
         with mock.patch('claims.git_json', return_value={'functions': []}) as read, \

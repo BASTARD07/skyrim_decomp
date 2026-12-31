@@ -34,6 +34,23 @@
       "best_code": {
         "kind": "none"
       }
+    },
+    {
+      "category": "eh-frame",
+      "tried": [
+        "the parser of the Fallout 4 sibling, which gives every byte of the code",
+        "noexcept and throw forms, base and policy destructors"
+      ],
+      "still_differs": "the original has an exception state without an action where the draft calls terminate",
+      "suspected_cause": "an inlined destructor without noexcept",
+      "best_similarity": 100.0,
+      "similarity_basis": "aligned matching bytes of the last compare",
+      "model": "claude-sonnet-5-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
     }
   ]
 }

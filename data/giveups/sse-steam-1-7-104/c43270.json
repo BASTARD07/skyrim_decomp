@@ -18,6 +18,22 @@
       "best_code": {
         "kind": "none"
       }
+    },
+    {
+      "category": "inline-set",
+      "tried": [
+        "a constructor of the map that takes the size"
+      ],
+      "still_differs": "the constructor for size zero and the saved registers; 446 against 443 bytes",
+      "suspected_cause": "the constructor of the map",
+      "best_similarity": 62.3,
+      "similarity_basis": "aligned matching bytes of the last compare",
+      "model": "claude-sonnet-5-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
     }
   ]
 }

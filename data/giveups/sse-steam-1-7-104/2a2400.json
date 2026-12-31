@@ -18,6 +18,22 @@
       "best_code": {
         "kind": "none"
       }
+    },
+    {
+      "category": "other",
+      "tried": [
+        "the same forms as at 0x2a2210"
+      ],
+      "still_differs": "the same test as at 0x2a2210",
+      "suspected_cause": "GetAt of the hash map, which asks for itself",
+      "best_similarity": 35.33,
+      "similarity_basis": "aligned matching bytes of the last compare",
+      "model": "claude-sonnet-5-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
     }
   ]
 }

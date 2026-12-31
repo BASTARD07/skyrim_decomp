@@ -18,6 +18,22 @@
       "best_code": {
         "kind": "none"
       }
+    },
+    {
+      "category": "other",
+      "tried": [
+        "an iterator from two pointers, claiming the task and then PostProcess"
+      ],
+      "still_differs": "the original tests the entry of the iterator inside the loop, where it is never null",
+      "suspected_cause": "GetAt of the hash map, which asks for itself",
+      "best_similarity": 34.78,
+      "similarity_basis": "aligned matching bytes of the last compare",
+      "model": "claude-sonnet-5-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
     }
   ]
 }
