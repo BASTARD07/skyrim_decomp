@@ -1,5 +1,5 @@
 // Source exposure: mixed (the pinned image listing, community declarations, Fallout 4 symbols, New Vegas and Fallout 3 sibling sources through shared headers).
-// Code origin: original reconstruction with lookup and insertion adapted from the shared string table and array units.
+// Code origin: shared declarations and local constants; Ownerf1a830_f1a500.cpp names the three adapted bodies.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Ownerf1a830, AddString, FindString, StoreHandle, a_text, a_length, a_handle, EntryPrefixf1a830, g_instance331dbe8, arrays, lock, unk00, unk08: from unmapped/support/Ownerf1a830_f1a830.h, labelled there
 // EnterCriticalSection, LeaveCriticalSection: from bscore/BSThread_ce3fe0.h, labelled there. Unlockeac790, Functioneac790: from bscore/Unlockeac790.h, labelled there

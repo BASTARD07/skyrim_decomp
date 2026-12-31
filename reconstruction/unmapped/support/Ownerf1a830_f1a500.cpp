@@ -1,10 +1,11 @@
 // Source exposure: mixed (the pinned image listing, community declarations, Fallout 4 symbols, New Vegas and Fallout 3 sibling sources through shared headers).
-// Code origin: the three helpers are adapted as named below; AddString is written from the pinned image listing.
+// Code origin: AddString was written from the pinned image listing. Three helper bodies were adapted as listed below.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
 // 0xf1a500 Ownerf1a830::AddString
 // Adapted bodies: StoreHandle, from the cited function of momusdigital/fnv_decomp@2b07cb3e (CC0-1.0), as in gamebryo/nimain/NiGlobalStringTable_f1ab10.cpp of this project; FindString, after unmapped/support/FreeFunction_f1aa30.cpp of this project; NiTArray::AddFirstEmpty, after unmapped/support/Function_f1afd0.cpp of this project.
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e src/staging/blk_00a40000_o2.cpp:5022
+// Ownerf1a830::StoreHandle: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0); body only, as in gamebryo/nimain/NiGlobalStringTable_f1ab10.cpp
 #include "Ownerf1a830_f1a500.h"
 
 // Places the handle in a free slot, growing the array when every slot is full.
