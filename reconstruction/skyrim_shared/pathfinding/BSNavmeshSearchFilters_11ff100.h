@@ -13,7 +13,8 @@
 // HighLevelSolutionFilter, LedgeFilter, DistFromCenterFilter, DoorFilter, BadNodeFilter, TriangleFlagsFilter, AvoidNodeFilter, EdgeLengthFilter: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // FromNodeCenter, ToNodeCenter, hFromTriAndEdge, hToTri, pFromTriangle, pToTriangle, fCostUpToFromNode, pNavMesh, usTriangle, iEdge: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); as in the merged BSNavmeshSearch_11ffbc0.h
 // BSNavmesh, BSNavmeshVertex, BSNavmeshTriangle, BSNavmeshEdgeExtraInfo, BSNavmeshTriangleEdgePortal, EDGE_EXTRA_INFO_TYPE, location, vertices, triangles, extraEdgeInfo, type, portal, otherMeshID, edgeIndex: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// BSNavmeshTriangle::flags, kLedgeUp, kLedgeDown: GUESS(low)
+// kLedgeUp, kLedgeDown: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); as in the merged BSNavmeshRaycast.h
+// BSNavmeshTriangle::flags: GUESS(low)
 // kPortal, NiPoint3, x, y, z: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // BSPathingLockData: STANDIN SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); partial view
 // GetEdgeExtraInfo, Function11deea0, IsSameEdge, FindMesh, kNotFound, Allows, HasDoor, a_data, a_inOutCost: GUESS(low)

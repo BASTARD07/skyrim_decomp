@@ -2,12 +2,13 @@
 // Code origin: original reconstruction from the pinned image listing; the bodies taken from merged headers are listed under Adapted bodies.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // allCreationsDownloadedCallback, noCreationsDownloadedCallback: EXE_RTTI
-// IMessageBoxCallback, MessageBoxData: EXE_RTTI STANDIN; declared again as in skyrim/interface/AlchemyMenu_923090.h, with the string of another header
+// IMessageBoxCallback, noCreationsDownloadedCallback: EXE_RTTI STANDIN; as in the merged skyrim/interface/IMessageBoxCallback_606ec0.h, declared again with the allocation
+// MessageBoxData: EXE_RTTI STANDIN; its members after skyrim/interface/AlchemyMenu_923090.h, with the text and the buttons of the included headers
 // Message607700, ContentManagera67f20, Objecta69f30, Functiona68c80: GUESS(low) STANDIN
-// Function607700, AddText, AddName, a_show, a_listMissing, a_texts, a_names, a_name, a_text, a_button, a_size, a_id, a_data, a_menu, a_type, a_flag, a_callback, a_buttons, a_unk3, a_unk5, a_block: GUESS(low)
+// Function607700, AddText, AddName, a_show, a_listMissing, a_texts, a_names, a_name, a_text, a_msg, a_size, a_id, a_data, a_menu, a_type, a_flag, a_callback, a_buttons, a_unk3, a_unk5, a_block: GUESS(low)
 // unk08, buttons, unk30, type, cancelId, unk48, data, size, capacity: GUESS(low)
-// Run, unk0C, bodyText, callback, kShow, kUserProfileChange: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// g_object21a36f8, g_messageMissingUnownedContent, g_messageUnownedContinue, g_array_32207e8, g_array3220800, g_button18eee18, g_buttonText20abc90, g_buttonText20abca8, g_newline_1b580c4, g_text1b58564, kMessageBoxType, kMessageBoxUnk48: GUESS(low); as other units name the same addresses where they do
+// Run, Message, unk0C, bodyText, callback, kShow, kUserProfileChange: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// g_object21a36f8, g_messageMissingUnownedContent, g_messageUnownedContinue, g_array_32207e8, g_array3220800, g_button18eee18, g_buttonText20abc90, g_buttonText20abca8, g_newline_1b580c4, g_text1b58564, kMessageBoxType, kMessageBoxUnk48: GUESS(low); 0x3220800 is g_contentOwner3220800 in the merged skyrim/interface/IMessageBoxCallback_606ec0.h, of a class that is not known there
 // MessageBoxMenu_QueueMessage, MessageBoxMenu_Create: CRASHLOGGER_PDB(59818@2026.10.24)
 // SendMenuMessage, UIMessageType_95a8f0: GUESS(low); as in skyrim/interface/MainMenu_95a8f0.h
 // Adapted bodies: BSTArray::Clear, BSTArray::DestructItems (momusdigital/f4_decomp@ac7151ed src/f4global/f4g_140148c40.cpp:136, CC0-1.0), BSTArray::QBuffer, BSTArray::QAllocSize (fo4-private@1b765c70 src/BSCore/BSTArray.h:332, author-permission), as in BSTArray_3c39c0.h; AddText, AddName after ButtonTexts94b0d0::AddText of skyrim/interface/LevelUpMenu_94b0d0.h (that fo4-private BSTArray::Add form)
@@ -55,9 +56,12 @@ public:
 class IMessageBoxCallback : public BSIntrusiveRefCounted
 {
 public:
+    // What the player answered.
+    enum class Message : std::uint8_t;
+
     IMessageBoxCallback() {}
     virtual ~IMessageBoxCallback();                // 00
-    virtual void Run(std::uint8_t a_button) = 0;  // 01
+    virtual void Run(Message a_msg) = 0;           // 01
 
     static void* operator new(std::size_t a_size) { return MemoryManager::Instance().Allocate(a_size, 0, false); }
 
@@ -67,13 +71,12 @@ public:
 class allCreationsDownloadedCallback : public IMessageBoxCallback
 {
 public:
-    void Run(std::uint8_t a_button) override;  // 01
+    void Run(Message a_msg) override;  // 01
 };
 
-class noCreationsDownloadedCallback : public IMessageBoxCallback
+struct noCreationsDownloadedCallback : public IMessageBoxCallback
 {
-public:
-    void Run(std::uint8_t a_button) override;  // 01
+    void Run(Message a_msg) override;  // 01
 };
 
 class MessageBoxData

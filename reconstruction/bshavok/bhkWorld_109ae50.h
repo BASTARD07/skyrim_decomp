@@ -6,8 +6,6 @@
 // hkpWorld, hkpWorldObject, hkpEntity, hkpRigidBody, hkpMotion, hkpKeyframedRigidMotion, hkpMaxSizeMotion, bhkRefObject, bhkSerializable, bhkWorldObject, bhkEntity, bhkRigidBody, bhkWorld: STANDIN EXE_RTTI; partial views with their full base lists
 // ahkpWorld: STANDIN CRASHLOGGER_PDB(59818@2026.10.24); partial view, its base from the image's run-time type information
 // ahkpWorld::userData, ahkpWorld::sub_140A7CAF0: CRASHLOGGER_PDB(59818@2026.10.24)
-// ahkpWorld::collisionFilter: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// ahkpWorld::unk0D8: GUESS(low)
 // GetWorld1, GetWorld2, MoveToWorld, RemoveFromCurrentWorld, referencedObject, world, motion, transform: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // hkpLinkedCollidable, hkpTypedBroadPhaseHandle, broadPhaseHandle, collisionFilterInfo, shape, shapeKey, parent, ownerOffset, forceCollideOntoPpu, shapeSizeOnSpu, type, objectQualityType: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the collidable is shown up to its filter
 // LockForRead, UnlockForRead, LockForWrite, UnlockForWrite: SYMBOLS(tesv-2013-map)
@@ -25,7 +23,6 @@
 
 class ahkpWorld;
 class bhkWorld;
-class hkpCollisionFilter;
 
 class hkpWorld : public hkReferencedObject
 {
@@ -38,10 +35,8 @@ public:
     bool  Functionb5b240() const;    // callee at 0xb5b240
     float sub_140A7CAF0() const;    // callee at 0xb5b3b0
 
-    std::uint8_t        unk010[0xC0];     // 010
-    hkpCollisionFilter* collisionFilter;  // 0D0
-    std::uint8_t        unk0D8[0x358];    // 0D8
-    bhkWorld*           userData;         // 430
+    std::uint8_t unk010[0x420];  // 010
+    bhkWorld*    userData;       // 430
 };
 static_assert(offsetof(ahkpWorld, userData) == 0x430, "userData offset");
 
