@@ -9283,12 +9283,6 @@
       "window": true
     },
     {
-      "rva": 4356640,
-      "size": 568,
-      "extent_source": "local-function-table",
-      "window": true
-    },
-    {
       "rva": 4357568,
       "size": 300,
       "extent_source": "local-function-table",
@@ -10046,12 +10040,6 @@
     {
       "rva": 4634448,
       "size": 429,
-      "extent_source": "local-function-table",
-      "window": true
-    },
-    {
-      "rva": 4634896,
-      "size": 548,
       "extent_source": "local-function-table",
       "window": true
     },
@@ -13192,12 +13180,6 @@
       "window": true
     },
     {
-      "rva": 5876000,
-      "size": 585,
-      "extent_source": "local-function-table",
-      "window": true
-    },
-    {
       "rva": 5876592,
       "size": 479,
       "extent_source": "local-function-table",
@@ -14329,12 +14311,6 @@
       "window": true
     },
     {
-      "rva": 6299664,
-      "size": 476,
-      "extent_source": "local-function-table",
-      "window": true
-    },
-    {
       "rva": 6301504,
       "size": 654,
       "extent_source": "local-function-table",
@@ -15113,12 +15089,6 @@
     {
       "rva": 6586320,
       "size": 1219,
-      "extent_source": "local-function-table",
-      "window": true
-    },
-    {
-      "rva": 6587552,
-      "size": 566,
       "extent_source": "local-function-table",
       "window": true
     },
@@ -18992,6 +18962,41 @@
       "rva": 8247872,
       "size": 696,
       "extent_source": "local-function-table",
+      "window": true
+    },
+    {
+      "rva": 8250176,
+      "size": 993,
+      "extent_source": "local-function-table",
+      "class": "ArrowProjectile",
+      "window": true
+    },
+    {
+      "rva": 8253328,
+      "size": 1574,
+      "extent_source": "local-function-table",
+      "class": "BarrierProjectile",
+      "window": true
+    },
+    {
+      "rva": 8259952,
+      "size": 229,
+      "extent_source": "local-function-table",
+      "class": "BeamProjectile",
+      "window": true
+    },
+    {
+      "rva": 8260752,
+      "size": 954,
+      "extent_source": "local-function-table",
+      "class": "BeamProjectile",
+      "window": true
+    },
+    {
+      "rva": 8264544,
+      "size": 150,
+      "extent_source": "local-function-table",
+      "class": "ConeProjectile",
       "window": true
     }
   ]
