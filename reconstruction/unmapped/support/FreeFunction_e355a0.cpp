@@ -6,10 +6,23 @@
 // Adapted bodies: token parsing from Functione36170 in unmapped/support/FreeFunction_e36170.cpp (CC0-1.0).
 #include "FreeFunction_e355a0.h"
 
+// Reads one of the three display words. Any other word leaves the caller's mode as it is.
+inline void ReadDisplay_e355a0(const StyleTexte35bf0& a_word, ParagraphDisplay_e355a0& a_display)
+{
+    if (a_word.EqualsIgnoringCase(g_text1a3ecf4)) {
+        a_display = ParagraphDisplay_e355a0::kInline;
+    } else if (a_word.EqualsIgnoringCase(g_text1a3ecfc)) {
+        a_display = ParagraphDisplay_e355a0::kBlock;
+    } else if (a_word.EqualsIgnoringCase(g_text1a2b404)) {
+        a_display = ParagraphDisplay_e355a0::kNone;
+    }
+}
+
 // Apply the display mode to every paragraph, defaulting unrecognized words to inline.
 void SetParagraphDisplay_e355a0(void*, StyledParagraphse36170* a_paragraphs, const StyleTokense35bf0* a_tokens)
 {
     std::uint32_t index = 0;
+    // The list holds at least one token: the style parser calls no handler for an empty list.
     if (a_tokens->data[0].kind == kSkippedLeadingToken) {
         ++index;
         if (a_tokens->count < 2) {
@@ -23,15 +36,8 @@ void SetParagraphDisplay_e355a0(void*, StyledParagraphse36170* a_paragraphs, con
     }
 
     const StyleTexte35bf0 value(token);
-    // Each word that the style knows has its own branch; any other word leaves the default.
     ParagraphDisplay_e355a0 display = ParagraphDisplay_e355a0::kInline;
-    if (value.EqualsIgnoringCase(g_text1a3ecf4)) {
-        display = ParagraphDisplay_e355a0::kInline;
-    } else if (value.EqualsIgnoringCase(g_text1a3ecfc)) {
-        display = ParagraphDisplay_e355a0::kBlock;
-    } else if (value.EqualsIgnoringCase(g_text1a2b404)) {
-        display = ParagraphDisplay_e355a0::kNone;
-    }
+    ReadDisplay_e355a0(value, display);
 
     constexpr std::uint16_t kDisplayShift = 11;
     constexpr std::uint16_t kDisplayBits = 3 << kDisplayShift;
