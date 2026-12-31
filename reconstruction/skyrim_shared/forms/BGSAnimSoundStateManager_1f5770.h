@@ -1,4 +1,4 @@
-// Source exposure: mixed (names from the community PDB table where labelled; sizes from the pinned image listing).
+// Source exposure: mixed (names from the community PDB table where labelled; community headers; sibling sources through the included map header; the pinned image listing and its run-time type information).
 // Code origin: original; bases from the run-time type information, members from the pinned image listing; the sibling decompilation only pointed at the shape.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // BGSAnimSoundStateManager, BGSAnimSoundStateManager::~BGSAnimSoundStateManager: CRASHLOGGER_PDB(59818@2026.10.24)

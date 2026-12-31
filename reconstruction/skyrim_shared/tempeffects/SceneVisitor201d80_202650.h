@@ -1,10 +1,11 @@
-// Build sse-steam-1-7-104. Source exposure: mixed (community headers; CrashLogger PDB names; the pinned image listing and its run-time type information).
+// Build sse-steam-1-7-104. Source exposure: mixed (community headers; CrashLogger PDB names; sibling sources through the included array header; the pinned image listing and its run-time type information).
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Labels: v2
-// DECAL_CREATION_DATA, origin, direction, surfaceNormal, objRef, avObj, clone, texSet, texSet2, parentCell, BGSDecalGroup, FixedStrings, FixedStrings::GetSingleton, npcRoot, BGSDecalManager, kDecal, decalCount, skinDecalCount, skinDecalCountCurrentFrame, decalCountCurrentFrame: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN
+// DECAL_CREATION_DATA, origin, direction, surfaceNormal, objRef, avObj, clone, texSet, texSet2, parentCell, BGSDecalGroup, FixedStrings, FixedStrings::GetSingleton, npcRoot, BGSDecalManager, kDecal: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN
 // BGSDecalManager::AddGeometryDecal, unkC0, unk48, width, height, depth, rotation, unk7C, parallaxScale, unk8C, unk90, shininess, angleThreshold, unkA0, colorR, colorG, colorB, unkB0: CRASHLOGGER_PDB(59818@2026.10.24) STANDIN
 // SceneVisitor201d80, WalkResult1061340, kContinue, kStop, kSkipChildren: from gamebryo/nimain/NiAVObject_201d80.h and NiAVObject_1061340.h; declared again here with the members, because the scene object of those headers has no typed name, flags or run-time type
+// decalCount, skinDecalCount, skinDecalCountCurrentFrame, decalCountCurrentFrame: GUESS(low); after the members of BGSDecalManager in the community header
 // decals, request, force, hasCount, index, group, unk00, Function1ff3d0, g_decalManager21a3df8, g_maxSkinDecals2079258, g_maxSkinDecalsPerFrame2079228, g_maxDecalsPerFrame2079210, g_decalsOnAlphaSurfaces2079300, NiRTTI_21a3e10, NiRTTI_31e76d8, ms_BSTriShapeRTTI, IsKindOf_202650, AddSkinDecal, AddPlainDecal, kSkipFlags, kAlphaBlendOrTest, object, a_data, a_forceAdd: GUESS(low)
 #pragma once
 
@@ -61,7 +62,8 @@ struct DECAL_CREATION_DATA
 static_assert(offsetof(DECAL_CREATION_DATA, avObj) == 0x28, "DECAL_CREATION_DATA::avObj offset");
 static_assert(offsetof(DECAL_CREATION_DATA, unkC0) == 0xC0, "DECAL_CREATION_DATA::unkC0 offset");
 
-// The decals placed on one object.
+// The decals placed on one object. The CrashLogger type calls the array decalGroups, of unsigned numbers; here it takes the signed result of
+// AddGeometryDecal.
 struct BGSDecalGroup
 {
     std::uint64_t                                 unk00;   // 00

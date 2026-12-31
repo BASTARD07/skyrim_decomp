@@ -13,8 +13,8 @@ void Function15409a0(Helper1540780*, std::int32_t a_source, std::int32_t a_targe
 {
     const RenderTargetProperties& target = g_renderTargetManager.renderTargetData[a_target];
     ComputeConstants15409a0       constants;
-    constants.unk08[0] = 0.0f;
-    constants.unk08[1] = 0.0f;
+    constants.unk08 = 0.0f;
+    constants.unk0C = 0.0f;
     constants.inverseSize = NiPoint2(1.0f / target.width, 1.0f / target.height);
 
     const RenderTargetProperties& source = g_renderTargetManager.renderTargetData[a_source];
@@ -30,9 +30,9 @@ void Function15409a0(Helper1540780*, std::int32_t a_source, std::int32_t a_targe
         width = sourceWidth;
     }
 
-    constants.unk18[0] = 0.0f;
-    constants.unk18[1] = 0.0f;
-    constants.usedPart[0] = static_cast<float>(width - 1) / sourceWidth;
-    constants.usedPart[1] = static_cast<float>(height - 1) / sourceHeight;
+    constants.unk18 = 0.0f;
+    constants.unk1C = 0.0f;
+    constants.usedWidth = static_cast<float>(width - 1) / sourceWidth;
+    constants.usedHeight = static_cast<float>(height - 1) / sourceHeight;
     BSGraphics::g_renderer.UpdateComputeConstants(&constants, sizeof(constants));
 }

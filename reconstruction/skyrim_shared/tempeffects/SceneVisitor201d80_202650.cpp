@@ -1,4 +1,4 @@
-// Build sse-steam-1-7-104. Source exposure: mixed (community headers; CrashLogger PDB names; the pinned image listing and its run-time type information).
+// Build sse-steam-1-7-104. Source exposure: mixed (community headers; CrashLogger PDB names; sibling sources through the included array header; the pinned image listing and its run-time type information).
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2.json

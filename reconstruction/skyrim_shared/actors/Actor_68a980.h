@@ -9,6 +9,7 @@
 // Function68a980, InventoryChanges::FindObjectOfType, ActorPackage::GetTarget, lock, unk90, unk9C, unk10, unk00, unk20, unk30, unk0EC, unk0D0: GUESS(low)
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_00420000_o2.cpp:38461 resembles TESObjectREFR::GetBaseObject (found by the origin check; not opened; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140140000_3_o2.cpp:344 resembles TESObjectREFR::GetBaseObject (found by the origin check; not opened; nothing was adapted from it; CC0-1.0)
+// kTargetReference, kTargetObject, kTargetObjectType, kTargetLinkedReference: GUESS(low); 0 to 2 as in the merged skyrim/ai/PackageTarget_4a5bd0.h, 3 as in skyrim/ai/TESPackage_499c30.h (CrashLogger calls the reader of that kind at 0x4a5bb0 GetTargLinkedRefKeyword)
 #pragma once
 
 #include <cstddef>
@@ -53,12 +54,11 @@ public:
     std::int32_t    GetTargObjectType() const;  // callee at 0x4a5b40
 };
 
-// The kinds of target a package can have: 0 and 3 are PACK_TARG_TYPE_REF and PACK_TARG_TYPE_ALIAS of the merged skyrim/ai/AIProcess_6ed650.h,
-// 1 and 2 are named after the functions that this function asks for them.
+// The kinds of target a package can have that this function asks for.
 constexpr std::int32_t kTargetReference = 0;
 constexpr std::int32_t kTargetObject = 1;
 constexpr std::int32_t kTargetObjectType = 2;
-constexpr std::int32_t kTargetAlias = 3;
+constexpr std::int32_t kTargetLinkedReference = 3;
 
 // A package that an actor follows.
 class TESPackage : public TESForm

@@ -15,7 +15,7 @@
 
 // A sound that plays. Declared here because bsaudio/BSSoundHandle_164a40.h has no destructor, and adding one there changes
 // other units. The destructor is inferred as in skyrim_shared/extradata/ExtraDataList_160da0.h: the image treats the class as
-// one with a destructor. There is nothing to give back: stopping the sound is a separate call.
+// one with a destructor. There is nothing to give back: letting go of the sound is a separate call.
 class BSSoundHandle
 {
 public:
@@ -33,16 +33,15 @@ static_assert(sizeof(BSSoundHandle) == 0xC, "BSSoundHandle size");
 template <>
 BSTScatterTable<BSFixedString, BSSoundHandle*>::~BSTScatterTable();  // callee at 0x1f5680
 
-// noinline: own body at 0x1f58d0 (compared in unmapped/leaves/Leaf1f58d0.cpp); the image calls it here out of line. The body
-// is visible because the exception data of the destructor gives the call no state, so the compiler knew it cannot throw.
+// The body is visible because the exception data of the destructor gives the call no state, so the compiler knew it cannot throw.
 template <>
-// noinline: own body at 0x1f58d0; the image calls it out of line from the destructor.
-__declspec(noinline) void BSTScatterTable<const void*, BGSAnimSoundStateManager::SoundMap*>::NoOpFunctor(
+// noinline: own body at 0x1f58d0, compared in unmapped/leaves/Leaf1f58d0.cpp; the image calls it out of line from the destructor.
+inline __declspec(noinline) void BSTScatterTable<const void*, BGSAnimSoundStateManager::SoundMap*>::NoOpFunctor(
     const void* const&, BGSAnimSoundStateManager::SoundMap* const&)
 {
 }
 
-// Stops a sound and gives its handle back, as the map of one object is emptied.
+// Lets go of a sound and gives its handle back, as the map of one object is emptied.
 struct DeleteSound
 {
     void operator()(const BSFixedString&, BSSoundHandle* a_sound) const

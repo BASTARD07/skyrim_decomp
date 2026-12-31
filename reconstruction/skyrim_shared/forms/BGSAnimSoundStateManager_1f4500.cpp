@@ -8,7 +8,7 @@
 // Adapted bodies: none
 #include "BGSAnimSoundStateManager_1f4500.h"
 
-// Stops and frees every sound that is still held, under the lock.
+// Lets go of every sound that is still held and frees its handle, under the lock.
 BGSAnimSoundStateManager::~BGSAnimSoundStateManager()
 {
     BSSpinLockGuard guard(lock);

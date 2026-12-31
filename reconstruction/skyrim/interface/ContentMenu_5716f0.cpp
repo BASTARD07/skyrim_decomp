@@ -22,5 +22,6 @@ void ContentMenu::Function5716f0()
         BSString name((*item)->name);
         table.Function5773c0(name.QString());
     }
+    // NOTE: original: the array is emptied here and again by its destructor.
     items.clear();
 }

@@ -4,7 +4,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later (powerof3/CommonLibSSE declarations; full text: licenses/CommonLibSSE-GPL-3.0.txt)
 // Function15409a0, Helper1540780: GUESS(low); the names of the merged caller unmapped/support/FreeFunction_1540780.h
 // NiPoint2, x, y: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN
-// a_x, a_y, ComputeConstants15409a0, inverseSize, unk08, usedPart, unk18, a_helper, a_source, a_target, a_dynamicResolution: GUESS(low)
+// a_x, a_y, ComputeConstants15409a0, inverseSize, unk08, unk0C, usedWidth, usedHeight, unk18, unk1C, a_helper, a_source, a_target, a_dynamicResolution: GUESS(low)
 #pragma once
 
 #include <cstddef>
@@ -31,10 +31,13 @@ struct NiPoint2
 // The constants of a compute pass over the used part of a render target.
 struct ComputeConstants15409a0
 {
-    NiPoint2 inverseSize;  // 00
-    float unk08[2];        // 08
-    float usedPart[2];     // 10
-    float unk18[2];        // 18
+    NiPoint2 inverseSize;    // 00
+    float unk08;             // 08
+    float unk0C;             // 0C
+    float usedWidth;         // 10
+    float usedHeight;        // 14
+    float unk18;             // 18
+    float unk1C;             // 1C
 };
 static_assert(sizeof(ComputeConstants15409a0) == 0x20, "ComputeConstants15409a0 size");
 

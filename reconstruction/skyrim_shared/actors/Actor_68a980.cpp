@@ -16,11 +16,13 @@ void* Actor::Function68a980()
     if (currentProcess && currentProcess->currentPackage.package) {
         const PackageTarget* target = currentProcess->currentPackage.package->packTarg;
         if (target) {
+            // The merged header of Function2e88f0 has a class of its own for the first argument.
             Owner_2e88f0* owner = reinterpret_cast<Owner_2e88f0*>(this);
             TESBoundObject* object = nullptr;
             switch (target->GetTargType()) {
             case kTargetReference:
-            case kTargetAlias: {
+            case kTargetLinkedReference: {
+                // NOTE: original: the counted pointer is gone after this line, the reference is still used.
                 TESObjectREFR* reference = ObjectRefPtr(currentProcess->GetCurrentPackage()->GetTarget()).get();
                 if (reference) {
                     result = Function2e88f0(owner, reference->GetBaseObject(), reference->formID);

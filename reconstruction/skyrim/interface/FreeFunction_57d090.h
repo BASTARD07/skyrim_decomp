@@ -6,7 +6,7 @@
 // UIMessageQueue, UIMessageQueue::AddMessage, UI_MESSAGE_TYPE, UI_MESSAGE_TYPE::kHide, IUIMessageData: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN; only what this function needs is declared
 // BSStringT, DynamicMemoryManagementPol, QString: from bscore/BSStringT_10d660.h, labelled there
 // String57c860: GUESS(low); as in skyrim/interface/LoginMenu_57c860.h
-// BSWin32SystemUtility: EXE_RTTI STANDIN; declared again because the merged header of its singleton getter lacks the slot used here
+// BSWin32SystemUtility: EXE_RTTI STANDIN; declared again because the merged header of its singleton getter lacks the slot used here, and LoginMenu_57d2a0.h, which has it, brings the whole menu
 // BSWin32SystemUtility::GetProcessUtility, BSWin32SystemUtility::~BSWin32SystemUtility, BSWin32SystemUtility::Slot01, BSWin32SystemUtility::Slot02, BSWin32SystemUtility::Slot03, a_ticket, a_byteCount: GUESS(low); as in skyrim/interface/LoginMenu_57d2a0.h
 // Request57d090, Request57d090::id, Request57d090::unk04, LoginMenu::Function57bcb0, Function57c510, Function57c360, Function60f560, IsHandled, Function57c1b0, Function57d090: GUESS(low)
 // LoginMenu: EXE_RTTI
@@ -64,6 +64,7 @@ public:
     static void Function57bcb0(std::uint32_t a_resultCode);  // callee at 0x57bcb0
 };
 
+// RULE-EXCEPTION: R2, main declares the next two arrays with placeholder elements; this function reads a number of each entry and a flag of each mark.
 extern BSTArray<Request57d090> g_array3204da0;           // data at 0x3204da0
 extern BSTArray<bool>          g_array3204db8;           // data at 0x3204db8; one mark for each entry of the list
 extern bool                    g_flag3204d0c;            // data at 0x3204d0c
