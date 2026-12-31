@@ -8,7 +8,8 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_142560000_e_o2.cpp:175 resembles BSString::operator= (as the included bscore/BSString_10d710.h says; not opened; nothing was adapted from it; CC0-1.0)
 #include "MarketplaceContent_58a1c0.h"
 
-// Takes the name, the sizes, the flags and the texts of the content, then the two tasks and the pictures that are not there yet.
+// Takes the name, the sizes, the flags and the texts of the content, then the two tasks unless they are finished, and the
+// pictures when there are none yet.
 void MarketplaceContent::Update(BSPlatform::BSUserContent* a_content)
 {
     unk50 = a_content->GetUnk98();

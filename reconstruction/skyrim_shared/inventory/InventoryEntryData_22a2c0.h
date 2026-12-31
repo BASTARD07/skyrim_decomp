@@ -169,6 +169,7 @@ public:
 class InventoryEntryData
 {
 public:
+    // Takes the memory from the engine heap.
     static void* operator new(std::size_t bytes) throw() { return AllocateFromHeap(bytes); }
 
     // Starts with no object, no extra data lists and no change of the count.

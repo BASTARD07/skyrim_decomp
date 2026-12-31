@@ -138,12 +138,14 @@ class CombatPathSpeedController : public CombatObject
 public:
     virtual void UpdateSpeed(CombatPath* a_path);  // 05
 
+    // Takes the memory from the engine heap.
     static void* operator new(std::size_t a_size) throw() { return MemoryManager::Instance().Allocate(a_size, 0, false); }
 };
 
 // A handle of any reference, made from the handle of an actor.
 struct ObjectRefHandle
 {
+    // An actor is a reference, too, so its handle can be taken over.
     ObjectRefHandle(const ActorHandle& a_actor) : handle(a_actor.handle) {}
 
     std::uint32_t handle;  // 00
@@ -153,6 +155,7 @@ struct ObjectRefHandle
 class DiveBombSpeedController : public CombatPathSpeedController
 {
 public:
+    // Remembers the target of the dive.
     explicit DiveBombSpeedController(ObjectRefHandle a_target) : targetHandle(a_target) {}
 
     std::uint32_t GetObjectType() override;                        // 02

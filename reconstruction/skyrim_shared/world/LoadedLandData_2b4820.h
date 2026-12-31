@@ -35,6 +35,7 @@ extern LoadedLandData*  g_freeHead31dee88;    // data at 0x31dee88
 extern BSSpinLock       g_lock31def18;        // data at 0x31def18
 extern LoadedLandData** g_freeTail207b800;    // data at 0x207b800
 
+// Takes the memory from the engine heap.
 inline void* LoadedLandData::operator new(std::size_t a_size)
 {
     return MemoryManager::Instance().Allocate(a_size, 0, false);
