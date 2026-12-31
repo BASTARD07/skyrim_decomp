@@ -4,7 +4,7 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // BSMultiBoundNode, BSMultiBound, BSMultiBoundShape: STANDIN EXE_RTTI; partial views, the fuller ones are in the merged gamebryo/nimain/BSMultiBoundNode.h
 // BSMultiBoundNode::multiBound, BSMultiBound::data, BSMultiBound::unk10: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// BSMultiBoundShape::GetType, BSMultiBoundShape::GetLength, BSMultiBoundShape::CheckBound: COMMUNITY(powerof3/CommonLibSSE@654e55f, GPL-3.0)
+// BSMultiBoundShape::GetType, BSMultiBoundShape::GetLength, BSMultiBoundShape::CheckBound: COMMUNITY(powerof3/CommonLibSSE@654e55f, GPL-3.0); the community header gives CheckBound a bool
 // a_targetBound: GUESS(low)
 // BSLight: from the included BSLight_1577100.h, labelled there
 // The scene types: from the included BSLight_1577480.h, labelled there
@@ -19,7 +19,7 @@
 
 class BSMultiBound;
 
-// The shape of a bound. The compiler gives the overload that is declared later the lower slot.
+// The shape of a bound. The result of CheckBound has 32 bits, as the merged BSMultiBoundAABB.h also has it. The compiler gives the overload that is declared later the lower slot.
 class BSMultiBoundShape : public NiObject
 {
 public:
@@ -38,6 +38,7 @@ public:
 };
 static_assert(offsetof(BSMultiBound, data) == 0x18, "BSMultiBound::data offset");
 
+// Partial view: the functions that it adds to the table are left out.
 class BSMultiBoundNode : public NiNode
 {
 public:

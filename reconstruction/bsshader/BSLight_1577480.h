@@ -1,4 +1,4 @@
-// Source exposure: mixed (Fallout 3 sibling; community declarations; CrashLogger PDB names; the pinned image listing).
+// Source exposure: mixed (Fallout 3 sibling; Fallout 4 and New Vegas siblings, named by the origin check only; community declarations; CrashLogger PDB names; the pinned image listing).
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Code origin: original reconstruction from pinned-image observations and community headers.
 // BSLight, BSLight::~BSLight, BSLight::Unk_02, BSLight::Unk_03, NiLight, NiAVObject, NiNode, BSGeometry, BSCullingProcess, BSMultiBoundRoom, BSPortalSharedNode, NiRTTI, x, y, z, GetRTTI, AsNode, AsGeometry, light, radius, center, worldBound, flags, children, portalStrict, objectNode: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)

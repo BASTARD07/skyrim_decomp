@@ -1,8 +1,8 @@
 // Source exposure: mixed (community headers; sibling sources named by the origin check only; declarations from another unit; the image's run-time type information; the pinned image listing).
 // Code origin: original, from the pinned image listing; layout follows the unit of 0x4532a0.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// ObjectListItem, IAIWorldLocationHandle, IPackageData, BGSPackageDataObjectList: EXE_RTTI
-// BSTArray, BSTArray::data, BSTArray::size, BSTArrayHeapAllocator, BSTArrayHeapAllocator::data, BSTArrayHeapAllocator::capacity, a_start, a_count: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// ObjectListItem, IAIWorldLocationHandle, IPackageData, IPackageDataAIWorldLocationHandle, IAITarget, BGSPackageDataObjectList: EXE_RTTI
+// BSTArray, BSTArray::data, BSTArray::size, BSTArrayHeapAllocator, BSTArrayHeapAllocator::data, BSTArrayHeapAllocator::capacity, a_start, a_count, a_pos: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // BSTArray::ConstructItems, BSTArray::DestructItems, BSTArray::Remove, RemoveElements_ce0980: GUESS(low)
 // Adapted bodies: none known. BSTArray::operator[] follows, same shape, CharmedBaryon/CommonLibSSE-NG@b93280e include/RE/B/BSTArray.h:469 (BSTArray::operator[]), MIT; that body was not opened.
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1406a0000_f_o2.cpp:945 resembles ObjectListItem::operator= (not opened while drafting; nothing was adapted from it; CC0-1.0)
@@ -10,8 +10,11 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1403d0000_e_o2.cpp:164 -- BSTArray::ConstructItems; overlap reported by the origin check, CC0-1.0.
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141370000_8_f4.cpp:85 -- BSTArray::DestructItems; overlap reported by the origin check, CC0-1.0.
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1424e0000_1_f4.cpp:61 -- BSTArray::Remove; overlap reported by the origin check, CC0-1.0.
-// Function4521a0, a_list, a_pos, a_rhs: GUESS(low)
-// IAIWorldLocationHandle::Unk_01, ::Unk_02, ::Unk_03, ::Unk_04, ::Unk_05, ::Unk_06, a_arg1, a_arg2: GUESS(low)
+// Function4521a0, a_list, a_rhs: GUESS(low)
+// IAITarget::GetAcquireType: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); as in the merged BGSProcedureKeepAnEyeOn_475f10.h
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_1407207b0.cpp:349 (IAITarget)
+// IAIWorldLocationHandle::Unk_01, ::Unk_02, ::Unk_03, a_arg1, a_arg2: GUESS(low)
+// IAITarget::Slot04 to Slot0B: not used here, named by slot
 // ObjectListItem::handle, ::unk14, ::object, ::unk20, ::unk24, ::unk28, ::unk2C, g_invalidHandle, g_defaultFloat, kNewItemUnk20, kNoItemIndex: GUESS(low)
 #pragma once
 
@@ -29,7 +32,7 @@ constexpr std::uint32_t kNewItemUnk20 = 1;
 // Value of unk24 while it names nothing.
 constexpr std::int32_t kNoItemIndex = -1;
 
-// First interface of a list item.
+// The first interface below a list item.
 class IAIWorldLocationHandle
 {
 public:
@@ -37,20 +40,36 @@ public:
     virtual void Unk_01();  // 01
     virtual void Unk_02();  // 02
     virtual bool Unk_03(void* a_arg1, void* a_arg2);  // 03
-    virtual void Unk_04();  // 04
-    virtual void Unk_05();  // 05
-    virtual std::int32_t Unk_06();  // 06, an item answers with its unk24
 };
 
-// Second interface of a list item.
+// The second interface below a list item.
 class IPackageData
 {
 public:
     virtual ~IPackageData() {}
 };
 
+// A piece of package data that names a place.
+class IPackageDataAIWorldLocationHandle : public IAIWorldLocationHandle, public IPackageData
+{
+};
+
+// A piece of package data that names a target.
+class IAITarget : public IPackageDataAIWorldLocationHandle
+{
+public:
+    virtual void          Slot04();                // 04
+    virtual void          Slot05();                // 05
+    virtual std::uint32_t GetAcquireType() const;  // 06
+    virtual void          Slot07();                // 07
+    virtual void          Slot08();                // 08
+    virtual void          Slot09();                // 09
+    virtual void          Slot0A();                // 0A
+    virtual void          Slot0B();                // 0B
+};
+
 // One object reference entry of a package's object list.
-class ObjectListItem : public IAIWorldLocationHandle, public IPackageData
+class ObjectListItem : public IAITarget
 {
 public:
     ObjectListItem();              // compared: 0x4511d0
