@@ -1,4 +1,4 @@
-// Source exposure: mixed (the pinned image listing; community declarations; CrashLogger PDB names and layouts; address library names; names from merged units; Fallout 4 sibling names, and one resemblance).
+// Source exposure: mixed (the pinned image listing; community declarations; CrashLogger PDB names and layouts; address library names; names from merged units; FO4 PDB symbols, Fallout 4 sibling names, and one resemblance).
 // Code origin: reconstructed from the pinned image listing with adapted bodies as listed under Adapted bodies; names as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Adapted bodies: BGSAttackData::IsLeftAttack from CharmedBaryon/CommonLibSSE-NG@b93280e src/RE/B/BGSAttackData.cpp:5 (MIT)
@@ -36,7 +36,7 @@
 // CombatUtilities, CombatUtilities::IsTargetWithinStrikeAngle: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); as in the merged header skyrim/ai/combat/CombatController.h
 // HandleEntryPoint, kSetSweepAttack, a_entryPoint, a_perkOwner: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); there members of BGSEntryPoint, the function with a variable number of parameters
 // VATS::GetCurrentCommand, VATSCommand::remainingSwings, AttackData::IsPowerAttack: GUESS(low)
-// Actor::Function6cbee0, Actor::Function6cc490, Actor::Function6cd2f0, Actor::Function6cd850, Actor::GetRegenRate6c4960, Actor::GetAttackData, Actor::GetWeaponInHand, Actor::GetCurrentCombatTarget, CombatUtilities::Function866600, TESObjectWEAP::GetSoundLevel: GUESS(low)
+// Actor::Function6cbee0, Actor::Function6cc490, Actor::Function6cd2f0, Actor::Function6cd850, Actor::GetRegenRate6c4960, Actor::GetWeaponInHand, Actor::GetCurrentCombatTarget, CombatUtilities::Function866600, TESObjectWEAP::GetSoundLevel: GUESS(low)
 // g_taskQueue3242650, g_vats31a5720, g_player31df300, g_processLists219e570, g_noAttackData31e7950, g_sweepAngleMultSetting20a4a28: GUESS(low)
 // a_leftHand, a_actorValue, a_target, a_spell, a_actor, a_arg3: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // a_applyHit, a_level, a_delay, a_archetype, a_attacker, a_attackerLocation, a_targetLocation, a_attackData, a_angleMult, a_delta, a_striking, a_weapon, a_owner, a_arg4: GUESS(low)
@@ -44,6 +44,12 @@
 // Unk001 to Unk101, unk1B, unk1C, unk30, unk38, unk70, unk78, unk80, unk94, unk98, unk11, unk14, unk0D0, unk0D8, unk0E0, unk0F4, unk124, unk158: GUESS(low); unknown data and virtual functions this unit does not use, named by offset or slot
 // unk003, unk00F, unk02C, unk12, unk24, unk34, unk44, unk7A, unkA4, unk000, unk020: GUESS(low); the same
 // TESObjectREFR::unk88, VATSCommand::unk04, VATSCommand::unk05, VATSCommand::unk06, VATSCommand::unk07, VATSCommand::unk09, VATSCommand::unk0A, ProcessLists::unk00E, ProcessLists::unk014, ProcessLists::unk018, ProcessLists::unk028, VATS::unk58, VATS::unk60, VATS::unk68, VATS::unkA0: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// ActorValue::kHealth, ActorValue::kMagicka, ActorValue::kHealRate, ActorValue::kMagickaRate, ActorValue::kStaminaRate, ActorValue::kCombatHealthRegenMultiply, ActorValue::kHealRateMult, ActorValue::kMagickaRateMult, ActorValue::kStaminaRateMult, ActorValue::kNone: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// Actor::IsInCombat, Actor::race, Actor::boolFlags: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// Actor::GetClass, Actor::GetAttackData: COMMUNITY(meh321/AddressLibraryDatabase@0379cb6, permission); names of entries 37467 and 38578
+// Actor::GetEssential: CRASHLOGGER_PDB(59818@2026.10.24) SYMBOLS(fo4-pdb); as in Character_674000.h
+// Function41dc50, Function6cf3c0, Function6cf3e0, unk168, unk200, includeProtected, base, actorClass, rate: GUESS(low)
+// RaceRegen: GUESS(low) STANDIN; race flags needed by the regeneration calculation
 #pragma once
 
 #include "../../bscore/BSFixedString.h"
@@ -67,6 +73,8 @@ class MovementControllerNPC;
 class Projectile;
 class SpellItem;
 class TESBoundObject;
+class TESClass;
+struct RaceRegen;
 class TESObjectCELL;
 class TESObjectREFR;
 struct LOADED_REF_DATA;
@@ -79,7 +87,17 @@ enum class FormType : std::uint8_t
 
 enum class ActorValue : std::int32_t
 {
-    kStamina = 26
+    kNone = -1,
+    kHealth = 24,
+    kMagicka = 25,
+    kStamina = 26,
+    kHealRate = 27,
+    kMagickaRate = 28,
+    kStaminaRate = 29,
+    kCombatHealthRegenMultiply = 134,
+    kHealRateMult = 155,
+    kMagickaRateMult = 156,
+    kStaminaRateMult = 157
 };
 
 enum class ACTOR_VALUE_MODIFIER : std::int32_t
@@ -399,6 +417,7 @@ public:
     virtual void  ModBaseActorValue(ActorValue a_akValue, float a_value);                                   // 05
     virtual void  RestoreActorValue(ACTOR_VALUE_MODIFIER a_modifier, ActorValue a_akValue, float a_value);  // 06
 
+    float Function41dc50(const TESBoundObject* base, const TESClass* actorClass) const;  // callee at 0x41dc50
     static float GetAttackStaminaCost(ActorValueOwner* a_owner, BGSAttackData* a_attackData);  // callee at 0x41f760
 };
 static_assert(sizeof(ActorValueOwner) == 0x8, "ActorValueOwner size");
@@ -500,7 +519,7 @@ public:
     virtual void Unk0E0();  // 0E0
     virtual void Unk0E1();  // 0E1
     virtual void Unk0E2();  // 0E2
-    virtual void Unk0E3();  // 0E3
+    virtual bool IsInCombat() const;  // 0E3
     virtual void Unk0E4();  // 0E4
     virtual void Unk0E5();  // 0E5
     virtual void Unk0E6();  // 0E6
@@ -537,6 +556,10 @@ public:
 
     TESNPC* GetActorBase();                                                      // callee at 0x69dcd0
     void    SetActionSoundValue(SOUND_LEVEL a_level);                            // callee at 0x69fe50
+    bool    GetEssential(bool includeProtected) const; // callee at 0x674000
+    float   Function6cf3e0() const; // callee at 0x6cf3e0
+    void    Function6cf3c0(float rate); // callee at 0x6cf3c0
+    TESClass* GetClass(); // callee at 0x686640
     float   GetRegenRate6c4960(ActorValue a_actorValue);                         // callee at 0x6c4960
     float   GetAttackReach() const;                                              // callee at 0x6c80b0
     bool    IsGhost() const;                                                     // callee at 0x6756b0
@@ -594,6 +617,10 @@ public:
     MovementControllerNPC* movementController;    // 150
     std::uint64_t          unk158;                // 158
     CombatController*      combatController;      // 160
+    std::uint64_t          unk168[18];            // 168
+    RaceRegen*             race;                  // 1F8
+    float                  unk200;                // 200
+    std::uint32_t          boolFlags;             // 204
 };
 static_assert(offsetof(Actor, currentProcess) == 0xF8, "Actor::currentProcess offset");
 static_assert(offsetof(Actor, currentCombatTarget) == 0x104, "Actor::currentCombatTarget offset");

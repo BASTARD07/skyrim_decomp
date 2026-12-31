@@ -103,6 +103,8 @@ class EntryHandle42bf50
 public:
     using Entry = typename Database::Entry;
 
+    EntryHandle42bf50() : entry(nullptr) {}
+
     // Takes the entry over.
     EntryHandle42bf50(EntryHandle42bf50&& a_rhs) : entry(a_rhs.entry) { a_rhs.entry = nullptr; }
 
