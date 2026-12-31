@@ -13,13 +13,15 @@
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_00500000_o2.cpp:29680 resembles Min (found by the origin check after drafting; not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_141af69c0.cpp:188 resembles Min (found by the origin check after drafting; not opened while drafting; nothing was adapted from it; CC0-1.0)
 // TESForm: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); this class and the types declared with it are labelled in the included skyrim_shared/forms/TESForm.h
+// IUIMessageData layout: CRASHLOGGER_PDB(59818@2026.10.24); in skyrim/interface/IUIMessageData.h
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
 
-#include "bscore/AutoMemContext.h"
-#include "bscore/BSFixedString.h"
+#include "IUIMessageData.h"
+#include "../../bscore/AutoMemContext.h"
+#include "../../bscore/BSFixedString.h"
 #include "bsscaleform/GFxValue.h"
 #include "../../skyrim_shared/forms/TESForm.h"
 
@@ -92,13 +94,6 @@ public:
     static TESForm* GetDefaultObject(std::uint32_t a_index);  // callee at 0x154440
 };
 
-class IUIMessageData
-{
-public:
-    virtual ~IUIMessageData();  // 00
-
-    std::uint8_t unk08[0x8];  // 08
-};
 static_assert(sizeof(IUIMessageData) == 0x10, "IUIMessageData size");
 
 enum class HUD_MESSAGE_TYPE : std::int32_t

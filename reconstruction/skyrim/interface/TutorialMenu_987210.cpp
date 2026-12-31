@@ -9,5 +9,5 @@
 // Queues a hide message (type 3) for the tutorial menu.
 void TutorialMenu::Function987210()
 {
-    g_uiMessageQueue->AddMessage(g_interfaceStrings->tutorialMenu, 3, nullptr);
+    g_uiMessageQueue->AddMessage(InterfaceStrings::liveInstance->tutorialMenu, 3, nullptr);
 }

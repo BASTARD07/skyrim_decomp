@@ -23,6 +23,6 @@ SleepWaitMenu::SleepWaitMenu() :
     depthPriority = 4;
     uiMovie.object->GetVariable(&root, g_rootPath197f540);
     Function975470();
-    g_global3230018->IncrementBlurCount();
+    g_uiBlurManagerInstance->IncrementBlurCount();
     SendHUDMessage::PushHUDMode(kModeName197f558);
 }

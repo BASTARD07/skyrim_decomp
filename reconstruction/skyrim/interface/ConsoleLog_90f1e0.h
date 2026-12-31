@@ -1,4 +1,4 @@
-// Source exposure: mixed (merged units of this project with sibling-derived names; community declarations; the pinned image listing).
+// Source exposure: mixed (merged units of this project with sibling-derived names; community declarations; the pinned image listing). The message layout comes from CrashLogger.
 // Code origin: original reconstruction from the pinned image listing; the message and queue classes follow the merged bsscript/ConsoleFunctions_34e050.h and the table of payload makers follows the merged unmapped/support/FreeFunction_90a680.h.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // ConsoleLog, ConsoleLog::VPrint, ConsoleLog::lastMessage, ConsoleLog::buffer, BSTSingletonSDM, IUIMessageData, ConsoleData, BSString, UIMessage, UIMessageQueue, UIMessageQueue::AddMessage, InterfaceStrings, InterfaceStrings::consoleData, InterfaceStrings::console: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views
@@ -9,33 +9,26 @@
 // UIMessage::unk0C, UIMessage::unk19, MessageSink::unk0C, MessageSink::lock, MessageSink::queueBuffer, MessageSink::numEntries, MessageSink::pushIdx, MessageSink::popIdx, UIMessageQueue::sink, UIMessageQueue::pooled, UIMessageQueue::pool, unkNN, a_hashOut, a_key: GUESS(low)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140c00000_1_f4.cpp:183 resembles UIMessage::operatornew (found by the similarity check after the draft; nothing was adapted from it; CC0-1.0)
 // UIMessage::kNoMessage: GUESS(low)
+// IUIMessageData layout: CRASHLOGGER_PDB(59818@2026.10.24); in skyrim/interface/IUIMessageData.h
 #pragma once
 
 #include <cstdarg>
 #include <cstddef>
 #include <cstdint>
 
-#include "bscore/BSFixedString.h"
-#include "bscore/BSStringT_10d660.h"
-#include "bscore/MemoryContextScope.h"
-#include "bscore/MemoryManager.h"
+#include "IUIMessageData.h"
+#include "../../bscore/BSFixedString.h"
+#include "../../bscore/BSStringT_10d660.h"
+#include "../../bscore/MemoryContextScope.h"
+#include "../../bscore/MemoryManager.h"
 #include "bssystem/AutoRegisterFactory.h"
 #include "leaves/StaticZeroTable.h"
 
 extern const char g_emptyText1b58020[];  // data at 0x1b58020
 extern const char g_newline1b580c4[];    // data at 0x1b580c4
 
-// The owning string of the engine, as the merged string headers declare it.
+// The console uses the dynamically allocated character string.
 using BSString = BSStringT<char, -1, DynamicMemoryManagementPol>;
-
-// The base of the payloads of a message.
-class IUIMessageData
-{
-public:
-    virtual ~IUIMessageData();  // 00
-
-    std::uint64_t unk08;  // 08
-};
 
 // What the console menu is told about.
 class ConsoleData : public IUIMessageData
@@ -219,7 +212,7 @@ public:
     std::uint8_t unk00;  // 00
 };
 
-// The output of the console. The merged ConsoleLog_90f1b0.h has this class without its members.
+// The output of the console.
 class ConsoleLog : public BSTSingletonSDM<ConsoleLog>
 {
 public:

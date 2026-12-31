@@ -4,11 +4,11 @@
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
 // 0x975640 SleepWaitMenu::`scalar deleting destructor'
 // CI hash: 0x975640 ??_GSleepWaitMenu@@UEAAPEAXI@Z
-// The CrashLogger PDB (59818@2026.10.24) has UIBlurManager::IncrementBlurCount at this address; the vftable this destructor stores names the class used here.
+// UIBlurManager::IncrementBlurCount: CRASHLOGGER_PDB(59818@2026.10.24); its entry at this address conflicts with the destructor vtable.
 #include "SleepWaitMenu_975640.h"
 
 SleepWaitMenu::~SleepWaitMenu()
 {
-    g_global3230018->DecrementBlurCount();
+    g_uiBlurManagerInstance->DecrementBlurCount();
     SendHUDMessage::PopHUDMode(kModeName197f558);
 }

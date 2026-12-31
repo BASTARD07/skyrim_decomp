@@ -10,7 +10,7 @@
 MagicMenu::~MagicMenu()
 {
     InventoryManager->readyForRender = true;
-    BlurManager->DecrementBlurCount();
+    g_uiBlurManagerInstance->DecrementBlurCount();
     PopMenuHUD(kInventoryModeMenuName);
     FinishMagicMenu(MenuState, true);
 }

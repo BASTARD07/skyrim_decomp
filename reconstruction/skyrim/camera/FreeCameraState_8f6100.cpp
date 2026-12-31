@@ -9,7 +9,7 @@
 
 bool FreeCameraState::CanProcess(InputEvent* event)
 {
-    const char* id = event->QUserEvent().data;
+    const char* id = event->QUserEvent().value;
     if (id == userEvents->run || id == additionalEvent1 ||
         id == additionalEvent2 || id == additionalEvent3 ||
         id == additionalEvent4 || id == additionalEvent5)

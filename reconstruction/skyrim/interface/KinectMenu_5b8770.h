@@ -3,18 +3,20 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // KinectMenu, IMenu, KinectStateChangeData, IUIMessageData: EXE_RTTI STANDIN; the function is called from a member of KinectMenu
 // IMenu::uiMovie, KinectMenu::root, KinectStateChangeData::unk18, BSFixedString, BSFixedString::c_str: STANDIN CRASHLOGGER_PDB(59818@2026.10.24)
-// InterfaceStrings, uiMenuOK, uiMenuCancel: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); eight bytes further here than in that header
+// InterfaceStrings, uiMenuOK, uiMenuCancel: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the offsets follow the pinned image
 // Helper9920a0, a_tag, KinectMenu::Function5b8770, a_change: GUESS(low)
 // KinectState, kNormal, kDisabled, kNoisy, kDisabledToo, kTooQuiet, kTooLoud, kTooSlow, kTooFast, kNotUnderstood, kCommandDone, kCommandFailed, kShoutStart, kShoutEnd, KinectStateChangeData::state, command, shouting: GUESS(low)
-// IUIMessageData::unk08: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); one word here instead of three smaller members
+// IUIMessageData::unk08: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); in skyrim/interface/IUIMessageData.h
 // BSFixedString::poolEntry, IMenu::unk08, IMenu::unk18, KinectMenu::sink30, InterfaceStrings::unk000, g_interfaceStrings21a05c8: GUESS(low)
 // g_string18f4e68, g_string18f4e78, g_string18f4e88, g_string18f4e98, g_string18f4ea8, g_string18f4eb8, g_string18f4ec8, g_string18f4ed8, g_string18f4ef0, g_string18f4f08, g_string18f4f18: GUESS(low)
 // GFxValue: from skyrim/interface/GFxValue_9a8880.h, labelled there
+// IUIMessageData layout: CRASHLOGGER_PDB(59818@2026.10.24); in skyrim/interface/IUIMessageData.h
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
 
+#include "IUIMessageData.h"
 #include "GFxValue_9a8880.h"
 
 class GFxMovieView;
@@ -40,7 +42,7 @@ struct BSFixedString
     const char* poolEntry;  // 00
 };
 
-// The pooled names the interface uses. Declared again: the merged headers do not name these two.
+// The pooled names the interface uses.
 struct InterfaceStrings
 {
     std::uint8_t  unk000[0x1F8];  // 000
@@ -72,18 +74,9 @@ enum class KinectState : std::int32_t
     kShoutEnd = 12
 };
 
-// What a message to a menu carries.
-class IUIMessageData
-{
-public:
-    virtual ~IUIMessageData();  // 00
-
-    std::uint64_t unk08;  // 08
-};
 static_assert(sizeof(IUIMessageData) == 0x10, "IUIMessageData size");
 
-// A report of the voice recognition. Declared again: the merged bsinput/KinectStateChangeData_98d960.h keeps the state
-// as plain storage.
+// The voice recognition state selects the command sent to the menu.
 class KinectStateChangeData : public IUIMessageData
 {
 public:
@@ -105,8 +98,7 @@ public:
 };
 static_assert(sizeof(IMenu) == 0x30, "IMenu size");
 
-// The menu that shows the state of the voice recognition. Declared again with its base: no
-// merged header of this class declares the function.
+// The menu that shows the state of the voice recognition.
 class KinectMenu : public IMenu
 {
 public:

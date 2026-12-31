@@ -8,5 +8,5 @@
 bool SprintHandler::Function7b5170(InputEvent* event)
 {
     UserEvents* events = gUserEvents;
-    return event->QUserEvent().data == events->sprint.data;
+    return event->QUserEvent().value == events->sprint.value;
 }

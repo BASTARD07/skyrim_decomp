@@ -9,5 +9,5 @@
 // Queues a hide message (type 3) for the sleep/wait menu.
 void SleepWaitMenu::Function975370()
 {
-    g_uiMessageQueue->AddMessage(g_interfaceStrings->sleepWaitMenu, 3, nullptr);
+    g_uiMessageQueue->AddMessage(InterfaceStrings::liveInstance->sleepWaitMenu, 3, nullptr);
 }
