@@ -27,7 +27,7 @@
           "/Ireconstruction",
           "/showIncludes"
         ],
-        "object_sha256": "341164e62de41b2a4ccf6c0b68e238196cbc5e9bf1251b76595e361842073de8",
+        "object_sha256": "140d9893cd5b2cf4b07cab080f393d11f250a428f55c16103d28639bb6511e92",
         "opened_equals_closure": true,
         "repository_files_opened": [
           "reconstruction/bscore/AutoMemContext.h",
@@ -60,6 +60,7 @@
           "reconstruction/bshavok/hkpWorldObject_b5dc00.h",
           "reconstruction/gamebryo/nimain/NiObject.h",
           "reconstruction/gamebryo/nimain/NiPoint3_f23b90.h",
+          "reconstruction/gamebryo/nimain/NiRefObject.h",
           "reconstruction/leaves/VectorTransforms.h",
           "reconstruction/unmapped/support/NiPointer.h"
         ]
@@ -67,7 +68,7 @@
     }
   },
   "ci_confirmation": {
-    "base_sha": "51b0ab9f4fe526ac7925986714aff03e8c6e853f",
+    "base_sha": "3aac4d9ee9c24f84df6fd2162c5200e2a84b2b9a",
     "build_id": "sse-steam-1-7-104",
     "compiler_pins_sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf",
     "conclusion": "success",
@@ -78,7 +79,7 @@
       "machine": "homelab-podman",
       "os": "linux"
     },
-    "head_sha": "446849763b40536962c2fb0e66e8d8e6c2b2c1a1",
+    "head_sha": "f7c185347608cfd6c4c4dcfcd70d62cd82c5c65c",
     "host_id": "github-windows-native",
     "job": "hash",
     "kind": "pr-check-hash",
@@ -91,10 +92,10 @@
     "recipe_sha256": "b1119bb6d7e96bcd776dd4e4ac598fb74441d25e055ecd1c733a71482655bcfc",
     "result": "hash-match",
     "run_attempt": 1,
-    "run_id": 52970191541,
+    "run_id": 52974725336,
     "rva": "0x10c8d20",
     "schema": 2,
-    "source_sha256": "9d1ece3f8c2530f3bc691604035458e4e5b2435bacc9a287b7c4377151441769",
+    "source_sha256": "d7eb8dbf830e559ba7e96391068412d14396648a47353ad5f1ac8b6b585aabeb",
     "status": "pass",
     "symbols": [
       "?CreateCharacterShape_10c8d20@@YAPEAVbhkCharControllerShape_10c8f60@@PEBVNiPoint3@@I@Z"
@@ -130,7 +131,7 @@
         "candidate": {
           "code_section_sha256": "20d9e25ac9a43cca4e0468ce98ad83f96d5d25fa7494b106eade6131c5570a18",
           "code_sections": 2,
-          "object_sha256": "341164e62de41b2a4ccf6c0b68e238196cbc5e9bf1251b76595e361842073de8"
+          "object_sha256": "140d9893cd5b2cf4b07cab080f393d11f250a428f55c16103d28639bb6511e92"
         },
         "comparator": {
           "source_sha256": "6bf71d89b21ea1da2659302269501becec45984942f017f52a1b71d339d08e46",
@@ -217,7 +218,7 @@
         "result": "pass",
         "source": {
           "path": "reconstruction/bshavok/FreeFunction_10c8d20.cpp",
-          "source_revision": "9d1ece3f8c2530f3bc691604035458e4e5b2435bacc9a287b7c4377151441769"
+          "source_revision": "d7eb8dbf830e559ba7e96391068412d14396648a47353ad5f1ac8b6b585aabeb"
         },
         "symbol_map_sha256": "143879e5e838cdab987be32852a88021df82d74ef3abaa95b88eb25876e34965",
         "target": {
@@ -230,7 +231,7 @@
   ],
   "source": {
     "compiled": "reconstruction/bshavok/FreeFunction_10c8d20.cpp",
-    "digest": "9d1ece3f8c2530f3bc691604035458e4e5b2435bacc9a287b7c4377151441769",
+    "digest": "d7eb8dbf830e559ba7e96391068412d14396648a47353ad5f1ac8b6b585aabeb",
     "digest_method": "tu-sha256-v2",
     "translation_unit": [
       "reconstruction/bscore/AutoMemContext.h",
@@ -263,6 +264,7 @@
       "reconstruction/bshavok/hkpWorldObject_b5dc00.h",
       "reconstruction/gamebryo/nimain/NiObject.h",
       "reconstruction/gamebryo/nimain/NiPoint3_f23b90.h",
+      "reconstruction/gamebryo/nimain/NiRefObject.h",
       "reconstruction/leaves/VectorTransforms.h",
       "reconstruction/unmapped/support/NiPointer.h"
     ]

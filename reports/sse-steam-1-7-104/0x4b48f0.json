@@ -13,7 +13,7 @@
       "_CL_"
     ],
     "hosts": {
-      "mac-wine": {
+      "homelab-wine": {
         "command_flags": [
           "/nologo",
           "/c",
@@ -26,7 +26,7 @@
           "/Gy",
           "/showIncludes"
         ],
-        "object_sha256": "b57b11bac81431950286d5d80675971983ba3a99e46361b06f9152b448135159",
+        "object_sha256": "39c251063f4a35d3368cf6f326cecea5165df4e4fd2b45f1dfbd7eed51f29f96",
         "opened_equals_closure": true,
         "repository_files_opened": [
           "reconstruction/bscore/BSFixedString.h",
@@ -36,24 +36,25 @@
           "reconstruction/gamebryo/nimain/FreeFunction_6b8be0.h",
           "reconstruction/gamebryo/nimain/NiAVObject.h",
           "reconstruction/gamebryo/nimain/NiNode.h",
-          "reconstruction/gamebryo/nimain/NiObject.h"
+          "reconstruction/gamebryo/nimain/NiObject.h",
+          "reconstruction/gamebryo/nimain/NiRefObject.h"
         ]
       }
     }
   },
   "ci_confirmation": {
-    "base_sha": "236e019c19d4646c359f1346e16616a1f1e1b700",
+    "base_sha": "3aac4d9ee9c24f84df6fd2162c5200e2a84b2b9a",
     "build_id": "sse-steam-1-7-104",
     "compiler_pins_sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf",
     "conclusion": "success",
     "event": "pull_request",
     "first_host": {
-      "host_id": "mac-wine",
+      "host_id": "homelab-wine",
       "loader": "wine",
-      "machine": "maintainer-mac",
-      "os": "macos"
+      "machine": "homelab-podman",
+      "os": "linux"
     },
-    "head_sha": "abd4dd5d01fb51d20fd609bca25d3f7779c67e5e",
+    "head_sha": "f7c185347608cfd6c4c4dcfcd70d62cd82c5c65c",
     "host_id": "github-windows-native",
     "job": "hash",
     "kind": "pr-check-hash",
@@ -66,10 +67,10 @@
     "recipe_sha256": "82cadfcb4415b21c1f923d1c9f2f49e7a72cf49fbb5c4765d3fe6f78ad23c4a3",
     "result": "hash-match",
     "run_attempt": 1,
-    "run_id": 52887583463,
+    "run_id": 52974725336,
     "rva": "0x4b48f0",
     "schema": 2,
-    "source_sha256": "3f3ca99c9ea43f1dded31ac879130acc3a352de3d06c5fc1a6c834a67cf76844",
+    "source_sha256": "8735783a366b821384ba724d1c9bd1a276340437b1bb366f1195de157a0f2c94",
     "status": "pass",
     "symbols": [
       "??$TraverseScenegraphGeometries@USetMaterialAlphaVisitor@@@@YA?AW4BSVisitControl@@PEAVNiAVObject@@AEAUSetMaterialAlphaVisitor@@@Z"
@@ -98,14 +99,14 @@
   "reproduction": "Compile with the pinned recipe and compare with tools/verifier/attempt on a registered first host; the second host is the pr-check.yml hash job of the recorded run, which compiles the same source and checks the published target hashes.",
   "runs": [
     {
-      "compared_on": "mac-wine",
-      "compiled_on": "mac-wine",
+      "compared_on": "homelab-wine",
+      "compiled_on": "homelab-wine",
       "report": {
         "acceptance": "not-evaluated",
         "candidate": {
           "code_section_sha256": "649656e9ce2c1fab71688f2a82d92d3c0e2baed058cb2b54bf0aa1d0b7e06d10",
           "code_sections": 1,
-          "object_sha256": "b57b11bac81431950286d5d80675971983ba3a99e46361b06f9152b448135159"
+          "object_sha256": "39c251063f4a35d3368cf6f326cecea5165df4e4fd2b45f1dfbd7eed51f29f96"
         },
         "comparator": {
           "source_sha256": "6bf71d89b21ea1da2659302269501becec45984942f017f52a1b71d339d08e46",
@@ -168,7 +169,7 @@
         "result": "pass",
         "source": {
           "path": "reconstruction/gamebryo/nimain/FreeFunction_4b48f0.cpp",
-          "source_revision": "3f3ca99c9ea43f1dded31ac879130acc3a352de3d06c5fc1a6c834a67cf76844"
+          "source_revision": "8735783a366b821384ba724d1c9bd1a276340437b1bb366f1195de157a0f2c94"
         },
         "symbol_map_sha256": "d5eb5e46b979287682816f1d7b863658ccc2bceb49444ce4b1dad7ae874a47d2",
         "target": {
@@ -181,7 +182,7 @@
   ],
   "source": {
     "compiled": "reconstruction/gamebryo/nimain/FreeFunction_4b48f0.cpp",
-    "digest": "3f3ca99c9ea43f1dded31ac879130acc3a352de3d06c5fc1a6c834a67cf76844",
+    "digest": "8735783a366b821384ba724d1c9bd1a276340437b1bb366f1195de157a0f2c94",
     "digest_method": "tu-sha256-v2",
     "translation_unit": [
       "reconstruction/bscore/BSFixedString.h",
@@ -191,7 +192,8 @@
       "reconstruction/gamebryo/nimain/FreeFunction_6b8be0.h",
       "reconstruction/gamebryo/nimain/NiAVObject.h",
       "reconstruction/gamebryo/nimain/NiNode.h",
-      "reconstruction/gamebryo/nimain/NiObject.h"
+      "reconstruction/gamebryo/nimain/NiObject.h",
+      "reconstruction/gamebryo/nimain/NiRefObject.h"
     ]
   },
   "submitter": "camerongbell",
