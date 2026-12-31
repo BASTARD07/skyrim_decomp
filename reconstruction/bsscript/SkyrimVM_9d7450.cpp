@@ -1,5 +1,5 @@
 // Source exposure: mixed (pinned image listing and labelled declarations; 2013 map names; sibling source f4_decomp: one adapted constructor, otherwise only named by the origin check).
-// Code origin: original reconstruction using the pinned image and labelled declarations.
+// Code origin: original function body using the pinned image and labelled declarations.
 // 0x9d7450 SkyrimVM::Update
 // CI hash: 0x9d7450 ?Update@SkyrimVM@@QEAAXM@Z
 // Adapted bodies: none in this file; those of the header are named there

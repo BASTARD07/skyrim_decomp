@@ -1,0 +1,30 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/5081705c445f07e54c9baf8a166502c03d0a4dccbf38365c5e4ce34beeafb856.json",
+  "versions": [
+    {
+      "sha256": "5081705c445f07e54c9baf8a166502c03d0a4dccbf38365c5e4ce34beeafb856",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "?ProcessEvent@SkyrimVM@@UEAA?AW4BSEventNotifyControl@@PEBUTESEnterBleedoutEvent@@PEAV?$BSTEventSource@UTESEnterBleedoutEvent@@@@@Z",
+        "_Init_thread_epoch",
+        "?$TSS0@?1??ProcessEvent@SkyrimVM@@UEAA?AW4BSEventNotifyControl@@PEBUTESEnterBleedoutEvent@@PEAV?$BSTEventSource@UTESEnterBleedoutEvent@@@@@Z@4HA",
+        "??_7ZeroFunctionArguments@BSScript@@6B@",
+        "?eventName@?1??ProcessEvent@SkyrimVM@@UEAA?AW4BSEventNotifyControl@@PEBUTESEnterBleedoutEvent@@PEAV?$BSTEventSource@UTESEnterBleedoutEvent@@@@@Z@4VScriptEventName@@A",
+        "?RelayEvent@SkyrimVM@@QEAAX_KPEAVBSFixedString@@PEAVIFunctionArguments@BSScript@@PEAUISendEventFilter@1@@Z",
+        "??1ZeroFunctionArguments@BSScript@@UEAA@XZ",
+        "_Init_thread_header",
+        "??_C@_0BA@DJOIKBJF@OnEnterBleedout@",
+        "??0BSFixedString@@QEAA@PEBD@Z",
+        "??__FeventName@?1??ProcessEvent@SkyrimVM@@UEAA?AW4BSEventNotifyControl@@PEBUTESEnterBleedoutEvent@@PEAV?$BSTEventSource@UTESEnterBleedoutEvent@@@@@Z@YAXXZ",
+        "atexit",
+        "_Init_thread_footer",
+        "_Init_thread_abort",
+        "??1ScriptMemoryScope@@QEAA@XZ",
+        "??1BSFixedString@@QEAA@XZ",
+        "?g_memoryContext_tls_0x768@@3IA"
+      ]
+    }
+  ]
+}
