@@ -1698,12 +1698,6 @@
     "size": 188
    }
   },
-  "0x10a23c0": {
-   "crashlogger": {
-    "label": "CRASHLOGGER_PDB(59818@2026.10.24)",
-    "size": 385
-   }
-  },
   "0x10a2960": {
    "crashlogger": {
     "label": "CRASHLOGGER_PDB(59818@2026.10.24)",
@@ -4196,12 +4190,6 @@
     "size": 543
    }
   },
-  "0x11382c0": {
-   "crashlogger": {
-    "label": "CRASHLOGGER_PDB(59818@2026.10.24)",
-    "size": 452
-   }
-  },
   "0x11387a0": {
    "crashlogger": {
     "label": "CRASHLOGGER_PDB(59818@2026.10.24)",
@@ -4834,104 +4822,124 @@
     "size": 873
    }
   },
-  "0xe405e0": {
+  "0x115c1f0": {
    "crashlogger": {
     "label": "CRASHLOGGER_PDB(59818@2026.10.24)",
-    "size": 224
+    "size": 1071
    }
   },
-  "0xe40800": {
+  "0x115c620": {
    "crashlogger": {
     "label": "CRASHLOGGER_PDB(59818@2026.10.24)",
-    "size": 104
+    "size": 1071
    }
   },
-  "0xe409d0": {
+  "0x115cab0": {
    "crashlogger": {
     "label": "CRASHLOGGER_PDB(59818@2026.10.24)",
-    "size": 1094
+    "size": 245
    }
   },
-  "0xe41530": {
+  "0x115cc00": {
    "crashlogger": {
     "label": "CRASHLOGGER_PDB(59818@2026.10.24)",
-    "size": 394
+    "size": 1190
    }
   },
-  "0xe416c0": {
+  "0x115d0b0": {
    "crashlogger": {
     "label": "CRASHLOGGER_PDB(59818@2026.10.24)",
-    "size": 1503
+    "size": 1278
    }
   },
-  "0xe41ca0": {
+  "0x115d5b0": {
    "crashlogger": {
     "label": "CRASHLOGGER_PDB(59818@2026.10.24)",
-    "size": 624
+    "size": 2012
    }
   },
-  "0xe41f10": {
+  "0x115dd90": {
    "crashlogger": {
     "label": "CRASHLOGGER_PDB(59818@2026.10.24)",
-    "size": 1337
+    "size": 1748
    }
   },
-  "0xe42450": {
+  "0x115e4e0": {
    "crashlogger": {
     "label": "CRASHLOGGER_PDB(59818@2026.10.24)",
-    "size": 290
+    "size": 662
    }
   },
-  "0xe42840": {
+  "0x115e7c0": {
    "crashlogger": {
     "label": "CRASHLOGGER_PDB(59818@2026.10.24)",
-    "size": 343
+    "size": 2221
    }
   },
-  "0xe429d0": {
+  "0x115f070": {
    "crashlogger": {
     "label": "CRASHLOGGER_PDB(59818@2026.10.24)",
-    "size": 1616
+    "size": 816
    }
   },
-  "0xe43140": {
+  "0x115f3a0": {
    "crashlogger": {
     "label": "CRASHLOGGER_PDB(59818@2026.10.24)",
-    "size": 1446
+    "size": 4193
    }
   },
-  "0xe43710": {
+  "0x1160720": {
    "crashlogger": {
     "label": "CRASHLOGGER_PDB(59818@2026.10.24)",
-    "size": 68
+    "size": 190
    }
   },
-  "0xe43810": {
+  "0x11608a0": {
    "crashlogger": {
     "label": "CRASHLOGGER_PDB(59818@2026.10.24)",
-    "size": 624
+    "size": 971
    }
   },
-  "0xe43c90": {
+  "0x1160fc0": {
    "crashlogger": {
     "label": "CRASHLOGGER_PDB(59818@2026.10.24)",
-    "size": 467
+    "size": 2000
    }
   },
-  "0xe44000": {
+  "0x11617a0": {
    "crashlogger": {
     "label": "CRASHLOGGER_PDB(59818@2026.10.24)",
-    "size": 1215
+    "size": 367
    }
   },
-  "0xe44550": {
+  "0x1161920": {
    "crashlogger": {
-    "class": "Renderer",
-    "convention": "fastcall",
     "label": "CRASHLOGGER_PDB(59818@2026.10.24)",
-    "name": "Renderer::Lock",
-    "prototype": "void (Renderer*)",
-    "size": 193
+    "size": 948
+   }
+  },
+  "0x1161ce0": {
+   "crashlogger": {
+    "label": "CRASHLOGGER_PDB(59818@2026.10.24)",
+    "size": 1060
+   }
+  },
+  "0x11621c0": {
+   "crashlogger": {
+    "label": "CRASHLOGGER_PDB(59818@2026.10.24)",
+    "size": 446
+   }
+  },
+  "0x1162a80": {
+   "crashlogger": {
+    "label": "CRASHLOGGER_PDB(59818@2026.10.24)",
+    "size": 4141
+   }
+  },
+  "0x1163b50": {
+   "crashlogger": {
+    "label": "CRASHLOGGER_PDB(59818@2026.10.24)",
+    "size": 1632
    }
   },
   "0xe44730": {
@@ -6237,12 +6245,6 @@
    "crashlogger": {
     "label": "CRASHLOGGER_PDB(59818@2026.10.24)",
     "size": 1992
-   }
-  },
-  "0xe9e080": {
-   "crashlogger": {
-    "label": "CRASHLOGGER_PDB(59818@2026.10.24)",
-    "size": 407
    }
   },
   "0xe9e220": {
@@ -8517,12 +8519,6 @@
    "crashlogger": {
     "label": "CRASHLOGGER_PDB(59818@2026.10.24)",
     "size": 316
-   }
-  },
-  "0xf8c250": {
-   "crashlogger": {
-    "label": "CRASHLOGGER_PDB(59818@2026.10.24)",
-    "size": 40
    }
   },
   "0xf8c360": {

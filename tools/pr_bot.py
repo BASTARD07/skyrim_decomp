@@ -10492,6 +10492,12 @@ class Bot:
 
     def units(self, files):
         units = self.unit_claims(files)
+        if not units:
+            # Accepted units may include a changed header, but those are only compared beside a unit of the PR.
+            raise Rejected('functions', 'No changed file has a unit of its own (a `.cpp` of the same name), so there '
+                           'is nothing to compare. The bot does not merge a change to a shared header by itself, even '
+                           'when accepted units include it. Put it in the same PR as the units with functions that '
+                           'need it (docs/contributing-agent.md, "Extending a shared header") and push.')
         targets = self.target_rvas()
         dropped = []
         if targets:
@@ -10499,7 +10505,7 @@ class Bot:
             # verifier cannot build a task row for them. They are said in the sticky comment, never silently dropped.
             dropped = sorted({r for rs in units.values() for r in rs} - targets)
             units = {u: {r for r in rs if r in targets} for u, rs in units.items()}
-        if not units or any(not rs for rs in units.values()):
+        if any(not rs for rs in units.values()):
             raise Rejected('rva-headers', 'A changed unit has a function whose `// 0x<rva> <Name>` header names no '
                            'function in the pinned target (a data address, a typo, or no header at all). '
                            'Fix or remove that header and push; the bot checks again on the next push.'

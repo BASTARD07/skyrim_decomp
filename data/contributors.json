@@ -268,8 +268,8 @@
       "strikes": 0,
       "auto_merge_eligible": true,
       "label": null,
-      "verified_matches": 470,
-      "matched_bytes": 76669
+      "verified_matches": 475,
+      "matched_bytes": 79350
     },
     "maddsoap": {
       "handle": "maddsoap",
@@ -295,8 +295,8 @@
       "strikes": 0,
       "auto_merge_eligible": true,
       "label": null,
-      "verified_matches": 2282,
-      "matched_bytes": 300474
+      "verified_matches": 2309,
+      "matched_bytes": 307174
     },
     "orstedra": {
       "handle": "orstedra",
@@ -340,8 +340,8 @@
       "strikes": 0,
       "auto_merge_eligible": true,
       "label": null,
-      "verified_matches": 195,
-      "matched_bytes": 26016
+      "verified_matches": 196,
+      "matched_bytes": 27113
     },
     "profunctorial": {
       "handle": "profunctorial",
@@ -601,8 +601,8 @@
       "strikes": 0,
       "auto_merge_eligible": true,
       "label": null,
-      "verified_matches": 310,
-      "matched_bytes": 38979
+      "verified_matches": 313,
+      "matched_bytes": 41277
     }
   }
 }
