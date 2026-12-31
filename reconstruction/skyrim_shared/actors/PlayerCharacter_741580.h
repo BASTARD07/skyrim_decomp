@@ -85,7 +85,7 @@
 // Function2e01b0, Function6735d0, Function679670, Function688200: STANDIN GUESS(low)
 // Function6a00c0, Function71d540, Function71dad0: STANDIN GUESS(low)
 // VisitBipedObjects2fd480, Function41edd0, FormLike, Function67bf60, Function691a10: GUESS(low)
-// Function697330, Function69f4e0, Function6a01c0, Function6ae9c0, Function6b2330, ItemData6b2330: GUESS(low)
+// Function697330, Function69f4e0, Function6a01c0, Function6ae9c0: GUESS(low)
 // Function6c5860, Function6c6860, ActorValueChange, Function6c7e50: GUESS(low)
 // InventoryEntry_6d9d50, PlayerCharacterFeedActor, PlayerCharacterFeedRef, PlayerData650: GUESS(low)
 // PoisonItem, Effect, Function749a20: GUESS(low)
@@ -148,7 +148,6 @@ struct BSHandleSource;
 struct Form7557c0;
 struct Form755860;
 struct InventoryEntry_6d9d50;
-struct ItemData6b2330;
 struct OtherObj754870;
 struct PlayerCharacterAimPoint;
 struct PlayerCharacterFeedActor;
@@ -547,7 +546,6 @@ public:
     FormLike* Function66fc60(const std::uint32_t* a_hand);  // callee at 0x66fc60
     void* Function691a10();  // callee at 0x691a10
     bool Function697330(NiAVObject* object, void* context);  // callee at 0x697330
-    void Function6b2330(ItemData6b2330* a_item, bool a_equip, NiAVObject* a_root, bool a_sheath);  // callee at 0x6b2330
     void sub_14069D220(const PlayerData650* a_src);  // callee at 0x743e50
     bool CheckCast_1406A2060(MagicItem* a_spell, Effect* a_effect, MagicSystem::CannotCastReason& a_reason);  // callee at 0x749510
     std::uint8_t Function7557c0(const Form7557c0* a_form) const;  // callee at 0x7557c0
