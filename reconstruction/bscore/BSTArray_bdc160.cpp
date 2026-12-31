@@ -7,7 +7,7 @@
 #include "BSTArray_bdc160.h"
 
 // Shrinking a nonempty array releases only the removed range.
-// noinline: compared callee 0xbda050, the release of a run of these records, which HandleEntries_bda050.cpp compiles as HandleEntries::DestroyRange.
+// noinline: compared callee 0xbda050. HandleEntries_bda050.cpp compiles it as HandleEntries::DestroyRange, the same release for records of this layout with another handle type.
 extern template void BSTArray<HandleRecord_bdc160, BSTArrayHeapAllocator>::DestructItems(std::uint32_t, std::uint32_t);  // callee at 0xbda050
 
 // Resizes the array, constructing empty records or releasing discarded handles.
