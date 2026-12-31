@@ -120,7 +120,6 @@
 // ListNode757470, item, ListNode757470::next, Entry7557c0::next, CrimeGoldEntry759270::next: GUESS(low)
 // PlayerBowShots, PlayerBowShots::Allocator, LocalBytes: GUESS(low); local names for the two-record array, allocator and storage size
 // sub_1406A4EA0: CRASHLOGGER_PDB(59818@2026.10.24)
-// BSTArrayBase::AppendIndex: GUESS(medium); through bscore/BSTArray_73c7e0.h
 // Character, Character::UpdateCachedValueData_1405ED420, Character::UpdateMovementSpeed: CRASHLOGGER_PDB(59818@2026.10.24); as in the unit PlayerCharacter_6c6860
 // Table7557c0::~Table7557c0, PlayerCharacter::~PlayerCharacter: STANDIN GUESS(low); destructor slots
 // Character::~Character: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); as in Actor_3316b0.h
@@ -218,12 +217,6 @@ public:
 
 struct BowShotRecord
 {
-    BowShotRecord() :
-        unk00(0),
-        tick(0)
-    {
-    }
-
     float unk00;  // 00
     std::uint64_t tick;  // 08
 };
@@ -234,12 +227,13 @@ class PlayerBowShots : public BSTSmallArrayHeapAllocator<sizeof(BowShotRecord) *
 public:
     using Allocator = BSTSmallArrayHeapAllocator<sizeof(BowShotRecord) * 2>;
 
+    // The records, wherever the allocator keeps them.
     BowShotRecord*   data() { return static_cast<BowShotRecord*>(Allocator::data()); }
+    // Whether no shot is recorded.
     bool empty() const { return _size == 0; }
+    // The range of the recorded shots.
     BowShotRecord*   begin() { return data(); }
     BowShotRecord*   end() { return data() + _size; }
-
-    // Appends a default-constructed item.
 };
 
 struct PlayerData650
@@ -346,6 +340,7 @@ struct Table7557c0
     virtual void Unk04();  // 04
     virtual Entry7557c0* Allocate();  // 05
 
+    // Looks up a key and copies its value; false when the key is absent.
     bool GetAt(std::uint32_t a_key, std::uint8_t& a_value) const
     {
         std::uint32_t index = Hash(a_key);
@@ -543,7 +538,9 @@ public:
 
     static constexpr std::uint32_t kEvpBuffered = 1u << 16;
 
+    // The one player object.
     static PlayerCharacter* GetSingleton() { return g_player3230778; }
+    // The skill data of the player.
     PlayerSkills* GetSkills() const { return skills; }
 
     bool VisitBipedObjects2fd480(BipedAnim** record, void* visitorContext);  // callee at 0x2fd480
@@ -562,6 +559,7 @@ public:
     Singleton76f700* Function76f700();  // callee at 0x76f700
     void* Function7c2de0();  // callee at 0x7c2de0
 
+    // Adds the time since the last update to the total playing time.
     void UpdatePlayTime()
     {
         totalPlayingTime += GetTickCount() - lastPlayingTimeUpdate;

@@ -7,11 +7,11 @@
 // a_paramInfo, a_scriptData, a_thisObj, a_containingObj, a_scriptObj, a_locals, a_opcodeOffsetPtr: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the parameter names of Script::ParseParameters there
 // Script, Script::ParseParameters: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) OBSERVED; called as in the merged unit bsscript/Script_351170.h, with the script-data pointer CommonLibSSE-NG declares
 // TESFullName, TESWordOfPower: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); TESWordOfPower derives from TESForm and TESFullName at 0x20 (RE/T/TESWordOfPower.h); only the members the compared code uses are declared
-// TESFullName::GetFullNameLength, TESFullName::GetFullName: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); UnlockWord in vtable slot 0xD0 (RE/A/Actor.h), slots 0x04 and 0x05 (RE/T/TESFullName.h)
+// TESFullName::GetFullNameLength, TESFullName::GetFullName: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); slots 0x04 and 0x05 (RE/T/TESFullName.h)
 // g_format183e408: GUESS(low); the format the word is printed with
 // Script_tls_0x600, g_31dfb70: GUESS(low); declared as in the merged unit skyrim_shared/conditions/Script.h (the console-mode flag and the console log pointer)
 // TESFullName::Slot01 to TESFullName::Slot03, TESFullName::unk08, word, result, log: GUESS(low)
-// Actor::UnlockWord: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through skyrim_shared/actors/Actor_6d32c0.h
+// Actor::UnlockWord: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); vtable slot 0xD0 (RE/A/Actor.h); through skyrim_shared/actors/Actor_6d32c0.h
 // g_player3230778: GUESS(low); through skyrim_shared/actors/PlayerCharacter_741580.h
 // TESForm: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through skyrim_shared/forms/TESForm.h
 // TESObjectREFR: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) EXE_RTTI; through skyrim_shared/refs/TESObjectREFR_2e6f30.h

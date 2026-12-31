@@ -3,12 +3,12 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // papyrus::Game::GetPlayersLastRiddenHorse: CRASHLOGGER_PDB(59818@2026.10.24)
 // papyrus::Game::GetPlayerGrabbedRef: OBSERVED; the name the image registers 0xa24df0 under for the script class the image registers it with, next to the CrashLogger-named 0xa24e70
-// StaticFunctionTag: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); QLastRiddenMount is slot 0x114 there; grabbedObject is at 0x8C8 there (before the 1.6.629 layout change), at 0x8D8 in the compared code
+// StaticFunctionTag: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // VM: GUESS(low) STANDIN; the script machine, under the short name other papyrus units here use
 // ObjectRefLock, ActorRefLock, a_vm, a_stackId, a_tag: GUESS(low)
-// ObjectRefHandle: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); only the bases are declared
-// PlayerCharacter::grabbedObject: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through skyrim_shared/actors/PlayerCharacter_741580.h
-// Actor::QLastRiddenMount: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through skyrim_shared/actors/Actor_6d32c0.h
+// ObjectRefHandle: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// PlayerCharacter::grabbedObject: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); at 0x8C8 there (before the 1.6.629 layout change), at 0x8D8 in the compared code; through skyrim_shared/actors/PlayerCharacter_741580.h
+// Actor::QLastRiddenMount: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); slot 0x114 there; through skyrim_shared/actors/Actor_6d32c0.h
 // g_player3230778: GUESS(low); through skyrim_shared/actors/PlayerCharacter_741580.h
 // PlayerCharacter: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the name this unit was drafted with; declared in the included skyrim_shared/actors/PlayerCharacter_741580.h, which names its own source
 // TESForm: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through skyrim_shared/forms/TESForm.h

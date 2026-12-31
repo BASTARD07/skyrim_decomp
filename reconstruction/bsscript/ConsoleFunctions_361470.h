@@ -8,7 +8,7 @@
 // a_result: GUESS(low); named after the parameter of CommonLibSSE-NG's SCRIPT_FUNCTION::Execute_t
 // Script, Script::ParseParameters: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) OBSERVED; called as in the merged unit bsscript/Script_351170.h, with the script-data pointer CommonLibSSE-NG declares
 // TESObjectCELL, NiColorA: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); only the members the compared code uses are declared
-// NiColorA::red, NiColorA::green, NiColorA::blue, NiColorA::alpha: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); parentCell at 0x60 (RE/T/TESObjectREFR.h)
+// NiColorA::red, NiColorA::green, NiColorA::blue, NiColorA::alpha: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // TESObjectCELL::Function2c1210: GUESS(low); named as declared in the merged header skyrim_shared/world/TESObjectCELL.h; places a map marker with a position, a name and a color, a guess
 // g_colors20cf830: GUESS(low); a table of ten colors
 // a_markerPos, a_markerName, a_color, kColorCount, nameBuf, colorIndex, posX, posY, posZ, cell, pos: GUESS(low)
