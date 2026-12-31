@@ -12,8 +12,9 @@
 
 #include <cmath>
 
-// The image has this function at 0x4ee980 and expands it below; other units call it.
-void AvoidNodesPointer::Release(BSPathingAvoidNodeArray* a_nodes)
+// The function below expands this body. It stands here and not in the header, because the image calls the function at 0x4ee980 in the
+// other units that use the class; the merged unit of that address compiles it.
+inline void AvoidNodesPointer::Release(BSPathingAvoidNodeArray* a_nodes)
 {
     if (a_nodes && a_nodes->DecRef() == 0) {
         delete a_nodes;

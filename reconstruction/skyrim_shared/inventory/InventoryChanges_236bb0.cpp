@@ -21,7 +21,8 @@ static inline bool HasLeveledList(const BSSimpleList<ExtraDataList*>* a_link)
     return leveled;
 }
 
-// Looks for the first entry with a list that is worn and fits a_slot, and makes an entry of the same object with that list.
+// Looks for the first entry with a list that is worn and fits a_slot, and makes an entry of the same object with that list. On the way an
+// entry of a leveled item whose count change is negative loses its worn mark.
 InventoryEntryData* InventoryChanges::Function236bb0(std::int32_t a_slot, bool a_armorOnly, bool a_lightInsteadOfWeapon, bool a_left)
 {
     AutoMemContext context(kInventoryMemoryContext);

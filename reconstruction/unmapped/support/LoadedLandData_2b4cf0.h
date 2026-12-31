@@ -6,7 +6,8 @@
 // hkReferencedObject::addReference: GUESS(low); after the merged removeReference
 // MoppByteArray2b4cf0, data, size, capacityAndFlags, kDontDeallocate, offset, buildType, kBuildTypeNotSet, code, unk31, memSizeAndFlags, referenceCount: STANDIN GUESS(low)
 // BorderShape2b4cf0, g_defaultLandTexture31def00, unk49B0, cellX, cellY: GUESS(low)
-// LoadedLandData::GetData, LoadedLandData::operator new, unk49C8, a_size: GUESS(low)
+// LoadedLandData::GetData, LoadedLandData::operator new, a_size: GUESS(low)
+// LoadedLandData::unk49C8: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); as in the merged skyrim_shared/world/LoadedLandData_2b4ad0.h, a pointer here
 // NiPointer, NiRefObject: declared and labelled in the included header
 #pragma once
 

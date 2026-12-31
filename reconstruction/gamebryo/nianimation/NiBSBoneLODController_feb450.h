@@ -1,4 +1,4 @@
-// Source exposure: mixed (pinned image listing, community declarations and shared headers with sibling declarations).
+// Source exposure: mixed (pinned image listing, community declarations, CrashLogger PDB names and shared headers with sibling declarations).
 // Code origin: original reconstruction using the shared NiStream and MemoryManager headers.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // NiBSBoneLODController, BoneGroup, GroupArray: STANDIN GUESS(low)

@@ -34,7 +34,7 @@ public:
     void          SetLoadedVirtualNodeIndices(std::int32_t a_first, std::int32_t a_last);  // callee at 0x11d7bc0
 };
 
-// The request that a builder fills in for one goal; it adds nothing that is used here.
+// The request that a path is built for. What it adds to its base is not used here and left out.
 class PathingRequest : public BSPathingRequest
 {
 };

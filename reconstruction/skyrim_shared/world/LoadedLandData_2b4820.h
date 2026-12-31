@@ -29,11 +29,11 @@ constexpr std::uint32_t kLandMemoryContext = 0x6C;
 // Declared again: the merged skyrim_shared/world/LoadedLandData_2b4ad0.h, which has them, cannot stand beside the header above, since both define
 // LoadedLandData, NiPoint2 and hkpMoppCode.
 // The records kept for later use: how many there are, how many are in use, the lock, the first one and the link that the next kept record goes into.
-extern std::uint32_t    g_freeCount31dee80;
-extern std::uint32_t    g_usedCount31dee84;
-extern LoadedLandData*  g_freeHead31dee88;
-extern BSSpinLock       g_lock31def18;
-extern LoadedLandData** g_freeTail207b800;
+extern std::uint32_t    g_freeCount31dee80;   // data at 0x31dee80
+extern std::uint32_t    g_usedCount31dee84;   // data at 0x31dee84
+extern LoadedLandData*  g_freeHead31dee88;    // data at 0x31dee88
+extern BSSpinLock       g_lock31def18;        // data at 0x31def18
+extern LoadedLandData** g_freeTail207b800;    // data at 0x207b800
 
 inline void* LoadedLandData::operator new(std::size_t a_size)
 {
