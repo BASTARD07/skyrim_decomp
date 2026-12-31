@@ -39,7 +39,7 @@ void Function57d090(std::uint32_t a_result, std::uint64_t a_requestId, std::uint
                 g_uiMessageQueue21a05c0->AddMessage(g_interfaceStrings21a05c8->unk1A0, UI_MESSAGE_TYPE::kHide, nullptr);
             }
         }
-    } else if (IsHandled(a_result)) {
+    } else if (Owner992430::Function992430(a_result)) {
         Function57c1b0(a_result);
     } else {
         LoginMenu::Function57bcb0(a_result);

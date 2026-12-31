@@ -3,7 +3,8 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Labels: v2
 // Actor, TESObjectREFR, OBJ_REFR, objectReference, angle, location, parentCell, loadedData, extraList, refScale, modelState, preDestroyed, MagicTarget, postUpdateDispelList, flags, ActorValueOwner, ActorState, IMovementState, actorState1, actorState2, BSTransformDeltaEvent, bhkCharacterMoveFinishEvent, BSAnimationGraphEvent, IAnimationGraphManagerHolder, IPostAnimationChannelUpdateFunctor, boolBits, currentProcess, AIProcess, currentPackage, ActorPackage, package, TESPackage, TESObjectREFR::data, ActorPackage::data, packData, packLoc, packTarg, PackageTarget, target, ExtraDataList, InventoryChanges, GetBaseObject: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN
-// ExtraDataList::GetInventoryChanges, ActorPackage::packageLock, PackageTarget::GetTargObject, PackageTarget::GetTargObjectType, AIProcess::GetCurrentPackage: CRASHLOGGER_PDB(59818@2026.10.24)
+// ExtraDataList::GetInventoryChanges, ActorPackage::packageLock, PackageTarget::GetTargObject, PackageTarget::GetTargObjectType: CRASHLOGGER_PDB(59818@2026.10.24)
+// AIProcess::GetCurrentPackage: CRASHLOGGER_PDB(59818@2026.10.24); there as a member of ActorProcess, the older name of the class
 // PackageTarget::GetTargType: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_14071d020.cpp:98 (the name GetTargType, a declaration; no body was adapted; CC0-1.0)
 // Function68a980, InventoryChanges::FindObjectOfType, ActorPackage::GetTarget, lock, unk90, unk9C, unk10, unk00, unk20, unk30, unk0EC, unk0D0: GUESS(low)

@@ -103,7 +103,8 @@ constexpr std::uint16_t kAlphaBlendOrTest = 0x201;
 // The BSShaderProperty flag of a decal surface.
 constexpr std::uint64_t kDecal = 1ull << 26;
 
-// Whether an object's class is the given one or derives from it.
+// Whether an object's class is the given one or derives from it. The casts are needed because the included header declares the type record
+// once by name and once with its link to the parent; both are the same record.
 inline bool IsKindOf_202650(const NiRTTI* a_type, const NiObject* a_object)
 {
     for (const NiRTTILink* rtti = reinterpret_cast<const NiRTTILink*>(a_object->GetRTTI()); rtti; rtti = rtti->parent) {
@@ -114,6 +115,7 @@ inline bool IsKindOf_202650(const NiRTTI* a_type, const NiObject* a_object)
     return false;
 }
 
+// CrashLogger calls this address IsEligibleAttachNode; the function does more than test: it places the decal.
 // The callback of the walk that puts a decal on each triangle shape. BGSDecalManager::ApplyDecal builds it; the unit of
 // that function (unmapped/support/BGSDecalManager_1fef30.h) calls it BGSDecalManagerBatch.
 struct SceneVisitor201d80

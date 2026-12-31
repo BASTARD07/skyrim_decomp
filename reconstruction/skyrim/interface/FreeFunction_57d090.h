@@ -8,7 +8,9 @@
 // String57c860: GUESS(low); as in skyrim/interface/LoginMenu_57c860.h
 // BSWin32SystemUtility: EXE_RTTI STANDIN; declared again because the merged header of its singleton getter lacks the slot used here, and LoginMenu_57d2a0.h, which has it, brings the whole menu
 // BSWin32SystemUtility::GetProcessUtility, BSWin32SystemUtility::~BSWin32SystemUtility, BSWin32SystemUtility::Slot01, BSWin32SystemUtility::Slot02, BSWin32SystemUtility::Slot03, a_ticket, a_byteCount: GUESS(low); as in skyrim/interface/LoginMenu_57d2a0.h
-// Request57d090, Request57d090::id, Request57d090::unk04, LoginMenu::Function57bcb0, Function57c510, Function57c360, Function60f560, IsHandled, Function57c1b0, Function57d090: GUESS(low)
+// Request57d090, Request57d090::id, Request57d090::unk04, LoginMenu::Function57bcb0, Function57c510, Function57c360, Function60f560, Function57c1b0, Function57d090: GUESS(low)
+// Owner992430, Function992430: from unmapped/support/Owner992430_992430.h, labelled there
+// The unit of 0x60f560 has a request item and a result of its own as the parameters of the callback; the callbacks passed here take a plain pointer and a number.
 // LoginMenu: EXE_RTTI
 // g_array3204da0, g_array3204db8, g_flag3204d0c, g_string3204d60, g_string3204d70, g_callback3204dd0, g_uiMessageQueue21a05c0, g_interfaceStrings21a05c8: GUESS(low); addresses and names as in the merged units that use them
 // a_context, a_code, a_name, a_password, a_callback, a_owner, a_menuName, a_type, a_data, a_resultCode, a_result, a_requestId, a_id: GUESS(low)
@@ -21,6 +23,7 @@
 #include "bscore/BSStringT_10d660.h"
 #include "bscore/BSTArray_3c39c0.h"
 #include "skyrim/interface/InterfaceStrings_660a60.h"
+#include "unmapped/support/Owner992430_992430.h"
 
 // One entry of the list that a sign-in answer is checked against; only its number is read here.
 struct Request57d090
@@ -64,7 +67,7 @@ public:
     static void Function57bcb0(std::uint32_t a_resultCode);  // callee at 0x57bcb0
 };
 
-// RULE-EXCEPTION: R2, main declares the next two arrays with placeholder elements; this function reads a number of each entry and a flag of each mark.
+// Main declares the next two arrays with placeholder elements; this function reads a number of each entry and a flag of each mark.
 extern BSTArray<Request57d090> g_array3204da0;           // data at 0x3204da0
 extern BSTArray<bool>          g_array3204db8;           // data at 0x3204db8; one mark for each entry of the list
 extern bool                    g_flag3204d0c;            // data at 0x3204d0c
@@ -77,7 +80,6 @@ extern InterfaceStrings*       g_interfaceStrings21a05c8;  // data at 0x21a05c8
 void Function57c510(void* a_context, std::uint32_t a_code);                                // body at 0x57c510
 bool Function57c360(const char* a_name, const char* a_password);                           // callee at 0x57c360
 void Function60f560(std::function<void(void*, std::uint32_t)> a_callback, void* a_owner);  // callee at 0x60f560
-bool IsHandled(unsigned);                                                                  // callee at 0x992430
 void Function57c1b0(std::uint32_t a_code);                                                 // callee at 0x57c1b0
 
 void Function57d090(std::uint32_t a_result, std::uint64_t a_requestId, std::uint32_t a_id);  // compared: 0x57d090
