@@ -3,7 +3,7 @@
 // Adapted bodies: InventoryChanges::Function23a960, from the cited sibling body (CC0-1.0); types, offsets and callees follow the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e src/fallout_shared/inventorychanges.cpp:9365
-// owner, size: GUESS(low); locals
+// newOwner, size: GUESS(low); locals
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
 // 0x23a960 InventoryChanges::Function23a960
 #include "InventoryChanges_23a960.h"
@@ -42,19 +42,19 @@ bool InventoryChanges::Function23a960(InventoryEntryData*& a_entry, BSSimpleList
             a_isRestart = true;
         }
 
-        TESForm* owner;
+        TESForm* newOwner;
         if (a_owner->AsActor()) {
-            owner = a_owner->extraList.GetLeveledNPC();
-            if (!owner) {
-                owner = a_owner->GetBaseObject();
+            newOwner = a_owner->extraList.GetLeveledNPC();
+            if (!newOwner) {
+                newOwner = a_owner->GetBaseObject();
             }
         } else {
-            owner = a_owner->GetOwner();
+            newOwner = a_owner->GetOwner();
         }
 
         if ((a_isStealing || a_setOwner) && !IsGold(a_object)) {
             if (!a_extra->GetOwner()) {
-                a_extra->SetOwnerForm(owner);
+                a_extra->SetOwnerForm(newOwner);
             }
         } else if (a_removeOwner) {
             const std::int32_t size = a_extra->CountNodes();

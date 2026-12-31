@@ -1,23 +1,20 @@
 // Source exposure: mixed (a Fallout New Vegas sibling source; community headers; the executable's run-time type information; CrashLogger PDB names; merged units; the pinned image listing).
 // Code origin: adapted from the cited sibling body, corrected to the pinned image listing: planes, the collision object and the memory contexts are Skyrim's
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// Adapted bodies: the constructors of the shapes and BuildShapeWrapper after the merged bshavok/bhkSphereShape_7e1e60.h; bhkCinfoArray after the merged bshavok/bhkRigidBody.h; hkVector4 and ToHavok after the merged ConeProjectile_7e2920.h; the virtual slots of TESObjectREFR after the merged TESObjectREFR_2e6f30.h
+// Adapted bodies: the constructors of the shapes and bhkSerializable::BuildObject (BuildShapeWrapper there) after the merged bshavok/bhkSphereShape_7e1e60.h; bhkCinfoArray after the merged bshavok/bhkRigidBody.h; hkVector4 and ToHavok after the merged ConeProjectile_7e2920.h; the virtual slots of TESObjectREFR after the merged TESObjectREFR_2e6f30.h
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e src/staging/blk_00560000_o2_od_oy_noo2_variant.cpp:434
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1402f0000_e_f4_mbsfixedstring-bstarray.cpp:238 resembles BSXFlags::operator new (not opened while drafting; nothing was adapted from it; CC0-1.0)
-// Community source: CharmedBaryon/CommonLibSSE-NG@b93280e src/RE/H/hkVector4.cpp:6 resembles hkVector4::operator= (not opened while drafting; nothing was adapted from it; MIT)
-// Sibling source: momusdigital/f3_decomp@f5bac1b5 src/havok/animation/animation/rig/hkaskeletonutils.cpp:608 resembles hkVector4::operator= (not opened while drafting; nothing was adapted from it; CC0-1.0)
-// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141f60000_e_o2.cpp:17 resembles hkVector4::operator= (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141010000_2_f5_mbstarray-nipoint3a-nipoint3copy-nipoint3ops-nipoint3.cpp:206 resembles ToHavok (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_140f00bd0.cpp:1158 resembles ToHavok (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_1401ef4e0.cpp:1725 resembles ToHavok (not opened while drafting; nothing was adapted from it; CC0-1.0)
-// TESObjectREFR, bhkWorldObject, bhkEntity, bhkRigidBody, bhkBoxShape, hkpShape, ExtraDataList: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views, declared here because the merged ones lack the constructors and methods called below
+// TESObjectREFR, bhkWorldObject, bhkEntity, bhkRigidBody, bhkBoxShape, hkpShape, ExtraDataList: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views, declared again here; the constructor of bhkBoxShape and its parameter are those of the merged bshavok/bhkBoxShape_2f7b70.h
 // bhkRigidBodyCinfo, HavokBodySettings, shape, rigidBody, collisionFilterInfo, motionType: STANDIN GUESS(low); the names of the merged bshavok/bhkRigidBody.h and bshavok/bhkBoxShape_2f7b70.h, up to the values used here
 // hkpShape::userData, hkpShape::type, OBJ_REFR, data, parentCell, extraList, angle, location, objectReference, Get3D2, SetPosition, SetRotation, GetPosition, GetRotation: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // Predestroy, GetEditorLocation1, UpdateSoundCallBack, SetDialogueWithPlayer, DamageObject, GetFullLODRef, GetSequencer, HasKeywordHelper, CheckForCurrentAliasPackage, GetCurrentScene, SetCurrentScene, UpdateInDialogue, GetExclusiveBranch, SetExclusiveBranch, PauseCurrentDialogue, SetActorCause, GetActorCause, GetStartingLocation, SetStartingPosition, RemoveItem, DoTrap1, AddObjectToContainer, GetLookingAtLocation, GetMagicCaster, GetMagicTarget, IsChild, GetFaceNodeSkinned, GetFaceNode, GetFaceGenAnimationData, InitHavok, Load3D, Release3DRelatedData, Set3D, ShouldBackgroundClone, Get3D1: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); as in the merged TESObjectREFR_2e6f30.h
 // a_endSceneAction, a_flag, a_forceGreet, a_topic, a_objectHealth, a_keyword, a_scene, a_response, a_unused, a_branch, a_cause, a_pos, a_item, a_count, a_reason, a_extraList, a_moveToRef, a_dropLoc, a_rotate, a_object, a_fromRefr, a_source, a_backgroundLoading, a_queue3DTasks, a_firstPerson, a_world, a_position, a_rotation: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // bhkRefObject, bhkSerializable, bhkShape, bhkSphereRepShape, bhkConvexShape, bhkSphereShape: EXE_RTTI STANDIN; as in the merged bshavok/bhkSphereShape_7e1e60.h, which is not included because its constructor differs from the one here
 // SetReferencedObject, AdjustRefCount, referencedObject, GetWorld1, GetWorld2, MoveToWorld, RemoveFromCurrentWorld, bhkWorld, hkpWorld, ahkpWorld, a_increment, a_stream: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// bhkCinfo, bhkSphereShapeCinfo, bhkSphereShapeCinfo::radius, bhkSerializable::cinfo, objectCount, BuildShapeWrapper, a_wrapper, a_cinfo, a_created, info, a_radius, a_free, kHavokScale: GUESS(low); as in that merged header
+// bhkCinfo, bhkSphereShapeCinfo, bhkSphereShapeCinfo::radius, bhkSerializable::cinfo, objectCount, BuildObject, a_cinfo, a_created, info, a_radius, a_free, kHavokScale: GUESS(low); as in that merged header
 // bhkCinfoArray, bhkCinfoProperty, properties, Release, FreeElements: GUESS(low); as in the merged bshavok/bhkRigidBody.h
 // BaseExtraList, BaseExtraList::data, presence, BSExtraData, PresenceBitfield, _extraData, _lock, a_arg3: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); as in the merged skyrim_shared/forms/ExtraDataList_1e1fd0.h
 // bhkConstraintArray, constraints: GUESS(low); as in the merged bshavok/bhkRigidBody.h
@@ -95,13 +92,6 @@ struct hkVector4
 {
     hkVector4() {}
     hkVector4(const hkVector4& a_rhs) : quad(a_rhs.quad) {}
-
-    // Copies all four lanes.
-    hkVector4& operator=(const hkVector4& a_rhs)
-    {
-        quad = a_rhs.quad;
-        return *this;
-    }
 
     __m128 quad;  // 00
 };
@@ -282,6 +272,9 @@ public:
     virtual void Unk_30();  // 30
     virtual void Unk_31(bhkCinfo* a_cinfo);  // 31
 
+    // Builds the Havok object from the values. The constructors of the shapes call it when their values are ready.
+    void BuildObject(bhkCinfo& a_cinfo) { Unk_2E(&a_cinfo); }
+
     bhkCinfo* cinfo;  // 18
 };
 static_assert(sizeof(bhkSerializable) == 0x20, "bhkSerializable size");
@@ -298,12 +291,6 @@ public:
     std::uint32_t unk20;  // 20
 };
 static_assert(sizeof(bhkShape) == 0x28, "bhkShape size");
-
-// Builds the Havok object of a holder from the values.
-inline void BuildShapeWrapper(bhkSerializable* a_wrapper, bhkCinfo& a_cinfo)
-{
-    a_wrapper->Unk_2E(&a_cinfo);
-}
 
 // A shape that can be described by spheres.
 class bhkSphereRepShape : public bhkShape
@@ -344,7 +331,7 @@ public:
     {
         ++objectCount;
         bhkSphereShapeCinfo info(a_radius * kHavokScale);
-        BuildShapeWrapper(this, info);
+        BuildObject(info);
     }
 
     void      Unk_2E(bhkCinfo* a_cinfo) override;  // 2E

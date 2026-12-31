@@ -12,6 +12,7 @@
 // Gives every scripted object of the container and of the changes extra data with an ID of its own, one for each piece that has none yet.
 void InventoryChanges::InitScripts()
 {
+    // NOTE: original does not ask whether there is a container.
     TESContainer* container = GetContainer();
     const std::uint32_t numObjects = container->numContainerObjects;
     ContainerObject** objects = container->containerObjects;

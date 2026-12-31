@@ -1,6 +1,6 @@
 // Source exposure: mixed (the public Fallout 4 and New Vegas sibling decompilations; the pinned image listing; community declarations; CrashLogger PDB names; the executable's run-time type information; the project's own merged units).
 // Code origin: adapted from the cited sibling body, corrected to the pinned image listing.
-// Adapted bodies: MagicTarget::DispelMatchingActiveEffects from the cited New Vegas body (CC0-1.0); VisitEffects, EvaluateSpellConditions and SetDisplacementSpell as in the merged MagicTarget_5d1760.cpp, MagicTarget_5d2710.cpp and MagicTarget_5d2b80.cpp; GetGenerator and UnsignedInt as in the merged skyrim/ai/BGSProcedureTreeRandomExecState_48c7b0.h.
+// Adapted bodies: MagicTarget::DispelMatchingActiveEffects from the cited New Vegas body (CC0-1.0); VisitEffects, EvaluateSpellConditions and SetDisplacementSpell as in the merged MagicTarget_5d1760.cpp, MagicTarget_5d2710.cpp and MagicTarget_5d2b80.cpp; GetGenerator and UnsignedInt as in the merged skyrim/ai/BGSProcedureTreeRandomExecState_48c7b0.h; IsAddictedTo has the shape of MagicTarget::HasSpell in momusdigital/fnv_decomp@2b07cb3e src/fallout/magic/magictarget.cpp:686 (CC0-1.0); the loop of GetUsageMonitorEffectMagnitude is that of the merged MagicTarget_5d1230.cpp. The rest of these two, HasSpell and GetOwnerActor were written from the listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e src/fallout/magic/magictarget.cpp:857 (DispelMatchingActiveEffects)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140c60000_c_f2.cpp:137 (names)
@@ -10,7 +10,7 @@
 // VisitEffects, IsSpellTargetFunctor: CRASHLOGGER_PDB(59818@2026.10.24); as in the merged units
 // m_spell, m_found: GUESS(low); as in the merged unmapped/support/IsSpellTargetFunctor_5d44d0.h
 // GetOwnerActor: COMMUNITY(meh321/AddressLibraryDatabase@0379cb6, permission); as in the merged MagicTarget_5d26e0.h
-// GetUsageMonitorEffectMagnitude, EvaluateSpellConditions, CastAddiction, Trigger, kModAddictionChance, SetDisplacementSpell, BSRandom, BSRandom::UnsignedInt: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
+// EvaluateSpellConditions, CastAddiction, Trigger, kModAddictionChance, SetDisplacementSpell, BSRandom, BSRandom::UnsignedInt: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // HasSpell: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0)
 // Generator: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // GetGenerator, Generator::GetRandomNumber, auiMax, kGeneratorValues, values, position, seeded, HandleEntryPoint, a_entryPoint, a_perkOwner, a_value, LookupByID, a_formID, g_actor31df300: GUESS(low); as in the merged units that declare them
@@ -30,7 +30,6 @@
 // Dispel, a_force: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); ActiveEffect::Dispel there
 // CastingSource, kInstant, GetMagicCaster, a_source, addictionChance, Update, EvaluateConditions, a_delta, a_forceUpdate, GetMagnitude: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // CheckAddiction, GetAddiction, GetUsageMonitorEffect, GetUsageMonitorEffectMagnitude: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); the merged MagicItem_151990.h calls GetUsageMonitorEffect FindEffectMatchingDefault
-// ForEachActiveEffectVisitor, VisitEffects: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // a_chance: GUESS(low)
 // IsAddictedTo: GUESS(low); the merged MagicTarget_5d2bf0.h has the same search as a function of its own
 // kDispelledBit: GUESS(low); the bit of kDispelled in CommonLibSSE-NG

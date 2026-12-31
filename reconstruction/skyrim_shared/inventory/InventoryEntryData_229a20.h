@@ -378,6 +378,7 @@ public:
     TESContainer* GetContainer() const { return owner ? owner->GetContainer() : nullptr; }
 
     // The entry of an object; with a form ID only when one of its stacks belongs to the reference that has it.
+    // The functions that include this header all pass no form ID, so the part after the first return follows the sibling only.
     InventoryEntryData* FindEntry(TESBoundObject* a_object, std::uint32_t a_refFormID) const
     {
         BSSimpleList<InventoryEntryData*>* node = entryList;
