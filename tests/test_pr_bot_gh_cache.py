@@ -8,6 +8,7 @@ from types import SimpleNamespace
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / 'tools'))
 import pr_bot  # noqa: E402
+from claim_dates import setUpModule  # noqa: E402,F401  (the rules before RULES_FROM)
 
 
 class TestPrBotGhCache(unittest.TestCase):

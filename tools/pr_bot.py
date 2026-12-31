@@ -845,13 +845,19 @@ def awaits_toolchain(state):
 def claim_first_hold_text(problems):
     """The sticky for a PR that did not claim first."""
     lines = '\n'.join(f'- {p}' for p in problems)
+    if all(f'`{batch_claims.MARKER}` block' in p for p in problems):
+        return ('The claim block in this PR\'s description does not match its functions, so it is not reviewed. The '
+                'block holds functions while the PR is open. Fix the description (`python3 tools/contrib.py submit` '
+                f'rewrites it) and this re-checks; no new claim or PR is needed.\n\n{lines}')
     return ('This PR does not link a prior claim, so it is not reviewed. The rule: claim the functions first '
             '(for multi-function PRs, wait at least '
             f'{int(batch_claims.CLAIM_MIN_AGE.total_seconds() // 60)} minutes while you work), then '
             'open the PR with a `Claim: #<issue>` line (`python3 tools/contrib.py submit` adds it). A PR is not its '
             f'own claim, and a claim opened after the PR (or just before a multi-function PR) does not count.\n\n{lines}\n\n'
             'If the claim exists and qualifies, add the `Claim:` line to the description and this re-checks. '
-            'Otherwise close this PR, claim, do the work, and open a new one.')
+            'Otherwise close this PR, claim, do the work, and open a new one.'
+            + (' After closing a claim, the same functions can be claimed again 24 hours later.'
+               if batch_claims.rules_on() else ''))
 
 
 def matched_rvas(inventory, build):
@@ -5270,11 +5276,19 @@ class Bot:
         target_path = tree_target if tree_target.is_file() else self.root / 'builds/target.json'
         build = json.loads(target_path.read_text())['build_id']
         effective_functions = functions
+        known = set(functions) if functions else None  # every function of the PR, when that is known
         if not effective_functions and hasattr(self, 'self_review_expected'):
             expected = self.self_review_expected(pr)
             resolved = {rva for mapping in (expected or {}).values() for rva in mapping}
             if resolved:
                 effective_functions = resolved
+            if expected is not None:
+                known = resolved
+        # An open PR holds what its claim block lists, so the block may list only the PR's own functions.
+        raw, extra = None, []
+        if batch_claims.rules_on():
+            raw = self.gh_json('api', f'repos/{REPOSITORY}/pulls/{number}')
+            extra = batch_claims.block_problems(raw.get('body'), known)
         if effective_functions:
             # Already-accepted (matched) functions being corrected/updated do not require a new claim.
             # Prefer self.tree when populated, falling back to self.root for recheck/fresh slots.
@@ -5286,10 +5300,10 @@ class Bot:
                 matched = set()
             rvas = sorted(set(effective_functions) - matched)
             if not rvas:
-                return []
+                return extra
         else:
             rvas = None
-        raw = self.gh_json('api', f'repos/{REPOSITORY}/pulls/{number}')
+        raw = raw or self.gh_json('api', f'repos/{REPOSITORY}/pulls/{number}')
         # No title fallback: RVAs in a PR title are not a list of its functions.
         held = batch_claims.parse_issue(dict(raw, number=number, title=''))
         linked_numbers = batch_claims.linked_claims(held['body'])
@@ -5317,7 +5331,7 @@ class Bot:
                 owners = {login.casefold() for login in claim['assignees'] or [claim['author']] if login}
                 return me not in owners and any(wanted.overlaps(a, b) for a, b in claim['entries'])
             try:
-                # The timeline of each overlapping claim: it carries takeovers, renewals and linked PR activity.
+                # The timeline of each overlapping claim: it carries takeovers.
                 others = [c for c in self.github_issues().open_claims(with_activity=rival) if rival(c)]
             except Stop:
                 raise
@@ -5339,7 +5353,7 @@ class Bot:
             own = sorted(set(rvas) - self.inherited_functions(pr))
             if own != rvas:
                 problems = judge(own) if own else []
-        return problems
+        return extra + problems
 
     def main_matched(self, build):
         """RVAs `matched` on main as it is now; a git failure stops the pass rather than holding on old data."""
@@ -10290,7 +10304,7 @@ class Bot:
         import claims
         self.run(['git', 'fetch', '--quiet', 'origin', 'main'], cwd=self.tree)
         gh = self.github_issues()
-        result = claims.sweep(gh, claims.git_json(self.tree, 'origin/main'))
+        result = claims.sweep(gh, claims.git_json(self.tree, 'origin/main'), root=self.tree)
         # After the sweep, so that a claim it has just closed releases its draft in the same pass.
         drafts = claims.close_idle_drafts(gh)
         if drafts:

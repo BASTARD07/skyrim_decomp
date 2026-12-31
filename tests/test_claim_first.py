@@ -6,6 +6,7 @@ import unittest
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'tools'))
 import claims  # noqa: E402
+from claim_dates import setUpModule  # noqa: E402,F401  (the rules before RULES_FROM)
 
 BUILD = 'sse-steam-1-7-104'
 PR_AT = datetime(2026, 12, 20, 12, 0, tzinfo=timezone.utc)

@@ -18,6 +18,22 @@
       "best_code": {
         "kind": "none"
       }
+    },
+    {
+      "category": "register-schedule",
+      "tried": [
+        "one result with one exit, a context object, a helper for deleted forms"
+      ],
+      "still_differs": "three values lie in other registers; 482 against 470 bytes",
+      "suspected_cause": "the functor of the walk",
+      "best_similarity": 40.85,
+      "similarity_basis": "aligned matching bytes of the last compare",
+      "model": "claude-sonnet-5-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
     }
   ]
 }
