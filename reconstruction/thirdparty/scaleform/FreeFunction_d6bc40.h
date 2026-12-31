@@ -3,7 +3,7 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // GASArrayObject: GUESS(low) STANDIN; declared again with the members of the merged GASArrayCtorFunction_d6cea0.h, which lacks the constructor at 0xd6aaf0; the merged GASArrayProto_d67a50.h has the constructor and other members
 // Functiond6bc40, Functiond6c760, a_call, a_array, a_environment, kLengthText: GUESS(low)
-// GASArrayObject::unk68, GASArrayObject::elements, GASArrayObject::text88, GASArrayObject::unk90, GASArrayObject::unk94: GUESS(low); the members of the merged view in thirdparty/scaleform/GASArrayCtorFunction_d6cea0.h
+// GASArrayObject::unk68, GASArrayObject::elements, GASArrayObject::text88, GASArrayObject::unk90, GASArrayObject::unk94: GUESS(low); placed as in the merged GASArrayCtorFunction_d6cea0.h, which has a list type of its own for the elements
 // GASFnCall, GASValue, GASEnvironment, GASGlobalContext, GASObject, GASStringContext, GString, ConversionMethoddb5180, FunctionValued13210, GASPrototypeBase, ScaleformArrayStorage, Functiond27800: declared in the included headers, labelled there
 #pragma once
 

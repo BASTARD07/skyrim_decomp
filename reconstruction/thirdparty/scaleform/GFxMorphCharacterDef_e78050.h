@@ -7,7 +7,7 @@
 // GRefCountImplCore::refCount, GFxResource::lib, GFxResourceID::value, pathData, unk08, Arraye25070, Arraye25150, Arraye78250, data, size, capacity, kPathPageSize, kInvalid, kShapeStatId, a_pageSize, a_owner, info: GUESS(low)
 // GFxResourceID, GFxResourceID::GFxResourceID, GFxCharacterDef::resourceId: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); as in GFxSpriteDef_d5a700.h
 // GAllocInfo, statId, g_globalHeap3275ae0: from bsscaleform/GMemoryHeap_3275ae0.h, labelled there
-// Declared again: GFxMorphCharacterDef_e78340.h has no constructors and includes the view of the heap without the slot that this constructor calls; GFxSpriteDef_d5a700.h gives GFxResource no base of its own, and GFxShapeHolder_e06900.h has a shape base that conflicts with the one of GFxConstShapeNoStyles.
+// Declared again: GFxMorphCharacterDef_e78340.h has no constructors and includes the view of the heap without the slot that this constructor calls; GFxSpriteDef_d5a700.h gives GFxResource no base of its own, and GFxShapeHolder_e06900.h has a shape base that conflicts with the one of GFxConstShapeNoStyles. The merged GFxConstShapeNoStyles_e28d60.h has all virtual functions of that class but no constructor; here only the destructor is declared.
 // GRectF, left, top, right, bottom, edgeBounds, fillStyles, fillStylesCount, lineStyles, lineStylesCount, percent, shapeBounds: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); as in the merged GFxShapeBase_e24930.h and GFxShapeHolder_e06900.h
 // GFxShapeBase::refCount, GFxShapeBase::flags: GUESS(low); as in the merged GFxShapeBase_e24930.h
 // firstPage, lastPage, usedInPage, pageSize, unk18 to unkB0: GUESS(low); the page list as in the merged GFxShapeNoStyles.h
@@ -28,7 +28,7 @@ public:
     GRefCountImplCore() : refCount(1) {}
     virtual ~GRefCountImplCore();  // 00
 
-    // volatile: CommonLibSSE-NG (MIT) declares the value of its atomic count volatile; the count is shared across loading threads
+    // volatile: CommonLibSSE-NG (MIT) declares the value of its atomic count volatile
     volatile std::int32_t refCount;  // 08
 };
 
