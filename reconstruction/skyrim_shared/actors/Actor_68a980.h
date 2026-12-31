@@ -51,7 +51,7 @@ class PackageTarget
 {
 public:
     std::int32_t    GetTargType() const;        // callee at 0x4a5b10
-    TESBoundObject* GetTargObject() const;      // callee at 0x4a5b20
+    TESForm*        GetTargObject() const;      // callee at 0x4a5b20
     std::int32_t    GetTargObjectType() const;  // callee at 0x4a5b40
 };
 

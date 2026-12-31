@@ -3,7 +3,7 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Labels: v2
 // DECAL_CREATION_DATA, origin, direction, surfaceNormal, objRef, avObj, clone, texSet, texSet2, parentCell, BGSDecalGroup, FixedStrings, FixedStrings::GetSingleton, npcRoot, BGSDecalManager, kDecal: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN
-// BGSDecalManager::AddGeometryDecal, unkC0, unk48, width, height, depth, rotation, unk7C, parallaxScale, unk8C, unk90, shininess, angleThreshold, unkA0, colorR, colorG, colorB, unkB0: CRASHLOGGER_PDB(59818@2026.10.24) STANDIN
+// BGSDecalManager::AddGeometryDecal, unkC0, unk48, width, height, depth, rotation, unk7C, parallaxScale, unk8C, unk90, shininess, angleThreshold, unkA0, colorR, colorG, colorB, unkB0, unkB4, unkB6, parallax, alphaTesting, alphaBlending, parallaxPasses, unkBB, unkBC, unkBE: CRASHLOGGER_PDB(59818@2026.10.24) STANDIN
 // SceneVisitor201d80, WalkResult1061340, kContinue, kStop, kSkipChildren: from gamebryo/nimain/NiAVObject_201d80.h and NiAVObject_1061340.h; declared again here with the members, because the scene object of those headers has no typed name, flags or run-time type
 // decalCount, skinDecalCount, skinDecalCountCurrentFrame, decalCountCurrentFrame: GUESS(low); after the members of BGSDecalManager in the community header
 // decals, request, force, hasCount, index, group, unk00, Function1ff3d0, g_decalManager21a3df8, g_maxSkinDecals2079258, g_maxSkinDecalsPerFrame2079228, g_maxDecalsPerFrame2079210, g_decalsOnAlphaSurfaces2079300, NiRTTI_21a3e10, NiRTTI_31e76d8, ms_BSTriShapeRTTI, IsKindOf_202650, AddSkinDecal, AddPlainDecal, kSkipFlags, kAlphaBlendOrTest, object, a_data, a_forceAdd: GUESS(low)
@@ -56,7 +56,16 @@ struct DECAL_CREATION_DATA
     float                  colorR;            // A4
     float                  colorG;            // A8
     float                  colorB;            // AC
-    std::uint32_t          unkB0[4];          // B0
+    std::uint32_t          unkB0;             // B0
+    std::uint16_t          unkB4;             // B4
+    std::uint8_t           unkB6;             // B6
+    std::uint8_t           parallax;          // B7
+    std::uint8_t           alphaTesting;      // B8
+    std::uint8_t           alphaBlending;     // B9
+    std::uint8_t           parallaxPasses;    // BA
+    std::uint8_t           unkBB;             // BB
+    std::uint16_t          unkBC;             // BC
+    std::uint8_t           unkBE;             // BE
     std::uint32_t          unkC0;             // C0
 };
 static_assert(offsetof(DECAL_CREATION_DATA, avObj) == 0x28, "DECAL_CREATION_DATA::avObj offset");
@@ -64,8 +73,9 @@ static_assert(offsetof(DECAL_CREATION_DATA, unkC0) == 0xC0, "DECAL_CREATION_DATA
 
 // The decals placed on one object. The CrashLogger type calls the array decalGroups, of unsigned numbers; here it takes the signed result of
 // AddGeometryDecal.
-struct BGSDecalGroup
+class BGSDecalGroup
 {
+public:
     std::uint64_t                                 unk00;   // 00
     BSTArray<std::int32_t, BSTArrayHeapAllocator> decals;  // 08
 };
@@ -115,11 +125,11 @@ inline bool IsKindOf_202650(const NiRTTI* a_type, const NiObject* a_object)
     return false;
 }
 
-// CrashLogger calls this address IsEligibleAttachNode; the function does more than test: it places the decal.
 // The callback of the walk that puts a decal on each triangle shape. BGSDecalManager::ApplyDecal builds it; the unit of
 // that function (unmapped/support/BGSDecalManager_1fef30.h) calls it BGSDecalManagerBatch.
 struct SceneVisitor201d80
 {
+    // CrashLogger calls it IsEligibleAttachNode; it does more than test: it places the decal.
     WalkResult1061340 operator()(NiAVObject* object);  // compared: 0x202650
     WalkResult1061340 AddSkinDecal();
     WalkResult1061340 AddPlainDecal();

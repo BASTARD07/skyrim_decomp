@@ -67,7 +67,8 @@ public:
     static void Function57bcb0(std::uint32_t a_resultCode);  // callee at 0x57bcb0
 };
 
-// Main declares the next two arrays with placeholder elements; this function reads a number of each entry and a flag of each mark.
+// RULE-EXCEPTION: R2, main has the first array as Array1790e30 (unmapped/support/Array1790e30.h) and the second as BSTArray<char> (LoginMenu_57c860.h);
+// this function reads the number of an entry and tests the marks as flags, and with char marks the code differs.
 extern BSTArray<Request57d090> g_array3204da0;           // data at 0x3204da0
 extern BSTArray<bool>          g_array3204db8;           // data at 0x3204db8; one mark for each entry of the list
 extern bool                    g_flag3204d0c;            // data at 0x3204d0c

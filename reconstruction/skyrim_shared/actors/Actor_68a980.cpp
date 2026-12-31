@@ -37,7 +37,7 @@ void* Actor::Function68a980()
                 break;
             case kTargetObject:
                 if (target->GetTargObject() && target->GetTargObject()->IsBoundObject()) {
-                    object = target->GetTargObject();
+                    object = static_cast<TESBoundObject*>(target->GetTargObject());
                 }
                 break;
             }

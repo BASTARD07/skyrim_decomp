@@ -4,7 +4,7 @@
 // Labels: v2
 // BGSAnimSoundStateManager and its members: from BGSAnimSoundStateManager_1f5770.h, labelled there
 // BSSoundHandle, soundID, assumeSuccess, state: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN
-// Functioncc9dd0, DeleteSound, DeleteSoundMap, a_name, a_sound, a_object, a_sounds: GUESS(low)
+// Functioncc9dd0, DeleteSound, DeleteSoundMap, a_sound, a_sounds: GUESS(low)
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e src/bsaudio/bsaudio.cpp:41 resembles BSSoundHandle::~BSSoundHandle (found by the origin check; not opened; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_004a0000_o2.cpp:28276 resembles BSSoundHandle::~BSSoundHandle (found by the origin check; not opened; nothing was adapted from it; CC0-1.0)
 #pragma once
