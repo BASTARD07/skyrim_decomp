@@ -1,7 +1,7 @@
 // Source exposure: mixed (community declarations; CrashLogger PDB names; the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing; names as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// GFxValue, GFxValue::ObjectInterface, GFxValue::ObjectInterface::_movieRoot, GFxMovieRoot, GFxMovieRoot::timeline, GFxSprite, GFxSprite::GetEnvironment: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); GetEnvironment is slot 0x1C as declared there
+// GFxValue, GFxValue::ObjectInterface, GFxValue::ObjectInterface::_movieRoot, GFxMovieRoot, GFxMovieRoot::timeline, GFxSprite, GFxSprite::GetEnvironment: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // GFxValue::ObjectInterface::HasMember, GASStringNode::ReleaseNode, GASValue::~GASValue: CRASHLOGGER_PDB(59818@2026.10.24)
 // GASObjectInterface, GASObjectInterface::~GASObjectInterface, GASObjectInterface::unk08, GASObjectInterface::__proto__, GASObjectInterface::GASObjectInterface_01 to GASObjectInterface::GASObjectInterface_04, a_data, a_name, a_isDObj, a_movieRoot: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // GFxValue, GFxValue::ObjectInterface, GFxMovieRoot, GFxSprite, GASObjectInterface: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); only the members the compared code uses are declared
@@ -18,11 +18,11 @@
 // GFxASCharacter, GFxCharacter: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); only the members the compared code uses are declared
 // GFxValue::ObjectInterface::ResolveCharacter: CRASHLOGGER_PDB(59818@2026.10.24)
 // GFxValue::ObjectInterface::ResolveCharacter: GUESS(low); the static form and the parameter types are guesses: the merged GFxASCharacter_d37030 unit declares it as a member taking one pointer, but the call passes the value data first and the movie root second
-// Slot01 to Slot1B: GUESS(low); virtual slots whose names are unknown
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
+#include "GFxSprite_cf45a0.h"
 #include <cstring>
 
 // An interned script string with its own reference count.
@@ -172,40 +172,6 @@ class GFxASCharacter : public GFxCharacter, public GASObjectInterface
 {
 };
 static_assert(sizeof(GFxCharacter) == 0x98, "the object part sits at 0x98");
-
-class GFxSprite
-{
-public:
-    virtual ~GFxSprite();
-    virtual void Slot01();
-    virtual void Slot02();
-    virtual void Slot03();
-    virtual void Slot04();
-    virtual void Slot05();
-    virtual void Slot06();
-    virtual void Slot07();
-    virtual void Slot08();
-    virtual void Slot09();
-    virtual void Slot0A();
-    virtual void Slot0B();
-    virtual void Slot0C();
-    virtual void Slot0D();
-    virtual void Slot0E();
-    virtual void Slot0F();
-    virtual void Slot10();
-    virtual void Slot11();
-    virtual void Slot12();
-    virtual void Slot13();
-    virtual void Slot14();
-    virtual void Slot15();
-    virtual void Slot16();
-    virtual void Slot17();
-    virtual void Slot18();
-    virtual void Slot19();
-    virtual void Slot1A();
-    virtual void Slot1B();
-    virtual GASEnvironment* GetEnvironment();  // 1C
-};
 
 class GFxMovieRoot
 {

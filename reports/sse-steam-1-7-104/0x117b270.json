@@ -1,0 +1,219 @@
+{
+  "build": {
+    "added_flags": [
+      "/showIncludes"
+    ],
+    "claim": "Build facts are self-reported by each compile host (tools/verifier/unit_build.py build record). tools/check.py verifies only that they are present and consistent with the runs and the translation unit.",
+    "cleared_environment": [
+      "CL",
+      "EXTERNAL_INCLUDE",
+      "INCLUDE",
+      "LIB",
+      "LIBPATH",
+      "_CL_"
+    ],
+    "hosts": {
+      "homelab-wine": {
+        "command_flags": [
+          "/nologo",
+          "/c",
+          "/O2",
+          "/MD",
+          "/GS-",
+          "/EHsc",
+          "/GR",
+          "/fp:precise",
+          "/Gy",
+          "/showIncludes"
+        ],
+        "object_sha256": "41ebc0749b326c9acd74deba93800f3cb9131110af0dd7f33d937cf50dd2c22c",
+        "opened_equals_closure": true,
+        "repository_files_opened": [
+          "reconstruction/bsscaleform/GMemoryHeap_3275ae0.h",
+          "reconstruction/thirdparty/scaleform/FxDelegate_117b270.cpp",
+          "reconstruction/thirdparty/scaleform/FxDelegate_117b270.h"
+        ]
+      }
+    }
+  },
+  "ci_confirmation": {
+    "base_sha": "2bcdbc8d248641ad63d7425bfc33ddc319767a0d",
+    "build_id": "sse-steam-1-7-104",
+    "compiler_pins_sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf",
+    "conclusion": "success",
+    "event": "pull_request",
+    "first_host": {
+      "host_id": "homelab-wine",
+      "loader": "wine",
+      "machine": "homelab-podman",
+      "os": "linux"
+    },
+    "head_sha": "c38ac373e590ef7fe75b45344a9f921aac3f3c5f",
+    "host_id": "github-windows-native",
+    "job": "hash",
+    "kind": "pr-check-hash",
+    "layout_sha256": "f9da9c0814676873c92bfe2a8a3a1514d46cb716c0729516b7dda0f638b99b61",
+    "loader": "native",
+    "machine": "github-hosted-windows",
+    "map_status": "pass",
+    "normalized_sha256": "c6f995266f34e9d8325c514a7684f513390f04e812504811888772e580045298",
+    "os": "windows",
+    "recipe_sha256": "923a7ef7ea6d9792a66669014f059f40af29e111b065f2ae6b0a6835d7f4e838",
+    "result": "hash-match",
+    "run_attempt": 1,
+    "run_id": 53014870619,
+    "rva": "0x117b270",
+    "schema": 2,
+    "source_sha256": "1c87abc0804335a6462d2899176e53d87af2dbdf0b50221af16ebcd42bdb53af",
+    "status": "pass",
+    "symbols": [
+      "??_GFxDelegate@@UEAAPEAXI@Z"
+    ],
+    "target": {
+      "extraction": "linked-reference-inference",
+      "layout_sha256": "f9da9c0814676873c92bfe2a8a3a1514d46cb716c0729516b7dda0f638b99b61",
+      "normalized_sha256": "c6f995266f34e9d8325c514a7684f513390f04e812504811888772e580045298",
+      "rva": 18330224,
+      "size": 125
+    },
+    "toolset": "MATCH",
+    "unit": "reconstruction/thirdparty/scaleform/FxDelegate_117b270.cpp",
+    "workflow": ".github/workflows/pr-check.yml"
+  },
+  "function_id": "sse-steam-1-7-104-0x117b270",
+  "match_record_schema": 2,
+  "matchers": [
+    {
+      "handle": "awarebayes"
+    },
+    {
+      "handle": "alphatech-development"
+    }
+  ],
+  "notes": [
+    "Second host: the pr-check hash job (target-hash commitments, no game bytes in CI); the first host's comparator report is verbatim."
+  ],
+  "recipe": {
+    "path": "reconstruction/recipes/msvc-19.16.27054-o2.json",
+    "sha256": "923a7ef7ea6d9792a66669014f059f40af29e111b065f2ae6b0a6835d7f4e838"
+  },
+  "reproduction": "Compile with the pinned recipe and compare with tools/verifier/attempt on a registered first host; the second host is the pr-check.yml hash job of the recorded run, which compiles the same source and checks the published target hashes.",
+  "runs": [
+    {
+      "compared_on": "homelab-wine",
+      "compiled_on": "homelab-wine",
+      "report": {
+        "acceptance": "not-evaluated",
+        "candidate": {
+          "code_section_sha256": "5696c1a990308bffd15e9c31aa72ed2ad818aa45250e8730c394ad3c1a3d94b8",
+          "code_sections": 1,
+          "object_sha256": "41ebc0749b326c9acd74deba93800f3cb9131110af0dd7f33d937cf50dd2c22c"
+        },
+        "comparator": {
+          "source_sha256": "6bf71d89b21ea1da2659302269501becec45984942f017f52a1b71d339d08e46",
+          "version": "0.6.1-runtime"
+        },
+        "contract_version": 2,
+        "coverage": {
+          "aliases_declared": [],
+          "code_bytes_by_reference": 20,
+          "code_bytes_exact": 105,
+          "code_bytes_total": 125,
+          "eh": {
+            "bytes": 76,
+            "handlers": {
+              "__CxxFrameHandler3": 1
+            },
+            "int_fields": 8,
+            "ref_fields": 8,
+            "structures": {
+              "funcinfo": 1,
+              "ip_to_state": 1,
+              "unwind_map_entry": 1
+            },
+            "type_names_compared": 0
+          },
+          "funclet_bytes_by_reference": 0,
+          "funclet_bytes_exact": 0,
+          "funclet_bytes_total": 0,
+          "funclet_end_evidence": {},
+          "funclet_ranges": [],
+          "funclet_sections": 0,
+          "relocations_by_type": {
+            "REL32": 5
+          },
+          "runtime_actions": [
+            {
+              "iat_rva": 24939104,
+              "import": "__std_terminate",
+              "module": "vcruntime140.dll",
+              "rva": 22714318,
+              "size": 6,
+              "symbol": "__std_terminate"
+            }
+          ],
+          "self_rva_fields": 0,
+          "unwind": "covered",
+          "unwind_bytes_exact": 12,
+          "unwind_chained_entries": 0,
+          "unwind_entries": 1
+        },
+        "detail": "all contract v2 checks passed",
+        "function": {
+          "build_id": "sse-steam-1-7-104",
+          "rva": 18330224,
+          "size": 125,
+          "symbol": "??_GFxDelegate@@UEAAPEAXI@Z"
+        },
+        "reason": "all-checks-passed",
+        "recipe": {
+          "compiler_binary_sha256": "5d118b3d66dd574616ea5be3b74d20793a4f37a0fa067cf09c52388a8c492e7e",
+          "compiler_version": "19.16.27054 for x64 (toolset dir 14.16.27023, VS 2017 15.9.85 manifest)",
+          "flags": [
+            "/nologo",
+            "/c",
+            "/O2",
+            "/MD",
+            "/GS-",
+            "/EHsc",
+            "/GR",
+            "/fp:precise",
+            "/Gy"
+          ],
+          "recipe_sha256": "923a7ef7ea6d9792a66669014f059f40af29e111b065f2ae6b0a6835d7f4e838"
+        },
+        "report_schema": 1,
+        "result": "pass",
+        "source": {
+          "path": "reconstruction/thirdparty/scaleform/FxDelegate_117b270.cpp",
+          "source_revision": "1c87abc0804335a6462d2899176e53d87af2dbdf0b50221af16ebcd42bdb53af"
+        },
+        "symbol_map_sha256": "49464674965159b60507db54ecf92dff9d601c2cfa49262b0d98f59aba066421",
+        "target": {
+          "expected_image_sha256": "846efccf0c1374d71f892907f46549560f2fcb0a75cb87a3eed438baa0f1402f",
+          "image_sha256": "846efccf0c1374d71f892907f46549560f2fcb0a75cb87a3eed438baa0f1402f"
+        },
+        "task_id": "sse-steam-1-7-104-0x117b270"
+      }
+    }
+  ],
+  "source": {
+    "compiled": "reconstruction/thirdparty/scaleform/FxDelegate_117b270.cpp",
+    "digest": "1c87abc0804335a6462d2899176e53d87af2dbdf0b50221af16ebcd42bdb53af",
+    "digest_method": "tu-sha256-v2",
+    "translation_unit": [
+      "reconstruction/bsscaleform/GMemoryHeap_3275ae0.h",
+      "reconstruction/thirdparty/scaleform/FxDelegate_117b270.cpp",
+      "reconstruction/thirdparty/scaleform/FxDelegate_117b270.h"
+    ]
+  },
+  "submitter": "awarebayes",
+  "symbol_map": {
+    "path": "reports/sse-steam-1-7-104/unit-symbols/49464674965159b60507db54ecf92dff9d601c2cfa49262b0d98f59aba066421.json",
+    "sha256": "49464674965159b60507db54ecf92dff9d601c2cfa49262b0d98f59aba066421"
+  },
+  "toolchain_pin": {
+    "path": "tools/verifier/pinned.sha256",
+    "sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf"
+  }
+}

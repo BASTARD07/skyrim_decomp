@@ -3,31 +3,14 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // GString, GString::~GString, GString::DataDesc, GString::DataDesc::Release, GString::DataDesc::capacity, GString::DataDesc::refCount, GMemoryHeap, GMemoryHeap::Free: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // GRefCountNTSImpl, GRefCountNTSImpl::Release: CRASHLOGGER_PDB(59818@2026.10.24)
-// gGlobalHeap, Slot01 through Slot11, block, GString::DescriptorWord, GString::DescriptorWord::desc, GString::DescriptorWord::bits, GString::descriptor, GString::kHeapTypeBits, GRefCountNTSImpl::unk00, ObjectRefd8fa70, ObjectRefd8fa70::object, NameObjectPaird8fa70, NameObjectPaird8fa70::name, NameObjectPaird8fa70::target, NameObjectEntryd8fa70, NameObjectEntryd8fa70::Clear, NameObjectEntryd8fa70::nextInChain, NameObjectEntryd8fa70::hashValue, NameObjectEntryd8fa70::pair, NameObjectEntryd8fa70::kEmptyChain: GUESS(low)
+// gGlobalHeap, block, GString::DescriptorWord, GString::DescriptorWord::desc, GString::DescriptorWord::bits, GString::descriptor, GString::kHeapTypeBits, GRefCountNTSImpl::unk00, ObjectRefd8fa70, ObjectRefd8fa70::object, NameObjectPaird8fa70, NameObjectPaird8fa70::name, NameObjectPaird8fa70::target, NameObjectEntryd8fa70, NameObjectEntryd8fa70::Clear, NameObjectEntryd8fa70::nextInChain, NameObjectEntryd8fa70::hashValue, NameObjectEntryd8fa70::pair, NameObjectEntryd8fa70::kEmptyChain: GUESS(low)
 // Adapted bodies: none known. The string destructor and the string data release follow, same shape, CharmedBaryon/CommonLibSSE-NG@b93280e src/RE/G/GString.cpp:84 and src/RE/G/GString.cpp:24 (MIT); those bodies were not opened.
 #pragma once
 
+#include "GMemoryHeap_908a10.h"
 #include <cstddef>
 #include <cstdint>
 #include <intrin.h>
-
-class GMemoryHeap
-{
-public:
-    virtual ~GMemoryHeap();          // 00
-    virtual void Slot01();           // 01
-    virtual void Slot02();           // 02
-    virtual void Slot03();           // 03
-    virtual void Slot04();           // 04
-    virtual void Slot05();           // 05
-    virtual void Slot06();           // 06
-    virtual void Slot07();           // 07
-    virtual void Slot08();           // 08
-    virtual void Slot09();           // 09
-    virtual void Slot10();           // 0A
-    virtual void Slot11();           // 0B
-    virtual void Free(void* block);  // 0C
-};
 
 extern GMemoryHeap* gGlobalHeap;
 

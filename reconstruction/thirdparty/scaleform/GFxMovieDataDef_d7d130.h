@@ -5,34 +5,15 @@
 // LoadTaskData::loadStatus, LoadTaskData::frameLoading, LoadTaskData::unkDC: CRASHLOGGER_PDB(59818@2026.10.24); loadStatus is read as signed here, as its compare needs
 // GRefCountImpl, GRefCountImpl::Release, GMemoryHeap, GMemoryHeap::Free, GPtr, GPtr::pObject: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // GFxResource::~GFxResource, GFxResource::refCount, GFxResource::pad0C, GFxResourceReport::~GFxResourceReport, GFxResourceKey::KeyInterface, KeyInterface::Slot00, KeyInterface::Slot01, KeyInterface::Release, GFxResourceKey::~GFxResourceKey, GFxResourceKey::pKeyInterface, GFxResourceKey::hKeyData, LoadTaskData::OnMovieDataDefRelease, LoadTaskData::unk00, GPtr::~GPtr, GPtr::operator->: GUESS(low)
-// GMemoryHeap::Slot01, GMemoryHeap::Slot02, GMemoryHeap::Slot03, GMemoryHeap::Slot04, GMemoryHeap::Slot05, GMemoryHeap::Slot06, GMemoryHeap::Slot07, GMemoryHeap::Slot08, GMemoryHeap::Slot09, GMemoryHeap::Slot0A, GMemoryHeap::Slot0B, g_globalHeap3275ae0, a_keyData, block, bytes: GUESS(low)
+// g_globalHeap3275ae0, a_keyData, block, bytes: GUESS(low)
 // Community source: CharmedBaryon/CommonLibSSE-NG@b93280e src/RE/G/GFxResourceKey.cpp:29 resembles GFxResourceKey::~GFxResourceKey (found by the origin check after drafting; nothing was adapted from it; MIT)
 #pragma once
 
+#include "../../bsscaleform/GMemoryHeap_3275ae0.h"
 #include <cstddef>
 #include <cstdint>
 
 void operator delete(void* block, std::size_t bytes) noexcept;
-
-class GMemoryHeap
-{
-public:
-    virtual ~GMemoryHeap();
-    virtual void Slot01();
-    virtual void Slot02();
-    virtual void Slot03();
-    virtual void Slot04();
-    virtual void Slot05();
-    virtual void Slot06();
-    virtual void Slot07();
-    virtual void Slot08();
-    virtual void Slot09();
-    virtual void Slot0A();
-    virtual void Slot0B();
-    // 0C
-    virtual void Free(void* block);
-};
-extern GMemoryHeap* g_globalHeap3275ae0;
 
 class GRefCountImpl
 {

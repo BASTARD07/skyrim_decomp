@@ -7,15 +7,4 @@
 // Adapted bodies: none
 #pragma once
 
-#include <cstddef>
-#include <cstdint>
-
-class GFxMovieRoot
-{
-public:
-    bool IsPaused() const;  // compared: 0xd4b690
-
-    std::uint8_t unk00[0x25E0];
-    std::uint32_t flags;
-};
-static_assert(offsetof(GFxMovieRoot, flags) == 0x25E0, "flags sits at 0x25E0");
+#include "GFxMovieRoot_d4b680.h"
