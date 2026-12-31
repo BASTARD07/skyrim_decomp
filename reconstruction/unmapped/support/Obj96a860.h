@@ -2,7 +2,10 @@
 // Code origin: original reconstruction with the adaptation below.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Adapted bodies: ResourceList96a860::Append combines the checked Add and moving PushBack in bscore/BSTArray_301750.h (MIT).
-// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140810000_d_f4.cpp:260 and :50 through bscore/BSTArray_301750.h, which also credits fo4-private@1b765c70 src/BSCore/BSTArray.h:332
+// BSTArray::PushBack: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); via BSTArray_301750.h
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140810000_d_f4.cpp:260 and :50 via that header
+// BSTArray::Add: SIBLING(fo4-private@1b765c70, author-permission); via BSTArray_301750.h and BSTArray_3aa130.h
+// Sibling source: fo4-private@1b765c70 src/BSCore/BSTArray.h:332 (indirect credit only)
 // Obj96a860, Function96a860, Requestfc8e80, Request427d10, Resources96a860, ResourceList96a860, Append, g_resources32584a0, TriHandle96a860, Options96a860, level, flagA, flagB, models, faces, others: STANDIN GUESS(low)
 // source, first, second, third, modelHandle, args, status, face, options, item, i: GUESS(low)
 // BGSHeadPart, TESModel, TESModelTri, GetModel, morphs, kRaceMorph, kChargenMorph, kDefaultMorph: labelled in BSFaceGenManager_432a20.h

@@ -10,14 +10,14 @@
 namespace
 {
     // Fetch the linked rooms of a portal, if present.
-    PortalLinkedRefData* PortalData(const ExtraDataListBase& list)
+    inline PortalLinkedRefData* PortalData(const ExtraDataListBase& list)
     {
         auto* record = list.Find<ExtraPortalRefData>();
         return record ? record->data : nullptr;
     }
 
     // Follow the room list only for non-master rooms with at least one link.
-    std::uint32_t AlternateRoom(ExtraDataListBase* list)
+    inline std::uint32_t AlternateRoom(ExtraDataListBase* list)
     {
         std::uint32_t result = 0;
         if (list->Find<ExtraRoomRefData>()) {

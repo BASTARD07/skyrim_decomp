@@ -14,13 +14,17 @@
 
 struct PortalLinkedRefData
 {
+    // Allocate the room links through the engine heap.
     static void* operator new(std::size_t n)
     {
         return MemoryManager::Instance().Allocate(n, 0, false);
     }
 
+    // Return the allocation on construction failure.
     static void operator delete(void* ptr) { MemoryManager::Instance().Deallocate(ptr, false); }
 
+    // Actual typed member from RE/E/ExtraPortalRefData.h (CommonLibSSE-NG).
+    // The two handles are indexed by portal side.
     ObjectRefHandle linkedRefs[2];
 };
 static_assert(sizeof(PortalLinkedRefData) == 8, "pair of handles");
@@ -81,5 +85,6 @@ __declspec(noinline) inline bool Resolve16b220(ObjectRefHandle& input, ObjectRef
 
 struct RefPtr16b220 : ObjectRefPtr
 {
+    // Resolve a handle and hold a reference for the lifetime of this pointer.
     explicit RefPtr16b220(ObjectRefHandle& handle) { Resolve16b220(handle, *this); }
 };
