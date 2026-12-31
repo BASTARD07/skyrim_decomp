@@ -5,7 +5,7 @@
 // 0xf1a500 Ownerf1a830::AddString
 // Adapted bodies: StoreHandle, from the cited function of momusdigital/fnv_decomp@2b07cb3e (CC0-1.0), as in gamebryo/nimain/NiGlobalStringTable_f1ab10.cpp of this project; FindString, after unmapped/support/FreeFunction_f1aa30.cpp of this project; NiTArray::AddFirstEmpty, after unmapped/support/Function_f1afd0.cpp of this project.
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e src/staging/blk_00a40000_o2.cpp:5022
-// Ownerf1a830::StoreHandle: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0); body only, as in gamebryo/nimain/NiGlobalStringTable_f1ab10.cpp
+// Ownerf1a830::StoreHandle: GUESS(low) SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0); the name is our own, the body is adapted from the sibling
 #include "Ownerf1a830_f1a500.h"
 
 // Places the handle in a free slot, growing the array when every slot is full.
