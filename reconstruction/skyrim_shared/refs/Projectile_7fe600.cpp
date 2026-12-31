@@ -4,7 +4,7 @@
 // Recipe: reconstruction/recipes/o2-fpfast-root-includes.json
 // 0x7fe600 Projectile::SetLaunchVelocity7fe600
 // CI hash: 0x7fe600 ?SetLaunchVelocity7fe600@Projectile@@QEAAXXZ
-// Adapted bodies: none
+// Adapted bodies: none in this file. GetShooter is in Projectile_7e1e60.h, credited there.
 // baseSpeed, poweredSpeed, launchSpeed, pitch, horizontal, vertical, headingSine, headingCosine, parts, owner, carried: GUESS(low)
 #include "Projectile_7fe600.h"
 
@@ -14,7 +14,7 @@
 // along the player's own movement over the ground, except during a kill camera.
 void Projectile::SetLaunchVelocity7fe600()
 {
-    const float    baseSpeed = data.objectReference->data.speed;
+    const float    baseSpeed = GetBaseProjectile()->data.speed;
     const float    poweredSpeed = GetPowerSpeedMult() * baseSpeed;
     const float    launchSpeed = GetWeaponSpeedMult() * poweredSpeed * speedMult;
     const float    pitch = -data.angle.x;

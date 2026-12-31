@@ -11,6 +11,8 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141240000_5_o2.cpp:461 resembles NiPoint2::operator= (found by the origin check after drafting; not opened while drafting; nothing was adapted from it; CC0-1.0)
 #pragma once
 
+#include "../../gamebryo/nimain/NiPoint3_fe54f0.h"
+
 #include <cstddef>
 #include <cstdint>
 
@@ -27,14 +29,6 @@ struct NiPoint2
 
     float x;
     float y;
-};
-
-// A point in the world.
-struct NiPoint3
-{
-    float x;
-    float y;
-    float z;
 };
 
 // A color with its alpha.
