@@ -14,11 +14,11 @@ void Function15e2d80()
 {
     Function15e3340();
     g_enablers369ae50.Add(MakeHandlerEnabler(
-        static_cast<MarketplaceEvent::MARKETPLACE_EVENT_TYPE>(2), &Function15e2170, 2U));
+        MarketplaceEvent::kEvent_2, &Function15e2170, 2U));
     g_enablers369ae50.Add(MakeHandlerEnabler(
         static_cast<MarketplaceEvent::MARKETPLACE_EVENT_TYPE>(3), &OnEvent15e2230, 2U));
     g_enablers369ae50.Add(MakeHandlerEnabler(
-        static_cast<MarketplaceEvent::MARKETPLACE_EVENT_TYPE>(5), &Function15e21f0, 2U));
+        MarketplaceEvent::kEvent_5, &Function15e21f0, 2U));
     g_enablers369ae50.Add(MakeHandlerEnabler(
         static_cast<MarketplaceEvent::MARKETPLACE_EVENT_TYPE>(6), &OnContentDone, 2U));
     g_enablers369ae50.Add(MakeHandlerEnabler(
