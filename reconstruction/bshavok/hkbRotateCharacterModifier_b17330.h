@@ -11,8 +11,10 @@
 // tracks, unk00, unk14: GUESS(low)
 // a_context, a_output, a_worldFromModel, a_modelUp, a_trackData, trackData: GUESS(low)
 // g_timerName19e4c78, g_timerEnd19c09c0: GUESS(low); strings in the image, named by address
-// hkbCharacter, hkVector4, hkTimerSplitList, hkReferencedObject: from hkbCharacter_b17330.h, hkVector4.h and hkpWorld_b5a190.h, labelled there
+// hkbCharacter, hkVector4, hkTimerSplitList, hkReferencedObject: from bshavok/hkbCharacter_b17330.h, hkVector4.h and hkpWorld_b5a190.h, labelled there
 #pragma once
+
+#include "hkbContext.h"
 
 #include <cstddef>
 #include <cstdint>
@@ -23,12 +25,6 @@
 
 extern const char g_timerName19e4c78[];
 extern const char g_timerEnd19c09c0[];
-
-class hkbContext
-{
-public:
-    hkbCharacter* character;  // 00
-};
 
 // The start of a block of animation tracks; the data of the first track sits unk14 bytes into the block.
 struct Tracks_b17330

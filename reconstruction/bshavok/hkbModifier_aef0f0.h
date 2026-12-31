@@ -1,4 +1,4 @@
-// Source exposure: mixed (the pinned image listing and its run-time type information; CommonLibSSE-NG declarations; through hkPointerMap_acaf10.h, hkbBehaviorGraph_acaf10.h, hkpCdBody_b3fce0.h, the sources named there).
+// Source exposure: mixed (the pinned image listing and its run-time type information; CommonLibSSE-NG declarations; through bshavok/hkPointerMap_acaf10.h, hkbBehaviorGraph_acaf10.h, hkpCdBody_b3fce0.h, the sources named there).
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // hkbModifier: EXE_RTTI STANDIN; only what these functions need is declared
@@ -9,16 +9,13 @@
 // Bases left out: hkbModifier (hkbNode, hkbBindable)
 #pragma once
 
+#include "hkbContext.h"
+
 #include <cstddef>
 #include <cstdint>
 
 #include "hkbBehaviorGraph_acaf10.h"
 
-class hkbContext
-{
-public:
-    hkbCharacter* character;  // 00
-};
 struct hkbEvent
 {
     std::int32_t id;       // 00
