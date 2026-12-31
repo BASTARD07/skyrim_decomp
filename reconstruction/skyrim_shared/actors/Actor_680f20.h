@@ -16,6 +16,7 @@
 // locType, rad, PackageLocation::data: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 #pragma once
 
+#include "PACKAGE_DATA_67fd10.h"
 #include <cstddef>
 #include <cstdint>
 
@@ -37,18 +38,6 @@ public:
     void*         data;     // 10
 };
 static_assert(sizeof(PackageLocation) == 0x18, "PackageLocation size");
-
-struct PACKAGE_DATA
-{
-    std::uint32_t packFlags;             // 00
-    std::uint8_t packType;               // 04
-    std::uint8_t interruptOverrideType;  // 05
-    std::uint8_t maxSpeed;               // 06
-    std::uint8_t unk07;                  // 07
-    std::uint16_t foBehaviorFlags;       // 08
-    std::uint16_t packageSpecificFlags;  // 0A
-};
-static_assert(sizeof(PACKAGE_DATA) == 0xC, "PACKAGE_DATA size");
 
 class TESPackage
 {

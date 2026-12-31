@@ -1,7 +1,8 @@
 // Source exposure: mixed (pinned image listing and RTTI, community declarations, CrashLogger PDB, the 2013 linker map of this game, momusdigital/fnv_decomp@2b07cb3e, momusdigital/f4_decomp@ac7151ed and included headers).
-// Code origin: original reconstruction from the pinned image listing, with adapted bodies as listed below; names and layouts as labelled in Actor_6a1630.h
+// Code origin: reconstruction from the pinned image listing, with adapted bodies as listed below; names and layouts as labelled in Actor_6a1630.h
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// Adapted bodies: BSTSmartPointerIntrusiveRefCount and BSTSmartPointer, from the merged bscore/BSTSmartPointer_739a40.h; that header has no converting constructor and an implicit copy constructor, so the class is declared here with both constructors as the 2013 map has them
+// Adapted bodies: BSTSmartPointer and the draft of BSTSmartPointerIntrusiveRefCount from bscore/BSTSmartPointer_739a40.h. This copy constructor is explicit and the template constructor accepts other pointer types.
+// BSTSmartPointerIntrusiveRefCount: the compiled reference counting is in skyrim_shared/pathfinding/BSTSmartPointerIntrusiveRefCount_68e150.h, credited there.
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e src/fallout/ai/mobileobject.cpp:4798 (StopCurrentDialogue, the same step of an earlier game; read after drafting, only the name RunResultScript is used here)
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e src/fallout/ai/highprocess.cpp:11209 (NextResponse, name only)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140da0000_8_f4.cpp:868 (Actor::StopCurrentDialogue, the same routine of a later game; read after the body here matched; only the split into the accessor Actor::IsTalkingToPlayer was prompted by it)
@@ -9,8 +10,6 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140d90000_8_f4.cpp:533 (Actor::GetHeadingTarget, declaration)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_142b70000_3_f4.cpp:318 (fAIWaitingforScriptCallback, the name only)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1401f0000_b_f4.cpp:275 resembles TESObjectREFR::AsActor (not opened while drafting; nothing was adapted from it; CC0-1.0)
-// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_140015830.cpp:110 resembles BSTSmartPointerIntrusiveRefCount::Acquire (not opened while drafting; nothing was adapted from it; CC0-1.0)
-// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140620000_3_f4.cpp:100 resembles BSTSmartPointerIntrusiveRefCount::Release (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_140015830.cpp:134 resembles BSTSmartPointer::BSTSmartPointer (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_1401fe3e0.cpp:92 resembles BSTSmartPointer::BSTSmartPointer (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140fe0000_8_f4.cpp:504 resembles BSTSmartPointer::~BSTSmartPointer (not opened while drafting; nothing was adapted from it; CC0-1.0)
@@ -33,7 +32,8 @@
 // TOPIC_INFO_RESULT_SCRIPT, TOPIC_INFO_RESULT_SCRIPT_BEGIN, TOPIC_INFO_RESULT_SCRIPT_END, DialogueItem::RunResult, AIProcess::ClearLipAnim, Actor::GetHeadingTarget: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // fAIWaitingforScriptCallback: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0) OBSERVED; the image stores the same name with this object
 // DialogueItem::NextResponse, TESTopicInfo::RunResultScript: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0)
-// AIProcess::IsTalkingToPlayer, Actor::IsTalkingToPlayer, SetGreetingPlayer: GUESS(low); as in the unit of the same callees, skyrim/ai/ActorProcess_6f5120.h
+// AIProcess::IsTalkingToPlayer, SetGreetingPlayer: GUESS(low); the method names on ActorProcess in skyrim/ai/ActorProcess_6f5120.h
+// Actor::IsTalkingToPlayer: GUESS(low); forwards the query to the process
 // ActorHandle, ObjectRefHandle, ActorHandlePtr, ObjectRefHandlePtr: GUESS(low); local names for the shared handle and smart pointers
 // AsActor, GetActorHandle, IsVoiceTimeOver, GetResponse, GetCurrentDialogueItem, RemoveSubtitle: GUESS(low); roles inferred from use
 // Function<address>, Slot<number>, unk<offset>, g_<name><address>: GUESS(low)
@@ -46,6 +46,9 @@
 // BSPointerHandle, BSHandleRefObject, GetHandle: from skyrim_shared/refs/BSPointerHandle_5e4540.h; TESForm, FormType: from skyrim_shared/forms/TESForm_2e1810.h; BSIntrusiveRefCounted: from bscore/BSIntrusiveRefCounted.h; SettingT: from bsmain/Setting_86b5d0.h; labelled there
 #pragma once
 
+#include "ActorValueOwner_675110.h"
+#include "IPostAnimationChannelUpdateFunctor_73c5c0.h"
+#include "MagicTarget_73c5c0.h"
 #include <cstddef>
 #include <cstdint>
 #include <intrin.h>
@@ -402,24 +405,7 @@ public:
 static_assert(offsetof(TESObjectREFR, extraList) == 0x70, "TESObjectREFR::extraList offset");
 static_assert(sizeof(TESObjectREFR) == 0xA0, "TESObjectREFR size");
 
-class MagicTarget
-{
-public:
-    virtual ~MagicTarget();  // 00
-
-    void*         postUpdateDispelList;  // 08
-    std::uint8_t  flags;                 // 10
-    std::uint8_t  unk11;                 // 11
-    std::uint16_t unk12;                 // 12
-    std::uint32_t unk14;                 // 14
-};
 static_assert(sizeof(MagicTarget) == 0x18, "MagicTarget size");
-
-class ActorValueOwner
-{
-public:
-    virtual ~ActorValueOwner();  // 00
-};
 
 class ActorState
 {
@@ -430,12 +416,6 @@ public:
     std::uint32_t actorState2;  // 0C
 };
 static_assert(sizeof(ActorState) == 0x10, "ActorState size");
-
-class IPostAnimationChannelUpdateFunctor
-{
-public:
-    virtual ~IPostAnimationChannelUpdateFunctor();  // 00
-};
 
 class Actor :
     public TESObjectREFR,                              // 000

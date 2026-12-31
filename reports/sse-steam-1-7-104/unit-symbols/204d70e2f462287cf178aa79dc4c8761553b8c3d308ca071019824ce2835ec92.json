@@ -1,0 +1,78 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "?IsOfferEnough758680@PlayerCharacter@@QEAA_NPEAVActor@@I@Z": {
+      "rva": 7702144,
+      "size": 174
+    },
+    "?g_offerBase209f3f8@@3HA": {
+      "rva": 34206712,
+      "size": null
+    },
+    "?g_offerScale209f410@@3MA": {
+      "rva": 34206736,
+      "size": null
+    },
+    "?GetRelationshipLevel@BGSRelationship@@SAHPEAVTESNPC@@0@Z": {
+      "rva": 3821056,
+      "size": null
+    },
+    "?g_rankThreshold209a548@@3PAHA": {
+      "rva": 34186568,
+      "size": null
+    },
+    "?GetActorBase@Actor@@QEAAPEAVTESNPC@@XZ": {
+      "rva": 6937808,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "?IsOfferEnough758680@PlayerCharacter@@QEAA_NPEAVActor@@I@Z",
+        "rva": "0x758680",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_offerBase209f3f8@@3HA",
+        "rva": "0x209f3f8",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_offerScale209f410@@3MA",
+        "rva": "0x209f410",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?GetRelationshipLevel@BGSRelationship@@SAHPEAVTESNPC@@0@Z",
+        "rva": "0x3a4e00",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_rankThreshold209a548@@3PAHA",
+        "rva": "0x209a548",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?GetActorBase@Actor@@QEAAPEAVTESNPC@@XZ",
+        "rva": "0x69dcd0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

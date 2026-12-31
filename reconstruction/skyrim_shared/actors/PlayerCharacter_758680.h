@@ -1,27 +1,21 @@
-// Source exposure: mixed (CrashLogger PDB names; the pinned image listing).
-// Code origin: original; the listing and CrashLogger PDB names only
-// SPDX-License-Identifier: CC0-1.0
+// Source exposure: mixed (CrashLogger PDB names, community declarations and the pinned image listing).
+// Code origin: original; the listing, CrashLogger PDB names and community declarations
+// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
+// The original contributions to this file are CC0-1.0.
 // PlayerCharacter, Character, Actor, TESNPC: EXE_RTTI
 // BGSRelationship, BGSRelationship::GetRelationshipLevel: CRASHLOGGER_PDB(59818@2026.10.24)
-// PlayerCharacter::IsOfferEnough758680, Actor::GetBaseNPC69dcd0, g_offerBase209f3f8, g_offerScale209f410, g_rankThreshold209a548, other, amount, otherNPC, offered, result: GUESS(low)
+// PlayerCharacter::IsOfferEnough758680, g_offerBase209f3f8, g_offerScale209f410, g_rankThreshold209a548, other, amount, otherNPC, offered, result: GUESS(low)
+// Actor::GetBaseNPC69dcd0: GUESS(low); for the draft of this unit
+// Actor::GetActorBase: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through skyrim_shared/actors/Actor_6d32c0.h, callee at 0x69dcd0
 #pragma once
 
+#include "Actor_6d32c0.h"
 #include <cstdint>
-
-class TESNPC
-{
-};
 
 class BGSRelationship
 {
 public:
     static std::int32_t GetRelationshipLevel(TESNPC* first, TESNPC* second);
-};
-
-class Actor
-{
-public:
-    TESNPC* GetBaseNPC69dcd0();
 };
 
 class Character : public Actor

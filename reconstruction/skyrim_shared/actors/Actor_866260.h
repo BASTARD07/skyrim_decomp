@@ -6,7 +6,7 @@
 // Actor::IsOnMount, Actor::GetMount: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) CRASHLOGGER_PDB(59818@2026.10.24)
 // Actor::RequestLOS: CRASHLOGGER_PDB(59818@2026.10.24); the database has it on Character, the actor class derived from this one
 // Actor::FindAttackTarget: GUESS(low); name from use
-// OBJ_REFR, TESObjectREFR, MagicTarget, ActorValueOwner, IMovementInterface, IMovementState, ActorState, IPostAnimationChannelUpdateFunctor, Actor: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views, laid out as in the merged bsscript/Actor_6c5220.h, which does not declare the callees used here
+// OBJ_REFR, TESObjectREFR, MagicTarget, ActorValueOwner, IMovementInterface, IMovementState, ActorState, IPostAnimationChannelUpdateFunctor, Actor: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views, laid out as in the merged bsscript/Actor_6c5220.h, which omits IsOnMount, GetMount and RequestLOS
 // BaseExtraList: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through skyrim_shared/extradata/ExtraDataList_2ff700.h
 // ExtraDataList: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through skyrim_shared/extradata/ExtraDataList_2ff700.h
 // IAnimationGraphManagerHolder: EXE_RTTI STANDIN; through gamebryo/nianimation/IAnimationGraphManagerHolder_194880.h
@@ -30,6 +30,8 @@
 // Setting::Data::f, Setting::data: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through skyrim/ai/combat/Setting.h
 #pragma once
 
+#include "IPostAnimationChannelUpdateFunctor_73c5c0.h"
+#include "ActorValueOwner_675110.h"
 #include <cstddef>
 #include <cstdint>
 
@@ -131,13 +133,6 @@ public:
 };
 static_assert(sizeof(MagicTarget) == 0x18, "MagicTarget size");
 
-// Partial view: the virtual functions after the destructor are left out.
-class ActorValueOwner
-{
-public:
-    virtual ~ActorValueOwner();  // 00
-};
-
 struct IMovementInterface
 {
     virtual ~IMovementInterface();  // 00
@@ -156,13 +151,6 @@ public:
     std::uint32_t actorState2;  // 0C
 };
 static_assert(sizeof(ActorState) == 0x10, "ActorState size");
-
-// Partial view: the virtual functions after the destructor are left out.
-class IPostAnimationChannelUpdateFunctor
-{
-public:
-    virtual ~IPostAnimationChannelUpdateFunctor();  // 00
-};
 
 // Partial view: the members up to the combat target.
 class Actor :

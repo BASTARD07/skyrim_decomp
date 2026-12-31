@@ -16,6 +16,7 @@
 // PackageTarget::unk14: GUESS(low)
 #pragma once
 
+#include "PACKAGE_DATA_67fd10.h"
 #include <cstddef>
 #include <cstdint>
 class TESObjectREFR;
@@ -55,18 +56,6 @@ public:
     std::uint32_t unk14;     // 14
 };
 static_assert(sizeof(PackageTarget) == 0x18, "PackageTarget size");
-
-struct PACKAGE_DATA
-{
-    std::uint32_t packFlags;             // 00
-    std::uint8_t packType;               // 04
-    std::uint8_t interruptOverrideType;  // 05
-    std::uint8_t maxSpeed;               // 06
-    std::uint8_t unk07;                  // 07
-    std::uint16_t foBehaviorFlags;       // 08
-    std::uint16_t packageSpecificFlags;  // 0A
-};
-static_assert(sizeof(PACKAGE_DATA) == 0xC, "PACKAGE_DATA size");
 
 class TESPackage
 {
