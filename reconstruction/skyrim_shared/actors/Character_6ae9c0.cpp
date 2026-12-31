@@ -1,8 +1,8 @@
-// Source exposure: mixed (the pinned image listing; community declarations; names in merged units of this repository; CrashLogger PDB names; the Fallout 3, Fallout 4 and New Vegas sibling decompilations only as resemblances the origin check reports, not opened).
+// Source exposure: mixed (CrashLogger PDB names, the pinned image, community declarations, Fallout 3 and New Vegas sibling resemblances, public Fallout 4 sibling helpers).
 // Code origin: original reconstruction from the pinned image listing; names as labelled in the header.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // 0x6ae9c0 Character::Function6ae9c0
-// Adapted bodies: none known. The origin check reports BSHandleRefObject::DecRefCount as similar to momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140020000_3_o2.cpp:828 and NiPointer::~NiPointer as similar to momusdigital/fnv_decomp@2b07cb3e src/bsmenu/debugtext_ob1_variant.cpp:1535, momusdigital/f3_decomp@f5bac1b5 src/bssystem/archive.cpp:2513 and momusdigital/f4_decomp@ac7151ed src/f4global/f4g_140343840.cpp:48 (CC0-1.0); those files were not opened while drafting; nothing was adapted from them.
+// Adapted bodies: The local BSHandleRefObject::DecRefCount resembles the Fallout 4 sibling body cited in the unit header. gamebryo/nimain/NiPointer_194880.h supplies the NiPointer constructors, assignments and destructor adapted from the public Fallout 4 sibling.
 // previous, flying, state, controller, world, flagged, rider, angle, startsFlying, stopsFlying: GUESS(low); local names
 #include "Character_6ae9c0.h"
 
