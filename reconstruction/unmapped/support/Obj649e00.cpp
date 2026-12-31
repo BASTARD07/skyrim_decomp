@@ -46,7 +46,7 @@ void Obj649e00::Function649e00(int status, std::int64_t handle, const BSTArray<B
                 break;
             }
             if (callback) {
-                const char* name = requests[index].second._data ? requests[index].second._data : g_empty1b58020;
+                const char* name = requests[index].Second();
                 callback(result, name);
             }
         }
