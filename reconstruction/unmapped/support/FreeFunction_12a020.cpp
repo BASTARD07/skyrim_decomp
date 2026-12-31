@@ -65,8 +65,17 @@ static inline void InsertEntry_12a020(std::int32_t a_key, Entry_12a020* a_node)
 void Function12a020(std::int32_t a_key, std::function<void()> a_callback, std::int32_t a_priority, std::uint64_t a_owner)
 {
     if (g_enabled_12a020) {
-        if (Function129ee0(a_key, a_owner)) {
-            return;
+        for (std::uint32_t i = 0u; i < g_entries_12a020.QSize(); ++i) {
+            Entry_12a020* entry = g_entries_12a020[i];
+            if (a_key == entry->key) {
+                while (entry != nullptr) {
+                    if (entry->owner == a_owner) {
+                        return;
+                    }
+                    entry = entry->next;
+                }
+                break;
+            }
         }
 
         Entry_12a020* const node = new Entry_12a020(a_key, a_callback, a_priority, a_owner);
