@@ -13,7 +13,6 @@
 // firstPage, lastPage, usedInPage, pageSize, unk18 to unkB0: GUESS(low); the page list as in the merged GFxShapeNoStyles.h
 // The hierarchy is shortened: the community headers have GFxShapeBaseCharacterDef between GFxCharacterDef and GFxShapeCharacterDef, and
 // GFxShapeNoStyles between the two shapes; the count of GFxResource stands in a base of its own here.
-// The merged headers of the two shapes cannot be included together: each declares a GFxShapeBase of its own.
 #pragma once
 
 #include "../../bsscaleform/GMemoryHeap_3275ae0.h"
