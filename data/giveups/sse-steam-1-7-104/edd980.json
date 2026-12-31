@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0xedd980",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "Tried a fixed-axis error helper, local residuals, reordered products and explicitly clamped angle calculation."
+      ],
+      "still_differs": "The local residuals give the expected length but normalization and sign tests use different registers.",
+      "suspected_cause": "The lifetime of the three axis components may depend on the original vector abstraction.",
+      "best_similarity": 62.92,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

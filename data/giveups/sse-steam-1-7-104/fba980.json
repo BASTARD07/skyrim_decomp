@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0xfba980",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "Compared loop and aggregate transposes, a separate result argument and named inverse translation components."
+      ],
+      "still_differs": "The aggregate transpose improved agreement but left different temporary storage and vector shuffles.",
+      "suspected_cause": "The original transpose and composition likely use different intermediate objects or an inlined transform helper.",
+      "best_similarity": 33.3,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}
