@@ -12,5 +12,6 @@
 #include "Record39cf60_39cf60.h"
 #include "BSTArray_39cb90.h"
 
-// noinline: compared callee 0x39ee30, the resize of this array, which unmapped/support/ResizeArray_29e120.cpp compiles.
+// noinline: compared callee 0x39ee30; BGSRagdoll::Load (0x39e0a0) calls it there too. unmapped/support/ResizeArray_29e120.cpp compiles it
+// with an element of its own that also has start values; Data39d390 leaves those out.
 extern template bool BSTArray<Data39d390>::SetSize(std::uint32_t);  // callee at 0x39ee30

@@ -82,7 +82,7 @@ public:
         return true;
     }
 
-    CombatNavmeshSearch* search;  // 00
+    CombatNavmeshSearch* search;  // 00, set by the merged constructor 0x8bd370; the empty Init of the base class does not set it
     NiPoint3 goalPosition;        // 08
 };
 static_assert(offsetof(CombatPathingGoalPolicyExitWater, goalPosition) == 0x08, "exit-water goal offset");

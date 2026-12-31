@@ -8,7 +8,8 @@
 
 // Compares the fixed string with the slice, stopping at a difference, a terminator or either limit.
 // NOTE: original reads the first character of the fixed string even when its length is zero, unless the slice is empty. If
-// it matches and is no terminator, the count wraps and only a difference, a terminator or the end of the slice stops it.
+// it matches, is no terminator and the slice has more, the count wraps, and only a difference, a terminator or the end of
+// the slice stops the reading.
 bool FixedWideString::IsLessThanBounded(const WideStringSlice* a_rhs) const
 {
     std::size_t rightRemaining = a_rhs->length;

@@ -9,7 +9,7 @@
 template <>
 bool TaskMap::MapInterface::Find(std::uint32_t a_bucket, const std::int64_t& a_key)
 {
-    MapLink* head = &map->buckets[a_bucket];
+    MapLink* head = &map->unk18[a_bucket];
     for (;;) {
         previous = head;
         current = *previous;

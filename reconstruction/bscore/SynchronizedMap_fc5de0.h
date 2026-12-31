@@ -8,7 +8,7 @@
 // SynchronizedMap, BSTask, NiPointer: EXE_RTTI STANDIN; the class is named SynchronizedMap<__int64, NiPointer<BSTask>> in the type information
 // ScanForDeletedNodes, GetNextDelete, SetNextDelete, GetMaxThreads: SYMBOLS(tesv-2013-map); the names the merged queue header gives the same steps
 // MapNode, MapInterface: GUESS(low) STANDIN; a node of the map and the access of one thread to it
-// kHazardsPerThread, Slot02..Slot09, hazardPointers, unk10, buckets, a_currentKey, deleteBatchSize, interfaceManager, key, value, nextDelete, next, map, deletedNodes, deletedCount, references, unk0C, object, held, remaining, sharedHazards: GUESS(low)
+// kHazardsPerThread, Slot02..Slot09, hazardPointers, unk10, unk18, a_currentKey, deleteBatchSize, interfaceManager, key, value, nextDelete, next, map, deletedNodes, deletedCount, references, unk0C, object, held, remaining, sharedHazards: GUESS(low)
 // hazardCount, hazardBytes, buffer, hazards, keptNodes, keptCount, node, inUse, i, context, a_key, a_node, a_index: GUESS(low)
 // HazardSlot, kNextHazard, kCurrentHazard, kPreviousHazard, PublishHazard, SetPredecessor, a_slot, a_predecessor: GUESS(low)
 // MapLink, GetNode, GetBits, SetMarked, CompareAndSwap, kMark, bits, Find, Remove, DeleteNode, ClearHazards, previous, current, Slot0A..Slot0F, a_object, a_marked, a_link, a_new, a_old, a_bucket, replaced, unmarked, marked, removed: GUESS(low)
@@ -236,7 +236,7 @@ public:
     // volatile: threads share the map without a lock, and the merged queue header declares the same member volatile
     MapNode** volatile hazardPointers;                               // 08
     std::uint64_t unk10;                                             // 10
-    MapLink* buckets;                                                // 18
+    MapLink* unk18;                                                  // 18, guess: the first link of every bucket
     std::uint32_t deleteBatchSize;                                   // 20
     ThreadSpecificInterfaceManager<MapInterface>* interfaceManager;  // 28
 };
