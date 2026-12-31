@@ -3593,12 +3593,6 @@
       "window": true
     },
     {
-      "rva": 2210976,
-      "size": 163,
-      "extent_source": "local-function-table",
-      "window": true
-    },
-    {
       "rva": 2211296,
       "size": 437,
       "extent_source": "local-function-table",
@@ -3705,12 +3699,6 @@
     {
       "rva": 2244592,
       "size": 246,
-      "extent_source": "local-function-table",
-      "window": true
-    },
-    {
-      "rva": 2251872,
-      "size": 189,
       "extent_source": "local-function-table",
       "window": true
     },
@@ -4848,13 +4836,6 @@
     {
       "rva": 2727072,
       "size": 1064,
-      "extent_source": "local-function-table",
-      "class": "BGSLocation",
-      "window": true
-    },
-    {
-      "rva": 2729712,
-      "size": 83,
       "extent_source": "local-function-table",
       "class": "BGSLocation",
       "window": true
@@ -11674,12 +11655,6 @@
       "window": true
     },
     {
-      "rva": 5316896,
-      "size": 526,
-      "extent_source": "local-function-table",
-      "window": true
-    },
-    {
       "rva": 5322720,
       "size": 1144,
       "extent_source": "local-function-table",
@@ -13200,12 +13175,6 @@
     {
       "rva": 5880256,
       "size": 364,
-      "extent_source": "local-function-table",
-      "window": true
-    },
-    {
-      "rva": 5886000,
-      "size": 537,
       "extent_source": "local-function-table",
       "window": true
     },
@@ -17875,12 +17844,6 @@
       "window": true
     },
     {
-      "rva": 7776160,
-      "size": 1064,
-      "extent_source": "local-function-table",
-      "window": true
-    },
-    {
       "rva": 7807616,
       "size": 154,
       "extent_source": "local-function-table",
@@ -18997,6 +18960,46 @@
       "size": 150,
       "extent_source": "local-function-table",
       "class": "ConeProjectile",
+      "window": true
+    },
+    {
+      "rva": 8265152,
+      "size": 138,
+      "extent_source": "local-function-table",
+      "class": "ConeProjectile",
+      "window": true
+    },
+    {
+      "rva": 8265888,
+      "size": 1835,
+      "extent_source": "local-function-table",
+      "class": "ConeProjectile",
+      "window": true
+    },
+    {
+      "rva": 8268064,
+      "size": 849,
+      "extent_source": "local-function-table",
+      "class": "ConeProjectile",
+      "window": true
+    },
+    {
+      "rva": 8269392,
+      "size": 1183,
+      "extent_source": "local-function-table",
+      "class": "ConeProjectile",
+      "window": true
+    },
+    {
+      "rva": 8271376,
+      "size": 249,
+      "extent_source": "local-function-table",
+      "window": true
+    },
+    {
+      "rva": 8271632,
+      "size": 219,
+      "extent_source": "local-function-table",
       "window": true
     }
   ]

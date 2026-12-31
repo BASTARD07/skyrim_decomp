@@ -1,26 +1,5 @@
 {
  "facts": {
-  "0x4678e0": {
-   "crashlogger": {
-    "convention": "fastcall",
-    "label": "CRASHLOGGER_PDB(59818@2026.10.24)",
-    "name": "BGSProcedureEscortExecState::vfunc_1",
-    "prototype": "IMemoryHeap*(void)",
-    "size": 300
-   }
-  },
-  "0x4683b0": {
-   "crashlogger": {
-    "label": "CRASHLOGGER_PDB(59818@2026.10.24)",
-    "size": 1360
-   }
-  },
-  "0x468a20": {
-   "crashlogger": {
-    "label": "CRASHLOGGER_PDB(59818@2026.10.24)",
-    "size": 1059
-   }
-  },
   "0x468e50": {
    "crashlogger": {
     "label": "CRASHLOGGER_PDB(59818@2026.10.24)",
@@ -1671,12 +1650,6 @@
     "size": 442
    }
   },
-  "0x512120": {
-   "crashlogger": {
-    "label": "CRASHLOGGER_PDB(59818@2026.10.24)",
-    "size": 526
-   }
-  },
   "0x5137e0": {
    "crashlogger": {
     "label": "CRASHLOGGER_PDB(59818@2026.10.24)",
@@ -3227,12 +3200,6 @@
    "crashlogger": {
     "label": "CRASHLOGGER_PDB(59818@2026.10.24)",
     "size": 364
-   }
-  },
-  "0x59d030": {
-   "crashlogger": {
-    "label": "CRASHLOGGER_PDB(59818@2026.10.24)",
-    "size": 537
    }
   },
   "0x59d3d0": {
@@ -7905,12 +7872,6 @@
     "size": 161
    }
   },
-  "0x76a7a0": {
-   "crashlogger": {
-    "label": "CRASHLOGGER_PDB(59818@2026.10.24)",
-    "size": 1064
-   }
-  },
   "0x772280": {
    "crashlogger": {
     "label": "CRASHLOGGER_PDB(59818@2026.10.24)",
@@ -9519,6 +9480,45 @@
     "label": "CRASHLOGGER_PDB(59818@2026.10.24)",
     "name": "Projectile::AddImpact",
     "size": 1450
+   }
+  },
+  "0x8009c0": {
+   "crashlogger": {
+    "convention": "thiscall",
+    "label": "CRASHLOGGER_PDB(59818@2026.10.24)",
+    "name": "hkBufferedStreamWriter::Func1",
+    "prototype": "void (hkpWorldExtension*)",
+    "size": 1067
+   }
+  },
+  "0x800e00": {
+   "crashlogger": {
+    "label": "CRASHLOGGER_PDB(59818@2026.10.24)",
+    "size": 686
+   }
+  },
+  "0x801310": {
+   "crashlogger": {
+    "label": "CRASHLOGGER_PDB(59818@2026.10.24)",
+    "size": 490
+   }
+  },
+  "0x801650": {
+   "crashlogger": {
+    "label": "CRASHLOGGER_PDB(59818@2026.10.24)",
+    "size": 265
+   }
+  },
+  "0x801a50": {
+   "crashlogger": {
+    "label": "CRASHLOGGER_PDB(59818@2026.10.24)",
+    "size": 2010
+   }
+  },
+  "0x802580": {
+   "crashlogger": {
+    "label": "CRASHLOGGER_PDB(59818@2026.10.24)",
+    "size": 1586
    }
   }
  }
