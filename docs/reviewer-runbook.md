@@ -115,6 +115,10 @@ blocks; list what you find as `naming_findings` and still approve.
    - a null test on a getter that only returns the address of a member is the refused test on a member (#5827). Code
      on main with no record, or that passed review by a miss, is not precedent. Recorded functions that have the
      getter form are not reopened;
+   - exception: a general helper in a shared header, or a member of the wrapper class there, that itself tests for null
+     and returns null is not such a getter, with or without an argument. A chain of two such steps is allowed, also
+     where the caller cannot reach either test. A helper made for the one function, and the same test written in that
+     function, are still a reject (`docs/code-rules.md`; #7335);
    - named unknown members (for example `std::uint64_t unk10;`) at their offsets are acceptable for
      regions the reviewed function does not access. Reject only when a field the function reads or
      writes is hidden in opaque storage, a byte array or filler, or when one big array stands in for
