@@ -1,7 +1,7 @@
 // Source exposure: mixed (the pinned image listing; through BSPointerHandleLookup.h, community declarations and sibling sources; through SortedPointerArray951ab0.h, the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing; handle smart pointer from skyrim_shared/refs/BSPointerHandleLookup.h and sorted pointer array from bscore/SortedPointerArray951ab0.h; names as labelled below.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// Function9132f0, FormBase_9132f0, ExtraList_9132f0, RefObj_9132f0, Context_9132f0, g_playerHandle_9132f0, AsActor, GetBaseForm, Function1665f0, Function1667d0, Function913480, Slot01 to Slot98, Slot99, unk08, formType1A, unk1B, unk30, baseForm40, unk48, extraList70, unk00, set60, a_out, a_ref, a_flag, a_ctx: GUESS(low)
+// formFlags, unk14, ItemList, itemList48, unk50, RefObj_9132f0::Function2ffba0, Function9132f0, FormBase_9132f0, ExtraList_9132f0, RefObj_9132f0, Context_9132f0, g_playerHandle_9132f0, AsActor, GetBaseForm, Function1665f0, Function1667d0, Function913480, Slot01 to Slot98, Slot99, unk08, formType1A, unk1B, unk30, baseForm40, unk48, extraList70, unk00, set60, a_out, a_ref, a_flag, a_ctx: GUESS(low)
 #pragma once
 
 #include <cstddef>
@@ -11,6 +11,7 @@
 #include "../../skyrim_shared/refs/BSPointerHandleLookup.h"
 
 class RefObj_9132f0;
+class ItemList;
 
 class FormBase_9132f0
 {
@@ -170,7 +171,9 @@ public:
     virtual void Slot98();
     virtual bool Slot99(bool a_flag);  // 99 (+0x4C8)
 
-    std::uint8_t unk08[0x12];  // 08
+    std::uint8_t  unk08[0x8];   // 08
+    std::uint32_t formFlags;    // 10
+    std::uint8_t  unk14[0x6];   // 14
     std::uint8_t formType1A;   // 1A
     std::uint8_t unk1B[5];     // 1B
 };
@@ -194,6 +197,8 @@ public:
     Item914640*      baseForm40;   // 40
     std::uint8_t     unk48[0x28];  // 48
     ExtraList_9132f0 extraList70;  // 70
+
+    float Function2ffba0();  // callee at 0x2ffba0
 };
 static_assert(offsetof(RefObj_9132f0, refCount) == 0x28, "RefObj_9132f0::refCount offset");
 static_assert(offsetof(RefObj_9132f0, baseForm40) == 0x40, "RefObj_9132f0::baseForm40 offset");
@@ -202,9 +207,11 @@ static_assert(offsetof(RefObj_9132f0, extraList70) == 0x70, "RefObj_9132f0::extr
 class Context_9132f0
 {
 public:
-    void Function913480(const NiPointer<RefObj_9132f0>& a_ref);  // external: 0x913480
+    void Function913480(const NiPointer<RefObj_9132f0>& a_ref);  // compared: 0x913480
 
-    std::uint8_t                         unk00[0x60];  // 00
+    std::uint8_t                         unk00[0x48];  // 00
+    ItemList*                            itemList48;   // 48
+    std::uint8_t                         unk50[0x10];  // 50
     SortedPointerArray951ab0<Item914640> set60;        // 60
 };
 static_assert(offsetof(Context_9132f0, set60) == 0x60, "Context_9132f0::set60 offset");
