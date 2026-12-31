@@ -2,20 +2,35 @@
 // Code origin: drafted from the pinned image listing; names as labelled in the header
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Recipe: reconstruction/recipes/o2-fpfast-root-includes.json
-// Recipe reason: the comparisons of the chosen index and of the charge have no unordered-result check.
 // 0x944590 InventoryMenu::Function944590
 // CI hash: 0x944590 ?Function944590@InventoryMenu@@SAXAEBVFxDelegateArgs@@@Z
-// Adapted bodies: GetReusableSoulGemKeyword follows GetWorldMapWeather of the merged skyrim_shared/sky/Sky_418880.h.
+// Adapted bodies: GetDefaultObjects and GetReusableSoulGemKeyword follow GetWorldMapWeather of the merged skyrim_shared/sky/Sky_418880.h.
 #include "InventoryMenu_944590.h"
 
 #include <algorithm>
 
-// The keyword of soul gems that stay after use; the table of default objects is built at the first use.
+// Keeps a value between two limits.
+inline float Clamp(float a_value, float a_low, float a_high)
+{
+    if (a_value > a_high) {
+        return a_high;
+    }
+    return a_value < a_low ? a_low : a_value;
+}
+
+// The table of default objects, built at the first use.
+inline const BGSDefaultObjectManager& GetDefaultObjects()
+{
+    static BGSDefaultObjectManager defaults;  // data at 0x219d180
+    return defaults;
+}
+
+// The keyword of soul gems that stay after use, or null while there is none.
 inline const BGSKeyword* GetReusableSoulGemKeyword()
 {
     constexpr std::uint32_t kReusableSoulGemKeyword = 217;
 
-    static BGSDefaultObjectManager defaults;  // data at 0x219d180
+    const BGSDefaultObjectManager& defaults = GetDefaultObjects();
     return static_cast<const BGSKeyword*>(defaults.objectInit[kReusableSoulGemKeyword] ? defaults.objects[kReusableSoulGemKeyword] : nullptr);
 }
 
@@ -39,12 +54,7 @@ void InventoryMenu::Function944590(const FxDelegateArgs& a_params)
 
                 const float maxCharge = item->GetItemMaxCharge();
                 const float oldCharge = std::max(0.0f, Function946fe0(item, false) * maxCharge * 0.01f);
-                float       newCharge = oldCharge + charge;
-                if (newCharge > maxCharge) {
-                    newCharge = maxCharge;
-                } else if (newCharge < 0.0f) {
-                    newCharge = 0.0f;
-                }
+                const float newCharge = Clamp(oldCharge + charge, 0.0f, maxCharge);
                 item->Function229a20(newCharge, PlayerCharacter::GetSingleton()->GetInventoryChanges(), item->GetFirstExtraList());
 
                 ExtraDataList* const extraList = item->GetFirstExtraList();

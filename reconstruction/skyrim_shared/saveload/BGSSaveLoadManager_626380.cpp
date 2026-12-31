@@ -3,7 +3,8 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
 // Adapted bodies: BGSSaveLoadManager::RotateSaveBackups, from the merged BGSSaveLoadManager_6225b0.cpp (CC0-1.0); BGSSaveLoadManager::Function6259e0, from the merged BGSSaveLoadManager_6259e0.cpp (MIT)
-// kPathSize, kExtensionLength, kNoCharacter, GetFileName, fileName, savePath, basePath, older, oldest, characterSave, i, j, path, entry, request, nextJob, loaded, active: GUESS(low)
+// Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_006c0000_o2_2.cpp:316 (the same shifting of backups, which also ends by copying the new place into the path; opened after drafting, nothing was adapted from it; CC0-1.0)
+// kPathSize, kExtensionLength, kNoCharacter, GetFileName, BackUpFile, fileName, savePath, basePath, older, oldest, characterSave, i, j, path, entry, request, nextJob, loaded, active: GUESS(low)
 // 0x626380 BGSSaveLoadManager::ProcessEvent
 #include "BGSSaveLoadManager_626380.h"
 
@@ -23,22 +24,12 @@ static inline const char* GetFileName(const SaveFile626380* a_save)
     return a_save->unkBB0 ? a_save->unkBB0 : g_emptyText1b58020;
 }
 
-// Builds the save's path; when a backup is asked for, shifts each older backup one generation further and makes the
-// current file the newest backup.
-inline void BGSSaveLoadManager::RotateSaveBackups(SaveFile626380* a_save, bool a_backup)
+// Shifts each older backup of a file one generation further and makes the file itself the newest backup. The path, a
+// buffer of kPathSize characters, names the file at its new place afterwards.
+static inline void BackUpFile(char* a_path)
 {
-    char fileName[kPathSize];
-    strcpy_s(fileName, kPathSize, GetFileName(a_save));
-    if (!a_backup) {
-        return;
-    }
-
-    const bool characterSave = std::strstr(a_save->unk064, characterSavesFolder2077cd8) != nullptr;
-    char savePath[kPathSize];
-    BSSaveDataSystemUtility::GetSingleton()->PrepareFileSavePath(fileName, savePath, a_backup, characterSave);
-
     char basePath[kPathSize];
-    strcpy_s(basePath, kPathSize, savePath);
+    strcpy_s(basePath, kPathSize, a_path);
     basePath[std::strlen(basePath) - kExtensionLength] = 0;
 
     for (std::int32_t i = g_unk20b5548 - 1; i >= 0; --i) {
@@ -57,9 +48,23 @@ inline void BGSSaveLoadManager::RotateSaveBackups(SaveFile626380* a_save, bool a
             std::rename(older, oldest);
         }
     }
-    std::rename(savePath, basePath);
-    // The file lies at the base path now.
-    strcpy_s(savePath, kPathSize, basePath);
+    std::rename(a_path, basePath);
+    strcpy_s(a_path, kPathSize, basePath);
+}
+
+// Builds the save's path and, when a backup is asked for, makes the file there the newest backup.
+inline void BGSSaveLoadManager::RotateSaveBackups(SaveFile626380* a_save, bool a_backup)
+{
+    char fileName[kPathSize];
+    strcpy_s(fileName, kPathSize, GetFileName(a_save));
+    if (!a_backup) {
+        return;
+    }
+
+    const bool characterSave = std::strstr(a_save->unk064, characterSavesFolder2077cd8) != nullptr;
+    char savePath[kPathSize];
+    BSSaveDataSystemUtility::GetSingleton()->PrepareFileSavePath(fileName, savePath, a_backup, characterSave);
+    BackUpFile(savePath);
 }
 
 // Follows up on a job of the save utility: a finished save is backed up and listed, an opened save goes on to be read.

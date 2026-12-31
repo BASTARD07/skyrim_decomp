@@ -18,6 +18,7 @@
 // ModelHandle: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // BSTempEffectParticle::CheckAttachParticleObject: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // BSTempEffectParticle::BSTempEffectParticle: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0)
+// CancelCloneTask: GUESS(low)
 // GetCell3D, rotate, translate, scale, entry, taskData, IOTask::SetPriority, kPriorityMask, kPriority, a_priority, BGSParticleObjectCloneTask::model, unk20, BGSParticleObjectCloneTask::flags, clone, unk38, RequestModel, a_path, a_handle, a_args, a_arg4, ProcessLists::AddEffect, g_taskCount331f568, g_processLists219e570, kDynamicNode, a_spawnNode, held: GUESS(low)
 // EffectTransform4aeaf0, EffectTransform4aeaf0::MakeIdentity: GUESS(low) STANDIN
 #pragma once
@@ -245,6 +246,15 @@ public:
     static BSTempEffectParticle* Spawn(TESObjectCELL* a_cell, float a_lifetime, const char* a_modelName, const NiMatrix3& a_normal, const NiPoint3& a_position, float a_scale, std::uint32_t a_flags, NiAVObject* a_target);  // compared: 0x4aeaf0
 
     bool CheckAttachParticleObject();  // callee at 0x4af5c0
+
+    // Calls off a request for the model that is still running.
+    void CancelCloneTask()
+    {
+        if (cloneTask) {
+            cloneTask->Cancel(cloneTask->eState, nullptr);
+            cloneTask = nullptr;
+        }
+    }
 
     NiPointer<NiAVObject>                       particleObject;           // 30
     BSTSmartPointer<BGSParticleObjectCloneTask> cloneTask;                // 38

@@ -1,5 +1,5 @@
 // Source exposure: mixed (pinned image listing and RTTI; sibling sources; CrashLogger PDB; community declarations; the merged headers named below).
-// Code origin: adapted from the cited sibling body, corrected to the pinned image listing; declarations as in the merged BSPathing_11ba150.h and BSNavmeshSearchMaxCostFilters_4f0960.h, declared again because the image gives the avoid nodes back through a call here, where the first of them does it in place
+// Code origin: adapted from the cited sibling body, corrected to the pinned image listing; declarations as in the merged BSPathing_11ba150.h and BSNavmeshSearchMaxCostFilters_4f0960.h; only AvoidNodesPointer is declared differently, with Release as a function of its own
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Recipe: reconstruction/recipes/o2-fpfast-root-includes.json
 // 0x1209ab0 BSPathBuilder::RunNavMeshSearch

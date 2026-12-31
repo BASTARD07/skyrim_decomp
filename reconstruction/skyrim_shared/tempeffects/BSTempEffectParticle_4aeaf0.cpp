@@ -43,10 +43,7 @@ BSTempEffectParticle* BSTempEffectParticle::Spawn(TESObjectCELL* a_cell, float a
 
         // Asks for the model, in place of an earlier request.
         effect->unkE8 = true;
-        if (effect->cloneTask) {
-            effect->cloneTask->Cancel(effect->cloneTask->eState, nullptr);
-            effect->cloneTask = nullptr;
-        }
+        effect->CancelCloneTask();
         effect->cloneTask = new BGSParticleObjectCloneTask(effect->modelName);
         effect->cloneTask->flags = a_flags;
         effect->unkE8 = false;

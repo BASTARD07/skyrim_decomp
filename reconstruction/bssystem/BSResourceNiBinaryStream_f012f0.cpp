@@ -11,7 +11,10 @@
 BSResourceNiBinaryStream::BSResourceNiBinaryStream(const BSTSmartPointer<BSResource::Stream>& arpStream, bool abPrefetchAll, bool abUseOwnBuffers) :
     stream(arpStream), buffer(nullptr), streamPos(0)
 {
-    AutoMemContext context(10);
+    // guess: the allocation context for the parts of a stream
+    constexpr std::uint32_t kStreamMemContext = 10;
+
+    AutoMemContext context(kStreamMemContext);
     if (abUseOwnBuffers) {
         arpStream->Open(BSResource::Stream::kUnk3);
 

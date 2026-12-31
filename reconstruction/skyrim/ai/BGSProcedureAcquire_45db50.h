@@ -12,7 +12,7 @@
 // IPackageData, BGSPackageDataBool: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) EXE_RTTI; as in the merged BGSProcedureBase_477d50.h
 // BGSNamedPackageData, NameAndFlags, QData: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); as in that header
 // AIProcess, CombatGroup, TESPackage, SIT_SLEEP_STATE, kIsSitting, kIsSleeping, a_actor, a_target: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// ACQUIRE_TYPE, kNone, kSteal, kUnk4, kUnk5, GetBoolParam, a_context, a_group, a_index: GUESS(low)
+// ACQUIRE_TYPE, kNone, kSteal, kUnk4, kUnk5, GetBoolParam, kAllowStealingParam, kAllowPickpocketingParam, kAllowKillingParam, a_context, a_group, a_index: GUESS(low)
 // BGSProcedureBase, ParameterArray, BGSProcessContext, BGSProcessParams, IProcedureTreeExecState, Actor, TESObjectREFR, BSPointerHandle, BSPointerHandleSmartPointer, HandleManager17ebe0: from the included headers, labelled there
 #pragma once
 
@@ -94,6 +94,11 @@ public:
     void ProcessHigh(BGSProcessContext& arContext) const;  // compared: 0x45db50
 
 private:
+    // The places of the parameters used here.
+    static constexpr std::uint32_t kAllowStealingParam = 2;
+    static constexpr std::uint32_t kAllowPickpocketingParam = 3;
+    static constexpr std::uint32_t kAllowKillingParam = 4;
+
     void SubProcessActivate(BGSProcessContext& arContext) const;                      // callee at 0x45dd80
     void SubProcessSneakAndActivate(BGSProcessContext& arContext) const;              // callee at 0x45df30
     void SubProcedureComplete(BGSProcessContext& arContext, bool abSuccess) const;  // callee at 0x45e000

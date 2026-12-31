@@ -22,7 +22,7 @@
 // PromoteTaskMap2951b0, capacity, freeCount, lastFree, sentinel, entries, cellTimers, lock, QueuedPromoteLargeReferencesTask::uiCellKey: GUESS(low)
 // GetExteriorWorldSpace, IsDisabledOrDeleted, kDisabledOrDeleted, kLargeRefContext, g_tes32303b8: GUESS(low)
 // data, presence, a_ref, a_cell, a_value, a_key, unk*, Slot*: GUESS(low)
-// UnloadedRefData, PromotedRefsArray: GUESS(medium); after the names of the cited sibling file
+// UnloadedRefData, PromotedRefsArray: GUESS(medium); names of momusdigital/f4_decomp@ac7151ed (CC0-1.0), the first from the file cited above; the guess is that they belong here
 #pragma once
 
 #include <cstddef>
@@ -70,9 +70,7 @@ static_assert(offsetof(TESObjectCELL, worldSpace) == 0x128, "TESObjectCELL::worl
 class ExtraLargeRefOwnerCells : public BSExtraData
 {
 public:
-    // noexcept: the merged Obj294130::GetUnk28 only takes a spin lock and reads a field, and the caller starts its protected
-    // region at a later call.
-    std::uint32_t GetUnk28() noexcept;  // callee at 0x294130
+    std::uint32_t GetUnk28();  // callee at 0x294130
 };
 
 // What a reference knows beyond its fixed members.

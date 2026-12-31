@@ -16,7 +16,7 @@
 // BSHandleRefObject: from the included header, labelled there
 // Event_9468f0: GUESS(low) STANDIN; as in the merged leaves/EventSourceSend_02.h
 // kReusableSoulGemKeyword: OBSERVED; the image describes this place in its list of default objects so; the community header has 216
-// GetEventSource946b30, Function421830, Function946fe0, GetReusableSoulGemKeyword: GUESS(low)
+// GetEventSource946b30, Function421830, Function946fe0, GetDefaultObjects, GetReusableSoulGemKeyword, Clamp, a_low, a_high: GUESS(low)
 // ObjectRefHandle, a_ref, boundMinX, boundMinY, boundMinZ, boundMaxX, boundMaxY, boundMaxZ, handle, unk40, Slot3B to SlotF6, a_action, a_object, a_value, a_charge, a_changes, a_entry, a_ignoreWorn, a_eitherHand, a_level, a_name, g_player3230778, g_updateSoundName1978310: GUESS(low)
 #pragma once
 

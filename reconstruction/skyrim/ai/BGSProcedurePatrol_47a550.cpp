@@ -9,6 +9,12 @@
 // Adapted bodies: BGSProcedurePatrol::Function47a550, from momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1406e0000_d_f4.cpp:749 (CC0-1.0); the speed block follows the merged BGSProcedurePatrol_47b250.cpp
 #include "BGSProcedurePatrol_47a550.h"
 
+// guess: how much farther than its radius from a patrol point an actor may stop.
+static inline float GetPatrolArrivalPadding()
+{
+    return g_patrolArrivalPadding20a0f70;
+}
+
 // Goes on with the walk to the next patrol point: starts again when the path failed, sets the speed, gets the use of a piece
 // of furniture ready, and picks the point after this one when the actor has arrived.
 void BGSProcedurePatrol::Function47a550(BGSProcessContext& a_context, bool a_rideHorse) const
@@ -60,8 +66,7 @@ void BGSProcedurePatrol::Function47a550(BGSProcessContext& a_context, bool a_rid
             if (target && state.bPathingActive) {
                 bool arrived = actor->IsPathingComplete();
                 if (!arrived) {
-                    const float                       padding = g_patrolArrivalPadding20a0f70;
-                    const BGSAIWorldLocationRefRadius location(target, state.Function47c4a0() + padding, kArrivalHeight);
+                    const BGSAIWorldLocationRefRadius location(target, GetPatrolArrivalPadding() + state.Function47c4a0(), kArrivalHeight);
                     arrived = location.IsRefAtLocation(actor);
                 }
                 if (arrived) {

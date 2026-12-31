@@ -24,7 +24,8 @@
 // a_root, a_arg3, a_arg4: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // SummonCreatureEffect::DoSummon, ActiveEffect::IsExpired, Actor::UpdateCommandedActor, Actor::StartBeingSummoned, SetCommandingActor: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); IsExpired is Function5bb910 and StartBeingSummoned is Function6d85d0 in their merged units; SetCommandingActor is a member of AIProcess there
 // ActorProcess, HasTypeUnsafe: GUESS(low); as in the merged skyrim/ai/ActorProcess_726ce0.h and skyrim_shared/inventory/InventoryEntryData_22a610.h
-// ActorPointer, AttachPlacementEffect, GetChildAt, a_node, GameSettingCollection, g_longestSummonDelay20ab850, g_taskQueue3242650, g_invalidHandle219e55c, kPlacementNodeIndex, kRiddenTimeFactor, kModelReady, kIsAMountBit, a_parent, a_index, a_object, a_commander, a_commanded, a_activeEffect, a_result, presence, ExtraDataList::data, a_actor, guard, unkBA, unk*, Slot*: GUESS(low)
+// GetCommandedActor, ActorPointer, AttachPlacementEffect, GetChildAt, a_node, GameSettingCollection, g_longestSummonDelay20ab850, g_taskQueue3242650, g_invalidHandle219e55c, kPlacementNodeIndex, kRiddenTimeFactor, kModelReady, kIsAMountBit, a_parent, a_index, a_object, a_commander, a_commanded, a_activeEffect, a_result, a_actor, guard, unkBA, unk*, Slot*: GUESS(low)
+// BaseExtraList::data, BaseExtraList::presence: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); here members of ExtraDataList itself
 // NiPointer, BSPointerHandle, BSPointerHandleSmartPointer, BSPointerHandleManagerInterface, BSHandleRefObject, NiObject, NiRefObject: from skyrim_shared/refs/BSPointerHandle_194880.h, labelled there
 #pragma once
 
@@ -345,6 +346,8 @@ class SummonCreatureEffect : public ActiveEffect
 public:
     void Update(float a_delta) override;  // 04, compared: 0x5e3740
 
+    // The handle of the creature that was called.
+    ActorHandle GetCommandedActor() const { return commandedActor; }
     void DoSummon();                                                  // callee at 0x5e3a50
     bool GetBestSummonLocation(Actor* a_actor, NiPoint3& a_result);  // compared: 0x5e3c70
 
@@ -353,7 +356,7 @@ public:
     ActorHandle                      commandedActor;         // A8
     std::uint32_t                    unkAC;                  // AC
     NiPointer<SummonPlacementEffect> summonPlacementEffect;  // B0
-    bool                             unkB8;                  // B8; set once the creature stands in the world
+    bool                             unkB8;                  // B8; set by DoSummon once the creature stands in the world
     bool                             unkB9;                  // B9; guess: the summoning is under way
     bool                             unkBA;                  // BA; set once the visual hangs in the scene
 };

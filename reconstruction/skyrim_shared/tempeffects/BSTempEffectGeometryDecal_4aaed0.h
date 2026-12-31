@@ -13,7 +13,7 @@
 // DECAL_CREATION_DATA, DECAL_CREATION_DATA::origin, DECAL_CREATION_DATA::direction, DECAL_CREATION_DATA::texSet, DECAL_CREATION_DATA::texSet2: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // BSTempEffectGeometryDecal::BSTempEffectGeometryDecal: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0)
 // XMFLOAT3, XMMATRIX, XMVECTOR, FXMVECTOR and the XM functions: Windows API names; they come with DirectXMath, a part of the Windows SDK
-// LoadPoint4aaed0, StoreLanes4aaed0, LoadRotation4aaed0, StoreRotation4aaed0, DECAL_CREATION_DATA::projection, localRotate, localTranslate, localScale, worldRotate, worldTranslate, worldScale, unk3C, unk18, unk48, a_*: GUESS(low)
+// LoadPoint4aaed0, StorePoint4aaed0, LoadRotation4aaed0, StoreRotation4aaed0, DECAL_CREATION_DATA::projection, localRotate, localTranslate, localScale, worldRotate, worldTranslate, worldScale, unk3C, unk18, unk48, a_*: GUESS(low)
 // NiObject, NiPoint3, NiMatrix3, NiPointer: from the included headers, labelled there
 #pragma once
 

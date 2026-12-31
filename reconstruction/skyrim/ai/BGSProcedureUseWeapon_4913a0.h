@@ -73,8 +73,7 @@ class ObjectRefHandles
 public:
     using value_type = TESObjectREFR;
 
-    // Points the output at the object, or at nothing; a stale handle is emptied. The image has this lookup in line here as
-    // well as on its own at 0x17ebe0; the merged header keeps it out of line everywhere.
+    // Points the output at the object, or at nothing; a stale handle is emptied.
     static bool GetSmartPointer(ObjectRefHandle& a_handle, NiPointer<TESObjectREFR>& a_out)
     {
         const std::uint32_t handle = a_handle.handle;

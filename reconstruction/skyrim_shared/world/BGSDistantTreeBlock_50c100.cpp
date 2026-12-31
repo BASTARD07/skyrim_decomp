@@ -33,10 +33,10 @@ void BGSDistantTreeBlock::AllocateStaticData(TESWorldSpace* apWorld)
 
             g_treeLODAlphaProperty31f4e08 = new NiAlphaProperty();
             // Test against the threshold instead of blending; the test passes above it.
-            g_treeLODAlphaProperty31f4e08->alphaFlags |= 0x200;
-            g_treeLODAlphaProperty31f4e08->alphaFlags &= ~1;
+            g_treeLODAlphaProperty31f4e08->SetAlphaTesting(true);
+            g_treeLODAlphaProperty31f4e08->SetAlphaBlending(false);
             g_treeLODAlphaProperty31f4e08->alphaThreshold = 0x80;
-            g_treeLODAlphaProperty31f4e08->alphaFlags = (g_treeLODAlphaProperty31f4e08->alphaFlags & ~0xC00) | 0x1000;
+            g_treeLODAlphaProperty31f4e08->SetTestMode(NiAlphaProperty::TEST_GREATER);
         }
     }
     g_staticDataLoaded31f4de8 = true;

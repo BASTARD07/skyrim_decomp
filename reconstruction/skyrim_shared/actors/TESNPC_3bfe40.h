@@ -6,7 +6,7 @@
 // PlayerCharacter: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial view
 // TintMaskLists, tintMasks, overlayTintMasks, tintLists, Function73f650: GUESS(low); as in the merged skyrim/interface/RaceSexMenu_96d6d0.h
 // Function3c9d00: GUESS(low); the merged unit unmapped/support/FreeFunction_3c9d00
-// g_player3230778, kPlayerFormID, kByteToUnit, kNeutral, ToColorByte, SetFromBytes, a_value, a_source, a_target: GUESS(low)
+// g_player3230778, kPlayerFormID, kByteToUnit, kNeutral, ToColorByte, SetFromBytes, GetRed, GetGreen, GetBlue, a_color, a_value, a_source, a_target: GUESS(low)
 #pragma once
 
 #include <cstddef>

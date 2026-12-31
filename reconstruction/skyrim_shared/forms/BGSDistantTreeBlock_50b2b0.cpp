@@ -22,12 +22,7 @@ void BGSDistantTreeBlock::Attach()
             BSShaderProperty* const shaderProperty = new BSDistantTreeShaderProperty();
             shaderProperty->SetFlags(BSShaderProperty::EShaderPropertyFlag8::kTwoSided, true);
             SetupInstanceVB(group);
-
-            BSGeometry* const geometry = group.geometry;
-            if (shaderProperty) {
-                shaderProperty->SetupGeometry(geometry);
-            }
-            geometry->properties[BSGeometry::States::kEffect] = shaderProperty;
+            group.geometry->SetShaderProperty(shaderProperty);
             group.geometry->AttachProperty(g_treeLODAlphaProperty31f4e08);
             g_treeLODNode3203520->AttachChild(group.geometry, true);
             node->manager->treesChanged = true;

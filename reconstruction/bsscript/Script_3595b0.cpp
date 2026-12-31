@@ -18,6 +18,7 @@ void Script::MoveToFunctionBase(TESObjectREFR* a_moveRef, TESObjectREFR* a_targe
         return;
     }
 
+    // The container is looked up through the second handle manager, the target below through the first; both do the same.
     ObjectRefHandle containerHandle = a_moveRef->extraList.GetReferenceHandle();
     const BSPointerHandleSmartPointer<HandleManager17ebe0<TESObjectREFR>> container(containerHandle);
     if (container) {
@@ -28,6 +29,7 @@ void Script::MoveToFunctionBase(TESObjectREFR* a_moveRef, TESObjectREFR* a_targe
 
     BSPointerHandleSmartPointer<BSPointerHandleManagerInterface<TESObjectREFR>> target(a_targetRef->extraList.GetReferenceHandle());
     if (!target) {
+        // A target that is in no container is held itself.
         target.NiPointer<TESObjectREFR>::operator=(a_targetRef);
     }
 

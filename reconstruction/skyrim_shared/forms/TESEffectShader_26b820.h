@@ -1,10 +1,12 @@
 // Source exposure: mixed (the pinned image listing; run-time type information; the cited sibling sources; community headers; CrashLogger PDB names; the merged headers named below).
 // Code origin: drafted from the pinned image listing, except the bodies named under Adapted bodies; declarations as labelled below.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// Adapted bodies: NiNode::operator new, from the merged NiAVObject_150ed00.h; BSParticleShaderProperty::operator new, BSParticleShaderGeometry::operator new and NiAlphaProperty::operator new, after that one; NiAlphaProperty::NiAlphaProperty, from the merged NiAlphaProperty_ef2a20.h
+// Adapted bodies: NiNode::operator new, from the merged NiAVObject_150ed00.h; BSParticleShaderProperty::operator new, BSParticleShaderGeometry::operator new and NiAlphaProperty::operator new, after that one; NiAlphaProperty::NiAlphaProperty, from the merged NiAlphaProperty_ef2a20.h; BSGeometry::SetShaderProperty, from the sibling line
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e src/bsshader/particleshader.cpp:604 (ParticleShader_Start) and src/fallout_shared/teseffectshader.cpp:278 do related work; read before drafting, nothing was adapted from them (CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_14018faf0.cpp:32 resembles NiNode::operator new (operatornew in the origin check) (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140640000_7_f4_mnipoint2-nipoint3copy-nipoint3.cpp:120 resembles NiAlphaProperty::operator new (operatornew in the origin check) (not opened while drafting; nothing was adapted from it; CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141d20000_8_o2.cpp:237 (BSGeometry::SetShaderProperty)
+// SetShaderProperty: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // TESEffectShader: EXE_RTTI STANDIN; partial view
 // TESEffectShader::unk210, TESEffectShader::unk218: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the types are read from the listing
 // Update, NiProperty::Type, a_time, a_geometry, a_size: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
@@ -284,6 +286,15 @@ public:
     {
         kParticleShaderDynamicTriShape = 11
     };
+
+    // Sets the property that says how the shape is drawn; null leaves the shape without one. The separate copy is at 0x226a00.
+    void SetShaderProperty(BSShaderProperty* a_property)
+    {
+        if (a_property) {
+            a_property->SetupGeometry(this);
+        }
+        shaderProperty = a_property;
+    }
 
     std::uint8_t                unk110[0x18];    // 110
     NiPointer<BSShaderProperty> shaderProperty;  // 128

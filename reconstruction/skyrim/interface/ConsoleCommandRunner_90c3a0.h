@@ -9,8 +9,9 @@
 // CompileAndRun_Impl, a_translator, a_kind, a_targetRef, COMPILER_NAME, kDefaultCompiler, kSystemWindowCompiler, g_31dfb70: as in the merged bsscript/Script_343d00.h, labelled there; Function343e70: as in the merged bsscript/Script_343e70.h
 // SCRIPT_LOCAL::id, SCRIPT_LOCAL::value: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // TESObjectREFR, Actor: EXE_RTTI STANDIN; partial views
+// GetFormID: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); there a method of TESForm, which the shared header lacks
 // BSHandleRefObject: from the included header, labelled there
-// ConsoleCommandRunner, ScriptLocalLink, ForEachReference, scripts, locals, commandText, item, next, first, formID, log, guard, g_actor31df300, g_consoleCompiler3255e38, g_commandLineFormat1970dc8, a_*, unk*: GUESS(low); the first is a closure without a name in the sibling
+// ConsoleCommandRunner, ScriptLocalLink, ForEachReference, GetTextLength, GetConsoleLog, scripts, locals, commandText, item, next, first, guard, g_actor31df300, g_consoleCompiler3255e38, g_commandLineFormat1970dc8, a_*, unk*: GUESS(low); the first is a closure without a name in the sibling
 #pragma once
 
 #include <cstddef>
@@ -27,6 +28,9 @@ class ScriptCompiler;
 // A thing placed in the world. Partial view: the bases after the handle target are left out.
 class TESObjectREFR : public TESForm, public BSHandleRefObject
 {
+public:
+    std::uint32_t GetFormID() const { return formID; }
+
 };
 
 // Partial view: the bases after the reference are left out.
@@ -74,6 +78,9 @@ public:
     bool Function343e70(COMPILER_NAME a_kind, TESObjectREFR* a_targetRef, ScriptLocals* a_locals);  // callee at 0x343e70
     void CompileAndRun_Impl(ScriptCompiler* a_translator, COMPILER_NAME a_kind, TESObjectREFR* a_targetRef);  // callee at 0x343d00
 
+    // The number of characters of the source text, zero without one.
+    std::uint32_t GetTextLength() const { return text ? static_cast<std::uint32_t>(std::strlen(text)) : 0; }
+
     std::uint64_t unk20[3];  // 20
     const char*   text;      // 38
     std::uint64_t unk40[8];  // 40
@@ -94,6 +101,12 @@ extern ConsoleLog*     g_31dfb70;                  // rva: 0x31dfb70
 extern ScriptCompiler* g_consoleCompiler3255e38;   // rva: 0x3255e38
 extern const char      g_commandLineFormat1970dc8[];  // rva: 0x1970dc8, a name, a form ID and the command
 
+// The log that the console shows.
+inline ConsoleLog* GetConsoleLog()
+{
+    return g_31dfb70;
+}
+
 // Runs a console command on each reference that meets the condition.
 class ConsoleCommandRunner
 {
@@ -101,7 +114,7 @@ public:
     BSContainer::ForEachResult operator()(TESObjectREFR* a_ref) const
     {
         if (a_ref != g_actor31df300) {
-            if (scripts.kConditionScript.text && static_cast<std::uint32_t>(std::strlen(scripts.kConditionScript.text)) != 0) {
+            if (scripts.kConditionScript.GetTextLength() != 0) {
                 if (!scripts.kConditionScript.Function343e70(COMPILER_NAME::kDefaultCompiler, a_ref, locals)) {
                     return BSContainer::ForEachResult::kContinue;
                 }
@@ -110,9 +123,7 @@ public:
                     return BSContainer::ForEachResult::kContinue;
                 }
             }
-            const std::uint32_t formID = a_ref->formID;
-            ConsoleLog*         log = g_31dfb70;
-            log->Function90f1b0(g_commandLineFormat1970dc8, a_ref->GetFormEditorID(), formID, commandText);
+            GetConsoleLog()->Function90f1b0(g_commandLineFormat1970dc8, a_ref->GetFormEditorID(), a_ref->GetFormID(), commandText);
             scripts.kCommandScript.CompileAndRun_Impl(g_consoleCompiler3255e38, COMPILER_NAME::kSystemWindowCompiler, a_ref);
         }
         return BSContainer::ForEachResult::kContinue;

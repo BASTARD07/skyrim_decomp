@@ -17,6 +17,7 @@ bool VirtualMachine_14c0e40::WriteArrays(BSStorage& akStorage)
 {
     bool bSuccess;
     {
+        // The functor is needed only while the list is walked.
         WriteArrayTableFunctor kwriteFunctor(akStorage, *this, *this);
         Function14c33e0(arrays, kwriteFunctor);
         bSuccess = kwriteFunctor.bSuccess;

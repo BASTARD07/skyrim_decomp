@@ -35,7 +35,7 @@ void BGSProcedureAcquire::ProcessHigh(BGSProcessContext& arContext) const
             SubProcedureComplete(arContext, true);
             break;
         case ACQUIRE_TYPE::kSteal: {
-            const BGSPackageDataBool* const allowStealing = GetBoolParam(arContext, 2);
+            const BGSPackageDataBool* const allowStealing = GetBoolParam(arContext, kAllowStealingParam);
             if (allowStealing && allowStealing->QData()) {
                 SubProcessSneakAndActivate(arContext);
             }
@@ -44,8 +44,8 @@ void BGSProcedureAcquire::ProcessHigh(BGSProcessContext& arContext) const
         case ACQUIRE_TYPE::kUnk4:
         case ACQUIRE_TYPE::kUnk5:
             if (target->AsActor() && !target->IsDead(false)) {
-                const BGSPackageDataBool* const allowPickpocketing = GetBoolParam(arContext, 3);
-                const BGSPackageDataBool* const allowKilling = GetBoolParam(arContext, 4);
+                const BGSPackageDataBool* const allowPickpocketing = GetBoolParam(arContext, kAllowPickpocketingParam);
+                const BGSPackageDataBool* const allowKilling = GetBoolParam(arContext, kAllowKillingParam);
                 if (allowPickpocketing && allowPickpocketing->QData()) {
                     SubProcessSneakAndActivate(arContext);
                 } else if (allowKilling && allowKilling->QData()) {

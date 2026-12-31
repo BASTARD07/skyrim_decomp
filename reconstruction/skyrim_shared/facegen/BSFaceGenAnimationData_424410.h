@@ -1,8 +1,7 @@
 // Source exposure: mixed (community declarations; sibling sources; CrashLogger PDB names; the executable's run-time type information; solved units of this project; the pinned image listing).
 // Code origin: drafted from the pinned image listing, except the bodies named under Adapted bodies.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// Adapted bodies: Reset, Function423510, ResetKeyframes, SetExpressionOverride and the handle, from the merged units of 0x4241d0, 0x423510, 0x4236d0, 0x4248d0 and 0x423010
-// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140e60000_3_o2.cpp:164 resembles DialogueHandle::~DialogueHandle (not opened while drafting; nothing was adapted from it; CC0-1.0)
+// Adapted bodies: Reset, Function423510, ResetKeyframes, SetExpressionOverride and DialogueHandle::Reset, from the merged units of 0x4241d0, 0x423510, 0x4236d0, 0x4248d0 and 0x423010 (there an assignment and a destructor)
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_00580000_o2_2.cpp:34 resembles BSFaceGenKeyframeMultiple::SetValue (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_00580000_o2.cpp:5630 resembles ResetKeyframes and Function423510 (read while drafting; nothing was adapted from it; CC0-1.0)
 // Community source: CharmedBaryon/CommonLibSSE-NG@b93280e include/RE/B/BSFaceGenKeyframeMultiple.h:33 resembles BSFaceGenKeyframeMultiple::SetValue (MIT)
@@ -10,7 +9,7 @@
 // NiExtraData::name, transitionTargetKeyFrame, expressionKeyFrame, modifierKeyFrame, phenomeKeyFrame, customKeyFrame, blinkDelay, exprOverride, lock, type, values, count, isUpdated, SetValue, a_value: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // Reset, SetExpressionOverride, expressionKeyFrame2, expression3, modifier1, modifier3, phoneme1, phoneme3, custom1, custom3, eyesBlinkingStage, kBlinkDownAndWait2, dialogueData, timer: CRASHLOGGER_PDB(59818@2026.10.24)
 // dead: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0)
-// SetTimer, Restart, a_index, a_time, a_updated, ResetKeyframes, Function423510, Function4246c0, Function4249c0, Function246fe0, DialogueHandle, DialogueEntry, entry, a_entry, a_other: GUESS(low); as in the merged units named above
+// SetTimer, Restart, a_index, a_time, a_updated, ResetKeyframes, Function423510, Function4246c0, Function4249c0, Function246fe0, DialogueHandle, DialogueHandle::Reset, DialogueEntry, entry, a_entry: GUESS(low); as in the merged units named above
 // Function424410, a_dead, a_immediate, a_expressions, a_modifiers, a_custom, a_blink, a_values, kExpressionCount, SlotNN, unkNN: GUESS(low); NN is the slot or the offset
 #pragma once
 
@@ -66,27 +65,22 @@ static_assert(sizeof(BSFaceGenKeyframeMultiple) == 0x20, "BSFaceGenKeyframeMulti
 
 struct DialogueEntry;
 
-void Function246fe0(DialogueEntry* a_entry) noexcept;  // callee at 0x246fe0, gives one reference back; noexcept as in the merged BSFaceGenAnimationData_423010.h
+void Function246fe0(DialogueEntry* a_entry);  // callee at 0x246fe0, gives one reference back; does nothing for null
 
 // Holds one reference to the entry of a spoken line.
 class DialogueHandle
 {
 public:
-    // Takes over a reference that the caller holds.
-    explicit DialogueHandle(DialogueEntry* a_entry) : entry(a_entry) {}
-    // Gives the reference back.
-    ~DialogueHandle() { Function246fe0(entry); }
-
-    // Takes over the reference of the other handle and gives back its own.
-    DialogueHandle& operator=(DialogueHandle&& a_other)
+    // Takes over a reference that the caller holds and gives back its own; for the entry it already holds, the caller's.
+    void Reset(DialogueEntry* a_entry)
     {
-        if (entry != a_other.entry) {
+        if (entry != a_entry) {
             DialogueEntry* const old = entry;
-            entry = a_other.entry;
-            a_other.entry = nullptr;
+            entry = a_entry;
+            a_entry = nullptr;
             Function246fe0(old);
         }
-        return *this;
+        Function246fe0(a_entry);
     }
 
     DialogueEntry* entry;  // 00
@@ -114,6 +108,7 @@ public:
     // Overrides the expression with one weighted value, or with all zeros for the index -1. The separate copy is at 0x4248d0.
     void SetExpressionOverride(std::int32_t a_index, float a_value)
     {
+        // NOTE: original names 15 zeros for the 17 values; the last two are zero because the list ends before them.
         float expressions[kExpressionCount] = {
             0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f,
         };
@@ -152,7 +147,7 @@ public:
                 }
             }
             phoneme1.Reset(a_time);
-            dialogueData = DialogueHandle(nullptr);
+            dialogueData.Reset(nullptr);
         }
         if (a_custom) {
             custom1.Reset(a_time);

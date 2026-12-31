@@ -1,7 +1,7 @@
 // Source exposure: mixed (sibling source; community headers; CrashLogger PDB names; class names from the executable's run-time type information; the pinned image listing; the sources of the included headers).
 // Code origin: adapted from the cited sibling body, corrected to the pinned image listing, except FillUnloadedRefDataForRef, which follows the merged skyrim_shared/refs/TESObjectREFR_29a430.cpp.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// Adapted bodies: BGSLocation::AddSpecialRef, from the Sibling source line below (CC0-1.0)
+// Adapted bodies: BGSLocation::AddSpecialRef, from the Sibling source line below (CC0-1.0); FillUnloadedRefDataForRef, from the merged skyrim_shared/refs/TESObjectREFR_29a430.cpp
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140380000_0_f4.cpp:180
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140370000_f_o2.cpp:491 resembles BGSLocation::FillUnloadedRefDataForRef (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1403a0000_0_f5_mnipoint2.cpp:98 resembles TESObjectCELL::IsInteriorCell (not opened while drafting; nothing was adapted from it; CC0-1.0)

@@ -30,10 +30,7 @@ BSParticleShaderProperty* TESEffectShader::Function26b820(void* a_first, void* a
         g_particleShaderNode31a5468->AttachChild(geometry, true);
 
         NiAlphaProperty* const alpha = new NiAlphaProperty;
-        if (property) {
-            property->SetupGeometry(geometry);
-        }
-        geometry->shaderProperty = property;
+        geometry->SetShaderProperty(property);
         geometry->AttachProperty(alpha);
         Function26bb70(property, alpha, a_first, a_second);
 

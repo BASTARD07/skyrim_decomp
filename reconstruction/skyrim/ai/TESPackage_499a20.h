@@ -2,7 +2,6 @@
 // Code origin: adapted from the cited sibling body, corrected to the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e src/fallout_shared/package.cpp:495
-
 // Adapted bodies: TESPackage::IsReadyToRun, from momusdigital/fnv_decomp@2b07cb3e src/fallout_shared/package.cpp:495 (CC0-1.0)
 // IsReadyToRun, SandboxGetLocationIsLinkedRef: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0); the first is the free function TESPackage_IsReadyToRun there
 // GetLocType: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); declared in src/f4global/f4g_14071aa30.cpp, used by the merged TESPackage_49d800.h too

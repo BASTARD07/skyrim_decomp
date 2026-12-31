@@ -60,7 +60,7 @@ static_assert(offsetof(BSNavmesh, triangles) == 0x28, "BSNavmesh::triangles offs
 // A triangle of a mesh.
 struct BSFastNavmeshTriHandle
 {
-    // The triangle itself.
+    // The triangle itself; null for the first triangle of a mesh whose list has no storage.
     const BSNavmeshTriangle* GetTriangle() const { return pNavMesh->triangles.data() + usTriangle; }
 
     BSNavmesh*    pNavMesh;    // 00

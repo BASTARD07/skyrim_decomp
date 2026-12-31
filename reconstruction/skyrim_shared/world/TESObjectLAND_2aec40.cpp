@@ -20,6 +20,7 @@ void TESObjectLAND::ClearLandData()
 
         for (std::int32_t i = 0; i < 4; ++i) {
             if (loadedData->mesh[i]) {
+                // The portal graph is not told about it, so the last flag has no effect here.
                 g_shadowSceneNode20d68b0->UpdateAlwaysRenderObject(loadedData->mesh[i], false, true);
                 loadedData->mesh[i]->DetachChildAt2(0);
             }

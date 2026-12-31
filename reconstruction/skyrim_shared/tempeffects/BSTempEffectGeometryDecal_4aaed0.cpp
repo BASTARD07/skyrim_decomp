@@ -14,14 +14,10 @@ static inline XMVECTOR LoadPoint4aaed0(const NiPoint3& a_point)
     return XMLoadFloat3(reinterpret_cast<const XMFLOAT3*>(&a_point));
 }
 
-// Writes the first three lanes one after the other.
-static inline void StoreLanes4aaed0(float& a_x, float& a_y, float& a_z, FXMVECTOR a_vector)
+// Writes a point.
+static inline void StorePoint4aaed0(NiPoint3& a_out, FXMVECTOR a_point)
 {
-    const XMVECTOR y = XMVectorSplatY(a_vector);
-    const XMVECTOR z = XMVectorSplatZ(a_vector);
-    XMStoreFloat(&a_x, a_vector);
-    XMStoreFloat(&a_y, y);
-    XMStoreFloat(&a_z, z);
+    XMStoreFloat3(reinterpret_cast<XMFLOAT3*>(&a_out), a_point);
 }
 
 // Reads a rotation as a matrix that does not move anything.
@@ -37,9 +33,9 @@ static inline XMMATRIX LoadRotation4aaed0(const NiMatrix3& a_rotation)
 // Writes the rotation part of a matrix.
 static inline void StoreRotation4aaed0(NiMatrix3& a_out, const XMMATRIX& a_matrix)
 {
-    StoreLanes4aaed0(a_out.entry[0][0], a_out.entry[0][1], a_out.entry[0][2], a_matrix.r[0]);
-    StoreLanes4aaed0(a_out.entry[1][0], a_out.entry[1][1], a_out.entry[1][2], a_matrix.r[1]);
-    StoreLanes4aaed0(a_out.entry[2][0], a_out.entry[2][1], a_out.entry[2][2], a_matrix.r[2]);
+    XMStoreFloat3(reinterpret_cast<XMFLOAT3*>(a_out.entry[0]), a_matrix.r[0]);
+    XMStoreFloat3(reinterpret_cast<XMFLOAT3*>(a_out.entry[1]), a_matrix.r[1]);
+    XMStoreFloat3(reinterpret_cast<XMFLOAT3*>(a_out.entry[2]), a_matrix.r[2]);
 }
 
 // Notes the shape a decal is drawn on and turns the decal's place into the space of that shape.
@@ -59,11 +55,11 @@ BSTempEffectGeometryDecal::BSTempEffectGeometryDecal(TESObjectCELL* a_cell, floa
     XMMATRIX toObject = LoadRotation4aaed0(attachedGeometry->worldRotate);
     toObject = XMMatrixInverse(&determinant, toObject);
 
-    StoreLanes4aaed0(direction.x, direction.y, direction.z, XMVector3Transform(LoadPoint4aaed0(a_data.direction), toObject));
+    StorePoint4aaed0(direction, XMVector3Transform(LoadPoint4aaed0(a_data.direction), toObject));
     XMMATRIX projection = LoadRotation4aaed0(a_data.projection);
     projection = XMMatrixMultiply(toObject, projection);
     StoreRotation4aaed0(rotation, projection);
 
     const XMVECTOR difference = XMVectorNegate(XMVectorSubtract(LoadPoint4aaed0(a_data.origin), objectPosition));
-    StoreLanes4aaed0(origin.x, origin.y, origin.z, XMVector3Transform(difference, toObject));
+    StorePoint4aaed0(origin, XMVector3Transform(difference, toObject));
 }

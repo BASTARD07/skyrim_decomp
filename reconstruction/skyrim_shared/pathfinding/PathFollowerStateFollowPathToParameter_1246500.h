@@ -8,7 +8,7 @@
 // ComputeCurrentMovementDirection, ComputeCurrentPathDirection, PathFollowerStateUpdateData, CurrentLocation, CurrentEuler, spRequest, spPath, rMovementState, pRegisterInterface, rCurrentPointOnPath, fCurrentParameter: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // IMovementState: EXE_RTTI STANDIN; partial view
 // fTimeDelta, GetRadius: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); GetRadius as in skyrim/ai/movement/MovementAgentPathFollowerStandard_11d0ee0.h
-// a_update, a_direction, a_solution, a_offset, a_parameter, a_pointOnPath, Slot01, Slot02, Slot03, Slot04, Slot05, Slot06, Slot07, Slot08, kMinDistance, g_minSqrDistance18c1508, g_blendRadii20d4cf0, g_zeroPoint331c458, offset, pointOnPath, parameter, pathDirection, ahead, back, distance, blendRadii, share, rest, sqrDistance, found: GUESS(low)
+// a_update, a_direction, a_solution, a_offset, a_parameter, a_pointOnPath, Slot01, Slot02, Slot03, Slot04, Slot05, Slot06, Slot07, Slot08, kMinDistance, GetBlendRadii, g_minSqrDistance18c1508, g_blendRadii20d4cf0, g_zeroPoint331c458, offset, pointOnPath, parameter, pathDirection, ahead, back, distance, blendRadii, share, rest, sqrDistance, found: GUESS(low)
 // BSPathingSolution, NiPoint3: from the included headers, labelled there
 #pragma once
 

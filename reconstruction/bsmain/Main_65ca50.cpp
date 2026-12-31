@@ -41,10 +41,7 @@ void Main::Function65ca50()
     g_prefSetting20d8fa8.data.f = Interpolate(g_defaultValue_18a6e74, g_setting20bc8d8.data.f, g_setting20bc8f0.data.f);
     g_dynamicDOFBlurMultiplier_34364e4 = g_prefSetting20d8fa8.data.f;
 
-    const float           volume = g_defaultValue_18a6e78;
-    BSAudioManager* const audio = BSAudioManager::GetSingleton();
-    audio->masterVolume = volume;
-    audio->NotifyVolumeChanged();
+    BSAudioManager::GetSingleton()->SetMasterVolume(g_defaultValue_18a6e78);
     GetMasterVolumeSetting()->data.f = g_defaultValue_18a6e78;
 
     BSTArray<TESForm*>& categories = g_dataHandler219ded8->formArrays[kSoundCategoryFormType];

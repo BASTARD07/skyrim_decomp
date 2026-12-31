@@ -15,6 +15,6 @@ void BSAudioManager::ClearMaps()
     HashMapDeleter<std::uint32_t, BSSoundInfo*> deleteInfo;
     stateMap.KillTable(deleteInfo, false);
 
-    movingSounds.KillTable(NoOpFunctor_cd34f0, false);
-    objectOutputOverrides.KillTable(NoOpFunctor_cd3500, false);
+    movingSounds.KillTable(movingSounds.NoOpFunctor, false);
+    objectOutputOverrides.KillTable(objectOutputOverrides.NoOpFunctor, false);
 }

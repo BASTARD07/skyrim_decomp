@@ -2,10 +2,11 @@
 // Code origin: adapted from the cited sibling body, corrected to the pinned image listing; the scene graph declarations follow the merged gamebryo/nimain/NiObject_eeae90.h.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1407b0000_0_f4.cpp:362
-// Adapted bodies: BGSDistantTreeBlock::Attach and GetTreeType from the sibling cited above
+// Adapted bodies: BGSDistantTreeBlock::Attach and GetTreeType from the sibling cited above, BSGeometry::SetShaderProperty from the one below
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141d20000_8_o2.cpp:237 (BSGeometry::SetShaderProperty)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_140192910.cpp:385 resembles BSMultiStreamInstanceTriShape::operator new (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1407b0000_0_f4.cpp:240 (BSDistantTreeShaderProperty::operator new)
-// BGSDistantTreeBlock::Attach, TreeType, GetTreeType, SetupInstanceVB, AllocateStaticData, apWorld, TreeType::modelBound: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
+// BGSDistantTreeBlock::Attach, TreeType, GetTreeType, SetupInstanceVB, AllocateStaticData, apWorld, TreeType::modelBound, SetShaderProperty: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // BGSDistantTreeBlock, TreeGroup, geometry, instances, num, shaderPropertyUpToDate, treeType, InstanceData, treeGroups, node, doneLoading, attached, allVisible, BGSTerrainNode, BGSTerrainManager: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // TESWorldSpace, BSResourceNiBinaryStream: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); only named
 // NiObject, NiObjectNET, NiAVObject, NiNode, BSGeometry, BSTriShape, NiProperty, NiShadeProperty, BSShaderProperty: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the first four with their members and virtual functions as in the merged gamebryo/nimain/NiObject_eeae90.h, labelled there
@@ -267,6 +268,15 @@ public:
             kTotal
         };
     };
+
+    // Sets the property that says how the shape is drawn; null leaves the shape without one. The separate copy is at 0x226a00.
+    void SetShaderProperty(BSShaderProperty* a_property)
+    {
+        if (a_property) {
+            a_property->SetupGeometry(this);
+        }
+        properties[States::kEffect] = a_property;
+    }
 
     NiBound               modelBound;                  // 110
     NiPointer<NiProperty> properties[States::kTotal];  // 120

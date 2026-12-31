@@ -14,14 +14,15 @@
 // SummonCreatureEffect::Update, location, rotation, commandedActor, summonPlacementEffect, SummonPlacementEffect, unkAC, unkB8, unkB9, ActiveEffect::Dispel, target, MagicTarget, elapsedSeconds, a_force, a_delta, IsDead, a_notEssential, parentCell, TESObjectCELL, extraList, modelState, ExtraDataList, HasType, ExtraDataType, a_type, _lock, ActorHandle, currentProcess, boolFlags, IsAMount, IsBeingRidden, GetHandle, GetCommandingActor, BSExtraData, BGSSaveFormBuffer, BGSLoadFormBuffer: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views
 // PresenceBitfield: CRASHLOGGER_PDB(59818@2026.10.24); only named
 // SummonCreatureEffect::DoSummon, ActiveEffect::IsExpired, Actor::UpdateCommandedActor, Actor::StartBeingSummoned: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); IsExpired is Function5bb910 and StartBeingSummoned is Function6d85d0 in their merged units
-// ActorProcess, HasTypeUnsafe, kIsAMountBit, a_commander, presence, ExtraDataList::data, a_activeEffect, unkBA: GUESS(low); presence and data as in the merged skyrim_shared/extradata/ExtraDataListBase.h
+// ActorProcess, HasTypeUnsafe, kIsAMountBit, a_commander, a_activeEffect, unkBA: GUESS(low)
+// BaseExtraList::data, BaseExtraList::presence: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); here members of ExtraDataList itself
 // AdjustForPerks, OnAdd, OnRemove, GetVisualsTarget, EvaluateConditions, IsCausingHealthDamage, SetLocation, SaveGame, LoadGame, FinishLoadGame, Revert, Compare, HandleEvent, SwitchAttachedRoot, HandleQueuedStart, ShouldDispelOnDeath, GetAllowMultipleCastingSourceStacking, ClearTargetImpl, Start, Finish, CanFinish, CheckCustomSkillUseConditions, GetCustomSkillUseMagnitudeMultiplier: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); as in the merged skyrim/magic/ActiveEffect_5bd8f0.h; the effect, actor and reference classes stand alike in SummonCreatureEffect_5e3740.h, whose headers bring another point type
 // a_caster, a_target, a_forceUpdate, a_buf, a_otherEffect, a_eventName, a_attachRoot, a_mult, spell, effect, source, hitEffects, displacementSpell, duration, magnitude, ActiveEffect::flags, conditionStatus, usUniqueID, castingSource, boundData, a_location, MagicItem, Effect, refScale: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // GetBoundRadius: COMMUNITY(powerof3/CommonLibSSE@654e55f, GPL-3.0)
 // BSPathingAvoidNode, Pathing, BSPathing: CRASHLOGGER_PDB(59818@2026.10.24)
 // point1, point2, radius, cost, AvoidNodeType, AVOID_NODE_SPHERE, avoidNodeType: COMMUNITY(powerof3/CommonLibSSE@654e55f, GPL-3.0); the merged BSPathingAvoidNode_11fe7f0.h has the class without constructors and with a point type of its own
 // GetLocation, Append, refCount, largeObject, GameSettingCollection, INISettingCollection, g_pathing31df208, g_summonSearchRadius20ab868, g_largeActorRadius20d40b8: GUESS(low)
-// a_actor, a_result, a_center, a_radius, a_cost, a_point, a_factor, a_item, a_object, a_from, a_to, a_locationOut, a_filter, a_start, a_searchRadius, a_sphereRadius, a_foundLocation, a_avoidNodes, a_checkLineOfSight, unk*, Slot*: GUESS(low)
+// a_actor, a_result, a_center, a_radius, a_cost, a_point, a_factor, a_item, a_arg1, a_from, a_to, a_locationOut, a_filter, a_searchLocation, a_searchRadius, a_sphereRadius, a_foundLocation, a_avoidNodes, a_checkLineOfSight, unk*, Slot*: GUESS(low)
 // BSPathingLocation, NiPoint3, BSTArray, BSTArray::clear, BSTArrayBase, BSTArrayHeapAllocator, BSTArrayAllocatorFunctor, BSTSingletonExplicit: from skyrim_shared/pathfinding/BSPathingLocation.h, labelled there; BSHandleRefObject, BSPointerHandle, NiPointer: from skyrim_shared/refs/BSPointerHandle_194880.h, labelled there
 #pragma once
 
@@ -248,7 +249,7 @@ public:
     {
         // Holds nothing to release.
         virtual ~CheckLineOfSightFilter() {}                      // 00
-        virtual bool Filter(const void* a_object) const = 0;  // 01
+        virtual bool Filter(const void* a_arg1) const = 0;  // 01
     };
 
     bool CheckLineOfSight(BSPathingLocation& a_from, const NiPoint3& a_to, BSPathingLocation* a_locationOut, CheckLineOfSightFilter* a_filter);  // callee at 0x11bae60
@@ -261,7 +262,7 @@ struct CheckLineOfSightFilterMisc : public BSPathing::CheckLineOfSightFilter
 {
     // Remembers whether something of this radius counts as large.
     explicit CheckLineOfSightFilterMisc(float a_radius) : largeObject(a_radius > g_largeActorRadius20d40b8.data.f) {}
-    bool Filter(const void* a_object) const override;  // 01
+    bool Filter(const void* a_arg1) const override;  // 01
 
     bool largeObject;  // 08
 };
@@ -271,7 +272,7 @@ class Pathing : public BSPathing
 {
 public:
     BSPathingLocation MakePathingLocation(const Actor* a_actor);  // callee at 0x4d71a0
-    bool FindClosestLocationForSphere(BSPathingLocation& a_start, float a_searchRadius, float a_sphereRadius, BSPathingLocation& a_foundLocation, BSPathingAvoidNodeArray* a_avoidNodes, bool a_checkLineOfSight) const;  // callee at 0x4db8d0
+    bool FindClosestLocationForSphere(BSPathingLocation& a_searchLocation, float a_searchRadius, float a_sphereRadius, BSPathingLocation& a_foundLocation, BSPathingAvoidNodeArray* a_avoidNodes, bool a_checkLineOfSight) const;  // callee at 0x4db8d0
 };
 
 extern Pathing* g_pathing31df208;  // data at 0x31df208
@@ -346,7 +347,7 @@ public:
     ActorHandle                      commandedActor;         // A8
     std::uint32_t                    unkAC;                  // AC
     NiPointer<SummonPlacementEffect> summonPlacementEffect;  // B0
-    bool                             unkB8;                  // B8; set once the creature stands in the world
+    bool                             unkB8;                  // B8; set by the merged DoSummon (0x5e3a50) once the creature stands in the world
     bool                             unkB9;                  // B9; guess: the summoning is under way
     bool                             unkBA;                  // BA; set once the visual hangs in the scene
 };

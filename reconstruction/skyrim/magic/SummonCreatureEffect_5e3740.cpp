@@ -21,6 +21,7 @@ void SummonCreatureEffect::Update(float)
     }
     if (!unkBA) {
         unkBA = true;
+        // NOTE: original uses the owner here without a test, although there may be none, as the test further down shows.
         NiNode* const root = owner->parentCell->GetCell3D();
         NiNode* const parent = root ? static_cast<NiNode*>(GetChildAt(root, kPlacementNodeIndex)) : nullptr;
         AttachPlacementEffect(summonPlacementEffect.get(), parent);
@@ -28,9 +29,7 @@ void SummonCreatureEffect::Update(float)
         summonPlacementEffect = nullptr;
     }
 
-    // The creature is looked up through a copy of its handle.
-    const ActorHandle handle(commandedActor);
-    const ActorPointer creature(handle);
+    const ActorPointer creature(GetCommandedActor());
     if (owner && (!unkB8 || (creature && !creature->IsDead(false)))) {
         if (elapsedSeconds >= g_longestSummonDelay20ab850.data.f && !unkB8) {
             DoSummon();

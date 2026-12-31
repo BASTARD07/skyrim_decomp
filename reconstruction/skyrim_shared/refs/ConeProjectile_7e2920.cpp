@@ -1,5 +1,6 @@
 // Source exposure: mixed (the pinned image listing; a Fallout 4 sibling source; community headers; CrashLogger PDB names and layouts; the executable's run-time type information; merged units; what is labelled in the included headers).
 // Code origin: adapted from the cited sibling body, corrected to the pinned image listing.
+// SPDX-License-Identifier: GPL-3.0-or-later (powerof3/CommonLibSSE declarations; full text: licenses/CommonLibSSE-GPL-3.0.txt)
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Adapted bodies: ConeProjectile::CheckLOS from momusdigital/f4_decomp@ac7151ed (CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140fa0000_8_f4_mnipoint3ops.cpp:197

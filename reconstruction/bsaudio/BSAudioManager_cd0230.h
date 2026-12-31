@@ -8,9 +8,8 @@
 // BSAudio::DestroySound: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); as in the merged bsaudio/BSAudioManager_ccd400.h
 // BSAudioManager, BSSoundInfo, activeSounds, stateMap, movingSounds, objectOutputOverrides, BSISoundOutputModel: CRASHLOGGER_PDB(59818@2026.10.24)
 // platformInstance3273938: GUESS(low); the name main uses, with the address added
-// NoOpFunctor_cd34f0, NoOpFunctor_cd3500: GUESS(low); after BSTScatterTable::NoOpFunctor of the hash map header, with the address of the callee
-// SoundDestroyer, a_soundID, a_target, a_object, a_outputModel, soundType, duration, playbackPosition, unk fields, Unk_01, Unk_02, Unk_03, a_sound: GUESS(low)
-// BSTHashMap, HashMapDeleter, NiAVObject, NiPointer: from the included headers, labelled there
+// SoundDestroyer, a_soundID, soundType, duration, playbackPosition, unk fields, Unk_01, Unk_02, Unk_03, a_sound: GUESS(low)
+// BSTHashMap, BSTScatterTable, NoOpFunctor, HashMapDeleter, NiAVObject, NiPointer: from the included headers, labelled there
 #pragma once
 
 #include <cstddef>
@@ -55,10 +54,12 @@ struct SoundDestroyer
     void operator()(std::uint32_t a_soundID, BSGameSound* a_sound) const { platformInstance3273938->DestroySound(a_sound); }
 };
 
-// Are shown the entries of a map that is emptied, and do nothing with them. The hash map header declares them without noexcept.
-// noexcept: the merged bodies (unmapped/leaves/Leafcd34f0 and Leafcd3500) are empty, so nothing in them can throw
-void NoOpFunctor_cd34f0(const std::uint32_t& a_soundID, const NiPointer<NiAVObject>& a_target) noexcept;               // callee at 0xcd34f0
-void NoOpFunctor_cd3500(const NiAVObject* const& a_object, const BSISoundOutputModel* const& a_outputModel) noexcept;  // callee at 0xcd3500
+// Is shown each entry of a table that is emptied, and does nothing with it. The table header only declares it; the empty bodies are
+// those of the merged unmapped/leaves/Leafcd34f0.cpp and Leafcd3500.cpp.
+template <class K, class V>
+void BSTScatterTable<K, V>::NoOpFunctor(const K&, const V&)  // own bodies at 0xcd34f0 (movingSounds) and 0xcd3500 (objectOutputOverrides)
+{
+}
 
 // Partial view up to the maps.
 class BSAudioManager

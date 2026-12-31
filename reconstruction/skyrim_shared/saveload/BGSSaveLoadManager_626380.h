@@ -99,7 +99,8 @@ public:
     virtual std::uint32_t Unk_0A();  // 0A
 
     std::uint8_t unk008[0x5C];            // 008
-    char         unk064[0xBB0 - 0x64];    // 064
+    char         unk064[260];             // 064
+    std::uint8_t unk168[0xBB0 - 0x168];   // 168
     const char*  unkBB0;                  // BB0
 };
 static_assert(offsetof(SaveFile626380, unkBB0) == 0xBB0, "SaveFile626380::unkBB0 offset");

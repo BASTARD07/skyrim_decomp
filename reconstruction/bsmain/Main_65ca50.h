@@ -5,7 +5,7 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140c80000_e_o2.cpp:597 (IsInMenu; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140c80000_e_o2.cpp:599 (GetDefaultMenuVolume; CC0-1.0)
 // Main, PlayerCharacter, SubtitleManager, BSAudioManager, BSAudioManager::GetSingleton, TESDataHandler, objectList, formArrays, TESFullName, fullName, BSISoundCategory, BGSSoundCategory, flags, parentCategory, attenuation, staticMult, defaultMenuValue: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views without their bases, most as in bsmain/Main_65cdf0.h
-// IsInMenu, GetDefaultMenuVolume: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
+// IsInMenu, GetDefaultMenuVolume, SetMasterVolume: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // INISettingCollection: EXE_RTTI
 // fGamepadHeadingSensitivity_20b8410, fMouseHeadingSensitivity_20b8470, iDifficulty_20b7270, fAutosaveEveryXMins_20b5450, fGamepadHeadingSensitivityMin_20bc938, fGamepadHeadingSensitivityMax_20bc950, fMouseHeadingSensitivityMin_20bc908, fMouseHeadingSensitivityMax_20bc920: GUESS(low); as in unmapped/support/FreeFunction_9a8f30.h
 // fGamma_20d0340, fHUDOpacity_20bc818, fLODFadeOutMultActors_2077bf8, fLODFadeOutMultItems_2077c10, fLODFadeOutMultObjects_2077c28, fGrassStartFadeDistance_20793e0, bCrosshairEnabled_20bc8c0, g_dynamicDOFBlurMultiplier_34364e4, fGammaMin_20bc7e8, fGammaMax_20bc800, fActorLODMin_20bc890, fActorLODMax_20bc8a8, fItemLODMin_20bc860, fItemLODMax_20bc878, fObjectLODMin_20bc830, fObjectLODMax_20bc848, fGrassMinStartFadeDistance_20793b0, fGrassMaxStartFadeDistance_20793c8: GUESS(low); as in unmapped/support/FreeFunction_9aa0f0.h
@@ -113,6 +113,13 @@ public:
     static BSAudioManager* GetSingleton();  // callee at 0xcca610
 
     void NotifyVolumeChanged();  // callee at 0xcd0db0
+
+    // Sets the volume of everything and tells the sounds that play.
+    void SetMasterVolume(float a_volume)
+    {
+        masterVolume = a_volume;
+        NotifyVolumeChanged();
+    }
 
     std::uint8_t unk000[0x170];  // 000
     float        masterVolume;   // 170
