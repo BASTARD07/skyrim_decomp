@@ -27,25 +27,41 @@
           "/Ireconstruction",
           "/showIncludes"
         ],
-        "object_sha256": "fc93f5dcaca6f2603b5866c2ed473529c7ce4efd9429d5e3987b7035e1684836",
+        "object_sha256": "27e98b273e10135b1b3b92e38e38b487f768a219ae7ea3e9d24bf3d268177e02",
         "opened_equals_closure": true,
         "repository_files_opened": [
+          "reconstruction/bsaudio/BSSoundHandle_164a40.h",
+          "reconstruction/bscore/BSReadWriteLock.h",
+          "reconstruction/bscore/BSSpinLock.h",
+          "reconstruction/bscore/BSTArray_73c7e0.h",
+          "reconstruction/bscore/BSTEventSink.h",
+          "reconstruction/bscore/BSTEventSource_771060.h",
+          "reconstruction/bscore/BSTSmartPointer.h",
           "reconstruction/bsscaleform/GMemoryHeap.h",
+          "reconstruction/gamebryo/nianimation/IAnimationGraphManagerHolder_194880.h",
+          "reconstruction/gamebryo/nimain/NiPoint3_f23b90.h",
+          "reconstruction/skyrim/ai/movement/IMovementState_122cb80.h",
           "reconstruction/skyrim/interface/BarterMenu_901d20.cpp",
           "reconstruction/skyrim/interface/BarterMenu_901d20.h",
           "reconstruction/skyrim/interface/FreeFunction_9404e0.h",
           "reconstruction/skyrim/interface/IMenu_945050.h",
+          "reconstruction/skyrim_shared/actors/Actor_6d32c0.h",
+          "reconstruction/skyrim_shared/actors/PlayerCharacter_741580.h",
           "reconstruction/skyrim_shared/forms/BaseFormComponent.h",
+          "reconstruction/skyrim_shared/forms/ExtraDataList_1e1fd0.h",
           "reconstruction/skyrim_shared/forms/Setting_692eb0.h",
           "reconstruction/skyrim_shared/forms/TESForm.h",
+          "reconstruction/skyrim_shared/magic/MagicTarget.h",
           "reconstruction/skyrim_shared/refs/BSHandleRefObject.h",
-          "reconstruction/skyrim_shared/refs/BSPointerHandleLookup.h"
+          "reconstruction/skyrim_shared/refs/BSPointerHandleLookup.h",
+          "reconstruction/skyrim_shared/refs/TESObjectREFR_2e6f30.h",
+          "reconstruction/unmapped/support/Modifiers_6e2a10.h"
         ]
       }
     }
   },
   "ci_confirmation": {
-    "base_sha": "ce3b07005028a8cee37dee159f386e8010b12f47",
+    "base_sha": "ab79dcf9ab96bb37d6aa64302611365e9c9ff66b",
     "build_id": "sse-steam-1-7-104",
     "compiler_pins_sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf",
     "conclusion": "success",
@@ -56,7 +72,7 @@
       "machine": "homelab-podman",
       "os": "linux"
     },
-    "head_sha": "455bf0fc6e28f8317d0ea070f04892d892bca0a4",
+    "head_sha": "e563de85d2d8fe874f91103114797702d964a2b8",
     "host_id": "github-windows-native",
     "job": "hash",
     "kind": "pr-check-hash",
@@ -69,10 +85,10 @@
     "recipe_sha256": "b1119bb6d7e96bcd776dd4e4ac598fb74441d25e055ecd1c733a71482655bcfc",
     "result": "hash-match",
     "run_attempt": 1,
-    "run_id": 52876103914,
+    "run_id": 52926502525,
     "rva": "0x901d20",
     "schema": 2,
-    "source_sha256": "9c7863e5c786e2f257db1995e513f36795bcd18d2f0c6b1ac7ebd45ebb03462b",
+    "source_sha256": "0d2771bfcc9510df239dc4474ba14ff2d233d5354925a422a9032e3dc1146de3",
     "status": "pass",
     "symbols": [
       "?Function901d20@BarterMenu@@QEAAXXZ"
@@ -108,7 +124,7 @@
         "candidate": {
           "code_section_sha256": "1518219c4822fb5654f357941bdb0b02fa0a6dc1f63a445c2e75df9cbaf8fd19",
           "code_sections": 10,
-          "object_sha256": "fc93f5dcaca6f2603b5866c2ed473529c7ce4efd9429d5e3987b7035e1684836"
+          "object_sha256": "27e98b273e10135b1b3b92e38e38b487f768a219ae7ea3e9d24bf3d268177e02"
         },
         "comparator": {
           "source_sha256": "6bf71d89b21ea1da2659302269501becec45984942f017f52a1b71d339d08e46",
@@ -228,7 +244,7 @@
         "result": "pass",
         "source": {
           "path": "reconstruction/skyrim/interface/BarterMenu_901d20.cpp",
-          "source_revision": "9c7863e5c786e2f257db1995e513f36795bcd18d2f0c6b1ac7ebd45ebb03462b"
+          "source_revision": "0d2771bfcc9510df239dc4474ba14ff2d233d5354925a422a9032e3dc1146de3"
         },
         "symbol_map_sha256": "197d7e77a1fb6a927fb0f68bacebfd89d867a3e5e9ca1180e109a833e31c5526",
         "target": {
@@ -241,19 +257,35 @@
   ],
   "source": {
     "compiled": "reconstruction/skyrim/interface/BarterMenu_901d20.cpp",
-    "digest": "9c7863e5c786e2f257db1995e513f36795bcd18d2f0c6b1ac7ebd45ebb03462b",
+    "digest": "0d2771bfcc9510df239dc4474ba14ff2d233d5354925a422a9032e3dc1146de3",
     "digest_method": "tu-sha256-v2",
     "translation_unit": [
+      "reconstruction/bsaudio/BSSoundHandle_164a40.h",
+      "reconstruction/bscore/BSReadWriteLock.h",
+      "reconstruction/bscore/BSSpinLock.h",
+      "reconstruction/bscore/BSTArray_73c7e0.h",
+      "reconstruction/bscore/BSTEventSink.h",
+      "reconstruction/bscore/BSTEventSource_771060.h",
+      "reconstruction/bscore/BSTSmartPointer.h",
       "reconstruction/bsscaleform/GMemoryHeap.h",
+      "reconstruction/gamebryo/nianimation/IAnimationGraphManagerHolder_194880.h",
+      "reconstruction/gamebryo/nimain/NiPoint3_f23b90.h",
+      "reconstruction/skyrim/ai/movement/IMovementState_122cb80.h",
       "reconstruction/skyrim/interface/BarterMenu_901d20.cpp",
       "reconstruction/skyrim/interface/BarterMenu_901d20.h",
       "reconstruction/skyrim/interface/FreeFunction_9404e0.h",
       "reconstruction/skyrim/interface/IMenu_945050.h",
+      "reconstruction/skyrim_shared/actors/Actor_6d32c0.h",
+      "reconstruction/skyrim_shared/actors/PlayerCharacter_741580.h",
       "reconstruction/skyrim_shared/forms/BaseFormComponent.h",
+      "reconstruction/skyrim_shared/forms/ExtraDataList_1e1fd0.h",
       "reconstruction/skyrim_shared/forms/Setting_692eb0.h",
       "reconstruction/skyrim_shared/forms/TESForm.h",
+      "reconstruction/skyrim_shared/magic/MagicTarget.h",
       "reconstruction/skyrim_shared/refs/BSHandleRefObject.h",
-      "reconstruction/skyrim_shared/refs/BSPointerHandleLookup.h"
+      "reconstruction/skyrim_shared/refs/BSPointerHandleLookup.h",
+      "reconstruction/skyrim_shared/refs/TESObjectREFR_2e6f30.h",
+      "reconstruction/unmapped/support/Modifiers_6e2a10.h"
     ]
   },
   "submitter": "unwit1",
