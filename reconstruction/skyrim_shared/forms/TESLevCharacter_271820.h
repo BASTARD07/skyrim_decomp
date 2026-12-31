@@ -12,7 +12,7 @@
 
 namespace ReconstructedTESLevCharacter {
 
-#include "TESObject.h"
+#include "TESForm.h"
 
 class TESLevCharacter;
 
@@ -20,6 +20,11 @@ class TESLevCharacter;
 void InitLeveledListState(void* a_list, TESLevCharacter* a_owner);
 void InitModelTextureSwapState(void* a_swap, TESLevCharacter* a_owner);
 void ResetOwnerState(TESLevCharacter* a_owner, bool a_flag);
+
+class TESObject : public TESForm
+{
+public:
+};
 
 class TESBoundObject : public TESObject
 {

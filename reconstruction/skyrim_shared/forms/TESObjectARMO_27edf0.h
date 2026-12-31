@@ -2,8 +2,8 @@
 // Code origin: original reconstruction from the pinned image listing; declarations adapted from the labelled community headers.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Base form: shared header declarations/TESForm.h for TESForm.
-// TESObjectARMO, TESObjectARMO::GetSkill, TESObjectARMO::InitializeData, TESObjectARMO::GetDefaultKeyword, TESObjectARMO::Load, TESObjectARMO::SaveGame, TESObjectARMO::LoadGame, TESObjectARMO::InitItemImpl, TESObjectARMO::GetDescriptionOwnerFile, TESObjectARMO::Copy, TESObject::~TESObject, TESObject::IsObject, TESObject::GetRefCount, TESObject::Unk_3B, TESObject::IsBoundAnimObject, TESObject::GetWaterType, TESObject::IsAutoCalc, TESObject::SetAutoCalc, TESObject::Clone3D, TESObject::UnClone3D, TESObject::IsMarker, TESObject::IsOcclusionMarker, TESObject::ReplaceModel, TESObject::IncRef, TESObject::DecRef, TESObject::LoadGraphics, TESBoundObject::~TESBoundObject, TESBoundObject::LoadObjectBound, TESBoundObject::IsBoundObject, TESBoundObject::Activate, TESBoundObject::Clone3D, TESBoundObject::ReplaceModel, TESBoundObject::SetObjectVoiceType, TESBoundObject::GetObjectVoiceType, TESBoundObject::GetActivateText, TESBoundObject::CalculateDoFavor, TESBoundObject::HandleRemoveItemFromContainer, TESBoundObject::OnRemove3D, TESBoundObject::OnCheckModels, TESBoundObject::OnCopyReference, TESBoundObject::OnFinishScale: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// TESObject, TESBoundObject, BGSKeyword, TESWaterForm, NiAVObject, BGSVoiceType, BSString, Actor: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// TESObjectARMO, TESObjectARMO::GetSkill, TESObjectARMO::InitializeData, TESObjectARMO::Load, TESObjectARMO::SaveGame, TESObjectARMO::LoadGame, TESObjectARMO::InitItemImpl, TESObjectARMO::GetDescriptionOwnerFile, TESObjectARMO::Copy, TESObject::~TESObject, TESObject::IsObject, TESObject::GetRefCount, TESObject::Unk_3B, TESObject::IsBoundAnimObject, TESObject::GetWaterType, TESObject::IsAutoCalc, TESObject::SetAutoCalc, TESObject::Clone3D, TESObject::UnClone3D, TESObject::IsMarker, TESObject::IsOcclusionMarker, TESObject::ReplaceModel, TESObject::IncRef, TESObject::DecRef, TESObject::LoadGraphics, TESBoundObject::~TESBoundObject, TESBoundObject::LoadObjectBound, TESBoundObject::IsBoundObject, TESBoundObject::Activate, TESBoundObject::Clone3D, TESBoundObject::ReplaceModel, TESBoundObject::SetObjectVoiceType, TESBoundObject::GetObjectVoiceType, TESBoundObject::GetActivateText, TESBoundObject::CalculateDoFavor, TESBoundObject::HandleRemoveItemFromContainer, TESBoundObject::OnRemove3D, TESBoundObject::OnCheckModels, TESBoundObject::OnCopyReference, TESBoundObject::OnFinishScale: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// TESObject, TESBoundObject, TESWaterForm, NiAVObject, BGSVoiceType, BSString, Actor: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // unknown30, unknown1C0: GUESS(low)
 #pragma once
 
@@ -11,15 +11,12 @@
 #include <cstddef>
 #include "BGSDualCastData.h"
 
-class BGSKeyword;
-
 // TODO bases: the available class context also lists TESFullName, TESRaceForm, TESEnchantableForm, TESValueForm, TESWeightForm, BGSDestructibleObjectForm, BGSPickupPutdownSounds, TESBipedModelForm, BGSEquipType, BGSBipedObjectForm, BGSBlockBashData, BGSKeywordForm, TESDescription after the first base; add them in that order if a compared function needs them (cookbook rule 25).
 
 class TESObjectARMO : public TESBoundObject
 {
 public:
     virtual void InitializeData() ;  // 04
-    virtual BGSKeyword* GetDefaultKeyword() const;  // BGSKeywordForm is omitted here
     virtual bool Load(TESFile* a_mod) ;  // 06
     virtual void SaveGame(BGSSaveFormBuffer* a_buf) ;  // 0E
     virtual void LoadGame(BGSLoadFormBuffer* a_buf) ;  // 0F

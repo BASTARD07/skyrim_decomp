@@ -13,7 +13,7 @@
 #pragma once
 
 #include <cstdint>
-#include "TESObject.h"
+#include "TESForm.h"
 
 class BGSSaveFormBuffer;
 class TESObjectLIGH;
@@ -26,6 +26,11 @@ inline bool TestBit(std::uint32_t a_flags, std::uint32_t a_bit)
 {
     return ((a_flags >> a_bit) & 1) != 0;
 }
+
+class TESObject : public TESForm
+{
+public:
+};
 
 class TESBoundObject : public TESObject
 {

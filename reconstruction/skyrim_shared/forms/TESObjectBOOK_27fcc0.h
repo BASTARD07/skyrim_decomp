@@ -21,12 +21,16 @@
 #include <cstdint>
 
 #include "bscore/BSFixedString.h"
-#include "skyrim_shared/forms/TESObject.h"
+#include "skyrim_shared/forms/TESForm.h"
 #include "MagicItem_1f3560.h"
 
 class BGSKeyword;
 class BGSSoundDescriptorForm;
 struct DestructibleObjectData;
+
+class TESObject : public TESForm
+{
+};
 
 class TESBoundObject : public TESObject
 {
