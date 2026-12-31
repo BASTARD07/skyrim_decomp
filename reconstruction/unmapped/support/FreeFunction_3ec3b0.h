@@ -1,7 +1,8 @@
-// Source exposure: mixed (community declarations and FO4 PDB name through bscore/MemoryManager.h; the pinned image listing).
+// Source exposure: mixed (community declarations and FO4 PDB name through bscore/MemoryManager.h; the sources that bscore/BSTHashMap_3d5c70.h names; the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing; allocator accessor from bscore/MemoryManager.h.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // MemoryManager, Allocate, Deallocate, Instance: from bscore/MemoryManager.h, labelled there
+// HashMapTable: from bscore/BSTHashMap_3d5c70.h; BSFixedString: from bscore/BSFixedString.h; ClipData_3ea820: from skyrim_shared/actors/HashMapTable_3ea820.h; labelled there
 // ArrayHeapAllocator_3ec3b0, ArrayBase_3ec3b0, TaggedString_3ec3b0, Entry_3ec3b0, OwningArray_3ec3b0, Member10_3ec3b0, Member50_3ec3b0, RefObject_3ec3b0, FreeTaggedMemory_3ec3b0, ReleaseRefObject_3ec3b0: GUESS(low)
 #pragma once
 
@@ -10,6 +11,8 @@
 
 #include <intrin.h>
 
+#include "bscore/BSFixedString.h"
+#include "bscore/BSTHashMap_3d5c70.h"
 #include "bscore/MemoryManager.h"
 
 // 0x10-byte heap array allocator freed via 0xce0ed0 and destroyed via 0xce0f30.
@@ -89,12 +92,11 @@ public:
 };
 static_assert(sizeof(OwningArray_3ec3b0) == 0x18, "OwningArray_3ec3b0 size");
 
-// 0x28-byte member at +0x10 destroyed via 0x3eb420.
-struct Member10_3ec3b0 {
-    ~Member10_3ec3b0();  // callee: 0x3eb420
+class ClipData_3ea820;  // skyrim_shared/actors/HashMapTable_3ea820.h
 
-    void* unk00;  // 0x00
-    std::uint8_t unk08[0x20];  // 0x08
+// 0x28-byte member at +0x10 destroyed via 0x3eb420: the table of a project's clips, by name.
+struct Member10_3ec3b0 : public HashMapTable<BSFixedString, ClipData_3ea820*> {
+    ~Member10_3ec3b0();  // callee: 0x3eb420
 };
 static_assert(sizeof(Member10_3ec3b0) == 0x28, "Member10_3ec3b0 size");
 

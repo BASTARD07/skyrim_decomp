@@ -2,7 +2,7 @@
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // BindPolicy14897b0, BindInterface14897b0, BoundTable14897b0, BoundEntry14897b0, UnbindEntry14897b0, Function14897b0, Slot01, Slot02, Slot03, Slot04, RemoveAllBoundObjects, ClearEach, Clear, kBindContext14897b0: GUESS(low) STANDIN
-// key, value, next, unk00, unk18, unk20, size, freeCount, lastFree, sentinel, entries, vm, bindInterface, lock, table, emptyHandle, a_visit, a_key, a_value, a_handle: GUESS(low)
+// key, value, next, unk00, unk18, unk20, size, freeCount, lastFree, sentinel, entries, vm, bindInterface, lock, table, emptyHandle, left, storage, a_visit, a_release, a_key, a_value, a_handle: GUESS(low)
 // MemContext_1488420, BSSpinLock, BSSpinLockGuard, InnerObj_1488420, SubObj_1488420, Host_1488420: declared and labelled in the included headers
 // Adapted bodies: the form of BoundTable14897b0::ClearEach follows ScatterTable62c000::ClearEachImpl in unmapped/support/ScatterTable62c000.h (this project, CC0-1.0).
 #pragma once
@@ -12,6 +12,7 @@
 
 #include "FreeFunction_1488420.h"
 #include "bscore/BSSpinLockGuard_199fa0.h"
+#include "bscore/MemoryManager.h"
 
 // The memory context that the binding code selects.
 constexpr std::uint32_t kBindContext14897b0 = 0x18;
@@ -68,6 +69,34 @@ struct BoundTable14897b0
         lastFree = size;
     }
 
+    // Visits and empties each entry in use and frees the storage as well, unless the caller wants to keep it.
+    template <class Visitor>
+    void Clear(Visitor a_visit, bool a_release = true)
+    {
+        BoundEntry14897b0* entry = entries;
+        if (entry) {
+            std::uint32_t left = size;
+            while (left--) {
+                if (entry->next) {
+                    entry->Clear(a_visit);
+                }
+                ++entry;
+            }
+            if (a_release) {
+                BoundEntry14897b0* const storage = entries;
+                MemoryManager::Instance().Deallocate(storage, false);
+                entries = nullptr;
+                size = 0;
+            }
+        } else {
+            size = 0;
+        }
+        freeCount = size;
+        lastFree = size;
+    }
+
+    ~BoundTable14897b0();  // expanded in BindPolicy14897b0::~BindPolicy14897b0, see BindPolicy14897b0_1488250.h
+
     std::uint32_t      unk00;      // 00
     std::uint32_t      size;       // 04
     std::uint32_t      freeCount;  // 08
@@ -82,7 +111,7 @@ static_assert(offsetof(BoundTable14897b0, entries) == 0x20, "BoundTable14897b0::
 class BindPolicy14897b0
 {
 public:
-    virtual ~BindPolicy14897b0();  // 00
+    virtual ~BindPolicy14897b0();  // 00, compared: 0x1488250
     virtual void Slot01();         // 01
     virtual void Slot02();         // 02
     virtual void Slot03();         // 03

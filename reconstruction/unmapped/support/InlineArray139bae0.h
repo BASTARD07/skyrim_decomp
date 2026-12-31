@@ -1,7 +1,7 @@
 // Source exposure: binary-analysis (the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
-// InlineArray139bae0, Erase, Begin, DestroyItems, HeapItems139bae0, IsEmpty, DestroyRange, MoveItems139bae0, Item139bae0, unk00, unk08, cleanup, first, last, end, heap, count, inlineItems, a_first, a_last, a_target, target, removed, newLast, result, items, index, rest, item, erased, heapFirst, heapLast, At: GUESS(low) STANDIN; what the items are is not known
+// InlineArray139bae0, Erase, Begin, Clear, DestroyItems, HeapItems139bae0, Place, PlaceAt, IndexOf, Get, a_item, a_index, a_place, IsEmpty, DestroyRange, MoveItems139bae0, Item139bae0, unk00, unk08, cleanup, first, last, end, heap, count, inlineItems, a_first, a_last, a_target, target, removed, newLast, result, items, index, rest, item, erased, At: GUESS(low) STANDIN; what the items are is not known
 // Cleanup: GUESS(low) STANDIN; declared in the included header
 #pragma once
 
@@ -19,13 +19,28 @@ template <class Item>
 class HeapItems139bae0
 {
 public:
+    // A place in the block, as a vector's iterator is one.
+    class Place
+    {
+    public:
+        explicit Place(Item* a_item) : item(a_item) {}
+
+        Item* Get() const { return item; }
+
+    private:
+        Item* item;  // 00
+    };
+
     bool IsEmpty() const { return first == last; }
 
+    Place          PlaceAt(std::ptrdiff_t a_index) const { return Place(first + a_index); }
+    std::ptrdiff_t IndexOf(Place a_place) const { return a_place.Get() - first; }
+
     // Removes the items from a_first up to a_last and closes the gap. Returns the place of the first item after it.
-    Item* Erase(Item* a_first, Item* a_last)
+    Place Erase(Place a_first, Place a_last)
     {
-        if (a_first != a_last) {
-            Item* const newLast = MoveItems139bae0(a_last, last, a_first);
+        if (a_first.Get() != a_last.Get()) {
+            Item* const newLast = MoveItems139bae0(a_last.Get(), last, a_first.Get());
             DestroyRange(newLast, last);
             last = newLast;
         }
@@ -49,10 +64,8 @@ public:
     Item* Erase(Item* a_first, Item* a_last)
     {
         if (!heap.IsEmpty()) {
-            Item* const heapLast = heap.first + (a_last - Begin());
-            Item* const heapFirst = heap.first + (a_first - Begin());
-            Item* const erased = heap.Erase(heapFirst, heapLast);
-            Item* const result = Begin() + (erased - heap.first);
+            const auto  erased = heap.Erase(heap.PlaceAt(a_first - Begin()), heap.PlaceAt(a_last - Begin()));
+            Item* const result = Begin() + heap.IndexOf(erased);
             count = heap.last - heap.first;
             return result;
         }
@@ -60,8 +73,7 @@ public:
         const std::size_t index = a_first - items;
         Item* const target = &inlineItems[index];
         if (a_first == items && a_last == &inlineItems[count]) {
-            DestroyItems();
-            count = 0;
+            Clear();
         } else if (a_first != a_last) {
             const std::size_t removed = a_last - a_first;
             Item* const rest = target + removed;
@@ -71,6 +83,13 @@ public:
             count -= removed;
         }
         return target;
+    }
+
+    // Destroys the items inside the object and counts none.
+    void Clear()
+    {
+        DestroyItems();
+        count = 0;
     }
 
     // The first item, or the place for it.

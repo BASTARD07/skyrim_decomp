@@ -1,10 +1,11 @@
-// Source exposure: mixed (the pinned image listing; the public Fallout 4 sibling decompilation; community headers and the other public sibling decompilations through the included header).
+// Source exposure: mixed (the pinned image listing; the public Fallout 4 sibling decompilation; symbol names of the 2013 map; community headers and the other public sibling decompilations through the included header).
 // Code origin: the bodies follow the cited sibling; offsets and callees come from the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141c60000_6_f4.cpp:302
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141c00000_d_f4.cpp:442
 // Adapted bodies: SetAt, Add and AddLastEmpty (momusdigital/f4_decomp@ac7151ed, CC0-1.0); SetAtGrow has the same form as in NiNode_ee1330.h
 // NiTArrayfa3e90, base, maxSize, size, filledSize, growBy, empty, SetSize, SetAt, SetAtGrow, Replace, Add, AddLastEmpty: GUESS(low) STANDIN; the methods SetSize, SetAt, Add and AddLastEmpty have the names of the sibling's NiTArray
+// InsertAt: SYMBOLS(tesv-2013-map); as in NiNode_ee1330.h
 // NiPointer: declared in gamebryo/nimain/NiPointer.h
 #pragma once
 
@@ -43,11 +44,11 @@ public:
             }
         } else {
             if (a_element._ptr != empty._ptr) {
-                if (base[a_index].get() == empty.get()) {
+                if (base[a_index]._ptr == empty._ptr) {
                     ++filledSize;
                 }
             } else {
-                if (base[a_index].get() != empty.get()) {
+                if (base[a_index]._ptr != empty._ptr) {
                     --filledSize;
                 }
             }
@@ -73,6 +74,9 @@ public:
 
     // Looks from the end for the last run of free places and puts a_element at its start, or appends it when there is none.
     std::uint32_t AddLastEmpty(const NiPointer<T>& a_element);
+
+    // Moves the elements from a_index on one place up and puts a_element there. Returns the index, or 0xFFFFFFFF for a null element.
+    std::uint32_t InsertAt(std::uint32_t a_index, const NiPointer<T>& a_element);  // defined in unmapped/support/NiTArrayfa3e90_ee3540.cpp
 
     NiPointer<T>* base;        // 08
     std::uint16_t maxSize;     // 10

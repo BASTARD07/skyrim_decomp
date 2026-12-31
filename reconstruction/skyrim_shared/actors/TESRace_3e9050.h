@@ -4,8 +4,9 @@
 // TESRace_3e9050: STANDIN EXE_RTTI; a partial view, declared again because the names are private data of the merged views
 // behaviorGraphProjectNames: GUESS(low); the name that CommonLibSSE-NG has
 // RefObject_3ec3b0, ReleaseRefObject_3ec3b0: from unmapped/support/FreeFunction_3ec3b0.h, labelled there
+// BSContainer, ForEachResult: from bscore/ForEachResult.h; ForEach: from bscore/BSTHashMap_3d5c70.h; ClipData_3ea820: from HashMapTable_3ea820.h; labelled there
 // ProjectPtr_3e9050, ProjectEntry_3e9050, ProjectMap_3e9050, ProjectStore_3e9050, FileVisitor_3e9050: GUESS(low) STANDIN; the table of 0x31e09f0, which has no typed view in a merged header
-// TESRace_3e9050::Function3e9050, HashKeyce25f0, GetHash, GetAt, ForEachFile, ForEachFile3ea820, Acquire, g_projectStore31e09f0, a_*, unk*: GUESS(low)
+// TESRace_3e9050::Function3e9050, HashKeyce25f0, GetHash, GetAt, ForEachFile, Acquire, g_projectStore31e09f0, a_*, unk*: GUESS(low)
 // key, value, next, capacity, freeCount, lastFree, sentinel, entries, projects, files, object: GUESS(low)
 #pragma once
 
@@ -14,17 +15,21 @@
 #include <intrin.h>
 
 #include "bscore/BSFixedString.h"
+#include "bscore/ForEachResult.h"
 #include "unmapped/support/FreeFunction_3ec3b0.h"
 
 void HashKeyce25f0(std::uint32_t* a_hash, const void* a_key);  // callee at 0xce25f0
 
+class ClipData_3ea820;  // HashMapTable_3ea820.h
+
 // Is called with every file of a project. The race sets nothing in it.
 struct FileVisitor_3e9050
 {
+    // Looks at the clip of one file. Defined in HashMapTable_3ea820.cpp.
+    BSContainer::ForEachResult operator()(const BSFixedString& a_name, const ClipData_3ea820* a_clip) const;
+
     std::uint64_t unk00;  // 00
 };
-
-void ForEachFile3ea820(Member10_3ec3b0& a_files, const FileVisitor_3e9050& a_visitor);  // callee at 0x3ea820
 
 // Holds one reference to a project.
 class ProjectPtr_3e9050
@@ -115,7 +120,7 @@ public:
     {
         ProjectPtr_3e9050 project;
         if (projects.GetAt(a_project, project)) {
-            ForEachFile3ea820(project.object->member10, a_visitor);
+            project.object->member10.ForEach(a_visitor);  // callee at 0x3ea820
         }
     }
 
