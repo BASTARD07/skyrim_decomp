@@ -2,7 +2,7 @@
 // Code origin: original reconstruction.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Obj6dd9d0, Function6dd9d0, a_items, it, list: GUESS(low) STANDIN
-// extraList08: GUESS(low), member name from Entry_6dde60 in FreeFunction_6dde60.h
+// extraList08: GUESS(low); member name from Entry_6dde60 in FreeFunction_6dde60.h
 // Entry_6dde60 and BSTArray: declared and labelled in the shared headers below
 #pragma once
 #include <memory>
