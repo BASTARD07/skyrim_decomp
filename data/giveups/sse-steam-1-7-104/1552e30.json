@@ -18,6 +18,22 @@
       "best_code": {
         "kind": "none"
       }
+    },
+    {
+      "category": "control-flow",
+      "tried": [
+        "about 80 forms of the choice with two compilers"
+      ],
+      "still_differs": "the original splits one case from the table, 3 instructions in the nearest plain form",
+      "suspected_cause": "one case written apart",
+      "best_similarity": 8.97,
+      "similarity_basis": "aligned matching bytes of the last compare",
+      "model": "claude-sonnet-5-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
     }
   ]
 }

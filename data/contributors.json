@@ -91,6 +91,15 @@
       "verified_matches": 17,
       "matched_bytes": 1610
     },
+    "coder-maxer": {
+      "handle": "coder-maxer",
+      "false_claims": 0,
+      "strikes": 0,
+      "auto_merge_eligible": true,
+      "label": null,
+      "verified_matches": 1,
+      "matched_bytes": 116
+    },
     "computergiraffics": {
       "handle": "computergiraffics",
       "false_claims": 0,
@@ -196,8 +205,8 @@
       "strikes": 0,
       "auto_merge_eligible": true,
       "label": null,
-      "verified_matches": 421,
-      "matched_bytes": 218513
+      "verified_matches": 427,
+      "matched_bytes": 220090
     },
     "godschildgaming": {
       "handle": "godschildgaming",
@@ -394,8 +403,8 @@
       "strikes": 0,
       "auto_merge_eligible": true,
       "label": null,
-      "verified_matches": 6099,
-      "matched_bytes": 2228054
+      "verified_matches": 6101,
+      "matched_bytes": 2230100
     },
     "sensei-backseater": {
       "handle": "sensei-backseater",

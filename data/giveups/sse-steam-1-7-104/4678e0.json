@@ -18,6 +18,22 @@
       "best_code": {
         "kind": "none"
       }
+    },
+    {
+      "category": "register-schedule",
+      "tried": [
+        "iterators, raw pointers, begin and end"
+      ],
+      "still_differs": "how begin and end are copied and where the empty case lies; 298 of 300 bytes long",
+      "suspected_cause": "the iterator of the array",
+      "best_similarity": 77.33,
+      "similarity_basis": "aligned matching bytes of the last compare",
+      "model": "claude-sonnet-5-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
     }
   ]
 }
