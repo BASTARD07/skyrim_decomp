@@ -1,12 +1,10 @@
-// Source exposure: mixed (CrashLogger PDB names through bshavok/hkMemoryRouter_c467a0.h; community headers; the pinned image listing).
+// Source exposure: mixed (community headers; the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing; names as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // hkBreakableConstraintCinfo, hkConstraintCinfo, hkSerializableCinfo, ahkpBreakableConstraintData, hkpBreakableConstraintData, hkpConstraintData, hkReferencedObject: EXE_RTTI
 // hkMemoryAllocator, BlockAlloc, memSizeAndFlags, referenceCount, userData: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// g_hkMemoryRouterTlsSlot, TlsGetValue, RouterHeapAlloc, CreateConstraintData, createdData, BridgeAtom, atomType, unk20, unk28, unk38, unk3a, ownerInstance, breakThreshold, removeOnBreak, restoreVelocity: GUESS(low)
-// atoms, unk0c: GUESS(low)
-// hkMemoryRouter, hkMemoryRouter::heap: CRASHLOGGER_PDB(59818@2026.10.24); the PDB names the member at 0x58 Heap
-// hkMemoryRouter: GUESS(low); for the draft of this unit
+// hkMemoryRouter, g_hkMemoryRouterTlsSlot, TlsGetValue, RouterHeapAlloc, heap58, CreateConstraintData, createdData, BridgeAtom, atomType, unk20, unk28, unk38, unk3a, ownerInstance, breakThreshold, removeOnBreak, restoreVelocity: GUESS(low)
+// atoms, unk00, unk0c: GUESS(low)
 #pragma once
 
 #include <cstddef>
@@ -15,12 +13,29 @@
 
 #include "../bscore/AutoMemContext.h"
 
-#include "hkMemoryRouter_c467a0.h"
+extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long a_index);
+
+class hkMemoryAllocator
+{
+public:
+    virtual ~hkMemoryAllocator();
+    virtual void* BlockAlloc(std::int32_t a_numBytes) = 0;
+};
+
+struct hkMemoryRouter
+{
+    std::uint8_t unk00[0x58];
+    // 58
+    hkMemoryAllocator* heap58;
+};
+
+extern std::uint32_t g_hkMemoryRouterTlsSlot;
 
 // Havok objects come from the heap allocator of the calling thread's memory router.
 inline void* RouterHeapAlloc(std::int32_t a_bytes)
 {
-    return GetThreadHeapc467a0().BlockAlloc(a_bytes);
+    auto* router = static_cast<hkMemoryRouter*>(TlsGetValue(g_hkMemoryRouterTlsSlot));
+    return router->heap58->BlockAlloc(a_bytes);
 }
 
 class hkReferencedObject

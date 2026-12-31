@@ -3,15 +3,29 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // hkStreamReader, hkStreamReader::dtor: CRASHLOGGER_PDB(59818@2026.10.24)
 // hkMemoryAllocator, hkMemoryAllocator::BlockFree: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// g_hkMemoryRouterTlsSlot, TlsGetValue, memSizeAndFlags, unk0a, unk0c: GUESS(low)
-// hkMemoryRouter, hkMemoryRouter::heap: CRASHLOGGER_PDB(59818@2026.10.24); the PDB names the member at 0x58 Heap
-// hkMemoryRouter: GUESS(low); for the draft of this unit
+// hkMemoryRouter, g_hkMemoryRouterTlsSlot, TlsGetValue, memSizeAndFlags, unk0a, unk0c, allocator58: GUESS(low) STANDIN
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
 
-#include "hkMemoryRouter_c467a0.h"
+extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long a_index);
+
+class hkMemoryAllocator
+{
+public:
+    virtual void Slot00() = 0;
+    virtual void Slot01() = 0;
+    virtual void BlockFree(void* a_ptr, std::int32_t a_size) = 0;
+};
+
+struct hkMemoryRouter
+{
+    std::uint8_t unk00[0x58];
+    hkMemoryAllocator* allocator58;
+};
+
+extern std::uint32_t g_hkMemoryRouterTlsSlot;
 
 class hkStreamReader
 {
@@ -19,13 +33,13 @@ public:
     hkStreamReader();
     virtual ~hkStreamReader();  // compared: 0x3fea20
 
-    // Returns the block to the calling thread's heap.
-    static inline void operator delete(void* a_ptr, std::size_t a_size)
+    static void operator delete(void* a_ptr, std::size_t a_size)
     {
         auto* obj = static_cast<hkStreamReader*>(a_ptr);
         std::uint16_t memSize = obj->memSizeAndFlags;
         std::int32_t size = (memSize == 0xFFFFu) ? static_cast<std::int32_t>(a_size) : static_cast<std::int32_t>(memSize);
-        GetThreadHeapc467a0().BlockFree(a_ptr, size);
+        auto* router = static_cast<hkMemoryRouter*>(TlsGetValue(g_hkMemoryRouterTlsSlot));
+        router->allocator58->BlockFree(a_ptr, size);
     }
 
     std::uint16_t memSizeAndFlags;
