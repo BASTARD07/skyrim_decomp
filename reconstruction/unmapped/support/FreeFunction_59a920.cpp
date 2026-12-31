@@ -13,7 +13,7 @@ constexpr std::int64_t  kNoRequest = -1;
 constexpr std::uint32_t kNotStarted = 2;  // guess: tells the client that no request was started
 }  // namespace
 
-// Returns false at once when Function591b80 answers true for the result of the response. Otherwise records, for a response without a result number, every
+// Returns false at once when Function591b80 answers true for the result of the response. Otherwise records, for a response whose result is 0, every
 // listed content that is found, then goes on with the recorded content or calls Function598330 when there is none.
 bool Function59a920(std::shared_ptr<BNETRequester::ModListRequestResponse> a_response)
 {

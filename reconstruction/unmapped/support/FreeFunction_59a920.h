@@ -50,6 +50,6 @@ inline Content125ac80::Content125ac80(const BSPlatform::TextPair& a_other) :
 
 extern RecordNode59b070* g_pendingContent3210eb8;  // data at 0x3210eb8
 
-std::int64_t Function598e00();  // callee at 0x598e00
+std::int64_t Function598e00();  // callee at 0x598e00; declared again because FreeFunction_59a480.h has it without a result, and the result is tested here
 
 bool Function59a920(std::shared_ptr<BNETRequester::ModListRequestResponse> a_response);  // compared: 0x59a920

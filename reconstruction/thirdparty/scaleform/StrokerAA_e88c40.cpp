@@ -7,7 +7,8 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_142380000_b_o2.cpp:361 calcButtCap (through the merged unit; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_142380000_c_o2.cpp:498 calcMiterJoin (through the merged unit; CC0-1.0)
 // Adapted bodies: calcStraightJoin, from calcButtCap and calcMiterJoin
-// dx, dy, solidL, solidR, totalL, totalR: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); as in the merged unit
+// dx, dy: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); as in the merged unit
+// solidL, solidR, totalL, totalR: GUESS(low); as in the merged unit
 // offsetSolidL, offsetSolidR, offsetTotalL, offsetTotalR, a_v0, a_v1, a_len, a_widths: GUESS(low); names chosen here
 #include "StrokerAA_e88c40.h"
 

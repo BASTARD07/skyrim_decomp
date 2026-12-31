@@ -27,7 +27,8 @@ static inline FaceMorphs_428120* CreateData(BSResource::StreamPtr& a_stream, con
     return result;
 }
 
-// Puts a counted object into the data slot of an entry and gives the old one back.
+// Puts a counted object into the data slot of an entry and gives the old one back; the steps of BSTSmartPointer::operator= in the merged
+// unmapped/support/CoordData_428530.h.
 static inline void SetData(void*& a_data, FaceMorphs_428120* a_object)
 {
     void* const old = a_data;

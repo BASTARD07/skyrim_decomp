@@ -26,7 +26,7 @@
 class BSResourceFaceGenBinaryFile : public FutBinaryFileC
 {
 public:
-    explicit BSResourceFaceGenBinaryFile(const std::string& a_magic);  // callee at 0x4271b0
+    explicit BSResourceFaceGenBinaryFile(const std::string& a_magic);  // callee at 0x4271b0; its merged unit has no parameter, this caller passes the text
 
     // Closes the file before the base goes.
     ~BSResourceFaceGenBinaryFile() override { Close(); }
