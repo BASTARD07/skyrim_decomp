@@ -1,94 +1,5 @@
 {
  "facts": {
-  "0x117c130": {
-   "crashlogger": {
-    "label": "CRASHLOGGER_PDB(59818@2026.10.24)",
-    "name": "Scaleform::MemoryHeapPT::Alloc",
-    "size": 135
-   }
-  },
-  "0x117c350": {
-   "crashlogger": {
-    "class": "BSScaleformImageLoader",
-    "label": "CRASHLOGGER_PDB(59818@2026.10.24)",
-    "name": "BSScaleformImageLoader::sub_140F46970",
-    "size": 214
-   }
-  },
-  "0x117cb90": {
-   "crashlogger": {
-    "label": "CRASHLOGGER_PDB(59818@2026.10.24)",
-    "size": 194
-   }
-  },
-  "0x117cf90": {
-   "crashlogger": {
-    "class": "BSScaleformImageLoader",
-    "label": "CRASHLOGGER_PDB(59818@2026.10.24)",
-    "name": "BSScaleformImageLoader::sub_140F47390",
-    "size": 237
-   }
-  },
-  "0x117d0a0": {
-   "crashlogger": {
-    "label": "CRASHLOGGER_PDB(59818@2026.10.24)",
-    "size": 131
-   }
-  },
-  "0x117d130": {
-   "crashlogger": {
-    "label": "CRASHLOGGER_PDB(59818@2026.10.24)",
-    "size": 135
-   }
-  },
-  "0x117d400": {
-   "crashlogger": {
-    "label": "CRASHLOGGER_PDB(59818@2026.10.24)",
-    "size": 182
-   }
-  },
-  "0x117d4c0": {
-   "crashlogger": {
-    "convention": "thiscall",
-    "label": "CRASHLOGGER_PDB(59818@2026.10.24)",
-    "name": "GMemoryHeapPT::GetStats",
-    "prototype": "void (GFxMovieRoot*, void*, bool)",
-    "size": 200
-   }
-  },
-  "0x117d750": {
-   "crashlogger": {
-    "class": "BSScaleformImageLoader",
-    "label": "CRASHLOGGER_PDB(59818@2026.10.24)",
-    "name": "BSScaleformImageLoader::sub_140F47A10",
-    "size": 232
-   }
-  },
-  "0x117d950": {
-   "crashlogger": {
-    "class": "BSScaleformImageLoader",
-    "label": "CRASHLOGGER_PDB(59818@2026.10.24)",
-    "name": "BSScaleformImageLoader::sub_140F47BA0",
-    "size": 240
-   }
-  },
-  "0x117da60": {
-   "crashlogger": {
-    "convention": "thiscall",
-    "label": "CRASHLOGGER_PDB(59818@2026.10.24)",
-    "name": "GMemoryHeapPT::Release",
-    "prototype": "void (GFxMovieRoot*)",
-    "size": 303
-   }
-  },
-  "0x117dc00": {
-   "crashlogger": {
-    "class": "BSScaleformImageLoader",
-    "label": "CRASHLOGGER_PDB(59818@2026.10.24)",
-    "name": "BSScaleformImageLoader::sub_140F47E40",
-    "size": 120
-   }
-  },
   "0x117e640": {
    "crashlogger": {
     "label": "CRASHLOGGER_PDB(59818@2026.10.24)",
@@ -9278,6 +9189,78 @@
    "crashlogger": {
     "label": "CRASHLOGGER_PDB(59818@2026.10.24)",
     "name": "thunk_VCRUNTIME140.DLL::__std_exception_destroy"
+   }
+  },
+  "0x15a981c": {
+   "crashlogger": {
+    "label": "CRASHLOGGER_PDB(59818@2026.10.24)",
+    "name": "thunk_VCRUNTIME140.DLL::_CxxThrowException"
+   }
+  },
+  "0x15a9828": {
+   "crashlogger": {
+    "label": "CRASHLOGGER_PDB(59818@2026.10.24)",
+    "name": "thunk_VCRUNTIME140.DLL::memchr"
+   }
+  },
+  "0x15a982e": {
+   "crashlogger": {
+    "label": "CRASHLOGGER_PDB(59818@2026.10.24)",
+    "name": "thunk_VCRUNTIME140.DLL::longjmp"
+   }
+  },
+  "0x15a9840": {
+   "crashlogger": {
+    "label": "CRASHLOGGER_PDB(59818@2026.10.24)",
+    "name": "thunk_VCRUNTIME140.DLL::__std_exception_copy"
+   }
+  },
+  "0x15a984c": {
+   "crashlogger": {
+    "label": "CRASHLOGGER_PDB(59818@2026.10.24)",
+    "name": "thunk_VCRUNTIME140.DLL::__intrinsic_setjmp"
+   }
+  },
+  "0x15a986a": {
+   "crashlogger": {
+    "label": "CRASHLOGGER_PDB(59818@2026.10.24)",
+    "name": "thunk_API-MS-WIN-CRT-RUNTIME-L1-1-0.DLL::_errno"
+   }
+  },
+  "0x15a9870": {
+   "crashlogger": {
+    "label": "CRASHLOGGER_PDB(59818@2026.10.24)",
+    "name": "thunk_API-MS-WIN-CRT-STRING-L1-1-0.DLL::strcpy_s"
+   }
+  },
+  "0x15a9876": {
+   "crashlogger": {
+    "label": "CRASHLOGGER_PDB(59818@2026.10.24)",
+    "name": "thunk_API-MS-WIN-CRT-STRING-L1-1-0.DLL::_stricmp"
+   }
+  },
+  "0x15a987c": {
+   "crashlogger": {
+    "label": "CRASHLOGGER_PDB(59818@2026.10.24)",
+    "name": "thunk_API-MS-WIN-CRT-STDIO-L1-1-0.DLL::__stdio_common_vsprintf"
+   }
+  },
+  "0x15a9882": {
+   "crashlogger": {
+    "label": "CRASHLOGGER_PDB(59818@2026.10.24)",
+    "name": "thunk_API-MS-WIN-CRT-STRING-L1-1-0.DLL::strncpy_s"
+   }
+  },
+  "0x15a9888": {
+   "crashlogger": {
+    "label": "CRASHLOGGER_PDB(59818@2026.10.24)",
+    "name": "thunk_API-MS-WIN-CRT-STDIO-L1-1-0.DLL::__stdio_common_vsprintf_s"
+   }
+  },
+  "0x15a988e": {
+   "crashlogger": {
+    "label": "CRASHLOGGER_PDB(59818@2026.10.24)",
+    "name": "thunk_API-MS-WIN-CRT-MATH-L1-1-0.DLL::fmodf"
    }
   }
  }

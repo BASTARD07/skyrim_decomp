@@ -1,60 +1,6 @@
 {
   "functions": [
     {
-      "rva": 14657088,
-      "size": 2105,
-      "extent_source": "local-function-table",
-      "window": true
-    },
-    {
-      "rva": 14659280,
-      "size": 248,
-      "extent_source": "local-function-table",
-      "window": true
-    },
-    {
-      "rva": 14659536,
-      "size": 236,
-      "extent_source": "local-function-table",
-      "window": true
-    },
-    {
-      "rva": 14660144,
-      "size": 1000,
-      "extent_source": "local-function-table",
-      "window": true
-    },
-    {
-      "rva": 14661152,
-      "size": 3143,
-      "extent_source": "local-function-table",
-      "window": true
-    },
-    {
-      "rva": 14665456,
-      "size": 729,
-      "extent_source": "local-function-table",
-      "window": true
-    },
-    {
-      "rva": 14666544,
-      "size": 511,
-      "extent_source": "local-function-table",
-      "window": true
-    },
-    {
-      "rva": 14667056,
-      "size": 598,
-      "extent_source": "local-function-table",
-      "window": true
-    },
-    {
-      "rva": 14667664,
-      "size": 680,
-      "extent_source": "local-function-table",
-      "window": true
-    },
-    {
       "rva": 14669728,
       "size": 690,
       "extent_source": "local-function-table",
@@ -2031,12 +1977,6 @@
       "window": true
     },
     {
-      "rva": 15124240,
-      "size": 131,
-      "extent_source": "local-function-table",
-      "window": true
-    },
-    {
       "rva": 15124608,
       "size": 249,
       "extent_source": "local-function-table",
@@ -2227,12 +2167,6 @@
       "size": 668,
       "extent_source": "local-function-table",
       "class": "BSWin32GamepadDevice",
-      "window": true
-    },
-    {
-      "rva": 15184016,
-      "size": 63,
-      "extent_source": "local-function-table",
       "window": true
     },
     {
@@ -10403,12 +10337,6 @@
       "on_demand": true
     },
     {
-      "rva": 18120560,
-      "size": 491,
-      "extent_source": "local-function-table",
-      "window": true
-    },
-    {
       "rva": 18121392,
       "size": 681,
       "extent_source": "local-function-table",
@@ -18257,6 +18185,78 @@
     {
       "rva": 21474576,
       "size": 455,
+      "extent_source": "local-function-table",
+      "window": true
+    },
+    {
+      "rva": 21475840,
+      "size": 310,
+      "extent_source": "local-function-table",
+      "window": true
+    },
+    {
+      "rva": 21476320,
+      "size": 37,
+      "extent_source": "local-function-table",
+      "window": true
+    },
+    {
+      "rva": 21476832,
+      "size": 171,
+      "extent_source": "local-function-table",
+      "window": true
+    },
+    {
+      "rva": 21478640,
+      "size": 725,
+      "extent_source": "local-function-table",
+      "window": true
+    },
+    {
+      "rva": 21479744,
+      "size": 315,
+      "extent_source": "local-function-table",
+      "window": true
+    },
+    {
+      "rva": 21480832,
+      "size": 777,
+      "extent_source": "local-function-table",
+      "window": true
+    },
+    {
+      "rva": 21493808,
+      "size": 443,
+      "extent_source": "local-function-table",
+      "window": true
+    },
+    {
+      "rva": 21499040,
+      "size": 194,
+      "extent_source": "local-function-table",
+      "window": true
+    },
+    {
+      "rva": 21500608,
+      "size": 875,
+      "extent_source": "local-function-table",
+      "window": true
+    },
+    {
+      "rva": 21504252,
+      "size": 9,
+      "extent_source": "local-function-table",
+      "window": true
+    },
+    {
+      "rva": 21504264,
+      "size": 9,
+      "extent_source": "local-function-table",
+      "window": true
+    },
+    {
+      "rva": 21504288,
+      "size": 9,
       "extent_source": "local-function-table",
       "window": true
     }
