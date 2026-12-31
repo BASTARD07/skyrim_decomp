@@ -1,82 +1,5 @@
 {
  "facts": {
-  "0x14a3e50": {
-   "crashlogger": {
-    "label": "CRASHLOGGER_PDB(59818@2026.10.24)",
-    "size": 243
-   }
-  },
-  "0x14a4620": {
-   "crashlogger": {
-    "label": "CRASHLOGGER_PDB(59818@2026.10.24)",
-    "size": 740
-   }
-  },
-  "0x14a4970": {
-   "crashlogger": {
-    "label": "CRASHLOGGER_PDB(59818@2026.10.24)",
-    "size": 1820
-   }
-  },
-  "0x14a5220": {
-   "crashlogger": {
-    "label": "CRASHLOGGER_PDB(59818@2026.10.24)",
-    "name": "BSScript__CompiledScriptLoader::sub_14124AE40",
-    "size": 498
-   }
-  },
-  "0x14a5420": {
-   "crashlogger": {
-    "label": "CRASHLOGGER_PDB(59818@2026.10.24)",
-    "size": 3699
-   }
-  },
-  "0x14a62a0": {
-   "crashlogger": {
-    "label": "CRASHLOGGER_PDB(59818@2026.10.24)",
-    "size": 847
-   }
-  },
-  "0x14a6600": {
-   "crashlogger": {
-    "label": "CRASHLOGGER_PDB(59818@2026.10.24)",
-    "size": 944
-   }
-  },
-  "0x14a6c70": {
-   "crashlogger": {
-    "label": "CRASHLOGGER_PDB(59818@2026.10.24)",
-    "size": 1586
-   }
-  },
-  "0x14a72b0": {
-   "crashlogger": {
-    "label": "CRASHLOGGER_PDB(59818@2026.10.24)",
-    "size": 257
-   }
-  },
-  "0x14a8690": {
-   "crashlogger": {
-    "label": "CRASHLOGGER_PDB(59818@2026.10.24)",
-    "size": 127
-   }
-  },
-  "0x14a9c10": {
-   "crashlogger": {
-    "convention": "fastcall",
-    "label": "CRASHLOGGER_PDB(59818@2026.10.24)",
-    "name": "BSScript__NF_util__NativeFunctionBase::Call",
-    "prototype": "unsigned long long (AbstractHeap*, void*, unsigned long long, unsigned long long)",
-    "size": 925
-   }
-  },
-  "0x14aa0f0": {
-   "crashlogger": {
-    "label": "CRASHLOGGER_PDB(59818@2026.10.24)",
-    "name": "BSScript__NF_util__NativeFunctionBase::ctor_141250C80",
-    "size": 261
-   }
-  },
   "0x14aa500": {
    "crashlogger": {
     "label": "CRASHLOGGER_PDB(59818@2026.10.24)",
@@ -475,12 +398,6 @@
    "crashlogger": {
     "label": "CRASHLOGGER_PDB(59818@2026.10.24)",
     "size": 1414
-   }
-  },
-  "0x14c0040": {
-   "crashlogger": {
-    "label": "CRASHLOGGER_PDB(59818@2026.10.24)",
-    "size": 252
    }
   },
   "0x14c0150": {

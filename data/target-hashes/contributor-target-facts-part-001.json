@@ -1,29 +1,5 @@
 {
  "facts": {
-  "0x44a3c0": {
-   "crashlogger": {
-    "label": "CRASHLOGGER_PDB(59818@2026.10.24)",
-    "size": 1195
-   }
-  },
-  "0x44b5a0": {
-   "crashlogger": {
-    "label": "CRASHLOGGER_PDB(59818@2026.10.24)",
-    "size": 1074
-   }
-  },
-  "0x44ba30": {
-   "crashlogger": {
-    "label": "CRASHLOGGER_PDB(59818@2026.10.24)",
-    "size": 654
-   }
-  },
-  "0x44bdc0": {
-   "crashlogger": {
-    "label": "CRASHLOGGER_PDB(59818@2026.10.24)",
-    "size": 182
-   }
-  },
   "0x44be80": {
    "crashlogger": {
     "label": "CRASHLOGGER_PDB(59818@2026.10.24)",
@@ -8407,12 +8383,6 @@
     "size": 1878
    }
   },
-  "0x77e050": {
-   "crashlogger": {
-    "label": "CRASHLOGGER_PDB(59818@2026.10.24)",
-    "size": 415
-   }
-  },
   "0x77e2f0": {
    "crashlogger": {
     "class": "ProcessLists",
@@ -9513,6 +9483,38 @@
     "name": "Explosion::~Explosion",
     "prototype": "void (Explosion*)",
     "size": 534
+   }
+  },
+  "0x7e42b0": {
+   "crashlogger": {
+    "label": "CRASHLOGGER_PDB(59818@2026.10.24)",
+    "size": 762
+   }
+  },
+  "0x7e4b20": {
+   "crashlogger": {
+    "class": "Explosion",
+    "label": "CRASHLOGGER_PDB(59818@2026.10.24)",
+    "name": "Explosion::InitHavok",
+    "size": 1090
+   }
+  },
+  "0x7e5ee0": {
+   "crashlogger": {
+    "label": "CRASHLOGGER_PDB(59818@2026.10.24)",
+    "size": 1722
+   }
+  },
+  "0x7e65b0": {
+   "crashlogger": {
+    "label": "CRASHLOGGER_PDB(59818@2026.10.24)",
+    "size": 659
+   }
+  },
+  "0x7e6850": {
+   "crashlogger": {
+    "label": "CRASHLOGGER_PDB(59818@2026.10.24)",
+    "size": 5021
    }
   }
  }

@@ -3464,70 +3464,76 @@
     "size": 1225
    }
   },
-  "0xdfaed0": {
+  "0x1113b80": {
    "crashlogger": {
     "label": "CRASHLOGGER_PDB(59818@2026.10.24)",
-    "size": 248
+    "size": 478
    }
   },
-  "0xdfafd0": {
+  "0x1113d60": {
    "crashlogger": {
     "label": "CRASHLOGGER_PDB(59818@2026.10.24)",
-    "size": 236
+    "size": 2263
    }
   },
-  "0xdfb230": {
+  "0x1114640": {
    "crashlogger": {
     "label": "CRASHLOGGER_PDB(59818@2026.10.24)",
-    "size": 1000
+    "size": 2278
    }
   },
-  "0xdfb620": {
+  "0x1114f30": {
    "crashlogger": {
     "label": "CRASHLOGGER_PDB(59818@2026.10.24)",
-    "size": 3143
+    "size": 450
    }
   },
-  "0xdfc6f0": {
+  "0x1115100": {
    "crashlogger": {
     "label": "CRASHLOGGER_PDB(59818@2026.10.24)",
-    "size": 729
+    "size": 507
    }
   },
-  "0xdfcb30": {
+  "0x1115300": {
    "crashlogger": {
     "label": "CRASHLOGGER_PDB(59818@2026.10.24)",
-    "size": 511
+    "size": 131
    }
   },
-  "0xdfcd30": {
+  "0x1115390": {
    "crashlogger": {
     "label": "CRASHLOGGER_PDB(59818@2026.10.24)",
-    "size": 598
+    "size": 716
    }
   },
-  "0xdfcf90": {
+  "0x1115660": {
    "crashlogger": {
     "label": "CRASHLOGGER_PDB(59818@2026.10.24)",
-    "size": 680
+    "size": 1524
    }
   },
-  "0xdfd7a0": {
+  "0x1115c60": {
    "crashlogger": {
     "label": "CRASHLOGGER_PDB(59818@2026.10.24)",
-    "size": 690
+    "size": 557
    }
   },
-  "0xdfda60": {
+  "0x1115e90": {
    "crashlogger": {
     "label": "CRASHLOGGER_PDB(59818@2026.10.24)",
-    "size": 265
+    "size": 587
    }
   },
-  "0xdfdb70": {
+  "0x11160e0": {
    "crashlogger": {
     "label": "CRASHLOGGER_PDB(59818@2026.10.24)",
-    "size": 994
+    "size": 365
+   }
+  },
+  "0x11162b0": {
+   "crashlogger": {
+    "label": "CRASHLOGGER_PDB(59818@2026.10.24)",
+    "size": 472
    }
   },
   "0xdfdf60": {
@@ -5601,15 +5607,6 @@
     "name": "GFxRenderConfig::ctor",
     "prototype": "NiBoneMatrixSetterI_cb2536df*(NiBoneMatrixSetterI_cb2536df*)",
     "size": 201
-   }
-  },
-  "0xe78050": {
-   "crashlogger": {
-    "convention": "thiscall",
-    "label": "CRASHLOGGER_PDB(59818@2026.10.24)",
-    "name": "GFxMorphCharacterDef::ctor",
-    "prototype": "NiBoneMatrixSetterI_cb2536df*(NiBoneMatrixSetterI_cb2536df*)",
-    "size": 363
    }
   },
   "0xe78210": {
