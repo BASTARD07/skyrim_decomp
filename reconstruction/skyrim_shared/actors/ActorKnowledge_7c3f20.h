@@ -18,7 +18,6 @@
 
 #include <cstddef>
 #include <cstdint>
-#include <intrin.h>
 #include "../../gamebryo/nimain/NiPointer.h"
 
 static_assert(sizeof(NiRefObject) == 0x10, "NiRefObject size");

@@ -5,6 +5,7 @@
 // TESForm::ClearData: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // formData, modelData, firstText, secondText, unk*: GUESS(low)
 // BSFixedString: EXE_RTTI; declared in the included bscore/BSFixedString.h
+// BSFixedString: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); declared and labelled in the included bscore/BSFixedString.h
 #pragma once
 
 #include <cstdint>

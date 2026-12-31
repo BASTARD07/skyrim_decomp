@@ -16,6 +16,22 @@
       "best_code": {
         "kind": "none"
       }
+    },
+    {
+      "category": "inline-set",
+      "tried": [
+        "the merged template, which gives most of it"
+      ],
+      "still_differs": "the first step to a used entry; 484 against 486 bytes",
+      "suspected_cause": "another iterator of the set",
+      "best_similarity": 81.48,
+      "similarity_basis": "aligned matching bytes of the last compare",
+      "model": "claude-sonnet-5-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
     }
   ]
 }

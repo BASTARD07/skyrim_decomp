@@ -827,8 +827,15 @@ symbol to be among them, so both hosts are bound to the same function. The bot b
 `pass` counts: `regressed`, `fail`, `preexisting-fail` and `unverified` give no confirmation, and a
 record without both hosts is refused as before.
 
-When a PR gets a new push, the bot compares every unit on the first host again, but does not repeat a function's
-first-host confirmation when nothing it was made from has changed (`tools/verifier/reuse_confirms.py`). An earlier
+After exporting the current packs, the bot can reuse a whole unit's first-host comparison from any try of the
+same PR (`tools/verifier/reuse_compares.py`). Before a retry in the same slot it moves completed attempts
+aside so the export starts clean even after an interruption. The newest attempt for those inputs must have
+passed every function together within two days. The bot checks the current include closure, raw file hashes,
+v2 digest, recipe, compiler pins, target image and rows, tools, runner configuration and binding inputs.
+It checks the copied object, bound map, hints and reports against the finished attempt. A split or incomplete
+unit runs again. The original reports and host facts stay with the attempt.
+
+First-host confirmation is a separate step (`tools/verifier/reuse_confirms.py`). An earlier
 head's confirmation is reused only when it ran on the registered first host at most two days ago, it is the newest one
 finished from the same inputs, it passed, and these inputs hash the same now: sources, comparator, recipe, compiler pins, target,
 function and the symbol map that the record build has just bound for the new head. Its toolchain check is the fresh one

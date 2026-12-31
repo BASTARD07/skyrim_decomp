@@ -6,6 +6,8 @@
 // contact, stationaryProjection, movingProjection, stationaryOrder, movingOrder, duration, contactTime, point, side, stationary, fixedOrder, moving, order: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // firstNormalSquared, firstOrigin, otherFirstOrigins, firstSpeed, otherFirstSpeeds, firstEdgeDelta, secondEdgeDelta, otherFirstEdgeDeltas: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // unk<offset>: GUESS(low); not used by the compared functions
+// kSecondNormalCrossThirdEdge: GUESS(low); named after the values before it
+// lastSecondEdgeDeltas: GUESS(low); 4 and 5 of the longer otherSecondEdgeDeltas of the sibling
 // RecordContact: GUESS(low); chosen here, some after similar names of the sibling
 // a, b, c, TestSecondTriangleFaceContact, TestSecondTriangleNormalCrossEdge0, sweep, time: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // SortProjections: GUESS(low); chosen here, some after similar names of the sibling
@@ -34,7 +36,8 @@ enum ContactAxis : std::uint32_t
     kFirstNormalCrossOtherEdge = 0x1000,
     kFirstNormalCrossThirdEdge = 0x2000,
     kSecondNormalCrossEdge = 0x4000,
-    kSecondNormalCrossOtherEdge = 0x8000
+    kSecondNormalCrossOtherEdge = 0x8000,
+    kSecondNormalCrossThirdEdge = 0x10000
 };
 
 // A dot product of an edge with a normal must be larger than this for the edge to count as crossing the plane.
@@ -124,7 +127,9 @@ struct TriangleSweep
     float           fourthEdgeDelta;           // 1F8
     float           unk1FC;                    // 1FC
     float           otherSecondEdgeDeltas[2];  // 200
-    float           unk208[4];                 // 208
+    float           unk208;                    // 208
+    float           lastSecondEdgeDeltas[2];   // 20C, the lengths of the first triangle's two edges along the third axis
+    float           unk214;                    // 214
     std::uint32_t   contact;                   // 218
     float           stationaryProjection[3];   // 21C
     float           movingProjection[3];       // 228

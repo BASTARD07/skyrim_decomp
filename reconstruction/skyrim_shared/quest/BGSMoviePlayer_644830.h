@@ -1,33 +1,18 @@
 // Source exposure: mixed (community headers; the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing; names as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// BGSMoviePlayer, BGSSoundCategory, TESForm, TESFullName, BSISoundCategory, BaseFormComponent: EXE_RTTI
-// BGSDefaultObjectManager, DEFAULT_OBJECTS, DEFAULT_OBJECT, kMasterSoundCategory, sourceFiles, formFlags, formID, inGameFormFlags, formType, fullName: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// BGSMoviePlayer, BGSSoundCategory, TESFullName, BSISoundCategory: EXE_RTTI
+// BGSDefaultObjectManager, DEFAULT_OBJECTS, DEFAULT_OBJECT, kMasterSoundCategory, fullName: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // BGSDefaultObjectManager::GetDefaultObject: COMMUNITY(meh321/AddressLibraryDatabase@0379cb6, permission); the bound name of the indexed lookup
-// BGSMoviePlayer::Function644830, SoundCategoryHandle, SoundCategoryHandle::category, SoundCategoryHandle::Functioncd4940, a_category, a_value, master, handle, unk1B, unk1C: GUESS(low)
+// BGSMoviePlayer::Function644830, SoundCategoryHandle, SoundCategoryHandle::category, SoundCategoryHandle::Functioncd4940, a_category, a_value, master, handle: GUESS(low)
 // BGSDefaultObjectManager::objects, objectInit, kTotal: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); as in the merged skyrim_shared/world/BGSDefaultObjectManager.h
 // BGSDefaultObjectManager::BGSDefaultObjectManager, BGSDefaultObjectManager::~BGSDefaultObjectManager, SoundCategoryHandle::Functioncd4a70, a_unused, a_time: GUESS(low); the second argument is unused in the merged FreeFunction_cd4a70
+// TESForm: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); this class and the types declared with it are labelled in the included skyrim_shared/forms/TESForm.h
+// BaseFormComponent: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through skyrim_shared/forms/BaseFormComponent.h
 #pragma once
 
 #include <cstdint>
-
-class BaseFormComponent
-{
-public:
-    virtual ~BaseFormComponent();
-};
-
-class TESForm : public BaseFormComponent
-{
-public:
-    void*         sourceFiles;      // 08
-    std::uint32_t formFlags;        // 10
-    std::uint32_t formID;           // 14
-    std::uint16_t inGameFormFlags;  // 18
-    std::uint8_t  formType;         // 1A
-    std::uint8_t  unk1B;            // 1B
-    std::uint32_t unk1C;            // 1C
-};
+#include "../forms/TESForm.h"
 
 class TESFullName : public BaseFormComponent
 {

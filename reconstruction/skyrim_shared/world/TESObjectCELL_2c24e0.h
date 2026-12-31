@@ -1,4 +1,4 @@
-// Source exposure: mixed (pinned image listing; CommonLibSSE-NG declarations; the FNV and Fallout 4 siblings, named only through the origin check's resemblance report; the shared skyrim_shared/refs/BSPointerHandleLookup.h; CrashLogger PDB names and layout; the shared bscore/BSSimpleList.h; project units named below).
+// Source exposure: mixed (pinned image listing; CommonLibSSE-NG declarations; the FNV and Fallout 4 siblings, named only through the origin check's resemblance report; the shared skyrim_shared/refs/BSPointerHandleLookup.h; CrashLogger PDB names and layout; the shared bscore/BSSimpleList.h; project units named below, RTTI).
 // Code origin: original reconstruction from the pinned image listing; the list removal is the shared BSSimpleList.
 // Adapted bodies: none known. The origin check reports UI::GameIsPaused as the same as CharmedBaryon/CommonLibSSE-NG@b93280e src/RE/U/UI.cpp:14 (MIT), a one-line test written here from the declaration; that file was not opened.
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140080000_6_f4.cpp:623 resembles ObjectRefHandle::operator bool (found by the origin check after drafting; not opened while drafting; nothing was adapted from it; CC0-1.0)
@@ -6,20 +6,25 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_140400080.cpp:228 resembles operator== (found by the origin check after drafting; not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1405e0000_8_o2.cpp:1025 resembles UI::GameIsPaused (found by the origin check after drafting; not opened while drafting; nothing was adapted from it; CC0-1.0)
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// TESObjectCELL, TESFullName, TESObjectREFR, ObjectRefHandle, UI, UI::numPausesGame, UI::GameIsPaused: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// TESObjectCELL, TESFullName, ObjectRefHandle, UI, UI::numPausesGame, UI::GameIsPaused: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // TESObjectCELL::loadedData, LOADED_CELL_DATA, LOADED_CELL_DATA::activatingRefs, LOADED_CELL_DATA::unk100: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// BSHandleRefObject, NiPointer, BSPointerHandle, BSPointerHandleManagerInterface, BSPointerHandleSmartPointer, BSSimpleList: from skyrim_shared/refs/BSPointerHandleLookup.h and bscore/BSSimpleList.h, labelled there; the lookup's body is compared at 0x17ed00
-// TESObjectREFR::UpdateChildActivates: GUESS(low); the name the merged skyrim_shared/refs/TESObjectREFR_302d50.cpp gives it
 // TESObjectCELL::UpdateActivatingRefs, g_ui219e5c0, ObjectRefHandlePtr, TESObjectCELL::unk30, LOADED_CELL_DATA::unk000, UI::unk000: GUESS(low)
 // node, previous, reference, data: GUESS(low)
-// TESForm: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); this class and the types declared with it are labelled in the included skyrim_shared/forms/TESForm.h
+// TESObjectREFR::UpdateChildActivates: GUESS(low); through skyrim_shared/refs/TESObjectREFR_2e6f30.h
+// BaseFormComponent: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through skyrim_shared/forms/BaseFormComponent.h
+// TESForm: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through skyrim_shared/forms/TESForm.h
+// TESObjectREFR: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) EXE_RTTI; through skyrim_shared/refs/TESObjectREFR_2e6f30.h
+// BSHandleRefObject: from skyrim_shared/refs/BSHandleRefObject.h, labelled there
+// NiPointer, BSPointerHandle, BSPointerHandleManagerInterface, BSPointerHandleSmartPointer: from skyrim_shared/refs/BSPointerHandleLookup.h, labelled there
+// BSSimpleList: from bscore/BSSimpleList.h, labelled there
 #pragma once
+
+#include "../refs/TESObjectREFR_2e6f30.h"
 
 #include <cstddef>
 #include <cstdint>
 #include "../../bscore/BSSimpleList.h"
 #include "../refs/BSPointerHandleLookup.h"
-#include "../forms/TESForm.h"
 
 static_assert(0x20 == sizeof(TESForm), "the form base takes 0x20 bytes");
 
@@ -27,13 +32,6 @@ class TESFullName : public BaseFormComponent
 {
 public:
     const char* fullName;
-};
-
-class TESObjectREFR : public TESForm, public BSHandleRefObject
-{
-public:
-    // Whether the reference still waits on the children it activates.
-    bool UpdateChildActivates();
 };
 
 // Names one reference through the handle table.

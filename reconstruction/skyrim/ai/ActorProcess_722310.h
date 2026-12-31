@@ -8,13 +8,14 @@
 // MiddleHighProcessData: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN; only the members used here are declared
 // furniturePathPoint, occupiedFurniture, furnitureIdle: CRASHLOGGER_PDB(59818@2026.10.24)
 // currentFurnitureMarkerID: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// ActorProcess::GetPackageThatIsRunning, ActorProcess::GetProcedureIndexRunning, ActorProcess::AddToProcedureIndexRunning: CRASHLOGGER_PDB(59818@2026.10.24)
+// ActorProcess::GetPackageThatIsRunning: GUESS(low); as declared in skyrim/ai/ActorProcess_6e9a50.h for the same callee
+// GetProcedureIndexRunning, AddToProcedureIndexRunning: CRASHLOGGER_PDB(59818@2026.10.24); listed on AIProcess and declared here on ActorProcess
 // ActorProcess::HasStartedAggroRadius, ActorProcess::IsAlert: the names of the merged units skyrim/ai/ActorProcess_6f5120.cpp and skyrim/ai/ActorProcess_6e9330.cpp, labelled there
 // ActorProcess::TryKeepFurnitureUse722310, ActorProcess::Function7246a0: GUESS(low); the names the merged units skyrim/ai/ActorProcess_722b70.h and skyrim/ai/Actor.h use
 // ActorProcess::Function7366d0, IsFurnitureUseReady, SetFurnitureUseReady, furnitureUseReady, furnitureUseTimer, furnitureHeading: GUESS(low)
 // AnimationRequests1b8, animationRequests, animationLock: GUESS(low) STANDIN; the merged skyrim/ai/ActorProcess_6f1190.h uses the record's name
-// TESForm, TESForm::AddChange, TESObjectREFR, TESObjectREFR::Get3D2, TESObjectREFR::GetBaseObject, TESObjectREFR::GetFaceGenAnimationData, Actor, Actor::DrawWeaponMagicHands: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN; only what the compared code uses is declared
-// TESForm::sourceFiles, formFlags, formID, extraList, refScale, MagicTarget, ActorValueOwner, ActorState, actorState1, actorState2, weaponState: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN
+// TESObjectREFR, TESObjectREFR::Get3D2, TESObjectREFR::GetBaseObject, TESObjectREFR::GetFaceGenAnimationData, Actor, Actor::DrawWeaponMagicHands: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN; only what the compared code uses is declared
+// extraList, refScale, MagicTarget, ActorValueOwner, ActorState, actorState1, actorState2, weaponState: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN
 // TESObjectREFR::IsFurniture, TESObjectREFR::IsPerch, TESObjectREFR::GetMarkerUser, TESObjectREFR::Function2ff270: GUESS(low); IsFurniture and IsPerch are the names merged headers use for the callees
 // TESObjectREFR::SetMarkerReserved: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); as in the merged skyrim_shared/refs/TESObjectREFR_2ff520.h
 // ExtraDataList, ExtraDataList::HasType: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN
@@ -36,6 +37,8 @@
 // SitSleepStateFor, kDefaultObjectCount, kMoveMode200, kMoveMode400, Unk<slot>, unk<offset>, Slot<number>, a_<name>: GUESS(low)
 // ActorState2, GetSitSleepState, Actor::boolFlags: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // middleHigh, objectReference, NiAVObject::localScale, TESFurniture::Function26e950, TESFurniturePrefix, GetDefaultObject, packFlags, packType: GUESS(low)
+// TESForm: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); this class and the types declared with it are labelled in the included skyrim_shared/forms/TESForm.h
+// TESForm::AddChange: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through skyrim_shared/forms/TESForm.h
 #pragma once
 
 #include <cstddef>
@@ -43,6 +46,7 @@
 
 #include "bscore/BSSpinLockGuard_14b8dd0.h"
 #include "skyrim/ai/BSPointerHandleManagerInterface.h"
+#include "../../skyrim_shared/forms/TESForm.h"
 
 class TESIdleForm;
 class TESPackage;
@@ -89,76 +93,6 @@ class BSFaceGenAnimationData
 public:
     void Function424410(bool a_set, bool a_arg2);  // callee at 0x424410
 };
-
-class TESForm
-{
-public:
-    virtual ~TESForm();  // 000
-    virtual void Unk001();  // 001
-    virtual void Unk002();  // 002
-    virtual void Unk003();  // 003
-    virtual void Unk004();  // 004
-    virtual void Unk005();  // 005
-    virtual void Unk006();  // 006
-    virtual void Unk007();  // 007
-    virtual void Unk008();  // 008
-    virtual void Unk009();  // 009
-    virtual bool AddChange(std::uint32_t a_changeFlags);  // 00A
-    virtual void Unk00B();  // 00B
-    virtual void Unk00C();  // 00C
-    virtual void Unk00D();  // 00D
-    virtual void Unk00E();  // 00E
-    virtual void Unk00F();  // 00F
-    virtual void Unk010();  // 010
-    virtual void Unk011();  // 011
-    virtual void Unk012();  // 012
-    virtual void Unk013();  // 013
-    virtual void Unk014();  // 014
-    virtual void Unk015();  // 015
-    virtual void Unk016();  // 016
-    virtual void Unk017();  // 017
-    virtual void Unk018();  // 018
-    virtual void Unk019();  // 019
-    virtual void Unk01A();  // 01A
-    virtual void Unk01B();  // 01B
-    virtual void Unk01C();  // 01C
-    virtual void Unk01D();  // 01D
-    virtual void Unk01E();  // 01E
-    virtual void Unk01F();  // 01F
-    virtual void Unk020();  // 020
-    virtual void Unk021();  // 021
-    virtual void Unk022();  // 022
-    virtual void Unk023();  // 023
-    virtual void Unk024();  // 024
-    virtual void Unk025();  // 025
-    virtual void Unk026();  // 026
-    virtual void Unk027();  // 027
-    virtual void Unk028();  // 028
-    virtual void Unk029();  // 029
-    virtual void Unk02A();  // 02A
-    virtual void Unk02B();  // 02B
-    virtual void Unk02C();  // 02C
-    virtual void Unk02D();  // 02D
-    virtual void Unk02E();  // 02E
-    virtual void Unk02F();  // 02F
-    virtual void Unk030();  // 030
-    virtual void Unk031();  // 031
-    virtual void Unk032();  // 032
-    virtual void Unk033();  // 033
-    virtual void Unk034();  // 034
-    virtual void Unk035();  // 035
-    virtual void Unk036();  // 036
-    virtual void Unk037();  // 037
-    virtual void Unk038();  // 038
-    virtual void Unk039();  // 039
-    virtual void Unk03A();  // 03A
-
-    void*         sourceFiles;  // 08
-    std::uint32_t formFlags;    // 10
-    std::uint32_t formID;       // 14
-    std::uint32_t unk18[2];     // 18
-};
-static_assert(sizeof(TESForm) == 0x20, "TESForm size");
 
 class BGSKeyword : public TESForm
 {

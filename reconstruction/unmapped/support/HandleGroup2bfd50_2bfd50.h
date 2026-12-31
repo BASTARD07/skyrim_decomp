@@ -1,10 +1,17 @@
-// Source exposure: mixed (the pinned image listing; through the included headers, community headers and sibling symbol-file names).
+// Source exposure: mixed (the pinned image listing; through the included headers, community headers and sibling symbol-file names, sibling sources, RTTI).
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
-// HandleOwner2bfd50, HandleGroup2bfd50, ReferenceVisitor2bfd50, ForEachReference, Visit, a_handle, a_reference, a_visitor, group, handles, reference, unk000, unk08: GUESS(low)
-// TESForm, TESObjectREFR, ObjectRefHandle, RefPtr17ed00: STANDIN GUESS(low); as in the merged BSAnimNoteReceiver_2212d0.h
-// BSHandleRefObject, BSPointerHandle, BSPointerHandleSmartPointer, BSPointerHandleManagerInterface, BSTArray, ArrayWalk3db310, ForEachResult: from the included headers, labelled there
+// HandleOwner2bfd50, HandleGroup2bfd50, ReferenceVisitor2bfd50, ForEachReference, Visit, a_handle, a_reference, a_visitor, group, handles, reference, unk000: GUESS(low)
+// ObjectRefHandle, RefPtr17ed00: STANDIN GUESS(low); as in the merged BSAnimNoteReceiver_2212d0.h
+// TESForm: STANDIN GUESS(low); the name this unit was drafted with; declared in the included skyrim_shared/forms/TESForm.h, which names its own source
+// TESObjectREFR: STANDIN GUESS(low); the name this unit was drafted with; declared in the included skyrim_shared/refs/TESObjectREFR_2e6f30.h, which names its own source
+// BSHandleRefObject: from skyrim_shared/refs/BSHandleRefObject.h, labelled there
+// BSPointerHandle, BSPointerHandleSmartPointer, BSPointerHandleManagerInterface: from skyrim_shared/refs/BSPointerHandleLookup.h, labelled there
+// BSTArray: from bscore/BSTArray_ce0a20.h, labelled there
+// ArrayWalk3db310, ForEachResult: from unmapped/support/ItemOwner3db310_3db310.h, labelled there
 #pragma once
+
+#include "../../skyrim_shared/refs/TESObjectREFR_2e6f30.h"
 
 #include <cstddef>
 #include <cstdint>
@@ -13,18 +20,7 @@
 #include "../../skyrim_shared/refs/BSPointerHandleLookup.h"
 #include "ItemOwner3db310_3db310.h"
 
-class TESForm
-{
-public:
-    virtual ~TESForm();  // 00
-
-    std::uint8_t unk08[0x18];  // 08
-};
 static_assert(sizeof(TESForm) == 0x20, "TESForm size");
-
-class TESObjectREFR : public TESForm, public BSHandleRefObject
-{
-};
 
 using ObjectRefHandle = BSPointerHandle<TESObjectREFR>;
 using RefPtr17ed00 = BSPointerHandleSmartPointer<BSPointerHandleManagerInterface<TESObjectREFR>>;

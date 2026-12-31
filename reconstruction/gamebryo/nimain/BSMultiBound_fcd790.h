@@ -3,7 +3,8 @@
 // SPDX-License-Identifier: CC0-1.0
 // NiObject, BSMultiBoundShape, BSMultiBound: STANDIN CRASHLOGGER_PDB(59818@2026.10.24)
 // NiObject::SaveBinary, BSMultiBound::SaveBinary, BSMultiBound::data, BSMultiBound::unk10: CRASHLOGGER_PDB(59818@2026.10.24)
-// NiStream::SaveLinkID, BSMultiBound::unk14: GUESS(low)
+// BSMultiBound::unk14: GUESS(low)
+// NiStream::SaveLinkID: from gamebryo/nimain/NiStream_f06bd0.h, labelled there
 #pragma once
 
 #include <cstddef>

@@ -8,6 +8,7 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140880000_5_o2.cpp:1367 resembles NiRefObject::DecRefCount (found by the origin check after drafting; not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1410f0000_2_f4.cpp:765 resembles NiPointer::operator= (found by the origin check after drafting; not opened while drafting; nothing was adapted from it; CC0-1.0); NiPointer is in the included gamebryo/nimain/NiPointer_194880.h
 // NiPointer: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through gamebryo/nimain/NiPointer_194880.h
+// NiPointer::operator=: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); operator name only. The included gamebryo/nimain/NiPointer_194880.h credits the assignment body to the Fallout 4 sibling.
 // BSFixedString, BSFixedString::data, NiRefObject, NiRefObject::DeleteThis, NiRefObject::IncRefCount, NiRefObject::DecRefCount, NiSourceTexture::rendererTexture: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // NiRefObject::refCount, CreateSourceTexture, LoadScreenshotRGBA, LoadScreenshotRGB, g_renderer, kFormatRGBA, kBytesRGBA, kBytesRGB, kOpaque, Renderer::CreateTextureFromData, Win32FileType::Seek, Win32FileType::Read, Win32FileType::ReadCallback, Win32FileType::position, Win32FileType::readCallback, AutoScrapBuffer::data: GUESS(low)
 // NiSourceTexture, Renderer: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN; only what the compared code uses is declared

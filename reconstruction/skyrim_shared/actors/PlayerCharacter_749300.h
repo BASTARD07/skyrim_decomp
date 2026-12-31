@@ -3,10 +3,11 @@
 // Adapted bodies: PlayerCharacter::PoisonWeapon from momusdigital/f4_decomp@ac7151ed src/f4global/f4g_140ea0fd0.cpp (CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_140ea0fd0.cpp:573
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// PlayerCharacter, TESForm, TESBoundObject, TESObjectWEAP, AlchemyItem, InventoryEntryData, RE::ObjectRefHandle, PlayerCharacter::pendingPoison, currentProcess, WEAPON_TYPE, WEAPON_TYPE::kStaff, ITEM_REMOVE_REASON, ExtraDataList, TESObjectREFR, NiPoint3, RemoveItem: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) EXE_RTTI; RemoveItem is slot 56, ObjectRefHandle is an alias in BSPointerHandle.h there
+// PlayerCharacter, TESBoundObject, TESObjectWEAP, AlchemyItem, InventoryEntryData, RE::ObjectRefHandle, PlayerCharacter::pendingPoison, currentProcess, WEAPON_TYPE, WEAPON_TYPE::kStaff, ITEM_REMOVE_REASON, ExtraDataList, TESObjectREFR, NiPoint3, RemoveItem: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) EXE_RTTI; RemoveItem is slot 56, ObjectRefHandle is an alias in BSPointerHandle.h there
 // weaponType: GUESS(low); NG calls the member animationType
 // AIProcess: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) EXE_RTTI; partial view, only what this function uses
-// AIProcess::GetCurrentlyEquippedWeapon, InventoryEntryData::PoisonObject, SendInventoryUpdateMessage, PlaySound, TESForm::IsCreated: CRASHLOGGER_PDB(59818@2026.10.24)
+// GetCurrentlyEquippedWeapon: CRASHLOGGER_PDB(59818@2026.10.24); the name list uses ActorProcess and a numeric suffix. AIProcess is the local owner.
+// InventoryEntryData::PoisonObject, SendInventoryUpdateMessage, PlaySound: CRASHLOGGER_PDB(59818@2026.10.24)
 // PlayerCharacter::PoisonWeapon, PoisonedWeapon, PoisonedWeapon::Event, PoisonedWeapon::QEventSource, BGSCreatedObjectManager::DecrementRef, HandleEntryPoint: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // PoisonedWeapon::Notify, a_buttonPressed, poisonCount: GUESS(low); the Fallout source has Notify in BSTEventSource, acButtonPressed and fPoisonCount
 // BGSEntryPoint: STANDIN SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); partial view, only what this function uses
@@ -14,33 +15,17 @@
 // BSTEventSource::SendEvent, kModPoisonDoseCount: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // BGSCreatedObjectManager: STANDIN GUESS(low); partial view, only what this function uses
 // BSTEventSource: STANDIN GUESS(low); partial view, only what this function uses
-// sourceFiles, formFlags, formID, inGameFormFlags, formType: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); members of TESForm, sourceFiles is a struct of one pointer there
-// TESForm::unk1B, TESForm::unk1C: GUESS(low)
+// TESForm::IsCreated: CRASHLOGGER_PDB(59818@2026.10.24); the PDB uses the same name
+// TESForm: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); this class and the types declared with it are labelled in the included skyrim_shared/forms/TESForm.h
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
+#include "../forms/TESForm.h"
 
 class ExtraDataList;
 struct NiPoint3;
 class TESObjectREFR;
-
-class TESForm
-{
-public:
-    virtual ~TESForm();
-
-    bool IsCreated() const;  // callee at 0x1e6010, declared only
-
-    void*         sourceFiles;      // 08
-    std::uint32_t formFlags;        // 10
-    std::uint32_t formID;           // 14
-    std::uint16_t inGameFormFlags;  // 18
-    std::uint8_t  formType;         // 1A
-    std::uint8_t  unk1B;            // 1B
-    std::uint32_t unk1C;            // 1C
-};
-static_assert(sizeof(TESForm) == 0x20, "TESForm size");
 
 class TESBoundObject : public TESForm
 {

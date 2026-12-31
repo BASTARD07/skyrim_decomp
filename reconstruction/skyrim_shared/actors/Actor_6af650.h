@@ -2,7 +2,7 @@
 // Code origin: original reconstruction from the pinned image listing; the member layout follows the merged skyrim_shared/actors/Actor_785fe0.h, names as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // The declarations of the included headers are labelled there.
-// TESForm, TESObjectREFR, Actor, MagicTarget, Setting: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) EXE_RTTI; partial views
+// TESObjectREFR, Actor, MagicTarget, Setting: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) EXE_RTTI; partial views
 // ExtraDataList, OBJ_REFR, AITimeStamp: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // ActorMagicCaster, ActorMover, BGSDialogueBranch, BGSLocation, CombatController, MagicItem, MovementControllerNPC, TESBoundObject, TESFaction, TESObjectCELL, TESPackage, TESRace: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // Actor::ConstructorInitialize, ProcessLists::AddActorToTempChangeList: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
@@ -12,7 +12,7 @@
 // Actor::boolBits, Actor::updateTargetTimer, Actor::criticalStage, Actor::currentProcess, Actor::dialogueItemTarget, Actor::currentCombatTarget, Actor::myKiller, Actor::checkMyDeadBodyTimer, Actor::voiceTimer, Actor::underWaterTimer, Actor::thiefCrimeStamp, Actor::actionValue, Actor::timerOnAction: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // Actor::editorLocCoord, Actor::editorLocRot, Actor::editorLocForm, Actor::editorLocation, Actor::actorMover, Actor::movementController, Actor::combatController, Actor::vendorFaction, Actor::calculateVendorFactionTimer, Actor::emotionType, Actor::emotionValue, Actor::intimidateBribeDayStamp: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // Actor::magicCasters, Actor::selectedSpells, Actor::selectedPower, Actor::race, Actor::equippedWeight, Actor::boolFlags, Actor::exclusiveBranch, Actor::lastUpdate, Actor::lastSeenTime, Actor::soundCallBackSet: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// TESForm::formFlags, AITimeStamp::timeStamp, MagicTarget::postUpdateDispelList, MagicTarget::flags, OBJ_REFR::objectReference, OBJ_REFR::angle, OBJ_REFR::location, TESObjectREFR::data, TESObjectREFR::parentCell, TESObjectREFR::loadedData, TESObjectREFR::extraList, TESObjectREFR::refScale, TESObjectREFR::modelState, TESObjectREFR::preDestroyed: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// AITimeStamp::timeStamp, MagicTarget::postUpdateDispelList, MagicTarget::flags, OBJ_REFR::objectReference, OBJ_REFR::angle, OBJ_REFR::location, TESObjectREFR::data, TESObjectREFR::parentCell, TESObjectREFR::loadedData, TESObjectREFR::extraList, TESObjectREFR::refScale, TESObjectREFR::modelState, TESObjectREFR::preDestroyed: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // ActorProcess, ActorProcess::ActorProcess: STANDIN CRASHLOGGER_PDB(59818@2026.10.24)
 // ActorProcess::processLevel: GUESS(low); after CommonLibSSE-NG AIProcess::processLevel
 // PROCESS_TYPE, PROCESS_TYPE::kHigh, PROCESS_TYPE::kMiddleHigh, PROCESS_TYPE::kLow: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
@@ -25,6 +25,8 @@
 // g_zeroPoint331c458: GUESS(low); named as in the merged unit bsaudio/BSAudioManager_ccc3d0.h
 // ActorProcess::operator new, ActorProcess::Function728730, ActorProcess::IsHighOrMiddleHigh, Actor::Function6cc950, Actor::GetActorHandle, ExtraDataList::head, ExtraDataList::presence, ExtraDataList::lockOwner, ExtraDataList::lockCount, RandomFloat, kActorContext, kNeverTime, kNoDayStamp, kFormFlag21, kSourceCount, Actor::SetBoolFlag, SlotNN, Unk_NN, unk*: GUESS(low)
 // abAddToProcessList, a_arg, a_handle, a_level, a_limit, a_generator, a_minimum, a_maximum, a_out, a_ref, a_size, kStep, generator, number, handle: GUESS(low)
+// TESForm: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); this class and the types declared with it are labelled in the included skyrim_shared/forms/TESForm.h
+// TESForm::formFlags: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through skyrim_shared/forms/TESForm.h
 #pragma once
 
 #include <cstddef>
@@ -35,6 +37,7 @@
 #include "../../gamebryo/nimain/NiPoint3_7ab700.h"
 #include "../refs/BSPointerHandle_4792c0.h"
 #include "ActorState_785fe0.h"
+#include "../forms/TESForm.h"
 
 class ActorMagicCaster;
 class ActorMover;
@@ -181,85 +184,15 @@ struct OBJ_REFR
 static_assert(sizeof(OBJ_REFR) == 0x20, "OBJ_REFR size");
 
 // Extra data attached to a reference.
-struct ExtraDataList
+class ExtraDataList
 {
+public:
     void*         head;       // 00
     void*         presence;   // 08
     std::uint32_t lockOwner;  // 10
     std::int32_t  lockCount;  // 14
 };
 static_assert(sizeof(ExtraDataList) == 0x18, "ExtraDataList size");
-
-// What every object of the game data has. The virtual functions called SlotNN here and below are not needed.
-class TESForm
-{
-public:
-    virtual ~TESForm();                          // 00
-    virtual void Slot01();                       // 01
-    virtual void Slot02();                       // 02
-    virtual void Slot03();                       // 03
-    virtual void Slot04();                       // 04
-    virtual void Slot05();                       // 05
-    virtual void Slot06();                       // 06
-    virtual void Slot07();                       // 07
-    virtual void Slot08();                       // 08
-    virtual void Slot09();                       // 09
-    virtual void Slot0A();                       // 0A
-    virtual void Slot0B();                       // 0B
-    virtual void Slot0C();                       // 0C
-    virtual void Slot0D();                       // 0D
-    virtual void Slot0E();                       // 0E
-    virtual void Slot0F();                       // 0F
-    virtual void Slot10();                       // 10
-    virtual void Slot11();                       // 11
-    virtual void Slot12();                       // 12
-    virtual void Slot13();                       // 13
-    virtual void Slot14();                       // 14
-    virtual void Slot15();                       // 15
-    virtual void Slot16();                       // 16
-    virtual void Slot17();                       // 17
-    virtual void Slot18();                       // 18
-    virtual void Slot19();                       // 19
-    virtual void Slot1A();                       // 1A
-    virtual void Slot1B();                       // 1B
-    virtual void Slot1C();                       // 1C
-    virtual void Slot1D();                       // 1D
-    virtual void Slot1E();                       // 1E
-    virtual void Slot1F();                       // 1F
-    virtual void Slot20();                       // 20
-    virtual void Slot21();                       // 21
-    virtual void Slot22();                       // 22
-    virtual void Slot23();                       // 23
-    virtual void Slot24();                       // 24
-    virtual void Slot25();                       // 25
-    virtual void Slot26();                       // 26
-    virtual void Slot27();                       // 27
-    virtual void Slot28();                       // 28
-    virtual void Slot29();                       // 29
-    virtual void Slot2A();                       // 2A
-    virtual void Slot2B();                       // 2B
-    virtual void Slot2C();                       // 2C
-    virtual void Slot2D();                       // 2D
-    virtual void Slot2E();                       // 2E
-    virtual void Slot2F();                       // 2F
-    virtual void Slot30();                       // 30
-    virtual void Slot31();                       // 31
-    virtual void Slot32();                       // 32
-    virtual void Slot33();                       // 33
-    virtual void Slot34();                       // 34
-    virtual void Slot35();                       // 35
-    virtual void Slot36();                       // 36
-    virtual void Slot37();                       // 37
-    virtual void Slot38();                       // 38
-    virtual void Slot39();                       // 39
-    virtual void Slot3A();                       // 3A
-
-    std::uint64_t unk08;      // 08
-    std::uint32_t formFlags;  // 10
-    std::uint32_t unk14;      // 14
-    std::uint64_t unk18;      // 18
-};
-static_assert(sizeof(TESForm) == 0x20, "TESForm size");
 
 // A placed object.
 class TESObjectREFR :

@@ -10,7 +10,6 @@
 // TESObjectCELL, LOADED_REF_DATA: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // TESObjectREFR_2dd2e0::unk30, TESObjectREFR_2dd2e0::unk38, TESObjectREFR_2dd2e0::unk90: GUESS(low); the first two are the tables of base classes that are left out here
 // TESObjectREFRFactory::CreateImpl, TESObjectREFRFactory::GetFormName, TESObjectREFRFactory::GetFormType, TESObjectREFR_2dd2e0::data, TESObjectREFR_2dd2e0::parentCell, TESObjectREFR_2dd2e0::loadedData, TESObjectREFR_2dd2e0::extraList, TESObjectREFR_2dd2e0::refScale, TESObjectREFR_2dd2e0::modelState, TESObjectREFR_2dd2e0::preDestroyed: GUESS(low); CommonLibSSE-NG has these names in a part of the class that it declares through another type
-// ExtraDataList::data: GUESS(low); CommonLibSSE-NG has them in BaseExtraList
 #pragma once
 
 #include <cstddef>

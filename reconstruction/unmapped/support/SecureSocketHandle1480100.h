@@ -9,7 +9,7 @@
 // OperationLink1480100, Detach, peer, lock, result: GUESS(low) STANDIN; OperationLink13977f0 of Owner_13977f0.h, which cannot be included because it declares bnet::AsyncOperationProxy in its own way
 // DataCallback1480100: GUESS(low) STANDIN; the callback of these calls, whose reply is a pointer and a number
 // kSocketClosedError: GUESS(low); the merged kDisconnectedError is the same code
-// Receive1480100, Receive, Delete, IsReady, IsClosed, ReleaseCheck1480100, Slot03, Slot04, Slot05, Slot06, AsyncSlot00, AsyncSlot01: GUESS(low)
+// Receive1480100, Receive14804e0, Receive147ff10, Receive14802f0, Receive, Delete, IsReady, IsClosed, ReleaseCheck1480100, Slot03, Slot04, Slot05, Slot06, AsyncSlot00, AsyncSlot01: GUESS(low)
 // job, socket, releaseSocket, session, credentials, context, unk1F0, received, unk1228, queue, unk1240, closedFlag, callback, readyFlag: GUESS(low)
 // operation, proxy, reply, a_operation, a_result, a_other, a_job, a_socket, a_session, a_credentials, a_context, a_received, a_bytes, a_queue, a_callback, a_progress, a_unk: GUESS(low)
 // Session1481dc0, Pending1481dc0, CredentialsHandle1481dc0, ContextHandle1481dc0, MessageBuffer1481dc0, LockedComposite1479b90, Node130a390, Object1482aa0, Owner147b3e0, Target147b3e0, Function147b3c0, CallbackQueue1435cf0, BufferSpan_146d810, MakeOperationJob_146d810, HeapCallback, bnet::Callback, bnet::ReplyData145e230, bnet::InlineReplyText, bnet::UniquePtr, bnet::BaseCallback, bnet::impl::AsyncOperation: declared and labelled in the included headers
@@ -88,6 +88,11 @@ public:
                          const CallbackQueue1435cf0& a_queue, const DataCallback1480100& a_callback,
                          const bnet::UniquePtr<HeapCallback>& a_progress);  // callee at 0x14810d0, declared only
 
+    // The same without something to call while it runs.
+    SecureReceive1480100(const Owner147b3e0& a_socket, Session1481dc0* a_session, CredentialsHandle1481dc0& a_credentials,
+                         ContextHandle1481dc0& a_context, MessageBuffer1481dc0& a_received, BufferSpan_146d810 a_bytes,
+                         const CallbackQueue1435cf0& a_queue, const DataCallback1480100& a_callback);  // callee at 0x1480fc0, declared only
+
     // Deletes a job through its virtual destructor. The merged ConditionalCallAt147e2c0 is this function for a class of its own.
     static void Delete(SecureReceive1480100* a_job);  // callee at 0x147e2c0, declared only
 };
@@ -164,6 +169,18 @@ public:
     // Lets the job receive bytes into a_bytes and returns the proxy for that. A closed handle gives the callback an error instead.
     bnet::AsyncOperationProxy Receive1480100(BufferSpan_146d810 a_bytes, CallbackQueue1435cf0& a_queue, const DataCallback1480100& a_callback,
                                              const bnet::UniquePtr<HeapCallback>& a_progress);  // compared: 0x1480100
+
+    // Does what Receive1480100 does.
+    bnet::AsyncOperationProxy Receive14804e0(BufferSpan_146d810 a_bytes, CallbackQueue1435cf0& a_queue, const DataCallback1480100& a_callback,
+                                              const bnet::UniquePtr<HeapCallback>& a_progress);  // compared: 0x14804e0
+
+    // Does what Receive1480100 does, with nothing to call while the job runs.
+    bnet::AsyncOperationProxy Receive147ff10(BufferSpan_146d810 a_bytes, CallbackQueue1435cf0& a_queue,
+                                              const DataCallback1480100& a_callback);  // compared: 0x147ff10
+
+    // Does what Receive147ff10 does.
+    bnet::AsyncOperationProxy Receive14802f0(BufferSpan_146d810 a_bytes, CallbackQueue1435cf0& a_queue,
+                                              const DataCallback1480100& a_callback);  // compared: 0x14802f0
 
     SecureSocketJob1480100* job;  // 00
 };

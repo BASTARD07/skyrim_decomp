@@ -1,20 +1,20 @@
 // Source exposure: mixed (the pinned image listing; the public Fallout 4 sibling decompilation through a merged unit; community headers; CrashLogger PDB names).
 // Code origin: original reconstruction from the pinned image listing; names as labelled below, offsets and virtual slots from the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// Actor, TESObjectREFR, TESForm, TESBoundObject, TESObjectWEAP, TESFullName, BGSKeywordForm, BGSKeyword, MagicItem, Effect, EffectSetting, BGSProjectile, ActiveEffect, MagicTarget, NiPoint3, BSTArray, ObjectRefHandle, FormID, ScriptEventSourceHolder, BSTEventSource, TESHitEvent, OBJ_REFR: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views with what the function uses
+// Actor, TESObjectREFR, TESBoundObject, TESObjectWEAP, TESFullName, BGSKeywordForm, BGSKeyword, MagicItem, Effect, EffectSetting, BGSProjectile, ActiveEffect, MagicTarget, NiPoint3, BSTArray, ObjectRefHandle, FormID, ScriptEventSourceHolder, BSTEventSource, TESHitEvent, OBJ_REFR: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views with what the function uses
 // BSSpinLock: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); declared in the included bscore/BSSpinLock.h
 // BSHandleRefObject, NiPointer, BSPointerHandle, BSPointerHandleManagerInterface, BSPointerHandleSmartPointer: from the merged header skyrim_shared/refs/BSPointerHandle_2e7400.h, labelled there; it keeps the lookup at 0x17ed00 out of line
 // CreateRefHandle, SendEvent, TESObjectREFR::GetObjectReference, TESHitEvent::TESHitEvent: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // MagicTarget::AddTarget, GetTargetStatsObject, MagicTargetIsActor, IsInvulnerable, InvalidateCommandedActorEffect, CanAddActiveEffect, GetActiveEffectList, Actor::CheckValidTarget, Actor::IsGhost, GetSpellType, SetCastingType, GetCastingType, SetDelivery, GetDelivery: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// FormType, Weapon, Ammo, MagicSystem, CastingSource, SpellType, CastingType, Delivery, kDisease, kAbility, kEnchantment, kPotion, kAddiction, kConstantEffect, kFireAndForget, kTouch: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); only the values used here
-// EffectSettingData, EffectSettingData::flags, EffectSettingData::projectileBase, EffectSetting::data, kNoHitEvent, baseEffect, effects, hostileCount, sourceFiles, formFlags, formID, inGameFormFlags, formType, boundMin, boundMax, FORMTYPE, data, capacity, size, objectReference, angle, location, x, y, z, fullName, keywords, numKeywords, postUpdateDispelList, MagicTarget::flags, sinks, pendingRegisters, pendingUnregisters, lock, notifying: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// MagicSystem, CastingSource, SpellType, CastingType, Delivery, kDisease, kAbility, kEnchantment, kPotion, kAddiction, kConstantEffect, kFireAndForget, kTouch: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); only the values used here
+// EffectSettingData, EffectSettingData::flags, EffectSettingData::projectileBase, EffectSetting::data, kNoHitEvent, baseEffect, effects, hostileCount, boundMin, boundMax, FORMTYPE, data, capacity, size, objectReference, angle, location, x, y, z, fullName, keywords, numKeywords, postUpdateDispelList, MagicTarget::flags, sinks, pendingRegisters, pendingUnregisters, lock, notifying: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // a_angle, a_projectile, a_effect, a_caster, a_spell, a_target, a_location, a_type, a_rhs, a_event: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // TESHitEvent::target, cause, source, projectile, kPowerAttack, kSneakAttack, kBashAttack, kHitBlocked: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); four single bits here
 // AddTargetData: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); as in the merged header skyrim/magic/MagicCaster_5cf950.h
 // IPostCreationModification, ResultsCollector, pCaster, pSpell, pEffect, pSource, pCallback, pResultsCollector, kExplosionLocation, fMagnitude, eCastingSource, bAreaTarget, bDualCast: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); as in the merged header skyrim/magic/MagicCaster_5cf950.h
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_140c63ac0.cpp:1
 // MagicItem::IsPermanent, GetScriptEventSourceHolder, TaskQueueInterface: CRASHLOGGER_PDB(59818@2026.10.24)
-// Actor::IsWithinHeadingAngle: CRASHLOGGER_PDB(59818@2026.10.24); without the address suffix it has there, as in the merged header skyrim/ai/combat/CombatController.h
+// IsWithinHeadingAngle: CRASHLOGGER_PDB(59818@2026.10.24); listed as Character::isWithinHeadingAngle with a numeric suffix. The local Actor declaration capitalizes the first letter as in skyrim/ai/combat/CombatController.h.
 // Setting: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN; only the float value is declared
 // Actor::GetAggression: GUESS(low); the callee reads actor value 0, which is aggression
 // Actor::AbsorbWithWard: GUESS(low); asked only for explosions in the ward angle, changes a factor and can stop the effect
@@ -22,6 +22,8 @@
 // Actor::IsStoppedByWard, ObjectRefHandlePtr, Actor::IsImmuneAsGhost, MagicItem::IsConstantEnchantment, MagicItem::IsCastOnTouch, MagicItem::IsBodyCondition, EffectSetting::HasFlag, SendHitEvent, hitSource, fWardFactor, a_factor, a_bit, a_aggression, a_cause, a_source, holder, event, g_actor31df300, g_taskQueue3242650, g_zeroPoint331c458, g_wardExplosionAngleSetting: GUESS(low)
 // unk*, Unk*: GUESS(low)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140fc0000_2_o2.cpp:39 resembles EffectSetting::HasFlag (found by the origin check; that file was not opened while drafting and nothing was adapted from it; CC0-1.0)
+// TESForm: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); this class and the types declared with it are labelled in the included skyrim_shared/forms/TESForm.h
+// FormType, FormType::Weapon, FormType::Ammo, TESForm::formID, TESForm::formType: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through skyrim_shared/forms/TESForm.h
 #pragma once
 
 #include <cstddef>
@@ -29,6 +31,7 @@
 
 #include "../refs/BSPointerHandle_2e7400.h"
 #include "../../bscore/BSSpinLock.h"
+#include "../forms/TESForm.h"
 
 class Actor;
 class ActiveEffect;
@@ -88,86 +91,6 @@ struct BSTArray
     std::uint32_t size;      // 10
     std::uint32_t unk14;     // 14
 };
-
-enum class FormType : std::uint8_t
-{
-    Weapon = 0x29,
-    Ammo = 0x2A
-};
-
-class TESForm
-{
-public:
-    virtual ~TESForm();  // 00
-    virtual void Unk01();  // 01
-    virtual void Unk02();  // 02
-    virtual void Unk03();  // 03
-    virtual void Unk04();  // 04
-    virtual void Unk05();  // 05
-    virtual void Unk06();  // 06
-    virtual void Unk07();  // 07
-    virtual void Unk08();  // 08
-    virtual void Unk09();  // 09
-    virtual void Unk0A();  // 0A
-    virtual void Unk0B();  // 0B
-    virtual void Unk0C();  // 0C
-    virtual void Unk0D();  // 0D
-    virtual void Unk0E();  // 0E
-    virtual void Unk0F();  // 0F
-    virtual void Unk10();  // 10
-    virtual void Unk11();  // 11
-    virtual void Unk12();  // 12
-    virtual void Unk13();  // 13
-    virtual void Unk14();  // 14
-    virtual void Unk15();  // 15
-    virtual void Unk16();  // 16
-    virtual void Unk17();  // 17
-    virtual void Unk18();  // 18
-    virtual void Unk19();  // 19
-    virtual void Unk1A();  // 1A
-    virtual void Unk1B();  // 1B
-    virtual void Unk1C();  // 1C
-    virtual void Unk1D();  // 1D
-    virtual void Unk1E();  // 1E
-    virtual void Unk1F();  // 1F
-    virtual void Unk20();  // 20
-    virtual void Unk21();  // 21
-    virtual void Unk22();  // 22
-    virtual void Unk23();  // 23
-    virtual void Unk24();  // 24
-    virtual void Unk25();  // 25
-    virtual void Unk26();  // 26
-    virtual void Unk27();  // 27
-    virtual void Unk28();  // 28
-    virtual void Unk29();  // 29
-    virtual void Unk2A();  // 2A
-    virtual void Unk2B();  // 2B
-    virtual void Unk2C();  // 2C
-    virtual void Unk2D();  // 2D
-    virtual void Unk2E();  // 2E
-    virtual void Unk2F();  // 2F
-    virtual void Unk30();  // 30
-    virtual void Unk31();  // 31
-    virtual void Unk32();  // 32
-    virtual void Unk33();  // 33
-    virtual void Unk34();  // 34
-    virtual void Unk35();  // 35
-    virtual void Unk36();  // 36
-    virtual void Unk37();  // 37
-    virtual void Unk38();  // 38
-    virtual void Unk39();  // 39
-    virtual void Unk3A();  // 3A
-
-    void*         sourceFiles;      // 08
-    std::uint32_t formFlags;        // 10
-    FormID        formID;           // 14
-    std::uint16_t inGameFormFlags;  // 18
-    FormType      formType;         // 1A
-    std::uint8_t  unk1B;            // 1B
-    std::uint32_t unk1C;            // 1C
-};
-static_assert(offsetof(TESForm, formType) == 0x1A, "TESForm::formType offset");
-static_assert(sizeof(TESForm) == 0x20, "TESForm size");
 
 // A form that a reference can stand for.
 class TESBoundObject : public TESForm

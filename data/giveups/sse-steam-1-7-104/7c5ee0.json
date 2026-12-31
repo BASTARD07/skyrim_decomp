@@ -18,6 +18,22 @@
       "best_code": {
         "kind": "none"
       }
+    },
+    {
+      "category": "callee-missing",
+      "tried": [
+        "any body of the callee 0x7c6330 that the compiler can see, with which the code agrees"
+      ],
+      "still_differs": "needs the real body of 0x7c6330 in the same unit, a heap insert of counted pointers",
+      "suspected_cause": "0x7c6330 has to be reconstructed first",
+      "best_similarity": 69.0,
+      "similarity_basis": "aligned matching bytes of the last compare",
+      "model": "claude-sonnet-5-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
     }
   ]
 }

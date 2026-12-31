@@ -27,7 +27,8 @@
 // g_pointZero331c458, g_defaultShotDuration207bea8, g_animationTime3252a48, kShotEnterSound182d5c0, kShotExitSound182d5d0: GUESS(low)
 // g_rttiShotRoot331c690, g_rttiShotController331ebe8, g_rttiKeyedInterpolator331ebf8, g_rttiSplineInterpolator331ec08: GUESS(low); runtime type records of node, controller and interpolator classes this unit does not identify
 // unk00, unk04, unk05, unk06, unk10, unk20, unk84, unkB2: GUESS(low); unrecovered storage
-// BSFixedString: CRASHLOGGER_PDB(59818@2026.10.24); declared in the included bscore/BSFixedString.h
+// BSFixedString::HasValue: CRASHLOGGER_PDB(59818@2026.10.24); declared in the included bscore/BSFixedString.h, which names another source for it
+// BSFixedString: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); declared and labelled in the included bscore/BSFixedString.h
 #pragma once
 
 #include <cstddef>

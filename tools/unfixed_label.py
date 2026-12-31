@@ -50,7 +50,7 @@ def sweep(gh, public, run=pr_claims.gh_json, repo=claims.REPO):
     def claimants(item):
         return {name.casefold() for name in item.get('assignees') or [item.get('author')] if name}
 
-    # The timeline counts the merged PR as activity on the claim it links, so read it before calling one lapsed.
+    # A lapsed claim's timeline may still carry takeovers, so read it.
     items = gh.open_claims(with_activity=lambda item: bool(claimants(item) & authors) and claims.lapsed(item))
     held = {author: claims.ClaimIntervals(entry for item in items if author in claimants(item)
                                           for entry in claims.live_entries(item))

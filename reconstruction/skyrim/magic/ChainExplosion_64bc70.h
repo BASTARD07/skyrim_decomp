@@ -4,15 +4,17 @@
 // SPDX-License-Identifier: GPL-3.0-or-later (powerof3/CommonLibSSE declarations; full text: licenses/CommonLibSSE-GPL-3.0.txt)
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // ChainExplosion::ProcessEvent, ChainToNextTarget, UnregisterSink: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
-// Explosion, TESObjectREFR, Actor, Projectile, NiPoint3, BSTEventSink, BSTEventSource, BSTEventSink::ProcessEvent, BSEventNotifyControl, kContinue, kStop, x, y, z: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// Explosion, TESObjectREFR, Actor, Projectile, BSTEventSink, BSTEventSource, BSTEventSink::ProcessEvent, BSEventNotifyControl, kContinue, kStop: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // CreateRefHandle, g_chainEffectivenessLoss, contactPoint, projectilePower, unk008 to unk184: GUESS(low)
 // nextOrigin, pastTargets, currentTarget, timer, effectiveness, waiting, ChainExplosion, BeamProjectileImpactEvent, projectile: COMMUNITY(powerof3/CommonLibSSE@654e55f, GPL-3.0)
-// Adapted bodies: NiPoint3::operator= (momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140d20000_0_f4.cpp:731, CC0-1.0)
-// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140d20000_0_f4.cpp:731 (NiPoint3::operator=)
-// Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_008e0000_o2.cpp:22380 resembles NiPoint3::operator= (not opened while drafting; nothing was adapted from it; CC0-1.0)
-// Sibling source: momusdigital/f4_decomp@ac7151ed include/NiPoint3.h:54 resembles NiPoint3::operator= (not opened while drafting; nothing was adapted from it; CC0-1.0)
+// Adapted bodies: gamebryo/nimain/NiPoint3_f23b90.h supplies the NiPoint3 operators adapted from the public Fallout 4 sibling.
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140d20000_0_f4.cpp:731 (the former NiPoint3::operator=)
+// Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_008e0000_o2.cpp:22380 resembles the former NiPoint3::operator= (not opened while drafting; nothing was adapted from it; CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed include/NiPoint3.h:54 resembles the former NiPoint3::operator= (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Explosion::sourceFiles, Explosion::formFlags, Explosion::formID, Explosion::inGameFormFlags, Explosion::formType, Explosion::objectReference, Explosion::angle, Explosion::location, Explosion::parentCell, Explosion::loadedData, Explosion::refScale, Explosion::modelState, Explosion::preDestroyed, Explosion::startKeyTime, Explosion::endKeyTime, Explosion::hitKeyTime, Explosion::radius, Explosion::imodRadius, Explosion::actorCause, Explosion::magicCaster, Explosion::weaponSource, Explosion::negativeVelocity, Explosion::damage, Explosion::flags: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the object, the angle and the location are there members of OBJ_REFR
 // TESForm: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); this class and the types declared with it are labelled in the included skyrim_shared/forms/TESForm.h
+// NiPoint3: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); through gamebryo/nimain/NiPoint3_f23b90.h
+// NiPoint3, x, y, z: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the names this unit was drafted with; declared in the included gamebryo/nimain/NiPoint3_f23b90.h, which names its own source
 #pragma once
 
 #include <cstddef>
@@ -21,6 +23,7 @@
 #include "bscore/BSTArray_3aa130.h"
 #include "skyrim_shared/refs/BSPointerHandleLookup.h"
 #include "../../skyrim_shared/forms/TESForm.h"
+#include "../../gamebryo/nimain/NiPoint3_f23b90.h"
 
 static_assert(sizeof(TESForm) == 0x20, "TESForm size");
 
@@ -37,22 +40,6 @@ class Projectile;
 void CreateRefHandle(BSPointerHandle<Actor>& a_out, Actor* a_reference);  // compared callee: 0x17e4b0
 
 extern float g_chainEffectivenessLoss;  // 0x20aaf28
-
-class NiPoint3
-{
-public:
-    NiPoint3& operator=(const NiPoint3& a_rhs)
-    {
-        x = a_rhs.x;
-        y = a_rhs.y;
-        z = a_rhs.z;
-        return *this;
-    }
-
-    float x;  // 0
-    float y;  // 4
-    float z;  // 8
-};
 
 struct BeamProjectileImpactEvent
 {

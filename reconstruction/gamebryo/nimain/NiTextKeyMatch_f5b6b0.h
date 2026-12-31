@@ -2,7 +2,8 @@
 // Code origin: original, from the pinned image listing; names also from the CrashLogger PDB.
 // NiTextKeyMatch, NiTextKeyMatch::IsKeyMatch: CRASHLOGGER_PDB(59818@2026.10.24)
 // unk00, unk08, name10, keyEntry: GUESS(low)
-// BSFixedString: CRASHLOGGER_PDB(59818@2026.10.24); declared in the included bscore/BSFixedString.h
+// BSFixedString, BSFixedString::Copy: CRASHLOGGER_PDB(59818@2026.10.24); declared in the included bscore/BSFixedString.h, which names other sources for them
+// BSFixedString: from bscore/BSFixedString.h, labelled there
 #pragma once
 
 #include <cstddef>
