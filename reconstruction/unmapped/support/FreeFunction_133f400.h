@@ -2,7 +2,7 @@
 // Code origin: written from the pinned image listing; the end, from the second lookup on, is adapted from this project's reconstruction of 0x133fbb0 (reconstruction/unmapped/support/FreeFunction_133fbb0.cpp, CC0-1.0).
 // SPDX-License-Identifier: CC0-1.0
 // Function133f400, a_status, a_serviceCode, a_bodyLength, kLogFmt_1af0da0: GUESS(low) STANDIN
-// Function1341550, Function1341ed0, kSentinelError133fbb0, kLogLevel133fbb0, gLogChannel_20d5040, LogConsole_12d7c70, LogSink_12d7cb0: from FreeFunction_133fbb0.h, labelled there
+// Function1341550, Function1341ed0, kSentinelError133fbb0, kLogLevel133fbb0, gLogChannel_20d5040, LogConsole_12d7c70, LogSink_12d7cb0, LogFilter_128c360, LogConsoleEn_128c380, LogVerbosity_128c340, LogSinkEn_128c1a0: from FreeFunction_133fbb0.h, labelled there
 // Adapted bodies: the second lookup, the log lines and the return after them, from Function133fbb0 (reconstruction/unmapped/support/FreeFunction_133fbb0.cpp, this project, CC0-1.0), which has the log lines from Function133f2a0 (reconstruction/unmapped/support/FreeFunction_133f2a0.cpp, this project, CC0-1.0).
 #pragma once
 

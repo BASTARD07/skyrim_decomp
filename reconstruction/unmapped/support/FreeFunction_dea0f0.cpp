@@ -6,7 +6,8 @@
 // CI hash: 0xdea0f0 ?GetFunctionName_dea0f0@@YAPEBDH@Z
 #include "FreeFunction_dea0f0.h"
 
-// Returns the display name of a profiled user interface function; unused numbers get the text for an unknown function.
+// Returns the text for a number; numbers without a text of their own share the last one.
+// guess: the texts are names of functions that a profiler shows.
 const char* GetFunctionName_dea0f0(int a_function)
 {
     switch (a_function) {

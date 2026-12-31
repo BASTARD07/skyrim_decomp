@@ -11,7 +11,7 @@
         "the negative bound as a local or inline; helper arguments by value, reference, pointer",
         "the vector class of four sibling units and NiPoint3"
       ],
-      "still_differs": "same length; in the third dot product the two factors of the first product are read in the opposite order",
+      "still_differs": "same length; the third dot product still differs in the order of two factors",
       "suspected_cause": "guess: the original makes a slightly different set of temporaries before that dot product",
       "best_similarity": 97.6,
       "similarity_basis": "aligned matching bytes",

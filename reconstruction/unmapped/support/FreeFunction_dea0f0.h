@@ -6,7 +6,7 @@
 // Adapted bodies: none
 #pragma once
 
-// Names of the profiled functions, in the order of the image; the last one stands for an unknown function.
+// The texts that the function returns; the last one is for every number without a text of its own.
 extern const char gFunctionName_1a3b370[];
 extern const char gFunctionName_1a3b388[];
 extern const char gFunctionName_1a3b3a8[];
