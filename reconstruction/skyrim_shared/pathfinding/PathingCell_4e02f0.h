@@ -1,15 +1,17 @@
-// Source exposure: mixed (community declarations; CrashLogger PDB names; the pinned image listing).
+// Source exposure: mixed (community declarations; CrashLogger PDB names; the pinned image listing, community and sibling sources through skyrim_shared/pathfinding/BSPathingLocation.h).
 // Code origin: original reconstruction from the pinned image listing; names as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // PathingCell, BSPathingCell: EXE_RTTI
-// PathingCell::GetExteriorCell, PathingCell::worldSpaceID, PathingCell::cellID: CRASHLOGGER_PDB(59818@2026.10.24)
-// TESForm, TESWorldSpace, TESObjectCELL, Pathing, Pathing::LookupForm, TESWorldSpace::Function4e08c0, gPathing4e02f0, kWorldSpaceFormType, BSPathingCell::refCount, BSPathingCell::unk0C: GUESS(low)
+// PathingCell::GetExteriorCell, PathingCellInfo::worldSpaceID, PathingCellInfo::cellID: CRASHLOGGER_PDB(59818@2026.10.24)
+// TESForm, TESWorldSpace, TESObjectCELL, Pathing, Pathing::LookupForm, TESWorldSpace::Function4e08c0, gPathing4e02f0, kWorldSpaceFormType: GUESS(low)
+// BSPathingCell::refCount, BSPathingCell::unk0C: GUESS(low); for the draft of this unit
 // TESForm::formType: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// PathingCell::worldSpaceID, PathingCell::cellID: CRASHLOGGER_PDB(59818@2026.10.24); for the draft of this unit, the two IDs are in pathingCellInfo
 #pragma once
 
 #include <cstdint>
 
-class TESObjectCELL;
+#include "BSPathingLocation.h"
 
 class TESForm
 {
@@ -34,22 +36,5 @@ public:
 
 extern Pathing* gPathing4e02f0;
 
-class BSPathingCell
-{
-public:
-    virtual ~BSPathingCell();
-
-    std::uint32_t refCount;  // 08
-    std::uint32_t unk0C;     // 0C
-};
-
-class PathingCell : public BSPathingCell
-{
-public:
-    // Finds the exterior cell with cellID in the world space named by worldSpaceID, if that form is a world space.
-    TESObjectCELL* GetExteriorCell();  // compared: 0x4e02f0
-
-    std::uint32_t worldSpaceID;  // 10
-    std::uint32_t cellID;        // 14
-};
-static_assert(sizeof(PathingCell) == 0x18, "PathingCell size");
+static_assert(offsetof(PathingCell, pathingCellInfo) == 0x10, "PathingCell::pathingCellInfo offset");
+static_assert(offsetof(PathingCellInfo, cellID) == 0x04, "PathingCellInfo::cellID offset");
