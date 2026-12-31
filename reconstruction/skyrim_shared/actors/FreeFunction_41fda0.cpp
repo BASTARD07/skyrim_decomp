@@ -36,8 +36,8 @@ float Function41fda0(ActorValueOwner* a_owner, const TESObjectWEAP* a_weapon, fl
     const float crouchFactor = GetSpreadTerm(a_crouch, fGunSpreadCrouchMult.data.f, fGunSpreadCrouchBase.data.f);
     const float walkFactor = GetSpreadTerm(a_walk, fGunSpreadWalkMult.data.f, fGunSpreadWalkBase.data.f);
     const float runFactor = GetSpreadTerm(a_run, fGunSpreadRunMult.data.f, fGunSpreadRunBase.data.f);
-    const float arm = GetSpreadTerm(1.0f, fGunSpreadArmMult.data.f, fGunSpreadArmBase.data.f);
-    float head = GetSpreadTerm(1.0f, fGunSpreadHeadMult.data.f, fGunSpreadHeadBase.data.f);
+    const float arm = fGunSpreadArmMult.data.f + fGunSpreadArmBase.data.f;
+    float head = fGunSpreadHeadMult.data.f + fGunSpreadHeadBase.data.f;
     if (static_cast<Actor*>(a_owner) == g_player31df300) {
         head = 0.0f;
     }

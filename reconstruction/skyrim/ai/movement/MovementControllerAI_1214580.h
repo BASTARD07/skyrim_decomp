@@ -132,6 +132,9 @@ public:
 // One change: a place in a list of the controller and a place in the same list of the description.
 struct SetChange_1214580
 {
+    // Names a place in the controller's list and one in the description's.
+    SetChange_1214580(std::uint32_t a_index, std::uint32_t a_source) : index(a_index), source(a_source) {}
+
     // Copies the two places.
     SetChange_1214580(const SetChange_1214580& a_rhs) : index(a_rhs.index), source(a_rhs.source) {}
 
