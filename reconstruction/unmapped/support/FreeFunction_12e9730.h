@@ -5,7 +5,7 @@
 // Upload12e9730, HeaderList12e9730, Add, first, last, limit, count, storage, headers, a_header: GUESS(low) STANDIN
 // DigestText12e9730, Get, heap, length, inlineText, MakeDigest_133e940, a_data, a_size, a_mode: GUESS(low) STANDIN; the layout of the merged FreeFunction_133e940.h, whose text leaves out the way its block is freed
 // FailRequest_12db100, a_result, Submit_12f0ba0, a_upload, g_digestHeader20d5e08: GUESS(low)
-// bnet::UniquePtr, bnet::Callback, bnet::AsyncOperationProxy, bnet::HttpResponseInfo, IsReady_12fce70, kNotReady: from FreeFunction_12e1aa0.h, labelled there
+// bnet::UniquePtr: from UniquePtr.h, labelled there; bnet::Callback, bnet::HttpResponseInfo: from Callback.h, labelled there; bnet::AsyncOperationProxy, IsReady_12fce70, kNotReady: from FreeFunction_12e0960.h, labelled there
 // Header_13d3060: from HeaderOwner_13d3060.h, labelled there
 // StdAllocator12dba20: from std/StdVector12dba20.h, labelled there
 // Adapted bodies: none; Get is the merged DigestText_133e940::Get
@@ -16,7 +16,7 @@
 #include <vector>
 
 #include "std/StdVector12dba20.h"
-#include "unmapped/support/FreeFunction_12e1aa0.h"
+#include "unmapped/support/FreeFunction_12e0960.h"
 #include "unmapped/support/HeaderOwner_13d3060.h"
 
 // What is to be sent.
