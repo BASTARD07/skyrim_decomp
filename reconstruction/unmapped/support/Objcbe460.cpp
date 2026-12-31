@@ -8,7 +8,8 @@
 #include "Objcbe460.h"
 
 // Expects the source to contain the named class and every referenced class.
-// Install missing base classes first, then follow class-valued members.
+// The parent chain must be acyclic and names must outlive the temporary class handles.
+// Register the class before following its members so that a self-reference finds it.
 Classcbe460* Objcbe460::Functioncbe460(const char* a_name)
 {
     if (auto* existing = destination->Find(a_name)) {
