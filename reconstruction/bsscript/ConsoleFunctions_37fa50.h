@@ -38,8 +38,7 @@ struct FixedString260
         data = nullptr;
     }
 
-    // noexcept: as the merged bsscript/ConsoleFunctions_37fdb0.h declares it (a formatter that cannot throw).
-    void Format(const char* a_format, ...) noexcept;  // compared callee: 0x1c9390
+    void Format(const char* a_format, ...);  // compared callee: 0x1c9390
 
     // Returns the text, or the empty text when there is none.
     const char* c_str() const { return data ? data : g_emptyText1b58020; }
