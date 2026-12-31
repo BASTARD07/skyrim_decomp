@@ -281,8 +281,9 @@ after such a fix; the leak scan itself runs before it. When the review rejects f
 the files that may be edited and a folder at the PR's head. Then run the same command again with one of these:
 
 - `--fix`, after small problems (a wrong comment, a missing label, a naming slip) were corrected in that folder, uncommitted. It
-  compiles the edited units, pushes one commit to the contributor's branch and goes on with the new head: both hosts compare
-  everything again, and a fresh reviewer judges every function that has no approval yet. The contributor stays the author; the squash commit
+  compiles the edited units, pushes one commit to the contributor's branch and goes on with the new head. CI runs again.
+  The first host can reuse [unchanged comparisons](verification.md#ci-hash-check-as-the-second-host-p148).
+  A fresh reviewer judges every function that has no approval yet. The contributor stays the author. The squash commit
   names the operator as co-author and says which functions the fix was for, and the contributor keeps the credit for
   them. The leak scan reads the commit before it is pushed. When main's tools or workflows changed since the branch
   started, main is merged into it right after the fix, so CI does not judge the fix by older rules. For the same reason
