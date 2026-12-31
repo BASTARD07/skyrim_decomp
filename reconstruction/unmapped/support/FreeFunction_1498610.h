@@ -4,6 +4,7 @@
 // Properties_1498610, Property_1498610, Script_1498610: GUESS(low) STANDIN
 // Function1498610, EqualValues_1498610, name, value, script, count: GUESS(low)
 // left, right, equal, index, other, found, property, candidate: GUESS(low)
+// PlainType_1498610, kObjectHandle, kText, kInteger, kFloat, kFlag: GUESS(low); from how the values are compared
 #pragma once
 
 #include "unmapped/support/BoundScript14981d0.h"
@@ -29,6 +30,16 @@ inline const Property_1498610* Properties_1498610(const Script_1498610& script)
     return reinterpret_cast<const Property_1498610*>(&script + 1);
 }
 
+// The types of a value that is not an array.
+enum PlainType_1498610 : std::uint32_t
+{
+    kObjectHandle = 1,
+    kText = 2,
+    kInteger = 3,
+    kFloat = 4,
+    kFlag = 5
+};
+
 // Compare the types and contents of two bound script values.
 inline bool EqualValues_1498610(const BSScript::BoundScript::SimpleValue& right,
     const BSScript::BoundScript::SimpleValue& left)
@@ -48,21 +59,20 @@ inline bool EqualValues_1498610(const BSScript::BoundScript::SimpleValue& right,
                 }
             }
         } else {
-            // The plain types: an object handle, a string, an integer, a float and a flag.
             switch (left.GetType()) {
-            case 1:
+            case kObjectHandle:
                 equal = left.value == right.value;
                 break;
-            case BSScript::BoundScript::SimpleValue::kString:
+            case kText:
                 equal = left.GetText().value == right.GetText().value;
                 break;
-            case 3:
+            case kInteger:
                 equal = static_cast<std::int32_t>(left.value) == static_cast<std::int32_t>(right.value);
                 break;
-            case 4:
+            case kFloat:
                 equal = reinterpret_cast<const float&>(left.value) == reinterpret_cast<const float&>(right.value);
                 break;
-            case 5:
+            case kFlag:
                 equal = reinterpret_cast<const bool&>(left.value) == reinterpret_cast<const bool&>(right.value);
                 break;
             }

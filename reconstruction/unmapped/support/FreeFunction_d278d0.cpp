@@ -64,6 +64,7 @@ std::int32_t LookupKeyIndex(const std::uint32_t* key)
 {
     std::uint32_t ordinal = *key;
     if (ordinal <= 0x800000u) {
+        // The position of a flag is kept as a byte.
         ordinal = static_cast<std::uint8_t>(BitWidth_d278d0(*key));
     } else {
         ordinal -= 0x1000000u - 25;

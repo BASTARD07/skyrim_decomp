@@ -18,6 +18,8 @@ static_assert(offsetof(ResourcePages_ecb020::InteriorNode, count) == 0x3FC, "Bra
 static_assert(offsetof(ResourcePages_ecb020::LeafNode, entries) == 0, "Leaf entries");
 static_assert(offsetof(ResourcePages_ecb020::LeafNode, count) == 0x3FC, "Leaf count");
 
+// A page on the way through the tree and its address. LocationStep and LocationCursor in bssystem/EntryDBBase_20bd20.h have the
+// layout of the next two types, but that header defines BSResource::ID a second time and cannot be used with the one included here.
 struct PageRef_ecb020
 {
     ResourcePages_ecb020::LeafNode* page;
@@ -27,6 +29,7 @@ static_assert(offsetof(PageRef_ecb020, page) == 0, "Page pointer");
 static_assert(offsetof(PageRef_ecb020, address) == 8, "Page address");
 static_assert(sizeof(PageRef_ecb020) == 0x10, "Page reference size");
 
+// The pages passed on the way to a leaf, the place taken in each, and their number.
 struct ResourcePath_ecb020
 {
     PageRef_ecb020 levels[8];
@@ -37,6 +40,7 @@ static_assert(offsetof(ResourcePath_ecb020, levels) == 0, "Page references");
 static_assert(offsetof(ResourcePath_ecb020, indices) == 0x80, "Positions");
 static_assert(offsetof(ResourcePath_ecb020, depth) == 0xA0, "Path depth");
 
+// The tree: its root page and its height.
 struct ResourceTree_ecb020
 {
     std::uint8_t unk00[8];
