@@ -15,7 +15,7 @@ void PlayerCharacter::Function7dd840(const NiPoint3& a_newPosition)
     // Copied coordinate by coordinate; the image copies the point that way.
     NiPoint3 position;
     position = a_newPosition;
-    bhkCharacterController* const controller = Function675310();
+    bhkCharacterController* const controller = GetCharController();
     const bool noSim = controller ? ((controller->flags >> kNoSimBit) & 1) != 0 : false;
     if (!noSim) {
         bool keepHeight = false;
@@ -24,5 +24,5 @@ void PlayerCharacter::Function7dd840(const NiPoint3& a_newPosition)
             position.z = data.location.z;
         }
     }
-    SetPositionBase(position);
+    TESObjectREFR::SetPosition(position);
 }

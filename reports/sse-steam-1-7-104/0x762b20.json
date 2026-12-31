@@ -26,21 +26,37 @@
           "/Gy",
           "/showIncludes"
         ],
-        "object_sha256": "3d522ea0444e009bbbecbc4f606ef857b82f878008fed8b17cb44b7cd2550632",
+        "object_sha256": "21a5fc5873c56300d0c73a268e851fe6ea920c71fd8b816ac4b1abb02af880df",
         "opened_equals_closure": true,
         "repository_files_opened": [
+          "reconstruction/bsaudio/BSSoundHandle_164a40.h",
+          "reconstruction/bscore/BSReadWriteLock.h",
+          "reconstruction/bscore/BSSpinLock.h",
+          "reconstruction/bscore/BSTArray_73c7e0.h",
+          "reconstruction/bscore/BSTEventSink.h",
+          "reconstruction/bscore/BSTEventSource_771060.h",
+          "reconstruction/bscore/BSTSmartPointer.h",
+          "reconstruction/gamebryo/nianimation/IAnimationGraphManagerHolder_194880.h",
+          "reconstruction/gamebryo/nimain/NiPoint3_f23b90.h",
+          "reconstruction/skyrim/ai/movement/IMovementState_122cb80.h",
+          "reconstruction/skyrim_shared/actors/Actor_6d32c0.h",
+          "reconstruction/skyrim_shared/actors/PlayerCharacter_741580.h",
           "reconstruction/skyrim_shared/forms/BaseFormComponent.h",
+          "reconstruction/skyrim_shared/forms/ExtraDataList_1e1fd0.h",
           "reconstruction/skyrim_shared/forms/TESForm.h",
+          "reconstruction/skyrim_shared/magic/MagicTarget.h",
           "reconstruction/skyrim_shared/refs/BSHandleRefObject.h",
           "reconstruction/skyrim_shared/refs/BSPointerHandleLookup.h",
+          "reconstruction/skyrim_shared/refs/TESObjectREFR_2e6f30.h",
           "reconstruction/unmapped/support/FreeFunction_762b20.cpp",
-          "reconstruction/unmapped/support/FreeFunction_762b20.h"
+          "reconstruction/unmapped/support/FreeFunction_762b20.h",
+          "reconstruction/unmapped/support/Modifiers_6e2a10.h"
         ]
       }
     }
   },
   "ci_confirmation": {
-    "base_sha": "ce3b07005028a8cee37dee159f386e8010b12f47",
+    "base_sha": "ab79dcf9ab96bb37d6aa64302611365e9c9ff66b",
     "build_id": "sse-steam-1-7-104",
     "compiler_pins_sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf",
     "conclusion": "success",
@@ -51,7 +67,7 @@
       "machine": "homelab-podman",
       "os": "linux"
     },
-    "head_sha": "455bf0fc6e28f8317d0ea070f04892d892bca0a4",
+    "head_sha": "e563de85d2d8fe874f91103114797702d964a2b8",
     "host_id": "github-windows-native",
     "job": "hash",
     "kind": "pr-check-hash",
@@ -64,10 +80,10 @@
     "recipe_sha256": "82cadfcb4415b21c1f923d1c9f2f49e7a72cf49fbb5c4765d3fe6f78ad23c4a3",
     "result": "hash-match",
     "run_attempt": 1,
-    "run_id": 52876103914,
+    "run_id": 52926502525,
     "rva": "0x762b20",
     "schema": 2,
-    "source_sha256": "65600af1f0bfdbacca376b6c12da4faa2631f0ed05ce5fe347dcd54112f375e1",
+    "source_sha256": "999c27f459d56cab696ee8cb5007db8578bb28617fc6e4702db63467cec30849",
     "status": "pass",
     "symbols": [
       "?Function762b20@@YAXPEAUObj762ac0@@_N@Z"
@@ -83,9 +99,16 @@
     "unit": "reconstruction/unmapped/support/FreeFunction_762b20.cpp",
     "workflow": ".github/workflows/pr-check.yml"
   },
-  "drafter_model": "claude-opus-5-6, claude-sonnet-5-6 and claude-haiku-5-5",
   "function_id": "sse-steam-1-7-104-0x762b20",
   "match_record_schema": 2,
+  "matchers": [
+    {
+      "handle": "awarebayes"
+    },
+    {
+      "handle": "unwit1"
+    }
+  ],
   "notes": [
     "Second host: the pr-check hash job (target-hash commitments, no game bytes in CI); the first host's comparator report is verbatim."
   ],
@@ -101,9 +124,9 @@
       "report": {
         "acceptance": "not-evaluated",
         "candidate": {
-          "code_section_sha256": "67bcb847c1f59d3554c1530c8c89bb116af77fb7c04360a9a3bbf8e2235e2c73",
+          "code_section_sha256": "e0cd11b8f9e5d891206a07e1f2fd33077ed0e25d713caab7aae40e28e902a543",
           "code_sections": 2,
-          "object_sha256": "3d522ea0444e009bbbecbc4f606ef857b82f878008fed8b17cb44b7cd2550632"
+          "object_sha256": "21a5fc5873c56300d0c73a268e851fe6ea920c71fd8b816ac4b1abb02af880df"
         },
         "comparator": {
           "source_sha256": "6bf71d89b21ea1da2659302269501becec45984942f017f52a1b71d339d08e46",
@@ -189,9 +212,9 @@
         "result": "pass",
         "source": {
           "path": "reconstruction/unmapped/support/FreeFunction_762b20.cpp",
-          "source_revision": "65600af1f0bfdbacca376b6c12da4faa2631f0ed05ce5fe347dcd54112f375e1"
+          "source_revision": "999c27f459d56cab696ee8cb5007db8578bb28617fc6e4702db63467cec30849"
         },
-        "symbol_map_sha256": "72b1721e67408e78e76009b2d4be4a626b6d802c0f9494eabf84d147ab3ef69f",
+        "symbol_map_sha256": "7b347ba4e7e3dd89f3d4a154622126f10c54b15f4684aec8c5585be898489028",
         "target": {
           "expected_image_sha256": "846efccf0c1374d71f892907f46549560f2fcb0a75cb87a3eed438baa0f1402f",
           "image_sha256": "846efccf0c1374d71f892907f46549560f2fcb0a75cb87a3eed438baa0f1402f"
@@ -202,21 +225,37 @@
   ],
   "source": {
     "compiled": "reconstruction/unmapped/support/FreeFunction_762b20.cpp",
-    "digest": "65600af1f0bfdbacca376b6c12da4faa2631f0ed05ce5fe347dcd54112f375e1",
+    "digest": "999c27f459d56cab696ee8cb5007db8578bb28617fc6e4702db63467cec30849",
     "digest_method": "tu-sha256-v2",
     "translation_unit": [
+      "reconstruction/bsaudio/BSSoundHandle_164a40.h",
+      "reconstruction/bscore/BSReadWriteLock.h",
+      "reconstruction/bscore/BSSpinLock.h",
+      "reconstruction/bscore/BSTArray_73c7e0.h",
+      "reconstruction/bscore/BSTEventSink.h",
+      "reconstruction/bscore/BSTEventSource_771060.h",
+      "reconstruction/bscore/BSTSmartPointer.h",
+      "reconstruction/gamebryo/nianimation/IAnimationGraphManagerHolder_194880.h",
+      "reconstruction/gamebryo/nimain/NiPoint3_f23b90.h",
+      "reconstruction/skyrim/ai/movement/IMovementState_122cb80.h",
+      "reconstruction/skyrim_shared/actors/Actor_6d32c0.h",
+      "reconstruction/skyrim_shared/actors/PlayerCharacter_741580.h",
       "reconstruction/skyrim_shared/forms/BaseFormComponent.h",
+      "reconstruction/skyrim_shared/forms/ExtraDataList_1e1fd0.h",
       "reconstruction/skyrim_shared/forms/TESForm.h",
+      "reconstruction/skyrim_shared/magic/MagicTarget.h",
       "reconstruction/skyrim_shared/refs/BSHandleRefObject.h",
       "reconstruction/skyrim_shared/refs/BSPointerHandleLookup.h",
+      "reconstruction/skyrim_shared/refs/TESObjectREFR_2e6f30.h",
       "reconstruction/unmapped/support/FreeFunction_762b20.cpp",
-      "reconstruction/unmapped/support/FreeFunction_762b20.h"
+      "reconstruction/unmapped/support/FreeFunction_762b20.h",
+      "reconstruction/unmapped/support/Modifiers_6e2a10.h"
     ]
   },
-  "submitter": "unwit1",
+  "submitter": "awarebayes",
   "symbol_map": {
-    "path": "reports/sse-steam-1-7-104/unit-symbols/72b1721e67408e78e76009b2d4be4a626b6d802c0f9494eabf84d147ab3ef69f.json",
-    "sha256": "72b1721e67408e78e76009b2d4be4a626b6d802c0f9494eabf84d147ab3ef69f"
+    "path": "reports/sse-steam-1-7-104/unit-symbols/7b347ba4e7e3dd89f3d4a154622126f10c54b15f4684aec8c5585be898489028.json",
+    "sha256": "7b347ba4e7e3dd89f3d4a154622126f10c54b15f4684aec8c5585be898489028"
   },
   "toolchain_pin": {
     "path": "tools/verifier/pinned.sha256",

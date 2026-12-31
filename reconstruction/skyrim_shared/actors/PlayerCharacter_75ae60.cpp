@@ -10,8 +10,8 @@
 void PlayerCharacter::Function75ae60(BSHandleSource* a_subject)
 {
     if (a_subject) {
-        currentHandle = GetRefHandle(a_subject);
+        actorDoingPlayerCommand.handle = GetRefHandle(a_subject);
     } else {
-        currentHandle = kInvalidRefHandle;
+        actorDoingPlayerCommand.handle = kInvalidRefHandle;
     }
 }

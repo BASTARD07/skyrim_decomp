@@ -37,6 +37,23 @@
       "best_code": {
         "kind": "none"
       }
+    },
+    {
+      "category": "register-schedule",
+      "tried": [
+        "searches by index, signed and unsigned",
+        "a removal that does not keep the order"
+      ],
+      "still_differs": "the value for a missing index is kept too long",
+      "suspected_cause": "not known",
+      "best_similarity": 78.8,
+      "similarity_basis": "matching code bytes",
+      "model": "gpt-6.3-astra",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
     }
   ]
 }

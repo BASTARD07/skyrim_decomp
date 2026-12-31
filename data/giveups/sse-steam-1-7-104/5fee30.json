@@ -18,6 +18,24 @@
       "best_code": {
         "kind": "none"
       }
+    },
+    {
+      "category": "register-schedule",
+      "tried": [
+        "both request list declarations that main has",
+        "cursor types, predicates and output parameters",
+        "other loop exits"
+      ],
+      "still_differs": "only where the loop index is kept",
+      "suspected_cause": "not known",
+      "best_similarity": 75.0,
+      "similarity_basis": "matching code bytes",
+      "model": "gpt-6.3-astra",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
     }
   ]
 }

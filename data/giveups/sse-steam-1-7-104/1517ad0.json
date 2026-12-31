@@ -18,6 +18,23 @@
       "best_code": {
         "kind": "none"
       }
+    },
+    {
+      "category": "inline-set",
+      "tried": [
+        "the setter in several forms",
+        "visitors, lambdas and iteration helpers"
+      ],
+      "still_differs": "with a visible body the setter is expanded into the walk; only declared, the texture is held in another way",
+      "suspected_cause": "the setter was compiled in another unit and holds the texture itself",
+      "best_similarity": 84.1,
+      "similarity_basis": "matching code bytes",
+      "model": "gpt-6.3-astra",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
     }
   ]
 }

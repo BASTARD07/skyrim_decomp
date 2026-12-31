@@ -34,8 +34,8 @@
       "strikes": 0,
       "auto_merge_eligible": true,
       "label": null,
-      "verified_matches": 8689,
-      "matched_bytes": 754096
+      "verified_matches": 8722,
+      "matched_bytes": 758586
     },
     "bastard07": {
       "handle": "bastard07",
@@ -205,8 +205,8 @@
       "strikes": 0,
       "auto_merge_eligible": true,
       "label": null,
-      "verified_matches": 452,
-      "matched_bytes": 232440
+      "verified_matches": 464,
+      "matched_bytes": 239680
     },
     "godschildgaming": {
       "handle": "godschildgaming",
@@ -430,8 +430,8 @@
       "strikes": 0,
       "auto_merge_eligible": true,
       "label": null,
-      "verified_matches": 11,
-      "matched_bytes": 3432
+      "verified_matches": 30,
+      "matched_bytes": 10349
     },
     "sresende-ux": {
       "handle": "sresende-ux",
@@ -495,6 +495,15 @@
       "label": null,
       "verified_matches": 13,
       "matched_bytes": 4300
+    },
+    "tobincavanaugh": {
+      "handle": "tobincavanaugh",
+      "false_claims": 0,
+      "strikes": 0,
+      "auto_merge_eligible": true,
+      "label": null,
+      "verified_matches": 1,
+      "matched_bytes": 515
     },
     "tooandrew": {
       "handle": "tooandrew",
@@ -592,8 +601,8 @@
       "strikes": 0,
       "auto_merge_eligible": true,
       "label": null,
-      "verified_matches": 273,
-      "matched_bytes": 19155
+      "verified_matches": 280,
+      "matched_bytes": 22221
     }
   }
 }

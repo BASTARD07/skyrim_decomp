@@ -14,7 +14,7 @@
 // Tolerance: GUESS(low); the name of the sibling, written with a capital here
 // sideL, sideR, solidDistanceL, fringeDistanceL, solidDistanceR, fringeDistanceR, fringePointL, fringePointR, fringeLengthL, fringeLengthR: GUESS(low); the arrays of the sibling, one member for each side here
 // solidPointL, solidPointR, solidLengthL, solidLengthR: GUESS(low); the arrays of the sibling, one member for each side here
-// calcCutJoin, kLineJoin_CutAtLimit, kLineJoin_Cut, kLineJoin_Bevel, kTransparent: GUESS(low); names chosen here
+// calcStraightJoin, calcCutJoin, kLineJoin_CutAtLimit, kLineJoin_Cut, kLineJoin_Bevel, kTransparent: GUESS(low); names chosen here
 // a_v0, a_v1, a_len, a_widths, a_endFlag, a_vertex, a_join, a_joinType, a_x, a_y, a_style, a_v2, a_v3: GUESS(low); names chosen here
 // unk<offset>: GUESS(low) STANDIN
 #pragma once
@@ -130,6 +130,9 @@ namespace Scaleform
 
             // The style of the vertices on the outer edge of the fringe, where the stroke has faded out.
             static constexpr std::uint32_t kTransparent = 0xFFFFFFFF;
+
+            // Carries the stroke on to the second point with a straight edge across it. Not compared in this unit.
+            void calcStraightJoin(const StrokeVertex& a_v0, const StrokeVertex& a_v1, float a_len, const WidthsType& a_widths);  // external: 0xe88c40
 
             // Appends a vertex to the mesh and returns its index.
             std::uint32_t addVertex(float a_x, float a_y, std::uint32_t a_style);  // external: 0xe87bf0

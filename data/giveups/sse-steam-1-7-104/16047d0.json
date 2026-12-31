@@ -18,6 +18,24 @@
       "best_code": {
         "kind": "none"
       }
+    },
+    {
+      "category": "signature-wrong",
+      "tried": [
+        "other widths of the arguments",
+        "other event tags",
+        "other first values of the flags"
+      ],
+      "still_differs": "the fixed event argument is prepared here, not in the original",
+      "suspected_cause": "the event helper was specialized for this event",
+      "best_similarity": 87.3,
+      "similarity_basis": "matching code bytes",
+      "model": "gpt-6.3-astra",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
     }
   ]
 }

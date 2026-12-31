@@ -34,6 +34,24 @@
       "best_code": {
         "kind": "none"
       }
+    },
+    {
+      "category": "register-schedule",
+      "tried": [
+        "another order of the constructor",
+        "other types of the counter",
+        "other layouts of the interface"
+      ],
+      "still_differs": "the first writes and the test for a recursive mutex",
+      "suspected_cause": "not known",
+      "best_similarity": 78.7,
+      "similarity_basis": "matching code bytes",
+      "model": "gpt-6.3-astra",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
     }
   ]
 }

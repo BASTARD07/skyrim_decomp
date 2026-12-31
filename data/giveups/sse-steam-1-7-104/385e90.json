@@ -18,6 +18,24 @@
       "best_code": {
         "kind": "none"
       }
+    },
+    {
+      "category": "signature-wrong",
+      "tried": [
+        "the script loop of the sibling",
+        "the shared line reader",
+        "other forms of the skip state"
+      ],
+      "still_differs": "Node_387170::Populate returns nothing on main, the typed runner here returns bool",
+      "suspected_cause": "the merged declaration of Populate is provisional and its result is wrong",
+      "best_similarity": 44.3,
+      "similarity_basis": "matching code bytes",
+      "model": "gpt-6.3-astra",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
     }
   ]
 }
