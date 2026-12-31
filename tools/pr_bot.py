@@ -1247,8 +1247,8 @@ OLD_BASE_MERGES = 3
 CI_LOOKUP = 15  # seconds the compare waits for the result of a finished CI run
 # What one comparison of a head saved: dropped when main gained accepted functions it did not cover.
 COMPARE_KEYS = ('compared_main', 'companions', 'stale', 'host1', 'host2', 'host2_why', 'host2_unbound', 'carried', 'unchanged',
-                'credit-unchanged', 'precheck', 'review_text', 'review_digests', 'review_functions', 'records', 'decision',
-                'host2_base', 'removed')
+                'credit-unchanged', 'precheck', 'precheck_main', 'review_text', 'review_digests', 'review_functions',
+                'records', 'decision', 'host2_base', 'removed')
 CI_RULES = ('tools', '.github/workflows')  # what CI judges a head by, read from the main it branched off
 FIX_HEAD_WAITS = (2, 4, 8)
 CLEAR_WAITS = (0.5, 2)  # seconds; Windows refuses to delete a file that a scanner or a dying compiler still holds
@@ -8888,6 +8888,11 @@ class Bot:
         # Mechanical findings refuse a function before the review is paid for; a regression is blocked anyway.
         refused = {}
         if passed and 'regressed' not in list(host1.values()) + list(host2.values()):
+            # A kept answer is about the main it was made with. A retry reviews on top of today's, where a compare that
+            # still binds an older main has to be found here: the Reviewer can only refuse it, and blames the author.
+            if state.get('review_text' + sfx) is None and state.get('precheck_main') != tip:
+                state.drop('precheck' + sfx)
+                state.set('precheck_main', tip)
             refused = {int(r): lines for r, lines in state.once('precheck' + sfx, lambda: {
                 str(r): lines for r, lines in self.precheck(tag, files, check_units, everything, host1, host2,
                                                             state, unchanged=unchanged).items()}).items()}

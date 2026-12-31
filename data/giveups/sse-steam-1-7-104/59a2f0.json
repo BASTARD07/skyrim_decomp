@@ -18,6 +18,22 @@
       "best_code": {
         "kind": "none"
       }
+    },
+    {
+      "category": "inline-set",
+      "tried": [
+        "nested and switch forms, accessors, a helper for the body, other compilers"
+      ],
+      "still_differs": "the original writes the release out in the first exit only; 516 against 386 bytes",
+      "suspected_cause": "the inline budget",
+      "best_similarity": 67.88,
+      "similarity_basis": "aligned matching bytes of the last compare",
+      "model": "claude-sonnet-5-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
     }
   ]
 }
