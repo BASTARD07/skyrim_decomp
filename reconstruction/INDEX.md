@@ -74865,6 +74865,7 @@ integrated source (`docs/verification.md`, "Stale acceptances and delta reviews"
 | `unmapped/support/FreeFunction_d42680` | `Functiond42680` (GUESS) | `sse-steam-1-7-104` / `0xd42680` / 171 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0xd42680.json` | matched | full | - |
 | `unmapped/support/FreeFunction_d42730` | `Functiond42730` (GUESS) | `sse-steam-1-7-104` / `0xd42730` / 50 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0xd42730.json` | matched | full | - |
 | `thirdparty/scaleform/GFxInputQueue_d42770` | `Functiond42770` (GUESS) | `sse-steam-1-7-104` / `0xd42770` / 174 | `msvc-19.16.27054-o2-noeh` | `reports/sse-steam-1-7-104/0xd42770.json` | matched | full | - |
+| `unmapped/support/FreeFunction_d42820` | `Functiond42820` (GUESS) | `sse-steam-1-7-104` / `0xd42820` / 539 | `msvc-19.16.27054-o2-noeh` | `reports/sse-steam-1-7-104/0xd42820.json` | matched | full | - |
 | `unmapped/support/GFxMovieRoot` | `Functiond42ee0` (GUESS) | `sse-steam-1-7-104` / `0xd42ee0` / 109 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0xd42ee0.json` | matched | full | - |
 | `unmapped/support/FreeFunction_d43350` | `Functiond43350` (GUESS) | `sse-steam-1-7-104` / `0xd43350` / 458 | `msvc-19.16.27054-o2-noeh-reconstruction` | `reports/sse-steam-1-7-104/0xd43350.json` | matched | full | - |
 | `thirdparty/scaleform/GFxMovieRoot_d44890` | `GFxMovieRoot::Functiond44890` (GUESS) | `sse-steam-1-7-104` / `0xd44890` / 332 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0xd44890.json` | matched | full | - |
