@@ -1,41 +1,31 @@
 // Source exposure: mixed (the pinned image listing and its run-time type information; CommonLibSSE-NG declarations; CrashLogger PDB names).
 // Code origin: original reconstruction from the pinned image listing; names as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// MovementControllerNPC, MovementControllerAI, IMovementControllerRegisterInterface, IMovementInterface, IMovementMessageInterface, IMovementMotionDrivenControl, IMovementSelectIdle, IMovementDirectControl, IMovementPlannerDirectControl, IAnimationSetCallbackFunctor: EXE_RTTI; the bases and their offsets, partial views with only the destructors
+// MovementControllerNPC, MovementControllerAI, IMovementControllerRegisterInterface, IMovementMessageInterface, IMovementMotionDrivenControl, IMovementSelectIdle, IMovementDirectControl, IMovementPlannerDirectControl, IAnimationSetCallbackFunctor: EXE_RTTI; the bases and their offsets, partial views with only the destructors
 // MovementControllerNPC::MovementControllerNPC: CRASHLOGGER_PDB(59818@2026.10.24)
-// TESForm, TESForm::formType, TESForm::LookupByID, Actor, BSTSmartPointer: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN; only the members used here are declared
+// BSTSmartPointer: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN
 // MovementControllerAI::_refCount, MovementControllerAI::arbiters, MovementControllerAI::agents: CRASHLOGGER_PDB(59818@2026.10.24)
 // MovementControllerAI::unk00C, MovementControllerAI::unk048, MovementControllerAI::unk118: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); placeholders at the same offsets there
 // InlineArray794d20, InlineArray794d20::capacity, InlineArray794d20::storage, InlineArray794d20::size, MovementControllerAI::lockOwner, MovementControllerAI::lockCount, MovementControllerAI::formID, unk04: GUESS(low); the members the merged constructor in unmapped/support/FreeFunction_1212f50.cpp sets
-// BSTArrayAllocator, BSTArraySize: from bscore/IOManager.h, labelled there; the element types are not known here
-// a_formID, actor, asActor, kActorCharacter, unk08, unk1B, TypedArray794d20, Unk158, Unk170, Unk188, Unk1B0, unk1C5 to unk1CB: GUESS(low)
+// a_formID, actor, TypedArray794d20, Unk158, Unk170, Unk188, Unk1B0, unk1C5 to unk1CB: GUESS(low)
 // unk150, unk158, unk170, unk188, unk1A0, unk1A8, unk1B0, unk1C0, unk1C4: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); placeholders at the same offsets there, the types are read from the constructor
+// TESForm, TESForm::formType, FormType: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through skyrim_shared/forms/TESForm.h
+// Actor: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) EXE_RTTI; through skyrim_shared/actors/Actor_6d32c0.h
+// IMovementInterface: EXE_RTTI; through skyrim/ai/movement/IMovementState_122cb80.h
+// TESForm::LookupFormById: CRASHLOGGER_PDB(59818@2026.10.24); through skyrim_shared/forms/TESForm.h
+// BSTArrayAllocator, BSTArraySize: STANDIN GUESS(low); through bscore/IOManager.h
+// FormType::ActorCharacter: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through skyrim_shared/forms/TESForm.h
 #pragma once
+
+#include "../../../skyrim_shared/actors/Actor_6d32c0.h"
 
 #include <cstddef>
 #include <cstdint>
 
 #include "bscore/IOManager.h"
 
-class TESForm
-{
-public:
-    virtual ~TESForm();  // 00
-
-    static TESForm* LookupByID(std::uint32_t a_formID);  // callee at 0x1e5860
-
-    std::uint8_t unk08[0x12];  // 08
-    std::uint8_t formType;     // 1A
-    std::uint8_t unk1B[0x5];   // 1B
-};
 static_assert(offsetof(TESForm, formType) == 0x1A, "TESForm::formType offset");
 static_assert(sizeof(TESForm) == 0x20, "TESForm size");
-
-class Actor : public TESForm
-{
-};
-
-constexpr std::uint8_t kActorCharacter = 0x3E;
 
 // A counted pointer that starts empty.
 template <class T>
@@ -91,12 +81,6 @@ public:
 };
 static_assert(offsetof(MovementControllerAI, formID) == 0x110, "MovementControllerAI::formID offset");
 static_assert(sizeof(MovementControllerAI) == 0x120, "MovementControllerAI size");
-
-class IMovementInterface
-{
-public:
-    virtual ~IMovementInterface();
-};
 
 class IMovementMessageInterface : public IMovementInterface
 {

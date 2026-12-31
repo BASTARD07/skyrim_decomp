@@ -34,8 +34,8 @@
       "strikes": 0,
       "auto_merge_eligible": true,
       "label": null,
-      "verified_matches": 8627,
-      "matched_bytes": 744149
+      "verified_matches": 8689,
+      "matched_bytes": 754096
     },
     "bastard07": {
       "handle": "bastard07",
@@ -205,8 +205,8 @@
       "strikes": 0,
       "auto_merge_eligible": true,
       "label": null,
-      "verified_matches": 446,
-      "matched_bytes": 228794
+      "verified_matches": 457,
+      "matched_bytes": 235624
     },
     "godschildgaming": {
       "handle": "godschildgaming",
@@ -277,8 +277,8 @@
       "strikes": 0,
       "auto_merge_eligible": true,
       "label": null,
-      "verified_matches": 44,
-      "matched_bytes": 23901
+      "verified_matches": 53,
+      "matched_bytes": 27417
     },
     "moreirapenna2": {
       "handle": "moreirapenna2",
@@ -349,8 +349,8 @@
       "strikes": 0,
       "auto_merge_eligible": true,
       "label": null,
-      "verified_matches": 879,
-      "matched_bytes": 25926
+      "verified_matches": 880,
+      "matched_bytes": 27158
     },
     "re1010": {
       "handle": "re1010",
@@ -430,8 +430,8 @@
       "strikes": 0,
       "auto_merge_eligible": true,
       "label": null,
-      "verified_matches": 6,
-      "matched_bytes": 1957
+      "verified_matches": 11,
+      "matched_bytes": 3432
     },
     "sresende-ux": {
       "handle": "sresende-ux",
@@ -495,6 +495,15 @@
       "label": null,
       "verified_matches": 13,
       "matched_bytes": 4300
+    },
+    "tobincavanaugh": {
+      "handle": "tobincavanaugh",
+      "false_claims": 0,
+      "strikes": 0,
+      "auto_merge_eligible": true,
+      "label": null,
+      "verified_matches": 1,
+      "matched_bytes": 515
     },
     "tooandrew": {
       "handle": "tooandrew",
@@ -592,8 +601,8 @@
       "strikes": 0,
       "auto_merge_eligible": true,
       "label": null,
-      "verified_matches": 271,
-      "matched_bytes": 18559
+      "verified_matches": 276,
+      "matched_bytes": 20737
     }
   }
 }
