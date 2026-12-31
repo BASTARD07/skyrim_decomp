@@ -3,7 +3,7 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // hkpSimulation: EXE_RTTI STANDIN; as in the merged bshavok/hkpWorld_b5ded0.h, which cannot be included beside hkpWorld_b5e5d0.h
 // hkContainerTempAllocator, getAllocator, hkTempArray, hkArrayRemoval: GUESS(low) STANDIN; as in the merged bshavok/hkpWorld_b5a190.h and hkArrayRemoval.h, which bring another hkArray
-// hkpWorldCallbackUtil, hkpWorldCallbackUtil::fireEntityRemoved, hkpWorldCallbackUtil::firePhantomRemoved: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0) STANDIN; as in the merged bshavok/hkpWorldCallbackUtil_b69d40.h, which brings another view of the classes
+// hkpWorldCallbackUtil, hkpWorldCallbackUtil::fireEntityRemoved, hkpWorldCallbackUtil::firePhantomAdded, hkpWorldCallbackUtil::firePhantomRemoved: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0) STANDIN; as in the merged bshavok/hkpWorldCallbackUtil_b69d40.h, which brings another view of the classes
 // hkpEntityCallbackUtil: SYMBOLS(tesv-2013-map) STANDIN; as in the merged bshavok/hkpEntityCallbackUtil_b680b0.h, which brings another view of the classes
 // hkpEntityCallbackUtil::fireEntityRemoved: GUESS(medium); as there
 // hkpEntity: EXE_RTTI STANDIN; declared here because hkpSaveContactPointsUtil_ba9980.h, a user of hkpWorld_b5e5d0.h, has its own hkpEntity
@@ -201,6 +201,7 @@ class hkpWorldCallbackUtil
 {
 public:
     static void fireEntityRemoved(hkpWorld* a_world, hkpEntity* a_entity);     // callee at 0xb6a160
+    static void firePhantomAdded(hkpWorld* a_world, hkpPhantom* a_phantom);    // callee at 0xb6a580
     static void firePhantomRemoved(hkpWorld* a_world, hkpPhantom* a_phantom);  // callee at 0xb6a6e0
 };
 

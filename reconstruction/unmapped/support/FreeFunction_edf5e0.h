@@ -1,7 +1,9 @@
-// Source exposure: mixed (the pinned image listing; gamebryo/nimain/NiMatrix3_edfb70.cpp in this project).
+// Source exposure: mixed (the pinned image listing; gamebryo/nimain/NiMatrix3_edfb70.cpp in this project; the public Fallout: New Vegas sibling, for a resemblance only).
 // Code origin: original reconstruction from the pinned image listing; Matrix3_edf5e0::Tridiagonal follows NiMatrix3::Tridiagonalize in gamebryo/nimain/NiMatrix3_edfb70.cpp (this project, MIT).
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Adapted bodies: Matrix3_edf5e0::Tridiagonal from gamebryo/nimain/NiMatrix3_edfb70.cpp (this project, MIT).
+// Sibling source: momusdigital/fnv_decomp@2b07cb3e src/gamebryo2.2/corelibs/nimain/console/nimatrix3.cpp:504 resembles Matrix3_edf5e0::Tridiagonal (found by the review of an earlier version, not used for this body; CC0-1.0)
+// Sibling source: momusdigital/fnv_decomp@2b07cb3e src/gamebryo2.2/corelibs/nimain/console/nimatrix3.cpp:743 resembles QLAlgorithm_edf5e0, which is only declared here (found by the review of an earlier version, not used for this body; CC0-1.0)
 // Functionedf5e0, Vec3_edf5e0, Matrix3_edf5e0, QLAlgorithm_edf5e0, kSmallEntry_edf5e0: GUESS(low)
 #pragma once
 

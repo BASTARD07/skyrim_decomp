@@ -18,6 +18,23 @@
       "best_code": {
         "kind": "none"
       }
+    },
+    {
+      "category": "register-schedule",
+      "tried": [
+        "Tried explicit groups in the dense tail, a local component count, and passing the displacement count to the run lookup."
+      ],
+      "still_differs": "Use a four-iteration inner loop for each positive run and a scalar loop for the remaining vertices. Advancing the shared input pointer once per coordinate instead of once per vertex lifted alignment from 962 to 1211 and reached target length.",
+      "suspected_cause": "Only the temporary for three times the displacement count differs. Passing the count by value kept its register through the product but fetched it before the storage checks. This moved the difference and scored one byte lower.",
+      "best_similarity": 99.43,
+      "similarity_basis": "1211/1218 aligned matching bytes in the best local comparison",
+      "model": "gpt-6.3-astra",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "note",
+        "ref": "docs/cookbook-notes/437050-morph-vertex-runs.md"
+      }
     }
   ]
 }

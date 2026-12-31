@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x1005cd0",
+  "records": [
+    {
+      "category": "control-flow",
+      "tried": [
+        "Tried aggregate and component index writes, saved the position base and varied the index width on the strip loop."
+      ],
+      "still_differs": "The branch totals, stream setup and triangle addressing use different registers. The loop advances a pointer directly.",
+      "suspected_cause": "The original triangle writer likely indexes a block of four faces and keeps ownership of the allocated buffer separately.",
+      "best_similarity": 23.92,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

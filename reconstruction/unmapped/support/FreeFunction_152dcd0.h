@@ -1,7 +1,8 @@
-// Source exposure: binary-analysis (the pinned image listing).
+// Source exposure: mixed (community declarations of the renderer classes; the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing.
-// SPDX-License-Identifier: CC0-1.0
-// Function152dcd0, GetBloodPass_152dcd0, Helper1589be0, Helper1589bf0, BloodSplatterShader_152dcd0, RendererTexture_152dcd0, NiSourceTexture_152dcd0, RenderTarget_152dcd0, Renderer_152dcd0, RendererShadowState_152dcd0, g_shadowState_152dcd0, g_renderer_152dcd0, g_renderTargetIndex_152dcd0, g_defaultTextureBlack_152dcd0, BeginTechnique, SetPSTexture, SetPSTextureAddressMode, SetPSTextureFilterMode, SetAlphaBlendMode, SetDepthMode, GetResourceView, currentTechnique, stateUpdateFlags, textureModified, samplerModified, depthStencilDepthMode, depthStencilDepthModePrevious, alphaBlendMode, textureAddressMode, textureFilterMode, textures, renderTargets, resourceView, rendererTexture, unk00, unk00C, unk090, unk0AC, unk13C, unk000, a_value, a_shader, a_technique, a_vertexTechnique, a_pixelTechnique, a_skipPixelShader, a_slot, a_view, a_mode, pass, vs, ps, ready, view, tex: GUESS(low) STANDIN
+// SPDX-License-Identifier: GPL-3.0-or-later (powerof3/CommonLibSSE declarations; full text: licenses/CommonLibSSE-GPL-3.0.txt)
+// Function152dcd0, GetBloodPass_152dcd0, Helper1589be0, Helper1589bf0, BloodSplatterShader_152dcd0, RendererTexture_152dcd0, NiSourceTexture_152dcd0, RenderTarget_152dcd0, Renderer_152dcd0, RendererShadowState_152dcd0, g_shadowState_152dcd0, g_renderer_152dcd0, g_renderTargetIndex_152dcd0, g_defaultTextureBlack_152dcd0, BeginTechnique, SetPSTexture, SetPSTextureAddressMode, SetPSTextureFilterMode, SetAlphaBlendMode, SetDepthMode, GetResourceView, currentTechnique, renderTargets, resourceView, rendererTexture, unk00, unk00C, unk090, unk0AC, unk13C, unk000, a_value, a_shader, a_technique, a_vertexTechnique, a_pixelTechnique, a_skipPixelShader, a_slot, a_view, a_mode, pass, vs, ps, ready, view, tex: GUESS(low) STANDIN
+// stateUpdateFlags, PSResourceModifiedBits, PSSamplerModifiedBits, depthStencilDepthMode, depthStencilDepthModePrevious, alphaBlendMode, PSTextureAddressMode, PSTextureFilterMode, PSTexture: COMMUNITY(powerof3/CommonLibSSE@654e55f, GPL-3.0); the members of RendererShadowState
 #pragma once
 
 #include <cstddef>
@@ -59,27 +60,27 @@ struct RendererShadowState_152dcd0
     // Binds a pixel shader resource view and marks the slot dirty on change.
     void SetPSTexture(std::uint32_t a_slot, void* a_view)
     {
-        if (textures[a_slot] != a_view) {
-            textureModified |= 1u << a_slot;
-            textures[a_slot] = a_view;
+        if (PSTexture[a_slot] != a_view) {
+            PSResourceModifiedBits |= 1u << a_slot;
+            PSTexture[a_slot] = a_view;
         }
     }
 
     // Updates a pixel shader sampler address mode and marks the slot dirty on change.
     void SetPSTextureAddressMode(std::uint32_t a_slot, std::uint32_t a_mode)
     {
-        if (textureAddressMode[a_slot] != a_mode) {
-            samplerModified |= 1u << a_slot;
-            textureAddressMode[a_slot] = a_mode;
+        if (PSTextureAddressMode[a_slot] != a_mode) {
+            PSSamplerModifiedBits |= 1u << a_slot;
+            PSTextureAddressMode[a_slot] = a_mode;
         }
     }
 
     // Updates a pixel shader sampler filter mode and marks the slot dirty on change.
     void SetPSTextureFilterMode(std::uint32_t a_slot, std::uint32_t a_mode)
     {
-        if (textureFilterMode[a_slot] != a_mode) {
-            samplerModified |= 1u << a_slot;
-            textureFilterMode[a_slot] = a_mode;
+        if (PSTextureFilterMode[a_slot] != a_mode) {
+            PSSamplerModifiedBits |= 1u << a_slot;
+            PSTextureFilterMode[a_slot] = a_mode;
         }
     }
 
@@ -106,24 +107,24 @@ struct RendererShadowState_152dcd0
     }
 
     std::uint32_t stateUpdateFlags;               // 000
-    std::uint32_t textureModified;                // 004
-    std::uint32_t samplerModified;                // 008
+    std::uint32_t PSResourceModifiedBits;                // 004
+    std::uint32_t PSSamplerModifiedBits;                // 008
     std::uint8_t  unk00C[0x7C];                   // 00C
     std::uint32_t depthStencilDepthMode;          // 088
     std::uint32_t depthStencilDepthModePrevious;  // 08C
     std::uint8_t  unk090[0x18];                   // 090
     std::uint32_t alphaBlendMode;                 // 0A8
     std::uint8_t  unk0AC[0x10];                   // 0AC
-    std::uint32_t textureAddressMode[16];         // 0BC
-    std::uint32_t textureFilterMode[16];          // 0FC
+    std::uint32_t PSTextureAddressMode[16];         // 0BC
+    std::uint32_t PSTextureFilterMode[16];          // 0FC
     std::uint32_t unk13C;                         // 13C
-    void*         textures[16];                   // 140
+    void*         PSTexture[16];                   // 140
 };
 static_assert(offsetof(RendererShadowState_152dcd0, depthStencilDepthMode) == 0x88, "depthStencilDepthMode offset");
 static_assert(offsetof(RendererShadowState_152dcd0, alphaBlendMode) == 0xA8, "alphaBlendMode offset");
-static_assert(offsetof(RendererShadowState_152dcd0, textureAddressMode) == 0xBC, "textureAddressMode offset");
-static_assert(offsetof(RendererShadowState_152dcd0, textureFilterMode) == 0xFC, "textureFilterMode offset");
-static_assert(offsetof(RendererShadowState_152dcd0, textures) == 0x140, "textures offset");
+static_assert(offsetof(RendererShadowState_152dcd0, PSTextureAddressMode) == 0xBC, "PSTextureAddressMode offset");
+static_assert(offsetof(RendererShadowState_152dcd0, PSTextureFilterMode) == 0xFC, "PSTextureFilterMode offset");
+static_assert(offsetof(RendererShadowState_152dcd0, PSTexture) == 0x140, "PSTexture offset");
 
 // Stand-in for BSBloodSplatterShader storing its active technique pass.
 struct BloodSplatterShader_152dcd0

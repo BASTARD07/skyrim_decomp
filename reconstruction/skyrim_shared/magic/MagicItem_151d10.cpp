@@ -7,11 +7,11 @@
 
 void MagicItem::VisitEffects(EffectVisitor* visitor)
 {
-    std::uint32_t count = effectCount;
+    std::uint32_t count = effects.size;
     if (count == 0)
         return;
-    Effect** end = effects + count;
-    for (Effect** it = effects; it != end; ++it) {
+    Effect** end = effects.data + count;
+    for (Effect** it = effects.data; it != end; ++it) {
         if (visitor->Visit(*it) != 1)
             break;
     }

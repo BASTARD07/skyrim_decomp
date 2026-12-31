@@ -1,6 +1,6 @@
 // Source exposure: mixed (CrashLogger PDB names and layouts; the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing; names as labelled below
-// GFxMovieRoot::IsMovieFocused: CRASHLOGGER_PDB(59818@2026.10.24)
+// GFxMovieRoot::IsMovieFocused, GFxMovieRoot::IsPaused: CRASHLOGGER_PDB(59818@2026.10.24)
 // GFxMovieRoot: STANDIN CRASHLOGGER_PDB(59818@2026.10.24)
 // GFxMovieRoot::flags: CRASHLOGGER_PDB(59818@2026.10.24)
 // unk00: GUESS(low)
@@ -13,6 +13,7 @@
 class GFxMovieRoot
 {
 public:
+    bool IsPaused() const;  // compared: 0xd4b690
     bool IsMovieFocused() const;  // compared: 0xd4b680
 
     std::uint8_t unk00[0x25E0];

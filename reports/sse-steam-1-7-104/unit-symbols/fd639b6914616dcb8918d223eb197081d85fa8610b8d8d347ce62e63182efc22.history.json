@@ -1,0 +1,31 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/fd639b6914616dcb8918d223eb197081d85fa8610b8d8d347ce62e63182efc22.json",
+  "versions": [
+    {
+      "sha256": "fd639b6914616dcb8918d223eb197081d85fa8610b8d8d347ce62e63182efc22",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "?ProcessEvent@SkyrimVM@@UEAA?AW4BSEventNotifyControl@@PEBUTESMagicEffectApplyEvent@@PEAV?$BSTEventSource@UTESMagicEffectApplyEvent@@@@@Z",
+        "_Init_thread_epoch",
+        "?$TSS0@?1??ProcessEvent@SkyrimVM@@UEAA?AW4BSEventNotifyControl@@PEBUTESMagicEffectApplyEvent@@PEAV?$BSTEventSource@UTESMagicEffectApplyEvent@@@@@Z@4HA",
+        "??_7MagicEffectApplyArguments@@6B@",
+        "?eventName@?1??ProcessEvent@SkyrimVM@@UEAA?AW4BSEventNotifyControl@@PEBUTESMagicEffectApplyEvent@@PEAV?$BSTEventSource@UTESMagicEffectApplyEvent@@@@@Z@4VScriptEventName@@A",
+        "?RelayEvent@SkyrimVM@@QEAAX_KPEAVBSFixedString@@PEAVIFunctionArguments@BSScript@@PEAUISendEventFilter@1@@Z",
+        "??1IFunctionArguments@BSScript@@UEAA@XZ",
+        "_Init_thread_header",
+        "??_C@_0BD@DAOMNGBJ@OnMagicEffectApply@",
+        "??0BSFixedString@@QEAA@PEBD@Z",
+        "??__FeventName@?1??ProcessEvent@SkyrimVM@@UEAA?AW4BSEventNotifyControl@@PEBUTESMagicEffectApplyEvent@@PEAV?$BSTEventSource@UTESMagicEffectApplyEvent@@@@@Z@YAXXZ",
+        "atexit",
+        "_Init_thread_footer",
+        "_Init_thread_abort",
+        "??1ScriptMemoryScope@@QEAA@XZ",
+        "??1MagicEffectApplyArguments@@UEAA@XZ",
+        "??1BSFixedString@@QEAA@XZ",
+        "?g_memoryContext_tls_0x768@@3IA"
+      ]
+    }
+  ]
+}

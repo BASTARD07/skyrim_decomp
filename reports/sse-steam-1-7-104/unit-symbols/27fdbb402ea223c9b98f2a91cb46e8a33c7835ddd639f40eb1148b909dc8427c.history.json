@@ -1,0 +1,31 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/27fdbb402ea223c9b98f2a91cb46e8a33c7835ddd639f40eb1148b909dc8427c.json",
+  "versions": [
+    {
+      "sha256": "27fdbb402ea223c9b98f2a91cb46e8a33c7835ddd639f40eb1148b909dc8427c",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "?ProcessEvent@SkyrimVM@@UEAA?AW4BSEventNotifyControl@@PEBUTESDestructionStageChangedEvent@@PEAV?$BSTEventSource@UTESDestructionStageChangedEvent@@@@@Z",
+        "_Init_thread_epoch",
+        "?$TSS0@?1??ProcessEvent@SkyrimVM@@UEAA?AW4BSEventNotifyControl@@PEBUTESDestructionStageChangedEvent@@PEAV?$BSTEventSource@UTESDestructionStageChangedEvent@@@@@Z@4HA",
+        "??_7DestructionStageChangedArguments@@6B@",
+        "?eventName@?1??ProcessEvent@SkyrimVM@@UEAA?AW4BSEventNotifyControl@@PEBUTESDestructionStageChangedEvent@@PEAV?$BSTEventSource@UTESDestructionStageChangedEvent@@@@@Z@4VScriptEventName@@A",
+        "?RelayEvent@SkyrimVM@@QEAAX_KPEAVBSFixedString@@PEAVIFunctionArguments@BSScript@@PEAUISendEventFilter@1@@Z",
+        "??1IFunctionArguments@BSScript@@UEAA@XZ",
+        "_Init_thread_header",
+        "??_C@_0BK@LGDHKDKF@OnDestructionStageChanged@",
+        "??0BSFixedString@@QEAA@PEBD@Z",
+        "??__FeventName@?1??ProcessEvent@SkyrimVM@@UEAA?AW4BSEventNotifyControl@@PEBUTESDestructionStageChangedEvent@@PEAV?$BSTEventSource@UTESDestructionStageChangedEvent@@@@@Z@YAXXZ",
+        "atexit",
+        "_Init_thread_footer",
+        "_Init_thread_abort",
+        "??1ScriptMemoryScope@@QEAA@XZ",
+        "??1DestructionStageChangedArguments@@UEAA@XZ",
+        "??1BSFixedString@@QEAA@XZ",
+        "?g_memoryContext_tls_0x768@@3IA"
+      ]
+    }
+  ]
+}

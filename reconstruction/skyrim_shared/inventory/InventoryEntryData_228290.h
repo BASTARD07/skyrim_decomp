@@ -1,31 +1,32 @@
 // Source exposure: mixed (the pinned image listing; sibling sources; CrashLogger PDB names; community headers; the sources of the included headers).
 // Code origin: adapted from the merged unit InventoryEntryData_2284d0 and the sibling body it cites, corrected to the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// Adapted bodies: InventoryEntryData::AddExtraList from the merged InventoryEntryData_2284d0.cpp and the merge loop of the cited sibling file; the list bodies from the merged InventoryEntryData_2284d0.h
+// Adapted bodies: InventoryEntryData::AddExtraList from InventoryEntryData::Function2284d0 in InventoryEntryData_2284d0.cpp and the merge loop of the cited sibling file; the list bodies from the merged InventoryEntryData_2284d0.h
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e src/fallout_shared/inventorychanges.cpp:1003
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140f00000_6_o2.cpp:134 resembles BSSimpleList::operatornew, the allocation operator (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_00560000_o2.cpp:24464 resembles BSSimpleList::AddHead (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140f00000_d_o2.cpp:466 resembles BSSimpleList::AddHead (not opened while drafting; nothing was adapted from it; CC0-1.0)
-// Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_00480000_o2.cpp:40617 resembles ExtraDataList::IsEmpty (found by the origin check after drafting; nothing was adapted from it; CC0-1.0)
-// InventoryEntryData, AddExtraList, object, extraLists, countDelta, a_extra, BSSimpleList, item, next: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); declared again because the merged headers of the class do not have this function
+// Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_00480000_o2.cpp:40617 resembles ExtraDataList::IsEmpty (comparison only; nothing adapted; CC0-1.0)
+// InventoryEntryData, AddExtraList, object, extraLists, countDelta, a_extra, BSSimpleList, item, next: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // BSSimpleList::AddHead, BSSimpleList::Remove, BSSimpleList::RemoveAll: SIBLING(momusdigital/f3_decomp@f5bac1b5, CC0-1.0); as in the merged InventoryEntryData_2284d0.h
 // a_merge, ItemOf, a_place, a_item, a_data, a_delete, a_size, second, following, headNext, current, previous, isNew, node, existing, count, unk14: GUESS(low)
-// ExtraDataList: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial view, declared again because no merged header has the hotkey functions beside the count
+// ExtraDataList: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial view for count and hotkey access
 // ExtraDataList::GetCount, ExtraDataList::SetCount, ExtraDataList::GetReferenceHandle: CRASHLOGGER_PDB(59818@2026.10.24); the merged ExtraDataList_164c80.h writes the place of the returned handle as a parameter
 // ExtraDataList::HasHotkey, ExtraDataList::RemoveHotkey, ExtraDataList::CountNodes, ExtraDataList::Function15ad80, a_other, a_flag, data, unk00, unk10: GUESS(low); the functions as in the merged units for these addresses
 // a_count: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // IsEmpty: SIBLING(momusdigital/f3_decomp@f5bac1b5, CC0-1.0); as in the merged bsscript/Actor_6c5220.h
 // TESBoundObject: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); only named
-// MemoryManager, RefHandle_234120: from the included headers, labelled there
+// MemoryManager: from bscore/MemoryManager.h, labelled there
+// RefHandle_234120: from unmapped/support/FreeFunction_234120.h, labelled there
 #pragma once
+
+#include "InventoryEntryData.h"
 
 #include <cstddef>
 #include <cstdint>
 
 #include "bscore/MemoryManager.h"
 #include "unmapped/support/FreeFunction_234120.h"
-
-class TESBoundObject;
 
 // What one stack of an item has beyond its base object. Partial view.
 class ExtraDataList
@@ -49,7 +50,6 @@ public:
     std::uint8_t  unk10[0x10];  // 10
 };
 static_assert(sizeof(ExtraDataList) == 0x20, "ExtraDataList size");
-
 
 // A singly linked list; the first node is the list itself, the others are on the heap.
 template <class T>
@@ -132,16 +132,3 @@ public:
     T             item;  // 00
     BSSimpleList* next;  // 08
 };
-
-// One item of an inventory, with the stacks that differ from the plain object.
-class InventoryEntryData
-{
-public:
-    void AddExtraList(ExtraDataList* a_extra, bool a_merge);  // compared: 0x228290
-
-    TESBoundObject*               object;      // 00
-    BSSimpleList<ExtraDataList*>* extraLists;  // 08
-    std::int32_t                  countDelta;  // 10
-    std::uint32_t                 unk14;       // 14
-};
-static_assert(sizeof(InventoryEntryData) == 0x18, "InventoryEntryData size");

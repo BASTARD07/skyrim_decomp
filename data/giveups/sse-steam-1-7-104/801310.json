@@ -39,6 +39,23 @@
       "best_code": {
         "kind": "none"
       }
+    },
+    {
+      "category": "register-schedule",
+      "tried": [
+        "Used a shared handle smart pointer and a nullable layer. Tried moving trigger detection or notification into a projectile member."
+      ],
+      "still_differs": "The nullable layer version reached 490 bytes but the null projectile path still tested the layer. The target proceeds to the incoming layer filter directly. The base and layer also used different registers.",
+      "suspected_cause": "A member predicate removed that extra test on the null path but delayed setting up the notification receiver. Check both the null destination and receiver lifetime before changing hit dispatch.",
+      "best_similarity": 93.47,
+      "similarity_basis": "458/490 aligned matching bytes in the best local comparison",
+      "model": "gpt-6.3-astra",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "note",
+        "ref": "docs/cookbook-notes/801310-volume-test-lifetimes.md"
+      }
     }
   ]
 }

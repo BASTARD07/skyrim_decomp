@@ -20,6 +20,23 @@
         "kind": "draft",
         "ref": "drafts/sse-steam-1-7-104/390280.cpp"
       }
+    },
+    {
+      "category": "other",
+      "tried": [
+        "Read the extra part through a typed pointer output, then kept the form ID local to the case and used FormIDStorage::Store before PushFront."
+      ],
+      "still_differs": "Both versions handled the byte swap in place. Both omitted a pointer-sized local store between the ID read and preparation of the extra-parts list. The frame was smaller and the subsequent local offsets shifted.",
+      "suspected_cause": "Changing the ID conversion alone left the same score. Check how a comparable list insertion retains its argument across allocation before changing any more subrecord cases.",
+      "best_similarity": 73.44,
+      "similarity_basis": "904/1231 aligned matching bytes in the best local comparison",
+      "model": "gpt-6.3-astra",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "note",
+        "ref": "docs/cookbook-notes/390280-extra-part-list.md"
+      }
     }
   ]
 }

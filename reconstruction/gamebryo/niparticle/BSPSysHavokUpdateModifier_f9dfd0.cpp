@@ -3,6 +3,7 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
 // 0xf9dfd0 BSPSysHavokUpdateModifier::Functionf9dfd0
+// CI hash: 0xf9dfd0 ?Functionf9dfd0@BSPSysHavokUpdateModifier@@QEAAXPEBV1@@Z
 // Adapted bodies: NiPSysMeshUpdateModifier::SetMeshAt from the cited sibling; NiTArray::SetAt and SetAtGrow from the merged gamebryo/nimain/NiTArrayfa3e90.h
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141c60000_6_f4.cpp:302 (SetAt, through the merged gamebryo/nimain/NiTArrayfa3e90.h)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141c60000_1_f4.cpp:114 (NiPSysMeshUpdateModifier::SetMeshAt)

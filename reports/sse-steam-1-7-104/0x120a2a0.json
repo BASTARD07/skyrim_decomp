@@ -26,7 +26,7 @@
           "/Gy",
           "/showIncludes"
         ],
-        "object_sha256": "a7d438c1421143fa62b3f5f27670ac57a9fcbe180d693bc6e9f6e8cfec6cad75",
+        "object_sha256": "557131e21ceaf9066c970fe2cf6677fc044adcef35595b0d0b1a169f471aec9d",
         "opened_equals_closure": true,
         "repository_files_opened": [
           "reconstruction/bscore/BSScrapArrayAllocator.h",
@@ -42,7 +42,7 @@
     }
   },
   "ci_confirmation": {
-    "base_sha": "8fcf844a9df5043f6be8b9d0a74677593f17ed1e",
+    "base_sha": "6b4c07f2b6007300bb46e139f126e280377d4d79",
     "build_id": "sse-steam-1-7-104",
     "compiler_pins_sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf",
     "conclusion": "success",
@@ -53,7 +53,7 @@
       "machine": "maintainer-mac",
       "os": "macos"
     },
-    "head_sha": "47fa5fd838e20e9b8b4544155c920261318d9c36",
+    "head_sha": "6bf59c128283448293c92fe2f5b6f33a7720dde9",
     "host_id": "github-windows-native",
     "job": "hash",
     "kind": "pr-check-hash",
@@ -66,10 +66,10 @@
     "recipe_sha256": "923a7ef7ea6d9792a66669014f059f40af29e111b065f2ae6b0a6835d7f4e838",
     "result": "hash-match",
     "run_attempt": 1,
-    "run_id": 53010932373,
+    "run_id": 53019403680,
     "rva": "0x120a2a0",
     "schema": 2,
-    "source_sha256": "5dfcda7dcf1776c3d23c2b8ec7b173053ccad61ab4c41ca664a2aa1073015dd7",
+    "source_sha256": "fa475cae9edc897e715d85b146df545cb18711c040ee75d98d0a12b9f315c4fa",
     "status": "pass",
     "symbols": [
       "?Function120a2a0@Owner120a2a0@@QEAAIPEAVSubject120a2a0@@AEBUPoint120a2a0@@AEBV?$Reference6b7650@VCountedObject@@@@@Z"
@@ -105,7 +105,7 @@
         "candidate": {
           "code_section_sha256": "3628541ad80e0d8aaa526d671b27295423e77c7db10a7eae707554de26cf791b",
           "code_sections": 4,
-          "object_sha256": "a7d438c1421143fa62b3f5f27670ac57a9fcbe180d693bc6e9f6e8cfec6cad75"
+          "object_sha256": "557131e21ceaf9066c970fe2cf6677fc044adcef35595b0d0b1a169f471aec9d"
         },
         "comparator": {
           "source_sha256": "6bf71d89b21ea1da2659302269501becec45984942f017f52a1b71d339d08e46",
@@ -189,7 +189,7 @@
         "result": "pass",
         "source": {
           "path": "reconstruction/unmapped/support/Owner120a2a0_120a2a0.cpp",
-          "source_revision": "5dfcda7dcf1776c3d23c2b8ec7b173053ccad61ab4c41ca664a2aa1073015dd7"
+          "source_revision": "fa475cae9edc897e715d85b146df545cb18711c040ee75d98d0a12b9f315c4fa"
         },
         "symbol_map_sha256": "b35ad95befddc7c3f83b608e5cbd18fcaacea2c5f8b5112c4d30fe2d21c57723",
         "target": {
@@ -202,7 +202,7 @@
   ],
   "source": {
     "compiled": "reconstruction/unmapped/support/Owner120a2a0_120a2a0.cpp",
-    "digest": "5dfcda7dcf1776c3d23c2b8ec7b173053ccad61ab4c41ca664a2aa1073015dd7",
+    "digest": "fa475cae9edc897e715d85b146df545cb18711c040ee75d98d0a12b9f315c4fa",
     "digest_method": "tu-sha256-v2",
     "translation_unit": [
       "reconstruction/bscore/BSScrapArrayAllocator.h",

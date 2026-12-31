@@ -26,7 +26,7 @@
           "/Gy",
           "/showIncludes"
         ],
-        "object_sha256": "1d9d94a9785c0c276f42154841152d413a901d9f2866ee3c914e7e16cecb4025",
+        "object_sha256": "264357011273150287b1551178a774751912f64b2a0c45f216b867e8ede4e8aa",
         "opened_equals_closure": true,
         "repository_files_opened": [
           "reconstruction/bscore/BSScrapArrayAllocator.h",
@@ -46,7 +46,7 @@
     }
   },
   "ci_confirmation": {
-    "base_sha": "8fcf844a9df5043f6be8b9d0a74677593f17ed1e",
+    "base_sha": "6b4c07f2b6007300bb46e139f126e280377d4d79",
     "build_id": "sse-steam-1-7-104",
     "compiler_pins_sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf",
     "conclusion": "success",
@@ -57,7 +57,7 @@
       "machine": "maintainer-mac",
       "os": "macos"
     },
-    "head_sha": "47fa5fd838e20e9b8b4544155c920261318d9c36",
+    "head_sha": "6bf59c128283448293c92fe2f5b6f33a7720dde9",
     "host_id": "github-windows-native",
     "job": "hash",
     "kind": "pr-check-hash",
@@ -70,10 +70,10 @@
     "recipe_sha256": "923a7ef7ea6d9792a66669014f059f40af29e111b065f2ae6b0a6835d7f4e838",
     "result": "hash-match",
     "run_attempt": 1,
-    "run_id": 53010932373,
+    "run_id": 53019403680,
     "rva": "0x4dec50",
     "schema": 2,
-    "source_sha256": "7eeb72b9c238bb403278f7650d05519caad46d4262063510c52dda49665367f8",
+    "source_sha256": "460abf2b1183d5a874308b538c39a51245a685f596f96b0aecb280ca3293e421",
     "status": "pass",
     "symbols": [
       "??R?$FetchConnectedNavmeshPtrFunctor_4deb40@VBSTArrayHeapAllocator@@@@QEAA?AW4ForEachResult@BSContainer@@AEBVBSNavmeshInfo_4dd310@@@Z"
@@ -89,10 +89,13 @@
     "unit": "reconstruction/unmapped/support/FetchConnectedNavmeshPtrFunctor_4dec50.cpp",
     "workflow": ".github/workflows/pr-check.yml"
   },
-  "drafter_model": "openai-codex/gpt-6.3-astra",
+  "drafter_model": "claude-sonnet-5-6",
   "function_id": "sse-steam-1-7-104-0x4dec50",
   "match_record_schema": 2,
   "matchers": [
+    {
+      "handle": "camerongbell"
+    },
     {
       "handle": "wyrmkeep"
     },
@@ -117,7 +120,7 @@
         "candidate": {
           "code_section_sha256": "a64f7e3a25f9993cc87c524633c773d0565bdc6f6c4a389d39b38c3e08ee92d3",
           "code_sections": 3,
-          "object_sha256": "1d9d94a9785c0c276f42154841152d413a901d9f2866ee3c914e7e16cecb4025"
+          "object_sha256": "264357011273150287b1551178a774751912f64b2a0c45f216b867e8ede4e8aa"
         },
         "comparator": {
           "source_sha256": "6bf71d89b21ea1da2659302269501becec45984942f017f52a1b71d339d08e46",
@@ -197,7 +200,7 @@
         "result": "pass",
         "source": {
           "path": "reconstruction/unmapped/support/FetchConnectedNavmeshPtrFunctor_4dec50.cpp",
-          "source_revision": "7eeb72b9c238bb403278f7650d05519caad46d4262063510c52dda49665367f8"
+          "source_revision": "460abf2b1183d5a874308b538c39a51245a685f596f96b0aecb280ca3293e421"
         },
         "symbol_map_sha256": "63882dfe3a7a1356703f863412174a361399e2a4997d3b760556aedb894c3e23",
         "target": {
@@ -210,7 +213,7 @@
   ],
   "source": {
     "compiled": "reconstruction/unmapped/support/FetchConnectedNavmeshPtrFunctor_4dec50.cpp",
-    "digest": "7eeb72b9c238bb403278f7650d05519caad46d4262063510c52dda49665367f8",
+    "digest": "460abf2b1183d5a874308b538c39a51245a685f596f96b0aecb280ca3293e421",
     "digest_method": "tu-sha256-v2",
     "translation_unit": [
       "reconstruction/bscore/BSScrapArrayAllocator.h",
@@ -227,7 +230,7 @@
       "reconstruction/unmapped/support/Reference6b7650.h"
     ]
   },
-  "submitter": "wyrmkeep",
+  "submitter": "camerongbell",
   "symbol_map": {
     "path": "reports/sse-steam-1-7-104/unit-symbols/63882dfe3a7a1356703f863412174a361399e2a4997d3b760556aedb894c3e23.json",
     "sha256": "63882dfe3a7a1356703f863412174a361399e2a4997d3b760556aedb894c3e23"

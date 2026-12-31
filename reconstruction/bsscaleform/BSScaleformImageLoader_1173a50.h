@@ -5,35 +5,16 @@
 // BSScaleformImageLoader::textures, GFxState::stateType: CRASHLOGGER_PDB(59818@2026.10.24)
 // GMemoryHeap::Free: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // GMemoryHeap, gGlobalHeap, refCount, TextureTable, TextureTable::unk00, TextureTable::entries, TextureEntries, TextureEntries::unk00: GUESS(low)
-// Slot01, Slot02, Slot03, Slot04, Slot05, Slot06, Slot07, Slot08, Slot09, Slot0A, Slot0B: GUESS(low)
 // GFxState::StateType, GFxState::kNone, GFxState::kImageLoader: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); only two of the enumerators
 // GFxState::GFxState, a_st: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // TextureEntries::capacity, TextureEntries::freeCount, TextureEntries::good, TextureEntries::sentinel, TextureEntries::entries, TextureEntries::unk18, gEmptyHashSentinel: GUESS(low); laid out like a scatter table; unk18 is not used here
 #pragma once
 
+#include "../thirdparty/scaleform/GMemoryHeap_908a10.h"
 #include <cstddef>
 #include <cstdint>
 
 void operator delete(void* a_block, std::size_t a_blockSize) noexcept;
-
-class GMemoryHeap
-{
-public:
-    virtual ~GMemoryHeap();
-    virtual void Slot01();
-    virtual void Slot02();
-    virtual void Slot03();
-    virtual void Slot04();
-    virtual void Slot05();
-    virtual void Slot06();
-    virtual void Slot07();
-    virtual void Slot08();
-    virtual void Slot09();
-    virtual void Slot0A();
-    virtual void Slot0B();
-    // slot 0x0C
-    virtual void Free(void* a_block);
-};
 
 extern GMemoryHeap* gGlobalHeap;
 

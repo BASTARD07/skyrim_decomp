@@ -1,0 +1,31 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/7b70e16fe0a3adc7d271604ce5c99a0ccc31391d9d1184a298152eea6f597fe7.json",
+  "versions": [
+    {
+      "sha256": "7b70e16fe0a3adc7d271604ce5c99a0ccc31391d9d1184a298152eea6f597fe7",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "?ProcessEvent@SkyrimVM@@UEAA?AW4BSEventNotifyControl@@PEBUTESLoadGameEvent@@PEAV?$BSTEventSource@UTESLoadGameEvent@@@@@Z",
+        "_Init_thread_epoch",
+        "?$TSS0@?1??ProcessEvent@SkyrimVM@@UEAA?AW4BSEventNotifyControl@@PEBUTESLoadGameEvent@@PEAV?$BSTEventSource@UTESLoadGameEvent@@@@@Z@4HA",
+        "?g_player@@3PEAVTESObjectREFR@@EA",
+        "??_7ZeroFunctionArguments@BSScript@@6B@",
+        "?eventName@?1??ProcessEvent@SkyrimVM@@UEAA?AW4BSEventNotifyControl@@PEBUTESLoadGameEvent@@PEAV?$BSTEventSource@UTESLoadGameEvent@@@@@Z@4VScriptEventName@@A",
+        "?RelayEvent@SkyrimVM@@QEAAX_KPEAVBSFixedString@@PEAVIFunctionArguments@BSScript@@PEAUISendEventFilter@1@@Z",
+        "??1ZeroFunctionArguments@BSScript@@UEAA@XZ",
+        "_Init_thread_header",
+        "??_C@_0BB@JLBKJFKP@OnPlayerLoadGame@",
+        "??0BSFixedString@@QEAA@PEBD@Z",
+        "??__FeventName@?1??ProcessEvent@SkyrimVM@@UEAA?AW4BSEventNotifyControl@@PEBUTESLoadGameEvent@@PEAV?$BSTEventSource@UTESLoadGameEvent@@@@@Z@YAXXZ",
+        "atexit",
+        "_Init_thread_footer",
+        "_Init_thread_abort",
+        "??1ScriptMemoryScope@@QEAA@XZ",
+        "??1BSFixedString@@QEAA@XZ",
+        "?g_memoryContext_tls_0x768@@3IA"
+      ]
+    }
+  ]
+}

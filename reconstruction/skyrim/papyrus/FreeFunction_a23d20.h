@@ -7,16 +7,7 @@
 
 #include <cstddef>
 #include <cstdint>
-
-struct StaticFunctionTag {
-};
-
-class VMState {
-public:
-    virtual ~VMState();
-    virtual void Slot01();
-    virtual void LogError(const char* message, std::uint32_t stackId, std::uint32_t severity);
-};
+#include "VMState.h"
 
 struct SkillName {
     const char* data;

@@ -20,7 +20,7 @@ void GFxEditTextCharacter::Functiond90520()
         text->AssignText(kEmptyWideText1a273a8, static_cast<std::size_t>(-1));
         text->Functione538a0(document->GetEditorKit()->Functione51d30());
         if (GFxMovieRoot* const root = OwningRoot()) {
-            root->rootFlags |= kRootTextDirty;
+            root->flags |= kRootTextDirty;
         }
     }
 }

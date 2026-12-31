@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0xfebd80",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "Tried shared group and map types, a pre-sized array setter, a separate bone helper and distinct level variables."
+      ],
+      "still_differs": "The best candidate has the correct size. The temporary for group allocation and a saved register occupy different stack slots.",
+      "suspected_cause": "The temporary lifetime may interact with the local passed by reference to the final traversal.",
+      "best_similarity": 84.97,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

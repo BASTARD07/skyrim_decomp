@@ -1,9 +1,10 @@
-// Source exposure: mixed (community declarations; CrashLogger PDB names and layout; the pinned image listing).
+// Source exposure: mixed (community declarations; CrashLogger PDB names and layout; the pinned image listing; the public Fallout 4 sibling, named by the origin check only).
 // Code origin: original reconstruction from the pinned image listing; names as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // 0x81f390 CombatGroup::Function81f390
 // CI hash: 0x81f390 ?Function81f390@CombatGroup@@QEAAXPEAVTESObjectREFR@@@Z
 // Adapted bodies: none
+// linkedHandle: GUESS(low); local name
 #include "CombatGroup_81f390.h"
 
 // Adds the door to the search doors, with the door its teleport data links to, unless
