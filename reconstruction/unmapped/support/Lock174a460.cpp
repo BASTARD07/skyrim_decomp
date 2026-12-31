@@ -5,6 +5,8 @@
 // Adapted bodies: none
 // 0x174a460 g_lock31dfb90 (teardown)
 // CI hash: 0x174a460 ??__Fg_lock31dfb90@@YAXXZ
+// 0x8bc60 g_lock32035a8 (initializer)
+// CI hash: 0x8bc60 ??__Eg_lock32035a8@@YAXXZ
 // 0x178ebd0 g_lock32035a8 (teardown)
 // CI hash: 0x178ebd0 ??__Fg_lock32035a8@@YAXXZ
 // 0x1792b10 g_lock3211b70 (teardown)
@@ -29,7 +31,7 @@
 // its corresponding teardown. The first lock is also used at 0x345830.
 #include "Lock174a460.h"
 
-// Each lock is destroyed when the program ends.
+// Each lock is set up when the program starts and destroyed when it ends.
 Lock174a460 g_lock31dfb90;  // initialized at 0x1d250
 Lock174a460 g_lock32035a8;  // initialized at 0x8bc60
 Lock174a460 g_lock3211b70;  // initialized at 0x96f20

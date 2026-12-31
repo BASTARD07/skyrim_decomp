@@ -4,6 +4,7 @@
 // Adapted bodies: SmartPtr_14c91e0 copy ctor and operator= follow CountedReference in reconstruction/bscore/CountedReference.h:27-52 (MIT); global operator new follows reconstruction/bscore/BSTScatterTableHeapAllocator_14c9830.h:39 (MIT).
 // FixedString_14c91e0, SmartPtr_14c91e0, NodeArray_14c91e0, Node_14c91e0, Parent_14c91e0, InsertSink_14c91e0, Entries_14c91e0, Table_14c91e0, Graph_14c91e0, FindNode_14c91e0, RegisterHierarchy_14c91e0: GUESS(low)
 // data, ptr, refCount, unk04, name, children, parent, unk18, unk20, unk28, unk30, unk00, Insert, SetAt, entries, table, a_size, a_ptr, a_rhs, a_name, a_table, a_key, a_out, a_val, a_sink, a_self, a_child, a_info: GUESS(low)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_1400872f0.cpp:10 resembles operatornew (found by the similarity check, which measures likeness and not origin; a one-line helper that asks the engine allocator; CC0-1.0)
 #pragma once
 
 #include <cstddef>

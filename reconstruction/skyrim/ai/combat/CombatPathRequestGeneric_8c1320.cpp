@@ -7,5 +7,5 @@
 // Adapted bodies: CreateGenericPath from the merged skyrim/ai/combat/CombatPathRequestGeneric_8875c0.h (0x8875c0)
 #include "CombatPathRequestGeneric_8c1320.h"
 
-// Makes a path back to the combat area.
+// Makes a path that leads a fighter back into the combat area.
 template CombatPath* CreateGenericPath(Actor*, const CombatPathingGoalPolicyReturnToCombatArea&, const CombatPathingSearchPolicyStandard&, const CombatPathDestinationLocation&, std::uint32_t);
