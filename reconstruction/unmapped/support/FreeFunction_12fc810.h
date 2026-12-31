@@ -4,6 +4,7 @@
 // certificateName, GetCertificateName, openSystemStore, unk1729: GUESS(low)
 // Settings_12fc810, Context_12fc810, g_context_12fc810, Function12fc810, Init_12fc810, s_default, settings, unk000, unk008, unk010, unk011, unk118, unk120, unk121, unk1E8, unk1EC, unk1F8, unk200, unk201, unk2C8, unk2CC, unk2D8, unk2E0, unk2E1, unk388, unk390, unk391, unk3F8, unk3F9, unk400, unk404, unk405, unk408, unk40C, unk410, unk0000, unk0070, unk00E0, unk0150: GUESS(low) STANDIN
 // Adapted bodies: none.
+// Unk_0F: GUESS(low); name from skyrim/ai/movement/Owner12fe140.h, the caller here passes the service settings
 #pragma once
 
 #include <cstddef>
@@ -13,6 +14,7 @@
 // Default-constructible settings block zeroed and initialized out of line at 0x12f8ee0.
 struct Settings_12fc810
 {
+    // Start with cleared settings and apply the defaults.
     Settings_12fc810()
     {
         std::memset(this, 0, sizeof(*this));
@@ -22,7 +24,9 @@ struct Settings_12fc810
     ~Settings_12fc810();  // external: 0x17b8780
 
     void Init_12fc810();  // external: 0x12f8ee0
+    std::uint8_t Unk_0F();  // external: 0x12fe140
 
+    // Return the certificate name stored in these settings.
     const char* GetCertificateName() const { return certificateName; }
 
     std::uint64_t unk000;          // 0000

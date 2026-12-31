@@ -34,8 +34,8 @@
       "strikes": 0,
       "auto_merge_eligible": true,
       "label": null,
-      "verified_matches": 8689,
-      "matched_bytes": 754096
+      "verified_matches": 8722,
+      "matched_bytes": 758586
     },
     "bastard07": {
       "handle": "bastard07",
@@ -430,8 +430,8 @@
       "strikes": 0,
       "auto_merge_eligible": true,
       "label": null,
-      "verified_matches": 24,
-      "matched_bytes": 7799
+      "verified_matches": 30,
+      "matched_bytes": 10349
     },
     "sresende-ux": {
       "handle": "sresende-ux",
@@ -601,8 +601,8 @@
       "strikes": 0,
       "auto_merge_eligible": true,
       "label": null,
-      "verified_matches": 278,
-      "matched_bytes": 21623
+      "verified_matches": 279,
+      "matched_bytes": 21745
     }
   }
 }

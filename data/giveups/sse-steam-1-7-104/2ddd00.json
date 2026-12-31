@@ -19,6 +19,22 @@
       "best_code": {
         "kind": "none"
       }
+    },
+    {
+      "category": "register-schedule",
+      "tried": [
+        "Reused the shared reference hierarchy with a typed extra-list lock, varied the base alias and the point of initializing retained records."
+      ],
+      "still_differs": "The tail matches well but the thread flag lookup uses different registers and changes the total size by one byte.",
+      "suspected_cause": "The inlined save/load predicate may use a different accessor for the thread flags.",
+      "best_similarity": 77.46,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
     }
   ]
 }

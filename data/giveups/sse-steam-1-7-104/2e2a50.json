@@ -20,6 +20,22 @@
       "best_code": {
         "kind": "none"
       }
+    },
+    {
+      "category": "control-flow",
+      "tried": [
+        "Tried named or inline sequence playback, separate 3D roots, a predicate helper and reference arguments for the graph test."
+      ],
+      "still_differs": "A reference parameter fixes the graph test, but TLS register assignment and playback branches still differ.",
+      "suspected_cause": "Separate helper scopes around the sequence names may affect saved registers.",
+      "best_similarity": 61.52,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
     }
   ]
 }

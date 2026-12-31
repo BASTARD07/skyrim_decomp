@@ -12,7 +12,7 @@ bool Function1bfa00(Owner_1bfa00* a_dataHandler, bool a_checkPlayer)
 {
     bool found = false;
     if (a_checkPlayer && g_playerCharacterSingleton &&
-        (g_playerCharacterSingleton->unkFlagsBED & PlayerCharacter::kFlagBED_3)) {
+        (g_playerCharacterSingleton->playerFlags.statusFlags & (1u << 3))) {
         return true;
     }
 
