@@ -785,4 +785,10 @@ static_assert(offsetof(PlayerCharacter, table) == 0x618, "PlayerCharacter::table
 static_assert(offsetof(PlayerCharacter, unk650) == 0x650, "PlayerCharacter::unk650 offset");
 static_assert(offsetof(PlayerCharacter, lastHandItems) == 0xA08, "PlayerCharacter::lastHandItems offset");
 static_assert(offsetof(PlayerCharacter, bowShots) == 0xBB0, "PlayerCharacter::bowShots offset");
+static_assert(offsetof(PlayerCharacter, actorDoingPlayerCommand) == 0x8A4, "PlayerCharacter::actorDoingPlayerCommand offset");
+static_assert(offsetof(PlayerCharacter, sitHeadingDelta) == 0x930, "PlayerCharacter::sitHeadingDelta offset");
+static_assert(offsetof(PlayerCharacter, crimeCounts) == 0x958, "PlayerCharacter::crimeCounts offset");
+static_assert(offsetof(PlayerCharacter, loopSoundCounter) == 0x9A0, "PlayerCharacter::loopSoundCounter offset");
+static_assert(offsetof(PlayerCharacter, murder) == 0xB10, "PlayerCharacter::murder offset");
 static_assert(offsetof(PlayerCharacter, playerFlags) == 0xBE8, "PlayerCharacter::playerFlags offset");
+static_assert(offsetof(PlayerData650, unk42) == 0x42, "PlayerData650::unk42 offset");

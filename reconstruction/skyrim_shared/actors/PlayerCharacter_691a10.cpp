@@ -4,8 +4,8 @@
 // Adapted bodies: none
 #include "PlayerCharacter_691a10.h"
 
-// Returns the object stored in the last field, or null when it is unset. Otherwise
-// forwards that object with this pointer and a zero flag, returning the callee's result.
+// Passes the current process, this object and a zero flag to the callee and returns its
+// result, or null when there is no process.
 void* PlayerCharacter::Function691a10()
 {
     void* target = currentProcess;

@@ -6,8 +6,8 @@
 // Adapted bodies: none
 #include "PlayerCharacter_75d7a0.h"
 
-// Only while on a flying mount: whether the reference the handle names (or the reference its
-// Function302050 gives, when there is one) is in the player's world space.
+// Only while on a flying mount: whether the reference the handle names (or the reference
+// linked to it, when there is one) is in the player's world space.
 bool PlayerCharacter::InSameWorldSpace(const ObjectRefHandle& a_handle)
 {
     bool result = false;

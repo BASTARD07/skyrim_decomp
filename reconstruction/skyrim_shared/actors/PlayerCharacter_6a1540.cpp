@@ -6,7 +6,7 @@
 // Adapted bodies: none
 #include "PlayerCharacter_6a1540.h"
 
-// Calls Function2f0c30 on this and passes the controller a local vector built from field50.
+// Calls Function2f0c30 on this and passes the controller a local vector built from half the negated z angle.
 void PlayerCharacter::Function6a1540()
 {
     Function2f0c30(this);
