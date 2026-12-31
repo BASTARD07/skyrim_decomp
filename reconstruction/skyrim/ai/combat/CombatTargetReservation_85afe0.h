@@ -19,7 +19,7 @@
 #include <cstdint>
 
 #include "bscore/BSScrapArray.h"
-#include "gamebryo/nimain/NiObject.h"
+#include "gamebryo/nimain/NiRefObject.h"
 #include "generated/crashlogger_pdb/types/NiPoint3.h"
 #include "skyrim_shared/refs/BSPointerHandleSmartPointer.h"
 
