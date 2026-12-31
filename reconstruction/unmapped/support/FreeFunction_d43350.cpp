@@ -10,7 +10,7 @@
 // Allocates a LoadVars queue entry for a_target and a_url, then dispatches it to the task manager or appends it to the root queue.
 void GFxMovieRoot_d43350::LoadVariables(GASObject* a_target, const char* a_url, std::int32_t a_method)
 {
-    LoadQueueEntry_d43350* const entry = new (heap) LoadQueueEntry_d43350(a_url, a_method, true);
+    LoadQueueEntry_d43350* const entry = new (heap) LoadQueueEntry_d43350(a_url, a_method);
     if (entry) {
         SetValueAsObject_d0d6d0(&entry->targetValue, a_target);
         AddLoadQueueEntry(entry);

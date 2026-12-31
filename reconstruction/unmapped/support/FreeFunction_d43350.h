@@ -1,14 +1,12 @@
 // Source exposure: mixed (community headers and CrashLogger PDB names through the included headers; the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing; types follow the merged Scaleform headers.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// GFxMovieRoot_d43350::LoadStyleSheet, GFxMovieRoot_d43350::LoadXML, kLoadMovie, kUnloadMovie, kLoadXML, kLoadStyleSheet: GUESS(low)
-// xmlTarget, xmlLoader, cssTarget, cssLoader, a_loader, a_loadVars: GUESS(low)
 // GFxMovieRoot_d43350, GFxMovieRoot_d43350::LoadVariables, GFxMovieRoot_d43350::QueueLoadEntryMT, GFxMovieRoot_d43350::AddLoadQueueEntry: GUESS(low) STANDIN
 // LoadQueueEntry_d43350, CharacterHandle_d43350, CharacterHandlePtr_d43350, UrlString_d43350: GUESS(low) STANDIN
 // SetValueAsObject_d0d6d0, kTaskManager, kLoadVars, heap, loadQueueHead, lastLoadQueueEntryId: GUESS(low)
-// next, type, method, url, level, handle, quietOpen, unk30, targetValue, entryId, canceled: GUESS(low)
+// next, type, method, url, level, handle, quietOpen, unk30, targetValue, entryId, unk78, unk98, unkA0, unkC0, canceled: GUESS(low)
 // refCount, Release, ptr, unk18, unk40, cur, entry, taskManager, a_target, a_url, a_method, a_value, a_object, a_entry, a_other, a_text: GUESS(low)
-// GASValue, GASObject, GString, GMemoryHeap, GNewOverrideBase, GRefCountImpl, GPtr, GFxState, GFxStateBag, g_globalHeap: from thirdparty/scaleform/GASValue.h and thirdparty/scaleform/GFxState.h, labelled there
+// GASValue, GASObject, GString, GMemoryHeap, GNewOverrideBase, GRefCountImpl, GFxState, GFxStateBag, g_globalHeap: from thirdparty/scaleform/GASValue.h and thirdparty/scaleform/GFxState.h, labelled there
 // Adapted bodies: none
 #pragma once
 
@@ -68,16 +66,13 @@ static_assert(sizeof(UrlString_d43350) == sizeof(GString), "UrlString_d43350 siz
 class LoadQueueEntry_d43350 : public GNewOverrideBase
 {
 public:
-    static constexpr std::uint32_t kLoadMovie = 0;
-    static constexpr std::uint32_t kUnloadMovie = 1;
     static constexpr std::uint32_t kLoadVars = 4;
-    static constexpr std::uint32_t kLoadXML = 8;
-    static constexpr std::uint32_t kLoadStyleSheet = 16;
 
-    // Without a_loadVars the entry starts as a movie request, or as an unload request when there is no address.
-    LoadQueueEntry_d43350(const UrlString_d43350& a_url, std::int32_t a_method, bool a_loadVars = false)
+    LoadQueueEntry_d43350(const UrlString_d43350& a_url, std::int32_t a_method) :
+        unk98(nullptr),
+        unkC0(nullptr)
     {
-        type = a_loadVars ? kLoadVars : (a_url.c_str() ? kLoadMovie : kUnloadMovie);
+        type = kLoadVars;
         handle = nullptr;
         method = a_method;
         level = -1;
@@ -98,18 +93,16 @@ public:
     GASValue                  unk30;        // 30
     GASValue                  targetValue;  // 50
     std::uint32_t             entryId;      // 70
-    GASValue                  xmlTarget;    // 78
-    GPtr<GRefCountImpl>       xmlLoader;    // 98
-    GASValue                  cssTarget;    // A0
-    GPtr<GRefCountImpl>       cssLoader;    // C0
+    GASValue                  unk78;        // 78
+    void*                     unk98;        // 98
+    GASValue                  unkA0;        // A0
+    void*                     unkC0;        // C0
     bool                      canceled;     // C8
 };
 static_assert(offsetof(LoadQueueEntry_d43350, url) == 0x10, "LoadQueueEntry_d43350::url offset");
 static_assert(offsetof(LoadQueueEntry_d43350, handle) == 0x20, "LoadQueueEntry_d43350::handle offset");
 static_assert(offsetof(LoadQueueEntry_d43350, targetValue) == 0x50, "LoadQueueEntry_d43350::targetValue offset");
 static_assert(offsetof(LoadQueueEntry_d43350, entryId) == 0x70, "LoadQueueEntry_d43350::entryId offset");
-static_assert(offsetof(LoadQueueEntry_d43350, xmlLoader) == 0x98, "LoadQueueEntry_d43350::xmlLoader offset");
-static_assert(offsetof(LoadQueueEntry_d43350, cssLoader) == 0xC0, "LoadQueueEntry_d43350::cssLoader offset");
 static_assert(offsetof(LoadQueueEntry_d43350, canceled) == 0xC8, "LoadQueueEntry_d43350::canceled offset");
 static_assert(sizeof(LoadQueueEntry_d43350) == 0xD0, "LoadQueueEntry_d43350 size");
 
@@ -120,8 +113,6 @@ public:
     static constexpr GFxState::StateType kTaskManager = static_cast<GFxState::StateType>(0x17);
 
     void LoadVariables(GASObject* a_target, const char* a_url, std::int32_t a_method);  // compared: 0xd43350
-    void LoadStyleSheet(GASObject* a_target, GRefCountImpl* a_loader, const char* a_url, std::int32_t a_method);  // compared: 0xd41870
-    void LoadXML(GASObject* a_target, GRefCountImpl* a_loader, const char* a_url, std::int32_t a_method);         // compared: 0xd43b50
     void QueueLoadEntryMT(LoadQueueEntry_d43350* a_entry);                              // callee at 0xd42390
 
     void AddLoadQueueEntry(LoadQueueEntry_d43350* a_entry)

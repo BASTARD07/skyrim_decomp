@@ -22,6 +22,7 @@ inline T ReadValue_e5dea0(Stream_e5c8f0* a_stream)
 }
 
 // One record of the table: three numbers and a list of numbered values.
+// The destructor is not recovered: the shared list type does not declare how it frees its entries.
 struct Record_e5dea0 : GRefCountImpl
 {
     void Read(Stream_e5c8f0* a_stream)
