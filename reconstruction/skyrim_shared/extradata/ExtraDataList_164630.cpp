@@ -1,6 +1,6 @@
 // Source exposure: mixed (the pinned image listing; through the included headers, the sources named there; CrashLogger PDB names).
 // Code origin: original reconstruction from the pinned image listing.
-// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations of the included header, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
+// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // 0x164630 ExtraDataList::IsWorn
 // Adapted bodies: none
 #include "ExtraDataList_164630.h"

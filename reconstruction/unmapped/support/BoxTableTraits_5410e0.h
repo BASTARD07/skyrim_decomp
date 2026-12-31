@@ -2,7 +2,7 @@
 // Code origin: original reconstruction from the pinned image listing; the form follows this project's unit for 0x293de0 (unmapped/support/ScatterTable_293de0).
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Adapted bodies: the destructor, through ClearEach, from the merged unmapped/support/FreeFunction_66c880 (CC0-1.0)
-// ScatterTable_5410e0, ScatterTableTraits_5410e0, Entry_5410e0, EntryType, Key, Value, pNext, pSentinel, unk18, pTable: GUESS(low) STANDIN
+// ScatterTable_5410e0, BoxTableTraits_5410e0, Entry_5410e0, EntryType, Key, Value, pNext, pSentinel, unk18, pTable: GUESS(low) STANDIN
 // EntryCallback5410e0, function, Function5415e0, a_entry, a_value: GUESS(low)
 // BSFixedString, BoxPointer, Shared5414f0, BSTScatterTableKernel, ClearEach: from the included headers, labelled there
 #pragma once
@@ -26,7 +26,7 @@ struct Entry_5410e0
 static_assert(sizeof(Entry_5410e0) == 0x18, "Entry_5410e0 size");
 
 // The entry type for the kernel.
-struct ScatterTableTraits_5410e0
+struct BoxTableTraits_5410e0
 {
     using EntryType = Entry_5410e0;
 };
@@ -40,7 +40,7 @@ struct EntryCallback5410e0
 };
 
 // The table of the clip data singleton: from a name to a shared object.
-class ScatterTable_5410e0 : public BSTScatterTableKernel<ScatterTableTraits_5410e0>
+class ScatterTable_5410e0 : public BSTScatterTableKernel<BoxTableTraits_5410e0>
 {
 public:
     ~ScatterTable_5410e0();  // compared: 0x5410e0

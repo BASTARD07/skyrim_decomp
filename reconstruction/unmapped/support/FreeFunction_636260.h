@@ -1,4 +1,4 @@
-// Source exposure: binary-analysis (the pinned image listing).
+// Source exposure: mixed (the pinned image listing; the public Fallout 4 sibling decompilation).
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
 // Function636260, TestBit_636260, UnloadedHeader_636260, UnloadedRef_636260, Entry_636260, Table_636260, Manager_636260, SaveBuffer_636260, Context_636260, Form_636260, g_formTypeMap_636260, GetVal1_636260, GetVal2_636260, GetVal3_636260, LookupFormByID_636260, SaveForm_636260, CompressBuffer_636260, GetHeaderSize_636260, RecordForm_636260: GUESS(low) STANDIN

@@ -1,6 +1,6 @@
 // Source exposure: mixed (the pinned image listing; declarations of the included headers).
 // Code origin: written from the pinned image listing; the entry and the request types come from this project's BNETRequester_5f8e60.h and ConsoleEntry_5fcc20.h.
-// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations of the included header, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
+// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // WaitingForm5fd110, Platform5fd110, g_platform5fd110, TextOf5fd110, SameText5fd110, Function5fccb0, Function1257f70, Function5fd110: GUESS(low) STANDIN
 // _stricmp: the C library's function
 // Adapted bodies: none

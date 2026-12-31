@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations of the included header, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
+// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Source exposure: mixed (community declarations through the included header; the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing; the types come from this project's FreeFunction_8534d0.h.
 // Function8533b0, Function852960, FlagMap8533b0, Get, entries, entry, found, a_key, a_flags, a_owner, a_source, a_bit: GUESS(low) STANDIN

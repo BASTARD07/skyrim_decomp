@@ -6,7 +6,7 @@
 // 0xf8c250 BSRotAccumTransfInterpolator::CopyMembers
 // CI hash: 0xf8c250 ?CopyMembers@BSRotAccumTransfInterpolator@@QEAAXPEAV1@AEAVNiCloningProcess@@@Z
 // Adapted bodies: none
-#include "BSRotAccumTransfInterpolator_f8c250.h"
+#include "NiTransformInterpolator_f8c250.h"
 
 // Copies the members of the base and the rotation.
 void BSRotAccumTransfInterpolator::CopyMembers(BSRotAccumTransfInterpolator* a_copy, NiCloningProcess& a_cloning)

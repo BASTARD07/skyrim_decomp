@@ -1,4 +1,4 @@
-// Source exposure: binary-analysis (the pinned image listing).
+// Source exposure: mixed (the pinned image listing; the public Fallout 4 sibling decompilation).
 // Code origin: original reconstruction written from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
 // SoundObj_cd1850, SaveData_cd1850, Entry_cd1850, MapEntry_cd1850, HashUInt32_cd1850, Table_cd1850, SaveMap_cd1850, AudioManager_cd1850, g_audioManager_cd1850, Functioncd1850: GUESS(low) STANDIN
