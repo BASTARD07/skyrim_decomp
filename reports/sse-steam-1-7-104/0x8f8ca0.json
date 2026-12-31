@@ -28,21 +28,31 @@
           "reconstruction",
           "/showIncludes"
         ],
-        "object_sha256": "d8e5e948cd9da3301bbe0045532f65348c65dc9b93be04abf91062a756b7868c",
+        "object_sha256": "f3365bee472cbce85f82257df0ebe92ae2bfab4b9efbc6c38036413dcc543f47",
         "opened_equals_closure": true,
         "repository_files_opened": [
+          "reconstruction/bscore/BSReadWriteLock.h",
+          "reconstruction/bscore/BSTEventSink.h",
+          "reconstruction/gamebryo/nianimation/IAnimationGraphManagerHolder_194880.h",
+          "reconstruction/gamebryo/nimain/NiPoint3_f23b90.h",
+          "reconstruction/skyrim/ai/movement/IMovementState_122cb80.h",
           "reconstruction/skyrim/camera/PlayerCamera_8f8ca0.cpp",
           "reconstruction/skyrim/camera/PlayerCamera_8f8ca0.h",
+          "reconstruction/skyrim_shared/actors/Actor_6d32c0.h",
           "reconstruction/skyrim_shared/forms/BaseFormComponent.h",
+          "reconstruction/skyrim_shared/forms/ExtraDataList_1e1fd0.h",
           "reconstruction/skyrim_shared/forms/TESForm.h",
+          "reconstruction/skyrim_shared/magic/MagicTarget.h",
           "reconstruction/skyrim_shared/refs/BSHandleRefObject.h",
-          "reconstruction/skyrim_shared/refs/BSPointerHandleLookup.h"
+          "reconstruction/skyrim_shared/refs/BSPointerHandleLookup.h",
+          "reconstruction/skyrim_shared/refs/TESObjectREFR_2e6f30.h",
+          "reconstruction/unmapped/support/Modifiers_6e2a10.h"
         ]
       }
     }
   },
   "ci_confirmation": {
-    "base_sha": "ce3b07005028a8cee37dee159f386e8010b12f47",
+    "base_sha": "9e615f69f5f9ec1cb01dd8ea65022a48418226de",
     "build_id": "sse-steam-1-7-104",
     "compiler_pins_sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf",
     "conclusion": "success",
@@ -53,7 +63,7 @@
       "machine": "homelab-podman",
       "os": "linux"
     },
-    "head_sha": "455bf0fc6e28f8317d0ea070f04892d892bca0a4",
+    "head_sha": "26766b416298b2da8c32628b4dfff47109dbc8f4",
     "host_id": "github-windows-native",
     "job": "hash",
     "kind": "pr-check-hash",
@@ -66,10 +76,10 @@
     "recipe_sha256": "1698d9007b615136ca0b49cc9429352698c68e3ff6b29a322f01b867d3d843d2",
     "result": "hash-match",
     "run_attempt": 1,
-    "run_id": 52876103914,
+    "run_id": 52909523950,
     "rva": "0x8f8ca0",
     "schema": 2,
-    "source_sha256": "2f7a53d4a0bf7208abeddb9cff4faac94d68b81ffb987e8cabb1c39537c87614",
+    "source_sha256": "f98eede3e537ff0d8b53cf397b994ee8ba4c7b693ef2e6c0b0caefacd9c89752",
     "status": "pass",
     "symbols": [
       "?UpdateYawFromTarget@PlayerCamera@@QEAAXXZ"
@@ -105,7 +115,7 @@
         "candidate": {
           "code_section_sha256": "8019aaf5af97a9f9527e4290acdb00831b478813b5c6546527b4c93cc7bb43c2",
           "code_sections": 2,
-          "object_sha256": "d8e5e948cd9da3301bbe0045532f65348c65dc9b93be04abf91062a756b7868c"
+          "object_sha256": "f3365bee472cbce85f82257df0ebe92ae2bfab4b9efbc6c38036413dcc543f47"
         },
         "comparator": {
           "source_sha256": "6bf71d89b21ea1da2659302269501becec45984942f017f52a1b71d339d08e46",
@@ -193,7 +203,7 @@
         "result": "pass",
         "source": {
           "path": "reconstruction/skyrim/camera/PlayerCamera_8f8ca0.cpp",
-          "source_revision": "2f7a53d4a0bf7208abeddb9cff4faac94d68b81ffb987e8cabb1c39537c87614"
+          "source_revision": "f98eede3e537ff0d8b53cf397b994ee8ba4c7b693ef2e6c0b0caefacd9c89752"
         },
         "symbol_map_sha256": "86c6c71667ef147139165250621df140d1993e3cfad3ef98066d52f014d7ca54",
         "target": {
@@ -206,15 +216,25 @@
   ],
   "source": {
     "compiled": "reconstruction/skyrim/camera/PlayerCamera_8f8ca0.cpp",
-    "digest": "2f7a53d4a0bf7208abeddb9cff4faac94d68b81ffb987e8cabb1c39537c87614",
+    "digest": "f98eede3e537ff0d8b53cf397b994ee8ba4c7b693ef2e6c0b0caefacd9c89752",
     "digest_method": "tu-sha256-v2",
     "translation_unit": [
+      "reconstruction/bscore/BSReadWriteLock.h",
+      "reconstruction/bscore/BSTEventSink.h",
+      "reconstruction/gamebryo/nianimation/IAnimationGraphManagerHolder_194880.h",
+      "reconstruction/gamebryo/nimain/NiPoint3_f23b90.h",
+      "reconstruction/skyrim/ai/movement/IMovementState_122cb80.h",
       "reconstruction/skyrim/camera/PlayerCamera_8f8ca0.cpp",
       "reconstruction/skyrim/camera/PlayerCamera_8f8ca0.h",
+      "reconstruction/skyrim_shared/actors/Actor_6d32c0.h",
       "reconstruction/skyrim_shared/forms/BaseFormComponent.h",
+      "reconstruction/skyrim_shared/forms/ExtraDataList_1e1fd0.h",
       "reconstruction/skyrim_shared/forms/TESForm.h",
+      "reconstruction/skyrim_shared/magic/MagicTarget.h",
       "reconstruction/skyrim_shared/refs/BSHandleRefObject.h",
-      "reconstruction/skyrim_shared/refs/BSPointerHandleLookup.h"
+      "reconstruction/skyrim_shared/refs/BSPointerHandleLookup.h",
+      "reconstruction/skyrim_shared/refs/TESObjectREFR_2e6f30.h",
+      "reconstruction/unmapped/support/Modifiers_6e2a10.h"
     ]
   },
   "submitter": "unwit1",

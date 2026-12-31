@@ -3,19 +3,16 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // GuardActorPackageData_7bbf00: STANDIN EXE_RTTI; the class is GuardActorPackageData, whose merged header leaves these members open
 // SetHandle0C, handle0C, unk08, unk10, unk28, unk30, a_handle: GUESS(low)
-// Actor: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); only the base is declared
 // HandleManager18ff80, HandleManager18ff80::GetSmartPointer, ActorPointer18ff80, a_out: GUESS(low); as in the merged unit skyrim_shared/saveload/HandleManager18ff80_442be0.h, whose reference class lacks the function called here
+// Actor: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) EXE_RTTI; through skyrim_shared/actors/Actor_6d32c0.h
 #pragma once
+
+#include "../../skyrim_shared/actors/Actor_6d32c0.h"
 
 #include <cstddef>
 #include <cstdint>
 
 #include "skyrim/ai/GuardActorPackageData_7bbb90.h"
-#include "skyrim_shared/refs/RefFlagSetter7bd380_7bd380.h"
-
-class Actor : public TESObjectREFR
-{
-};
 
 using ActorHandle = BSPointerHandle<Actor>;
 
