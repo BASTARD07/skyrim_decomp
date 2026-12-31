@@ -6,6 +6,9 @@
 // Adapted bodies: save and error handling follow WriteArrayTableEntry_14c8240 in unmapped/support/FreeFunction_14c8240.cpp (MIT)
 #include "FreeFunction_14c8470.h"
 
+// noinline: this write has its own body at 0x1491d90, which seven functions call, the merged WriteArrayTableEntry_14c8240 (0x14c8240) among them.
+extern template BSStorageDefs::ErrorCode BSStorage::WriteValue<std::uint64_t>(std::uint64_t);  // external: 0x1491d90
+
 // Save the script's handle, class, owner and attachment flag, reporting the script and owner if a write fails.
 std::uint32_t WriteObjectTableEntry_14c8470(ObjectWriter_14c8470* a_self, const BSScript::Internal::AttachedScript& a_script)
 {
