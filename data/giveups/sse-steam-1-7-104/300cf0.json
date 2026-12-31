@@ -19,6 +19,22 @@
       "best_code": {
         "kind": "none"
       }
+    },
+    {
+      "category": "control-flow",
+      "tried": [
+        "Reused owner lookup and smart pointers. Compared early and nested returns for missing actors, matched owners and faction tests."
+      ],
+      "still_differs": "Different actor conditional move, owner test and result branch ordering.",
+      "suspected_cause": "The original may use a single final boolean result instead of returning each case.",
+      "best_similarity": 68.38,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
     }
   ]
 }
