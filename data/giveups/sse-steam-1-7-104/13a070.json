@@ -18,6 +18,23 @@
       "best_code": {
         "kind": "none"
       }
+    },
+    {
+      "category": "signature-wrong",
+      "tried": [
+        "the standard member, explicit instantiations and traits",
+        "iterators, views and inline helpers"
+      ],
+      "still_differs": "the text and its length are assigned in another way",
+      "suspected_cause": "the search is specialized for a start position of zero, the position argument is never read",
+      "best_similarity": 79.37,
+      "similarity_basis": "matching code bytes",
+      "model": "gpt-6.3-astra",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
     }
   ]
 }

@@ -18,6 +18,24 @@
       "best_code": {
         "kind": "none"
       }
+    },
+    {
+      "category": "control-flow",
+      "tried": [
+        "helpers that accept a missing base",
+        "output arguments",
+        "other scopes"
+      ],
+      "still_differs": "where the result is set to false, and the branches of the failures",
+      "suspected_cause": "not known",
+      "best_similarity": 85.8,
+      "similarity_basis": "matching code bytes",
+      "model": "gpt-6.3-astra",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
     }
   ]
 }

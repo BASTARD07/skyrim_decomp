@@ -18,6 +18,23 @@
       "best_code": {
         "kind": "none"
       }
+    },
+    {
+      "category": "register-schedule",
+      "tried": [
+        "cached values, lookup helpers and guards",
+        "the sorted array that main has"
+      ],
+      "still_differs": "how the form is kept, and the alignment of the loop",
+      "suspected_cause": "not known",
+      "best_similarity": 75.0,
+      "similarity_basis": "matching code bytes",
+      "model": "gpt-6.3-astra",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
     }
   ]
 }
