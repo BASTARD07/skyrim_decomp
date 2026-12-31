@@ -20,14 +20,12 @@
 // ConsoleLog, ConsoleLog::GetSingleton, ConsoleLog::Function90f1b0, Script_tls_0x600, g_31dfb70: from skyrim_shared/conditions/Script.h and skyrim/interface/ConsoleLog_90f1b0.h, labelled there
 #pragma once
 
+#include "ConsoleFunctions.h"
+
 #include <cstddef>
 #include <cstdint>
 
 #include "../skyrim_shared/conditions/Script.h"
-
-struct SCRIPT_PARAMETER;
-class ScriptData;
-class ScriptLocals;
 
 class Sky
 {
@@ -78,11 +76,3 @@ extern TES*       g_tes32303b8;
 extern const char g_format18405f0[];
 extern const char g_string17f40fc[];
 extern const char g_string17f4100[];
-
-class ConsoleFunctions
-{
-public:
-    static bool ToggleSky(const SCRIPT_PARAMETER* a_paramInfo, ScriptData* a_scriptData, TESObjectREFR* a_thisObj,
-                       TESObjectREFR* a_containingObj, Script* a_scriptObj, ScriptLocals* a_locals, double& a_result,
-                       std::uint32_t& a_opcodeOffsetPtr);
-};

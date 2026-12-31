@@ -5,21 +5,19 @@
 // GameFunctions::SetUnconscious: CRASHLOGGER_PDB(59818@2026.10.24); CrashLogger name without its old-build address suffix
 // SCRIPT_PARAMETER, ScriptData, ScriptLocals: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the parameter types of SCRIPT_FUNCTION::Execute_t (RE/S/SCRIPT_FUNCTION.h)
 // a_paramInfo, a_scriptData, a_thisObj, a_containingObj, a_scriptObj, a_locals, a_opcodeOffsetPtr: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the parameter names of Script::ParseParameters there
-// Script, Script::ParseParameters: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) OBSERVED; called as in the merged unit bsscript/Script_351170.h, with the script-data pointer CommonLibSSE-NG declares
+// Script, Script::ParseParameters: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) OBSERVED; the script-data pointer follows CommonLibSSE-NG
 // TESObjectREFR, Actor, AIProcess: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); Actor derives from TESObjectREFR (RE/A/Actor.h); only the members the compared code uses are declared
 // Actor::actorState1, Actor::currentProcess, ACTOR_LIFE_STATE, ACTOR_LIFE_STATE::kUnconcious: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); actorState1 at 0xC8 with the life state in bits 21 to 24, currentProcess at 0xF8 in this build layout (RE/A/Actor.h, RE/A/ActorState.h)
 // Actor::Function687b10, Actor::Function6a61f0, AIProcess::Function6ff400, AIProcess::Function6f5500, g_float17e2820: GUESS(low); named and declared as in the merged unit bsscript/Actor_a02ca0.h, whose Papyrus native makes the same calls; what each one does is unverified
-// TESObjectREFR::Slot01 to TESObjectREFR::SlotE4, Actor::SlotE5: GUESS(low); virtual slots whose names are unknown; the merged unit bsscript/Actor_a02ca0.h calls slot 0xE5 at the same place
+// TESObjectREFR::Slot01 to TESObjectREFR::SlotE4, Actor::SlotE5: GUESS(low); virtual slots whose names are unknown
 // Actor::kLifeStateMask, Actor::kLifeStateShift: GUESS(low); the life state field of actorState1 as a mask and a bit position
 // TESObjectREFR::unk08, Actor::unkA0, Actor::unkCC, a_switchOn, a_value, unconscious, actor, kUnconsciousBits: GUESS(low)
 #pragma once
 
+#include "GameFunctions_36abf0.h"
+
 #include <cstddef>
 #include <cstdint>
-
-struct SCRIPT_PARAMETER;
-class ScriptData;
-class ScriptLocals;
 
 enum class ACTOR_LIFE_STATE : std::uint32_t
 {
@@ -290,19 +288,3 @@ static_assert(offsetof(Actor, actorState1) == 0xC8, "Actor::actorState1 offset")
 static_assert(offsetof(Actor, currentProcess) == 0xF8, "Actor::currentProcess offset");
 
 extern const float g_float17e2820;
-
-class Script
-{
-public:
-    static bool ParseParameters(const SCRIPT_PARAMETER* a_paramInfo, ScriptData* a_scriptData, std::uint32_t& a_opcodeOffsetPtr,
-                                TESObjectREFR* a_thisObj, TESObjectREFR* a_containingObj, Script* a_scriptObj,
-                                ScriptLocals* a_locals, ...);  // compared callee: 0x344ca0
-};
-
-class GameFunctions
-{
-public:
-    static bool SetUnconscious(const SCRIPT_PARAMETER* a_paramInfo, ScriptData* a_scriptData, TESObjectREFR* a_thisObj,
-                               TESObjectREFR* a_containingObj, Script* a_scriptObj, ScriptLocals* a_locals, double&,
-                               std::uint32_t& a_opcodeOffsetPtr);
-};

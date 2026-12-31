@@ -16,17 +16,14 @@
 // Actor::GetCharController: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through skyrim_shared/actors/Actor_6d32c0.h
 #pragma once
 
+#include "GameFunctions_36abf0.h"
+
 #include "../skyrim_shared/actors/Actor_6d32c0.h"
 
 #include <cstddef>
 #include <cstdint>
 
 #include "../skyrim/interface/ConsoleLog_90f1b0.h"
-
-struct SCRIPT_PARAMETER;
-class ScriptData;
-class ScriptLocals;
-class Script;
 
 static_assert(sizeof(TESForm) == 0x20, "TESForm size");
 
@@ -43,10 +40,3 @@ static_assert(offsetof(bhkCharacterController, fallTimer) == 0x240, "bhkCharacte
 extern __declspec(thread) bool Script_tls_0x600;
 extern ConsoleLog*                g_31dfb70;
 extern const char                g_format183e608[];
-
-class GameFunctions
-{
-public:
-    static bool ResetFallDamageTimer(const SCRIPT_PARAMETER*, ScriptData*, TESObjectREFR* a_thisObj, TESObjectREFR*, Script*,
-                                     ScriptLocals*, double&, std::uint32_t&);
-};

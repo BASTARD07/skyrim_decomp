@@ -14,15 +14,11 @@
 // ConsoleLog, ConsoleLog::Function90f1b0: from skyrim/interface/ConsoleLog_90f1b0.h, labelled there
 #pragma once
 
+#include "GameFunctions_36abf0.h"
+
 #include <cstdint>
 
 #include "../skyrim/interface/ConsoleLog_90f1b0.h"
-
-struct SCRIPT_PARAMETER;
-class ScriptData;
-class ScriptLocals;
-class TESObjectREFR;
-class Script;
 
 class ConditionFunctions
 {
@@ -35,10 +31,3 @@ extern ConsoleLog*             g_31dfb70;
 extern const char              g_format17f74c0[];
 extern const char              g_string183e838[];
 extern const char              g_string183e858[];
-
-class GameFunctions
-{
-public:
-    static bool GetIgnoreFriendlyHits(const SCRIPT_PARAMETER*, ScriptData*, TESObjectREFR* a_thisObj, TESObjectREFR*,
-                                      Script*, ScriptLocals*, double& a_result, std::uint32_t&);
-};

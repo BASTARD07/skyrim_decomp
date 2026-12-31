@@ -16,17 +16,14 @@
 // ConsoleLog, ConsoleLog::Function90f1b0: from skyrim/interface/ConsoleLog_90f1b0.h, labelled there
 #pragma once
 
+#include "GameFunctions_36abf0.h"
+
 #include "../skyrim_shared/actors/Actor_6d32c0.h"
 
 #include <cstddef>
 #include <cstdint>
 
 #include "../skyrim/interface/ConsoleLog_90f1b0.h"
-
-struct SCRIPT_PARAMETER;
-class ScriptData;
-class ScriptLocals;
-class Script;
 
 static_assert(offsetof(TESForm, formType) == 0x1A, "TESForm::formType offset");
 static_assert(sizeof(TESForm) == 0x20, "TESForm size");
@@ -47,11 +44,4 @@ class ConditionFunctions
 {
 public:
     static bool GetActivationHeight(TESObjectREFR*, void*, void*, double&);  // compared callee: 0x33eac0
-};
-
-class GameFunctions
-{
-public:
-    static bool GetActivationHeight(const SCRIPT_PARAMETER*, ScriptData*, TESObjectREFR* a_thisObj, TESObjectREFR*, Script*,
-                                    ScriptLocals*, double& a_result, std::uint32_t&);
 };

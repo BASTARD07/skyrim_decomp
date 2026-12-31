@@ -8,7 +8,7 @@
 // SCRIPT_PARAMETER, ScriptData, ScriptLocals, TESObjectREFR: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the parameter types of SCRIPT_FUNCTION::Execute_t (RE/S/SCRIPT_FUNCTION.h)
 // a_paramInfo, a_scriptData, a_thisObj, a_containingObj, a_scriptObj, a_locals, a_opcodeOffsetPtr: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the parameter names of Script::ParseParameters there
 // a_result: GUESS(low); named after the parameter of CommonLibSSE-NG's SCRIPT_FUNCTION::Execute_t
-// Script, Script::ParseParameters: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) OBSERVED; called as in the merged unit bsscript/Script_351170.h, with the script-data pointer CommonLibSSE-NG declares
+// Script, Script::ParseParameters: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) OBSERVED; the script-data pointer follows CommonLibSSE-NG
 // ConsoleLog, ConsoleLog::Function90f1b0: from skyrim/interface/ConsoleLog_90f1b0.h, labelled there
 // g_31dfb70: GUESS(low); the console log pointer, as named in the merged unit skyrim_shared/conditions/Script.h
 // TESObjectREFR_67ef20, BSPointerHandle_67ef20, BSPointerHandleManagerInterface_67ef20, BSPointerHandleSmartPointer_67ef20: from skyrim_shared/actors/Actor_67ef20.h, labelled there
@@ -20,18 +20,17 @@
 // g_player3230778: GUESS(low); the player pointer, named by its address as in the merged console units
 // TargetRefPointer, index, quest, targets, items, target: GUESS(low)
 // g_format18416e8, g_format1841720: GUESS(low); message formats, named by their addresses
+// ConsoleFunctions::MoveToQuestTarget: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); body only
 #pragma once
+
+#include "ConsoleFunctions.h"
+#include "GameFunctions_36abf0.h"
 
 #include <cstddef>
 #include <cstdint>
 
 #include "skyrim_shared/actors/Actor_67ef20.h"
 #include "skyrim/interface/ConsoleLog_90f1b0.h"
-
-struct SCRIPT_PARAMETER;
-class ScriptData;
-class ScriptLocals;
-class TESObjectREFR;
 
 class TESQuest;
 
@@ -66,19 +65,3 @@ extern PlayerCharacter* g_player3230778;
 extern ConsoleLog* g_31dfb70;
 extern const char  g_format18416e8[];
 extern const char  g_format1841720[];
-
-class Script
-{
-public:
-    static bool ParseParameters(const SCRIPT_PARAMETER* a_paramInfo, ScriptData* a_scriptData, std::uint32_t& a_opcodeOffsetPtr,
-                                TESObjectREFR* a_thisObj, TESObjectREFR* a_containingObj, Script* a_scriptObj,
-                                ScriptLocals* a_locals, ...);  // compared callee: 0x344ca0
-};
-
-class ConsoleFunctions
-{
-public:
-    static bool MoveToQuestTarget(const SCRIPT_PARAMETER* a_paramInfo, ScriptData* a_scriptData, TESObjectREFR* a_thisObj,
-                                  TESObjectREFR* a_containingObj, Script* a_scriptObj, ScriptLocals* a_locals, double& a_result,
-                                  std::uint32_t& a_opcodeOffsetPtr);  // compared: 0x377160
-};

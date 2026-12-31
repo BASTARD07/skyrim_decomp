@@ -18,17 +18,14 @@
 // ConsoleLog, ConsoleLog::Function90f1b0: from skyrim/interface/ConsoleLog_90f1b0.h, labelled there
 #pragma once
 
+#include "GameFunctions_36abf0.h"
+
 #include "../skyrim_shared/refs/TESObjectREFR_2e6f30.h"
 
 #include <cstddef>
 #include <cstdint>
 
 #include "../skyrim/interface/ConsoleLog_90f1b0.h"
-
-struct SCRIPT_PARAMETER;
-class ScriptData;
-class ScriptLocals;
-class Script;
 
 enum class FormType : std::uint8_t;
 
@@ -48,10 +45,3 @@ void SetFormResult345810(const std::uint32_t& a_formID, double& a_result);  // c
 extern __declspec(thread) bool Script_tls_0x600;
 extern ConsoleLog*                g_31dfb70;
 extern const char                g_format183e4a8[];
-
-class GameFunctions
-{
-public:
-    static bool GetSelf(const SCRIPT_PARAMETER*, ScriptData*, TESObjectREFR* a_thisObj, TESObjectREFR*, Script*, ScriptLocals*,
-                        double& a_result, std::uint32_t&);
-};

@@ -12,24 +12,13 @@
 // Obj336cc0, Obj336cc0::GetDefaultOpen, Ref336cc0: from unmapped/support/Obj336cc0.h, labelled there
 #pragma once
 
+#include "GameFunctions_36abf0.h"
+
 #include <cstdint>
 
 #include "../skyrim/interface/ConsoleLog_90f1b0.h"
 #include "../unmapped/support/Obj336cc0.h"
 
-struct SCRIPT_PARAMETER;
-class ScriptData;
-class ScriptLocals;
-class TESObjectREFR;
-class Script;
-
 extern __declspec(thread) bool Script_tls_0x600;
 extern ConsoleLog*                g_31dfb70;
 extern const char                g_format183e5c0[];
-
-class GameFunctions
-{
-public:
-    static bool GetDefaultOpen(const SCRIPT_PARAMETER*, ScriptData*, TESObjectREFR* a_thisObj, TESObjectREFR*, Script*,
-                               ScriptLocals*, double& a_result, std::uint32_t&);
-};

@@ -1,5 +1,5 @@
 // Source exposure: mixed (community declarations and names; CrashLogger PDB names; the executable's run-time type information; names from a 2013 linker map and a Fallout 4 symbol file; sibling f4_decomp names; a sibling body of f3_decomp through bscore/AutoMemContext.h; the pinned image listing).
-// Code origin: original reconstruction from the pinned image listing; names as labelled in the header
+// Code origin: the handler follows the pinned image listing; the adapted AutoMemContext bodies are in bscore/AutoMemContext.h; names as labelled in the header
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // 0x371300 ConsoleFunctions::RefreshINI
 // Adapted bodies: AutoMemContext in bscore/AutoMemContext.h, similar to momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_005e0000_o2.cpp:27019 (CC0-1.0).

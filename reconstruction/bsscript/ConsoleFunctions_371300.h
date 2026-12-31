@@ -1,5 +1,5 @@
 // Source exposure: mixed (community declarations and names; CrashLogger PDB names; the executable's run-time type information; names from a 2013 linker map and a Fallout 4 symbol file; sibling f4_decomp names; a sibling body of f3_decomp through bscore/AutoMemContext.h; the pinned image listing).
-// Code origin: original reconstruction from the pinned image listing; names as labelled below
+// Code origin: the handler follows the pinned image listing; the adapted AutoMemContext bodies are in bscore/AutoMemContext.h; names as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // ConsoleFunctions::RefreshINI: CRASHLOGGER_PDB(59818@2026.10.24); CrashLogger names it ConsoleFunc::handler::RefreshINI
 // INISettingCollection::~INISettingCollection, INISettingCollection::OpenHandle, INISettingCollection::CloseHandle, INISettingCollection::subKey: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
@@ -8,9 +8,11 @@
 // INISettingCollection: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // INISettingCollection::ReadFrom, INISettingCollection::kSettingMemoryContext, CreateINISettingCollection, g_settingFolder332e070, g_settingFile20b57a8, g_settingFile20b57b0, g_settingFile20b57b8, g_string1841590: GUESS(low)
 // INISettingCollection::Slot01, INISettingCollection::Slot02, INISettingCollection::Slot03, INISettingCollection::Slot04, INISettingCollection::Slot07, INISettingCollection::Slot08: GUESS(low); virtual slots declared only for their place in the table
+// AutoMemContext::AutoMemContext, AutoMemContext::~AutoMemContext: SIBLING(momusdigital/f3_decomp@f5bac1b5, CC0-1.0); through bscore/AutoMemContext.h
 #pragma once
 
 #include "ConsoleFunctions.h"
+#include "GameFunctions.h"
 
 #include <cstring>
 
