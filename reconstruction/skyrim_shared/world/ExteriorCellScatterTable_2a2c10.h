@@ -3,8 +3,8 @@
 // SPDX-License-Identifier: GPL-3.0-or-later (powerof3/CommonLibSSE declarations; full text: licenses/CommonLibSSE-GPL-3.0.txt)
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Adapted bodies: the destructor, through ClearEach, from the merged unmapped/support/FreeFunction_66c880 (CC0-1.0)
-// ExteriorCellScatterTable: SYMBOLS(tesv-2013-map) STANDIN; declared again because the merged ExteriorCellLoader_2a1aa0.h declares the callee Function2a2d60 as a function that may throw
-// ExteriorCellEntry, ExteriorCellScatterTraits, Function2a2d60, a_entry, a_value, pSentinel, pTable, unk18: GUESS(low) STANDIN; as in ExteriorCellLoader_2a1aa0.h, declared again for the same reason
+// ExteriorCellScatterTable: SYMBOLS(tesv-2013-map) STANDIN; declared again because the merged ExteriorCellLoader_2a1aa0.h only declares Function2a2d60, whose empty body is needed here
+// ExteriorCellEntry, ExteriorCellScatterTraits, EntryCallback2a2c10, function, Function2a2d60, a_entry, a_value, pSentinel, pTable, unk18: GUESS(low) STANDIN; as in ExteriorCellLoader_2a1aa0.h, declared again for the same reason
 // EntryType, Key, Value, pNext: SYMBOLS(tesv-2013-map) STANDIN; as in ExteriorCellLoader_2a1aa0.h
 // NiPointer, CellLoaderTask: from the included CellLoaderTask_2a12e0.h, labelled there; BSTScatterTableKernel, ClearEach: from the included unmapped/support/ScatterTable_1f7340.h, labelled there
 #pragma once
