@@ -106,6 +106,7 @@ public:
 
     void AddChild(UI_element* a_child);
 
+    // The rectangle that the element takes up.
     UIRect GetRect() const { return bounds; }
 
     // The point as seen from the element above this one.

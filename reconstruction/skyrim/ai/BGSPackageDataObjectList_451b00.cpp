@@ -9,6 +9,7 @@
 bool BGSPackageDataObjectList::Unk_05(void* a_context) const
 {
     bool result = false;
+    // Asks one object and ends the walk after a positive reply.
     auto query = [a_context, &result](const ObjectListItem& a_item) {
         if (a_item.Unk_05(a_context)) {
             result = true;

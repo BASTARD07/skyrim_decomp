@@ -15,5 +15,5 @@ struct AnimationLoad_be9b10
 };
 static_assert(sizeof(AnimationLoad_be9b10) == 4, "animation load count size");
 
-// Advances the load and reports whether all its entries are ready.
+// guess: advances the load and reports whether all its entries are ready.
 bool Functionbe9b10(AnimationLoad_be9b10* a_load);  // callee at 0xbe9b10

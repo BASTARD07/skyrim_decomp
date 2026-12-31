@@ -69,6 +69,7 @@ public:
 class BSNavmeshInfo
 {
 public:
+    // The number of the mesh.
     std::uint32_t GetNavMeshID() const { return navMeshID; }
 
     std::uint32_t navMeshID;  // 00

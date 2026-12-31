@@ -73,7 +73,7 @@ public:
     // Takes one more reference to an object that is known by a plain pointer.
     explicit AttachedReference(T* apObject) : pObject(apObject)
     {
-        Attach(pObject);
+        Attach(apObject);
     }
 
     // Takes one more reference to the other pointer's object.

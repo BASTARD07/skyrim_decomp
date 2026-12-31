@@ -8,7 +8,8 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1405e0000_9_o2.cpp:1162 via BSTHashMap::ForEachImpl in bscore/BSTHashMap_3d5c70.h
 #include "Table9c1e60_9cde70.h"
 
-// Writes each sound ID and its waiting stacks until a write fails.
+// guess: writes each sound ID and the scripts that wait for it, until a write fails. A visitor that has failed before
+// writes nothing.
 BSContainer::ForEachResult Table9c1e60<KindB9c1e60>::Visit(SaveVisitor9c1e60& a_visitor) const
 {
     using SoundMap = BSTHashMap<std::uint32_t, Obj9cde40*>;

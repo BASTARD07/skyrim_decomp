@@ -60,8 +60,8 @@ public:
     // The place that ends every chain of the table.
     static EntryType* QTerminatorAddr();
 
-    // Calls a_functor with the key and the value of each used entry, until it asks to stop. Declared only: the image calls
-    // it out of line, once per functor (0x3dca70 is the one for the branch maps of a quest, 0x4d1910 the one that prints
+    // Calls a_functor with the key and the value of each used entry. Declared only: the image calls it out of line, once
+    // per functor (0x3dca70 is the one for the branch maps of a quest, 0x4d1910 the one that prints
     // the navigation obstacles).
     template <class F>
     BSContainer::ForEachResult ForEach(const F& a_functor);

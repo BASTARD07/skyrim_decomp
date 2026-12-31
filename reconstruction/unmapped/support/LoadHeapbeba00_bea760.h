@@ -17,7 +17,8 @@ extern template std::uint32_t BSTArray<BSTSmartPointer<Recordbebc80>, BSTArrayHe
 // Picks a load that has finished and keeps it.
 struct FinishedCollector_bea760
 {
-    // Retain a completed load before removing its heap entry.
+    // Adds a completed load to the list, so that its heap entry can go.
+    // NOTE: original does not look whether the list could take it.
     bool operator()(const Loadbeba00& a_load) const
     {
         if (a_load.holder.ptr && Functionbe9b10(a_load.holder.ptr)) {

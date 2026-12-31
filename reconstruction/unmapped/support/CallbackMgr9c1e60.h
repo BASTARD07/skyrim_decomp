@@ -43,7 +43,7 @@ public:
     std::uint32_t freeCount;  // 08
 };
 
-// Each sound ID has a list of waiting scripts.
+// guess: each sound ID has a list of waiting scripts.
 template <>
 class Table9c1e60<KindB9c1e60> : public HashMapTable<std::uint32_t, Obj9cde40*>
 {

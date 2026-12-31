@@ -9,6 +9,7 @@
 #include "bscore/BinaryHeap9f1520.h"
 
 // guess: Remove the first load that has finished and move its replacement down the heap.
+// NOTE: original moves the replacement only down, so one with a higher priority than its parent stays below it.
 bool LoadHeapbeba00::RemoveFinished(const FinishedCollector_bea760& a_collector)
 {
     bool found = false;
