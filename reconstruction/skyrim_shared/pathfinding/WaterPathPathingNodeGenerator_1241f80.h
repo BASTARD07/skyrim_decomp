@@ -8,6 +8,8 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140d20000_1_f2.cpp:20 resembles Unitize (found by the origin check; not opened; nothing was adapted from it; CC0-1.0)
 // WaterPathPathingNodeGenerator: EXE_RTTI STANDIN; declared again because the merged WaterPathPathingNodeGenerator_1241da0.h brings another NiPoint3 and location type
 // GenerateNodesForSegment, GenerateLocationsAndTangents, arcParameters, actorRadius, actorHeight, planeOrigin, planeNormal: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
+// The merged interface has BSNavmeshEdgeLocation as the location of slots 02 and 03; the sibling and the ray of this function use BSFastNavmeshEdgeLocation, which has the same layout.
+// The constructor at 0x12436f0 is compared on main under the stand-in ReservedArray.
 // AddPathingNode, GenerateNodesForArc, AngleSinCosArc, BSPathSmootherPOV: from IPathingNodeGenerator_12418c0.h, labelled there; PathingNodeArray_12418c0: from PathingNodeArray_12418c0.h, labelled there
 // RaisedEdgeCollector1242a30: STANDIN GUESS(low); the merged BSNavmeshRaycast_1242a30.h has its plane members only and brings a scrap array without a destructor
 // Function1243e70: GUESS(low) STANDIN; declared again with the types this caller holds (merged unmapped/support/FreeFunction_1243e70.h)

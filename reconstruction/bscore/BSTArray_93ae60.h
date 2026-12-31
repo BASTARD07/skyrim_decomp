@@ -1,7 +1,8 @@
-// Source exposure: mixed (the pinned image listing; names, declarations and sibling sources through the included headers).
-// Code origin: original; the instantiation is chosen from the pinned image listing, the array template and the member types come from the included headers.
+// Source exposure: mixed (the pinned image listing; through the included headers: sibling game-code names and bodies, 2013 map names, type information of the image, CrashLogger PDB names, community headers).
+// Code origin: adapted through the included headers; the element is written and the instantiation chosen from the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// Adapted bodies: none in this file; the included headers name their own
+// Adapted bodies: BSTArray::ConstructItems (ConstructDefaultItems there) from fo4-private@1b765c70 src/BSCore/BSTArray.h:427 (author-permission); the body stands in BSTArray_ce0a20.h; the copy members of BSString from CharmedBaryon/CommonLibSSE-NG@b93280e include/RE/B/BSString.h:102 (MIT), which stand in BSString_10d710.h
+// Sibling source: fo4-private@1b765c70 src/BSCore/BSTArray.h:427 (through the merged bscore/BSTArray_ce0a20.h; the file itself was not opened)
 // BSTArray, BSTArrayHeapAllocator, ConstructItems: from bscore/BSTArray_ce0a20.h, labelled there; BSString: from bscore/BSString_10d710.h, labelled there; BSFixedString: from bscore/BSFixedString.h, labelled there
 // Element93c370: from bscore/BSTArray_93c370.h, labelled there
 // Element93cb20: GUESS(low); the name in the merged bscore/BSTArray_93cb20.h, which gives the same element stand-in members and an array template of its own

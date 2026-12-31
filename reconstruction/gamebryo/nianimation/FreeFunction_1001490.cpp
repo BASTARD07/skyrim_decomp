@@ -21,7 +21,9 @@ unsigned int ParseDecalPlacementVectorGroupEntry(DecalGroupArgs1001190* a_args, 
     }
 
     const int index = atoi(a_node->name + 7);
-    if (a_args->extra->numBlocks < 8 && index < 8 && !a_args->extra->blocks[index]) {
+    // BUG: original: a negative number after the prefix is not caught.
+    if (a_args->extra->numBlocks < BSDecalPlacementVectorExtraData::kMaxBlocks && index < static_cast<int>(BSDecalPlacementVectorExtraData::kMaxBlocks) &&
+        !a_args->extra->blocks[index]) {
         Decals_1001390* const group = new Decals_1001390;
         for (std::uint16_t i = 0; i < a_node->childCount && i < Decals_1001390::kCount; ++i) {
             const NiAVObject* const child = a_node->children[i];

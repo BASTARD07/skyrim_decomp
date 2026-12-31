@@ -5,6 +5,7 @@
 // VirtualMachine::ProcessObjectCleanup: CRASHLOGGER_PDB(59818@2026.10.24)
 // unk0000, unk93A8, BSTSmartPointer::ptr, g_tickScale20ccad4, a_budget, a_count, a_object: GUESS(low)
 // QueryPerformanceCounterTicks: CRASHLOGGER_PDB(59818@2026.10.24); as in the merged units
+// kScriptValueContext: GUESS(low)
 // Function14bc380: GUESS(low); merged bsscript/VirtualMachine_14bc380.h compares this callee under a placeholder class that stands for the element
 #pragma once
 
@@ -14,6 +15,9 @@
 #include "../bscore/AutoMemContext.h"
 #include "../bscore/BSSpinLockGuard_14b8dd0.h"
 #include "../skyrim/ai/BSPointerHandleManagerInterface.h"
+
+// The memory context of script values; as in the merged BSTHashMap_14b0e40.h.
+constexpr std::uint32_t kScriptValueContext = 22;
 
 std::int64_t QueryPerformanceCounterTicks();  // callee at 0xce43d0
 
