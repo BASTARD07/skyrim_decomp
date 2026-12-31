@@ -4,14 +4,14 @@
 // Recipe: reconstruction/recipes/o2-fpfast-root-includes.json
 // 0x2a8460 Obj2a8460::Function2a8460
 // Adapted bodies: none
-// CI hash: 0x2a8460 ?Function2a8460@Obj2a8460@@SAPEAUInterpolator2a8460@@PEAVTESFile@@AEAI_NM@Z
+// CI hash: 0x2a8460 ?Function2a8460@Obj2a8460@@SAPEAVNiFloatInterpolator@@PEAVTESFile@@AEAI_NM@Z
 #include "Obj2a8460.h"
 
 // Drop an animated default pair before byte swapping. Static tracks keep the first key.
 // As in the original, assume a complete read, at least one key for static tracks,
 // valid finite floats, successful pool or heap allocation and counts that fit
 // the unsigned read size and pool arithmetic. Pool access must be serialized.
-Interpolator2a8460* Obj2a8460::Function2a8460(TESFile* file, unsigned& count, bool animated, float fallback)
+NiFloatInterpolator* Obj2a8460::Function2a8460(TESFile* file, unsigned& count, bool animated, float fallback)
 {
     AutoScrapBuffer scratch(sizeof(NiLinFloatKey) * count, kScratchAlignment);
     Read2a8460(file, scratch.QPtr(), sizeof(NiLinFloatKey) * count);
@@ -25,7 +25,7 @@ Interpolator2a8460* Obj2a8460::Function2a8460(TESFile* file, unsigned& count, bo
     } else {
         count = 1;
     }
-    Interpolator2a8460* result = nullptr;
+    NiFloatInterpolator* result = nullptr;
     if (count) {
         NiLinFloatKey* keys;
         if (g_usedKeys31a5808 + count > 6302) {
@@ -54,7 +54,7 @@ Interpolator2a8460* Obj2a8460::Function2a8460(TESFile* file, unsigned& count, bo
             ++g_usedData31a5800;
         }
         Replace2a8460(data, keys, count, 1);
-        result = new Interpolator2a8460(data);
+        result = new NiFloatInterpolator(data);
     }
     return result;
 }

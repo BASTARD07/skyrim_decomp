@@ -18,7 +18,8 @@
 
 using Source5aa890 = BSTArray<Item_5ac640, BSTArrayHeapAllocator>;
 using List5aa890 = BSTArray<Item_5ac640, BSScrapArrayAllocator>;
-// The copy is a separate call in the image.
+// noinline: 0x5aa890 calls 0x5ac3b0 for the Item_5ac640 heap-to-scrap copy.
+// The explicit instantiation is compared in bscore/BSTArray_5ac3b0.cpp.
 extern template bool Source5aa890::CopyTo(List5aa890&) const;
 
 struct Batch5aa890
