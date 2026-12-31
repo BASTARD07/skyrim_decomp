@@ -7,6 +7,9 @@
 // Adapted bodies: none known. BSTArray::operator[] follows, same shape, CharmedBaryon/CommonLibSSE-NG@b93280e include/RE/B/BSTArray.h:469 (BSTArray::operator[]), MIT; that body was not opened.
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1406a0000_f_o2.cpp:945 resembles ObjectListItem::operator= (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_1400cd930.cpp:20 resembles BSTArray::operator[] (not opened while drafting; nothing was adapted from it; CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1403d0000_e_o2.cpp:164 -- BSTArray::ConstructItems; overlap reported by the origin check, CC0-1.0.
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141370000_8_f4.cpp:85 -- BSTArray::DestructItems; overlap reported by the origin check, CC0-1.0.
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1424e0000_1_f4.cpp:61 -- BSTArray::Remove; overlap reported by the origin check, CC0-1.0.
 // Function4521a0, a_list, a_pos, a_rhs: GUESS(low)
 // IAIWorldLocationHandle::Unk_01, ::Unk_02, ::Unk_03, ::Unk_04, ::Unk_05, ::Unk_06, a_arg1, a_arg2: GUESS(low)
 // ObjectListItem::handle, ::unk14, ::object, ::unk20, ::unk24, ::unk28, ::unk2C, g_invalidHandle, g_defaultFloat, kNewItemUnk20, kNoItemIndex: GUESS(low)

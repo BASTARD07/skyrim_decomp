@@ -6,6 +6,8 @@
 // NiLight, NiAVObject, NiNode, BSGeometry, BSCullingProcess, BSMultiBoundRoom, BSPortalSharedNode, BSPortalGraphEntry, NiRTTI: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // TestBit, IsInRange, IsNodeVisible, PosAdjustState, posAdjust, g_renderMode, g_zeroPoint, g_posAdjustState, NiRTTI_NiDirectionalLight, NiRTTI_PortalTypeA, NiRTTI_PortalTypeB, worldTranslate, childrenSize, NiLight::Unk_00, NiLight::Unk_01, NiAVObject::Unk_00, NiAVObject::Unk_01, NiAVObject::Unk_04, NiAVObject::Unk_05, unknown00, unknown08, unknown10, unknown50, unknownAC, unknownF8, unknown110, unknown120, unknown138: GUESS(low)
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_004e0000_o2.cpp -- TestBit; independently reconstructed overlap, CC0-1.0.
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_140d95240.cpp:1117 -- TestBit; overlap reported by the origin check, CC0-1.0.
+// Sibling source: momusdigital/fnv_decomp@2b07cb3e src/staging/blk_00c40000_od_ob1_variant.cpp:8952 -- TestBit; overlap reported by the origin check, CC0-1.0.
 // NiBound: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through gamebryo/nimain/NiPoint3_331c458.h
 // AsMultiBoundNode, NiAVObject::parent, BSMultiBoundNode: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // g_shadowSceneNodeRTTI33d4100, unknown38: GUESS(low)
