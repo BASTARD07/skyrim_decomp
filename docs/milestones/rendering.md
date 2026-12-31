@@ -145,16 +145,16 @@ The PR bot refreshes this block and the tracking and task issue bodies during ho
 
 <!-- inventory:start -->
 
-Build `sse-steam-1-7-104`. The published queue lists 18868 of 18868 ready functions. Matched functions come from `data/progress.json`, and functions under 191 open claim issues are counted as claimed.
+Build `sse-steam-1-7-104`. The published queue lists 18868 of 18868 ready functions. Matched functions come from `data/progress.json`, and functions under 185 open claim issues are counted as claimed.
 
 | Workstream | Known | Matched | Matched % | Claimed | Ready | Waiting | Unlisted | Open bytes |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|
 | A: Foundation | 523 | 502 | 96.0% | 8 | 0 | 13 | 0 | 4719 |
 | B: Shaders and materials | 561 | 538 | 95.9% | 5 | 0 | 18 | 0 | 22074 |
-| C: Batching, passes, camera, culling | 379 | 363 | 95.8% | 8 | 0 | 8 | 0 | 5333 |
-| D: Image space, sky, water system | 875 | 845 | 96.6% | 10 | 0 | 20 | 0 | 31490 |
+| C: Batching, passes, camera, culling | 380 | 364 | 95.8% | 8 | 0 | 8 | 0 | 5333 |
+| D: Image space, sky, water system | 875 | 845 | 96.6% | 11 | 0 | 19 | 0 | 31083 |
 | E: Shadows | 137 | 126 | 92.0% | 9 | 0 | 2 | 0 | 2240 |
-| **Total A-E** | 2475 | 2374 | 95.9% | 40 | 0 | 61 | 0 | 65856 |
+| **Total A-E** | 2476 | 2375 | 95.9% | 41 | 0 | 60 | 0 | 65449 |
 | Adjacent, not assigned | 1391 | 1335 | 96.0% | 31 | 0 | 25 | 0 | 42453 |
 
 Known counts functions named in the CrashLogger tables or `data/progress.json`. Ready counts available functions in the published queue. Waiting covers give-ups, functions of unknown size and functions absent from the portion of the queue with complete coverage. Unlisted marks unknown readiness when the queue has incomplete coverage or is unavailable. Open bytes sum the sizes of the Ready, Waiting and Unlisted functions.
@@ -225,7 +225,7 @@ Scope: render passes, batch renderer, accumulators, camera, frustum, culling, po
 
 | Group | Known | Matched | Claimed | Ready | Waiting | Unlisted | Main blocker | Unit area |
 |---|---:|---:|---:|---:|---:|---:|---|---|
-| C1 Render passes, batch renderer, accumulators | 143 | 137 | 5 | 0 | 1 | 0 | give-up record, inline-set (1) | bsshader |
+| C1 Render passes, batch renderer, accumulators | 144 | 138 | 5 | 0 | 1 | 0 | give-up record, inline-set (1) | bsshader |
 | C2 Camera, frustum, culling, occlusion and portals | 236 | 226 | 3 | 0 | 7 | 0 | absent from the ready queue (5) | gamebryo |
 
 <details><summary>Classes of workstream C with unmatched functions</summary>
@@ -233,7 +233,7 @@ Scope: render passes, batch renderer, accumulators, camera, frustum, culling, po
 | Class | Group | Known | Matched | Claimed | Ready | Waiting | Unlisted | Sibling names not placed |
 |---|---|---:|---:|---:|---:|---:|---:|---:|
 | BSShaderAccumulator | C1 | 49 | 48 | 1 | 0 | 0 | 0 | 145 |
-| BSBatchRenderer | C1 | 40 | 36 | 3 | 0 | 1 | 0 | 0 |
+| BSBatchRenderer | C1 | 41 | 37 | 3 | 0 | 1 | 0 | 0 |
 | BSShaderProperty::RenderPassArray | C1 | 7 | 6 | 1 | 0 | 0 | 0 | 0 |
 | NiCamera | C2 | 36 | 32 | 0 | 0 | 4 | 0 | 36 |
 | BSCullingProcess | C2 | 31 | 30 | 0 | 0 | 1 | 0 | 0 |
@@ -249,7 +249,7 @@ Scope: image space, sky, weather, fog, water.
 
 | Group | Known | Matched | Claimed | Ready | Waiting | Unlisted | Main blocker | Unit area |
 |---|---:|---:|---:|---:|---:|---:|---|---|
-| D2 Image space: manager, effects and image-space shaders | 709 | 701 | 1 | 0 | 7 | 0 | absent from the ready queue (7) | bsshader |
+| D2 Image space: manager, effects and image-space shaders | 709 | 701 | 2 | 0 | 6 | 0 | absent from the ready queue (6) | bsshader |
 | D3 Sky, sun, clouds, weather and fog | 116 | 101 | 7 | 0 | 8 | 0 | absent from the ready queue (7) | skyrim_shared |
 | D4 Water system, displacement and reflections | 50 | 43 | 2 | 0 | 5 | 0 | absent from the ready queue (3) | skyrim_shared |
 
@@ -258,7 +258,7 @@ Scope: image space, sky, weather, fog, water.
 | Class | Group | Known | Matched | Claimed | Ready | Waiting | Unlisted | Sibling names not placed |
 |---|---|---:|---:|---:|---:|---:|---:|---:|
 | ImageSpaceModifierInstanceForm | D2 | 10 | 7 | 0 | 0 | 3 | 0 | 19 |
-| TESImagespaceManager | D2 | 6 | 5 | 0 | 0 | 1 | 0 | 0 |
+| TESImagespaceManager | D2 | 6 | 5 | 1 | 0 | 0 | 0 | 0 |
 | ImageSpaceEffectHDR | D2 | 3 | 1 | 1 | 0 | 1 | 0 | 0 |
 | ImageSpaceEffectVolumetricLighting | D2 | 3 | 2 | 0 | 0 | 1 | 0 | 0 |
 | ImageSpaceEffectWaterDisplacement | D2 | 3 | 2 | 0 | 0 | 1 | 0 | 0 |
