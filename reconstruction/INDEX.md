@@ -78126,6 +78126,7 @@ integrated source (`docs/verification.md`, "Stale acceptances and delta reviews"
 | `thirdparty/scaleform/GFxFontDataCompactedGfx_e18950` | `Functione18a10` (GUESS) | `sse-steam-1-7-104` / `0xe18a10` / 176 | `msvc-19.16.27054-o2-noeh` | `reports/sse-steam-1-7-104/0xe18a10.json` | matched | full | - |
 | `thirdparty/scaleform/GFxImageHolder_e18ac0` | `Functione18ac0` (GUESS) | `sse-steam-1-7-104` / `0xe18ac0` / 235 | `msvc-19.16.27054-o2-noeh-reconstruction` | `reports/sse-steam-1-7-104/0xe18ac0.json` | matched | full | - |
 | `unmapped/support/FreeFunction_e18bb0` | `Functione18bb0` (GUESS) | `sse-steam-1-7-104` / `0xe18bb0` / 142 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0xe18bb0.json` | matched | full | - |
+| `unmapped/support/FreeFunction_e18c40` | `Functione18c40` (GUESS) | `sse-steam-1-7-104` / `0xe18c40` / 930 | `msvc-19.16.27054-o2-noeh` | `reports/sse-steam-1-7-104/0xe18c40.json` | matched | full | - |
 | `unmapped/support/FreeFunction_e19400` | `Functione19400` (GUESS) | `sse-steam-1-7-104` / `0xe19400` / 146 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0xe19400.json` | matched | full | - |
 | `unmapped/support/FreeFunction_e194a0` | `Functione194a0` (GUESS) | `sse-steam-1-7-104` / `0xe194a0` / 92 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0xe194a0.json` | matched | full | - |
 | `unmapped/support/Obje198c0` | `Functione198c0` (GUESS) | `sse-steam-1-7-104` / `0xe198c0` / 67 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0xe198c0.json` | matched | full | - |
