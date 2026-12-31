@@ -1,0 +1,25 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/3579a7e847f3f074b8769ececa5e3674de2ef77c7386025f47123d88615846e6.json",
+  "versions": [
+    {
+      "sha256": "3579a7e847f3f074b8769ececa5e3674de2ef77c7386025f47123d88615846e6",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "??0CombatPathDestinationRefs@@QEAA@AEBV?$BSTArray@U?$BSTTuple@V?$BSPointerHandle@VTESObjectREFR@@@@M@@VBSScrapArrayAllocator@@@@@Z",
+        "?g_zeroPoint331c458@@3UNiPoint3@@B",
+        "?g_float19675c0@@3MB",
+        "??0BSTArrayHeapAllocator@@QEAA@XZ",
+        "??0BSTArrayBase@@QEAA@XZ",
+        "??_7?$BSTArrayAllocatorFunctor@VBSTArrayHeapAllocator@@@@6B@",
+        "?InitialReserve@BSTArrayBase@@QEAAIAEBVIAllocatorFunctor@1@II@Z",
+        "??_7IAllocatorFunctor@BSTArrayBase@@6B@",
+        "?AddUninitialized@BSTArrayBase@@QEAAIAEBVIAllocatorFunctor@1@II@Z",
+        "??1BSTArrayHeapAllocator@@QEAA@XZ",
+        "??1BSTArrayBase@@QEAA@XZ",
+        "??1?$BSTArrayAllocatorFunctor@VBSTArrayHeapAllocator@@@@UEAA@XZ"
+      ]
+    }
+  ]
+}

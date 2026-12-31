@@ -1,0 +1,14 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/bba14b8495c8684343ad2bf3f3fab4eae868a3d8f68825ba50c5442d155d8d37.json",
+  "versions": [
+    {
+      "sha256": "bba14b8495c8684343ad2bf3f3fab4eae868a3d8f68825ba50c5442d155d8d37",
+      "base": null,
+      "added": [
+        "?PropagateCollisions@Objf213a0@@SAHMAEAURecord@1@0_N@Z",
+        "?Find@Objf213a0@@SAHMAEAURecord@1@0@Z"
+      ]
+    }
+  ]
+}

@@ -1,7 +1,7 @@
 // Source exposure: mixed (pinned image listing, CrashLogger names and community declarations).
-// Code origin: original reconstruction from the pinned image listing.
+// Code origin: original function body from the pinned image listing.
 // 0x9dd520 SkyrimVM::ProcessEvent
-// Adapted bodies: none
+// Adapted bodies: none in this file. The header credits its inline helpers.
 #include "SkyrimVM_9dd520.h"
 
 BSEventNotifyControl SkyrimVM::ProcessEvent(const TESMoveAttachDetachEvent* event, BSTEventSource<TESMoveAttachDetachEvent>*)

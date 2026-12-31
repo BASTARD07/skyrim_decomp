@@ -1,5 +1,5 @@
 // Source exposure: mixed (pinned image listing, CrashLogger names and community declarations).
-// Code origin: original declarations with labelled names and interface order.
+// Code origin: declarations with labelled names and interface order, with the inline adaptation listed below.
 // Adapted bodies: SkyrimVM::SendAndRelayEvent is similar to CommonLibSSE-NG@b93280e src/RE/S/SkyrimVM.cpp (MIT).
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // SkyrimVM: EXE_RTTI
@@ -7,10 +7,13 @@
 // BSTSmartPointer, BSTEventSource, ProcessEvent, IVirtualMachine, SendEvent, BSFixedString, BSScrapArray, Variable, IFunctionArguments, its call operator, RelayEvent, SendAndRelayEvent, kContinue, ISendEventFilter, formID, loaded, HandlePolicy: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // BSTEventSink: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through bscore/BSTEventSink.h
 // BSEventNotifyControl: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through bscore/BSTEventSink.h
-// BSTSmartPointer::pointer, unmodelled ranges, slot placeholders, BSFixedString::entry, SkyrimVMEventPrefix, ScriptMemoryScope, scriptMemoryContext_tls_0x768, previous, kScriptEventContext, GetHandleForFormID, OnObjectUnloaded, local event-name identifiers, ScriptEventName, ReportMissingEventName: GUESS(low)
+// BSTSmartPointer::pointer, unmodelled ranges, slot placeholders, SkyrimVMEventPrefix, ScriptMemoryScope, kScriptEventContext, GetHandleForFormID, OnObjectUnloaded, local event-name identifiers, ScriptEventName, ReportMissingEventName: GUESS(low)
 // ZeroFunctionArguments: EXE_RTTI
 #pragma once
 
+#include "ScriptEventName.h"
+#include "ScriptMemoryScope.h"
+#include "BSTSmartPointer_9dc350.h"
 #include <cstdint>
 #include "../bscore/BSTEventSink.h"
 
@@ -20,32 +23,6 @@ struct TESObjectLoadedEvent
 {
     std::uint32_t formID;  // 000
     bool loaded;          // 004
-};
-
-class BSFixedString
-{
-public:
-    explicit BSFixedString(const char* a_text);
-    ~BSFixedString();
-
-private:
-    const char* entry;  // 00
-};
-
-void ReportMissingEventName();
-
-// A script event name. The missing-name check is folded away when the name is a literal.
-class ScriptEventName :
-    public BSFixedString
-{
-public:
-    explicit ScriptEventName(const char* a_name) :
-        BSFixedString(a_name)
-    {
-        if (!a_name) {
-            ReportMissingEventName();
-        }
-    }
 };
 
 template <class T> class BSScrapArray;
@@ -117,17 +94,6 @@ public:
     void OnObjectUnloaded();
 };
 
-template <class T>
-class BSTSmartPointer
-{
-public:
-    T* get() const noexcept { return pointer; }
-    T* operator->() const noexcept { return pointer; }
-
-private:
-    T* pointer;  // 000
-};
-
 // Other interface subobjects precede this unit's event sink.
 class SkyrimVMEventPrefix
 {
@@ -160,26 +126,6 @@ public:
 
     std::uint8_t unk218[0x120];
     HandlePolicy handlePolicy;  // 338
-};
-
-extern __declspec(thread) std::uint32_t scriptMemoryContext_tls_0x768;
-
-class ScriptMemoryScope
-{
-public:
-    ScriptMemoryScope() : previous(scriptMemoryContext_tls_0x768)
-    {
-        scriptMemoryContext_tls_0x768 = kScriptEventContext;
-    }
-
-    ~ScriptMemoryScope()
-    {
-        scriptMemoryContext_tls_0x768 = previous;
-    }
-
-private:
-    static constexpr std::uint32_t kScriptEventContext = 20;
-    std::uint32_t previous;
 };
 
 std::uint64_t GetHandleForFormID(std::uint32_t formID);

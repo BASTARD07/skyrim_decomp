@@ -1,0 +1,42 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/db86494879c5d70f8490804a3935988c7d1bf78eecccf85af95652b803e7ae00.json",
+  "versions": [
+    {
+      "sha256": "db86494879c5d70f8490804a3935988c7d1bf78eecccf85af95652b803e7ae00",
+      "base": null,
+      "added": [
+        "__real@5f800000",
+        "__real@42c80000",
+        "__imp__invalid_parameter_noinfo_noreturn",
+        "__CxxFrameHandler3",
+        "__std_terminate",
+        "?Function5988a0@@YAXUInfo_5988a0@@PEAX@Z",
+        "?g_lastPercent3210fbc@@3IA",
+        "?g_text3210f50@@3V?$BSStringT@D$0?0VDynamicMemoryManagementPol@@@@A",
+        "?g_memoryManagerState@@3IA",
+        "?g_memoryManager@@3VMemoryManager@@A",
+        "?SetUpOnce@MemoryManager@@QEAAXPEAI@Z",
+        "?Allocate@MemoryManager@@QEAAPEAX_KH_N@Z",
+        "??_C@_00CNPNBAHC@@",
+        "?Function10c1d0@@YAHPEAX_KPEBX1@Z",
+        "?Function10c240@@YAXPEAX_KPEBX1@Z",
+        "?Deallocate@MemoryManager@@QEAAXPEAX_N@Z",
+        "?g_unk3210f60@@3UInfo_598020@@A",
+        "?Set@?$BSStringT@D$0?0VDynamicMemoryManagementPol@@@@QEAA_NPEBDI@Z",
+        "?g_callback20b43c0@@3PEAXEA",
+        "?GetHandler@Info_598020@@QEAAPEAUHandler_598020@@XZ",
+        "?Function598760@@YAXIH@Z",
+        "?g_table32049c0@@3PEAUTable5f3e70@@EA",
+        "?Function5f3e70@@YAHPEAUTable5f3e70@@PEBX@Z",
+        "?g_steps3210fc0@@3IA",
+        "?g_stepCount3210fc8@@3_KA",
+        "??$_Emplace_reallocate@TEventArgument5988a0@@@?$vector@TEventArgument5988a0@@V?$allocator@TEventArgument5988a0@@@std@@@std@@QEAAPEATEventArgument5988a0@@QEAT2@$$QEAT2@@Z",
+        "?SendEvent5988a0@@YAXIAEAV?$vector@TEventArgument5988a0@@V?$allocator@TEventArgument5988a0@@@std@@@std@@_N@Z",
+        "??3@YAXPEAX_K@Z",
+        "??1Info_5988a0@@QEAA@XZ",
+        "??1?$vector@TEventArgument5988a0@@V?$allocator@TEventArgument5988a0@@@std@@@std@@QEAA@XZ"
+      ]
+    }
+  ]
+}

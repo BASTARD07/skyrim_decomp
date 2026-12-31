@@ -1,0 +1,144 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "__imp_EnterCriticalSection": {
+      "rva": 24937048,
+      "size": null
+    },
+    "__imp_LeaveCriticalSection": {
+      "rva": 24937040,
+      "size": null
+    },
+    "__CxxFrameHandler3": {
+      "rva": 22714324,
+      "size": null
+    },
+    "?Schedule60fa00@@YAXI@Z": {
+      "rva": 6355152,
+      "size": 280
+    },
+    "?g_lock3220b20@@3VBSCriticalSection@@A": {
+      "rva": 52562720,
+      "size": null
+    },
+    "?handle60fa00@@3_JA": {
+      "rva": 34296384,
+      "size": null
+    },
+    "?gZeroReasonSeen60f8d0@@3_NA": {
+      "rva": 52562716,
+      "size": null
+    },
+    "?gPending60f8d0@@3V?$BSTArray@UPendingCallback60f8d0@@@@A": {
+      "rva": 52562760,
+      "size": null
+    },
+    "?Free@BSTArrayHeapAllocator@@QEAAXXZ": {
+      "rva": 13504208,
+      "size": null
+    },
+    "?gFlag60f8d0@@3_NA": {
+      "rva": 52562717,
+      "size": null
+    },
+    "?_Xbad_function_call@std@@YAXXZ": {
+      "rva": 22703027,
+      "size": null
+    },
+    "??1?$BSAutoLock@VBSCriticalSection@@@@QEAA@XZ": {
+      "rva": 6234400,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "__imp_EnterCriticalSection",
+        "rva": "0x17c8258",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "__imp_LeaveCriticalSection",
+        "rva": "0x17c8250",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "__CxxFrameHandler3",
+        "rva": "0x15a97d4",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Schedule60fa00@@YAXI@Z",
+        "rva": "0x60f8d0",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_lock3220b20@@3VBSCriticalSection@@A",
+        "rva": "0x3220b20",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?handle60fa00@@3_JA",
+        "rva": "0x20b5240",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?gZeroReasonSeen60f8d0@@3_NA",
+        "rva": "0x3220b1c",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?gPending60f8d0@@3V?$BSTArray@UPendingCallback60f8d0@@@@A",
+        "rva": "0x3220b48",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Free@BSTArrayHeapAllocator@@QEAAXXZ",
+        "rva": "0xce0ed0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?gFlag60f8d0@@3_NA",
+        "rva": "0x3220b1d",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?_Xbad_function_call@std@@YAXXZ",
+        "rva": "0x15a6bb3",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??1?$BSAutoLock@VBSCriticalSection@@@@QEAA@XZ",
+        "rva": "0x5f2120",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

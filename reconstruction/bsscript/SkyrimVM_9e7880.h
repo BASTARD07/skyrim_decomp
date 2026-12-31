@@ -1,4 +1,4 @@
-// Source exposure: mixed (pinned image listing and CrashLogger PDB names/layout; CommonLibSSE-NG declarations).
+// Source exposure: mixed (pinned image listing and CrashLogger PDB names/layout; CommonLibSSE-NG declarations; sibling sources fnv_decomp and f3_decomp, cited for a resemblance only).
 // Code origin: original reconstruction from the pinned image listing.
 // Adapted bodies: none known. The origin check reports MemoryContextGuard::~MemoryContextGuard as similar to the sibling body cited below (CC0-1.0); the unit was drafted from the pinned image listing, and no reuse of that body is known.
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e src/bshavok/bhkrigidbody_h_unit.cpp:15
@@ -6,36 +6,11 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // SkyrimVM, SkyrimVM::impl: CRASHLOGGER_PDB(59818@2026.10.24)
 // BSFixedString: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// SleepStartDispatcher, ScriptVM, ScriptEventName, ReportMissingEventName, MemoryContextGuard, g_memoryContext_tls_0x768, entry: GUESS(low)
+// SleepStartDispatcher, ScriptVM, ScriptEventName, ReportMissingEventName, MemoryContextGuard, g_memoryContext_tls_0x768: GUESS(low)
 #pragma once
 
+#include "ScriptEventName.h"
 #include <cstdint>
-
-class BSFixedString
-{
-public:
-    explicit BSFixedString(const char* a_text);
-    ~BSFixedString();
-
-private:
-    const char* entry;  // 00
-};
-
-void ReportMissingEventName();
-
-// A script event name. The missing-name check is folded away when the name is a literal.
-class ScriptEventName :
-    public BSFixedString
-{
-public:
-    explicit ScriptEventName(const char* a_name) :
-        BSFixedString(a_name)
-    {
-        if (!a_name) {
-            ReportMissingEventName();
-        }
-    }
-};
 
 class SleepStartDispatcher;
 class ScriptVM

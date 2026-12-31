@@ -1,0 +1,35 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/2aa9829c67c1b6278bb1f8b0416a573b12eb1c66fa24e7f0bf7f8483a1158b5c.json",
+  "versions": [
+    {
+      "sha256": "2aa9829c67c1b6278bb1f8b0416a573b12eb1c66fa24e7f0bf7f8483a1158b5c",
+      "base": null,
+      "added": [
+        "__xmm@7fffffff7fffffff7fffffff7fffffff",
+        "__imp_strcpy_s",
+        "__imp_strcat_s",
+        "__CxxFrameHandler3",
+        "__std_terminate",
+        "??0Obj1005070@@QEAA@PEAVNiNode@@_N@Z",
+        "??0NiNode@@QEAA@I@Z",
+        "??_7Obj1005070@@6B@",
+        "?SetName@NiObjectNET@@QEAAXAEBVBSFixedString@@@Z",
+        "?g_specialNode@@3VNiRTTI@@B",
+        "?g_specialController@@3VNiRTTI@@B",
+        "?AttachChild@NiNode@@UEAAXPEAVNiAVObject@@_N@Z",
+        "?TakeExtraData@Obj1005070@@QEAAXPEAVNiObjectNET@@@Z",
+        "?Prepare@Obj1005070@@QEAAX_N@Z",
+        "?UpdateWorldBound@NiNode@@UEAAXXZ",
+        "?g_memoryManagerState@@3IA",
+        "?g_memoryManager@@3VMemoryManager@@A",
+        "?SetUpOnce@MemoryManager@@QEAAXPEAI@Z",
+        "?Allocate@MemoryManager@@QEAAPEAX_KH_N@Z",
+        "?g_nameSuffix@@3QBDB",
+        "?TransferController@Obj1005070@@SAXPEAVNiTimeController@@PEAVNiObjectNET@@@Z",
+        "??1NiNode@@UEAA@XZ",
+        "??1?$NiPointer@VNiAVObject@@@@QEAA@XZ"
+      ]
+    }
+  ]
+}

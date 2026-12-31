@@ -1,0 +1,45 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "local-ulio4dnz-g4juwren-eeo52fv5-4r2jt2rz-ez7nbxf6-wq7e65i6-kvha": {
+      "rva": 24858560,
+      "size": 12
+    },
+    "?g_threadMemoryTable3337af8@@3VThreadMemoryTable_17b4fc0@@A": {
+      "rva": 53705464,
+      "size": null
+    },
+    "??1ThreadMemoryTable_17b4fc0@@QEAA@XZ": {
+      "rva": 17389904,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "local-ulio4dnz-g4juwren-eeo52fv5-4r2jt2rz-ez7nbxf6-wq7e65i6-kvha",
+        "rva": "0x17b4fc0",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_threadMemoryTable3337af8@@3VThreadMemoryTable_17b4fc0@@A",
+        "rva": "0x3337af8",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??1ThreadMemoryTable_17b4fc0@@QEAA@XZ",
+        "rva": "0x1095950",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

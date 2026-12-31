@@ -1,18 +1,12 @@
 // Source exposure: mixed (the pinned image listing; CrashLogger PDB names).
 // Code origin: original reconstruction from the pinned image listing; names as labelled below
 // AddForm: CRASHLOGGER_PDB(59818@2026.10.24); papyrus::LeveledItem::AddForm
-// ScriptLogger, ScriptLogger: :Slot01, ScriptLogger::Log, FormEntry, FormEntry::formType, LeveledListBase, LeveledListBase::Slot01, LeveledListBase::Slot02, LeveledListBase::Slot03, LeveledListBase::Slot04, LeveledListBase::Slot05, LeveledListBase::Slot06, LeveledListBase::CanAcceptFormType, LeveledListBase::AddFormImpl, LeveledItemForm, LeveledItemForm::leveledList, LogFormError, g_msgBadType19a6208, g_msgNullForm19a5f38, vm, stackId, self, form, level, count, formType, owner, message, severity, unk00, unk1B: GUESS(low)
+// ScriptLogger, ScriptLogger::Slot01, ScriptLogger::Log, FormEntry, FormEntry::formType, LeveledListBase, LeveledListBase::Slot01, LeveledListBase::Slot02, LeveledListBase::Slot03, LeveledListBase::Slot04, LeveledListBase::Slot05, LeveledListBase::Slot06, LeveledListBase::CanAcceptFormType, LeveledListBase::AddFormImpl, LeveledItemForm, LeveledItemForm::leveledList, LogFormError, g_msgBadType19a6208, g_msgNullForm19a5f38, vm, stackId, self, form, level, count, formType, owner, message, severity, unk00, unk1B: GUESS(low)
 // Adapted bodies: none
 #pragma once
 #include <cstddef>
 #include <cstdint>
-
-class ScriptLogger {
-public:
-    virtual ~ScriptLogger() = default;
-    virtual void Slot01();
-    virtual void Log(const char* message, std::uint32_t stackId, std::uint32_t severity);
-};
+#include "ScriptLogger.h"
 
 struct FormEntry {
     std::uint8_t unk00[0x1A];

@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0xfd39a0",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "Tried the merged texture request and backoff helpers, a switch over resource states and a separate pump helper."
+      ],
+      "still_differs": "The direct path and frame are close. The queue path reloads the entry and merges its state updates after waiting.",
+      "suspected_cause": "Sharing a single completion loop changes the lifetime of the state snapshot around the thread-local callback.",
+      "best_similarity": 70.52,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

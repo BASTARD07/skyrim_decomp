@@ -34,8 +34,8 @@
       "strikes": 0,
       "auto_merge_eligible": true,
       "label": null,
-      "verified_matches": 8781,
-      "matched_bytes": 769930
+      "verified_matches": 8798,
+      "matched_bytes": 775318
     },
     "bastard07": {
       "handle": "bastard07",
@@ -79,8 +79,8 @@
       "strikes": 0,
       "auto_merge_eligible": true,
       "label": null,
-      "verified_matches": 1335,
-      "matched_bytes": 197279
+      "verified_matches": 1365,
+      "matched_bytes": 205500
     },
     "cbwpoet7": {
       "handle": "cbwpoet7",
@@ -286,8 +286,8 @@
       "strikes": 0,
       "auto_merge_eligible": true,
       "label": null,
-      "verified_matches": 8,
-      "matched_bytes": 5017
+      "verified_matches": 13,
+      "matched_bytes": 8669
     },
     "moreirapenna2": {
       "handle": "moreirapenna2",
@@ -304,8 +304,8 @@
       "strikes": 0,
       "auto_merge_eligible": true,
       "label": null,
-      "verified_matches": 2311,
-      "matched_bytes": 307363
+      "verified_matches": 2330,
+      "matched_bytes": 316742
     },
     "orstedra": {
       "handle": "orstedra",
@@ -610,8 +610,8 @@
       "strikes": 0,
       "auto_merge_eligible": true,
       "label": null,
-      "verified_matches": 329,
-      "matched_bytes": 52046
+      "verified_matches": 337,
+      "matched_bytes": 56597
     }
   }
 }

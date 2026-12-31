@@ -1,22 +1,13 @@
 // Source exposure: mixed (CrashLogger PDB names; the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing; names as labelled below
 // IncrementStat: CRASHLOGGER_PDB(59818@2026.10.24); papyrus__Game::IncrementStat_1409734E0
-// StaticFunctionTag, VMState, VMState::Slot00, VMState::Slot01, VMState::LogError, StatName, StatName::data, g_msgNotStatA25120, LookupStat, AddToStat, FormatString, IncrementStat: GUESS(low) STANDIN
+// StaticFunctionTag, VMState, VMState::Slot01, VMState::LogError, StatName, StatName::data, g_msgNotStatA25120, LookupStat, AddToStat, FormatString, IncrementStat: GUESS(low) STANDIN
 // Adapted bodies: none
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
-
-struct StaticFunctionTag {
-};
-
-class VMState {
-public:
-    virtual ~VMState();
-    virtual void Slot01();
-    virtual void LogError(const char* message, std::uint32_t stackId, std::uint32_t severity);
-};
+#include "VMState.h"
 
 struct StatName {
     const char* data;

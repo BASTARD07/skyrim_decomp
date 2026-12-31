@@ -1,5 +1,5 @@
 // Source exposure: mixed (pinned image listing, CrashLogger PDB names and community declarations; sibling source f4_decomp, only named by the origin check).
-// Code origin: original reconstruction; names as labelled in the header.
+// Code origin: original function body; names as labelled in the header.
 // 0x9df470 SkyrimVM::ProcessEvent
 // CI hash: 0x9df470 ?ProcessEvent@SkyrimVM@@UEAAIPEBUTESSleepStopEvent@@PEAV?$BSTEventSource@UTESSleepStopEvent@@@@@Z
 // Adapted bodies: none in this file; those of the header are named there

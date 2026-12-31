@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0xf3f3d0",
+  "records": [
+    {
+      "category": "control-flow",
+      "tried": [
+        "Tried recursive children, a loop down the right branch, a local copy of the left limit and shared factories."
+      ],
+      "still_differs": "The loop and copied limit aligned 829 of 909 bytes. Constructor cleanup storage still differs at both allocation sites.",
+      "suspected_cause": "The compiler may have reused temporary storage for paired node and leaf allocations across iterations.",
+      "best_similarity": 91.2,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

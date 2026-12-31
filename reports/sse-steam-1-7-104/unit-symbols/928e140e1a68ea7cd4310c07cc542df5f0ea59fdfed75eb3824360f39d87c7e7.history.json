@@ -1,0 +1,34 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/928e140e1a68ea7cd4310c07cc542df5f0ea59fdfed75eb3824360f39d87c7e7.json",
+  "versions": [
+    {
+      "sha256": "928e140e1a68ea7cd4310c07cc542df5f0ea59fdfed75eb3824360f39d87c7e7",
+      "base": null,
+      "added": [
+        "__imp_isalnum",
+        "__imp_GetCurrentThreadId",
+        "__CxxFrameHandler3",
+        "?StartStackLog_9c33f0@@YAXPEAUProfiler_9c33f0@@I@Z",
+        "??0BSSpinLockGuard@@QEAA@AEAVBSSpinLock@@@Z",
+        "?SizeOf32@CRC32Calculator@@SAXAEAII@Z",
+        "?kStackFormat_9c33f0@@3QBDB",
+        "sprintf_s",
+        "?g_memoryManagerState@@3IA",
+        "?g_memoryManager@@3VMemoryManager@@A",
+        "?SetUpOnce@MemoryManager@@QEAAXPEAI@Z",
+        "?Allocate@MemoryManager@@QEAAPEAX_KH_N@Z",
+        "?g_profileDir_9c33f0@@3PEBDEB",
+        "??0Log_9c33f0@@QEAA@PEBD0III@Z",
+        "??$SetAtImpl@UNoOpPreviousValueFunctor@@@?$BSTScatterTable@ULogTableTraits_9c33f0@@@@QEAA_NAEBIAEBQEAULog_9c33f0@@AEAUNoOpPreviousValueFunctor@@@Z",
+        "?GetTime@Timer_9c33f0@@QEAA_JXZ",
+        "?g_perfFreq_9c33f0@@3MA",
+        "?Update@Timer_9c33f0@@QEAAXI@Z",
+        "?kStartFormat_9c33f0@@3QBDB",
+        "?Write@Log_9c33f0@@QEAAXPEBDI@Z",
+        "??1BSSpinLockGuard@@QEAA@XZ",
+        "??3@YAXPEAX_K@Z"
+      ]
+    }
+  ]
+}

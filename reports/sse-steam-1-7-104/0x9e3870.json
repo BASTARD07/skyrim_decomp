@@ -26,11 +26,13 @@
           "/Gy",
           "/showIncludes"
         ],
-        "object_sha256": "74b9a33134b0c4f3e2cdef1621f51bde4b93969a2316969558c0fddae8f1ea28",
+        "object_sha256": "c393996e4d1d447d470b663bf159e63c9718a65ec64b8c4f17d9951cc0ecdfd9",
         "opened_equals_closure": true,
         "repository_files_opened": [
+          "reconstruction/bscore/BSFixedString.h",
           "reconstruction/bscore/BSReadWriteLock.h",
           "reconstruction/bscore/BSTEventSink.h",
+          "reconstruction/bsscript/ScriptEventName.h",
           "reconstruction/bsscript/SkyrimVM_9e3870.cpp",
           "reconstruction/bsscript/SkyrimVM_9e3870.h",
           "reconstruction/gamebryo/nianimation/IAnimationGraphManagerHolder_194880.h",
@@ -51,7 +53,7 @@
     }
   },
   "ci_confirmation": {
-    "base_sha": "9e615f69f5f9ec1cb01dd8ea65022a48418226de",
+    "base_sha": "ac55350ec10686a387fce166d7adcb2135267f93",
     "build_id": "sse-steam-1-7-104",
     "compiler_pins_sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf",
     "conclusion": "success",
@@ -62,7 +64,7 @@
       "machine": "homelab-podman",
       "os": "linux"
     },
-    "head_sha": "26766b416298b2da8c32628b4dfff47109dbc8f4",
+    "head_sha": "7fc082e0a6e224ed21c9833783714da8897cdb6d",
     "host_id": "github-windows-native",
     "job": "hash",
     "kind": "pr-check-hash",
@@ -75,10 +77,10 @@
     "recipe_sha256": "923a7ef7ea6d9792a66669014f059f40af29e111b065f2ae6b0a6835d7f4e838",
     "result": "hash-match",
     "run_attempt": 1,
-    "run_id": 52909523950,
+    "run_id": 53016512784,
     "rva": "0x9e3870",
     "schema": 2,
-    "source_sha256": "bc5eb11552a1402c5aa3627cf88cc52672034848da60d7c7e9c950f29d130deb",
+    "source_sha256": "af725de161b5b24f7a04a8f002a7e51eb773b49c476b17b15e575536696c48b6",
     "status": "pass",
     "symbols": [
       "?ProcessQueuedLOSChecks@SkyrimVM@@QEAAXXZ"
@@ -113,7 +115,7 @@
         "candidate": {
           "code_section_sha256": "74aac29692e12917c57fce625ad7bdb03525463f1d41a9a1046432e124286a66",
           "code_sections": 8,
-          "object_sha256": "74b9a33134b0c4f3e2cdef1621f51bde4b93969a2316969558c0fddae8f1ea28"
+          "object_sha256": "c393996e4d1d447d470b663bf159e63c9718a65ec64b8c4f17d9951cc0ecdfd9"
         },
         "comparator": {
           "source_sha256": "6bf71d89b21ea1da2659302269501becec45984942f017f52a1b71d339d08e46",
@@ -216,7 +218,7 @@
         "result": "pass",
         "source": {
           "path": "reconstruction/bsscript/SkyrimVM_9e3870.cpp",
-          "source_revision": "bc5eb11552a1402c5aa3627cf88cc52672034848da60d7c7e9c950f29d130deb"
+          "source_revision": "af725de161b5b24f7a04a8f002a7e51eb773b49c476b17b15e575536696c48b6"
         },
         "symbol_map_sha256": "2452b176d220187a2deef0f42b50eae07d5938c77773b16cc82d144de8de7599",
         "target": {
@@ -229,11 +231,13 @@
   ],
   "source": {
     "compiled": "reconstruction/bsscript/SkyrimVM_9e3870.cpp",
-    "digest": "bc5eb11552a1402c5aa3627cf88cc52672034848da60d7c7e9c950f29d130deb",
+    "digest": "af725de161b5b24f7a04a8f002a7e51eb773b49c476b17b15e575536696c48b6",
     "digest_method": "tu-sha256-v2",
     "translation_unit": [
+      "reconstruction/bscore/BSFixedString.h",
       "reconstruction/bscore/BSReadWriteLock.h",
       "reconstruction/bscore/BSTEventSink.h",
+      "reconstruction/bsscript/ScriptEventName.h",
       "reconstruction/bsscript/SkyrimVM_9e3870.cpp",
       "reconstruction/bsscript/SkyrimVM_9e3870.h",
       "reconstruction/gamebryo/nianimation/IAnimationGraphManagerHolder_194880.h",

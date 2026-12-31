@@ -4,6 +4,7 @@
 // Adapted bodies: Map_216dd0::GetAt and SetAt follow NiTMapBase in reconstruction/bssystem/NiStream_ee3980.h:672-698 (CC0-1.0/MIT); RefPtr_216dd0::operator= follows NiPointer in reconstruction/gamebryo/nimain/NiTMapBase_2d6430.h:66-92 (MIT); global operator new follows reconstruction/bscore/BSTScatterTableHeapAllocator_14c9830.h:39 (MIT).
 // RefObj_216dd0, RefPtr_216dd0, Entry_216dd0, MapItem_216dd0, Map_216dd0, Owner_216dd0, AddEntry_216dd0: GUESS(low)
 // DeleteThis, refCount, ptr, Release, object, priority, items, next, key, value, HashIndex, IsKeysEqual, SetValue, ClearValue, NewItem, FreeItem, GetAt, SetAt, capacity, buckets, size, unk00, map, a_rhs, a_target, a_size, a_key, a_lhs, a_item, a_val, a_out, a_self, a_priority: GUESS(low)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_1400872f0.cpp:10 resembles operatornew (found by the similarity check, which measures likeness and not origin; a one-line helper that asks the engine allocator; CC0-1.0)
 #pragma once
 
 #include <cstddef>

@@ -7,10 +7,7 @@
 
 #include <cstddef>
 #include <cstdint>
-
-struct StaticFunctionTag {
-};
-class VMState;
+#include "VMState.h"
 
 struct Vec3 {
     float x;

@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/f4294b220d00732ea28da93fba89a7ba5b7868f283c06b0546b1ad551be6479f.json",
+  "versions": [
+    {
+      "sha256": "f4294b220d00732ea28da93fba89a7ba5b7868f283c06b0546b1ad551be6479f",
+      "base": null,
+      "added": [
+        "__imp_TlsGetValue",
+        "?GetClosestPointsMultithreaded@hkpWorld_b5a740@@QEAAXPEAUClosestPointsCommand_b5a740@@HPEAVObjbf96b0@@PEAUPoolb59f30@@PEAVhkSemaphore@@H@Z",
+        "?g_memoryRouterTlsSlot@@3IA",
+        "?Functionc05550@ClosestPointsJob_b5a740@@QEAAXXZ",
+        "?SubmitClosestPointsJob@@YAXPEAVObjbf96b0@@AEBUClosestPointsJob_b5a740@@H@Z",
+        "?Runb59f30@@YAXPEAVObjbf96b0@@@Z",
+        "?acquire@hkSemaphore@@QEAAIXZ"
+      ]
+    }
+  ]
+}

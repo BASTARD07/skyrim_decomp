@@ -1,0 +1,28 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/ab8048cf62fd93e168d99a51deb3d22cbab0a573bd3b94c9e041ebaf33538723.json",
+  "versions": [
+    {
+      "sha256": "ab8048cf62fd93e168d99a51deb3d22cbab0a573bd3b94c9e041ebaf33538723",
+      "base": null,
+      "added": [
+        "__imp_InitializeCriticalSection",
+        "__CxxFrameHandler3",
+        "__std_terminate",
+        "??0Objef64b0@@QEAA@PEAU0@AEAVNiCloningProcess@@@Z",
+        "??0NiObject@@QEAA@XZ",
+        "??_7NiSkinInstance@@6B@",
+        "??_7Objef64b0@@6B@",
+        "?CopyMembers@NiSkinInstance@@QEAAXPEAV1@AEAVNiCloningProcess@@@Z",
+        "?g_memoryManagerState@@3IA",
+        "?g_memoryManager@@3VMemoryManager@@A",
+        "?SetUpOnce@MemoryManager@@QEAAXPEAI@Z",
+        "?Allocate@MemoryManager@@QEAAPEAX_KH_N@Z",
+        "?SizeOf64@CRC32Calculator@@SAXAEAI_K@Z",
+        "?NiMalloc@@YAPEAX_K@Z",
+        "?BuildBoneWorldTranformArray@NiSkinInstance@@QEAAXXZ",
+        "??1NiSkinInstance@@UEAA@XZ"
+      ]
+    }
+  ]
+}

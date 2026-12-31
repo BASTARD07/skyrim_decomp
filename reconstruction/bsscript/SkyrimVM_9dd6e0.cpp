@@ -1,7 +1,7 @@
 // Source exposure: mixed (pinned image listing, CrashLogger names and community declarations).
-// Code origin: original reconstruction from the pinned image listing.
+// Code origin: original function body from the pinned image listing.
 // 0x9dd6e0 SkyrimVM::ProcessEvent
-// Adapted bodies: none
+// Adapted bodies: none in this file. The header credits its inline helpers.
 #include "SkyrimVM_9dd6e0.h"
 
 BSEventNotifyControl SkyrimVM::ProcessEvent(const TESObjectLoadedEvent* event, BSTEventSource<TESObjectLoadedEvent>*)

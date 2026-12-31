@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/57445f1bb9d8ca9cfd06e1a3fbdba03e977cbeb0c6a7bf214a5010788340b72d.json",
+  "versions": [
+    {
+      "sha256": "57445f1bb9d8ca9cfd06e1a3fbdba03e977cbeb0c6a7bf214a5010788340b72d",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "??0MarketplaceDataProducer@@QEAA@PEAX@Z",
+        "??_7MarketplaceDataProducer@@6B@",
+        "??0BSTArrayHeapAllocator@@QEAA@XZ",
+        "??0BSTArrayBase@@QEAA@XZ",
+        "?unk@Global32049c0@@2PEAV1@EA",
+        "?Function5f3ce0@Global32049c0@@QEAAXXZ",
+        "??1?$GPtr@VGRefCountImpl@@@@QEAA@XZ",
+        "??1?$BSTArray@PEAXVBSTArrayHeapAllocator@@@@QEAA@XZ",
+        "??1BSTArrayHeapAllocator@@QEAA@XZ"
+      ]
+    }
+  ]
+}

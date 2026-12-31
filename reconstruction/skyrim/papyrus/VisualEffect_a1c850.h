@@ -5,26 +5,13 @@
 // BGSReferenceEffect, BGSReferenceEffect::Data, BGSReferenceEffect::Data::artObject, BGSReferenceEffect::Data::effectShader, BGSReferenceEffect::Data::flags, BGSReferenceEffect::data, BGSArtObject, TESEffectShader, TESForm, TESObjectREFR, TESObjectREFR::Get3D2, TESObjectREFR::parentCell, TESObjectREFR::ApplyArtObject, TESObjectREFR::ApplyEffectShader, TESObjectCELL, NiAVObject, TES, a_artObject, a_effectShader, a_duration, a_facingRef, a_attachNode, a_interfaceEffect, Severity, Severity::kWarning, Severity::kError: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); only the members the compared code uses are declared; Get3D2 is slot 70 there; ApplyArtObject is at 0x36d190 and ApplyEffectShader at 0x2f7420 by position
 // VM, VM::TraceStack: GUESS(low) STANDIN; the script machine, under the short name other papyrus units here use; TraceStack is slot 02
 // TES::Function1a2200, g_tes32303b8: GUESS(low); the names the merged unit bsscript/TESWorldSpace_30d780.h uses
-// VM::Slot00, VM::Slot01, TESForm::unk08, TESObjectREFR::Slot01 to TESObjectREFR::Slot6F, TESObjectREFR::unk20, TestBit, kFaceTargetBit, kAttachToCameraBit, kInheritRotationBit, kText199c4d0, kText199c510, kText199c550, kText199c5a0, a_vm, a_stackId, a_self, a_target, a_facing, a_str, a_stackID, a_severity, a_form, a_text, a_loadedCell, a_flag, a_flags, a_bit, a_attachCamera, a_inheritRotation, facing, effectFlags, art, shader: GUESS(low); NG calls the two bool parameters of ApplyArtObject a_faceTarget and a_attachToCamera, but the compared code passes the attach-to-camera and inherit-rotation flags in them
+// VM::Slot01, TESForm::unk08, TESObjectREFR::Slot01 to TESObjectREFR::Slot6F, TESObjectREFR::unk20, TestBit, kFaceTargetBit, kAttachToCameraBit, kInheritRotationBit, kText199c4d0, kText199c510, kText199c550, kText199c5a0, a_vm, a_stackId, a_self, a_target, a_facing, a_str, a_stackID, a_severity, a_form, a_text, a_loadedCell, a_flag, a_flags, a_bit, a_attachCamera, a_inheritRotation, facing, effectFlags, art, shader: GUESS(low); NG calls the two bool parameters of ApplyArtObject a_faceTarget and a_attachToCamera, but the compared code passes the attach-to-camera and inherit-rotation flags in them
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_004e0000_o2.cpp:49422 resembles TestBit (found by the origin check after drafting; not opened while drafting; nothing was adapted from it; CC0-1.0)
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
-
-enum class Severity : std::uint32_t
-{
-    kWarning = 1,
-    kError = 2
-};
-
-class VM
-{
-public:
-    virtual void Slot00();                                                                    // 00
-    virtual void Slot01();                                                                    // 01
-    virtual void TraceStack(const char* a_str, std::uint32_t a_stackID, Severity a_severity);  // 02
-};
+#include "VM.h"
 
 class NiAVObject;
 class BGSArtObject;
