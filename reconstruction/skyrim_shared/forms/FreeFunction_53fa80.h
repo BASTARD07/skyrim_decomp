@@ -24,5 +24,6 @@ struct ClipPair53fa80
     const PartItem540f60* item;  // 08
 };
 
-// Finds a clip in the file named a_name, with the entry it points to.
+// Finds a clip in the file named a_name, with the entry it points to. Merged callers declare this address as a member function of the
+// object that is a_owner here.
 bool FindClip53fa80(const Owner53f9d0& a_owner, const void* const& a_name, const void* const& a_key, ClipPair53fa80& a_pair);  // compared: 0x53fa80
