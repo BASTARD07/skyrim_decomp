@@ -1,27 +1,18 @@
-// Source exposure: mixed (CrashLogger PDB names; sibling symbol names; the pinned image listing).
+// Source exposure: mixed (community and FNV declarations through gamebryo/nianimation/NiTimeController_ef7cf0.h; CrashLogger PDB names; sibling symbol names; the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing; names as labelled below
 // SPDX-License-Identifier: CC0-1.0
 // BSPlayerDistanceCheckController, NiTimeController, NiAVObject: EXE_RTTI
 // NiTimeController::flags: CRASHLOGGER_PDB(59818@2026.10.24)
 // fCheckDistance, fLastDistance, pfnCallback: SYMBOLS(fo4-pdb)
-// unk08, unk14, DistanceCallback, kPlayerDistanceActive: GUESS(low)
+// DistanceCallback, kPlayerDistanceActive: GUESS(low)
 #pragma once
 
 #include <cstdint>
 
+#include "NiTimeController_ef7cf0.h"
+
 class NiAVObject;
 
-class NiTimeController
-{
-public:
-    NiTimeController();
-    virtual ~NiTimeController();
-
-    std::uint8_t  unk08[0x8];
-    // 10
-    std::uint16_t flags;
-    std::uint8_t  unk12[0x36];
-};
 static_assert(0x48 == sizeof(NiTimeController), "the base controller ends where the distance values start");
 
 class BSPlayerDistanceCheckController : public NiTimeController

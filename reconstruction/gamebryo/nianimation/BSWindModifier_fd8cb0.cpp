@@ -5,8 +5,7 @@
 // Adapted bodies: none
 #include "BSWindModifier_fd8cb0.h"
 
-
 BSWindModifier::BSWindModifier() : strength(1.0f)
 {
-    order = 0xFA0;
+    order = ORDER::kForce;
 }

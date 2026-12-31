@@ -2,6 +2,7 @@
 // Code origin: body adapted from the sibling function below; the base constructor and offsets checked against the listing
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Sibling source: fo4-private@1b765c70 src/Game/AI/BSSimpleScaleController.cpp:30
+// BSSimpleScaleController::BSSimpleScaleController: SIBLING(fo4-private@1b765c70, author-permission)
 // 0x7383f0 BSSimpleScaleController::BSSimpleScaleController
 #include "BSSimpleScaleController_7383f0.h"
 

@@ -1,4 +1,4 @@
-// Source exposure: mixed (pinned image and cited public declarations).
+// Source exposure: mixed (CrashLogger PDB names through gamebryo/nimain/NiRTTI_805e0.h; pinned image and cited public declarations).
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Code origin: original implementation and partial layouts from the pinned accesses and cited declarations.
 // NiLookAtController: EXE_RTTI
@@ -7,14 +7,9 @@
 #pragma once
 
 #include "NiSingleInterpController_f62ff0.h"
+#include "../nimain/NiRTTI_805e0.h"
 
 // NiRTTI, NiRTTI::name, ::baseRTTI, NiRTTI_NiAVObject: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-class NiRTTI
-{
-public:
-    const char* name;
-    const NiRTTI* baseRTTI;
-};
 extern NiRTTI NiRTTI_NiAVObject;
 
 class NiLookAtController : public NiTimeController

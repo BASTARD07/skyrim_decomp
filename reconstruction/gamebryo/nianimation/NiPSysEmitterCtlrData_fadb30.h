@@ -1,13 +1,15 @@
-// Source exposure: mixed (CrashLogger PDB names; compared function from the pinned image).
+// Source exposure: mixed (community declarations through gamebryo/nianimation/NiInterpolator.h; CrashLogger PDB names; compared function from the pinned image).
 // Code origin: original, from the pinned image listing; class and method names from the CrashLogger PDB.
 // SPDX-License-Identifier: CC0-1.0
 // NiPSysEmitterCtlrData, NiPSysEmitterCtlrData::dtor_deleting, NiObject, NiRefObject, NiRefObject::ms_totalObjects: CRASHLOGGER_PDB(59818@2026.10.24)
-// KeyDeleteFn, GetDeleteFunction, g_keyDeleteFunctions, unk08, birthRateKeyCount, unk14, birthRateKeys, birthRateKeyType, unk24, activeKeyCount, unk2C, activeKeys, activeKeyType, unk3C: GUESS(low)
+// KeyDeleteFn, GetDeleteFunction, g_keyDeleteFunctions, birthRateKeyCount, unk14, birthRateKeys, birthRateKeyType, unk24, activeKeyCount, unk2C, activeKeys, activeKeyType, unk3C: GUESS(low)
+// Adapted bodies: none in this file. Reference counting is in gamebryo/nianimation/NiInterpolator.h, credited there.
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
-#include <intrin.h>
+
+#include "NiInterpolator.h"
 
 using KeyDeleteFn = void (*)(void*);
 
@@ -18,26 +20,8 @@ inline KeyDeleteFn GetDeleteFunction(std::int32_t a_content, std::int32_t a_keyT
     return g_keyDeleteFunctions[a_content][a_keyType];
 }
 
-class NiRefObject
-{
-public:
-    virtual ~NiRefObject()
-    {
-        // Atomically decrement the global NiRefObject instance counter on destruction.
-        _InterlockedDecrement(&ms_totalObjects);
-    }
-
-    static long ms_totalObjects;
-
-    std::uint8_t unk08[0x08];  // 0x08
-};
 static_assert(sizeof(NiRefObject) == 0x10, "NiRefObject size");
 
-class NiObject : public NiRefObject
-{
-public:
-    ~NiObject() override {}
-};
 static_assert(sizeof(NiObject) == 0x10, "NiObject size");
 
 class NiPSysEmitterCtlrData : public NiObject

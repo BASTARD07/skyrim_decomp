@@ -4,19 +4,11 @@
 // NiBlendQuaternionInterpolator: EXE_RTTI
 // LoadBinary, SaveBinary: COMMUNITY(meh321/AddressLibraryDatabase@0379cb6, permission)
 // CopyMembers, SupportsBlendValue, value, valid: GUESS(low)
+// NiQuaternion, w, x, y, z: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 #pragma once
 
 #include "NiBlendInterpolator.h"
-
-// NiQuaternion, w, x, y, z: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-class NiQuaternion
-{
-public:
-    float w;
-    float x;
-    float y;
-    float z;
-};
+#include "../nimain/NiQuaternion_ef9410.h"
 
 class NiBlendQuaternionInterpolator : public NiBlendInterpolator
 {
