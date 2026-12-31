@@ -5,7 +5,7 @@
 // NiExtraData, NiExtraData::name, NiExtraData::SetName, MemoryManager, Allocate: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // Create: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // BSFurnitureMarkerNode::markers: CRASHLOGGER_PDB(59818@2026.10.24)
-// MarkerArrayHead, MarkerArrayTail, MarkerArray, first, second, block, room, unk0C, count, unk04, unk08, g_fixedString332e398, g_fixedString331d820: GUESS(low)
+// MarkerArrayHead, MarkerArrayTail, MarkerArray, first, second, block, room, unk0C, count, unk04, g_fixedString332e398, g_fixedString331d820: GUESS(low)
 // BSFixedString: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); declared and labelled in the included bscore/BSFixedString.h
 #pragma once
 
@@ -14,18 +14,8 @@
 
 #include "bscore/MemoryManager.h"
 #include "../../bscore/BSFixedString.h"
+#include "NiExtraData_ef9840.h"
 
-class NiExtraData
-{
-public:
-    NiExtraData();
-    virtual ~NiExtraData();
-
-    void SetName(const BSFixedString& a_name);
-
-    std::uint64_t unk08;  // 08
-    BSFixedString name;   // 10
-};
 static_assert(sizeof(NiExtraData) == 0x18, "NiExtraData size");
 
 // Allocator and capacity half of the marker array; built out of line.

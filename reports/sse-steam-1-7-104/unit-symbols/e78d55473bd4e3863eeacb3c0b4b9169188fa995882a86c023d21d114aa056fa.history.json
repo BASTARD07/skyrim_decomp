@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/e78d55473bd4e3863eeacb3c0b4b9169188fa995882a86c023d21d114aa056fa.json",
+  "versions": [
+    {
+      "sha256": "e78d55473bd4e3863eeacb3c0b4b9169188fa995882a86c023d21d114aa056fa",
+      "base": null,
+      "added": [
+        "??_GBSMultiBoundSphere@@UEAAPEAXI@Z",
+        "??_7NiRefObject@@6B@",
+        "??3@YAXPEAX_K@Z",
+        "?ms_totalObjects@NiRefObject@@2JC"
+      ]
+    }
+  ]
+}

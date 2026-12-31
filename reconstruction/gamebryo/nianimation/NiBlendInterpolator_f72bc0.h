@@ -1,4 +1,4 @@
-// Source exposure: mixed (pinned image and cited public declarations).
+// Source exposure: mixed (CrashLogger PDB layout and sibling declaration through gamebryo/nimain/NiQuaternion_ef8d30.h; pinned image and cited public declarations).
 // Code origin: original reconstruction from the pinned blend and spline code.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // NiBlendInterpolator: STANDIN EXE_RTTI
@@ -8,13 +8,8 @@
 #pragma once
 
 #include "bssystem/NiStream_19e930.h"
-
-struct NiPoint3
-{
-    float x;
-    float y;
-    float z;
-};
+#include "../nimain/NiPoint3_fe54f0.h"
+#include "../nimain/NiQuaternion_ef8d30.h"
 
 struct NiColorA
 {
@@ -22,14 +17,6 @@ struct NiColorA
     float green;
     float blue;
     float alpha;
-};
-
-struct NiQuaternion
-{
-    float w;
-    float x;
-    float y;
-    float z;
 };
 
 // The update methods occupy consecutive slots in the input interpolator.

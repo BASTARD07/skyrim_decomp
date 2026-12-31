@@ -10,12 +10,12 @@
   "review_date": "2026-12-31",
   "review_kind": "full",
   "review_record_schema": 3,
-  "review_sha256": "9636acee40c7df0d40234e704064ad928241bbf3190b67af13046553c77c5400",
-  "review_task_id": "pr-bot-7513-f7c18534",
+  "review_sha256": "cdd949c8bf9bc7da6bcd4be51585e032a9919f80f2098f76331a482c5d404fa2",
+  "review_task_id": "pr-bot-8218-be266830",
   "reviewer_model": "gemini-4-neon-high",
   "rva": 16427408,
   "size": 1108,
-  "source_digest": "b73be5a3e3c0253ad3b628e4e1f3a0daef1251deac34c05356d90fd8160bb7f0",
+  "source_digest": "5c10b3c04b2820607eaac0179148382bc2cefebbccfb1681cd0342ce62294379",
   "source_digest_method": "tu-sha256-v2",
   "verdict": "approve"
 }

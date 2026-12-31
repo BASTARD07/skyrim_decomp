@@ -106989,6 +106989,7 @@ integrated source (`docs/verification.md`, "Stale acceptances and delta reviews"
 | `unmapped/support/Owner141e7f0_141e7f0` | `Function141e7f0` (GUESS) | `sse-steam-1-7-104` / `0x141e7f0` / 8 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x141e7f0.json` | matched | full | - |
 | `unmapped/support/Listener141eae0_141eae0` | `Function141eae0` (GUESS) | `sse-steam-1-7-104` / `0x141eae0` / 88 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x141eae0.json` | matched | full | - |
 | `unmapped/support/Obj141f3c0` | `Function141f3c0` (GUESS) | `sse-steam-1-7-104` / `0x141f3c0` / 281 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x141f3c0.json` | matched | full | - |
+| `unmapped/support/FreeFunction_141f4e0` | `Function141f4e0` (GUESS) | `sse-steam-1-7-104` / `0x141f4e0` / 681 | `msvc-19.16.27054-o2-gs` | `reports/sse-steam-1-7-104/0x141f4e0.json` | matched | full | - |
 | `unmapped/support/Obj141f790` | `Function141f790` (GUESS) | `sse-steam-1-7-104` / `0x141f790` / 82 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x141f790.json` | matched | full | - |
 | `unmapped/leaves/VirtualTail141fa90` | `VirtualTail141fa90::Dispatch` (GUESS) | `sse-steam-1-7-104` / `0x141fa90` / 14 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x141fa90.json` | matched | family | open |
 | `unmapped/support/Channel141faa0` | `Function141faa0` (GUESS) | `sse-steam-1-7-104` / `0x141faa0` / 404 | `msvc-19.16.27054-o2-gs` | `reports/sse-steam-1-7-104/0x141faa0.json` | matched | full | - |

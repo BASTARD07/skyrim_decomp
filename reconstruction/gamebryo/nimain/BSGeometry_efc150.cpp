@@ -1,4 +1,4 @@
-// Source exposure: mixed (community declarations; CrashLogger PDB names; the pinned image listing).
+// Source exposure: mixed (CrashLogger PDB layout and community declarations through bssystem/NiBinaryStream.h; community declarations; CrashLogger PDB names; the pinned image listing).
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Code origin: original reconstruction from pinned-image observations and community headers.
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
@@ -22,6 +22,6 @@ void BSGeometry::LoadBinary(NiStream& a_stream)
     {
         std::uint32_t componentSize = sizeof(vertexDesc);
         NiBinaryStream* input = a_stream.iStr;
-        input->absoluteCurrentPos += input->readFn(input, &vertexDesc, sizeof(vertexDesc), &componentSize, 1);
+        input->_absoluteCurrentPos += input->_readFn(input, &vertexDesc, sizeof(vertexDesc), &componentSize, 1);
     }
 }

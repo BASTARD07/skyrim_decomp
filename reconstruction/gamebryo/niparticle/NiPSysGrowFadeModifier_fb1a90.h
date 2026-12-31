@@ -1,28 +1,17 @@
-// Source exposure: mixed (the pinned image listing; cited public and symbol declarations).
+// Source exposure: mixed (community declarations and CrashLogger PDB layout through gamebryo/niparticle/NiPSysModifier_fa12b0.h; the pinned image listing; cited public and symbol declarations).
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // NiPSysGrowFadeModifier, NiPSysGrowFadeModifier::NiPSysGrowFadeModifier: CRASHLOGGER_PDB(59818@2026.10.24)
 // NiPSysModifier, NiPSysModifier::~NiPSysModifier: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // NiPSysModifier::NiPSysModifier: OBSERVED
 // m_fGrowTime, m_usGrowGeneration, m_fFadeTime, m_usFadeGeneration, m_fBaseScale: SYMBOLS(fo4-pdb) OBSERVED
-// unk08, unk10, unk18, unk20, unk28: GUESS(low)
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
 
-class NiPSysModifier
-{
-public:
-    NiPSysModifier();
-    virtual ~NiPSysModifier();
+#include "NiPSysModifier_fa12b0.h"
 
-    std::uint64_t unk08;  // 08
-    std::uint64_t unk10;  // 10
-    std::uint64_t unk18;  // 18
-    std::uint64_t unk20;  // 20
-    std::uint64_t unk28;  // 28
-};
 static_assert(sizeof(NiPSysModifier) == 0x30, "NiPSysModifier size");
 
 class NiPSysGrowFadeModifier : public NiPSysModifier

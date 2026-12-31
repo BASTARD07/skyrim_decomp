@@ -6,19 +6,13 @@
 // Adapted bodies: none
 #include "NiBSplineTransformInterpolator_f7b380.h"
 
-// One typed read through the stream's function table; the width starts at the element size.
-template <class T>
-static inline void ReadValue(NiBinaryStream* binary, T* value)
-{
-    std::uint32_t size = sizeof(T);
-    binary->_absoluteCurrentPos += binary->_readFn(binary, value, sizeof(T), &size, 1);
-}
+#include "../nimain/NiStreamValue.h"
 
 void NiBSplineTransformInterpolator::LoadBinary(NiStream& stream)
 {
     NiBSplineInterpolator::LoadBinary(stream);
     value.LoadBinary(stream);
-    ReadValue(stream.iStr, &translationHandle);
-    ReadValue(stream.iStr, &rotationHandle);
-    ReadValue(stream.iStr, &scaleHandle);
+    NiStreamValue::Read(stream.iStr, translationHandle);
+    NiStreamValue::Read(stream.iStr, rotationHandle);
+    NiStreamValue::Read(stream.iStr, scaleHandle);
 }

@@ -121,6 +121,11 @@ single forms (#5827):
   null is not such a getter, with or without an argument, even where it otherwise returns a member's address. A chain
   of two such steps (`GetShape(GetCollidable(body))`) is allowed, also where the caller cannot reach either test.
   A helper made for the one function, and the same test written in that function, are still refused (#7335).
+- A general member or inline helper may check its own argument, also where this caller cannot reach the check, if the
+  check has a reason outside this caller: another caller can pass a value the check refuses (null, for example), or the
+  helper's own recorded body has the check. A twin class is written with the same source as its recorded twin, not a
+  copy shaped for one function. A check this caller cannot reach is still refused when written in the open, or in a
+  helper made for the one function. The count helper and getter rules above are unchanged (#7517).
 
 Human idioms of the code's era are not fakes: `*dst++ = *src++`, `while (--n)`, one `goto fail`
 cleanup label, a long `switch`, `x = y = 0` for related state, a bug the original shipped (R36).

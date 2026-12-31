@@ -1,29 +1,14 @@
-// Source exposure: mixed (pinned image and cited public declarations).
+// Source exposure: mixed (CrashLogger PDB names through gamebryo/nimain/NiPoint3_edbd10.h; pinned image and cited public declarations).
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Code origin: original partial declarations based on measured fields and cited interfaces.
 // NiBSplineTransformInterpolator: EXE_RTTI
 // CopyMembers, GetChannelComponentCount, GetChannelDegree, GetChannelHandle, SetChannelHandle, value, translationHandle, rotationHandle, scaleHandle: GUESS(low)
+// NiPoint3, NiPoint3::x, ::y, ::z, NiQuaternion, NiQuaternion::w, ::x, ::y, ::z: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 #pragma once
 
 #include "NiBSplineInterpolator.h"
-
-// NiPoint3, NiPoint3::x, ::y, ::z, NiQuaternion, NiQuaternion::w, ::x, ::y, ::z: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-class NiPoint3
-{
-public:
-    float x;
-    float y;
-    float z;
-};
-
-class NiQuaternion
-{
-public:
-    float w;
-    float x;
-    float y;
-    float z;
-};
+#include "../nimain/NiPoint3_edbd10.h"
+#include "../nimain/NiQuaternion_ef9410.h"
 
 // NiQuatTransform: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // translation, rotation, scale: GUESS(low); component types follow their measured layout.

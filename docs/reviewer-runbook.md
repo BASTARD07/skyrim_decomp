@@ -119,6 +119,12 @@ blocks; list what you find as `naming_findings` and still approve.
      and returns null is not such a getter, with or without an argument. A chain of two such steps is allowed, also
      where the caller cannot reach either test. A helper made for the one function, and the same test written in that
      function, are still a reject (`docs/code-rules.md`; #7335);
+   - exception: a general member or inline helper may check its own argument, also where this caller cannot reach the
+     check, if the check has a reason outside this caller: another caller can pass a value the check refuses (null, for
+     example), or the helper's own recorded body has the check. A twin class is written with the same source as its
+     recorded twin, not a copy shaped for one function. A check this caller cannot reach is still a reject when written
+     in the open, or in a helper made for the one function. The count helper and getter rules above are unchanged
+     (`docs/code-rules.md`; #7517);
    - named unknown members (for example `std::uint64_t unk10;`) at their offsets are acceptable for
      regions the reviewed function does not access. Reject only when a field the function reads or
      writes is hidden in opaque storage, a byte array or filler, or when one big array stands in for

@@ -1,0 +1,45 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "??0NiInterpController@@QEAA@XZ": {
+      "rva": 16120320,
+      "size": 42
+    },
+    "??0NiTimeController@@QEAA@XZ": {
+      "rva": 15696432,
+      "size": null
+    },
+    "??_7NiInterpController@@6B@": {
+      "rva": 27603360,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "??0NiInterpController@@QEAA@XZ",
+        "rva": "0xf5fa00",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??0NiTimeController@@QEAA@XZ",
+        "rva": "0xef8230",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??_7NiInterpController@@6B@",
+        "rva": "0x1a531a0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

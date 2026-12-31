@@ -27,7 +27,7 @@
           "/Ireconstruction",
           "/showIncludes"
         ],
-        "object_sha256": "59a9a3a096ec267dc0ff7327d624384b619fa3af12ed963f3726a1e1e8e19270",
+        "object_sha256": "7c72b221bf752347724b1c57630dbcc0c6670dc9dcd968a23dfef475d655926f",
         "opened_equals_closure": true,
         "repository_files_opened": [
           "reconstruction/bssystem/NiStream_19e930.h",
@@ -35,13 +35,15 @@
           "reconstruction/gamebryo/nianimation/NiBSplineTransformInterpolator_f7b380.cpp",
           "reconstruction/gamebryo/nianimation/NiBSplineTransformInterpolator_f7b380.h",
           "reconstruction/gamebryo/nianimation/NiInterpolator.h",
-          "reconstruction/gamebryo/nimain/NiPoint3_2dfa60.h"
+          "reconstruction/gamebryo/nimain/NiPoint3_2dfa60.h",
+          "reconstruction/gamebryo/nimain/NiQuaternion_ef8d30.h",
+          "reconstruction/gamebryo/nimain/NiStreamValue.h"
         ]
       }
     }
   },
   "ci_confirmation": {
-    "base_sha": "b149019da843f28ae3be863ade4f5bec2cb62fac",
+    "base_sha": "4ac2ce96242b2a9a9824fd630a7dd6dc8c4c7484",
     "build_id": "sse-steam-1-7-104",
     "compiler_pins_sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf",
     "conclusion": "success",
@@ -52,7 +54,7 @@
       "machine": "homelab-podman",
       "os": "linux"
     },
-    "head_sha": "2feaaa2994fdce5fe158c79a17fac578e2b0716f",
+    "head_sha": "be2668301e980efbfb954feca3fff9e6a8d225df",
     "host_id": "github-windows-native",
     "job": "hash",
     "kind": "pr-check-hash",
@@ -65,10 +67,10 @@
     "recipe_sha256": "b1119bb6d7e96bcd776dd4e4ac598fb74441d25e055ecd1c733a71482655bcfc",
     "result": "hash-match",
     "run_attempt": 1,
-    "run_id": 52894241581,
+    "run_id": 53034741285,
     "rva": "0xf7b380",
     "schema": 2,
-    "source_sha256": "65fa74cd8406125dd8808d28c55e1b340556b48d45f9ecdfbd9707b431163fa8",
+    "source_sha256": "1340c8a7bf4e17631d8fde98e43c2de0edb1d5f1acc395ae94bb26bbaa6fdd39",
     "status": "pass",
     "symbols": [
       "?LoadBinary@NiBSplineTransformInterpolator@@UEAAXAEAVNiStream@@@Z"
@@ -86,6 +88,14 @@
   },
   "function_id": "sse-steam-1-7-104-0xf7b380",
   "match_record_schema": 2,
+  "matchers": [
+    {
+      "handle": "awarebayes"
+    },
+    {
+      "handle": "staff-member"
+    }
+  ],
   "notes": [
     "Second host: the pr-check hash job (target-hash commitments, no game bytes in CI); the first host's comparator report is verbatim."
   ],
@@ -103,7 +113,7 @@
         "candidate": {
           "code_section_sha256": "634601dd1580c711c5f1cf19ed55308c5463357c541713a0f69dd7787f2d6775",
           "code_sections": 1,
-          "object_sha256": "59a9a3a096ec267dc0ff7327d624384b619fa3af12ed963f3726a1e1e8e19270"
+          "object_sha256": "7c72b221bf752347724b1c57630dbcc0c6670dc9dcd968a23dfef475d655926f"
         },
         "comparator": {
           "source_sha256": "6bf71d89b21ea1da2659302269501becec45984942f017f52a1b71d339d08e46",
@@ -167,7 +177,7 @@
         "result": "pass",
         "source": {
           "path": "reconstruction/gamebryo/nianimation/NiBSplineTransformInterpolator_f7b380.cpp",
-          "source_revision": "65fa74cd8406125dd8808d28c55e1b340556b48d45f9ecdfbd9707b431163fa8"
+          "source_revision": "1340c8a7bf4e17631d8fde98e43c2de0edb1d5f1acc395ae94bb26bbaa6fdd39"
         },
         "symbol_map_sha256": "c448808b1f99ea0838ace8c3ceba51a803cd53d745a31c0fe17289017de25e1d",
         "target": {
@@ -180,7 +190,7 @@
   ],
   "source": {
     "compiled": "reconstruction/gamebryo/nianimation/NiBSplineTransformInterpolator_f7b380.cpp",
-    "digest": "65fa74cd8406125dd8808d28c55e1b340556b48d45f9ecdfbd9707b431163fa8",
+    "digest": "1340c8a7bf4e17631d8fde98e43c2de0edb1d5f1acc395ae94bb26bbaa6fdd39",
     "digest_method": "tu-sha256-v2",
     "translation_unit": [
       "reconstruction/bssystem/NiStream_19e930.h",
@@ -188,10 +198,12 @@
       "reconstruction/gamebryo/nianimation/NiBSplineTransformInterpolator_f7b380.cpp",
       "reconstruction/gamebryo/nianimation/NiBSplineTransformInterpolator_f7b380.h",
       "reconstruction/gamebryo/nianimation/NiInterpolator.h",
-      "reconstruction/gamebryo/nimain/NiPoint3_2dfa60.h"
+      "reconstruction/gamebryo/nimain/NiPoint3_2dfa60.h",
+      "reconstruction/gamebryo/nimain/NiQuaternion_ef8d30.h",
+      "reconstruction/gamebryo/nimain/NiStreamValue.h"
     ]
   },
-  "submitter": "staff-member",
+  "submitter": "awarebayes",
   "symbol_map": {
     "path": "reports/sse-steam-1-7-104/unit-symbols/c448808b1f99ea0838ace8c3ceba51a803cd53d745a31c0fe17289017de25e1d.json",
     "sha256": "c448808b1f99ea0838ace8c3ceba51a803cd53d745a31c0fe17289017de25e1d"

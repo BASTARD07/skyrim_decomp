@@ -1,36 +1,17 @@
-// Source exposure: binary-analysis.
+// Source exposure: mixed (pinned image, CrashLogger PDB names and community headers).
 // Code origin: original reconstruction from pinned-image observations.
 // SPDX-License-Identifier: CC0-1.0
 // NiRefObject, NiObject, BSMultiBoundShape, BSMultiBoundSphere: STANDIN CRASHLOGGER_PDB(59818@2026.10.24)
 // NiRefObject::DeleteThis, NiRefObject::ms_totalObjects: CRASHLOGGER_PDB(59818@2026.10.24)
-// NiRefObject::refCount, NiRefObject::unk0C, BSMultiBoundShape::unk10, BSMultiBoundShape::unk14, BSMultiBoundSphere::centerX, BSMultiBoundSphere::centerY, BSMultiBoundSphere::centerZ, BSMultiBoundSphere::radius: GUESS(low)
+// BSMultiBoundShape::unk10, BSMultiBoundShape::unk14, BSMultiBoundSphere::centerX, BSMultiBoundSphere::centerY, BSMultiBoundSphere::centerZ, BSMultiBoundSphere::radius: GUESS(low)
+// Adapted bodies: none in this file. Reference counting is in gamebryo/nianimation/NiInterpolator.h, credited there.
 #pragma once
 
 #include <cstdint>
-#include <intrin.h>
 
-class NiRefObject
-{
-public:
-    virtual ~NiRefObject()
-    {
-        // atomic decrement of global live object counter on destruction
-        _InterlockedDecrement(&ms_totalObjects);
-    }
-    virtual void DeleteThis();
+#include "../nianimation/NiInterpolator.h"
 
-    static long ms_totalObjects;
-
-    long refCount;
-    std::uint32_t unk0C;
-};
 static_assert(sizeof(NiRefObject) == 0x10, "NiRefObject size");
-
-class NiObject : public NiRefObject
-{
-public:
-    ~NiObject() override = default;
-};
 
 class BSMultiBoundShape : public NiObject
 {

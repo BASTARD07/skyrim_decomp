@@ -1,4 +1,4 @@
-// Source exposure: mixed (pinned-image observations and labelled naming/declaration sources).
+// Source exposure: mixed (CrashLogger PDB layout and community declarations through bssystem/NiBinaryStream.h; pinned-image observations and labelled naming/declaration sources).
 // Code origin: original handwritten implementation from pinned-image observations.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // NiStream, NiBinaryStream, iStr, _absoluteCurrentPos, _readFn: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
@@ -8,14 +8,7 @@
 #include <cstdint>
 #include <cstddef>
 
-class NiBinaryStream
-{
-public:
-    void* unknown00;
-    std::uint32_t _absoluteCurrentPos;
-    std::uint32_t unknown0C;
-    std::uint32_t (*_readFn)(NiBinaryStream*, void*, std::uint32_t, std::uint32_t*, std::uint32_t);
-};
+#include "../../bssystem/NiBinaryStream.h"
 
 class NiStream
 {
