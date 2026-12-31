@@ -1,0 +1,210 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "__CxxFrameHandler3": {
+      "rva": 22714324,
+      "size": null
+    },
+    "??$?0PEBD@?$DocumentRequestBase@V?$UniquePtr@VResponseSink@@@bnet@@@@QEAA@AEBU?$RequestSettings@PEBD@@$$QEAV?$UniquePtr@V?$Callback@V?$UniquePtr@VResponseSink@@@bnet@@VHttpResponseInfo@2@@bnet@@@bnet@@@Z": {
+      "rva": 20410400,
+      "size": 515
+    },
+    "??0ServiceRequestBase_13d3800@@QEAA@PEBDG0I_N11@Z": {
+      "rva": 20789248,
+      "size": null
+    },
+    "??_7?$ServiceRequest@V?$Callback@V?$UniquePtr@VResponseSink@@@bnet@@VHttpResponseInfo@2@@bnet@@@@6B@": {
+      "rva": 28293136,
+      "size": null
+    },
+    "??0RequestContent@@QEAA@XZ": {
+      "rva": 19922624,
+      "size": null
+    },
+    "?gText1b0d650@@3QB_WB": {
+      "rva": 28366416,
+      "size": null
+    },
+    "?gText1af2028@@3QB_WB": {
+      "rva": 28254248,
+      "size": null
+    },
+    "?SetHeader@ServiceRequestBase_13d3800@@QEAAXPEB_WAEBQEB_W@Z": {
+      "rva": 20223808,
+      "size": null
+    },
+    "??_7?$DocumentRequestBase@V?$UniquePtr@VResponseSink@@@bnet@@@@6B@": {
+      "rva": 28293272,
+      "size": null
+    },
+    "?AddHeaders@ServiceRequestBase_13d3800@@QEAAXAEBVHeaderList13772d0@@@Z": {
+      "rva": 20790624,
+      "size": null
+    },
+    "?HideRequestValue@ServiceRequestBase_13d3800@@QEAAXPEBD@Z": {
+      "rva": 20792112,
+      "size": null
+    },
+    "?HideRequestList@ServiceRequestBase_13d3800@@QEAAXPEBD@Z": {
+      "rva": 20791760,
+      "size": null
+    },
+    "?HideResponseValue@ServiceRequestBase_13d3800@@QEAAXPEBD@Z": {
+      "rva": 20792816,
+      "size": null
+    },
+    "?HideResponseList@ServiceRequestBase_13d3800@@QEAAXPEBD@Z": {
+      "rva": 20792464,
+      "size": null
+    },
+    "??1?$ServiceRequest@V?$Callback@V?$UniquePtr@VResponseSink@@@bnet@@VHttpResponseInfo@2@@bnet@@@@UEAA@XZ": {
+      "rva": 20416896,
+      "size": null
+    },
+    "??1ServiceRequestBase_13d3800@@UEAA@XZ": {
+      "rva": 20087744,
+      "size": null
+    },
+    "??1RequestContent@@QEAA@XZ": {
+      "rva": 19445248,
+      "size": null
+    },
+    "??1?$UniquePtr@V?$Callback@V?$UniquePtr@VResponseSink@@@bnet@@VHttpResponseInfo@2@@bnet@@@bnet@@QEAA@XZ": {
+      "rva": 20417376,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "__CxxFrameHandler3",
+        "rva": "0x15a97d4",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??$?0PEBD@?$DocumentRequestBase@V?$UniquePtr@VResponseSink@@@bnet@@@@QEAA@AEBU?$RequestSettings@PEBD@@$$QEAV?$UniquePtr@V?$Callback@V?$UniquePtr@VResponseSink@@@bnet@@VHttpResponseInfo@2@@bnet@@@bnet@@@Z",
+        "rva": "0x1377020",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??0ServiceRequestBase_13d3800@@QEAA@PEBDG0I_N11@Z",
+        "rva": "0x13d3800",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??_7?$ServiceRequest@V?$Callback@V?$UniquePtr@VResponseSink@@@bnet@@VHttpResponseInfo@2@@bnet@@@@6B@",
+        "rva": "0x1afb810",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??0RequestContent@@QEAA@XZ",
+        "rva": "0x12ffec0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?gText1b0d650@@3QB_WB",
+        "rva": "0x1b0d650",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?gText1af2028@@3QB_WB",
+        "rva": "0x1af2028",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?SetHeader@ServiceRequestBase_13d3800@@QEAAXPEB_WAEBQEB_W@Z",
+        "rva": "0x1349740",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??_7?$DocumentRequestBase@V?$UniquePtr@VResponseSink@@@bnet@@@@6B@",
+        "rva": "0x1afb898",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?AddHeaders@ServiceRequestBase_13d3800@@QEAAXAEBVHeaderList13772d0@@@Z",
+        "rva": "0x13d3d60",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?HideRequestValue@ServiceRequestBase_13d3800@@QEAAXPEBD@Z",
+        "rva": "0x13d4330",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?HideRequestList@ServiceRequestBase_13d3800@@QEAAXPEBD@Z",
+        "rva": "0x13d41d0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?HideResponseValue@ServiceRequestBase_13d3800@@QEAAXPEBD@Z",
+        "rva": "0x13d45f0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?HideResponseList@ServiceRequestBase_13d3800@@QEAAXPEBD@Z",
+        "rva": "0x13d4490",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??1?$ServiceRequest@V?$Callback@V?$UniquePtr@VResponseSink@@@bnet@@VHttpResponseInfo@2@@bnet@@@@UEAA@XZ",
+        "rva": "0x1378980",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??1ServiceRequestBase_13d3800@@UEAA@XZ",
+        "rva": "0x13283c0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??1RequestContent@@QEAA@XZ",
+        "rva": "0x128b600",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??1?$UniquePtr@V?$Callback@V?$UniquePtr@VResponseSink@@@bnet@@VHttpResponseInfo@2@@bnet@@@bnet@@QEAA@XZ",
+        "rva": "0x1378b60",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

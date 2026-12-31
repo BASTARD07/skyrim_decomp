@@ -18,7 +18,7 @@
 #include <vector>
 
 #include "FixedVector1281c90.h"
-#include "FreeFunction_12e1aa0.h"
+#include "UniquePtr.h"
 #include "ServiceRequest_134aa20.h"
 
 class Session;

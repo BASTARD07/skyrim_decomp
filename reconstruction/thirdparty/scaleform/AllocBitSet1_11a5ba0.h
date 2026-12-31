@@ -2,11 +2,14 @@
 // Code origin: adapted from the sibling decompilation; adapted bodies are named in the .cpp.
 // SPDX-License-Identifier: CC0-1.0
 // AllocBitSet1_11a5ba0::Free, Free, Push, Merge, GetBitSet, SetSize: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); body and declarations adapted from the file named in the .cpp; where the sibling only has an address, the name is chosen here
+// FreeBin_1191880: from FreeBin_1191880.h, labelled there
 // FreeNode_11a5ba0, Segment_11a5ba0, FreeBin_11a5ba0, AllocBitSet1_11a5ba0, prev, next, segment, shortSize, longSize, dataSize, data, node, shift, left, right, seg, ptr, size, words, index, IsUsed, ClearBit, block, blocks, bytes, end, kBinSize, minAlignShift, bin, start, nextAdj, bitSet, unk00, unk08, unk1C: GUESS(low); frees a block of the allocator
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
+
+#include "FreeBin_1191880.h"
 
 struct Segment_11a5ba0;
 
@@ -29,11 +32,12 @@ struct Segment_11a5ba0
     std::uint8_t* data;         // 38
 };
 
-class FreeBin_11a5ba0
+// The free blocks of a heap, with the two functions that the allocator calls.
+class FreeBin_11a5ba0 : public FreeBin_1191880
 {
 public:
     void Push(FreeNode_11a5ba0* node);  // callee at 0x11920a0
-    void Merge(FreeNode_11a5ba0* node, std::size_t shift, bool left, bool right);  // callee at 0x11916c0
+    void Merge(FreeNode_11a5ba0* node, std::size_t shift, bool left, bool right);  // compared: 0x11916c0, in FreeBin_11a5ba0_11916c0.cpp
 };
 
 // Partial view of the one-bit allocator.
@@ -42,16 +46,7 @@ class AllocBitSet1_11a5ba0
 public:
     void Free(Segment_11a5ba0* seg, void* ptr, std::size_t size);
 
-private:
-    static std::uint32_t* GetBitSet(Segment_11a5ba0* seg)
-    {
-        return static_cast<std::uint32_t*>(static_cast<void*>(seg + 1));
-    }
-    static bool IsUsed(const std::uint32_t* words, std::size_t index)
-    {
-        return (words[index >> 5] & (1u << (index & 31))) != 0;
-    }
-    static void ClearBit(std::uint32_t* words, std::size_t index) { words[index >> 5] &= ~(1u << (index & 31)); }
+    // Writes the size of a free block to its start and to its end.
     static void SetSize(void* block, std::size_t blocks, std::size_t shift)
     {
         std::size_t       bytes = blocks << shift;
@@ -65,6 +60,16 @@ private:
         }
     }
 
+private:
+    static std::uint32_t* GetBitSet(Segment_11a5ba0* seg)
+    {
+        return static_cast<std::uint32_t*>(static_cast<void*>(seg + 1));
+    }
+    static bool IsUsed(const std::uint32_t* words, std::size_t index)
+    {
+        return (words[index >> 5] & (1u << (index & 31))) != 0;
+    }
+    static void ClearBit(std::uint32_t* words, std::size_t index) { words[index >> 5] &= ~(1u << (index & 31)); }
     static constexpr std::uint32_t kBinSize = 64;
 
     std::size_t     minAlignShift;  // 00

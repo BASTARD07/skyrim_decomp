@@ -3,7 +3,10 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // GarbageCollector_64e070, GarbageCollection_64e070, garbageCollection, lock, animations, queuedFiles, cloneReservers, navMeshes: CRASHLOGGER_PDB(59818@2026.10.24); partial views, the member names as in skyrim_shared/world/GarbageCollector.h
 // BSAnimationGraphManager_64e070, QueuedFile_64e070, BSCloneReserver_64e070, NavMesh_64e070: CRASHLOGGER_PDB(59818@2026.10.24) STANDIN
-// refCount, unk00, unk20, unk08: GUESS(low)
+// refCount, unk00, unk20, unk08, unk68, Function64e180, a_child: GUESS(low)
+// NiPointer: from unmapped/support/NiPointer.h, labelled there
+// NiAVObject: from skyrim_shared/actors/PlayerCharacter_6b2330.h, labelled there
+// actorNodes: from GarbageCollector.h, labelled there
 // GraphManagerPointer_64e070, NavMeshPointer_64e070, FilePointer_64e070, Attach, ptr: GUESS(low)
 // AddAnimations, AddNavMesh, AddQueuedFile, AddCloneReserver, a_animations, a_navMesh, a_file, a_reserver: GUESS(low)
 // CollectionLock_64e070: GUESS(low)
@@ -18,6 +21,10 @@
 #include <cstddef>
 #include <cstdint>
 #include <intrin.h>
+
+#include "../../unmapped/support/NiPointer.h"
+
+class NiAVObject;
 
 // Partial view of BSAnimationGraphManager_64e070: the shared count.
 struct BSAnimationGraphManager_64e070
@@ -98,7 +105,8 @@ struct FilePointer_64e070
 class CollectionLock_64e070 : public BSSpinLock
 {
 public:
-    // noexcept: a spin lock acquire only spins and yields, so it cannot throw (declared the same way in the merged SkyrimVM_9d7450)
+    // noexcept: the memory context is live across Lock and the later array append has a cleanup state.
+    // Taking the lock only spins and yields, so it cannot throw.
     void Lock(std::uint32_t a_pauses = 0) noexcept;  // callee at 0x1B4D80
 };
 
@@ -107,11 +115,14 @@ struct GarbageCollection_64e070
 {
     CollectionLock_64e070                                                       lock;            // 00
     BSTArray<GraphManagerPointer_64e070, BSTArrayHeapAllocator>                 animations;      // 08
-    std::uint64_t                                                               unk20[15];       // 20
+    std::uint64_t                                                               unk20[6];        // 20
+    BSTArray<NiPointer<NiAVObject>, BSTArrayHeapAllocator>                      actorNodes;      // 50
+    std::uint64_t                                                               unk68[6];        // 68
     BSTArray<FilePointer_64e070<QueuedFile_64e070>, BSTArrayHeapAllocator>      queuedFiles;     // 98
     BSTArray<FilePointer_64e070<BSCloneReserver_64e070>, BSTArrayHeapAllocator> cloneReservers;  // B0
     BSTArray<NavMeshPointer_64e070, BSTArrayHeapAllocator>                      navMeshes;       // C8
 };
+static_assert(offsetof(GarbageCollection_64e070, actorNodes) == 0x50, "actorNodes offset");
 static_assert(offsetof(GarbageCollection_64e070, queuedFiles) == 0x98, "queuedFiles offset");
 static_assert(offsetof(GarbageCollection_64e070, navMeshes) == 0xC8, "navMeshes offset");
 
@@ -123,6 +134,7 @@ class GarbageCollector_64e070
 {
 public:
     void AddAnimations(const GraphManagerPointer_64e070& a_animations);
+    void Function64e180(NiAVObject* a_child);  // compared: 0x64e180
     void AddNavMesh(const NavMeshPointer_64e070& a_navMesh);
     void AddQueuedFile(const FilePointer_64e070<QueuedFile_64e070>& a_file);
     void AddCloneReserver(const FilePointer_64e070<BSCloneReserver_64e070>& a_reserver);
