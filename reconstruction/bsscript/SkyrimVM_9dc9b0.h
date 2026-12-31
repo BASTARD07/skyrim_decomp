@@ -9,25 +9,16 @@
 // BSHandleRefObject: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through skyrim_shared/refs/BSHandleRefObject.h
 // BSTEventSink: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through bscore/BSTEventSink.h
 // BSEventNotifyControl: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through bscore/BSTEventSink.h
-// unmodelled ranges, slot placeholders, SkyrimVMEventPrefix, ScriptMemoryScope, kScriptEventContext, local event-name identifiers, argument fields, HeldReference, handleRefObject, ScriptEventName, ReportMissingEventName, HeldReference copy local: GUESS(low)
+// ScriptMemoryScope, local event-name identifiers, argument fields, HeldReference, handleRefObject, ScriptEventName, ReportMissingEventName, HeldReference copy local: GUESS(low)
 // SingleObjectRefrHandleArgument: EXE_RTTI
 #pragma once
 
 #include "ScriptEventName.h"
+#include "TESObjectREFR_9dbf40.h"
+#include "ZeroFunctionArguments.h"
 #include "ScriptMemoryScope.h"
 #include "SkyrimVM.h"
 #include <cstdint>
-#include <intrin.h>
-#include "../skyrim_shared/refs/BSHandleRefObject.h"
-
-class TESObjectREFR
-{
-public:
-    std::uint8_t unk000[0x1a];
-    std::uint8_t formType;  // 01A
-    std::uint8_t unk01B[5];
-    BSHandleRefObject handleRefObject;  // 020
-};
 
 class HeldReference
 {
@@ -64,20 +55,6 @@ struct TESFurnitureEvent
     HeldReference targetFurniture;  // 008
     FurnitureEventType type;        // 010
 };
-
-template <class T> class BSScrapArray;
-
-namespace BSScript
-{
-    class Variable;
-
-    class IFunctionArguments
-    {
-    public:
-        virtual ~IFunctionArguments();
-        virtual bool operator()(BSScrapArray<Variable>& destination) const = 0;
-    };
-}
 
 class SingleObjectRefrHandleArgument : public BSScript::IFunctionArguments
 {

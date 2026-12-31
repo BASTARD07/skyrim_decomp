@@ -8,24 +8,17 @@
 // BSTSmartPointer, BSTEventSource, ProcessEvent, IVirtualMachine, SendEvent, BSFixedString, BSScrapArray, Variable, IFunctionArguments, its call operator, RelayEvent, SendAndRelayEvent, kContinue, ISendEventFilter, TESObjectREFR, formType, movedRef, isCellAttached, IObjectHandlePolicy, GetHandleForObject: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // BSTEventSink: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through bscore/BSTEventSink.h
 // BSEventNotifyControl: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through bscore/BSTEventSink.h
-// BSTSmartPointer::pointer, unmodelled ranges, slot placeholders, SkyrimVMEventPrefix, ScriptMemoryScope, kScriptEventContext, local event-name identifiers, ScriptEventName, ReportMissingEventName: GUESS(low)
+// BSTSmartPointer::pointer, unmodelled ranges, slot placeholders, SkyrimVMEventPrefix, ScriptMemoryScope, local event-name identifiers, ScriptEventName, ReportMissingEventName: GUESS(low)
 // ZeroFunctionArguments: EXE_RTTI
 #pragma once
 
 #include "ScriptEventName.h"
+#include "TESObjectREFR_9dbf40.h"
+#include "ZeroFunctionArguments.h"
 #include "ScriptMemoryScope.h"
 #include "BSTSmartPointer_9dc350.h"
 #include <cstdint>
 #include "../bscore/BSTEventSink.h"
-
-template <class Event> class BSTEventSource;
-
-class TESObjectREFR
-{
-public:
-    std::uint8_t unk000[0x1a];
-    std::uint8_t formType;  // 01A
-};
 
 struct TESMoveAttachDetachEvent
 {
@@ -33,26 +26,8 @@ struct TESMoveAttachDetachEvent
     bool isCellAttached;     // 008
 };
 
-template <class T> class BSScrapArray;
-
 namespace BSScript
 {
-    class Variable;
-
-    class IFunctionArguments
-    {
-    public:
-        virtual ~IFunctionArguments();
-        virtual bool operator()(BSScrapArray<Variable>& destination) const = 0;
-    };
-
-    class ZeroFunctionArguments : public IFunctionArguments
-    {
-    public:
-        ~ZeroFunctionArguments() override;
-        bool operator()(BSScrapArray<Variable>& destination) const override;
-    };
-
     class IObjectHandlePolicy
     {
     public:
@@ -137,6 +112,7 @@ public:
     BSEventNotifyControl ProcessEvent(const TESMoveAttachDetachEvent* event, BSTEventSource<TESMoveAttachDetachEvent>* source) override;
     void RelayEvent(std::uint64_t handle, BSFixedString* eventName, BSScript::IFunctionArguments* args, ISendEventFilter* filter);
 
+    // Send to the object and relay to registered listeners.
     void SendAndRelayEvent(std::uint64_t handle, BSFixedString* eventName, BSScript::IFunctionArguments* args)
     {
         impl->SendEvent(handle, *eventName, args);

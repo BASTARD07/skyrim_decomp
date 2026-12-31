@@ -1,7 +1,9 @@
 // Source exposure: mixed (pinned image listing, CrashLogger names and community declarations).
-// Code origin: original reconstruction from the pinned image listing.
+// Code origin: the event handler follows the pinned image listing and uses the adaptations credited below.
+// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // 0x9dcc60 SkyrimVM::ProcessEvent
-// Adapted bodies: none
+// Adapted bodies: SkyrimVM::SendAndRelayEvent in bsscript/SkyrimVM.h follows CharmedBaryon/CommonLibSSE-NG@b93280e src/RE/S/SkyrimVM.cpp:28 (MIT).
+// SkyrimVM::SendAndRelayEvent: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 #include "SkyrimVM_9dcc60.h"
 
 BSEventNotifyControl SkyrimVM::ProcessEvent(const TESGrabReleaseEvent* event, BSTEventSource<TESGrabReleaseEvent>*)

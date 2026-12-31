@@ -12,26 +12,18 @@
 // kCapacityMask, kStackSize, capacityAndFlags, buffer, value, unk0C, unk00: GUESS(low) STANDIN
 // chompStart, size: GUESS(low) STANDIN; other files of the Fallout 4 sibling use the first name, the cited function has only a member for the second
 // characterId, nodeName, propertyName, propertyValue, CommandReceiver1123fe0, Receive, callback, commandReceiver: GUESS(low) STANDIN
-// g_tempAllocator20bce00, GetTempAllocator, g_text1a97e90, a_text, a_prefix, a_count, a_block, a_command: GUESS(low) STANDIN
-// a_size, a_collector, a_class: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// g_tempAllocator20bce00, GetTempAllocator, g_text1a97e90, a_text, a_prefix, a_count, a_command: GUESS(low) STANDIN
+// a_size, a_collector, a_class: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); a_size names the byte count in the allocator draft
 // a_characterId, a_nodeName, a_propertyName, a_propertyValue: GUESS(low) STANDIN
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
 
+#include "hkMemoryAllocator_aaa830.h"
+
 class hkClass;
 class hkStatisticsCollector;
-
-class hkMemoryAllocator
-{
-public:
-    virtual ~hkMemoryAllocator();                                  // 00
-    virtual void* BlockAlloc(std::int32_t a_size);                 // 01
-    virtual void  BlockFree(void* a_block, std::int32_t a_size);   // 02
-    virtual void* BufAlloc(std::int32_t& a_size);                  // 03
-    virtual void  BufFree(void* a_block, std::int32_t a_size);     // 04
-};
 
 extern hkMemoryAllocator g_tempAllocator20bce00;  // data at 0x20bce00
 
