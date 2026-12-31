@@ -1,0 +1,78 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "?Begin@FirstPersonState@@UEAAXXZ": {
+      "rva": 9389776,
+      "size": 148
+    },
+    "?g_player3230778@@3PEAVPlayerStandin@@EA": {
+      "rva": 52627320,
+      "size": null
+    },
+    "?CallPlayer748d10@PlayerStandin@@QEAAX_N@Z": {
+      "rva": 7638288,
+      "size": null
+    },
+    "?gPlayerControls31a5698@@3PEAVPlayerControlsStandin@@EA": {
+      "rva": 52057752,
+      "size": null
+    },
+    "?RegisterHandler@PlayerControlsStandin@@QEAAXPEAVPlayerInputHandler@@H@Z": {
+      "rva": 8057408,
+      "size": null
+    },
+    "?gDefaultVec331c458@@3UDefaultVec331c458@@B": {
+      "rva": 53593176,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "?Begin@FirstPersonState@@UEAAXXZ",
+        "rva": "0x8f46d0",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_player3230778@@3PEAVPlayerStandin@@EA",
+        "rva": "0x3230778",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?CallPlayer748d10@PlayerStandin@@QEAAX_N@Z",
+        "rva": "0x748d10",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?gPlayerControls31a5698@@3PEAVPlayerControlsStandin@@EA",
+        "rva": "0x31a5698",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?RegisterHandler@PlayerControlsStandin@@QEAAXPEAVPlayerInputHandler@@H@Z",
+        "rva": "0x7af240",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?gDefaultVec331c458@@3UDefaultVec331c458@@B",
+        "rva": "0x331c458",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

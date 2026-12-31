@@ -18,6 +18,22 @@
       "best_code": {
         "kind": "none"
       }
+    },
+    {
+      "category": "register-schedule",
+      "tried": [
+        "25 forms with two inlined root searches and a merge by the smaller index"
+      ],
+      "still_differs": "registers of the object, the root and the size",
+      "suspected_cause": "The accessor of the parents.",
+      "best_similarity": 86.0,
+      "similarity_basis": "share of equal instructions in a local variant checker",
+      "model": "claude-code",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
     }
   ]
 }

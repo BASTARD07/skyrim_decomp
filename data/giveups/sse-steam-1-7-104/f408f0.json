@@ -22,6 +22,22 @@
       "best_code": {
         "kind": "none"
       }
+    },
+    {
+      "category": "layout-unknown",
+      "tried": [
+        "11 forms with box members, assigned boxes and own structs"
+      ],
+      "still_differs": "the order and overlap of the clearing stores",
+      "suspected_cause": "The two boxes are of a type that is not the merged one.",
+      "best_similarity": 65.0,
+      "similarity_basis": "share of equal instructions in a local variant checker",
+      "model": "claude-code",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
     }
   ]
 }
