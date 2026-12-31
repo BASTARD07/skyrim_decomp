@@ -1,5 +1,5 @@
 // Source exposure: mixed (the pinned image listing; the included bscore/MemoryManager_63b950.h, labelled there).
-// Code origin: written from the pinned image listing; five of the functions stood in unmapped/support/FreeFunction_56e880 of the merged pull request 4108 (commit 37670cbba4, CC0-1.0)
+// Code origin: written from the pinned image listing; five of the functions stood in unmapped/support/FreeFunction_56e880 of the merged pull request 4108 (commit d88f25e5ab, CC0-1.0)
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-reconstruction.json
 // 0x56e880 Function56e880
@@ -17,7 +17,7 @@
 // 0x566ec0 Function566ec0
 // CI hash: 0x566ec0 ?Function566ec0@@YAXXZ
 // s_dispatch3204990, s_kindCount3204988: GUESS(low); placeholder names
-// Adapted bodies: none
+// Adapted bodies: 0x56e880, 0x56e930, 0x56e9e0, 0x56ea90 and 0x56eb40 from unmapped/support/FreeFunction_56e880 (d88f25e5ab, CC0-1.0)
 #include "FreeFunction_56ebf0.h"
 
 #include <cstring>
@@ -26,7 +26,7 @@
 
 // How many kinds there are. Each kind takes its number from it when the program starts. The merged ObjectRefHandle_20e10.cpp
 // compares the same six initializers, under other names.
-// RULE-EXCEPTION: R2, the image keeps the count in a register while it clears a row, which it cannot do for a variable that other files change.
+// RULE-EXCEPTION: R2, the compared code shows that the original kept the count private to one source file.
 static std::uint32_t s_kindCount3204988;
 
 std::uint32_t g_kind32049b4 = s_kindCount3204988++;

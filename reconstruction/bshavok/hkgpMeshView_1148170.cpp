@@ -6,21 +6,29 @@
 // 0x1148170 hkgpMeshView::MoveToOffset
 // CI hash: 0x1147f70 ?SettleAtOffset@hkgpMeshView@@QEBAMMAEAUhkVector4@@H@Z
 // CI hash: 0x1148170 ?MoveToOffset@hkgpMeshView@@QEBAMMAEBUhkVector4@@AEAU2@H@Z
-// kOwnRoom, zero, positions, position, halfway, moved: GUESS(low)
+// CopyVector, a_to, a_from, kOwnRoom, positions, position, halfway, moved: GUESS(low)
 // Adapted bodies: none
 #include "hkgpMeshView_1148170.h"
 
 #include "hkAabbTreeQueryUtils.h"
+
+namespace
+{
+// Copies all four lanes at once, as the copy functions of the vector in bshavok/hkgpMeshView_1143300.h do.
+inline void CopyVector(hkVector4& a_to, const hkVector4& a_from)
+{
+    _mm_store_ps(a_to.quad, _mm_load_ps(a_from.quad));  // all four lanes
+}
+}
 
 // Moves a point in a_steps steps, each one half of the way towards a distance of a_offset from the surface, and sets it to the average of the positions it went through. Returns the distance found there, negative inside the mesh.
 float hkgpMeshView::SettleAtOffset(float a_offset, hkVector4& a_point, std::int32_t a_steps) const
 {
     constexpr std::int32_t kOwnRoom = 32;
 
-    bool            isInside = false;
-    const hkVector4 zero = {};
-    hkVector4       normal;
-    _mm_store_ps(normal.quad, _mm_load_ps(zero.quad));  // starts as the zero vector
+    bool      isInside = false;
+    hkVector4 normal;
+    CopyVector(normal, hkVector4{});
     hkInplaceArray_1138f90<hkVector4, kOwnRoom> positions;
     if (a_steps > kOwnRoom) {
         hkArrayUtil::_reserve(hkContainerHeapAllocator::getAllocator(), &positions, a_steps < 2 * kOwnRoom ? 2 * kOwnRoom : a_steps, sizeof(hkVector4));
