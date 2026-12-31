@@ -898,7 +898,7 @@ class ProcessTests(unittest.TestCase):
         shutil.copy(ROOT / 'tools/verifier/pinned/14.00.50727.sha256', bot.tree / 'tools/verifier/pinned')
         shutil.copy(ROOT / recipe, bot.tree / recipe)
         shutil.copy(ROOT / 'tools/verifier/pinned.sha256', bot.tree / 'tools/verifier')
-        bot.base_text = lambda _head, _name: f'// Recipe: {recipe}\n'
+        bot.blob_texts = lambda _head, names: dict.fromkeys(names, f'// Recipe: {recipe}\n')
         state = pr_bot.State(self.work / 'state', 7, HEAD)
         state.set('failure', {'signature': 'HostFailure: x', 'count': 3})
         # What `pr_bot_service init` writes: a local host without the compiler, and the ci-hash host.
@@ -920,7 +920,7 @@ class ProcessTests(unittest.TestCase):
 
     def test_the_default_compiler_never_counts_as_lacking(self):
         bot = FakeBot(self.work)
-        bot.base_text = lambda _head, _name: '// Recipe: reconstruction/recipes/x.json\n'
+        bot.blob_texts = lambda _head, names: dict.fromkeys(names, '// Recipe: reconstruction/recipes/x.json\n')
         with mock.patch.object(toolsets, 'toolset_of_recipe', return_value=toolsets.DEFAULT), \
                 mock.patch.object(pr_bot, 'lacking_toolchains', set):
             bot.check_toolchains(HEAD, ['unit.cpp'])
@@ -957,6 +957,21 @@ class ProcessTests(unittest.TestCase):
                 report.write_text(text)
                 self.assertFalse(bot.reports_present('7-aaaaaaaa', {'16': 'pass'}))
                 self.assertTrue(bot.reports_present('7-aaaaaaaa', {'16': 'fail'}))
+
+    def test_reports_of_many_functions_are_found_by_one_walk_of_the_task_folders(self):
+        bot = pr_bot.Bot(self.work, work=self.work / 'w')
+        tasks = bot.tree / '.local/tasks'
+        for name, rva, result in (('prbot-7-aaaaaaaa-0', 0x10, 'fail'), ('prbot-7-aaaaaaaa-0-static-1', 0x10, 'pass'),
+                                  ('prbot-7-aaaaaaaa-1', 0x20, 'pass'), ('prbot-7-bbbbbbbb-0', 0x30, 'pass')):
+            report = tasks / name / f'attempts/001/0x{rva:x}/report.json'
+            report.parent.mkdir(parents=True)
+            report.write_text(json.dumps(dict(result=result)))
+        walks = []
+        real = Path.glob
+        with mock.patch.object(Path, 'glob', lambda path, *a, **kw: walks.append(a) or real(path, *a, **kw)):
+            self.assertTrue(bot.reports_present('7-aaaaaaaa', {'16': 'pass', '32': 'pass'}))
+        self.assertEqual(len(walks), 1)
+        self.assertFalse(bot.reports_present('7-aaaaaaaa', {'48': 'fail'}))  # another head's task
 
     def test_a_new_head_after_a_conflict_is_processed_normally(self):
         bot = FakeBot(self.work)

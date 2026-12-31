@@ -3574,10 +3574,13 @@ STEP_POST_AFTER = 60  # an attempt that ends sooner (a cached retry, a wait) pos
 STEP_POST_TICK = 15  # seconds between two looks at whether a post is due
 STEP_POST_FOR = 86400  # no steps for a head first tried this long ago: each post renews the claim's 24 hours
 # Steps with nothing to count: how old their entry is says nothing about a hang.
-UNCOUNTED_STEPS = frozenset({'prepare', 'lane', 'accepted', 'ci-wait', 'checks', 'finish', 'land-wait',
-                             'land-merge', 'land-build', 'land-again', 'land-records', 'land-push', 'comment'})
+UNCOUNTED_STEPS = frozenset({'prepare', 'lane', 'accepted', 'toolchains', 'ci-check', 'reports', 'clear-tasks',
+                             'ci-wait', 'checks', 'finish', 'land-wait', 'land-merge', 'land-build', 'land-again',
+                             'land-records', 'land-push', 'comment'})
 STEP_NAMES = {'prepare': 'preparing the PR', 'lane': 'checking a PR that needs no compare',
               'accepted': 'looking for accepted functions this PR affects',
+              'toolchains': 'checking the compilers the units need', 'ci-check': 'checking the CI run before the compare',
+              'reports': 'collecting earlier compare reports', 'clear-tasks': 'clearing earlier compare tasks',
               'pack-export': 'exporting the functions to compare', 'compare-batch': 'comparing functions',
               'compare': 'comparing functions', 'compare-vftables': 'comparing functions',
               'compare-static-helpers': 'comparing functions', 'ci-wait': 'waiting for the CI hash result',
@@ -6413,12 +6416,22 @@ class Bot:
         A cached `pass` needs a passing one. A compare that stopped before it isolated the static helpers leaves only
         failed reports, and with those a full review was paid for before every record was refused (#4500).
         """
+        reports = self.task_reports(tag)
+
         def usable(rva, verdict):
-            for report in self.tree.glob(f'.local/tasks/prbot-{tag}-*/attempts/[0-9]*/0x{int(rva):x}/report.json'):
-                if verdict != 'pass' or comparator_passed(report):
-                    return True
-            return False
+            return any(verdict != 'pass' or comparator_passed(report) for report in reports.get(f'0x{int(rva):x}', ()))
         return all(usable(rva, verdict) for rva, verdict in verdicts.items())
+
+    def task_reports(self, tag):
+        """{'0x<rva>': [comparator report]} of the tag's tasks in this tree, from one walk of the task folders.
+
+        The folders of earlier PRs stay in `.local/tasks`, so a glob per function read thousands of entries each
+        time: minutes of work for a PR of a thousand functions (#8068).
+        """
+        found = {}
+        for report in self.tree.glob(f'.local/tasks/prbot-{tag}-*/attempts/[0-9]*/0x*/report.json'):
+            found.setdefault(report.parent.name, []).append(report)
+        return found
 
     def adopt_reports(self, tag, verdicts):
         """Copy the PR head's comparator tasks from the slot tree that ran them; True when this tree then has them.
@@ -6448,9 +6461,9 @@ class Bot:
         """What each host said about each function, with the Mac comparator report's path in the tree."""
         ci = state.get('ci') or {}
         carried_map = {**(state.get('carried') or {}), **(state.get('carried-c') or {})}
-        out = {}
+        out, found = {}, self.task_reports(tag)
         for rva in functions:
-            reports = sorted(self.tree.glob(f'.local/tasks/prbot-{tag}-*/attempts/[0-9]*/0x{rva:x}/report.json'))
+            reports = sorted(found.get(f'0x{rva:x}', ()))
             if host2.get(rva) == 'pass':  # a failed retry that sorts later is not what this verdict rests on
                 reports = [r for r in reports if comparator_passed(r)] or reports
             carried = carried_map.get(str(rva)) or False
@@ -7180,11 +7193,21 @@ class Bot:
         listing = self.work / f'export-{tag}.txt'
         listing.write_text('\n'.join(lines) + '\n')
         kept = self.tree / '.local/tasks' / f'.previous-{tag}'
+        progress = self.progress_of(tag)
+        if progress:
+            progress.begin('clear-tasks', 1)
+        # One listing for all tasks: a glob per task reads every folder that earlier PRs left, each time.
+        retries, folder = {}, self.tree / '.local/tasks'
+        for name in os.listdir(folder) if folder.is_dir() else ():
+            for mark in ('-vftable-', '-static-'):
+                parent, found, _ = name.partition(mark)
+                if found:
+                    retries.setdefault(parent, []).append(folder / name)
         for task in tasks:
             # A task directory reused from an earlier compare keeps its attempt count, and the verifier
             # refuses a task whose attempt budget is spent (exit 5) however often it is asked again.
             # Re-export preserves existing bindings for drafters. Bot tasks must start clean even after a kill.
-            for previous in (task, *task.parent.glob(f'{task.name}-vftable-*'), *task.parent.glob(f'{task.name}-static-*')):
+            for previous in (task, *retries.get(task.name, ())):
                 for wait in (*CLEAR_WAITS, None):
                     try:
                         # Keep failures too. Only a marked run can replace the donor left by a kill
@@ -7205,7 +7228,6 @@ class Bot:
                         time.sleep(wait)
                         continue
                     break
-        progress = self.progress_of(tag)
         if progress:
             progress.begin('pack-export', len(tasks))
         try:
@@ -8427,8 +8449,9 @@ class Bot:
         """Raise NoToolchain before the compare when a unit's recipe names a compiler no runner host has."""
         from verifier import toolsets
         found = set()
-        for cpp in units:
-            recipe = toolsets.declared_recipe(self.base_text(head, cpp) or '', None)
+        # One git process for all of them: a `git show` per unit takes about a minute for a thousand.
+        for text in self.blob_texts(head, units).values():
+            recipe = toolsets.declared_recipe(text or '', None)
             if recipe:
                 found.add(toolsets.toolset_of_recipe(self.tree, recipe))
         found.discard(toolsets.DEFAULT)  # every local or ssh host has it
@@ -8869,6 +8892,7 @@ class Bot:
 
         tag = f'{number}-{head[:8]}'
         if not self.dry_run and state.get('host2' + sfx) is None:
+            progress.begin('toolchains', 1)
             self.check_toolchains(head, check_units)
 
         mac_done = threading.Event()
@@ -8885,8 +8909,10 @@ class Bot:
             # A retry can land on another slot whose scratch tree never held this head's comparator
             # reports; the cached verdict would then reach the Reviewer with no report to bind.
             cached = state.get('host2' + sfx)
-            if cached is not None and not self.reports_present(tag, cached) and not self.adopt_reports(tag, cached):
-                state.drop('host2' + sfx)
+            if cached is not None:
+                progress.begin('reports', 1)
+                if not self.reports_present(tag, cached) and not self.adopt_reports(tag, cached):
+                    state.drop('host2' + sfx)
             got = state.once('host2' + sfx, lambda: {str(k): v for k, v in
                                                      self.mac_compare(check_units, tag).items()})
             if tag in self.host2_why:
@@ -8906,6 +8932,7 @@ class Bot:
             f_ci = pool.submit(ci)
             if not self.dry_run and state.get('host2' + sfx) is None:
                 # A CI run of an older main ends in a new head whatever the compare says, so look at it before that.
+                progress.begin('ci-check', 1)
                 self.merge_main_if_ci_is_older(pr, state, f_ci, check_units, {*extra, *stale})
             f_mac = pool.submit(mac)
             host2 = {int(k): v for k, v in f_mac.result().items()}
