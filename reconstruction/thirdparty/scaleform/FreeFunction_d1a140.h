@@ -1,7 +1,7 @@
 // Source exposure: mixed (the pinned image listing; through the included headers, community declarations, CrashLogger PDB names and names in the 2013 symbol map).
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// Functiond1a140, a_call, IMEStyles_d1a140, IMEManager_d1a140, GetStyles_dd4a80, a_styles: GUESS(low)
+// Functiond1a140, a_call, IMEStyles_d1a140, IMEManager_d1a140, GetStyles_dd4a80, SetStyles_dd5df0, a_styles, kHas00, kHas04, kHas08, kHas0C, kHas10, kHas14, kHas18, kHas1C, kHas20, kHas24: GUESS(low)
 // flags, value00, Has00, value04, Has04, value08, Has08, value0C, Has0C, value10, Has10, value14, Has14, value18, Has18, value1C, Has1C, value20, Has20, value24, Has24: GUESS(low); named by offset
 // g_textColorName_1a28fd0, g_backgroundColorName_1a28fe0: GUESS(low); named as in the merged TextHighlight_d951c0.h
 // g_name1a28ff0, g_name1a29008, g_name1a29020, g_name1a29040, g_name1a29060, g_name1a29070, g_name1a29088, g_name1a290a8: GUESS(low); the texts are not copied
@@ -29,6 +29,18 @@ extern const char g_name1a290a8[];  // data at 0x1a290a8
 struct IMEStyles_d1a140
 {
     IMEStyles_d1a140() : flags(0) {}
+
+    // The bit of flags of the value at each offset.
+    static constexpr std::uint16_t kHas00 = 1 << 0;
+    static constexpr std::uint16_t kHas04 = 1 << 1;
+    static constexpr std::uint16_t kHas08 = 1 << 2;
+    static constexpr std::uint16_t kHas0C = 1 << 3;
+    static constexpr std::uint16_t kHas10 = 1 << 4;
+    static constexpr std::uint16_t kHas14 = 1 << 5;
+    static constexpr std::uint16_t kHas20 = 1 << 6;
+    static constexpr std::uint16_t kHas18 = 1 << 7;
+    static constexpr std::uint16_t kHas1C = 1 << 8;
+    static constexpr std::uint16_t kHas24 = 1 << 9;
 
     // Each tells whether the value of the same offset is set.
     bool Has00() const { return ((flags >> 0) & 1) != 0; }
@@ -60,6 +72,7 @@ class IMEManager_d1a140 : public GFxState
 {
 public:
     bool GetStyles_dd4a80(IMEStyles_d1a140& a_styles);  // callee at 0xdd4a80
+    bool SetStyles_dd5df0(const IMEStyles_d1a140& a_styles);  // callee at 0xdd5df0
 };
 
 // Script function: gives the styles that the input method manager has set as an object.
