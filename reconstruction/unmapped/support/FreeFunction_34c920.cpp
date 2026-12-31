@@ -17,7 +17,7 @@ bool ReadButtonLabels(const SCRIPT_PARAMETER* a_params, const char* a_data, TESO
     std::memcpy(&count, &a_data[a_offset], sizeof(count));
     a_offset += sizeof(count);
     for (std::int16_t i = 0; i < count; ++i) {
-        // The PDB gives the name as unsigned characters; the parser only reads it.
+        // The PDB gives the name as unsigned characters. The cast assumes that the parser only reads it.
         SCRIPT_PARAMETER parameter = { reinterpret_cast<unsigned char*>(const_cast<char*>(g_className_183dd78)) };
         char text[kTextSize];
         if (!Script::ParseParameters(&parameter, a_data, a_offset, a_subject, a_container, a_script, a_locals, text)) {

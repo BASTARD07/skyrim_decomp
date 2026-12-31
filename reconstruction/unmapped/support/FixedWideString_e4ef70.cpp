@@ -6,7 +6,8 @@
 // Adapted bodies: compares as in FixedWideString_e4f520.cpp in this project (CC0-1.0), also testing the slice limit.
 #include "FixedWideString_e4ef70.h"
 
-// Compares the fixed string with the slice, stopping at a difference, a terminator or either limit.
+// Compares the fixed string with the slice, stopping at a difference, a terminator or either limit. With a slice that is
+// not empty, the first character of the fixed string is read even when its length is zero.
 bool FixedWideString::IsLessThanBounded(const WideStringSlice* a_rhs) const
 {
     std::size_t rightRemaining = a_rhs->length;

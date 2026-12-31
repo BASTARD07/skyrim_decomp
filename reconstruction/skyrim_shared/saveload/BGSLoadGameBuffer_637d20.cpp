@@ -16,7 +16,7 @@ inline const BSFixedString& BSFixedStringCS::QClassType()
 }
 
 // Not compared: the merged 0x637b30 (BGSLoadGameBuffer_637b30.cpp), visible here because the original inlines it. The
-// text always has room on the stack here, so the part that allocates is never reached.
+// caller below always gives its own buffer, so the part that allocates is never reached.
 inline char* BGSLoadGameBuffer_637b30::Function637b30(char* a_text)
 {
     std::uint16_t length;

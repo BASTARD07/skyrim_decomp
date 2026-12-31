@@ -13,7 +13,7 @@
 #include "unmapped/support/PreferenceRequest_136eb50.h"
 #include "unmapped/support/DocumentRequest_1377f50.h"
 
-// Takes ownership of the reply callback and tells the host which content type the request accepts.
+// Takes ownership of the reply callback and sets one header of the request.
 template <class Reply>
 inline ServiceRequest<ReplyCallback<Reply>>::ServiceRequest(const char* a_host, std::uint16_t a_port, const char* a_path, std::uint32_t a_method,
     bnet::UniquePtr<ReplyCallback<Reply>>&& a_callback, bool a_flag1, bool a_flag2, bool a_flag3) :

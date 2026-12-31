@@ -6,7 +6,6 @@
 // Adapted bodies: removal and iteration in the header follow bscore/BSTScatterTable436e90.h and momusdigital/f4_decomp@ac7151ed (CC0-1.0).
 #include "FreeFunction_1d0240.h"
 
-// NOTE: the unwind data gives 0x219 bytes; the CrashLogger size 0x218 leaves out the last filler byte.
 // Drop this file's temporary form IDs and release the shared map when its last owner leaves.
 void ReleaseTempIDs_1d0240(TESFile* file)
 {
@@ -19,9 +18,7 @@ void ReleaseTempIDs_1d0240(TESFile* file)
         } else {
             auto position = TempIDIterator_1d0240::Begin(TESFile::pOwnedTempIDMap->table);
             while (position.entry != TempIDIterator_1d0240::End(TESFile::pOwnedTempIDMap->table)) {
-                TESFile* owner = nullptr;
-                GetAt_1d0240(position.entry, owner);
-                if (owner == file) {
+                if (position.Owner() == file) {
                     position.Remove(TESFile::pOwnedTempIDMap->table);
                 } else {
                     ++position;
