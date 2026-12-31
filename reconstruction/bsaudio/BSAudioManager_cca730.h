@@ -1,12 +1,13 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// Source exposure: mixed (CrashLogger PDB names; sibling and community declarations via bscore/AutoMemContext.h and bscore/BSFixedString.h; the pinned image listing).
+// Source exposure: mixed (CrashLogger PDB names; Fallout 4 sibling names; sibling and community declarations via bscore/AutoMemContext.h and bscore/BSFixedString.h; the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing; names as labelled below.
 // frontQueue, backQueue, messageQueues, freeMessages, processedMessages, activeSounds, stateMap, movingSounds, objectOutputOverrides, audioCache: CRASHLOGGER_PDB(59818@2026.10.24)
 // BSAudioManager_cca730, SoundMessageList_cca730, SoundMessageStack_cca730: STANDIN CRASHLOGGER_PDB(59818@2026.10.24); the class names of the record, the suffix is the unit
-// BSAudioManager_cca730::Shutdown, BSAudioManager_cca730::~BSAudioManager_cca730, SoundRecord_cca730, MessagePool_cca730, SoundTable_cca730, TableBody_cd2420, TableBody_cd24e0, TableBody_cd1a50, TableBody_cd25a0, SoundList_cd2320, AudioService_cca730, Clear_cd1a50, DestroyEntry_cd34f0, StopAudio_cd6840, g_audioManager_3273930, g_audioService_3273938, g_messagePool_3273928, head, next, record, a_destroy, a_release, a_entry, unk00, unkF8, unk108, unk110, unk140, unk148, i, Body, body: GUESS(low)
+// BSAudioManager_cca730::Shutdown, BSAudioManager_cca730::~BSAudioManager_cca730, SoundRecord_cca730, MessagePool_cca730, SoundTable_cca730, TableBody_cd2420, TableBody_cd24e0, TableBody_cd1a50, TableBody_cd25a0, SoundList_cd2320, AudioService_cca730, Clear_cd1a50, DestroyEntry_cd34f0, StopAudio_cd6840, g_audioManager_3273930, g_audioService_3273938, g_messagePool_3273928, head, next, record, a_destroy, a_release, a_entry, unk00, i, Body, body: GUESS(low)
 // TableBody_cca730, TableBody_cca730::capacity, TableBody_cca730::freeCount, TableBody_cca730::goodCount, TableBody_cca730::sentinel, TableBody_cca730::entries, TableBody_cca730::unk18: GUESS(low); after the record's BSTScatterTable fields from its offset 8 (_capacity, _free, _good, _sentinel, the allocator's _entries)
 // BSAudioInit_cca730, BSAudioCallbacks_cca730, QEmptyString_17eed0, kRecords, record, a_sentinel: GUESS(low)
-// ownerThread, uiAudioHWThread, InitSettings, SystemName, Callbacks, uiAudioCacheSize, uiMaxAudioCacheSize, uiMaxSizeForCachedSound, flags, fMasterVolume, AudioCallbacks: CRASHLOGGER_PDB(59818@2026.10.24); as in the merged BSAudioManager_ccb540.h
+// audioCacheSize, ownerThreadID, ownerThread, flags: CRASHLOGGER_PDB(59818@2026.10.24)
+// uiAudioHWThread, InitSettings, SystemName, Callbacks, uiAudioCacheSize, uiMaxAudioCacheSize, uiMaxSizeForCachedSound, fMasterVolume, AudioCallbacks: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); as in the merged BSAudioManager_ccb540.h
 // g_sentinel20cc308, g_sentinel20cc304, g_sentinel20cc300, g_sentinel20cc2fc, unk00, unk04, unk08, unk0C, unk10, unk14, unk18, unk38, unk100, unk174: GUESS(low)
 // AutoMemContext, BSFixedString, MemoryManager: declared and labelled in the included headers of bscore/
 // BSSoundMessage, RemoveHead, SwapContents, size, bottomless, top, lastUpdateTime: CRASHLOGGER_PDB(59818@2026.10.24)
@@ -169,13 +170,12 @@ struct SoundTable_cca730
 
 struct SoundList_cd2320
 {
-    SoundList_cd2320() : unk00(nullptr), unk08(0), unk0C(0) {}
+    SoundList_cd2320() : head(nullptr) {}
     ~SoundList_cd2320();  // callee at 0xcd2320, declared only
 
-    void* unk00;  // 00
-    std::uint32_t unk08;  // 08
-    std::uint32_t unk0C;  // 0C
+    void* head;  // 00
 };
+static_assert(sizeof(SoundList_cd2320) == 0x8, "SoundList_cd2320 size");
 
 // The three functions the game hands to the audio system.
 struct BSAudioCallbacks_cca730
@@ -248,6 +248,8 @@ public:
     SoundTable_cca730<TableBody_cd1a50> movingSounds;  // 088
     SoundTable_cca730<TableBody_cd25a0> objectOutputOverrides;  // 0B8
     SoundList_cd2320 audioCache;  // 0E8
+    std::uint32_t audioCacheSize;  // 0F0
+    std::uint32_t ownerThreadID;  // 0F4
     void* ownerThread;  // 0F8
     std::uint32_t unk100;  // 100
     std::uint32_t uiAudioHWThread;  // 104

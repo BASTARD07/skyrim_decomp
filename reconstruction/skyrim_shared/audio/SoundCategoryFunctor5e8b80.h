@@ -4,7 +4,7 @@
 // SoundCategoryFunctor5e8b80, ActorSoundEntry5e8b80, ActorSoundEntry5e8b80::unk10, operator(), center, squaredRadius, nearCount, a_entry: GUESS(low) STANDIN; the owner is unknown
 // BSAudioManager, BSAudioManager::GetSingleton, BSAudioManager::GetListenerPosition: as in the merged skyrim_shared/audio/BGSSoundDescriptorForm_559c60.h, labelled there
 // SoundCategoryHandle, category: as in the merged bsmain/Main_65ca50.h, labelled there; Functioncd4a70, Functioncd48c0: GUESS(low); named by address as in their merged units
-// Function5e8b80, Function5ea380, a_sounds, a_unused, a_flag, a_time, a_value, a_category: GUESS(low)
+// Function5e8b80, Function5ea380, SoundEnded5ea380, a_sounds, a_test, a_flag, a_time, a_value, a_category: GUESS(low)
 // g_actorSounds3211a08, g_actorSoundsLock3211a00, g_actorNear32119e1, g_nearRadius20b4b68, g_quietVolume20b4b38: GUESS(low)
 // ActorSound5eade0, BSSoundHandle, BSTArray, MenuTopicLock, MenuTopicGuard, NonDialogSubCategory: from the included headers, labelled there
 #pragma once
@@ -60,8 +60,13 @@ public:
 };
 static_assert(sizeof(SoundCategoryFunctor5e8b80) == 0x10, "SoundCategoryFunctor5e8b80 size");
 
-// guess: takes the sounds that ended out of the list. It gets the address of a value that no one sets.
-void Function5ea380(ActorSoundArray5e8b80& a_sounds, std::uint32_t* a_unused, bool a_flag);  // callee at 0x5ea380
+// guess: the test that chooses the sounds to take out. It has no members; the callee never reads through its address.
+struct SoundEnded5ea380
+{
+};
+
+// guess: takes the sounds that ended out of the list.
+void Function5ea380(ActorSoundArray5e8b80& a_sounds, const SoundEnded5ea380& a_test, bool a_flag);  // callee at 0x5ea380
 
 extern ActorSoundArray5e8b80 g_actorSounds3211a08;
 extern MenuTopicLock         g_actorSoundsLock3211a00;
