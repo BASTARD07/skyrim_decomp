@@ -4,7 +4,7 @@
 // MusicTypeQueue_11b5140, PushMusicType_11b5140, entries, IsBelow, SiftUp, queue, type: GUESS(low) STANDIN
 // BSIMusicType, BSIMusicType::priority: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // unk00, index, start, parent, entry, storage, added, left, right: GUESS(low)
-// List6b7650, BSTArrayHeapAllocator: from the included header, labelled there
+// List6b7650 with its members, BSTArrayHeapAllocator, kNoIndex6b7650: from the included header, labelled there
 #pragma once
 
 #include <cstddef>
@@ -20,7 +20,9 @@ public:
 };
 static_assert(offsetof(BSIMusicType, priority) == 0xC, "priority offset");
 
-// A binary heap of music types in an array; the first entry is the one to play.
+// A binary heap of music types in an array; the first entry is the one to play. bsaudio/BSMusicManager_11b4780.h declares the
+// compared function as MusicTypeArray::Push, without a result, on a view with the same layout. This unit uses the shared list
+// type instead, because the function contains the list's Add.
 struct MusicTypeQueue_11b5140
 {
     List6b7650<BSIMusicType*, BSTArrayHeapAllocator> entries;

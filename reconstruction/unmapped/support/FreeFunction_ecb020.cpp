@@ -28,6 +28,7 @@ bool SeekResource_ecb020(const ResourceTree_ecb020* tree, ResourcePath_ecb020* p
     }
     do {
         auto* leaf = path->levels[level].page;
+        // The flag in the count tells the two kinds of page apart.
         auto* branch = (leaf->count & ResourcePages_ecb020::kLeafFlag) ?
             nullptr : reinterpret_cast<ResourcePages_ecb020::InteriorNode*>(leaf);
         std::uint32_t middle;
