@@ -1870,12 +1870,6 @@
       "window": true
     },
     {
-      "rva": 1595632,
-      "size": 264,
-      "extent_source": "local-function-table",
-      "window": true
-    },
-    {
       "rva": 1597104,
       "size": 264,
       "extent_source": "local-function-table",
@@ -2776,12 +2770,6 @@
     {
       "rva": 1922720,
       "size": 374,
-      "extent_source": "local-function-table",
-      "window": true
-    },
-    {
-      "rva": 1923104,
-      "size": 656,
       "extent_source": "local-function-table",
       "window": true
     },
@@ -10469,12 +10457,6 @@
       "window": true
     },
     {
-      "rva": 4807952,
-      "size": 629,
-      "extent_source": "local-function-table",
-      "window": true
-    },
-    {
       "rva": 4811392,
       "size": 530,
       "extent_source": "local-function-table",
@@ -15205,18 +15187,6 @@
       "window": true
     },
     {
-      "rva": 6593120,
-      "size": 231,
-      "extent_source": "local-function-table",
-      "window": true
-    },
-    {
-      "rva": 6593360,
-      "size": 227,
-      "extent_source": "local-function-table",
-      "window": true
-    },
-    {
       "rva": 6594048,
       "size": 688,
       "extent_source": "local-function-table",
@@ -18814,12 +18784,6 @@
       "window": true
     },
     {
-      "rva": 8133280,
-      "size": 631,
-      "extent_source": "local-function-table",
-      "window": true
-    },
-    {
       "rva": 8133920,
       "size": 459,
       "extent_source": "local-function-table",
@@ -18992,6 +18956,44 @@
     {
       "rva": 8228256,
       "size": 383,
+      "extent_source": "local-function-table",
+      "window": true
+    },
+    {
+      "rva": 8229104,
+      "size": 459,
+      "extent_source": "local-function-table",
+      "window": true
+    },
+    {
+      "rva": 8229984,
+      "size": 148,
+      "extent_source": "local-function-table",
+      "class": "AnimationStreamLoadGame",
+      "window": true
+    },
+    {
+      "rva": 8234512,
+      "size": 756,
+      "extent_source": "local-function-table",
+      "window": true
+    },
+    {
+      "rva": 8238160,
+      "size": 106,
+      "extent_source": "local-function-table",
+      "window": true
+    },
+    {
+      "rva": 8238560,
+      "size": 1031,
+      "extent_source": "local-function-table",
+      "class": "BSDirectAtModifierInterface",
+      "window": true
+    },
+    {
+      "rva": 8240256,
+      "size": 304,
       "extent_source": "local-function-table",
       "window": true
     }
