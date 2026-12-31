@@ -8165,13 +8165,6 @@
       "window": true
     },
     {
-      "rva": 3955040,
-      "size": 398,
-      "extent_source": "local-function-table",
-      "class": "TESNPC",
-      "window": true
-    },
-    {
       "rva": 3957792,
       "size": 326,
       "extent_source": "local-function-table",
@@ -8470,12 +8463,6 @@
       "size": 166,
       "extent_source": "local-function-table",
       "class": "TESQuest",
-      "window": true
-    },
-    {
-      "rva": 4045104,
-      "size": 479,
-      "extent_source": "local-function-table",
       "window": true
     },
     {
@@ -12425,12 +12412,6 @@
       "window": true
     },
     {
-      "rva": 5536336,
-      "size": 508,
-      "extent_source": "local-function-table",
-      "window": true
-    },
-    {
       "rva": 5537008,
       "size": 1195,
       "extent_source": "local-function-table",
@@ -12791,12 +12772,6 @@
     {
       "rva": 5636976,
       "size": 860,
-      "extent_source": "local-function-table",
-      "window": true
-    },
-    {
-      "rva": 5638624,
-      "size": 511,
       "extent_source": "local-function-table",
       "window": true
     },
@@ -13934,12 +13909,6 @@
       "window": true
     },
     {
-      "rva": 6101728,
-      "size": 297,
-      "extent_source": "local-function-table",
-      "window": true
-    },
-    {
       "rva": 6102032,
       "size": 388,
       "extent_source": "local-function-table",
@@ -14522,12 +14491,6 @@
     {
       "rva": 6287136,
       "size": 549,
-      "extent_source": "local-function-table",
-      "window": true
-    },
-    {
-      "rva": 6288704,
-      "size": 502,
       "extent_source": "local-function-table",
       "window": true
     },
@@ -15713,12 +15676,6 @@
       "size": 619,
       "extent_source": "local-function-table",
       "window": true
-    },
-    {
-      "rva": 6710224,
-      "size": 66,
-      "extent_source": "local-function-table",
-      "on_demand": true
     },
     {
       "rva": 6710304,
@@ -18991,6 +18948,49 @@
     {
       "rva": 8133920,
       "size": 459,
+      "extent_source": "local-function-table",
+      "window": true
+    },
+    {
+      "rva": 8134464,
+      "size": 701,
+      "extent_source": "local-function-table",
+      "window": true
+    },
+    {
+      "rva": 8135664,
+      "size": 1521,
+      "extent_source": "local-function-table",
+      "window": true
+    },
+    {
+      "rva": 8141840,
+      "size": 411,
+      "extent_source": "local-function-table",
+      "class": "ActorKnowledge",
+      "window": true
+    },
+    {
+      "rva": 8146400,
+      "size": 69,
+      "extent_source": "local-function-table",
+      "window": true
+    },
+    {
+      "rva": 8147008,
+      "size": 19,
+      "extent_source": "local-function-table",
+      "on_demand": true
+    },
+    {
+      "rva": 8147488,
+      "size": 2094,
+      "extent_source": "local-function-table",
+      "window": true
+    },
+    {
+      "rva": 8149600,
+      "size": 286,
       "extent_source": "local-function-table",
       "window": true
     }

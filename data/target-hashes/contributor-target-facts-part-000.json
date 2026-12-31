@@ -7804,12 +7804,6 @@
     "size": 1589
    }
   },
-  "0x3c5960": {
-   "crashlogger": {
-    "label": "CRASHLOGGER_PDB(59818@2026.10.24)",
-    "size": 398
-   }
-  },
   "0x3c6420": {
    "crashlogger": {
     "label": "CRASHLOGGER_PDB(59818@2026.10.24)",
@@ -8090,12 +8084,6 @@
    "crashlogger": {
     "label": "CRASHLOGGER_PDB(59818@2026.10.24)",
     "size": 166
-   }
-  },
-  "0x3db930": {
-   "crashlogger": {
-    "label": "CRASHLOGGER_PDB(59818@2026.10.24)",
-    "size": 479
    }
   },
   "0x3dbec0": {
@@ -9535,6 +9523,20 @@
    "crashlogger": {
     "label": "CRASHLOGGER_PDB(59818@2026.10.24)",
     "size": 152
+   }
+  },
+  "0x44c260": {
+   "crashlogger": {
+    "label": "CRASHLOGGER_PDB(59818@2026.10.24)",
+    "size": 143
+   }
+  },
+  "0x44c3e0": {
+   "crashlogger": {
+    "class": "BGSPackageDataList",
+    "label": "CRASHLOGGER_PDB(59818@2026.10.24)",
+    "name": "BGSPackageDataList::RemapInterruptData",
+    "size": 112
    }
   },
   "0x46a0": {
