@@ -18,12 +18,13 @@
 // ActorCause, BGSExplosion, BSLight, EffectSetting, InventoryEntryData, MagicItem, QueuedFile, TESObjectWEAP, bhkSimpleShapePhantom: CRASHLOGGER_PDB(59818@2026.10.24)
 // ProcessImpacts, CleanUpPointersOnDisable, Kill, ReadFromSaveGame, QueueModelLoads, sub_14074BCD0: CRASHLOGGER_PDB(59818@2026.10.24)
 // SaveGame, LoadGame, Revert, IsMissileProjectile, IsGrenadeProjectile, IsFlameProjectile, IsBeamProjectile, Unk_A6, IsBarrierProjectile, OnKill, Process3D, PostLoad3D, a_root: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// GetPowerSpeedMult, GetWeaponSpeedMult, TurnOff, a_owner, a_noDeactivateSound, GetKillOnCollision, Function7fbfa0: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// GetPowerSpeedMult, GetWeaponSpeedMult, TurnOff, a_owner, a_noDeactivateSound, GetKillOnCollision: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // flags1D6, unk1D4, unk1D7: GUESS(low); byte view of the flag word for the model queue
 // GetLivingTime, shapePhantom, UpdateAfterImpact_802580, a_buffer: GUESS(low)
 // Get3D2: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the draft calls slot 70 Get3D
 // NiTransform, NiPoint3, NiPointer, BSSpinLock, BSSoundHandle: from the included headers, labelled there
-// Projectile::~Projectile, Load3D_14074C290, Function7fbfa0: CRASHLOGGER_PDB(59818@2026.10.24)
+// Function7fbfa0: GUESS(low); a placeholder name
+// Projectile::~Projectile, Load3D_14074C290: CRASHLOGGER_PDB(59818@2026.10.24)
 // SetLaunchVelocity7fe600: GUESS(low)
 // linearVelocity, speedMult, a_backgroundLoading: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 #pragma once
@@ -86,7 +87,7 @@ public:
     virtual void UpdateImpl(float a_delta) = 0;  // AB
     virtual bool ProcessImpacts();  // AC
     virtual void SlotAD();  // AD
-    virtual void SlotAE();  // AE
+    virtual bool SlotAE();  // AE
     virtual float GetPowerSpeedMult() const;  // AF
     virtual float GetWeaponSpeedMult() const;  // B0
     virtual void SlotB1();  // B1

@@ -23,7 +23,8 @@
 // EXTERIOR_DATA: OBSERVED; also called CellCoordinates in the block key unit
 // GetFogPower, ReplaceNavMeshArray, StoreWaterHeight, SetLandHidden, GetHeightSteps, Function2c0280, ContainsWater, FormatDebugName, EnsureLoaded: GUESS(low)
 // MaxHeightGrid, floorHeight, steps, land, newArray, newLevel, a_quadrant, a_hidden, output, DebugText: GUESS(low)
-// ReferenceSet, ReferenceCount, Entry, value, next, capacity, freeCount, lastFree, sentinel, entries, unk00, unk08, unk20, unk047, unk07C: GUESS(low); the table fields follow TESObjectCELL_2d6dc0.h
+// ReferenceSet::Entry::next: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// ReferenceSet, ReferenceCount, Entry, value, capacity, freeCount, lastFree, sentinel, entries, unk00, unk08, unk20, unk047, unk07C: GUESS(low); the table fields follow TESObjectCELL_2d6dc0.h
 // BSSpinLock, BSTArray, NiPointer, ExtraDataList: from the included headers, labelled there
 // UpdateGrassFade, ClearGrassFade, FinishAttach, GetFormDetailedString: CRASHLOGGER_PDB(59818@2026.10.24)
 // CellState, kAttached, kCanTravelFromHere, cellState, references, extraList, cellData, exterior, cellLand, waterHeight: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)

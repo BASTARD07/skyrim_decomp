@@ -3,7 +3,9 @@
 // 0x7e05b0 BeamProjectile::Handle3DLoaded
 // BeamProjectile::Handle3DLoaded: CRASHLOGGER_PDB(59818@2026.10.24)
 // VSlot55: GUESS(low); holder at +0x160 with its test at vtable offset 0x2A8, flag word at +0x1D4
-// NiAVObject, RegisterProceduralGeomSinks: GUESS(low); callee prototype read from the argument registers in the listing
+// NiAVObject: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through skyrim_shared/refs/TESObjectREFR_194880.h
+// NiAVObject: GUESS(low); for the draft of this unit
+// RegisterProceduralGeomSinks: GUESS(low); callee prototype read from the argument registers in the listing
 // Projectile: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // MagicItem: CRASHLOGGER_PDB(59818@2026.10.24); called Slot55Holder in the draft

@@ -50,7 +50,7 @@ inline void SetGridIndex(std::uint32_t& index, std::int32_t& coordinate)
 class TES
 {
 public:
-    // Clears the grass fade of every leaving cell in the chosen grid row and column.
+    // Clears the grass fade of every attached cell in the chosen grid row and column.
     void Function1a82b0(std::int32_t x, std::int32_t y);  // compared: 0x1a82b0
 
     void* unk00[0xF];

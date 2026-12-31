@@ -4,7 +4,9 @@
 // ArrowProjectile, MissileProjectile, Projectile: EXE_RTTI; class names and base order from the image RTTI
 // Projectile::UpdateImpl, MissileProjectile::UpdateImpl, ArrowProjectile::UpdateImpl: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); observed: the compared function uses slot 0xab, the community header's slot for UpdateImpl
 // Projectile::Get3D2: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); guess: the community name for slot 0x70, which the update calls
-// NiAVObject, NiAVObject::Slot01, NiAVObject::Slot02, NiAVObject::AsFadeNode03, BSFadeNode, BSFadeNode::Function2e6480, g_ageThreshold20a74a8, TestBit: GUESS(low)
+// NiAVObject::Slot01, NiAVObject::Slot02, NiAVObject::AsFadeNode03, BSFadeNode, BSFadeNode::Function2e6480, g_ageThreshold20a74a8, TestBit: GUESS(low)
+// NiAVObject: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through skyrim_shared/refs/TESObjectREFR_194880.h
+// NiAVObject: GUESS(low); for the draft of this unit
 #pragma once
 
 #include "../skyrim_shared/refs/Projectile_7e1e60.h"

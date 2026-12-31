@@ -5,7 +5,7 @@
 // Adapted bodies: none
 #include "TESObjectCELL_2bcb70.h"
 
-// Return the fog power for an interior cell, delegating to its lighting template when inherited.
+// Return the Fresnel power of the ambient lighting of an interior cell, delegating to its lighting template when inherited.
 float TESObjectCELL::GetFogPower() const
 {
     float result = 1.0f;
@@ -13,7 +13,7 @@ float TESObjectCELL::GetFogPower() const
         if ((cellData.interior->lightingTemplateInheritanceFlags & 1) != 0 && lightingTemplate) {
             return lightingTemplate->GetFogPower();
         }
-        result = cellData.interior->fogPower;
+        result = cellData.interior->fresnelPower;
     }
     return result;
 }

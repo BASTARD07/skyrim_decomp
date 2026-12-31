@@ -8,7 +8,7 @@
 // Actor: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); only the base is declared
 // TESObjectREFR, ObjectRefHandle: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the reference includes slots through AE
 // RefPtr: STANDIN GUESS(low); a local name for the shared smart pointer
-// Projectile::Function7ec8e0, TESObjectREFR::SlotAE, PlayerCharacter::Function75b630, a_projectile: GUESS(low)
+// Projectile::Function7ec8e0, Projectile::SlotAE, PlayerCharacter::Function75b630, a_projectile: GUESS(low)
 // PlayerCharacter: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); only the call is declared
 // g_player3230778, g_actor31df300: GUESS(low)
 // BSPointerHandleManagerInterface, HandleManager17ebe0, BSPointerHandleSmartPointer, NiPointer, BSPointerHandle: from skyrim_shared/refs/BSPointerHandleLookup.h, labelled there

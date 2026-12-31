@@ -2,8 +2,11 @@
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // ArrowProjectile::Func170_140732120: CRASHLOGGER_PDB(59818@2026.10.24)
-// Projectile::PostLoad3D, Projectile::Function7fbfa0: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// BSFadeNode, BSFadeNode::Function2e6480, NiAVObject, NiAVObject::Slot01, NiAVObject::Slot02, NiAVObject::AsFadeNode03, TestBit: GUESS(low)
+// Projectile::Function7fbfa0: GUESS(low); a placeholder name
+// Projectile::PostLoad3D, signature of Projectile::Function7fbfa0: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// BSFadeNode, BSFadeNode::Function2e6480, NiAVObject::Slot01, NiAVObject::Slot02, NiAVObject::AsFadeNode03, TestBit: GUESS(low)
+// NiAVObject: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through skyrim_shared/refs/TESObjectREFR_194880.h
+// NiAVObject: GUESS(low); for the draft of this unit
 #pragma once
 
 #include "../skyrim_shared/refs/Projectile_7e1e60.h"

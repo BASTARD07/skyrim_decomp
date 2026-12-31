@@ -18,7 +18,7 @@ extern std::int32_t g_exteriorBufferSize2077768;
 class TES
 {
 public:
-    // Guess: moves a buffered exterior cell back past the cells behind it that are still attaching.
+    // Guess: moves a buffered exterior cell back past the attached cells behind it.
     void MoveBufferedExteriorCell(TESObjectCELL* cell);
 
     std::uint8_t    unk000[0xD0];
