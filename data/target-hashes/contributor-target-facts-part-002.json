@@ -1,23 +1,5 @@
 {
  "facts": {
-  "0x811d10": {
-   "crashlogger": {
-    "label": "CRASHLOGGER_PDB(59818@2026.10.24)",
-    "size": 431
-   }
-  },
-  "0x811ed0": {
-   "crashlogger": {
-    "label": "CRASHLOGGER_PDB(59818@2026.10.24)",
-    "size": 405
-   }
-  },
-  "0x812070": {
-   "crashlogger": {
-    "label": "CRASHLOGGER_PDB(59818@2026.10.24)",
-    "size": 149
-   }
-  },
   "0x812370": {
    "crashlogger": {
     "label": "CRASHLOGGER_PDB(59818@2026.10.24)",
@@ -9882,6 +9864,30 @@
     "label": "CRASHLOGGER_PDB(59818@2026.10.24)",
     "name": "BSDirectAtModifier::sub_140ADF630",
     "size": 3308
+   }
+  },
+  "0xbbeab0": {
+   "crashlogger": {
+    "label": "CRASHLOGGER_PDB(59818@2026.10.24)",
+    "name": "BSLookAtModifier::sub_140AE04C0",
+    "size": 2812
+   }
+  },
+  "0xbbf5c0": {
+   "crashlogger": {
+    "label": "CRASHLOGGER_PDB(59818@2026.10.24)",
+    "name": "BSLookAtModifier::sub_140AE0FD0",
+    "size": 2063
+   }
+  },
+  "0xbc0280": {
+   "crashlogger": {
+    "class": "BSAnimationGraphManager",
+    "convention": "thiscall",
+    "label": "CRASHLOGGER_PDB(59818@2026.10.24)",
+    "name": "BSAnimationGraphManager::~BSAnimationGraphManager",
+    "prototype": "void (BSAnimationGraphManager_fa0015a9*)",
+    "size": 495
    }
   }
  }

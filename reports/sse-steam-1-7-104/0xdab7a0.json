@@ -25,7 +25,7 @@
           "/Gy",
           "/showIncludes"
         ],
-        "object_sha256": "6b41dc646118d353ef7f776e37aff5a9281e63679374f2be3c4d9bc74b85b322",
+        "object_sha256": "50b8eac99f3d64b75cef3b4ad112d8a4193629a058b175715b5cc276ddb78a99",
         "opened_equals_closure": true,
         "repository_files_opened": [
           "reconstruction/thirdparty/scaleform/GASBitmapDataProto_dab7a0.cpp",
@@ -37,7 +37,7 @@
     }
   },
   "ci_confirmation": {
-    "base_sha": "38be15dbd88c86104093839353501b6866e33e2a",
+    "base_sha": "22f7775305e9a4e133000b62a6d6a808c3669f44",
     "build_id": "sse-steam-1-7-104",
     "compiler_pins_sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf",
     "conclusion": "success",
@@ -48,7 +48,7 @@
       "machine": "maintainer-mac",
       "os": "macos"
     },
-    "head_sha": "ae3437a35a1ba34d04b55dce8b0d4bfc5a5bd0aa",
+    "head_sha": "cd35c83045ecbe0320b2e001727e6a31494cccea",
     "host_id": "github-windows-native",
     "job": "hash",
     "kind": "pr-check-hash",
@@ -61,10 +61,10 @@
     "recipe_sha256": "2d2e80cb1fbe24617771a680f7cc57ee8bc35e8e5f3ba4aa4028efbec0de121e",
     "result": "hash-match",
     "run_attempt": 1,
-    "run_id": 52957433012,
+    "run_id": 52979580090,
     "rva": "0xdab7a0",
     "schema": 2,
-    "source_sha256": "ea7b65edc5b906a9173aec0639b2e7ae16f939f2b308746bcaded93889649440",
+    "source_sha256": "a380a5e892292387f60cac442ab1a225a3823216c84c5ad5cf282c6d916eb057",
     "status": "pass",
     "symbols": [
       "?loadBitmap@GASBitmapDataProto@@SAXAEBVGASFnCall@@@Z"
@@ -100,7 +100,7 @@
         "candidate": {
           "code_section_sha256": "591c5a48995a6e355067d20d9c39bf425a7e55b82ed62909c3700228cbcc4104",
           "code_sections": 1,
-          "object_sha256": "6b41dc646118d353ef7f776e37aff5a9281e63679374f2be3c4d9bc74b85b322"
+          "object_sha256": "50b8eac99f3d64b75cef3b4ad112d8a4193629a058b175715b5cc276ddb78a99"
         },
         "comparator": {
           "source_sha256": "6bf71d89b21ea1da2659302269501becec45984942f017f52a1b71d339d08e46",
@@ -162,7 +162,7 @@
         "result": "pass",
         "source": {
           "path": "reconstruction/thirdparty/scaleform/GASBitmapDataProto_dab7a0.cpp",
-          "source_revision": "ea7b65edc5b906a9173aec0639b2e7ae16f939f2b308746bcaded93889649440"
+          "source_revision": "a380a5e892292387f60cac442ab1a225a3823216c84c5ad5cf282c6d916eb057"
         },
         "symbol_map_sha256": "ceb2d40eba3d8f9d8922a888fbc40747312613b782d065625f91a64511dcace9",
         "target": {
@@ -175,7 +175,7 @@
   ],
   "source": {
     "compiled": "reconstruction/thirdparty/scaleform/GASBitmapDataProto_dab7a0.cpp",
-    "digest": "ea7b65edc5b906a9173aec0639b2e7ae16f939f2b308746bcaded93889649440",
+    "digest": "a380a5e892292387f60cac442ab1a225a3823216c84c5ad5cf282c6d916eb057",
     "digest_method": "tu-sha256-v2",
     "translation_unit": [
       "reconstruction/thirdparty/scaleform/GASBitmapDataProto_dab7a0.cpp",

@@ -25,7 +25,7 @@
           "/Gy",
           "/showIncludes"
         ],
-        "object_sha256": "fb20c1c1f5747d22a829731b745f7ed7b688a2cc05ea2e40754c3adcedf1a51b",
+        "object_sha256": "a30ef7064a2662ce7a90b4033ce90828f869cb7ccad1c0a428d759e4b71808fe",
         "opened_equals_closure": true,
         "repository_files_opened": [
           "reconstruction/thirdparty/scaleform/GASFnCall_d0c840.h",
@@ -37,7 +37,7 @@
     }
   },
   "ci_confirmation": {
-    "base_sha": "38be15dbd88c86104093839353501b6866e33e2a",
+    "base_sha": "22f7775305e9a4e133000b62a6d6a808c3669f44",
     "build_id": "sse-steam-1-7-104",
     "compiler_pins_sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf",
     "conclusion": "success",
@@ -48,7 +48,7 @@
       "machine": "maintainer-mac",
       "os": "macos"
     },
-    "head_sha": "ae3437a35a1ba34d04b55dce8b0d4bfc5a5bd0aa",
+    "head_sha": "cd35c83045ecbe0320b2e001727e6a31494cccea",
     "host_id": "github-windows-native",
     "job": "hash",
     "kind": "pr-check-hash",
@@ -61,10 +61,10 @@
     "recipe_sha256": "eafbadf9a928c17ca727034b0ad9a22770946c43f24b9313cb271482d5044b48",
     "result": "hash-match",
     "run_attempt": 1,
-    "run_id": 52957433012,
+    "run_id": 52979580090,
     "rva": "0xd6db70",
     "schema": 2,
-    "source_sha256": "e42bea7e131d9d2909658004f6dcb398b8821d03dfa73a66dc361197b4afabdd",
+    "source_sha256": "eea729e406141a9f663ccc89d001c969a76c77ab136ff89ce81c54330cea9bc4",
     "status": "pass",
     "symbols": [
       "?Visit@IndexedMembers@@QEAAXPEAVGASStringContext@@PEAVMemberVisitor@@IPEBVGASObject@@@Z"
@@ -100,7 +100,7 @@
         "candidate": {
           "code_section_sha256": "d19d66eff292e3ee9a60829308d2b318525359a4e17e5ad63dc32276122b546a",
           "code_sections": 1,
-          "object_sha256": "fb20c1c1f5747d22a829731b745f7ed7b688a2cc05ea2e40754c3adcedf1a51b"
+          "object_sha256": "a30ef7064a2662ce7a90b4033ce90828f869cb7ccad1c0a428d759e4b71808fe"
         },
         "comparator": {
           "source_sha256": "6bf71d89b21ea1da2659302269501becec45984942f017f52a1b71d339d08e46",
@@ -166,7 +166,7 @@
         "result": "pass",
         "source": {
           "path": "reconstruction/unmapped/support/IndexedMembers_d6db70.cpp",
-          "source_revision": "e42bea7e131d9d2909658004f6dcb398b8821d03dfa73a66dc361197b4afabdd"
+          "source_revision": "eea729e406141a9f663ccc89d001c969a76c77ab136ff89ce81c54330cea9bc4"
         },
         "symbol_map_sha256": "eb03cb6eaeb55d9128ce9620678009bcca6e916cf0ded1b27738900ee712adfd",
         "target": {
@@ -179,7 +179,7 @@
   ],
   "source": {
     "compiled": "reconstruction/unmapped/support/IndexedMembers_d6db70.cpp",
-    "digest": "e42bea7e131d9d2909658004f6dcb398b8821d03dfa73a66dc361197b4afabdd",
+    "digest": "eea729e406141a9f663ccc89d001c969a76c77ab136ff89ce81c54330cea9bc4",
     "digest_method": "tu-sha256-v2",
     "translation_unit": [
       "reconstruction/thirdparty/scaleform/GASFnCall_d0c840.h",

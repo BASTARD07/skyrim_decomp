@@ -25,7 +25,7 @@
           "/Gy",
           "/showIncludes"
         ],
-        "object_sha256": "4d682cda56fc5996edebd2cffad93d1616ec12485cf410cd18ff73afc812b928",
+        "object_sha256": "4f301f4dcdd8efb29e97286a1e671eb31a219332584f81bfbbcd805a1172e524",
         "opened_equals_closure": true,
         "repository_files_opened": [
           "reconstruction/thirdparty/scaleform/FreeFunction_d26240.cpp",
@@ -38,7 +38,7 @@
     }
   },
   "ci_confirmation": {
-    "base_sha": "38be15dbd88c86104093839353501b6866e33e2a",
+    "base_sha": "22f7775305e9a4e133000b62a6d6a808c3669f44",
     "build_id": "sse-steam-1-7-104",
     "compiler_pins_sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf",
     "conclusion": "success",
@@ -49,7 +49,7 @@
       "machine": "maintainer-mac",
       "os": "macos"
     },
-    "head_sha": "ae3437a35a1ba34d04b55dce8b0d4bfc5a5bd0aa",
+    "head_sha": "cd35c83045ecbe0320b2e001727e6a31494cccea",
     "host_id": "github-windows-native",
     "job": "hash",
     "kind": "pr-check-hash",
@@ -62,10 +62,10 @@
     "recipe_sha256": "2d2e80cb1fbe24617771a680f7cc57ee8bc35e8e5f3ba4aa4028efbec0de121e",
     "result": "hash-match",
     "run_attempt": 1,
-    "run_id": 52957433012,
+    "run_id": 52979580090,
     "rva": "0xd26240",
     "schema": 2,
-    "source_sha256": "98f8338d80d434f37ff75528e056479d524a9a0f43e65b853cb6855fb42d0b35",
+    "source_sha256": "31f8ff08618e3d0f82f86946f0f639342f93daf7eff28695cc9bde87947a906a",
     "status": "pass",
     "symbols": [
       "?Functiond26240@@YAXAEBVGASFnCall@@@Z"
@@ -101,7 +101,7 @@
         "candidate": {
           "code_section_sha256": "2423a5070b6035dd5b51177b2ffc6c3567bd542a98be9b96eb5b3921026863d2",
           "code_sections": 1,
-          "object_sha256": "4d682cda56fc5996edebd2cffad93d1616ec12485cf410cd18ff73afc812b928"
+          "object_sha256": "4f301f4dcdd8efb29e97286a1e671eb31a219332584f81bfbbcd805a1172e524"
         },
         "comparator": {
           "source_sha256": "6bf71d89b21ea1da2659302269501becec45984942f017f52a1b71d339d08e46",
@@ -163,7 +163,7 @@
         "result": "pass",
         "source": {
           "path": "reconstruction/thirdparty/scaleform/FreeFunction_d26240.cpp",
-          "source_revision": "98f8338d80d434f37ff75528e056479d524a9a0f43e65b853cb6855fb42d0b35"
+          "source_revision": "31f8ff08618e3d0f82f86946f0f639342f93daf7eff28695cc9bde87947a906a"
         },
         "symbol_map_sha256": "54199437c7b4e5e50ce2d818e8d73f5a7a548216e7d9c04663e791f9f1b7a2f7",
         "target": {
@@ -176,7 +176,7 @@
   ],
   "source": {
     "compiled": "reconstruction/thirdparty/scaleform/FreeFunction_d26240.cpp",
-    "digest": "98f8338d80d434f37ff75528e056479d524a9a0f43e65b853cb6855fb42d0b35",
+    "digest": "31f8ff08618e3d0f82f86946f0f639342f93daf7eff28695cc9bde87947a906a",
     "digest_method": "tu-sha256-v2",
     "translation_unit": [
       "reconstruction/thirdparty/scaleform/FreeFunction_d26240.cpp",
