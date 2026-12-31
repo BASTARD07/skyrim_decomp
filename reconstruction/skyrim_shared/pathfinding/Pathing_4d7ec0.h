@@ -41,6 +41,9 @@
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_008e0000_o2.cpp:22380 resembles NiPoint3::operator= (found by the origin check; that file was not opened while drafting and nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed include/NiPoint3.h:54 resembles NiPoint3::operator= (found by the origin check; that file was not opened while drafting and nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140780000_f_f4.cpp:100 resembles BSPathingGoal::SetLocation (found by the origin check; not opened; nothing was adapted from it; CC0-1.0)
+// BSPathing: EXE_RTTI STANDIN
+// BSPathing::GetAllLoadedNavmeshes2: CRASHLOGGER_PDB(59818@2026.10.24); slot 03 of its table there
+// Function11becf0, Slot01, Slot02: GUESS(low)
 #pragma once
 
 #include <cstddef>
@@ -52,6 +55,7 @@
 
 class BSNavmeshInfo;
 class BSPathingAvoidNode;
+class BSPathingSolution;
 class BSPathingLockData;
 class BSPathingStreamRead;
 class BSPathingStreamWrite;
@@ -67,6 +71,9 @@ struct NiPoint3
 {
     // Starts at the origin.
     NiPoint3() : x(0.0f), y(0.0f), z(0.0f) {}
+
+    // Copies component by component.
+    NiPoint3(const NiPoint3& a_rhs) : x(a_rhs.x), y(a_rhs.y), z(a_rhs.z) {}
 
     // Assigns component by component.
     NiPoint3& operator=(const NiPoint3& a_rhs)
@@ -449,10 +456,24 @@ public:
 static_assert(offsetof(NavMeshSearchClosePoint, request) == 0x160, "NavMeshSearchClosePoint::request offset");
 static_assert(sizeof(NavMeshSearchClosePoint) == 0x1C8, "NavMeshSearchClosePoint size");
 
-// The game's path search. Partial view.
-class Pathing
+// Partial view up to the slot that lists the loaded navmeshes; the later slots are left out.
+class BSPathing
 {
 public:
+    virtual ~BSPathing();                                                                  // 00
+    virtual void Slot01();                                                                 // 01
+    virtual void Slot02();                                                                 // 02
+    virtual bool GetAllLoadedNavmeshes2(BSScrapArray<const BSNavmeshInfo*>& a_navMeshes);  // 03
+};
+
+// The game's path search. Partial view.
+class Pathing : public BSPathing
+{
+public:
+    // guess: smooths a path along the triangles from one point to another; false when it cannot.
+    bool Function11becf0(const PathingRequest& a_request, BSPathingSolution& a_solution, const NiPoint3& a_from, const NiPoint3& a_to,
+        const PathStepArray<BSFastNavmeshTriLocation>& a_triangles, const PathStepArray<BSFastNavmeshEdgeHandle>& a_edges);  // callee at 0x11becf0
+
     // guess: gives a point that suits a close point request; false when the start is on no loaded navmesh or the search fails.
     bool Function4d7ec0(const BSTSmartPointer<PathingRequestClosePoint>& a_request, NiPoint3& a_pointOut);  // compared: 0x4d7ec0
 
