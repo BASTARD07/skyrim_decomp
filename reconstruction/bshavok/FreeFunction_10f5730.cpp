@@ -8,7 +8,7 @@
 
 // Hull, IsEdgeOrdered, GetPlane, Dot3, DotValue, Splat, IsAboveZero, GetInverseSquareRoot, GetPosition, PushBack: GUESS(low)
 // a_edge, a_triangle, a_first, a_second, a_number, a_vertex, a_array, a_item, products, value, difference, estimate, product, half, grid, position: GUESS(low)
-// kTextSize, kMessageError, kUnset1C6Id, kUnset1C6Line, kSolidDimensions, buffer, stream, triangle, i, edge, other, plane, otherPlane, sum, lengthSquared, vertex, distance: GUESS(low)
+// kTextSize, kMessageError, kNoIndicesId, kNoIndicesLine, kSolidDimensions, buffer, stream, triangle, i, edge, other, plane, otherPlane, sum, lengthSquared, vertex, distance: GUESS(low)
 
 using Hull = hkgpConvexHullImpl;
 
@@ -48,7 +48,7 @@ static inline __m128 Splat(__m128 a_number)
 // Whether the lowest lane is above zero.
 static inline bool IsAboveZero(__m128 a_number)
 {
-    const __m128 difference = _mm_sub_ps(g_zeros19ba4b0, a_number);  // below zero when the number is above it
+    const __m128 difference = _mm_sub_ps(g_zeroVector19ba4b0, a_number);  // below zero when the number is above it
     return (_mm_movemask_ps(Splat(difference)) & 1) != 0;            // the sign of the lowest lane
 }
 
@@ -57,8 +57,8 @@ static inline __m128 GetInverseSquareRoot(__m128 a_number)
 {
     const __m128 estimate = _mm_rsqrt_ps(a_number);                                  // the processor's quick estimate
     const __m128 product = _mm_mul_ps(estimate, _mm_mul_ps(a_number, estimate));  // one, if the estimate is exact
-    const __m128 half = _mm_mul_ps(estimate, g_halves19ba490);                    // half of the estimate
-    return Splat(_mm_mul_ps(_mm_sub_ps(g_threes19ba4a0, product), half));  // one step of Newton's method
+    const __m128 half = _mm_mul_ps(estimate, g_half19ba490);                    // half of the estimate
+    return Splat(_mm_mul_ps(_mm_sub_ps(g_three19ba4a0, product), half));  // one step of Newton's method
 }
 
 // The place of a corner, from its whole-number coordinates.
@@ -87,15 +87,15 @@ void AddEdgePlanes10f5730(const HullData_10f5730& a_hull, float a_cosine, hkArra
 {
     constexpr std::int32_t  kTextSize = 0x200;
     constexpr std::int32_t  kMessageError = 3;
-    constexpr std::uint32_t kUnset1C6Id = 0x79F9D886;
-    constexpr std::int32_t  kUnset1C6Line = 359;
+    constexpr std::uint32_t kNoIndicesId = 0x79F9D886;
+    constexpr std::int32_t  kNoIndicesLine = 359;
     constexpr std::int32_t  kSolidDimensions = 3;
 
-    if (!a_hull.unk1C6) {
+    if (!a_hull.hasIndices) {
         char buffer[kTextSize];
         hkErrStream stream(buffer, sizeof(buffer));
         (stream << g_text1a97698).Functionaaf120(a_hull.unk1C0) << g_text1a976b0;
-        if (g_hkError->Message(kMessageError, kUnset1C6Id, buffer, g_text1a97700, kUnset1C6Line)) {
+        if (g_hkError->Message(kMessageError, kNoIndicesId, buffer, g_text1a97700, kNoIndicesLine)) {
             __debugbreak();  // the break the reporter asked for
         }
     }

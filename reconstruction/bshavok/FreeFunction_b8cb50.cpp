@@ -4,7 +4,7 @@
 // Recipe: reconstruction/recipes/msvc-19.00.23918-o2-noeh-root-includes.json
 // 0xb8cb50 Functionb8cb50
 // Adapted bodies: none
-// GetPoints, GetProperties, CopyWords, a_atom, a_count, source, to, from, point, sourcePoint, property, sourceProperty, stride, i: GUESS(low)
+// GetPoints, GetProperties, CopyWords, CopyBlocks, a_atom, a_count, source, to, from, point, sourcePoint, property, sourceProperty, stride, i: GUESS(low)
 #include "FreeFunction_b8cb50.h"
 
 // The contacts, right behind the head.
@@ -29,12 +29,21 @@ static inline void CopyWords(void* a_target, const void* a_source, std::int32_t 
     }
 }
 
-// Copies the contacts and their properties.
+// Copies a number of blocks of 16 bytes.
+static inline void CopyBlocks(void* a_target, const void* a_source, std::int32_t a_count)
+{
+    auto*       to = static_cast<__m128*>(a_target);
+    const auto* from = static_cast<const __m128*>(a_source);
+    for (std::int32_t i = 0; i < a_count; ++i) {
+        to[i] = from[i];
+    }
+}
+
+// Copies the settings, the contacts and their properties from one atom to another; the rest of the head stays as it is.
 void Functionb8cb50(ContactAtom* a_target, const ContactAtom* a_source)
 {
     ContactAtom* const source = const_cast<ContactAtom*>(a_source);
-    // The settings go over in two blocks of 16 bytes.
-    reinterpret_cast<InfoBlocksb8cb50&>(a_target->info) = reinterpret_cast<const InfoBlocksb8cb50&>(a_source->info);
+    CopyBlocks(&a_target->info, &a_source->info, sizeof(a_source->info) / sizeof(__m128));
     a_target->numContactPoints = a_source->numContactPoints;
 
     ContactPointb8cb50*       point = GetPoints(a_target);

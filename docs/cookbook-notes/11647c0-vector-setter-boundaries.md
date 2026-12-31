@@ -36,3 +36,5 @@ static inline void SetCross(hkVector4& a_out, const hkVector4& a_first, const hk
 
 The number of inline levels counts, not only the operations. When a draft has the right instructions in the wrong registers, try the helper
 boundaries before the operand order.
+
+The attempts above count official compares only; the spellings were scored with a separate local script.

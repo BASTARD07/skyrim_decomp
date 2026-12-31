@@ -24,7 +24,7 @@ struct CharacterState_11052b0
     std::uint8_t         unk000[0xC0];    // 000
     hkQsTransform        worldFromModel;  // 0C0
     const hkQsTransform* poseModelSpace;  // 0F0
-    std::int32_t         numBones;        // 0F8
+    std::int32_t         numBones;        // 0F8; with the pointer before it the head of an hkArray
 };
 static_assert(offsetof(CharacterState_11052b0, worldFromModel) == 0xC0, "CharacterState_11052b0::worldFromModel offset");
 static_assert(offsetof(CharacterState_11052b0, numBones) == 0xF8, "CharacterState_11052b0::numBones offset");

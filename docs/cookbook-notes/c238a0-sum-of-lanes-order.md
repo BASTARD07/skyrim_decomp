@@ -26,3 +26,5 @@ stores the sum as a number, and the two registers of the sum are swapped.
 None. Two spellings brought large steps: both cross products go into vector objects before either is rotated, and the quotient goes into a
 local before the two numbers are stored. The draft has both. 0xc22a30 is a loop over three axes that expands the same row builder, so a
 solution here should carry over.
+
+The attempts above count official compares only; the spellings were scored with a separate local script.

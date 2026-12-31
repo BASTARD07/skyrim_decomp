@@ -25,11 +25,13 @@ struct LinearRowc238a0
 };
 static_assert(sizeof(LinearRowc238a0) == 0x30, "LinearRowc238a0 size");
 
+// The cross product of two vectors.
 static inline void SetCross(hkVector4& a_out, const hkVector4& a_left, const hkVector4& a_right)
 {
     a_out.quad = VectorDirection::Cross(a_left.quad, a_right.quad);
 }
 
+// A vector turned by a rotation.
 static inline void SetRotated(hkVector4& a_out, const RotationColumns_10d9270& a_rotation, const hkVector4& a_vector)
 {
     a_out.quad = a_rotation.Rotate(a_vector.quad);
@@ -46,6 +48,7 @@ static inline float SumOfFour(const hkVector4& a_vector)
 }
 
 // Builds the row for one direction: a place on each body, held together along the axis.
+// The original has this expanded in place in its caller.
 __forceinline void BuildLinearRow(const hkVector4& a_positionA, const hkVector4& a_positionB, const hkVector4& a_axis, const JacobianInput& a_input, float a_scale, float a_numerator, LinearRowc238a0& a_row)
 {
     const auto* first = static_cast<const Accumulator_10d9270*>(a_input.unk30);

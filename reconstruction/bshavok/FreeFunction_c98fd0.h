@@ -8,7 +8,7 @@
 
 #include <intrin.h>
 
-extern const std::int8_t g_cornerOrder1a1b1d8[5];  // data at 0x1a1b1d8, the corner before each corner, twice around: 2, 0, 1, 2, 0
+extern const std::int8_t g_cornerOrder1a1b1d8[5];  // data at 0x1a1b1d8, 2, 0, 1, 2, 0: for each corner the one before it, and two places further the one after it
 
 // a_triangle: the three corners and then a fourth point.
 std::int32_t FindOuterEdgec98fd0(const __m128& a_point, const __m128* a_triangle, float* a_distances);  // compared: 0xc98fd0
