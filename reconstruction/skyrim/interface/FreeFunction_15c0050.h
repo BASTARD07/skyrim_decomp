@@ -43,7 +43,8 @@ inline std::shared_ptr<MarketplaceEvent::make_EventHandlerEnabler> MakeHandlerEn
 
 extern EnablerArray<std::shared_ptr<MarketplaceEvent::make_EventHandlerEnabler>> g_enablers369ad20;  // data at 0x369ad20
 
-// The handlers that are registered; each is a function of its own in the game.
+// The handlers that are registered; each is a function of its own in the game. Main has some of them with
+// other parameters; the ones here are those that a registered handler is called with.
 void OnEvent15be3a0(MarketplaceEvent::MARKETPLACE_EVENT_TYPE a_type, std::vector<MarketplaceEvent::MarketplaceEventDetail>& a_details,
     MarketplaceEvent::MARKETPLACE_REQUEST_RESULT a_result);  // callee at 0x15be3a0
 void OnEvent15be3b0(MarketplaceEvent::MARKETPLACE_EVENT_TYPE a_type, std::vector<MarketplaceEvent::MarketplaceEventDetail>& a_details,

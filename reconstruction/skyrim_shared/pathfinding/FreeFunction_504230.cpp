@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// Source exposure: mixed (the pinned image listing; community declarations and sibling sources through the included headers; sibling files named by the origin check, not opened).
+// Source exposure: mixed (the pinned image listing; the executable's run-time type information; through the included headers, CrashLogger PDB names, community declarations, a sibling symbol map and names from a sibling decompilation; sibling files named by the origin check, not opened).
 // Code origin: original reconstruction from the pinned image listing.
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
 // 0x504230 Function504230

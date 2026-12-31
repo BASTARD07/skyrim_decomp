@@ -50,7 +50,7 @@ void GFxASCharacter::Functiond321a0()
             if (view) {
                 GetMovieRoot()->screenToWorld.matView = view;
             }
-            // NOTE: original: the parent is not tested here.
+            // NOTE: original: the parent is not tested here, and the movie keeps the address of this local matrix after the block.
             const GMatrix3D worldMatrix3D = parent->GetWorldMatrix3D();
             GetMovieRoot()->screenToWorld.matWorld = &worldMatrix3D;
             GetMovieRoot()->screenToWorld.GetWorldPoint(&local);

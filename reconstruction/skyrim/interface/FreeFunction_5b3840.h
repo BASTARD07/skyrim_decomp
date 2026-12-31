@@ -6,7 +6,7 @@
 // flags, BSStorage, BSSystemFile, BSSystemFileStorage: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN; views as in the merged bssystem/BSSystemFileStorage_ec3260.h
 // BSSystemFileStorage::IsGood, swapBytes, buffer, bWriteToBuffer, unk30, unk31, goodForRead: CRASHLOGGER_PDB(59818@2026.10.24)
 // ReadLines, refCount, handle, unk04, unk20: GUESS(low); ReadLines as in the merged unit unmapped/support/FreeFunction_5b3e10.h
-// MessageBoxData, IUIMessageData, bodyText, buttonText, unk38, unk3C, unk40, unk48, unk08: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN
+// MessageBoxData, IUIMessageData, bodyText, buttonText, unk38, unk3C, callback, unk48, unk08: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN
 // MessageBoxMenu_QueueMessage: CRASHLOGGER_PDB(59818@2026.10.24)
 // AddText, a_text: GUESS(low); as the merged unit unmapped/support/BSStringArray_1447d0.h
 // BSTArrayIterator, m_pItem, aOther: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); through bscore/BSTArray_ce0980.h
@@ -157,12 +157,12 @@ public:
     BSTArray<BSString>   buttonText;  // 20
     std::uint32_t        unk38;       // 38
     std::int32_t         unk3C;       // 3C
-    IMessageBoxCallback* unk40;       // 40
+    IMessageBoxCallback* callback;    // 40
     std::uint32_t        unk48;       // 48
 };
 static_assert(sizeof(MessageBoxData) == 0x50, "MessageBoxData size");
 
-void MessageBoxMenu_QueueMessage(MessageBoxData* a_data);  // callee at 0x962a90
+bool MessageBoxMenu_QueueMessage(MessageBoxData* a_data);  // callee at 0x962a90
 void Function5b4af0(bool a_flag);                    // callee at 0x5b4af0
 
 extern const char* g_missingMastersText20ae900;  // data at 0x20ae900
