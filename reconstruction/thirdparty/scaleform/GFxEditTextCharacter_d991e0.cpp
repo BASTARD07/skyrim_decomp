@@ -5,7 +5,7 @@
 // Adapted bodies: none
 #include "GFxEditTextCharacter_d991e0.h"
 
-// When the document has a layout helper, lets it run and then flags the movie root.
+// When the document has an editor, calls it and then flags the movie root.
 void GFxEditTextCharacter::Functiond991e0()
 {
     Scaleform::GFx::Text::EditorKit* helper = document->editorKit;

@@ -3,8 +3,7 @@
 // SPDX-License-Identifier: CC0-1.0
 // Scaleform::GFx::Text::EditorKit: STANDIN CRASHLOGGER_PDB(59818@2026.10.24)
 // GFxEditTextCharacter: CRASHLOGGER_PDB(59818@2026.10.24)
-// GFxEditTextCharacter: GUESS(low); for the draft of this unit
-// GFxEditTextCharacter::Functiond9c130, document, editorKit, EditorKit::flags, EditorKit::kFlag80, SetFlag80, ClearFlag80, kit, a_kit, a_set: GUESS(low)
+// GFxEditTextCharacter::Functiond9c130, document, editorKit, EditorKit::flags, EditorKit::kFlag80, SetFlag80, ClearFlag80, kit, a_kit, a_set: GUESS(low); that the function belongs to GFxEditTextCharacter is a guess too
 #pragma once
 
 #include "GFxEditTextCharacter_d90520.h"

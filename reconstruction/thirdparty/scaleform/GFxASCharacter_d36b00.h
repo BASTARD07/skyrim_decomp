@@ -4,7 +4,7 @@
 // GFxASCharacter, GFxMovieRoot, GFxMovieRoot::flags: CRASHLOGGER_PDB(59818@2026.10.24)
 // GFxASCharacter::unk0B0, GFxASCharacter::unk0B8, GFxASCharacter::unk0C0: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // GFxASCharacter::Functiond36b00, GFxASCharacter::Functiond36b90, GFxASCharacter::Functiond37130, GFxASCharacter::Functiond39ca0: GUESS(low)
-// GFxMovieRoot::unk2B68, GFxASCharacter::flags, HasFlagBit, GetMovieRoot, Unk00 to Unk20, unk08, gapC8, unkEC, flag_f0: GUESS(low)
+// GFxMovieRoot::unk2B68, GFxASCharacter::flags, HasFlagBit, GetMovieRoot, Unk01 to Unk20, unk08, gapC8, unkEC, flag_f0: GUESS(low)
 #pragma once
 
 #include <cstddef>
@@ -14,7 +14,7 @@
 class GFxASCharacter
 {
 public:
-    virtual void Unk00();  // 00
+    virtual ~GFxASCharacter();  // 00
     virtual void Unk01();  // 01
     virtual void Unk02();  // 02
     virtual void Unk03();  // 03
@@ -35,7 +35,7 @@ public:
     virtual void Unk18();  // 12
     virtual void Unk19();  // 13
     virtual void Unk20();  // 14
-    virtual GFxMovieRoot* GetMovieRoot();  // 15
+    virtual GFxMovieRoot* GetMovieRoot() const;  // 15
 
     // True if bit a_bit of the character flags is set.
     bool HasFlagBit(std::uint32_t a_bit) const

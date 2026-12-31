@@ -5,7 +5,6 @@
 // Adapted bodies: none in this file. GRefCountNTSImpl.h supplies AddRef and credits the declarations.
 // GFxEditTextCharacter::Functiond993a0, GFxEditTextCharacter::Functiond99410, GFxEditTextCharacter::Functiond99480, GFxEditTextCharacter::GetMovieRoot, Slot01 through Slot20: GUESS(low)
 // SharedText, SharedText::Functione538a0, SharedText::Functione53920, SharedText::Functione53830, kRootTextDirty, document, editorKit, shared, helper, root, value, first, second: GUESS(low)
-// AddRef: GUESS(low); for the draft of this unit
 #pragma once
 
 #include "GFxEditTextCharacter_d90520.h"
