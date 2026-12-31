@@ -2,16 +2,16 @@
 // Code origin: adapted; names as labelled below
 // The adapted body of TESFurniture::Activate: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// TESForm, TESBoundObject, TESBoundAnimObject, TESFullName, TESModel, TESModelTextureSwap, BGSDestructibleObjectForm, BGSOpenCloseForm, BGSKeywordForm, TESObjectACTI, TESFurniture, TESObjectREFR, Actor, PlayerCharacter, BGSKeyword, BGSAction, BGSDefaultObjectManager, BGSActionData, ActionInput, ActionOutput, IAnimationGraphManagerHolder, PlayerCamera: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views, only what the compared code needs
-// TESForm::Activate, BGSKeywordForm::HasKeyword, TESObjectREFR::Get3D, TESObjectREFR::CreateRefHandle, Actor::InitiateGetUpPackage, Actor::IsInCombat, Actor::currentProcess, BGSDefaultObjectManager::GetDefaultObject, IAnimationGraphManagerHolder::NotifyAnimationGraph, BGSActionData::Process: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// TESBoundObject, TESBoundAnimObject, TESFullName, TESModel, TESModelTextureSwap, BGSDestructibleObjectForm, BGSOpenCloseForm, BGSKeywordForm, TESObjectACTI, TESFurniture, TESObjectREFR, Actor, PlayerCharacter, BGSKeyword, BGSAction, BGSDefaultObjectManager, BGSActionData, ActionInput, ActionOutput, IAnimationGraphManagerHolder, PlayerCamera: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views, only what the compared code needs
+// BGSKeywordForm::HasKeyword, TESObjectREFR::Get3D, TESObjectREFR::CreateRefHandle, Actor::InitiateGetUpPackage, Actor::IsInCombat, Actor::currentProcess, BGSDefaultObjectManager::GetDefaultObject, IAnimationGraphManagerHolder::NotifyAnimationGraph, BGSActionData::Process: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // TESFurniture::entryPointDataArray, TESFurniture::workBenchData, TESFurniture::furnFlags, PlayerCharacter::jailSentence, PlayerCharacter::sitHeadingDelta, BSFurnitureMarkerNode, BSFurnitureMarkerNode::markers, ActionInput::source, ActionInput::target, ActionInput::action, ActionOutput::animEvent, ActionOutput::targetAnimEvent: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // PlayerCharacter::InitiateSitSleepPackage, PlayerCamera::StartFurnitureMode: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // PlayerCharacter::CanSleepWait, SleepWaitMenu, SleepWaitMenu::ToggleOpenMenu, BSFurnitureMarkerNode::FindBSFurnitureMarkerNode: CRASHLOGGER_PDB(59818@2026.10.24)
 // ActorProcess::Function726fe0, Actor::HasBlockingState6cba30, ShowNotification991a30, ActionRegistry21a05f0, ActionRegistry21a05f0::Function3b9040, g_actionRegistry21a05f0, Function26ebd0, Function992200, TESFurniture::Function26f7a0, g_player31df300, g_player3230778, g_playerCamera31a5478, TESFurniture::IsBenchWithoutMarkers: GUESS(low)
 // sNoCombatSleepMessage, sServeTimeMessage, sServeTimeYes, sServeTimeNo, kKeywordActivatorFurnitureNoPlayer, kActionActivate, a_index, a_root, a_reference: GUESS(low)
-// BSFixedString::length, BSFixedString::data, BaseFormComponent::InitializeDataComponent, BaseFormComponent::ClearDataComponent, BaseFormComponent::CopyComponent, TESFullName::fullName, TESModelTextureSwap::alternateTextures, BGSDestructibleObjectForm::data, BGSKeywordForm::keywords, BGSKeywordForm::numKeywords, TESObjectACTI::soundLoop, TESObjectACTI::soundActivate, TESObjectACTI::waterForm, TESObjectACTI::flags, WorkBenchData::benchType, WorkBenchData::usesSkill, BSHandleRefObject::refCount, Actor::actorState1: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// TESForm::FormSlot04, TESForm::FormSlot05, TESForm::FormSlot06, TESForm::FormSlot07, TESForm::FormSlot08, TESForm::FormSlot09, TESForm::FormSlot0A, TESForm::FormSlot0B, TESForm::FormSlot0C, TESForm::FormSlot0D, TESForm::FormSlot0E, TESForm::FormSlot0F, TESForm::FormSlot10, TESForm::FormSlot11, TESForm::FormSlot12, TESForm::FormSlot13, TESForm::FormSlot14, TESForm::FormSlot15, TESForm::FormSlot16, TESForm::FormSlot17, TESForm::FormSlot18, TESForm::FormSlot19, TESForm::FormSlot1A, TESForm::FormSlot1B, TESForm::FormSlot1C, TESForm::FormSlot1D, TESForm::FormSlot1E, TESForm::FormSlot1F, TESForm::FormSlot20, TESForm::FormSlot21, TESForm::FormSlot22, TESForm::FormSlot23, TESForm::FormSlot24: GUESS(low)
-// TESForm::FormSlot25, TESForm::FormSlot26, TESForm::FormSlot27, TESForm::FormSlot28, TESForm::FormSlot29, TESForm::FormSlot2A, TESForm::FormSlot2B, TESForm::FormSlot2C, TESForm::FormSlot2D, TESForm::FormSlot2E, TESForm::FormSlot2F, TESForm::FormSlot30, TESForm::FormSlot31, TESForm::FormSlot32, TESForm::FormSlot33, TESForm::FormSlot34, TESForm::FormSlot35, TESForm::FormSlot36, TESForm::FormSlot38, TESForm::FormSlot39, TESForm::FormSlot3A, ObjectRefHandle::handle, TESObjectREFR::RefrSlot3B, TESObjectREFR::RefrSlot3C, TESObjectREFR::RefrSlot3D, TESObjectREFR::RefrSlot3E, TESObjectREFR::RefrSlot3F, TESObjectREFR::RefrSlot40, TESObjectREFR::RefrSlot41, TESObjectREFR::RefrSlot42: GUESS(low)
+// BSHandleRefObject: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through skyrim_shared/refs/BSHandleRefObject.h
+// BSFixedString::length, BSFixedString::data, TESFullName::fullName, TESModelTextureSwap::alternateTextures, BGSDestructibleObjectForm::data, BGSKeywordForm::keywords, BGSKeywordForm::numKeywords, TESObjectACTI::soundLoop, TESObjectACTI::soundActivate, TESObjectACTI::waterForm, TESObjectACTI::flags, WorkBenchData::benchType, WorkBenchData::usesSkill, Actor::actorState1: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// ObjectRefHandle::handle, TESObjectREFR::RefrSlot3B, TESObjectREFR::RefrSlot3C, TESObjectREFR::RefrSlot3D, TESObjectREFR::RefrSlot3E, TESObjectREFR::RefrSlot3F, TESObjectREFR::RefrSlot40, TESObjectREFR::RefrSlot41, TESObjectREFR::RefrSlot42: GUESS(low)
 // TESObjectREFR::RefrSlot43, TESObjectREFR::RefrSlot44, TESObjectREFR::RefrSlot45, TESObjectREFR::RefrSlot46, TESObjectREFR::RefrSlot47, TESObjectREFR::RefrSlot48, TESObjectREFR::RefrSlot49, TESObjectREFR::RefrSlot4A, TESObjectREFR::RefrSlot4B, TESObjectREFR::RefrSlot4C, TESObjectREFR::RefrSlot4D, TESObjectREFR::RefrSlot4E, TESObjectREFR::RefrSlot4F, TESObjectREFR::RefrSlot50, TESObjectREFR::RefrSlot51, TESObjectREFR::RefrSlot52, TESObjectREFR::RefrSlot53, TESObjectREFR::RefrSlot54, TESObjectREFR::RefrSlot55, TESObjectREFR::RefrSlot56, TESObjectREFR::RefrSlot57, TESObjectREFR::RefrSlot58, TESObjectREFR::RefrSlot59, TESObjectREFR::RefrSlot5A, TESObjectREFR::RefrSlot5B, TESObjectREFR::RefrSlot5C: GUESS(low)
 // TESObjectREFR::RefrSlot5D, TESObjectREFR::RefrSlot5E, TESObjectREFR::RefrSlot5F, TESObjectREFR::RefrSlot60, TESObjectREFR::RefrSlot61, TESObjectREFR::RefrSlot62, TESObjectREFR::RefrSlot63, TESObjectREFR::RefrSlot64, TESObjectREFR::RefrSlot65, TESObjectREFR::RefrSlot66, TESObjectREFR::RefrSlot67, TESObjectREFR::RefrSlot68, TESObjectREFR::RefrSlot69, TESObjectREFR::RefrSlot6A, TESObjectREFR::RefrSlot6B, TESObjectREFR::RefrSlot6C, TESObjectREFR::RefrSlot6D, TESObjectREFR::RefrSlot6E, TESObjectREFR::RefrSlot6F, TESObjectREFR::RefrSlot71, TESObjectREFR::RefrSlot72, TESObjectREFR::RefrSlot73, TESObjectREFR::RefrSlot74, TESObjectREFR::RefrSlot75, TESObjectREFR::RefrSlot76, TESObjectREFR::RefrSlot77: GUESS(low)
 // TESObjectREFR::RefrSlot78, TESObjectREFR::RefrSlot79, TESObjectREFR::RefrSlot7A, TESObjectREFR::RefrSlot7B, TESObjectREFR::RefrSlot7C, TESObjectREFR::RefrSlot7D, TESObjectREFR::RefrSlot7E, TESObjectREFR::RefrSlot7F, TESObjectREFR::RefrSlot80, TESObjectREFR::RefrSlot81, TESObjectREFR::RefrSlot82, TESObjectREFR::RefrSlot83, TESObjectREFR::RefrSlot84, TESObjectREFR::RefrSlot85, TESObjectREFR::RefrSlot86, TESObjectREFR::RefrSlot87, TESObjectREFR::RefrSlot88, TESObjectREFR::RefrSlot89, TESObjectREFR::RefrSlot8A, TESObjectREFR::RefrSlot8B, TESObjectREFR::RefrSlot8C, TESObjectREFR::RefrSlot8D, TESObjectREFR::RefrSlot8E, TESObjectREFR::RefrSlot8F, TESObjectREFR::RefrSlot90, TESObjectREFR::RefrSlot91: GUESS(low)
@@ -19,6 +19,7 @@
 // Actor::ActorSlotAF, Actor::ActorSlotB0, Actor::ActorSlotB1, Actor::ActorSlotB2, Actor::ActorSlotB3, Actor::ActorSlotB4, Actor::ActorSlotB5, Actor::ActorSlotB6, Actor::ActorSlotB7, Actor::ActorSlotB8, Actor::ActorSlotB9, Actor::ActorSlotBA, Actor::ActorSlotBB, Actor::ActorSlotBC, Actor::ActorSlotBD, Actor::ActorSlotBE, Actor::ActorSlotBF, Actor::ActorSlotC0, Actor::ActorSlotC1, Actor::ActorSlotC2, Actor::ActorSlotC3, Actor::ActorSlotC4, Actor::ActorSlotC5, Actor::ActorSlotC6, Actor::ActorSlotC7, Actor::ActorSlotC8, Actor::ActorSlotC9, Actor::ActorSlotCA, Actor::ActorSlotCB, Actor::ActorSlotCC, Actor::ActorSlotCD, Actor::ActorSlotCE, Actor::ActorSlotCF, Actor::ActorSlotD0, Actor::ActorSlotD1: GUESS(low)
 // Actor::ActorSlotD2, Actor::ActorSlotD3, Actor::ActorSlotD4, Actor::ActorSlotD5, Actor::ActorSlotD6, Actor::ActorSlotD7, Actor::ActorSlotD8, Actor::ActorSlotD9, Actor::ActorSlotDA, Actor::ActorSlotDB, Actor::ActorSlotDC, Actor::ActorSlotDD, Actor::ActorSlotDF, Actor::ActorSlotE0, Actor::ActorSlotE1, Actor::ActorSlotE2, ActionInput::ActionSlot01, ActionInput::ActionSlot02, ActionInput::ActionSlot03, BGSActionData::ActionSlot04: GUESS(low)
 // SettingT, GameSettingCollection: declared and labelled in the included bsmain/SettingT.h
+// TESForm: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); this class and the types declared with it are labelled in the included skyrim_shared/forms/TESForm.h
 #pragma once
 
 #include <cstddef>
@@ -26,6 +27,8 @@
 
 #include "bscore/BSTArray_ce0a20.h"
 #include "bsmain/SettingT.h"
+#include "../forms/TESForm.h"
+#include "../refs/BSHandleRefObject.h"
 
 class GameSettingCollection;
 class NiAVObject;
@@ -42,76 +45,6 @@ public:
     const char* data;  // 00
 };
 
-class BaseFormComponent
-{
-public:
-    virtual ~BaseFormComponent();            // 00
-    virtual void InitializeDataComponent();  // 01
-    virtual void ClearDataComponent();       // 02
-    virtual void CopyComponent(BaseFormComponent* a_rhs);  // 03
-};
-
-class TESForm : public BaseFormComponent
-{
-public:
-    virtual void FormSlot04();  // 04
-    virtual void FormSlot05();  // 05
-    virtual void FormSlot06();  // 06
-    virtual void FormSlot07();  // 07
-    virtual void FormSlot08();  // 08
-    virtual void FormSlot09();  // 09
-    virtual void FormSlot0A();  // 0A
-    virtual void FormSlot0B();  // 0B
-    virtual void FormSlot0C();  // 0C
-    virtual void FormSlot0D();  // 0D
-    virtual void FormSlot0E();  // 0E
-    virtual void FormSlot0F();  // 0F
-    virtual void FormSlot10();  // 10
-    virtual void FormSlot11();  // 11
-    virtual void FormSlot12();  // 12
-    virtual void FormSlot13();  // 13
-    virtual void FormSlot14();  // 14
-    virtual void FormSlot15();  // 15
-    virtual void FormSlot16();  // 16
-    virtual void FormSlot17();  // 17
-    virtual void FormSlot18();  // 18
-    virtual void FormSlot19();  // 19
-    virtual void FormSlot1A();  // 1A
-    virtual void FormSlot1B();  // 1B
-    virtual void FormSlot1C();  // 1C
-    virtual void FormSlot1D();  // 1D
-    virtual void FormSlot1E();  // 1E
-    virtual void FormSlot1F();  // 1F
-    virtual void FormSlot20();  // 20
-    virtual void FormSlot21();  // 21
-    virtual void FormSlot22();  // 22
-    virtual void FormSlot23();  // 23
-    virtual void FormSlot24();  // 24
-    virtual void FormSlot25();  // 25
-    virtual void FormSlot26();  // 26
-    virtual void FormSlot27();  // 27
-    virtual void FormSlot28();  // 28
-    virtual void FormSlot29();  // 29
-    virtual void FormSlot2A();  // 2A
-    virtual void FormSlot2B();  // 2B
-    virtual void FormSlot2C();  // 2C
-    virtual void FormSlot2D();  // 2D
-    virtual void FormSlot2E();  // 2E
-    virtual void FormSlot2F();  // 2F
-    virtual void FormSlot30();  // 30
-    virtual void FormSlot31();  // 31
-    virtual void FormSlot32();  // 32
-    virtual void FormSlot33();  // 33
-    virtual void FormSlot34();  // 34
-    virtual void FormSlot35();  // 35
-    virtual void FormSlot36();  // 36
-    virtual bool Activate(TESObjectREFR* a_targetRef, TESObjectREFR* a_activatorRef, std::uint8_t a_arg3, TESBoundObject* a_object, std::int32_t a_targetCount);  // 37
-    virtual void FormSlot38();  // 38
-    virtual void FormSlot39();  // 39
-    virtual void FormSlot3A();  // 3A
-
-    std::uint8_t unk08[0x18];  // 08
-};
 static_assert(sizeof(TESForm) == 0x20, "TESForm size");
 
 // A word that forms are tagged with, and an action the animation system knows. Only their base is used here.
@@ -226,15 +159,6 @@ class IAnimationGraphManagerHolder
 public:
     virtual ~IAnimationGraphManagerHolder();                               // 00
     virtual bool NotifyAnimationGraph(const BSFixedString& a_eventName);  // 01
-};
-
-class BSHandleRefObject
-{
-public:
-    virtual ~BSHandleRefObject();  // 00
-
-    std::uint32_t refCount;  // 08
-    std::uint32_t unk0C;     // 0C
 };
 
 class BSTEventSinkBase

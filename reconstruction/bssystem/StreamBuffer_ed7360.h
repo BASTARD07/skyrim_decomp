@@ -8,6 +8,7 @@
 // kNone, kNotExist, kInvalidPath, kFileError, BSSystemFile::flags: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // BSSystemFile::Error, kSuccess, kBadHandle, kFileMissing, kBadPath, kLocked, kStickyBits, StreamBuffer::FlushBuffer, StreamBuffer::flags: GUESS(medium)
 // unk04, handle, pathID, stream, startPos, endPos, pos, bufferSize, buffer: GUESS(medium)
+// a_path, a_access, a_open, a_flag, a_size: GUESS(low); as in BSLog_ff9f50.h
 #pragma once
 
 #include <cstddef>
@@ -16,6 +17,9 @@
 class BSSystemFile
 {
 public:
+    BSSystemFile(const char* a_path, std::uint32_t a_access, std::uint32_t a_open, bool a_flag, std::uint64_t a_size);  // callee at 0xebfd70
+    ~BSSystemFile();  // callee at 0xebfdc0
+
     enum class Error : std::uint32_t
     {
         kSuccess = 0,

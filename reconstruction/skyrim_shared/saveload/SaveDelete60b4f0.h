@@ -1,27 +1,19 @@
 // Source exposure: mixed (the pinned image listing; CrashLogger PDB names; CommonLibSSE-NG declarations; through BSString_60b4f0.h, the sources named there).
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// BSFixedString, TESDataHandler: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN; only what these functions need is declared
+// TESDataHandler: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN; only what these functions need is declared
 // FileFinder: CRASHLOGGER_PDB(59818@2026.10.24) STANDIN; only what these functions need is declared
 // SaveDelete60b4f0: GUESS(low) STANDIN; only what these functions need is declared
-// BSFixedString::data: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // g_pathFormat1905748, Functioneb3a20, g_fileFinder33016a0, Function1c2e00, g_dataHandler219ded8, Functionec0250, Delete: GUESS(low); offsets and sizes are from the listing
 // Adapted bodies: none
+// BSFixedString: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); declared and labelled in the included bscore/BSFixedString.h
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
 
 #include "bscore/BSString_60b4f0.h"
-
-class BSFixedString
-{
-public:
-    BSFixedString(const char* a_text);            // callee at 0xeb0f90
-    ~BSFixedString();                             // callee at 0xeb1100
-
-    const char* data;  // 00
-};
+#include "../../bscore/BSFixedString.h"
 
 extern const char g_pathFormat1905748[];  // data at 0x1905748
 

@@ -3,7 +3,8 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // ConditionFunctions: GUESS(low); the static container as the merged units ConditionFunctions_330290.h and ConditionFunctions_32ffc0.h name it; the original signature is unverified
 // ConditionFunctions::IsKillerObject: CRASHLOGGER_PDB(59818@2026.10.24); CrashLogger name without its old-build address suffix
-// TESForm, TESObjectREFR, Actor, BSExtraData: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); only the members the compared code uses are declared
+// TESForm, TESObjectREFR, Actor: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); only the members the compared code uses are declared
+// BSExtraData: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) EXE_RTTI; through skyrim_shared/extradata/BSExtraData.h
 // FormType, FormType::ActorCharacter, TESForm::formType, TESObjectREFR::IsDead, TESObjectREFR::extraList, Actor::currentProcess, AIProcess: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); formType at 0x1A (RE/T/TESForm.h), IsDead in vtable slot 0x99, extraList at 0x70 (RE/T/TESObjectREFR.h), currentProcess at 0xF8 for this runtime (RE/A/Actor.h)
 // ExtraDismemberedLimbs::deathObject: CRASHLOGGER_PDB(59818@2026.10.24); deathObject at 0x18 of ExtraDismemberedLimbs
 // ExtraDismemberedLimbs: STANDIN CRASHLOGGER_PDB(59818@2026.10.24); only the member the compared code reads is declared
@@ -14,7 +15,6 @@
 // Slot01 to Slot98, g_format1838050, a_thisObj, a_param1, a_result, actor, limbs: GUESS(low)
 // ConsoleLog, ConsoleLog::GetSingleton, ConsoleLog::Function90f1b0, Script_tls_0x600, g_31dfb70: from skyrim_shared/conditions/Script.h and skyrim/interface/ConsoleLog_90f1b0.h, labelled there
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1401f0000_b_f4.cpp:275 resembles TESObjectREFR::AsActor (found by the origin check; not opened while this unit was revised, and nothing was adapted from it then; CC0-1.0)
-// BSExtraData::next: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // BSExtraDataList::unk00, BSExtraDataList::unk18, BSExtraDataList::unk1C: GUESS(low); a lock of eight bytes lies at 18
 // TESForm::sourceFiles, TESForm::formFlags, TESForm::formID, TESForm::inGameFormFlags: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // TESForm::unk1B, TESForm::unk1C: GUESS(low); not used here, the types are guesses
@@ -32,6 +32,7 @@
 #include <cstdint>
 
 #include "Script.h"
+#include "../extradata/BSExtraData.h"
 
 enum class FormType : std::uint8_t
 {
@@ -54,13 +55,6 @@ public:
 static_assert(offsetof(TESForm, formType) == 0x1A, "TESForm::formType offset");
 static_assert(sizeof(TESForm) == 0x20, "TESForm size");
 
-class BSExtraData
-{
-public:
-    virtual ~BSExtraData();  // 00
-
-    BSExtraData* next;  // 08
-};
 static_assert(sizeof(BSExtraData) == 0x10, "BSExtraData size");
 
 class ExtraDismemberedLimbs : public BSExtraData

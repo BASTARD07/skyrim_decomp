@@ -2,7 +2,7 @@
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
 // SearchResultsPage, CreationsRequest, UI_Text, CreationInfo: from the interface headers, labelled there
-// Function15e4c80, Function15c2260, Function1614e30, a_page, a_mode, a_index, a_items, items: GUESS(low)
+// CreationsRequest::Fetch, a_limit, Function15e4c80, Function15c2260, Function1614e30, a_page, a_mode, a_index, a_items, items: GUESS(low)
 #pragma once
 
 #include "../../skyrim/interface/SearchResultsPage.h"
@@ -12,6 +12,8 @@
 class CreationsRequest
 {
 public:
+    bool Fetch(std::uint32_t a_limit);  // callee at 0x15d0ee0, compared as Function15d0ee0 of FreeFunction_15d0ee0.h
+
     std::string                name;      // 00
     std::vector<CreationInfo*> contents;  // 20
 };

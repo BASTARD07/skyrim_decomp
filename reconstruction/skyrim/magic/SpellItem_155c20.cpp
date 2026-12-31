@@ -7,8 +7,6 @@
 // CI hash: 0x155c20 ??_GSpellItem@@UEAAPEAXI@Z
 #include "SpellItem_155c20.h"
 
-// The deleting destructor compared here is generated from this destructor, whose own code is compared
-// at 0x155120, in bsscript/SpellItem_155120.
 SpellItem::~SpellItem()
 {
     RemoveAllEffects();

@@ -1,16 +1,17 @@
 // Source exposure: mixed (community declarations; sibling sources; sibling symbol map; the pinned image listing).
 // Code origin: adapted
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// ExtraAliasInstanceArray, ExtraAliasInstanceArray::aliases, ExtraAliasInstanceArray::lock, BGSRefAliasInstanceData, BGSRefAliasInstanceData::quest, BGSRefAliasInstanceData::alias, BGSRefAliasInstanceData::instancedPackages, TESForm, TESForm::LookupByID, TESQuest, TESPackage, BGSBaseAlias: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// ExtraAliasInstanceArray, TESForm, TESQuest: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views
+// ExtraAliasInstanceArray, ExtraAliasInstanceArray::aliases, ExtraAliasInstanceArray::lock, BGSRefAliasInstanceData, BGSRefAliasInstanceData::quest, BGSRefAliasInstanceData::alias, BGSRefAliasInstanceData::instancedPackages, TESForm::LookupByID, TESPackage, BGSBaseAlias: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// TESQuest: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through bsscript/TESForm.h
+// TESForm: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through bsscript/TESForm.h
+// ExtraAliasInstanceArray: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views
 // ExtraAliasInstanceArray::LoadGame: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // BGSRefAliasInstanceData::LoadGame: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); the name only, from the call in the function above
 // TESQuest::GetAlias: SYMBOLS(tesv-2013-map); as the merged skyrim_shared/quest/TESQuest_3d31f0.h declares it
-// BSExtraData: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) EXE_RTTI
-// g_table209a440, a_buffer, unk08, PackageArray, FindInstancedPackages, DropEntry, HashKey, a_crc, a_key, a_alias, a_bytes, a_array, a_index: GUESS(low)
+// BSExtraData: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) EXE_RTTI; through skyrim_shared/extradata/BSExtraData.h
+// g_table209a440, a_buffer, PackageArray, FindInstancedPackages, DropEntry, HashKey, a_crc, a_key, a_alias, a_bytes, a_array, a_index: GUESS(low)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1400b0000_f_f4.cpp:700
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1400b0000_e_f4.cpp:371 resembles BGSRefAliasInstanceData::LoadGame (found by the similarity check after the draft; nothing was adapted from it; CC0-1.0)
-// a_formID, a_aliasID: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 #pragma once
 
 #include <cstddef>
@@ -22,25 +23,11 @@
 #include "../../bscore/BSTHashMap_4cb340.h"
 #include "../../bscore/MemoryManager.h"
 #include "../saveload/BGSLoadGameBuffer_189950.h"
-
-// Partial view: the lookup by form ID.
-class TESForm
-{
-public:
-    virtual ~TESForm();  // 00
-
-    static TESForm* LookupByID(std::uint32_t a_formID);  // callee at 0x1e5860
-};
+#include "../../bsscript/TESForm.h"
+#include "BSExtraData.h"
 
 class BGSBaseAlias;
 class TESPackage;
-
-// Partial view: the lookup of an alias.
-class TESQuest : public TESForm
-{
-public:
-    BGSBaseAlias* GetAlias(std::uint32_t a_aliasID) const;  // callee at 0x3d31f0
-};
 
 // The array of instanced packages of an alias.
 using PackageArray = BSTArray<TESPackage*, BSTArrayHeapAllocator>;
@@ -72,15 +59,6 @@ struct BGSRefAliasInstanceData
     PackageArray*          instancedPackages;  // 10
 };
 static_assert(sizeof(BGSRefAliasInstanceData) == 0x18, "BGSRefAliasInstanceData size");
-
-// Partial view: the extra data base, of which only the size matters here.
-class BSExtraData
-{
-public:
-    virtual ~BSExtraData();  // 00
-
-    std::uint8_t unk08[0x8];  // 08
-};
 
 // The roles in quests that one reference or item has.
 class ExtraAliasInstanceArray : public BSExtraData

@@ -1,20 +1,20 @@
 // Source exposure: mixed (CrashLogger PDB names; names and declarations from the sibling momusdigital/f4_decomp@ac7151ed; community headers; the executable's run-time type information; the pinned image listing).
 // Code origin: declarations and inline helpers as in reconstruction/skyrim/ai/movement/ActorMover_790c30.h, which adapted them from the sibling momusdigital/f4_decomp@ac7151ed.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// ActorMover, afAngleTolerance, pActor, TESForm, TESObjectREFR, Actor, GetHeading, QMovementControllerNPC: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
+// ActorMover, afAngleTolerance, pActor, TESObjectREFR, Actor, GetHeading, QMovementControllerNPC: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // BSPathingLocation, uiClientData, BSPathingStart, BSPathingGoal, SetLocation, SetFaceTarget, BSPathingFaceTarget, FACE_TARGET_TYPE, FACE_TARGET_NONE, FACE_TARGET_ANGLE, eType, Point, fAngle: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // BSPathingRequest, SetOrigin, SetDestination, PathingRequestRotate, Pathing, MakePathingLocation, NiPoint3, Start, Goal, Location: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // IMovementInterface, MovementControllerNPC, RegisterInterface, GetInterface, IMovementSetGoal, SetGoal, BSTSmartPointer, Acquire, Release, GetPtr, pPtr, IncRef, DecRef, uiRefCount: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // Slot<number>, unk<offset>, fAngleTolerance, fDefaultAngleTolerance, kDegToRad, g_pathing31df208, abUnknown: GUESS(low); names chosen here
 // ActorMover::RequestRotateActorToPoint, arTarget, FACE_TARGET_POINT, FACE_TARGET_POINT_IN_AIR: GUESS(low); named after what the compared function does with them
 // GetPolarAngle: CRASHLOGGER_PDB(59818@2026.10.24); the name of the accepted unit gamebryo/nimain/NiPoint3_edbdc0.cpp
-// TESForm::sourceFiles, TESForm::formFlags, TESForm::formID, BSHandleRefObject, parentCell, MagicTarget, ActorValueOwner, ActorState, actorState1, actorState2, ActorState1, sitSleepState, flyState, TESObjectCELL, lifeState, knockState, meleeAttackState, FLY_STATE and its values: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// parentCell, MagicTarget, ActorValueOwner, ActorState, actorState1, actorState2, ActorState1, sitSleepState, flyState, TESObjectCELL, lifeState, knockState, meleeAttackState, FLY_STATE and its values: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// BSHandleRefObject: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through skyrim_shared/refs/BSHandleRefObject.h
 // NiPoint3::operator-, GetLocation: GUESS(low); inline helpers written here
 // MemoryManager: from bscore/MemoryManager.h, labelled there
 // AutoMemContext: from bscore/AutoMemContext.h, labelled there
 // BSFixedString: from bscore/BSFixedString.h, labelled there
-// Setting: CRASHLOGGER_PDB(59818@2026.10.24)
-// fValue, pName: GUESS(low)
+// Setting: EXE_RTTI STANDIN; through skyrim/ai/combat/Setting.h
 // Sibling source: momusdigital/f4_decomp@ac7151ed include/NiPoint3.h:54 holds the same helper as NiPoint3::operator= (as recorded in ActorMover_790c30.h; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_140404b30.cpp:57 holds the same helper as BSTSmartPointer::~BSTSmartPointer (as recorded in ActorMover_790c30.h; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_1405416b0.cpp:34 holds the same helper as BSTSmartPointer::Release (as recorded in ActorMover_790c30.h; CC0-1.0)
@@ -33,6 +33,8 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140f20000_0_o2.cpp:452 resembles BSPathingRequest::DecRef (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // IsFlying, NiPoint3::NiPoint3, GetFloat: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // TypeString, angle, location: GUESS(low)
+// TESForm: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); the sibling declares the same class
+// TESForm: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); this class and the types declared with it are labelled in the included skyrim_shared/forms/TESForm.h
 #pragma once
 
 #include <cstddef>
@@ -42,6 +44,9 @@
 #include "bscore/AutoMemContext.h"
 #include "bscore/BSFixedString.h"
 #include "bscore/MemoryManager.h"
+#include "../../../skyrim_shared/forms/TESForm.h"
+#include "../combat/Setting.h"
+#include "../../../skyrim_shared/refs/BSHandleRefObject.h"
 
 class NiPoint3
 {
@@ -231,85 +236,7 @@ public:
     long uiRefCount;  // 08
 };
 
-// A form of the game's data. Its table of virtual functions has 0x3B slots.
-class TESForm
-{
-public:
-    virtual ~TESForm();
-    virtual void Slot001();
-    virtual void Slot002();
-    virtual void Slot003();
-    virtual void Slot004();
-    virtual void Slot005();
-    virtual void Slot006();
-    virtual void Slot007();
-    virtual void Slot008();
-    virtual void Slot009();
-    virtual void Slot00A();
-    virtual void Slot00B();
-    virtual void Slot00C();
-    virtual void Slot00D();
-    virtual void Slot00E();
-    virtual void Slot00F();
-    virtual void Slot010();
-    virtual void Slot011();
-    virtual void Slot012();
-    virtual void Slot013();
-    virtual void Slot014();
-    virtual void Slot015();
-    virtual void Slot016();
-    virtual void Slot017();
-    virtual void Slot018();
-    virtual void Slot019();
-    virtual void Slot01A();
-    virtual void Slot01B();
-    virtual void Slot01C();
-    virtual void Slot01D();
-    virtual void Slot01E();
-    virtual void Slot01F();
-    virtual void Slot020();
-    virtual void Slot021();
-    virtual void Slot022();
-    virtual void Slot023();
-    virtual void Slot024();
-    virtual void Slot025();
-    virtual void Slot026();
-    virtual void Slot027();
-    virtual void Slot028();
-    virtual void Slot029();
-    virtual void Slot02A();
-    virtual void Slot02B();
-    virtual void Slot02C();
-    virtual void Slot02D();
-    virtual void Slot02E();
-    virtual void Slot02F();
-    virtual void Slot030();
-    virtual void Slot031();
-    virtual void Slot032();
-    virtual void Slot033();
-    virtual void Slot034();
-    virtual void Slot035();
-    virtual void Slot036();
-    virtual void Slot037();
-    virtual void Slot038();
-    virtual void Slot039();
-    virtual void Slot03A();
-
-    void* sourceFiles;        // 08
-    std::uint32_t formFlags;  // 10
-    std::uint32_t formID;     // 14
-    std::uint64_t unk18;      // 18
-};
 static_assert(sizeof(TESForm) == 0x20, "TESForm size");
-
-// Counts the handles to a placed thing.
-class BSHandleRefObject
-{
-public:
-    virtual ~BSHandleRefObject();
-
-    std::uint64_t unk08;  // 08
-};
 
 class TESObjectCELL;
 
@@ -492,18 +419,6 @@ public:
     const BSTSmartPointer<MovementControllerNPC>& QMovementControllerNPC() const;  // external: 0x6a51b0
 };
 
-// A setting of the game that holds a number.
-class Setting
-{
-public:
-    virtual ~Setting();
-
-    float GetFloat() const { return fValue; }
-
-    float fValue;         // 08
-    std::uint32_t unk0C;  // 0C
-    const char* pName;    // 10
-};
 static_assert(sizeof(Setting) == 0x18, "Setting size");
 
 extern Setting fDefaultAngleTolerance;  // external: 0x20a0e90, in degrees

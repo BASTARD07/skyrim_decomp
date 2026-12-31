@@ -15,8 +15,7 @@ constexpr std::uint32_t kMaxJobs = 0x80;
 }  // namespace
 
 // Makes the shared shapes, room for the limited projectiles and the job list that updates all of them.
-Projectile::Manager::Manager() :
-    projectileLock{ 0, 0 }
+Projectile::Manager::Manager()
 {
     AutoMemContext context(kProjectileContext);
     CreatePreCachedShapes7ff230();

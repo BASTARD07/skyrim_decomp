@@ -20,6 +20,20 @@
         "kind": "draft",
         "ref": "drafts/sse-steam-1-7-104/c54590.cpp"
       }
+    },
+    {
+      "category": "inline-set",
+      "tried": [
+        "a helper for the set-up"
+      ],
+      "still_differs": "the helper stays a call",
+      "suspected_cause": "the set-up function of the original",
+      "model": "claude-sonnet-5-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
     }
   ]
 }

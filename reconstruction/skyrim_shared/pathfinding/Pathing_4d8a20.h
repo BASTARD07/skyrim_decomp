@@ -3,7 +3,7 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // SPDX-License-Identifier: GPL-3.0-or-later (powerof3/CommonLibSSE declarations; full text: licenses/CommonLibSSE-GPL-3.0.txt)
 // BSIntrusiveRefCounted, BSTSmartPointer, BSScrapArray: from bscore/BSScrapArray.h, labelled there
-// NiPoint3, x, y, z: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// NiPoint3: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through gamebryo/nimain/NiPoint3_2dfa60.h
 // BSNavmesh, BSPathingCell: STANDIN CRASHLOGGER_PDB(59818@2026.10.24); partial views
 // BSNavmeshInfo: CRASHLOGGER_PDB(59818@2026.10.24); declared only
 // BSPathingLocation, location, navMeshInfo, navMeshInfoArray, pathingCell, triangle, flags, clientData, GetNavMeshAndTriangle: CRASHLOGGER_PDB(59818@2026.10.24)
@@ -21,18 +21,10 @@
 #include <cstdint>
 
 #include "bscore/BSScrapArray.h"
+#include "../../gamebryo/nimain/NiPoint3_2dfa60.h"
 
 class BSNavmeshInfo;
 
-struct NiPoint3
-{
-    // Starts at the origin.
-    NiPoint3() : x(0.0f), y(0.0f), z(0.0f) {}
-
-    float x;  // 00
-    float y;  // 04
-    float z;  // 08
-};
 static_assert(sizeof(NiPoint3) == 0xC, "NiPoint3 size");
 
 // A shared navigation mesh. Partial view.

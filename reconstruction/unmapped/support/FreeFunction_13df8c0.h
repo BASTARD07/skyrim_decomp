@@ -1,7 +1,7 @@
 // Source exposure: mixed (the pinned image listing; declarations of the included merged header).
 // Code origin: the heap step is the compiler's standard template; element type and order written from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
-// Text_13df8c0, Entry_13df8c0, EntryOrder_13df8c0, CompareText_13df8c0, data, size, name, unk10, unk18: GUESS(low) STANDIN; the original types are unknown
+// Text_13df8c0, Entry_13df8c0, EntryOrder_13df8c0, CompareText_13df8c0, data, size, name, unk10, a_other: GUESS(low) STANDIN; the original types are unknown
 #pragma once
 
 #include <algorithm>
@@ -13,6 +13,11 @@
 // A run of characters that is not terminated.
 struct Text_13df8c0
 {
+    Text_13df8c0() = default;
+
+    // Copies the two fields one at a time, as the assignment does.
+    Text_13df8c0(const Text_13df8c0& a_other) : data(a_other.data), size(a_other.size) {}
+
     Text_13df8c0& operator=(const Text_13df8c0& a_other)
     {
         data = a_other.data;
@@ -28,8 +33,7 @@ struct Text_13df8c0
 struct Entry_13df8c0
 {
     Text_13df8c0  name;   // 00
-    std::uint64_t unk10;  // 10
-    std::uint64_t unk18;  // 18
+    Text_13df8c0  unk10;  // 10  guess: a second run of characters; it is copied field by field like the name
 };
 static_assert(sizeof(Entry_13df8c0) == 0x20, "Entry_13df8c0 size");
 

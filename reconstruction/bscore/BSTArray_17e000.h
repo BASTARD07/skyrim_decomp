@@ -28,8 +28,19 @@ public:
 // An element of two fields that are copied one at a time.
 struct Element17e000
 {
+    // Clears the first field only.
+    Element17e000() : unk00(0.0f) {}
+
     // Copies the two fields in order.
     Element17e000(const Element17e000& a_other) : unk00(a_other.unk00), unk04(a_other.unk04) {}
+
+    // Assigns the two fields in order.
+    Element17e000& operator=(const Element17e000& a_other)
+    {
+        unk00 = a_other.unk00;
+        unk04 = a_other.unk04;
+        return *this;
+    }
 
     float         unk00;  // 00  guess: a float, as in the merged Element124a9f0; only the width is certain
     std::uint32_t unk04;  // 04

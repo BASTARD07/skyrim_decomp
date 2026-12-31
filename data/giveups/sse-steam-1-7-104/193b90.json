@@ -20,8 +20,23 @@
       "harness": "sr.cmd",
       "lane": "contributor",
       "best_code": {
-        "kind": "draft",
+        "kind": "draft-history",
         "ref": "drafts/sse-steam-1-7-104/193b90.cpp"
+      }
+    },
+    {
+      "category": "layout-unknown",
+      "tried": [
+        "several hundred source forms scored with a direct compile",
+        "an accessor for the flag"
+      ],
+      "still_differs": "the target has eight more bytes in its frame that nothing uses",
+      "suspected_cause": "a temporary pointer that was optimised away",
+      "model": "claude-sonnet-5-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
       }
     }
   ]

@@ -10,7 +10,7 @@
 void DialogueResponse::Function5ed180(BGSSaveGameBuffer* a_buf)
 {
     a_buf->SaveString(text.c_str(), 0);
-    a_buf->SaveString(voice.data, 0);
+    a_buf->SaveString(voice.value, 0);
     a_buf->SaveValue(animFaceArchType);
     // The percent goes out as four bytes, together with the two after it.
     a_buf->SaveDataEndian(&percent, 4, 4, 0);

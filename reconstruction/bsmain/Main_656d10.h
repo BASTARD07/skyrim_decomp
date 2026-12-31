@@ -1,12 +1,13 @@
 // Source exposure: mixed (community headers; CrashLogger PDB names; the pinned image listing; sibling decompilations hold a similar short helper, not used here).
 // Code origin: written from the pinned image listing; the global names follow the merged units named below.
 // Adapted bodies: none
-// Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_008e0000_o2.cpp:22380 resembles NiPoint3::operator= (not opened while drafting; nothing was adapted from it; CC0-1.0)
-// Sibling source: momusdigital/f4_decomp@ac7151ed include/NiPoint3.h:54 resembles NiPoint3::operator= (not opened while drafting; nothing was adapted from it; CC0-1.0)
+// Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_008e0000_o2.cpp:22380 resembles NiPoint3::operator= (not opened while drafting; nothing was adapted from it; CC0-1.0); NiPoint3 is in the included gamebryo/nimain/NiPoint3_2dfa60.h
+// Sibling source: momusdigital/f4_decomp@ac7151ed include/NiPoint3.h:54 resembles NiPoint3::operator= (not opened while drafting; nothing was adapted from it; CC0-1.0); NiPoint3 is in the included gamebryo/nimain/NiPoint3_2dfa60.h
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Main: EXE_RTTI
 // Main::sub_1405B1710, Main::Draw, MenuManager::IsMenuOpen: CRASHLOGGER_PDB(59818@2026.10.24)
-// NiCamera, NiPoint3, BSFixedString, InterfaceStrings, InterfaceStrings::mainMenu, ShadowSceneNode, ShadowSceneNode::cameraPos: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN; only the members the function uses
+// NiCamera, BSFixedString, InterfaceStrings, InterfaceStrings::mainMenu, ShadowSceneNode, ShadowSceneNode::cameraPos: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN; only the members the function uses
+// NiPoint3: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through gamebryo/nimain/NiPoint3_2dfa60.h
 // NiCamera::worldTranslate: GUESS(low); the translation of the world transform of CommonLibSSE-NG
 // BSGraphics, Renderer, SetClearColors: declared in the included merged Renderer_100a3f0.h, labelled there
 // Function1537420: declared in the included merged FreeFunction_1537420.h, labelled there
@@ -23,22 +24,8 @@
 #include <cstdint>
 
 #include "bsshader/Renderer_100a3f0.h"
+#include "../gamebryo/nimain/NiPoint3_2dfa60.h"
 
-// The copies are written out member by member: the function copies a point one component at a time.
-struct NiPoint3
-{
-    NiPoint3& operator=(const NiPoint3& a_rhs)
-    {
-        x = a_rhs.x;
-        y = a_rhs.y;
-        z = a_rhs.z;
-        return *this;
-    }
-
-    float x;  // 00
-    float y;  // 04
-    float z;  // 08
-};
 static_assert(sizeof(NiPoint3) == 0xC, "NiPoint3 size");
 
 struct NiColor

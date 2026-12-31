@@ -14,17 +14,19 @@
 // MovementUtils::ComputeRotationFromEulerAngles: GUESS(low); as the merged unit skyrim_shared/actors/Actor_6b6920.h declares it
 // Actor::Function67da60, ObjectHandle67da60, ObjectHandle67da60::handle, Actor::handle1F0, hkQuaternion::Set, hkbCharacter::SetWorldFromModelbdfc80, BShkbAnimationGraph::GetSharedNamebd2ff0, kMemoryContext3A, BSAnimationGraphManager::VisitGraphs67da60, WorldFromModelVisitor67da60, WorldFromModelVisitor67da60::worldFromModel, WorldFromModelVisitor67da60::updated: GUESS(low)
 // kIndexMask, kAgeMask, kInUseBit, kIndexShift, index, entry, Slot*, unk*, age, context, lock, Visitor, a_visitor, a_graph, a_value, a_lane, a_other, a_x, a_y, a_z, a_matrix, a_rotation, a_worldFromModel: GUESS(low)
-// FORM, FORM_GROUP, TESFile, FormID, FormType, TESFileContainer::array, TESForm::InitializeDataComponent, TESForm::ClearDataComponent, TESForm::CopyComponent, TESForm::InitializeData, TESForm::ClearData, TESForm::Load, TESForm::LoadPartial, TESForm::LoadEdit, TESForm::CreateDuplicateForm, TESForm::AddChange, TESForm::RemoveChange, TESForm::FindInFileFast, TESForm::CheckSaveGame, TESForm::SaveGame, TESForm::InitLoadGame, TESForm::FinishLoadGame, TESForm::Revert, TESForm::InitItemImpl, TESForm::GetDescriptionOwnerFile, TESForm::GetSavedFormType, TESForm::GetFormDetailedString, TESForm::GetKnown, TESForm::GetRandomAnim, TESForm::GetPlayable, TESForm::IsHeadingMarker, TESForm::GetDangerous, TESForm::QHasCurrents, TESForm::GetObstacle, TESForm::QIsLODLandObject, TESForm::GetOnLocalMap, TESForm::GetMustUpdate, TESForm::SetOnLocalMap, TESForm::GetIgnoredBySandbox, TESForm::SetDelete, TESForm::SetAltered, TESForm::SaveObjectBound, TESForm::LoadObjectBound, TESForm::IsBoundObject, TESForm::IsObject, TESForm::IsMagicItem, TESForm::IsWater, TESForm::AsReference1, TESForm::AsReference2, TESForm::GetRefCount, TESForm::GetTextForParsedSubTag, TESForm::BelongsInGroup, TESForm::CreateGroupData, TESForm::GetFormEditorID, TESForm::SetFormEditorID, TESForm::IsParentForm, TESForm::IsParentFormTree, TESForm::IsFormTypeChild, TESForm::SetFormID, TESForm::GetObjectTypeName, TESForm::QAvailableInGame, TESForm::sourceFiles, TESForm::formFlags, TESForm::formID, TESForm::inGameFormFlags, TESForm::formType, a_rhs, a_mod, a_buf, a_set, a_form, a_arg3, a_id, a_createEditorID, a_arg2, a_changeFlags, a_bufLen, a_tag, a_srcForm, a_allowParentGroups, a_currentOnly, a_group, a_str, a_type, a_targetRef, a_activatorRef, a_targetCount, a_updateFile, a_event, a_eventSource, BSEventNotifyControl, BSTEventSource, BSTEventSink::ProcessEvent: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// TESObjectREFR, IAnimationGraphManagerHolder, TESForm, BaseFormComponent, BSTEventSink, BGSLoadFormBuffer, BGSSaveFormBuffer, ExtraDataList, TESFileArray, TESFileContainer: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) EXE_RTTI
+// FORM, FORM_GROUP, TESFile, FormID, FormType, BSEventNotifyControl, BSTEventSource: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// BSTEventSink: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through declarations/BSTEventSink.h
+// TESObjectREFR, IAnimationGraphManagerHolder, BGSLoadFormBuffer, BGSSaveFormBuffer, ExtraDataList, TESFileArray: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) EXE_RTTI
 // OBJ_REFR, BSAnimationGraphEvent, TESBoundObject, BipedAnim, MagicCaster, MagicSystem, MagicSystem::CastingSource, CastingSource::kLeftHand, CastingSource::kRightHand, CastingSource::kOther, CastingSource::kInstant, BSEventNotifyControl, BSTEventSource: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// OBJ_REFR::objectReference, OBJ_REFR::angle, OBJ_REFR::location, IAnimationGraphManagerHolder::NotifyAnimationGraph, IAnimationGraphManagerHolder::GetAnimationGraphManagerImpl, BSTEventSink::ProcessEvent, TESObjectREFR::AddObjectToContainer, TESObjectREFR::GetMagicCaster, TESObjectREFR::Get3D2, TESObjectREFR::Is3rdPersonVisible, TESObjectREFR::GetBiped1, TESObjectREFR::GetBiped2, TESObjectREFR::IsDead, TESObjectREFR::GetScale, TESObjectREFR::data: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// BaseFormComponent::InitializeDataComponent, BaseFormComponent::ClearDataComponent, BaseFormComponent::CopyComponent, a_eventName, a_event, a_eventSource, a_object, a_extraList, a_count, a_fromRefr, a_source, a_firstPerson, a_notEssential: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// TESForm::LoadGame: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
-// TESForm::Activate: CRASHLOGGER_PDB(59818@2026.10.24)
+// OBJ_REFR::objectReference, OBJ_REFR::angle, OBJ_REFR::location, IAnimationGraphManagerHolder::NotifyAnimationGraph, IAnimationGraphManagerHolder::GetAnimationGraphManagerImpl, TESObjectREFR::AddObjectToContainer, TESObjectREFR::GetMagicCaster, TESObjectREFR::Get3D2, TESObjectREFR::Is3rdPersonVisible, TESObjectREFR::GetBiped1, TESObjectREFR::GetBiped2, TESObjectREFR::IsDead, TESObjectREFR::GetScale, TESObjectREFR::data: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// a_eventName, a_object, a_extraList, a_count, a_fromRefr, a_source, a_firstPerson, a_notEssential: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // TESObjectREFR::UpdateAnimation, a_delta: COMMUNITY(powerof3/CommonLibSSE@654e55f, GPL-3.0)
 // AutoMemContext, BSFixedString, BSIntrusiveRefCounted, BSSpinLock, BSSpinLockGuard, BSTSmallArray, BSTSmartPointer, BSHandleRefObject, HandleEntry, NiAVObject, NiMatrix3, NiPoint3, NiTransform, Obj17b0700: from the included headers, labelled there
 // a_out, a_point, i: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// hkRotation, TESForm::Copy: GUESS(low)
+// hkRotation: GUESS(low)
+// TESForm::LoadGame: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); the sibling uses the same name
+// TESForm::Activate: CRASHLOGGER_PDB(59818@2026.10.24); the PDB uses the same name
+// TESForm: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); this class and the types declared with it are labelled in the included skyrim_shared/forms/TESForm.h
 #pragma once
 
 #include <cstddef>
@@ -40,6 +42,8 @@
 #include "../../gamebryo/nimain/NiAVObject_6a30c0.h"
 #include "../../unmapped/support/Obj17b0700.h"
 #include "../refs/BSPointerHandle_4792c0.h"
+#include "../forms/TESForm.h"
+#include "../../declarations/BSTEventSink.h"
 
 class BGSLoadFormBuffer;
 class BGSSaveFormBuffer;
@@ -59,108 +63,10 @@ struct BSAnimationGraphEvent;
 template <class Event>
 class BSTEventSource;
 
-// Takes the events of one kind.
-template <class Event>
-class BSTEventSink
-{
-public:
-    virtual ~BSTEventSink();  // 00
-    virtual BSEventNotifyControl ProcessEvent(const Event* a_event, BSTEventSource<Event>* a_eventSource) = 0;  // 01
-};
-
-// A part of a form.
-class BaseFormComponent
-{
-public:
-    virtual ~BaseFormComponent();                         // 00
-    virtual void InitializeDataComponent() = 0;           // 01
-    virtual void ClearDataComponent() = 0;                // 02
-    virtual void CopyComponent(BaseFormComponent* a_rhs);  // 03
-};
-
 using FormID = std::uint32_t;
 
 enum class FormType : std::uint8_t;
 
-// The plugins that change a form.
-class TESFileContainer
-{
-public:
-    TESFileArray* array;  // 0
-};
-
-// A record of the game's data.
-class TESForm : public BaseFormComponent
-{
-public:
-    ~TESForm() override;                                    // 00
-    void InitializeDataComponent() override;                // 01
-    void ClearDataComponent() override;                     // 02
-    void CopyComponent(BaseFormComponent* a_rhs) override;  // 03
-    virtual void InitializeData();  // 04
-    virtual void ClearData();  // 05
-    virtual bool Load(TESFile* a_mod);  // 06
-    virtual bool LoadPartial(TESFile* a_mod);  // 07
-    virtual bool LoadEdit(TESFile* a_mod);  // 08
-    virtual TESForm* CreateDuplicateForm(bool a_createEditorID, void* a_arg2);  // 09
-    virtual bool AddChange(std::uint32_t a_changeFlags);  // 0A
-    virtual void RemoveChange(std::uint32_t a_changeFlags);  // 0B
-    virtual bool FindInFileFast(TESFile* a_mod);  // 0C
-    virtual bool CheckSaveGame(BGSSaveFormBuffer* a_buf);  // 0D
-    virtual void SaveGame(BGSSaveFormBuffer* a_buf);  // 0E
-    virtual void LoadGame(BGSLoadFormBuffer* a_buf);  // 0F
-    virtual void InitLoadGame(BGSLoadFormBuffer* a_buf);  // 10
-    virtual void FinishLoadGame(BGSLoadFormBuffer* a_buf);  // 11
-    virtual void Revert(BGSLoadFormBuffer* a_buf);  // 12
-    virtual void InitItemImpl();  // 13
-    virtual TESFile* GetDescriptionOwnerFile() const;  // 14
-    virtual FormType GetSavedFormType() const;  // 15
-    virtual void GetFormDetailedString(char* a_buf, std::uint32_t a_bufLen);  // 16
-    virtual bool GetKnown() const;  // 17
-    virtual bool GetRandomAnim() const;  // 18
-    virtual bool GetPlayable() const;  // 19
-    virtual bool IsHeadingMarker() const;  // 1A
-    virtual bool GetDangerous() const;  // 1B
-    virtual bool QHasCurrents() const;  // 1C
-    virtual bool GetObstacle() const;  // 1D
-    virtual bool QIsLODLandObject() const;  // 1E
-    virtual bool GetOnLocalMap() const;  // 1F
-    virtual bool GetMustUpdate() const;  // 20
-    virtual void SetOnLocalMap(bool a_set);  // 21
-    virtual bool GetIgnoredBySandbox() const;  // 22
-    virtual void SetDelete(bool a_set);  // 23
-    virtual void SetAltered(bool a_set);  // 24
-    virtual void SaveObjectBound();  // 25
-    virtual void LoadObjectBound(TESFile* a_mod);  // 26
-    virtual bool IsBoundObject() const;  // 27
-    virtual bool IsObject() const;  // 28
-    virtual bool IsMagicItem() const;  // 29
-    virtual bool IsWater() const;  // 2A
-    virtual TESObjectREFR* AsReference1();  // 2B
-    virtual const TESObjectREFR* AsReference2() const;  // 2C
-    virtual std::uint32_t GetRefCount() const;  // 2D
-    virtual const char* GetTextForParsedSubTag(const BSFixedString& a_tag) const;  // 2E
-    virtual void Copy(TESForm* a_srcForm);  // 2F
-    virtual bool BelongsInGroup(FORM* a_form, bool a_allowParentGroups, bool a_currentOnly);  // 30
-    virtual void CreateGroupData(FORM* a_form, FORM_GROUP* a_group);  // 31
-    virtual const char* GetFormEditorID() const;  // 32
-    virtual bool SetFormEditorID(const char* a_str);  // 33
-    virtual bool IsParentForm();  // 34
-    virtual bool IsParentFormTree();  // 35
-    virtual bool IsFormTypeChild(FormType a_type);  // 36
-    virtual bool Activate(TESObjectREFR* a_targetRef, TESObjectREFR* a_activatorRef, std::uint8_t a_arg3, TESBoundObject* a_object, std::int32_t a_targetCount);  // 37
-    virtual void SetFormID(FormID a_id, bool a_updateFile);  // 38
-    virtual const char* GetObjectTypeName() const;  // 39
-    virtual bool QAvailableInGame() const;  // 3A
-
-    TESFileContainer sourceFiles;      // 08
-    std::uint32_t    formFlags;        // 10
-    FormID           formID;           // 14
-    std::uint16_t    inGameFormFlags;  // 18
-    FormType         formType;         // 1A
-    std::uint8_t     unk1B;            // 1B
-    std::uint32_t    unk1C;            // 1C
-};
 static_assert(sizeof(TESForm) == 0x20, "TESForm size");
 
 namespace MagicSystem

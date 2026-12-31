@@ -18,6 +18,22 @@
       "best_code": {
         "kind": "none"
       }
+    },
+    {
+      "category": "inline-set",
+      "tried": [
+        "two kinds of counted pointers, helpers for the insert"
+      ],
+      "still_differs": "the stores of zero and the destructors of the counted pointers",
+      "suspected_cause": "the pointer class",
+      "best_similarity": 47.86,
+      "similarity_basis": "aligned matching bytes of the last compare",
+      "model": "claude-sonnet-5-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
     }
   ]
 }

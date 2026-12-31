@@ -15,11 +15,11 @@
 // NiRefObject, NiPointer: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); declared again because the merged NiPointer.h declares a NiRefObject and an assignment of another order, and NiPointer_f54030.h has no constructor from an object
 // NiRefObject::DeleteThis, NiRefObject::DecRefCount, NiRefObject::_refCount, NiPointer::_ptr, a_rhs: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // NiRefObject::IncRefCount: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0)
-// NiObject, NiAVObject, NiNode, NiAVObjectPalette, NiTimeController, NiControllerManager, BSFixedString, FixedStrings: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views, only the members and slots used here
+// NiObject, NiAVObject, NiNode, NiAVObjectPalette, NiTimeController, NiControllerManager, FixedStrings: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views, only the members and slots used here
 // NiObject::GetRTTI, NiObject::AsNode, NiObject::AsSwitchNode, NiObject::AsFadeNode, NiObject::AsMultiBoundNode, NiObject::AsGeometry, NiObject::AsTriStrips, NiObject::AsTriShape, NiObject::AsSegmentedTriShape, NiObject::AsSubIndexTriShape, NiObject::AsDynamicTriShape, NiObject::AsNiGeometry, NiObject::AsNiTriBasedGeom, NiObject::AsNiTriShape, NiObject::AsParticlesGeom, NiObject::AsLinesGeom, NiObject::AsBhkNiCollisionObject, NiObject::AsBhkBlendCollisionObject, NiObject::AsBhkAttachmentCollisionObject, NiObject::AsBhkRigidBody, NiObject::AsBhkLimitedHingeConstraint, NiObject::CreateClone, NiObject::LoadBinary, NiObject::LinkObject, NiObject::RegisterStreamables, NiObject::SaveBinary, NiObject::IsEqual, NiObject::ProcessClone, NiObject::PostLinkObject, NiObject::StreamCanSkip, NiObject::GetStreamableRTTI, NiObject::GetBlockAllocationSize, NiObject::GetGroup, NiObject::SetGroup, NiObject::AsNiControllerManager: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); slots in the community order, declared only
 // BSDynamicTriShape, BSFadeNode, BSGeometry, BSLines, BSMultiBoundNode, BSSegmentedTriShape, BSSubIndexTriShape, BSTriShape, NiCloningProcess, NiControllerManager, NiGeometry, NiNode, NiObjectGroup, NiParticles, NiStream, NiSwitchNode, NiTriBasedGeom, NiTriShape, NiTriStrips, bhkAttachmentCollisionObject, bhkBlendCollisionObject, bhkLimitedHingeConstraint, bhkNiCollisionObject, bhkRigidBody: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); names only
 // NiControllerManager::objectPalette, BSXFlags, BSXFlags::value, NiAVObject::GetBSXFlags, NiAVObject::GetController: CRASHLOGGER_PDB(59818@2026.10.24)
-// FixedStrings::GetSingleton, FixedStrings::editorMarker, FixedStrings::editorMarker0, FixedStrings::editorMarker1, FixedStrings::editorMarker2, BSFixedString::_data: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// FixedStrings::GetSingleton, FixedStrings::editorMarker, FixedStrings::editorMarker0, FixedStrings::editorMarker1, FixedStrings::editorMarker2: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // NiRTTI, NiRTTI::name, NiRTTI::baseRTTI: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); only its address is used
 // BSVisitControl: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); only passed over here
 // g_idleShowMarkers: GUESS(low); a global switch, named as in the merged unit FreeFunction_226790.h
@@ -28,11 +28,13 @@
 // EditorMarkerContext, EditorMarkerContext::palette, EditorMarkerContext::root, ProcessEditorMarkers, BSXFlags::Bit, BSXFlags::IsSet, BSXFlags::Clear, a_bit, a_object, a_context, a_root, manager, previous, count, unk*: GUESS(low)
 // BSXFlags::kEditorMarker: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // NiAVObjectPalette::GetAVObject, NiAVObjectPalette::SetAVObject, a_name: GUESS(low)
+// BSFixedString: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); declared and labelled in the included bscore/BSFixedString.h
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
 #include <intrin.h>
+#include "../../bscore/BSFixedString.h"
 
 // An engine object that counts its holders.
 class NiRefObject
@@ -108,12 +110,6 @@ public:
     T* _ptr;  // 00
 };
 
-// A pooled string: equal strings share their characters.
-class BSFixedString
-{
-public:
-    const char* _data;  // 00
-};
 static_assert(sizeof(BSFixedString) == 0x8, "BSFixedString size");
 
 // The shared table of names. Partial view: only the ones used are named.

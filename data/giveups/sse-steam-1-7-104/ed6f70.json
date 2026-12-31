@@ -37,6 +37,22 @@
       "best_code": {
         "kind": "none"
       }
+    },
+    {
+      "category": "register-schedule",
+      "tried": [
+        "about 25 forms of the switch and of the size and alignment parameters"
+      ],
+      "still_differs": "the target copies the error code before the switch, and keeps the out pointer in another register; about 37% of the instructions",
+      "suspected_cause": "register allocation",
+      "best_similarity": 63.0,
+      "similarity_basis": "share of equal instructions in a local variant checker",
+      "model": "claude-code",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
     }
   ]
 }

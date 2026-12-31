@@ -19,6 +19,22 @@
       "best_code": {
         "kind": "none"
       }
+    },
+    {
+      "category": "register-schedule",
+      "tried": [
+        "Resolved handles via constructor or getter, varied named target lifetime and copied counted references."
+      ],
+      "still_differs": "The pointer assignment reloads the candidate and schedules the retained pointer differently.",
+      "suspected_cause": "Address escape during handle lookup may constrain alias analysis.",
+      "best_similarity": 83.76,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
     }
   ]
 }

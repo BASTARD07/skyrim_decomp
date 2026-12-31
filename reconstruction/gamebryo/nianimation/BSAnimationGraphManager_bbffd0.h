@@ -11,6 +11,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include "../../bscore/BSSpinLock.h"
 
 struct BSAnimationGraphEvent;
 class BSAnimationGraphChannel;
@@ -95,17 +96,6 @@ public:
     ~BSTSmallArray();
 };
 static_assert(sizeof(BSTSmallArray<void*>) == 0x18, "BSTSmallArray size");
-
-// A lock that starts out free.
-class BSSpinLock
-{
-public:
-    BSSpinLock() : owningThread(0), lockCount(0) {}
-
-    std::uint32_t owningThread;  // 0
-    std::uint32_t lockCount;     // 4
-};
-static_assert(sizeof(BSSpinLock) == 0x8, "BSSpinLock size");
 
 // The cached graph variables; the cache shares the lock of its owner.
 class AnimationVariableCachebebd90

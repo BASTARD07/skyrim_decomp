@@ -2,51 +2,25 @@
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // AIProcess, AIProcess::SetupSpecialIdle, AIProcess::GetPackageThatIsRunning, AIProcess::AddToProcedureIndexRunning, AIProcess::SetTargetForPackage: CRASHLOGGER_PDB(59818@2026.10.24)
-// Actor, TESObjectREFR, TESPackage, PlayerCharacter, TESIdleForm, FormType, ActorCharacter, formType, TESObjectREFR::PauseCurrentDialogue, currentProcess, target, a_actor, a_action, a_idle, a_target: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN
+// Actor, TESObjectREFR, TESPackage, PlayerCharacter, TESIdleForm, TESObjectREFR::PauseCurrentDialogue, currentProcess, target, a_actor, a_action, a_idle, a_target: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN
 // AIProcess::ProcessGreet: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); as in the merged skyrim/ai/AIProcess_6f4820.h
+// Slot3B to Slot4E: GUESS(low); virtual slots this function does not use, numbered in hex
 // Function718750, Function7c2fe0, AsActor718750, GetFlag204, packType, g_greetDelay20a02c8, g_player3230778, unk<offset>: GUESS(low)
 // a_delta, a_checkConditions, a_skipStop, a_type, a_subtype, a_branch, a_forceSubtitle, a_stop, a_queue, a_sayCallback, a_package, a_arg2, a_ref: GUESS(low)
 // Script_tls_0x658: GUESS(low); as in the merged skyrim_shared/conditions/ConditionFunctions_338240.h
-// Slot01 to Slot4E: GUESS(low); virtual slots this function does not use, numbered in hex
+// TESForm: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); this class and the types declared with it are labelled in the included skyrim_shared/forms/TESForm.h
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
 
 #include "skyrim_shared/refs/BSPointerHandle_7ec1f0.h"
+#include "../../skyrim_shared/forms/TESForm.h"
 
 class AIProcess;
 class TESBoundObject;
 class TESIdleForm;
 
-enum class FormType : std::uint8_t
-{
-    ActorCharacter = 0x3E
-};
-
-// A form. The slots that this unit does not use are named by number.
-class TESForm
-{
-public:
-    virtual ~TESForm();  // 00
-    virtual void Slot01(); virtual void Slot02(); virtual void Slot03(); virtual void Slot04(); virtual void Slot05(); virtual void Slot06();
-    virtual void Slot07(); virtual void Slot08(); virtual void Slot09(); virtual void Slot0A(); virtual void Slot0B(); virtual void Slot0C();
-    virtual void Slot0D(); virtual void Slot0E(); virtual void Slot0F(); virtual void Slot10(); virtual void Slot11(); virtual void Slot12();
-    virtual void Slot13(); virtual void Slot14(); virtual void Slot15(); virtual void Slot16(); virtual void Slot17(); virtual void Slot18();
-    virtual void Slot19(); virtual void Slot1A(); virtual void Slot1B(); virtual void Slot1C(); virtual void Slot1D(); virtual void Slot1E();
-    virtual void Slot1F(); virtual void Slot20(); virtual void Slot21(); virtual void Slot22(); virtual void Slot23(); virtual void Slot24();
-    virtual void Slot25(); virtual void Slot26(); virtual void Slot27(); virtual void Slot28(); virtual void Slot29(); virtual void Slot2A();
-    virtual void Slot2B(); virtual void Slot2C(); virtual void Slot2D(); virtual void Slot2E(); virtual void Slot2F(); virtual void Slot30();
-    virtual void Slot31(); virtual void Slot32(); virtual void Slot33(); virtual void Slot34(); virtual void Slot35(); virtual void Slot36();
-    virtual void Slot37(); virtual void Slot38(); virtual void Slot39(); virtual void Slot3A();
-
-    std::uint64_t unk08;  // 08
-    std::uint64_t unk10;  // 10
-    std::uint16_t unk18;  // 18
-    FormType      formType;     // 1A
-    std::uint8_t  unk1B;        // 1B
-    std::uint32_t unk1C;        // 1C
-};
 static_assert(sizeof(TESForm) == 0x20, "TESForm size");
 
 // A placed reference; its own virtual slots are counted with those of the form. The slots after the one that this unit uses are left out.

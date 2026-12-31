@@ -2,7 +2,7 @@
 // Code origin: original reconstruction from the pinned image listing; names as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // BaseFormComponent, TESModel, TESModelTextureSwap: EXE_RTTI
-// BSFixedString, BGSTextureSet, AlternateTexture: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views
+// BGSTextureSet, AlternateTexture: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views
 // InitializeDataComponent, ClearDataComponent, CopyComponent, model, textures, alternateTextures, numAlternateTextures, textureSet, index3D, name3D: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // AutoMemContext: from bscore/AutoMemContext.h, labelled there
 // AlternateTexture::unk0C: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
@@ -13,18 +13,14 @@
 // CHUNK, currentchunk, CHUNK::length: GUESS(low)
 // _alloca: the compiler's stack allocation, declared as the runtime declares it
 // Adapted bodies: none known.
+// BSFixedString: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); declared and labelled in the included bscore/BSFixedString.h
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
 
 #include "../../bscore/AutoMemContext.h"
-
-class BSFixedString
-{
-public:
-    const char* data;  // 00
-};
+#include "../../bscore/BSFixedString.h"
 
 // Stack allocation that lasts until the calling function returns (the runtime's declaration).
 extern "C" void* __cdecl _alloca(std::size_t a_size);

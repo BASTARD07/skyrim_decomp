@@ -2,17 +2,14 @@
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Actor, TESForm, BSHandleRefObject, BSTEventSink, IAnimationGraphManagerHolder: EXE_RTTI; base classes and offsets as shown by the image RTTI
-// IAnimationGraphManagerHolder::GetGraphVariableImpl3, BSFixedString, Actor::GetVoiceRecoveryTime: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// Actor::IsVoiceFree6cbbf0, Actor::flags204, AnimationNames1544f0, AnimationNames1544f0::unk00, AnimationNames1544f0::graphVariable, GetAnimationNames1544f0, TestBit, TESForm::unk08, BSHandleRefObject::unk08, BSTEventSink::unk00, IAnimationGraphManagerHolder::Slot01 to IAnimationGraphManagerHolder::Slot11, data, unk40: GUESS(low)
+// IAnimationGraphManagerHolder::GetGraphVariableImpl3, Actor::GetVoiceRecoveryTime: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// Actor::IsVoiceFree6cbbf0, Actor::flags204, AnimationNames1544f0, AnimationNames1544f0::unk00, AnimationNames1544f0::graphVariable, GetAnimationNames1544f0, TestBit, TESForm::unk08, BSHandleRefObject::unk08, BSTEventSink::unk00, IAnimationGraphManagerHolder::Slot01 to IAnimationGraphManagerHolder::Slot11, unk40: GUESS(low)
+// BSFixedString: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); declared and labelled in the included bscore/BSFixedString.h
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
-
-struct BSFixedString
-{
-    const char* data;
-};
+#include "../../bscore/BSFixedString.h"
 
 class IAnimationGraphManagerHolder
 {

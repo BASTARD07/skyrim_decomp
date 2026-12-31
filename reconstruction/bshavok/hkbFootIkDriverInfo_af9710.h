@@ -10,6 +10,8 @@
 // VectorCheck, vec, IsNormalized3, a_tolerance: GUESS(low) STANDIN; as in the merged VectorCheck_aa7540.h, declared again because that header brings another hkReferencedObject
 // g_noBones19e3cd8, g_duplicate_19e3d08, g_kneeAxis19e3d48, g_kneeAngles19e3d70, g_plantedHeight19e3dc0, g_raisedHeight19e3e20, g_heightOrder19e3e80, g_boneOrder19e3ee0: GUESS(low); messages of the image, named by address
 // hkaSkeleton, parentIndices, hkStringPtr, hkVector4, hkArray, hkBool: from bshavok/hkaRagdollInstance_bf34e0.h and the headers it includes, labelled there
+// raycastDistanceUp, raycastDistanceDown, originalGroundHeightMS: OBSERVED; the names bshavok/hkbFootIkModifier_b0aaf0.h records from the image's reflection data
+// unk2C, unk40: GUESS(low)
 #pragma once
 
 #include <cstddef>
@@ -58,10 +60,16 @@ public:
     // Whether the settings of every leg fit together; a_error receives the first thing that is wrong.
     bool IsValid(const hkaSkeleton* a_skeleton, hkStringPtr& a_error) const;  // compared: 0xaf9710
 
-    hkArray<Leg> legs;  // 10
+    hkArray<Leg> legs;                          // 10
+    float        raycastDistanceUp;             // 20
+    float        raycastDistanceDown;           // 24
+    float        originalGroundHeightMS;        // 28
+    std::uint8_t unk2C[0x14];                   // 2C
+    hkBool       unk40;                         // 40
 };
 static_assert(sizeof(hkbFootIkDriverInfo::Leg) == 0x60, "the step between two legs");
 static_assert(offsetof(hkbFootIkDriverInfo::Leg, kneeAxisLS) == 0x10, "Leg::kneeAxisLS offset");
 static_assert(offsetof(hkbFootIkDriverInfo::Leg, footPlantedAnkleHeightMS) == 0x30, "Leg::footPlantedAnkleHeightMS offset");
 static_assert(offsetof(hkbFootIkDriverInfo::Leg, ankleIndex) == 0x50, "Leg::ankleIndex offset");
 static_assert(offsetof(hkbFootIkDriverInfo, legs) == 0x10, "hkbFootIkDriverInfo::legs offset");
+static_assert(offsetof(hkbFootIkDriverInfo, unk40) == 0x40, "hkbFootIkDriverInfo::unk40 offset");

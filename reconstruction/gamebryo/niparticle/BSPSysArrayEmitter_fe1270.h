@@ -6,16 +6,18 @@
 // BSPSysArrayEmitter::Add, pEmitterObj, eType, aObjects, PARTICLEARRAYTYPE, kGeometry, kExtraData, kNode, apObject: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // NiObject: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the slots up to the last one used
 // NiTArrayfa3e90: from NiTArrayfa3e90.h; NiPointer: from NiPointer.h; labelled there
-// NiAVObject, NiExtraData, BSFixedString, NiRTTI, NiSwitchNode, BSFadeNode, BSMultiBoundNode, BSGeometry, NiTriStrips, BSTriShape, BSSegmentedTriShape, BSSubIndexTriShape, BSDynamicTriShape, NiObject::GetRTTI, AsNode, AsSwitchNode, AsFadeNode, AsMultiBoundNode, AsGeometry, AsTriStrips, AsTriShape, AsSegmentedTriShape, AsSubIndexTriShape, AsDynamicTriShape, AsNiGeometry, a_key: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// NiAVObject, NiExtraData, NiRTTI, NiSwitchNode, BSFadeNode, BSMultiBoundNode, BSGeometry, NiTriStrips, BSTriShape, BSSegmentedTriShape, BSSubIndexTriShape, BSDynamicTriShape, NiObject::GetRTTI, AsNode, AsSwitchNode, AsFadeNode, AsMultiBoundNode, AsGeometry, AsTriStrips, AsTriShape, AsSegmentedTriShape, AsSubIndexTriShape, AsDynamicTriShape, AsNiGeometry, a_key: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // NiAVObject::GetExtraDataByName: CRASHLOGGER_PDB(59818@2026.10.24)
 // g_arrayPointName332e1d0: GUESS(low); as in the merged PArrayPoint_fe08d0.h
-// EmitterObjectArray, EmitterObjectArray::SetAt, EmitterObjectArray::Add, a_index, a_element, BSPSysArrayEmitter::IsParticleSource, a_node, unk08: GUESS(low); SetAt and Add as in NiTArrayfa3e90.h
+// BSPSysArrayEmitter::AddTree, a_object, EmitterObjectArray, EmitterObjectArray::SetAt, EmitterObjectArray::Add, a_index, a_element, BSPSysArrayEmitter::IsParticleSource, a_node, unk08: GUESS(low); SetAt and Add as in NiTArrayfa3e90.h
+// BSFixedString: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); declared and labelled in the included bscore/BSFixedString.h
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
 
 #include "gamebryo/nimain/NiTArrayfa3e90.h"
+#include "../../bscore/BSFixedString.h"
 
 class BSDynamicTriShape;
 class BSFadeNode;
@@ -32,11 +34,6 @@ class NiSwitchNode;
 class NiTriStrips;
 
 // A shared text.
-class BSFixedString
-{
-public:
-    const char* data;  // 00
-};
 
 // The name of the extra data that marks an object as a particle source.
 extern BSFixedString g_arrayPointName332e1d0;  // data at 0x332e1d0
@@ -102,6 +99,9 @@ public:
     virtual ~BSPSysArrayEmitter();  // 00
 
     NiNode* Add(NiAVObject* apObject);  // compared: 0xfe1270
+
+    // Lists an object and everything below it.
+    void AddTree(NiAVObject* a_object);  // compared: 0xfe1440
 
     // Whether an object can be a source; a_node is the object itself when it is a node.
     bool IsParticleSource(NiAVObject* apObject, NiNode* a_node) const

@@ -16,16 +16,18 @@
 // ConsoleLog, ConsoleLog::GetSingleton, ConsoleLog::Function90f1b0, Script_tls_0x600, g_31dfb70: from skyrim_shared/conditions/Script.h and skyrim/interface/ConsoleLog_90f1b0.h, labelled there
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1401f0000_b_f4.cpp:275 resembles TESObjectREFR::AsActor (found by the origin check; not opened while this unit was revised, and nothing was adapted from it then; CC0-1.0)
 // TESObjectREFR::unk20: GUESS(low); the table of that base
-// BSExtraData, TESObjectCELL, LOADED_REF_DATA, NiPoint3, NiPoint3::x, NiPoint3::y, NiPoint3::z, OBJ_REFR, OBJ_REFR::objectReference, OBJ_REFR::angle, OBJ_REFR::location, ExtraDataList: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// OBJ_REFR: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through skyrim_shared/refs/OBJ_REFR_2e1810.h
+// ExtraDataList: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through skyrim_shared/extradata/ExtraDataList_2ff700.h
+// TESObjectCELL, LOADED_REF_DATA: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // TESObjectREFR::data, TESObjectREFR::parentCell, TESObjectREFR::loadedData, TESObjectREFR::extraList, TESObjectREFR::refScale, TESObjectREFR::modelState, TESObjectREFR::preDestroyed: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the last three at their places in the later runtimes
 // TESObjectREFR::unk30, TESObjectREFR::unk38, TESObjectREFR::unk90: GUESS(low); the first two are the tables of base classes that are left out here
-// ExtraDataList::unk00, ExtraDataList::unk18, ExtraDataList::unk1C: GUESS(low); a lock of eight bytes lies at 18
+// ExtraDataList::unk1C: GUESS(low); a lock of eight bytes lies at 18
 // TESForm::sourceFiles, TESForm::formFlags, TESForm::formID, TESForm::inGameFormFlags: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // TESForm::unk1B, TESForm::unk1C: GUESS(low); not used here, the types are guesses
 // Actor::postUpdateDispelList, Actor::boolBits, Actor::updateTargetTimer, Actor::criticalStage: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // Actor::unkA0, Actor::unkB0, Actor::unkB8, Actor::unkC0, Actor::unkC8, Actor::unkCC, Actor::unkD0, Actor::unkD8, Actor::unkE0: GUESS(low); not used here, the types are guesses
 // TESObjectREFR::refCount: GUESS(low); the count of the base BSHandleRefObject in CommonLibSSE-NG
-// ExtraDataList::data, ExtraDataList::presence: GUESS(low); CommonLibSSE-NG has them in BaseExtraList
+// ExtraDataList::data: GUESS(low); CommonLibSSE-NG has them in BaseExtraList
 #pragma once
 
 #include <cmath>
@@ -33,6 +35,8 @@
 #include <cstdint>
 
 #include "Script.h"
+#include "../extradata/ExtraDataList_2ff700.h"
+#include "../refs/OBJ_REFR_2e1810.h"
 
 enum class FormType : std::uint8_t
 {
@@ -65,35 +69,11 @@ public:
 
 class Actor;
 
-class BSExtraData;
 class TESObjectCELL;
 struct LOADED_REF_DATA;
 
-struct NiPoint3
-{
-    float x;  // 00
-    float y;  // 04
-    float z;  // 08
-};
-
-struct OBJ_REFR
-{
-    TESForm* objectReference;  // 00
-    NiPoint3 angle;            // 08
-    NiPoint3 location;         // 14
-};
 static_assert(sizeof(OBJ_REFR) == 0x20, "OBJ_REFR size");
 
-// The extra data of a reference; only its layout is used here.
-class ExtraDataList
-{
-public:
-    void*         unk00;     // 00
-    BSExtraData*  data;      // 08
-    std::uint8_t* presence;  // 10
-    std::uint32_t unk18;     // 18
-    std::uint32_t unk1C;     // 1C
-};
 static_assert(sizeof(ExtraDataList) == 0x20, "ExtraDataList size");
 
 class TESObjectREFR : public TESForm

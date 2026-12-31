@@ -46,8 +46,8 @@ namespace BSModelDB
     BSResource::ErrorCode Demand(const char* a_modelPath, NiPointer<NiNode>& a_modelOut, const DBTraits::ArgsType& a_args);  // callee at 0xfc92c0
 }
 
-// guess: looks at the collision layers below the root, as the sibling's visitor walk does
-void Function25f2b0(NiNode* a_root);  // callee at 0x25f2b0
+// True when something below the root is on a collision layer that is not for debris.
+bool Function25f2b0(NiAVObject* a_root);  // compared: 0x25f2b0
 
 struct BGSDebrisData
 {

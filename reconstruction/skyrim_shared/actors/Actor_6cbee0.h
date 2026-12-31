@@ -16,7 +16,8 @@
 // Actor::StartPowerAttackCoolDown: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); placed as in the merged header skyrim_shared/refs/TESObjectREFR_2f60c0.h
 // Actor::GetActorBase, TESObjectREFR::CreateRefHandle, TESForm::As: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // Actor::IsGhost, Actor::GetAttackReach, Actor::DoCombatSpellApply, Actor::DispelAlteredStates, Actor::SetActionSoundValue: CRASHLOGGER_PDB(59818@2026.10.24)
-// FormType, FormType::ActorCharacter, ActorValue, ActorValue::kStamina, ACTOR_VALUE_MODIFIER, ACTOR_VALUE_MODIFIER::kDamage, NiPoint3, NiPoint3::x, NiPoint3::y, NiPoint3::z: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// FormType, FormType::ActorCharacter, ActorValue, ActorValue::kStamina, ACTOR_VALUE_MODIFIER, ACTOR_VALUE_MODIFIER::kDamage: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// NiPoint3: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through gamebryo/nimain/NiPoint3_2dfa60.h
 // EffectArchetypes, EffectArchetypes::ArchetypeID, EffectArchetypes::ArchetypeID::kNone: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); only the value used here
 // SOUND_LEVEL, InventoryEntryData, InventoryEntryData::object: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial view, the object is any TESBoundObject there and a weapon in this view
 // ProcessLists::runDetection, ProcessLists::showDetectionStats, ProcessLists::statdetect, ProcessLists::processHigh, ProcessLists::processLow, ProcessLists::processMHigh, ProcessLists::processMLow, ProcessLists::runEditorSchedules, ProcessLists::showDialogueSubtitles, ProcessLists::numberHighActors, ProcessLists::removeExcessDeadTimer, ProcessLists::highActorHandles: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
@@ -53,6 +54,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include "../../gamebryo/nimain/NiPoint3_2dfa60.h"
 
 class Actor;
 class ActorMover;
@@ -95,13 +97,6 @@ namespace EffectArchetypes
 
 // How far a noise carries; no value of it is named here.
 enum class SOUND_LEVEL : std::int32_t;
-
-struct NiPoint3
-{
-    float x;  // 0
-    float y;  // 4
-    float z;  // 8
-};
 
 // What an attack does.
 struct AttackData

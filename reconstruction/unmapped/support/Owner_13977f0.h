@@ -45,6 +45,8 @@ public:
     explicit AsyncOperationProxy(std::uint64_t a_result);  // callee at 0x12ed530
     // noexcept: the exception data of the constructor itself (0x12b3440) marks it as a function that lets no exception out.
     AsyncOperationProxy(AsyncOperationProxy&& a_other) noexcept;  // callee at 0x12b3440
+    // Refers to what a_other referred to from now on.
+    AsyncOperationProxy& operator=(AsyncOperationProxy&& a_other);  // callee at 0x129a080, merged as WorkHandle_129a080::operator=
 
     virtual void          Unk00();             // 00
     virtual float         Unk01();             // 01

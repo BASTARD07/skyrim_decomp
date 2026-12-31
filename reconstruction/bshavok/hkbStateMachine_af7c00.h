@@ -4,6 +4,10 @@
 // hkbStateMachine, StateInfo, TransitionInfoArray: EXE_RTTI
 // StateMachineSelfTransitionMode, hkbEvent::id, kDefault, payload, a_timestep, a_context, hkbEvent, StartStateMode, a_class, a_collector, activeTransitions, currentStateID, currentStateIndexAndEntered, delayedTransitions, echoNextUpdate, eventToSendWhenStateOrTransitionChanges, hkbStateChooser, isActive, kChooser, kForceTransitionToStartState, kNoTransition, kRandom, kSync, kTransitionToStartState, lastLocalTime, maxSimultaneousTransitions, nextStartStateIndexOverride, previousStateID, randomTransitionEventID, returnToPreviousStateEventID, selfTransitionMode, sender, startStateChooser, startStateID, startStateMode, stateIDToIndexMap, stateOrTransitionChanged, states, syncVariableIndex, timeInState, transitionFlags, transitionToNextHigherStateEventID, transitionToNextLowerStateEventID, wildcardTransitionFlags, wildcardTransitions, wrapAroundStateID: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // DelayedTransition, TransitionFlags, kDelayed, transitionIndex, ApplyDelayedTransitions, FindStartState, GoToState, StartTransition, a_applyAll, a_stateID, a_transition, unk04, nextState, count, delayed, flags, i, a_activeChildrenOutput, a_children, a_flags, a_force, a_output, a_unk2, a_unk3, a_unk5, hkbEventPayload, mode, stateIndex, a_infoOut: GUESS(low)
+// Functionaf7e60: GUESS(low); as the merged hkbStateMachine_af4600.h has it
+// sub_140A1CB80: CRASHLOGGER_PDB(59818@2026.10.24); as the merged unmapped/support/hkbStateMachine_af8b20.h has it
+// a_flag1, a_flag2: GUESS(low)
+// isValid, a_errorString, findStateIndex, a_id: GUESS(low); findStateIndex as the merged hkbStateMachine_af4a30.h has it, isValid as hkbPoseMatchingGenerator::isValid is named for the same slot
 // isDelayedTransitionReturnToPreviousState: OBSERVED; from the image's reflection data, as in the merged hkbStateMachine_af1980.h
 #pragma once
 
@@ -32,6 +36,7 @@ class hkbStateMachine : public hkbGenerator
 public:
     class StateInfo;
     class TransitionInfoArray;
+    struct TransitionInfo;
 
     enum class StartStateMode : std::uint8_t
     {
@@ -90,9 +95,13 @@ public:
     // Changes to the start state again if that was asked for, then starts the first delayed transition that is due, or the first of all.
     void ApplyDelayedTransitions(const hkbContext& a_context, bool a_applyAll);  // compared: 0xaf7c00
 
+    bool         isValid(class hkStringPtr& a_errorString);  // the slot of Unk_0A; not const, because the recorded findStateIndex is not; compared: 0xaf2d60
+    std::int32_t findStateIndex(std::int32_t a_id);           // callee at 0xaf4a30
     std::int32_t FindStartState(const hkbContext& a_context);                                                                     // callee at 0xaf8d30, declared only
     void GoToState(std::int32_t a_stateID, const hkbContext& a_context, bool a_unk3, bool a_force, bool a_unk5);                  // callee at 0xaf4600, declared only
     void StartTransition(const hkbContext& a_context, DelayedTransition* a_transition, bool a_unk2);                              // callee at 0xaf71c0, declared only
+    void Functionaf7e60(std::int32_t a_stateID, bool a_flag1, const hkbContext& a_context, bool a_flag2);                         // callee at 0xaf7e60, declared only
+    void sub_140A1CB80(const hkbContext& a_context, std::int32_t a_stateID);                                                     // callee at 0xaf8b20, declared only
 
     hkbEvent                   eventToSendWhenStateOrTransitionChanges;  // 48
     hkbStateChooser*           startStateChooser;                        // 60
@@ -107,7 +116,7 @@ public:
     std::int8_t                maxSimultaneousTransitions;               // 85
     StartStateMode             startStateMode;                           // 86
     StateMachineSelfTransitionMode         selfTransitionMode;                       // 87
-    bool                       isActive;                                 // 88
+    hkBool                     isActive;                                 // 88
     hkArray<StateInfo*>        states;                                   // 90
     TransitionInfoArray*       wildcardTransitions;                      // A0
     void*                      stateIDToIndexMap;                        // A8

@@ -18,6 +18,22 @@
       "best_code": {
         "kind": "none"
       }
+    },
+    {
+      "category": "register-schedule",
+      "tried": [
+        "35 forms: statement orders, sums, helpers taking vectors by value and by reference"
+      ],
+      "still_differs": "the difference and a temporary trade registers; the part with the reciprocal agrees",
+      "suspected_cause": "the order in which the difference is built",
+      "best_similarity": 63.0,
+      "similarity_basis": "share of equal instructions in a local variant checker",
+      "model": "claude-code",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
     }
   ]
 }

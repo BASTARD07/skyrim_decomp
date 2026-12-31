@@ -10,9 +10,10 @@
 // BSPSysMultiTargetEmitterCtlr: CRASHLOGGER_PDB(59818@2026.10.24) EXE_RTTI
 // Update, EmitParticles, GetBirthRateInterpolator, pMasterParticleSystem, fLastScaledTime, pModifier, spInterpolator, fFrequency, fPhase, fLoKeyTime, fHiKeyTime, fStartTime, fLastTime, fWeightedLastTime, fScaledTime, pTarget, usFlags, fTime: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // usNumEmitters: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
-// NiRefObject, NiObject, NiObjectNET, NiPSysEmitterCtlr, NiTimeController, NiInterpolator, NiFloatInterpolator, NiBlendInterpolator, NiBlendFloatInterpolator, BSMasterParticleSystem, NiParticleSystem, NiUpdateData, m_ucArraySize, m_ucInterpCount, m_ucSingleIdx: STANDIN SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
+// NiObject, NiObjectNET, NiPSysEmitterCtlr, NiTimeController, NiInterpolator, NiFloatInterpolator, NiBlendInterpolator, NiBlendFloatInterpolator, BSMasterParticleSystem, NiParticleSystem, NiUpdateData, m_ucArraySize, m_ucInterpCount, m_ucSingleIdx: STANDIN SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
+// NiRefObject: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through declarations/NiRefObject.h
 // GetHighestWeightedIndex: SIBLING(fo4-private@1b765c70, author-permission)
-// DeleteThis, GetRTTI: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// GetRTTI: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // GetInterpolator, InterpArrayItem, m_pkInterpArray, m_pkSingleInterpolator: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // NiDynamicCast, IsKindOf, GetBit, ms_RTTI, g_invalidIndex, a_data, a_curTime, a_stopTime, a_startTime, a_emitStart, a_emitStop, a_birthRate, a_time, a_target, a_value, a_index, a_bit, a_object, a_rtti: GUESS(low)
 #pragma once
@@ -21,20 +22,11 @@
 #include <cstdint>
 
 #include "../nimain/NiRTTI_805e0.h"
+#include "../../declarations/NiRefObject.h"
 
 struct NiUpdateData
 {
     float fTime;  // 00
-};
-
-class NiRefObject
-{
-public:
-    virtual ~NiRefObject();     // 00
-    virtual void DeleteThis();  // 01
-
-    std::uint32_t unk08;  // 08
-    std::uint32_t unk0C;  // 0C
 };
 
 class NiObject : public NiRefObject

@@ -20,7 +20,7 @@
 // WeaponHandlerHelper, WeaponHandlerHelper::WeaponSheatheHandler, SetWeaponState: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // SendHUDMessage, SendHUDMessage::PopHUDMode: CRASHLOGGER_PDB(59818@2026.10.24)
 // PlayerCamera, cameraTarget, UpdateThirdPerson, a_weaponDrawn: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial view, the bases are left out
-// BSFixedString, FixedStrings, GetSingleton, iLeftHandType, iRightHandType: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views
+// FixedStrings, GetSingleton, iLeftHandType, iRightHandType: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views
 // BGSAction, BGSDefaultObjectManager, DEFAULT_OBJECT, kActionForceEquip, kActionShieldChange, GetObject, objects, objectInit, a_object: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views
 // ActionInput, source, target, action, ActionOutput, animEvent, targetAnimEvent, result, sequence, animObjIdle, sequenceIndex, BGSActionData, BGSActionData::flags, TESActionData, Process: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); as in the merged bsscript/Actor_675110.h
 // ActionInput::priority: CRASHLOGGER_PDB(59818@2026.10.24)
@@ -30,7 +30,10 @@
 // UnkNN, unkNN: GUESS(low); unnamed slots and members
 // BSTEventSink, BSAnimationGraphEvent: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the slots after the destructor are left out and the event is only forward-declared
 // TESObjectWEAP: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial view
+// BSFixedString: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); declared and labelled in the included bscore/BSFixedString.h
 #pragma once
+
+#include "../../bscore/BSFixedString.h"
 
 class Actor;
 class BSExtraData;
@@ -39,14 +42,6 @@ class TESObjectCELL;
 class TESObjectWEAP;
 struct BSAnimationGraphEvent;
 struct LOADED_REF_DATA;
-
-class BSFixedString
-{
-public:
-    ~BSFixedString();  // callee at 0xeb1100
-
-    const char* data;  // 00
-};
 
 // The shared table of names. Partial view: only the ones used are named.
 class FixedStrings

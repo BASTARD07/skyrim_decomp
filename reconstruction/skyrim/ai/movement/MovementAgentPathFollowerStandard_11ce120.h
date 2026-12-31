@@ -3,7 +3,8 @@
 // Adapted bodies: none
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // IMovementPathManagerAgent, IMovementPlannerAgent, MovementAgent, MovementAgentPathFollowerStandard, IMovementState: EXE_RTTI
-// NiPoint3, NiPoint3::x, NiPoint3::y, NiPoint3::z, IMovementState::DoGetMovementSpeed: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// IMovementState::DoGetMovementSpeed: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// NiPoint3: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through gamebryo/nimain/NiPoint3_2dfa60.h
 // BSPathingLocation, BSPathingLocation::triangle, BSPathingLocation::flags, BSPathingLocation::clientData: CRASHLOGGER_PDB(59818@2026.10.24)
 // IMovementState::DoGetPathingLocation, IMovementState::DoGetEulerAngles: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // BSPathingRequest: CRASHLOGGER_PDB(59818@2026.10.24)
@@ -15,15 +16,8 @@
 #include <cstdint>
 
 #include "../../../skyrim_shared/actors/Character_685cd0.h"
+#include "../../../gamebryo/nimain/NiPoint3_2dfa60.h"
 
-struct NiPoint3
-{
-    NiPoint3() : x(0.0f), y(0.0f), z(0.0f) {}
-
-    float x;  // 00
-    float y;  // 04
-    float z;  // 08
-};
 static_assert(sizeof(NiPoint3) == 0xC, "NiPoint3 size");
 
 class BSPathingSpace;

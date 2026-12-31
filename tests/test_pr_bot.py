@@ -1478,6 +1478,29 @@ class CompanionProcessTests(unittest.TestCase):
         self.assertIn('record could not be written', body)
         self.assertIn('bot or host issue', body)
 
+    def test_a_listed_rename_is_held_to_its_exact_symbol_when_the_old_unit_is_deleted(self):
+        # Issue #6334: the PR deletes the old unit, so the function it names is neither a companion nor stale.
+        rva = 0xa6e040
+        old, new = pr_bot.RENAMED_SYMBOLS[rva]
+        review = json.dumps({'leak': 'no', 'functions': {hex(rva): {'verdict': 'approve', 'ground': 'none'}}})
+        for symbol, body, blocked in [(new, 'Moves 0xa6e040', None), (new, 'Moves the sort', 'rerecord'),
+                                      (new.replace('GetFile', 'GetName'), 'Moves 0xa6e040', 'rerecord')]:
+            with self.subTest(symbol=symbol, body=body), tempfile.TemporaryDirectory() as work:
+                bot = FakeBot(Path(work), h1={rva: 'pass'}, h2={rva: 'pass'}, review=review)
+                asked = []
+
+                def changes(_records, rvas):
+                    asked.append(list(rvas))
+                    return [(rva, old, symbol)], {}
+                with mock.patch.object(bot, 'units', return_value={'reconstruction/a/B.cpp': [rva]}), \
+                        mock.patch.object(bot, 'companion_symbol_changes', side_effect=changes), \
+                        mock.patch.object(bot, 'pr_body_text', return_value=body), \
+                        mock.patch.object(bot, 'land_with_records', return_value=True) as land:
+                    out = bot.process(PR)
+                self.assertEqual(asked, [[rva]])
+                self.assertEqual((out['blocked'], out['merge']), (blocked, blocked is None))
+                self.assertEqual(land.called, blocked is None)
+
     def test_a_new_function_whose_record_cannot_be_written_still_lets_the_rest_merge(self):
         bot = FakeBot(self.work)
         bot.stale = [0x10]
@@ -1566,6 +1589,26 @@ class CompanionDiscoveryTests(unittest.TestCase):
         self.accept(0x20, 'reconstruction/c/D.cpp', digest='0' * 64)
         self.assertEqual(self.find(['reconstruction/a/B.h'], {'reconstruction/a/B.cpp': [0x10]}),
                          {'reconstruction/c/D.cpp': [0x20]})
+
+    def test_identical_header_replacement_invalidates_named_and_indirect_consumers(self):
+        header = 'reconstruction/a/B.h'
+        direct, indirect = 'reconstruction/a/B.cpp', 'reconstruction/c/D.cpp'
+        self.write('reconstruction/a/Old.h', 'int f();\n')
+        self.write('reconstruction/a/New.h', 'int f();\n')
+        self.write(header, '#include "Old.h"\n')
+        self.accept(0x10, direct)
+        self.accept(0x20, indirect)
+        report = self.tree / self.fns[-1]['report']
+        record = json.loads(report.read_text())
+        record['source']['translation_unit'].reverse()
+        report.write_text(json.dumps(record))
+
+        def affected():
+            return self.bot.affected_accepted({direct: [0x10]}, [{'filename': header}], [0x10])
+
+        self.assertEqual(affected(), ({}, []))
+        self.write(header, '#include "New.h"\n')
+        self.assertEqual(affected(), ({indirect: [0x20]}, [0x10, 0x20]))
 
     def test_include_lookups_are_shared_only_within_one_pass(self):
         header = 'reconstruction/a/B.h'
@@ -2471,6 +2514,37 @@ class NewFunctionRecordTests(unittest.TestCase):
         self.assertIn('record 0x10 refused (exit 1): ', log)
         self.assertIn('record 0x40 not carried (exit 1): ', log)
 
+    def test_the_lint_findings_behind_a_refused_record_reach_the_log_and_the_fault_report_censored(self):
+        header = self.tree / 'reconstruction/unmapped/support/B.h'
+        header.parent.mkdir(parents=True)
+        header.write_text('#include "C:/Users/ann/x.h"\n')
+        script = ('import sys; sys.path[:0] = sys.argv[1:3]\nimport ci_confirmation, record\n'
+                  'ci_confirmation.require(not record.lint_findings(sys.argv[3], [sys.argv[4]], "b"), "source lint failed")')
+        plain = self.fake_run
+
+        def run(argv, **kw):
+            if [str(a) for a in argv[1:3]] != ['-c', pr_bot.RECORD_CALL]:
+                return plain(argv, **kw)
+            return subprocess.run([sys.executable, '-c', script, str(ROOT / 'tools/verifier'), str(ROOT / 'tools'),
+                                   str(self.tree), header.relative_to(self.tree).as_posix()], capture_output=True)
+        self.bot.run = run
+        self.record_ok = {0x10: False}
+        failed, why, log = self.logged((0x10,))
+        self.assertEqual((failed, why), ({0x10}, {0x10: 'source lint failed'}))
+        stop = self.bot.record_fault(self.state, dict(record_why=why, record_refused=[0x10]))
+        report = self.bot.fault_report({'number': 7, 'headRefOid': HEAD}, stop)
+        for text in (log, report):
+            self.assertIn('reconstruction/unmapped/support/B.h: include name', text)
+            self.assertNotIn('ann', text)
+        self.assertIn('0x10: source lint failed', report)
+
+    def test_a_fault_report_lists_a_limited_number_of_lint_findings_once(self):
+        found = [f'reconstruction/a/B{i}.h: bad' for i in range(pr_bot.RECORD_LINT_SHOWN + 2)]
+        self.state.set('record_lint', {0x10: found, 0x20: found})
+        lines = self.bot.record_fault(self.state, dict(record_refused=[0x10, 0x20])).detail.splitlines()
+        self.assertEqual(lines[2:-1], found[:-2])
+        self.assertEqual(lines[-1], "(2 more lint findings in the bot's log)")
+
     def test_a_failed_unit_run_leaves_the_individual_confirmations_parallel(self):
         both = threading.Barrier(2, timeout=5)
         plain = self.fake_run
@@ -2850,6 +2924,7 @@ class ReviewContextTests(unittest.TestCase):
         bot.tree = self.tree
         bot.run = self.fake_run
         bot.base_origin_flags = lambda units, base, tag: set()
+        bot.included_lint = lambda name, build, changed: []  # the two files above are no complete unit
         self.bot = bot
 
     def fake_run(self, argv, **kw):
@@ -3243,6 +3318,13 @@ class MappingLaneTests(unittest.TestCase):
         self.assertIn('// noexcept:', brief)
         self.assertIn('GUESS(low)', brief)
         self.assertIn('noinline or forced inlining', brief)
+        # The reviewer and the self-review judge a declaration-only noexcept and a count helper by the same rulings.
+        for text in (pr_bot.runbook_checklist(ROOT), brief):
+            self.assertIn('later call must have the exception-table entry', ' '.join(text.split()))
+            self.assertIn('takes only the pointer and reads the count itself', ' '.join(text.split()))
+            self.assertIn('getter that only returns the address of a member', ' '.join(text.split()))
+        self.assertIn('a comment that says the original declared it is blocking', ' '.join(brief.split()))
+        self.assertIn('under the conditions of checklist item 1', pr_bot.PREAMBLE)
 
     def test_review_answers_are_parsed_strictly(self):
         self.assertEqual(pr_bot.parse_mapping_review(MappingBot.APPROVE), ('no', 'approve', ['ok']))

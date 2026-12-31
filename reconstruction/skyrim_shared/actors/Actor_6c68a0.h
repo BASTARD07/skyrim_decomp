@@ -4,7 +4,8 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Actor::HealthModifiedCallback, CheckActorValueDamaged, HandleBleedoutHealthModification, UpdatePlayerHeartbeatSound: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // Actor::SetInjured, PlayerCharacter::UpdateLowHealthIMod: CRASHLOGGER_PDB(59818@2026.10.24)
-// Actor, TESForm, TESObjectREFR, BSHandleRefObject, TESRace, ActorValue, ActorValueOwner, GetPermanentActorValue, PlayerCharacter, race, currentProcess, actorState1, GetHandle, GetLifeState, kHealth: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// BSHandleRefObject: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through skyrim_shared/refs/BSHandleRefObject.h
+// Actor, TESForm, TESObjectREFR, TESRace, ActorValue, ActorValueOwner, GetPermanentActorValue, PlayerCharacter, race, currentProcess, actorState1, GetHandle, GetLifeState, kHealth: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // GetEssentialDownTimer, SetEssentialDownTimer, UnkE5, Function693200, Function693940, Function6ab8e0, Function6abb90, Function75e0d0, Function98db30, ActorHandle, CreateActorHandle, injuredHealthPercent, refCount, unk00 to unkBED, g_nullHandle, g_player, g_playerActor: GUESS(low)
 // LifeState: GUESS(low); CommonLibSSE-NG calls it ACTOR_LIFE_STATE
 // kEssentialDown, kBleedout: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); values of ACTOR_LIFE_STATE there
@@ -20,6 +21,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include "../refs/BSHandleRefObject.h"
 
 class Actor;
 extern const std::uint32_t g_nullHandle;  // 0x219e55c
@@ -311,14 +313,6 @@ public:
 };
 static_assert(sizeof(TESForm) == 0x20, "TESForm size");
 
-class BSHandleRefObject
-{
-public:
-    virtual ~BSHandleRefObject();  // 00
-
-    std::uint32_t refCount;  // 08
-    std::uint32_t unk0C;     // 0C
-};
 static_assert(sizeof(BSHandleRefObject) == 0x10, "BSHandleRefObject size");
 
 class TESObjectREFR : public TESForm, public BSHandleRefObject

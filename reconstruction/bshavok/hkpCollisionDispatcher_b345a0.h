@@ -9,12 +9,16 @@
 // hkpCdBody, hkpCollisionAgent, hkpContactMgr, hkpCdBodyPairCollector, hkpCdPointCollector, hkpCollisionInput, hkpLinearCastCollisionInput: CRASHLOGGER_PDB(59818@2026.10.24)
 // Agent3FuncsIntern_c31020: declared and labelled in Agent3FuncsIntern_c31020.h
 // CreateFunc, GetPenetrationsFunc, GetClosestPointFunc, LinearCastFunc: GUESS(low); aliases as in hkpCollisionDispatcher_c7b460.h
-// Functionb34e40, Initialize_b36280, a_default, a_factory, Agent3Entry, i, j, unk78, unk84, unk218, unk2A0, unk14B4, unk26E0: GUESS(low); only fields used by the constructor or destructor are modelled
+// Functionb34e40, Initialize_b36280, a_default, a_factory, Agent3Entry, i, j, unk78, unk84, unk218, unk14B4, unk26E0: GUESS(low); only fields the functions use are modelled
+// numAgent2Types, agent2Types, agent2TypesPred, agent3Types, agent3TypesPred, DebugEntry::priority: CRASHLOGGER_PDB(59818@2026.10.24)
+// unk00, unk01, unk2A4, Functionb3ca60: GUESS(low)
+// hkBool: declared and labelled in hkBool.h
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
 
+#include "hkBool.h"
 #include "hkReferencedObject_aac9a0.h"
 #include "Agent3FuncsIntern_c31020.h"
 
@@ -48,8 +52,8 @@ public:
         GetPenetrationsFunc getPenetrationsFunc;  // 08
         GetClosestPointFunc getClosestPointFunc;  // 10
         LinearCastFunc      linearCastFunc;       // 18
-        bool                isFlipped;            // 20
-        bool                isPredictive;         // 21
+        hkBool              isFlipped;            // 20
+        hkBool              isPredictive;         // 21
     };
     static_assert(sizeof(AgentFuncs) == 0x28, "AgentFuncs size");
 
@@ -62,10 +66,18 @@ public:
     };
     static_assert(sizeof(Agent3Entry) == 0x90, "Agent3Entry size");
 
-    struct DebugEntry;
+    // What the debug table records for one pair of shape types.
+    struct DebugEntry
+    {
+        std::uint8_t unk00;     // 00
+        std::uint8_t unk01;     // 01
+        std::uint8_t priority;  // 02
+    };
+    static_assert(sizeof(DebugEntry) == 3, "DebugEntry size");
 
     hkpCollisionDispatcher(AgentFuncs::CreateFunc a_default, hkpContactMgrFactory* a_factory);
-    void Initialize_b36280();  // callee at 0xb36280
+    void Initialize_b36280();  // compared: 0xb36280
+    void Functionb3ca60();     // callee at 0xb3ca60
     ~hkpCollisionDispatcher() override;
     void Functionb34e40();  // callee at 0xb34e40
 
@@ -73,10 +85,15 @@ public:
     hkpContactMgrFactory*  contactMgrFactory[8][8];    // 0018
     std::uint8_t           unk218[8];                  // 0218
     std::uint32_t          hasAlternateType[32];       // 0220
-    std::uint8_t           unk2A0[0x810];              // 02A0
+    std::int32_t           numAgent2Types;             // 02A0
+    std::uint8_t           unk2A4[0xC];                // 02A4
+    std::uint8_t           agent2Types[32][32];        // 02B0
+    std::uint8_t           agent2TypesPred[32][32];    // 06B0
     AgentFuncs             agent2Func[64];             // 0AB0
     std::int32_t           numAgent3Types;             // 14B0
-    std::uint8_t           unk14B4[0x80C];             // 14B4
+    std::uint8_t           unk14B4[0xC];               // 14B4
+    std::uint8_t           agent3Types[32][32];        // 14C0
+    std::uint8_t           agent3TypesPred[32][32];    // 18C0
     Agent3Entry            agent3Func[18];             // 1CC0
     std::uint8_t           unk26E0[0x270];             // 26E0
     hkBool                 collisionAgentRegistered;  // 2950

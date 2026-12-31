@@ -2,13 +2,14 @@
 // Code origin: original reconstruction from the pinned image listing; names as labelled below.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // DispelEffect, DispelAppropriateEffectsVisitor: EXE_RTTI; the visitor is a structure of an unnamed namespace there, and the compared function is slot 14 of the effect's virtual table
-// ActiveEffect, EffectSetting, Effect, baseEffect, delivery, Delivery, kSelf, TESForm, TESObjectREFR, Actor, ActorHandle: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// ActiveEffect, EffectSetting, Effect, baseEffect, delivery, Delivery, kSelf, TESObjectREFR, Actor, ActorHandle: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // AdjustForPerks, OnAdd, OnRemove, GetVisualsTarget, Update, EvaluateConditions, IsCausingHealthDamage, SetLocation, SaveGame, LoadGame, FinishLoadGame, Revert, Compare, HandleEvent, SwitchAttachedRoot, HandleQueuedStart, ShouldDispelOnDeath, GetAllowMultipleCastingSourceStacking, ClearTargetImpl, Start: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the virtual functions up to the compared slot, in the order given there
-// caster, sourceNode, spell, effect, target, formFlags, formID, a_caster, a_target, a_delta, a_forceUpdate, a_location, a_buf, a_otherEffect, a_eventName, a_root, a_attachRoot: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// caster, sourceNode, spell, effect, target, a_caster, a_target, a_delta, a_forceUpdate, a_location, a_buf, a_otherEffect, a_eventName, a_root, a_attachRoot: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // MagicItem, NiNode, NiPoint3, BGSSaveFormBuffer, BGSLoadFormBuffer, BSFixedString: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// ActorRefPtr, dispelEffect, unk00, unk08, unk10, unk18, unk1A, unk1C, unk20, unk28, unk30, unk38, unk40, unk48, unk50, unk58, unk60, unk68, unk70, unk78, unk80, unk88, unk90, unk98, unkA0, unkA8, unkB0, unkB8, unkC0, unkC8, unkD0, unkD8, a_dispelEffect: GUESS(low)
+// ActorRefPtr, dispelEffect, unk00, unk08, unk10, unk18, unk20, unk28, unk30, unk38, unk40, unk48, unk50, unk58, unk60, unk68, unk70, unk78, unk80, unk88, unk90, unk98, unkA0, unkA8, unkB0, unkB8, unkC0, unkC8, unkD0, unkD8, a_dispelEffect: GUESS(low)
 // MagicTarget, ForEachActiveEffectVisitor, Accept, VisitEffects, ForEachResult: from skyrim_shared/magic/MagicTarget_5d2ed0.h, labelled there
 // BSPointerHandle, NiPointer, BSPointerHandleSmartPointer, BSPointerHandleManagerInterface: from skyrim_shared/refs/BSPointerHandleLookup.h
+// TESForm: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); this class and the types declared with it are labelled in the included skyrim_shared/forms/TESForm.h
 #pragma once
 
 #include <cstddef>
@@ -16,6 +17,7 @@
 
 #include "../../skyrim_shared/magic/MagicTarget_5d2ed0.h"
 #include "../../skyrim_shared/refs/BSPointerHandleLookup.h"
+#include "../../skyrim_shared/forms/TESForm.h"
 
 class BGSLoadFormBuffer;
 class BGSSaveFormBuffer;
@@ -24,18 +26,6 @@ class MagicItem;
 class NiNode;
 class NiPoint3;
 
-class TESForm
-{
-public:
-    virtual ~TESForm();  // 00
-
-    void*         unk08;      // 08
-    std::uint32_t formFlags;  // 10
-    std::uint32_t formID;     // 14
-    std::uint16_t unk18;      // 18
-    std::uint16_t unk1A;      // 1A
-    std::uint32_t unk1C;      // 1C
-};
 static_assert(sizeof(TESForm) == 0x20, "TESForm size");
 
 class TESObjectREFR : public TESForm, public BSHandleRefObject

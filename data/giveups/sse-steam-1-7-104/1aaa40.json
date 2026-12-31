@@ -23,6 +23,39 @@
         "kind": "draft",
         "ref": "drafts/sse-steam-1-7-104/1aaa40.cpp"
       }
+    },
+    {
+      "category": "other",
+      "tried": [
+        "constructor, destructor, inline and scope forms of the update data",
+        "a search for references to the function: none in the image, so the number of parameters cannot be read from a caller"
+      ],
+      "still_differs": "Only the update data stands one home slot too low.",
+      "suspected_cause": "An unused third parameter would explain it, but nothing in the image shows one.",
+      "best_similarity": 96.9,
+      "similarity_basis": "similarity of the instruction sequence in a private scorer, addresses ignored",
+      "model": "claude-opus-5-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    },
+    {
+      "category": "register-schedule",
+      "tried": [
+        "about 24 forms"
+      ],
+      "still_differs": "the update data is one stack slot lower; about 3% of the instructions",
+      "suspected_cause": "a further local",
+      "best_similarity": 97.0,
+      "similarity_basis": "share of equal instructions in a local variant checker",
+      "model": "claude-code",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
     }
   ]
 }

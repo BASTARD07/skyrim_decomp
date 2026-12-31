@@ -8,7 +8,7 @@
 // NiAVObject::GetBoneFromName: COMMUNITY(meh321/AddressLibraryDatabase@0379cb6, permission)
 // UsesFaceGenHead: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // StoreHeadNodes73a160, GetFaceSkinnedNode727ae0: GUESS(medium); the methods the sibling body calls at the same places, with an address added
-// FixedStrings, Instance1544f0, BSFixedString, text: GUESS(low); as in the merged ActorProcess_721370.h
+// FixedStrings, Instance1544f0: GUESS(low); as in the merged ActorProcess_721370.h
 // faceNodeName, TestBit, Slot01 to Slot6F, unk000, unk008, unk100, unk108: GUESS(low)
 // NiAVObject, NiNode, BSFaceGenNiNode, ActorProcess, TESRace, TESObjectREFR, Actor, Character: STANDIN EXE_RTTI; partial views, only what the compared function reads is declared
 // RACE_DATA: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views, only what the compared function reads is declared
@@ -20,15 +20,10 @@
 
 #include <cstddef>
 #include <cstdint>
+#include "../../bscore/BSFixedString.h"
 
 class NiAVObject;
 class BSFaceGenNiNode;
-
-class BSFixedString
-{
-public:
-    const char* text;  // 00
-};
 
 class FixedStrings
 {

@@ -31,6 +31,7 @@
 #include "../../bscore/BSFixedString.h"
 #include "../../skyrim_shared/actors/ActionInput_675110.h"
 #include "../../skyrim_shared/refs/BSPointerHandleLookup.h"
+#include "../../skyrim_shared/actors/TESForm_2b67f0.h"
 
 class Actor;
 class BSFaceGenAnimationData;
@@ -41,22 +42,6 @@ using ObjectRefHandlePtr = BSPointerHandleSmartPointer<BSPointerHandleManagerInt
 using RefPtr17ebe0 = BSPointerHandleSmartPointer<HandleManager17ebe0<TESObjectREFR>>;
 
 extern const ObjectRefHandle g_invalidHandle219e55c;  // rva: 0x219e55c
-
-// Partial view: of the virtual functions only the destructor is declared.
-class TESForm
-{
-public:
-    virtual ~TESForm();  // 00
-
-    void*         sourceFiles;      // 08
-    std::uint32_t formFlags;        // 10
-    std::uint32_t formID;           // 14
-    std::uint16_t inGameFormFlags;  // 18
-    std::uint8_t  formType;         // 1A
-    std::uint8_t  unk1B;            // 1B
-    std::uint32_t unk1C;            // 1C
-};
-static_assert(sizeof(TESForm) == 0x20, "TESForm size");
 
 class TESBoundObject : public TESForm
 {

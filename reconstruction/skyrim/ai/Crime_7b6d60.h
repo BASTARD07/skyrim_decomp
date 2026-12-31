@@ -7,8 +7,9 @@
 // refCount, crimeType, crimeTarget, criminal, reported, numberStolen, ownership, crimeNumber, guardRespond, crimeStamp, crimeTimeStamp, crimeGoldAdded, canNotRemove, numberComments: GUESS(low); written after the member names of the Fallout 4 class, which carry type prefixes
 // Calendar, g_calendar21a05d0: from skyrim_shared/world/Calendar.h, labelled there
 // BSTArray, BSTArrayAllocator, BSTArraySize: from bscore/IOManager.h, labelled there
-// TESBoundObject, TESForm, TESFaction, BSReadWriteLock, ProcessLists: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN; only the members used here are declared
-// BSReadWriteLock::writerThread, BSReadWriteLock::lockState, ProcessLists::crimeNumber: GUESS(low)
+// TESBoundObject, TESForm, TESFaction, ProcessLists: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN; only the members used here are declared
+// BSReadWriteLock: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through bscore/BSReadWriteLock.h
+// ProcessLists::crimeNumber: GUESS(low)
 // g_processLists219e570, g_clock324430c, ProcessLists::TakeCrimeNumber, time, unk00, a_crimeType, a_target, a_criminal, a_object, a_numberStolen, a_ownership: GUESS(low)
 #pragma once
 
@@ -18,6 +19,7 @@
 
 #include "bscore/IOManager.h"
 #include "skyrim_shared/world/Calendar.h"
+#include "../../bscore/BSReadWriteLock.h"
 
 class TESBoundObject;
 class TESFaction;
@@ -30,14 +32,6 @@ struct ActorHandle
     std::uint32_t value;  // 00
 };
 
-class BSReadWriteLock
-{
-public:
-    BSReadWriteLock();  // callee at 0xce3230
-
-    std::uint32_t writerThread;  // 00
-    std::uint32_t lockState;     // 04
-};
 static_assert(sizeof(BSReadWriteLock) == 0x8, "BSReadWriteLock size");
 
 // A moment on the clock the actors' processes run by; unset until one is stored.

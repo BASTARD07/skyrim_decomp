@@ -4,7 +4,8 @@
 // ActorMover, ActorMover::actor: CRASHLOGGER_PDB(59818@2026.10.24)
 // Actor, BSPathingRequest, PathingRequest, PathingRequestFly, Pathing: EXE_RTTI
 // PathingRequest::PathingRequest: CRASHLOGGER_PDB(59818@2026.10.24)
-// TESForm, TESObjectREFR, TESObjectCELL, TESWorldSpace, BSTSmartPointer, BSIntrusiveRefCounted, BSPointerHandle, ActorHandle, NiPoint3, x, y, z: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// TESForm, TESObjectREFR, TESObjectCELL, TESWorldSpace, BSTSmartPointer, BSIntrusiveRefCounted, BSPointerHandle, ActorHandle: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// NiPoint3: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through gamebryo/nimain/NiPoint3_2dfa60.h
 // ActorState1, ActorState1::flyState, Actor::actorState1, FLY_STATE and its values: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); actorState1 sits 8 bytes later than in the community base layout
 // BSPathingLocation, navMeshInfo, navMeshInfoArray, pathingCell, triangle, flags, clientData: CRASHLOGGER_PDB(59818@2026.10.24)
 // BSPathingAvoidNodeArray, ActorMover::BuildRequest, uiRefCount, IncRef, DecRef, pPtr: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); names only
@@ -31,6 +32,7 @@
 #include <intrin.h>
 
 #include "../../../bscore/MemoryManager.h"
+#include "../../../gamebryo/nimain/NiPoint3_2dfa60.h"
 
 class Actor;
 class BSNavmeshInfo;
@@ -116,13 +118,6 @@ private:
     }
 
     T* pPtr;  // 00
-};
-
-struct NiPoint3
-{
-    float x;  // 0
-    float y;  // 4
-    float z;  // 8
 };
 
 // A place on the navigation mesh.

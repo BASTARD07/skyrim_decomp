@@ -4,7 +4,7 @@
 // hkpWorld, hkpCharacterRigidBody, hkpCharacterRigidBodyListener: EXE_RTTI STANDIN; only what these functions need is declared
 // hkpWorld::criticalOperationsLockCount, hkpWorld::blockExecutingPendingOperations, hkpWorld::pendingOperationQueueCount: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // hkpWorld::pendingOperations: CRASHLOGGER_PDB(59818@2026.10.24)
-// UnlockCriticalOperations, ExecutePendingBodyOperations, ExecutePendingOperations, unk010, pendingBodyOperations, unk0FC, unk101, CharacterCallback, DiscardVerticalPoints, UnweldContactPoints, g_callbackTimerName, g_timerEnd: GUESS(low); offsets and sizes are from the listing
+// UnlockCriticalOperations, ExecutePendingBodyOperations, ExecutePendingOperations, unk010, pendingBodyOperations, unk0FC, unk101, CharacterCallback, DiscardVerticalPoints, ReportContactPoints, g_callbackTimerName, g_timerEnd: GUESS(low); offsets and sizes are from the listing
 // Bases left out: hkpCharacterRigidBodyListener (hkReferencedObject)
 #pragma once
 
@@ -56,5 +56,5 @@ public:
     void CharacterCallback(hkpWorld* a_world, hkpCharacterRigidBody* a_body);
 
     void DiscardVerticalPoints(hkpCharacterRigidBody* a_body);                 // callee at 0x10df7d0
-    void UnweldContactPoints(hkpWorld* a_world, hkpCharacterRigidBody* a_body);  // callee at 0x10dfb20
+    void ReportContactPoints(hkpWorld* a_world, hkpCharacterRigidBody* a_body);  // compared: 0x10dfb20
 };

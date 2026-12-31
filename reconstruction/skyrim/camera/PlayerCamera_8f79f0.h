@@ -1,7 +1,8 @@
 // Source exposure: mixed (community declarations; sibling declarations; the contributor-owned pack).
 // Code origin: original, from the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// PlayerCamera, PlayerCamera::ToggleFreeCameraMode, PlayerCamera::~PlayerCamera, PlayerCamera::SetCameraRoot, TESCamera::~TESCamera, TESCamera::SetCameraRoot, TESCamera::Update, TESCamera::SetState, CameraStates, CameraState, kFirstPerson, kFree, kTween, kTotal, BSTSmartPointer, BSTArrayBase, BSTSmallArrayHeapAllocator, BSTSingletonSDM, BSSpinLock, NiPointer: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// PlayerCamera, PlayerCamera::ToggleFreeCameraMode, PlayerCamera::~PlayerCamera, PlayerCamera::SetCameraRoot, TESCamera::~TESCamera, TESCamera::SetCameraRoot, TESCamera::Update, TESCamera::SetState, CameraStates, CameraState, kFirstPerson, kFree, kTween, kTotal, BSTSmartPointer, BSTArrayBase, BSTSmallArrayHeapAllocator, BSTSingletonSDM, NiPointer: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// BSSpinLock: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); declared in the included bscore/BSSpinLock.h
 // PlayerCamera::Function8fa160, PlayerCamera::IsThirdPersonOrLater, ThirdPersonState::Function8fdfe0: GUESS(low)
 // ThirdPersonState: EXE_RTTI
 // PlayerCamera, TESCamera: STANDIN EXE_RTTI
@@ -16,6 +17,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include "../../bscore/BSSpinLock.h"
 
 class TESCamera;
 class TESCameraState;
@@ -136,12 +138,6 @@ public:
     ~BSTSingletonSDM();
 
     static T* liveInstance;
-};
-
-struct BSSpinLock
-{
-    std::uint32_t owningThread;
-    std::uint32_t lockCount;
 };
 
 enum class CameraState : std::uint32_t

@@ -4,17 +4,19 @@
 // Adapted bodies: CombatController::StartBehavior_563850 from momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1408a0000_2_o2.cpp (CC0-1.0)
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // CombatBehaviorTreeManager, CombatBehaviorTreeManager::GetSingleton, CombatBehaviorTreeManager::FindTree, CombatBehaviorController::Start: CRASHLOGGER_PDB(59818@2026.10.24)
-// CombatController, CombatController::behaviorController, CombatController::attackerHandle, CombatController::ignoringCombat, CombatController::handleCount, CombatController::cachedAttacker, TESForm, TESObjectREFR, Actor, ActorHandle, BSFixedString, CombatBehaviorTree, CombatBehaviorTreeNode, CombatBehaviorController: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); only the parts used here are declared
+// CombatController, CombatController::behaviorController, CombatController::attackerHandle, CombatController::ignoringCombat, CombatController::handleCount, CombatController::cachedAttacker, TESForm, TESObjectREFR, Actor, ActorHandle, CombatBehaviorTree, CombatBehaviorTreeNode, CombatBehaviorController: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); only the parts used here are declared
 // BSPointerHandle, BSPointerHandleManagerInterface, BSHandleRefObject, NiPointer: from skyrim_shared/refs/BSPointerHandleLookup.h, labelled there
 // CombatActorRef, CombatActorLock, CombatController::GetAttackerRef, Actor::Function6af250: the same local types and names as in the merged unit skyrim/ai/combat/CombatActorRef.h
 // CombatController::StartBehavior_563850, unk00 to unk43: GUESS(low); placeholders for the parts not used here and local names
 // CombatBehaviorTree::root: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
+// BSFixedString: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); declared and labelled in the included bscore/BSFixedString.h
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
 
 #include "../../../skyrim_shared/refs/BSPointerHandleLookup.h"
+#include "../../../bscore/BSFixedString.h"
 
 class TESForm
 {
@@ -36,15 +38,6 @@ public:
 };
 
 using ActorHandle = BSPointerHandle<Actor>;
-
-class BSFixedString
-{
-public:
-    explicit BSFixedString(const char* a_string);  // callee at 0xeb0f90, declared only
-    ~BSFixedString();                              // callee at 0xeb1100, declared only
-
-    const char* data;  // 00
-};
 
 class CombatBehaviorTreeNode;
 

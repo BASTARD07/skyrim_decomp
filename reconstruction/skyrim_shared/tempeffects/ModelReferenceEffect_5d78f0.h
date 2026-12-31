@@ -18,6 +18,7 @@
 
 #include "gamebryo/nimain/NiAVObject_fd90b0.h"
 #include "skyrim_shared/refs/TESObjectREFR_6b2000.h"
+#include "ReferenceEffectController_5d6b70.h"
 
 namespace BSAttachTechniques
 {
@@ -44,27 +45,6 @@ struct RefAttachTechniqueInput : public BSAttachTechniques::AttachTechniqueInput
     std::uint32_t  collisionFilter;  // 38
 };
 static_assert(offsetof(RefAttachTechniqueInput, collisionFilter) == 0x38, "RefAttachTechniqueInput::collisionFilter offset");
-
-class ReferenceEffectController
-{
-public:
-    virtual ~ReferenceEffectController();  // 00
-    virtual void Slot01();  // 01
-    virtual void Slot02();  // 02
-    virtual void Slot03();  // 03
-    virtual void Slot04();  // 04
-    virtual void Slot05();  // 05
-    virtual void Slot06();  // 06
-    virtual void Slot07();  // 07
-    virtual void Slot08();  // 08
-    virtual void Slot09();  // 09
-    virtual void Slot0A();  // 0A
-    virtual void Slot0B();  // 0B
-    virtual void Slot0C();  // 0C
-    virtual void Slot0D();  // 0D
-    virtual void Slot0E();  // 0E
-    virtual NiAVObject* GetAttachRoot();  // 0F
-};
 
 // An effect that lasts for a limited time. Partial view: its slots are left out.
 class BSTempEffect : public NiObject

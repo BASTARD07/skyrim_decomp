@@ -14,7 +14,7 @@
 // FailRequest_131f0b0, FailRequest_12da290, FailRequest_12dafa0, FailRequest_131f2c0: GUESS(low)
 // kNotReady, kNoSession, kInvalidParameter, kLogLevel, Text_1ae3b68, Text_1ae3be8: GUESS(low)
 // GetClientQueues, CloneForService, MakeUnique, FailWithoutSession, memory, clone, proxy: GUESS(low)
-// Login1431f40, HandleReply_1434090, a_unk1B1, Login13c6ca0, unk190, callback, unk1B0, unk1B1: GUESS(low) STANDIN; that they are logins is a guess from the callback's type
+// Login1431f40, HandleReply_1434090, a_unk1B1, Login13c6ca0, OnlineLock1431f40, lock, callback, unk1B0, unk1B1: GUESS(low) STANDIN; that they are logins is a guess from the callback's type
 // AccountInfoOperation13b6370, AccountInfoParams1324660, unk158, unk170, unk174: GUESS(low) STANDIN; the names follow the callback's type
 // ReleaseNoteRequest1352660, ReleaseNoteUpdateRequest136f7b0, ReleaseNoteUpdate136f7b0: GUESS(low) STANDIN; the names follow the paths that the constructors use
 // a_contentId, a_releaseNoteId: OBSERVED; the image's messages name the parameters so
@@ -39,6 +39,7 @@
 #include "FreeFunction_128c360.h"
 #include "FreeFunction_128c380.h"
 #include "FreeFunction_1305bc0.h"
+#include "FreeFunction_13821d0.h"
 #include "FreeFunction_14261c0.h"
 #include "Obj12d7c70.h"
 #include "Obj12d7cb0.h"
@@ -216,6 +217,12 @@ bnet::UniquePtr<T> MakeUnique(void (*a_release)(T*), Args&&... a_args)
     return bnet::UniquePtr<T>(new (memory) T(std::forward<Args>(a_args)...), a_release);
 }
 
+// A lock that is ready for use once it is made.
+struct OnlineLock1431f40 : public Lock13821d0
+{
+    OnlineLock1431f40();  // callee at 0x13821d0
+};
+
 // What the logins have in common. Its constructor takes one of their sessions, their last three arguments and a flag.
 class Login1431f40 : public SourcedOperation13af5d0
 {
@@ -227,7 +234,7 @@ public:
     void AsyncSlot00() override;   // for the base at 0x120
     float AsyncSlot01() override;  // for the base at 0x120
 
-    std::uint8_t                  unk190[0x08];  // 190
+    OnlineLock1431f40             lock;          // 190
     bnet::UniquePtr<AuthCallback> callback;      // 198
     CallbackQueues                queues;        // 1A8
     bool                          unk1B0;        // 1B0

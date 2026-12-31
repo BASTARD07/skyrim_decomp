@@ -200,6 +200,12 @@ def followed_fields(code, rva, tls_size, cases):
         elif (ins.mnemonic == Mnemonic.LEA and ins.is_ip_rel_memory_operand and ins.ip_rel_memory_address == 0
                 and size == 8):
             new = 'image'
+        elif ins.mnemonic == Mnemonic.ADD and size == 8 and source is not None:
+            # A sum that holds a plain RVA still holds it, so the image base may be added further on (#5826).
+            terms = (state.get(dest), state.get(source))
+            rvas = [term for term in terms if type(term) is tuple]
+            if len(rvas) == 1 and 'image' not in terms:
+                new = rvas[0]
         elif (ins.mnemonic == Mnemonic.LEA and size == 8 and plain and fields.displacement_size == 4
                 and LOWEST_PLAIN_RVA <= ins.memory_displacement < 1 << 31
                 and 'image' not in (state.get(base), state.get(index))):

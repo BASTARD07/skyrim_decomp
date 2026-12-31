@@ -9,6 +9,6 @@
 // Writes the descriptions of all effects of a magic item into a string, one after the other.
 void MagicSystem::GetMagicItemDescription(BSString& a_text, const MagicItem* a_item, const char* a_tagStart, const char* a_tagEnd)
 {
-    GetMagicItemDescriptionFunctor functor(a_text, a_tagStart, a_tagEnd);
-    a_item->Traverse(functor);
+    GetMagicItemDescriptionFunctor traversal(a_text, a_tagStart, a_tagEnd);
+    a_item->Traverse(traversal);
 }

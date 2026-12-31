@@ -22,6 +22,20 @@
       "best_code": {
         "kind": "none"
       }
+    },
+    {
+      "category": "register-schedule",
+      "tried": [
+        "about 14 forms on a new draft that reads the elements one at a time"
+      ],
+      "still_differs": "saved registers and a copy of the count",
+      "suspected_cause": "another order of the locals",
+      "model": "claude-code",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
     }
   ]
 }

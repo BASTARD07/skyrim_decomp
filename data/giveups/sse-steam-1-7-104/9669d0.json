@@ -39,6 +39,20 @@
       "best_code": {
         "kind": "none"
       }
+    },
+    {
+      "category": "register-schedule",
+      "tried": [
+        "about 10 forms after the merged mist menu; clamps by negated comparisons"
+      ],
+      "still_differs": "the place of the subtraction, registers",
+      "suspected_cause": "an inline helper for the visible span",
+      "model": "claude-code",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
     }
   ]
 }

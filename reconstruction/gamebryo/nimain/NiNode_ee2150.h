@@ -23,6 +23,8 @@
 // NiTArray::SetAt, NiTArray::SetSize: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); as labelled in NiTArray_3fa4e0.h
 // NiAVObject::SetParent: CRASHLOGGER_PDB(59818@2026.10.24)
 // NiTArray::SetAtGrow, a_size, a_element, null, unk010: GUESS(low)
+// Slot02 to Slot3D: GUESS(low)
+// NiAVObject::UpdateDownwardPass, a_data, a_arg2: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // NiRefObject, NiPointer: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); declared again because the merged NiPointer.h stores a copied pointer before it counts the reference, and NiPointer_f54030.h only declares the copy
 // NiRefObject::DeleteThis, NiRefObject::DecRefCount, NiRefObject::_refCount, NiPointer::_ptr, a_rhs: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // NiRefObject::IncRefCount: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0)
@@ -120,6 +122,7 @@ private:
 };
 
 class NiNode;
+class NiUpdateData;
 
 // The allocation policy of the engine's object arrays; only its name is used.
 template <class T>
@@ -136,7 +139,8 @@ public:
     void SetSize(std::uint32_t a_size);  // external: 0x2d6180
 
     // Writes one entry and keeps the count of entries that are not empty. The callers here use the copy at 0xee3840.
-    void SetAt(std::uint32_t a_index, const T& a_element)
+    // noinline: own body at 0xee3840, compared in unmapped/support/NiTArrayfa3e90_ee3840.cpp; the image calls it out of line
+    __declspec(noinline) void SetAt(std::uint32_t a_index, const T& a_element)  // callee at 0xee3840
     {
         static const T null;  // one empty entry for every call
         if (a_index >= _freeIdx) {
@@ -179,6 +183,59 @@ class NiTObjectArray : public NiTArray<T, NiTNewInterface<T>>
 class NiAVObject : public NiRefObject
 {
 public:
+    // The slots that no unit calls stand for the virtual functions before and after the one named here.
+    virtual void Slot02();  // 02
+    virtual void Slot03();  // 03
+    virtual void Slot04();  // 04
+    virtual void Slot05();  // 05
+    virtual void Slot06();  // 06
+    virtual void Slot07();  // 07
+    virtual void Slot08();  // 08
+    virtual void Slot09();  // 09
+    virtual void Slot0A();  // 0A
+    virtual void Slot0B();  // 0B
+    virtual void Slot0C();  // 0C
+    virtual void Slot0D();  // 0D
+    virtual void Slot0E();  // 0E
+    virtual void Slot0F();  // 0F
+    virtual void Slot10();  // 10
+    virtual void Slot11();  // 11
+    virtual void Slot12();  // 12
+    virtual void Slot13();  // 13
+    virtual void Slot14();  // 14
+    virtual void Slot15();  // 15
+    virtual void Slot16();  // 16
+    virtual void Slot17();  // 17
+    virtual void Slot18();  // 18
+    virtual void Slot19();  // 19
+    virtual void Slot1A();  // 1A
+    virtual void Slot1B();  // 1B
+    virtual void Slot1C();  // 1C
+    virtual void Slot1D();  // 1D
+    virtual void Slot1E();  // 1E
+    virtual void Slot1F();  // 1F
+    virtual void Slot20();  // 20
+    virtual void Slot21();  // 21
+    virtual void Slot22();  // 22
+    virtual void Slot23();  // 23
+    virtual void Slot24();  // 24
+    virtual void Slot25();  // 25
+    virtual void Slot26();  // 26
+    virtual void Slot27();  // 27
+    virtual void Slot28();  // 28
+    virtual void Slot29();  // 29
+    virtual void Slot2A();  // 2A
+    virtual void Slot2B();  // 2B
+    virtual void UpdateDownwardPass(NiUpdateData& a_data, std::uint32_t a_arg2);  // 2C
+    virtual void Slot2D();  // 2D
+    virtual void Slot2E();  // 2E
+    virtual void Slot2F();  // 2F
+    virtual void Slot30();  // 30
+    virtual void Slot31();  // 31
+    virtual void Slot32();  // 32
+    virtual void Slot33();  // 33
+    virtual void Slot34();  // 34
+
     void SetParent(NiNode* a_parent);  // external: 0xee0ef0
 
     std::uint8_t  unk010[0x20];  // 010
@@ -193,8 +250,18 @@ static_assert(sizeof(NiAVObject) == 0x110, "NiAVObject size");
 class NiNode : public NiAVObject
 {
 public:
-    // Slot 3B of the class's virtual table; this flat view leaves the table out.
+    virtual void Slot35();  // 35
+    virtual void Slot36();  // 36
+    virtual void Slot37();  // 37
+    virtual void Slot38();  // 38
+    virtual void Slot39();  // 39
+    virtual void Slot3A();  // 3A
+    // Slot 3B of the class's virtual table. It is declared without the keyword, as the merged unit NiNode_ee2150.cpp
+    // compiles it; Slot3B below only holds its place in the table.
     void SetAt1(std::uint32_t a_index, NiAVObject* a_child, NiPointer<NiAVObject>& a_childOut);
+    virtual void Slot3B();  // 3B
+    virtual void Slot3C();  // 3C
+    virtual void Slot3D();  // 3D, takes no argument where 0xfefca0 calls it
 
     NiTObjectArray<NiPointer<NiAVObject>> children;  // 110
 };

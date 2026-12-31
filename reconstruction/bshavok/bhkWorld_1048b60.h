@@ -87,8 +87,6 @@ public:
     // Starts with an empty list and without a lock.
     bhkConstraintProjector_1048b60() : constraints(nullptr)
     {
-        spinLock.owningThread = 0;
-        spinLock.lockCount = 0;
         lock = nullptr;
     }
     ~bhkConstraintProjector_1048b60() override;  // callee at 0x1050f70

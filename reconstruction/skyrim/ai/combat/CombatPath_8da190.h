@@ -21,7 +21,7 @@
 // pActorBase, pKey1, pKey2, pOtherKeysA, TESKey: SYMBOLS(fo4-pdb); as in that header
 // uiOtherKeyCount: GUESS(low); as in that header
 // PathingLockData, BSPathingLockData, ActorLockData, Pathing, BSPathingActorAttributes::data: CRASHLOGGER_PDB(59818@2026.10.24)
-// TESForm, TESRace, CombatController, CombatObject::GetObjectType: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// TESRace, CombatController, CombatObject::GetObjectType: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // Partial views. CombatPath_8ecc80.h declares slot 0B without the request it returns. BSPathingRequest_11cbb10.h gives the location no
 // destructor, and BSPathingLocation.h brings a second smart pointer with it under which this function does not match.
 // No merged Actor has all the methods used here.
@@ -32,6 +32,7 @@
 // CanOpenDoors, kOpensDoors, kUnk3, kUnk4, kFightsInWater, kUnk6, kUnk10: GUESS(low)
 // BSPathingRequest::searchParameters, BSPathingLocation::flags, kUnreachable: CRASHLOGGER_PDB(59818@2026.10.24)
 // Actor::GetBoundRadius, BSPathingSearchParameters::flags, BSPathingSearchParameters::preferredCostFactor, BSPathingSearchParameters::tangentSmoothingFactor, BSPathingSearchParameters::retryCount: COMMUNITY(powerof3/CommonLibSSE@654e55f, GPL-3.0)
+// TESForm: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); this class and the types declared with it are labelled in the included skyrim_shared/forms/TESForm.h
 #pragma once
 
 #include <cstddef>
@@ -41,6 +42,7 @@
 #include "../../../bscore/MemoryManager.h"
 #include "../../../gamebryo/nimain/NiPoint3_7ab700.h"
 #include "../../../skyrim_shared/refs/BSPointerHandle_4792c0.h"
+#include "../../../skyrim_shared/forms/TESForm.h"
 
 class BSPathingLocation
 {
@@ -141,13 +143,6 @@ class BGSLoadGameBuffer;
 class BGSSaveGameBuffer;
 class CombatController;
 
-class TESForm
-{
-public:
-    virtual ~TESForm();  // 00
-
-    std::uint8_t unk08[0x18];  // 08
-};
 static_assert(sizeof(TESForm) == 0x20, "TESForm size");
 
 struct TESRace
@@ -251,7 +246,6 @@ public:
 extern Pathing*    g_pathing31df208;           // data at 0x31df208
 extern const float g_radiusScale1b5be14;       // data at 0x1b5be14
 extern const float g_defaultRadius17ed6a8;     // data at 0x17ed6a8
-
 
 // The base of the combat AI's objects.
 class CombatObject : public NiRefObject

@@ -10,16 +10,16 @@
 BSEventNotifyControl DialogueMenu::ProcessEvent(const MenuOpenCloseEvent* a_event, void* a_eventSource)
 {
     if (g_ui219e5c0->unk160 > 0) {
-        DialogueVisibilityData* const data = MessageDataFactory::Create(g_interfaceStrings21a05c8->unk048);
-        data->name = g_interfaceStrings21a05c8->unk228;
-        data->visible = true;
+        BSUIMessageData* const data = MessageDataFactory::Create(g_interfaceStrings21a05c8->unk048);
+        data->fixedStr = g_interfaceStrings21a05c8->unk228;
+        data->data.b = true;
         g_uiMessageQueue21a05c0->AddMessage(g_interfaceStrings21a05c8->dialogueMenu, UI_MESSAGE_TYPE::kUpdate, data);
         g_ui219e5c0->Function116b6e0(g_interfaceStrings21a05c8->dialogueMenu, true);
         g_uiMessageQueue21a05c0->AddMessage(g_interfaceStrings21a05c8->unk1C0, UI_MESSAGE_TYPE::kUpdate, nullptr);
     } else if (g_flag32563f9) {
-        DialogueVisibilityData* const data = MessageDataFactory::Create(g_interfaceStrings21a05c8->unk048);
-        data->name = g_interfaceStrings21a05c8->unk228;
-        data->visible = false;
+        BSUIMessageData* const data = MessageDataFactory::Create(g_interfaceStrings21a05c8->unk048);
+        data->fixedStr = g_interfaceStrings21a05c8->unk228;
+        data->data.b = false;
         g_uiMessageQueue21a05c0->AddMessage(g_interfaceStrings21a05c8->dialogueMenu, UI_MESSAGE_TYPE::kUpdate, data);
         g_ui219e5c0->Function116b6e0(g_interfaceStrings21a05c8->dialogueMenu, false);
         g_uiMessageQueue21a05c0->AddMessage(g_interfaceStrings21a05c8->unk1C0, UI_MESSAGE_TYPE::kUpdate, nullptr);

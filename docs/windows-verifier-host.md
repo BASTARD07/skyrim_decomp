@@ -5,7 +5,8 @@ A host that must also build Havok units installs the VS 2015 Update 2 compiler b
 `tools/verifier/README.md`) and lists it as `"toolchains": {"19.00.23918": "<dir>"}` in the runner config. For units of
 recorded libraries and Havok code that need Update 1, use the same command with `--toolset 19.00.23506` and its own `--root`, listed as
 `"19.00.23506"`. For the XAPOBase range, `python tools/verifier/vs2005_sdk.py install --accept-license --root <dir>
---sdk-from <pinned toolchain>`, listed as `"14.00.50727"`.
+--sdk-from <pinned toolchain>`, listed as `"14.00.50727"`. For the pad library ranges, the same arguments with
+`tools/verifier/vs2017_toolset.py`, listed as `"19.11.25548"` (needs git).
 
 What a Windows machine needs to compile units natively for the matching gate, and what was
 measured on the first one. The runner side (`tools/verifier/runners.py`, `host_agent.py`,

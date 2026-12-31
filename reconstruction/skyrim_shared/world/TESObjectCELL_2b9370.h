@@ -1,7 +1,8 @@
 // Source exposure: mixed (community headers and CrashLogger PDB names; compared functions from the pinned image; sibling game code named by the origin check only).
 // Code origin: declarations after CommonLibSSE-NG and the CrashLogger names; members at the offsets the compared function reads
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// BaseFormComponent, TESForm, TESWorldSpace, TESObjectCELL, FORM: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// TESForm, TESWorldSpace, TESObjectCELL, FORM: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// BaseFormComponent: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through declarations/BaseFormComponent.h
 // TESForm::BelongsInGroup, ::formFlags, ::formID, TESObjectCELL::BelongsInGroup, ::cellFlags, ::worldSpace, ::IsInteriorCell: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // FORM::form, ::length, ::flags, ::formID: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // TESForm::RecordFlags, ::RecordFlag, ::kPersistent, TESObjectCELL::Flag, ::kIsInteriorCell: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
@@ -14,6 +15,7 @@
 #pragma once
 
 #include <cstdint>
+#include "../../declarations/BaseFormComponent.h"
 
 class BGSLoadFormBuffer;
 class BGSSaveFormBuffer;
@@ -47,15 +49,6 @@ enum GroupType : std::uint32_t
     kInteriorCellSubBlock = 3,
     kExteriorCellBlock = 4,
     kExteriorCellSubBlock = 5
-};
-
-class BaseFormComponent
-{
-public:
-    virtual ~BaseFormComponent();                               // 00
-    virtual void InitializeDataComponent();                     // 01
-    virtual void ClearDataComponent();                          // 02
-    virtual void CopyComponent(BaseFormComponent* a_rhs);       // 03
 };
 
 class TESForm : public BaseFormComponent

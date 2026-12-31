@@ -28,16 +28,17 @@
 // g_zeroPoint331c458: GUESS(low); the name the merged bsaudio units give this global
 // TESObjectCELL::GetReferenceCenter, ReferenceBoundsVisitor, ReferenceBoundsVisitor::count, ReferenceBoundsVisitor::min, ReferenceBoundsVisitor::max, ReferenceBoundsVisitor::cell, TESObjectCELL::unk000, TESObjectCELL::unk0B8: GUESS(low)
 // BSSpinLock::owningThread, BSSpinLock::lockCount, threadID, a_pauses, a_center, a_ref, count, min, max, visitor: GUESS(low)
-// BSContainer::ForEachResult, BSHandleRefObject, BSHandleRefObject::IncRefCount, BSHandleRefObject::DecRefCount, BSHandleRefObject::DeleteThis, BSHandleRefObject::kRefCountMask, TESForm, TESObjectREFR, NiPointer, NiPointer::~NiPointer, Entry::next, a_rhs, a_x, a_y, a_z: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// BSContainer::ForEachResult, BSHandleRefObject, BSHandleRefObject::IncRefCount, BSHandleRefObject::DecRefCount, BSHandleRefObject::DeleteThis, BSHandleRefObject::kRefCountMask, TESObjectREFR, NiPointer, NiPointer::~NiPointer, Entry::next, a_rhs, a_x, a_y, a_z: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // ReferenceTable, ReferenceTable::Entry, ReferenceTable::ConstIterator, ReferenceTable::GetOccupied, ReferenceTable::BeginImpl, ReferenceTable::EndImpl, ReferenceTable::ForEach, ReferenceTable::capacity, ReferenceTable::entries, Entry::key, BSHandleRefObject::refCount, NiPointer::Retain, NiPointer::ptr: GUESS(low); as the merged CellReferenceTable_2ceac0.h names them
-// current, end, first, last, start, occupied, it, result, a_start, a_end, a_current, a_other, a_object, a_visit, a_scale, TESForm::unk08, BSHandleRefObject::unk0C, ReferenceTable::unk00, ReferenceTable::unk08, ReferenceTable::unk0C, ReferenceTable::unk10, ReferenceTable::unk18: GUESS(low)
+// current, end, first, last, start, occupied, it, result, a_start, a_end, a_current, a_other, a_object, a_visit, a_scale, BSHandleRefObject::unk0C, ReferenceTable::unk00, ReferenceTable::unk08, ReferenceTable::unk0C, ReferenceTable::unk10, ReferenceTable::unk18: GUESS(low)
+// TESForm: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); this class and the types declared with it are labelled in the included skyrim_shared/forms/TESForm.h
 #pragma once
 
 #include <cfloat>
 #include <cstddef>
 #include <cstdint>
 #include <intrin.h>
-
+#include "../forms/TESForm.h"
 
 extern "C" __declspec(dllimport) unsigned long __stdcall GetCurrentThreadId();
 
@@ -103,14 +104,6 @@ public:
     // 08
     long refCount;
     std::uint32_t unk0C;
-};
-
-class TESForm
-{
-public:
-    virtual ~TESForm();
-
-    std::uint8_t unk08[0x18];
 };
 
 class TESObjectREFR : public TESForm, public BSHandleRefObject

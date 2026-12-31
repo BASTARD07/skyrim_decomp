@@ -116,27 +116,3 @@ void hkpCharacterProxy::UpdateManifold(const hkpAllCdPointCollector& a_startPoin
         }
     }
 }
-
-// How different two contacts are: the angle between their normals, the speeds of the two bodies there, and the distances.
-inline float hkpCharacterProxy::GetContactDifference(const hkpRootCdPoint_b9f720& a_pointA, const hkpRootCdPoint_b9f720& a_pointB) const
-{
-    const float cosAngle = Sum3(_mm_mul_ps(a_pointA.contact.separatingNormal.quad, a_pointB.contact.separatingNormal.quad));  // the dot product of the normals
-    const float angleDifference = (1.0f - cosAngle) * (contactAngleSensitivity * contactAngleSensitivity);
-    const float distanceDifference = a_pointA.GetDistance() - a_pointB.GetDistance();
-    const float distanceTerm = distanceDifference * distanceDifference;
-
-    hkVector4 velocityA;
-    velocityA.quad = _mm_setzero_ps();  // at rest without a body
-    hkVector4 velocityB;
-    velocityB.quad = _mm_setzero_ps();  // at rest without a body
-    const hkpEntity* bodyA = GetEntity(*a_pointA.rootCollidableB);
-    if (bodyA) {
-        bodyA->GetPointVelocity(a_pointA.contact.position, velocityA);
-    }
-    const hkpEntity* bodyB = GetEntity(*a_pointB.rootCollidableB);
-    if (bodyB) {
-        bodyB->GetPointVelocity(a_pointB.contact.position, velocityB);
-    }
-    const __m128 velocity = _mm_sub_ps(velocityA.quad, velocityB.quad);  // the relative velocity of the bodies
-    return Sum3(_mm_mul_ps(velocity, velocity)) * kVelocityWeight + angleDifference * kAngleWeight + distanceTerm;  // the squared speed is weighted low
-}

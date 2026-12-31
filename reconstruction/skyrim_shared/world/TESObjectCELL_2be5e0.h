@@ -39,6 +39,7 @@ SOFTWARE.
 
 */
 #include <cstdint>
+#include "../../bscore/BSSpinLock.h"
 // BaseFormComponent, TESForm, TESFullName, BGSKeywordForm, BGSLocation, BSTArrayBase, BSTArrayHeapAllocator, BSTArray, BSFixedString, ObjectRefHandle, NiPointer: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e832f263dbef44e44cbe2936622a02f91a, MIT)
 // TESObjectCELL::GetLocation: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e832f263dbef44e44cbe2936622a02f91a, MIT)
 // TESObjectCELL::LocationCleared: GUESS(low) STANDIN
@@ -64,7 +65,6 @@ class BGSLocation : public TESForm, public TESFullName, public BGSKeywordForm { 
 class BSExtraData;
 class BaseExtraList { public: struct PresenceBitfield; virtual ~BaseExtraList(); BSExtraData* data; PresenceBitfield* presence; };
 class BSReadWriteLock { public: volatile std::uint32_t _writerThread; volatile std::uint32_t _lock; };
-class BSSpinLock { public: volatile std::uint32_t _owningThread; volatile std::uint32_t _lockCount; };
 class ExtraDataList { public: std::int32_t GetRank(); BaseExtraList _extraData; BSReadWriteLock _lock; };
 class TESObjectCELL : public TESForm, public TESFullName { public:
     BGSLocation* GetLocation(); bool LocationCleared(); std::int32_t CellRank();
@@ -89,7 +89,8 @@ static_assert(sizeof(BGSLocation) == 0xf0, "BGSLocation size");
 // TESFileArray, BGSKeyword, TESFaction, BGSMusicType, OverrideData, QueuedPromoteLocationReferencesTask, SpecialRefData, UniqueNPCData: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e832f263dbef44e44cbe2936622a02f91a, MIT)
 // ObjectRefHandle::value, NiPointer::pointer: GUESS(low) STANDIN
 
-// BaseExtraList, BaseExtraList::PresenceBitfield, BaseExtraList::data, BaseExtraList::presence, BSReadWriteLock, BSReadWriteLock::_writerThread, BSReadWriteLock::_lock, BSSpinLock, BSSpinLock::_owningThread, BSSpinLock::_lockCount, ExtraDataList, ExtraDataList::_extraData, ExtraDataList::_lock: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e832f263dbef44e44cbe2936622a02f91a, MIT)
+// BaseExtraList, BaseExtraList::PresenceBitfield, BaseExtraList::data, BaseExtraList::presence, BSReadWriteLock, BSReadWriteLock::_writerThread, BSReadWriteLock::_lock, ExtraDataList, ExtraDataList::_extraData, ExtraDataList::_lock: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e832f263dbef44e44cbe2936622a02f91a, MIT)
+// BSSpinLock: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e832f263dbef44e44cbe2936622a02f91a, MIT); declared in the included bscore/BSSpinLock.h
 // TESObjectCELL::grassCreateLock, TESObjectCELL::grassTaskLock, TESObjectCELL::cellFlags, TESObjectCELL::cellGameFlags, TESObjectCELL::cellState, TESObjectCELL::autoWaterLoaded, TESObjectCELL::cellDetached, TESObjectCELL::pad047, TESObjectCELL::extraList, BSExtraData: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e832f263dbef44e44cbe2936622a02f91a, MIT)
 // ExtraDataList::GetRank: COMMUNITY(meh321/AddressLibraryDatabase@0379cb6fdaa0d68e69ef9ad1a2d39caa6611ac91, permission)
 // TESObjectCELL::CellRank: GUESS(low) STANDIN

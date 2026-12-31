@@ -23,6 +23,20 @@
         "kind": "draft",
         "ref": "drafts/sse-steam-1-7-104/f72c00.cpp"
       }
+    },
+    {
+      "category": "control-flow",
+      "tried": [
+        "11 forms: item reference or pointer, weight first, 5 getters, a time helper"
+      ],
+      "still_differs": "the second null test is folded away",
+      "suspected_cause": "a getter with its own null test",
+      "model": "claude-code",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
     }
   ]
 }

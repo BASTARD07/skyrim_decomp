@@ -18,6 +18,22 @@
       "best_code": {
         "kind": "none"
       }
+    },
+    {
+      "category": "control-flow",
+      "tried": [
+        "about 30 forms: conditional, if, accessor by reference or value, member pointer"
+      ],
+      "still_differs": "the address is formed in each branch, where the target selects an offset and then adds the base; about 12% of the instructions",
+      "suspected_cause": "form of the element accessor",
+      "best_similarity": 88.0,
+      "similarity_basis": "share of equal instructions in a local variant checker",
+      "model": "claude-code",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
     }
   ]
 }

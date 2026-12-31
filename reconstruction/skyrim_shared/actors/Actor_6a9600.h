@@ -3,12 +3,14 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Actor, ActionInput, ActionOutput, BGSAction, BGSActionData, TESActionData: EXE_RTTI
 // Actor::currentProcess, Actor::boolFlags, ActorProcess: CRASHLOGGER_PDB(59818@2026.10.24)
-// ActionOutput::animEvent, ActionOutput::targetAnimEvent, BGSActionData::flags, BSFixedString, BSFixedString::data, TESActionData::Process: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// ActionOutput::animEvent, ActionOutput::targetAnimEvent, BGSActionData::flags, TESActionData::Process: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // Actor::Function6a9600, Actor::unk00, Actor::unk100, ActorProcess::Function722110, ActionInput::unk08, ActionOutput::unk10, Arg6a9600, Arg6a9600::unk00, Arg6a9600::unk18, CharacterController6a9600, CharacterController6a9600::Function10645e0, DefaultObjectManager6a9600, DefaultObjectManager6a9600::unk00, DefaultObjectManager6a9600::unk1E0, DefaultObjectManager6a9600::unk1E8, DefaultObjectManager6a9600::unkBF8, Function1c8530, TestFlagBit: GUESS(low)
+// BSFixedString: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); declared and labelled in the included bscore/BSFixedString.h
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
+#include "../../bscore/BSFixedString.h"
 
 class Actor;
 class BGSAction;
@@ -18,14 +20,6 @@ inline bool TestFlagBit(std::uint32_t a_flags, std::uint32_t a_bit)
 {
     return ((a_flags >> a_bit) & 1) != 0;
 }
-
-class BSFixedString
-{
-public:
-    ~BSFixedString();
-
-    const char* data;
-};
 
 class DefaultObjectManager6a9600
 {

@@ -4,26 +4,18 @@
 // MovementControllerAI, IMovementControllerRegisterInterface, BSTSmallArrayHeapAllocator, BSTArrayBase: EXE_RTTI; the function fills slot 04 of the tables of MovementControllerAI and MovementControllerNPC. CrashLogger names the address after a native script function that was folded elsewhere, so that name is not used
 // Unk_01, Unk_02, Unk_03, Unk_04, _refCount: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // BSReadWriteLock, BSWriteLockGuard: from bscore/BSReadWriteLock.h, labelled there
-// BSFixedString, BSFixedString::_data: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial view
 // MovementRegistrant, RegistryEntry, RegistryArray, registry, registryLock, heapSlots, localSlots, slotCountAndLocal, used, name, target, unk0C, unk10, tail110: GUESS(low); as in the merged skyrim/ai/movement/MovementControllerAI_12134a0.h
 // MoveItems, a_data, a_target, a_source, a_itemSize, IsLocal, HasStorage, Entries, Find, Clear, RemoveAt, kNotFound, a_name, a_index, a_count, count, entries, index, found, i, behind, guard: GUESS(low)
+// BSFixedString: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); declared and labelled in the included bscore/BSFixedString.h
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
 
 #include "bscore/BSReadWriteLock.h"
+#include "../../../bscore/BSFixedString.h"
 
 class MovementRegistrant;
-
-// A pooled string: equal strings share their characters.
-class BSFixedString
-{
-public:
-    ~BSFixedString();  // callee at 0xeb1100
-
-    const char* _data;  // 00
-};
 
 // A thing the controller drives, under the name it was registered with.
 struct RegistryEntry
@@ -87,7 +79,7 @@ public:
         std::uint32_t       found = kNotFound;
         const std::uint32_t count = used;
         for (std::uint32_t i = 0; i < count && found == kNotFound; ++i) {
-            if (a_name._data == Entries()[i].name._data) {
+            if (a_name.value == Entries()[i].name.value) {
                 found = i;
             }
         }

@@ -4,7 +4,7 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140700000_5_o2.cpp:2136
 // BGSProcedureTreeBranch, BGSProcedureTreeConditionalItem, IProcedureTreeItem: EXE_RTTI
-// BSFixedString, BSFixedString::data, TESForm, CRC32Calculator: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// TESForm, CRC32Calculator: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // CRC32Calculator::SizeOf64: COMMUNITY(meh321/AddressLibraryDatabase@0379cb6, permission)
 // BGSProcedureTreeBranch::children: CRASHLOGGER_PDB(59818@2026.10.24) STANDIN; there the array is named conditions
 // Copy, GetName, GetData, SetData, HasData, BranchData, uiFlags, ItemArray, Reserve, Push: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
@@ -12,6 +12,7 @@
 // TESCondition: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN; only the name of the class
 // CopyFrom4a6ab0, g_tableEnd20b10ac, Slot*, unk*, value*, kTableSize, kTreeContext, instance, crc, entry, size, allocSize, index, a_*: GUESS(low)
 // BSTArray, BSTArrayHeapAllocator, BSTArrayAllocatorFunctor: from bscore/BSTArray_3c39c0.h; AutoMemContext, MemoryManager: from the included headers; labelled there
+// BSFixedString: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); declared and labelled in the included bscore/BSFixedString.h
 #pragma once
 
 #include <cstddef>
@@ -20,14 +21,9 @@
 #include "bscore/AutoMemContext.h"
 #include "bscore/BSTArray_3c39c0.h"
 #include "bscore/MemoryManager.h"
+#include "../../bscore/BSFixedString.h"
 
 class TESForm;
-
-class BSFixedString
-{
-public:
-    const char* data;  // 00
-};
 
 class CRC32Calculator
 {
@@ -127,12 +123,12 @@ public:
     TreeItemCreator* GetCreator(const BSFixedString& a_name) const
     {
         std::uint32_t crc;
-        CRC32Calculator::SizeOf64(crc, reinterpret_cast<std::uint64_t>(a_name.data));
+        CRC32Calculator::SizeOf64(crc, reinterpret_cast<std::uint64_t>(a_name.value));
         if (table.entries) {
             const TreeItemTable::Entry* entry = &table.entries[crc & (table.capacity - 1)];
             if (entry->next) {
                 do {
-                    if (entry->name.data == a_name.data) {
+                    if (entry->name.value == a_name.value) {
                         return entry->creator;
                     }
                     entry = entry->next;

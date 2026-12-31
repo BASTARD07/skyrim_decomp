@@ -11,30 +11,30 @@
 // SetFreeRotationMode takes only the weapon state, as in ThirdPersonState_8fe720.h. The sibling signature may differ.
 // ThirdPersonState, ThirdPersonState::Begin, ThirdPersonState::SetFreeRotationMode, ThirdPersonState::Revert, ThirdPersonState::~ThirdPersonState, ThirdPersonState::CanProcess, ThirdPersonState::End, ThirdPersonState::Update, ThirdPersonState::GetRotation, ThirdPersonState::ProcessButton, ThirdPersonState::GetTranslation, ThirdPersonState::SaveGame, ThirdPersonState::LoadGame, ThirdPersonState::SetCameraHandle, ThirdPersonState::Unk_0A, ThirdPersonState::ProcessWeaponDrawnChange, ThirdPersonState::GetFreeRotationMode, ThirdPersonState::UpdateRotation, ThirdPersonState::HandleLookInput: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // InputEvent, ButtonEvent, PlayerControlsData, BGSSaveFormBuffer, RefHandle, NiPoint2, PlayerInputHandler: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// ThirdPersonState layout fields, BGSLoadFormBuffer, Actor, PlayerCharacter, TESObjectREFR, TESForm, NiAVObject: CRASHLOGGER_PDB(59818@2026.10.24)
+// ThirdPersonState layout fields, BGSLoadFormBuffer, Actor, PlayerCharacter, TESObjectREFR, NiAVObject: CRASHLOGGER_PDB(59818@2026.10.24)
 // BSFixedString, Copy, HasValue, ClassTypeLeaf17eed0, QClassType: CRASHLOGGER_PDB(59818@2026.10.24)
-// NiPoint2 fields, NiRefObject, BSHandleRefObject, refCount, g_defaultTranslation331c458, g_defaultVec_20cf010, g_neutralInput331c658: GUESS(low) STANDIN; named after their addresses or as other units name them
+// NiPoint2 fields, NiRefObject, refCount, g_defaultTranslation331c458, g_defaultVec_20cf010, g_neutralInput331c658: GUESS(low) STANDIN; named after their addresses or as other units name them
+// BSHandleRefObject: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through skyrim_shared/refs/BSHandleRefObject.h
 // NiRefObject::DeleteThis, ThirdPersonState::unkA0: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // ActorPointer, Function8fb240, Function6af0d0, Function6d9250, ModifyRotationX, Function150, PlayerControls, RegisterHandler, g_playerControls31a5698, g_player3230778, unknown30, unkC4, unkCC, unkDE, unkDF: GUESS(low)
 // ThirdPersonState::unk8C, ThirdPersonState::unkC0, ThirdPersonState::unkC8, ThirdPersonState::unkD0: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // Actor::ModifyRotationZ: COMMUNITY(meh321/AddressLibraryDatabase@0379cb6, permission)
 // TESObjectREFR::Unk_6F: SIBLING(momusdigital/f3_decomp@f5bac1b5, CC0-1.0)
-// TESForm::Unk_01..Unk_3A, TESObjectREFR::Unk_3B..Unk_A1, Actor::Unk_A2..Unk_A3, NiAVObject::Unk_02..Unk_29, unknown08, unknown18, unknownC000: GUESS(low)
+// TESObjectREFR::Unk_3B..Unk_A1, Actor::Unk_A2..Unk_A3, NiAVObject::Unk_02..Unk_29, unknown08, unknown18, unknownC000: GUESS(low)
+// TESForm: CRASHLOGGER_PDB(59818@2026.10.24); the PDB has the same class
+// TESForm: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); this class and the types declared with it are labelled in the included skyrim_shared/forms/TESForm.h
 #pragma once
 
 #include <cstdint>
 #include <cstddef>
+#include "../../skyrim_shared/forms/TESForm.h"
+#include "../../gamebryo/nimain/NiPoint3_f23b90.h"
+#include "../../skyrim_shared/refs/BSHandleRefObject.h"
 
-// NiPoint3, NiQuaternion: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// NiQuaternion: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// NiPoint3: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); through gamebryo/nimain/NiPoint3_f23b90.h
 // NiPoint3::x, ::y, ::z, NiQuaternion::w, ::x, ::y, ::z: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 
-class NiPoint3
-{
-public:
-    float x;  // 00
-    float y;  // 04
-    float z;  // 08
-};
 static_assert(sizeof(NiPoint3) == 0xC, "NiPoint3 size");
 
 class NiQuaternion
@@ -108,12 +108,6 @@ public:
 };
 static_assert(sizeof(NiRefObject) == 0x10, "NiRefObject size");
 
-class BSHandleRefObject : public NiRefObject
-{
-public:
-    static constexpr long kRefCountMask = 0x3FF;
-};
-
 class NiAVObject : public NiRefObject
 {
 public:
@@ -160,70 +154,6 @@ public:
     virtual NiAVObject* Function150(const BSFixedString& a_name);
 };
 
-class TESForm
-{
-public:
-    virtual ~TESForm();
-    virtual void Unk_01();
-    virtual void Unk_02();
-    virtual void Unk_03();
-    virtual void Unk_04();
-    virtual void Unk_05();
-    virtual void Unk_06();
-    virtual void Unk_07();
-    virtual void Unk_08();
-    virtual void Unk_09();
-    virtual void Unk_0A();
-    virtual void Unk_0B();
-    virtual void Unk_0C();
-    virtual void Unk_0D();
-    virtual void Unk_0E();
-    virtual void Unk_0F();
-    virtual void Unk_10();
-    virtual void Unk_11();
-    virtual void Unk_12();
-    virtual void Unk_13();
-    virtual void Unk_14();
-    virtual void Unk_15();
-    virtual void Unk_16();
-    virtual void Unk_17();
-    virtual void Unk_18();
-    virtual void Unk_19();
-    virtual void Unk_1A();
-    virtual void Unk_1B();
-    virtual void Unk_1C();
-    virtual void Unk_1D();
-    virtual void Unk_1E();
-    virtual void Unk_1F();
-    virtual void Unk_20();
-    virtual void Unk_21();
-    virtual void Unk_22();
-    virtual void Unk_23();
-    virtual void Unk_24();
-    virtual void Unk_25();
-    virtual void Unk_26();
-    virtual void Unk_27();
-    virtual void Unk_28();
-    virtual void Unk_29();
-    virtual void Unk_2A();
-    virtual void Unk_2B();
-    virtual void Unk_2C();
-    virtual void Unk_2D();
-    virtual void Unk_2E();
-    virtual void Unk_2F();
-    virtual void Unk_30();
-    virtual void Unk_31();
-    virtual void Unk_32();
-    virtual void Unk_33();
-    virtual void Unk_34();
-    virtual void Unk_35();
-    virtual void Unk_36();
-    virtual void Unk_37();
-    virtual void Unk_38();
-    virtual void Unk_39();
-    virtual void Unk_3A();
-    std::uint64_t unknown08[3];
-};
 static_assert(sizeof(TESForm) == 0x20, "TESForm base extent");
 
 class TESObjectREFR : public TESForm, public BSHandleRefObject

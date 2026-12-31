@@ -14,6 +14,10 @@ class Unavailable(Exception):
     pass
 
 
+class TimedOut(Unavailable):
+    pass
+
+
 THREAD_FIELDS = '''id path line originalLine isResolved isOutdated
     comments(first:100) { nodes { id body createdAt updatedAt url author { login } }
                           pageInfo { hasNextPage endCursor } }'''
@@ -50,6 +54,9 @@ class Reader:
         if self.ctx.env.get('SR_CONTRIB_OFFLINE'):
             raise Unavailable('Feedback unavailable: offline mode (SR_CONTRIB_OFFLINE).')
         self.gh = github.gh()
+        self.github = github
+        if not self.gh and github.rest.timed_out:
+            raise TimedOut(f'Feedback unavailable: {github.rest.timed_out}.')
         if not self.gh:
             raise Unavailable('Feedback unavailable: install GitHub CLI (gh) and run gh auth login.')
         self.rest = github.rest  # shared: one object knows which quota is used up
@@ -57,7 +64,12 @@ class Reader:
 
     def run_gh(self, argv):
         try:
-            return self.ctx.run([self.gh, *argv], capture_output=True, text=True, encoding='utf-8', timeout=20)
+            return gh_reads.patient(lambda seconds: self.ctx.run(
+                [self.gh, *argv], capture_output=True, text=True, encoding='utf-8', timeout=seconds),
+                self.github.limits)
+        except subprocess.TimeoutExpired:
+            raise TimedOut(f'Feedback unavailable: {gh_reads.timed_out(self.github.limits)}: a slow or lost connection '
+                           'rather than sign-in); retry later.') from None
         except (OSError, subprocess.SubprocessError):
             raise Unavailable('Feedback unavailable: GitHub could not be reached; check the network and gh auth status.') from None
 
@@ -73,7 +85,8 @@ class Reader:
                     self.rest.spent = True
                     return self.rest.read(path)
         except rest_fallback.Unavailable as exc:
-            raise Unavailable(f'Feedback unavailable: {exc}.') from exc
+            kind = TimedOut if isinstance(exc, rest_fallback.TimedOut) else Unavailable
+            raise kind(f'Feedback unavailable: {exc}.') from exc
         if proc.returncode:
             raise Unavailable('Feedback unavailable: GitHub request failed; check the network, gh auth status and repository access.')
         try:

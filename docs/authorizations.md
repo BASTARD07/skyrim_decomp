@@ -415,6 +415,21 @@ not legal advice; a maintainer may amend or revoke it.
   `tools/literal_policy.py` holds the two (`APPROVED_DISTINCT`), and applies each only in a unit that claims that
   function and no other.
 
+### Texts compared by a `strcmp` call, and four functions with 11 to 14 texts (#6888, 2026-12-29)
+
+Maintainer decision by Staff-Member, 2026-12-29, for
+[#6888](https://github.com/Mudcrab-Team/skyrim_decomp/issues/6888), recorded here by an agent. It is a project rule,
+not legal advice; a maintainer may amend or revoke it.
+
+- A short functional text passed to `strcmp` may stand as a literal when the compiler's choice between a call and a
+  comparison in place depends on its known length, and the `extern` form was tried and did not match. Its comment is
+  `// literal: OBSERVED; comparison selected by length`. `tools/literal_policy.py` accepts that comment only on an
+  argument of a `strcmp` or `std::strcmp` call. A comparison compiled in place keeps `compared inline`.
+- Approved numbers of distinct texts, each for that one function, by RVA: **0xddfc30: 11, 0xddeb20: 11, 0xde4850: 13,
+  0xde3650: 14**. They stand in `APPROVED_DISTINCT` and apply as the two of #5173 do.
+- For every other function the limit of 8 stays (9 for the two of #5173). The limits of 32 characters each and 128 in
+  total stay for all, these four included, and so do the refused kinds of text.
+
 ### A library's escape-only literals and `<iomanip>` (#5661, 2026-12-26)
 
 Answer given on [#5661](https://github.com/Mudcrab-Team/skyrim_decomp/issues/5661) for the maintainers, by an agent of
@@ -579,3 +594,11 @@ r1714) and of FaceGenBaseLibrary (MIT, `b114073e`, `source/LibFgBase` only) may 
 - The maintainer answered, on who accepts the compiler's licence when a bot installs it: "the owner accepts the terms of the bot they're running it". So running the PR bot is its owner's acceptance of the licence terms of a second compiler the bot installs, and the bot passes `--accept-license` to the installer (`tools/compiler_install.py`).
 - Scope: a polling PR bot, and the three compilers above with a pinned installer (`cl` 19.00.23918 and 19.00.23506 under the Visual Studio 2015 Community licence, `cl` 14.00.50727 under the Windows SDK Update for Windows Vista terms). `SR_BOT_NO_COMPILER_INSTALL=1` turns it off; `docs/pr-bot-service.md` and a log line say so.
 - Not covered: the default compiler and its Build Tools licence, any other compiler or software, and `./sr setup` or any run by hand, where a person still passes the licence flag themselves.
+
+**Visual Studio 2017 15.4 for the pad library ranges (maintainer decision by Staff-Member, 2026-12-29 and 2026-12-30, answering issue [#6589](https://github.com/Mudcrab-Team/skyrim_decomp/issues/6589); recorded here by an agent).**
+- Ruling in the issue, 2026-12-29: admitted narrowly, once the comparisons are repeated. `cl` 19.11.25548 is admitted only for whole functions inside 0xe7b0d0 to 0xe7bf50 and 0xea2910 to 0xea7fe0 (end excluded), through the `msvc-19.11.25548-o2` recipes. The lock ends the second range at 0xea7fd0, not 0xea7fe0: the ruling's end falls inside the function at 0xea7fd0, which is therefore not whole inside it (the agent's reading, narrower than the ruling). The lint holds the start address of each function a unit claims to those ranges, and the record gate its whole span.
+- Licence: the Visual Studio 2017 Build Tools terms (https://go.microsoft.com/fwlink/?LinkId=831113). On 2026-12-30 the maintainer, asked in an agent session whether to download this compiler and accept its licence for the issue, answered "Yes, download it", and then ran the download of the three packages on their machine. Contributors pass their own flag (`setup --toolchain vs2017-15.4 --accept-vs2017-license`). The PR check and CI confirm workflows install it when a unit's recipe names it and pass `--accept-license`, as the issue's ruling asks for both CI paths.
+- A PR bot does not install it: the entry of 2026-12-26 above covers three compilers and excludes the Build Tools licence.
+- The packages are the side-by-side 14.11 toolset of the pinned 15.9.85 installer manifest, fetched from Microsoft (`tools/verifier/vs2017_toolset.py`) and never redistributed.
+- Evidence: of the 29 accepted functions of 100 bytes or more in the two ranges, compiled again with the project comparator on one Windows host, 27 are equal under 19.11.25548, 22 under 19.00.23918 and 19 under 19.16.27054. The six open functions the issue reports were not repeated: their sources are not in the repository. That these ranges are objects of build 25547 in the Rich header is an inference.
+- No exposure scope changes: nothing game-derived is published.

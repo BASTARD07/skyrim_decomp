@@ -3,7 +3,11 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // SPDX-License-Identifier: GPL-3.0-or-later (powerof3/CommonLibSSE declarations; full text: licenses/CommonLibSSE-GPL-3.0.txt)
 // BSLightingShader, BSLightingShaderMaterialBase, BSLightingShaderMaterialEnvmap, BSLightingShaderMaterialEye, BSLightingShaderMaterialGlowmap, BSLightingShaderMaterialParallax, BSLightingShaderMaterialParallaxOcc, BSLightingShaderMaterialFacegen, BSLightingShaderMaterialFacegenTint, BSLightingShaderMaterialLandscape, BSLightingShaderMaterialLODLandscape, BSLightingShaderMaterialSnow, BSLightingShaderMaterialMultiLayerParallax: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) EXE_RTTI
-// NiColor, NiColorA, NiPoint2, NiPoint3, NiPointer, NiSourceTexture, rendererTexture, ImageSpaceTexture, texture, renderTarget, filterMode, clampMode, isAcquired, Setting, Setting::Data, Setting::data: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// NiColor, NiColorA, NiSourceTexture, rendererTexture, ImageSpaceTexture, texture, renderTarget, filterMode, clampMode, isAcquired: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// NiPoint2, NiPoint3: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through gamebryo/nimain/NiPoint3_2dfa60.h
+// NiPointer: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through skyrim_shared/refs/BSPointerHandleLookup.h
+// Setting: EXE_RTTI; through bsmain/SettingT.h
+// Setting::Data, Setting::data, f: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through bsmain/SettingT.h
 // BSShaderMaterial, BSShaderMaterial::Feature, kNone, kDefault, kEnvironmentMap, kGlowMap, kParallax, kFaceGen, kFaceGenRGBTint, kHairTint, kParallaxOcc, kMultiTexLand, kLODLand, kUnknown, kMultilayerParallax, kTreeAnim, kMultiIndexTriShapeSnow, kLODObjectsHD, kEye, kCloud, kLODLandNoise, kMultiTexLandLODBlend: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the unsigned underlying type follows the image
 // texCoordOffset, texCoordScale, hashKey, specularColor, diffuseTexture, diffuseRenderTargetSourceIndex, normalTexture, rimSoftLightingTexture, specularBackLightingTexture, textureClampMode, textureSet, materialAlpha, refractionPower, specularPower, specularColorScale, subSurfaceLightRolloff, rimLightPower: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // envTexture, envMaskTexture, envMapScale, eyeCenter, glowTexture, heightTexture, parallaxOccMaxPasses, parallaxOccScale, tintTexture, detailTexture, subsurfaceTexture, tintColor, sparkleParams, layerTexture, parallaxLayerThickness, parallaxRefractionScale, parallaxInnerLayerUScale, parallaxInnerLayerVScale, envmapScale: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
@@ -27,19 +31,10 @@
 #include <cstdint>
 
 #include "bsshader/BSShader_1578980.h"
-
-struct NiPoint2
-{
-    float x;  // 0
-    float y;  // 4
-};
-
-struct NiPoint3
-{
-    float x;  // 0
-    float y;  // 4
-    float z;  // 8
-};
+#include "bsshader/DeviceContext.h"
+#include "../bsmain/SettingT.h"
+#include "../gamebryo/nimain/NiPoint3_2dfa60.h"
+#include "../skyrim_shared/refs/BSPointerHandleLookup.h"
 
 struct NiColor
 {
@@ -63,37 +58,6 @@ struct NiColorA
     float blue;   // 8
     float alpha;  // C
 };
-
-struct MappedBuffer
-{
-    void*         data;
-    std::uint32_t rowPitch;
-    std::uint32_t depthPitch;
-};
-
-// The part of the D3D11 device context the shader calls.
-class DeviceContext
-{
-public:
-    virtual void Slot0();
-    virtual void Slot1();
-    virtual void Slot2();
-    virtual void Slot3();
-    virtual void Slot4();
-    virtual void Slot5();
-    virtual void Slot6();
-    virtual void VSSetConstantBuffers(std::uint32_t a_slot, std::uint32_t a_count, void* const* a_buffers);
-    virtual void Slot8();
-    virtual void Slot9();
-    virtual void Slot10();
-    virtual void Slot11();
-    virtual void Slot12();
-    virtual void Slot13();
-    virtual std::int32_t Map(void* a_resource, std::uint32_t a_subresource, std::uint32_t a_type, std::uint32_t a_flags, MappedBuffer* a_mapped);
-    virtual void Unmap(void* a_resource, std::uint32_t a_subresource);
-    virtual void PSSetConstantBuffers(std::uint32_t a_slot, std::uint32_t a_count, void* const* a_buffers);
-};
-extern DeviceContext* g_context;  // 0x3331f30
 
 namespace BSGraphics
 {
@@ -190,16 +154,6 @@ public:
 };
 static_assert(offsetof(NiSourceTexture, rendererTexture) == 0x48, "rendererTexture offset");
 
-template <class T>
-class NiPointer
-{
-public:
-    T* get() const { return _ptr; }
-    explicit operator bool() const { return _ptr != nullptr; }
-
-    T* _ptr;  // 00
-};
-
 struct RenderTarget
 {
     void* texture;           // 00
@@ -268,24 +222,6 @@ struct RendererShadowState
 static_assert(offsetof(RendererShadowState, textures) == 0x140, "textures offset");
 extern RendererShadowState g_shadowState;  // 0x20cfc00
 
-// A named engine setting.
-class Setting
-{
-public:
-    union Data
-    {
-        bool          b;
-        float         f;
-        std::int32_t  i;
-        const char*   s;
-        std::uint32_t u;
-    };
-
-    virtual ~Setting();  // 00
-
-    Data        data;  // 08
-    const char* name;  // 10
-};
 static_assert(sizeof(Setting) == 0x18, "Setting size");
 extern Setting g_snowMaskSetting;               // 0x20d8da0, whether snow is masked
 extern Setting g_landscapeNormalTilingSetting;  // 0x20d8e48, how many times the landscape normals repeat

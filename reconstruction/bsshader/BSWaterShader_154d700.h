@@ -1,17 +1,21 @@
-// Source exposure: mixed (community headers; the executable's run-time type information and strings; CrashLogger PDB names and layouts; the pinned image listing).
+// Source exposure: mixed (community headers; the executable's run-time type information and strings; CrashLogger PDB names and layouts; the pinned image listing; Fallout 4 sibling resemblance noted only, not opened).
 // Code origin: original reconstruction from the pinned image listing; names as labelled below.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // BSWaterShader, BSWaterShaderMaterial: EXE_RTTI
 // BSWaterShader::SetupMaterial: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); BSShader declares the function in slot 04
-// Setting, NiColor, NiColorA, BSFogProperty, nearColor, farColor, nearDistance, farDistance, power, clamp, deepWaterColor, reflectionColor, depthProperties, specularPower, plane, flowmapScale, aboveWaterFogDistFar, underwaterFogDistFar, underwaterFogAmount, fresnelAmount: CRASHLOGGER_PDB(59818@2026.10.24)
+// NiColor, NiColorA, BSFogProperty, nearColor, farColor, nearDistance, farDistance, power, clamp, deepWaterColor, reflectionColor, depthProperties, specularPower, plane, flowmapScale, aboveWaterFogDistFar, underwaterFogDistFar, underwaterFogAmount, fresnelAmount: CRASHLOGGER_PDB(59818@2026.10.24)
+// Setting: EXE_RTTI STANDIN; through skyrim/ai/combat/Setting.h
 // VertexConstant and PixelConstant value names, g_waterSSR* globals: OBSERVED; after the constant and setting names in the executable
 // VertexConstant and PixelConstant indices, VarAmounts, WaterParams, NormalScroll0, NormalScroll1, NormalsScale, NormalsAmplitude, shallowWaterColor, sunSpecularPower, reflectionAmount, alpha, refractionMagnitude, noiseFalloff, reflectionMagnitude, sunSparkleMagnitude, normalScroll1, normalScroll2, normalScroll3, uvScaleA, amplitudeA, displacementDampener, ConstantGroup, constantGroups, constantTable, VertexShader, PixelShader, DeviceContext, MappedBuffer, ReflectionState, SceneState, Function14ec040, slot names, other g_* globals, unk*: GUESS(low)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1428c0000_0_f2_mbstarrayheap-nipoint3a-nipoint3.cpp:507 resembles ConstantGroup::Map (not opened while drafting; nothing was adapted from it; CC0-1.0)
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
 
 #include "bsshader/BSShader_1578980.h"
+#include "bsshader/DeviceContext.h"
+#include "../skyrim/ai/combat/Setting.h"
 
 struct NiColor
 {
@@ -44,37 +48,6 @@ struct NiColorA
     float blue;   // 8
     float alpha;  // C
 };
-
-struct MappedBuffer
-{
-    void*         data;
-    std::uint32_t rowPitch;
-    std::uint32_t depthPitch;
-};
-
-// The part of the D3D11 device context the shader calls.
-class DeviceContext
-{
-public:
-    virtual void Slot0();
-    virtual void Slot1();
-    virtual void Slot2();
-    virtual void Slot3();
-    virtual void Slot4();
-    virtual void Slot5();
-    virtual void Slot6();
-    virtual void VSSetConstantBuffers(std::uint32_t a_slot, std::uint32_t a_count, void* const* a_buffers);
-    virtual void Slot8();
-    virtual void Slot9();
-    virtual void Slot10();
-    virtual void Slot11();
-    virtual void Slot12();
-    virtual void Slot13();
-    virtual std::int32_t Map(void* a_resource, std::uint32_t a_subresource, std::uint32_t a_type, std::uint32_t a_flags, MappedBuffer* a_mapped);
-    virtual void Unmap(void* a_resource, std::uint32_t a_subresource);
-    virtual void PSSetConstantBuffers(std::uint32_t a_slot, std::uint32_t a_count, void* const* a_buffers);
-};
-extern DeviceContext* g_context;  // 0x3331f30
 
 struct ConstantGroup
 {
@@ -238,15 +211,6 @@ struct BSFogProperty
 static_assert(offsetof(BSFogProperty, clamp) == 0x88, "clamp offset");
 static_assert(sizeof(BSFogProperty) == 0x90, "BSFogProperty size");
 
-class Setting
-{
-public:
-    virtual ~Setting();
-    float GetFloat() const { return value; }
-
-    float       value;  // 08
-    const char* name;   // 10
-};
 extern Setting g_waterSSRIntensity;                // 0x20d8e68
 extern Setting g_waterSSRBlurAmount;               // 0x20d8e80
 extern Setting g_waterSSRNormalPerturbationScale;  // 0x20d8e98

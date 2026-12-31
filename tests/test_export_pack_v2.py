@@ -65,6 +65,20 @@ class ExportV2Tests(unittest.TestCase):
         self.assertEqual(self.comparator_with_exporter_map(fx.chain_unit(), fx.CHAIN_FUNCTION, fact, image)['result'],
                          'pass')
 
+    def test_tail_jump_to_a_leaf_merged_into_the_body_is_a_reference(self):
+        # #6437: the analysis counted the leaf as a second chunk of the function, so nothing could bind the call.
+        unit = fx.chain_unit()
+        leaf = min(fx.HANDLER_THUNKS.values())
+        _, image, rva, size = self.facts(unit, fx.CHAIN_FUNCTION)
+        img = ep.ImageFacts(Path(self.tmp.name) / 'image.bin')
+        img.handler_names = {at: name for name, at in fx.HANDLER_THUNKS.items()}
+        meta = dict(gmeta(rva, size), ranges=[(rva, rva + size), (leaf, leaf + 3)])
+        jump = {'offset': 0, 'target': leaf, 'target_entry': rva, 'ref_type': 'UNCONDITIONAL_JUMP',
+                'mnemonic': 'JMP', 'ghidra_names': ''}
+        listed = [r['target_rva'] for r in ep.classify(img, ADDRLIB, [], rva, meta, [jump])['references']
+                  if r['kind'] == 'jump']
+        self.assertEqual(listed, [leaf])
+
     def test_switch_function_sized_over_its_table(self):
         code_end = fx.SWITCH_TABLE - 3
         fact, image, rva, size = self.facts(fx.switch_unit(), fx.SWITCH_FUNCTION, analysed_size=code_end,

@@ -4,9 +4,11 @@
 // Adapted bodies: Actor::IsEssential, from IsEssential in the merged skyrim_shared/actors/Actor_676140.cpp; the constructors and the destructor of BGSActionData and TESActionData and BGSDefaultObjectManager::GetObject, from the merged bsscript/Actor_675110.h
 // Community source: BGSDefaultObjectManager::GetObject resembles CharmedBaryon/CommonLibSSE-NG@b93280e include/RE/B/BGSDefaultObjectManager.h:1028 (MIT) and powerof3/CommonLibSSE@654e55f include/RE/B/BGSDefaultObjectManager.h:476 (GPL-3.0); found by the origin check, the body here comes from the merged bsscript/Actor_675110.h and nothing was adapted from those files
 // TESForm, BSTEventSink, Actor, TESObjectREFR, MagicTarget, ActorState, IMovementState, IMovementInterface, IPostAnimationChannelUpdateFunctor, BSFaceGenAnimationData, BGSKeyword: STANDIN EXE_RTTI; partial views
-// TESNPC, TESClass, TESPackage, PlayerCamera, ControlMap, BSAudioManager, TaskQueueInterface, InventoryChanges, ExtraDataList, BSSoundHandle, NiAVObject, BSSpinLock, BSTArray: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views, only what the code uses is declared
+// TESNPC, TESClass, TESPackage, PlayerCamera, ControlMap, BSAudioManager, TaskQueueInterface, InventoryChanges, ExtraDataList, BSSoundHandle, NiAVObject, BSTArray: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views, only what the code uses is declared
+// BSSpinLock: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); declared in the included bscore/BSSpinLock.h
 // TESForm::sourceFiles, TESForm::formFlags, TESForm::formID, TESForm::inGameFormFlags, TESForm::formType, MagicTarget::postUpdateDispelList, MagicTarget::flags: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// ExtraDataList::data, ExtraDataList::presence, BSSpinLock::_owningThread, BSSpinLock::_lockCount: CRASHLOGGER_PDB(59818@2026.10.24)
+// ExtraDataList::data, ExtraDataList::presence: CRASHLOGGER_PDB(59818@2026.10.24)
+// BSSpinLock: CRASHLOGGER_PDB(59818@2026.10.24); the PDB has the same class; declared in the included bscore/BSSpinLock.h
 // BSTArray::data, BSTArray::capacity, BSTArray::size, BSTEventSource::sinks, BSTEventSource::pendingRegisters, BSTEventSource::pendingUnregisters, BSTEventSource::lock, BSTEventSource::notifying: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // Actor::SetLifeState: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the name of the actor function that changes the life state, matched by behaviour
 // ACTOR_LIFE_STATE, kAlive, kDying, kDead, kUnconcious, kReanimate, kRecycle, kRestrained, kEssentialDown, kBleedout: CRASHLOGGER_PDB(59818@2026.10.24)
@@ -48,6 +50,7 @@
 #include "bscore/BSFixedString.h"
 #include "gamebryo/nianimation/IAnimationGraphManagerHolder_675110.h"
 #include "skyrim_shared/refs/BSPointerHandle_2e7400.h"
+#include "../../bscore/BSSpinLock.h"
 
 class Actor;
 class NiAVObject;
@@ -505,13 +508,6 @@ public:
     {}
     bool Process() override;  // 05, callee at 0x78db80
 };
-
-struct BSSpinLock
-{
-    std::uint32_t _owningThread;  // 00
-    std::uint32_t _lockCount;     // 04
-};
-static_assert(sizeof(BSSpinLock) == 0x08, "BSSpinLock size");
 
 template <class T>
 struct BSTArray

@@ -37,6 +37,7 @@ Haiku- or Luna-class models) or `full` (full card and cookbook, for Sonnet-class
 changes what counts as a match. `python3 tools/profiles.py` prints a rough cost line for each.
 """
 import argparse
+import contextlib
 from bisect import bisect_left
 from collections import Counter
 from datetime import datetime, timezone
@@ -444,20 +445,38 @@ def function_table_rows(ctx, only=None):
     return claimable.load_table(path, only)
 
 
-def resolve_function(ctx, data, rva):
+def resolve_function(ctx, data, rva, *, missing_action=None):
     """The inventory entry, else an entry for a published function the inventory does not hold, else None.
 
     A published function is claimable without bulk mapping: record.py adds its entry when it is accepted.
+    Commands that require a result supply the next action to report if the lookup fails.
     """
     import claimable
     fn = find_function(data, rva)
     if fn is not None:
         return fn
     sizes = claimable.published_sizes(ctx.repo)
+    table = None
+    if rva in sizes:
+        table = function_table_rows(ctx, {rva})
+        fn = claimable.resolve_many(ctx.repo, data['target_build_id'], [rva], table, sizes=sizes).get(rva)
+    if fn is None and missing_action is not None:
+        raise Stop(USAGE, unresolved_function_message(rva, sizes, table), missing_action)
+    return fn
+
+
+def unresolved_function_message(rva, sizes, table):
+    """Explain a refusal using the same table and published bounds as the lookup."""
+    import claimable
     if rva not in sizes:
-        return None
-    return claimable.resolve_many(ctx.repo, data['target_build_id'], [rva],
-                                  function_table_rows(ctx, {rva}), sizes=sizes).get(rva)
+        return f'0x{rva:x} is not in data/progress.json or the published target-hash list'
+    row = (table or {}).get(rva)
+    prefix = f'0x{rva:x} has a published target hash, but the local function table '
+    if not row:
+        return prefix + 'has no entry for it'
+    if row.get('kind') not in claimable.ON_DEMAND_KINDS:
+        return prefix + 'lists an ineligible function kind'
+    return prefix + 'lists a different size'
 
 
 def community_label(name_source):
@@ -1225,11 +1244,26 @@ class GitHub:
         self._gh_lock = threading.Lock()
         self.rest = rest_fallback.Fallback(self.repo, self.run_gh)
         self.reads = gh_reads.Store(ctx.shared / 'gh-reads')
+        self.limits = gh_reads.TIMEOUTS
+
+    @contextlib.contextmanager
+    def one_short_try(self):
+        """For advisory reads: a timeout here must not turn gh off for the command that follows."""
+        self.limits = gh_reads.TIMEOUTS[:1]
+        try:
+            yield
+        finally:
+            self.limits = gh_reads.TIMEOUTS
+            if self.rest.timed_out:
+                self._gh = self.rest.timed_out = None
 
     def run_gh(self, argv):
         try:
-            return self.ctx.run([self.ctx.which('gh'), *argv], capture_output=True, text=True, encoding='utf-8',
-                                timeout=20)
+            return gh_reads.patient(lambda seconds: self.ctx.run(
+                [self.ctx.which('gh'), *argv], capture_output=True, text=True, encoding='utf-8', timeout=seconds),
+                self.limits)
+        except subprocess.TimeoutExpired:
+            raise rest_fallback.TimedOut(gh_reads.timed_out(self.limits) + '); retry later') from None
         except (OSError, subprocess.SubprocessError):
             raise rest_fallback.Unavailable('GitHub could not be reached; check the network') from None
 
@@ -1239,7 +1273,9 @@ class GitHub:
                 exe = self.ctx.which('gh')
                 ok = bool(exe) and self.rest.signed_in()
                 self._gh = exe if ok else False
-                if not ok:
+                if self.rest.timed_out:
+                    self.ctx.say(f'GitHub: {self.rest.timed_out}; the claim checks use the small anonymous quota.')
+                elif not ok:
                     self.ctx.say('GitHub: run gh auth login for automatic claims and higher API quota; without it the claim checks use the small anonymous quota.')
         return self._gh or None
 
@@ -2224,6 +2260,11 @@ SECOND_TOOLCHAINS = {
     '14.00.50727': dict(alias='vs2005', recipe='reconstruction/recipes/msvc-14.00.50727-o1-gs.json',
                         what='the Visual Studio 2005 compiler of the Windows SDK Update for Windows Vista (XAPOBase range)',
                         licence=VISTA_SDK_LICENCE, flag='--accept-vs2005-license', installer='vs2005_sdk.py'),
+    # `bot=False`: no authorization lets a PR bot accept this licence for its owner (docs/authorizations.md).
+    '19.11.25548': dict(alias='vs2017-15.4', recipe='reconstruction/recipes/msvc-19.11.25548-o2.json',
+                        what='the Visual Studio 2017 15.4 compiler (pad library ranges)',
+                        licence='https://go.microsoft.com/fwlink/?LinkId=831113', flag='--accept-vs2017-license',
+                        installer='vs2017_toolset.py', bot=False),
 }
 
 
@@ -2272,6 +2313,8 @@ def install_second_toolchain(ctx, toolset, accept):
             raise Stop(CONSENT, 'licence not accepted; no compiler installed')
     sdk = info['installer'] == 'vs2005_sdk.py'
     unpacker, package = ('cabextract', 'cabextract') if sdk else ('msiextract', 'msitools')
+    if info['installer'] == 'vs2017_toolset.py':
+        unpacker = package = 'git'
     if not ctx.windows and not ctx.which(unpacker):
         raise Stop(MISSING, f'{unpacker} is needed to unpack the compiler packages',
                    f'install {package} (brew install {package}, or apt install {package}) and rerun')
@@ -2284,8 +2327,8 @@ def install_second_toolchain(ctx, toolset, accept):
            '--work', str(ctx.shared / 'u2-work')]
     if not ctx.windows:
         cmd.append('--wrapper')
-    ctx.say(f'reading the compiler packages from Microsoft into {dest} (about {11 if sdk else 16} MB read, '
-            'about 1.5 GB on disk)')
+    size = '' if unpacker == 'git' else f' (about {11 if sdk else 16} MB read, about 1.5 GB on disk)'
+    ctx.say(f'reading the compiler packages from Microsoft into {dest}{size}')
     proc = ctx.run(cmd, capture_output=True, text=True)
     shutil.rmtree(ctx.shared / 'u2-work', ignore_errors=True)
     if proc.returncode != 0:
@@ -2430,7 +2473,7 @@ def cmd_setup(ctx, args):
     wanted_second = second_toolchain_id(getattr(args, 'toolchain', None) or '')
     if getattr(args, 'toolchain', None) and wanted_second is None:
         raise Stop(USAGE, f'unknown toolchain {args.toolchain!r}; the second compilers are `havok` '
-                   '(VS2015 Update 2), `vs2015u1` (Update 1) and `vs2005`')
+                   '(VS2015 Update 2), `vs2015u1` (Update 1), `vs2005` and `vs2017-15.4`')
     if wanted_second:
         second = check_toolchain(ctx, ctx.repo, SECOND_TOOLCHAINS[wanted_second]['recipe'])
         if second['status'] != 'ok':
@@ -2681,17 +2724,18 @@ def claim_selection(ctx, args, data):
         if ranges:
             raise Stop(USAGE, 'the range has no unmatched functions, so there is nothing to claim', f'{ctx.cli} next')
         raise Stop(USAGE, 'select RVAs, --class, --list or --range')
+    sizes, table = {}, None
     if missing := addresses - by_rva.keys():
         sizes = claimable.published_sizes(ctx.repo)
         if offered := missing.intersection(sizes):
-            by_rva.update(claimable.resolve_many(ctx.repo, data['target_build_id'], offered,
-                                                function_table_rows(ctx, set(offered)), sizes=sizes))
+            table = function_table_rows(ctx, offered)
+            by_rva.update(claimable.resolve_many(ctx.repo, data['target_build_id'], offered, table, sizes=sizes))
     ordered = sorted(addresses)
     functions = []
     for address in ordered:
         fn = by_rva.get(address)
         if fn is None:
-            raise Stop(USAGE, f'0x{address:x} is not in data/progress.json or the published target-hash list')
+            raise Stop(USAGE, unresolved_function_message(address, sizes, table))
         if fn['status'] == 'matched':
             raise Stop(USAGE, f'0x{address:x} is already matched', f'{ctx.cli} next')
         functions.append(fn)
@@ -3270,6 +3314,13 @@ def pdb_fact_lines(ctx, fns):
 def pdb_warnings(ctx, task, root):
     """Advisory findings where the draft's name, signature or size disagrees with a known PDB fact."""
     import pdb_facts
+    from bind import fallback_qualified, header_declarations
+
+    # A draft can rename a function after start. Its symbol may still be unbound or decorated.
+    try:
+        declarations = header_declarations(root, task.get('compiled'))
+    except Exception:  # an unreadable or incomplete draft must not stop comparison
+        declarations = {}
     source = ''
     for rel in task.get('contrib', {}).get('unit', []) or [task['compiled']]:
         try:
@@ -3280,7 +3331,9 @@ def pdb_warnings(ctx, task, root):
     for fn in task['functions']:
         try:
             rva = parse_rva(fn['rva'])
-            name = (fn.get('name') or '') or fn.get('symbol', '')
+            symbol = fn.get('symbol') or ''
+            name = (declarations.get(rva, {}).get('name') or fn.get('name') or fn.get('community_name')
+                    or fallback_qualified(symbol) or symbol.removeprefix('unbound:'))
             out += [f'0x{rva:x}: {w}' for w in pdb_facts.agreement(Path(root), rva, name, source, fn.get('size'))]
         except Exception:  # an advisory check must never stop `compare`
             pass
@@ -3473,10 +3526,7 @@ def start(ctx, args, quiet=False):
     prefetch = background(prefetch_overlap_inputs, ctx) if advise else (lambda: None)
     fns = []
     for text in args.rva:
-        fn = resolve_function(ctx, data, parse_rva(text))
-        if fn is None:
-            raise Stop(USAGE, f'{text} is not in data/progress.json or the published target-hash list',
-                       f'{ctx.cli} next')
+        fn = resolve_function(ctx, data, parse_rva(text), missing_action=f'{ctx.cli} next')
         if fn['status'] == 'matched' and not args.practice:
             raise Stop(USAGE, f'{text} is already matched; use --practice to try it as an exercise', f'{ctx.cli} next')
         fns.append(fn)
@@ -4130,7 +4180,7 @@ def helper_name_advisories(ctx, root, tdir, task, candidate):
         return []
 
 
-def count_attempts(root, task, results, history, digest):
+def count_attempts(root, task, results, history, digest, *, uncounted_changes=None):
     from bind import fallback_qualified, header_declarations
     from pr_autofix import function_span
 
@@ -4156,6 +4206,10 @@ def count_attempts(root, task, results, history, digest):
                    and row['code_section_sha256'] != prior.get('code_section_sha256'))
         if not prior or (changed and 'attempts' in prior):
             counted.add(rva)
+        elif (uncounted_changes is not None and revision and revision == prior_revision
+              and row['code_section_sha256'] and prior.get('code_section_sha256')
+              and row['code_section_sha256'] != prior['code_section_sha256']):
+            uncounted_changes.add(rva)
         row['body_revision'] = revision
         row['attempts'] = prior.get('attempts', int(bool(prior))) + int(rva in counted)
     return counted
@@ -4350,7 +4404,8 @@ def _run_compare(ctx, ident, root, retry, quiet, draft_rva, timer):
     prof = contrib_profile(ctx, task.get('contrib', {}).get('profile'))
     history = [attempt_progress.read_json(path / 'summary.json') for path in sorted(runs.glob('[0-9][0-9][0-9]')) if path != out]
     finished_at = time.time()
-    counted = count_attempts(root, task, results, history, built['digest'])
+    uncounted_changes = set()
+    counted = count_attempts(root, task, results, history, built['digest'], uncounted_changes=uncounted_changes)
     measured = [run for run in history if any('attempts' in row for row in run.get('functions', []))]
     progress = attempt_progress.update(current, measured, counted=counted, now=finished_at)
     summary = {'model': model, 'progress': progress, 'task': task['task_id'], 'run': number, 'unit': task['compiled'], 'source_revision': built['digest'],
@@ -4373,6 +4428,9 @@ def _run_compare(ctx, ident, root, retry, quiet, draft_rva, timer):
             f'{size} (attempts: {r["attempts"]})')
         if r['result'] != 'pass':
             say(f'    hint: {r["hint"]}')
+            if r['rva'] in uncounted_changes:
+                say(f'    No attempt counted for {r["rva"]} because the function body is unchanged. '
+                    'A helper or recipe edit could explain the change in compiled code.')
         if eh_notes.get(r['rva']) and not (quiet or ctx.as_json or ctx.redact):
             # Printed, not said: `say` keeps its lines, and they reach --json output.
             print(f'    exception table: {eh_notes[r["rva"]]} (for your eyes; do not paste it)', flush=True)
@@ -5189,7 +5247,7 @@ def submit(ctx, args):
     # the unit as it is on disk now.
     files = submission_files(ctx, base, unit)
     details = {}
-    problems = intake_problems(ctx, base, head=None, files=files, details=details)
+    problems = intake_problems(ctx, base, head=None, files=files, details=details, scope=True)
     blockers += problems
     blockers += hand_vtable_blockers(ctx, picked, base, files)
     labels, origin = details.get('label_findings', []), details.get('origin_findings', [])
@@ -5322,7 +5380,7 @@ def submit_notes(ctx, args, branch):
     if not files or any(not auxiliary(name) for _status, name in files):
         raise Stop(USAGE, '--notes-only needs a branch containing only drafts, give-ups or lessons')
     preflight = submit_preflight(ctx, push, internal)
-    blockers = preflight['blockers'] + intake_problems(ctx, base, head=None, files=files)
+    blockers = preflight['blockers'] + intake_problems(ctx, base, head=None, files=files, scope=True)
     for finding in blockers:
         ctx.say(f'BLOCKED: {finding}')
     title = 'Share contributor near-miss drafts and notes'
@@ -5554,7 +5612,7 @@ def publish_submission(ctx, data, push, files, picked, branch, args):
         git_with_paths(ctx, unit, 'add')
     # Validate the immutable index that will be committed, without requiring project acceptance.
     index_tree = git(ctx, 'write-tree')
-    staged_problems = intake_problems(ctx, base, head=index_tree, files=files)
+    staged_problems = intake_problems(ctx, base, head=index_tree, files=files, scope=True)
     if staged_problems:
         raise Stop(FAILED, 'staged submission preflight failed', 'fix the listed findings',
                    blockers=staged_problems)
@@ -5627,7 +5685,8 @@ def cmd_feedback(ctx, args):
                 else ctx.github().feedback())
     except (contrib_feedback.Unavailable, OSError, ValueError, KeyError, TypeError, subprocess.SubprocessError) as exc:
         message = str(exc) if isinstance(exc, contrib_feedback.Unavailable) else 'Feedback unavailable: check the network and gh auth status.'
-        raise Stop(NETWORK, message, f'check gh auth status, then rerun {ctx.cli} feedback',
+        advice = 'retry later:' if isinstance(exc, contrib_feedback.TimedOut) else 'check gh auth status, then'
+        raise Stop(NETWORK, message, f'{advice} rerun {ctx.cli} feedback',
                    feedback_available=False) from None
     if args.pr is not None:
         if not ctx.as_json:
@@ -5866,7 +5925,9 @@ def feedback_hint(ctx):
     """An advisory read must never prevent local work or submission while offline."""
     import contrib_feedback
     try:
-        count = ctx.github().feedback()['needs_action_prs']
+        github = ctx.github()
+        with github.one_short_try():
+            count = github.feedback()['needs_action_prs']
     except (contrib_feedback.Unavailable, OSError, ValueError, KeyError, TypeError, subprocess.SubprocessError):
         return
     if count:
@@ -5881,7 +5942,8 @@ def cmd_go(ctx, args):
                                     accept_winget_source_agreements=args.accept_winget_source_agreements,
                                     toolchain=getattr(args, 'toolchain', None),
                                     accept_vs2015_license=getattr(args, 'accept_vs2015_license', False),
-                                    accept_vs2005_license=getattr(args, 'accept_vs2005_license', False))
+                                    accept_vs2005_license=getattr(args, 'accept_vs2005_license', False),
+                                    accept_vs2017_license=getattr(args, 'accept_vs2017_license', False))
     try:
         cmd_setup(ctx, setup_args)
     except Stop as exc:
@@ -5980,9 +6042,10 @@ def cmd_lessons(ctx, args):
     rva = parse_rva(args.rva) if args.rva else None
     if rva is None and not args.tag:
         raise Stop(USAGE, 'give an RVA or at least one --tag')
-    fn = resolve_function(ctx, inventory(ctx.repo), rva) if rva is not None else None
-    if rva is not None and not fn and not args.task:
-        raise Stop(USAGE, f'{args.rva} is not in the function inventory or published target hashes; use --task')
+    fn = None
+    if rva is not None:
+        action = None if args.task else f'{ctx.cli} lessons {args.rva} --task <task-dir>'
+        fn = resolve_function(ctx, inventory(ctx.repo), rva, missing_action=action)
     tags = set(args.tag)
     if rva is not None:
         tags.update(drafter_lessons.tags_for(ctx.repo, ctx.local, rva, fn, args.task))
@@ -6073,7 +6136,9 @@ def parser():
                    help='a person has read and accepted the VS 2017 Build Tools licence')
     s.add_argument('--toolchain', help='also install the second compiler for units whose recipe names it: '
                    '`havok` (VS 2015 Update 2, recipes msvc-19.00.23918-*), `vs2015u1` (Update 1, msvc-19.00.23506-*) '
-                   'or `vs2005` (msvc-14.00.50727-*)')
+                   '`vs2005` (msvc-14.00.50727-*) or `vs2017-15.4` (msvc-19.11.25548-*)')
+    s.add_argument('--accept-vs2017-license', action='store_true',
+                   help='a person has read and accepted the VS 2017 Build Tools licence (for --toolchain vs2017-15.4)')
     s.add_argument('--accept-vs2015-license', action='store_true',
                    help='a person has read and accepted the Visual Studio 2015 Community licence (for --toolchain)')
     s.add_argument('--accept-vs2005-license', action='store_true',
@@ -6189,9 +6254,10 @@ def parser():
     s.add_argument('--drafted-by')
     s.add_argument('--accept-microsoft-license', action='store_true')
     s.add_argument('--toolchain', help='also install a second compiler: `havok` (VS 2015 Update 2), `vs2015u1` (Update 1) '
-                   'or `vs2005`')
+                   '`vs2005` or `vs2017-15.4`')
     s.add_argument('--accept-vs2015-license', action='store_true')
     s.add_argument('--accept-vs2005-license', action='store_true')
+    s.add_argument('--accept-vs2017-license', action='store_true')
     s.add_argument('--accept-winget-source-agreements', action='store_true')
     s.add_argument('--no-sibling', action='store_true')
     s.add_argument('--no-self-test', action='store_true')

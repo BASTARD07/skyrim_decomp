@@ -35,6 +35,20 @@
       "best_code": {
         "kind": "none"
       }
+    },
+    {
+      "category": "inline-set",
+      "tried": [
+        "wrappers, Clear, operator="
+      ],
+      "still_differs": "the target calls Set for one and expands it for the other",
+      "suspected_cause": "the string class",
+      "model": "claude-sonnet-5-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
     }
   ]
 }

@@ -3,6 +3,7 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // CombatProjectileAimController, AITimer, aiTimer, flags, timer: CRASHLOGGER_PDB(59818@2026.10.24)
 // NiPoint3: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); unit-local copy, no body adapted
+// CombatProjectileAimController::IsWithinAimRadius: GUESS(low); as in the merged CombatProjectileAimController_80ba70.h
 // Function80c230, AimFlags_80c230, Set, bits, a_bits, a_on, point, delta, gUnk324430c: GUESS(low); member roles inferred from the listing offsets
 // Adapted bodies: none known. The origin check reports NiPoint3::operator+ as similar to
 // CommonLibSSE-NG (b93280e, src/RE/N/NiPoint3.cpp:28, MIT); that file was not opened while
@@ -82,6 +83,7 @@ class CombatProjectileAimController
 {
 public:
     void Function80c230();  // compared: 0x80c230
+    bool IsWithinAimRadius() const;  // callee at 0x80ba70
 
     std::uint8_t unk00[0x18];     // 00
     NiPoint3 point;               // 18

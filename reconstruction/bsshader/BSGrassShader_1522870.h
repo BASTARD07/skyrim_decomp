@@ -1,17 +1,23 @@
-// Source exposure: mixed (community headers; CrashLogger PDB names and layouts; the executable's own strings; the pinned image listing).
+// Source exposure: mixed (community headers; CrashLogger PDB names and layouts; the executable's own strings; the pinned image listing; Fallout 4 sibling resemblance noted only, not opened).
 // Code origin: original reconstruction from the pinned image listing; names as labelled below.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// NiPoint3, NiColor, NiMatrix3, D3DXMATRIX, BSGrassShaderProperty, wavePeriod: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// BSGrassShader, SetupGeometry, BSRenderPass, shaderProperty, geometry, BSMultiStreamInstanceTriShape, instanceGroups, NiAVObject, NiTransform, NiLight, NiDirectionalLight, worldDir, BSLight, ShadowSceneNode, sunLight, Setting, D3DX functions: CRASHLOGGER_PDB(59818@2026.10.24)
+// NiPoint3, NiColor, D3DXMATRIX, BSGrassShaderProperty, wavePeriod: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// NiMatrix3: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through gamebryo/nimain/NiMatrix3_ede280.h
+// BSGrassShader, SetupGeometry, BSRenderPass, shaderProperty, geometry, BSMultiStreamInstanceTriShape, instanceGroups, NiAVObject, NiTransform, NiLight, NiDirectionalLight, worldDir, BSLight, ShadowSceneNode, sunLight, D3DX functions: CRASHLOGGER_PDB(59818@2026.10.24)
+// Setting: EXE_RTTI STANDIN; through skyrim/ai/combat/Setting.h
 // GrassConstants members except shadowClampValue, g_windGrassMultiplier, g_shadowClampValue: OBSERVED; after the constant and setting names in the executable
 // BSGrassShaderProperty: EXE_RTTI
 // SetTransforms, EnsureScaleCount, scales, InstanceGroupArray, previousWindTimer, GrassConstants, shadowClampValue, FloatArray, ConstantGroup, constantGroups, VertexShader, PixelShader, DeviceContext, MappedBuffer, Renderer, Allocate, Function15170c0, flag names, slot names, other g_* globals, unk*: GUESS(low)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1428c0000_0_f2_mbstarrayheap-nipoint3a-nipoint3.cpp:507 resembles ConstantGroup::Map (not opened while drafting; nothing was adapted from it; CC0-1.0)
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
 
 #include "bsshader/BSShader_1578980.h"
+#include "bsshader/DeviceContext.h"
+#include "../gamebryo/nimain/NiMatrix3_ede280.h"
+#include "../skyrim/ai/combat/Setting.h"
 
 struct NiPoint3
 {
@@ -43,11 +49,6 @@ struct NiColor
     float blue;   // 8
 };
 
-struct NiMatrix3
-{
-    float entry[3][3];
-};
-
 struct NiTransform
 {
     NiMatrix3 rotate;     // 00
@@ -60,37 +61,6 @@ struct alignas(16) D3DXMATRIX
 {
     float m[4][4];
 };
-
-struct MappedBuffer
-{
-    void*         data;
-    std::uint32_t rowPitch;
-    std::uint32_t depthPitch;
-};
-
-// The part of the D3D11 device context the shader calls.
-class DeviceContext
-{
-public:
-    virtual void Slot0();
-    virtual void Slot1();
-    virtual void Slot2();
-    virtual void Slot3();
-    virtual void Slot4();
-    virtual void Slot5();
-    virtual void Slot6();
-    virtual void VSSetConstantBuffers(std::uint32_t a_slot, std::uint32_t a_count, void* const* a_buffers);
-    virtual void Slot8();
-    virtual void Slot9();
-    virtual void Slot10();
-    virtual void Slot11();
-    virtual void Slot12();
-    virtual void Slot13();
-    virtual std::int32_t Map(void* a_resource, std::uint32_t a_subresource, std::uint32_t a_type, std::uint32_t a_flags, MappedBuffer* a_mapped);
-    virtual void Unmap(void* a_resource, std::uint32_t a_subresource);
-    virtual void PSSetConstantBuffers(std::uint32_t a_slot, std::uint32_t a_count, void* const* a_buffers);
-};
-extern DeviceContext* g_context;  // 0x3331f30
 
 struct ConstantGroup
 {
@@ -241,15 +211,6 @@ struct GrassConstants
 static_assert(sizeof(GrassConstants) == 0x160, "GrassConstants size");
 extern GrassConstants g_grassConstants;  // 0x33d4c50
 
-class Setting
-{
-public:
-    virtual ~Setting();
-    float GetFloat() const { return value; }
-
-    float       value;  // 08
-    const char* name;   // 10
-};
 extern Setting g_windGrassMultiplier;  // 0x20d6d28
 extern Setting g_shadowClampValue;     // 0x20d6d40
 

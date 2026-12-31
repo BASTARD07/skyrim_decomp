@@ -4,9 +4,11 @@
 // Adapted bodies: the constructors and destructor of BGSActionData and TESActionData and BGSDefaultObjectManager::GetObject from the merged unit bsscript/Actor_675110.h
 // Community source: BGSDefaultObjectManager::GetObject resembles CharmedBaryon/CommonLibSSE-NG@b93280e include/RE/B/BGSDefaultObjectManager.h:1028 (MIT) and powerof3/CommonLibSSE@654e55f include/RE/B/BGSDefaultObjectManager.h:476 (GPL-3.0); those bodies were not opened while drafting
 // TESForm, BGSKeyword, TESObjectREFR, Actor, ActorProcess, BGSDefaultObjectManager, MovementMessageFreezeDirection: EXE_RTTI STANDIN; partial views, the bases that this unit does not use are left out
-// TESBoundObject, TESObjectCELL: EXE_RTTI
+// OBJ_REFR: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through skyrim_shared/refs/OBJ_REFR_2e1810.h
+// NiPoint3: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through gamebryo/nimain/NiTransform_73c5c0.h
+// TESObjectCELL: EXE_RTTI
 // ActionInput, ACTIONPRIORITY: from skyrim_shared/actors/ActionInput_675110.h; BSFixedString: from bscore/BSFixedString.h; BSFixedStringCI: from unmapped/support/FreeFunction_549640.h; labelled there
-// sourceFiles, formFlags, formID, inGameFormFlags, formType, NiPoint3, x, y, z, OBJ_REFR, objectReference, angle, location, BaseExtraList, BaseExtraList::data, presence, ExtraDataList, _extraData, TESObjectREFR::data, parentCell, loadedData, extraList, unk88, refScale, modelState, preDestroyed: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// sourceFiles, formFlags, formID, inGameFormFlags, formType, BaseExtraList, BaseExtraList::data, presence, ExtraDataList, _extraData, TESObjectREFR::data, parentCell, loadedData, extraList, unk88, refScale, modelState, preDestroyed: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // BGSAction, BGSDefaultObjectManager::GetSingleton, GetObject, objects, objectInit, a_object: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // ActionOutput, BGSActionData, TESActionData, Process, animEvent, targetAnimEvent, result, sequence, animObjIdle, sequenceIndex, flags: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // Actor::currentProcess: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
@@ -26,6 +28,8 @@
 #include "../../bscore/BSFixedString.h"
 #include "../../unmapped/support/FreeFunction_549640.h"
 #include "ActionInput_675110.h"
+#include "TESForm_2b67f0.h"
+#include "../refs/OBJ_REFR_2e1810.h"
 
 // What a movement message handler reports back to its caller.
 enum class MovementMessageResult : std::uint32_t
@@ -54,22 +58,6 @@ public:
     FreezeMode    eFreeze;  // 10
 };
 static_assert(offsetof(MovementMessageFreezeDirection, eFreeze) == 0x10, "MovementMessageFreezeDirection::eFreeze offset");
-
-// Partial view: of the virtual functions only the destructor is declared.
-class TESForm
-{
-public:
-    virtual ~TESForm();  // 00
-
-    void*         sourceFiles;      // 08
-    std::uint32_t formFlags;        // 10
-    std::uint32_t formID;           // 14
-    std::uint16_t inGameFormFlags;  // 18
-    std::uint8_t  formType;         // 1A
-    std::uint8_t  unk1B;            // 1B
-    std::uint32_t unk1C;            // 1C
-};
-static_assert(sizeof(TESForm) == 0x20, "TESForm size");
 
 class BGSKeyword : public TESForm
 {
@@ -142,23 +130,10 @@ public:
 };
 static_assert(sizeof(TESActionData) == 0x60, "TESActionData size");
 
-class TESBoundObject;
 class TESObjectCELL;
 
-struct NiPoint3
-{
-    float x;  // 00
-    float y;  // 04
-    float z;  // 08
-};
 static_assert(sizeof(NiPoint3) == 0x0C, "NiPoint3 size");
 
-struct OBJ_REFR
-{
-    TESBoundObject* objectReference;  // 00
-    NiPoint3        angle;            // 08
-    NiPoint3        location;         // 14
-};
 static_assert(sizeof(OBJ_REFR) == 0x20, "OBJ_REFR size");
 
 struct BaseExtraList

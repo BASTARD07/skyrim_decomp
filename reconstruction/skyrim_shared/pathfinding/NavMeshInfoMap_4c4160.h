@@ -23,7 +23,7 @@
 // TESForm: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) EXE_RTTI
 // TESForm::~TESForm, sourceFiles, formFlags, formID, inGameFormFlags, formType: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the virtual slots 01 to 3A and their parameters are named there too
 // FormType, BGSLoadFormBuffer, BGSSaveFormBuffer, FORM, FORM_GROUP, TESBoundObject, TESObjectREFR, TESFile, BSFixedString: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); declared only
-// BSReadWriteLock, _writerThread, _lock: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial view
+// BSReadWriteLock: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through bscore/BSReadWriteLock.h
 // TESForm::SetInitialized: GUESS(low)
 // NavmeshInfoArray, unk1B, unk1C: GUESS(low)
 // AutoMemContext, BSScrapArray, BSTScatterTable, BaseFormComponent, MemoryManager, Setting: from the included headers, labelled there
@@ -39,6 +39,7 @@
 #include "bscore/MemoryManager.h"
 #include "skyrim_shared/forms/Setting_692eb0.h"
 #include "skyrim_shared/forms/BaseFormComponent.h"
+#include "../../bscore/BSReadWriteLock.h"
 
 class BGSLoadFormBuffer;
 class BGSSaveFormBuffer;
@@ -132,14 +133,6 @@ public:
 };
 static_assert(sizeof(TESForm) == 0x20, "TESForm size");
 
-// A lock for many readers or one writer. Not used here: a partial view for its size.
-class BSReadWriteLock
-{
-private:
-    std::uint32_t _writerThread;  // 00
-    // volatile: the lock word that several threads change with interlocked operations
-    volatile std::uint32_t _lock;  // 04
-};
 static_assert(sizeof(BSReadWriteLock) == 0x8, "BSReadWriteLock size");
 
 // Where a path runs: a cell of a world space, or an interior. Partial view: no members.

@@ -10,12 +10,13 @@
 // IsSleepingOrResting: GUESS(low); the Fallout 4 decompilation spells it IsSleepingorResting
 // processLevel: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); a member of AIProcess there
 // globalFlags: COMMUNITY(powerof3/CommonLibSSE@654e55f, GPL-3.0)
-// ActorProcess: STANDIN GUESS(low); partial view, only what this function reads
+// ActorProcess: CRASHLOGGER_PDB(59818@2026.10.24); through skyrim/ai/ActorProcess_3ac6e0.h
 // ModelLoader: STANDIN CRASHLOGGER_PDB(59818@2026.10.24); partial view, only what this function reads
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
+#include "../../skyrim/ai/ActorProcess_3ac6e0.h"
 
 class NiAVObject;
 class TESObjectREFR;
@@ -30,12 +31,6 @@ enum class ProcessLevel : std::int32_t
     kLow = 3
 };
 
-class ActorProcess
-{
-public:
-    std::uint8_t unk000[0x137];  // 000
-    std::uint8_t processLevel;   // 137
-};
 static_assert(offsetof(ActorProcess, processLevel) == 0x137, "ActorProcess::processLevel offset");
 
 class TESObjectCELL

@@ -5,8 +5,9 @@
 // BGSEquipSlot, BGSImpactDataSet, BGSKeyword, BGSMaterialType, BGSSoundDescriptorForm, DestructibleObjectData, EnchantmentItem, TESObjectARMA, TESRace: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); forward declarations
 // TESBoundObject::boundData, TESFullName::fullName, TESRaceForm::race, TESEnchantableForm::formEnchanting, TESEnchantableForm::amountofEnchantment, TESValueForm::value, TESWeightForm::weight, BGSDestructibleObjectForm::data, BGSPickupPutdownSounds::pickupSound, BGSPickupPutdownSounds::putdownSound, BGSEquipType::equipSlot, BGSBipedObjectForm::bipedObjectSlots, BGSBipedObjectForm::armorType, BGSBlockBashData::blockBashImpactDataSet, BGSBlockBashData::altBlockMaterialType, BGSKeywordForm::keywords, BGSKeywordForm::numKeywords, TESDescription::fileOffset, TESDescription::descriptionText: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // TESObjectARMO::TESObjectARMO, TESObjectARMO::armorRating, TESObjectARMO::armorAddons, TESObjectARMO::templateArmor: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// BSFixedString, BSTArray, BSTArrayBase, BSTArrayHeapAllocator, BSTArrayHeapAllocator::data, BSTArrayHeapAllocator::capacity, BSTArrayBase::size: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); with the constructors the image calls out of line
-// BSFixedString::value, BSTArrayHeapAllocator::unk0C, BSTArrayBase::unk04, TESBoundObject::unk2C, TESEnchantableForm::unk12, TESEnchantableForm::unk14, TESValueForm::unk0C, TESWeightForm::unk0C, BGSKeywordForm::unk14, TESObjectARMO::unk204: GUESS(low)
+// BSFixedString: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// BSTArray: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through bscore/BSScrapArray.h
+// BSFixedString::value, TESBoundObject::unk2C, TESEnchantableForm::unk12, TESEnchantableForm::unk14, TESValueForm::unk0C, TESWeightForm::unk0C, BGSKeywordForm::unk14, TESObjectARMO::unk204: GUESS(low)
 // TESForm, BaseFormComponent, BaseFormComponent::InitializeDataComponent, BaseFormComponent::ClearDataComponent, TESForm::sourceFiles, TESForm::formFlags, TESForm::formID, TESForm::inGameFormFlags, TESForm::formType: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // TESForm::unk1B, TESForm::unk1C: GUESS(low)
 // TESModel, TESModelTextureSwap, TESModelRDT, TESTexture, TESIcon, BGSMessageIcon, TESBipedModelForm::worldModels, TESBipedModelForm::inventoryIcons, TESBipedModelForm::messageIcons, TESBipedModelForm::constraintTemplate: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
@@ -15,6 +16,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include "../../bscore/BSScrapArray.h"
 
 class BGSEquipSlot;
 class BGSImpactDataSet;
@@ -309,35 +311,6 @@ public:
     std::uint32_t descriptionText;  // 0C
 };
 static_assert(sizeof(TESDescription) == 0x10, "TESDescription size");
-
-class BSTArrayHeapAllocator
-{
-public:
-    BSTArrayHeapAllocator();  // callee at 0xce0cb0
-    ~BSTArrayHeapAllocator();
-
-    void*         data;      // 00
-    std::uint32_t capacity;  // 08
-    std::uint32_t unk0C;     // 0C
-};
-
-class BSTArrayBase
-{
-public:
-    BSTArrayBase();  // callee at 0xce0970
-    ~BSTArrayBase();
-
-    std::uint32_t size;   // 00
-    std::uint32_t unk04;  // 04
-};
-
-template <class T>
-class BSTArray : public BSTArrayHeapAllocator, public BSTArrayBase
-{
-public:
-    BSTArray() {}
-    ~BSTArray();
-};
 
 class TESObjectARMO :
     public TESBoundObject,            // 000

@@ -2,7 +2,7 @@
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
 // Adapted bodies: none
-// TextRequestQueue_64a270, StartNext, TextRequest64a270, RequestArray64a270, StartRequest5fe750, OnRequestDone649de0, onFinished, requests, handle, text, kNoRequest, kStarted, kNotStarted, kDone, kRequestFailed, unk<offset>: GUESS(low)
+// TextRequestQueue_64a270, StartNext, TextRequest64a270, RequestArray64a270, StartRequest5fe750, OnRequestDone649de0, onFinished, requests, handle, text, kNoRequest, kStarted, kNotStarted, kDone, kRequestFailed, kBusy, kNothingToSend, HasRequests, Start, a_onFinished, a_second, unk<offset>: GUESS(low); of unk88 and a_second only that they hold another function type than onFinished is known
 #pragma once
 
 #include <cstddef>
@@ -51,6 +51,14 @@ public:
     static constexpr std::uint32_t kNotStarted = 4;
     static constexpr std::uint32_t kDone = 0;
     static constexpr std::uint32_t kRequestFailed = 2;
+    static constexpr std::uint32_t kBusy = 1;
+    static constexpr std::uint32_t kNothingToSend = 3;
+
+    // Tells whether there is anything to send.
+    bool HasRequests() const { return requests.size > 0; }
+
+    // Keeps the two functions and starts to send, unless that is under way.
+    std::uint32_t Start(std::function<void(std::uint32_t, std::uint32_t)> a_onFinished, std::function<bool(int, int)> a_second);  // compared: 0x649030
 
     // Sends the next request that was not sent yet.
     std::uint32_t StartNext();  // compared: 0x64a270
@@ -66,7 +74,8 @@ public:
 
     std::uint8_t                                      unk00[0x48];  // 00
     std::function<void(std::uint32_t, std::uint32_t)> onFinished;   // 48
-    std::uint8_t                                      unk88[0x48];  // 88
+    std::function<bool(int, int)>                     unk88;        // 88
+    std::uint64_t                                     unkC8;        // C8
     std::uint32_t                                     unkD0;        // D0
     std::uint32_t                                     unkD4;        // D4
     RequestArray64a270                                requests;     // D8

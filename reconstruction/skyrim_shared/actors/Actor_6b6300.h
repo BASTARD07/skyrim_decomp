@@ -4,18 +4,25 @@
 // Adapted bodies: BGSDefaultObjectManager::IsObjectInitialized and BGSDefaultObjectManager::GetObject, from CharmedBaryon/CommonLibSSE-NG@b93280e include/RE/B/BGSDefaultObjectManager.h:1028 (MIT)
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_004e0000_o2.cpp:49422 resembles TestBit (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_140d95240.cpp:1117 resembles TestBit (not opened while drafting; nothing was adapted from it; CC0-1.0)
-// Actor, TESObjectREFR, MagicTarget, ActorValueOwner, ActorState, IPostAnimationChannelUpdateFunctor, IAnimationGraphManagerHolder, BSHandleRefObject, BSTEventSink, BSAnimationGraphEvent, BSTransformDeltaEvent, bhkCharacterMoveFinishEvent, BGSKeyword, TESForm, TESBoundObject, TESObjectCELL, TESRace, BSLightingShaderProperty, NiAVObject, NiCamera, Setting: EXE_RTTI STANDIN; partial views, only what the code uses is declared
+// OBJ_REFR: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through skyrim_shared/refs/OBJ_REFR_2e1810.h
+// NiPoint3, NiTransform: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through gamebryo/nimain/NiTransform_73c5c0.h
+// Setting: EXE_RTTI; through bsmain/SettingT.h
+// BSPointerHandle: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through skyrim_shared/refs/BSPointerHandleLookup.h
+// BSHandleRefObject: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through skyrim_shared/refs/BSHandleRefObject.h
+// BSTEventSink: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through bscore/BSTEventSink.h
+// IAnimationGraphManagerHolder: EXE_RTTI STANDIN; through gamebryo/nianimation/IAnimationGraphManagerHolder_194880.h
+// Actor, TESObjectREFR, MagicTarget, ActorValueOwner, ActorState, IPostAnimationChannelUpdateFunctor, BSAnimationGraphEvent, BSTransformDeltaEvent, bhkCharacterMoveFinishEvent, BGSKeyword, TESForm, TESObjectCELL, TESRace, BSLightingShaderProperty, NiAVObject, NiCamera: EXE_RTTI STANDIN; partial views, only what the code uses is declared
 // TESForm::sourceFiles, TESForm::formFlags, TESForm::formID, TESForm::inGameFormFlags, TESForm::formType: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// TESObjectREFR::ModifyAnimationUpdateData, TESObjectREFR::HasKeywordHelper, TESObjectREFR::GetCurrent3D, TESObjectREFR::CreateRefHandle, OBJ_REFR, OBJ_REFR::objectReference, OBJ_REFR::angle, OBJ_REFR::location, TESObjectREFR::data, TESObjectREFR::parentCell, TESObjectREFR::loadedData, TESObjectREFR::extraList, TESObjectREFR::refScale, TESObjectREFR::modelState, TESObjectREFR::preDestroyed, BaseExtraList, BaseExtraList::presence, ExtraDataList, ExtraDataList::_extraData, MagicTarget::postUpdateDispelList, MagicTarget::flags, a_keyword, a_data: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// TESObjectREFR::ModifyAnimationUpdateData, TESObjectREFR::HasKeywordHelper, TESObjectREFR::GetCurrent3D, TESObjectREFR::CreateRefHandle, TESObjectREFR::data, TESObjectREFR::parentCell, TESObjectREFR::loadedData, TESObjectREFR::extraList, TESObjectREFR::refScale, TESObjectREFR::modelState, TESObjectREFR::preDestroyed, BaseExtraList, BaseExtraList::presence, ExtraDataList, ExtraDataList::_extraData, MagicTarget::postUpdateDispelList, MagicTarget::flags, a_keyword, a_data: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // BSAnimationUpdateData, deltaTime, unkFunctionPtr, refr, optionalEyePosition, updateFunctor, BSAnimationUpdateData::flags, unk2A, unk2B, unk2C, unk2D, unk2E, unk2F: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // Actor::IsInRagdollState, Actor::IsOnMount, Actor::currentProcess, Actor::race, Actor::boolFlags: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // ActorState1, actorState1, actorState2, sitSleepState, meleeAttackState, SIT_SLEEP_STATE, SIT_SLEEP_STATE::kIsSitting, ATTACK_STATE_ENUM, ATTACK_STATE_ENUM::kBowAttached, ActorState::GetSitSleepState, ActorState::GetAttackState: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // RACE_DATA, RACE_DATA::flags, TESRace::data: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN; partial views
 // BGSDefaultObjectManager, GetSingleton, IsObjectInitialized, GetObject, objects, objectInit, a_idx: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN; the TESForm base is kept, the empty singleton base is left out
 // BGSDefaultObjectManager::GetDefaultObject: COMMUNITY(meh321/AddressLibraryDatabase@0379cb6, permission); as in the merged unit skyrim_shared/forms/BGSDefaultObjectManager_6a4840.h
-// NiPoint3, x, y, z, NiMatrix3, entry, NiTransform, rotate, translate, scale, NiAVObject::world, NiAVObject::flags: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// Setting::Data, Setting::data, Setting::name, Setting::Unk_01, Setting::Data::b, Setting::Data::i, Setting::Data::f: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// ActorHandle, BSPointerHandle: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN
+// translate, NiAVObject::world, NiAVObject::flags: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// Setting::data, Setting::Data::b, Setting::Data::i, Setting::Data::f: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// ActorHandle: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN
 // Main, Main::WorldRootCamera: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // AIProcess: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // BSLightingShaderProperty::lastAccumulatedFrameCount, kForceOneAnimgraphUpdate, kForceIncMinBoneUpdate, kForceAnimGraphUpdate: CRASHLOGGER_PDB(59818@2026.10.24); the boolFlags entries are bit numbers here, masks there
@@ -25,13 +32,19 @@
 // RefrDispatcher, RefrDispatcher::Function5503f0, RefrDispatcher::GetSingleton, g_refrDispatcher31df410: GUESS(low); named as in the merged unit skyrim/controls/PlayerControls_7b0010.h
 // Function6b2320: GUESS(low); named as in the merged unit unmapped/support/FreeFunction_2c69f0.h
 // kUpdateDuringArchery: GUESS(low); the use of the keyword suggests the name
-// Actor::Function6b13d0, TestBit, kDefaultObjectCount, refCount, BaseExtraList::head, lockOwner, lockCount: GUESS(low)
+// Actor::Function6b13d0, TestBit, kDefaultObjectCount, BaseExtraList::head, lockOwner, lockCount: GUESS(low)
 // g_animVisibilityFrameLimitSetting, g_animAsyncGenerateSetting, g_sittingMinBoneUpdateSetting: GUESS(low)
 // a_handle, a_flags, a_bit, Slot01 to Slot78, unk*, beforeSitSleepState, afterSitSleepState: GUESS(low)
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
+#include "TESForm_2b67f0.h"
+#include "../../bscore/BSTEventSink.h"
+#include "../../bsmain/SettingT.h"
+#include "../../gamebryo/nianimation/IAnimationGraphManagerHolder_194880.h"
+#include "../refs/BSPointerHandleLookup.h"
+#include "../refs/OBJ_REFR_2e1810.h"
 
 class Actor;
 class BGSKeyword;
@@ -43,24 +56,6 @@ inline bool TestBit(std::uint32_t a_flags, std::uint32_t a_bit)
     return ((a_flags >> a_bit) & 1) != 0;
 }
 
-struct NiPoint3
-{
-    float x;  // 00
-    float y;  // 04
-    float z;  // 08
-};
-
-struct NiMatrix3
-{
-    float entry[3][3];  // 00
-};
-
-struct NiTransform
-{
-    NiMatrix3 rotate;     // 00
-    NiPoint3  translate;  // 24
-    float     scale;      // 30
-};
 static_assert(sizeof(NiTransform) == 0x34, "NiTransform size");
 
 class NiAVObject
@@ -90,23 +85,6 @@ public:
     static NiCamera* WorldRootCamera();  // callee at 0x65c480
 };
 
-// One named value of the game's settings files.
-class Setting
-{
-public:
-    union Data
-    {
-        bool         b;
-        std::int32_t i;
-        float        f;
-    };
-
-    virtual ~Setting();     // 00
-    virtual bool Unk_01();  // 01
-
-    Data  data;  // 08
-    char* name;  // 10
-};
 static_assert(sizeof(Setting) == 0x18, "Setting size");
 
 extern Setting g_animVisibilityFrameLimitSetting;  // data at 0x20b6bf0
@@ -131,21 +109,6 @@ class AIProcess
 public:
     BSLightingShaderProperty* GetLightingProperty();  // callee at 0x726150
 };
-
-class TESForm
-{
-public:
-    virtual ~TESForm();
-
-    void*         sourceFiles;      // 08
-    std::uint32_t formFlags;        // 10
-    std::uint32_t formID;           // 14
-    std::uint16_t inGameFormFlags;  // 18
-    std::uint8_t  formType;         // 1A
-    std::uint8_t  unk1B;            // 1B
-    std::uint32_t unk1C;            // 1C
-};
-static_assert(sizeof(TESForm) == 0x20, "TESForm size");
 
 class BGSKeyword : public TESForm
 {
@@ -192,12 +155,6 @@ public:
 };
 static_assert(offsetof(BGSDefaultObjectManager, objectInit) == 0xBC0, "BGSDefaultObjectManager::objectInit offset");
 
-template <class T>
-class BSPointerHandle
-{
-public:
-    std::uint32_t handle;  // 00
-};
 using ActorHandle = BSPointerHandle<Actor>;
 
 struct RefrDispatcher
@@ -238,28 +195,8 @@ static_assert(sizeof(BSAnimationUpdateData) == 0x30, "BSAnimationUpdateData size
 
 void Function6b2320();  // address taken: 0x6b2320
 
-template <class Event>
-class BSTEventSink
-{
-public:
-    virtual ~BSTEventSink();
-};
-
-class BSHandleRefObject
-{
-public:
-    virtual ~BSHandleRefObject();
-
-    std::uint32_t refCount;  // 08
-    std::uint32_t unk0C;     // 0C
-};
 static_assert(sizeof(BSHandleRefObject) == 0x10, "BSHandleRefObject size");
 
-class IAnimationGraphManagerHolder
-{
-public:
-    virtual ~IAnimationGraphManagerHolder();
-};
 static_assert(sizeof(IAnimationGraphManagerHolder) == 0x08, "IAnimationGraphManagerHolder size");
 
 struct BaseExtraList
@@ -279,15 +216,8 @@ public:
 static_assert(sizeof(ExtraDataList) == 0x18, "ExtraDataList size");
 
 struct BSAnimationGraphEvent;
-class TESBoundObject;
 class TESObjectCELL;
 
-struct OBJ_REFR
-{
-    TESBoundObject* objectReference;  // 00
-    NiPoint3        angle;            // 08
-    NiPoint3        location;         // 14
-};
 static_assert(sizeof(OBJ_REFR) == 0x20, "OBJ_REFR size");
 
 // A placed object. The virtual functions after the last one used here are left out.
