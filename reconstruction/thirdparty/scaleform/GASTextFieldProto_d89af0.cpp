@@ -24,6 +24,7 @@ void GASTextFieldProto::replaceText(const GASFnCall& a_call)
         const double endNumber = a_call.Arg(1).ToNumber_d0e090(a_call.env);
         const ASConstString replacement = a_call.Arg(2).ToString(a_call.env);
         const std::uint32_t length = replacement.GetLength_d0a470();
+        // NOTE: The original converts the numbers before it knows that they are not negative.
         const std::uint32_t start = static_cast<std::uint32_t>(startNumber);
         const std::uint32_t end = static_cast<std::uint32_t>(endNumber);
         if (startNumber >= 0 && endNumber >= 0 && start <= end) {

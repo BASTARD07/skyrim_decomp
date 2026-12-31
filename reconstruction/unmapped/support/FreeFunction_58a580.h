@@ -1,4 +1,4 @@
-// Source exposure: mixed (the pinned image listing; the merged headers bscore/BSString_10d710.h and bscore/BSTArray_ce0a20.h, labelled there).
+// Source exposure: mixed (the pinned image listing; the image's run-time type information; the merged headers bscore/BSString_10d710.h and bscore/BSTArray_ce0a20.h, labelled there).
 // Code origin: original reconstruction from the pinned image listing; the string and the array come from the included headers.
 // SPDX-License-Identifier: CC0-1.0
 // Function58a580, Owner_58a580, Content_58a580, Task_58a580, Item_58a580, NumberedText_58a580, AppendMoved_58a580, number, text, name, received, primaryTask, secondaryTask, items, IsFinished, GetName, GetPrimaryTask, GetSecondaryTask, GetItemCount, GetItem, Refresh: GUESS(low)

@@ -16,7 +16,7 @@
 #include <memory>
 
 // One item of the in-game store. Declared again because no merged view has the members that the compared function writes as
-// their real types; the closest is the one in unmapped/support/FreeFunction_58c5e0.h.
+// objects; the closest is the one in unmapped/support/FreeFunction_58c5e0.h. guess: that the key at 08 is a BSContentId.
 class MarketplaceContent
 {
 public:

@@ -11,7 +11,8 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1404e0000_5_o2.cpp:661 resembles BSString::c_str (as the included Actor_a00040.h says; not opened; nothing was adapted from it; CC0-1.0)
 #include "GameFunctions_35c2d0.h"
 
-// The console command that makes an actor equip an item, in the hand that the parameters name if they name one.
+// The console command that makes an actor equip an item, in the left hand if the parameters name it and else
+// in the right one.
 bool GameFunctions::EquipItem(const SCRIPT_PARAMETER* a_paramInfo, ScriptData* a_scriptData, TESObjectREFR* a_thisObj,
                               TESObjectREFR* a_containingObj, Script* a_scriptObj, ScriptLocals* a_locals, double&,
                               std::uint32_t& a_opcodeOffsetPtr)
