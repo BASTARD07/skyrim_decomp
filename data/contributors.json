@@ -43,8 +43,8 @@
       "strikes": 0,
       "auto_merge_eligible": true,
       "label": null,
-      "verified_matches": 520,
-      "matched_bytes": 183650
+      "verified_matches": 572,
+      "matched_bytes": 217614
     },
     "bencorbin91": {
       "handle": "bencorbin91",
@@ -295,8 +295,8 @@
       "strikes": 0,
       "auto_merge_eligible": true,
       "label": null,
-      "verified_matches": 2309,
-      "matched_bytes": 307174
+      "verified_matches": 2311,
+      "matched_bytes": 307363
     },
     "orstedra": {
       "handle": "orstedra",
@@ -349,8 +349,8 @@
       "strikes": 0,
       "auto_merge_eligible": true,
       "label": null,
-      "verified_matches": 885,
-      "matched_bytes": 31422
+      "verified_matches": 887,
+      "matched_bytes": 32502
     },
     "re1010": {
       "handle": "re1010",
@@ -601,8 +601,8 @@
       "strikes": 0,
       "auto_merge_eligible": true,
       "label": null,
-      "verified_matches": 313,
-      "matched_bytes": 41277
+      "verified_matches": 322,
+      "matched_bytes": 48650
     }
   }
 }
