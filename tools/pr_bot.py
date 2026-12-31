@@ -1247,8 +1247,8 @@ OLD_BASE_MERGES = 3
 CI_LOOKUP = 15  # seconds the compare waits for the result of a finished CI run
 # What one comparison of a head saved: dropped when main gained accepted functions it did not cover.
 COMPARE_KEYS = ('compared_main', 'companions', 'stale', 'host1', 'host2', 'host2_why', 'host2_unbound', 'carried', 'unchanged',
-                'credit-unchanged', 'precheck', 'review_text', 'review_digests', 'review_functions', 'records', 'decision',
-                'host2_base', 'removed')
+                'credit-unchanged', 'precheck', 'precheck_main', 'review_text', 'review_digests', 'review_functions',
+                'records', 'decision', 'host2_base', 'removed')
 CI_RULES = ('tools', '.github/workflows')  # what CI judges a head by, read from the main it branched off
 FIX_HEAD_WAITS = (2, 4, 8)
 CLEAR_WAITS = (0.5, 2)  # seconds; Windows refuses to delete a file that a scanner or a dying compiler still holds
@@ -6424,6 +6424,7 @@ class Bot:
                     shutil.rmtree(task, ignore_errors=True)
                 for task in (donor.tree / '.local/tasks').glob(f'prbot-{tag}-*'):
                     shutil.copytree(task, target / task.name, symlinks=True)
+                shutil.rmtree(target / f'.previous-{tag}', ignore_errors=True)
             except OSError:
                 return False
             return self.reports_present(tag, verdicts)
@@ -7137,18 +7138,22 @@ class Bot:
                 print(f'{stamp()} {problem}: {str(exc)[:120]}', flush=True)
                 return None
 
-    def earlier_tasks(self, tag):
-        """The PR's comparator task directories of other heads, and of this one in other slots."""
+    def earlier_tasks(self, tag, *, comparisons=False):
+        """Other heads and slots of this PR, plus interrupted retries for whole-unit comparisons."""
         found, number = [], re.fullmatch(r'([0-9]+)-[0-9a-f]{8}', tag)
         if number is None:
             return found  # a compare of the merge base belongs to no head
         for tree in {self.tree, *self.work.glob('tree*')}:
-            for task in (tree / '.local/tasks').glob(f'prbot-{number[1]}-*'):
+            folders = tree / '.local/tasks'
+            for task in folders.glob(f'prbot-{number[1]}-*'):
                 if tree != self.tree or not task.name.startswith(f'prbot-{tag}-'):
                     found.append(task)
+            if comparisons:
+                found.extend(folders.glob(f'.previous-{number[1]}-*/prbot-{number[1]}-*'))
         return sorted(found)
 
     def compare_on_host(self, units, tag, before_attempts=None):
+        from verifier import reuse_compares
         build = json.loads((self.tree / 'builds/target.json').read_text())['build_id']
         lines, tasks = [], []
         for index, (cpp, rvas) in enumerate(sorted(units.items())):
@@ -7160,6 +7165,7 @@ class Bot:
             lines += [f'{build} 0x{r:x} {tid} {cpp} recipe={recipe}' for r in sorted(rvas)]
         listing = self.work / f'export-{tag}.txt'
         listing.write_text('\n'.join(lines) + '\n')
+        kept = self.tree / '.local/tasks' / f'.previous-{tag}'
         for task in tasks:
             # A task directory reused from an earlier compare keeps its attempt count, and the verifier
             # refuses a task whose attempt budget is spent (exit 5) however often it is asked again.
@@ -7167,10 +7173,19 @@ class Bot:
             for previous in (task, *task.parent.glob(f'{task.name}-vftable-*'), *task.parent.glob(f'{task.name}-static-*')):
                 for wait in (*CLEAR_WAITS, None):
                     try:
-                        shutil.rmtree(previous)
-                    except FileNotFoundError:
-                        pass
+                        # Keep failures too. Only a marked run can replace the donor left by a kill
+                        # before export. Keep it outside the globs for active reports and confirmations.
+                        if previous == task and (task / reuse_compares.MARK).is_file():
+                            kept.mkdir(exist_ok=True)
+                            dest = kept / task.name
+                            if dest.exists():
+                                shutil.rmtree(dest)
+                            task.rename(dest)
+                        else:
+                            shutil.rmtree(previous)
                     except OSError as exc:
+                        if isinstance(exc, FileNotFoundError) and not previous.exists():
+                            break
                         if wait is None:
                             raise HostFailure(f'cannot clear previous export ({tid_of(task)}, {type(exc).__name__})') from exc
                         time.sleep(wait)
@@ -7247,6 +7262,8 @@ class Bot:
                 (task / 'bind-hints.json').write_text(json.dumps(hints, indent=1) + '\n')
                 if any(STATIC_HELPER.fullmatch(name) for name in hints):
                     static_tasks.add(task)
+        pending, reused = reuse_compares.prepare(self.tree, tasks, self.earlier_tasks(tag, comparisons=True), image)
+        print(f'{stamp()} compare: {len(reused)} of {len(tasks)} unit(s) reused', flush=True)
         # Each worker loads its own image. Release the export's copy and parsed tables before they overlap.
         del image, facts
         # Units are independent (each task directory has its own lock), and a PR near the function cap has
@@ -7296,15 +7313,19 @@ class Bot:
                     raise HostFailure(f'verifier host ran out of compile time twice ({tid_of(task)})')
                 if missing_helper_object(task, ran.returncode):
                     raise HostFailure(f'verifier host returned no object for static helpers ({tid_of(task)})')
+            reuse_compares.finished(self.tree, task, pending.get(task), ran.returncode)
             if progress:
                 progress.advance(ran.returncode == 0)
             return ran
-        self.prefetch_compare(tasks, progress)
+        remaining = [task for task in tasks if task not in reused]
+        self.prefetch_compare(remaining, progress)
         workers = self.record_workers(tasks)
         if progress:
             progress.begin('compare', len(tasks))
+            if reused:
+                progress.advance(True, count=len(reused))
         with ThreadPoolExecutor(max_workers=workers) as pool:
-            futures = [pool.submit(attempt, task) for task in tasks]
+            futures = [pool.submit(attempt, task) for task in remaining]
             try:
                 finished = [future.result() for future in futures]
             except BaseException:
@@ -7312,9 +7333,11 @@ class Bot:
                     future.cancel()
                 raise
         retries, helpers, evidence = [], [], {}
-        for task, done in zip(tasks, finished):
-            code = done.returncode
+        runs = dict(zip(remaining, finished))
+        for task in tasks:
+            code = 0 if task in reused else runs[task].returncode
             if code not in COMPARE_EXITS:
+                done = runs[task]
                 # The tool's own last line says why (a bad task row, a missing toolchain); without it every
                 # failure looks the same in the service log.
                 lines = tool_error_lines(done.stderr, done.stdout)
@@ -7430,6 +7453,7 @@ class Bot:
         for rva, folder in evidence.items():
             if why.get(rva) == 'unbound':
                 self.host2_unbound.setdefault(tag, {})[rva] = self.unbound_lines(folder, rva)
+        shutil.rmtree(kept, ignore_errors=True)
         return out
 
     def unbound_lines(self, folder, rva):
@@ -8888,6 +8912,11 @@ class Bot:
         # Mechanical findings refuse a function before the review is paid for; a regression is blocked anyway.
         refused = {}
         if passed and 'regressed' not in list(host1.values()) + list(host2.values()):
+            # A kept answer is about the main it was made with. A retry reviews on top of today's, where a compare that
+            # still binds an older main has to be found here: the Reviewer can only refuse it, and blames the author.
+            if state.get('review_text' + sfx) is None and state.get('precheck_main') != tip:
+                state.drop('precheck' + sfx)
+                state.set('precheck_main', tip)
             refused = {int(r): lines for r, lines in state.once('precheck' + sfx, lambda: {
                 str(r): lines for r, lines in self.precheck(tag, files, check_units, everything, host1, host2,
                                                             state, unchanged=unchanged).items()}).items()}

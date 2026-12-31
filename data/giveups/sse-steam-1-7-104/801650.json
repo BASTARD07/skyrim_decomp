@@ -41,6 +41,20 @@
       "best_code": {
         "kind": "none"
       }
+    },
+    {
+      "category": "inline-set",
+      "tried": [
+        "about 15 forms with the fast floating point recipe"
+      ],
+      "still_differs": "the order of the vector instructions",
+      "suspected_cause": "the vector class of the original",
+      "model": "claude-code",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
     }
   ]
 }

@@ -39,6 +39,20 @@
       "best_code": {
         "kind": "none"
       }
+    },
+    {
+      "category": "register-schedule",
+      "tried": [
+        "forms of the key and the cursors on a new draft"
+      ],
+      "still_differs": "the stack places of key and value; two registers",
+      "suspected_cause": "the type of the key that the insertion takes",
+      "model": "claude-code",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
     }
   ]
 }

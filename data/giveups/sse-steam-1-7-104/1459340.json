@@ -18,6 +18,22 @@
       "best_code": {
         "kind": "none"
       }
+    },
+    {
+      "category": "register-schedule",
+      "tried": [
+        "the merged HookedText"
+      ],
+      "still_differs": "the first and the last entry come from two paths of one test in the original; about 37 instructions",
+      "suspected_cause": "the accessors of the text class",
+      "best_similarity": 49.87,
+      "similarity_basis": "aligned matching bytes of the last compare",
+      "model": "claude-sonnet-5-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
     }
   ]
 }
