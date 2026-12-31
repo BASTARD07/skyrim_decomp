@@ -27,8 +27,8 @@ inline CollideCallback* GetCollideCallback(const NiCollisionData* a_data)
 // Tells the collision settings of both sides about the contact; the second side sees itself first.
 inline int CollisionCallback(CollisionPair& a_pair)
 {
-    int result0 = 0;
-    int result1 = 0;
+    int result0 = kNone;
+    int result1 = kNone;
 
     if (a_pair.object0) {
         NiCollisionData* data = GetCollisionData(a_pair.object0);
@@ -60,19 +60,19 @@ inline int CollisionCallback(CollisionPair& a_pair)
         }
     }
 
-    if (result0 == 0 && result1 == 0) {
-        return 0;
+    if (result0 == kNone && result1 == kNone) {
+        return kNone;
     }
-    return result0 == 2 || result1 == 2 ? 2 : 1;
+    return result0 == kStop || result1 == kStop ? kStop : kContinue;
 }
 
 // Starts a contact with no time, at the engine's zero point and with no shapes.
 inline void Reset(CollisionPair& a_pair)
 {
     a_pair.time = 0.0f;
-    a_pair.point = g_zeroPoint331c458;
-    a_pair.normal0 = g_zeroPoint331c458;
-    a_pair.normal1 = g_zeroPoint331c458;
+    a_pair.point = g_pointOrigin331c458;
+    a_pair.normal0 = g_pointOrigin331c458;
+    a_pair.normal1 = g_pointOrigin331c458;
     a_pair.shape0 = nullptr;
     a_pair.shape1 = nullptr;
 }
@@ -91,7 +91,7 @@ int Functionf40680(NiOBBNode* a_node, NiOBBNode* a_other, NiAVObject* a_root, Ni
     const NiPoint3 velocity = a_node->m_box.m_pRoot->velocity;
     const NiPoint3 otherVelocity = a_other->m_box.m_pRoot->velocity;
     int found = 1;
-    if (velocity == g_zeroPoint331c458 && otherVelocity == g_zeroPoint331c458) {
+    if (velocity == g_pointOrigin331c458 && otherVelocity == g_pointOrigin331c458) {
         pair.point = (a_node->m_box.m_wCenter + a_other->m_box.m_wCenter) * 0.5f;
     } else {
         found = a_node->m_box.FindIntersection(a_other->m_box, pair.time, pair.point);
@@ -102,5 +102,5 @@ int Functionf40680(NiOBBNode* a_node, NiOBBNode* a_other, NiAVObject* a_root, Ni
         a_other->m_box.ComputeNormal(pair.point, pair.normal1);
         return CollisionCallback(pair);
     }
-    return 0;
+    return kNone;
 }

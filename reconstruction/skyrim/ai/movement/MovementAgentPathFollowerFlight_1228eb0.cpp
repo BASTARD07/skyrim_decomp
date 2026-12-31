@@ -29,8 +29,8 @@ void MovementAgentPathFollowerFlight::Function1228eb0(const float& a_delta, Flig
 
         const float step = speed * a_delta;
         distance += step;
-        if (distance >= curve.QApproximateLength() || rebuild == 0) {
-            if (rebuild > 0 && curve.points.size != 0 && IsSamePoint(curve.points.data[curve.points.size - 1], path->end)) {
+        if (distance >= curve.QApproximateLength() || unk58 == 0) {
+            if (unk58 > 0 && curve.points.size != 0 && IsSamePoint(curve.points.data[curve.points.size - 1], path->end)) {
                 state = kAtEnd;
             }
             distance -= step;
@@ -42,9 +42,9 @@ void MovementAgentPathFollowerFlight::Function1228eb0(const float& a_delta, Flig
         direction.Unitize();
     }
 
-    const float rotationSpeed = movementState->Function11d6a50(speed);
+    const float movementSpeed = movementState->Function11d6a50(speed);
 
     a_movement.unk00 = 1.0f;
     GetAngles(direction, a_movement.angles);
-    a_movement.speed = rotationSpeed;
+    a_movement.speed = movementSpeed;
 }

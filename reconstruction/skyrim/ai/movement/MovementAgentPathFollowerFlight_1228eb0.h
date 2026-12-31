@@ -5,7 +5,7 @@
 // ActorState, DoGetMovementSpeed, BSTArray, BSTArray::data, BSTArray::capacity, BSTArray::size: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN; partial views
 // DoGetLocation: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); name only, as in merged units
 // Function11d5f80, Function11d6a50: GUESS(low) STANDIN; as in the merged skyrim_shared/actors/ActorState_11d5f80.h and ActorState_11d6a50.h
-// GetDirection, UpdateCurve, Function1228eb0, FlightPath, FlightMovement, movementState, state, distance, path, unk48, rebuild, curve, points, end, unk00, angles, speed, kAtEnd, a_delta, a_movement, a_location, a_direction, a_distance, a_target, a_flag, a_value, IsSamePoint, a_first, a_second, unk<offset>, Slot<number>: GUESS(low)
+// GetAngles, a_angles, GetDirection, UpdateCurve, Function1228eb0, FlightPath, FlightMovement, movementState, state, distance, path, unk48, unk58, curve, points, end, unk00, angles, speed, kAtEnd, a_delta, a_movement, a_location, a_direction, a_distance, a_target, a_flag, a_value, IsSamePoint, a_first, a_second, unk<offset>, Slot<number>: GUESS(low)
 // NiPoint3: declared and labelled in the included gamebryo/nimain/NiPoint3_8fcd50.h
 // NiPoint3::Unitize: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // NiPoint3::operator*=: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
@@ -95,7 +95,7 @@ public:
     FlightPath*   path;         // 40
     void*         unk48;        // 48
     std::uint8_t  unk50[0x8];   // 50
-    std::uint32_t rebuild;      // 58
+    std::uint32_t unk58;        // 58; the curve is made again while it is zero
     std::uint32_t unk5C;        // 5C
     BSBezierCurve curve;        // 60
 };

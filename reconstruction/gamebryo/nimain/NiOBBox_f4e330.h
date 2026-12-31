@@ -6,7 +6,7 @@
 // NiOBBox, ComputeNormal, TestIntersection, NiOBBRoot, NiAbs: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // m_center, m_basis, m_extent, m_wCenter, m_wBasis, m_wExtent, m_pRoot: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // Transform: GUESS(low) STANDIN
-// FindIntersection: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); as in the merged unmapped/support/NiOBBox_f4bc20.h
+// FindIntersection: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); the name as in the merged unmapped/support/NiOBBox_f4bc20.h
 // NiTransform: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 #pragma once
 

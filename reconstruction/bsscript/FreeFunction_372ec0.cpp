@@ -26,7 +26,7 @@ static inline void ClearShapes(OcclusionShapeList& a_list)
     a_list.tail = nullptr;
 }
 
-// Puts an occlusion plane of the given size in front of the camera; a size of zero removes all occlusion shapes.
+// Puts an occlusion plane of the given size at the camera; a size of zero removes all occlusion shapes.
 bool ConsoleFunc::handler::AddOcclusionPlane(const SCRIPT_PARAMETER* a_paramInfo, ScriptData* a_scriptData, TESObjectREFR* a_thisObj,
                                              TESObjectREFR* a_containingObj, Script* a_scriptObj, ScriptLocals* a_locals, double&,
                                              std::uint32_t& a_opcodeOffsetPtr)
@@ -48,6 +48,7 @@ bool ConsoleFunc::handler::AddOcclusionPlane(const SCRIPT_PARAMETER* a_paramInfo
         const NiMatrix3 quarterTurn = { { { 7.5497901e-8f, 1.0f, 0.0f }, { -1.0f, 7.5497901e-8f, 0.0f }, { 0.0f, 0.0f, 1.0f } } };
         rotation = rotation * quarterTurn;
         const NiPointer<BSOcclusionPlane> plane(new BSOcclusionPlane(position, size, rotation));
+        // BUG: original: the list takes no reference, so the plane is deleted at the end of this block while the list still points at it.
         g_shadowSceneNode20d68b0->GetPortalGraph()->AddOcclusionShape(plane);
     } else {
         ClearShapes(g_shadowSceneNode20d68b0->GetPortalGraph()->occlusionShapes);
