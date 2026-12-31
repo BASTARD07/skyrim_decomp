@@ -96,9 +96,9 @@ struct GASString
     GASStringNode* node;  // 00
 };
 
-// A script value; only the string form is needed here.
 struct Source_d0bc90;
 
+// Script values for queued calls can hold strings, source handles, numbers or null.
 class GASValue
 {
 public:
