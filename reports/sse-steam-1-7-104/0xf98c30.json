@@ -13,7 +13,7 @@
       "_CL_"
     ],
     "hosts": {
-      "mac-wine": {
+      "homelab-wine": {
         "command_flags": [
           "/nologo",
           "/c",
@@ -28,7 +28,7 @@
           "reconstruction",
           "/showIncludes"
         ],
-        "object_sha256": "bb7d2f67d13d33d2c54be7e214cdb2b7da343154cbd7260beb772a56ff904326",
+        "object_sha256": "8365c58f6cfe0f466c56f95903b56ac448aca43170cb4b733ca2461ed6fe6600",
         "opened_equals_closure": true,
         "repository_files_opened": [
           "reconstruction/bscore/AutoMemContext.h",
@@ -37,6 +37,7 @@
           "reconstruction/gamebryo/nimain/BSGeometry.h",
           "reconstruction/gamebryo/nimain/NiAVObject.h",
           "reconstruction/gamebryo/nimain/NiObject.h",
+          "reconstruction/gamebryo/nimain/NiRefObject.h",
           "reconstruction/gamebryo/niparticle/NiParticleSystem_f98c30.cpp",
           "reconstruction/gamebryo/niparticle/NiParticleSystem_f98c30.h"
         ]
@@ -44,18 +45,18 @@
     }
   },
   "ci_confirmation": {
-    "base_sha": "236e019c19d4646c359f1346e16616a1f1e1b700",
+    "base_sha": "3aac4d9ee9c24f84df6fd2162c5200e2a84b2b9a",
     "build_id": "sse-steam-1-7-104",
     "compiler_pins_sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf",
     "conclusion": "success",
     "event": "pull_request",
     "first_host": {
-      "host_id": "mac-wine",
+      "host_id": "homelab-wine",
       "loader": "wine",
-      "machine": "maintainer-mac",
-      "os": "macos"
+      "machine": "homelab-podman",
+      "os": "linux"
     },
-    "head_sha": "abd4dd5d01fb51d20fd609bca25d3f7779c67e5e",
+    "head_sha": "f7c185347608cfd6c4c4dcfcd70d62cd82c5c65c",
     "host_id": "github-windows-native",
     "job": "hash",
     "kind": "pr-check-hash",
@@ -68,10 +69,10 @@
     "recipe_sha256": "1698d9007b615136ca0b49cc9429352698c68e3ff6b29a322f01b867d3d843d2",
     "result": "hash-match",
     "run_attempt": 1,
-    "run_id": 52887583463,
+    "run_id": 52974725336,
     "rva": "0xf98c30",
     "schema": 2,
-    "source_sha256": "c2dfefd286d206787d26d1386ba73e723270a5f06d212ac92285724122ae4295",
+    "source_sha256": "b1c5e6630c6713ddbc8ab3b399876d5df4ac6685135b8945d377e8d032a0c68d",
     "status": "pass",
     "symbols": [
       "?CreateClone@NiParticleSystem@@UEAAPEAVNiObject@@AEAVNiCloningProcess@@@Z"
@@ -100,14 +101,14 @@
   "reproduction": "Compile with the pinned recipe and compare with tools/verifier/attempt on a registered first host; the second host is the pr-check.yml hash job of the recorded run, which compiles the same source and checks the published target hashes.",
   "runs": [
     {
-      "compared_on": "mac-wine",
-      "compiled_on": "mac-wine",
+      "compared_on": "homelab-wine",
+      "compiled_on": "homelab-wine",
       "report": {
         "acceptance": "not-evaluated",
         "candidate": {
           "code_section_sha256": "b0b6282baa4735c700a90f1294be0294d756bf45089feb7e0fbafdad3f0d8db6",
           "code_sections": 3,
-          "object_sha256": "bb7d2f67d13d33d2c54be7e214cdb2b7da343154cbd7260beb772a56ff904326"
+          "object_sha256": "8365c58f6cfe0f466c56f95903b56ac448aca43170cb4b733ca2461ed6fe6600"
         },
         "comparator": {
           "source_sha256": "6bf71d89b21ea1da2659302269501becec45984942f017f52a1b71d339d08e46",
@@ -192,7 +193,7 @@
         "result": "pass",
         "source": {
           "path": "reconstruction/gamebryo/niparticle/NiParticleSystem_f98c30.cpp",
-          "source_revision": "c2dfefd286d206787d26d1386ba73e723270a5f06d212ac92285724122ae4295"
+          "source_revision": "b1c5e6630c6713ddbc8ab3b399876d5df4ac6685135b8945d377e8d032a0c68d"
         },
         "symbol_map_sha256": "d0159ffd95add7c1aa2d25f2afb23fe252cbf6c7ff5dfa143d13d600fa235664",
         "target": {
@@ -205,7 +206,7 @@
   ],
   "source": {
     "compiled": "reconstruction/gamebryo/niparticle/NiParticleSystem_f98c30.cpp",
-    "digest": "c2dfefd286d206787d26d1386ba73e723270a5f06d212ac92285724122ae4295",
+    "digest": "b1c5e6630c6713ddbc8ab3b399876d5df4ac6685135b8945d377e8d032a0c68d",
     "digest_method": "tu-sha256-v2",
     "translation_unit": [
       "reconstruction/bscore/AutoMemContext.h",
@@ -214,6 +215,7 @@
       "reconstruction/gamebryo/nimain/BSGeometry.h",
       "reconstruction/gamebryo/nimain/NiAVObject.h",
       "reconstruction/gamebryo/nimain/NiObject.h",
+      "reconstruction/gamebryo/nimain/NiRefObject.h",
       "reconstruction/gamebryo/niparticle/NiParticleSystem_f98c30.cpp",
       "reconstruction/gamebryo/niparticle/NiParticleSystem_f98c30.h"
     ]

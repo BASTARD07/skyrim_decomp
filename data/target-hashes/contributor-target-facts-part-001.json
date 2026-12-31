@@ -1,11 +1,5 @@
 {
  "facts": {
-  "0x471dd0": {
-   "crashlogger": {
-    "label": "CRASHLOGGER_PDB(59818@2026.10.24)",
-    "size": 1096
-   }
-  },
   "0x473620": {
    "crashlogger": {
     "label": "CRASHLOGGER_PDB(59818@2026.10.24)",
@@ -764,12 +758,6 @@
     "size": 2505
    }
   },
-  "0x4bbe00": {
-   "crashlogger": {
-    "label": "CRASHLOGGER_PDB(59818@2026.10.24)",
-    "size": 734
-   }
-  },
   "0x4bc0f0": {
    "crashlogger": {
     "label": "CRASHLOGGER_PDB(59818@2026.10.24)",
@@ -1388,12 +1376,6 @@
     "name": "CombatBehaviorTreeNodeObjectBase_CombatBehaviorFleeThroughDoor_::Func2",
     "prototype": "void (QueuedPromoteReferencesTask*)",
     "size": 183
-   }
-  },
-  "0x502ce0": {
-   "crashlogger": {
-    "label": "CRASHLOGGER_PDB(59818@2026.10.24)",
-    "size": 1059
    }
   },
   "0x503230": {
@@ -2804,12 +2786,6 @@
    "crashlogger": {
     "label": "CRASHLOGGER_PDB(59818@2026.10.24)",
     "size": 1546
-   }
-  },
-  "0x589ed0": {
-   "crashlogger": {
-    "label": "CRASHLOGGER_PDB(59818@2026.10.24)",
-    "size": 733
    }
   },
   "0x58a1c0": {
@@ -6455,12 +6431,6 @@
     "size": 843
    }
   },
-  "0x6ee150": {
-   "crashlogger": {
-    "label": "CRASHLOGGER_PDB(59818@2026.10.24)",
-    "size": 692
-   }
-  },
   "0x6ee580": {
    "crashlogger": {
     "label": "CRASHLOGGER_PDB(59818@2026.10.24)",
@@ -9541,6 +9511,36 @@
    "crashlogger": {
     "label": "CRASHLOGGER_PDB(59818@2026.10.24)",
     "size": 696
+   }
+  },
+  "0x811d10": {
+   "crashlogger": {
+    "label": "CRASHLOGGER_PDB(59818@2026.10.24)",
+    "size": 431
+   }
+  },
+  "0x811ed0": {
+   "crashlogger": {
+    "label": "CRASHLOGGER_PDB(59818@2026.10.24)",
+    "size": 405
+   }
+  },
+  "0x812070": {
+   "crashlogger": {
+    "label": "CRASHLOGGER_PDB(59818@2026.10.24)",
+    "size": 149
+   }
+  },
+  "0x812370": {
+   "crashlogger": {
+    "label": "CRASHLOGGER_PDB(59818@2026.10.24)",
+    "size": 694
+   }
+  },
+  "0x813d70": {
+   "crashlogger": {
+    "label": "CRASHLOGGER_PDB(59818@2026.10.24)",
+    "size": 394
    }
   }
  }

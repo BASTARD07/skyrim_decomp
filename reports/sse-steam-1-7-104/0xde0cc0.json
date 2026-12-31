@@ -25,7 +25,7 @@
           "/Gy",
           "/showIncludes"
         ],
-        "object_sha256": "593fea35307e977254df6ed7ead86412dc4751f41095dca78e20b42bfd1db041",
+        "object_sha256": "cbc6af92fbd263be2f27e3d75b4973160873a4242a2dc168a4e3daf63280d821",
         "opened_equals_closure": true,
         "repository_files_opened": [
           "reconstruction/thirdparty/scaleform/Color_e75010.h",
@@ -43,7 +43,7 @@
     }
   },
   "ci_confirmation": {
-    "base_sha": "38be15dbd88c86104093839353501b6866e33e2a",
+    "base_sha": "22f7775305e9a4e133000b62a6d6a808c3669f44",
     "build_id": "sse-steam-1-7-104",
     "compiler_pins_sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf",
     "conclusion": "success",
@@ -54,7 +54,7 @@
       "machine": "maintainer-mac",
       "os": "macos"
     },
-    "head_sha": "ae3437a35a1ba34d04b55dce8b0d4bfc5a5bd0aa",
+    "head_sha": "cd35c83045ecbe0320b2e001727e6a31494cccea",
     "host_id": "github-windows-native",
     "job": "hash",
     "kind": "pr-check-hash",
@@ -67,10 +67,10 @@
     "recipe_sha256": "2d2e80cb1fbe24617771a680f7cc57ee8bc35e8e5f3ba4aa4028efbec0de121e",
     "result": "hash-match",
     "run_attempt": 1,
-    "run_id": 52957433012,
+    "run_id": 52979580090,
     "rva": "0xde0cc0",
     "schema": 2,
-    "source_sha256": "304351cf68d2e5c322f1f4faff1c838a8c3aab9bd6ead171826a16fd1e09cbbb",
+    "source_sha256": "0e1c276d426916cd3d114ad1bd3967938db1a66c62e9c080fca9b487ea1ae8f3",
     "status": "pass",
     "symbols": [
       "?Functionde0cc0@@YAXAEBVGASFnCall@@@Z"
@@ -106,7 +106,7 @@
         "candidate": {
           "code_section_sha256": "1b8ab17c2835b7e050fb91913d5d837ef6a0e2e890910c40dba6cfa90e696655",
           "code_sections": 1,
-          "object_sha256": "593fea35307e977254df6ed7ead86412dc4751f41095dca78e20b42bfd1db041"
+          "object_sha256": "cbc6af92fbd263be2f27e3d75b4973160873a4242a2dc168a4e3daf63280d821"
         },
         "comparator": {
           "source_sha256": "6bf71d89b21ea1da2659302269501becec45984942f017f52a1b71d339d08e46",
@@ -168,7 +168,7 @@
         "result": "pass",
         "source": {
           "path": "reconstruction/thirdparty/scaleform/FreeFunction_de0cc0.cpp",
-          "source_revision": "304351cf68d2e5c322f1f4faff1c838a8c3aab9bd6ead171826a16fd1e09cbbb"
+          "source_revision": "0e1c276d426916cd3d114ad1bd3967938db1a66c62e9c080fca9b487ea1ae8f3"
         },
         "symbol_map_sha256": "cc23092fb1197db7cc2d18ea6adab8c6d0172c4667a1a9803c901372a47d40ee",
         "target": {
@@ -181,7 +181,7 @@
   ],
   "source": {
     "compiled": "reconstruction/thirdparty/scaleform/FreeFunction_de0cc0.cpp",
-    "digest": "304351cf68d2e5c322f1f4faff1c838a8c3aab9bd6ead171826a16fd1e09cbbb",
+    "digest": "0e1c276d426916cd3d114ad1bd3967938db1a66c62e9c080fca9b487ea1ae8f3",
     "digest_method": "tu-sha256-v2",
     "translation_unit": [
       "reconstruction/thirdparty/scaleform/Color_e75010.h",
