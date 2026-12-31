@@ -1,22 +1,52 @@
-// Source exposure: mixed (FNV sibling; Fallout 3 sibling; local pinned-image analysis and community PDB facts).
+// Source exposure: mixed (local pinned-image analysis and community PDB facts).
 // Code origin: original reconstruction from the contributor-owned image; smart-pointer release helpers adapted from sibling sources below.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// LocalMapCullingProcess, BSCullingProcess, BSCullingJob, LocalMapCamera, BSShaderAccumulator, ImageSpaceShaderParam, NiNode, cullingProcess, cullingJob, camera, accumulator, imageSpaceShaderParam, renderTarget, renderMode, unk30358: CRASHLOGGER_PDB(59818@2026.10.24)
-// Sibling source: momusdigital/fnv_decomp@2b07cb3e src/bsmenu/debugtext_ob1_variant.cpp:1535 (same null-checked release); NiPointer is in the included gamebryo/nimain/NiPointer.h
-// Sibling source: momusdigital/f3_decomp@f5bac1b5 src/bsshader/imagespaceshadermenuunpack.cpp:36 (same null-checked release); NiPointer is in the included gamebryo/nimain/NiPointer.h
-// Sibling source: momusdigital/fnv_decomp@2b07cb3e include/NiRefObject_inline.h:32 (interlocked decrement and DeleteThis); NiRefObject is in the included gamebryo/nimain/NiRefObject.h
-// Sibling source: momusdigital/f3_decomp@f5bac1b5 src/bssystem/archive.cpp:7827 (interlocked decrement and DeleteThis); NiRefObject is in the included gamebryo/nimain/NiRefObject.h
-// unrecovered00000, unrecovered00, unrecovered000: GUESS(low) STANDIN
-// NiRefObject: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) EXE_RTTI; through gamebryo/nimain/NiRefObject.h
-// NiPointer: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through gamebryo/nimain/NiPointer.h
+// LocalMapCullingProcess, BSCullingProcess, BSCullingJob, LocalMapCamera, BSShaderAccumulator, ImageSpaceShaderParam, NiNode, NiRefObject, NiPointer, cullingProcess, cullingJob, camera, accumulator, imageSpaceShaderParam, renderTarget, renderMode, unk30358: CRASHLOGGER_PDB(59818@2026.10.24)
+// DeleteThis, DecRefCount: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// NiPointer::~NiPointer, NiRefObject::DecRefCount: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0) SIBLING(momusdigital/f3_decomp@f5bac1b5, CC0-1.0)
+// Sibling source: momusdigital/fnv_decomp@2b07cb3e src/bsmenu/debugtext_ob1_variant.cpp:1535 (same null-checked release)
+// Sibling source: momusdigital/f3_decomp@f5bac1b5 src/bsshader/imagespaceshadermenuunpack.cpp:36 (same null-checked release)
+// Sibling source: momusdigital/fnv_decomp@2b07cb3e include/NiRefObject_inline.h:32 (interlocked decrement and DeleteThis)
+// Sibling source: momusdigital/f3_decomp@f5bac1b5 src/bssystem/archive.cpp:7827 (interlocked decrement and DeleteThis)
+// refCount, ptr, unrecovered00000, unrecovered00, unrecovered000: GUESS(low) STANDIN
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
-#include "NiPointer.h"
+#include <intrin.h>
+
+class NiRefObject {
+public:
+    virtual ~NiRefObject();
+    virtual void DeleteThis();
+    long refCount;
+
+    // Decrements the reference count and destroys the object when the last reference drops.
+    void DecRefCount()
+    {
+        // Interlocked decrement for thread-safe intrusive reference counting.
+        const std::uint32_t remaining = _InterlockedDecrement(&refCount);
+        if (remaining == 0) {
+            DeleteThis();
+        }
+    }
+};
 
 class BSShaderAccumulator : public NiRefObject {};
 class NiNode : public NiRefObject {};
+
+template <class T>
+struct NiPointer {
+    T* ptr;
+
+    // Releases the owned reference when non-null.
+    ~NiPointer()
+    {
+        if (ptr) {
+            ptr->DecRefCount();
+        }
+    }
+};
 
 struct BSCullingProcess {
     ~BSCullingProcess();

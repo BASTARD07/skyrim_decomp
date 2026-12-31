@@ -4,7 +4,7 @@
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2.json
 // 0x2e56b0 NiAVObject::HasControllersRecursive
 // CI hash: 0x2e56b0 ?HasControllersRecursive@NiAVObject@@SA_NPEAV1@@Z
-// Adapted bodies: the NiPointer and NiTArray accessors in the header, from CharmedBaryon/CommonLibSSE-NG@b93280e (MIT); NiPointer is in the included gamebryo/nimain/NiPointer_194880.h
+// Adapted bodies: the NiPointer and NiTArray accessors in the header, from CharmedBaryon/CommonLibSSE-NG@b93280e (MIT)
 #include "NiAVObject_2e56b0.h"
 
 // True when this object, or anything below it, carries time controllers. For

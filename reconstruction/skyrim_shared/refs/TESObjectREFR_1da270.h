@@ -1,21 +1,68 @@
-// Source exposure: mixed (FNV sibling, not opened while drafting; Fallout 3 sibling, not opened while drafting; community declarations; CrashLogger PDB names; compared functions from the pinned image).
+// Source exposure: mixed (community declarations; CrashLogger PDB names; compared functions from the pinned image).
 // Code origin: original reconstruction from the pinned image listing; names as labelled below
-// Sibling source: momusdigital/fnv_decomp@2b07cb3e include/NiRefObject_inline.h:32 (DecRefCount or the NiPointer destructor resembles it, found by the author's similarity scan after drafting; the body was not opened while drafting; nothing was adapted from it); NiRefObject is in the included gamebryo/nimain/NiRefObject.h; NiPointer is in the included gamebryo/nimain/NiPointer.h
-// Sibling source: momusdigital/f3_decomp@f5bac1b5 src/bssystem/archive.cpp:7827 (DecRefCount or the NiPointer destructor resembles it, found by the author's similarity scan after drafting; the body was not opened while drafting; nothing was adapted from it); NiRefObject is in the included gamebryo/nimain/NiRefObject.h; NiPointer is in the included gamebryo/nimain/NiPointer.h
-// Sibling source: momusdigital/fnv_decomp@2b07cb3e src/bsmenu/debugtext_ob1_variant.cpp:1535 (DecRefCount or the NiPointer destructor resembles it, found by the author's similarity scan after drafting; the body was not opened while drafting; nothing was adapted from it); NiRefObject is in the included gamebryo/nimain/NiRefObject.h; NiPointer is in the included gamebryo/nimain/NiPointer.h
-// Sibling source: momusdigital/f3_decomp@f5bac1b5 src/bssystem/archive.cpp:2513 (DecRefCount or the NiPointer destructor resembles it, found by the author's similarity scan after drafting; the body was not opened while drafting; nothing was adapted from it); NiRefObject is in the included gamebryo/nimain/NiRefObject.h; NiPointer is in the included gamebryo/nimain/NiPointer.h
-// Community source: IncRefCount and DecRefCount resemble CharmedBaryon/CommonLibSSE-NG@b93280e src/RE/N/NiRefObject.cpp:22 and :28 (found by the author's similarity scan after drafting; the body was not opened while drafting; nothing was adapted from it). NiRefObject is in the included gamebryo/nimain/NiRefObject.h
+// Sibling source: momusdigital/fnv_decomp@2b07cb3e include/NiRefObject_inline.h:32 (DecRefCount or the NiPointer destructor resembles it, found by the author's similarity scan after drafting; the body was not opened while drafting; nothing was adapted from it)
+// Sibling source: momusdigital/f3_decomp@f5bac1b5 src/bssystem/archive.cpp:7827 (DecRefCount or the NiPointer destructor resembles it, found by the author's similarity scan after drafting; the body was not opened while drafting; nothing was adapted from it)
+// Sibling source: momusdigital/fnv_decomp@2b07cb3e src/bsmenu/debugtext_ob1_variant.cpp:1535 (DecRefCount or the NiPointer destructor resembles it, found by the author's similarity scan after drafting; the body was not opened while drafting; nothing was adapted from it)
+// Sibling source: momusdigital/f3_decomp@f5bac1b5 src/bssystem/archive.cpp:2513 (DecRefCount or the NiPointer destructor resembles it, found by the author's similarity scan after drafting; the body was not opened while drafting; nothing was adapted from it)
+// Community source: IncRefCount and DecRefCount resemble CharmedBaryon/CommonLibSSE-NG@b93280e src/RE/N/NiRefObject.cpp:22 and :28 (found by the author's similarity scan after drafting; the body was not opened while drafting; nothing was adapted from it).
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// TESObjectREFR, NiAVObject: EXE_RTTI
-// NiUpdateData, time, TESObjectREFR::Get3D2: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// TESObjectREFR, NiAVObject, NiRefObject: EXE_RTTI
+// NiPointer, DeleteThis, IncRefCount, DecRefCount, NiUpdateData, time, TESObjectREFR::Get3D2: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // NiAVObject::UpdateObjectUpwards: CRASHLOGGER_PDB(59818@2026.10.24)
-// TESObjectREFR::Function1da270, Slot01 to Slot6F, updateFlags: GUESS(low)
-// NiRefObject: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) EXE_RTTI; through gamebryo/nimain/NiRefObject.h
-// NiPointer: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through gamebryo/nimain/NiPointer.h
+// TESObjectREFR::Function1da270, Slot01 to Slot6F, useCount, gap0C, held, pointee, updateFlags: GUESS(low)
 #pragma once
 
+#include <intrin.h>
 #include <cstdint>
-#include "../../gamebryo/nimain/NiPointer.h"
+
+class NiRefObject
+{
+public:
+    virtual ~NiRefObject();
+    // 01
+    virtual void DeleteThis();
+
+    // the count is shared between threads, so it changes atomically
+    void IncRefCount() { _InterlockedIncrement(&useCount); }
+
+    void DecRefCount()
+    {
+        // the count is shared between threads, so it changes atomically
+        if (_InterlockedDecrement(&useCount) == 0) {
+            DeleteThis();
+        }
+    }
+
+    // 08
+    // volatile: updated with interlocked operations in IncRefCount and DecRefCount above
+    volatile long useCount;
+    std::uint32_t gap0C;
+};
+
+template <class T>
+class NiPointer
+{
+public:
+    explicit NiPointer(T* pointee) : held(pointee)
+    {
+        if (pointee) {
+            pointee->IncRefCount();
+        }
+    }
+
+    ~NiPointer()
+    {
+        if (held) {
+            held->DecRefCount();
+        }
+    }
+
+    T* operator->() const { return held; }
+    explicit operator bool() const { return held != nullptr; }
+
+private:
+    T* held;
+};
 
 struct NiUpdateData
 {
