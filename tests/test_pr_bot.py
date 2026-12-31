@@ -925,6 +925,17 @@ class ProcessTests(unittest.TestCase):
                 mock.patch.object(pr_bot, 'lacking_toolchains', set):
             bot.check_toolchains(HEAD, ['unit.cpp'])
 
+    def test_toolchains_read_the_whole_head_including_a_missing_unit(self):
+        bot = FakeBot(self.work)
+        recipe = 'reconstruction/recipes/x.json'
+        reply = b'1234 blob 0\n\nhead:b.cpp missing\n1234 blob %d\n%s\n' % (len(recipe), recipe.encode())
+        bot.run = mock.Mock(return_value=subprocess.CompletedProcess([], 0, reply))
+        with mock.patch.object(toolsets, 'toolset_of_recipe', return_value='missing'), \
+                mock.patch.object(pr_bot, 'lacking_toolchains', set), self.assertRaises(pr_bot.NoToolchain):
+            bot.check_toolchains('head', ['a.cpp', 'b.cpp', 'c.cpp'])
+        bot.run.assert_called_once_with(['git', 'cat-file', '--batch'],
+                                        input=b'head:a.cpp\nhead:b.cpp\nhead:c.cpp\n', check=False)
+
     def test_a_compare_that_fails_for_a_missing_compiler_leaves_the_pr_too(self):
         bot = FakeBot(self.work)
         error = pr_bot.HostFailure('verifier host did not complete (exit 2, x): attempt: toolset 14.00.50727 not '
@@ -1587,6 +1598,47 @@ class CompanionDiscoveryTests(unittest.TestCase):
     def find(self, changed, units, named=(0x10,)):
         files = [{'filename': n, 'status': 'modified'} for n in changed]
         return self.bot.affected_accepted(units, files, named)[0]
+
+    def test_missing_ci_rows_follow_a_shared_header_on_each_pass(self):
+        self.bot.root = self.tree
+        self.bot.run(['git', 'init', '-q'])
+        self.bot.run(['git', '-c', 'core.autocrlf=false', 'add', 'reconstruction'])
+        self.bot.run(['git', '-c', 'user.name=T', '-c', 'user.email=t@example.invalid', 'commit', '-qm', 'base'])
+        units = {'reconstruction/a/B.cpp': [16], 'reconstruction/c/D.cpp': [32], 'reconstruction/e/F.cpp': [48]}
+        state = {'ci': {'map': {'1': 'pass'}}}
+
+        def missing():
+            return self.bot.units_ci_never_saw('HEAD', state, units)
+
+        self.assertEqual(missing(), [])
+        self.write('reconstruction/a/B.h', 'int f(int);\n')
+        self.assertEqual(missing(), ['reconstruction/a/B.cpp', 'reconstruction/c/D.cpp'])
+        run = self.bot.run
+
+        def short_batch(argv, **kwargs):
+            if argv[1] == 'hash-object' and len(argv[4:]) > 2:
+                return subprocess.CompletedProcess(argv, 0, b'')
+            return run(argv, **kwargs)
+
+        with mock.patch.object(self.bot, 'run', short_batch):
+            self.assertEqual(missing(), ['reconstruction/a/B.cpp', 'reconstruction/c/D.cpp'])
+        self.write('reconstruction/c/D.cpp', '#include "Gone.h"\n')
+        with self.assertRaisesRegex(ValueError, 'Gone.h'):
+            missing()
+
+    def test_ci_source_check_reopens_a_changed_include_on_the_next_pass(self):
+        cpp, header = 'reconstruction/a/B.cpp', 'reconstruction/a/B.h'
+        digest = pr_bot.digest_v2.tu_digest(self.tree, [cpp, header])
+        state = {'ci': {'rows': {'16': {'source_sha256': digest}}}}
+        ci = mock.Mock()
+        ci.result.return_value = {'16': 'pass'}
+        self.bot.merge_newer_main = mock.Mock()
+        self.bot.merge_main_if_ci_is_older(PR, state, ci, {cpp: [16]})
+        self.bot.merge_newer_main.assert_not_called()
+        self.write(header, '#include "Extra.h"\nint f();\n')
+        self.write('reconstruction/a/Extra.h', 'int extra;\n')
+        self.bot.merge_main_if_ci_is_older(PR, state, ci, {cpp: [16]})
+        self.bot.merge_newer_main.assert_called_once_with(PR, state)
 
     def test_an_accepted_function_of_a_changed_unit_with_a_stale_digest_is_a_companion(self):
         self.accept(0x10, 'reconstruction/a/B.cpp')
@@ -2968,6 +3020,20 @@ class ReviewContextTests(unittest.TestCase):
         path.write_text(json.dumps(body))
         row = {'status': 'pass', 'source_sha256': digest, 'recipe_sha256': hashlib.sha256(b'{}').hexdigest()}
         return {0x10: dict(report=path, host1='pass', host2='pass', row=row, run={'run_id': 555, 'head_sha': HEAD})}
+
+    def test_origin_sources_are_shared_by_both_revisions_only_within_one_precheck(self):
+        import check_origin
+        del self.bot.base_origin_flags
+        cpp = 'reconstruction/a/B.cpp'
+        self.bot.blobs = lambda base, names: {n: (self.tree / n).read_bytes() for n in names}
+        self.bot.vtable_image = lambda: None
+        host = {16: 'pass'}
+        self.evidence()
+        with mock.patch.object(check_origin, 'open_clones', return_value=([], [])) as opened, \
+                mock.patch.object(check_origin, 'check_unit', return_value=[]) as checked:
+            for _ in range(2):
+                self.bot.precheck('7-aaaaaaaa', [], {cpp: [16]}, [16], host, host, {'base_sha': BASE})
+        self.assertEqual((opened.call_count, checked.call_count), (2, 4))
 
     def test_the_reviewer_sees_both_hosts_bound_to_the_source_so_item_3_can_be_judged(self):
         self.bot.review(7, HEAD, BASE, [0x10], (False, []), {'reconstruction/a/B.cpp': [0x10]}, self.evidence())

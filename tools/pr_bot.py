@@ -113,6 +113,7 @@ import pr_bot_deploy  # noqa: E402
 import progress_io  # noqa: E402
 import rva_headers  # noqa: E402
 import check_source_digest  # noqa: E402
+from scoped_memo import memoized  # noqa: E402
 import static_helper_task  # noqa: E402
 from static_helper_name import STATIC_HELPER  # noqa: E402
 import pecoff  # noqa: E402
@@ -2260,7 +2261,8 @@ def function_text(blobs, name, own=False):
     pattern = re.compile(r'(?<![A-Za-z0-9_:~])' + r'\s*::\s*'.join(map(re.escape, name.split('::'))) + r'\s*\(')
     for fname, blob in blobs:
         try:
-            text = strip_comments(blob, fname, False)
+            # Both revisions and many functions can share the same header.
+            text = memoized((strip_comments, blob, fname, False), lambda: strip_comments(blob, fname, False))
         except ValueError:
             return None
         for m in pattern.finditer(text):
@@ -6893,6 +6895,8 @@ class Bot:
         inventory = self.progress_inventory(tree)
         names = {fn['rva']: fn.get('name') for fn in inventory['functions']
                  if fn['build_id'] == target and fn['status'] == 'matched' and fn.get('report') and fn.get('name')}
+        # A shared header may occur in every unit. Read its base version just once, including an absent one.
+        old = self.blobs(base, sorted(changed))
         out = set()
         for unit, rvas in sorted(units.items()):
             wanted = [r for r in rvas if r in names and r not in (credit_beyond or ())]
@@ -6900,15 +6904,8 @@ class Bot:
                 continue
             closure = sorted(include_closure(tree, unit))
             now = [(n, (tree / n).read_bytes()) for n in closure if (tree / n).is_file()]
-            then = []
-            for n in closure:
-                if n not in changed:
-                    if (tree / n).is_file():
-                        then.append((n, (tree / n).read_bytes()))
-                    continue
-                old = self.run(['git', 'show', f'{base}:{n}'], check=False)
-                if old.returncode == 0:
-                    then.append((n, old.stdout))
+            current = dict(now)
+            then = [(n, blob) for n in closure if (blob := old.get(n, current.get(n))) is not None]
             before_pr = None
             for rva in wanted:
                 if credit_beyond is not None:
@@ -7732,6 +7729,7 @@ class Bot:
         raise HeadMoved(f'main merged into the branch of PR #{number} ({sha[:8]}), because the branch was behind '
                         'main; the new head is checked next')
 
+    @check_source_digest.source_digest_cache()
     def merge_main_if_ci_is_older(self, pr, state, ci, units, accepted=()):
         """Merge main into the branch (`HeadMoved`) when the finished CI run compiled other source than this tree holds.
 
@@ -7770,6 +7768,7 @@ class Bot:
                 and any(verdicts.get(str(r)) == 'preexisting-fail' for r in accepted)
                 and self.rules_moved(pr['number'], pr['headRefOid']))
 
+    @check_source_digest.source_digest_cache()
     def units_ci_never_saw(self, head, state, units):
         """The units with a function that the finished CI run has no row for, because main moved after the branch did.
 
@@ -7784,15 +7783,31 @@ class Bot:
                    and (self.tree / cpp).is_file()]
         if not missing or self.run(['git', 'cat-file', '-e', f'{head}^{{commit}}'], check=False).returncode:
             return []
-        return [cpp for cpp in missing if not self.same_sources(head, cpp)]
+        closures = {cpp: check_source_digest.fresh_closure(self.tree, cpp) for cpp in missing}
+        # Compare each shared file once. The longer, local paths set the command line limit.
+        paths = {str(self.tree / n): n for names in closures.values() for n in names}
+        different = set()
+        for batch in bounded_run.batches(paths):
+            changed = self.source_differences(head, [paths[path] for path in batch])
+            if changed is None:  # A short answer cannot be assigned to individual files.
+                return [cpp for cpp in missing if not self.same_sources(head, cpp)]
+            different.update(changed)
+        return [cpp for cpp, names in closures.items() if different.intersection(names)]
 
     def same_sources(self, head, cpp):
         """True when every file the unit compiles from in the bot's tree has the same bytes at `head`."""
         names = sorted(check_source_digest.fresh_closure(self.tree, cpp))
+        return self.source_differences(head, names) == set()
+
+    def source_differences(self, head, names):
+        """Names whose bytes differ at the head, or None if the local hashes do not line up."""
         listed = self.run(['git', 'ls-tree', '-r', '-z', head, '--', *names]).stdout.decode().split('\0')
         at_head = {name: meta.split()[2] for meta, name in (row.split('\t', 1) for row in listed if row)}
         here = self.run(['git', 'hash-object', '--no-filters', '--', *(str(self.tree / n) for n in names)]).stdout
-        return [at_head.get(n) for n in names] == here.decode().split()
+        hashes = here.decode().split()
+        if len(hashes) != len(names):
+            return None
+        return {n for n, digest in zip(names, hashes) if at_head.get(n) != digest}
 
     def refresh_base(self, number, head):
         """True when main was merged into the PR's branch, which gives CI a new head and a current base."""
@@ -9297,7 +9312,7 @@ class Bot:
             return set()
         import check_origin
         try:
-            clones, _missing = check_origin.open_clones(self.root)
+            clones, _missing = self.origin_clones()
         except (OSError, ValueError):
             return set()
         scratch = self.work / 'origin-base' / tag
@@ -9330,6 +9345,11 @@ class Bot:
         text = out.stdout.decode(errors='replace') if out.returncode == 0 else ''
         return bool(text.strip()) and not added_string_literals(text)
 
+    def origin_clones(self):
+        """Both sides of a precheck use the same pinned sources and their parsed bodies."""
+        import check_origin
+        return memoized((check_origin.open_clones, self.root), lambda: check_origin.open_clones(self.root))
+
     def origin_hits(self, units):
         """(hits, {unit file: leading comment of its header and source}, unverified) from tools/check_origin.py.
 
@@ -9338,7 +9358,7 @@ class Bot:
         """
         import check_origin
         try:
-            clones, missing = check_origin.open_clones(self.root)
+            clones, missing = self.origin_clones()
         except (OSError, ValueError):
             return [], {}, True
         hits, headers, unverified = [], {}, False
