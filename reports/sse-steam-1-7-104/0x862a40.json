@@ -26,10 +26,9 @@
           "/Gy",
           "/showIncludes"
         ],
-        "object_sha256": "8e668dabe3f5e4da288b44746ab61e010a7de8480f18f2bbb4b3e8242ee42e5e",
+        "object_sha256": "fa057f0b1c6adc52d7ddf1be67f5e230e6688c849e890220b8c5478de361e995",
         "opened_equals_closure": true,
         "repository_files_opened": [
-          "reconstruction/gamebryo/nimain/NiObject.h",
           "reconstruction/gamebryo/nimain/NiRefObject.h",
           "reconstruction/skyrim/ai/combat/CombatTargetSelectorFixed_862a40.cpp",
           "reconstruction/skyrim/ai/combat/CombatTargetSelectorFixed_862a40.h"
@@ -38,7 +37,7 @@
     }
   },
   "ci_confirmation": {
-    "base_sha": "3aac4d9ee9c24f84df6fd2162c5200e2a84b2b9a",
+    "base_sha": "e72b480230c446f5b7770916edec7d1dd1d0f46b",
     "build_id": "sse-steam-1-7-104",
     "compiler_pins_sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf",
     "conclusion": "success",
@@ -49,7 +48,7 @@
       "machine": "homelab-podman",
       "os": "linux"
     },
-    "head_sha": "f7c185347608cfd6c4c4dcfcd70d62cd82c5c65c",
+    "head_sha": "479160893f8ddc8cb6309caa09137838f1f5c634",
     "host_id": "github-windows-native",
     "job": "hash",
     "kind": "pr-check-hash",
@@ -62,10 +61,10 @@
     "recipe_sha256": "923a7ef7ea6d9792a66669014f059f40af29e111b065f2ae6b0a6835d7f4e838",
     "result": "hash-match",
     "run_attempt": 1,
-    "run_id": 52974725336,
+    "run_id": 53005108572,
     "rva": "0x862a40",
     "schema": 2,
-    "source_sha256": "d64f17fe9b10afa1882f0a4ad4ac2d48b6f861dc08c206b65d194a9110cde8b2",
+    "source_sha256": "9fb67df2e8c75b12f2f7d62d0449be7138bf3d46d6984992a68b799faf17a4e6",
     "status": "pass",
     "symbols": [
       "??0CombatTargetSelectorFixed@@QEAA@PEAVCombatController@@PEAVActor@@I@Z"
@@ -100,7 +99,7 @@
         "candidate": {
           "code_section_sha256": "849d543b62e6698a366149d2c424bf54d42e21a2c94726e1db564c2ec1d21869",
           "code_sections": 3,
-          "object_sha256": "8e668dabe3f5e4da288b44746ab61e010a7de8480f18f2bbb4b3e8242ee42e5e"
+          "object_sha256": "fa057f0b1c6adc52d7ddf1be67f5e230e6688c849e890220b8c5478de361e995"
         },
         "comparator": {
           "source_sha256": "6bf71d89b21ea1da2659302269501becec45984942f017f52a1b71d339d08e46",
@@ -181,7 +180,7 @@
         "result": "pass",
         "source": {
           "path": "reconstruction/skyrim/ai/combat/CombatTargetSelectorFixed_862a40.cpp",
-          "source_revision": "d64f17fe9b10afa1882f0a4ad4ac2d48b6f861dc08c206b65d194a9110cde8b2"
+          "source_revision": "9fb67df2e8c75b12f2f7d62d0449be7138bf3d46d6984992a68b799faf17a4e6"
         },
         "symbol_map_sha256": "673c8500f73ed87c5489b254704d6f2879243ff9cd028ae64cd866f825f0cf36",
         "target": {
@@ -194,10 +193,9 @@
   ],
   "source": {
     "compiled": "reconstruction/skyrim/ai/combat/CombatTargetSelectorFixed_862a40.cpp",
-    "digest": "d64f17fe9b10afa1882f0a4ad4ac2d48b6f861dc08c206b65d194a9110cde8b2",
+    "digest": "9fb67df2e8c75b12f2f7d62d0449be7138bf3d46d6984992a68b799faf17a4e6",
     "digest_method": "tu-sha256-v2",
     "translation_unit": [
-      "reconstruction/gamebryo/nimain/NiObject.h",
       "reconstruction/gamebryo/nimain/NiRefObject.h",
       "reconstruction/skyrim/ai/combat/CombatTargetSelectorFixed_862a40.cpp",
       "reconstruction/skyrim/ai/combat/CombatTargetSelectorFixed_862a40.h"

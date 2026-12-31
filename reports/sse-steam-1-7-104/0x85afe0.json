@@ -27,11 +27,10 @@
           "/Ireconstruction",
           "/showIncludes"
         ],
-        "object_sha256": "bc6fbb7f86c62e97eda25d93e325697c92a0c773c7bc2c34a0987b1bf8d1b4cf",
+        "object_sha256": "9c0de6c384d633c68f946654ed9b677fae462fb2f50443344906484d5c3add19",
         "opened_equals_closure": true,
         "repository_files_opened": [
           "reconstruction/bscore/BSScrapArray.h",
-          "reconstruction/gamebryo/nimain/NiObject.h",
           "reconstruction/gamebryo/nimain/NiRefObject.h",
           "reconstruction/generated/crashlogger_pdb/types/NiPoint3.h",
           "reconstruction/skyrim/ai/combat/CombatTargetReservation_85afe0.cpp",
@@ -42,7 +41,7 @@
     }
   },
   "ci_confirmation": {
-    "base_sha": "3aac4d9ee9c24f84df6fd2162c5200e2a84b2b9a",
+    "base_sha": "e72b480230c446f5b7770916edec7d1dd1d0f46b",
     "build_id": "sse-steam-1-7-104",
     "compiler_pins_sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf",
     "conclusion": "success",
@@ -53,7 +52,7 @@
       "machine": "homelab-podman",
       "os": "linux"
     },
-    "head_sha": "f7c185347608cfd6c4c4dcfcd70d62cd82c5c65c",
+    "head_sha": "479160893f8ddc8cb6309caa09137838f1f5c634",
     "host_id": "github-windows-native",
     "job": "hash",
     "kind": "pr-check-hash",
@@ -66,10 +65,10 @@
     "recipe_sha256": "a6df3f3f1af44ec7ba9c6e181357718ee3fa4577d33abb58c3176ae33fd52d2c",
     "result": "hash-match",
     "run_attempt": 1,
-    "run_id": 52974725336,
+    "run_id": 53005108572,
     "rva": "0x85afe0",
     "schema": 2,
-    "source_sha256": "a02f0d7c4355664f6c5f9c4727dc77a1e0d1e0096ba65befddd1b4fc5cc3be28",
+    "source_sha256": "c269d410c50abc51360cd0dfb0dfb0a332858b55a797ea6641f88f2d400e05b8",
     "status": "pass",
     "symbols": [
       "?CanReserveTarget@CombatTargetReservation@@QEBA_NV?$BSPointerHandle@VActor@@@@AEBVCombatTargetLocationAngle@@@Z"
@@ -105,7 +104,7 @@
         "candidate": {
           "code_section_sha256": "bc450dde2a693262f996ae4fde5e5fdf9d3bf3e620ec67cf8f421705c4bc2ff2",
           "code_sections": 2,
-          "object_sha256": "bc6fbb7f86c62e97eda25d93e325697c92a0c773c7bc2c34a0987b1bf8d1b4cf"
+          "object_sha256": "9c0de6c384d633c68f946654ed9b677fae462fb2f50443344906484d5c3add19"
         },
         "comparator": {
           "source_sha256": "6bf71d89b21ea1da2659302269501becec45984942f017f52a1b71d339d08e46",
@@ -192,7 +191,7 @@
         "result": "pass",
         "source": {
           "path": "reconstruction/skyrim/ai/combat/CombatTargetReservation_85afe0.cpp",
-          "source_revision": "a02f0d7c4355664f6c5f9c4727dc77a1e0d1e0096ba65befddd1b4fc5cc3be28"
+          "source_revision": "c269d410c50abc51360cd0dfb0dfb0a332858b55a797ea6641f88f2d400e05b8"
         },
         "symbol_map_sha256": "a1ca019728089e28b83872fc361418c3060c218831d29e4ee0846cad5d9a4af7",
         "target": {
@@ -205,11 +204,10 @@
   ],
   "source": {
     "compiled": "reconstruction/skyrim/ai/combat/CombatTargetReservation_85afe0.cpp",
-    "digest": "a02f0d7c4355664f6c5f9c4727dc77a1e0d1e0096ba65befddd1b4fc5cc3be28",
+    "digest": "c269d410c50abc51360cd0dfb0dfb0a332858b55a797ea6641f88f2d400e05b8",
     "digest_method": "tu-sha256-v2",
     "translation_unit": [
       "reconstruction/bscore/BSScrapArray.h",
-      "reconstruction/gamebryo/nimain/NiObject.h",
       "reconstruction/gamebryo/nimain/NiRefObject.h",
       "reconstruction/generated/crashlogger_pdb/types/NiPoint3.h",
       "reconstruction/skyrim/ai/combat/CombatTargetReservation_85afe0.cpp",
