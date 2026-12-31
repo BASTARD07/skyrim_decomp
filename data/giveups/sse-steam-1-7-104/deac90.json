@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0xdeac90",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "Reused the cached set and node types, then separated key equality from chain lookup."
+      ],
+      "still_differs": "The initial search reloads the table after hashing and the insertion path uses different temporaries.",
+      "suspected_cause": "The table and key may have been passed by different reference types in the lookup helpers.",
+      "best_similarity": 11.88,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

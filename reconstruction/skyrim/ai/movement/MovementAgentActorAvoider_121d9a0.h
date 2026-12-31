@@ -13,7 +13,7 @@
 #include <cstdint>
 
 #include "bscore/BSTSmartPointer.h"
-#include "skyrim/ai/movement/IPipelineStageInterface.h"
+#include "IMovementPlannerAgent.h"
 
 // Declared in MovementAgentActorAvoider_121da40.h, whose unit calls it.
 class InterfaceRegistry121da40;
@@ -28,15 +28,6 @@ public:
     void*         movementState;  // 10
 };
 static_assert(sizeof(MovementAgent) == 0x18, "MovementAgent size");
-
-// The bases at 18 and 20 have no destructor code of their own.
-class IMovementPlannerAgent : public IPipelineStageInterface
-{
-};
-
-class IMovementPathManagerAgent : public IPipelineStageInterface
-{
-};
 
 class IMovementInterface
 {
