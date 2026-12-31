@@ -1,5 +1,5 @@
-// Source exposure: mixed (sibling fo4-private list declarations; community declarations; CrashLogger PDB names; the pinned image listing).
-// Code origin: original reconstruction from the pinned image listing; names as labelled below
+// Source exposure: mixed (sibling fo4-private list declarations and bodies; community declarations; CrashLogger PDB names; the pinned image listing).
+// Code origin: the handler follows the pinned image listing; the list cleanup it inlines is adapted, see bscore/BSSimpleList_309d30.h; names as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // ConsoleFunctions: GUESS(low); a static container for console command handlers; the original owner is unverified
 // ConsoleFunctions::ShowFullQuestLog: CRASHLOGGER_PDB(59818@2026.10.24); CrashLogger name without its old-build address suffix
@@ -11,7 +11,7 @@
 // TESForm::unk08, BGSStoryManagerTreeForm::unk20, TESQuestStageItem::unk00: GUESS(low); members this command does not read
 // TESQuestStageItem::Function3e1cd0, a_quest: GUESS(low); named as in the merged unit bsscript/TESQuest_3d8d30.h; presumably builds the log text of the entry
 // Function3d0f00, a_list: GUESS(low); presumably fills the list with the quest log entries to show, a guess from how the list is used here
-// BSSimpleList, BSSimpleList::m_item, BSSimpleList::m_pkNext: SIBLING(fo4-private@1b765c70, author-permission); through bscore/BSSimpleList_309d30.h
+// BSSimpleList, BSSimpleList::m_item, BSSimpleList::m_pkNext, BSSimpleList::~BSSimpleList, RemoveAll: SIBLING(fo4-private@1b765c70, author-permission); through bscore/BSSimpleList_309d30.h
 // g_format1841458: GUESS(low); the line printed before each entry
 // g_format17f74c0: GUESS(low); the format each text is printed with, named as in the merged unit bsscript/GameFunctions_35f2f0.h
 // g_31dfb70: GUESS(low); the console log pointer, as named in the merged unit skyrim_shared/conditions/Script.h

@@ -9,7 +9,8 @@
 // SetFormResult345810, a_formID: GUESS(low); declared as in the merged unit bsscript/GameFunctions_353590.h; stores the form ID into the command result
 // Function1e0bf0, a_formType: GUESS(low); a test on a form type; which types it accepts is unverified
 // g_format183e4a8: GUESS(low); the format the console line is printed with
-// a_thisObj, a_result, selfID: GUESS(low)
+// a_thisObj: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the parameter name of Script::ParseParameters there
+// a_result, selfID: GUESS(low)
 // Script_tls_0x600, g_31dfb70: GUESS(low); declared as in the merged unit skyrim_shared/conditions/Script.h (the console-mode flag and the console log pointer)
 // TESForm, TESForm::formID, TESForm::formType: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through skyrim_shared/forms/TESForm.h
 // TESObjectREFR: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) EXE_RTTI; through skyrim_shared/refs/TESObjectREFR_2e6f30.h

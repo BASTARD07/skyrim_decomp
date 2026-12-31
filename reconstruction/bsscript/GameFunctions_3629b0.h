@@ -6,7 +6,7 @@
 // GameFunctions: GUESS(low); a static container for script command handlers; the original owner is unverified
 // GameFunctions::MarkForDelete: CRASHLOGGER_PDB(59818@2026.10.24); CrashLogger name without its old-build address suffix
 // SCRIPT_PARAMETER, ScriptData, ScriptLocals, Script: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the parameter types of SCRIPT_FUNCTION::Execute_t (RE/S/SCRIPT_FUNCTION.h)
-// a_thisObj: GUESS(low); named like the parameter of CommonLibSSE-NG's Script::ParseParameters; the other parameters are not read
+// a_thisObj: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the parameter name of Script::ParseParameters there
 // TESFile: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); only named as a result type
 // TESForm, TESObjectREFR, PlayerCharacter: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); only the members the compared code uses are declared
 // TESForm::formFlags, TESForm::SetDelete, a_set: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); formFlags at 0x10, SetDelete in vtable slot 0x23 (RE/T/TESForm.h)

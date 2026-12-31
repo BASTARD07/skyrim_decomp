@@ -4,7 +4,7 @@
 // GameFunctions: GUESS(low); a static container for script command handlers; the original owner is unverified
 // GameFunctions::GetDefaultOpen: CRASHLOGGER_PDB(59818@2026.10.24); CrashLogger name without its old-build address suffix
 // SCRIPT_PARAMETER, ScriptData, ScriptLocals, TESObjectREFR, Script: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the parameter types of SCRIPT_FUNCTION::Execute_t (RE/S/SCRIPT_FUNCTION.h)
-// a_thisObj: GUESS(low); named like the parameter of CommonLibSSE-NG's Script::ParseParameters; only it and the result are read
+// a_thisObj: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the parameter name of Script::ParseParameters there
 // a_result: GUESS(low); named after the parameter of CommonLibSSE-NG's SCRIPT_FUNCTION::Execute_t
 // g_format183e5c0: GUESS(low); the console message that prints the answer
 // Script_tls_0x600, g_31dfb70: GUESS(low); declared as in the merged unit skyrim_shared/conditions/Script.h (the console-mode flag and the console log pointer)
