@@ -41206,6 +41206,7 @@ integrated source (`docs/verification.md`, "Stale acceptances and delta reviews"
 | `unmapped/leaves/LeafAddress600c20` | `LeafAddress600c20::Address` (GUESS) | `sse-steam-1-7-104` / `0x600c20` / 8 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x600c20.json` | matched | family | open |
 | `unmapped/support/FreeFunction_600c30` | `Function600c30` (GUESS) | `sse-steam-1-7-104` / `0x600c30` / 111 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x600c30.json` | matched | full | - |
 | `unmapped/support/Holder600cb0_600cb0` | `Function600cb0` (GUESS) | `sse-steam-1-7-104` / `0x600cb0` / 167 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x600cb0.json` | matched | full | - |
+| `unmapped/support/Obj602010` | `Function602010` (GUESS) | `sse-steam-1-7-104` / `0x602010` / 476 | `msvc-19.16.27054-o2-root-includes` | `reports/sse-steam-1-7-104/0x602010.json` | matched | full | - |
 | `unmapped/support/FreeFunction_602200` | `Function602200` (GUESS) | `sse-steam-1-7-104` / `0x602200` / 422 | `msvc-19.16.27054-o2-reconstruction` | `reports/sse-steam-1-7-104/0x602200.json` | matched | full | - |
 | `unmapped/support/Obj6023b0` | `Function6023b0` (GUESS) | `sse-steam-1-7-104` / `0x6023b0` / 275 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x6023b0.json` | matched | full | - |
 | `unmapped/support/Obj6024d0` | `Function6024d0` (GUESS) | `sse-steam-1-7-104` / `0x6024d0` / 3 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x6024d0.json` | matched | full | - |
