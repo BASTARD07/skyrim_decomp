@@ -8,8 +8,7 @@
 // TempIDIterator_1d0240: GUESS(low) STANDIN
 // Iterator: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); through bscore/BSTScatterTable436e90.h
 // TESFile, TempIDMap1cf4c0, TempIDTable1cf4c0, kFileContext, kTempIDOwner, recordFlags, pOwnedTempIDMap, iOwnerFileCount: from skyrim_shared/forms/TESFile_1cf4c0.h, labelled there
-// AutoMemContext: from bscore/AutoMemContext.h, labelled there
-// HashKey: from bscore/BSTHashMap4b6800.h, labelled there
+// AutoMemContext, HashKey: from bscore/AutoMemContext.h and bscore/BSTHashMap4b6800.h, labelled there
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1412f0000_3_f4.cpp:544
 // FormID, ScatterEntry1e3350, pTable, pSentinel, uiSize, uiFree, pNext, key, value: from skyrim_shared/forms/TESForm_1e3350.h, labelled there
 // ReleaseTempIDs_1d0240, TempIDEntry_1d0240, Begin, End, Owner, owner, file, table, context, position, hash, first, current, limit: GUESS(low)
