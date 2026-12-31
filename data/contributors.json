@@ -160,8 +160,8 @@
       "strikes": 0,
       "auto_merge_eligible": true,
       "label": null,
-      "verified_matches": 498,
-      "matched_bytes": 176103
+      "verified_matches": 502,
+      "matched_bytes": 178447
     },
     "durakstoneeater": {
       "handle": "durakstoneeater",
@@ -286,8 +286,8 @@
       "strikes": 0,
       "auto_merge_eligible": true,
       "label": null,
-      "verified_matches": 4,
-      "matched_bytes": 1968
+      "verified_matches": 8,
+      "matched_bytes": 5017
     },
     "moreirapenna2": {
       "handle": "moreirapenna2",
@@ -376,8 +376,8 @@
       "strikes": 0,
       "auto_merge_eligible": true,
       "label": null,
-      "verified_matches": 13,
-      "matched_bytes": 1665
+      "verified_matches": 14,
+      "matched_bytes": 1999
     },
     "redwatchwanderer": {
       "handle": "redwatchwanderer",
@@ -601,8 +601,8 @@
       "strikes": 0,
       "auto_merge_eligible": true,
       "label": null,
-      "verified_matches": 4,
-      "matched_bytes": 971
+      "verified_matches": 50,
+      "matched_bytes": 9861
     },
     "yn1046": {
       "handle": "yn1046",
@@ -610,8 +610,8 @@
       "strikes": 0,
       "auto_merge_eligible": true,
       "label": null,
-      "verified_matches": 325,
-      "matched_bytes": 50866
+      "verified_matches": 329,
+      "matched_bytes": 52046
     }
   }
 }
