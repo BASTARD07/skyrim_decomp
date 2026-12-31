@@ -34,8 +34,8 @@
       "strikes": 0,
       "auto_merge_eligible": true,
       "label": null,
-      "verified_matches": 8723,
-      "matched_bytes": 758731
+      "verified_matches": 8725,
+      "matched_bytes": 758968
     },
     "bastard07": {
       "handle": "bastard07",
@@ -43,8 +43,8 @@
       "strikes": 0,
       "auto_merge_eligible": true,
       "label": null,
-      "verified_matches": 520,
-      "matched_bytes": 183650
+      "verified_matches": 572,
+      "matched_bytes": 217614
     },
     "bencorbin91": {
       "handle": "bencorbin91",
@@ -268,8 +268,8 @@
       "strikes": 0,
       "auto_merge_eligible": true,
       "label": null,
-      "verified_matches": 470,
-      "matched_bytes": 76669
+      "verified_matches": 475,
+      "matched_bytes": 79350
     },
     "maddsoap": {
       "handle": "maddsoap",
@@ -295,8 +295,8 @@
       "strikes": 0,
       "auto_merge_eligible": true,
       "label": null,
-      "verified_matches": 2282,
-      "matched_bytes": 300474
+      "verified_matches": 2311,
+      "matched_bytes": 307363
     },
     "orstedra": {
       "handle": "orstedra",
@@ -313,8 +313,8 @@
       "strikes": 0,
       "auto_merge_eligible": true,
       "label": null,
-      "verified_matches": 158,
-      "matched_bytes": 16480
+      "verified_matches": 159,
+      "matched_bytes": 16553
     },
     "paultony7": {
       "handle": "paultony7",
@@ -340,8 +340,8 @@
       "strikes": 0,
       "auto_merge_eligible": true,
       "label": null,
-      "verified_matches": 195,
-      "matched_bytes": 26016
+      "verified_matches": 196,
+      "matched_bytes": 27113
     },
     "profunctorial": {
       "handle": "profunctorial",
@@ -349,8 +349,8 @@
       "strikes": 0,
       "auto_merge_eligible": true,
       "label": null,
-      "verified_matches": 884,
-      "matched_bytes": 30883
+      "verified_matches": 886,
+      "matched_bytes": 32000
     },
     "re1010": {
       "handle": "re1010",
@@ -601,8 +601,8 @@
       "strikes": 0,
       "auto_merge_eligible": true,
       "label": null,
-      "verified_matches": 308,
-      "matched_bytes": 37588
+      "verified_matches": 322,
+      "matched_bytes": 48650
     }
   }
 }
