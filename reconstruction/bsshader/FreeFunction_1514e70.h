@@ -13,7 +13,8 @@
 // OccluderScene1514e70, portalGraph, g_shadowSceneNode20d68b0: GUESS(low) STANDIN; the main shadow scene node
 // MultiBound1514e70, data: GUESS(low) STANDIN; a view of BSMultiBound
 // cullResult, SetCullResult, a_result, a_output, unk00, unk10, unk14, unk20, unk44, unk48, a_bound: GUESS(low)
-// BSMBCullResult: from gamebryo/nimain/BSMultiBoundRoom_fce130.h, labelled there
+// BSMBCullResult: declared in gamebryo/nimain/BSMultiBoundRoom_fce130.h
+// NiColorA: CRASHLOGGER_PDB(59818@2026.10.24)
 // NiAVObject, NiObject, NiPoint3: declared in the included header
 #pragma once
 
@@ -52,7 +53,7 @@ public:
     virtual bool CompletelyWithinFrustum(const OccluderPlanes1514e70& a_planes) const;  // 2A
 
     // Caches the result of the culling test and copies its debug color to the caller. Defined with its only user, 0x1515000.
-    NiColorA& SetCullResult(BSMBCullResult a_result, NiColorA& a_output);
+    inline NiColorA& SetCullResult(BSMBCullResult a_result, NiColorA& a_output);
 
     BSMBCullResult cullResult;  // 10
 };
