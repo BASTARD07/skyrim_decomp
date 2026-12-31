@@ -1,5 +1,5 @@
 // Source exposure: mixed (local target observations; community declarations; permitted sibling game code).
-// Code origin: original declarations; sibling method name.
+// Code origin: declarations in the included skyrim/magic/ValueModifierEffect_5e7000.h, credited there; sibling method name.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // ValueModifierEffect::IsZeroDurationException: SIBLING(fo4-private@1b765c70, author-permission)
 // ValueModifierEffect, ValueModifierEffect::spell, ValueModifierEffect::flags: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)

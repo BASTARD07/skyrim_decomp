@@ -124,7 +124,7 @@ public:
 };
 
 template <class T>
-// noinline: own body at 0x240a90, instantiated in bscore/BSSimpleList_240a90.cpp; the image calls it out of line here
+// noinline: 0x2284d0 calls the body at 0x240a90, which the lists of pointers share; bscore/BSSimpleList_240a90.cpp compares it as the list of TESPackage*
 __declspec(noinline) void BSSimpleList<T>::AddTail(const T& a_item, BSSimpleList* (*a_create)(T, void*), void* a_data)
 {
     if (a_item) {

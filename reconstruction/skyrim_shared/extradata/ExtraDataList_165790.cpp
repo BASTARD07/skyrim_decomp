@@ -1,7 +1,7 @@
 // Source exposure: binary-analysis
 // Code origin: original; pinned-image observations, inferred ownership
 // Adapted bodies: none
-// ExtraDataList: GUESS(low) STANDIN; owner inferred from nearby named functions and body shape
+// ExtraDataList::Function165790: GUESS(low); owner inferred from nearby named functions and body shape
 // Function165790: GUESS(low); provisional member name
 // 0x165790 ExtraDataList::Function165790
 // CI hash: 0x165790 ?Function165790@ExtraDataList@@QEAAEXZ

@@ -26,7 +26,7 @@ class BSSimpleList;
 class InventoryEntryData
 {
 public:
-    InventoryEntryData() = default;  // The loading subclass initializes its own entry.
+    InventoryEntryData() = default;  // InventoryEntryData_23eb70 sets the members in its own constructor.
     InventoryEntryData(TESBoundObject* boundObject, std::int32_t count);  // compared: 0x227ef0
     InventoryEntryData(const InventoryEntryData& a_rhs);                  // compared: 0x227f70
     ~InventoryEntryData();  // callee at 0x228110

@@ -283,6 +283,7 @@ class EffectSetting :
 public:
     struct EffectSettingData
     {
+        // Returns bit 25 of flags.
         bool HasFlag25() const { return (flags >> 25) & 1; }
 
         std::uint32_t   flags;                  // 00
