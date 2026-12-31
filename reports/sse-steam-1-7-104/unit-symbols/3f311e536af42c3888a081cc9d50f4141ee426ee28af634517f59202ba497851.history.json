@@ -1,0 +1,14 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/3f311e536af42c3888a081cc9d50f4141ee426ee28af634517f59202ba497851.json",
+  "versions": [
+    {
+      "sha256": "3f311e536af42c3888a081cc9d50f4141ee426ee28af634517f59202ba497851",
+      "base": null,
+      "added": [
+        "?SetLand@TESObjectCELL@@QEAAXPEAVTESObjectLAND@@@Z",
+        "?g_memoryContext_tls_0x768@@3IA"
+      ]
+    }
+  ]
+}

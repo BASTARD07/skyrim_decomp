@@ -4,8 +4,10 @@
 // SPDX-License-Identifier: CC0-1.0
 // TESObjectCELL, TESForm: EXE_RTTI
 // NavMeshArray, navMeshes: CRASHLOGGER_PDB(59818@2026.10.24)
-// TESObjectCELL::ReplaceNavMeshArray, NavMeshArray::DetachMeshes, NavMeshList, ~NavMeshList, entries, capacity, count, unk0C, unk14, meshList, newArray, unk08, unk10, unk18, unk20: GUESS(low)
+// TESObjectCELL::ReplaceNavMeshArray, NavMeshArray::DetachMeshes, NavMeshList, ~NavMeshList, entries, capacity, count, unk0C, unk14, meshList, newArray: GUESS(low)
 #pragma once
+
+#include "TESObjectCELL_2bf630.h"
 
 #include <cstddef>
 #include <cstdint>
@@ -36,24 +38,3 @@ public:
     NavMeshList meshList;
 };
 static_assert(0x18 == sizeof(NavMeshArray), "the navmesh array takes 0x18 bytes");
-
-class TESForm
-{
-public:
-    virtual ~TESForm();
-
-    std::uint64_t unk08;
-    std::uint64_t unk10;
-    std::uint64_t unk18;
-};
-
-class TESObjectCELL : public TESForm
-{
-public:
-    void ReplaceNavMeshArray(NavMeshArray* newArray);
-
-    std::uint8_t unk20[0x60];
-    // 80
-    NavMeshArray* navMeshes;
-};
-static_assert(offsetof(TESObjectCELL, navMeshes) == 0x80, "the navmesh array pointer sits at 0x80");

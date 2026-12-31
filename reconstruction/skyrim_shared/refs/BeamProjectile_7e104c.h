@@ -1,25 +1,17 @@
-// Source exposure: binary-analysis (the pinned image listing).
+// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
+// Source exposure: mixed (the pinned image listing, community declarations, CrashLogger PDB names).
 // Code origin: original reconstruction from the pinned image listing.
 // BeamProjectile, Projectile, BSTEventSink: CRASHLOGGER_PDB(59818@2026.10.24)
-// unk08: GUESS(low)
+// BSProceduralGeomEvent: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 #pragma once
+
+#include "Projectile_7e1e60.h"
 
 #include <cstdint>
 
-class Projectile {
-public:
-    virtual ~Projectile() = default;
+class BSProceduralGeomEvent;
 
-    std::uint64_t unk08[59];
-};
-static_assert(sizeof(Projectile) == 0x1e0, "Projectile size must be 0x1e0");
-
-class BSTEventSink {
-public:
-    virtual ~BSTEventSink() = default;
-};
-
-class BeamProjectile : public Projectile, public BSTEventSink {
+class BeamProjectile : public Projectile, public BSTEventSink<BSProceduralGeomEvent> {
 public:
     BeamProjectile();
     ~BeamProjectile() override;

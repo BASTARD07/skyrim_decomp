@@ -15,7 +15,7 @@ void TES::MoveBufferedExteriorCell(TESObjectCELL* cell)
         if (cell == exteriorBuffer[slot]) {
             while (slot < last) {
                 TESObjectCELL* following = exteriorBuffer[slot + 1];
-                if (!following || following->cellState != TESObjectCELL::kAttachingState) {
+                if (!following || following->cellState != TESObjectCELL::kAttached) {
                     break;
                 }
                 exteriorBuffer[slot] = following;
