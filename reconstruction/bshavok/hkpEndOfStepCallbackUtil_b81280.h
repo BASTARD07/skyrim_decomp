@@ -5,6 +5,7 @@
 // isInActiveIslandsArray, activeMark: CRASHLOGGER_PDB(59818@2026.10.24)
 // PairOrder_b81280, getConstraintInstance, Unk01, Unk02, Unk03, Unk04, Unk05, Unk06, Unk07, Unk08, Unk09, Unk0A, Unk0B, Unk0C, Unk0D, Unk0E, Unk0F: GUESS(low)
 // getSimulationIsland, unk00, fireCallbacks, removeCollisions, removeAddedCollisions, mergeCollisions, g_timerEndOfStepCallbacks, a_removed, a_added, a_collisions, a_info, a_source: GUESS(low)
+// Body_b81110, Settings_b81110, Atom_b81110, bodyA, bodyB, unk38, settings, flags, unk10, atom: GUESS(low) STANDIN
 #pragma once
 
 #include <cstddef>
@@ -26,9 +27,23 @@ public:
     std::uint8_t activeMark : 2;              // 32, bit 2
 };
 
+struct Body_b81110;
+struct Atom_b81110;
+struct Settings_b81110
+{
+    std::uint8_t unk00[0x22];
+    std::uint8_t flags;
+};
+
 class hkpConstraintInstance
 {
 public:
+    std::uint8_t unk00[0x28];
+    Body_b81110* bodyA;
+    Body_b81110* bodyB;
+    std::uint8_t unk38[0x28];
+    Settings_b81110* settings;
+
     // The island of the first object, or of the second one when the first is fixed.
     hkpSimulationIsland* getSimulationIsland();  // callee at 0xb63a80, matched as ValueChecks::SelectValue_b63a80 in leaves/ValueChecks
 };
@@ -57,6 +72,9 @@ public:
     virtual void Unk0E();
     virtual void Unk0F();
     virtual hkpConstraintInstance* getConstraintInstance();  // 10
+
+    std::uint8_t unk10[0x58];
+    Atom_b81110* atom;
 
     void fireCallbacks(void* a_info, std::int32_t a_source);  // callee at 0xb81110
 };
