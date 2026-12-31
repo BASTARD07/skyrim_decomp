@@ -516,6 +516,13 @@ REFUSED_INCLUDE_EXIT = 4
 COMPARE_EXITS = (0, 1, REFUSED_INCLUDE_EXIT, COMPILE_FAILED_EXIT)
 
 
+def prefetch_command(config):
+    if not config.get('compare_prefetch', True):
+        return []
+    return [sys.executable, 'tools/verifier/compare_batch.py', '--deadline',
+            str(config.get('compare_prefetch_wait', 1800))]
+
+
 def last_attempt(task):
     """The folder of the task's newest attempt, or None."""
     return max((Path(task) / 'attempts').glob('[0-9]*'), default=None)
@@ -7072,7 +7079,8 @@ class Bot:
         sources and otherwise compiles on the ordinary host, so a down or failing runner costs nothing
         but the probe. The runner is never waited for.
         """
-        if not self.config.get('compare_prefetch', True) or not tasks:
+        command = prefetch_command(self.config)
+        if not command or not tasks:
             return
         heartbeat = contextlib.nullcontext()
         if progress:
@@ -7092,8 +7100,7 @@ class Bot:
             heartbeat = progress.heartbeat(tick=update)
         try:
             with heartbeat:
-                done = self.run([sys.executable, 'tools/verifier/compare_batch.py', '--deadline',
-                                 str(self.config.get('compare_prefetch_wait', 1800)), *map(str, tasks)],
+                done = self.run([*command, *map(str, tasks)],
                                 cwd=self.tree, check=False, timeout=self.config['compare_timeout'])
             if progress:
                 update()
@@ -7295,20 +7302,23 @@ class Bot:
                 (task / 'bind-hints.json').write_text(json.dumps(hints, indent=1) + '\n')
                 if any(STATIC_HELPER.fullmatch(name) for name in hints):
                     static_tasks.add(task)
-        pending, reused = reuse_compares.prepare(self.tree, tasks, self.earlier_tasks(tag, comparisons=True), image)
+        command = [sys.executable, 'tools/verifier/attempt']
+        flags = ['--agent', 'tools/pr_bot.py', '--no-advisory']
+        # A replay can pin a tree whose verifier predates the optional recompare path.
+        script = self.tree / command[1]
+        if script.is_file() and b'--reuse-local-object' in script.read_bytes():
+            flags.append('--reuse-local-object')
+        invocation = [command, flags, prefetch_command(self.config), self.config['compare_timeout']]
+        pending, reused = reuse_compares.prepare(self.tree, tasks, self.earlier_tasks(tag, comparisons=True),
+                                                image, invocation)
         print(f'{stamp()} compare: {len(reused)} of {len(tasks)} unit(s) reused', flush=True)
         # Each worker loads its own image. Release the export's copy and parsed tables before they overlap.
         del image, facts
         # Units are independent (each task directory has its own lock), and a PR near the function cap has
         # hundreds of them: one after another they outlast the head's chance to stay unchanged.
-        # A replay can pin a tree whose verifier predates the optional recompare path.
-        script = self.tree / 'tools/verifier/attempt'
-        reuse = ['--reuse-local-object'] if script.is_file() and b'--reuse-local-object' in script.read_bytes() else []
-
         def attempt_once(task):
             try:
-                return self.run([sys.executable, 'tools/verifier/attempt', task, '--agent', 'tools/pr_bot.py',
-                                 '--no-advisory', *reuse],
+                return self.run([*command, task, *flags],
                                 cwd=self.tree, check=False, timeout=self.config['compare_timeout'])
             except subprocess.TimeoutExpired:
                 raise HostFailure(f'verifier host timed out ({tid_of(task)})')
