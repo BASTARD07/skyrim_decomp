@@ -12,7 +12,7 @@
 // Adapted bodies: CollectTerrainBones::Append in the header follows the Add routines in bscore/BSScrapArray.h and bscore/BSTArray_3aa130.h.
 // GetModifier, a_system, a_name, item, element, modifier, particles, system, update, skin, data, count, items, current, parent: GUESS(low)
 // RequestModel2: CRASHLOGGER_PDB(59818@2026.10.24); the overload for a path, as in bssystem/ArgsType.h
-// RequestModelByID, status, result, source, handle, fileID, loaded, cloning, visitor: GUESS(low)
+// RequestModelByID, ReadModel, a_entry, a_source, status, result, source, handle, fileID, loaded, cloning, visitor: GUESS(low)
 #include "BSTerrainEffect_4b7ee0.h"
 
 // Find the modifier whose interned name matches the requested name.
@@ -83,12 +83,24 @@ static inline std::int32_t RequestModelByID(const BSResource::ID& a_id, ModelHan
         &owner->database, nullptr, a_id, &a_handle, false, &a_args, BSResource::Function20b970));
 }
 
-// NOTE: original reads the ID before checking status. On a miss, Acquire (0x20bd20)
-// writes a separate output and the call that fills the handle (0x20b970) never runs.
-// I traced that path in the pinned build from the empty handle to the unguarded read.
-// The full local comparison covers all 566 bytes, including both calls. Returning early
-// on an empty handle gives 580 bytes, and returning on error gives 556. Neither matches.
-// Whether a caller can reach this read with a missing ID is unknown.
+// Copy the entry's ID and replace the caller's model only if the data is available.
+static inline void ReadModel(const ModelEntry& a_entry, BSResource::ID& a_id, NiPointer<NiAVObject>& a_source)
+{
+    a_id.dir = a_entry.id.dir;
+    const std::uint64_t fileID = a_entry.id.FileKey();
+    a_id.file = static_cast<std::uint32_t>(fileID);
+    a_id.ext = static_cast<std::uint32_t>(fileID >> 32);
+
+    const auto& loaded = a_entry.data;
+    if (loaded) {
+        a_source = loaded;
+    }
+}
+
+// NOTE: original reads the model ID before checking the request status.
+// ModelHandle starts with a null entry (bssystem/ModelHandle_5e0220.h).
+// RequestEntry leaves it unchanged on a miss, so a missing ID would cause
+// a null dereference. Whether a caller can supply a missing ID is unknown.
 // Clone the requested model and collect the bones the terrain effect will adjust.
 bool BSTerrainEffect::InitializeModel(const char* a_path)
 {
@@ -99,16 +111,7 @@ bool BSTerrainEffect::InitializeModel(const char* a_path)
         RequestModel2(a_path, handle, BSModelDB::ArgsType()) :
         RequestModelByID(modelID, handle, BSModelDB::ArgsType());
 
-    modelID.dir = handle.entry->id.dir;
-    const std::uint64_t fileID = handle.entry->id.FileKey();
-    modelID.file = static_cast<std::uint32_t>(fileID);
-    modelID.ext = static_cast<std::uint32_t>(fileID >> 32);
-
-    const auto& loaded = handle.entry->data;
-    if (loaded) {
-        source = loaded;
-    }
-
+    ReadModel(*handle.entry, modelID, source);
     if (status == 0 && source.get()) {
         NiCloningProcess cloning;
         model = static_cast<NiAVObject*>(source->NiObject::Clone(cloning));

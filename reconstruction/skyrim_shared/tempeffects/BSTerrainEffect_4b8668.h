@@ -4,8 +4,7 @@
 // BSTerrainEffect, bhkWorld: EXE_RTTI
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // GetType, orientation, unk54, physicsWorld, unkAC, followNode: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// BSTempEffect: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); existing base of the terrain effect in this header, shared by its constructor, destructor thunk, getter and loader
-// BSTempEffect::BSTempEffect, BSTempEffect::~BSTempEffect: OBSERVED; BSTerrainEffect at 0x4b6ec0 calls the constructor at 0x4a9860 and uses the destructor at 0x4a98e0 for cleanup
+// BSTempEffect: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); existing base of the terrain effect in this header, shared by its destructor thunk, getter and loader
 // PositionPlayerEvent, ProcessEvent, a_event, a_eventSource: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // BSTerrainEffect::dtor, lifetime, pad14, cell, age, initialized, pad25, pad26, effectID, pad2C, TESObjectCELL: CRASHLOGGER_PDB(59818@2026.10.24)
 // SPDX-License-Identifier: GPL-3.0-or-later (powerof3/CommonLibSSE declarations; full text: licenses/CommonLibSSE-GPL-3.0.txt)
@@ -15,7 +14,7 @@
 // BSTerrainEffect::model: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); the constructor's member name
 // InitializeModel: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); name only, from its declaration in BSTerrainEffect_4b76f0.h
 // BSTerrainEffect::BSTerrainEffect: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
-// position, physicsGroup, a_cell, a_lifetime, a_path, a_bone, kInitialBoneRotation: GUESS(low)
+// position, physicsGroup, a_path, a_bone, kInitialBoneRotation: GUESS(low)
 // NiPoint3, NiMatrix3, NiQuaternion, NiAVObject, BSResource::ID, SceneObjectRef, NiPointer, BSTEventSink: from the included headers, labelled there
 // BSTArray, BSTArrayHeapAllocator, BSTArrayAllocatorFunctor, Reserve, AddUninitialized, capacity, data, kNoRoom: from bscore/BSScrapArray.h, labelled there
 #pragma once
@@ -36,11 +35,6 @@ class PositionPlayerEvent;
 class BSTempEffect : public NiObject
 {
 public:
-    // Keep default construction for the empty derived constructor. The constructor at 0x4b6ec0 passes both arguments.
-    BSTempEffect() = default;
-    BSTempEffect(TESObjectCELL* a_cell, float a_lifetime);
-    ~BSTempEffect() override;
-
     float          lifetime;     // 10
     std::uint32_t  pad14;        // 14
     TESObjectCELL* cell;         // 18
