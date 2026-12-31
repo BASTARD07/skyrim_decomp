@@ -13,7 +13,7 @@
 bool BGSMultiTechniqueAttach::Func2(BSAttachTechniques::AttachTechniqueInput& a_input)
 {
     DetachPolicy     policy;
-    ActionPolicy&    action = policy;
+    ActionPolicy&    action = policy;  // guess: the original hands the policy on by its interface, as the merged techniques do
     AttachedObjects* objects = nullptr;
     bool             detached = false;
     if (attached.Lookup(a_input.attachedArt, objects)) {

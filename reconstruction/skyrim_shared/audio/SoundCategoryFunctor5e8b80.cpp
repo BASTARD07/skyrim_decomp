@@ -5,12 +5,13 @@
 // 0x5e8b80 Function5e8b80
 // CI hash: 0x5e8b80 ?Function5e8b80@@YAXXZ
 // Adapted bodies: SoundCategoryFunctor5e8b80::operator() from SoundCategoryFunctor5eade0::operator() (0x5eade0, compared in skyrim_shared/audio/SoundCategoryFunctor5eade0.cpp)
-// Difference, SquaredDistance, kFullVolume, actor, functor, guard, handle, entry, volume, isNear, unused, way, a_x, a_y, a_z, a_first, a_second: GUESS(low)
+// Difference, SquaredDistance, kIdleAttenuation, actor, functor, guard, handle, entry, attenuation, isNear, way, a_x, a_y, a_z, a_first, a_second: GUESS(low)
 #include "SoundCategoryFunctor5e8b80.h"
 
 namespace
 {
-    constexpr std::uint16_t kFullVolume = 100;
+    // guess: how much the far sounds are weakened while no actor with a sound is near.
+    constexpr std::uint16_t kIdleAttenuation = 100;
 
     // The way from one point to another.
     struct Difference : public NiPoint3
@@ -48,7 +49,7 @@ inline void SoundCategoryFunctor5e8b80::operator()(const ActorSoundEntry5e8b80& 
 }
 
 // Sorts the listed sounds into near and far ones. When the first actor comes near or the last one leaves, the category of the far
-// sounds changes its volume.
+// sounds gets another attenuation.
 void Function5e8b80()
 {
     const NiPoint3*            center = BSAudioManager::GetSingleton()->GetListenerPosition();
@@ -58,11 +59,11 @@ void Function5e8b80()
     for (const ActorSoundEntry5e8b80& entry : g_actorSounds3211a08) {
         functor(entry);
     }
-    const bool isNear = functor.nearCount != 0;
+    const bool isNear = functor.HasNear();
     if (g_actorNear32119e1 != isNear) {
         SoundCategoryHandle handle(&g_nonDialogSubCategory20b4c10);
-        const std::uint16_t volume = functor.nearCount != 0 ? Functioncd48c0(g_quietVolume20b4b38) : kFullVolume;
-        handle.Functioncd4a70(volume, BSAudioUtil::ClampFadeTimeSeconds(g_fadeSeconds20b4b80));
+        const std::uint16_t attenuation = functor.HasNear() ? Functioncd48c0(g_quietVolume20b4b38) : kIdleAttenuation;
+        handle.Functioncd4a70(attenuation, BSAudioUtil::ClampFadeTimeSeconds(g_fadeSeconds20b4b80));
     }
     g_actorNear32119e1 = isNear;
 }
