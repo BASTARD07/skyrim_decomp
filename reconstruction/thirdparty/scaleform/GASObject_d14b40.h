@@ -84,7 +84,9 @@ public:
         kString = 5,
     };
 
+    // Creates an undefined value.
     GASValue() : type(kUndefined) {}
+    // Creates a string value that holds a reference to the string.
     explicit GASValue(const ASConstString& a_string) : type(kString), stringNode(a_string.node) { ++stringNode->refCount; }
     GASValue(const GASValue& a_source);  // callee at 0xd0b700
     ~GASValue();                         // callee at 0xd0be30
@@ -144,7 +146,9 @@ public:
     virtual void Unk_01();       // 01
     virtual ~GRefCountBaseGC();  // 02
 
+    // Takes one counted reference.
     void AddRef() { refCount = (refCount + 1) & 0x8FFFFFFF; }
+    // Releases one counted reference and finalizes the object when the count remains in range.
     void Release()
     {
         if (refCount & kCountMask) {
@@ -187,7 +191,9 @@ public:
     static constexpr std::uint8_t kBorrowedScope = 0x01;
     static constexpr std::uint8_t kBorrowedFunction = 0x02;
 
+    // Creates a reference to a function, or an empty reference.
     FunctionReference(GASObject* a_function = nullptr) { Init(a_function); }
+    // Points at a function and takes a known reference to it.
     void Init(GASObject* a_function, std::uint8_t a_flags = 0)
     {
         flags = a_flags;
@@ -197,7 +203,7 @@ public:
         }
         scope = nullptr;
     }
-    // __forceinline: the compared Watch body contains the expanded release and does not call an out-of-line destructor.
+    // __forceinline: guess: a hot, small reference cleanup that the library keeps inline at scope exit.
     __forceinline ~FunctionReference()
     {
         if (!(flags & kBorrowedFunction) && function) {
@@ -223,7 +229,9 @@ static_assert(sizeof(FunctionReference) == 0x18, "FunctionReference size");
 // A place found in a watch table, or nothing.
 struct WatchIterator
 {
+    // Creates an iterator that has found nothing.
     WatchIterator() : hash(nullptr), index(0) {}
+    // Points an iterator at one place in a table.
     WatchIterator(WatchTable* a_hash, std::int64_t a_index) : hash(a_hash), index(a_index) {}
     bool IsEnd() const;
 
@@ -264,6 +272,7 @@ public:
 
     struct NodeRef
     {
+        // Names a key and its value.
         NodeRef(const ASConstString& a_key, const Value& a_value) : first(&a_key), second(&a_value) {}
 
         const ASConstString* first;   // 00
@@ -272,10 +281,12 @@ public:
 
     std::int64_t FindIndex(const ASConstString& a_name) const;  // callee at 0xd10d30
     std::int64_t FindIndex(const NoCaseKey& a_key) const;       // callee at 0xd10b50
-    Value*       FindValue(const ASConstString& a_name, bool a_direct);  // callee at 0xd127d0
+    // Finds a value in a table, or null when the lookup has no match.
+    static Value* FindValue(WatchTable* a_table, const ASConstString& a_name, bool a_direct);  // callee at 0xd127d0
     // Adds a node; the first pointer is the address of the table set that owns the allocation.
     void         Add(void* a_memAddr, const NodeRef& a_nodeRef, std::uint64_t a_hash);  // callee at 0xd10790
 
+    // Finds the place of a key.
     template <class K>
     WatchIterator FindAlt(const K& a_key)
     {
@@ -286,8 +297,10 @@ public:
         return WatchIterator();
     }
 
+    // Finds the place of a name, telling names apart by case.
     WatchIterator FindCaseSensitive(const ASConstString& a_name) { return FindAlt(a_name); }
 
+    // Finds the place of a name without regard to case, resolving its lower-case twin first when needed.
     WatchIterator FindCaseInsensitive(const ASConstString& a_name)
     {
         const NoCaseKey key{&a_name};
@@ -297,6 +310,7 @@ public:
         return FindAlt(key);
     }
 
+    // Finds the place of a name using the requested case rule.
     WatchIterator Find(const ASConstString& a_name, bool a_caseSensitive)
     {
         return a_caseSensitive ? FindCaseSensitive(a_name) : FindCaseInsensitive(a_name);
@@ -354,6 +368,7 @@ public:
     void EnterPage();  // callee at 0xcf6b80
     void LeavePage();  // callee at 0xcf69d0
 
+    // Makes room for the next value and returns its place.
     T* Push()
     {
         ++current;
@@ -363,6 +378,7 @@ public:
         return current;
     }
 
+    // Destroys the top value and moves back one place.
     void Pop()
     {
         current->~T();
@@ -372,6 +388,7 @@ public:
         }
     }
 
+    // Destroys the top values.
     void PopItems(std::uint32_t a_count)
     {
         for (; a_count != 0; --a_count) {
@@ -379,8 +396,10 @@ public:
         }
     }
 
+    // Copies a value onto the top of the stack.
     void PushCopy(const T& a_item) { new (Push()) T(a_item); }
 
+    // The index of the top of the stack among all pages.
     std::uint32_t TopIndex() const
     {
         return (static_cast<std::uint32_t>(pageArray.size) - 1) * static_cast<std::uint32_t>(kPageItems) +
@@ -412,6 +431,7 @@ static_assert(offsetof(GASEnvironment, version) == 0xF8, "GASEnvironment::versio
 class ScriptCallBase
 {
 public:
+    // Destroys the base of a script call frame.
     virtual ~ScriptCallBase() {}
 };
 
@@ -419,6 +439,7 @@ public:
 class ScriptCall : public ScriptCallBase
 {
 public:
+    // Sets up a script call frame for a result, a receiver and a number of arguments.
     ScriptCall(GASValue* a_result, GASObjectInterface* a_thisObject, GASEnvironment* a_env, std::uint32_t a_argCount, std::uint32_t a_firstArg)
         : result(a_result), thisObject(a_thisObject), environment(a_env), argCount(a_argCount), firstArg(a_firstArg)
     {

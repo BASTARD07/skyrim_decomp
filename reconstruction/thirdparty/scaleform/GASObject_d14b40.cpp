@@ -41,9 +41,8 @@ bool GASObject::Functiond135f0(GASEnvironment* a_env, const ASConstString& a_nam
     interface.GetMemberRaw(a_env, a_name, &oldValue);
 
     GASValue result;
-    const WatchTable::Value* watch = interface.watchTable->FindValue(a_name, a_env->version > 6);
-    // NOTE: original checks the environment and the watch table again after the lookup.
-    if (!watch || !a_env || !interface.watchTable) {
+    const WatchTable::Value* watch = WatchTable::FindValue(interface.watchTable, a_name, a_env->version > 6);
+    if (!watch || !interface.watchTable) {
         return false;
     }
 
