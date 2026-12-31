@@ -1,6 +1,7 @@
 // Source exposure: mixed (the pinned image listing; the image's run-time type information; the declarations of the merged unit unmapped/support/BSUserContent, which draw on community headers and the image's run-time type information; the included headers bscore/BSString_10d710.h and bscore/BSTArray_ce0a20.h, which draw on sibling game-code names and bodies, 2013 map names, CrashLogger PDB names and community headers, labelled there).
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Code origin: the classes and their members are those of the merged unit unmapped/support/BSUserContent, written with the string and the array of this folder; TextPairKey, TextPairEntry, UserContentTail, the two classes that are only named and the copy constructor are written from the pinned image listing; the element types of the arrays at 1B0, 1C8 and 228 are guesses from the way that listing copies the arrays; the copies of the arrays and strings that it runs are adapted bodies.
+// ContentRecord125cf90, a_record: GUESS(low); as in the merged unmapped/support/BSUserContent_125cf90.h
 // BSPlatform::BSUserContent: EXE_RTTI; an object made by the function at 0x584ba0 has the virtual functions of this class (0x18f0928) and copies of the members of its argument, so the function is the copy constructor
 // BSPlatform::NumberedText, BSPlatform::TextPair, BSPlatform::TextPairKey, BSPlatform::TextPairEntry, BSPlatform::UserContentTail, BSPlatform::ContentObject1B0, BSPlatform::ContentObject228, number, text, first, second, unk00, unk01, unk04, unk08, unk18, unk28, unk30, unk38, unk40, unk48, a_other: GUESS(low)
 // unk58, unk68, unk78, unk88, unk98, unkB0, unkC0, unkC8, unkD0, unkF8, unk100, unk101, unk102, unk103, unk104, unk105, unk106, unk107, unk108, unk109, unk10A, unk10B, unk10C, unk10D, unk10E, unk10F, unk110, unk111, unk112, unk114, unk118, unk120, unk130, unk140, unk148, unk150, unk170, unk178, unk180, unk188, unk190, unk1A0, unk1B0, unk1C8, unk1E0, unk1F8, unk210, unk228, unk240, unk258: GUESS(low) STANDIN; members of BSUserContent: types and offsets come from its copy constructor, copy assignment and destructor, the meanings are unknown
@@ -23,6 +24,8 @@
 
 // User content for the units bscore/BSTArray_*.cpp that store it in an array. The merged unit unmapped/support/BSUserContent has the same
 // classes, but its header brings another BSTArray.
+struct ContentRecord125cf90;
+
 namespace BSPlatform
 {
     // A number and a text.
@@ -88,6 +91,7 @@ namespace BSPlatform
     {
     public:
         BSUserContent(const BSUserContent& a_other);  // compared: 0x584ba0
+        explicit BSUserContent(const ::ContentRecord125cf90& a_record);  // callee at 0x125cf90, declared only
         virtual ~BSUserContent();                     // declared only
         BSUserContent& operator=(const BSUserContent& a_other);  // callee at 0x125f640, declared only
 
