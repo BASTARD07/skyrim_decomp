@@ -7,7 +7,7 @@
 // CI hash: 0x96a860 ?Function96a860@Obj96a860@@SAXPEBVBGSHeadPart@@@Z
 #include "Obj96a860.h"
 
-// Request the model and three auxiliary resources. Both completed and pending requests retain their handles.
+// Request the model and three auxiliary resources. Keep handles for completed and pending requests when the lists have space.
 void Obj96a860::Function96a860(const BGSHeadPart* source)
 {
     if (!source) {
