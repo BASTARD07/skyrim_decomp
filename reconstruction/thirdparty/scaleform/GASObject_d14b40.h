@@ -1,11 +1,11 @@
 // Source exposure: mixed (the pinned image listing; CommonLibSSE-NG declarations labelled below).
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// GASObjectInterface, GASObjectInterface::~GASObjectInterface, GFxASCharacter, GASObjectInterface::__proto__, GASObjectInterface::Set__proto__, GASObjectInterface::GASObjectInterface_01, GASObjectInterface::GASObjectInterface_05, GASObjectInterface::GASObjectInterface_06, GASObjectInterface::GASObjectInterface_07, GASObjectInterface::GASObjectInterface_08, GASObjectInterface::GASObjectInterface_09, GASObjectInterface::GASObjectInterface_0A, GASObjectInterface::GASObjectInterface_0B, GASObjectInterface::GASObjectInterface_0C, GASObjectInterface::GASObjectInterface_0E, GASObjectInterface::GASObjectInterface_0F, GASObjectInterface::GASObjectInterface_10, GASObjectInterface::GASObjectInterface_11, GASObjectInterface::GASObjectInterface_12, GRefCountBaseGC, GRefCountBaseGC::Unk_00, GRefCountBaseGC::Unk_01, GRefCountBaseGC::~GRefCountBaseGC, GASStringContext, GASStringContext::globalContext, GASStringContext::version, GASGlobalContext, GASGlobalContext::heap, GMemoryHeap::Alloc, GASEnvironment, GASEnvironment::version: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// GASObjectInterface, GASObjectInterface::~GASObjectInterface, GFxASCharacter, GMemoryHeap, GASObjectInterface::__proto__, GASObjectInterface::Set__proto__, GASObjectInterface::GASObjectInterface_01, GASObjectInterface::GASObjectInterface_05, GASObjectInterface::GASObjectInterface_06, GASObjectInterface::GASObjectInterface_07, GASObjectInterface::GASObjectInterface_08, GASObjectInterface::GASObjectInterface_09, GASObjectInterface::GASObjectInterface_0A, GASObjectInterface::GASObjectInterface_0B, GASObjectInterface::GASObjectInterface_0C, GASObjectInterface::GASObjectInterface_0E, GASObjectInterface::GASObjectInterface_0F, GASObjectInterface::GASObjectInterface_10, GASObjectInterface::GASObjectInterface_11, GASObjectInterface::GASObjectInterface_12, GRefCountBaseGC, GRefCountBaseGC::Unk_00, GRefCountBaseGC::Unk_01, GRefCountBaseGC::~GRefCountBaseGC, GASStringContext, GASStringContext::globalContext, GASStringContext::version, GASGlobalContext, GASGlobalContext::heap, GMemoryHeap::Alloc, GASEnvironment, GASEnvironment::version: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // GASObjectInterface::GetObjectType, GASObjectInterface::GetMemberRaw, GASObjectInterface::SetMemberRaw, GASObjectInterface::Watch, GASObjectInterface::Unwatch, GASObject::GetCharacter, GASObject::Slot03, GASObject::Slot04, GASObject::Slot05, GASObject::Slot06, GASObject::Slot08, FunctionObject::Invoke, FunctionObject::Slot09: GUESS(low)
 // GASObject, GASObjectInterface::unk08, GRefCountBaseGC::unk08, GRefCountBaseGC::refCount, GRefCountBaseGC::unk18: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// GASObjectInterface::unk18, GASObjectInterface::watchTable, GASObjectInterface::unk40, GRefCountBaseGC::AddRef, GRefCountBaseGC::Release, GRefCountBaseGC::ReleaseInternal, GASStringNode, GASStringNode::lowercase, GASStringNode::refCount, GASStringNode::flagsAndHash, GASStringNode::ResolveLowercase, ASConstString, GASValue, GASValue::type, GASValue::stringNode, GASValue::GASValue, GASValue::operator=, GASValue::GASValue(const GASValue&), GASValue::~GASValue, FunctionReference, FunctionReference::Init, FunctionReference::function, FunctionReference::scope, FunctionReference::flags, FunctionReference::operator=, FunctionReference::~FunctionReference, FunctionReference::Invoke, WatchIterator, WatchIterator::hash, WatchIterator::index, WatchIterator::IsEnd, WatchTable, WatchTable::table, WatchTable::Value, WatchTable::Entry, WatchTable::TableData, WatchTable::NodeRef, WatchTable::NoCaseKey, WatchTable::FindIndex, WatchTable::FindValue, WatchTable::Add, WatchTable::FindAlt, WatchTable::FindCaseSensitive, WatchTable::FindCaseInsensitive, WatchTable::Find, ScriptCall, ScriptCallBase, ScriptCallBase::~ScriptCallBase, ScriptCall::ScriptCall, ScriptCall::result, ScriptCall::thisObject, ScriptCall::function, ScriptCall::environment, ScriptCall::argCount, ScriptCall::firstArg, ScriptCall::~ScriptCall, GFxASCharacter::refCount, GFxASCharacter::interface, GFxASCharacter::Release, GASEnvironment::stack, PagedStack, PagedStack::current, PagedStack::pageStart, PagedStack::pageEnd, PagedStack::previousTop, PagedStack::pageArray, PagedStack::freePages, StackPageArray, StackPageArray::data, StackPageArray::size, StackPageArray::capacity, PagedStack::Push, PagedStack::Pop, PagedStack::PopItems, PagedStack::TopIndex, PagedStack::EnterPage, PagedStack::LeavePage, PagedStack::PushCopy: GUESS(low) STANDIN
-// GASObject::Functiond135f0, InitializeWatchTable, a_context, a_name, a_function, a_userData, a_env, a_value, a_result: GUESS(low)
+// GASObjectInterface::unk18, GASObjectInterface::watchTable, GASObjectInterface::unk40, GRefCountBaseGC::AddRef, GRefCountBaseGC::Release, GRefCountBaseGC::ReleaseInternal, GASStringNode, GASStringNode::text, GASStringNode::lowercase, GASStringNode::refCount, GASStringNode::flagsAndHash, GASStringNode::length, GASStringNode::ResolveLowercase, ASConstString, GASValue, GASValue::type, GASValue::stringNode, GASValue::GASValue, GASValue::operator=, GASValue::GASValue(const GASValue&), GASValue::~GASValue, FunctionReference, FunctionReference::Init, FunctionReference::function, FunctionReference::scope, FunctionReference::flags, FunctionReference::operator=, FunctionReference::~FunctionReference, FunctionReference::Invoke, WatchIterator, WatchIterator::hash, WatchIterator::index, WatchIterator::IsEnd, WatchTable, WatchTable::table, WatchTable::Value, WatchTable::Entry, WatchTable::TableData, WatchTable::NodeRef, WatchTable::NoCaseKey, WatchTable::FindIndex, WatchTable::FindValue, WatchTable::Add, WatchTable::FindAlt, WatchTable::FindCaseSensitive, WatchTable::FindCaseInsensitive, WatchTable::Find, ScriptCall, ScriptCallBase, ScriptCallBase::~ScriptCallBase, ScriptCall::ScriptCall, ScriptCall::result, ScriptCall::thisObject, ScriptCall::function, ScriptCall::environment, ScriptCall::argCount, ScriptCall::firstArg, ScriptCall::~ScriptCall, GFxASCharacter::refCount, GFxASCharacter::interface, GFxASCharacter::Release, GASEnvironment::stack, PagedStack, PagedStack::current, PagedStack::pageStart, PagedStack::pageEnd, PagedStack::previousTop, PagedStack::pageArray, PagedStack::freePages, StackPageArray, StackPageArray::data, StackPageArray::size, StackPageArray::capacity, PagedStack::Push, PagedStack::Pop, PagedStack::PopItems, PagedStack::TopIndex, PagedStack::EnterPage, PagedStack::LeavePage, PagedStack::PushCopy: GUESS(low) STANDIN
+// GASObject::Functiond135f0, GASObject::interface, InitializeWatchTable, WatchTable::ScopeCleanup, WatchTable::ScopeCleanup::~ScopeCleanup, WatchTable::defaultTable, GASValue::Type, GASValue::kUndefined, GASValue::kString, GASValue::propertyFlags, GASValue::unk02, GASValue::unk10, GASValue::unk18, GRefCountBaseGC::kCountMask, FunctionReference::kBorrowedScope, FunctionReference::kBorrowedFunction, GMemoryHeap::~GMemoryHeap, GMemoryHeap::Slot01, GMemoryHeap::Slot02, GMemoryHeap::Slot03, GMemoryHeap::Slot04, GMemoryHeap::Slot05, GMemoryHeap::Slot06, GMemoryHeap::Slot07, GMemoryHeap::Slot08, GMemoryHeap::Slot09, a_context, a_name, a_function, a_userData, a_env, a_value, a_result: GUESS(low)
 #pragma once
 
 #include <cstddef>
@@ -184,7 +184,7 @@ static_assert(offsetof(GASObject, interface) == 0x20, "GASObject::interface offs
 static_assert(offsetof(GASObject, interface) + offsetof(GASObjectInterface, watchTable) == 0x58, "GASObject::watchTable offset");
 static_assert(sizeof(GASObject) == 0x68, "GASObject size");
 
-// A function together with the object that holds its variables.
+// A function together with the object that holds its variables; its owning value releases the scope.
 class FunctionReference
 {
 public:
@@ -203,17 +203,13 @@ public:
         }
         scope = nullptr;
     }
-    // hot path: the small watched-reference cleanup is inlined at each scope exit.
-    __forceinline ~FunctionReference()
+    // Releases the function reference and clears its pointer.
+    ~FunctionReference()
     {
         if (!(flags & kBorrowedFunction) && function) {
             function->Release();
         }
         function = nullptr;
-        if (!(flags & kBorrowedScope) && scope) {
-            scope->Release();
-        }
-        scope = nullptr;
     }
 
     void Invoke(const ScriptCall& a_call, const char* a_name = nullptr) const;
@@ -243,7 +239,23 @@ struct WatchIterator
 class WatchTable
 {
 public:
-    struct Value
+    struct Value;
+
+    // Releases the scope reference of a watched value after its members have been destroyed.
+    struct ScopeCleanup
+    {
+        // Releases the scope reference and clears its pointer.
+        ~ScopeCleanup()
+        {
+            Value* value = static_cast<Value*>(this);
+            if (!(value->function.flags & FunctionReference::kBorrowedScope) && value->function.scope) {
+                value->function.scope->Release();
+            }
+            value->function.scope = nullptr;
+        }
+    };
+
+    struct Value : ScopeCleanup
     {
         FunctionReference function;  // 00
         GASValue          userData;  // 18
@@ -281,9 +293,9 @@ public:
 
     std::int64_t FindIndex(const ASConstString& a_name) const;  // callee at 0xd10d30
     std::int64_t FindIndex(const NoCaseKey& a_key) const;       // callee at 0xd10b50
-    // Finds a matching value; a null table searches the default watch table.
+    // Finds a matching value; a null table searches defaultTable.
     static Value* FindValue(WatchTable* a_table, const ASConstString& a_name, bool a_direct);  // callee at 0xd127d0
-    // Adds a node; the first pointer is the address of the table set that owns the allocation.
+    // Adds a node; the first pointer is the allocation address used when the table grows.
     void         Add(void* a_memAddr, const NodeRef& a_nodeRef, std::uint64_t a_hash);  // callee at 0xd10790
 
     // Finds the place of a key.
@@ -317,6 +329,9 @@ public:
     }
 
     TableData* table;  // 00
+
+    // The table used by a lookup when no table is given.
+    static WatchTable defaultTable;
 };
 static_assert(sizeof(WatchTable) == 8, "WatchTable size");
 
