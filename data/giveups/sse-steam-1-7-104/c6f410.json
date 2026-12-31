@@ -18,6 +18,22 @@
       "best_code": {
         "kind": "none"
       }
+    },
+    {
+      "category": "register-schedule",
+      "tried": [
+        "45 forms: locals, wrappers of the map, references, the store in both branches"
+      ],
+      "still_differs": "one saved register for the text pointer",
+      "suspected_cause": "not known",
+      "best_similarity": 97.0,
+      "similarity_basis": "share of equal instructions in a local variant checker",
+      "model": "claude-code",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
     }
   ]
 }
