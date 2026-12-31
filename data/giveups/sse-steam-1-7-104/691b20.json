@@ -36,6 +36,23 @@
       "best_code": {
         "kind": "none"
       }
+    },
+    {
+      "category": "register-schedule",
+      "tried": [
+        "Used a by-value setting accessor before the owner lookup and a shifted proxy flag narrowed to a byte.",
+        "Moved the extra list reference before the player guard and nested the event dispatch."
+      ],
+      "still_differs": "The accessor fixed the order of the setting read. The cell, prior state and extra list still cycle through three registers. The cleanup target also remains unbound.",
+      "suspected_cause": "The lifetime of the cell across package creation and event dispatch may differ.",
+      "best_similarity": 84.63,
+      "similarity_basis": "336 of 397 aligned matching bytes",
+      "model": "openai/gpt-6.3-astra",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
     }
   ]
 }

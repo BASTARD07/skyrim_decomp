@@ -1,0 +1,24 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x6b72c0",
+  "records": [
+    {
+      "category": "eh-frame",
+      "tried": [
+        "Separate request constructor and aggregate, local pointer, reference getter and nonthrowing collection construction."
+      ],
+      "still_differs": "All code aligns. The collection cleanup state begins before the actor base query instead of at the call.",
+      "suspected_cause": "The original constructor and argument evaluation may have a different exception boundary.",
+      "best_similarity": 100.0,
+      "similarity_basis": "645 of 645 aligned matching bytes, exception metadata mismatch (unverified)",
+      "model": "openai/gpt-6.3-astra",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "draft",
+        "ref": "drafts/sse-steam-1-7-104/6b72c0.cpp"
+      }
+    }
+  ]
+}

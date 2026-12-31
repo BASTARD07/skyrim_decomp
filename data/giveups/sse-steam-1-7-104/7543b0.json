@@ -36,6 +36,22 @@
       "best_code": {
         "kind": "none"
       }
+    },
+    {
+      "category": "control-flow",
+      "tried": [
+        "An exit flag for removal, explicit empty ranges, a templated visitor and separate begin and end helpers."
+      ],
+      "still_differs": "The removal loop now tests at the top but uses fewer saved locals. The visiting loop shares the count across both branches.",
+      "suspected_cause": "The visitor and iteration wrappers may differ from those visible to the original compiler.",
+      "best_similarity": 38.15,
+      "similarity_basis": "aligned matching bytes of the last compare",
+      "model": "openai/gpt-6.3-astra",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
     }
   ]
 }
