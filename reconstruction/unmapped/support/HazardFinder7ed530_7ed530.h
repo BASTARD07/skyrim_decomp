@@ -1,26 +1,17 @@
 // Source exposure: mixed (the pinned image listing; through the included headers, community headers and sibling symbol-file names).
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
-// HazardFinder7ed530, Update, HazardData7ed530, HazardQuery7ed530, HazardSearch7ed530, Visit7eefd0, Function7edef0, a_query, a_search, actor, count, data, found, g_player31df300, handle, limit, query, search, target, unk00, unk08, Hazard, TESForm, Actor, ActorHandle, ActorPointer2676c0: GUESS(low)
+// HazardFinder7ed530, Update, HazardData7ed530, HazardQuery7ed530, HazardSearch7ed530, Visit7eefd0, Function7edef0, a_query, a_search, actor, count, data, found, g_player31df300, handle, limit, query, search, target, unk00, unk08, Hazard, ActorHandle, ActorPointer2676c0: GUESS(low)
+// TESForm: GUESS(low); the name this unit was drafted with; declared in the included skyrim_shared/forms/TESForm.h, which names its own source
+// Actor: GUESS(low); the name this unit was drafted with; declared in the included skyrim_shared/actors/Actor_6d32c0.h, which names its own source
 #pragma once
+
+#include "../../skyrim_shared/actors/Actor_6d32c0.h"
 
 #include <cstddef>
 #include <cstdint>
 
-#include "../../skyrim_shared/refs/BSPointerHandleLookup.h"
-
-class TESForm
-{
-public:
-    virtual ~TESForm();  // 00
-
-    std::uint8_t unk08[0x18];  // 08
-};
 static_assert(sizeof(TESForm) == 0x20, "TESForm size");
-
-class Actor : public TESForm, public BSHandleRefObject
-{
-};
 
 using ActorHandle = BSPointerHandle<Actor>;
 using ActorPointer2676c0 = BSPointerHandleSmartPointer<BSPointerHandleManagerInterface<Actor>>;

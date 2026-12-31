@@ -3,35 +3,33 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // ActorPackage: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); declared again because the merged header with all its members, skyrim_shared/actors/ActorValueTargetPrefix.h, brings in a second definition of the handle type and the others lack members
 // ActorPackage::package, ActorPackage::data, ActorPackage::target, ActorPackage::currentProcedureIndex, ActorPackage::packageStartTime, ActorPackage::modifiedPackageFlag, ActorPackage::modifiedInterruptFlag, ActorPackage::actorPackageFlags, ActorPackage::preferredSpeed: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// TESObjectREFR, Actor, TESPackage, PACKAGE_DATA: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); declared again with only the owner check and the package data that the function uses
+// TESPackage, PACKAGE_DATA: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // TESPackage::IsPackageOwner, TESPackage::packData, PACKAGE_DATA::packFlags, PACKAGE_DATA::packType: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); slot 0x3F
 // BGSSaveFormBuffer: EXE_RTTI STANDIN; the class whose member at 0x28 is the form being saved; declared again because the merged headers that have the class with its base and the form bring in a second definition of the buffer class or of TESForm, and the others leave out the base or the form
 // BGSSaveFormBuffer::form, BGSSaveFormBuffer::unk18, BGSSaveFormBuffer::unk20: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // ActorPackageData: EXE_RTTI STANDIN; declared again because the merged headers of the class have no slot 5
 // ActorPackage::SaveGame, ActorPackageData::GetType, ActorPackageData::SaveGame, ActorPackage::unk00, ActorPackage::unk2C, PACKAGE_DATA::unk05, TESPackage::unk2C, RefrPointer17ebe0, ObjectRefHandle, kNoType, a_buffer, actor, packageType, dataType, savedForm, handle, refr: GUESS(low); the slots 1 and 5 of ActorPackageData are named after what the function does with them
 // TESPackage::Slot3B to TESPackage::Slot3E, ActorPackageData::Slot02 to ActorPackageData::Slot04: GUESS(low); virtual slots the function does not call
-// BGSSaveGameBuffer, TESDataHandler, dataHandler, BSPointerHandle, BSHandleRefObject, HandleManager17ebe0: from skyrim_shared/saveload/BGSSaveGameBuffer.h, skyrim/controls/TESDataHandler.h and skyrim_shared/refs/BSPointerHandleLookup.h, labelled there
-// TESForm: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); this class and the types declared with it are labelled in the included skyrim_shared/forms/TESForm.h
-// TESForm::formID, TESForm::SaveGame: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through skyrim_shared/forms/TESForm.h
+// TESObjectREFR: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) EXE_RTTI; through skyrim_shared/refs/TESObjectREFR_2e6f30.h
+// TESForm, TESForm::formID, TESForm::SaveGame: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through skyrim_shared/forms/TESForm.h
+// Actor: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) EXE_RTTI; through skyrim_shared/actors/Actor_6d32c0.h
+// BGSSaveGameBuffer: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) EXE_RTTI; through skyrim_shared/saveload/BGSSaveGameBuffer.h
+// TESDataHandler: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through skyrim/controls/TESDataHandler.h
+// dataHandler: GUESS(low); through skyrim/controls/TESDataHandler.h
+// BSPointerHandle: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through skyrim_shared/refs/BSPointerHandleLookup.h
+// HandleManager17ebe0: STANDIN GUESS(low); through skyrim_shared/refs/BSPointerHandleLookup.h
+// BSHandleRefObject: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through skyrim_shared/refs/BSHandleRefObject.h
 #pragma once
+
+#include "Actor_6d32c0.h"
 
 #include <cstddef>
 #include <cstdint>
 
 #include "../../skyrim/controls/TESDataHandler.h"
-#include "../refs/BSPointerHandleLookup.h"
 #include "../saveload/BGSSaveGameBuffer.h"
-#include "../forms/TESForm.h"
 
 class BGSSaveFormBuffer;
-
-class TESObjectREFR : public TESForm, public BSHandleRefObject
-{
-};
-
-class Actor : public TESObjectREFR
-{
-};
 
 using ObjectRefHandle = BSPointerHandle<TESObjectREFR>;
 using RefrPointer17ebe0 = BSPointerHandleSmartPointer<HandleManager17ebe0<TESObjectREFR>>;

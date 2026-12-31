@@ -26,7 +26,7 @@ void Function782350(ProcessLists* a_lists, const Actor* a_criminal)
                 const auto victimHandle = crime->victim;
                 VictimRefPtr victim(victimHandle);
                 if (victim) {
-                    Actor* actor = victim->formType == TESForm::kActorCharacter ? static_cast<Actor*>(victim.get()) : nullptr;
+                    Actor* actor = victim->formType == FormType::ActorCharacter ? static_cast<Actor*>(victim.get()) : nullptr;
                     if (actor) {
                         actor->SetAngryWithPlayerFlag(false);
                     }

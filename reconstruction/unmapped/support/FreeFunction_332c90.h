@@ -1,38 +1,29 @@
-// Source exposure: mixed (community declarations; the pinned image listing; through the included Script.h, names of the 2013 symbol map).
+// Source exposure: mixed (community declarations; the pinned image listing; through the included Script.h, names of the 2013 symbol map, RTTI).
 // Code origin: adapted from the merged unmapped/support/FreeFunction_332d70.cpp, the same report for another state of an actor; checked against the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Adapted bodies: CanActorFlyHere332c90 from IsOnFlyingMount332d70 of reconstruction/unmapped/support/FreeFunction_332d70.cpp (MIT)
-// TESObjectREFR, Actor, TESObjectREFR::formType: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); declared again because the Actor of the merged FreeFunction_332d70.h has no CanFlyHere, and the merged Actor_673c50.h has no form type
-// TESObjectREFR::GetReferenceName: COMMUNITY(meh321/AddressLibraryDatabase@0379cb6, permission)
-// Actor::CanFlyHere: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); as in the merged Actor_673c50.h
-// CanActorFlyHere332c90, g_fmtTrue332c90, g_fmtFalse332c90, g_fmtNotActor332d70, kActorFormType, kTrueThreshold, unk08, a_ref, a_result, actor, value: GUESS(low)
-// Script_tls_0x600, ConsoleLog, ConsoleLog::GetSingleton, ConsoleLog::Function90f1b0, g_31dfb70: from Script.h, labelled there
+// CanActorFlyHere332c90, g_fmtTrue332c90, g_fmtFalse332c90, g_fmtNotActor332d70, kTrueThreshold, a_ref, a_result, actor, value: GUESS(low)
+// TESObjectREFR: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) EXE_RTTI; through skyrim_shared/refs/TESObjectREFR_2e6f30.h
+// TESForm::formType, FormType: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through skyrim_shared/forms/TESForm.h
+// TESObjectREFR::GetReferenceName: COMMUNITY(meh321/AddressLibraryDatabase@0379cb6, permission); through skyrim_shared/refs/TESObjectREFR_2e6f30.h
+// Actor::CanFlyHere: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through skyrim_shared/actors/Actor_6d32c0.h
+// Actor: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) EXE_RTTI; through skyrim_shared/actors/Actor_6d32c0.h
+// Script_tls_0x600: STANDIN GUESS(low); through skyrim_shared/conditions/Script.h
+// g_31dfb70: GUESS(low); through skyrim_shared/conditions/Script.h
+// ConsoleLog, ConsoleLog::Function90f1b0: GUESS(low); through skyrim/interface/ConsoleLog_90f1b0.h
+// ConsoleLog::GetSingleton: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through skyrim/interface/ConsoleLog_90f1b0.h
+// FormType::ActorCharacter: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through skyrim_shared/forms/TESForm.h
 #pragma once
+
+#include "../../skyrim_shared/actors/Actor_6d32c0.h"
 
 #include <cstddef>
 #include <cstdint>
 
 #include "../../skyrim_shared/conditions/Script.h"
 
-class TESObjectREFR
-{
-public:
-    virtual ~TESObjectREFR();
-
-    const char* GetReferenceName() const;  // external: 0x2f0b30
-
-    std::uint8_t unk08[0x12];  // 08
-    std::uint8_t formType;     // 1A
-};
 static_assert(offsetof(TESObjectREFR, formType) == 0x1A, "TESObjectREFR::formType offset");
 
-class Actor : public TESObjectREFR
-{
-public:
-    bool CanFlyHere() const;  // external: 0x673c50
-};
-
-constexpr std::uint8_t kActorFormType = 0x3E;    // the form type of an actor
 constexpr double       kTrueThreshold = 0.0001;  // a larger result counts as true in the report
 
 extern const char g_fmtTrue332c90[];      // 0x1839c50
