@@ -6,7 +6,7 @@
 #include "FreeFunction_d278d0.h"
 
 // Returns the position of the highest set bit, counting from one.
-static std::uint32_t BitWidth_d278d0(std::uint32_t value)
+inline std::uint32_t BitWidth_d278d0(std::uint32_t value)
 {
     if (value < (1u << 15)) {
         if (value < (1u << 7)) {
@@ -71,5 +71,5 @@ std::int32_t LookupKeyIndex(const std::uint32_t* key)
     if (ordinal >= 1 && ordinal <= 34) {
         return g_keyIndices_d278d0[ordinal];
     }
-    return 46;
+    return kNoKeyIndex_d278d0;
 }

@@ -5,7 +5,8 @@
 // Adapted bodies: none
 #include "FreeFunction_d3ab60.h"
 
-static bool SameLowercase_d3ab60(const GASString& other, const GASString& name)
+// Compares two names without regard to case; the second one has its lowercase form already.
+inline bool SameLowercase_d3ab60(const GASString& other, const GASString& name)
 {
     if (!other.node->lowercase) {
         other.node->ResolveLowercase();

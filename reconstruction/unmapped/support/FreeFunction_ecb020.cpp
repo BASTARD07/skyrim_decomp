@@ -6,7 +6,8 @@
 // Adapted bodies: none
 #include "FreeFunction_ecb020.h"
 
-static bool EqualKeys_ecb020(const BSResource::ID& left, const BSResource::ID& right)
+// Tells whether two resource keys name the same file in the same folder.
+inline bool EqualKeys_ecb020(const BSResource::ID& left, const BSResource::ID& right)
 {
     if (left.dir != right.dir) {
         return false;

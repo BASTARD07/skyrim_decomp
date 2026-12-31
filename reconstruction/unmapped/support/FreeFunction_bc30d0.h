@@ -10,7 +10,7 @@
 
 #include "gamebryo/nianimation/BSAnimationGraphManager_bc0680.h"
 
-// Tells whether a channel is there and carries a name.
+// Tells whether a channel is there and has the given name.
 struct ChannelNameEquals_bc30d0
 {
     bool operator()(BSTSmartPointer<BSAnimationGraphChannel> a_channel, const BSFixedString& a_name) const
@@ -19,5 +19,5 @@ struct ChannelNameEquals_bc30d0
     }
 };
 
-// The index of the last channel with a name, or BSTArrayBase::kNotFound when there is none.
+// The index of the last channel with the given name, or BSTArrayBase::kNotFound when there is none.
 std::uint32_t Functionbc30d0(const BSTArray<BSTSmartPointer<BSAnimationGraphChannel>>& a_channels, const BSFixedString& a_name, const ChannelNameEquals_bc30d0& a_equals);  // compared: 0xbc30d0

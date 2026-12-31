@@ -4,7 +4,7 @@
 // ResourcePages_ecb020, PageRef_ecb020, ResourcePath_ecb020, ResourceTree_ecb020: GUESS(low) STANDIN
 // Less_ed4040, LessEqual_ed4080: GUESS(low) STANDIN
 // EqualKeys_ecb020, left, right, fileKey, otherKey, SeekResource, tree, path, key, root, height, page, address, levels, indices, depth, found, level: GUESS(low)
-// leaf, branch, first, last, middle, pivot, count, next, candidate, unk00, unk18: GUESS(low)
+// leaf, branch, first, last, middle, pivot, count, unk00, unk18: GUESS(low)
 #pragma once
 
 #include "bssystem/PGFSEDL_20f130.h"

@@ -11,8 +11,9 @@
 #include <cstring>
 #include "List6b7650.h"
 
-struct BSIMusicType
+class BSIMusicType
 {
+public:
     std::uint8_t unk00[0xC];
     std::uint8_t priority;
 };

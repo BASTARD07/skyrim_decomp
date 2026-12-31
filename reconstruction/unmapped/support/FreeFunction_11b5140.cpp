@@ -9,7 +9,7 @@
 bool PushMusicType_11b5140(MusicTypeQueue_11b5140& queue, BSIMusicType* const& type)
 {
     const std::uint32_t index = queue.entries.Add(type);
-    const bool added = index != 0xFFFFFFFF;
+    const bool added = index != kNoIndex6b7650;
     if (added) {
         queue.SiftUp(index);
     }

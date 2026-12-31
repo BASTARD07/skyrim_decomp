@@ -5,7 +5,7 @@
 // Adapted bodies: none
 #include "FreeFunction_127d2a0.h"
 
-// Goes through the groups in the player's language and keeps the newest message with its time in seconds.
+// Goes through the groups that match the language code in use and keeps the newest message with its time in seconds.
 void FindLatestMessage_127d2a0(const Span_127d2a0<MessageGroup_127d2a0>& a_groups, LatestMessage_ce7e10& a_latest)
 {
     TimePoint_127d2a0 latest;
