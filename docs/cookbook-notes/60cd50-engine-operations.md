@@ -1,22 +1,22 @@
 # 0x60cd50 Obj60cd50::Function60cd50
 
-<!-- tags: abi/exception -->
+<!-- tags: construct/loop -->
 
 - Function: 0x60cd50 Obj60cd50::Function60cd50
 - Label: GUESS(low)
-- Outcome: fixed
+- Outcome: unsolved
 - Cause: other
 - Best score: 531/531 (aligned_matching_bytes)
-- Attempts: 4
+- Attempts: 6
 
 ## What differed
 
-Even after the body aligned, a formatting call introduced an extra exception state.
+The byte match had redundant status handling. A visitor removes it but changes the loop and registers.
 
 ## Spellings tried that did not help
 
-Direct attribute masks and a C++ static formatting member.
+Direct attribute masks, status propagation, a templated visitor with one loop test.
 
 ## Spelling that fixed it
 
-Use attribute predicates and the C calling contract indicated by the variadic CRT wrapper and the exception table.
+Unsolved. The original visitor contract and termination conditions are unclear.
