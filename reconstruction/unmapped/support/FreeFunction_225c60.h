@@ -37,7 +37,8 @@ inline bool HasExcludedName(const NiAVObject* model)
     return model && model->name.value && std::strcmp(model->name.value, "Arrow") == 0;
 }
 
-// Apply the active filters to the collision object and its scene object.
+// Apply the active filters to the collision object and its scene object. Only the first filter accepts a missing object; with
+// the scene filter the caller has to pass one.
 inline bool ShouldSkipCollision(const NiCollisionObject* a_object, const unsigned& a_filters)
 {
     constexpr unsigned kFilterCollision = 0x1;

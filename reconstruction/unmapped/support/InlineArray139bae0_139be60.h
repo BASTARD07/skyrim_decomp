@@ -22,7 +22,8 @@ inline void HeapItems139bae0<Item139b980>::DestroyRange(Item139b980* a_first, It
     }
 }
 
-// The image keeps this step as a function of its own for these items. Every list of them is a SmallList139b980.
+// The image keeps this step as a function of its own for these items.
+// guess: every list of them is a SmallList139b980, which the conversion below relies on.
 template <>
 inline void InlineArray139bae0<Item139b980>::Clear()
 {
