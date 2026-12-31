@@ -187,7 +187,7 @@ public:
     virtual void Unk2F();  // 2F
     virtual void Unk30();  // 30
 
-    bool HasMatrix3D(bool a_checkParents) const;                       // callee at 0xd35f00
+    bool HasMatrix3D(bool a_checkParents);                             // callee at 0xd35f00
     void GetWorldMatrix3D(GMatrix3D* a_out) const;                     // callee at 0xd35810
 
     // Writes the matrix composed down the parent chain.
@@ -217,7 +217,8 @@ public:
         return result;
     }
 
-    // The perspective matrix of the character; with a_inherit that of a parent or of the movie when it has none.
+    // The perspective matrix of the character; with a_inherit that of a parent or of the movie when it has none. The body is that of the
+    // function at 0xd33fa0, which serves characters without a movie too.
     const GMatrix3D* GetPerspectiveMatrix3D(bool a_inherit)  // callee at 0xd33fa0
     {
         if (!matPerspective && a_inherit) {

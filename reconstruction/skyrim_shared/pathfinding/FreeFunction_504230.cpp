@@ -40,7 +40,7 @@ bool Function504230(const BSTSmartPointer<PathingRequestSafeStraightLine>& a_req
 
                     ExpiredNavmeshesAutoReadLock      lock;
                     BSScrapArray<const BSNavmeshInfo*> navMeshes;
-                    g_pathing31ec8d8->GetAllLoadedNavmeshes2(navMeshes);
+                    g_instance31ec8d8->GetAllLoadedNavmeshes2(navMeshes);
                     BSScrapArray<BSFastNavmeshEdgeHandle> badNodes;
                     NavMeshSearchSLPoint                  search(*a_request.get(), navMeshes, badNodes);
 
@@ -58,7 +58,7 @@ bool Function504230(const BSTSmartPointer<PathingRequestSafeStraightLine>& a_req
                         Function4fae40(a_solution.get(), start, from.mesh->Function11deea0());
                         Function4fae40(a_solution.get(), centre, lastMesh->Function11deea0());
                         SetLoadedVirtualNodeIndices_11d7bc0(a_solution.get(), 0, 1);
-                        built = g_pathing31ec8d8->Function11becf0(*a_request.get(), *a_solution.get(), start, centre, triangles, edges);
+                        built = g_instance31ec8d8->Function11becf0(*a_request.get(), *a_solution.get(), start, centre, triangles, edges);
                     }
                 }
             }

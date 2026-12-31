@@ -5,7 +5,7 @@
 // PathingRequestSafeStraightLine, NavMeshSearchSLPoint: EXE_RTTI STANDIN; views as in skyrim_shared/pathfinding/Pathing_4d8700.h, of which the types clash with the included one
 // ExpiredNavmeshesAutoReadLock: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); as in Pathing_4d8700.h
 // goalLocation: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); as in Pathing_4d8700.h
-// Function4f13f0, Function4fae40, g_pathing31ec8d8: GUESS(low)
+// Function4f13f0, Function4fae40, g_instance31ec8d8: GUESS(low)
 // rightUnitVector, testStartPoint, currentRequest, badNodes, highLevelSolution, minValidRadius, maxValidRadius, unk008, Add, Scale: GUESS(low)
 // Pathing, BSPathing, Function11becf0, GetAllLoadedNavmeshes2, NiPoint3, BSPathingLocation, BSFastNavmeshTriLocation, BSFastNavmeshEdgeHandle, PathStepArray, BSNavmesh, SetLoadedVirtualNodeIndices_11d7bc0, kPathingMemContext: from the included headers, labelled there
 // Adapted bodies: the NiPoint3 default constructor and operator= (after skyrim_shared/pathfinding/BSPathingLocation.h) and the PathStepArray constructor, destructor and back (after bscore/BSScrapArray.h), through Pathing_4d7ec0.h; the BSScrapArray constructor, destructor and clear (after BSTArray::clear in bscore/BSTArray_78be20.h), the BSTSmartPointer constructors, destructor, get and operator-> and BSIntrusiveRefCounted::DecRef (after CharmedBaryon/CommonLibSSE-NG@b93280e, MIT), BSTArray::data, through bscore/BSScrapArray.h
@@ -61,7 +61,7 @@ public:
 };
 static_assert(sizeof(NavMeshSearchSLPoint) == 0x1F8, "NavMeshSearchSLPoint size");
 
-extern Pathing* g_pathing31ec8d8;  // data at 0x31ec8d8
+extern Pathing* g_instance31ec8d8;  // data at 0x31ec8d8
 
 void Function4fae40(BSPathingSolution* a_solution, const NiPoint3& a_point, BSNavmeshInfo* a_info);  // callee at 0x4fae40
 

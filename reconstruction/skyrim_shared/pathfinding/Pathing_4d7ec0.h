@@ -42,7 +42,8 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed include/NiPoint3.h:54 resembles NiPoint3::operator= (found by the origin check; that file was not opened while drafting and nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140780000_f_f4.cpp:100 resembles BSPathingGoal::SetLocation (found by the origin check; not opened; nothing was adapted from it; CC0-1.0)
 // BSPathing: EXE_RTTI STANDIN
-// GetAllLoadedNavmeshes2, Function11becf0, Slot01, Slot02: GUESS(low)
+// BSPathing::GetAllLoadedNavmeshes2: CRASHLOGGER_PDB(59818@2026.10.24); slot 03 of its table there
+// Function11becf0, Slot01, Slot02: GUESS(low)
 #pragma once
 
 #include <cstddef>
@@ -455,7 +456,7 @@ public:
 static_assert(offsetof(NavMeshSearchClosePoint, request) == 0x160, "NavMeshSearchClosePoint::request offset");
 static_assert(sizeof(NavMeshSearchClosePoint) == 0x1C8, "NavMeshSearchClosePoint size");
 
-// Partial view: the slot that lists the loaded navmeshes.
+// Partial view up to the slot that lists the loaded navmeshes; the later slots are left out.
 class BSPathing
 {
 public:

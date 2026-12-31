@@ -7,7 +7,7 @@
 // Adapted bodies: none
 #include "FreeFunction_1341550.h"
 
-// Returns the result that stands for a service code, and logs the ones that tell of a failure.
+// Returns the result that stands for a service code, and logs some of the failures.
 std::uint64_t Function1341550(std::int32_t a_status, std::int32_t a_serviceCode)
 {
     switch (a_serviceCode) {

@@ -37,7 +37,7 @@ inline void* operator new[](std::size_t aSize)
     return MemoryManager::Instance().Allocate(aSize, 0, false);
 }
 
-// A pooled string that can be compared with a text; no string compares equal to a null one.
+// A pooled string that can be compared with a text; an unset string equals a null text.
 class SequenceString_f56160 : public BSFixedString
 {
 public:

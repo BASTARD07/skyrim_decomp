@@ -33,7 +33,8 @@ constexpr std::uint32_t kNumberSize = 16;
 // The allocation context that the lines are made in.
 constexpr std::uint32_t kScriptContext = 0x14;
 
-// Appends a string by moving it; the merged array only appends copies. The image makes no test of the place here.
+// Appends a string by moving it; the merged array only appends copies.
+// NOTE: original: the place is used even when the array could not grow.
 inline void AddMoved(BSScrapArray<BSFixedString>& a_lines, BSFixedString&& a_item)
 {
     const std::uint32_t index = a_lines.AddUninitialized(ScrapFunctor(a_lines), a_lines.capacity, sizeof(BSFixedString));
