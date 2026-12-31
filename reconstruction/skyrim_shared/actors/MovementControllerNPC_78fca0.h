@@ -29,6 +29,7 @@ public:
     // Returns the controller's implementation of the interface the key names, or null.
     virtual void* QueryInterface(const MovementInterfaceKey* key);  // 03
 
+    // Adds one reference.
     void AddReference()
     {
         _InterlockedIncrement(&references);  // shared across threads
@@ -45,6 +46,7 @@ public:
     volatile long references;
 };
 
+// Shares ownership of an object that counts its references; the last pointer to go deletes it.
 template <class T>
 class BSTSmartPointer
 {

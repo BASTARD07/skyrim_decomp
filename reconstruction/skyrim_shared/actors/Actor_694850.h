@@ -19,7 +19,8 @@
 // PROCESS_TYPE, SIT_SLEEP_STATE, FLY_STATE, ACTOR_LIFE_STATE, ActorValue, kNone, kPerching, kHigh, kMiddleHigh, kMiddleLow, kLow, kNormal, kIsSleeping, kEssentialDown, kBleedout, kHealth, kStamina, kMagicka: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); values of the enumerations there
 // AnimationSink, RagdollPenetrationUtil, SavedHavokBuffer, ActorHandle, SaveLoadGame, ActorMover, LocationRefType, EquippedItem, MovementInterface, RagdollPointer: STANDIN GUESS(low); minimal views inferred from use
 // CheckforNewPackage, GetRagdollPenetrationUtil: GUESS(low) SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); as the merged units for these callees name them
-// GetTarget, IsAlert, IsFollower, SetFollower, HasInteraction, AddAliveActor, GetLocationRefType, HasAnimationGraphManager: GUESS(low); as the merged units for these callees name them
+// GetTarget, IsAlert, IsFollower, SetFollower, HasInteraction, AddAliveActor, GetLocationRefType: GUESS(low); as the merged units for these callees name them
+// HasAnimationGraphManager: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); through gamebryo/nianimation/IAnimationGraphManagerHolder_194880.h
 // IsAtProcessLevel, IsRunningPackageType, running, GetHandle687400, IsLoading, IsWeaponDrawn, AsActor, IsRagdollFixPending: GUESS(low); small helpers over the members they read
 // g_processLevelLock3242780, g_saveLoadGame3223e18, g_processLists219e570, g_invalidHandle219e55c, g_zeroPoint331c458: GUESS(low); the names merged units give these globals
 // angle, location: GUESS(low) SIBLING(momusdigital/f3_decomp@f5bac1b5, CC0-1.0); short forms of the CommonLibSSE-NG OBJ_REFR members

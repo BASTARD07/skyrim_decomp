@@ -30,7 +30,7 @@
 // Actor::IsCurrentPackageType: GUESS(low); the name as in the merged unit skyrim_shared/actors/Actor_6951a0.h
 // TESObjectREFR::location: SIBLING(momusdigital/f3_decomp@f5bac1b5, CC0-1.0)
 // Actor::EndCurrentPackage, Actor::GetActorHandle, TESObjectCELL::IsOwner, TESDataHandler::IsClearingData, ProcessLists::RemoveAliveActor: GUESS(low); the names merged units give these addresses
-// ObjectRefHandle: GUESS(low); the name in Actor_690780.h
+// ObjectRefHandle: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); as in Actor_690780.h; that it derives from BSPointerHandle here is a local choice
 // ObjectRefHandlePtr: GUESS(low); local alias
 // ActorHandle, g_invalidHandle219e55c, CreateRefHandle17e4b0, a_outHandle, a_ref, kLiveCountMask: GUESS(low); as in the merged unit skyrim_shared/actors/Actor_688ba0.h
 // currentThread, sleeps, acquired, kFastSpins, locker, kMoveContext, kHealth, kOffersServices, kUnk09, kBothFlags, kIsInterior, kLoadingBit, kUnkFormBit, kUnkSlot, ExtraDataList::writerThread, ExtraDataList::lock, MovementControllerAI::refCount: GUESS(low)

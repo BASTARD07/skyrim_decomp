@@ -16,7 +16,7 @@
 // ActorProcess::GetTarget, ClearCombatHeadtrackTarget, Function6e9860, Function6fd9c0: GUESS(low); the first three as in the merged units of these addresses
 // BGSScene::EvaluateProgressionFlag: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); as in the merged skyrim_shared/quest/BGSScene_3a7de0.h
 // Actor::GetProcess: SIBLING(momusdigital/f3_decomp@f5bac1b5, CC0-1.0)
-// ACTOR_ACTION_TYPE: GUESS(low); as in skyrim_shared/quest/BGSScene_3a7de0.h
+// ACTOR_ACTION_TYPE: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); as in skyrim_shared/quest/BGSScene_3a7de0.h
 // ACTOR_ACTION_TYPE::kCombatAction: GUESS(low); that header calls value 1 kCombat
 // CombatController, combatGroup, state, inventory, blackboard, behaviorController, attackerHandle, targetHandle, previousTargetHandle, startedCombat, combatStyle, stoppedCombat, ignoringCombat, inactive, handleCount, cachedAttacker, cachedTarget: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); as in the merged skyrim/ai/combat/CombatMagicCasterCloak_8362c0.h
 // CombatGroup, CombatGroup::searchState: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial view, the offset is that of the listing

@@ -2,7 +2,9 @@
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // papyrus::Actor::SetAlpha: CRASHLOGGER_PDB(59818@2026.10.24)
-// Actor, AIProcess, VM: EXE_RTTI
+// Actor: EXE_RTTI
+// AIProcess: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); as in skyrim_shared/actors/Actor_6d32c0.h
+// VM: GUESS(low); as in skyrim_shared/actors/Actor_6d32c0.h
 // Actor::currentProcess: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // AIProcess::Function7260d0, WritePapyrusLog, g_msga02200, g_noFadeAlphaOffseta02200: GUESS(low)
 // Actor::UpdateAlpha: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through skyrim_shared/actors/Actor_6d32c0.h, slot 0xE0

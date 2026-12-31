@@ -11,7 +11,7 @@
 // IAnimationGraphManagerHolder::SetGraphVariable, TESForm::GetEquippedItemTypeId, TESObjectREFR::MakeInventoryChanges, BSReadWriteLock::_writerThread, BSReadWriteLock::_lock: CRASHLOGGER_PDB(59818@2026.10.24)
 // MagicCaster::InterruptCast, Actor::GetWeapon, Actor::UpdateCachedValueData_1405ED420: CRASHLOGGER_PDB(59818@2026.10.24); the PDB adds a number to the first two and has the last as a member of Character
 // ActorProcess: CRASHLOGGER_PDB(59818@2026.10.24) STANDIN; no data members, partial view
-// ActorProcess::GetEquippedLeftHand, ActorProcess::GetEquippedRightHand: GUESS(low); as in the merged unit skyrim/ai/ActorProcess_3ac6e0.h
+// ActorProcess::GetEquippedLeftHand, ActorProcess::GetEquippedRightHand: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); as in the merged unit skyrim/ai/ActorProcess_3ac6e0.h
 // TaskQueueInterface::Function669050: GUESS(low); as in bscore/TaskQueueInterface_667b50.h
 // a_hand, a_unk4: GUESS(low); local parameter names for the queued task
 // InventoryChanges::Function23e450: GUESS(low); drops the cached carry weight. The function in unmapped/support/FreeFunction_23e450.h takes an Owner23e450 pointer

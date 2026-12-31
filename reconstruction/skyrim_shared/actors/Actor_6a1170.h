@@ -47,7 +47,8 @@
 // ClearFurniture: CRASHLOGGER_PDB(59818@2026.10.24); as in the merged skyrim_shared/actors/Actor_6d2a40.h
 // DidPathingFail: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0); as in the merged skyrim/ai/ActorProcess_7016d0.h
 // GetPathingRequest6a5bc0, a_request: GUESS(low); as in the merged skyrim/ai/ActorProcess_6f5b00.h
-// SetTarget, a_target: GUESS(low); the handle passed by value in skyrim/ai/ActorProcess_3ac6e0.h
+// SetTarget: CRASHLOGGER_PDB(59818@2026.10.24); as in skyrim/ai/ActorProcess_3ac6e0.h, which also passes the handle by value
+// a_target: GUESS(low)
 // SetCurrentActionComplete: GUESS(low); as in skyrim/ai/ActorProcess_6e9330.h
 // a_complete: GUESS(low)
 // Function725300, Function2ff700, Function2ffa40, a_ignoreReservations: GUESS(low); the names of the merged units at these addresses
