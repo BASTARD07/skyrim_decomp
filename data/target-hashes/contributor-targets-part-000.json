@@ -6955,12 +6955,6 @@
       "window": true
     },
     {
-      "rva": 3523280,
-      "size": 722,
-      "extent_source": "local-function-table",
-      "window": true
-    },
-    {
       "rva": 3524016,
       "size": 71,
       "extent_source": "local-function-table",
@@ -12773,12 +12767,6 @@
     {
       "rva": 5806272,
       "size": 1546,
-      "extent_source": "local-function-table",
-      "window": true
-    },
-    {
-      "rva": 5807824,
-      "size": 733,
       "extent_source": "local-function-table",
       "window": true
     },
@@ -19024,6 +19012,19 @@
       "rva": 8329152,
       "size": 1273,
       "extent_source": "local-function-table",
+      "window": true
+    },
+    {
+      "rva": 8330432,
+      "size": 588,
+      "extent_source": "local-function-table",
+      "window": true
+    },
+    {
+      "rva": 8332048,
+      "size": 1932,
+      "extent_source": "local-function-table",
+      "class": "MissileProjectile",
       "window": true
     }
   ]
