@@ -7,7 +7,7 @@
 // Adapted bodies: none
 #include "FirstPersonState_8f46d0.h"
 
-// Starts to take input and remembers where the player looks.
+// Starts to take input and remembers where the player stands.
 void FirstPersonState::Begin()
 {
     g_player3230778->CallPlayer748d10(true);
