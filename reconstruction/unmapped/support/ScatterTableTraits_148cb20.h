@@ -6,12 +6,13 @@
 // KeyType, ValueType, EntryType, HashPolicy, StorageType: from the included header, labelled there
 // SimpleValue::Type, kString, kObjectArray, kStringArray, kLastArray, AllocateElements1497af0, GetType, IsArray, GetElementCount, GetText, a_count: GUESS(low)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_1426fe2a0.cpp:54 resembles SimpleValue::~SimpleValue (not opened while drafting; nothing was adapted from it; CC0-1.0)
-// SimpleValue::~SimpleValue, SimpleValue::Clear, SimpleValue::numbers, SimpleValue::reals, kObjectHandle, kNumber, kReal, kFlag, kIntArray, kFloatArray, kBoolArray: GUESS(low)
+// SimpleValue::~SimpleValue, SimpleValue::Clear, SimpleValue::numbers, SimpleValue::reals, SimpleValue::SetObjectHandle, SimpleValue::SetText, SimpleValue::SetNumber, SimpleValue::SetReal, SimpleValue::SetFlag, kObjectHandle, kNumber, kReal, kFlag, kIntArray, kFloatArray, kBoolArray, a_handle, a_text, a_number, a_real, a_flag: GUESS(low)
 #pragma once
 
 #include "../../bscore/BSTScatterTable.h"
 
 #include <cstdint>
+#include <new>
 
 // The key: a class that holds one pooled string. The clean-up code of 0x148cb20 destroys the key through a function that only
 // passes on to the string's own destructor, as the generated destructor of such a class does.
@@ -90,6 +91,50 @@ namespace BSScript
             // The value as a pooled string.
             const BSFixedString& GetText() const { return reinterpret_cast<const BSFixedString&>(value); }
             BSFixedString& GetText() { return reinterpret_cast<BSFixedString&>(value); }
+
+            // Replaces the stored value with an object handle.
+            void SetObjectHandle(std::uint64_t a_handle)
+            {
+                Clear();
+                type = kObjectHandle;
+                ::new (&value) std::uint64_t(a_handle);
+            }
+
+            // Replaces the stored value with a pooled string, reusing the existing string slot when already a string.
+            void SetText(const BSFixedString& a_text)
+            {
+                if (type == kString) {
+                    GetText() = a_text;
+                } else {
+                    Clear();
+                    ::new (&GetText()) BSFixedString(a_text);
+                }
+                type = kString;
+            }
+
+            // Replaces the stored value with an integer.
+            void SetNumber(std::int32_t a_number)
+            {
+                Clear();
+                type = kNumber;
+                ::new (&value) std::int32_t(a_number);
+            }
+
+            // Replaces the stored value with a float.
+            void SetReal(float a_real)
+            {
+                Clear();
+                type = kReal;
+                ::new (&value) float(a_real);
+            }
+
+            // Replaces the stored value with a boolean.
+            void SetFlag(bool a_flag)
+            {
+                Clear();
+                type = kFlag;
+                ::new (&value) bool(a_flag);
+            }
 
             // guess: the type and a second half of unknown use share one 32-bit word
             std::uint32_t type : 16;   // 00

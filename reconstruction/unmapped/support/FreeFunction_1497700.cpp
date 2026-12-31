@@ -5,10 +5,8 @@
 // 0x1497700 CopyArrayElements
 // CI hash: 0x1497700 ?CopyArrayElements@@YAXAEBVSimpleValue@BoundScript@BSScript@@AEAV?$BSScrapArray@VSimpleValue@BoundScript@BSScript@@@@@Z
 // Adapted bodies: none
-// SimpleValue, count, i, item, handle, number, real, flag: GUESS(low)
+// SimpleValue, count, i: GUESS(low)
 #include "FreeFunction_1497700.h"
-
-#include <new>
 
 using BSScript::BoundScript::SimpleValue;
 
@@ -24,51 +22,22 @@ void CopyArrayElements(const SimpleValue& a_value, BSScrapArray<SimpleValue>& a_
     a_out.Resize(count);
     for (std::uint32_t i = 0; i < count; ++i) {
         switch (a_value.GetType()) {
-        case SimpleValue::kObjectArray: {
-            const std::uint64_t handle = a_value.objectHandles[i];
-            SimpleValue& item = a_out[i];
-            item.Clear();
-            item.type = SimpleValue::kObjectHandle;
-            ::new (&item.value) std::uint64_t(handle);
+        case SimpleValue::kObjectArray:
+            a_out[i].SetObjectHandle(a_value.objectHandles[i]);
             break;
-        }
-        case SimpleValue::kStringArray: {
-            const BSFixedString& text = a_value.texts[i];
-            SimpleValue& item = a_out[i];
-            if (item.type == SimpleValue::kString) {
-                item.GetText() = text;
-            } else {
-                item.Clear();
-                ::new (&item.GetText()) BSFixedString(text);
-            }
-            item.type = SimpleValue::kString;
+        case SimpleValue::kStringArray:
+            a_out[i].SetText(a_value.texts[i]);
             break;
-        }
-        case SimpleValue::kIntArray: {
-            const std::int32_t number = a_value.numbers[i];
-            SimpleValue& item = a_out[i];
-            item.Clear();
-            item.type = SimpleValue::kNumber;
-            ::new (&item.value) std::int32_t(number);
+        case SimpleValue::kIntArray:
+            a_out[i].SetNumber(a_value.numbers[i]);
             break;
-        }
-        case SimpleValue::kFloatArray: {
-            const float real = a_value.reals[i];
-            SimpleValue& item = a_out[i];
-            item.Clear();
-            item.type = SimpleValue::kReal;
-            ::new (&item.value) float(real);
+        case SimpleValue::kFloatArray:
+            a_out[i].SetReal(a_value.reals[i]);
             break;
-        }
-        case SimpleValue::kBoolArray: {
+        case SimpleValue::kBoolArray:
             // The whole eight-byte element is tested.
-            const bool flag = a_value.elementValues[i].handle != 0;
-            SimpleValue& item = a_out[i];
-            item.Clear();
-            item.type = SimpleValue::kFlag;
-            ::new (&item.value) bool(flag);
+            a_out[i].SetFlag(a_value.elementValues[i].handle != 0);
             break;
-        }
         }
     }
 }
