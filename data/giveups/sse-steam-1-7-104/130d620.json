@@ -18,6 +18,22 @@
       "best_code": {
         "kind": "none"
       }
+    },
+    {
+      "category": "register-schedule",
+      "tried": [
+        "accessors, locals, an atomic flag, helpers"
+      ],
+      "still_differs": "the flag is loaded into another register; 382 against 385 bytes, 3 instructions",
+      "suspected_cause": "unknown",
+      "best_similarity": 87.53,
+      "similarity_basis": "aligned matching bytes of the last compare",
+      "model": "claude-sonnet-5-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
     }
   ]
 }
