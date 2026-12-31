@@ -11,7 +11,7 @@
 // GridCellArray::RunReferenceMovement: CRASHLOGGER_PDB(59818@2026.10.24)
 // unk14: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // pad14: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); for the draft of GridCellArray_2273e0.h
-// unk2D, UpdateManagedNodes, sub, Process, Finish, Contains, GetCellSlot, SetSlot: GUESS(low)
+// unk2D, UpdateManagedNodes, sub, Process, Finish, Contains, GetCellSlot: GUESS(low)
 // GridCellArray::MoveItem: SIBLING(fo4-private@1b765c70, author-permission)
 // GridCellArray::SwapItem: CRASHLOGGER_PDB(59818@2026.10.24) SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // GridCellArray::Get: CRASHLOGGER_PDB(59818@2026.10.24)
@@ -75,18 +75,6 @@ public:
     {
         const std::uint32_t width = length;
         return Contains(a_x, a_y) ? &cells[width * a_x + a_y] : nullptr;
-    }
-
-    // Copy a cell into the grid or clear its slot when the source is missing.
-    inline void SetSlot(std::uint32_t a_x, std::uint32_t a_y, TESObjectCELL** a_item)
-    {
-        if (Contains(a_x, a_y)) {
-            if (a_item) {
-                cells[a_y + length * a_x] = *a_item;
-            } else {
-                ClearItem(a_x, a_y);
-            }
-        }
     }
 
     TESObjectCELL** cells;  // 18
