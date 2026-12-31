@@ -26,7 +26,7 @@
           "/Gy",
           "/showIncludes"
         ],
-        "object_sha256": "662ae26c425dc184bb74a699271060b9d4a5b9afff9574d86bc5153515a68b43",
+        "object_sha256": "f5d165efc44834df1aeff0497c88a1fc9961af75ddb6b880f705be2306d7177b",
         "opened_equals_closure": true,
         "repository_files_opened": [
           "reconstruction/bscore/BSFixedString.h",
@@ -39,7 +39,7 @@
     }
   },
   "ci_confirmation": {
-    "base_sha": "9c8aada8c644df262173353df06cb8f0888656e6",
+    "base_sha": "3502b614c0d191326eb47eda5e0d06f8b2caa80a",
     "build_id": "sse-steam-1-7-104",
     "compiler_pins_sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf",
     "conclusion": "success",
@@ -50,7 +50,7 @@
       "machine": "maintainer-mac",
       "os": "macos"
     },
-    "head_sha": "9e3fa416321f71da003d7d2794ffd3fd1cf62df6",
+    "head_sha": "0fb0914fe82d350ad61a2dd262340a3d1be92e15",
     "host_id": "github-windows-native",
     "job": "hash",
     "kind": "pr-check-hash",
@@ -63,10 +63,10 @@
     "recipe_sha256": "923a7ef7ea6d9792a66669014f059f40af29e111b065f2ae6b0a6835d7f4e838",
     "result": "hash-match",
     "run_attempt": 1,
-    "run_id": 52902479885,
+    "run_id": 52932059852,
     "rva": "0xa77cd0",
     "schema": 2,
-    "source_sha256": "79a5fbdefa7c37e73e3da542adb80c0d85c5701f424b46a9a050ff50dd996360",
+    "source_sha256": "cf72555509134bb2c10643013188bcb52b332a88d51200f3e79a4b672154d165",
     "status": "pass",
     "symbols": [
       "??1ItemGroup_a77cd0@@QEAA@XZ"
@@ -102,7 +102,7 @@
         "candidate": {
           "code_section_sha256": "56b54d60025eae0e3d090b8821efe8898b753374dff6829c25992e34358a60f6",
           "code_sections": 1,
-          "object_sha256": "662ae26c425dc184bb74a699271060b9d4a5b9afff9574d86bc5153515a68b43"
+          "object_sha256": "f5d165efc44834df1aeff0497c88a1fc9961af75ddb6b880f705be2306d7177b"
         },
         "comparator": {
           "source_sha256": "6bf71d89b21ea1da2659302269501becec45984942f017f52a1b71d339d08e46",
@@ -181,7 +181,7 @@
         "result": "pass",
         "source": {
           "path": "reconstruction/unmapped/support/FreeFunction_a77cd0.cpp",
-          "source_revision": "79a5fbdefa7c37e73e3da542adb80c0d85c5701f424b46a9a050ff50dd996360"
+          "source_revision": "cf72555509134bb2c10643013188bcb52b332a88d51200f3e79a4b672154d165"
         },
         "symbol_map_sha256": "22e6540911f0c796d950799f6368d08ad388b6306e7c47808895aa3efae097f2",
         "target": {
@@ -194,7 +194,7 @@
   ],
   "source": {
     "compiled": "reconstruction/unmapped/support/FreeFunction_a77cd0.cpp",
-    "digest": "79a5fbdefa7c37e73e3da542adb80c0d85c5701f424b46a9a050ff50dd996360",
+    "digest": "cf72555509134bb2c10643013188bcb52b332a88d51200f3e79a4b672154d165",
     "digest_method": "tu-sha256-v2",
     "translation_unit": [
       "reconstruction/bscore/BSFixedString.h",
