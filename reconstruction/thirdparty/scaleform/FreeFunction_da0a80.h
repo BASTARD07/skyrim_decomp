@@ -12,7 +12,8 @@
 #include "../../unmapped/support/FreeFunction_da2da0.h"
 #include "GASMatrixProto_da0ea0.h"
 
-// A script value seen with its conversion to a plain value; it adds no data.
+// A script value seen with its conversion to a plain value; it adds no data. The conversion belongs to GASValue, whose merged header does
+// not declare it and is used by many units.
 class GASNumberValue_da0a80 : public GASValue
 {
 public:

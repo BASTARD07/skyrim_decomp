@@ -4,7 +4,7 @@
 // Recipe: reconstruction/recipes/o2-fpfast-root-includes.json
 // 0x96a420 Function96a420
 // CI hash: 0x96a420 ?Function96a420@@YAXAEBVFxDelegateArgs@@@Z
-// Adapted bodies: BSTSmartPointerIntrusiveRefCount::Release (through bscore/BSTSmartPointer_8f9eb0.h) and BSStringT::Init (through bscore/BSStringT_10d660.h)
+// Adapted bodies: BSTSmartPointerIntrusiveRefCount::Release (through bscore/BSTSmartPointer_8f9eb0.h) and BSStringT::Init (through bscore/BSStringT_10d660.h); FxDelegateArgs::GetHandler (CharmedBaryon/CommonLibSSE-NG@b93280e src/RE/F/FxDelegateArgs.cpp, MIT; through skyrim/interface/FxDelegateArgs_94bb30.h); BSTArrayAllocatorFunctor from the merged bsshader/BSImagespaceShader_14f43e0.h (through bscore/BSTArray_ce0980.h)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_140015830.cpp:115
 // Sibling source: fo4-private@1b765c70 src/BSCore/BSString.h:234
 #include "FreeFunction_96a420.h"

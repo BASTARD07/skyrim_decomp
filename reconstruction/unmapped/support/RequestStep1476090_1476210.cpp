@@ -4,11 +4,11 @@
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2.json
 // 0x1476210 RequestStep1476090::Slot02
 // CI hash: 0x1476210 ?Slot02@RequestStep1476090@@UEAAXXZ
-// Adapted bodies: the log statement of Slot02 is that of RequestStep1476090::Slot03 in unmapped/support/RequestStep1476090.cpp (this project, CC0-1.0)
+// Adapted bodies: the log statement of Slot02 is that of RequestStep1476090::Slot03 in unmapped/support/RequestStep1476090.cpp (this project, CC0-1.0); ResultOf1476090 of RequestStep1476090.h, which names its source
 #include "RequestStep1476090_1476210.h"
 
 // Starts the request. A step that must not send, or was cancelled, or whose request or reply fails, keeps the result and
-// logs it; otherwise the request is handed on and the progress is set to one half.
+// logs it. A failure of slot 7 is kept without a message. Otherwise the request is handed on and the progress is set to one half.
 void RequestStep1476090::Slot02()
 {
     constexpr std::uint64_t kNotSentResult1476210 = 0x2000000020000;

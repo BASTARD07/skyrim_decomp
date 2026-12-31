@@ -1,6 +1,12 @@
 // Source exposure: mixed (the pinned image listing and its RTTI names; sibling source; community declarations and function bodies; CrashLogger PDB names; through the included headers, the sources named there).
 // Code origin: written from the pinned image listing; the array of scene objects comes from gamebryo/nimain/NiTArray_2d6180.h, which adapts merged and sibling code named there.
-// Adapted bodies: NiTArray::SetSize, NiTNewInterface::Deallocate and NiPointer::operator= through gamebryo/nimain/NiTArray_2d6180.h (sibling source below, CC0-1.0); MeshPoolList::SetAt follows NiTArray::SetAt of the merged gamebryo/nimain/NiNode_ee1330.h, as in gamebryo/niparticle/NiMeshPSysData_fa3800.h; NiTObjectArray::NiTObjectArray follows CharmedBaryon/CommonLibSSE-NG@b93280e include/RE/N/NiTArray.h (MIT); NiRefObject::IncRefCount and NiRefObject::DecRefCount as in the included header.
+// Adapted bodies: NiTArray::SetSize, NiTNewInterface::Deallocate, NiPointer::~NiPointer, the NiPointer constructor and NiPointer::operator= through gamebryo/nimain/NiTArray_2d6180.h (the sibling sources below, CC0-1.0); NiTArray::NiTArray through the same header (CharmedBaryon/CommonLibSSE-NG@b93280e include/RE/N/NiTArray.h, MIT); MeshPoolList::SetAt follows NiTArray::SetAt of the merged gamebryo/nimain/NiNode_ee1330.h, as in gamebryo/niparticle/NiMeshPSysData_fa3800.h; NiTObjectArray::NiTObjectArray follows CharmedBaryon/CommonLibSSE-NG@b93280e include/RE/N/NiTArray.h (MIT); NiRefObject::IncRefCount and NiRefObject::DecRefCount as in the included header.
+// Sibling source: momusdigital/fnv_decomp@2b07cb3e src/unmapped/nitarray.cpp:325 (similar body: NiTArray::SetSize)
+// Sibling source: momusdigital/fnv_decomp@2b07cb3e src/staging/blk_00c40000_od_ob1_variant.cpp:13381 (similar body: NiTNewInterface::Deallocate)
+// Sibling source: momusdigital/fnv_decomp@2b07cb3e src/bsmenu/debugtext_ob1_variant.cpp:1535 (similar body: NiPointer::~NiPointer)
+// Sibling source: momusdigital/f3_decomp@f5bac1b5 src/bssystem/archive.cpp:2513 (similar body: NiPointer::~NiPointer)
+// Sibling source: momusdigital/f3_decomp@f5bac1b5 include/layout_support.h:374 (similar body: the NiPointer constructor)
+// Sibling source: momusdigital/f3_decomp@f5bac1b5 src/nipsysrotationmodifier_layout_support.h:361 (similar body: NiPointer::operator=)
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/gamebryo2.2/corelibs/nimain/nitarray.inl:126 (NiTArray::SetSize)
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e src/bsshader/imagespaceeffect.cpp:195 (similar body: NiTArray::SetAt)
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/bsshader/imagespaceeffect.cpp:276 (similar body: NiTArray::SetAt)
@@ -14,7 +20,8 @@
 // NOTE: the CrashLogger record calls the callee at 0xee50f0 AddLinkID; the merged units call it LoadLinkID.
 // LoadLinkID: GUESS(low); the name of the merged units
 // MeshPool, MeshPoolList, GetSize, SetAt, poolSize, pools, Functionfa3800: GUESS(low); as in gamebryo/niparticle/NiMeshPSysData_fa3800.h
-// ReadValue, version, unkB0, a_stream, a_value, a_index, a_pool: GUESS(low)
+// nifMaxVersion: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// ReadValue, unkB0, a_stream, a_value, a_index, a_pool: GUESS(low)
 // Objfa4080: from unmapped/support/Objfa4080.h, labelled there
 #pragma once
 
@@ -79,11 +86,11 @@ public:
     void LoadLinkID();  // callee at 0xee50f0
 
     std::uint8_t    unk000[0x100];  // 000
-    std::uint32_t   version;        // 100, the version of the file
+    std::uint32_t   nifMaxVersion;  // 100, the version of the file
     std::uint8_t    unk104[0x194];  // 104
     NiBinaryStream* iStr;           // 298
 };
-static_assert(offsetof(NiStream, version) == 0x100, "NiStream::version offset");
+static_assert(offsetof(NiStream, nifMaxVersion) == 0x100, "NiStream::nifMaxVersion offset");
 static_assert(offsetof(NiStream, iStr) == 0x298, "NiStream::iStr offset");
 
 class NiObject : public NiRefObject

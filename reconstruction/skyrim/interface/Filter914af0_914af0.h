@@ -1,6 +1,7 @@
 // Source exposure: mixed (the pinned image listing; CommonLibSSE-NG declarations; CrashLogger PDB names; sibling sources; through the included headers, the sources named there).
 // Code origin: adapted; written from the pinned image listing, after the merged Filter904840::Function904840 (skyrim/interface/Filter904840_904840.cpp)
-// Adapted bodies: the walk over the stacks follows Filter904840::Function904840 (skyrim/interface/Filter904840_904840.cpp), BSSimpleList::Remove from momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140390000_8_o2.cpp:557 (CC0-1.0), TESForm::As from CharmedBaryon/CommonLibSSE-NG@b93280e include/RE/T/TESForm.h (MIT); through bscore/BSSimpleList_3f31b0.h and skyrim_shared/forms/TESForm_180a90.h
+// Adapted bodies: the walk over the stacks follows Filter904840::Function904840 (skyrim/interface/Filter904840_904840.cpp), BSSimpleList::RemoveHead, which Remove runs, from momusdigital/f4_decomp@ac7151ed src/f4global/f4g_140e605f0.cpp:161 (CC0-1.0), BSSimpleList::Remove from momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140390000_8_o2.cpp:557 (CC0-1.0), TESForm::As from CharmedBaryon/CommonLibSSE-NG@b93280e include/RE/T/TESForm.h (MIT); through bscore/BSSimpleList_3f31b0.h and skyrim_shared/forms/TESForm_180a90.h
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_140e605f0.cpp:161
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140390000_8_o2.cpp:557
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_1406dbfd0.cpp:1062 resembles IsActor (found by the origin check; not opened; nothing was adapted from it; CC0-1.0)

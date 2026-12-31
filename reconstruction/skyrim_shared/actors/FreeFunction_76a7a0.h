@@ -1,7 +1,7 @@
 // Source exposure: mixed (community declarations; CrashLogger PDB names; run-time type information; the pinned image listing; the sibling and other sources the included headers name).
 // Code origin: adapted in the button array, the reference pointer, the strings and the smart pointer through the included headers; the function itself from the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// Adapted bodies: NiPointer::~NiPointer (gamebryo/nimain/NiPointer.h), BSTArray::DestructItems (bscore/BSTArray_ce0a20.h), BSTSmartPointer's members (bscore/BSTSmartPointer_73cb60.h), BSStringT::Init and BSStringT's copy (bscore/BSStringT_10d660.h)
+// Adapted bodies: NiPointer::~NiPointer (gamebryo/nimain/NiPointer.h), BSTArray::DestructItems (bscore/BSTArray_ce0a20.h), BSTSmartPointer's members (bscore/BSTSmartPointer_73cb60.h), BSStringT::Init and BSStringT's copy (bscore/BSStringT_10d660.h); BSTArray::operator[] with the form of CharmedBaryon/CommonLibSSE-NG@b93280e include/RE/B/BSTArray.h:469 (MIT; bscore/BSTArray_ce0a20.h)
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e src/bsmenu/debugtext_ob1_variant.cpp:1535
 // Sibling source: fo4-private@1b765c70 src/BSCore/BSTArray.h:447
 // Sibling source: fo4-private@1b765c70 src/BSCore/BSString.h:234
@@ -16,7 +16,7 @@
 // g_player3230778, g_activateChoices3244cd8, g_activateText20aed68, g_choiceTitle20af7e8, HandleEntryPoint38cff0, a_handle, a_text, a_other, a_capacity, a_count, a_block, a_button, a_size, a_activator, a_dst, a_unk, a_entryPoint, a_perkOwner, a_target, a_choices, a_object, a_value: GUESS(low)
 // kRunImmediately: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // kEntryPointActivate, kMessageType, kMessageDepth: GUESS(low); 14 is kActivate in the community list of entry points
-// MessageBoxMenu_Create: from skyrim/interface/LevelUpMenu_94b0d0.h, labelled there
+// MessageBoxMenu_Create: CRASHLOGGER_PDB(59818@2026.10.24); MessageBoxMenu::Create there, written as in skyrim/interface/LevelUpMenu_94b0d0.h
 #pragma once
 
 #include <cstddef>
@@ -57,7 +57,8 @@ public:
     }
 };
 
-// A button's text: the engine's string, made from a text or from another string.
+// A button's text: the same engine string, made from a text or from another string. The image runs the destructor in place for the
+// local texts and calls the one at 0x10d6a0 for these elements, so the two are seen as two classes here.
 class Label76a7a0 : public BSStringT<char, -1, DynamicMemoryManagementPol>
 {
 public:

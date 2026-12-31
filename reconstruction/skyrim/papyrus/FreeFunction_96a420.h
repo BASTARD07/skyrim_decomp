@@ -1,7 +1,7 @@
 // Source exposure: mixed (community declarations; run-time type information; the pinned image listing; the sibling and other sources the included headers name).
 // Code origin: adapted in the smart pointer and the string from the included headers; the function itself from the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// Adapted bodies: BSTSmartPointerIntrusiveRefCount::Release (through bscore/BSTSmartPointer_8f9eb0.h) and BSStringT::Init (through bscore/BSStringT_10d660.h)
+// Adapted bodies: BSTSmartPointerIntrusiveRefCount::Release (through bscore/BSTSmartPointer_8f9eb0.h) and BSStringT::Init (through bscore/BSStringT_10d660.h); FxDelegateArgs::GetHandler (CharmedBaryon/CommonLibSSE-NG@b93280e src/RE/F/FxDelegateArgs.cpp, MIT; through skyrim/interface/FxDelegateArgs_94bb30.h); BSTArrayAllocatorFunctor from the merged bsshader/BSImagespaceShader_14f43e0.h (through bscore/BSTArray_ce0980.h)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_140015830.cpp:115
 // Sibling source: fo4-private@1b765c70 src/BSCore/BSString.h:234
 // ConfirmCloseRaceSexMenuCallback, ConfirmAndNameCallback: EXE_RTTI
@@ -9,7 +9,7 @@
 // textEntryCount: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // Text96a420, a_text: GUESS(low) STANDIN; the merged BSStringT with a constructor and a destructor, as Text94b0d0 of skyrim/interface/LevelUpMenu_94b0d0.h
 // g_controlMap31a5690, g_closeQuestion20af140, g_nameQuestion20af0f8, menu, a_menu, a_params: GUESS(low)
-// MessageBoxMenu_Create: from skyrim/interface/LevelUpMenu_94b0d0.h, labelled there
+// MessageBoxMenu_Create: CRASHLOGGER_PDB(59818@2026.10.24); MessageBoxMenu::Create there, written as in skyrim/interface/LevelUpMenu_94b0d0.h
 // Function96a420: GUESS(low)
 // RaceSexMenu, RaceSexMenu::Accept, a_processor, IMenu: from skyrim/interface/RaceSexMenu_968c50.h and skyrim/interface/IMenu.h, labelled there
 // MessageButtons_969ea0, FreeText969ea0, IMessageBoxCallback, g_confirmButton20abc78, g_confirmButton20abcc0, BSStringT, DynamicMemoryManagementPol, Set, pString, g_limitedRaceMenuFlag: from skyrim/interface/ConfirmDestructiveChangesCallback_969ea0.h, bscore/BSStringT_10d660.h and skyrim/papyrus/FreeFunction_96a7e0.h, labelled there
