@@ -12,7 +12,8 @@
 
 #include <cmath>
 
-inline void AvoidNodesPointer::Release(BSPathingAvoidNodeArray* a_nodes)
+// The image has this function at 0x4ee980 and expands it below; other units call it.
+void AvoidNodesPointer::Release(BSPathingAvoidNodeArray* a_nodes)
 {
     if (a_nodes && a_nodes->DecRef() == 0) {
         delete a_nodes;

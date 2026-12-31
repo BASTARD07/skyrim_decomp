@@ -28,8 +28,8 @@ bool BSScript::UnlinkedTypes::Function::Save(const WritableStringTable& a_table,
     }
 
     if (isNative) {
-        // The two numbers of a function without locals and instructions are written by another instantiation than the counts below, which
-        // stand in the function at 0x9bb300. guess: that their type is the signed one.
+        // No locals and no instructions. The image does not call the function at 0x9bb300 for these two numbers, as it does for the counts
+        // below, so they are of another type. guess: that it is the signed one.
         return success && a_storage.WriteValue(static_cast<std::int16_t>(0)) == BSStorageDefs::ErrorCode::kNone &&
             a_storage.WriteValue(static_cast<std::int16_t>(0)) == BSStorageDefs::ErrorCode::kNone;
     }

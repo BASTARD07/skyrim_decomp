@@ -29,6 +29,7 @@ void MarketplaceContent::Update(BSPlatform::BSUserContent* a_content)
     }
     if (unkC8.QSize() == 0) {
         const std::uint32_t count = a_content->unk1B0.QSize();
+        // The loop reads its condition only after the first picture, so an empty list is left out here.
         if (count != 0) {
             std::uint32_t i = 0;
             do {

@@ -19,7 +19,7 @@
 #include "../../unmapped/support/FreeFunction_58a580.h"
 #include "../controls/BSBethesdaPlatform_1251ea0.h"
 
-// What the content has one of for each time it was brought up to date. Only the text that is read is named.
+// guess: what the content has one of for each time it was brought up to date. Only the text that is read is named.
 class BSPlatform::ContentObject228
 {
 public:

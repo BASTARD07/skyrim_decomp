@@ -94,7 +94,7 @@ extern TESLandTexture* g_defaultLandTexture31def00;  // data at 0x31def00
 struct LoadedLandData
 {
     LoadedLandData();  // compared: 0x2b4cf0
-    // Takes a kept record, or makes one in the memory context of the land data; null when there is no memory.
+    // Takes a kept record, or makes one in the memory context of the land data. Running out of memory is not handled.
     static LoadedLandData* GetData();  // compared: 0x2b4820
 
     static void* operator new(std::size_t a_size);  // defined in the unit of 0x2b4820

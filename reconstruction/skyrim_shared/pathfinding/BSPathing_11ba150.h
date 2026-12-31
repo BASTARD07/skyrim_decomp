@@ -177,7 +177,7 @@ private:
         }
     }
 
-    // The last holder deletes the array. The body stands in BSPathing_11ba150.cpp, the one unit that expands it.
+    // The last holder deletes the array. The body stands in BSPathing_11ba150.cpp, whose function expands it; the image calls it at 0x4ee980 elsewhere.
     void Release(BSPathingAvoidNodeArray* a_nodes);  // callee at 0x4ee980
 
     BSPathingAvoidNodeArray* nodes;  // 00
