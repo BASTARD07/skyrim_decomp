@@ -6,13 +6,15 @@
 // BSMultiBoundNode::multiBound, BSMultiBound::data, BSMultiBound::unk10: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // BSMultiBoundShape::GetType, BSMultiBoundShape::GetLength, BSMultiBoundShape::CheckBound: COMMUNITY(powerof3/CommonLibSSE@654e55f, GPL-3.0)
 // a_targetBound: GUESS(low)
-// BSLight and the scene types: from the included BSLight_1577480.h, labelled there
+// BSLight: from the included BSLight_1577100.h, labelled there
+// The scene types: from the included BSLight_1577480.h, labelled there
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
 
 #include "declarations/NiObject.h"
+#include "BSLight_1577100.h"
 #include "BSLight_1577480.h"
 
 class BSMultiBound;
