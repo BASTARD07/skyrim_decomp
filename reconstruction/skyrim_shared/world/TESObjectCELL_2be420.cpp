@@ -70,12 +70,12 @@ void TESObjectCELL::Function2c09a0(bool a_arg1, bool a_arg2)
 void TESObjectCELL::Function2c1330(bool a_arg)
 {
     for (std::uint32_t i = 0; i < unkD8.size; ++i) {
-        unkD8[i]->Function5266e0(a_arg);
+        unkD8.data[i]->Function5266e0(a_arg);
     }
     for (std::uint32_t i = 0; i < waterObjects.size; ++i) {
-        waterObjects[i]->waterUpdate.SetDisabled(a_arg);
+        waterObjects.data[i]->waterUpdate.SetDisabled(a_arg);
     }
     for (std::uint32_t i = 0; i < unk108.size; ++i) {
-        unk108[i]->waterUpdate.SetDisabled(a_arg);
+        unk108.data[i]->waterUpdate.SetDisabled(a_arg);
     }
 }
