@@ -10,5 +10,5 @@
 #include "bshavok/hkpBroadPhase_c0cfe0.h"
 
 // guess: may be a member of the sweep, like ShiftNodes in bshavok/hkpBroadPhase_c0cfe0.h; the sweep is passed, but not used.
-// Moves every place that is not before a given one up by the lowest bit of the step, on each axis.
+// Moves every place that is not before a given one up by the lowest bit of the step, on each axis; none when the given place is 0.
 void ShiftNodesByc11540(hkp3AxisSweep* a_sweep, hkp3AxisSweep::hkpBpNode* a_nodes, std::int32_t a_numNodes, std::int32_t a_step, const std::int32_t* a_places);  // compared: 0xc11540

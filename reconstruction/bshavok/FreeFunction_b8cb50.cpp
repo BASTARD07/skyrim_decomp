@@ -39,7 +39,7 @@ static inline void CopyBlocks(void* a_target, const void* a_source, std::int32_t
     }
 }
 
-// Copies the settings, the contacts and their properties from one atom to another; the rest of the head stays as it is.
+// Copies the settings, the number of contacts, the contacts and their properties from one atom to another. The other fields of the head stay as they are.
 void Functionb8cb50(ContactAtom* a_target, const ContactAtom* a_source)
 {
     ContactAtom* const source = const_cast<ContactAtom*>(a_source);

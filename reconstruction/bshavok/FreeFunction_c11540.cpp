@@ -15,6 +15,7 @@ static inline std::int32_t GetLowStepBitAfter(std::int32_t a_limit, std::int32_t
 }
 
 // Moves every place that is not before a given one up by the lowest bit of the step, on each axis.
+// NOTE: original keeps the place before the given one in 16 bits without a sign, so for a given place of 0 nothing moves on that axis
 void ShiftNodesByc11540(hkp3AxisSweep*, hkp3AxisSweep::hkpBpNode* a_nodes, std::int32_t a_numNodes, std::int32_t a_step, const std::int32_t* a_places)
 {
     hkp3AxisSweep::hkpBpNode limit;

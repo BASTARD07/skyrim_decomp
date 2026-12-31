@@ -32,6 +32,7 @@ static inline bool IsLess(const __m128& a_first, const __m128& a_second)
     return (_mm_movemask_ps(difference) & 1) != 0;  // the sign of the lowest lane
 }
 
+// An edge has the number of the corner opposite to it.
 // Looks at the corners of a triangle in turn and marks, at each one, one of the two edges that meet there as passed, unless the
 // distance of one of them is below zero already. Returns the number of the first edge whose distance is still above zero, or -1.
 std::int32_t FindOuterEdgec98fd0(const __m128& a_point, const __m128* a_triangle, float* a_distances)
