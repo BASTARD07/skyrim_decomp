@@ -32,6 +32,22 @@
       "best_code": {
         "kind": "none"
       }
+    },
+    {
+      "category": "control-flow",
+      "tried": [
+        "about 25 forms: copies, a temporary argument, assign, a helper, a member"
+      ],
+      "still_differs": "one call where the original jumps",
+      "suspected_cause": "guess: the string goes away in a function of its own",
+      "best_similarity": 93.0,
+      "similarity_basis": "share of equal instructions in a local variant checker",
+      "model": "claude-code",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
     }
   ]
 }

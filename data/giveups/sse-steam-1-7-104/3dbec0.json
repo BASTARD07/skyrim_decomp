@@ -20,6 +20,20 @@
       "best_code": {
         "kind": "none"
       }
+    },
+    {
+      "category": "register-schedule",
+      "tried": [
+        "about 45 forms of the loop, the result and the merged map"
+      ],
+      "still_differs": "only registers, a worse form than the earlier record",
+      "suspected_cause": "the hash and the search are parts of a map class",
+      "model": "claude-code",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
     }
   ]
 }

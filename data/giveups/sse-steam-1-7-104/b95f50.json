@@ -18,6 +18,20 @@
       "best_code": {
         "kind": "none"
       }
+    },
+    {
+      "category": "register-schedule",
+      "tried": [
+        "about 30 forms with several compiler settings"
+      ],
+      "still_differs": "registers, the shift of the third value and one stack place, a worse form than the earlier record",
+      "suspected_cause": "the bounds are made by a helper with a temporary",
+      "model": "claude-code",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
     }
   ]
 }
