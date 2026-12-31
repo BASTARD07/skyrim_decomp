@@ -227,7 +227,7 @@ public:
     virtual void unk7D();
     virtual const BipedPointer_741820& GetBiped(bool a_firstPerson);  // 7E
 
-    std::uint32_t GetShieldObjectSlot();  // compared callee: 0x2e5ba0
+    std::int32_t GetShieldObjectSlot();  // compared callee: 0x2e5ba0
 };
 
 class PlayerCharacter : public Actor

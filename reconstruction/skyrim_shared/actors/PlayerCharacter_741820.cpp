@@ -9,9 +9,9 @@
 #include "PlayerCharacter_741820.h"
 
 // Unhides the part in the given shield slot when it holds armor or a carried light.
-static inline void ShowBipedPart(const BipedPointer_741820& a_biped, std::uint32_t a_slot)
+static inline void ShowBipedPart(const BipedPointer_741820& a_biped, std::int32_t a_slot)
 {
-    if (a_biped && a_slot != 0xFFFFFFFFu) {
+    if (a_biped && a_slot != -1) {
         BIPOBJECT& object = a_biped->objects[a_slot];
         if (object.partClone && object.item && (object.item->formType == 0x1A || object.item->formType == 0x1F)) {
             object.partClone->flags &= ~1u;
@@ -22,7 +22,7 @@ static inline void ShowBipedPart(const BipedPointer_741820& a_biped, std::uint32
 // Unhides the shield slot on both the third and first person bipeds.
 void PlayerCharacter::Function741820()
 {
-    const std::uint32_t slot = GetShieldObjectSlot();
+    const std::int32_t slot = GetShieldObjectSlot();
     BipedPointer_741820 biped = GetBiped(false);
     ShowBipedPart(biped, slot);
     biped = GetBiped(true);
