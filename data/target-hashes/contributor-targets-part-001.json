@@ -17880,12 +17880,6 @@
       "window": true
     },
     {
-      "rva": 14667056,
-      "size": 598,
-      "extent_source": "local-function-table",
-      "window": true
-    },
-    {
       "rva": 14667664,
       "size": 680,
       "extent_source": "local-function-table",
@@ -18270,6 +18264,12 @@
     {
       "rva": 14752496,
       "size": 498,
+      "extent_source": "local-function-table",
+      "window": true
+    },
+    {
+      "rva": 14754352,
+      "size": 276,
       "extent_source": "local-function-table",
       "window": true
     }
