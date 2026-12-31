@@ -7,7 +7,7 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1403a0000_0_f5_mnipoint2.cpp:98 resembles TESObjectCELL::IsInteriorCell (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140d90000_b_f4.cpp:978 Actor::MovetoMiddleHigh, with its accessors, adapted as listed above; :300 resembles Actor::GetProcessLevel (nothing was adapted from that one; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1401f0000_b_f4.cpp:275 resembles TESObjectREFR::AsActor (not opened while drafting; nothing was adapted from it; CC0-1.0)
-// AutoMemContext: from bscore/AutoMemContext.h; BSSpinLock, a_pauses: from bscore/BSSpinLock.h; BSHandleRefObject, NiPointer, BSPointerHandle, BSPointerHandleManagerInterface, BSPointerHandleSmartPointer: from skyrim_shared/refs/BSPointerHandleLookup.h; NiPoint3: from gamebryo/nimain/NiPoint3_7fe600.h; labelled there
+// AutoMemContext: from bscore/AutoMemContext.h; BSSpinLock, a_pauses: from bscore/BSSpinLock.h; BSHandleRefObject: from skyrim_shared/refs/BSHandleRefObject.h; NiPointer, BSPointerHandle, BSPointerHandleManagerInterface, BSPointerHandleSmartPointer: from skyrim_shared/refs/BSPointerHandleLookup.h; NiPoint3: from gamebryo/nimain/NiPoint3_7fe600.h; labelled there
 // BSSpinLockGuard, BSSpinLockGuard::_lock, a_lock, attempts: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // a_type, a_arg3, a_arg2, a_set, formType: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // TESBoundObject: EXE_RTTI
@@ -30,13 +30,17 @@
 // Actor::IsCurrentPackageType: GUESS(low); the name as in the merged unit skyrim_shared/actors/Actor_6951a0.h
 // TESObjectREFR::location: SIBLING(momusdigital/f3_decomp@f5bac1b5, CC0-1.0)
 // Actor::EndCurrentPackage, Actor::GetActorHandle, TESObjectCELL::IsOwner, TESDataHandler::IsClearingData, ProcessLists::RemoveAliveActor: GUESS(low); the names merged units give these addresses
-// ActorHandle, ObjectRefHandle, ObjectRefHandlePtr, g_invalidHandle219e55c, CreateRefHandle17e4b0, a_outHandle, a_ref, kLiveCountMask: GUESS(low); as in the merged unit skyrim_shared/actors/Actor_688ba0.h
+// ObjectRefHandle: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); as in Actor_690780.h; that it derives from BSPointerHandle here is a local choice
+// ObjectRefHandlePtr: GUESS(low); local alias
+// ActorHandle, g_invalidHandle219e55c, CreateRefHandle17e4b0, a_outHandle, a_ref, kLiveCountMask: GUESS(low); as in the merged unit skyrim_shared/actors/Actor_688ba0.h
 // currentThread, sleeps, acquired, kFastSpins, locker, kMoveContext, kHealth, kOffersServices, kUnk09, kBothFlags, kIsInterior, kLoadingBit, kUnkFormBit, kUnkSlot, ExtraDataList::writerThread, ExtraDataList::lock, MovementControllerAI::refCount: GUESS(low)
 // ActorProcess::currentPackage, ActorProcess::processLevel, ActorProcess::lastCheckHour48, BGSSaveLoadGame::unk340, unkNN, SlotNN, every FunctionNNNNNN, TestBit, GetProcessLevel, AsActor, SetEssentialDown, the g_ globals and the other parameters: GUESS(low)
 // TESForm: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); this class and the types declared with it are labelled in the included skyrim_shared/forms/TESForm.h
 // TESForm::formFlags, FormType, FormType::ActorCharacter: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through skyrim_shared/forms/TESForm.h
 #pragma once
 
+#include "ActorValueOwner_675110.h"
+#include "MagicTarget_73c5c0.h"
 #include <cstddef>
 #include <cstdint>
 #include <intrin.h>
@@ -91,8 +95,7 @@ inline void BSSpinLock::Lock(std::uint32_t a_pauses)
     }
 }
 
-// Holds a lock for the lifetime of the object. Declared again: the merged Actor_688ba0.h, which has this form, also brings an
-// Actor without the members used here.
+// Holds the lock for the lifetime of the object. Actor_688ba0.h includes Actor_690780.h, whose Actor lacks SetCurrentSceneActionComplete.
 class BSSpinLockGuard
 {
 public:
@@ -356,26 +359,7 @@ static_assert(offsetof(TESObjectREFR, location) == 0x54, "TESObjectREFR::locatio
 static_assert(offsetof(TESObjectREFR, extraList) == 0x70, "TESObjectREFR::extraList offset");
 static_assert(sizeof(TESObjectREFR) == 0xA0, "TESObjectREFR size");
 
-// Partial view: of the virtual functions only the destructor is declared.
-class MagicTarget
-{
-public:
-    virtual ~MagicTarget();  // 00
-
-    void*         postUpdateDispelList;  // 08
-    std::uint8_t  flags;                 // 10
-    std::uint8_t  unk11;                 // 11
-    std::uint16_t unk12;                 // 12
-    std::uint32_t unk14;                 // 14
-};
 static_assert(sizeof(MagicTarget) == 0x18, "MagicTarget size");
-
-// Partial view: of the virtual functions only the destructor is declared.
-class ActorValueOwner
-{
-public:
-    virtual ~ActorValueOwner();  // 00
-};
 
 struct ActorState1
 {

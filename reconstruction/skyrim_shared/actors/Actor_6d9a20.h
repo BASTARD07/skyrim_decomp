@@ -5,15 +5,17 @@
 // ActorState::Unk_15, Actor::Unk_15: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the bool parameter as in the merged unit skyrim_shared/actors/ActorState_6c2cc0.h
 // Actor::magicCasters, Actor::selectedSpells, Actor::currentProcess, ActorState::actorState1, ActorState::actorState2, TESForm::sourceFiles, TESForm::formFlags, TESForm::formID, TESForm::inGameFormFlags, TESForm::formType, OBJ_REFR::objectReference, OBJ_REFR::angle, OBJ_REFR::location, TESObjectREFR::data, TESObjectREFR::parentCell, TESObjectREFR::loadedData, TESObjectREFR::extraList, TESObjectREFR::refScale, TESObjectREFR::modelState, TESObjectREFR::preDestroyed, MagicTarget::postUpdateDispelList, MagicTarget::flags, NiPoint3::x, NiPoint3::y, NiPoint3::z: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // a_actor, a_weapon, a_variableName, a_refund: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// BSFixedString, BSFixedStringCI: from unmapped/support/FreeFunction_549640.h, labelled there
-// FixedStrings::GetSingleton, FixedStrings::iLeftHandEquipped, FixedStrings::iRightHandEquipped: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); as in the merged unit unmapped/support/FixedStrings_153a00.h
+// BSFixedString: from bscore/BSFixedString.h; BSFixedStringCI: from unmapped/support/FreeFunction_549640.h, labelled there
+// FixedStrings::GetSingleton: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// FixedStrings::iLeftHandEquipped, FixedStrings::iRightHandEquipped: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); as in the merged unit unmapped/support/FixedStrings_153a00.h
 // IAnimationGraphManagerHolder::SetGraphVariable, TESForm::GetEquippedItemTypeId, TESObjectREFR::MakeInventoryChanges, BSReadWriteLock::_writerThread, BSReadWriteLock::_lock: CRASHLOGGER_PDB(59818@2026.10.24)
 // MagicCaster::InterruptCast, Actor::GetWeapon, Actor::UpdateCachedValueData_1405ED420: CRASHLOGGER_PDB(59818@2026.10.24); the PDB adds a number to the first two and has the last as a member of Character
 // ActorProcess: CRASHLOGGER_PDB(59818@2026.10.24) STANDIN; no data members, partial view
-// ActorProcess::GetEquippedLeftHand, ActorProcess::GetEquippedRightHand: GUESS(low); as in the merged unit skyrim/ai/ActorProcess_3ac6e0.h
-// TaskQueueInterface::Function669050, a_hand, a_unk4: GUESS(low); queues a task about the spell in one hand, as in the merged unit bscore/TaskQueueInterface_667b50.h
-// InventoryChanges::Function23e450: GUESS(low); drops the cached carry weight, after the merged unit unmapped/support/FreeFunction_23e450.h
-// Actor::UnkD1: GUESS(low); takes the weapon in hand, purpose not established; the bool result as in the merged unit skyrim_shared/actors/Actor_6c8a80.h
+// ActorProcess::GetEquippedLeftHand, ActorProcess::GetEquippedRightHand: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); as in the merged unit skyrim/ai/ActorProcess_3ac6e0.h
+// TaskQueueInterface::Function669050: GUESS(low); as in bscore/TaskQueueInterface_667b50.h
+// a_hand, a_unk4: GUESS(low); local parameter names for the queued task
+// InventoryChanges::Function23e450: GUESS(low); drops the cached carry weight. The function in unmapped/support/FreeFunction_23e450.h takes an Owner23e450 pointer
+// Actor::UnkD1: GUESS(low); takes the weapon in hand, purpose not established; SlotD1 in skyrim_shared/actors/Actor_6c8a80.h also returns bool
 // Actor::UpdateHandMagic, a_leftMagic, a_rightMagic: GUESS(low); an inline step of Unk_15, its split from the rest is inferred
 // Actor::GetSelectedSpell, Actor::GetHandCaster: GUESS(low); inline readers of the two per-hand arrays
 // CastingSlot, CastingSlot::kLeftSlot, CastingSlot::kRightSlot, CastingSlot::kSlotCount: GUESS(low); the order of the magic casters and selected spells
@@ -23,6 +25,8 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140f40000_8_f2.cpp:598 resembles Actor::GetSelectedSpell (not opened while drafting; nothing was adapted from it; CC0-1.0)
 #pragma once
 
+#include "ActorValueOwner_675110.h"
+#include "MagicTarget_73c5c0.h"
 #include <cstddef>
 #include <cstdint>
 
@@ -321,24 +325,7 @@ public:
 };
 static_assert(sizeof(TESObjectREFR) == 0xA0, "TESObjectREFR size");
 
-class MagicTarget
-{
-public:
-    virtual ~MagicTarget();  // 00
-
-    void*         postUpdateDispelList;  // 08
-    std::uint8_t  flags;                 // 10
-    std::uint8_t  unk11;                 // 11
-    std::uint16_t unk12;                 // 12
-    std::uint32_t unk14;                 // 14
-};
 static_assert(sizeof(MagicTarget) == 0x18, "MagicTarget size");
-
-class ActorValueOwner
-{
-public:
-    virtual ~ActorValueOwner();  // 00
-};
 
 class ActorState
 {

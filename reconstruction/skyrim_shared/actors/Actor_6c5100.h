@@ -16,6 +16,8 @@
 // ModBaseValue, a_key, a_out, a_oldValue, addedSpellsCapacity, numAddedSpells, unkNN: GUESS(low); members nothing here uses are named by their place
 #pragma once
 
+#include "IPostAnimationChannelUpdateFunctor_73c5c0.h"
+#include "../../gamebryo/nimain/NiPoint3_fe54f0.h"
 #include <cstddef>
 #include <cstdint>
 
@@ -46,13 +48,6 @@ class bhkCharacterMoveFinishEvent;
 enum class ActorValue : std::int32_t
 {
     kNone = -1
-};
-
-struct NiPoint3
-{
-    float x;  // 0
-    float y;  // 4
-    float z;  // 8
 };
 
 // Partial view: its own virtual functions are left out.
@@ -188,13 +183,6 @@ public:
     std::uint32_t actorState2;  // 0C
 };
 static_assert(sizeof(ActorState) == 0x10, "ActorState size");
-
-// Partial view: the virtual functions after the destructor are left out.
-class IPostAnimationChannelUpdateFunctor
-{
-public:
-    virtual ~IPostAnimationChannelUpdateFunctor();  // 00
-};
 
 // The base values an actor stores and the modifiers it has no members for, looked up by an unsigned key.
 struct ActorValueStorage

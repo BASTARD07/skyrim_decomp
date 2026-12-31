@@ -7,17 +7,11 @@
 // BSFixedString: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); declared and labelled in the included bscore/BSFixedString.h
 #pragma once
 
+#include "../../gamebryo/nimain/NiPoint3_fe54f0.h"
 #include <cstddef>
 #include <cstdint>
 #include "BSHandleRefObject_67e8d0.h"
 #include "../../bscore/BSFixedString.h"
-
-struct NiPoint3
-{
-    float x;  // 00
-    float y;  // 04
-    float z;  // 08
-};
 
 class IAnimationGraphManagerHolder
 {

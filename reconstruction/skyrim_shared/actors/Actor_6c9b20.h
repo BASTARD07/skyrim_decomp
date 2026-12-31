@@ -16,7 +16,8 @@
 // ActorProcess::GetTarget, ClearCombatHeadtrackTarget, Function6e9860, Function6fd9c0: GUESS(low); the first three as in the merged units of these addresses
 // BGSScene::EvaluateProgressionFlag: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); as in the merged skyrim_shared/quest/BGSScene_3a7de0.h
 // Actor::GetProcess: SIBLING(momusdigital/f3_decomp@f5bac1b5, CC0-1.0)
-// ACTOR_ACTION_TYPE, ACTOR_ACTION_TYPE::kCombatAction: GUESS(low); as in the merged skyrim_shared/quest/BGSScene_3a7de0.h, with the number the call passes
+// ACTOR_ACTION_TYPE: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); as in skyrim_shared/quest/BGSScene_3a7de0.h
+// ACTOR_ACTION_TYPE::kCombatAction: GUESS(low); that header calls value 1 kCombat
 // CombatController, combatGroup, state, inventory, blackboard, behaviorController, attackerHandle, targetHandle, previousTargetHandle, startedCombat, combatStyle, stoppedCombat, ignoringCombat, inactive, handleCount, cachedAttacker, cachedTarget: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); as in the merged skyrim/ai/combat/CombatMagicCasterCloak_8362c0.h
 // CombatGroup, CombatGroup::searchState: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial view, the offset is that of the listing
 // ActorHandle, ObjectRefHandle: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
@@ -31,6 +32,8 @@
 // BSHandleRefObject, NiPointer, BSPointerHandle, BSPointerHandleManagerInterface, BSPointerHandleSmartPointer, AutoMemContext: declared and labelled in the included headers
 #pragma once
 
+#include "ActorValueOwner_675110.h"
+#include "MagicTarget_73c5c0.h"
 #include <cstddef>
 #include <cstdint>
 
@@ -206,24 +209,7 @@ public:
 };
 static_assert(sizeof(TESObjectREFR) == 0xA0, "TESObjectREFR size");
 
-class MagicTarget
-{
-public:
-    virtual ~MagicTarget();  // 00
-
-    void*         postUpdateDispelList;  // 08
-    std::uint8_t  flags;                 // 10
-    std::uint8_t  unk11;                 // 11
-    std::uint16_t unk12;                 // 12
-    std::uint32_t unk14;                 // 14
-};
 static_assert(sizeof(MagicTarget) == 0x18, "MagicTarget size");
-
-class ActorValueOwner
-{
-public:
-    virtual ~ActorValueOwner();  // 00
-};
 
 // How an actor stands and lives, packed into two words.
 class ActorState

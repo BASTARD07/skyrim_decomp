@@ -27,9 +27,10 @@
 // AIProcess: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // BSLightingShaderProperty::lastAccumulatedFrameCount, kForceOneAnimgraphUpdate, kForceIncMinBoneUpdate, kForceAnimGraphUpdate: CRASHLOGGER_PDB(59818@2026.10.24); the boolFlags entries are bit numbers here, masks there
 // kFliesBit, kNotVisibleBit: GUESS(low); the bits of kFlies in skyrim_shared/actors/Actor_673bb0.h and kNotVisible in gamebryo/nimain/NiAVObject_150ed00.h
-// AIProcess::GetLightingProperty: GUESS(low); named as in the merged unit skyrim/ai/AIProcess_726150.h
+// AIProcess::GetLightingProperty: GUESS(low); the method name on AIProcess_726150 in skyrim/ai/AIProcess_726150.h
 // g_accumulatedFrameCount: GUESS(low); named as in the merged unit bsshader/BSLightingShaderProperty_151bcb0.h
-// RefrDispatcher, RefrDispatcher::Function5503f0, RefrDispatcher::GetSingleton, g_refrDispatcher31df410: GUESS(low); named as in the merged unit skyrim/controls/PlayerControls_7b0010.h
+// RefrDispatcher::GetSingleton: GUESS(low); local accessor for the dispatcher pointer
+// RefrDispatcher, RefrDispatcher::Function5503f0, g_refrDispatcher31df410: GUESS(low); named as in the merged unit skyrim/controls/PlayerControls_7b0010.h
 // Function6b2320: GUESS(low); named as in the merged unit unmapped/support/FreeFunction_2c69f0.h
 // kUpdateDuringArchery: GUESS(low); the use of the keyword suggests the name
 // Actor::Function6b13d0, TestBit, kDefaultObjectCount, BaseExtraList::head, lockOwner, lockCount: GUESS(low)
@@ -37,6 +38,9 @@
 // a_handle, a_flags, a_bit, Slot01 to Slot78, unk*, beforeSitSleepState, afterSitSleepState: GUESS(low)
 #pragma once
 
+#include "ActorValueOwner_675110.h"
+#include "IPostAnimationChannelUpdateFunctor_73c5c0.h"
+#include "MagicTarget_73c5c0.h"
 #include <cstddef>
 #include <cstdint>
 #include "TESForm_2b67f0.h"
@@ -166,13 +170,6 @@ struct RefrDispatcher
 extern RefrDispatcher* g_refrDispatcher31df410;  // data at 0x31df410
 
 inline RefrDispatcher* RefrDispatcher::GetSingleton() { return g_refrDispatcher31df410; }
-
-// Is told when the channels of an animation graph have been updated. Partial view.
-class IPostAnimationChannelUpdateFunctor
-{
-public:
-    virtual ~IPostAnimationChannelUpdateFunctor();  // 00
-};
 
 // What one update of the animation graphs works with.
 struct BSAnimationUpdateData
@@ -365,24 +362,7 @@ public:
 };
 static_assert(sizeof(TESObjectREFR) == 0xA0, "TESObjectREFR size");
 
-class MagicTarget
-{
-public:
-    virtual ~MagicTarget();
-
-    void*         postUpdateDispelList;  // 08
-    std::uint8_t  flags;                 // 10
-    std::uint8_t  unk11;                 // 11
-    std::uint16_t unk12;                 // 12
-    std::uint32_t unk14;                 // 14
-};
 static_assert(sizeof(MagicTarget) == 0x18, "MagicTarget size");
-
-class ActorValueOwner
-{
-public:
-    virtual ~ActorValueOwner();
-};
 
 enum class SIT_SLEEP_STATE : std::uint32_t
 {

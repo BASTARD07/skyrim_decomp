@@ -5,27 +5,11 @@
 // postUpdateDispelList, SpellDispelData, MagicTarget::flags, actorState1, actorState2: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 #pragma once
 
+#include "ActorValueOwner_675110.h"
+#include "IPostAnimationChannelUpdateFunctor_73c5c0.h"
+#include "MagicTarget_73c5c0.h"
 #include <cstdint>
 
-class SpellDispelData;
-
-// The effects of magic on an object.
-class MagicTarget
-{
-public:
-    virtual ~MagicTarget();  // 00
-
-    SpellDispelData* postUpdateDispelList;  // 08
-    std::uint8_t     flags;                 // 10
-};
-static_assert(sizeof(MagicTarget) == 0x18, "MagicTarget size");
-
-// The actor values of an object.
-class ActorValueOwner
-{
-public:
-    virtual ~ActorValueOwner();  // 00
-};
 static_assert(sizeof(ActorValueOwner) == 0x8, "ActorValueOwner size");
 
 struct IMovementInterface
@@ -45,9 +29,3 @@ public:
     std::uint32_t actorState2;  // 0C
 };
 static_assert(sizeof(ActorState) == 0x10, "ActorState size");
-
-class IPostAnimationChannelUpdateFunctor
-{
-public:
-    virtual ~IPostAnimationChannelUpdateFunctor();  // 00
-};

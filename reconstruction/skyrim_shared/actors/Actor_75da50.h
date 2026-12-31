@@ -6,15 +6,10 @@
 // Actor::Function75da50, Actor::Function6abb10, TESObjectREFR::Function6ab8e0, Function7627f0, Function120e310, g_flag3244a80, g_flag3244a83, g_float20b7538, g_float20b7520: GUESS(low)
 #pragma once
 
+#include "../../gamebryo/nimain/NiPoint3_fe54f0.h"
 #include <cstddef>
 #include <cstdint>
 
-struct NiPoint3
-{
-    float x;  // 00
-    float y;  // 04
-    float z;  // 08
-};
 static_assert(sizeof(NiPoint3) == 0xC, "NiPoint3 size");
 
 class TESObjectREFR
