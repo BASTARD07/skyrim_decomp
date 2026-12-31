@@ -3,8 +3,8 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // bhkCharProxyControllerCinfo: EXE_RTTI; the CrashLogger PDB calls the constructor bhkCharacterProxyCinfo::ctor, but the table it stores is that of this class
 // hkpCharacterProxyCinfo, bhkCharacterProxyCinfo: EXE_RTTI STANDIN; as in bhkCharacterProxy_10de750.h, which declares the shared Havok base another way and cannot be included here
-// hkpShapePhantom, shapePhantom: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// unk10, unk20, unk30, unk34, unk38, unk40, unk50, unk54, unk60, unk64, unk68, unk6C, unk70, unk74, unk78, unk7C, unk80, unk84, proxy, g_zeroVector19ba670: GUESS(low)
+// hkpShapePhantom: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// shapePhantom, unk10, unk20, unk30, unk34, unk38, unk40, unk50, unk54, unk60, unk64, unk68, unk6C, unk70, unk74, unk78, unk7C, unk80, unk84, proxy, g_zeroVector19ba670: GUESS(low)
 // bhkCharacterControllerCinfo, hkReferencedObject: from the included bhkCharRigidBodyControllerCinfo_10998c0.h, labelled there
 #pragma once
 

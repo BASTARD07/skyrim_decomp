@@ -7,7 +7,7 @@
 // Adapted bodies: none
 #include "bhkCharProxyControllerCinfo_10970a0.h"
 
-// Starts with the usual values of both parts, then sets the proxy up to stand still at the origin with friction one.
+// Starts with the usual values of both parts, then sets nine settings of the proxy itself.
 // NOTE: original quirk: all of these proxy settings already have the same values from their own constructor.
 bhkCharProxyControllerCinfo::bhkCharProxyControllerCinfo() :
     bhkCharacterControllerCinfo(true, false)

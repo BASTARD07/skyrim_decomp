@@ -4,7 +4,6 @@
 // TESModel, BGSBehaviorGraphModel, TESRace: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views
 // TESModel::GetModel, TESModel::SetModel, TESModel::model, TESRace::behaviorGraphs: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // Slot01, Slot02, Slot03, unk10, unk00, a_model: GUESS(low); as in the merged TESNPC_3be2e0.h
-// GetRace: GUESS(low)
 #pragma once
 
 #include <cstddef>
