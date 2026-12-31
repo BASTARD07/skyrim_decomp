@@ -27,7 +27,7 @@
           "/Ireconstruction",
           "/showIncludes"
         ],
-        "object_sha256": "f8963621cf5ad44e1bddade2681cdc0f1f4582cd706efce42da0fbf3a661a8bf",
+        "object_sha256": "3bead35ab2049426bf5e49573fac563982efdecffb837271469455e1c2451cc0",
         "opened_equals_closure": true,
         "repository_files_opened": [
           "reconstruction/bscore/BSScrapArray.h",
@@ -36,7 +36,9 @@
           "reconstruction/skyrim/ai/ActorPackageData_178f70.h",
           "reconstruction/skyrim/ai/ActorProcess_6ee150.cpp",
           "reconstruction/skyrim/ai/ActorProcess_6ee150.h",
+          "reconstruction/skyrim_shared/actors/ActorValueOwner_675110.h",
           "reconstruction/skyrim_shared/actors/Actor_693c70.h",
+          "reconstruction/skyrim_shared/actors/MagicTarget_73c5c0.h",
           "reconstruction/skyrim_shared/forms/BaseFormComponent.h",
           "reconstruction/skyrim_shared/forms/TESForm.h",
           "reconstruction/skyrim_shared/pathfinding/BSPathingLocation.h",
@@ -47,7 +49,7 @@
     }
   },
   "ci_confirmation": {
-    "base_sha": "301129285ce7953575bdb10260b4b3aa2c86c68d",
+    "base_sha": "7d4ddaa1cd46e0db266c2dae0b7ae2e5001247b2",
     "build_id": "sse-steam-1-7-104",
     "compiler_pins_sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf",
     "conclusion": "success",
@@ -58,7 +60,7 @@
       "machine": "homelab-podman",
       "os": "linux"
     },
-    "head_sha": "8047aea0b9e6a596b63ead6403be5c507d01b928",
+    "head_sha": "8c5b281dd365b714d5006dd06ec5a287201f62f0",
     "host_id": "github-windows-native",
     "job": "hash",
     "kind": "pr-check-hash",
@@ -71,10 +73,10 @@
     "recipe_sha256": "b1119bb6d7e96bcd776dd4e4ac598fb74441d25e055ecd1c733a71482655bcfc",
     "result": "hash-match",
     "run_attempt": 1,
-    "run_id": 53026331186,
+    "run_id": 53032532249,
     "rva": "0x6ee150",
     "schema": 2,
-    "source_sha256": "dd7020532092e403ba6b7db1c2d51b6c2dda3786d7baea9066775d780eab4be7",
+    "source_sha256": "fa63289ff26c1f02375a17342abdfa07365adb171d0412987cb1d0727fd7caa5",
     "status": "pass",
     "symbols": [
       "?ProcessSandbox6ee150@ActorProcess@@QEAAXPEAVActor@@@Z"
@@ -110,7 +112,7 @@
         "candidate": {
           "code_section_sha256": "ee942b8f58c7adb4e60b6fc795d5057978b7fef76c2b27e7c5577447bfc8fb25",
           "code_sections": 5,
-          "object_sha256": "f8963621cf5ad44e1bddade2681cdc0f1f4582cd706efce42da0fbf3a661a8bf"
+          "object_sha256": "3bead35ab2049426bf5e49573fac563982efdecffb837271469455e1c2451cc0"
         },
         "comparator": {
           "source_sha256": "6bf71d89b21ea1da2659302269501becec45984942f017f52a1b71d339d08e46",
@@ -210,7 +212,7 @@
         "result": "pass",
         "source": {
           "path": "reconstruction/skyrim/ai/ActorProcess_6ee150.cpp",
-          "source_revision": "dd7020532092e403ba6b7db1c2d51b6c2dda3786d7baea9066775d780eab4be7"
+          "source_revision": "fa63289ff26c1f02375a17342abdfa07365adb171d0412987cb1d0727fd7caa5"
         },
         "symbol_map_sha256": "e8f177295694809a8f477f1e4654ee13afcd316b065285ec8de3eb6a1f1b222d",
         "target": {
@@ -223,7 +225,7 @@
   ],
   "source": {
     "compiled": "reconstruction/skyrim/ai/ActorProcess_6ee150.cpp",
-    "digest": "dd7020532092e403ba6b7db1c2d51b6c2dda3786d7baea9066775d780eab4be7",
+    "digest": "fa63289ff26c1f02375a17342abdfa07365adb171d0412987cb1d0727fd7caa5",
     "digest_method": "tu-sha256-v2",
     "translation_unit": [
       "reconstruction/bscore/BSScrapArray.h",
@@ -232,7 +234,9 @@
       "reconstruction/skyrim/ai/ActorPackageData_178f70.h",
       "reconstruction/skyrim/ai/ActorProcess_6ee150.cpp",
       "reconstruction/skyrim/ai/ActorProcess_6ee150.h",
+      "reconstruction/skyrim_shared/actors/ActorValueOwner_675110.h",
       "reconstruction/skyrim_shared/actors/Actor_693c70.h",
+      "reconstruction/skyrim_shared/actors/MagicTarget_73c5c0.h",
       "reconstruction/skyrim_shared/forms/BaseFormComponent.h",
       "reconstruction/skyrim_shared/forms/TESForm.h",
       "reconstruction/skyrim_shared/pathfinding/BSPathingLocation.h",

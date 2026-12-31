@@ -1,5 +1,6 @@
-// Source exposure: mixed (community declarations and the contributor-owned pack).
-// Code origin: original reconstruction from the pinned image listing; names and prototypes as labelled below
+// Source exposure: mixed (community declarations, the contributor-owned pack and a sibling source).
+// Code origin: community declarations and the pinned image listing. SetCurrentSpell is adapted from the cited sibling.
+// Sibling source: fo4-private@1b765c70 src/Game/Magic/MagicCaster.cpp:33
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // MagicCaster, MagicCaster::SetCurrentSpell, MagicCaster::~MagicCaster, MagicCaster::CastSpellImmediate, MagicCaster::FindTouchTarget, MagicCaster::RequestCastImpl, MagicCaster::StartChargeImpl, MagicCaster::StartReadyImpl, MagicCaster::StartCastImpl, MagicCaster::FinishCastImpl, MagicCaster::InterruptCastImpl, MagicCaster::SpellCast, MagicCaster::CheckCast, MagicCaster::GetCasterStatsObject, MagicCaster::GetCasterAsActor, MagicCaster::GetCasterObjectReference, MagicCaster::GetMagicNode, MagicCaster::ClearMagicNode, MagicCaster::SetCurrentSpellImpl, MagicCaster::SelectSpellImpl, MagicCaster::DeselectSpellImpl, MagicCaster::SetSkipCheckCast, MagicCaster::SetCastingTimerForCharge, MagicCaster::GetCastingSource, MagicCaster::GetIsDualCasting, MagicCaster::SetDualCasting, MagicCaster::SaveGame, MagicCaster::LoadGame, MagicCaster::FinishLoadGame, MagicCaster::PrepareSound, MagicCaster::AdjustActiveEffect: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // MagicItem, TESObjectREFR, Actor, NiNode, BGSSaveGameBuffer, BGSLoadGameBuffer, ActiveEffect: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
@@ -7,11 +8,14 @@
 // currentSpell, state, castingTimer, currentSpellCost, magnitudeOverride, nextTargetUpdate, projectileTimer: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // MagicSystem, CannotCastReason, CastingSource, SoundID: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); opaque enums, only the names the slots mention
 // unknown08: GUESS(low)
+// MagicCaster: EXE_RTTI
+// Function5ca480, Function5ca4c0, Function5cede0, CallRecord, a_unused, a_primary, a_owner, a_flag, a_record: GUESS(low); request and dispatch names
 #pragma once
 
 #include <cstdint>
 #include <cstddef>
 
+struct CallRecord;
 class MagicItem;
 class TESObjectREFR;
 class Actor;
@@ -55,10 +59,13 @@ public:
     virtual bool GetIsDualCasting() const;  // 16
     virtual void SetDualCasting(bool a_set);  // 17
     virtual void SaveGame(BGSSaveGameBuffer* a_buf);  // 18
-    virtual void LoadGame(BGSLoadGameBuffer* a_buf);  // 19
+    virtual void LoadGame(BGSLoadGameBuffer* a_buf);  // 19; callee at 0x5cd540
     virtual void FinishLoadGame(BGSLoadGameBuffer* a_buf);  // 1A
     virtual void PrepareSound(MagicSystem::SoundID a_sound, MagicItem* a_spell);  // 1B
     virtual void AdjustActiveEffect(ActiveEffect* a_activeEffect, float a_power, bool a_arg3);  // 1C
+    void Function5ca480(void* a_unused, bool a_primary);  // compared: 0x5ca480
+    static std::uintptr_t Function5ca4c0(void* a_owner, void* a_unused, bool a_flag);  // compared: 0x5ca4c0
+    static std::uintptr_t Function5cede0(CallRecord* a_record);  // callee
     void SetCurrentSpell(MagicItem* a_spell);  // compared: 0x5cd200
 
     std::uint8_t unknown08[0x20];  // 08
@@ -71,3 +78,4 @@ public:
     float projectileTimer;  // 44
 };
 static_assert(sizeof(MagicCaster) == 0x48, "MagicCaster size");
+static_assert(offsetof(MagicCaster, currentSpell) == 0x28, "MagicCaster::currentSpell offset");

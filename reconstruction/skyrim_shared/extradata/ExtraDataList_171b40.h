@@ -10,21 +10,5 @@
 // BSReadWriteLock: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through bscore/BSReadWriteLock.h
 // BSReadLockGuard: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through bscore/BSReadWriteLock.h
 #pragma once
-#include <cstdint>
-#include <cstddef>
-#include "../../bscore/BSReadWriteLock.h"
-class BaseExtraList {
-public:
-    struct PresenceBitfield { std::uint8_t bits[24]; };
-    void* table;
-    void* data;
-    PresenceBitfield* presence;
-};
-class ExtraDataList {
-public:
-    bool GetTalkToPlayer();
-    BaseExtraList _extraData;
-    BSReadWriteLock _lock;
-};
-static_assert(offsetof(BaseExtraList, presence) == 0x10, "presence offset");
-static_assert(offsetof(ExtraDataList, _lock) == 0x18, "lock offset");
+
+#include "ExtraDataList_1639a0.h"

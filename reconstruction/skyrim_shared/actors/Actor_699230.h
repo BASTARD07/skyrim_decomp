@@ -26,7 +26,8 @@
 // SaveValue, ForEachMagicCaster, IsSet_699230, GetReference1F0, GetData, operator[], Visit, savedCasters, noting, SaveLoadMagicCasterVisitor::actor, SaveGameMagicCasterVisitor::buffer: GUESS(low); helpers and members named after their use
 // ReferenceHandle_699230, ActorPointer_699230, ReferencePointer_699230: GUESS(low); shorthands for the handle types of the included headers
 // referenceHandle, isFlag27B, kSavingBit, kCasterCount, kNoProcess: GUESS(low)
-// HandleManager17ebe0, BSPointerHandle, BSPointerHandleSmartPointer, NiPointer, BSHandleRefObject: from skyrim_shared/refs/BSPointerHandleLookup.h; labelled there; its form for actors has its own body at 0x18ff80
+// BSHandleRefObject: from skyrim_shared/refs/BSHandleRefObject.h, labelled there
+// HandleManager17ebe0, BSPointerHandle, BSPointerHandleSmartPointer, NiPointer: from skyrim_shared/refs/BSPointerHandleLookup.h; labelled there; its form for actors has its own body at 0x18ff80
 // g_processLists219e570_699230, g_saveLoadGame3223e18_699230: GUESS(low); globals named by address, as in the merged units
 // Slot01 through Slot0D, unk*: GUESS(low); undeclared virtual functions and unknown ranges
 // savedForm, number, elementSize, unused, bits, bit, casterVisitor, casterIndex, proceed: GUESS(low); parameter and local names
@@ -34,6 +35,8 @@
 // TESForm::SaveGame: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); virtual slot 0x0E of forms; through skyrim_shared/forms/TESForm.h
 #pragma once
 
+#include "ActorValueOwner_675110.h"
+#include "MagicTarget_73c5c0.h"
 #include <cstddef>
 #include <cstdint>
 
@@ -130,24 +133,7 @@ using ReferenceHandle_699230 = BSPointerHandle<TESObjectREFR>;
 using ReferencePointer_699230 = BSPointerHandleSmartPointer<HandleManager17ebe0<TESObjectREFR>>;
 using ActorPointer_699230 = BSPointerHandleSmartPointer<HandleManager17ebe0<Actor>>;  // lookup at 0x18ff80
 
-class MagicTarget
-{
-public:
-    virtual ~MagicTarget();  // 00
-
-    void*         postUpdateDispelList;  // 08
-    std::uint8_t  flags;                 // 10
-    std::uint8_t  unk11;                 // 11
-    std::uint16_t unk12;                 // 12
-    std::uint32_t unk14;                 // 14
-};
 static_assert(sizeof(MagicTarget) == 0x18, "magic target size");
-
-class ActorValueOwner
-{
-public:
-    virtual ~ActorValueOwner();  // 00
-};
 
 class ActorState
 {

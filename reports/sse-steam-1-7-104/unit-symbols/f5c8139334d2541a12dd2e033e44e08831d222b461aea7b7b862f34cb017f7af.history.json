@@ -1,0 +1,14 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/f5c8139334d2541a12dd2e033e44e08831d222b461aea7b7b862f34cb017f7af.json",
+  "versions": [
+    {
+      "sha256": "f5c8139334d2541a12dd2e033e44e08831d222b461aea7b7b862f34cb017f7af",
+      "base": null,
+      "added": [
+        "?SetCriticalStage@Actor@@QEAAXI@Z",
+        "?UpdateCriticalStage@Actor@@QEAAXXZ"
+      ]
+    }
+  ]
+}
