@@ -6,6 +6,7 @@
 // Adapted bodies: the checks of a spell's type follow the first file below, as in Actor_6d4650.cpp; the cleanup of the collected list follows the second, as in skyrim_shared/magic/TESLevSpell_272cb0.cpp (CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_140e110f0.cpp:226
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e src/fallout_shared/teslevspell.cpp:303
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_140e44500.cpp:98 resembles AIProcess::GetLeveledSpells (found after drafting; not opened while drafting; nothing was adapted from it; CC0-1.0)
 // AIProcess::GetLeveledSpells: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0) SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0); the name and the checks from the first, the cleanup from the second
 #include "AIProcess_6fdae0.h"
 

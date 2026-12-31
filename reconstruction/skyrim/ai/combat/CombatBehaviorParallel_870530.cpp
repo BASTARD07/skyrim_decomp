@@ -4,7 +4,7 @@
 // 0x870530 CombatBehaviorParallel::Abort
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1410c0000_4_o2.cpp:294
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1410c0000_4_o2.cpp:386
-// Adapted bodies: CombatBehaviorParallel::Abort has the thread walks of CombatBehaviorParallel::Update in CombatBehaviorParallel_870380.cpp, which follows the first place above; the second is its counterpart there (CC0-1.0)
+// Adapted bodies: CombatBehaviorParallel::Abort has the thread walks of CombatBehaviorParallel::Update in CombatBehaviorParallel_870380.cpp, which follows the first place above; the second place is Abort itself in Fallout 4 (CC0-1.0)
 // CombatBehaviorParallel::Abort: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); the body
 #include "CombatBehaviorParallel_870530.h"
 
