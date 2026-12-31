@@ -17,7 +17,8 @@ public:
     ~ItemPool();
 
 private:
-    // guess: a listener inside a bucket. Only its destructor is known; the table at 0x1a3fbf0 is its virtual table.
+    // guess: a listener inside a bucket. Only its destructor is known; the table at 0x1a3fbf0 is taken to be
+    // its virtual table, while the merged Obje9e310.h has a fixed object at that address.
     class Listener
     {
     public:

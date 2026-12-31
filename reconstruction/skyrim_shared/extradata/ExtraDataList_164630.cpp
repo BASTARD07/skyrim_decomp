@@ -6,7 +6,7 @@
 #include "ExtraDataList_164630.h"
 
 // Whether the item is worn: in any hand, or in the one that a_leftHand names.
-bool ExtraDataList::IsWorn(bool a_eitherHand, bool a_leftHand)
+bool ExtraDataList::IsWorn(bool a_eitherHand, bool a_leftHand) const
 {
     if (a_eitherHand ? HasType(ExtraDataType::kWornLeft) || HasType(ExtraDataType::kWorn)
                      : (a_leftHand && HasType(ExtraDataType::kWornLeft)) || (!a_leftHand && HasType(ExtraDataType::kWorn))) {

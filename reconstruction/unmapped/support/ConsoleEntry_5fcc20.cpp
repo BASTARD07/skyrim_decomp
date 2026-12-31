@@ -8,7 +8,7 @@
 // 0x5fd110 Function5fd110
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-reconstruction.json
 // Adapted bodies: none
-// TextOf, a_text: GUESS(low)
+// TextOf: from the included PendingRequests_5fd110.h, labelled there
 #include "ConsoleEntry_5fcc20.h"
 
 #include "BNETRequester_5f8e60.h"
@@ -17,12 +17,6 @@
 // The compared function is the deleting destructor; the deleter of a unique pointer makes the compiler write it.
 // The call operator of the deleter, which comes with it, is not compared.
 template struct std::default_delete<ConsoleEntry_5fcc20>;
-
-// The text of an entry, or an empty text when it has none.
-inline const char* TextOf(const Text_5fcc20& a_text)
-{
-    return a_text.ptr ? static_cast<const char*>(a_text.ptr) : BSStringT_5f8e60::EMPTY;
-}
 
 // Looks for the request made for a form, copies it to a_request and forgets it. When there is none, the form is taken off the
 // list of those that wait. Returns whether there was a request.
@@ -91,7 +85,7 @@ bool Function5fd110(std::int32_t a_id, const char* a_name, ConsoleEntry_5fcc20*&
             }
             a_details.unk00 = entry->unk18;
             a_details.unk04 = entry->unk1C;
-            a_details.unk08.Set(TextOf5fd110(entry->value));
+            a_details.unk08.Set(TextOf(entry->value));
             delete entry;
             return true;
         }

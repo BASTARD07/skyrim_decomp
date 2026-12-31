@@ -13,5 +13,5 @@ class ExtraDataList : public ExtraDataListBase
 {
 public:
     // Whether the item is worn: in any hand, or in the one that a_leftHand names.
-    bool IsWorn(bool a_eitherHand, bool a_leftHand);  // compared: 0x164630
+    bool IsWorn(bool a_eitherHand, bool a_leftHand) const;  // compared: 0x164630
 };

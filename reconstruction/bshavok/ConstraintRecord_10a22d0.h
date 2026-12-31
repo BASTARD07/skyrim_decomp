@@ -39,7 +39,8 @@ struct RecordBody_10a22d0
 };
 static_assert(offsetof(RecordBody_10a22d0, info) == 0x78, "RecordBody_10a22d0 info offset");
 
-// guess: a vector of the solver, assigned as a whole; the image copies the three of a record apart from their neighbours.
+// guess: a vector of the solver, assigned as a whole; the copy constructor and the assignment of a record treat
+// these three differently from the hkVector4 groups behind them.
 struct SolverVector
 {
     SolverVector& operator=(const SolverVector& a_value)

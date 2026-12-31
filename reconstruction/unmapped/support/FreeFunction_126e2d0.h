@@ -2,7 +2,7 @@
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
 // Range126e2d0, Range126e2d0::first, Range126e2d0::last, Function126e2d0, DestroyElement126e2d0, a_element, a_range: GUESS(low) STANDIN; the two ends of a run of finished elements
-// Record_126fe60, Function126fe60: from the included FreeFunction_126fe60.h, labelled there
+// Record_126fe60, Function126fe60: from the included FreeFunction_126fe60.h, labelled there; this header called the element Elem126e2d0 before, a name that Item13f2c20.h and Item13f9120.h still mention
 // Adapted bodies: none
 #pragma once
 
