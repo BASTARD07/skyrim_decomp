@@ -4,6 +4,7 @@
 // GASColorProto: CRASHLOGGER_PDB(59818@2026.10.24)
 // g_className_1a2d4bc: OBSERVED; the class names in the image
 // GASColorProto::setRGB, GASColorProto::getRGB: OBSERVED; the names of native functions in the tables of the image
+// GASColorProto::setTransform: OBSERVED; the name of a native function in the tables of the image
 // GASColorObject: GUESS(low) STANDIN
 // GASColorObject::GetTarget, GASColorObject::proxy: GUESS(low)
 // Adapted bodies, all MIT and treated as adapted: CountedPtr::~CountedPtr, shaped like CharmedBaryon/CommonLibSSE-NG@b93280e include/RE/G/GPtr.h:77; RefCountBase::AddRef, shaped like CharmedBaryon/CommonLibSSE-NG@b93280e src/RE/G/GRefCountNTSImpl.cpp:5.
@@ -42,4 +43,5 @@ class GASColorProto
 public:
     static void setRGB(const GASFnCall& a_call);
     static void getRGB(const GASFnCall& a_call);
+    static void setTransform(const GASFnCall& a_call);  // compared: 0xd9efb0, in GASColorProto_d9efb0.cpp
 };
