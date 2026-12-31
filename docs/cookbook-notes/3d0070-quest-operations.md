@@ -7,7 +7,7 @@
 - Outcome: fixed
 - Cause: register-allocation
 - Best score: 418/418 (aligned_matching_bytes)
-- Attempts: 4
+- Attempts: 5
 
 ## What differed
 
@@ -15,7 +15,7 @@ The append paths differed when the new slot was filled by assignment or a separa
 
 ## Spellings tried that did not help
 
-Compared default construction followed by assignment and explicit slot allocation with placement new.
+Compared default construction followed by assignment, explicit slot allocation with placement new and the shared Add method.
 
 ## Spelling that fixed it
 

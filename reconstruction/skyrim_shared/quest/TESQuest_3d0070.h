@@ -7,6 +7,7 @@
 
 #include "TESQuest_3cfc20.h"
 
+// An OR objective belongs to the group started by a previous objective.
 inline bool IsGrouped(const BGSQuestObjective& objective)
 {
     return (static_cast<int>(objective.flags) & static_cast<int>(QUEST_OBJECTIVE_FLAGS::kORWithPrevious)) != 0;

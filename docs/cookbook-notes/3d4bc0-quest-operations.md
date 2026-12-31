@@ -11,7 +11,7 @@
 
 ## What differed
 
-Handle stays live from lookup through scene clearing. Target reloads before notifying the alias.
+The lifetime of the handle differs across the scene and alias calls.
 
 ## Spellings tried that did not help
 

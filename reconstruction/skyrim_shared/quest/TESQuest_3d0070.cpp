@@ -1,5 +1,5 @@
 // Source exposure: mixed (pinned image listing, community headers, CrashLogger PDB layouts and sibling sources through shared headers).
-// Code origin: original reconstruction from the pinned listing using labelled declarations.
+// Code origin: adapted from the cited project draft and shared array header, checked against the pinned listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Adapted bodies: objective walk from drafts/sse-steam-1-7-104/3d0070.cpp (MIT), append steps from BSTArray::Add through bscore/BSTArray_ce0a20.h.
 // Sibling source: fo4-private@1b765c70 src/BSCore/BSTArray.h:332

@@ -8,7 +8,8 @@
 #include "TESQuest_3cfc20.h"
 
 // CompareObjectives, Node, previous, head, added, node, objective: GUESS(low)
-static int CompareObjectives(const BGSQuestObjective* a, const BGSQuestObjective* b)
+// Order two objectives by index, treating equal indices alike.
+static inline int CompareObjectives(const BGSQuestObjective* a, const BGSQuestObjective* b)
 {
     if (a->index == b->index) {
         return 0;
@@ -17,6 +18,7 @@ static int CompareObjectives(const BGSQuestObjective* a, const BGSQuestObjective
 }
 
 // Insert before any objective with the same index.
+// Insert before the first objective with an equal or greater index, then record its owner.
 void TESQuest::Function3cfc20(BGSQuestObjective* objective)
 {
     using Node = BSSimpleList<BGSQuestObjective*>;
