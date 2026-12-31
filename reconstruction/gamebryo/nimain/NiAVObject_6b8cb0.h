@@ -12,7 +12,7 @@
 // NiObject, AsNode, AsBhkNiCollisionObject, GetRTTI: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); from declarations/NiObject.h, labelled there
 // hkStringPtr, ctor_1409cb860: CRASHLOGGER_PDB(59818@2026.10.24); from bshavok/hkStringPtr_aa77f0.h, labelled there
 // NameRigidBodyVisitor: STANDIN GUESS(low)
-// kSkipChildren, IsKindOf, CastToRigidBody, CollisionObjectOf, ChildAt, a_index, a_type, a_world, a_object, a_visitor, rtti, collision, rigidBody, node, childCount, visitResult, arrayVtable, unk00, unk14, unk18, unk1A, unk1C, unk20, unk30, unk48, object: GUESS(low)
+// kSkipChildren, IsKindOf, CastToRigidBody, CollisionObjectOf, ChildAt, a_index, a_type, a_world, a_object, a_visitor, rtti, collision, rigidBody, node, childCount, visitResult, unk00, unk18, unk1A, unk1C, unk20, unk30, unk48, object: GUESS(low)
 // BSFixedString: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); declared and labelled in the included bscore/BSFixedString.h
 #pragma once
 
@@ -22,6 +22,7 @@
 #include "bshavok/hkStringPtr_aa77f0.h"
 #include "declarations/NiObject.h"
 #include "../../bscore/BSFixedString.h"
+#include "NiTArray_150ed00.h"
 
 class NiRTTI
 {
@@ -38,18 +39,6 @@ class NiPointer
 {
 public:
     T* object;  // 00
-};
-
-// An engine array; its used length is kept in _freeIdx.
-template <class T>
-class NiTArray
-{
-public:
-    void*         arrayVtable;  // 00
-    T*            _data;        // 08
-    std::uint16_t _capacity;    // 10
-    std::uint16_t _freeIdx;     // 12
-    std::uint8_t  unk14[0x4];   // 14
 };
 
 class NiAVObject;
