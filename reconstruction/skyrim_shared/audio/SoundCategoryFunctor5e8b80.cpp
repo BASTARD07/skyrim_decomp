@@ -51,12 +51,10 @@ inline void SoundCategoryFunctor5e8b80::operator()(const ActorSoundEntry5e8b80& 
 // sounds changes its volume.
 void Function5e8b80()
 {
-    // NOTE: original quirk: this value never gets one of its own; only its address goes to the callee.
-    std::uint32_t              unused;
     const NiPoint3*            center = BSAudioManager::GetSingleton()->GetListenerPosition();
     SoundCategoryFunctor5e8b80 functor{ center, g_nearRadius20b4b68 * g_nearRadius20b4b68, 0 };
     MenuTopicGuard             guard(&g_actorSoundsLock3211a00);
-    Function5ea380(g_actorSounds3211a08, &unused, false);
+    Function5ea380(g_actorSounds3211a08, SoundEnded5ea380(), false);
     for (const ActorSoundEntry5e8b80& entry : g_actorSounds3211a08) {
         functor(entry);
     }

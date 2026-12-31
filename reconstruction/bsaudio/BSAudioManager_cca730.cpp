@@ -27,6 +27,8 @@ BSAudioManager_cca730::BSAudioManager_cca730() :
     stateMap(&g_sentinel20cc304),
     movingSounds(&g_sentinel20cc300),
     objectOutputOverrides(&g_sentinel20cc2fc),
+    audioCacheSize(0),
+    ownerThreadID(0),
     ownerThread(nullptr),
     unk100(1),
     uiAudioHWThread(0),
