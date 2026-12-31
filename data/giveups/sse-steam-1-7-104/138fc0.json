@@ -18,6 +18,22 @@
       "best_code": {
         "kind": "none"
       }
+    },
+    {
+      "category": "register-schedule",
+      "tried": [
+        "Compared aggregate return, named corners, a reference destination and delayed coordinate updates."
+      ],
+      "still_differs": "36/64. Both horizontal coordinates use different temporaries, and the final vertical difference starts later.",
+      "suspected_cause": "Output aliasing and temporary lifetimes for corner arithmetic.",
+      "best_similarity": 56.25,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
     }
   ]
 }
