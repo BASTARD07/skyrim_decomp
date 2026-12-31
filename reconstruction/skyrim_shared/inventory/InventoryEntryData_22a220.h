@@ -6,10 +6,9 @@
 // ExtraDataList::GetEnchantment, ExtraDataList::SetEnchantment: CRASHLOGGER_PDB(59818@2026.10.24)
 #pragma once
 
-#include <cstdint>
+#include "InventoryEntryData.h"
 
-class EnchantmentItem;
-class TESBoundObject;
+#include <cstdint>
 
 class ExtraDataList
 {
@@ -30,17 +29,3 @@ public:
 
 	Node _listHead;
 };
-
-class InventoryEntryData
-{
-public:
-	void Function22a220(EnchantmentItem* a_enchant, bool a_removeOnUnequip);  // compared: 0x22a220
-
-	// 00
-	TESBoundObject* object;
-	// 08
-	BSSimpleList<ExtraDataList*>* extraLists;
-	// 10
-	std::int32_t countDelta;
-};
-static_assert(0x18 == sizeof(InventoryEntryData), "entry is an object, its lists and a count");

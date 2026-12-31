@@ -26,7 +26,7 @@
           "/Gy",
           "/showIncludes"
         ],
-        "object_sha256": "7ca155d43f881252436ec87c559ac3735fb3f04faf3afedcab3e4ab4ca6836af",
+        "object_sha256": "f243f838de4b684b9da55c6d5358da5e1dd8d6fda48728301455e2ddf0b19b3c",
         "opened_equals_closure": true,
         "repository_files_opened": [
           "reconstruction/bscore/BSFixedString.h",
@@ -46,7 +46,7 @@
     }
   },
   "ci_confirmation": {
-    "base_sha": "b149019da843f28ae3be863ade4f5bec2cb62fac",
+    "base_sha": "6ffcb957674e40a639c57469d161a8dd7fd3fcec",
     "build_id": "sse-steam-1-7-104",
     "compiler_pins_sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf",
     "conclusion": "success",
@@ -57,7 +57,7 @@
       "machine": "homelab-podman",
       "os": "linux"
     },
-    "head_sha": "2feaaa2994fdce5fe158c79a17fac578e2b0716f",
+    "head_sha": "c5743f2a72ee8f8463fbad98322c2461c27ed771",
     "host_id": "github-windows-native",
     "job": "hash",
     "kind": "pr-check-hash",
@@ -70,10 +70,10 @@
     "recipe_sha256": "923a7ef7ea6d9792a66669014f059f40af29e111b065f2ae6b0a6835d7f4e838",
     "result": "hash-match",
     "run_attempt": 1,
-    "run_id": 52894241581,
+    "run_id": 53027709694,
     "rva": "0x146100",
     "schema": 2,
-    "source_sha256": "629ddc9a89f37b65d211c7ac0946713a4253466e200bcd8029fb80402dc8e91d",
+    "source_sha256": "38098057286535f6f4462002758f09fa4e55e9591ba51456c4d5bcfc57f9131d",
     "status": "pass",
     "symbols": [
       "?Endian@AlchemyItem@@QEAAXXZ"
@@ -109,7 +109,7 @@
         "candidate": {
           "code_section_sha256": "4c8cadbf274eecae1a3610f6354efe19710b5d954ae40b58796e7f21c60ac6a6",
           "code_sections": 1,
-          "object_sha256": "7ca155d43f881252436ec87c559ac3735fb3f04faf3afedcab3e4ab4ca6836af"
+          "object_sha256": "f243f838de4b684b9da55c6d5358da5e1dd8d6fda48728301455e2ddf0b19b3c"
         },
         "comparator": {
           "source_sha256": "6bf71d89b21ea1da2659302269501becec45984942f017f52a1b71d339d08e46",
@@ -170,7 +170,7 @@
         "result": "pass",
         "source": {
           "path": "reconstruction/skyrim_shared/magic/AlchemyItem_146100.cpp",
-          "source_revision": "629ddc9a89f37b65d211c7ac0946713a4253466e200bcd8029fb80402dc8e91d"
+          "source_revision": "38098057286535f6f4462002758f09fa4e55e9591ba51456c4d5bcfc57f9131d"
         },
         "symbol_map_sha256": "2d403732d8284a273a040592fd56556b8cc34639280ba3d3e5181b5dd18c9f9a",
         "target": {
@@ -183,7 +183,7 @@
   ],
   "source": {
     "compiled": "reconstruction/skyrim_shared/magic/AlchemyItem_146100.cpp",
-    "digest": "629ddc9a89f37b65d211c7ac0946713a4253466e200bcd8029fb80402dc8e91d",
+    "digest": "38098057286535f6f4462002758f09fa4e55e9591ba51456c4d5bcfc57f9131d",
     "digest_method": "tu-sha256-v2",
     "translation_unit": [
       "reconstruction/bscore/BSFixedString.h",
