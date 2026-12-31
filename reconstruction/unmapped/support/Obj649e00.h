@@ -1,7 +1,7 @@
 // Source exposure: mixed (pinned image listing and shared declarations with CrashLogger PDB, symbol and community and sibling names).
 // Code origin: original reconstruction using shared project declarations.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// Obj649e00, Function649e00, Service649e00, Send, StartNext, Fail, Request649e00, List649e00, Names649e00, First, Option, Text, g_service3210eb0, g_empty1b58020: GUESS(low) STANDIN
+// Obj649e00, Function649e00, Service649e00, Send, StartNext, Fail, Request649e00, List649e00, Names649e00, First, Second, Option, Text, g_service3210eb0, g_empty1b58020: GUESS(low) STANDIN
 // first, second, data, text, handle, done, option, unk68, unk7A, unk00, unkC8, callback, requests, i, index, input, result, names, name, status: GUESS(low)
 // Adapted bodies: Names649e00 destruction combines Clear and ReleaseStorage from bscore/BSTArray_ce0a20.h (MIT).
 // BSString, BSTArray, BSPlatform::NumberedText, BSFixedString, Part125ad10: labelled in the shared headers
@@ -18,6 +18,9 @@ struct Request649e00
 {
     // The first name, with an empty fallback.
     const char* First() const { return first._data ? first._data : g_empty1b58020; }
+
+    // The listener receives the second name after the service returns.
+    const char* Second() const { return second._data ? second._data : g_empty1b58020; }
 
     // Whether the option is active.
     bool Option() const { return option; }
