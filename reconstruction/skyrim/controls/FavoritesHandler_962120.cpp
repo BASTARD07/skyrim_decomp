@@ -10,7 +10,7 @@
 bool FavoritesHandler::CanProcess(InputEvent* a_event)
 {
     const auto& events = *gUserEvents;
-    const bool canProcess = a_event->QUserEvent()._data == events.favorites._data ||
+    const bool canProcess = a_event->QUserEvent().value == events.favorites.value ||
                             FindFavoriteHotkey(a_event->QUserEvent()) != -1;
     return gFavoritesBlocked ? false : canProcess;
 }

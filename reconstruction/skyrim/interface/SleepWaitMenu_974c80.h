@@ -10,14 +10,20 @@
 // Slot01 to Slot37: GUESS(low); virtual slots this constructor does not use, numbered in hex
 // a_val, a_pathToVar, a_count, a_menu, a_viewOut, a_fileName, a_mode, a_backGroundAlpha: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // a_modeName: GUESS(low)
-// BSInputDeviceManager::Functioncf97b0, SleepWaitMenu::Function975470: GUESS(low); named after the addresses
-// g_scaleformManager369b060, g_inputDeviceManager3204b30, g_global3230018, g_movieName197f530, g_rootPath197f540, kModeName197f558: GUESS(low); constant texts of the image are not copied here
+// SleepWaitMenu::Function975470: GUESS(low); named after the addresses
+// g_scaleformManager369b060, g_inputDeviceManager3204b30, g_movieName197f530, g_rootPath197f540, kModeName197f558: GUESS(low); constant texts of the image are not copied here
+// UIBlurManager, UIBlurManager::IncrementBlurCount: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); in skyrim/interface/UIBlurManager.h, callee at 0x98ca60
+// g_uiBlurManagerInstance: GUESS(low); through skyrim/interface/UIBlurManager.h at RVA 0x3230018
+// BSInputDeviceManager::Functioncf97b0: GUESS(low); callee at 0xcf97b0, possibly checks for a gamepad
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
 
-// A script value. The merged bsscaleform/GFxValue.h has no constructor, and this function needs one.
+#include "../../bsinput/BSInputDeviceManager_cf97b0.h"
+#include "UIBlurManager.h"
+
+// The root of the menu movie starts as an undefined script value.
 class GFxValue
 {
 public:
@@ -148,21 +154,7 @@ public:
 
 extern BSScaleformManager* g_scaleformManager369b060;
 
-class BSInputDeviceManager
-{
-public:
-    bool Functioncf97b0();  // callee at 0xcf97b0; presumably tells whether a gamepad is in use
-};
-
 extern BSInputDeviceManager* g_inputDeviceManager3204b30;
-
-class UIBlurManager
-{
-public:
-    void IncrementBlurCount();  // callee at 0x98ca60
-};
-
-extern UIBlurManager* g_global3230018;
 
 namespace SendHUDMessage
 {

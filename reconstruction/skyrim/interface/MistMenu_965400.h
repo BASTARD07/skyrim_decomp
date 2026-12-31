@@ -1,13 +1,16 @@
-// Source exposure: mixed (CrashLogger PDB names; the executable's RTTI; the pinned image listing).
+// Source exposure: mixed (CrashLogger PDB names; the executable's RTTI; the pinned image listing and community declarations).
 // Code origin: original reconstruction from the pinned image listing; names as labelled below
 // SPDX-License-Identifier: CC0-1.0
 // MistMenu, IMenu, SimpleAnimationGraphManagerHolder, MenuEventHandler: EXE_RTTI
 // ProcessButton, ButtonEvent, InputEvent, device, idCode, value, heldDownSecs, leftButtonHeldDown, rightButtonHeldDown: CRASHLOGGER_PDB(59818@2026.10.24)
-// Slot01 to Slot06, g_middleButtonHeld3257fe0, kMouseDevice, kLeftButton, kRightButton, kMiddleButton, MotionGestureEvent, SixaxisEvent, KinectEvent, ThumbstickEvent, MouseMoveEvent, gap0C, gap10, gap18, gap24, gap58, gap13C, menuGap08, holderGap08, handlerGap08, handled, event, IsReleased, IsJustPressed: GUESS(low)
+// Slot01 to Slot06, g_middleButtonHeld3257fe0, kMouseDevice, kLeftButton, kRightButton, kMiddleButton, MotionGestureEvent, SixaxisEvent, KinectEvent, ThumbstickEvent, MouseMoveEvent, gap0C, gap10, gap18, gap24, gap58, gap13C, holderGap08, handlerGap08, handled, event, IsReleased, IsJustPressed: GUESS(low)
+// IMenu: from skyrim/interface/IMenu.h, labelled there
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
+
+#include "IMenu.h"
 
 // Whether the middle mouse button is held, shared with other code.
 extern bool g_middleButtonHeld3257fe0;
@@ -53,14 +56,6 @@ class SixaxisEvent;
 class KinectEvent;
 class ThumbstickEvent;
 class MouseMoveEvent;
-
-class IMenu
-{
-public:
-    virtual ~IMenu();
-
-    std::uint8_t menuGap08[0x28];
-};
 
 class SimpleAnimationGraphManagerHolder
 {

@@ -1,0 +1,28 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/2574e7c2a91d4ec07176287f03389fdbdd372dd0a321f3b4707f0addb9b866f4.json",
+  "versions": [
+    {
+      "sha256": "2574e7c2a91d4ec07176287f03389fdbdd372dd0a321f3b4707f0addb9b866f4",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "??0CraftingMenu@@QEAA@XZ",
+        "??0IMenu@@QEAA@XZ",
+        "??_7CraftingMenu@@6B@",
+        "?g_movieName1974138@@3QBDB",
+        "?g_scaleformManager369b060@@3PEAVBSScaleformManager@@EA",
+        "?LoadMovie@BSScaleformManager@@QEAA_NPEAVIMenu@@AEAV?$GPtr@VGFxMovieView@@@@PEBDW4ScaleModeType@@M@Z",
+        "?kModeName196f478@@3QBDB",
+        "?PushHUDMode@SendHUDMessage@@SAXPEBD@Z",
+        "?g_controlMap31a5690@@3PEAVControlMap@@EA",
+        "?StoreControls@ControlMap@@QEAAXXZ",
+        "?ToggleControls@ControlMap@@QEAAXW4USER_EVENT_FLAG@UserEvents@@_N1@Z",
+        "?IncrementBlurCount@UIBlurManager@@QEAAXXZ",
+        "??1IMenu@@UEAA@XZ",
+        "??1?$GPtr@VCraftingSubMenu@CraftingSubMenus@@@@QEAA@XZ",
+        "?g_uiBlurManagerInstance@@3PEAVUIBlurManager@@EA"
+      ]
+    }
+  ]
+}

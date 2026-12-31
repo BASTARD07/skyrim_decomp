@@ -9,5 +9,5 @@
 // Queues a hide message (type 3) for the training menu.
 void TrainingMenu::Function9858b0()
 {
-    g_uiMessageQueue->AddMessage(g_interfaceStrings->trainingMenu, 3, nullptr);
+    g_uiMessageQueue->AddMessage(InterfaceStrings::liveInstance->trainingMenu, 3, nullptr);
 }

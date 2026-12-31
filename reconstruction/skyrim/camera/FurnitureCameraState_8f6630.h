@@ -8,13 +8,16 @@
 // The CrashLogger PDB corroborates the accessed layouts.
 // ActorState1, ActorState1::sitSleepState, Actor, PlayerCamera: CRASHLOGGER_PDB(59818@2026.10.24)
 // ActorPointer, ActorPointer::~ActorPointer, ActorPointer::pointer, Actor::actorState, NiRefObject::refCount, PlayerCamera::Function8fb240, PlayerCamera::SetAllowAutoVanityMode, FurnitureCameraState::furnitureYaw, FurnitureCameraState::savedAutoVanityMode, furnitureCameraPitch: GUESS(low)
-// TESForm::unknown08, ActorState1::unknown00, ActorState1::unknown18, Actor::unknown30, PlayerCamera::unknown08, TESCameraState::unknown08, TESCameraState::unknown18, FurnitureCameraState::unknown24: GUESS(low)
-// TESForm::Unk_01..Unk_3A, TESObjectREFR::Unk_3B..Unk_A1, Actor::Unk_A2..Unk_A3: GUESS(low)
+// ActorState1::unknown00, ActorState1::unknown18, Actor::unknown30, PlayerCamera::unknown08, FurnitureCameraState::unknown24: GUESS(low)
+// TESObjectREFR::Unk_3B..Unk_A1, Actor::Unk_A2..Unk_A3: GUESS(low)
 // ignoreRaceSettings, SetRotationX::angle, target, allow (parameter names): GUESS(low)
+// TESCameraState: EXE_RTTI; through skyrim/camera/TESCameraState_8f3810.h
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
+
+#include "TESCameraState_8f3810.h"
 #include "TESObjectREFR_8f3770.h"
 
 enum class SIT_SLEEP_STATE : std::uint32_t
@@ -49,17 +52,6 @@ public:
 
     std::uint8_t unknown08[0x160 - 0x08];
     bool allowAutoVanityMode;
-};
-
-class TESCameraState
-{
-public:
-    virtual ~TESCameraState();
-    virtual void Begin();
-
-    std::uint64_t unknown08;
-    TESCamera* camera;
-    std::uint64_t unknown18;
 };
 
 class FurnitureCameraState : public TESCameraState
