@@ -8,25 +8,5 @@
 // table: GUESS(low); minimal layout.
 // 0x164840 ExtraDataList::HasLeveledItem
 #pragma once
-#include <cstddef>
-#include <cstdint>
-#include "../../bscore/BSReadWriteLock.h"
 
-class BaseExtraList
-{
-public:
-    struct PresenceBitfield { std::uint8_t bits[24]; };
-    void* table;
-    void* data;
-    PresenceBitfield* presence;
-};
-
-class ExtraDataList
-{
-public:
-    bool HasLeveledItem();
-    BaseExtraList _extraData;
-    BSReadWriteLock _lock;
-};
-static_assert(offsetof(BaseExtraList, presence) == 0x10, "presence offset");
-static_assert(offsetof(ExtraDataList, _lock) == 0x18, "lock offset");
+#include "ExtraDataList_1639a0.h"

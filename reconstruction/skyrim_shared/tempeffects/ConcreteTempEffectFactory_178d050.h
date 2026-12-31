@@ -4,5 +4,5 @@
 // g_tempEffectFactoryParticle: GUESS(low); the object at 0x20b2ec8, named after the effect type in its run-time type information
 #pragma once
 
-#include "BSTempEffect_4a9e20.h"
+#include "BSTempEffect_4a9d30.h"
 #include "ConcreteTempEffectFactory_87440.h"
