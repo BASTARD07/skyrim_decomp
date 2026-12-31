@@ -30,15 +30,22 @@ struct ExteriorCellScatterTraits
     typedef ExteriorCellEntry EntryType;
 };
 
+// A callback for the entries that the table gives up.
+struct EntryCallback2a2c10
+{
+    void operator()(ExteriorCellEntry* a_entry, NiPointer<CellLoaderTask>* a_value) const { function(a_entry, a_value); }
+
+    void (*function)(ExteriorCellEntry* a_entry, NiPointer<CellLoaderTask>* a_value);  // 00
+};
+
 // The table of the exterior cells that wait for their load task.
 class ExteriorCellScatterTable : public BSTScatterTableKernel<ExteriorCellScatterTraits>
 {
 public:
     ~ExteriorCellScatterTable();  // compared: 0x2a2c10
 
-    // Called for an entry before its value goes away; the merged body is empty.
-    // noexcept: the merged body of 0x2a2d60 (unmapped/leaves/Leaf2a2d60.cpp) is empty and cannot throw, and the exception data of 0x2a2c10 has no state for the call.
-    static void Function2a2d60(ExteriorCellEntry* a_entry, NiPointer<CellLoaderTask>* a_value) noexcept;  // callee at 0x2a2d60
+    // Called for an entry before its value goes away; it has nothing to do, as in the merged unmapped/leaves/Leaf2a2d60.cpp.
+    static void Function2a2d60(ExteriorCellEntry* a_entry, NiPointer<CellLoaderTask>* a_value) {}  // callee at 0x2a2d60
 
     ExteriorCellEntry* pSentinel;  // 10
     std::uint64_t      unk18;      // 18

@@ -4,6 +4,7 @@
 // BSPlatform::BNetResult, BSPlatform::BSUserContent, BSTArray, BSTArrayHeapAllocator: EXE_RTTI STANDIN; forward declarations
 // State_12bee90, Query_12bee90, Client_12bee90, Service_12bee90, Batch_12bee90, Callback_12bee90, g_name_12bee90, CreateBatch_12bee90, Function12bee90, unk00, unk08, unk10, unk40, unk54, unk60, ready0A, limit10, state00, clients08, count18, callback00, limit48, status50, context58, Slot00, Slot01, Slot02, Slot03, Slot04, Slot05, Slot06, Slot07, Slot08, Slot09, Slot10, Query, AddRequest, OnResult, a_size, a_query, a_callback, a_status, a_limit, a_name, a_requestId, a_result, a_items, a_self, result, client, batch, requestId: GUESS(low) STANDIN
 // MemoryManager: declared and labelled in the included header
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_1400872f0.cpp:10 resembles operatornew (found by the similarity check, which measures likeness and not origin; a one-line helper that asks the engine allocator; CC0-1.0)
 #pragma once
 
 #include <cstddef>

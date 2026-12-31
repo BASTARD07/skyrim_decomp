@@ -19,7 +19,7 @@ struct BoxTableTraits_5410e0
 
     // Called for an entry before it goes away. The callee's body is empty; the merged leaf unit of the same address declares no parameters.
     // noexcept: the merged body (unmapped/leaves/Leaf5415e0) is empty; the first entry of the compared destructor's exception data comes after this call, at the allocator setup.
-    static void Discard(BSFixedString* a_key, BoxPointer<Shared5414f0>* a_value) noexcept;  // callee at 0x5415e0, declared only
+    static void Discard(BSFixedString* a_key, BoxPointer<Shared5414f0>* a_value) {}  // callee at 0x5415e0
 };
 static_assert(sizeof(BoxTableTraits_5410e0::EntryType) == 0x18, "BoxTableTraits_5410e0::EntryType size");
 static_assert(offsetof(BoxScatterTable<BoxTableTraits_5410e0>, storage) == 0x18, "BoxScatterTable::storage offset");
