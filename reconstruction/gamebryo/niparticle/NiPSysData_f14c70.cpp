@@ -1,4 +1,4 @@
-// Source exposure: mixed (the pinned image listing).
+// Source exposure: mixed (pinned image; community declarations and CrashLogger PDB layouts through gamebryo/niparticle/NiPSysData_faa990.h; sibling declarations and fo4-pdb symbols).
 // Code origin: original reconstruction from the pinned image listing; names as labelled below
 // SPDX-License-Identifier: CC0-1.0
 // 0xf14c70 NiPSysData::Functionf14c70
@@ -7,6 +7,6 @@
 
 void NiPSysData::Functionf14c70(float* a_array)
 {
-    FreeArrayStorage(array48);
-    array48 = a_array;
+    NiFree(sizes);
+    sizes = a_array;
 }

@@ -1,4 +1,4 @@
-// Source exposure: binary-analysis.
+// Source exposure: mixed (CrashLogger PDB layout and community declarations through bssystem/NiBinaryStream.h; pinned image and CrashLogger PDB names).
 // Code origin: original reconstruction from pinned-image observations.
 // SPDX-License-Identifier: CC0-1.0
 // BSStream: STANDIN CRASHLOGGER_PDB(59818@2026.10.24)
@@ -11,5 +11,5 @@ void BSStream::Functionef33a0(void* a_dest, std::uint32_t a_count)
 {
     NiBinaryStream* stream = iStr;
     std::uint32_t componentSize = 4u;
-    stream->absoluteCurrentPos += stream->readFn(stream, a_dest, a_count * 16u, &componentSize, 1);
+    stream->_absoluteCurrentPos += stream->_readFn(stream, a_dest, a_count * 16u, &componentSize, 1);
 }

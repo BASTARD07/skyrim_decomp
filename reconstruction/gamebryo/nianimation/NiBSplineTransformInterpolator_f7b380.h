@@ -1,4 +1,4 @@
-// Source exposure: mixed (Fallout 3 sibling, not opened while drafting; pinned image and cited public declarations; CommonLibSSE-NG declarations; CrashLogger PDB names, executable RTTI).
+// Source exposure: mixed (CrashLogger PDB layout and sibling declaration through gamebryo/nimain/NiQuaternion_ef8d30.h; pinned image and cited public declarations; CommonLibSSE-NG declarations; CrashLogger PDB names, executable RTTI).
 // Code origin: original reconstruction from the pinned blend and spline code.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // NiBSplineTransformInterpolator: EXE_RTTI CRASHLOGGER_PDB(59818@2026.10.24)
@@ -6,23 +6,13 @@
 // value, translationHandle, rotationHandle, scaleHandle: GUESS(low)
 // NiQuatTransform, NiQuaternion: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // NiQuatTransform::LoadBinary: GUESS(low); the transform layouts follow the measured offsets
-// Adapted bodies: none known. ReadValue resembles a helper in the sibling source named below; that
-// file was not opened while drafting and nothing was adapted from it.
-// Sibling source: momusdigital/f3_decomp@f5bac1b5 src/staging/blk_00a80000_o2.cpp:3546 resembles ReadValue (not opened while drafting; nothing was adapted from it; CC0-1.0)
+// Adapted bodies: none in this file. The scalar read is in gamebryo/nimain/NiStreamValue.h.
 // NiPoint3: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through gamebryo/nimain/NiPoint3_2dfa60.h
 #pragma once
 
 #include "NiBSplineInterpolator_f77f50.h"
 #include "../nimain/NiPoint3_2dfa60.h"
-
-// NiQuaternion: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-struct NiQuaternion
-{
-    float w;
-    float x;
-    float y;
-    float z;
-};
+#include "../nimain/NiQuaternion_ef8d30.h"
 
 // The transform value is read through its own out-of-line loader, at the measured offset.
 class NiQuatTransform

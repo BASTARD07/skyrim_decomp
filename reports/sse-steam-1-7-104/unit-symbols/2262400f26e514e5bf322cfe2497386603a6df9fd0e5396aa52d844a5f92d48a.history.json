@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/2262400f26e514e5bf322cfe2497386603a6df9fd0e5396aa52d844a5f92d48a.json",
+  "versions": [
+    {
+      "sha256": "2262400f26e514e5bf322cfe2497386603a6df9fd0e5396aa52d844a5f92d48a",
+      "base": null,
+      "added": [
+        "?Functionf66e30@NiPathInterpolator@@SAXPEAVNiBinaryStream@@PEAXI@Z",
+        "?Functionf66eb0@NiPathInterpolator@@SAXPEAVNiBinaryStream@@PEAXI@Z",
+        "?Functionf66ee0@NiPathInterpolator@@SAXPEAVNiBinaryStream@@PEAXI@Z"
+      ]
+    }
+  ]
+}

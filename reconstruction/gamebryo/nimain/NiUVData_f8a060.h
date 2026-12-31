@@ -1,38 +1,17 @@
-// Source exposure: mixed (CrashLogger PDB names; the pinned image listing).
+// Source exposure: mixed (community declarations through gamebryo/nianimation/NiInterpolator.h; CrashLogger PDB names; the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing; names as labelled below
 // SPDX-License-Identifier: CC0-1.0
 // NiUVData, NiObject, NiRefObject, NiFloatKey: EXE_RTTI
 // NiUVData::dtor_deleting: CRASHLOGGER_PDB(59818@2026.10.24)
-// g_refObjectCount331c620, g_floatKeyDeleters331e700, KeyDeleter, NiFloatKey::GetKeyDeleter, uOffsetKeyCount, uOffsetKeys, uOffsetKeyType, vOffsetKeyCount, vOffsetKeys, vOffsetKeyType, uTilingKeyCount, uTilingKeys, uTilingKeyType, vTilingKeyCount, vTilingKeys, vTilingKeyType, lastValues, channelSizes, refCount, unk*: GUESS(low)
+// g_floatKeyDeleters331e700, KeyDeleter, NiFloatKey::GetKeyDeleter, uOffsetKeyCount, uOffsetKeys, uOffsetKeyType, vOffsetKeyCount, vOffsetKeys, vOffsetKeyType, uTilingKeyCount, uTilingKeys, uTilingKeyType, vTilingKeyCount, vTilingKeys, vTilingKeyType, lastValues, channelSizes, unk14: GUESS(low)
+// NiRefObject::ms_totalObjects: GUESS(low); the live-object counter at 0x331c620
+// Adapted bodies: none in this file. Reference counting is in gamebryo/nianimation/NiInterpolator.h, credited there.
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
-#include <intrin.h>
 
-// Number of live reference-counted objects.
-extern long g_refObjectCount331c620;
-
-class NiRefObject
-{
-public:
-    virtual ~NiRefObject()
-    {
-        // the live-object count is shared across threads
-        _InterlockedDecrement(&g_refObjectCount331c620);
-    }
-
-    // 08
-    std::uint32_t refCount;
-    // 0C
-    std::uint32_t unk0C;
-};
-
-class NiObject : public NiRefObject
-{
-public:
-    ~NiObject() override {}
-};
+#include "../nianimation/NiInterpolator.h"
 
 class NiFloatKey;
 

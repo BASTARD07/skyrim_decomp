@@ -27,7 +27,7 @@
           "/Ireconstruction",
           "/showIncludes"
         ],
-        "object_sha256": "6849f1b9deec011384868df98d133f9e7c9ec9e112cecc1f3eef341dd513f9e8",
+        "object_sha256": "98bf3bbb8669d6c627078ac9afd269535e01d3bdd7b781168cee68f603ba28a5",
         "opened_equals_closure": true,
         "repository_files_opened": [
           "reconstruction/bscore/BSReadWriteLock.h",
@@ -44,7 +44,7 @@
     }
   },
   "ci_confirmation": {
-    "base_sha": "1aeb9a0edf24dc64a566cf2d86e3864c45d406f5",
+    "base_sha": "7a28b40ba5e8349a90b9289e3265664c0aff2f58",
     "build_id": "sse-steam-1-7-104",
     "compiler_pins_sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf",
     "conclusion": "success",
@@ -55,7 +55,7 @@
       "machine": "maintainer-mac",
       "os": "macos"
     },
-    "head_sha": "e0b097ec3bf885078a491d4af50c105580030435",
+    "head_sha": "ef5191f7d61b908aa82b4057196bf829ba845a78",
     "host_id": "github-windows-native",
     "job": "hash",
     "kind": "pr-check-hash",
@@ -68,10 +68,10 @@
     "recipe_sha256": "a6df3f3f1af44ec7ba9c6e181357718ee3fa4577d33abb58c3176ae33fd52d2c",
     "result": "hash-match",
     "run_attempt": 1,
-    "run_id": 53021404903,
+    "run_id": 53045756831,
     "rva": "0x85bfa0",
     "schema": 2,
-    "source_sha256": "962ec7bec8c769b0d68d02da9b458b90316e67e82fc16338718e14b92cd17b04",
+    "source_sha256": "05be15fbc57a2d935b75fe8a4bd6a7ddea7512e430629764f5e52fc20edb9a85",
     "status": "pass",
     "symbols": [
       "?CanReserveTarget@CombatTargetMap@@QEBA_NIAEBV?$BSPointerHandle@VActor@@@@AEBVCombatTargetLocationAngle@@@Z"
@@ -107,7 +107,7 @@
         "candidate": {
           "code_section_sha256": "efe6e04168e84f6a5d9ab927507dcf817be657864ced29418d0ba31efe8959b1",
           "code_sections": 3,
-          "object_sha256": "6849f1b9deec011384868df98d133f9e7c9ec9e112cecc1f3eef341dd513f9e8"
+          "object_sha256": "98bf3bbb8669d6c627078ac9afd269535e01d3bdd7b781168cee68f603ba28a5"
         },
         "comparator": {
           "source_sha256": "6bf71d89b21ea1da2659302269501becec45984942f017f52a1b71d339d08e46",
@@ -199,7 +199,7 @@
         "result": "pass",
         "source": {
           "path": "reconstruction/unmapped/support/CombatTargetMap_85bfa0.cpp",
-          "source_revision": "962ec7bec8c769b0d68d02da9b458b90316e67e82fc16338718e14b92cd17b04"
+          "source_revision": "05be15fbc57a2d935b75fe8a4bd6a7ddea7512e430629764f5e52fc20edb9a85"
         },
         "symbol_map_sha256": "eaff4e71f3dac212c4ac11e94aaac09818b439aa1c5d972d28b4d012ce76b3ee",
         "target": {
@@ -212,7 +212,7 @@
   ],
   "source": {
     "compiled": "reconstruction/unmapped/support/CombatTargetMap_85bfa0.cpp",
-    "digest": "962ec7bec8c769b0d68d02da9b458b90316e67e82fc16338718e14b92cd17b04",
+    "digest": "05be15fbc57a2d935b75fe8a4bd6a7ddea7512e430629764f5e52fc20edb9a85",
     "digest_method": "tu-sha256-v2",
     "translation_unit": [
       "reconstruction/bscore/BSReadWriteLock.h",

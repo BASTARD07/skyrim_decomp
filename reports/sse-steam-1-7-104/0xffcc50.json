@@ -26,7 +26,7 @@
           "/Gy",
           "/showIncludes"
         ],
-        "object_sha256": "79729826855b7fd5da92a55797c84933487e7c7d313d11c2dd0f90f7cc860bb1",
+        "object_sha256": "a54b1c896ec3f2225081c959dedf070cb4b9d0dc5a2780771b5ffa2230c8e054",
         "opened_equals_closure": true,
         "repository_files_opened": [
           "reconstruction/bscore/BSScrapArray.h",
@@ -37,7 +37,7 @@
     }
   },
   "ci_confirmation": {
-    "base_sha": "1aeb9a0edf24dc64a566cf2d86e3864c45d406f5",
+    "base_sha": "7a28b40ba5e8349a90b9289e3265664c0aff2f58",
     "build_id": "sse-steam-1-7-104",
     "compiler_pins_sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf",
     "conclusion": "success",
@@ -48,7 +48,7 @@
       "machine": "maintainer-mac",
       "os": "macos"
     },
-    "head_sha": "e0b097ec3bf885078a491d4af50c105580030435",
+    "head_sha": "ef5191f7d61b908aa82b4057196bf829ba845a78",
     "host_id": "github-windows-native",
     "job": "hash",
     "kind": "pr-check-hash",
@@ -61,10 +61,10 @@
     "recipe_sha256": "923a7ef7ea6d9792a66669014f059f40af29e111b065f2ae6b0a6835d7f4e838",
     "result": "hash-match",
     "run_attempt": 1,
-    "run_id": 53021404903,
+    "run_id": 53045756831,
     "rva": "0xffcc50",
     "schema": 2,
-    "source_sha256": "d2883df5fa5805129107b533a2aab23c30937bc37d6e0245b45e71a52b7bc9fd",
+    "source_sha256": "6fa3680c0acb96a96fa5cdfd26be7cb8cd64a0bde5a354f921e364c2447d599c",
     "status": "pass",
     "symbols": [
       "??0BSProceduralLightningController@@QEAA@XZ"
@@ -100,7 +100,7 @@
         "candidate": {
           "code_section_sha256": "12e32f31ae50578cd1715d29a0122e96b13cbff267ca6ca044ab7566878893b0",
           "code_sections": 11,
-          "object_sha256": "79729826855b7fd5da92a55797c84933487e7c7d313d11c2dd0f90f7cc860bb1"
+          "object_sha256": "a54b1c896ec3f2225081c959dedf070cb4b9d0dc5a2780771b5ffa2230c8e054"
         },
         "comparator": {
           "source_sha256": "6bf71d89b21ea1da2659302269501becec45984942f017f52a1b71d339d08e46",
@@ -213,7 +213,7 @@
         "result": "pass",
         "source": {
           "path": "reconstruction/gamebryo/niparticle/BSProceduralLightningController_ffcc50.cpp",
-          "source_revision": "d2883df5fa5805129107b533a2aab23c30937bc37d6e0245b45e71a52b7bc9fd"
+          "source_revision": "6fa3680c0acb96a96fa5cdfd26be7cb8cd64a0bde5a354f921e364c2447d599c"
         },
         "symbol_map_sha256": "4e4a301ee6ba6be5fc55be0c815004c31e3f62d0172e6c14661d833001caa136",
         "target": {
@@ -226,7 +226,7 @@
   ],
   "source": {
     "compiled": "reconstruction/gamebryo/niparticle/BSProceduralLightningController_ffcc50.cpp",
-    "digest": "d2883df5fa5805129107b533a2aab23c30937bc37d6e0245b45e71a52b7bc9fd",
+    "digest": "6fa3680c0acb96a96fa5cdfd26be7cb8cd64a0bde5a354f921e364c2447d599c",
     "digest_method": "tu-sha256-v2",
     "translation_unit": [
       "reconstruction/bscore/BSScrapArray.h",

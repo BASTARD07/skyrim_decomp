@@ -3,6 +3,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later (powerof3/CommonLibSSE declarations; full text: licenses/CommonLibSSE-GPL-3.0.txt)
 // Code origin: original reconstruction from the pinned image listing.
 // 0x153dd50 Function153dd50
+// CI hash: 0x153dd50 ?Function153dd50@@YAHPEAUEffect_153dd50@@HH@Z
 // Adapted bodies: none
 #include "FreeFunction_153dd50.h"
 
@@ -22,7 +23,7 @@ std::int32_t Function153dd50(Effect_153dd50* a_effect, std::int32_t a_source, st
         g_shadowState_153dd50.SetPSTexture(2, g_renderer_153dd50.renderTargets[a_source].SRV);
         g_shadowState_153dd50.SetPSTextureFilterMode(2, 0);
 
-        // Four floats are copied from here; the last two are left unset.
+        // NOTE: the callee copies four floats from here. The original sets only the first two, and so does this.
         float params[4];
         params[0] = scale;
         params[1] = g_value_153dd50;

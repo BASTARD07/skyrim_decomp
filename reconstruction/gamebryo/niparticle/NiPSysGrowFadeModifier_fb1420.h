@@ -1,10 +1,10 @@
-// Source exposure: mixed (the pinned image listing and its RTTI; community declarations, sibling symbol-file names and sibling sources through the included shared headers).
+// Source exposure: mixed (community declarations and CrashLogger PDB layout through gamebryo/niparticle/NiPSysModifier_fa12b0.h; the pinned image listing and its RTTI; community declarations, sibling symbol-file names and sibling sources through the included shared headers).
 // Code origin: original reconstruction from the pinned image listing; the factory form follows the matched pair 0xf7c030 / 0xf7c3d0 (reconstruction/gamebryo/nianimation/NiColorExtraDataController_f7c030.cpp) and the matched CreateClone 0xf7bf00 (NiColorExtraDataController_f7bf00.cpp), with the constructor inline.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // NiPSysGrowFadeModifier, NiPSysModifier: EXE_RTTI
 // NiObject, MemoryManager, Allocate, NiCloningProcess, CreateClone, CopyMembers: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // Instance: SYMBOLS(fo4-pdb)
-// NiPSysModifier::unk10, a_size, a_dest, a_cloning: GUESS(low) STANDIN; the base, whose constructor and CopyMembers are out of line
+// a_size, a_dest, a_cloning: GUESS(low)
 // NiPSysGrowFadeModifier::unk30, ::unk34, ::unk38, ::unk3C, ::unk40: GUESS(low); members the constructor sets, named for their offsets
 #pragma once
 
@@ -12,18 +12,7 @@
 #include <cstdint>
 
 #include "bscore/MemoryManager.h"
-#include "gamebryo/nimain/NiObject.h"
-
-class NiPSysModifier : public NiObject
-{
-public:
-    NiPSysModifier();
-
-    // Copy this object's members into a clone; out of line in the image.
-    void CopyMembers(NiPSysModifier* a_dest, NiCloningProcess& a_cloning);
-
-    std::uint8_t unk10[0x20];  // 10
-};
+#include "NiPSysModifier_fa12b0.h"
 
 class NiPSysGrowFadeModifier : public NiPSysModifier
 {

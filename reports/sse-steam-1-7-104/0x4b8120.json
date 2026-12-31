@@ -27,7 +27,7 @@
           "/Ireconstruction",
           "/showIncludes"
         ],
-        "object_sha256": "776150aec688bf9404df2fd7ee3742435ada9846ae9031a7fea98b8f5d91a71c",
+        "object_sha256": "332d4b341a2b1eec075d81f87736351fd0318c4618bc382324f499dd095e5f2d",
         "opened_equals_closure": true,
         "repository_files_opened": [
           "reconstruction/bscore/BSCriticalSection_cea7e0.h",
@@ -81,7 +81,7 @@
     }
   },
   "ci_confirmation": {
-    "base_sha": "1aeb9a0edf24dc64a566cf2d86e3864c45d406f5",
+    "base_sha": "7a28b40ba5e8349a90b9289e3265664c0aff2f58",
     "build_id": "sse-steam-1-7-104",
     "compiler_pins_sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf",
     "conclusion": "success",
@@ -92,7 +92,7 @@
       "machine": "maintainer-mac",
       "os": "macos"
     },
-    "head_sha": "e0b097ec3bf885078a491d4af50c105580030435",
+    "head_sha": "ef5191f7d61b908aa82b4057196bf829ba845a78",
     "host_id": "github-windows-native",
     "job": "hash",
     "kind": "pr-check-hash",
@@ -105,10 +105,10 @@
     "recipe_sha256": "b1119bb6d7e96bcd776dd4e4ac598fb74441d25e055ecd1c733a71482655bcfc",
     "result": "hash-match",
     "run_attempt": 1,
-    "run_id": 53021404903,
+    "run_id": 53045756831,
     "rva": "0x4b8120",
     "schema": 2,
-    "source_sha256": "a0fe6cdc106c19bbebbeb805faf9e2436b101ce2593f6faf1690983888cf2f60",
+    "source_sha256": "44b8f698adbe1a13b414819bd8415c148df11b06fdd1a07d69bec6f1e46dfb18",
     "status": "pass",
     "symbols": [
       "??$TraverseScenegraphGeometries@UCollectTerrainBones@@@@YA?AW4BSVisitControl@@PEAVNiAVObject@@AEAUCollectTerrainBones@@@Z"
@@ -144,7 +144,7 @@
         "candidate": {
           "code_section_sha256": "2bfb1ea0a63214642dedff1f8a5420ada1f64d2d2afd266b666ca55fe1a3a9e9",
           "code_sections": 4,
-          "object_sha256": "776150aec688bf9404df2fd7ee3742435ada9846ae9031a7fea98b8f5d91a71c"
+          "object_sha256": "332d4b341a2b1eec075d81f87736351fd0318c4618bc382324f499dd095e5f2d"
         },
         "comparator": {
           "source_sha256": "6bf71d89b21ea1da2659302269501becec45984942f017f52a1b71d339d08e46",
@@ -229,7 +229,7 @@
         "result": "pass",
         "source": {
           "path": "reconstruction/skyrim_shared/tempeffects/BSTerrainEffect_4b7ee0.cpp",
-          "source_revision": "a0fe6cdc106c19bbebbeb805faf9e2436b101ce2593f6faf1690983888cf2f60"
+          "source_revision": "44b8f698adbe1a13b414819bd8415c148df11b06fdd1a07d69bec6f1e46dfb18"
         },
         "symbol_map_sha256": "175477a0d8d49b5d520b89cc8392265301d59506aee2044a106ac32ff7515011",
         "target": {
@@ -242,7 +242,7 @@
   ],
   "source": {
     "compiled": "reconstruction/skyrim_shared/tempeffects/BSTerrainEffect_4b7ee0.cpp",
-    "digest": "a0fe6cdc106c19bbebbeb805faf9e2436b101ce2593f6faf1690983888cf2f60",
+    "digest": "44b8f698adbe1a13b414819bd8415c148df11b06fdd1a07d69bec6f1e46dfb18",
     "digest_method": "tu-sha256-v2",
     "translation_unit": [
       "reconstruction/bscore/BSCriticalSection_cea7e0.h",
