@@ -16,6 +16,7 @@
 // Actor::unkA0, a_flags, a_bit, style, actor: GUESS(low)
 // TESForm: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through skyrim_shared/forms/TESForm.h
 // TESObjectREFR: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) EXE_RTTI; through skyrim_shared/refs/TESObjectREFR_2e6f30.h
+// Actor::kPlayerTeammateBit: GUESS(low); the bit number of CommonLibSSE-NG's BOOL_BITS::kPlayerTeammate
 #pragma once
 
 #include "../skyrim_shared/refs/TESObjectREFR_2e6f30.h"

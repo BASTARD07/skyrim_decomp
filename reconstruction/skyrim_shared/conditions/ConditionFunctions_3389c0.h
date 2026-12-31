@@ -6,7 +6,7 @@
 // PlayerCharacter, PlayerCamera, TESCameraState, VATS, BSTSmallArray: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); only the members the compared code uses are declared
 // VATS::VATSMode, PlayerCamera::currentState, PlayerCamera::tempReturnStates, PlayerCamera::cameraStates, CameraStates, CameraStates::CameraState, CameraStates::kFirstPerson, CameraStates::kVATS, CameraStates::kTotal: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); Is3rdPersonVisible in vtable slot 0x71, VATSMode at 0x20, currentState at 0x28, tempReturnStates at 0x40, cameraStates at 0xB8 (RE/T/TESObjectREFR.h, RE/V/VATS.h, RE/P/PlayerCamera.h, RE/T/TESCamera.h)
 // BSTSmallArray::capacityBits, BSTSmallArray::local, BSTSmallArray::heap, BSTSmallArray::inlineItems, BSTSmallArray::count, BSTSmallArray::Find: GUESS(low); a small array holding its items in place or on the heap, after the NG BSTSmallArray layout
-// g_vats31a5720, g_playerCamera31a5478: GUESS(low); the spellings of the merged units skyrim/ai/ActorProcess_724450.h, skyrim/controls/PlayerControls_7b0790.h and bsscript/Actor_6abc00.h
+// g_vats31a5720, g_playerCamera31a5478, g_player3230778: GUESS(low); the spellings of the merged units skyrim/ai/ActorProcess_724450.h, skyrim/controls/PlayerControls_7b0790.h and bsscript/Actor_6abc00.h
 // PlayerCamera::gap00, PlayerCamera::gap30, VATS::unk00, a_param1, a_param2, a_param3, a_result, a_item, camera, firstPerson, index, i, value, kNotFound: GUESS(low)
 // TESObjectREFR::Is3rdPersonVisible: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through skyrim_shared/refs/TESObjectREFR_2e6f30.h
 // TESObjectREFR: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) EXE_RTTI; through skyrim_shared/refs/TESObjectREFR_2e6f30.h

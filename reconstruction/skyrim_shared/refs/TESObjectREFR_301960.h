@@ -9,6 +9,7 @@
 // NiPoint3: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); through gamebryo/nimain/NiPoint3_f23b90.h
 // TESObjectREFR::IsInsideRegion301960: GUESS(low); through skyrim_shared/refs/TESObjectREFR_2e6f30.h
 // TESObjectREFR: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) EXE_RTTI; through skyrim_shared/refs/TESObjectREFR_2e6f30.h
+// TESForm: EXE_RTTI; the name this unit was drafted with; declared in the included skyrim_shared/forms/TESForm.h, which names its own source
 #pragma once
 
 #include "TESObjectREFR_2e6f30.h"

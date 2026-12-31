@@ -1,4 +1,4 @@
-// Source exposure: mixed (CrashLogger PDB names; the pinned image listing, sibling source).
+// Source exposure: mixed (CrashLogger PDB names; the pinned image listing; a sibling body named below, not opened).
 // Code origin: original reconstruction from the pinned image listing; names as labelled below
 // SPDX-License-Identifier: CC0-1.0
 // 0x2e8f10 TESObjectREFR::Function2e8f10
