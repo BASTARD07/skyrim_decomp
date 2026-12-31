@@ -1,5 +1,5 @@
 // Source exposure: mixed (community headers; the fo4-private sibling; compared functions from the pinned image).
-// Code origin: original reconstruction from the pinned image listing; names and prototypes as labelled below
+// Code origin: adapted from the permitted fo4-private sibling, rewritten; adapted bodies: BGSMusicType::DoUpdate. Names and prototypes as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // BGSMusicType, BGSMusicType::DoUpdate: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the body works on the BSIMusicType subobject (offsets are relative to it), so this class is a stand-in for that view
 // BGSMusicType::flags, ::currentTrackIndex, ::tracks, ::typeStatus: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); members of BSIMusicType

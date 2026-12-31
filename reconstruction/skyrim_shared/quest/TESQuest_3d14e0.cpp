@@ -6,7 +6,7 @@
 // 0x3d14e0 TESQuest::Function3d14e0
 #include "TESQuest_3d14e0.h"
 
-// SceneCursor, it, end, first: STANDIN GUESS(low)
+// SceneCursor, it, end: STANDIN GUESS(low)
 struct SceneCursor
 {
     BGSScene** it;
@@ -18,8 +18,7 @@ void TESQuest::Function3d14e0()
     if (scenes.size == 0) {
         return;
     }
-    BGSScene** const first = scenes.GetData();
-    SceneCursor cursor{first, first + scenes.size};
+    SceneCursor cursor{scenes.data, scenes.data + scenes.size};
     while (cursor.it != cursor.end) {
         BGSScene* scene = *cursor.it;
         if (scene) {

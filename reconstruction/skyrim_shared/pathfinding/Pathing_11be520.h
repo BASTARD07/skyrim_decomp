@@ -10,15 +10,15 @@
 // BSPathingRequest, BSPathingSolution, BSPathingLocation, BSPathingNode: STANDIN CRASHLOGGER_PDB(59818@2026.10.24); partial views
 // BSPathingStart, location, clientData, start, tangent, firstLoadedVirtualNodeIndex, currentPathingNodes: CRASHLOGGER_PDB(59818@2026.10.24)
 // BSPathingRequest::radius: CRASHLOGGER_PDB(59818@2026.10.24); the radius member of BSPathingActorAttributes, folded in here
-// Function11be520, Function11bd0e0, g_instance31ec8d8, g_float17ff7dc, kClientData1, unk00, unk0C, unk2C, unk30, unk34, unk44, unk48, unk8C, a_request, a_solution, a_arg1, a_from, a_to: GUESS(low)
+// BSTArray: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial view without the bases
+// _data, _capacity, _size: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); in the base classes there
+// Function11be520, Function11bd0e0, g_instance31ec8d8, g_float17ff7dc, kClientData1, unk00, unk0C, unk2C, unk14, unk30, unk34, unk44, unk48, unk8C, a_request, a_solution, a_arg1, a_from, a_to: GUESS(low)
 // NiPoint3::operator=: SIBLING(momusdigital/f3_decomp@f5bac1b5, CC0-1.0); treated as adapted in the units 11bc210, 11b9af0, 11b9c10, 4d7d70, 4d98d0 and 11be520, which share this body. It reached 11bc210 through the solved unit BSNavmesh_11e22c0.h, which adapted it from there; 11b9af0 and 11b9c10 followed BSPathingLocation_11b66b0.h, 4d7d70 and 4d98d0 followed Pathing_4d79f0.h, which both only note the resemblance; 11be520 followed bshavok/bhkLiquidAction_10bf080.h, which has no note
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_008e0000_o2.cpp:22380 (NiPoint3::operator=, treated as adapted; the file itself was not used)
-// BSTArray: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); declared and labelled in the included bscore/BSTArray.h
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
-#include "../../bscore/BSTArray.h"
 
 struct NiPoint3
 {
@@ -62,6 +62,17 @@ struct BSPathingNode
     std::uint32_t     unk44;     // 44
 };
 static_assert(sizeof(BSPathingNode) == 0x48, "BSPathingNode size");
+
+template <class T>
+class BSTArray
+{
+public:
+    T*            _data;      // 00
+    std::uint32_t _capacity;  // 08
+    std::uint32_t unk0C;      // 0C
+    std::uint32_t _size;      // 10
+    std::uint32_t unk14;      // 14
+};
 
 class BSPathingRequest
 {
