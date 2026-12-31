@@ -99,7 +99,7 @@ struct ContentVersionList136d180
 
     std::vector<ContentVersion136d180, HookAllocator1281c90<ContentVersion136d180>> heap;  // 00
     std::size_t           count;            // 18
-    ContentVersion136d180 inlineValues[1];  // 20
+    ContentVersion136d180 inlineValues[1];  // 20, how many fit is not known
 };
 
 struct CollectionParams136cc40

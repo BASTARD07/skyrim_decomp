@@ -1,4 +1,4 @@
-// Source exposure: mixed (the pinned image listing, its run-time type information and one translation key; community declarations, sibling-build names, the public Fallout 4 sibling momusdigital/f4_decomp@ac7151ed and the private sibling fo4-private@1b765c70, through the included headers and merged units).
+// Source exposure: mixed (the pinned image listing, its run-time type information and one translation key; community declarations, CrashLogger PDB names, sibling-build names, the public Fallout 4 sibling momusdigital/f4_decomp@ac7151ed and the private sibling fo4-private@1b765c70, through the included headers and merged units).
 // Code origin: original reconstruction from the pinned image listing; the bodies taken from merged headers are listed under Adapted bodies.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // allCreationsDownloadedCallback, noCreationsDownloadedCallback: EXE_RTTI
@@ -106,7 +106,7 @@ public:
     const char* Functiona68c80(const Capture584b00& a_id);  // callee at 0xa68c80
 };
 
-// The class that other units give the object; only the function above is called on it here.
+// The name that other units give the same object; what the two have to do with each other is not known.
 class Objecta69f30 : public ContentManagera67f20
 {
 };

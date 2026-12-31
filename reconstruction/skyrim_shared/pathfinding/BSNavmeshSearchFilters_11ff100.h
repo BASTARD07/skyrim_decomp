@@ -340,7 +340,7 @@ struct NavmeshSearchAvoidNodeFilter
     BSPathingAvoidNodeArray* spAvoidNodes;  // 00; a counted pointer
 };
 
-// Makes steps over short edges cost more.
+// Lowers the cost of a step by up to one half, the more the longer the edge is.
 struct NavmeshSearchEdgeLengthFilter
 {
     bool CanCrossEdge(const NavmeshSearchTraversalData& a_data, float& a_inOutCost) const

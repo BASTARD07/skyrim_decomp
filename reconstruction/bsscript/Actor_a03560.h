@@ -1,4 +1,4 @@
-// Source exposure: mixed (community declarations; CrashLogger PDB names; sibling game-code names through bscore/BSStringT_10d710.h; the pinned image listing).
+// Source exposure: mixed (community declarations; CrashLogger PDB names; sibling game-code names through bscore/BSStringT_10d710.h; the pinned image listing; the image's run-time type information).
 // Code origin: reconstructed from the pinned image listing with adapted bodies as listed under Adapted bodies.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Adapted bodies: BSString::Set, from BSStringT::Set in the merged bscore/BSStringT_10d710.h (MIT)

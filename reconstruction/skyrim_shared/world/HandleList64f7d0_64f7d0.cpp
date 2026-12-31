@@ -4,7 +4,7 @@
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2.json
 // 0x64f7d0 HandleList64f7d0::Function64f7d0
 // CI hash: 0x64f7d0 ?Function64f7d0@HandleList64f7d0@@QEAAHXZ
-// Adapted bodies: ReleaseRefHandle and SetNextFree from BSPointerHandleManager::FreeHandle and HandleTableEntry::SetNextFree (bssystem/BSPointerHandleManager_1c7bb0.cpp and .h) in the order of steps of skyrim/ai/ActorProcess_702720.h, with ResetSlot from HandleSmartPointer::Reset of the same header; RemoveUnordered from skyrim/ai/BSPointerHandleManagerInterface.h; BSTArray::DestructItems, run by it, from fo4-private@1b765c70 src/BSCore/BSTArray.h:447 (author-permission) through bscore/BSTArray_ce0a20.h; BSHandleRefObject::DecRefCount as in skyrim/ai/BSPointerHandleManagerInterface.h; NiPointer::~NiPointer as in gamebryo/nimain/NiPointer.h (the community body in CharmedBaryon/CommonLibSSE-NG@b93280e include/RE/N/NiSmartPointer.h has the same form, MIT); BSWriteLockGuard as in bscore/BSReadWriteLock.h (CharmedBaryon/CommonLibSSE-NG@b93280e src/RE/B/BSAtomic.cpp, MIT)
+// Adapted bodies: ReleaseRefHandle and SetNextFree from BSPointerHandleManager::FreeHandle and HandleTableEntry::SetNextFree (bssystem/BSPointerHandleManager_1c7bb0.cpp and .h) in the order of steps of skyrim/ai/ActorProcess_702720.h, with ResetSlot from HandleSmartPointer::Reset of bssystem/BSPointerHandleManager_1c7bb0.h; RemoveUnordered from skyrim/ai/BSPointerHandleManagerInterface.h; BSTArray::DestructItems, run by it, from fo4-private@1b765c70 src/BSCore/BSTArray.h:447 (author-permission) through bscore/BSTArray_ce0a20.h; BSHandleRefObject::DecRefCount as in skyrim/ai/BSPointerHandleManagerInterface.h; NiPointer::~NiPointer as in gamebryo/nimain/NiPointer.h (the community body in CharmedBaryon/CommonLibSSE-NG@b93280e include/RE/N/NiSmartPointer.h has the same form, MIT); BSWriteLockGuard as in bscore/BSReadWriteLock.h (CharmedBaryon/CommonLibSSE-NG@b93280e src/RE/B/BSAtomic.cpp, MIT)
 // Sibling source: fo4-private@1b765c70 src/BSCore/BSTArray.h:447
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e src/bsmenu/debugtext_ob1_variant.cpp:1535 (similar body: NiPointer::~NiPointer)
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/bssystem/archive.cpp:2513 (similar body: NiPointer::~NiPointer)
@@ -24,7 +24,7 @@ static inline void SetNextFree(HandleEntry& a_entry, std::uint32_t a_index)
     a_entry.flags = (a_entry.flags & ~Manager::kIndexMask) | (a_index & Manager::kIndexMask);
 }
 
-// Drops the reference that a slot holds and empties the slot.
+// Drops the reference that a slot holds and empties the slot; it takes an empty slot, too, as the merged HandleSmartPointer::Reset does.
 static inline void ResetSlot(BSHandleRefObject*& a_slot)
 {
     BSHandleRefObject* const old = a_slot;
