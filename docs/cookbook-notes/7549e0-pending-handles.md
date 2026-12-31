@@ -4,19 +4,21 @@
 
 - Function: 0x7549e0 PlayerCharacter::Function7549e0
 - Label: GUESS(low)
-- Outcome: fixed
+- Outcome: unsolved
 - Cause: branch-layout
-- Best score: 444/444 (aligned_matching_bytes)
-- Attempts: 2
+- Best score: 403/444 (aligned_matching_bytes)
+- Attempts: 5
 
 ## What differed
 
-The initial list removal had the correct overall length but the cleanup range for the second node started at a different point. The cursor and predecessor were also initialized in the opposite order.
+Promoting the successor before the empty-head case corrected the cleanup boundaries. The remaining difference is at the entrance to the list walk. A version passed locally with an outer empty check immediately repeated by the loop. I withdrew that version after self-review because the outer guard cannot affect the outcome.
 
 ## Spellings tried that did not help
 
 - Early return for a head with no successor, followed by promotion of the second node.
+- A single loop condition checking the node and its contents gave 403 aligned bytes.
+- A first-entry accessor returning null for an empty list changed the branch layout.
 
 ## Spelling that fixed it
 
-Initialize the cursor from the head and the predecessor from that cursor. When removing the head, put the successor case first: promote its value, detach its link, then delete it. Clear the handle in the else branch. The lookup uses the shared handle smart pointer so construction and normal release have separate cleanup scopes.
+None. A future attempt should look for a genuine list traversal operation that accounts for the initial guard.

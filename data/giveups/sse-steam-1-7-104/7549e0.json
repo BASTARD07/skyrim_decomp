@@ -36,6 +36,23 @@
       "best_code": {
         "kind": "none"
       }
+    },
+    {
+      "category": "control-flow",
+      "tried": [
+        "Head promotion before clearing the last element, a single loop guard, and a nullable first-entry accessor."
+      ],
+      "still_differs": "The single-guard version is shorter. The locally passing version relied on a redundant test and was withdrawn.",
+      "suspected_cause": "A list traversal abstraction may account for the initial guard.",
+      "best_similarity": 90.77,
+      "similarity_basis": "403 of 444 aligned bytes with the single loop guard",
+      "model": "openai/gpt-6.3-astra",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "note",
+        "ref": "docs/cookbook-notes/7549e0-pending-handles.md"
+      }
     }
   ]
 }
