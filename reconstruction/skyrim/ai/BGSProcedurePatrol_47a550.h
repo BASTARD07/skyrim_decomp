@@ -18,7 +18,7 @@
 // ActorProcess, GetCurrentPackage: STANDIN CRASHLOGGER_PDB(59818@2026.10.24); partial view
 // CanSleep, IsRefAtLocation, ComputeSpeedIndex, SetMovementSpeed: GUESS(medium); the names the merged units give these addresses
 // Function47a550, Function47a480, Function47c4a0, Function7bc520, GetPathingRequest6a5bc0, ExecStateFactory, Create, ExecStateFactories, CreateState, Get45adc0, Find45d070, g_execStateKind31ec960, g_fAIPatrolHysteresisWidth20a0f68, PatrolFurniture: GUESS(low); as in the merged patrol units
-// bPathingActive, objectReference, ref, radius, height, angleTolerance, preferSoftPathing, HasPreferredSpeed, kPreferredSpeedBit, kRepeatParam, GetBoolParam, GetPatrolArrivalPadding, Slot00, unk*: GUESS(low)
+// bPathingActive, objectReference, ref, radius, height, angleTolerance, preferSoftPathing, HasPreferredSpeed, kPreferredSpeedBit, kRepeatParam, GetBoolParam, Slot00, unk*: GUESS(low)
 // a_context, a_place, a_rideHorse, a_flag, a_repeat, a_wrap, a_index, a_kind, a_target, a_type, a_reference, a_ref, a_radius, a_height, a_request, a_actor, a_speedIndex, a_checkAlwaysRun, a_ignoreDisabled, a_ignoreWorldspace, a_distanceSq, a_shortDistSq, a_longDistSq, a_alarmCombat, a_pureTravel: GUESS(low)
 // pSitSleepState, furniture, pTarget, bAtRef, IsPathingComplete: GUESS(low)
 // BGSProcedureBase, ParameterArray, BGSProcessContext, BGSProcessParams, IProcedureTreeExecState, BSTSmartPointer, BSIntrusiveRefCounted, TESForm, ObjectRefPtr: from the included headers, labelled there

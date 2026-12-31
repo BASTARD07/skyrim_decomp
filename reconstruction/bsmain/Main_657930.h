@@ -13,7 +13,6 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_140d7b020.cpp:972 resembles TestBit (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140000000_d_o2.cpp:982 resembles PtrMultiProdCons::Next (opened after drafting; nothing was adapted from it; CC0-1.0)
 // UI, IsMenuOpen, a_menuName, InterfaceStrings, mapMenu, TES, interiorCell, TESObjectCELL, cellFlags, ShadowSceneNode, TESFullName, fullName, grassCreateLock, grassTaskLock, BSCullingProcess, TESWaterSystem, playerUnderwater, NiTexture, FormatPrefs, formatPrefs, pixelLayout, alphaFormat, mipMapped, name, prev, next, NiSourceTexture, BSGraphics::Texture, rendererTexture, ImageSpaceManager, Main: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views
-// RawIndices: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); there in the free function form of the count
 // BSTLocklessQueue, PtrMultiProdCons, ObjMultiProdCons, Next, Add, FreeObject, QueueA, uiQueueStart, uiQueueFetched, uiQueueEnd, uiQueueAlloced, ObjectA, Queued, Free, HasWater: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // TESWaterSystem::Update, BSCompoundFrustum::Prethread, BSPortalGraphEntry: CRASHLOGGER_PDB(59818@2026.10.24)
 // BGSAutoWater: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)

@@ -3,7 +3,7 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_142740000_6_f4.cpp:864
 // Adapted bodies: WriteArrays and the functor's constructor, from SaveArrayTable and WriteArrayTableFunctor in momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_142740000_6_f4.cpp:864 and :841 (CC0-1.0)
-// WriteArrayTableFunctor, WriteArrayTableFunctor::rkStorage, WriteArrayTableFunctor::rkSaveLoad, WriteArrayTableFunctor::rkVM, WriteArrayTableFunctor::bSuccess, akStorage, akSaveLoad, akVM: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
+// WriteArrayTableFunctor, kwriteFunctor, WriteArrayTableFunctor::rkStorage, WriteArrayTableFunctor::rkSaveLoad, WriteArrayTableFunctor::rkVM, WriteArrayTableFunctor::bSuccess, akStorage, akSaveLoad, akVM: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // VirtualMachine_14c0e40: GUESS(low) STANDIN; partial view of the script machine, which has more bases and members than the function uses
 // arrays: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); there in the full VirtualMachine
 // WriteArrays, WriteArrayTable, Function14c33e0, a_arrays, a_functor, unk0020, g_str_1b2b3c0: GUESS(low)
