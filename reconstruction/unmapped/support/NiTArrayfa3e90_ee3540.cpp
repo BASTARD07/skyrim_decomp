@@ -20,7 +20,8 @@ std::uint32_t NiTArrayfa3e90<T>::InsertAt(std::uint32_t a_index, const NiPointer
     }
     const std::uint32_t end = size;
     for (std::uint32_t i = end; i > a_index; --i) {
-        // This pointer type stores the element before it counts it, as the image does here; NiPointer's own copy does not.
+        // The copy of this pointer type writes the element once more after it has counted it, as the image does here; the copy of
+        // NiPointer does not.
         const NiPointerfa34f0<T> moved = base[i - 1];
         if (i == end) {
             SetAtGrow(i, moved);

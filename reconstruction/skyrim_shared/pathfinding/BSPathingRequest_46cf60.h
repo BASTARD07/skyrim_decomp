@@ -6,9 +6,9 @@
 // BSPathingRequest: EXE_RTTI
 // BSPathingRequest::start, restrictions, BSPathingRestrictions, avoidNodeArray, areaRestrictions, BSPathingSearchAreaRestrictions, BSPathingSearchAreaRestrictions::center, radius: CRASHLOGGER_PDB(59818@2026.10.24)
 // BSPathingAvoidNodeArray: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); the name the merged skyrim/ai/AIProcess_6eca70.h uses
-// BSPathingAvoidNode, refCount, a_stream, a_size, IncRefCount, DecRefCount, a_center, a_radius, unk* fields: GUESS(low)
+// refCount, a_stream, a_size, IncRefCount, DecRefCount, a_center, a_radius, unk* fields: GUESS(low)
 // BSTArray, BSTArrayHeapAllocator: from bscore/BSTArray_ce0980.h, labelled there
-// PathingReadStream: from BSPathingAvoidNode_11fe7f0.h, labelled there
+// BSPathingAvoidNode, PathingReadStream: from BSPathingAvoidNode_11fe7f0.h, labelled there
 // BSPathingSearchAreaRestrictions::Read: CRASHLOGGER_PDB(59818@2026.10.24)
 // BSPathingRestrictions::Read: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); name only, also used by the reads of the node and the area
 #pragma once

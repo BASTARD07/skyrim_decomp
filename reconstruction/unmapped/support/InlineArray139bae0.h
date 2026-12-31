@@ -23,8 +23,10 @@ public:
     class Place
     {
     public:
+        // Stands at an item.
         explicit Place(Item* a_item) : item(a_item) {}
 
+        // The item at this place.
         Item* Get() const { return item; }
 
     private:
@@ -33,6 +35,7 @@ public:
 
     bool IsEmpty() const { return first == last; }
 
+    // The place of an index, and the index of a place.
     Place          PlaceAt(std::ptrdiff_t a_index) const { return Place(first + a_index); }
     std::ptrdiff_t IndexOf(Place a_place) const { return a_place.Get() - first; }
 

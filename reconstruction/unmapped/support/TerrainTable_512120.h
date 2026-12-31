@@ -81,6 +81,7 @@ struct CullView512120
 // Tests the two bounded parts of a chunk, or marks them as culled when the view does not reach the chunk's square of land.
 struct ChunkCuller512120
 {
+    // Handles the chunk of one entry.
     void operator()(const TerrainHandle511fd0& a_handle) const
     {
         const CullView512120* const  current = view;

@@ -23,7 +23,7 @@ public:
     void Clear();                                 // callee at 0x148d2d0 for SharedReference630200
     void CopyFrom(const BSScrapArray<T>& a_source);  // compared: 0x148bf20 for SharedReference630200
 
-protected:
+private:
     T* Elements() { return size > 1 ? data.heap : &data.local; }
 
     std::uint32_t size;      // 00

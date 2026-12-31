@@ -13,20 +13,12 @@
 // ConstIterator, pCurr, pEnd, apCurr, apEnd, BeginImpl, EndImpl, ForEachImpl, aFunctor, arRhs, GetOccupied, apStart, bFound, Find, Remove, GetValue, arValue, QTerminatorAddr: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); members of the table there
 // ScatterTableMapTraits, HashMapTable, Table, Count, table, arKey, hash, entry, pCur, unk00, it, endIt: GUESS(low)
 // HashMapTable::ForEach, a_functor: GUESS(low)
-// BSContainer, ForEachResult: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // BSTScatterTable, HashOf, KeysEqual, KeyType, ValueType, EntryType, HashPolicy, StorageType: from the included header, labelled there
 #pragma once
 
 #include <cstdint>
 
 #include "BSTScatterTable.h"
-
-// What a functor tells the table that calls it. Declared only: bscore/ForEachResult.h and bscore/BSTArray_ce0980.h both
-// define it, and a unit can include either of them next to this header.
-namespace BSContainer
-{
-    enum class ForEachResult;
-}
 
 // The types of a table from K to V whose entries lie in one block on the game heap.
 template <class K, class V>
@@ -60,11 +52,10 @@ public:
     // The place that ends every chain of the table.
     static EntryType* QTerminatorAddr();
 
-    // Calls a_functor with the key and the value of each used entry, until it asks to stop. Declared only: the image calls
-    // it out of line, once per functor (0x3dca70 is the one for the branch maps of a quest, 0x4d1910 the one that prints
-    // the navigation obstacles).
+    // Calls a_functor for each used entry. Declared only: the image calls it out of line, once per functor (0x3dca70 is
+    // the one for the branch maps of a quest). guess: the functor gets the key and the value of the entry.
     template <class F>
-    BSContainer::ForEachResult ForEach(const F& a_functor);
+    void ForEach(const F& a_functor);
 };
 
 // A map: eight bytes of its own, then the table.
@@ -82,9 +73,6 @@ public:
         ConstIterator(const EntryType* apCurr, const EntryType* apEnd) : pCurr(apCurr), pEnd(apEnd) {}
         // Written out in the cited sibling class too.
         ~ConstIterator() {}
-
-        // The value at a valid position in the table.
-        const V& GetValue() const { return pCurr->Value; }
 
         // Copies out the value at this place, if there is one.
         void GetValue(V& arValue) const
@@ -110,10 +98,7 @@ public:
     };
 
     // The first used entry.
-    ConstIterator BeginImpl() const { return BeginImpl(table); }
-
-    // The same walk for a table held outside a map.
-    static ConstIterator BeginImpl(const Table& table)
+    ConstIterator BeginImpl() const
     {
         const EntryType* pCurr = nullptr;
         const EntryType* pEnd = nullptr;
@@ -125,10 +110,7 @@ public:
     }
 
     // The place after the last entry.
-    ConstIterator EndImpl() const { return EndImpl(table); }
-
-    // The limit of the same table.
-    static ConstIterator EndImpl(const Table& table)
+    ConstIterator EndImpl() const
     {
         const EntryType* const pEnd = table.kStorage.pTable ? table.kStorage.pTable + table.uiSize : nullptr;
         return ConstIterator(pEnd, pEnd);
