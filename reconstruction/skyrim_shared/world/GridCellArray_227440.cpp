@@ -6,15 +6,14 @@
 // 0x227440 GridCellArray::SwapItem
 // CI hash: 0x227440 ?SwapItem@GridCellArray@@UEAAXIIII@Z
 // Adapted bodies: GridCellArray::SwapItem follows the cited sibling body (CC0-1.0).
-// GridCellArray::SwapItem: CRASHLOGGER_PDB(59818@2026.10.24) SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 #include "GridCellArray_227440.h"
 
-// Swaps the cells at two coordinates. The first coordinate must be inside the grid. When the second one is outside,
-// the first slot is cleared and its cell is not stored anywhere.
+// Saves the cell at the first coordinate, then moves the second one into the first slot and the saved one
+// into the second slot, whichever of the coordinates are inside the grid.
 void GridCellArray::SwapItem(std::uint32_t a_fromX, std::uint32_t a_fromY, std::uint32_t a_toX, std::uint32_t a_toY)
 {
-    TESObjectCELL* first = *GetCellSlot(a_fromX, a_fromY);
-    TESObjectCELL** second = GetCellSlot(a_toX, a_toY);
+    TESObjectCELL* first = *GetSlot(a_fromX, a_fromY);
+    TESObjectCELL** second = a_toX < length ? GetSlot(a_toX, a_toY) : nullptr;
     SetSlot(a_fromX, a_fromY, second);
     SetSlot(a_toX, a_toY, &first);
 }
