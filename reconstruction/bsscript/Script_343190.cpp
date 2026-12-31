@@ -1,10 +1,12 @@
-// Near miss: 82.68% | other
-// Source exposure: mixed (community declarations; CrashLogger PDB names; the executable's RTTI; the pinned image listing; one FNV sibling name, taken over from a merged header of this repository, the sibling file not opened; an FO4 PDB name via the shared AutoMemContext header).
+// Source exposure: mixed (pinned image, prior project draft and merged loaders, community declarations, CrashLogger names, RTTI, sibling names, symbols and fo4-private string declarations through project headers).
+// Code origin: adapted from drafts/sse-steam-1-7-104/343190.cpp with the shared form reader conventions of BGSConstructibleObject_25dec0.cpp.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// Code origin: original reconstruction from the pinned image listing; names as labelled in the header
+// Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
 // 0x343190 Script::Load
-// Adapted bodies: none known; AutoMemContext comes from the shared header, which carries its own credit
-#include "include/343190/Script_343190.h"
+// Adapted bodies: Script::Load from the cited project draft, with ID reads following BGSConstructibleObject::Load.
+// Script::Load: CRASHLOGGER_PDB(59818@2026.10.24)
+// variable, chunkID, questID, refID, referenceID, refObject, context, buffer, editorID, size: GUESS(low)
+#include "Script_343190.h"
 
 // Reads a script record: editor ID, header, compiled data, variables, referenced objects and the parent quest.
 bool Script::Load(TESFile* a_mod)
@@ -22,10 +24,10 @@ bool Script::Load(TESFile* a_mod)
         switch (chunkID) {
         case kEditorIDChunk:
         {
-            AutoMemContext context(0x65);
-            AutoScrapBuffer buffer(a_mod->actualChunkSize, 8);
+            AutoMemContext context(kFormTextContext);
+            AutoScrapBuffer buffer(a_mod->GetChunkSize(), kScratchAlignment);
             void* editorID = buffer.QPtr();
-            a_mod->ReadData(editorID, 0x200);
+            a_mod->ReadData(editorID, kEditorIDReadLimit);
             SetFormEditorID(static_cast<const char*>(editorID));
             break;
         }
@@ -37,16 +39,16 @@ bool Script::Load(TESFile* a_mod)
             break;
         case kHeaderChunk:
             a_mod->ReadData(&header, sizeof(header));
-            if (a_mod->isBigEndian) {
+            if (a_mod->IsBigEndian()) {
                 header.SwapBytes();
             }
             break;
         case kCompiledDataChunk:
         {
             const std::int32_t size = a_mod->actualChunkSize;
-            data = static_cast<char*>(GetMemoryManager()->Allocate(size, 0, false));
+            data = static_cast<char*>(MemoryManager::Instance().Allocate(size, 0, false));
             std::memset(data, 0, size);
-            a_mod->Function1cdf30(data);
+            a_mod->ReadChunk(data);
             break;
         }
         case kLocalDataChunk:
@@ -63,13 +65,13 @@ bool Script::Load(TESFile* a_mod)
         case kVariableRefChunk:
         {
             auto* refObject = new SCRIPT_REFERENCED_OBJECT;
-            a_mod->ReadData(&refID, 4);
-            if (a_mod->isBigEndian) {
-                refID = _byteswap_ulong(refID);  // swap bytes of a big-endian value
+            a_mod->ReadData(&refID, sizeof(refID));
+            if (a_mod->IsBigEndian()) {
+                ByteOrder::Swap(refID);
             }
             if (chunkID == kObjectRefChunk) {
                 // The form ID stands in for the form until the script is initialised.
-                refObject->form = reinterpret_cast<TESForm*>(static_cast<std::uintptr_t>(refID));
+                FormIDStorage::Store(refObject->form, refID);
             } else {
                 refObject->variableID = refID;
             }
@@ -78,18 +80,20 @@ bool Script::Load(TESFile* a_mod)
         }
         case kQuestChunk:
             questID = 0;
-            a_mod->ReadData(&questID, 4);
-            if (a_mod->isBigEndian) {
-                questID = _byteswap_ulong(questID);  // swap bytes of a big-endian value
+            a_mod->ReadData(&questID, sizeof(questID));
+            if (a_mod->IsBigEndian()) {
+                ByteOrder::Swap(questID);
             }
             // The form ID stands in for the quest until the form is initialised.
-            parentQuest = reinterpret_cast<TESQuest*>(static_cast<std::uintptr_t>(questID));
+            FormIDStorage::Store(parentQuest, questID);
             break;
         case kReferenceChunk:
-            // The value is read past and not kept.
-            a_mod->ReadData(&referenceID, 4);
-            if (a_mod->isBigEndian) {
-                referenceID = _byteswap_ulong(referenceID);  // swap bytes of a big-endian value
+            // Read the RNAM word in the same way as the other fields, then discard it.
+            // The in-place conversion has an observable write even here. ByteOrder::Swap uses
+            // SwapNumber(volatile std::uint32_t&) in bscore/ByteOrder.h.
+            a_mod->ReadData(&referenceID, sizeof(referenceID));
+            if (a_mod->IsBigEndian()) {
+                ByteOrder::Swap(referenceID);
             }
             break;
         default:

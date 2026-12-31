@@ -1117,7 +1117,7 @@
 {"id":"sse-steam-1-7-104-0x323b80","build_id":"sse-steam-1-7-104","rva":3292032,"size":372,"status":"mapped","name":"BGSMessage::InitItemImpl","name_origin":"CRASHLOGGER_PDB","name_source":"@@1899f86f","owner":"Jiro3000","evidence":"findings/crashlogger-residual-mapping.md"},
 {"id":"sse-steam-1-7-104-0x326090","build_id":"sse-steam-1-7-104","rva":3301520,"size":1049,"status":"mapped","name":"BGSMusicSingleTrack::Load","name_origin":"CRASHLOGGER_PDB","name_source":"@@1899f86f","owner":"Jiro3000","evidence":"findings/crashlogger-residual-mapping.md"},
 {"id":"sse-steam-1-7-104-0x329640","build_id":"sse-steam-1-7-104","rva":3315264,"size":322,"status":"mapped","name":"BGSSoundCategory::InitItemImpl","name_origin":"CRASHLOGGER_PDB","name_source":"@@1899f86f","owner":"Jiro3000","evidence":"findings/crashlogger-residual-mapping.md"},
-{"id":"sse-steam-1-7-104-0x343190","build_id":"sse-steam-1-7-104","rva":3420560,"size":1097,"status":"mapped","name":"Script::Load","name_origin":"CRASHLOGGER_PDB","name_source":"@@1899f86f","owner":"Jiro3000","evidence":"findings/crashlogger-residual-mapping.md"},
+{"id":"sse-steam-1-7-104-0x343190","build_id":"sse-steam-1-7-104","rva":3420560,"size":1097,"status":"matched","name":"Script::Load","name_origin":"CRASHLOGGER_PDB","name_source":"@@1899f86f","owner":"Jiro3000","evidence":"reports/sse-steam-1-7-104/0x343190.json","report":"reports/sse-steam-1-7-104/0x343190.json"},
 {"id":"sse-steam-1-7-104-0x3879a0","build_id":"sse-steam-1-7-104","rva":3701152,"size":745,"status":"mapped","name":"TESShout::Load","name_origin":"CRASHLOGGER_PDB","name_source":"@@1899f86f","owner":"Jiro3000","evidence":"findings/crashlogger-residual-mapping.md"},
 {"id":"sse-steam-1-7-104-0x390280","build_id":"sse-steam-1-7-104","rva":3736192,"size":1231,"status":"mapped","name":"BGSHeadPart::Load","name_origin":"CRASHLOGGER_PDB","name_source":"@@1899f86f","owner":"Jiro3000","evidence":"findings/crashlogger-residual-mapping.md"},
 {"id":"sse-steam-1-7-104-0x3960d0","build_id":"sse-steam-1-7-104","rva":3760336,"size":631,"status":"matched","name":"BGSEntryPointPerkEntry::dtor","name_origin":"CRASHLOGGER_PDB","name_source":"@@1899f86f","owner":"Jiro3000","evidence":"reports/sse-steam-1-7-104/0x3960d0.json","report":"reports/sse-steam-1-7-104/0x3960d0.json"},
@@ -126247,7 +126247,7 @@
     "notes": "Inventory and exclusions have not been established. No completion percentage is meaningful yet."
   },
   "target_build_id": "sse-steam-1-7-104",
-  "updated_at": "2026-12-31T15:20:53Z",
+  "updated_at": "2026-12-31T15:34:44Z",
   "work_items": [
     {
       "id": "pin-target",
