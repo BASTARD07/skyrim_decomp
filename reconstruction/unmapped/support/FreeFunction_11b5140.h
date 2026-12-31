@@ -4,6 +4,7 @@
 // MusicTypeQueue_11b5140, PushMusicType_11b5140, entries, IsBelow, SiftUp, queue, type: GUESS(low) STANDIN
 // BSIMusicType, BSIMusicType::priority: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // unk00, index, start, parent, entry, storage, added, left, right: GUESS(low)
+// List6b7650, BSTArrayHeapAllocator: from the included header, labelled there
 #pragma once
 
 #include <cstddef>
@@ -34,11 +35,12 @@ struct MusicTypeQueue_11b5140
     void SiftUp(std::uint32_t start)
     {
         std::uint32_t index = start;
+        // The first entry has no parent, so there is nothing to copy.
         if (!start) {
             return;
         }
 
-        // The moved entry, held apart while its parents are shifted.
+        // The moved entry, held apart while its parents are shifted. It is copied as raw storage, as a heap for any type of entry does.
         BSIMusicType* storage[1];
         memcpy_s(storage, sizeof(storage), &entries[start], sizeof(storage));
         BSIMusicType* const& entry = storage[0];

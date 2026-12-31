@@ -2,7 +2,7 @@
 // Code origin: original; the listing and community declarations only
 // SPDX-License-Identifier: CC0-1.0
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
-// 0xecb020 SeekResource
+// 0xecb020 SeekResource_ecb020
 // Adapted bodies: none
 #include "FreeFunction_ecb020.h"
 
@@ -18,7 +18,7 @@ inline bool EqualKeys_ecb020(const BSResource::ID& left, const BSResource::ID& r
 }
 
 // Records the search path through the resource tree and reports an exact leaf match.
-bool SeekResource(const ResourceTree_ecb020* tree, ResourcePath_ecb020* path, const BSResource::ID& key)
+bool SeekResource_ecb020(const ResourceTree_ecb020* tree, ResourcePath_ecb020* path, const BSResource::ID& key)
 {
     bool found = false;
     std::uint32_t level = 0;

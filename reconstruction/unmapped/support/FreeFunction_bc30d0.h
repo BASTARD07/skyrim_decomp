@@ -10,7 +10,7 @@
 
 #include "gamebryo/nianimation/BSAnimationGraphManager_bc0680.h"
 
-// Tells whether a channel is there and has the given name.
+// Tells whether a channel is there and has the given name. The included header has ChannelNameMatch for the same job, but without a test.
 struct ChannelNameEquals_bc30d0
 {
     bool operator()(BSTSmartPointer<BSAnimationGraphChannel> a_channel, const BSFixedString& a_name) const

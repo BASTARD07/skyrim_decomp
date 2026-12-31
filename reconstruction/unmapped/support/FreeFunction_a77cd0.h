@@ -1,8 +1,9 @@
 // Source exposure: mixed (community headers; the pinned image listing).
 // Code origin: original; the listing and community declarations only
 // SPDX-License-Identifier: CC0-1.0
-// ItemGroup_a77cd0, NamedItem_a77cd0: GUESS(low) STANDIN
+// ItemGroup_a77cd0, NamedItem_a77cd0, ItemArray_a77cd0: GUESS(low) STANDIN
 // DeleteItem_a77cd0, item, title, category, unk10, items, name, value, content, index: GUESS(low)
+// BSFixedString, BSTArray, BSTArrayHeapAllocator, ReleaseStorage, QSize, Content125ac80: from the included headers, labelled there
 #pragma once
 
 #include <cstddef>
@@ -11,6 +12,7 @@
 #include "../../bscore/BSTArray_ce0a20.h"
 #include "Content125ac80.h"
 
+// An item with two names and a content.
 struct NamedItem_a77cd0
 {
     BSFixedString name;
@@ -22,12 +24,14 @@ static_assert(offsetof(NamedItem_a77cd0, value) == 0x08, "value offset");
 static_assert(offsetof(NamedItem_a77cd0, content) == 0x10, "content offset");
 static_assert(sizeof(NamedItem_a77cd0) == 0x38, "item size");
 
-// ItemArray_a77cd0: GUESS(low) STANDIN
+// An array of items that releases its storage at the end; the shared array type leaves that to its owner.
 struct ItemArray_a77cd0 : BSTArray<NamedItem_a77cd0*, BSTArrayHeapAllocator>
 {
+    // Releases the storage, not the items.
     ~ItemArray_a77cd0() { ReleaseStorage(); }
 };
 
+// A titled group that owns its items.
 struct ItemGroup_a77cd0
 {
     ~ItemGroup_a77cd0();  // compared: 0xa77cd0
@@ -42,4 +46,10 @@ static_assert(offsetof(ItemGroup_a77cd0, category) == 0x08, "category offset");
 static_assert(offsetof(ItemGroup_a77cd0, items) == 0x18, "items offset");
 static_assert(sizeof(ItemGroup_a77cd0) == 0x30, "group size");
 
+// Releases an item together with its content and its two names.
 inline void DeleteItem_a77cd0(NamedItem_a77cd0* item);
+
+inline void DeleteItem_a77cd0(NamedItem_a77cd0* item)
+{
+    delete item;
+}

@@ -5,12 +5,6 @@
 // Adapted bodies: none
 #include "FreeFunction_a77cd0.h"
 
-// Releases an item together with its content and its two names.
-inline void DeleteItem_a77cd0(NamedItem_a77cd0* item)
-{
-    delete item;
-}
-
 // Deletes the items; the array and the two names of the group are released after that.
 ItemGroup_a77cd0::~ItemGroup_a77cd0()
 {

@@ -1,5 +1,5 @@
-// Source exposure: mixed (community headers; the pinned image listing).
-// Code origin: original; the listing and community declarations only
+// Source exposure: binary-analysis (the pinned image listing).
+// Code origin: original; from the pinned image listing only
 // SPDX-License-Identifier: CC0-1.0
 // 0x127d2a0 FindLatestMessage_127d2a0
 // Adapted bodies: none

@@ -3,8 +3,9 @@
 // SPDX-License-Identifier: CC0-1.0
 // ResourcePages_ecb020, PageRef_ecb020, ResourcePath_ecb020, ResourceTree_ecb020: GUESS(low) STANDIN
 // Less_ed4040, LessEqual_ed4080: GUESS(low) STANDIN
-// EqualKeys_ecb020, left, right, fileKey, otherKey, SeekResource, tree, path, key, root, height, page, address, levels, indices, depth, found, level: GUESS(low)
+// EqualKeys_ecb020, left, right, fileKey, otherKey, SeekResource_ecb020, tree, path, key, root, height, page, address, levels, indices, depth, found, level: GUESS(low)
 // leaf, branch, first, last, middle, pivot, count, unk00, unk18: GUESS(low)
+// BSBTreeFile, PGFSEDL, InteriorNode, LeafNode, Entryeca980, BSResource, ID: from the included header, labelled there
 #pragma once
 
 #include "bssystem/PGFSEDL_20f130.h"
@@ -53,4 +54,4 @@ static_assert(offsetof(ResourceTree_ecb020, height) == 0x1C, "Tree height");
 
 bool Less_ed4040(const BSResource::ID&, const BSResource::ID&);  // external: 0xed4040
 bool LessEqual_ed4080(const BSResource::ID&, const BSResource::ID&);  // external: 0xed4080
-bool SeekResource(const ResourceTree_ecb020* tree, ResourcePath_ecb020* path, const BSResource::ID& key);  // compared: 0xecb020
+bool SeekResource_ecb020(const ResourceTree_ecb020* tree, ResourcePath_ecb020* path, const BSResource::ID& key);  // compared: 0xecb020
