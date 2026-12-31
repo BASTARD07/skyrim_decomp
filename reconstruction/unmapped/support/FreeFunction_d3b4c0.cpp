@@ -20,7 +20,7 @@ void Functiond3b4c0(
     while (count > 0) {
         const std::intptr_t step = count >> 1;
         const std::intptr_t mid = first + step;
-        if (a_list->data[mid]->depth < depth) {
+        if (a_list->data[mid].character->depth < depth) {
             first = mid + 1;
             count -= step + 1;
         } else {
@@ -29,23 +29,19 @@ void Functiond3b4c0(
     }
 
     if (static_cast<std::size_t>(first) >= static_cast<std::size_t>(size) ||
-        a_list->data[first]->depth != depth) {
+        a_list->data[first].character->depth != depth) {
         AddDisplayObject_d3b4c0(a_list, a_posInfo, a_newChar, 1u);
         return;
     }
 
-    Character_d3b4c0** const data = a_list->data;
-    GPtr<Character_d3b4c0> oldChar(data[first]);
+    DisplayEntry_d3b4c0* const data = a_list->data;
+    GPtr<Character_d3b4c0> oldChar(data[first].character);
 
     a_newChar->depth = depth;
     a_newChar->OnAddToDisplayList();
 
-    data[first]->flags &= static_cast<std::uint16_t>(~0x0040u);
-    if (data[first] != nullptr) {
-        data[first]->Release();
-    }
-    data[first] = a_newChar;
-    a_newChar->AddRef();
+    data[first].character->flags &= static_cast<std::uint16_t>(~0x0040u);
+    data[first].SetCharacter(a_newChar);
 
     a_newChar->cxform = ((a_posInfo->flags & 0x08u) != 0) ? a_posInfo->cxform : oldChar->cxform;
     a_newChar->OnCxformChanged();

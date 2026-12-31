@@ -1,7 +1,7 @@
 // Source exposure: mixed (community headers; compared functions from the pinned image).
 // Code origin: clean-room reconstruction from the pinned SkyrimSE 1.7.104 binary.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// Functiond3b4c0, Cxform_d3b4c0, Matrix_d3b4c0, FilterList_d3b4c0, CharPosInfo_d3b4c0, Character_d3b4c0, DisplayList_d3b4c0, GetFilters_d3b4c0, AddDisplayObject_d3b4c0: GUESS(low) STANDIN
+// Functiond3b4c0, Cxform_d3b4c0, Matrix_d3b4c0, FilterList_d3b4c0, CharPosInfo_d3b4c0, Character_d3b4c0, DisplayEntry_d3b4c0, DisplayList_d3b4c0, GetFilters_d3b4c0, AddDisplayObject_d3b4c0: GUESS(low) STANDIN
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-noeh.json
 #pragma once
 
@@ -98,12 +98,29 @@ struct Character_d3b4c0 : public GRefCountNTSImpl
     std::uint16_t flags;       // 96
 };
 
+struct DisplayEntry_d3b4c0
+{
+    Character_d3b4c0* character;  // 00
+
+    // guess: releases any currently held character and installs the replacement with a new reference.
+    void SetCharacter(Character_d3b4c0* a_char)
+    {
+        if (character != nullptr) {
+            character->Release();
+        }
+        character = a_char;
+        if (a_char != nullptr) {
+            a_char->AddRef();
+        }
+    }
+};
+
 struct DisplayList_d3b4c0
 {
-    Character_d3b4c0** data;  // 00
-    std::intptr_t size;       // 08
-    std::uint64_t unk10;      // 10
-    std::uint64_t unk18;      // 18
+    DisplayEntry_d3b4c0* data;  // 00
+    std::intptr_t size;         // 08
+    std::uint64_t unk10;        // 10
+    std::uint64_t unk18;        // 18
 };
 
 FilterList_d3b4c0* GetFilters_d3b4c0(FilterList_d3b4c0* a_out, const CharPosInfo_d3b4c0* a_posInfo);
