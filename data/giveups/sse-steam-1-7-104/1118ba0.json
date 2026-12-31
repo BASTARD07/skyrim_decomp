@@ -36,6 +36,23 @@
       "best_code": {
         "kind": "none"
       }
+    },
+    {
+      "category": "control-flow",
+      "tried": [
+        "The standard maximum tied the scalar conditional. An explicit low lane comparison produced a branch but added a scalar round trip and reversed the comparison."
+      ],
+      "still_differs": "With signed pointer-sized loop counts and the plane count inside the point loop, the scalar conditional produced a branchless maximum. The inner pointer advanced before the distance computation finished.",
+      "suspected_cause": "Track the comparison and pointer advance together. The explicit vector accumulator moved the advance past the comparison but also changed the initial load and the spill sequence. It scored below the scalar version.",
+      "best_similarity": 77.36,
+      "similarity_basis": "246/318 aligned matching bytes in the best local comparison",
+      "model": "gpt-6.3-astra",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "note",
+        "ref": "docs/cookbook-notes/1118ba0-plane-distance-maximum.md"
+      }
     }
   ]
 }
