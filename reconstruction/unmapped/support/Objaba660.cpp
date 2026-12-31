@@ -11,19 +11,22 @@
 // the suffixes. Node allocation is assumed to succeed.
 hkTrackerTypeTreeNode* Objaba660::Functionaba660(Cacheaba660& cache)
 {
-    if (cur == limit)
+    if (cur == limit) {
         return nullptr;
+    }
     auto* token = cur;
     switch (token->kind) {
     case 6:
     case 7: {
         ++cur;
-        if (cur >= limit || cur->kind != 5)
+        if (cur >= limit || cur->kind != 5) {
             return nullptr;
+        }
         int value = cur++->value;
         if (token->kind == 6) {
-            if (value >= 4 && value <= 7)
+            if (value >= 4 && value <= 7) {
                 value += 4;
+            }
         } else if (value >= 8 && value <= 11) {
             value -= 4;
         }
@@ -35,17 +38,20 @@ hkTrackerTypeTreeNode* Objaba660::Functionaba660(Cacheaba660& cache)
     case 4:
         // NOTE: original looks ahead two positions before testing the end.
         // This assumes room for a sentinel after the last token.
-        if (token + 2 > limit || token[1].kind != 2)
+        if (token + 2 > limit || token[1].kind != 2) {
             return nullptr;
+        }
         cur = token + 2;
         return cache.Named(17, token[1].text, false);
     case 2:
     case 3: {
         int type = token->kind == 2 ? 16 : 18;
-        if (token->kind == 3)
+        if (token->kind == 3) {
             ++token;
-        if (token >= limit || token->kind != 2)
+        }
+        if (token >= limit || token->kind != 2) {
             return nullptr;
+        }
         if (token + 1 >= limit || token[1].kind != 8) {
             cur = token + 1;
             return cache.Named(type, token->text, false);
@@ -63,17 +69,20 @@ hkTrackerTypeTreeNode* Objaba660::Functionaba660(Cacheaba660& cache)
                 ++cur;
             } else {
                 item = Parse(cache);
-                if (!item)
+                if (!item) {
                     return nullptr;
+                }
             }
             item = cache.Unique(item);
             *slot = item;
             slot = &item->m_next;
-            if (cur >= limit)
+            if (cur >= limit) {
                 return nullptr;
+            }
             if (cur->kind == 10) {
-                if (++cur >= limit)
+                if (++cur >= limit) {
                     return nullptr;
+                }
             } else if (cur->kind == 9) {
                 ++cur;
                 return result;

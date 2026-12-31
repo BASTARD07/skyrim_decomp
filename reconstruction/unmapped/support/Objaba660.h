@@ -28,8 +28,9 @@ struct Cacheaba660
     // Give each list its own links while keeping cached nodes unchanged.
     hkTrackerTypeTreeNode* Unique(hkTrackerTypeTreeNode* item)
     {
-        if (item == builtins[item->m_type])
+        if (item == builtins[item->m_type]) {
             return NewNode(item->m_type);
+        }
         return item;
     }
     hkTrackerTypeTreeNode* Named(int kind, const hkSubString& text, bool);  // callee at 0xabe1e0
