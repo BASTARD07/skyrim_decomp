@@ -12,13 +12,18 @@
 // OccluderItem1514e70, next, previous, occluder, OccluderGraph1514e70, firstOccluder: GUESS(low) STANDIN
 // OccluderScene1514e70, portalGraph, g_shadowSceneNode20d68b0: GUESS(low) STANDIN; the main shadow scene node
 // MultiBound1514e70, data: GUESS(low) STANDIN; a view of BSMultiBound
-// unk00, unk10, unk14, unk20, unk44, unk48, a_bound: GUESS(low)
+// cullResult, SetCullResult, a_result, a_output, unk00, unk10, unk14, unk20, unk44, unk48, a_bound: GUESS(low)
+// BSMBCullResult: from gamebryo/nimain/BSMultiBoundRoom_fce130.h, labelled there
 // NiAVObject, NiObject, NiPoint3: declared in the included header
 #pragma once
 
+#include <cstddef>
 #include <cstdint>
 
+#include "gamebryo/nimain/BSMultiBoundRoom_fce130.h"
 #include "gamebryo/nimain/NiAVObject.h"
+
+struct NiColorA;
 
 // The planes of a view frustum.
 struct OccluderPlanes1514e70
@@ -45,7 +50,14 @@ public:
     virtual void Slot28();                                                             // 28
     virtual bool WithinFrustum(const OccluderPlanes1514e70& a_planes) const;            // 29
     virtual bool CompletelyWithinFrustum(const OccluderPlanes1514e70& a_planes) const;  // 2A
+
+    // Caches the result of the culling test and copies its debug color to the caller. Defined with its only user, 0x1515000.
+    NiColorA& SetCullResult(BSMBCullResult a_result, NiColorA& a_output);
+
+    BSMBCullResult cullResult;  // 10
 };
+static_assert(offsetof(BoundShape1514e70, cullResult) == 0x10, "BoundShape1514e70::cullResult offset");
+static_assert(sizeof(BoundShape1514e70) == 0x18, "BoundShape1514e70 size");
 
 // A shape that hides what lies behind it.
 class Occluder1514e70 : public NiObject

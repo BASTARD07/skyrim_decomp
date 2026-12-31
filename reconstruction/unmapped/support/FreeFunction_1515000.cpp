@@ -10,7 +10,7 @@
 NiColorA& BoundColor_1515000(NiColorA& output, OccluderCuller1514e70& a_culler, MultiBound1514e70* a_bound)
 {
     const bool inFrustum = a_bound->data->WithinFrustum(a_culler.planes);
-    auto* shape = static_cast<CachedBoundShape_1515000*>(a_bound->data);
+    auto* shape = a_bound->data;
     if (shape->cullResult == BSMBCullResult::kCullUntested) {
         const auto& viewPoint = a_culler.camera->world.translate;
         bool visible = true;
@@ -57,7 +57,7 @@ NiColorA& BoundColor_1515000(NiColorA& output, OccluderCuller1514e70& a_culler, 
             }
         }
 
-        shape = static_cast<CachedBoundShape_1515000*>(a_bound->data);
+        shape = a_bound->data;
         if (inFrustum) {
             if (visible) {
                 return shape->SetCullResult(BSMBCullResult::kCullVisible, output);
