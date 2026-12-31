@@ -17,6 +17,20 @@
       "best_code": {
         "kind": "none"
       }
+    },
+    {
+      "category": "other",
+      "tried": [
+        "read only; the older draft has everything but the stack positions"
+      ],
+      "still_differs": "a temporary does not use the place of the parsed reply again",
+      "suspected_cause": "the type of the temporary",
+      "model": "claude-sonnet-5-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
     }
   ]
 }
