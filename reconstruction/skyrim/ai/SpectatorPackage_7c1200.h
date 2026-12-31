@@ -13,6 +13,8 @@
 // fAISocialchanceForConversation, fAISpectatorCommentTimer: OBSERVED; the setting names that the image registers with them
 // g_frameTime3275608, unknownLocationConstant1b5be28: GUESS(low); the names of the merged skyrim/ai/ActorUpdater_7839c0.h and bsmain/TES_1a2050.h
 // kNoLimit, kPercent: GUESS(low)
+// BSPathingAvoidNode, BSPathingAvoidNodeArray, CreateAvoidNodeArray, GetAvoidNode: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
+// radius, sourcePosition, targetPosition, hasSource, hasTarget: GUESS(low)
 // Names from the included headers, labelled there: Generator_ce4400, Functionce44e0 (unmapped/support/FreeFunction_1b53a0.h); Actor, AIProcess, TESPackage, Setting, NiPoint3, NiAVObject (skyrim/ai/Actor.h); ActorHandle, ActorHandles, ActorRefPtr (skyrim/ai/BSPointerHandleManagerInterface.h); BSTArray, BSTArrayHeapAllocator (bscore/BSTArray_ce0a20.h); NiPointer (gamebryo/nimain/NiPointer.h)
 #pragma once
 
@@ -40,15 +42,27 @@ extern float       g_frameTime3275608;              // external: 0x3275608, the 
 extern Setting fAISocialchanceForConversation;  // external: 0x209f8b8, a chance in percent
 extern Setting fAISpectatorCommentTimer;        // external: 0x209f9f0, the seconds between two comments
 
+class BSPathingAvoidNode;
+class BSPathingAvoidNodeArray;
+
 // One pair of fighters that the package watches.
 struct SpectatorThreatInfo
 {
     // The one who is attacked.
     ActorHandle GetTarget() const { return target; }
 
-    ActorHandle  source;       // 00
-    ActorHandle  target;       // 04
-    std::uint8_t unk08[0x38];  // 08
+    // Fills in the place or line that a path should keep away from because of this pair.
+    void GetAvoidNode(BSPathingAvoidNode& a_node) const;
+
+    ActorHandle  source;          // 00
+    ActorHandle  target;          // 04
+    std::uint8_t unk08[0x10];     // 08
+    float        radius;          // 18
+    NiPoint3     sourcePosition;  // 1C
+    NiPoint3     targetPosition;  // 28
+    bool         hasSource;       // 34
+    bool         hasTarget;       // 35
+    std::uint8_t unk36[0x0A];     // 36
 };
 static_assert(sizeof(SpectatorThreatInfo) == 0x40, "SpectatorThreatInfo size");
 
@@ -57,6 +71,7 @@ class SpectatorPackage : public TESPackage
 {
 public:
     void MakeCombatComment(Actor* a_actor, bool a_flag);  // compared: 0x7c1200
+    BSPathingAvoidNodeArray* CreateAvoidNodeArray() const;  // compared: 0x7c1aa0
 
     std::uint32_t                                        unk48[38];            // 48, the rest of TESPackage
     std::uint32_t                                        lastPathRequestTime;  // E0
