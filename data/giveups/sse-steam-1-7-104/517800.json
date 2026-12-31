@@ -18,6 +18,22 @@
       "best_code": {
         "kind": "none"
       }
+    },
+    {
+      "category": "eh-frame",
+      "tried": [
+        "noexcept on their declarations passes; plain declarations; the three bodies in the header"
+      ],
+      "still_differs": "without noexcept the handle destructors are called, not inlined; no later call shows an unwind state, so it is not allowed",
+      "suspected_cause": "the original compiler saw the bodies of the three callees",
+      "best_similarity": 100.0,
+      "similarity_basis": "aligned matching bytes of the last compare",
+      "model": "claude-code",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
     }
   ]
 }

@@ -13,7 +13,7 @@
       "_CL_"
     ],
     "hosts": {
-      "homelab-wine": {
+      "mac-wine": {
         "command_flags": [
           "/nologo",
           "/c",
@@ -28,33 +28,39 @@
           "reconstruction",
           "/showIncludes"
         ],
-        "object_sha256": "933263f9b711716c987d05d8c43008e81a3b52b525ea7963a2a79f7c2b7e6a7e",
+        "object_sha256": "cbe940c97d6fe00e8b8fb8f8a8661f8861cb7a9528b595e4fff9ac179617ef17",
         "opened_equals_closure": true,
         "repository_files_opened": [
           "reconstruction/bscore/BSFixedString.h",
+          "reconstruction/bscore/BSTHashMap_3d90a0.h",
+          "reconstruction/bscore/BSTScatterTable.h",
+          "reconstruction/bscore/BSTScatterTableKernel_12b7770.h",
+          "reconstruction/bscore/MemoryManager.h",
           "reconstruction/bsshader/BSGeometry_1560ae0.h",
           "reconstruction/bsshader/BSRenderPass_1560c80.cpp",
           "reconstruction/bsshader/BSRenderPass_1560c80.h",
           "reconstruction/gamebryo/nimain/NiAVObject.h",
           "reconstruction/gamebryo/nimain/NiObject.h",
-          "reconstruction/gamebryo/nimain/NiRefObject.h"
+          "reconstruction/gamebryo/nimain/NiPointer_2fbd10.h",
+          "reconstruction/gamebryo/nimain/NiRefObject.h",
+          "reconstruction/gamebryo/nimain/SceneObjectRef.h"
         ]
       }
     }
   },
   "ci_confirmation": {
-    "base_sha": "3aac4d9ee9c24f84df6fd2162c5200e2a84b2b9a",
+    "base_sha": "8fcf844a9df5043f6be8b9d0a74677593f17ed1e",
     "build_id": "sse-steam-1-7-104",
     "compiler_pins_sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf",
     "conclusion": "success",
     "event": "pull_request",
     "first_host": {
-      "host_id": "homelab-wine",
+      "host_id": "mac-wine",
       "loader": "wine",
-      "machine": "homelab-podman",
-      "os": "linux"
+      "machine": "maintainer-mac",
+      "os": "macos"
     },
-    "head_sha": "f7c185347608cfd6c4c4dcfcd70d62cd82c5c65c",
+    "head_sha": "47fa5fd838e20e9b8b4544155c920261318d9c36",
     "host_id": "github-windows-native",
     "job": "hash",
     "kind": "pr-check-hash",
@@ -67,10 +73,10 @@
     "recipe_sha256": "1698d9007b615136ca0b49cc9429352698c68e3ff6b29a322f01b867d3d843d2",
     "result": "hash-match",
     "run_attempt": 1,
-    "run_id": 52974725336,
+    "run_id": 53010932373,
     "rva": "0x1560c80",
     "schema": 2,
-    "source_sha256": "d995883a21fb8ffe20c638dcaef742462a766fa712aefb33b61febd75d95148a",
+    "source_sha256": "efd79f068b61949f8dfbdd7333ecdcd932244b6ac269cd1d1a57bb06bdaa1751",
     "status": "pass",
     "symbols": [
       "?RenderPassImmediately_Custom@@YAXPEAUBSRenderPass@@_NI@Z"
@@ -98,14 +104,14 @@
   "reproduction": "Compile with the pinned recipe and compare with tools/verifier/attempt on a registered first host; the second host is the pr-check.yml hash job of the recorded run, which compiles the same source and checks the published target hashes.",
   "runs": [
     {
-      "compared_on": "homelab-wine",
-      "compiled_on": "homelab-wine",
+      "compared_on": "mac-wine",
+      "compiled_on": "mac-wine",
       "report": {
         "acceptance": "not-evaluated",
         "candidate": {
           "code_section_sha256": "218e66fdde29bbd28ab0b42a4280c062696ffcc12138e85c4047c59c265caab6",
           "code_sections": 1,
-          "object_sha256": "933263f9b711716c987d05d8c43008e81a3b52b525ea7963a2a79f7c2b7e6a7e"
+          "object_sha256": "cbe940c97d6fe00e8b8fb8f8a8661f8861cb7a9528b595e4fff9ac179617ef17"
         },
         "comparator": {
           "source_sha256": "6bf71d89b21ea1da2659302269501becec45984942f017f52a1b71d339d08e46",
@@ -170,7 +176,7 @@
         "result": "pass",
         "source": {
           "path": "reconstruction/bsshader/BSRenderPass_1560c80.cpp",
-          "source_revision": "d995883a21fb8ffe20c638dcaef742462a766fa712aefb33b61febd75d95148a"
+          "source_revision": "efd79f068b61949f8dfbdd7333ecdcd932244b6ac269cd1d1a57bb06bdaa1751"
         },
         "symbol_map_sha256": "7e4419108758957f0efd7519ee1b4da3edd1a1ab0be1d9caf3ce7032b0243574",
         "target": {
@@ -183,16 +189,22 @@
   ],
   "source": {
     "compiled": "reconstruction/bsshader/BSRenderPass_1560c80.cpp",
-    "digest": "d995883a21fb8ffe20c638dcaef742462a766fa712aefb33b61febd75d95148a",
+    "digest": "efd79f068b61949f8dfbdd7333ecdcd932244b6ac269cd1d1a57bb06bdaa1751",
     "digest_method": "tu-sha256-v2",
     "translation_unit": [
       "reconstruction/bscore/BSFixedString.h",
+      "reconstruction/bscore/BSTHashMap_3d90a0.h",
+      "reconstruction/bscore/BSTScatterTable.h",
+      "reconstruction/bscore/BSTScatterTableKernel_12b7770.h",
+      "reconstruction/bscore/MemoryManager.h",
       "reconstruction/bsshader/BSGeometry_1560ae0.h",
       "reconstruction/bsshader/BSRenderPass_1560c80.cpp",
       "reconstruction/bsshader/BSRenderPass_1560c80.h",
       "reconstruction/gamebryo/nimain/NiAVObject.h",
       "reconstruction/gamebryo/nimain/NiObject.h",
-      "reconstruction/gamebryo/nimain/NiRefObject.h"
+      "reconstruction/gamebryo/nimain/NiPointer_2fbd10.h",
+      "reconstruction/gamebryo/nimain/NiRefObject.h",
+      "reconstruction/gamebryo/nimain/SceneObjectRef.h"
     ]
   },
   "submitter": "aivv73",

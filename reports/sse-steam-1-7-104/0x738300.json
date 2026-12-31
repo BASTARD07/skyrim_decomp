@@ -28,12 +28,13 @@
           "reconstruction",
           "/showIncludes"
         ],
-        "object_sha256": "6e02b2a97dced8efdcae26b9c7fde5ea339f8bca1f0431e96cbaa907c65cc311",
+        "object_sha256": "3f57aac4adf3abb7858d3ef3a206cdde3edb3d7b3f62f1330b380f379d672633",
         "opened_equals_closure": true,
         "repository_files_opened": [
           "reconstruction/bscore/MemoryManager.h",
           "reconstruction/gamebryo/nianimation/BSSimpleScaleController_738300.cpp",
           "reconstruction/gamebryo/nianimation/BSSimpleScaleController_738300.h",
+          "reconstruction/gamebryo/nianimation/NiTimeController_ef7cf0.h",
           "reconstruction/gamebryo/nimain/NiObject.h",
           "reconstruction/gamebryo/nimain/NiRefObject.h"
         ]
@@ -41,7 +42,7 @@
     }
   },
   "ci_confirmation": {
-    "base_sha": "3aac4d9ee9c24f84df6fd2162c5200e2a84b2b9a",
+    "base_sha": "2bcdbc8d248641ad63d7425bfc33ddc319767a0d",
     "build_id": "sse-steam-1-7-104",
     "compiler_pins_sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf",
     "conclusion": "success",
@@ -52,7 +53,7 @@
       "machine": "homelab-podman",
       "os": "linux"
     },
-    "head_sha": "f7c185347608cfd6c4c4dcfcd70d62cd82c5c65c",
+    "head_sha": "6924344de6903b1a1aa295c6e1f57a40310d025b",
     "host_id": "github-windows-native",
     "job": "hash",
     "kind": "pr-check-hash",
@@ -65,10 +66,10 @@
     "recipe_sha256": "1698d9007b615136ca0b49cc9429352698c68e3ff6b29a322f01b867d3d843d2",
     "result": "hash-match",
     "run_attempt": 1,
-    "run_id": 52974725336,
+    "run_id": 53011727350,
     "rva": "0x738300",
     "schema": 2,
-    "source_sha256": "00bac1280d89fe53b9fa18494a7bddfee76a582992045d4aeb1ea6e226232f61",
+    "source_sha256": "ef6636da475e3c139782845b59f6ef769a09e00e5c05049144286edf38b5bde9",
     "status": "pass",
     "symbols": [
       "?CreateClone@BSSimpleScaleController@@UEAAPEAVNiObject@@AEAVNiCloningProcess@@@Z"
@@ -104,7 +105,7 @@
         "candidate": {
           "code_section_sha256": "a24bcd4877750fcae18f3675b59af4dd3bfd3c910b42b2410dce484012fb2145",
           "code_sections": 2,
-          "object_sha256": "6e02b2a97dced8efdcae26b9c7fde5ea339f8bca1f0431e96cbaa907c65cc311"
+          "object_sha256": "3f57aac4adf3abb7858d3ef3a206cdde3edb3d7b3f62f1330b380f379d672633"
         },
         "comparator": {
           "source_sha256": "6bf71d89b21ea1da2659302269501becec45984942f017f52a1b71d339d08e46",
@@ -183,7 +184,7 @@
         "result": "pass",
         "source": {
           "path": "reconstruction/gamebryo/nianimation/BSSimpleScaleController_738300.cpp",
-          "source_revision": "00bac1280d89fe53b9fa18494a7bddfee76a582992045d4aeb1ea6e226232f61"
+          "source_revision": "ef6636da475e3c139782845b59f6ef769a09e00e5c05049144286edf38b5bde9"
         },
         "symbol_map_sha256": "c6e59ab2e5d904a8ce27fa62c2dee4ba162e26cb27b39e1670177883fbec7a79",
         "target": {
@@ -196,12 +197,13 @@
   ],
   "source": {
     "compiled": "reconstruction/gamebryo/nianimation/BSSimpleScaleController_738300.cpp",
-    "digest": "00bac1280d89fe53b9fa18494a7bddfee76a582992045d4aeb1ea6e226232f61",
+    "digest": "ef6636da475e3c139782845b59f6ef769a09e00e5c05049144286edf38b5bde9",
     "digest_method": "tu-sha256-v2",
     "translation_unit": [
       "reconstruction/bscore/MemoryManager.h",
       "reconstruction/gamebryo/nianimation/BSSimpleScaleController_738300.cpp",
       "reconstruction/gamebryo/nianimation/BSSimpleScaleController_738300.h",
+      "reconstruction/gamebryo/nianimation/NiTimeController_ef7cf0.h",
       "reconstruction/gamebryo/nimain/NiObject.h",
       "reconstruction/gamebryo/nimain/NiRefObject.h"
     ]

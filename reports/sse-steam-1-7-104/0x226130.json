@@ -13,7 +13,7 @@
       "_CL_"
     ],
     "hosts": {
-      "homelab-wine": {
+      "mac-wine": {
         "command_flags": [
           "/nologo",
           "/c",
@@ -28,32 +28,38 @@
           "reconstruction",
           "/showIncludes"
         ],
-        "object_sha256": "3ba8f1b3976dedfb33cf6553a4f72e7d184cd204c32e83098f42babc8cf1cfb6",
+        "object_sha256": "e953d710378a490ef7065e448cccf35cc71c24d98313c76bd214292a33f40de3",
         "opened_equals_closure": true,
         "repository_files_opened": [
           "reconstruction/bscore/BSFixedString.h",
+          "reconstruction/bscore/BSTHashMap_3d90a0.h",
+          "reconstruction/bscore/BSTScatterTable.h",
+          "reconstruction/bscore/BSTScatterTableKernel_12b7770.h",
+          "reconstruction/bscore/MemoryManager.h",
           "reconstruction/gamebryo/nimain/FreeFunction_226130.cpp",
           "reconstruction/gamebryo/nimain/FreeFunction_226130.h",
           "reconstruction/gamebryo/nimain/NiAVObject.h",
           "reconstruction/gamebryo/nimain/NiObject.h",
-          "reconstruction/gamebryo/nimain/NiRefObject.h"
+          "reconstruction/gamebryo/nimain/NiPointer_2fbd10.h",
+          "reconstruction/gamebryo/nimain/NiRefObject.h",
+          "reconstruction/gamebryo/nimain/SceneObjectRef.h"
         ]
       }
     }
   },
   "ci_confirmation": {
-    "base_sha": "3aac4d9ee9c24f84df6fd2162c5200e2a84b2b9a",
+    "base_sha": "8fcf844a9df5043f6be8b9d0a74677593f17ed1e",
     "build_id": "sse-steam-1-7-104",
     "compiler_pins_sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf",
     "conclusion": "success",
     "event": "pull_request",
     "first_host": {
-      "host_id": "homelab-wine",
+      "host_id": "mac-wine",
       "loader": "wine",
-      "machine": "homelab-podman",
-      "os": "linux"
+      "machine": "maintainer-mac",
+      "os": "macos"
     },
-    "head_sha": "f7c185347608cfd6c4c4dcfcd70d62cd82c5c65c",
+    "head_sha": "47fa5fd838e20e9b8b4544155c920261318d9c36",
     "host_id": "github-windows-native",
     "job": "hash",
     "kind": "pr-check-hash",
@@ -66,10 +72,10 @@
     "recipe_sha256": "1698d9007b615136ca0b49cc9429352698c68e3ff6b29a322f01b867d3d843d2",
     "result": "hash-match",
     "run_attempt": 1,
-    "run_id": 52974725336,
+    "run_id": 53010932373,
     "rva": "0x226130",
     "schema": 2,
-    "source_sha256": "8fc75858eade23e13fd0022bd1af39b576e25cff1b183271c2032b7e7b87447d",
+    "source_sha256": "d0e34f711e9a968b4433c984e41ff4bf3515600e9646a6237fb5f0338ef3d413",
     "status": "pass",
     "symbols": [
       "?RecurseAndGetObjectIndexInSceneGraph@@YA_NPEAVNiAVObject@@0AEAH_N2@Z"
@@ -98,14 +104,14 @@
   "reproduction": "Compile with the pinned recipe and compare with tools/verifier/attempt on a registered first host; the second host is the pr-check.yml hash job of the recorded run, which compiles the same source and checks the published target hashes.",
   "runs": [
     {
-      "compared_on": "homelab-wine",
-      "compiled_on": "homelab-wine",
+      "compared_on": "mac-wine",
+      "compiled_on": "mac-wine",
       "report": {
         "acceptance": "not-evaluated",
         "candidate": {
           "code_section_sha256": "c3f48615b737d932607c6621baebd1a49c234a25e0ac279a7be39ce37f22cd9c",
           "code_sections": 1,
-          "object_sha256": "3ba8f1b3976dedfb33cf6553a4f72e7d184cd204c32e83098f42babc8cf1cfb6"
+          "object_sha256": "e953d710378a490ef7065e448cccf35cc71c24d98313c76bd214292a33f40de3"
         },
         "comparator": {
           "source_sha256": "6bf71d89b21ea1da2659302269501becec45984942f017f52a1b71d339d08e46",
@@ -170,7 +176,7 @@
         "result": "pass",
         "source": {
           "path": "reconstruction/gamebryo/nimain/FreeFunction_226130.cpp",
-          "source_revision": "8fc75858eade23e13fd0022bd1af39b576e25cff1b183271c2032b7e7b87447d"
+          "source_revision": "d0e34f711e9a968b4433c984e41ff4bf3515600e9646a6237fb5f0338ef3d413"
         },
         "symbol_map_sha256": "a4e064ff91a092c43d887b32d111541c21da13c74ed0095c74e041342f45647f",
         "target": {
@@ -183,15 +189,21 @@
   ],
   "source": {
     "compiled": "reconstruction/gamebryo/nimain/FreeFunction_226130.cpp",
-    "digest": "8fc75858eade23e13fd0022bd1af39b576e25cff1b183271c2032b7e7b87447d",
+    "digest": "d0e34f711e9a968b4433c984e41ff4bf3515600e9646a6237fb5f0338ef3d413",
     "digest_method": "tu-sha256-v2",
     "translation_unit": [
       "reconstruction/bscore/BSFixedString.h",
+      "reconstruction/bscore/BSTHashMap_3d90a0.h",
+      "reconstruction/bscore/BSTScatterTable.h",
+      "reconstruction/bscore/BSTScatterTableKernel_12b7770.h",
+      "reconstruction/bscore/MemoryManager.h",
       "reconstruction/gamebryo/nimain/FreeFunction_226130.cpp",
       "reconstruction/gamebryo/nimain/FreeFunction_226130.h",
       "reconstruction/gamebryo/nimain/NiAVObject.h",
       "reconstruction/gamebryo/nimain/NiObject.h",
-      "reconstruction/gamebryo/nimain/NiRefObject.h"
+      "reconstruction/gamebryo/nimain/NiPointer_2fbd10.h",
+      "reconstruction/gamebryo/nimain/NiRefObject.h",
+      "reconstruction/gamebryo/nimain/SceneObjectRef.h"
     ]
   },
   "submitter": "bencorbin91",

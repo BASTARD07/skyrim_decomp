@@ -13,7 +13,7 @@
       "_CL_"
     ],
     "hosts": {
-      "homelab-wine": {
+      "mac-wine": {
         "command_flags": [
           "/nologo",
           "/c",
@@ -26,7 +26,7 @@
           "/Gy",
           "/showIncludes"
         ],
-        "object_sha256": "b0d40f5c3b006ee35e9109efb04ebb8f271dd463a08aef55388defa2d8515dd8",
+        "object_sha256": "b08ba14b423536a4ef392848ce055f5c8a3c75e9de6dbd1263e9aae44ae18b0a",
         "opened_equals_closure": true,
         "repository_files_opened": [
           "reconstruction/gamebryo/nimain/NiPointer.h",
@@ -41,18 +41,18 @@
     }
   },
   "ci_confirmation": {
-    "base_sha": "c345ece25f81c55d8bfa85c39ae846ae08dd984a",
+    "base_sha": "9fb852b50d0a0000db133c2a4d980ed33ab3fb84",
     "build_id": "sse-steam-1-7-104",
     "compiler_pins_sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf",
     "conclusion": "success",
     "event": "pull_request",
     "first_host": {
-      "host_id": "homelab-wine",
+      "host_id": "mac-wine",
       "loader": "wine",
-      "machine": "homelab-podman",
-      "os": "linux"
+      "machine": "maintainer-mac",
+      "os": "macos"
     },
-    "head_sha": "eed55b2f9d6c6eef4ab23042084c6dc270ab782c",
+    "head_sha": "5f7c8bf2252ebbd7e0464fbcbfdb54e889f65463",
     "host_id": "github-windows-native",
     "job": "hash",
     "kind": "pr-check-hash",
@@ -65,10 +65,10 @@
     "recipe_sha256": "82cadfcb4415b21c1f923d1c9f2f49e7a72cf49fbb5c4765d3fe6f78ad23c4a3",
     "result": "hash-match",
     "run_attempt": 1,
-    "run_id": 52975850659,
+    "run_id": 53008332875,
     "rva": "0x8354c0",
     "schema": 2,
-    "source_sha256": "ff12dcc63093809064c34de1cd4f274784ef625f92a5a0434f38e4b04cb461bc",
+    "source_sha256": "6ce1aab82f3884bcc53db88c55bd0df7c79b56fcf546677af22e1508b8fa76a1",
     "status": "pass",
     "symbols": [
       "?Function8354c0@CombatMagicCasterRestore@@QEAAXPEAVCombatController@@M@Z"
@@ -97,14 +97,14 @@
   "reproduction": "Compile with the pinned recipe and compare with tools/verifier/attempt on a registered first host; the second host is the pr-check.yml hash job of the recorded run, which compiles the same source and checks the published target hashes.",
   "runs": [
     {
-      "compared_on": "homelab-wine",
-      "compiled_on": "homelab-wine",
+      "compared_on": "mac-wine",
+      "compiled_on": "mac-wine",
       "report": {
         "acceptance": "not-evaluated",
         "candidate": {
           "code_section_sha256": "87c7cf480b79bf80aa07f3e37e860ae1409faab88b0f6fca4e56c3c26918073e",
           "code_sections": 5,
-          "object_sha256": "b0d40f5c3b006ee35e9109efb04ebb8f271dd463a08aef55388defa2d8515dd8"
+          "object_sha256": "b08ba14b423536a4ef392848ce055f5c8a3c75e9de6dbd1263e9aae44ae18b0a"
         },
         "comparator": {
           "source_sha256": "6bf71d89b21ea1da2659302269501becec45984942f017f52a1b71d339d08e46",
@@ -203,7 +203,7 @@
         "result": "pass",
         "source": {
           "path": "reconstruction/skyrim/ai/combat/CombatMagicCasterRestore_8354c0.cpp",
-          "source_revision": "ff12dcc63093809064c34de1cd4f274784ef625f92a5a0434f38e4b04cb461bc"
+          "source_revision": "6ce1aab82f3884bcc53db88c55bd0df7c79b56fcf546677af22e1508b8fa76a1"
         },
         "symbol_map_sha256": "fd8bad1f222871261b1b6d660ee6fd28908edb1d9e9c1ddc3b99e6c9552e1388",
         "target": {
@@ -216,7 +216,7 @@
   ],
   "source": {
     "compiled": "reconstruction/skyrim/ai/combat/CombatMagicCasterRestore_8354c0.cpp",
-    "digest": "ff12dcc63093809064c34de1cd4f274784ef625f92a5a0434f38e4b04cb461bc",
+    "digest": "6ce1aab82f3884bcc53db88c55bd0df7c79b56fcf546677af22e1508b8fa76a1",
     "digest_method": "tu-sha256-v2",
     "translation_unit": [
       "reconstruction/gamebryo/nimain/NiPointer.h",

@@ -6,6 +6,22 @@
     {
       "category": "register-schedule",
       "tried": [
+        "about 25 forms of the locks, the wait loop and the locals"
+      ],
+      "still_differs": "three stack places and two registers",
+      "suspected_cause": "the declaration order or the result object of the callee",
+      "best_similarity": 94.0,
+      "similarity_basis": "share of equal instructions in a local variant checker",
+      "model": "claude-code",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    },
+    {
+      "category": "register-schedule",
+      "tried": [
         "Tried shared spin and write guards, a separate acquire loop, a saved acquisition result and the shared wait helper."
       ],
       "still_differs": "Saving the acquisition result restores the inner tests. One extra saved register moves the guards and output slot.",
