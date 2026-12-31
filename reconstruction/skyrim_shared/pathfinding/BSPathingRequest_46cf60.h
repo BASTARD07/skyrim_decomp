@@ -6,21 +6,29 @@
 // BSPathingRequest: EXE_RTTI
 // BSPathingRequest::start, restrictions, BSPathingRestrictions, avoidNodeArray, areaRestrictions, BSPathingSearchAreaRestrictions, BSPathingSearchAreaRestrictions::center, radius: CRASHLOGGER_PDB(59818@2026.10.24)
 // BSPathingAvoidNodeArray: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); the name the merged skyrim/ai/AIProcess_6eca70.h uses
-// BSPathingAvoidNode, refCount, items, capacity, BSPathingAvoidNodeArray::count, IncRefCount, DecRefCount, a_center, a_radius, unk* fields: GUESS(low)
+// refCount, a_stream, a_size, IncRefCount, DecRefCount, a_center, a_radius, unk* fields: GUESS(low)
+// BSTArray, BSTArrayHeapAllocator: from bscore/BSTArray_ce0980.h, labelled there
+// BSPathingAvoidNode, PathingReadStream: from BSPathingAvoidNode_11fe7f0.h, labelled there
+// BSPathingSearchAreaRestrictions::Read: CRASHLOGGER_PDB(59818@2026.10.24)
+// BSPathingRestrictions::Read: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); name only, also used by the reads of the node and the area
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
 #include <intrin.h>
 
+#include "../../bscore/BSTArray_ce0980.h"
 #include "BSPathingLocation_12181d0.h"
 
-struct BSPathingAvoidNode;
+class BSPathingAvoidNode;
+struct PathingReadStream;
 
 // The places a path keeps away from: an engine array with a reference count behind it.
-class BSPathingAvoidNodeArray
+class BSPathingAvoidNodeArray : public BSTArray<BSPathingAvoidNode, BSTArrayHeapAllocator>
 {
 public:
+    // Takes the memory from the heap of the game.
+    static void* operator new(std::size_t a_size);
     ~BSPathingAvoidNodeArray();  // callee at 0x46cf60
 
     void IncRefCount()
@@ -37,14 +45,10 @@ public:
         }
     }
 
-    BSPathingAvoidNode* items;     // 00
-    std::uint32_t       capacity;  // 08
-    std::uint32_t       unk0C;     // 0C
-    std::uint32_t       count;     // 10
-    std::uint32_t       unk14;     // 14
-    long                refCount;  // 18
-    std::uint32_t       unk1C;     // 1C
+    long          refCount = 0;  // 18
+    std::uint32_t unk1C;         // 1C
 };
+static_assert(offsetof(BSPathingAvoidNodeArray, refCount) == 0x18, "reference count offset");
 static_assert(sizeof(BSPathingAvoidNodeArray) == 0x20, "BSPathingAvoidNodeArray size");
 
 // The sphere a path search must stay in.
@@ -52,6 +56,8 @@ struct BSPathingSearchAreaRestrictions
 {
     // A sphere around a point.
     BSPathingSearchAreaRestrictions(const NiPoint3& a_center, float a_radius) : center(a_center), radius(a_radius) {}
+
+    void Read(PathingReadStream* a_stream);  // callee at 0x1251e50
 
     NiPoint3 center;  // 00
     float    radius;  // 0C
@@ -61,9 +67,12 @@ static_assert(sizeof(BSPathingSearchAreaRestrictions) == 0x10, "BSPathingSearchA
 // What a path search must keep to.
 struct BSPathingRestrictions
 {
+    void Read(PathingReadStream* a_stream);  // compared: 0x1244a20
+
     NiPointer<BSPathingAvoidNodeArray> avoidNodeArray;    // 00
     BSPathingSearchAreaRestrictions    areaRestrictions;  // 08
 };
+static_assert(offsetof(BSPathingRestrictions, areaRestrictions) == 0x08, "area offset");
 static_assert(sizeof(BSPathingRestrictions) == 0x18, "BSPathingRestrictions size");
 
 // Partial view up to the restrictions.

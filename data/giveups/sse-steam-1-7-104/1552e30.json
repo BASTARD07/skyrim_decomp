@@ -34,6 +34,24 @@
       "best_code": {
         "kind": "none"
       }
+    },
+    {
+      "category": "control-flow",
+      "tried": [
+        "other orders of the cases",
+        "nested switches",
+        "separate guards"
+      ],
+      "still_differs": "the first case of the technique branches in another way",
+      "suspected_cause": "not known",
+      "best_similarity": 24.8,
+      "similarity_basis": "matching code bytes",
+      "model": "gpt-6.3-astra",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
     }
   ]
 }

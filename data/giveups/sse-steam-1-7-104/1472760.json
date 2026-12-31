@@ -16,6 +16,24 @@
       "best_code": {
         "kind": "none"
       }
+    },
+    {
+      "category": "register-schedule",
+      "tried": [
+        "the source of the neighbour",
+        "helpers that take a reference",
+        "separate cursors"
+      ],
+      "still_differs": "the original keeps two cursors at the same time",
+      "suspected_cause": "not known",
+      "best_similarity": 55.5,
+      "similarity_basis": "matching code bytes",
+      "model": "gpt-6.3-astra",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
     }
   ]
 }

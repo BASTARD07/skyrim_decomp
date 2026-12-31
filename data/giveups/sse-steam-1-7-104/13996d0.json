@@ -18,6 +18,21 @@
       "best_code": {
         "kind": "none"
       }
+    },
+    {
+      "category": "inline-set",
+      "tried": [
+        "57 forms that use the merged erase of InlineArray139bae0",
+        "other iterators, positions and counts"
+      ],
+      "still_differs": "agrees only with a second body of the erase of InlineArray139bae0",
+      "suspected_cause": "the merged erase is written in another way than the original",
+      "model": "gpt-6.3-astra",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
     }
   ]
 }

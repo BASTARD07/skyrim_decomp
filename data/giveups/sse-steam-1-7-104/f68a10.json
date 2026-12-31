@@ -17,6 +17,22 @@
       "best_code": {
         "kind": "none"
       }
+    },
+    {
+      "category": "control-flow",
+      "tried": [
+        "a time selection that relies on the test of the caller for a missing source; it has the score below"
+      ],
+      "still_differs": "the whole function agrees only when the helper that selects the time tests the source a second time, which can never matter",
+      "suspected_cause": "one time helper for several blend classes",
+      "best_similarity": 83.0,
+      "similarity_basis": "matching code bytes",
+      "model": "gpt-6.3-astra",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
     }
   ]
 }

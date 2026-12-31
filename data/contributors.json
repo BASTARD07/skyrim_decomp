@@ -205,8 +205,8 @@
       "strikes": 0,
       "auto_merge_eligible": true,
       "label": null,
-      "verified_matches": 460,
-      "matched_bytes": 237397
+      "verified_matches": 470,
+      "matched_bytes": 245346
     },
     "godschildgaming": {
       "handle": "godschildgaming",
@@ -430,8 +430,8 @@
       "strikes": 0,
       "auto_merge_eligible": true,
       "label": null,
-      "verified_matches": 30,
-      "matched_bytes": 10349
+      "verified_matches": 45,
+      "matched_bytes": 14249
     },
     "sresende-ux": {
       "handle": "sresende-ux",
@@ -601,8 +601,8 @@
       "strikes": 0,
       "auto_merge_eligible": true,
       "label": null,
-      "verified_matches": 279,
-      "matched_bytes": 21745
+      "verified_matches": 286,
+      "matched_bytes": 24804
     }
   }
 }

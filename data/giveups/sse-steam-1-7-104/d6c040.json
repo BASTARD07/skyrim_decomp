@@ -18,6 +18,21 @@
       "best_code": {
         "kind": "none"
       }
+    },
+    {
+      "category": "control-flow",
+      "tried": [
+        "index, pointer and iterator loops",
+        "other forms of the bound and the slot"
+      ],
+      "still_differs": "agrees only with a small class around the index",
+      "suspected_cause": "the array has a cursor class of its own",
+      "model": "gpt-6.3-astra",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
     }
   ]
 }
