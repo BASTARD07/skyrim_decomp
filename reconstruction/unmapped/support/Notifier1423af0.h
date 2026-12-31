@@ -12,7 +12,7 @@
 #include "FreeFunction_1471170.h"
 #include "Notifier12f00b0.h"
 
-// The object that waits for the result. Its layout is not needed here.
+// The object that waits for the result. Partial view: what its handler of the result uses.
 class Handler1423af0
 {
 public:

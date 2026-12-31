@@ -8,7 +8,7 @@
 // a_requestId, a_response, a_result, a_info: GUESS(low)
 #pragma once
 
-#include "unmapped/support/ContentEntryView.h"
+#include "unmapped/support/ListSpan.h"
 
 // What the online service says about one piece of user content, in the form that the function at 0x125d0a0 takes.
 struct ContentRecord125d0a0

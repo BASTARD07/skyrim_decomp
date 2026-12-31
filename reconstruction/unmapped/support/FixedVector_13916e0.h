@@ -34,7 +34,7 @@ public:
     }
 
     // Takes the elements over by move assignment.
-    FixedVector_13916e0(FixedVector_13916e0&& a_other) noexcept :
+    FixedVector_13916e0(FixedVector_13916e0&& a_other) :
         count(0)
     {
         *this = std::move(a_other);

@@ -12,7 +12,7 @@
 #pragma once
 
 #include "unmapped/support/CallableBase_133a700.h"
-#include "unmapped/support/ContentEntryView.h"
+#include "unmapped/support/ListSpan.h"
 #include "unmapped/support/FreeFunction_1292cb0.h"
 
 // The reply to a request for a list of content; its records stand where those of the other list replies stand.

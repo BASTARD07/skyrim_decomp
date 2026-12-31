@@ -27,6 +27,8 @@ struct StoredList12c18c0
     // The first element and the place after the last one.
     const T* begin() const { return first != last ? first : unk20; }
     const T* end() const { return begin() + count; }
+    // The number of elements.
+    std::size_t size() const { return count; }
 
     const T*      first;     // 00
     const T*      last;      // 08
@@ -46,7 +48,7 @@ struct ContentEntry12c18c0
 };
 static_assert(sizeof(ContentEntry12c18c0) == 0x800, "ContentEntry12c18c0 size");
 
-// What the online service says about one piece of user content. The members are those of the merged unmapped/support/BSUserContent_125cf90.h,
+// What the online service says about one piece of user content. The members, but for the two lists, are those of the merged unmapped/support/BSUserContent_125cf90.h,
 // whose function reads up to 0x5750; the loop here steps by 0x5768.
 struct ContentRecord125cf90
 {

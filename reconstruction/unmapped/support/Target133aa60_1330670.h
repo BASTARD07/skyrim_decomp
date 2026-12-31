@@ -8,7 +8,7 @@
 // a_params: GUESS(low)
 #pragma once
 
-#include "unmapped/support/ContentEntryView.h"
+#include "unmapped/support/ListSpan.h"
 
 // The function object of a request for a list of content whose reply stays with the caller.
 class Target133aa60

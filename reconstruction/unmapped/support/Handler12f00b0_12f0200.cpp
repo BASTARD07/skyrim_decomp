@@ -7,23 +7,19 @@
 // Adapted bodies: CallbackQueues1421720::Add, from unmapped/support/RelayComposite1421720.h; ~UniquePtr and the move of bnet::UniquePtr, from unmapped/support/UniquePtr.h (all this project, CC0-1.0).
 #include "Handler12f00b0_12f0200.h"
 
-// The number of bytes that are held.
-static inline std::size_t Size(const InlineVector127af60<std::uint8_t, 0x10>& a_buffer)
-{
-    return a_buffer.count;
-}
-
 // Where the bytes are held.
 static inline std::uint8_t* Data(InlineVector127af60<std::uint8_t, 0x10>& a_buffer)
 {
     return a_buffer.heap.empty() ? a_buffer.items : a_buffer.heap.data();
 }
 
+// 0x12f0800 copies the information about the answer from the result into the one that the callback is given; its merged unit has stand-in types.
 // guess: takes in the piece that has arrived and asks for the next one, and reports to the callback after the last piece or when a step failed.
 void Handler12f00b0::OnResult_12f0200(const Result_1281140& a_result)
 {
     if (!a_result.error) {
-        const std::size_t before = Size(received) - chunkSize;
+        const std::size_t held = received.count;
+        const std::size_t before = held - chunkSize;
         const std::size_t total = before + GetChunk(a_result)->count;
         if (GetChunk(a_result)->IsLast()) {
             received.Resize(total);

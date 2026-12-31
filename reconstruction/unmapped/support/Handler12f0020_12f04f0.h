@@ -13,8 +13,8 @@
 #include "Notifier12f0020.h"
 #include "RelayComposite1421720.h"
 
-// What the response of this handler points to. A partial view. The merged Request133e500 is what 0x133e500 takes; it does not
-// name the number that is read here.
+// What the response of this handler points to. A partial view. The merged Request133e500 is what 0x133e500 takes; it has
+// unnamed storage where the number stands that is read here.
 struct UploadStream12f04f0
 {
     std::uint8_t unk00[0x38];  // 00

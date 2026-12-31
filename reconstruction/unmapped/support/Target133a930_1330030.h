@@ -9,7 +9,7 @@
 // a_params: GUESS(low)
 #pragma once
 
-#include "unmapped/support/ContentEntryView.h"
+#include "unmapped/support/ListSpan.h"
 
 // The function object of a request for a list of content that keeps the content with an entry for the platform in use.
 class Target133a930

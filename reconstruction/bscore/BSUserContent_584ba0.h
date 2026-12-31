@@ -8,7 +8,7 @@
 // fileSize, rating, ratingCount, favorites, downloads: OBSERVED; the names the image gives these values in the script entry that skyrim/interface/FreeFunction_5b1cd0.cpp makes
 // BSUserContent::GetKey, BSUserContent::GetFileSize, BSUserContent::Function125e450, BSUserContent::Function125dfb0, a_index: GUESS(low)
 // BSUserContent::GetRating, BSUserContent::GetRatingCount, BSUserContent::GetFavorites, BSUserContent::GetUnkF8, BSUserContent::GetUnk101, BSUserContent::GetUnk104, BSUserContent::GetUnk105, BSUserContent::GetUnk106, BSUserContent::GetUnk107, BSUserContent::GetUnk108, BSUserContent::GetUnk10B, BSUserContent::GetUnk10C, BSUserContent::GetUnk10F, BSUserContent::GetUnk112, BSUserContent::GetUnk180, BSUserContent::GetUnk188: GUESS(low)
-// ContentRecord125d0a0: GUESS(low); another form of the record, which the function at 0x125d0a0 takes
+// ContentRecord125d0a0: GUESS(low); another form of the record, which the function at 0x125d0a0 takes; the merged unmapped/support/Obj125d0a0 compiles that function on a stand-in
 // BSString: from bscore/BSString_10d710.h, labelled there
 // BSTArray, BSTArrayHeapAllocator: from bscore/BSTArray_ce0a20.h, labelled there
 // BSTArray::Add, BSTArray::ConstructItems: SIBLING(fo4-private@1b765c70, author-permission); the bodies stand in BSTArray_ce0a20.h

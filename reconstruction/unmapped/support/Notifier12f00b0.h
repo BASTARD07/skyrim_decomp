@@ -36,7 +36,7 @@ static_assert(offsetof(Result_1281140, response) == 0x08, "Result_1281140::respo
 static_assert(offsetof(Result_1281140, unk448) == 0x448, "Result_1281140::unk448 offset");
 static_assert(sizeof(Result_1281140) == 0x450, "Result_1281140 size");
 
-// The object that waits for the result. Its layout is not needed here.
+// The object that waits for the result. Partial view: what its handler of the result uses.
 class Handler12f00b0
 {
 public:
