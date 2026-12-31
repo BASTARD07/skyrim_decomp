@@ -4,9 +4,8 @@
 // TESObjectLAND, TESObjectLAND::data, TESObjectLAND::parentCell, TESObjectLAND::queuedTextures, TESObjectLAND::loadedData, LoadedLandData, LoadedLandData::mesh, TESChildCell, TESObjectCELL, QueuedFile, NiAVObject, NiAVObject::worldBound, NiNode, NiNode::children, center, radius, NiTObjectArray, _data, _capacity, _freeIdx, _size, _growthSize, TESChildCell::GetSaveParentCell, OBJ_LAND, flags: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views
 // NiBound, NiBound::TestIntersect: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); as in the merged gamebryo/nimain/NiBound_efeca0.h
 // NiBound::radiusAsInt: GUESS(low); as in the merged gamebryo/nimain/BSCompoundFrustum_ff7790.h
-// Function2b2650, IsDataRead, GeometryVisitor, a_center, a_radius, a_visitor, a_context, a_time, a_bound0, a_velocity0, a_bound1, a_velocity1, unk00, unkF4, unk01, NiTObjectArray::vtable: GUESS(low)
+// Function2b2650, IsDataRead, GetGeometry, a_quad, a_geometry, GeometryVisitor, a_center, a_radius, a_visitor, a_context, a_time, a_bound0, a_velocity0, a_bound1, a_velocity1, unk00, unkF4, unk01, NiTObjectArray::vtable: GUESS(low)
 // kLoading: GUESS(low); as in the merged TESObjectLAND_2a9170.h. The merged TESObjectLAND_2ad4b0.cpp sets it when the data have been read, which is what it stands for here
-// Sibling source: momusdigital/fnv_decomp@2b07cb3e src/fallout_shared/tesland_od_variant_decl_variant.cpp:2274 (the name IsDataLoaded)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141bb0000_2_f2.cpp:6 resembles NiBound (through the merged NiBound_efeca0.h; not opened; nothing was adapted from it; CC0-1.0)
 #pragma once
 
@@ -16,7 +15,7 @@
 #include <cstddef>
 #include <cstdint>
 
-// A sphere around an object.
+// A sphere around an object. The integer view of the radius is the one of the merged BSCompoundFrustum_ff7790.h; no code here reads it.
 class NiBound
 {
 public:
@@ -101,6 +100,16 @@ public:
 
     // Whether the data have been read.
     bool IsDataRead() const { return (data.flags & kLoading) != 0; }
+
+    // Hands out the first mesh of a quadrant; false while the data have not been read.
+    bool GetGeometry(std::int32_t a_quad, NiAVObject*& a_geometry) const
+    {
+        if (!IsDataRead()) {
+            return false;
+        }
+        a_geometry = loadedData->mesh[a_quad]->children._data[0];
+        return true;
+    }
 
     OBJ_LAND        data;            // 28
     TESObjectCELL*  parentCell;      // 30

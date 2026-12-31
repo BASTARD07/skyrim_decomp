@@ -9,6 +9,7 @@
 #include "WorldTable_1f9cb0.h"
 
 // inline: the target expands it in FileForms::AddAt; the same body is compared at 0x1f9df0 in WorldTable_1f9cb0.cpp.
+// Two definitions of one member, one inline here and one there: to be joined when the merged unit is edited next.
 inline void WorldTable::Add(TESForm* a_form, std::uint32_t a_a, std::uint32_t a_b, void* a_place, std::uint32_t a_c, std::uint32_t a_d)
 {
     const std::uint32_t key = a_form->formID;

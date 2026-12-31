@@ -89,6 +89,7 @@ public:
 };
 
 // Takes elements out of the array; elements from its end move into the gap.
+// It works on an index. The member of the same name in bscore/BSTArray_ce0980.h goes through iterators and gives other code here.
 template <class T>
 inline void RemoveFast(BSTArray<T>& a_array, std::uint32_t a_index, std::uint32_t a_count)
 {

@@ -11,6 +11,8 @@
 // GRectF, left, top, right, bottom, edgeBounds, fillStyles, fillStylesCount, lineStyles, lineStylesCount, percent, shapeBounds: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); as in the merged GFxShapeBase_e24930.h and GFxShapeHolder_e06900.h
 // GFxShapeBase::refCount, GFxShapeBase::flags: GUESS(low); as in the merged GFxShapeBase_e24930.h
 // firstPage, lastPage, usedInPage, pageSize, unk18 to unkB0: GUESS(low); the page list as in the merged GFxShapeNoStyles.h
+// The hierarchy is shortened: the community headers have GFxShapeBaseCharacterDef between GFxCharacterDef and GFxShapeCharacterDef, and
+// GFxShapeNoStyles between the two shapes; the count of GFxResource stands in a base of its own here.
 // The merged headers of the two shapes cannot be included together: each declares a GFxShapeBase of its own.
 #pragma once
 
