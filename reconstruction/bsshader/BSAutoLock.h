@@ -8,8 +8,10 @@
 class BSAutoLock
 {
 public:
-    // noexcept: the exception data of 0x150cb10, 0x150e1f0 and 0x150e780, which use this guard, has no entry for the
-    // call that takes the lock, and taking a spin lock only spins and yields.
+    // 0x1511980 calls this constructor twice in a row, so the cleanup of the first guard is live during the second call.
+    // Its exception data has no entry for that call, but has one for the later calls, which clean up both guards if they
+    // throw. The callers 0x150cb10, 0x150e1f0 and 0x150e780 also have no entry for this constructor.
+    // noexcept: that exception data; the constructor only spins and yields for a spin lock, so it cannot throw
     explicit BSAutoLock(BSSpinLock* a_lock) noexcept;
     ~BSAutoLock()
     {
