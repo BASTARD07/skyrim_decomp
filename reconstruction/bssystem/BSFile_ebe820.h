@@ -3,7 +3,7 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // BSFile: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); only the two members read here are declared
 // BSFile::file, BSFile::fileName: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// GetLastWriteTime, unk00, unk40, unk168, findData, find, writeTime, systemTime, localTime, FindData, fileAttributes, creationTime, lastAccessTime, lastWriteTime, unk01C, _SYSTEMTIME, wYear, wMonth, wDayOfWeek, wDay, wHour, wMinute, wSecond, wMilliseconds, a_name, a_data, a_find, a_fileTime, a_systemTime, a_zone, a_universal, a_local: GUESS(low)
+// GetLastWriteTime, unk00, unk40, unk168, findData, find, writeTime, systemTime, localTime, FindData, fileAttributes, creationTime, lastAccessTime, lastWriteTime, unk01C, name, unk130, _SYSTEMTIME, wYear, wMonth, wDayOfWeek, wDay, wHour, wMinute, wSecond, wMilliseconds, a_name, a_data, a_find, a_fileTime, a_systemTime, a_zone, a_universal, a_local: GUESS(low)
 // The records and imports follow the Win32 types and calls.
 #pragma once
 
@@ -31,7 +31,9 @@ struct FindData
     _FILETIME creationTime;         // 004
     _FILETIME lastAccessTime;       // 00C
     _FILETIME lastWriteTime;        // 014
-    std::uint8_t unk01C[0x124];     // 01C
+    std::uint8_t unk01C[0x10];      // 01C
+    char name[260];                 // 02C
+    std::uint8_t unk130[0x10];      // 130
 };
 static_assert(sizeof(FindData) == 0x140, "FindData size");
 
