@@ -1,41 +1,6 @@
 {
   "functions": [
     {
-      "rva": 8250176,
-      "size": 993,
-      "extent_source": "local-function-table",
-      "class": "ArrowProjectile",
-      "window": true
-    },
-    {
-      "rva": 8253328,
-      "size": 1574,
-      "extent_source": "local-function-table",
-      "class": "BarrierProjectile",
-      "window": true
-    },
-    {
-      "rva": 8259952,
-      "size": 229,
-      "extent_source": "local-function-table",
-      "class": "BeamProjectile",
-      "window": true
-    },
-    {
-      "rva": 8260752,
-      "size": 954,
-      "extent_source": "local-function-table",
-      "class": "BeamProjectile",
-      "window": true
-    },
-    {
-      "rva": 8264544,
-      "size": 150,
-      "extent_source": "local-function-table",
-      "class": "ConeProjectile",
-      "window": true
-    },
-    {
       "rva": 8265152,
       "size": 138,
       "extent_source": "local-function-table",
@@ -3177,12 +3142,6 @@
     {
       "rva": 9617008,
       "size": 156,
-      "extent_source": "local-function-table",
-      "window": true
-    },
-    {
-      "rva": 9617984,
-      "size": 558,
       "extent_source": "local-function-table",
       "window": true
     },
@@ -18336,6 +18295,42 @@
     {
       "rva": 14189792,
       "size": 891,
+      "extent_source": "local-function-table",
+      "window": true
+    },
+    {
+      "rva": 14190688,
+      "size": 100,
+      "extent_source": "local-function-table",
+      "window": true
+    },
+    {
+      "rva": 14191168,
+      "size": 660,
+      "extent_source": "local-function-table",
+      "window": true
+    },
+    {
+      "rva": 14191840,
+      "size": 362,
+      "extent_source": "local-function-table",
+      "window": true
+    },
+    {
+      "rva": 14192208,
+      "size": 591,
+      "extent_source": "local-function-table",
+      "window": true
+    },
+    {
+      "rva": 14192800,
+      "size": 712,
+      "extent_source": "local-function-table",
+      "window": true
+    },
+    {
+      "rva": 14193840,
+      "size": 642,
       "extent_source": "local-function-table",
       "window": true
     }

@@ -16,6 +16,23 @@
       "best_code": {
         "kind": "none"
       }
+    },
+    {
+      "category": "inline-set",
+      "tried": [
+        "other forms of the vector calculation",
+        "helpers for the update"
+      ],
+      "still_differs": "the order of the vector calculation; the best try needs a declaration that breaks the accepted destructor of the class",
+      "suspected_cause": "not known",
+      "best_similarity": 32.7,
+      "similarity_basis": "matching code bytes",
+      "model": "gpt-6.3-astra",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
     }
   ]
 }

@@ -1,10 +1,12 @@
 // Source exposure: mixed (image RTTI; CrashLogger PDB names; the pinned image listing; community declarations; the sibling parts of the included NiPointer.h).
 // Code origin: original reconstruction from the pinned image listing; the walk follows Member110::ForEach5061d0 of reconstruction/unmapped/support/Member110_5061d0.cpp.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// TerrainTable, ForEach511fd0, FlagVisitor511fd0, SetChunkFlag511fd0, TerrainEntry511fd0, TerrainMesh511fd0, table, tableSize, ctrl, value, unk00, unk0C, unk10, chunk, kReaderMask, kStateMask, kLoaded, kFailed, kShaderFlag55, HasFinishedEntry, g_tombstone20b3360, a_visitor, a_index, TerrainHandle511fd0, Chunk, Hold, a_entry, a_other, a_handle: GUESS(low)
-// BGSTerrainChunk, mesh, shaderProperty: GUESS(low) STANDIN; the merged BGSTerrainChunk_5113c0.h leaves out the member at 0x08
+// TerrainTable, ForEach511fd0, ForEach512120, FlagVisitor511fd0, ChunkCuller512120, SetChunkFlag511fd0, TerrainEntry511fd0, TerrainMesh511fd0, table, tableSize, ctrl, value, unk00, unk0C, unk10, chunk, kReaderMask, kStateMask, kLoaded, kFailed, kShaderFlag55, HasFinishedEntry, g_tombstone20b3360, a_visitor, a_index, TerrainHandle511fd0, Chunk, Hold, a_entry, a_other, a_handle: GUESS(low)
+// BGSTerrainChunk, mesh, object10, object18, shaderProperty: GUESS(low) STANDIN; the merged BGSTerrainChunk_5113c0.h leaves out the member at 0x08
 // BSShaderProperty, SetFlags, a_flag, a_set: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // QueuedTaskEntry51c340, QueuedTaskHandle51c340: from BGSQueuedTerrainDowngrade_51c340.h, labelled there
+// BGSTerrainNode_519970, pNode: named as in BGSTerrainNode_519970.h and BGSTerrainChunk_5110c0.h, labelled there
+// BSMultiBoundNode: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 #pragma once
 
 #include <cstddef>
@@ -16,6 +18,10 @@
 
 // The flag of a shader property that the walk changes; what it means is not known.
 constexpr std::uint32_t kShaderFlag55 = 0x37;
+
+class BSMultiBoundNode;
+struct BGSTerrainNode_519970;
+struct ChunkCuller512120;
 
 class BSShaderProperty
 {
@@ -35,8 +41,10 @@ static_assert(offsetof(TerrainMesh511fd0, shaderProperty) == 0x128, "TerrainMesh
 class BGSTerrainChunk
 {
 public:
-    void*                        unk00;  // 00
-    NiPointer<TerrainMesh511fd0> mesh;   // 08
+    BGSTerrainNode_519970*       pNode;     // 00
+    NiPointer<TerrainMesh511fd0> mesh;      // 08
+    NiPointer<BSMultiBoundNode>  object10;  // 10
+    NiPointer<BSMultiBoundNode>  object18;  // 18
 };
 
 // A database entry whose resource is a terrain chunk.
@@ -97,6 +105,7 @@ public:
     static constexpr std::uint32_t kFailed = 0x40000000;
 
     void ForEach511fd0(FlagVisitor511fd0& a_visitor);  // compared: 0x511fd0
+    void ForEach512120(ChunkCuller512120& a_visitor);  // compared: 0x512120
 
     // Tells whether a slot holds an entry that is loaded or failed; an empty slot and one whose entry was removed do not.
     bool HasFinishedEntry(std::uint32_t a_index) const

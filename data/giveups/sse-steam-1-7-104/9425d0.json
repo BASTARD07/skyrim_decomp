@@ -16,6 +16,24 @@
       "best_code": {
         "kind": "none"
       }
+    },
+    {
+      "category": "register-schedule",
+      "tried": [
+        "visitors and iterators",
+        "another order of the conditions",
+        "the standard search"
+      ],
+      "still_differs": "the position and the state of the search are kept the other way round",
+      "suspected_cause": "not known",
+      "best_similarity": 47.2,
+      "similarity_basis": "matching code bytes",
+      "model": "gpt-6.3-astra",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
     }
   ]
 }

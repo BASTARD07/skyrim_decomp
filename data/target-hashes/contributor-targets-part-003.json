@@ -1,60 +1,6 @@
 {
   "functions": [
     {
-      "rva": 20858208,
-      "size": 690,
-      "extent_source": "local-function-table",
-      "window": true
-    },
-    {
-      "rva": 20859504,
-      "size": 47,
-      "extent_source": "local-function-table",
-      "window": true
-    },
-    {
-      "rva": 20862760,
-      "size": 6,
-      "extent_source": "published-row",
-      "on_demand": true
-    },
-    {
-      "rva": 20864880,
-      "size": 107,
-      "extent_source": "local-function-table",
-      "window": true
-    },
-    {
-      "rva": 20865872,
-      "size": 157,
-      "extent_source": "local-function-table",
-      "window": true
-    },
-    {
-      "rva": 20866272,
-      "size": 141,
-      "extent_source": "local-function-table",
-      "window": true
-    },
-    {
-      "rva": 20866416,
-      "size": 239,
-      "extent_source": "local-function-table",
-      "window": true
-    },
-    {
-      "rva": 20868064,
-      "size": 451,
-      "extent_source": "local-function-table",
-      "window": true
-    },
-    {
-      "rva": 20868528,
-      "size": 572,
-      "extent_source": "local-function-table",
-      "window": true
-    },
-    {
       "rva": 20869168,
       "size": 102,
       "extent_source": "local-function-table",
@@ -3273,12 +3219,6 @@
       "size": 482,
       "extent_source": "local-function-table",
       "class": "NiNode",
-      "window": true
-    },
-    {
-      "rva": 22106112,
-      "size": 541,
-      "extent_source": "local-function-table",
       "window": true
     },
     {
@@ -8677,12 +8617,6 @@
     {
       "rva": 23010288,
       "size": 106,
-      "extent_source": "local-function-table",
-      "window": true
-    },
-    {
-      "rva": 23010720,
-      "size": 197,
       "extent_source": "local-function-table",
       "window": true
     },
