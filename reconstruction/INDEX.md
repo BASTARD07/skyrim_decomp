@@ -29232,6 +29232,7 @@ integrated source (`docs/verification.md`, "Stale acceptances and delta reviews"
 | `unmapped/support/Obj38a540` | `Function38a540` (GUESS) | `sse-steam-1-7-104` / `0x38a540` / 12 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x38a540.json` | matched | full | - |
 | `gamebryo/nimain/FreeFunction_38a560` | `Function38a560` (GUESS) | `sse-steam-1-7-104` / `0x38a560` / 242 | `o2-fpfast-root-includes` | `reports/sse-steam-1-7-104/0x38a560.json` | matched | full | - |
 | `gamebryo/nimain/FreeFunction_38a660` | `Function38a660` (GUESS) | `sse-steam-1-7-104` / `0x38a660` / 258 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x38a660.json` | matched | full | - |
+| `unmapped/support/Obj38a770` | `Function38a770` (GUESS) | `sse-steam-1-7-104` / `0x38a770` / 629 | `msvc-19.16.27054-o2-root-includes` | `reports/sse-steam-1-7-104/0x38a770.json` | matched | full | - |
 | `unmapped/support/BGSBodyPart_38aca0` | `Function38aca0` (GUESS) | `sse-steam-1-7-104` / `0x38aca0` / 518 | `msvc-19.16.27054-o2-root-includes` | `reports/sse-steam-1-7-104/0x38aca0.json` | matched | full | - |
 | `unmapped/support/Owner38aeb0_38aeb0` | `Function38aeb0` (GUESS) | `sse-steam-1-7-104` / `0x38aeb0` / 154 | `msvc-19.16.27054-o2-reconstruction` | `reports/sse-steam-1-7-104/0x38aeb0.json` | matched | full | - |
 | `unmapped/leaves/LeafForward38af50` | `LeafForward38af50::Forward` (GUESS) | `sse-steam-1-7-104` / `0x38af50` / 5 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x38af50.json` | matched | family | open |
