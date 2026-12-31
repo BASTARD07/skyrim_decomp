@@ -43,6 +43,8 @@ void Objb59f30::Functionb59f30(Entryb59f30* entries, int count, Objbf96b0* queue
         std::memcpy(&next, &job, sizeof(next));
         next.count = job.count < batch ? job.count : batch;
         job.count -= batch;
+        // NOTE: original advances a full stride even for a short final batch. This assumes
+        // storage through the next batch boundary. The caller's capacity is unknown here.
         job.entries += batch;
         Submitb59f30(queue, next, 1);
     }
