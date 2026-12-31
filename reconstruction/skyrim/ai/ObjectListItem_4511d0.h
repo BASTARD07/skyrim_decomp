@@ -147,5 +147,5 @@ void BSTArray<T, A>::Remove(std::uint32_t a_start, std::uint32_t a_count)
 
 class BGSPackageDataObjectList;
 
-// guess: puts the entries of a list in a random order. Called once, from 0x4683b0.
+// guess: puts the entries of a list in a random order.
 void Function4521a0(BGSPackageDataObjectList* a_list);  // compared: 0x4521a0

@@ -38,7 +38,7 @@
       "tried": [
         "12 forms of the list class, its removal and the compare order"
       ],
-      "still_differs": "that second walk and one branch",
+      "still_differs": "the original walks the list a second time when it removes an entry; that walk and one branch differ",
       "suspected_cause": "the destructor of the list class goes inline once more",
       "best_similarity": 94.0,
       "similarity_basis": "share of equal instructions in a local variant checker",
