@@ -4,7 +4,7 @@
 // NiBSplineTransformInterpolator: EXE_RTTI
 // NiBSplineTransformInterpolator::Update: GUESS(low); after the merged NiBSplinePoint3Interpolator::Update
 // NiQuatTransform: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// NiQuatTransform::translate, NiQuatTransform::rotate, NiQuatTransform::scale, NiQuatTransform::IsValid, NiQuatTransform::kInvalid, kInvalidHandle, unk00, lastTime, unk14, startTime, endTime, splineData, splineBasis, value, translationHandle, rotationHandle, scaleHandle, unk5C, a_time, a_target, a_result, a_rhs: GUESS(low)
+// NiQuatTransform::translate, NiQuatTransform::rotate, NiQuatTransform::scale, NiQuatTransform::IsValid, NiQuatTransform::kInvalid, kInvalidHandle, unk00, lastTime, unk14, startTime, endTime, splineData, splineBasis, value, translationHandle, rotationHandle, scaleHandle, unk5C, a_time, a_target, a_result: GUESS(low)
 // NiPoint3, NiObjectNET, NiBSplineData, NiBSplineBasisData: from NiBSplinePoint3Interpolator_f7ae70.h, labelled there
 // NiQuaternion: from gamebryo/nimain/NiQuaternion_f96930.h, labelled there
 // NiBSplineCompTransformInterpolatorSlope, NiBSplineCompTransformInterpolatorIntercept: from unmapped/support/NiBSplineCompTransformInterpolator_f79dc0.h, labelled there
@@ -17,14 +17,6 @@
 struct NiQuatTransform
 {
     static constexpr float kInvalid = -3.402823466e38f;
-
-    NiQuatTransform& operator=(const NiQuatTransform& a_rhs)
-    {
-        translate = a_rhs.translate;
-        rotate = a_rhs.rotate;
-        scale = a_rhs.scale;
-        return *this;
-    }
 
     // Tells whether at least one of the three channels holds a value.
     bool IsValid() const

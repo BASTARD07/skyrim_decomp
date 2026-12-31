@@ -6,7 +6,7 @@
 // Adapted bodies: none in this file
 #include "FreeFunction_13e3200.h"
 
-// Gives the error code of the game for a socket error, and logs the errors that are not part of normal use.
+// Gives the error code of the game for a socket error, and logs every error but a lack of memory and a timeout.
 std::uint64_t SocketError13e3200(std::int32_t a_code)
 {
     switch (a_code) {
