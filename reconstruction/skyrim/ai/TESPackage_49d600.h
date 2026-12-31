@@ -3,11 +3,12 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140710000_d_o2.cpp:994
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // TESPackage, TESForm: EXE_RTTI
-// TESPackage::LoadGame, PackageLocation::LoadGame, PackageTarget::LoadGame, TESPackageData::LoadGame: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
+// TESPackage::LoadGame, PackageLocation::LoadGame, PackageTarget::LoadGame: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
+// TESPackageData::LoadGame: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); for the draft of this unit. The declaration is in TESPackageData_7bbaf0.h.
 // TESPackage::packData, TESPackage::data, PACKAGE_DATA, PACKAGE_DATA::packFlags, TESPackageData, PackageLocation, TESForm::formID, BGSLoadFormBuffer, BGSLoadFormBuffer::LoadDataEndian, TESDataHandler, a_data, a_size, a_formID: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // g_dataHandler219ded8: GUESS(low); the names of the merged unit skyrim/ai/TESPackage_496f30.h
 // TESDataHandler::IsTemporaryFormID: COMMUNITY(meh321/AddressLibraryDatabase@0379cb6, permission); the callee at RVA 0x1c3680 (id 13783)
-// PACKAGE_DATA::unk04, PackageLocation::operator new, PackageLocation::unk00, PackageTarget::operator new, PackageTarget::unk00, TESPackageData::Slot00 to TESPackageData::Slot04, TESForm::unk08, TESForm::unk18, TESPackage::unk2C, TESPackage::unk48, BGSLoadFormBuffer::unk00, kChangedFlag15, kChangedFlag16, kHasLocation, kHasTarget, kHasData: GUESS(low)
+// PACKAGE_DATA::unk04, PackageLocation::operator new, PackageTarget::operator new, TESForm::unk08, TESForm::unk18, TESPackage::unk2C, TESPackage::unk48, BGSLoadFormBuffer::unk00, kChangedFlag15, kChangedFlag16, kHasLocation, kHasTarget, kHasData: GUESS(low)
 // BGSLoadFormBuffer::HasChangeFlag30: GUESS(low); our own names; where the Fallout 4 source has a counterpart it is spelled differently
 // TESPackage::packLoc, TESPackage::packTarg, TESPackage::procedureType, BGSLoadFormBuffer::changeFlags: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // a_buffer, a_elementSize: GUESS(low); our own names; CommonLibSSE-NG spells the counterpart differently or has none
@@ -18,6 +19,8 @@
 // targType, target, value: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // PackageTarget::unk14: GUESS(low)
 #pragma once
+
+#include "TESPackageData_7bbaf0.h"
 
 #include <cstddef>
 #include <cstdint>
@@ -80,17 +83,6 @@ public:
     std::uint32_t unk14;     // 14
 };
 static_assert(sizeof(PackageTarget) == 0x18, "PackageTarget size");
-
-class TESPackageData
-{
-public:
-    virtual void Slot00();  // 00
-    virtual void Slot01();  // 01
-    virtual void Slot02();  // 02
-    virtual void Slot03();  // 03
-    virtual void Slot04();  // 04
-    virtual void LoadGame(BGSLoadFormBuffer* a_buffer);  // 05
-};
 
 struct PACKAGE_DATA
 {

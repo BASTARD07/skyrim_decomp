@@ -1,30 +1,9 @@
-// Source exposure: mixed (pinned image listing; CrashLogger PDB names).
+// Source exposure: mixed (community declarations, pinned image, CrashLogger names and sibling symbol files).
 // Code origin: original, from the pinned image listing; names also from the CrashLogger PDB.
+// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // AIProcess, middleLow, middleHigh: CRASHLOGGER_PDB(59818@2026.10.24)
 // MiddleLowProcessData, MiddleHighProcessData, faceAnimationData: CRASHLOGGER_PDB(59818@2026.10.24)
 // BSFaceGenAnimationData: CRASHLOGGER_PDB(59818@2026.10.24)
-// unk00: GUESS(low); unknown bytes before faceAnimationData
 #pragma once
 
-#include <cstddef>
-#include <cstdint>
-
-struct MiddleLowProcessData;
-struct BSFaceGenAnimationData;
-
-struct MiddleHighProcessData
-{
-    std::uint8_t unk00[0x238];                  // 00
-    BSFaceGenAnimationData* faceAnimationData;  // 238
-};
-static_assert(offsetof(MiddleHighProcessData, faceAnimationData) == 0x238, "faceAnimationData offset");
-
-class AIProcess
-{
-public:
-    BSFaceGenAnimationData* GetFaceAnimationData();
-
-    MiddleLowProcessData* middleLow;    // 00
-    MiddleHighProcessData* middleHigh;  // 08
-};
-static_assert(offsetof(AIProcess, middleHigh) == 0x08, "middleHigh offset");
+#include "AIProcess_6ff050.h"

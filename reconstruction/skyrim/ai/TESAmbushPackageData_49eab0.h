@@ -6,13 +6,9 @@
 // TESAmbushPackageData::Function49eab0, TESAmbushPackageData::payload, AmbushPayload49eab0, AmbushPayload49eab0::Function4a5300, SaveBuffer49eab0, SaveBuffer49eab0::Function639f00: GUESS(low)
 #pragma once
 
-#include <cstdint>
+#include "TESPackageData_7bbaf0.h"
 
-class TESPackageData
-{
-public:
-    virtual ~TESPackageData();
-};
+#include <cstdint>
 
 class SaveBuffer49eab0
 {

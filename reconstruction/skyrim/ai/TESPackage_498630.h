@@ -11,6 +11,8 @@
 // TESPackage::Function498630, TESPackage::Function498450, TESPackage::packageData, TESPackage::packageType, TESPackage::unknown20, TESPackage::unknown25, TESPackage::unknown38, TESPackage::unknown50, TESDialoguePackageData::unknown0C, kPackageDialogue, kPackageInGameDialogue: GUESS(low)
 #pragma once
 
+#include "TESPackageData_7bbaf0.h"
+
 #include <cstdint>
 #include <cstddef>
 #include "declarations/TESForm.h"
@@ -22,12 +24,6 @@ constexpr std::uint8_t kPackageInGameDialogue = 28;
 class Actor;
 class TESDialoguePackageData;
 class BGSIdleCollection;
-
-class TESPackageData
-{
-public:
-    virtual ~TESPackageData();
-};
 
 class TESDialoguePackageData : public TESPackageData
 {
