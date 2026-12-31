@@ -32,7 +32,7 @@
 // ExecutePendingOperations, ExecutePendingBodyOperations: GUESS(low); each named after the count that is tested before the call; other merged views of the world have the two names the other way round
 // UnlockCriticalOperations, collisionInput, criticalOperationsLockCount, blockExecutingPendingOperations, pendingOperationQueueCount, hkpProcessCollisionInput, unk0D0, unk0FC, unk101, unk114: as in the merged bshavok/hkpWorld_b65f20.h and hkpWorld_b59800.h, labelled there
 // Adapted bodies: UnlockCriticalOperations follows the merged bshavok/hkpWorld_b65f20.h; the hkLocalArray constructor and destructor, FastAlloc, FastFree, GetStackAllocator, GetBlockSize and FreeStack follow the helpers in the merged headers named above.
-// hkpWorld::collisionDispatcher: CRASHLOGGER_PDB(59818@2026.10.24)
+// hkpWorld::collisionDispatcher: OBSERVED; name and offset from the image's reflection data
 // hkpCollisionDispatcher: EXE_RTTI; declared only
 // AddPhantomBatch, Functionb6f880, unk0E0: GUESS(low)
 #pragma once

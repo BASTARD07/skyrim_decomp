@@ -11,7 +11,7 @@
         "a static function that takes the world first",
         "the merge flag as hkBool, which closed the home slot of the parameter"
       ],
-      "still_differs": "the removal from the inactive list and the capacity test behind it: the target keeps using the parameter registers of the world and the island where the draft uses their saved copies; the size and everything behind it agree",
+      "still_differs": "the choice of registers in the removal from the inactive list and in the capacity test behind it; the size and everything behind it agree",
       "suspected_cause": "the allocator frees the register of the world too early; perhaps a helper for the list removal of another form",
       "best_similarity": 92.9,
       "similarity_basis": "aligned matching bytes over target size, from compare (unverified)",

@@ -7,7 +7,7 @@
 - Outcome: fixed
 - Cause: instruction-order
 - Best score: 484/507 bytes before the last fix
-- Attempts: 3 for 0xb62350, 3 for 0xb5a740
+- Attempts: 8 for 0xb62350, 3 for 0xb5a740
 
 ## What differed
 The input of a cast is a copy of the world's own input with four settings of its own. The size agreed, but two of the settings were read and
