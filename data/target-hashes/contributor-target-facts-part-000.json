@@ -4057,16 +4057,6 @@
     "size": 147
    }
   },
-  "0x26b3f0": {
-   "crashlogger": {
-    "class": "TESEffectShader",
-    "convention": "thiscall",
-    "label": "CRASHLOGGER_PDB(59818@2026.10.24)",
-    "name": "TESEffectShader::Load",
-    "prototype": "void (BGSAttackDataForm_d5edfa82*)",
-    "size": 865
-   }
-  },
   "0x26b820": {
    "crashlogger": {
     "label": "CRASHLOGGER_PDB(59818@2026.10.24)",
@@ -9544,6 +9534,12 @@
    "crashlogger": {
     "label": "CRASHLOGGER_PDB(59818@2026.10.24)",
     "size": 182
+   }
+  },
+  "0x44be80": {
+   "crashlogger": {
+    "label": "CRASHLOGGER_PDB(59818@2026.10.24)",
+    "size": 153
    }
   },
   "0x46a0": {

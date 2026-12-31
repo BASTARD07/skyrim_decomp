@@ -1,72 +1,6 @@
 {
   "functions": [
     {
-      "rva": 20599552,
-      "size": 333,
-      "extent_source": "local-function-table",
-      "window": true
-    },
-    {
-      "rva": 20600960,
-      "size": 274,
-      "extent_source": "local-function-table",
-      "window": true
-    },
-    {
-      "rva": 20601248,
-      "size": 585,
-      "extent_source": "local-function-table",
-      "window": true
-    },
-    {
-      "rva": 20601856,
-      "size": 14,
-      "extent_source": "local-function-table",
-      "window": true
-    },
-    {
-      "rva": 20601872,
-      "size": 14,
-      "extent_source": "local-function-table",
-      "window": true
-    },
-    {
-      "rva": 20611440,
-      "size": 969,
-      "extent_source": "local-function-table",
-      "window": true
-    },
-    {
-      "rva": 20612784,
-      "size": 110,
-      "extent_source": "local-function-table",
-      "window": true
-    },
-    {
-      "rva": 20613840,
-      "size": 9,
-      "extent_source": "local-function-table",
-      "window": true
-    },
-    {
-      "rva": 20619344,
-      "size": 995,
-      "extent_source": "local-function-table",
-      "window": true
-    },
-    {
-      "rva": 20624816,
-      "size": 1526,
-      "extent_source": "local-function-table",
-      "window": true
-    },
-    {
-      "rva": 20627072,
-      "size": 14,
-      "extent_source": "local-function-table",
-      "window": true
-    },
-    {
       "rva": 20627088,
       "size": 14,
       "extent_source": "local-function-table",
@@ -679,12 +613,6 @@
       "window": true
     },
     {
-      "rva": 20853248,
-      "size": 885,
-      "extent_source": "local-function-table",
-      "window": true
-    },
-    {
       "rva": 20854432,
       "size": 113,
       "extent_source": "local-function-table",
@@ -1035,12 +963,6 @@
     {
       "rva": 21014800,
       "size": 672,
-      "extent_source": "local-function-table",
-      "window": true
-    },
-    {
-      "rva": 21016032,
-      "size": 528,
       "extent_source": "local-function-table",
       "window": true
     },

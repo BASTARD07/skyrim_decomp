@@ -1,29 +1,5 @@
 {
  "facts": {
-  "0xb91060": {
-   "crashlogger": {
-    "label": "CRASHLOGGER_PDB(59818@2026.10.24)",
-    "size": 252
-   }
-  },
-  "0xb91170": {
-   "crashlogger": {
-    "label": "CRASHLOGGER_PDB(59818@2026.10.24)",
-    "size": 236
-   }
-  },
-  "0xb91270": {
-   "crashlogger": {
-    "label": "CRASHLOGGER_PDB(59818@2026.10.24)",
-    "size": 3625
-   }
-  },
-  "0xb921a0": {
-   "crashlogger": {
-    "label": "CRASHLOGGER_PDB(59818@2026.10.24)",
-    "size": 336
-   }
-  },
   "0xb92300": {
    "crashlogger": {
     "label": "CRASHLOGGER_PDB(59818@2026.10.24)",
@@ -7554,16 +7530,6 @@
     "size": 355
    }
   },
-  "0xd62090": {
-   "crashlogger": {
-    "class": "GFxSprite",
-    "convention": "thiscall",
-    "label": "CRASHLOGGER_PDB(59818@2026.10.24)",
-    "name": "GFxSprite::GetProperty",
-    "prototype": "bool (GFxSprite*, unsigned int, void*)",
-    "size": 698
-   }
-  },
   "0xd62470": {
    "crashlogger": {
     "class": "GFxSprite",
@@ -9163,12 +9129,6 @@
     "size": 1116
    }
   },
-  "0xdea0f0": {
-   "crashlogger": {
-    "label": "CRASHLOGGER_PDB(59818@2026.10.24)",
-    "size": 519
-   }
-  },
   "0xdea710": {
    "crashlogger": {
     "label": "CRASHLOGGER_PDB(59818@2026.10.24)",
@@ -9501,6 +9461,42 @@
    "crashlogger": {
     "label": "CRASHLOGGER_PDB(59818@2026.10.24)",
     "size": 994
+   }
+  },
+  "0xdfdf60": {
+   "crashlogger": {
+    "label": "CRASHLOGGER_PDB(59818@2026.10.24)",
+    "size": 265
+   }
+  },
+  "0xdfe0d0": {
+   "crashlogger": {
+    "label": "CRASHLOGGER_PDB(59818@2026.10.24)",
+    "size": 447
+   }
+  },
+  "0xdfe290": {
+   "crashlogger": {
+    "label": "CRASHLOGGER_PDB(59818@2026.10.24)",
+    "size": 406
+   }
+  },
+  "0xdfe5b0": {
+   "crashlogger": {
+    "label": "CRASHLOGGER_PDB(59818@2026.10.24)",
+    "size": 701
+   }
+  },
+  "0xdfe870": {
+   "crashlogger": {
+    "label": "CRASHLOGGER_PDB(59818@2026.10.24)",
+    "size": 634
+   }
+  },
+  "0xdfeb20": {
+   "crashlogger": {
+    "label": "CRASHLOGGER_PDB(59818@2026.10.24)",
+    "size": 136
    }
   }
  }

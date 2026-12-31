@@ -1,31 +1,6 @@
 {
   "functions": [
     {
-      "rva": 8121664,
-      "size": 1343,
-      "extent_source": "local-function-table",
-      "class": "TESObjectREFR",
-      "window": true
-    },
-    {
-      "rva": 8123168,
-      "size": 904,
-      "extent_source": "local-function-table",
-      "window": true
-    },
-    {
-      "rva": 8124896,
-      "size": 592,
-      "extent_source": "local-function-table",
-      "window": true
-    },
-    {
-      "rva": 8125680,
-      "size": 833,
-      "extent_source": "local-function-table",
-      "window": true
-    },
-    {
       "rva": 8129168,
       "size": 433,
       "extent_source": "local-function-table",
@@ -18025,12 +18000,6 @@
       "window": true
     },
     {
-      "rva": 14033040,
-      "size": 806,
-      "extent_source": "local-function-table",
-      "window": true
-    },
-    {
       "rva": 14034032,
       "size": 1232,
       "extent_source": "local-function-table",
@@ -18343,6 +18312,36 @@
       "size": 194,
       "extent_source": "local-function-table",
       "class": "GRefCountImplCore",
+      "window": true
+    },
+    {
+      "rva": 14109472,
+      "size": 111,
+      "extent_source": "local-function-table",
+      "window": true
+    },
+    {
+      "rva": 14109584,
+      "size": 215,
+      "extent_source": "local-function-table",
+      "window": true
+    },
+    {
+      "rva": 14109808,
+      "size": 118,
+      "extent_source": "local-function-table",
+      "window": true
+    },
+    {
+      "rva": 14109936,
+      "size": 223,
+      "extent_source": "local-function-table",
+      "window": true
+    },
+    {
+      "rva": 14110976,
+      "size": 1031,
+      "extent_source": "local-function-table",
       "window": true
     }
   ]

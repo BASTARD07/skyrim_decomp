@@ -4593,13 +4593,6 @@
       "window": true
     },
     {
-      "rva": 2536432,
-      "size": 865,
-      "extent_source": "local-function-table",
-      "class": "TESEffectShader",
-      "window": true
-    },
-    {
       "rva": 2537504,
       "size": 833,
       "extent_source": "local-function-table",
@@ -11085,12 +11078,6 @@
       "window": true
     },
     {
-      "rva": 4961952,
-      "size": 574,
-      "extent_source": "local-function-table",
-      "window": true
-    },
-    {
       "rva": 4963840,
       "size": 734,
       "extent_source": "local-function-table",
@@ -13315,12 +13302,6 @@
       "rva": 5836256,
       "size": 174,
       "extent_source": "local-function-table",
-      "window": true
-    },
-    {
-      "rva": 5836880,
-      "size": 38,
-      "extent_source": "reviewed-boundary",
       "window": true
     },
     {
@@ -16029,13 +16010,6 @@
       "size": 807,
       "extent_source": "local-function-table",
       "class": "Character",
-      "window": true
-    },
-    {
-      "rva": 6846880,
-      "size": 116,
-      "extent_source": "local-function-table",
-      "class": "Actor",
       "window": true
     },
     {
@@ -18992,6 +18966,31 @@
     {
       "rva": 8120528,
       "size": 710,
+      "extent_source": "local-function-table",
+      "window": true
+    },
+    {
+      "rva": 8121664,
+      "size": 1343,
+      "extent_source": "local-function-table",
+      "class": "TESObjectREFR",
+      "window": true
+    },
+    {
+      "rva": 8123168,
+      "size": 904,
+      "extent_source": "local-function-table",
+      "window": true
+    },
+    {
+      "rva": 8124896,
+      "size": 592,
+      "extent_source": "local-function-table",
+      "window": true
+    },
+    {
+      "rva": 8125680,
+      "size": 833,
       "extent_source": "local-function-table",
       "window": true
     }
