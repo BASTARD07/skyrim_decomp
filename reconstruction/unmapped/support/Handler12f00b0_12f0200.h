@@ -5,7 +5,7 @@
 // Handler12f00b0, OnResult_12f0200: GUESS(low) STANDIN; declared in the included Notifier12f00b0.h
 // bnet::FileChunk, IsLast: declared and labelled in the included header CallableBase_12ec1e0.h
 // ReadNext12ed9c0: GUESS(low) STANDIN; the merged FreeFunction_12eb060.h declares it for its base class and without the result that is tested here
-// GetChunk, Size, Data, a_stream, a_buffer, a_size, a_result: GUESS(low)
+// GetChunk, Data, held, before, total, a_stream, a_buffer, a_size, a_result: GUESS(low)
 #pragma once
 
 #include <cstddef>

@@ -9,7 +9,7 @@
 
 #include <algorithm>
 
-// 0x12f0800 copies the information about the answer from the result into the one that the callback is given; its merged unit has stand-in types.
+// The function at 0x12f0800 copies the information about the answer from the result into the one that the callback is given; its merged unit has stand-in types.
 // guess: sends the next piece for as long as something is left, and reports to the callback when nothing is left or a step failed.
 void Handler12f0020::OnResult_12f04f0(const Result_12d1760& a_result)
 {

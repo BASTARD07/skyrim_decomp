@@ -13,7 +13,7 @@ static inline std::uint8_t* Data(InlineVector127af60<std::uint8_t, 0x10>& a_buff
     return a_buffer.heap.empty() ? a_buffer.items : a_buffer.heap.data();
 }
 
-// 0x12f0800 copies the information about the answer from the result into the one that the callback is given; its merged unit has stand-in types.
+// The function at 0x12f0800 copies the information about the answer from the result into the one that the callback is given; its merged unit has stand-in types.
 // guess: takes in the piece that has arrived and asks for the next one, and reports to the callback after the last piece or when a step failed.
 void Handler12f00b0::OnResult_12f0200(const Result_1281140& a_result)
 {

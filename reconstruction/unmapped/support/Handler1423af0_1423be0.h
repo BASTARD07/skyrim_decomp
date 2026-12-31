@@ -3,7 +3,7 @@
 // SPDX-License-Identifier: CC0-1.0
 // Adapted bodies: CallbackQueues1421720::Add, from unmapped/support/RelayComposite1421720.h; ~UniquePtr and the move of bnet::UniquePtr, from unmapped/support/UniquePtr.h (all this project, CC0-1.0).
 // Handler1423af0, OnResult_1423be0: GUESS(low) STANDIN; declared in the included Notifier1423af0.h
-// kPieceSize, Text, CountReceived, a_buffer, a_total, a_count, a_result: GUESS(low)
+// kPieceSize, pieceSize, Text, a_buffer, a_result: GUESS(low)
 #pragma once
 
 #include <cstddef>

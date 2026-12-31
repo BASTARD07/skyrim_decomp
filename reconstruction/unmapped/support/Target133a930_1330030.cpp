@@ -27,7 +27,7 @@ void Target133a930::operator()(Payload12c24e0 a_params) const
             if (static_cast<int>(code) == 0 && reply) {
                 for (const ContentRecord125cf90* record = reply->items.begin(); record != reply->items.end(); ++record) {
                     if (IsForThisPlatform127d790(record->unk0D58)) {
-                        // One entry that is switched on for the platform in use is enough.
+                        // One entry for the platform in use whose unk720 is set is enough.
                         for (const ContentEntry12c18c0& entry : ListSpan<ContentEntry12c18c0>(record->unk1418)) {
                             if (IsPlatformInUse1330030(entry.unk724) && entry.unk720) {
                                 contents.AddUnchecked(BSPlatform::BSUserContent(*record));

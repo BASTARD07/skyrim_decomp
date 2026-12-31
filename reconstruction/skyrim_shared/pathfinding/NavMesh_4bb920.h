@@ -122,7 +122,7 @@ class NavMeshInfo : public BSNavmeshInfo
 // Infos that belong to the map; the list only frees its own storage.
 using NavmeshInfoArray = OwningArray5b6ed0<BSNavmeshInfo*>;
 
-// The engine's view of the map of all infos. Partial view: two more functions follow.
+// The engine's view of the map of all infos. Partial view: one more function follows.
 class BSNavmeshInfoMap
 {
 public:

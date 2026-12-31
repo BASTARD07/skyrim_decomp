@@ -13,7 +13,7 @@ static inline char* Text(const Buffer_1471170& a_buffer)
     return static_cast<char*>(a_buffer.data);
 }
 
-// guess: adds the piece that has arrived to the text and asks for the next one. After the last piece, or when a step failed, it reports to the callback.
+// guess: adds the piece that has arrived to the text and asks for the next one. After the last piece, or when the result tells of an error, it reports to the callback.
 void Handler1423af0::OnResult_1423be0(const Result_1281140& a_result)
 {
     if (!a_result.error) {
