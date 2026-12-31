@@ -28,7 +28,7 @@ static_assert(offsetof(SmallState_464a20, flag) == 0x15, "SmallState_464a20::fla
 void Helper_6b6f30(void* a_self, bool a_flag);  // callee at 0x6b6f30
 void Helper_936340(void* a_self, bool a_flag);  // callee at 0x936340
 void Helper_9acff0(bool a_flag);  // callee at 0x9acff0
-void Helper_c8b290(void* a_first, void* a_second, void* a_third, void* a_fourth, void* a_fifth);  // callee at 0xc8b290
+void Helper_c8b290(void* a_first, void* a_second, void* a_third, void* a_fourth, void* a_fifth);  // callee at 0xc8b290, compared in a unit of its own
 void Helper_cd53d0(void* a_self, bool a_flag);  // callee at 0xcd53d0
 void Helper_cea730(void* a_first, void* a_second, void* a_third, bool a_flag);  // callee at 0xcea730
 void Helper_d477f0(void* a_first, void* a_second, std::uint8_t a_mode);  // callee at 0xd477f0

@@ -4,6 +4,7 @@
 // Adapted bodies: none.
 // hkbBehaviorGraphData, hkbVariableInfo, hkbEventInfo, hkbVariableBounds, hkbVariableValueSet, hkbBehaviorGraphStringData, hkbRoleAttribute: CRASHLOGGER_PDB(59818@2026.10.24) STANDIN; the merged hkbBehaviorGraphData_adce60.h and hkbBehaviorGraphData_b005c0.h leave the string data untyped
 // attributeDefaults, variableInfos, characterPropertyInfos, eventInfos, variableBounds, unk60, variableInitialValues, stringData, eventNames, attributeNames, variableNames, characterPropertyNames, role, flags, type: CRASHLOGGER_PDB(59818@2026.10.24)
+// removeLastVariable: GUESS(low)
 // addCharacterProperty, a_name, a_type, info, name, index: GUESS(low)
 // hkReferencedObject, hkArray, hkRefPtr, hkStringPtr: from the included header, labelled there
 #pragma once
@@ -47,6 +48,8 @@ class hkbBehaviorGraphData : public hkReferencedObject
 {
 public:
     std::int32_t addCharacterProperty(const char* a_name, std::uint8_t a_type);  // compared: 0xb00af0
+    // Takes the last variable out, with its name and its initial value.
+    void         removeLastVariable();                                           // compared: 0xb008e0
 
     hkArray<float>                       attributeDefaults;       // 10
     hkArray<hkbVariableInfo>             variableInfos;           // 20

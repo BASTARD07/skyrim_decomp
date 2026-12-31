@@ -55,6 +55,22 @@
       "best_code": {
         "kind": "none"
       }
+    },
+    {
+      "category": "register-schedule",
+      "tried": [
+        "about 25 forms: loops, not-found forms, delete forms"
+      ],
+      "still_differs": "the draft walks with a second offset, the target with one index; about 26% of the instructions",
+      "suspected_cause": "loop form",
+      "best_similarity": 74.0,
+      "similarity_basis": "share of equal instructions in a local variant checker",
+      "model": "claude-code",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
     }
   ]
 }

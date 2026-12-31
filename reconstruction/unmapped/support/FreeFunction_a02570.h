@@ -1,10 +1,14 @@
 // Source exposure: mixed (community declarations and the pinned image listing; names from the image's run-time type information).
 // Code origin: original reconstruction from the pinned image listing; names as labelled below.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// BSScript, IVirtualMachine, Actor, TESFaction: EXE_RTTI
+// BSScript, IVirtualMachine, TESFaction: EXE_RTTI
 // IVirtualMachine::TraceStack: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// Functiona02570, Actor::Function69d450, IVirtualMachine::Slot01, kNoFaction1995af0: GUESS(low); the function is registered as the script function Actor.SetFactionRank
+// Functiona02570, IVirtualMachine::Slot01, kNoFaction1995af0: GUESS(low); the function is registered as the script function Actor.SetFactionRank
+// Actor::Function69d450: GUESS(low); through skyrim_shared/actors/Actor_6d32c0.h
+// Actor: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) EXE_RTTI; through skyrim_shared/actors/Actor_6d32c0.h
 #pragma once
+
+#include "../../skyrim_shared/actors/Actor_6d32c0.h"
 
 #include <cstdint>
 
@@ -18,14 +22,6 @@ namespace BSScript
         virtual bool TraceStack(const char* a_text, std::uint32_t a_stackId, std::uint32_t a_severity);  // 02
     };
 }
-
-class TESFaction;
-
-class Actor
-{
-public:
-    void Function69d450(TESFaction* a_faction, std::int8_t a_rank);  // callee at 0x69d450
-};
 
 extern const char kNoFaction1995af0[];  // rva: 0x1995af0
 

@@ -1,8 +1,10 @@
 // Source exposure: binary-analysis (the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
+// certificateName, GetCertificateName, openSystemStore, unk1729: GUESS(low)
 // Settings_12fc810, Context_12fc810, g_context_12fc810, Function12fc810, Init_12fc810, s_default, settings, unk000, unk008, unk010, unk011, unk118, unk120, unk121, unk1E8, unk1EC, unk1F8, unk200, unk201, unk2C8, unk2CC, unk2D8, unk2E0, unk2E1, unk388, unk390, unk391, unk3F8, unk3F9, unk400, unk404, unk405, unk408, unk40C, unk410, unk0000, unk0070, unk00E0, unk0150: GUESS(low) STANDIN
 // Adapted bodies: none.
+// Unk_0F: GUESS(low); name from skyrim/ai/movement/Owner12fe140.h, the caller here passes the service settings
 #pragma once
 
 #include <cstddef>
@@ -12,6 +14,7 @@
 // Default-constructible settings block zeroed and initialized out of line at 0x12f8ee0.
 struct Settings_12fc810
 {
+    // Start with cleared settings and apply the defaults.
     Settings_12fc810()
     {
         std::memset(this, 0, sizeof(*this));
@@ -21,6 +24,10 @@ struct Settings_12fc810
     ~Settings_12fc810();  // external: 0x17b8780
 
     void Init_12fc810();  // external: 0x12f8ee0
+    std::uint8_t Unk_0F();  // external: 0x12fe140
+
+    // Return the certificate name stored in these settings.
+    const char* GetCertificateName() const { return certificateName; }
 
     std::uint64_t unk000;          // 0000
     std::uint64_t unk008;          // 0008
@@ -49,8 +56,13 @@ struct Settings_12fc810
     std::uint8_t  unk405[0x03];    // 0405
     std::uint32_t unk408;          // 0408
     std::uint32_t unk40C;          // 040C
-    std::uint8_t  unk410[0x1480];  // 0410
+    std::uint8_t  unk410[0x1298];  // 0410
+    char          certificateName[0x80];  // 16A8, guess: a part of the subject; the user is 0x12fc620
+    bool          openSystemStore;        // 1728, guess: whether to look in the store of the system
+    std::uint8_t  unk1729[0x167];  // 1729
 };
+static_assert(offsetof(Settings_12fc810, certificateName) == 0x16A8, "Settings_12fc810::certificateName offset");
+static_assert(offsetof(Settings_12fc810, openSystemStore) == 0x1728, "Settings_12fc810::openSystemStore offset");
 static_assert(offsetof(Settings_12fc810, unk400) == 0x400, "Settings_12fc810::unk400 offset");
 static_assert(sizeof(Settings_12fc810) == 0x1890, "Settings_12fc810 size");
 

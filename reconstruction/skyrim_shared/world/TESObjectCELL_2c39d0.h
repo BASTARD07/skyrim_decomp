@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// Source exposure: mixed (community declarations via the included bscore/BSScrapArray.h, gamebryo/nimain/NiPointer.h and skyrim_shared/refs/BSHandleRefObject.h; the shared bscore/BSSpinLock.h, read for the lock; the sibling decompilations cited in those shared headers; CrashLogger PDB names and layout sizes; the pinned image listing).
+// Source exposure: mixed (community declarations via the included bscore/BSScrapArray.h, gamebryo/nimain/NiPointer.h and skyrim_shared/refs/BSHandleRefObject.h; the shared bscore/BSSpinLock.h, read for the lock; the sibling decompilations cited in those shared headers; CrashLogger PDB names and layout sizes; the pinned image listing, RTTI).
 // Code origin: original reconstruction from the pinned image listing; the reference table walk and the shim follow the merged unit skyrim_shared/world/TESObjectCELL_2c04e0.h, and the lock release that of the shared bscore/BSSpinLock.h, as labelled below
 // Adapted bodies: CellReferenceTable_2c39d0::ForEach and Shim from skyrim_shared/world/TESObjectCELL_2c04e0.h (MIT); BSSpinLock::Unlock from bscore/BSSpinLock.h, which adapted it from CharmedBaryon/CommonLibSSE-NG@b93280e src/RE/B/BSAtomic.cpp (MIT). The origin check reports TESObjectCELL::IsInterior as similar to momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_004c0000_o2.cpp:14898 and momusdigital/f4_decomp@ac7151ed src/f4global/f4g_140e2d300.cpp:140 (CC0-1.0); those files were not opened while drafting; nothing was adapted from them.
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_004c0000_o2.cpp:14898 resembles TESObjectCELL::IsInterior (found by the origin check after drafting; not opened while drafting; nothing was adapted from it; CC0-1.0)
@@ -8,20 +8,24 @@
 // BSSpinLock, BSSpinLock::Lock, BSSpinLock::Unlock: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); as the shared bscore/BSSpinLock.h has them
 // BSSpinLock::owningThread, BSSpinLock::lockCount, a_pauses: GUESS(low); the spellings of the shared bscore/BSSpinLock.h
 // threadID: GUESS(low)
-// TESObjectCELL, TESForm, TESFullName, TESObjectREFR, TESWorldSpace: EXE_RTTI; the CrashLogger PDB layouts give the sizes of TESObjectCELL, TESForm and TESObjectREFR
-// ExtraDataList: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// formFlags, cellFlags, references, spinLock, worldSpace: CRASHLOGGER_PDB(59818@2026.10.24)
+// TESObjectCELL, TESFullName, TESWorldSpace: EXE_RTTI; the CrashLogger PDB layouts give the sizes of TESObjectCELL, TESForm and TESObjectREFR
+// cellFlags, references, spinLock, worldSpace: CRASHLOGGER_PDB(59818@2026.10.24)
 // ForEachResult, kStop, kContinue: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); BSContainer::ForEachResult, as the merged skyrim_shared/world/TESObjectCELL_2c04e0.h has it
 // CellReferenceTable_2c39d0, Shim, visit, ForEach, ForEachImpl, capacity, entries, a_visit: GUESS(low) STANDIN; the reference table from its counters on, the part its walk receives, under the names of the merged unit skyrim_shared/world/TESObjectCELL_2c04e0.h
 // WorldSpaceMoveVisitor_2c39d0, oldWorld, keepFlag, newWorld, cell, refs, a_ref: GUESS(low) STANDIN; the visitor has no name in any source
 // TESWorldSpace::MoveToSkyCell: GUESS(low); the name the merged unit unmapped/support/TESWorldSpace_311510.h gives the callee
 // TESObjectCELL::SetWorldSpace, IsInterior, kInteriorFlag, kFormFlag13, a_world: GUESS(low)
-// TESForm::formID, TESForm::formType: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// TESForm::unk08, TESForm::unk18, TESForm::unk1B, TESFullName::unk08, TESObjectREFR::unk30: GUESS(low)
+// TESFullName::unk08: GUESS(low)
 // TESObjectCELL::unk30, TESObjectCELL::unk38, TESObjectCELL::unk42, TESObjectCELL::unk44, TESObjectCELL::unk48, TESObjectCELL::unk68, TESObjectCELL::unk70, TESObjectCELL::unk78, TESObjectCELL::unk7C, TESObjectCELL::unk80, TESObjectCELL::unk88: GUESS(low)
 // TESObjectCELL::unkB8, TESObjectCELL::unkC0, TESObjectCELL::unkD8, TESObjectCELL::unkF0, TESObjectCELL::unk108, TESObjectCELL::unk130, TESObjectCELL::unk140: GUESS(low)
-// CellReferenceTable_2c39d0::unk00, CellReferenceTable_2c39d0::unk08, CellReferenceTable_2c39d0::unk10, ExtraDataList::unk00, BSTArrayView_2c39d0, BSTArrayView_2c39d0::unk00: GUESS(low)
+// CellReferenceTable_2c39d0::unk00, CellReferenceTable_2c39d0::unk08, CellReferenceTable_2c39d0::unk10, BSTArrayView_2c39d0, BSTArrayView_2c39d0::unk00: GUESS(low)
+// TESForm::formFlags: CRASHLOGGER_PDB(59818@2026.10.24); the name this unit was drafted with; declared in the included skyrim_shared/forms/TESForm.h, which names its own source
+// ExtraDataList: STANDIN COMMUNITY(meh321/AddressLibraryDatabase@0379cb6, permission); through skyrim_shared/forms/ExtraDataList_1e1fd0.h
+// TESForm: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through skyrim_shared/forms/TESForm.h
+// TESObjectREFR: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) EXE_RTTI; through skyrim_shared/refs/TESObjectREFR_2e6f30.h
 #pragma once
+
+#include "../refs/TESObjectREFR_2e6f30.h"
 
 #include <cstddef>
 #include <cstdint>
@@ -29,7 +33,6 @@
 
 #include "../../bscore/BSScrapArray.h"
 #include "../../gamebryo/nimain/NiPointer.h"
-#include "../refs/BSHandleRefObject.h"
 
 namespace BSContainer
 {
@@ -72,18 +75,6 @@ public:
 };
 static_assert(sizeof(BSSpinLock) == 0x8, "BSSpinLock is 8 bytes");
 
-class TESForm
-{
-public:
-    virtual ~TESForm();  // 00
-
-    void*         unk08;      // 08
-    std::uint32_t formFlags;  // 10
-    std::uint32_t formID;     // 14
-    std::uint16_t unk18;      // 18
-    std::uint8_t  formType;   // 1A
-    std::uint8_t  unk1B[0x5];  // 1B
-};
 static_assert(sizeof(TESForm) == 0x20, "TESForm is 0x20 bytes");
 
 class TESFullName
@@ -95,13 +86,6 @@ public:
 };
 static_assert(sizeof(TESFullName) == 0x10, "TESFullName is 0x10 bytes");
 
-// A placed reference: the form part, then the count its handles and pointers share. Partial view: the
-// event sink and animation graph bases after the count are not used here and are left as one block.
-class TESObjectREFR : public TESForm, public BSHandleRefObject
-{
-public:
-    std::uint8_t unk30[0x70];  // 30
-};
 static_assert(sizeof(TESObjectREFR) == 0xA0, "TESObjectREFR is 0xA0 bytes");
 
 // A world space. Partial view: only the call this unit makes.
@@ -112,13 +96,6 @@ public:
 };
 
 class TESObjectCELL;
-
-// The extra data of the cell; not used here.
-class ExtraDataList
-{
-public:
-    std::uint8_t unk00[0x20];  // 00
-};
 
 // An engine array the function does not touch.
 struct BSTArrayView_2c39d0

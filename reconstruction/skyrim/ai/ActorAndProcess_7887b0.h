@@ -6,9 +6,10 @@
 // actor, process, delta: GUESS(low); members with these roles have other names in the Fallout 4 body
 // VATS, mode, target, g_vats31a5720: GUESS(low); the class and members have the roles the Fallout 4 body gives them
 // VATS::GetGlobalTimeMultiplier: CRASHLOGGER_PDB(59818@2026.10.24)
-// BSHandleRefObject, TESForm, TESObjectREFR, Actor, AIProcess, NiPointer: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN; only the members used here are declared
-// g_scale3275608, kPlayback, unk00, unk08, unk0C, unk24, refCount, Retain: GUESS(low); g_scale3275608 is the name reconstruction/unmapped/support/FreeFunction_7c7010.h gives the frame time
-// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_1403754a0.cpp:53 resembles BSHandleRefObject::IncRefCount (not opened while drafting; nothing was adapted from it; CC0-1.0)
+// BSHandleRefObject: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through skyrim_shared/refs/BSHandleRefObject.h
+// TESForm, TESObjectREFR, Actor, AIProcess, NiPointer: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN; only the members used here are declared
+// g_scale3275608, kPlayback, unk00, unk08, unk24, Retain: GUESS(low); g_scale3275608 is the name reconstruction/unmapped/support/FreeFunction_7c7010.h gives the frame time
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_1403754a0.cpp:53 resembles BSHandleRefObject::IncRefCount (not opened while drafting; nothing was adapted from it; CC0-1.0); BSHandleRefObject is in the included skyrim_shared/refs/BSHandleRefObject.h
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1400e0000_1_f4.cpp:19 resembles NiPointer::NiPointer (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // TESForm::sourceFiles, TESForm::formFlags, TESForm::formID, TESForm::inGameFormFlags, TESForm::formType: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // TESForm::unk1B, TESForm::unk1C: GUESS(low)
@@ -17,37 +18,10 @@
 #include <cstddef>
 #include <cstdint>
 
-#include <intrin.h>
+#include "../../skyrim_shared/actors/TESForm_2b67f0.h"
+#include "../../skyrim_shared/refs/BSHandleRefObject.h"
 
 class AIProcess;
-
-class TESForm
-{
-public:
-    virtual ~TESForm();  // 00
-
-    void*         sourceFiles;      // 08
-    std::uint32_t formFlags;        // 10
-    std::uint32_t formID;           // 14
-    std::uint16_t inGameFormFlags;  // 18
-    std::uint8_t  formType;         // 1A
-    std::uint8_t  unk1B;            // 1B
-    std::uint32_t unk1C;            // 1C
-};
-static_assert(sizeof(TESForm) == 0x20, "TESForm size");
-
-class BSHandleRefObject
-{
-public:
-    virtual ~BSHandleRefObject();  // 00
-    virtual void DeleteThis();     // 01
-
-    // The count is shared across threads.
-    void IncRefCount() { _InterlockedIncrement(&refCount); }
-
-    long          refCount;  // 08
-    std::uint32_t unk0C;     // 0C
-};
 
 class TESObjectREFR : public TESForm, public BSHandleRefObject
 {

@@ -5,7 +5,8 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140d70000_e_f2.cpp:111
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1404c0000_8_o2.cpp:611 resembles iterator::operator* (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1404c0000_8_o2.cpp:607 resembles iterator::operator++ (not opened while drafting; nothing was adapted from it; CC0-1.0)
-// Actor, TESObjectREFR, OBJ_REFR, TESNPC, TESActorBaseData, TESFaction, BaseExtraList, BSReadWriteLock, ExtraDataList, ExtraFactionChanges, PackageLocation, TESCondition, BSExtraData, PresenceBitfield, FACTION_RANK: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views
+// Actor, TESObjectREFR, OBJ_REFR, TESNPC, TESActorBaseData, TESFaction, BaseExtraList, ExtraDataList, ExtraFactionChanges, PackageLocation, TESCondition, BSExtraData, PresenceBitfield, FACTION_RANK: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views
+// BSReadWriteLock: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through bscore/BSReadWriteLock.h
 // Actor::CalculateCurrentVendorFaction, vendorFaction, calculateVendorFactionTimer, AITimeStamp, timeStamp: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // OBJ_REFR::objectReference, TESObjectREFR::data, TESObjectREFR::extraList, TESObjectREFR::unk88, TESNPC::actorData, TESActorBaseData::factions, TESFaction::vendorData: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // BaseExtraList::data, BaseExtraList::presence, ExtraDataList::_extraData, ExtraDataList::_lock: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
@@ -14,13 +15,16 @@
 // ExtraDataList::GetFactionChanges: COMMUNITY(meh321/AddressLibraryDatabase@0379cb6, permission)
 // TESCondition::IsTrue: CRASHLOGGER_PDB(59818@2026.10.24)
 // PackageLocation::IsAtLocation, AITimeStamp::IsSet, AITimeStamp::GetElapsedTime, AITimeStamp::SetNow, Actor::GetFactions, iterator, item: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
-// FactionRankArray, FactionRankArray::data, FactionRankArray::capacity, FactionRankArray::size, lockOwner, lockCount, ArraySize, ArraySize::size, FactionArray, begin, end, capacity, inlineData, heapData, count, Release, Function1dc190, Function1dc3e0, ExtraFactionChanges::factions: GUESS(low)
+// BSTArray, BSTArrayHeapAllocator, BSTArrayBase, pBuffer, iAllocSize, iSize: from bscore/BSTArray_ce0a20.h, labelled there
+// FactionRankArray, FactionArray, begin, end, FactionData, FindFaction, AppendFaction, RemoveFaction, a_faction, a_index, capacity, inlineData, heapData, count, Release, Function1dc190, Function1dc3e0, ExtraFactionChanges::factions: GUESS(low)
 // g_hour3244174, g_clock324430c, g_neverTime17f4248, g_vendorFactionInterval20b6800: GUESS(low)
-// unk00, unk04, unk0C, unk14, unk48, unk90, unkA0, a_base, a_changes, a_actor, a_radius, a_other, a_item, a_factions: GUESS(low)
+// unk00, unk04, unk48, unk90, unkA0, a_base, a_changes, a_actor, a_radius, a_other, a_item, a_factions: GUESS(low)
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
+#include "../../bscore/BSReadWriteLock.h"
+#include "../../bscore/BSTArray_ce0a20.h"
 
 class Actor;
 class BGSListForm;
@@ -87,16 +91,11 @@ public:
 };
 static_assert(offsetof(TESFaction, vendorData) == 0xA8, "TESFaction::vendorData offset");
 
-// The factions of somebody, with a rank in each; only handed on here.
-class FactionRankArray
-{
-public:
-    FACTION_RANK* data;      // 00
-    std::uint32_t capacity;  // 08
-    std::uint32_t unk0C;     // 0C
-    std::uint32_t size;      // 10
-    std::uint32_t unk14;     // 14
-};
+// Each faction entry pairs a faction with its rank.
+using FactionRankArray = BSTArray<FACTION_RANK, BSTArrayHeapAllocator>;
+static_assert(offsetof(FactionRankArray, pBuffer) == 0x00, "FactionRankArray buffer offset");
+static_assert(offsetof(FactionRankArray, iAllocSize) == 0x08, "FactionRankArray capacity offset");
+static_assert(offsetof(FactionRankArray, iSize) == 0x10, "FactionRankArray size offset");
 static_assert(sizeof(FactionRankArray) == 0x18, "FactionRankArray size");
 
 class TESActorBaseData
@@ -130,11 +129,6 @@ struct BaseExtraList
 };
 static_assert(sizeof(BaseExtraList) == 0x10, "BaseExtraList size");
 
-struct BSReadWriteLock
-{
-    std::uint32_t lockOwner;  // 00
-    std::int32_t  lockCount;  // 04
-};
 static_assert(sizeof(BSReadWriteLock) == 0x8, "BSReadWriteLock size");
 
 class ExtraDataList
@@ -146,16 +140,6 @@ public:
     mutable BSReadWriteLock _lock;       // 10
 };
 static_assert(sizeof(ExtraDataList) == 0x18, "ExtraDataList size");
-
-// The number of items that ends a small array.
-class ArraySize
-{
-public:
-    ArraySize();   // callee at 0xce0970
-    ~ArraySize();  // callee at 0xce0ca0
-
-    std::uint32_t size;  // 00
-};
 
 // Factions, up to 128 of them without memory from the heap.
 class FactionArray
@@ -180,26 +164,34 @@ public:
         TESFaction** item;  // 00
     };
 
+    // Start with the inline buffer.
     FactionArray() : capacity(0x80000000) {}
 
+    // Release the storage and clear the count.
     ~FactionArray()
     {
         if (capacity < 0 || heapData) {
             Release();
-            count.size = 0;
+            count.iSize = 0;
         }
     }
 
-    void Function1dc190(FactionRankArray& a_base, FactionRankArray& a_changes);  // callee at 0x1dc190
+    TESFaction** FactionData();
+    std::uint32_t FindFaction(TESFaction* const& a_faction) const;
+    void AppendFaction(TESFaction* const& a_faction);
+    void RemoveFaction(std::uint32_t a_index);
+
+    void Function1dc190(FactionRankArray& a_base, FactionRankArray& a_changes);  // compared: 0x1dc190
     void Function1dc3e0(FactionRankArray& a_base);                               // callee at 0x1dc3e0
     void Release();                                                              // callee at 0xce2900
 
-    iterator begin() { return count.size == 0 ? nullptr : (capacity < 0 ? inlineData : heapData); }
+    // Return the first faction or the empty iterator.
+    iterator begin() { return count.iSize == 0 ? nullptr : (capacity < 0 ? inlineData : heapData); }
 
     // The top bit of the capacity says that the items are in the object itself.
     iterator end()
     {
-        return count.size == 0 ? nullptr : ((static_cast<std::uint32_t>(capacity) >> 31) ? inlineData : heapData) + count.size;
+        return count.iSize == 0 ? nullptr : ((static_cast<std::uint32_t>(capacity) >> 31) ? inlineData : heapData) + count.iSize;
     }
 
     std::int32_t  capacity;  // 00
@@ -209,8 +201,9 @@ public:
         TESFaction*  inlineData[128];  // 08
         TESFaction** heapData;         // 08
     };
-    ArraySize count;  // 408
+    BSTArrayBase count;  // 408
 };
+static_assert(sizeof(FactionArray) == 0x410, "FactionArray size");
 static_assert(offsetof(FactionArray, count) == 0x408, "FactionArray::count offset");
 
 struct OBJ_REFR

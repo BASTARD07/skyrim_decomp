@@ -3,10 +3,11 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // PlayerCharacter::GetNumberOfFollowers: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); as in the merged skyrim/ai/AIProcess_6eca70.h
 // Actor::IsFollowing: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); as in the merged skyrim_shared/actors/Actor_6d8890.h
-// TESForm, TESObjectREFR, Actor, PlayerCharacter, BSExtraData, ExtraFollower: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views, declared again because no merged header has the lock of the extra data, the follower list and this function together
+// TESForm, TESObjectREFR, Actor, PlayerCharacter, ExtraFollower: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views, declared again because no merged header has the lock of the extra data, the follower list and this function together
+// BSExtraData: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) EXE_RTTI; through skyrim_shared/extradata/BSExtraData.h
 // ExtraFollower::FollowerInfo, FollowerInfo::actor, FollowerInfo::intendedFollowDistance, ExtraFollower::actorFollowers, ActorHandle, sourceFiles, formFlags, formID, inGameFormFlags, formType, TESObjectREFR::extraList: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // BSExtraDataList: CRASHLOGGER_PDB(59818@2026.10.24) STANDIN; declared again with the classes above
-// BSExtraDataList::GetFollower, lock, unk00, unk08, unk1B, unk1C, unk30, unk90: GUESS(low); GetFollower as in the merged skyrim_shared/extradata/BSExtraDataList.h
+// BSExtraDataList::GetFollower, lock, unk00, unk1B, unk1C, unk30, unk90: GUESS(low); GetFollower as in the merged skyrim_shared/extradata/BSExtraDataList.h
 // HandleManager18ff80, GetSmartPointer, a_handle, a_out, ActorPointer18ff80, value_type: STANDIN GUESS(low); declared again because the merged skyrim_shared/extradata/ExtraFollower_180a90.h, which has them, brings the full actor classes
 // g_player3230778, pTarget, count, guard, followers, position, follower: GUESS(low)
 #pragma once
@@ -17,6 +18,8 @@
 #include "bscore/BSReadWriteLock.h"
 #include "bscore/BSTArray_ce0980.h"
 #include "skyrim_shared/refs/BSPointerHandleLookup.h"
+#include "../../skyrim_shared/actors/TESForm_2b67f0.h"
+#include "../../skyrim_shared/extradata/BSExtraData.h"
 
 class Actor;
 using ActorHandle = BSPointerHandle<Actor>;
@@ -37,14 +40,6 @@ public:
 
 using ActorPointer18ff80 = BSPointerHandleSmartPointer<HandleManager18ff80<Actor>>;
 
-// One piece of extra data of an object.
-class BSExtraData
-{
-public:
-    virtual ~BSExtraData();  // 00
-
-    std::uint64_t unk08;  // 08
-};
 static_assert(sizeof(BSExtraData) == 0x10, "BSExtraData size");
 
 // The actors that follow the owner of the extra data.
@@ -73,22 +68,6 @@ public:
     BSReadWriteLock lock;         // 18
 };
 static_assert(sizeof(BSExtraDataList) == 0x20, "BSExtraDataList size");
-
-// The base of all game forms.
-class TESForm
-{
-public:
-    virtual ~TESForm();  // 00
-
-    void*         sourceFiles;      // 08
-    std::uint32_t formFlags;        // 10
-    std::uint32_t formID;           // 14
-    std::uint16_t inGameFormFlags;  // 18
-    std::uint8_t  formType;         // 1A
-    std::uint8_t  unk1B;            // 1B
-    std::uint32_t unk1C;            // 1C
-};
-static_assert(sizeof(TESForm) == 0x20, "TESForm size");
 
 // An object that is placed in the world.
 class TESObjectREFR : public TESForm, public BSHandleRefObject

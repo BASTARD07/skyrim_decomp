@@ -14,7 +14,7 @@
 // The base classes have the members and sizes of the recorded CrashLogger layouts. The merged headers named after the four called ones (such as BGSKeywordForm.h) each define a BaseFormComponent of their own, so they do not fit beside TESForm.h.
 // BSFixedString: from bscore/BSFixedString.h, labelled there
 // TestBit, formID, kFirstBookSkill, kBookSkillRange, kNoBookSkill, kFormInitializedBit, unk02, unk04, a_flags, a_bit, a_owner, id, skillIndex: GUESS(low)
-// TESForm, BaseFormComponent, TESValueForm: from skyrim_shared/forms/TESForm.h, labelled there
+// TESForm, BaseFormComponent, TESValueForm: from skyrim_shared/forms/TESForm.h and skyrim_shared/forms/MagicItem_1f3560.h, labelled there
 #pragma once
 
 #include <cstddef>
@@ -22,6 +22,7 @@
 
 #include "bscore/BSFixedString.h"
 #include "skyrim_shared/forms/TESForm.h"
+#include "MagicItem_1f3560.h"
 
 class BGSKeyword;
 class BGSSoundDescriptorForm;

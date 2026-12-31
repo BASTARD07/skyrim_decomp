@@ -2,29 +2,19 @@
 // Code origin: original reconstruction from the pinned image listing; the action classes are those of the merged bsscript/ConsoleFunctions_376450.h.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // RunActionAnimationLoadedCallback_71dec0: EXE_RTTI STANDIN; view of the class RunActionAnimationLoadedCallback, whose merged views have a second function without parameters; members as in skyrim_shared/forms/RunActionAnimationLoadedCallback_71d220.h
-// TESForm, TESObjectREFR, Actor, PlayerCharacter, AIProcess, TESPackage, BGSAction, ActionInput, ActionOutput, BGSActionData, TESActionData, BSFixedString, formType, aiControlledPackage: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN; partial views
+// TESForm, TESObjectREFR, Actor, PlayerCharacter, AIProcess, TESPackage, BGSAction, ActionInput, ActionOutput, BGSActionData, TESActionData, formType, aiControlledPackage: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN; partial views
 // ActionInput::ActionInput, StopInteractingQuick, AddToProcedureIndexRunning, SetRunOncePackage, SetAIDriven: CRASHLOGGER_PDB(59818@2026.10.24)
-// BSFixedString::HasValue: COMMUNITY(meh321/AddressLibraryDatabase@0379cb6, permission)
 // IAnimationSetCallbackFunctor, LoadedAnimations, count, refCount, failed, eventName, idleName, actionIndex, actor, RunActionAnimationLoadedCallback_71dec0::target, kActorCharacter, GetTarget, GetProcess, GetForm154440, g_player31df300, g_player3230778, g_pairedPrefix18e9e78, FunctionNN, SlotNN and unk names: GUESS(low)
+// BSFixedString: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); declared and labelled in the included bscore/BSFixedString.h
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
 
 #include "../refs/BSPointerHandle_4792c0.h"
+#include "../../bscore/BSFixedString.h"
 
 class TESPackage;
-
-// A pooled text.
-class BSFixedString
-{
-public:
-    ~BSFixedString();                                      // callee at 0xeb1100
-    BSFixedString& operator=(const BSFixedString& a_rhs);  // callee at 0xeb11e0
-    int            HasValue() const;                       // callee at 0xeb1380
-
-    const char* data;  // 00
-};
 
 class TESForm
 {

@@ -1,15 +1,16 @@
 // Source exposure: mixed (community declarations; CrashLogger PDB names; solved units of this project; the executable's setting names; the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing; names as labelled below.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// PlayerCamera, TESCamera, TESCameraState, ThirdPersonState, FirstPersonState, PlayerControls, PlayerCharacter, Actor, TESObjectREFR, TESForm: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views
+// PlayerCamera, TESCamera, TESCameraState, ThirdPersonState, FirstPersonState, PlayerControls, PlayerCharacter, Actor, TESObjectREFR: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views
 // PlayerCamera::cameraTarget, PlayerCamera::cameraStates, PlayerCamera::worldFOV, TESCamera::currentState, TESCameraState::id, PlayerControls::data, PlayerControlsData, moveInputVec, lookInputVec, prevMoveVec, prevLookVec, ThirdPersonState::GetFreeRotationMode: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // PlayerCamera::HasFurnitureCameraStateNowOrQueued, Actor::IsOnFlyingMount, Actor::SetRotationX: CRASHLOGGER_PDB(59818@2026.10.24)
 // Actor::IsBeingRidden, CameraStates, CameraState, kFirstPerson, kThirdPerson, kTotal: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // PlayerCamera::Function8fb2e0, VATS, VATS::PlayerTimeScale8082d0, FirstPersonState::Function8f55b0, PlayerControls::Function7ae0e0, PlayerControls::Function7ae110, Actor::GetRotationX, Actor::ModifyRotationX: GUESS(low); the names merged units use for these callees
 // TESCameraState::Unk01, TESCameraState::Unk02, TESCameraState::Unk03, TESCameraState::Unk04, TESCameraState::Unk05, TESCameraState::Unk06, TESCameraState::Unk07, TESCameraState::Unk08, ThirdPersonState::Unk09, ThirdPersonState::Unk0A, ThirdPersonState::Unk0B: GUESS(low); virtual slots this unit does not call
-// IsThirdPersonFamily, unk164, unk158, unk15C, unk88, unk20, unkBED, unk00, unk08, unk10, unk18, unk1C, unk30, unk38, unk40, unk49, unk89, unk140, unk165: GUESS(low)
+// IsThirdPersonFamily, unk164, unk158, unk15C, unk88, unk20, unkBED, unk00, unk08, unk10, unk1C, unk30, unk38, unk40, unk49, unk89, unk140, unk165: GUESS(low)
 // g_playerCamera3230740, g_player3230778, g_playerControls31a5698, g_vats31a5720, g_secondsSinceLastFrame3275608: GUESS(low)
 // fDefaultWorldFOV, fLookingSpeed, fPitchZeroBlendTime: OBSERVED; the name strings the three setting objects hold
+// TESForm: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); this class and the types declared with it are labelled in the included skyrim_shared/forms/TESForm.h
 #pragma once
 
 #include <cstddef>
@@ -18,15 +19,8 @@
 #include "bsmain/SettingT.h"
 #include "skyrim/ai/BSPointerHandleManagerInterface.h"
 #include "unmapped/support/FreeFunction_ad7280.h"
+#include "../../skyrim_shared/forms/TESForm.h"
 
-// Partial view: the base of every form, as far as the reference count behind it needs.
-class TESForm
-{
-public:
-    virtual ~TESForm();  // 00
-
-    std::uint8_t unk08[0x18];  // 08
-};
 static_assert(sizeof(TESForm) == 0x20, "TESForm size");
 
 class TESObjectREFR : public TESForm, public BSHandleRefObject

@@ -3,7 +3,7 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // ScriptArrayPrototype, ScriptArrayWithLookup: GUESS(low) STANDIN; the prototype object of the script class Array, whose maker 0xd6cea0 stores the virtual table that holds this function; ScriptArrayMembers has only the function that sets a member
 // GASPrototypeBase: STANDIN CRASHLOGGER_PDB(59818@2026.10.24); declared again because the one in thirdparty/scaleform/GASPrototypeBase.h comes with another GASObject than GASValue.h and does not have the method at 0xd12b80; thirdparty/scaleform/ASBuiltinNameMember.h has that method on a class without members and without a result, which is returned here
-// FunctionRef_d6c160, function, localFrame, flags, constructor, unk20, unk38: GUESS(low) STANDIN; the members of the merged thirdparty/scaleform/GASPrototypeBase.h, with plain pointers
+// FunctionRef_d6c160, constructor, unk20, unk38: GUESS(low); FunctionRef_d6c160 is the member reference type of thirdparty/scaleform/GASValue.h, whose members and methods are labelled there
 // GASPrototypeBase::Functiond12b80, kFirstName, kSecondName, kLengthName, a_owner, a_context, a_name, a_value, a_isFirst, isFirst, cursor, index, length: GUESS(low)
 // ScriptArrayMembers, ParseIndex, AssignValue, elements, size, explicitLength: from unmapped/support/ScriptArrayMembers_d6d9a0.h, labelled there
 // GASObject, GASString, GASValue, GASStringContext, IsSame, GetBuiltin, SetInteger, DropRefs: from thirdparty/scaleform/GASValue.h, labelled there
@@ -53,13 +53,8 @@ public:
     }
 };
 
-// A script function together with the frame it was made in; a flag for each says that it is not counted.
-struct FunctionRef_d6c160
-{
-    void*        function;    // 00
-    void*        localFrame;  // 08
-    std::uint8_t flags;       // 10
-};
+// The function reference used by the members of a prototype.
+using FunctionRef_d6c160 = GASObjectFunctionReference;
 static_assert(sizeof(FunctionRef_d6c160) == 0x18, "FunctionRef_d6c160 size");
 
 // The part of a prototype object that knows the constructor of its class.

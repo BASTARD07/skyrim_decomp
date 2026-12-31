@@ -18,57 +18,7 @@
 #include "SkyrimVMState_9dad40.h"
 
 #include <intrin.h>
-
-// BSSpinLock, Lock, Unlock: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// owningThread, lockCount: GUESS(low)
-// GetCurrentThreadId: OBSERVED
-extern "C" __declspec(dllimport) unsigned long __stdcall GetCurrentThreadId();
-
-// A recursive spin lock. The merged bscore/BSSpinLock.h declares Lock without noexcept, which adds an unwind state here.
-class BSSpinLock
-{
-public:
-    // noexcept: the merged unit SkyrimVM_9d7450 declares the same function noexcept; a spin lock acquire only spins and yields
-    void Lock(std::uint32_t a_pauseAttempts = 0) noexcept;
-
-    void Unlock()
-    {
-        // Check ownership after reads made under the lock.
-        _mm_lfence();
-        if (owningThread == GetCurrentThreadId()) {
-            if (lockCount == 1) {
-                owningThread = 0;
-                // Publish the owner clearance before releasing the last hold.
-                _mm_mfence();
-                _InterlockedCompareExchange(&lockCount, 0, 1);  // Release only the final lock hold.
-            } else {
-                _InterlockedDecrement(&lockCount);  // Atomically drop one recursive hold.
-            }
-        }
-    }
-
-private:
-    unsigned long owningThread;  // 00
-    long lockCount;              // 04
-};
-static_assert(sizeof(BSSpinLock) == 0x8, "BSSpinLock size");
-
-// Holds a spin lock for the length of a scope.
-class SpinLockGuard
-{
-public:
-    explicit SpinLockGuard(BSSpinLock& a_lock) : lock(&a_lock) { lock->Lock(); }
-
-    ~SpinLockGuard()
-    {
-        if (lock) {
-            lock->Unlock();
-        }
-    }
-
-private:
-    BSSpinLock* lock;  // 00
-};
+#include "BSSpinLock_9d8d40.h"
 
 namespace SkyrimScript
 {

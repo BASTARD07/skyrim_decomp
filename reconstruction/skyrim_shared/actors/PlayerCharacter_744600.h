@@ -1,13 +1,14 @@
 // Source exposure: mixed (the pinned image listing; community declarations; CrashLogger PDB names and layouts; merged units of this project; the public Fallout 4 sibling, through merged units; the FNV sibling and the Fallout 3 sibling, for names and resemblances).
 // Code origin: reconstructed from the pinned image listing with adapted bodies as listed under Adapted bodies.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// Adapted bodies: the two GetSmartPointer and IsCurrent, from the merged units bscore/BSPointerHandleManagerInterface_17ed00 and skyrim_shared/refs/BSPointerHandle_17ebe0; IncRefCount, DecRefCount, NiPointer, BSPointerHandle and BSPointerHandleSmartPointer, from the merged headers skyrim_shared/refs/BSHandleRefObject.h, BSPointerHandle_2676c0.h, BSPointerHandleLookup.h and skyrim/ai/BSPointerHandleManagerInterface.h; NiPoint3::operator+ and NiMatrix3::operator*, treated as adapted, have the form of CharmedBaryon/CommonLibSSE-NG@b93280e src/RE/N/NiPoint3.cpp:28 and src/RE/N/NiMatrix3.cpp:187 (MIT), which powerof3/CommonLibSSE@654e55f src/RE/N/NiPoint3.cpp:33 and src/RE/N/NiMatrix3.cpp:282 (GPL-3.0) also carry; no other body
+// Adapted bodies: the two GetSmartPointer and IsCurrent, from the merged units bscore/BSPointerHandleManagerInterface_17ed00 and skyrim_shared/refs/BSPointerHandle_17ebe0; IncRefCount, DecRefCount, NiPointer, BSPointerHandle and BSPointerHandleSmartPointer, from the merged headers skyrim_shared/refs/BSHandleRefObject.h, BSPointerHandle_2676c0.h, BSPointerHandleLookup.h and skyrim/ai/BSPointerHandleManagerInterface.h; NiPoint3::operator+ and NiMatrix3::operator*, treated as adapted, have the form of CharmedBaryon/CommonLibSSE-NG@b93280e src/RE/N/NiPoint3.cpp:28 and src/RE/N/NiMatrix3.cpp:187 (MIT), which powerof3/CommonLibSSE@654e55f src/RE/N/NiPoint3.cpp:33 and src/RE/N/NiMatrix3.cpp:282 (GPL-3.0) also carry; no other body; NiPoint3 is in the included gamebryo/nimain/NiPoint3_2dfa60.h. This file defines no NiPoint3 bodies.
 // PlayerCharacter::ExecuteCellTransition, PlayerCharacter::MoveToPositionInWorldSpace, PlayerCharacter::ResetCombatGroup: CRASHLOGGER_PDB(59818@2026.10.24)
 // Pathing, TESWorldSpace, JobList, JobList::Submit, JobList::Finish, JobList::CallClear, GetJobListByIndex, ToggleLoadingMenu: CRASHLOGGER_PDB(59818@2026.10.24) STANDIN; only the members used here are declared
 // ProcessLists::UpdateNonHighActors, ProcessLists::UpdateMiddleLowActors, ProcessLists::UpdateMiddleHighActors, ProcessLists::UpdateLowProcessStaticGameTimeValues, ProcessLists::UpdateHighActors: CRASHLOGGER_PDB(59818@2026.10.24)
 // ActorProcess, ActorProcess::ComputeLastTimeProcessed, Calendar::GetGameDaysPassed, Actor::GetMount, Actor::IsOnFlyingMount, Actor::IsOverEncumbered, Actor::EvaluatePackage, Actor::StopMovement, Actor::StopInteractingQuick, TESObjectREFR::IsAnOwner, TESObjectREFR::GetWorldSpace, TESObjectREFR::MoveRefToNewSpace, GetScriptEventSourceHolder, BSSoundHandle::IsValid, BGSSaveLoadManager: CRASHLOGGER_PDB(59818@2026.10.24)
 // TESForm, TESObjectCELL, TESObjectREFR, Actor, PlayerCharacter, BGSLocation, ProcessLists, Calendar, TES, ScriptEventSourceHolder, bhkCharacterController, Setting, BSSoundHandle, BSTArray, BSSpinLock: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views
-// NiPoint3, NiPoint3::NiPoint3, NiPoint3::operator=, NiPoint3::operator+, NiMatrix3, NiMatrix3::operator*, NiMatrix3::entry, BSTEventSource, BSTEventSource::SendEvent, PositionPlayerEvent, EVENT_TYPE, TESFastTravelEndEvent: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// NiMatrix3, NiMatrix3::operator*, NiMatrix3::entry, BSTEventSource, BSTEventSource::SendEvent, PositionPlayerEvent, EVENT_TYPE, TESFastTravelEndEvent: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// NiPoint3: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through gamebryo/nimain/NiPoint3_2dfa60.h
 // GetFormDetailedString, SetParentCell, IsDead, SetPosition, StopCombat, GetCurrentLocation, GetParentCell, GetCharController, IsFlying, fastTraveling, lastRiddenMount, type, data, name, sourceFiles, formFlags, formID, inGameFormFlags, formType, sinks, pendingRegisters, pendingUnregisters, lock, notifying, capacity, size, parentCell, currentProcess, flyState, sitSleepState, lifeState, actorState2, fallTime, horseLocMarker, sleepSeconds, sleeping, runSchedules, soundID, assumeSuccess, state, FLY_STATE, kNone, kCruising, kPerching, kPreUpdatePackages, kPostUpdatePackages, GetHoursPassed, GetFloat, GetBool: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // BSPathingLocation, BSPathingLockData, PathingLockData: CRASHLOGGER_PDB(59818@2026.10.24) STANDIN; only what the caller sees is declared
 // RestoreHealth, ComputeTeleportDoorPathLength: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0)
@@ -26,6 +27,8 @@
 // Function<address>, Slot<number>, unk<offset>, a_*: GUESS(low); the numbers are addresses, slots and offsets
 // Resemblance (CC0-1.0; each found by the origin check after drafting, not opened while drafting, nothing adapted from it): Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_1403754a0.cpp:53 resembles BSHandleRefObject::IncRefCount; Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140000000_9_f4.cpp:18 resembles BSHandleRefObject::DecRefCount; Sibling source: momusdigital/fnv_decomp@2b07cb3e src/bsmenu/debugtext_ob1_variant.cpp:1535 resembles NiPointer::~NiPointer; Sibling source: momusdigital/f3_decomp@f5bac1b5 src/bsshader/imagespaceshadermenuunpack.cpp:36 resembles NiPointer::~NiPointer; Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1403b0000_a_f4.cpp:78 resembles NiPointer::~NiPointer; Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140020000_3_o2.cpp:861 resembles NiPointer::operator=; Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_1401c0040.cpp:458 resembles BSPointerHandleSmartPointer::BSPointerHandleSmartPointer; Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_008e0000_o2.cpp:22380 resembles NiPoint3::operator=; Sibling source: momusdigital/f4_decomp@ac7151ed include/NiPoint3.h:54 resembles NiPoint3::operator=; Sibling source: momusdigital/fnv_decomp@2b07cb3e src/bsmenu/tile_ob1_variant.cpp:1387 resembles NiPoint3::operator+; Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_00460000_o2.cpp:16753 resembles NiPoint3::operator+; Sibling source: momusdigital/f4_decomp@ac7151ed include/NiPoint3.h:103 resembles NiPoint3::operator+; Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_00460000_o2.cpp:914 resembles NiMatrix3::operator*; Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1408c0000_4_f2_mnipoint3copy-nipoint3ops-nipoint3.cpp:21 resembles NiMatrix3::operator*; Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_00780000_o2.cpp:56903 resembles BSSoundHandle::operator=
 #pragma once
+
+#include "../../gamebryo/nimain/NiPoint3_2dfa60.h"
 
 extern "C" long _InterlockedIncrement(long* a_addend);  // intrinsic: atomic change of a shared count
 extern "C" long _InterlockedDecrement(long* a_addend);  // intrinsic: atomic change of a shared count
@@ -228,27 +231,6 @@ using ObjectRefPtr = BSPointerHandleSmartPointer<BSPointerHandleManagerInterface
 
 extern const ActorHandle   g_playerHandle3230774;  // rva: 0x3230774
 
-// A point or a direction in the world.
-struct NiPoint3
-{
-    NiPoint3() {}
-    NiPoint3(float a_x, float a_y, float a_z) : x(a_x), y(a_y), z(a_z) {}
-    NiPoint3(const NiPoint3& a_rhs) : x(a_rhs.x), y(a_rhs.y), z(a_rhs.z) {}
-
-    NiPoint3& operator=(const NiPoint3& a_rhs)
-    {
-        x = a_rhs.x;
-        y = a_rhs.y;
-        z = a_rhs.z;
-        return *this;
-    }
-
-    NiPoint3 operator+(const NiPoint3& a_rhs) const { return NiPoint3(x + a_rhs.x, y + a_rhs.y, z + a_rhs.z); }
-
-    float x;  // 00
-    float y;  // 04
-    float z;  // 08
-};
 static_assert(sizeof(NiPoint3) == 0xC, "NiPoint3 size");
 
 // A place that a path can start or end at. Only what its users see here is declared.

@@ -1,7 +1,8 @@
 // Source exposure: mixed (the pinned image listing; CrashLogger PDB names; community headers; the 2013 map's symbol names; the sibling decompilations through the included headers).
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// Setting, INISettingCollection, RemoveSetting, InsertSetting, Setting::data, Setting::name, a_setting: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// INISettingCollection, RemoveSetting, InsertSetting, a_setting: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// Setting: EXE_RTTI STANDIN; through skyrim/ai/combat/Setting.h
 // hkReferencedObject: CRASHLOGGER_PDB(59818@2026.10.24)
 // removeReference: SYMBOLS(tesv-2013-map)
 // HeldObject_10a1b10, MemoryHeap_10a1b10, MemoryRouter_10a1b10, PhysicsSingleton10a1a60, CreateINISettingCollection, g_singleton326fb78, g_routerTlsSlot325a844, blockAlloc, blockFree, heap, setting, count, held, shared, kMemoryContext, unk00, CollectedSetting_10a1b10, SingletonBase_10a1b10, a_object, a_block, a_size, router: GUESS(low)
@@ -12,6 +13,7 @@
 #include <cstdint>
 
 #include "bscore/AutoMemContext.h"
+#include "../skyrim/ai/combat/Setting.h"
 
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long a_index);
 
@@ -28,15 +30,6 @@ public:
 
 INISettingCollection* CreateINISettingCollection();  // callee at 0x19d780
 
-// A named value that a settings file can change.
-class Setting
-{
-public:
-    virtual ~Setting();  // callee at 0xfc2320
-
-    std::uint64_t data;  // 08
-    const char*   name;  // 10
-};
 static_assert(sizeof(Setting) == 0x18, "Setting size");
 
 // A setting that leaves its collection when it is destroyed. The merged bsmain/SettingT.h only declares that destructor.

@@ -5,34 +5,25 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_1427ac870.cpp:98
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1424d0000_0_f5_mbsscraparray-bstarray.cpp:203 resembles BSScrapArray::operator[] (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // ScriptFunction, IFunction: EXE_RTTI
-// BSFixedString, BSScrapArray, TypeInfo: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views
+// BSScrapArray, TypeInfo: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views
 // CreationParameters, sName, sObjName, sStateName, kRetType, kDescTable, bStatic, eFunctionType, uiUserFlags, sDocString, kInstructions, sSourceFilename, kLineNumbers, uiFunctionType, uiLineNumberCount, pLineNumbersA, VDescTable, PackedInstructionStream, Adopt: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
-// a_rhs: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // ScriptName, text, refCount, unk00, unk0C, allocator, capacity, count, raw, kLastLine, stored, items, a_index, a_parameters, a_source, a_size, line, i: GUESS(low)
 // data: GUESS(low); CommonLib gives the member a leading underscore and uses this name for a function
 // pEntries, usParamCount, usTotalEntries, uiNumInstructionBits, usJumpTargetBitCount, ubLocalVariableBitCount, ubMemberVariableBitCount, pkInstructions: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
+// BSFixedString: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); declared and labelled in the included bscore/BSFixedString.h
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
 
 #include "../bscore/MemoryManager.h"
+#include "../bscore/BSFixedString.h"
 
 // Arrays come from the engine's general heap.
 inline void* operator new[](std::size_t a_size)
 {
     return MemoryManager::Instance().Allocate(a_size, 0, false);
 }
-
-// A pooled, shared text.
-class BSFixedString
-{
-public:
-    BSFixedString(const BSFixedString& a_rhs);  // callee at 0xeb1040
-    ~BSFixedString();                           // callee at 0xeb1100
-
-    const char* data;  // 00
-};
 
 // A text that names something in a script.
 struct ScriptName

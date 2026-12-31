@@ -20,6 +20,22 @@
       "best_code": {
         "kind": "none"
       }
+    },
+    {
+      "category": "register-schedule",
+      "tried": [
+        "about 30 forms: orders of the locals, four ways to copy the old array"
+      ],
+      "still_differs": "this, the new block and the copy count have other registers; about 37% of the instructions",
+      "suspected_cause": "register allocation",
+      "best_similarity": 63.0,
+      "similarity_basis": "share of equal instructions in a local variant checker",
+      "model": "claude-code",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
     }
   ]
 }

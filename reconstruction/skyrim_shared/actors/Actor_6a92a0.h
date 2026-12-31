@@ -1,24 +1,36 @@
-// Source exposure: mixed (community declarations; CrashLogger PDB names; the image's run-time type information; the Fallout 4 symbol file, through a merged unit; the pinned image listing; the sources the included headers name).
+// Source exposure: mixed (community declarations; CrashLogger PDB names; the image's run-time type information; the Fallout 4 symbol file, through a merged unit; the pinned image listing; the sources the included headers name, sibling declarations).
 // Code origin: reconstructed from the pinned image listing with adapted bodies as listed under Adapted bodies.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Adapted bodies: the constructors and destructor of BGSActionData and TESActionData and BGSDefaultObjectManager::GetObject from the merged unit bsscript/Actor_675110.h
 // Community source: BGSDefaultObjectManager::GetObject resembles CharmedBaryon/CommonLibSSE-NG@b93280e include/RE/B/BGSDefaultObjectManager.h:1028 (MIT) and powerof3/CommonLibSSE@654e55f include/RE/B/BGSDefaultObjectManager.h:476 (GPL-3.0); those bodies were not opened while drafting
-// TESForm, BGSKeyword, TESObjectREFR, Actor, ActorProcess, BGSDefaultObjectManager, MovementMessageFreezeDirection: EXE_RTTI STANDIN; partial views, the bases that this unit does not use are left out
-// TESBoundObject, TESObjectCELL: EXE_RTTI
-// ActionInput, ACTIONPRIORITY: from skyrim_shared/actors/ActionInput_675110.h; BSFixedString: from bscore/BSFixedString.h; BSFixedStringCI: from unmapped/support/FreeFunction_549640.h; labelled there
-// sourceFiles, formFlags, formID, inGameFormFlags, formType, NiPoint3, x, y, z, OBJ_REFR, objectReference, angle, location, BaseExtraList, BaseExtraList::data, presence, ExtraDataList, _extraData, TESObjectREFR::data, parentCell, loadedData, extraList, unk88, refScale, modelState, preDestroyed: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// BGSKeyword, BGSDefaultObjectManager, MovementMessageFreezeDirection: EXE_RTTI STANDIN
+// sourceFiles, formFlags, formID, inGameFormFlags, formType: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // BGSAction, BGSDefaultObjectManager::GetSingleton, GetObject, objects, objectInit, a_object: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // ActionOutput, BGSActionData, TESActionData, Process, animEvent, targetAnimEvent, result, sequence, animObjIdle, sequenceIndex, flags: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// Actor::currentProcess: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // MovementMessageFreezeDirection::eFreeze: SYMBOLS(fo4-pdb); as in the merged skyrim/ai/movement/MovementMessageFreezeDirection_121ae30.h
 // kActionIdle, kActionMoveStart, kActionMoveStop: GUESS(low); after the names the image's table of default objects gives these numbers
 // MovementMessageResult, kHandled: GUESS(low); as in the merged Actor_6a9570.h
 // FreezeMode, kNone, kCyclicFreeze, kCyclicCrossBlend, kMoveStop, kCyclicFreezeOnly, kMoveStart: GUESS(low); after the action each value starts
-// Actor::Function6a92a0, ActorProcess::Function7013c0: GUESS(low); the names the merged units ActorMovementMessageHandlers_6b8fa0 and ActorProcess_700020 use
+// Function7013c0: GUESS(low); the names the merged units ActorMovementMessageHandlers_6b8fa0 and ActorProcess_700020 use
 // kCyclicFreezeName, kCyclicCrossBlendName, kObjectCount: GUESS(low)
-// a_message, a_value, a_priority, a_source, a_action, a_target, lockOwner, lockCount: GUESS(low)
-// Slot04, unk08, unk1B, unk1C, unk20, unk28, unk30, unk38, unk94, unk98, unk0A0, unk14, unk2C, unk5C: GUESS(low); not used here, named by slot or offset
+// a_message, a_value, a_priority, a_source, a_action, a_target: GUESS(low)
+// Slot04, unk08, unk14, unk2C, unk5C: GUESS(low); not used here, named by slot or offset
+// AIProcess: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); defined here under the name used in skyrim_shared/actors/Actor_6d32c0.h
+// TESForm: EXE_RTTI STANDIN; the name this unit was drafted with; declared in the included skyrim_shared/forms/TESForm.h, which names its own source
+// TESObjectREFR: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) EXE_RTTI; through skyrim_shared/refs/TESObjectREFR_2e6f30.h
+// OBJ_REFR: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through skyrim_shared/refs/TESObjectREFR_2e6f30.h
+// NiPoint3: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the name this unit was drafted with; declared in the included gamebryo/nimain/NiPoint3_f23b90.h, which names its own source
+// Actor::currentProcess: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through skyrim_shared/actors/Actor_6d32c0.h
+// Actor::Function6a92a0: GUESS(low); through skyrim_shared/actors/Actor_6d32c0.h
+// Actor: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) EXE_RTTI; through skyrim_shared/actors/Actor_6d32c0.h
+// ActionInput: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through skyrim_shared/actors/ActionInput_675110.h
+// ACTIONPRIORITY: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); through skyrim_shared/actors/ActionInput_675110.h
+// BSFixedStringCI: STANDIN EXE_RTTI; through unmapped/support/FreeFunction_549640.h
+// BSFixedString: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through bscore/BSFixedString.h
+// ExtraDataList: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the name this unit was drafted with; declared in the included skyrim_shared/forms/ExtraDataList_1e1fd0.h, which names its own source
 #pragma once
+
+#include "Actor_6d32c0.h"
 
 #include <cstddef>
 #include <cstdint>
@@ -54,22 +66,6 @@ public:
     FreezeMode    eFreeze;  // 10
 };
 static_assert(offsetof(MovementMessageFreezeDirection, eFreeze) == 0x10, "MovementMessageFreezeDirection::eFreeze offset");
-
-// Partial view: of the virtual functions only the destructor is declared.
-class TESForm
-{
-public:
-    virtual ~TESForm();  // 00
-
-    void*         sourceFiles;      // 08
-    std::uint32_t formFlags;        // 10
-    std::uint32_t formID;           // 14
-    std::uint16_t inGameFormFlags;  // 18
-    std::uint8_t  formType;         // 1A
-    std::uint8_t  unk1B;            // 1B
-    std::uint32_t unk1C;            // 1C
-};
-static_assert(sizeof(TESForm) == 0x20, "TESForm size");
 
 class BGSKeyword : public TESForm
 {
@@ -142,77 +138,19 @@ public:
 };
 static_assert(sizeof(TESActionData) == 0x60, "TESActionData size");
 
-class TESBoundObject;
-class TESObjectCELL;
-
-struct NiPoint3
-{
-    float x;  // 00
-    float y;  // 04
-    float z;  // 08
-};
 static_assert(sizeof(NiPoint3) == 0x0C, "NiPoint3 size");
 
-struct OBJ_REFR
-{
-    TESBoundObject* objectReference;  // 00
-    NiPoint3        angle;            // 08
-    NiPoint3        location;         // 14
-};
 static_assert(sizeof(OBJ_REFR) == 0x20, "OBJ_REFR size");
 
-struct BaseExtraList
-{
-    void* data;      // 00
-    void* presence;  // 08
-};
-static_assert(sizeof(BaseExtraList) == 0x10, "BaseExtraList size");
-
-struct ExtraDataList
-{
-    BaseExtraList _extraData;  // 00
-    std::uint32_t lockOwner;   // 10
-    std::int32_t  lockCount;   // 14
-};
-static_assert(sizeof(ExtraDataList) == 0x18, "ExtraDataList size");
-
-// Partial view: only the first base is declared.
-class TESObjectREFR : public TESForm
-{
-public:
-    std::uint64_t  unk20;         // 20
-    std::uint64_t  unk28;         // 28
-    std::uint64_t  unk30;         // 30
-    std::uint64_t  unk38;         // 38
-    OBJ_REFR       data;          // 40
-    TESObjectCELL* parentCell;    // 60
-    void*          loadedData;    // 68
-    ExtraDataList  extraList;     // 70
-    std::uint64_t  unk88;         // 88
-    std::uint16_t  refScale;      // 90
-    std::uint8_t   modelState;    // 92
-    bool           preDestroyed;  // 93
-    std::uint32_t  unk94;         // 94
-    std::uint64_t  unk98;         // 98
-};
 static_assert(sizeof(TESObjectREFR) == 0xA0, "TESObjectREFR size");
 
 // The AI state of an actor.
-class ActorProcess
+class AIProcess
 {
 public:
     void Function7013c0(bool a_value);  // callee at 0x7013c0
 };
 
-// Partial view: the bases after the first one are left out.
-class Actor : public TESObjectREFR
-{
-public:
-    MovementMessageResult Function6a92a0(const MovementMessageFreezeDirection& a_message);  // compared: 0x6a92a0
-
-    std::uint64_t unk0A0[11];      // 0A0
-    ActorProcess* currentProcess;  // 0F8
-};
 static_assert(offsetof(Actor, currentProcess) == 0xF8, "Actor::currentProcess offset");
 
 extern const char kCyclicFreezeName[];      // rva: 0x191c588

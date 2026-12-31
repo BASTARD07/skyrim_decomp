@@ -13,7 +13,7 @@
       "_CL_"
     ],
     "hosts": {
-      "mac-wine": {
+      "homelab-wine": {
         "command_flags": [
           "/nologo",
           "/c",
@@ -27,13 +27,15 @@
           "/Ireconstruction",
           "/showIncludes"
         ],
-        "object_sha256": "7b82138bcd54f1dba953b849519df92c9ed78bf9434dceef54f86ab14fdaf527",
+        "object_sha256": "8c41e28af4b287db3279b225039f2dd7409fa867e9096a06dce3b4f970510c13",
         "opened_equals_closure": true,
         "repository_files_opened": [
           "reconstruction/bscore/BSTArray_ce0980.h",
           "reconstruction/skyrim/interface/GFxValue_9a8880.h",
           "reconstruction/skyrim/interface/GiftMenu_930390.cpp",
           "reconstruction/skyrim/interface/GiftMenu_930390.h",
+          "reconstruction/skyrim_shared/forms/BaseFormComponent.h",
+          "reconstruction/skyrim_shared/forms/TESForm.h",
           "reconstruction/skyrim_shared/refs/BSHandleRefObject.h",
           "reconstruction/skyrim_shared/refs/BSPointerHandleLookup.h"
         ]
@@ -41,18 +43,18 @@
     }
   },
   "ci_confirmation": {
-    "base_sha": "15540dd06cf212c5b8bc8f02f4c4c9c1fb31b8d3",
+    "base_sha": "ce3b07005028a8cee37dee159f386e8010b12f47",
     "build_id": "sse-steam-1-7-104",
     "compiler_pins_sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf",
     "conclusion": "success",
     "event": "pull_request",
     "first_host": {
-      "host_id": "mac-wine",
+      "host_id": "homelab-wine",
       "loader": "wine",
-      "machine": "maintainer-mac",
-      "os": "macos"
+      "machine": "homelab-podman",
+      "os": "linux"
     },
-    "head_sha": "317b73babc35b92ecb6a23e60a067819c18aafac",
+    "head_sha": "455bf0fc6e28f8317d0ea070f04892d892bca0a4",
     "host_id": "github-windows-native",
     "job": "hash",
     "kind": "pr-check-hash",
@@ -65,10 +67,10 @@
     "recipe_sha256": "b1119bb6d7e96bcd776dd4e4ac598fb74441d25e055ecd1c733a71482655bcfc",
     "result": "hash-match",
     "run_attempt": 1,
-    "run_id": 52611956018,
+    "run_id": 52876103914,
     "rva": "0x930390",
     "schema": 2,
-    "source_sha256": "4e886efb1fb44d3ea4f037fb0c715899baf9ed33396f60eaafa5f7614ff8b80c",
+    "source_sha256": "76052f7ab9984d4a6a3e4a0214a449eb107f3262d9fb74fbb6dd433034fa8533",
     "status": "pass",
     "symbols": [
       "?Function930390@GiftMenu@@QEAAXXZ"
@@ -97,14 +99,14 @@
   "reproduction": "Compile with the pinned recipe and compare with tools/verifier/attempt on a registered first host; the second host is the pr-check.yml hash job of the recorded run, which compiles the same source and checks the published target hashes.",
   "runs": [
     {
-      "compared_on": "mac-wine",
-      "compiled_on": "mac-wine",
+      "compared_on": "homelab-wine",
+      "compiled_on": "homelab-wine",
       "report": {
         "acceptance": "not-evaluated",
         "candidate": {
           "code_section_sha256": "8be6b5eebf397de865415cd7a182905ee7e7817dcf4e468d6107f0ff08772772",
           "code_sections": 7,
-          "object_sha256": "7b82138bcd54f1dba953b849519df92c9ed78bf9434dceef54f86ab14fdaf527"
+          "object_sha256": "8c41e28af4b287db3279b225039f2dd7409fa867e9096a06dce3b4f970510c13"
         },
         "comparator": {
           "source_sha256": "6bf71d89b21ea1da2659302269501becec45984942f017f52a1b71d339d08e46",
@@ -213,7 +215,7 @@
         "result": "pass",
         "source": {
           "path": "reconstruction/skyrim/interface/GiftMenu_930390.cpp",
-          "source_revision": "4e886efb1fb44d3ea4f037fb0c715899baf9ed33396f60eaafa5f7614ff8b80c"
+          "source_revision": "76052f7ab9984d4a6a3e4a0214a449eb107f3262d9fb74fbb6dd433034fa8533"
         },
         "symbol_map_sha256": "2159598337422730848decc0c7c66102d02fdfe6e599d2e0db83a7064d7c8eb7",
         "target": {
@@ -226,13 +228,15 @@
   ],
   "source": {
     "compiled": "reconstruction/skyrim/interface/GiftMenu_930390.cpp",
-    "digest": "4e886efb1fb44d3ea4f037fb0c715899baf9ed33396f60eaafa5f7614ff8b80c",
+    "digest": "76052f7ab9984d4a6a3e4a0214a449eb107f3262d9fb74fbb6dd433034fa8533",
     "digest_method": "tu-sha256-v2",
     "translation_unit": [
       "reconstruction/bscore/BSTArray_ce0980.h",
       "reconstruction/skyrim/interface/GFxValue_9a8880.h",
       "reconstruction/skyrim/interface/GiftMenu_930390.cpp",
       "reconstruction/skyrim/interface/GiftMenu_930390.h",
+      "reconstruction/skyrim_shared/forms/BaseFormComponent.h",
+      "reconstruction/skyrim_shared/forms/TESForm.h",
       "reconstruction/skyrim_shared/refs/BSHandleRefObject.h",
       "reconstruction/skyrim_shared/refs/BSPointerHandleLookup.h"
     ]

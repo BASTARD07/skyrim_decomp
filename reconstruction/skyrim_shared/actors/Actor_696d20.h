@@ -1,15 +1,16 @@
 // Source exposure: mixed (the pinned image listing; community headers; CrashLogger PDB names and layouts; merged units; momusdigital fnv_decomp, f3_decomp and f4_decomp resemblances noted by origin check only, not opened).
 // Code origin: original reconstruction from the pinned image listing; names and prototypes as labelled in the header
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// Actor, TESObjectREFR, MagicTarget, ActorValueOwner, ActorState, TESForm, TESRace, bhkCharacterController, NiRefObject, Setting: EXE_RTTI STANDIN; partial views, only what the code uses is declared
+// Actor, TESObjectREFR, MagicTarget, ActorValueOwner, ActorState, TESForm, TESRace, bhkCharacterController: EXE_RTTI STANDIN; partial views, only what the code uses is declared
+// Setting: EXE_RTTI STANDIN; through skyrim/ai/combat/Setting.h
+// NiRefObject: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through declarations/NiRefObject.h
 // Actor::IsInMidair, Actor::currentProcess, Actor::race, ActorState::DoGetMovementSpeed, ActorState::actorState1, ActorState::actorState2, ActorState::Unk_01, ActorState::Unk_02, ActorState::Unk_03, ActorState::Unk_04: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // TESForm::sourceFiles, TESForm::formFlags, TESForm::formID, TESForm::inGameFormFlags, TESForm::formType, OBJ_REFR, OBJ_REFR::objectReference, OBJ_REFR::angle, OBJ_REFR::location, TESObjectREFR::data, TESObjectREFR::parentCell, TESObjectREFR::loadedData, TESObjectREFR::extraList, TESObjectREFR::refScale, TESObjectREFR::modelState, TESObjectREFR::preDestroyed, MagicTarget::postUpdateDispelList, MagicTarget::flags: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // ExtraDataList: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN; partial view
 // ActorState::DoGetMoveModeBits, ActorProcess, ActorProcess::GetCharacterController_14067BDF0: CRASHLOGGER_PDB(59818@2026.10.24)
 // RACE_DATA, RACE_DATA::flags, RACE_DATA::raceSize, RACE_SIZE, RACE_SIZE::kMedium, TESRace::data: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN; partial views
-// NiPoint3, NiPoint3::operator[], NiPoint3::operator+, NiPoint3::operator*=, NiPoint3::Length, x, y, z, hkVector4, quad, NiRefObject::_refCount: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// NiPoint3, NiPoint3::operator[], NiPoint3::operator+, NiPoint3::operator*=, NiPoint3::Length, x, y, z, hkVector4, quad: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // hkpCharacterContext, hkpCharacterStateType, hkpCharacterStateType::kInAir, bhkCharacterController::context, bhkCharacterController::outVelocity: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN
-// Setting::Data, Setting::data, Setting::name, Setting::Unk_01, Setting::Data::b, Setting::Data::i, Setting::Data::f: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // Character, Character::Function41d480: GUESS(low); named as in the merged unit skyrim_shared/actors/Character_41d480.h
 // ActorState::Function11d5f80, ActorState::Function11d67b0: GUESS(low); named as in the merged units skyrim_shared/actors/ActorState_11d5f80.h and skyrim_shared/actors/ActorState.h
 // Actor::ApplyWaterVelocity, Actor::GetCharacterController, Actor::IsFallingFast, bhkCharacterController::IsFallingFast, hkpCharacterContext::GetState, bhkCharacterController::PushVelocity1065f50, g_waterKnockdownVelocity209f108, g_knockdownFallSpeed20d1980, kHavokToGame: GUESS(low)
@@ -31,12 +32,16 @@
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e src/bsshader/imagespacemanager.cpp:71 resembles NiPoint3::Length (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_005c0000_o2.cpp:15186 resembles NiPoint3::Length (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed include/NiPoint3.h:59 resembles NiPoint3::Length (not opened while drafting; nothing was adapted from it; CC0-1.0)
+// Setting::Data::f, Setting::data: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through skyrim/ai/combat/Setting.h
 #pragma once
 
 #include <cmath>
 #include <cstddef>
 #include <cstdint>
 #include <intrin.h>
+#include "TESForm_2b67f0.h"
+#include "../../declarations/NiRefObject.h"
+#include "../../skyrim/ai/combat/Setting.h"
 
 constexpr float kHavokToGame = 69.99125f;  // game units in one unit of the physics world
 
@@ -109,23 +114,6 @@ inline NiPoint3 ToNiPoint3(const hkVector4& a_vector, float a_scale)
     return point;
 }
 
-// One named value of the game's settings files.
-class Setting
-{
-public:
-    union Data
-    {
-        bool         b;
-        std::int32_t i;
-        float        f;
-    };
-
-    virtual ~Setting();     // 00
-    virtual bool Unk_01();  // 01
-
-    Data  data;  // 08
-    char* name;  // 10
-};
 static_assert(sizeof(Setting) == 0x18, "Setting size");
 
 extern Setting g_waterKnockdownVelocity209f108;  // data at 0x209f108
@@ -141,21 +129,6 @@ class Character
 public:
     static float Function41d480(std::int32_t a_raceSize);  // callee at 0x41d480, the setting for a race size
 };
-
-class TESForm
-{
-public:
-    virtual ~TESForm();
-
-    void*         sourceFiles;      // 08
-    std::uint32_t formFlags;        // 10
-    std::uint32_t formID;           // 14
-    std::uint16_t inGameFormFlags;  // 18
-    std::uint8_t  formType;         // 1A
-    std::uint8_t  unk1B;            // 1B
-    std::uint32_t unk1C;            // 1C
-};
-static_assert(sizeof(TESForm) == 0x20, "TESForm size");
 
 struct RACE_DATA
 {
@@ -189,14 +162,6 @@ public:
     hkpCharacterStateType GetState() const;  // callee at 0xb97880
 };
 
-class NiRefObject
-{
-public:
-    virtual ~NiRefObject();  // 00
-
-    std::uint32_t _refCount;  // 08
-    std::uint32_t unk0C;      // 0C
-};
 static_assert(sizeof(NiRefObject) == 0x10, "NiRefObject size");
 
 class bhkCharacterController : public NiRefObject

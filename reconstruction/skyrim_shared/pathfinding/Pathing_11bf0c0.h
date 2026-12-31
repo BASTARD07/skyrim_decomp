@@ -1,7 +1,7 @@
 // Source exposure: mixed (the pinned image listing; the executable's run-time type information; CrashLogger PDB names and layout; community declarations; sibling symbol map; momusdigital/f4_decomp and permitted sibling game code, in part through merged units).
 // Code origin: declarations written from the pinned image listing, except the bodies named under Adapted bodies; names as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// Adapted bodies: BSTArray::InitialSetup, InitialReserve, ConstructDefaultItems and DestructItems from the first sibling file below (CC0-1.0); BSTArray::Add, Clear, begin and end, and BSTArrayIterator, as in the merged bscore/BSTArray_3c39c0.h; BSTArray::ConstructItems as in the merged bscore/BSTArray_3def40.h; BSTSmartPointer and BSTSmartPointerIntrusiveRefCount as in the merged bscore/BSTSmartPointer_73cb60.h; BSFastNavmeshTriHandle::operator= as in the merged Pathing_11b9af0.h; NiPoint3 as in the merged gamebryo/nimain/NiPoint3_8fcd50.h
+// Adapted bodies: BSTArray::InitialSetup, InitialReserve, ConstructDefaultItems and DestructItems from the first sibling file below (CC0-1.0); BSTArray::Add, Clear, begin and end, and BSTArrayIterator, as in the merged bscore/BSTArray_3c39c0.h; BSTArray::ConstructItems as in the merged bscore/BSTArray_3def40.h; BSTSmartPointer and BSTSmartPointerIntrusiveRefCount as in the merged bscore/BSTSmartPointer_73cb60.h; BSFastNavmeshTriHandle::operator= as in the merged Pathing_11b9af0.h; NiPoint3 as in the merged gamebryo/nimain/NiPoint3_8fcd50.h; NiPoint3 is in the included gamebryo/nimain/NiPoint3_2dfa60.h. This file defines no NiPoint3 bodies.
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_142700000_5_f4_mbstarray.cpp:133
 // Sibling source: fo4-private@1b765c70 src/BSCore/BSTArray.h:332 (BSTArray::Add, by way of the merged bscore/BSTArray_3c39c0.h)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_1403969c0.cpp:41 resembles BSTArrayIterator::operator* (not opened while drafting; nothing was adapted from it; CC0-1.0)
@@ -29,8 +29,8 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140010000_c_o2.cpp:213 resembles BSFastNavmeshTriHandle::operator= (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_140148c40.cpp:134 resembles BSTArray::~BSTArray (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1404b0000_1_f4_mbstarrayheap-bstarray.cpp:133 resembles BSTArray::Clear (not opened while drafting; nothing was adapted from it; CC0-1.0)
-// Sibling source: momusdigital/f4_decomp@ac7151ed include/NiPoint3.h:54 resembles NiPoint3::operator= (not opened while drafting; nothing was adapted from it; CC0-1.0)
-// Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_008e0000_o2.cpp:22380 resembles NiPoint3::operator= (not opened while drafting; nothing was adapted from it; CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed include/NiPoint3.h:54 resembles NiPoint3::operator= (not opened while drafting; nothing was adapted from it; CC0-1.0); NiPoint3 is in the included gamebryo/nimain/NiPoint3_2dfa60.h
+// Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_008e0000_o2.cpp:22380 resembles NiPoint3::operator= (not opened while drafting; nothing was adapted from it; CC0-1.0); NiPoint3 is in the included gamebryo/nimain/NiPoint3_2dfa60.h
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140260000_c_f2_mbstarrayheap-nipoint3copy-nipoint3.cpp:266 resembles BSTArray::ConstructDefaultItems (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140650000_6_o2.cpp:213 resembles BSTArray::ConstructItems (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140b70000_0_f5_mbsfixedstring-bsscraparray-bstarray.cpp:270 resembles BSTArray::DestructItems (not opened while drafting; nothing was adapted from it; CC0-1.0)
@@ -41,7 +41,8 @@
 // BSTArrayBase, IAllocatorFunctor, Allocate, Reallocate, Deallocate, _size, BSTArrayHeapAllocator, BSScrapArrayAllocator, _allocator, _data, _capacity, BSTSmallArrayHeapAllocator, _local, BSTArray, ScrapHeap, a_num, a_elemSize, a_minNewSizeInItems, a_frontCopyCount, a_shiftCount, a_backCopyCount: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the merged array headers have no array with both a first size and an Add without a value
 // BSTSmartPointer, BSTSmartPointerIntrusiveRefCount, Acquire, Release, _ptr: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the merged smart pointer headers read the two pointers in the other order when one is assigned to another
 // BSTArrayAllocatorFunctor: EXE_RTTI
-// NiPoint3, x, y, z, a_x, a_y, a_z, BSTHashMap: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// BSTHashMap: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// NiPoint3: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through gamebryo/nimain/NiPoint3_2dfa60.h
 // BSIntrusiveRefCounted: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // BSIntrusiveRefCounted::_refCount: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // uiSize, uiFree, uiLastFree: SIBLING(fo4-private@1b765c70, author-permission); as in the merged bscore/BSTScatterTable.h
@@ -64,6 +65,8 @@
 // GetMessageType, GetRayValidatorAndNodeGeneratorForSegment, ShouldSplit, TrianglePathSegment, TrianglePathSplitData: GUESS(low)
 #pragma once
 
+#include "../../gamebryo/nimain/NiPoint3_2dfa60.h"
+
 extern "C" long _InterlockedIncrement(long* a_addend);  // intrinsic: adds one across threads
 extern "C" long _InterlockedDecrement(long* a_addend);  // intrinsic: takes one off across threads
 
@@ -84,27 +87,6 @@ struct IPathSmootherRayCast;
 struct IPathingNodeGenerator;
 struct ISmoothingRayValidator;
 
-// A point or a direction in the world.
-// RULE-EXCEPTION: R1, partial view; the whole class is in gamebryo/nimain/NiPoint3_8fcd50.h.
-struct NiPoint3
-{
-    NiPoint3(float a_x, float a_y, float a_z) : x(a_x), y(a_y), z(a_z) {}
-    // Copies the three floats one by one.
-    NiPoint3(const NiPoint3& a_rhs) : x(a_rhs.x), y(a_rhs.y), z(a_rhs.z) {}
-
-    // Copies the three floats one by one.
-    NiPoint3& operator=(const NiPoint3& a_rhs)
-    {
-        x = a_rhs.x;
-        y = a_rhs.y;
-        z = a_rhs.z;
-        return *this;
-    }
-
-    float x;  // 00
-    float y;  // 04
-    float z;  // 08
-};
 static_assert(sizeof(NiPoint3) == 0xC, "NiPoint3 size");
 
 // Counts the owners of an object.

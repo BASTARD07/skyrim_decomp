@@ -1,9 +1,12 @@
 // Source exposure: mixed (community declarations; CrashLogger PDB names; the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing; names as labelled in the header
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// DialogueMenu: EXE_RTTI
+// DialogueMenu, BSUIMessageData: EXE_RTTI
+// BSUIMessageData::str, BSUIMessageData::fixedStr, BSUIMessageData::Data, BSUIMessageData::Data::p, BSUIMessageData::data, BSUIMessageData::Data::b: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// DialogueMenu::SetSpeakerName, a_data: GUESS(low); after the movie function that it calls
+// BSString: only named here
 // MenuOpenCloseEvent, MenuOpenCloseEvent::menuName, MenuOpenCloseEvent::opening, BSEventNotifyControl, BSEventNotifyControl::kContinue: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// DialogueVisibilityData, DialogueVisibilityData::unk10, DialogueVisibilityData::name, DialogueVisibilityData::visible, MessageDataFactory, MessageDataFactory::Create, Object5f0a50, Object5f0a50::Slot4F, Owner31df408, Owner31df408::Get, g_owner31df408, g_flag32563f9, Function98e5a0: GUESS(low)
+// MessageDataFactory, MessageDataFactory::Create, Object5f0a50, Object5f0a50::Slot4F, Owner31df408, Owner31df408::Get, g_owner31df408, g_flag32563f9, Function98e5a0: GUESS(low)
 // DialogueMenu::ProcessEvent: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // BSFixedString, UIMessage, UI_MESSAGE_TYPE, UI_MESSAGE_RESULTS, InterfaceStrings, UIMessageQueue, UI, ControlMap, MenuEventHandler, MenuControls, IMenu: from the shared header UIMessage.h, labelled there
 #pragma once
@@ -21,18 +24,28 @@ struct MenuOpenCloseEvent
     bool          opening;   // 08
 };
 
-class DialogueVisibilityData : public IUIMessageData
+class BSString;
+
+// A payload with a text, a pooled name and one plain value.
+class BSUIMessageData : public IUIMessageData
 {
 public:
-    std::uint64_t unk10;    // 10
-    BSFixedString name;     // 18
-    bool          visible;  // 20
+    union Data
+    {
+        bool  b;
+        void* p;
+    };
+
+    BSString*     str;       // 10
+    BSFixedString fixedStr;  // 18
+    Data          data;      // 20
 };
-static_assert(offsetof(DialogueVisibilityData, visible) == 0x20, "DialogueVisibilityData::visible offset");
+static_assert(offsetof(BSUIMessageData, data) == 0x20, "BSUIMessageData::data offset");
+static_assert(sizeof(BSUIMessageData) == 0x28, "BSUIMessageData size");
 
 namespace MessageDataFactory
 {
-    DialogueVisibilityData* Create(const BSFixedString& a_name);  // callee at 0x62e6a0, declared only
+    BSUIMessageData* Create(const BSFixedString& a_name);  // callee at 0x62e6a0, declared only
 }
 
 class Object5f0a50
@@ -64,8 +77,10 @@ extern bool          g_flag32563f9;
 
 void Function98e5a0();  // callee at 0x98e5a0, declared only
 
-class DialogueMenu
+class DialogueMenu : public IMenu
 {
 public:
+    void SetSpeakerName(const BSUIMessageData* a_data);  // compared: 0x92b7f0
+
     BSEventNotifyControl ProcessEvent(const MenuOpenCloseEvent* a_event, void* a_eventSource);  // compared: 0x92ad40
 };

@@ -2,11 +2,12 @@
 // Code origin: reconstructed from the pinned image listing with adapted helper bodies as listed under Adapted bodies.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Labels: v2
-// NiRefObject, DeleteThis, ShadowSceneNode, NiLight, NiDirectionalLight, BSLight, NiPoint3, NiColor, NiPointer: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views that skip the bases between them and NiRefObject, offsets from the image
+// ShadowSceneNode, NiLight, NiDirectionalLight, BSLight, NiPoint3, NiColor: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views that skip the bases between them and NiRefObject, offsets from the image
+// NiRefObject: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through declarations/NiRefObject.h
+// NiPointer: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through gamebryo/nimain/NiPointer_194880.h
 // x, y, z, red, green, blue, ambient, diffuse, radius, fade, light, sunLight, flags: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // activeLights, ShadowSceneNode::GetActiveLightAt: CRASHLOGGER_PDB(59818@2026.10.24); the body is the one of the merged unit bsshader/ShadowSceneNode.cpp
 // BSTArray, BSTArrayIterator, begin, end: SIBLING(fo4-private@1b765c70, author-permission) STANDIN
-// m_pObject: SIBLING(momusdigital/f3_decomp@f5bac1b5, CC0-1.0)
 // ShadowSceneNode::GetDominantLightPosition, a_point, a_normal, a_position, a_index: GUESS(low); roles read from the listing and the one caller
 // NiPoint3::{Unitize, operators}, Max, Min, pBuffer, iAllocSize, iSize, pCurrent, worldTranslate: GUESS(low)
 // g_zeroPoint331c458: GUESS(low); the name most merged units give this global
@@ -44,22 +45,15 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1403b0000_4_o2.cpp:54 resembles BSTArray::begin (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141600000_b_f4.cpp:106 resembles BSTArray::end (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // kHidden: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// refCount, worldDir: GUESS(low)
+// worldDir: GUESS(low)
 #pragma once
 
 #include <cmath>
 #include <cstddef>
 #include <cstdint>
+#include "../declarations/NiRefObject.h"
+#include "../gamebryo/nimain/NiPointer_194880.h"
 
-class NiRefObject
-{
-public:
-    virtual ~NiRefObject();  // 00
-    virtual void DeleteThis();  // 01
-
-    std::uint32_t refCount;  // 08
-    std::uint32_t unk0C;  // 0C
-};
 static_assert(sizeof(NiRefObject) == 0x10, "NiRefObject size");
 
 inline float Max(float a_lhs, float a_rhs) { return a_lhs > a_rhs ? a_lhs : a_rhs; }
@@ -163,14 +157,6 @@ public:
     NiLight* light;  // 48
 };
 static_assert(offsetof(BSLight, light) == 0x48, "BSLight::light offset");
-
-template <class T>
-class NiPointer
-{
-public:
-    operator T*() const { return m_pObject; }
-    T* m_pObject;
-};
 
 template <class T>
 class BSTArrayIterator

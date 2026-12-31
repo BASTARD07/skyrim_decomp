@@ -27,7 +27,7 @@
           "/Ireconstruction",
           "/showIncludes"
         ],
-        "object_sha256": "8010428d9279b7e2378d4d074615be5668d40ea965ab58e13b5f8a4acbd52ef3",
+        "object_sha256": "718a65ee6c219fdc2fa9161f2471beef74b5d8c1c200a4e162d0567ed67ecc3a",
         "opened_equals_closure": true,
         "repository_files_opened": [
           "reconstruction/bscore/BSFixedString.h",
@@ -38,14 +38,16 @@
           "reconstruction/bscore/BSTScatterTableKernel_12b7770.h",
           "reconstruction/bscore/MemoryManager.h",
           "reconstruction/bshavok/hkReferencedObject_aa26b0.h",
+          "reconstruction/declarations/BSTEventSink.h",
           "reconstruction/gamebryo/nianimation/BShkbAnimationGraph_bcfbf0.cpp",
-          "reconstruction/gamebryo/nianimation/BShkbAnimationGraph_bcfbf0.h"
+          "reconstruction/gamebryo/nianimation/BShkbAnimationGraph_bcfbf0.h",
+          "reconstruction/leaves/BSTEventSource.h"
         ]
       }
     }
   },
   "ci_confirmation": {
-    "base_sha": "d7df7ed8588540f0d400b8573ae39ade0c69cfb5",
+    "base_sha": "58512feb7ad753f37814e6e3e0fcda58a853d7ff",
     "build_id": "sse-steam-1-7-104",
     "compiler_pins_sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf",
     "conclusion": "success",
@@ -56,7 +58,7 @@
       "machine": "maintainer-mac",
       "os": "macos"
     },
-    "head_sha": "603dc64884a984681aaf4f80682038a764ee3ee6",
+    "head_sha": "736da2c0c1a627e5d7401b9e79c386e8a48d0815",
     "host_id": "github-windows-native",
     "job": "hash",
     "kind": "pr-check-hash",
@@ -69,10 +71,10 @@
     "recipe_sha256": "b1119bb6d7e96bcd776dd4e4ac598fb74441d25e055ecd1c733a71482655bcfc",
     "result": "hash-match",
     "run_attempt": 1,
-    "run_id": 52586022037,
+    "run_id": 52954867428,
     "rva": "0xbcfbf0",
     "schema": 2,
-    "source_sha256": "2466bd8d26f6e938f80f17f569144119c79ed9a8a1dc403ec2af7c57021731eb",
+    "source_sha256": "2afef1b5dd2296c69290a9df9d50b952f9a060825acc2d5bdbd4b91e70f89c0e",
     "status": "pass",
     "symbols": [
       "?Functionbcfbf0@BShkbAnimationGraph@@QEAA_NAEBV?$BSScrapArray@VBSFixedString@@@@PEAX@Z"
@@ -108,7 +110,7 @@
         "candidate": {
           "code_section_sha256": "2ef677dc884103520b76b67b97fb65374c2bb628fece5c4744069fb587810b97",
           "code_sections": 5,
-          "object_sha256": "8010428d9279b7e2378d4d074615be5668d40ea965ab58e13b5f8a4acbd52ef3"
+          "object_sha256": "718a65ee6c219fdc2fa9161f2471beef74b5d8c1c200a4e162d0567ed67ecc3a"
         },
         "comparator": {
           "source_sha256": "6bf71d89b21ea1da2659302269501becec45984942f017f52a1b71d339d08e46",
@@ -208,7 +210,7 @@
         "result": "pass",
         "source": {
           "path": "reconstruction/gamebryo/nianimation/BShkbAnimationGraph_bcfbf0.cpp",
-          "source_revision": "2466bd8d26f6e938f80f17f569144119c79ed9a8a1dc403ec2af7c57021731eb"
+          "source_revision": "2afef1b5dd2296c69290a9df9d50b952f9a060825acc2d5bdbd4b91e70f89c0e"
         },
         "symbol_map_sha256": "305f637e25bcfd2c1ba28ab18d3bb56274c6bfda564b5e217d4df07634d8f1ea",
         "target": {
@@ -221,7 +223,7 @@
   ],
   "source": {
     "compiled": "reconstruction/gamebryo/nianimation/BShkbAnimationGraph_bcfbf0.cpp",
-    "digest": "2466bd8d26f6e938f80f17f569144119c79ed9a8a1dc403ec2af7c57021731eb",
+    "digest": "2afef1b5dd2296c69290a9df9d50b952f9a060825acc2d5bdbd4b91e70f89c0e",
     "digest_method": "tu-sha256-v2",
     "translation_unit": [
       "reconstruction/bscore/BSFixedString.h",
@@ -232,8 +234,10 @@
       "reconstruction/bscore/BSTScatterTableKernel_12b7770.h",
       "reconstruction/bscore/MemoryManager.h",
       "reconstruction/bshavok/hkReferencedObject_aa26b0.h",
+      "reconstruction/declarations/BSTEventSink.h",
       "reconstruction/gamebryo/nianimation/BShkbAnimationGraph_bcfbf0.cpp",
-      "reconstruction/gamebryo/nianimation/BShkbAnimationGraph_bcfbf0.h"
+      "reconstruction/gamebryo/nianimation/BShkbAnimationGraph_bcfbf0.h",
+      "reconstruction/leaves/BSTEventSource.h"
     ]
   },
   "submitter": "alphatech-development",

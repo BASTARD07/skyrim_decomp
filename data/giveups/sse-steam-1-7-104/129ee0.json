@@ -17,6 +17,22 @@
       "best_code": {
         "kind": "none"
       }
+    },
+    {
+      "category": "register-schedule",
+      "tried": [
+        "Shared callback nodes, count and list caching, equality termination, owner search with a break and pointer result tests."
+      ],
+      "still_differs": "Equality termination keeps the indexed access but differs in the bound and chain exit conditions.",
+      "suspected_cause": "Loop strength reduction on an unsigned upper bound.",
+      "best_similarity": 86.57,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
     }
   ]
 }

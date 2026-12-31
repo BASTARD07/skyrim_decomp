@@ -27,7 +27,7 @@
           "/Ireconstruction",
           "/showIncludes"
         ],
-        "object_sha256": "e637db6df37e308a465cc26ba643745cf4cde0464a2fccea6f5906827473fbfe",
+        "object_sha256": "757e9865fbff1cd6b4e8e8a1e8e3f6b09f6710cfdb8193c04f49bd89235df213",
         "opened_equals_closure": true,
         "repository_files_opened": [
           "reconstruction/bscore/BSTArray_ce0a20.h",
@@ -37,6 +37,8 @@
           "reconstruction/skyrim/ai/BSPointerHandleManagerInterface.h",
           "reconstruction/skyrim/magic/IsSpellTypeTargetFunctor_5d4520.cpp",
           "reconstruction/skyrim/magic/IsSpellTypeTargetFunctor_5d4520.h",
+          "reconstruction/skyrim_shared/forms/BaseFormComponent.h",
+          "reconstruction/skyrim_shared/forms/TESForm.h",
           "reconstruction/skyrim_shared/magic/Effect_153790.h",
           "reconstruction/skyrim_shared/magic/SpellItem_155380.h"
         ]
@@ -44,7 +46,7 @@
     }
   },
   "ci_confirmation": {
-    "base_sha": "86f4c20465e91fdcb7331d135009e5591b2dcd25",
+    "base_sha": "58512feb7ad753f37814e6e3e0fcda58a853d7ff",
     "build_id": "sse-steam-1-7-104",
     "compiler_pins_sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf",
     "conclusion": "success",
@@ -55,7 +57,7 @@
       "machine": "maintainer-mac",
       "os": "macos"
     },
-    "head_sha": "6776bbe08b5fca90c8b0b54e0572b51802a1f7a7",
+    "head_sha": "736da2c0c1a627e5d7401b9e79c386e8a48d0815",
     "host_id": "github-windows-native",
     "job": "hash",
     "kind": "pr-check-hash",
@@ -68,10 +70,10 @@
     "recipe_sha256": "b1119bb6d7e96bcd776dd4e4ac598fb74441d25e055ecd1c733a71482655bcfc",
     "result": "hash-match",
     "run_attempt": 1,
-    "run_id": 52597302151,
+    "run_id": 52954867428,
     "rva": "0x5d4520",
     "schema": 2,
-    "source_sha256": "064ecca290786d4e7f4db3ded14b81a1e3ac813bc33826d8c6a642a61b5841ab",
+    "source_sha256": "070eb5e273117c2591da6824a9272b6fc271ffba905ec40b4fcca21032835c12",
     "status": "pass",
     "symbols": [
       "?Accept@IsSpellTypeTargetFunctor@@UEAA?AW4ForEachResult@BSContainer@@PEAVActiveEffect@@@Z"
@@ -107,7 +109,7 @@
         "candidate": {
           "code_section_sha256": "9600783e2a51ce9694620249d320d3692a0fced220bbe60ec9e4c3cd08960cd4",
           "code_sections": 1,
-          "object_sha256": "e637db6df37e308a465cc26ba643745cf4cde0464a2fccea6f5906827473fbfe"
+          "object_sha256": "757e9865fbff1cd6b4e8e8a1e8e3f6b09f6710cfdb8193c04f49bd89235df213"
         },
         "comparator": {
           "source_sha256": "6bf71d89b21ea1da2659302269501becec45984942f017f52a1b71d339d08e46",
@@ -169,7 +171,7 @@
         "result": "pass",
         "source": {
           "path": "reconstruction/skyrim/magic/IsSpellTypeTargetFunctor_5d4520.cpp",
-          "source_revision": "064ecca290786d4e7f4db3ded14b81a1e3ac813bc33826d8c6a642a61b5841ab"
+          "source_revision": "070eb5e273117c2591da6824a9272b6fc271ffba905ec40b4fcca21032835c12"
         },
         "symbol_map_sha256": "298d302f2a7f8da5b3fd712a5ac134646d15825122e67872081d2a94b463fd33",
         "target": {
@@ -182,7 +184,7 @@
   ],
   "source": {
     "compiled": "reconstruction/skyrim/magic/IsSpellTypeTargetFunctor_5d4520.cpp",
-    "digest": "064ecca290786d4e7f4db3ded14b81a1e3ac813bc33826d8c6a642a61b5841ab",
+    "digest": "070eb5e273117c2591da6824a9272b6fc271ffba905ec40b4fcca21032835c12",
     "digest_method": "tu-sha256-v2",
     "translation_unit": [
       "reconstruction/bscore/BSTArray_ce0a20.h",
@@ -192,6 +194,8 @@
       "reconstruction/skyrim/ai/BSPointerHandleManagerInterface.h",
       "reconstruction/skyrim/magic/IsSpellTypeTargetFunctor_5d4520.cpp",
       "reconstruction/skyrim/magic/IsSpellTypeTargetFunctor_5d4520.h",
+      "reconstruction/skyrim_shared/forms/BaseFormComponent.h",
+      "reconstruction/skyrim_shared/forms/TESForm.h",
       "reconstruction/skyrim_shared/magic/Effect_153790.h",
       "reconstruction/skyrim_shared/magic/SpellItem_155380.h"
     ]

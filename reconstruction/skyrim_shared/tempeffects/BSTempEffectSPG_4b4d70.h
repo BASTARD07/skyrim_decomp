@@ -1,26 +1,32 @@
-// Source exposure: mixed (Fallout 4 sibling decompilation; community declarations; CrashLogger PDB names; the pinned image listing).
+// Source exposure: mixed (Fallout 4 sibling decompilation; community declarations; CrashLogger PDB names; the pinned image listing, RTTI).
 // Code origin: the body is adapted from the Fallout 4 decompilation; layout, offsets and callees come from the pinned image listing.
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140730000_7_o2_mbstarrayheap.cpp:80
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// BSTempEffectSPG, NiAVObject, NiNode, BGSShaderParticleGeometryData, Sky, PlayerCharacter, TESObjectCELL, NiCamera: EXE_RTTI
+// BSTempEffectSPG, NiAVObject, NiNode, BGSShaderParticleGeometryData, Sky, TESObjectCELL, NiCamera: EXE_RTTI
 // BSTempEffectSPG::Update: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// BSTempEffectSPG::data, BSTempEffectSPG::spg3D, NiAVObject::parent, NiNode::AttachChild, a_child, a_firstAvail, NiNode::children, NiTObjectArray, PlayerCharacter::parentCell: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// BSTempEffectSPG::data, BSTempEffectSPG::spg3D, NiAVObject::parent, NiNode::AttachChild, a_child, a_firstAvail, NiNode::children, NiTObjectArray: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // BSTempEffectSPG::KeepVisible: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // BGSShaderParticleGeometryData::GetValue, BGSShaderParticleGeometryData::kParticleCount, BGSShaderParticleGeometryData::kAlpha: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // BGSShaderParticleGeometryData::unk00, BGSShaderParticleGeometryData::values, NiTObjectArray::vtable, NiTObjectArray::data, NiTObjectArray::capacity, NiTObjectArray::freeIndex, NiTObjectArray::size, NiTObjectArray::GetAt, a_index: GUESS(low)
-// NiAVObject::Slot25 to NiAVObject::Slot34, NiAVObject::unk10, NiAVObject::unk38, NiAVObject::localTranslate, NiAVObject::unk78, PlayerCharacter::unk00: GUESS(low)
-// NiPoint3, NiPoint3::x, NiPoint3::y, NiPoint3::z: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// NiAVObject::Slot25 to NiAVObject::Slot34, NiAVObject::unk10, NiAVObject::unk38, NiAVObject::localTranslate, NiAVObject::unk78: GUESS(low)
 // NiObjectPointer, NiObjectPointer::ptr, NiObjectPointer::get: GUESS(low)
 // TESObjectCELL::GetCell3D: CRASHLOGGER_PDB(59818@2026.10.24)
 // Sky::GetInstance: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
-// Sky::unk000, Sky::unk194, g_precipitationWindMult209e560, g_player3230778, SceneHolder3230740, SceneHolder3230740::unk000, SceneHolder3230740::camera, g_sceneHolder3230740: GUESS(low)
-// BSTempEffect, NiObject: from skyrim_shared/tempeffects/BSTempEffect.h, labelled there
+// Sky::unk000, Sky::unk194, g_precipitationWindMult209e560, SceneHolder3230740, SceneHolder3230740::unk000, SceneHolder3230740::camera, g_sceneHolder3230740: GUESS(low)
 // BSTempEffectSPG::totalFadeTime, BSTempEffectSPG::fadeTime, BSTempEffectSPG::fadeIn, BGSShaderParticleGeometryData::UpdateShaderGeometry_2a0440, SettingValue, SettingValue::f, SettingValue::u, a_key, a_geometry, a_camera, a_particleCount, a_alpha, a_windSpeed, a_windAngle, NiAVObject::Update_ee0930, Sky::kWindActive: GUESS(low); our own names; where the Fallout 4 source has a counterpart it is spelled differently
 // NiUpdateData, NiUpdateData::time, NiUpdateData::flags, a_data, Sky::flags, Sky::windSpeed, Sky::windAngle: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // a_delta: GUESS(low); our own names; CommonLibSSE-NG spells the counterpart differently or has none
-// Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_008e0000_o2.cpp:22380 resembles NiPoint3::operator= (found by the origin check after drafting; nothing was adapted from it; CC0-1.0)
-// Sibling source: momusdigital/f4_decomp@ac7151ed include/NiPoint3.h:54 resembles NiPoint3::operator= (found by the origin check after drafting; nothing was adapted from it; CC0-1.0)
+// Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_008e0000_o2.cpp:22380 resembles NiPoint3::operator= (found by the origin check after drafting; nothing was adapted from it; CC0-1.0). The compiled body comes from gamebryo/nimain/NiPoint3_f23b90.h.
+// Sibling source: momusdigital/f4_decomp@ac7151ed include/NiPoint3.h:54 resembles NiPoint3::operator= (found by the origin check after drafting; nothing was adapted from it; CC0-1.0). The compiled body comes from gamebryo/nimain/NiPoint3_f23b90.h.
+// TESObjectREFR::parentCell: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through skyrim_shared/refs/TESObjectREFR_2e6f30.h
+// NiPoint3: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the name this unit was drafted with; declared in the included gamebryo/nimain/NiPoint3_f23b90.h, which names its own source
+// NiPoint3: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); through gamebryo/nimain/NiPoint3_f23b90.h
+// g_player3230778: GUESS(low); through skyrim_shared/actors/PlayerCharacter_741580.h
+// PlayerCharacter: EXE_RTTI; through skyrim_shared/actors/PlayerCharacter_741580.h
+// BSTempEffect, NiObject: from skyrim_shared/tempeffects/BSTempEffect.h, labelled there
 #pragma once
+
+#include "../actors/PlayerCharacter_741580.h"
 
 #include <cstddef>
 #include <cstdint>
@@ -28,21 +34,6 @@
 #include "BSTempEffect.h"
 
 class NiNode;
-
-struct NiPoint3
-{
-    NiPoint3& operator=(const NiPoint3& a_rhs)
-    {
-        x = a_rhs.x;
-        y = a_rhs.y;
-        z = a_rhs.z;
-        return *this;
-    }
-
-    float x;  // 00
-    float y;  // 04
-    float z;  // 08
-};
 
 struct NiUpdateData
 {
@@ -149,16 +140,7 @@ public:
     NiNode* GetCell3D() const;  // callee at 0x2be360, declared only
 };
 
-// Partial view: only the cell.
-class PlayerCharacter
-{
-public:
-    std::uint8_t   unk00[0x60];  // 00
-    TESObjectCELL* parentCell;   // 60
-};
 static_assert(offsetof(PlayerCharacter, parentCell) == 0x60, "PlayerCharacter::parentCell offset");
-
-extern PlayerCharacter* g_player3230778;
 
 // guess: holds what the world is drawn with
 class SceneHolder3230740

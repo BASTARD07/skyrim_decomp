@@ -20,7 +20,7 @@ void BSPlayerDistanceCheckController::Update(float)
     }
 
     const NiPoint3& from = object->world.translate;
-    const NiPoint3& to = g_player3230778->location;
+    const NiPoint3& to = g_player3230778->data.location;
     const float     x = to.x - from.x;
     const float     y = to.y - from.y;
     const float     z = to.z - from.z;

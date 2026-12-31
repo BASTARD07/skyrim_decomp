@@ -3,7 +3,8 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140d80000_9_o2.cpp:37
 // TESForm, Actor, TESObjectCELL, TESWorldSpace: EXE_RTTI; the bases of Actor are left out and only the members used here are declared
-// Actor::GetHeading, Actor::GetWorldspace, Actor::parentCell, Actor::extraList, Actor::currentProcess, AIProcess, TESPackage, OBJ_REFR, OBJ_REFR::angle, OBJ_REFR::location, Actor::data, NiPoint3, NiPoint3::x, NiPoint3::y, NiPoint3::z, a_ignoreRaceSettings, OBJ_REFR::objectReference, a_position, a_cell, a_location, a_angle: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// Actor::GetHeading, Actor::GetWorldspace, Actor::parentCell, Actor::extraList, Actor::currentProcess, AIProcess, TESPackage, OBJ_REFR, OBJ_REFR::angle, OBJ_REFR::location, Actor::data, a_ignoreRaceSettings, OBJ_REFR::objectReference, a_position, a_cell, a_location, a_angle: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// NiPoint3: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through gamebryo/nimain/NiPoint3_2dfa60.h
 // Actor::Function303ba0, AIProcess::GetPackageThatIsRunning: CRASHLOGGER_PDB(59818@2026.10.24); the return type and the arguments are read from the callees
 // Actor::Function686fa0, Actor::MoveToPosition6845f0, Actor::Slot01 to Actor::SlotA3, ExtraDataList::Function169a90, ExtraDataList::Function164c50, WORLD_LOCATION, a_heading, a_pitch, a_worldspace, a_first, a_second, a_third: GUESS(low)
 // BSExtraData: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
@@ -17,19 +18,13 @@
 
 #include <cstddef>
 #include <cstdint>
+#include "../../gamebryo/nimain/NiPoint3_2dfa60.h"
 
 class TESForm;
 class TESObjectCELL;
 class TESPackage;
 class TESWorldSpace;
 struct WORLD_LOCATION;
-
-struct NiPoint3
-{
-    float x;  // 00
-    float y;  // 04
-    float z;  // 08
-};
 
 struct OBJ_REFR
 {

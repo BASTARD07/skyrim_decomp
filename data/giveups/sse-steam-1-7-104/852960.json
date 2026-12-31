@@ -18,6 +18,22 @@
       "best_code": {
         "kind": "none"
       }
+    },
+    {
+      "category": "control-flow",
+      "tried": [
+        "about 55 forms: lookup with one exit, helper with a default, flag class"
+      ],
+      "still_differs": "the zero for the flags is made before the handle is read; matches only with a selection that never matters; about 6% of the instructions",
+      "suspected_cause": "lookup helper",
+      "best_similarity": 94.0,
+      "similarity_basis": "share of equal instructions in a local variant checker",
+      "model": "claude-code",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
     }
   ]
 }

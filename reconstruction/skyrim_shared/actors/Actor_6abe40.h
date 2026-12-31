@@ -3,7 +3,8 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Adapted bodies: TESObjectREFR::AsActor from the merged skyrim_shared/refs/TESObjectREFR_6b2000.h; Actor::UpdateMountDismountState from Actor::Function686420 in the merged skyrim_shared/actors/Actor_686420.cpp; Actor::QueryCollisionFilter follows the merged skyrim_shared/actors/Actor_6a4a10.h
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1401f0000_b_f4.cpp:275 resembles TESObjectREFR::AsActor (not opened while drafting; nothing was adapted from it; CC0-1.0)
-// TESForm, TESObjectREFR, Actor, PlayerCharacter, IAnimationGraphManagerHolder, MagicTarget, ActorValueOwner, ActorState, ExtraDataList, AIProcess, bhkCharacterController, NiAVObject, TESRace, TESPackage, Setting: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views, only what the function uses is declared
+// TESForm, TESObjectREFR, Actor, PlayerCharacter, MagicTarget, ActorValueOwner, ActorState, ExtraDataList, AIProcess, bhkCharacterController, NiAVObject, TESRace, TESPackage, Setting: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views, only what the function uses is declared
+// IAnimationGraphManagerHolder: EXE_RTTI STANDIN; through gamebryo/nianimation/IAnimationGraphManagerHolder_194880.h
 // ActorMover, PackageLocation, PackageTarget, RefrInteraction, MountInteraction: STANDIN CRASHLOGGER_PDB(59818@2026.10.24); partial views
 // EventSink_6abe40, CollisionFilter_6abe40: GUESS(low) STANDIN; partial views
 // TESForm::formType, TESObjectREFR::extraList, TESObjectREFR::Get3D2, Actor::currentProcess, Actor::race, Actor::boolFlags, Actor::PutCreatedPackage, Actor::InitiateGetUpPackage, AIProcess::processLevel, ActorState::ActorState1, ActorState::ActorState1::sitSleepState, ActorState::actorState1, ActorState::actorState2, MagicTarget::flags, PackageTarget::target, PackageTarget::value, TESPackage::packTarg, bhkCharacterController::GetCollisionFilterInfo, NiAVObject::SetCollisionLayerAndGroup, Setting::name, a_package, a_tempPackage, a_createdPackage, a_collisionLayer, a_group, a_mount: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
@@ -26,6 +27,7 @@
 #include "bscore/MemoryManager.h"
 #include "generated/crashlogger_pdb/types/PACKAGE_PROCEDURE_TYPE_ba5a54aa.h"
 #include "skyrim_shared/refs/BSPointerHandle_7ec1f0.h"
+#include "../../gamebryo/nianimation/IAnimationGraphManagerHolder_194880.h"
 
 class Actor;
 class TESObjectREFR;
@@ -233,12 +235,6 @@ class EventSink_6abe40
 {
 public:
     virtual ~EventSink_6abe40();  // 00
-};
-
-class IAnimationGraphManagerHolder
-{
-public:
-    virtual ~IAnimationGraphManagerHolder();  // 00
 };
 
 // An object placed in the world.

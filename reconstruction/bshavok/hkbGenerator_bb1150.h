@@ -6,6 +6,8 @@
 // indexOfActivationBinding, needsValueAtActivation, bindings, bindingPath, arrayElementSize, memberOffset, arrayElementOffset, variableIndex, bitIndex, bindingMode, memberType, Binding::flags, cacheBindables: CRASHLOGGER_PDB(59818@2026.10.24)
 // a_context, retargetingSkeletonMappers, animationSkeleton, ragdollToAnimationSkeletonMapper, animationToRagdollSkeletonMapper, animationBindingSet, data, unscaledAnimationSkeleton, mirroredSkeleton, characterPropertyIdMap, criticalSection, hkbAttachmentManager, hkbBehaviorGraph, hkbBehaviorGraphData, hkbEventQueue, hkbGeneratorOutputListener, hkbProjectData, hkbRagdollDriver, nearbyCharacters, currentLOD, numTracksInLOD, ragdollDriver, characterControllerDriver, footIkDriver, handIkDriver, setup, behaviorGraph, projectData, raycastInterface, world, eventQueue, worldFromModel, poseLocal, numPoseLocal, deleteWorldFromModel, deletePoseLocal, character, behavior, nodeToIndexMap, sharedEventQueue, hkaDefaultAnimationControlMapperData, generatorOutputListener, eventTriggeredTransition, attachmentManager, animationCache, flags, Unk_03, Unk_04, variableBindingSet, cachedBindables, areBindablesCached, kDefault, kTemplate, kClone, kShareable, kActiveOnly, kGeneratorsOnly, kIgnoreReferencedBehaviour, Activate, Update, Unk_06, Deactivate, Unk_08, Unk_0A, Unk_0B, Unk_0C, Unk_0D, Unk_0E, Unk_0F, Unk_10, Unk_11, Unk_12, Unk_13, Unk_14, Unk_15, Unk_16, userData, id, cloneState, Generate, Unk_18, UpdateSync, Unk_1A, Unk_1B, hkbNode::name, hkbCharacter::name: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // hkbGeneratorOutput: CRASHLOGGER_PDB(59818@2026.10.24)
+// activateAndSyncVariableBindings, updateBindings: CRASHLOGGER_PDB(59818@2026.10.24)
+// a_fromMembers, a_toVariable, a_object: GUESS(low)
 // TrackIndex, kWorldFromModel, kExtractedMotion, kPose, a_infoOut, hkbNodeInfo: GUESS(low)
 // ChildInfo, ChildrenInfo, TrackHeader, Tracks, capacity, numData, dataOffset, elementSizeBytes, onFraction, numBytes, numTracks: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); names only
 // GetChildren, CachedBindable, node, children, bindable, unk08, unk0A, a_flags, a_children, a_activeChildrenOutput, a_output, a_bindable, tracks, unk0C, unk18, unk23, headers, type, enable, Unk_17, hkbModifier::Unk_18: GUESS(low)
@@ -15,6 +17,7 @@
 #include <cstdint>
 
 #include "hkArray.h"
+#include "hkBool.h"
 #include "hkQsTransform.h"
 #include "hkReferencedObject.h"
 #include "hkaSkeleton_bf2d40.h"
@@ -30,6 +33,12 @@ class hkbNode;
 class hkbProjectData;
 class hkbRagdollDriver;
 class hkbVariableBindingSet;
+class hkpWorld;
+class hkpWorldObject;
+struct hkContainerHeapAllocator;
+// ContainerArray.h declares the template; it cannot be included beside the allocator that some units of this header bring.
+template <class T, class Allocator, class Word>
+struct ContainerArray;
 
 class hkbCharacterSetup : public hkReferencedObject
 {
@@ -53,7 +62,9 @@ class hkbCharacter : public hkReferencedObject
 public:
     ~hkbCharacter() override;  // 00
 
-    virtual void Unk_03();  // 03
+    // guess: gathers the bodies of the world near a point.
+    virtual void Unk_03(const hkVector4& a_position, float a_distance, hkpWorld* a_world, ContainerArray<hkpWorldObject*, hkContainerHeapAllocator, std::uint64_t>& a_bodies,
+        std::int32_t a_filterInfo, bool a_excludeSelf, bool a_charactersOnly);  // 03
     virtual void Unk_04();  // 04
 
     hkArray<hkbCharacter*> nearbyCharacters;           // 10
@@ -165,8 +176,12 @@ public:
     {
         hkbBindable* bindable;                  // 00
         std::int32_t indexOfActivationBinding;  // 08
-        bool         needsValueAtActivation;    // 0C
+        hkBool       needsValueAtActivation;    // 0C
     };
+
+    void cacheBindables();  // callee at 0xadbb40, which main records as hkbNode::cacheBindables
+    // Brings the members that variables are bound to in line with the graph; guess: a_fromMembers copies the other way.
+    int activateAndSyncVariableBindings(const hkbContext& a_context, bool a_fromMembers);  // compared: 0xadba30; CrashLogger lists it under hkbGenerator
 
     hkbVariableBindingSet*  variableBindingSet;  // 10
     hkArray<CachedBindable> cachedBindables;     // 18
@@ -255,6 +270,8 @@ static_assert(sizeof(hkbModifier) == 0x50, "hkbModifier size");
 class hkbVariableBindingSet : public hkReferencedObject
 {
 public:
+    void updateBindings(const hkbContext& a_context, bool a_toVariable, void* a_object);  // callee at 0xaff450
+
     struct Binding
     {
         const char*   bindingPath;         // 00
@@ -277,7 +294,7 @@ public:
 
     hkArray<Binding> bindings;                  // 10
     std::int32_t     indexOfActivationBinding;  // 20
-    bool             needsValueAtActivation;    // 24
+    hkBool           needsValueAtActivation;    // 24
 };
 static_assert(sizeof(hkbVariableBindingSet::Binding) == 0x28, "Binding size");
 static_assert(sizeof(hkbVariableBindingSet) == 0x28, "hkbVariableBindingSet size");

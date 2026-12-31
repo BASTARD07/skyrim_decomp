@@ -2,11 +2,11 @@
 // Code origin: original reconstruction from the pinned image listing; the pick views follow the merged skyrim_shared/actors/Actor_74b910.h; the bodies named under "Adapted bodies" come from merged headers; names as labelled in the header.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Adapted bodies: WorldLock::WorldLock and WorldLock::~WorldLock from the merged bshavok/bhkRigidBody.h (MIT), with the constructor argument of the merged bshavok/bhkWorld_104ac30.h; ToHavok6a2830 and the pick view members Reset, SetTo and SetCollector from the merged skyrim_shared/actors/Actor_74b910.h.
-// Actor, TESObjectREFR, TESForm, TESObjectCELL, bhkCharacterController, hkpRayHitCollector, hkpClosestRayHitCollector, bhkWorld: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) EXE_RTTI
+// Actor, TESObjectREFR, TESObjectCELL, bhkCharacterController, hkpRayHitCollector, hkpClosestRayHitCollector, bhkWorld: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) EXE_RTTI
 // OBJ_REFR, hkpBroadPhase: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // ActorProcess6a2830: GUESS(low) STANDIN; partial view of ActorProcess
 // Actor::RequestLOS, ActorProcess6a2830::GetHeadNode: CRASHLOGGER_PDB(59818@2026.10.24)
-// sourceFiles, formFlags, formID, inGameFormFlags, formType, objectReference, angle, location, data, parentCell, Get3D2, currentProcess, dialogueItemTarget, currentCombatTarget: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// objectReference, angle, location, data, parentCell, Get3D2, currentProcess, dialogueItemTarget, currentCombatTarget: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // Actor::CalculateLOSLocation: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // LosLocation6a2830, kNone, kEyes, kHead, kTorso, kLowerBody: GUESS(low)
 // Function3ccaa0, GetEyeHeight685b30, Function687450, a_fromEyes: GUESS(low); as in the merged skyrim_shared/actors/Actor_785fe0.h
@@ -42,6 +42,7 @@
 // kLOS: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); a value of COL_LAYER there
 // g_detectionViewConeSetting, g_tes32303b8, g_player3230778, g_actor31df300, kWorldToHavok, kDegToRad, kFullTurn, kCellAttached, Slot*, unk*: GUESS(low)
 // NiAVObject, NiPoint3: from gamebryo/nimain/NiAVObject_fd90b0.h; BSHandleRefObject, BSPointerHandle, BSPointerHandleSmartPointer, HandleManager18ff80: from skyrim_shared/refs/BSPointerHandle_7ec1f0.h; Setting: from bsmain/Setting_675110.h; labelled there
+// TESForm: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); this class and the types declared with it are labelled in the included skyrim_shared/forms/TESForm.h
 #pragma once
 
 #include <cstddef>
@@ -52,6 +53,7 @@
 #include "bsmain/Setting_675110.h"
 #include "gamebryo/nimain/NiAVObject_fd90b0.h"
 #include "skyrim_shared/refs/BSPointerHandle_7ec1f0.h"
+#include "../forms/TESForm.h"
 
 class Actor;
 struct hkpCdBody;
@@ -349,30 +351,6 @@ inline std::int32_t GetBlockSize(std::int32_t a_numBytes)
     return (a_numBytes + 127) & ~127;
 }
 
-// Partial view of a form: the slots are named by number.
-class TESForm
-{
-public:
-    virtual ~TESForm();  // 00
-    virtual void Slot01(); virtual void Slot02(); virtual void Slot03(); virtual void Slot04(); virtual void Slot05(); virtual void Slot06();
-    virtual void Slot07(); virtual void Slot08(); virtual void Slot09(); virtual void Slot0A(); virtual void Slot0B(); virtual void Slot0C();
-    virtual void Slot0D(); virtual void Slot0E(); virtual void Slot0F(); virtual void Slot10(); virtual void Slot11(); virtual void Slot12();
-    virtual void Slot13(); virtual void Slot14(); virtual void Slot15(); virtual void Slot16(); virtual void Slot17(); virtual void Slot18();
-    virtual void Slot19(); virtual void Slot1A(); virtual void Slot1B(); virtual void Slot1C(); virtual void Slot1D(); virtual void Slot1E();
-    virtual void Slot1F(); virtual void Slot20(); virtual void Slot21(); virtual void Slot22(); virtual void Slot23(); virtual void Slot24();
-    virtual void Slot25(); virtual void Slot26(); virtual void Slot27(); virtual void Slot28(); virtual void Slot29(); virtual void Slot2A();
-    virtual void Slot2B(); virtual void Slot2C(); virtual void Slot2D(); virtual void Slot2E(); virtual void Slot2F(); virtual void Slot30();
-    virtual void Slot31(); virtual void Slot32(); virtual void Slot33(); virtual void Slot34(); virtual void Slot35(); virtual void Slot36();
-    virtual void Slot37(); virtual void Slot38(); virtual void Slot39(); virtual void Slot3A();
-
-    void*         sourceFiles;      // 08
-    std::uint32_t formFlags;        // 10
-    std::uint32_t formID;           // 14
-    std::uint16_t inGameFormFlags;  // 18
-    std::uint8_t  formType;         // 1A
-    std::uint8_t  unk1B;            // 1B
-    std::uint32_t unk1C;            // 1C
-};
 static_assert(sizeof(TESForm) == 0x20, "TESForm size");
 
 // The state of a cell whose references are in the world.

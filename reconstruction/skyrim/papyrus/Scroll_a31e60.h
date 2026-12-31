@@ -19,35 +19,7 @@
 #include <intrin.h>
 
 #include "../../bscore/MemoryManager.h"
-
-// An intrusive reference-counting pointer: it takes a reference on construction and deletes the object when it drops the last one.
-template <class T>
-class BSTSmartPointer
-{
-public:
-    // Adopts a_ptr and takes a reference on it.
-    explicit BSTSmartPointer(T* a_ptr) : ptr(a_ptr)
-    {
-        if (ptr) {
-            // the count is shared across threads
-            _InterlockedIncrement(&ptr->refCount);
-        }
-    }
-
-    // Drops the reference and deletes the object when it was the last one.
-    ~BSTSmartPointer()
-    {
-        T* const old = ptr;
-        if (old) {
-            // the count is shared across threads
-            if (_InterlockedDecrement(&old->refCount) == 0) {
-                delete old;
-            }
-        }
-    }
-
-    T* ptr;  // 00
-};
+#include "BSTSmartPointer_a31e60.h"
 
 class VM
 {

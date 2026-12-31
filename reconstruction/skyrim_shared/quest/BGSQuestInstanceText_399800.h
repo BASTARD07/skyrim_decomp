@@ -4,20 +4,22 @@
 // BGSQuestInstanceText, BGSQuestInstanceText::GetFullNameFormIDForAlias: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0) STANDIN; the names the merged BGSQuestInstanceText_399b70.h uses
 // TESForm, TESForm::formID, TESForm::formType, TESBoundObject, TESNPC, ACTOR_BASE_DATA and its members, TESActorBaseData, TESActorBaseData::actorData, TESActorBaseData::baseTemplateForm: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN; partial views with the members of the merged TESActorBaseData_1dca70.h
 // TESObjectREFR, TESObjectREFR::extraList, Actor, ExtraDataList, BaseExtraList, BaseExtraList::data, BaseExtraList::presence, PresenceBitfield, BSReadWriteLock, BSExtraData, ExtraDataList::extraData, ExtraDataList::lock: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN; partial views
-// TESQuest, TESQuest::CreateRefHandleByAliasID, BGSBaseAlias, BGSBaseAlias::aliasID, BGSBaseAlias::owningQuest, BGSLocation, BSFixedString, ObjectRefHandle: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN; partial views
+// TESQuest, TESQuest::CreateRefHandleByAliasID, BGSBaseAlias, BGSBaseAlias::aliasID, BGSBaseAlias::owningQuest, BGSLocation, ObjectRefHandle: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN; partial views
 // Actor::IsLeveled, TESActorBaseData::GetTemplateUseFlag, ExtraDataList::GetLeveledNPC, TESQuest::FindAliasData: CRASHLOGGER_PDB(59818@2026.10.24)
 // BGSBaseAlias::QType: SYMBOLS(tesv-2013-map); as in the merged bsscript/TESForm.h
 // TESActorBaseData::GetBaseTemplateForm, templateState: GUESS(low); the names of the merged TESActorBaseData_1dca70.h
-// g_refAliasTypeName31e0290, BSFixedString::value: GUESS(low); the names of the merged SingleRefAliasFunctionArguments_9ef1f0.h
+// g_refAliasTypeName31e0290: GUESS(low); the names of the merged SingleRefAliasFunctionArguments_9ef1f0.h
 // a_alias, a_quest, ExtraDataList::Function1696a0, TESObjectREFR::baseForm, Slot01, Slot02, kNpcFormType, kTemplateUseBaseData, unk*: GUESS(low)
 // RefPtr17ebe0: GUESS(low); a local name for the shared smart pointer
 // BSHandleRefObject, BSPointerHandle, BSPointerHandleSmartPointer, HandleManager17ebe0: from skyrim_shared/refs/BSPointerHandleLookup.h, labelled there
+// BSFixedString: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); declared and labelled in the included bscore/BSFixedString.h
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
 
 #include "skyrim_shared/refs/BSPointerHandleLookup.h"
+#include "../../bscore/BSFixedString.h"
 
 class TESForm
 {
@@ -143,12 +145,6 @@ public:
     ObjectRefHandle& CreateRefHandleByAliasID(ObjectRefHandle& a_handle, std::uint32_t a_aliasID) const;  // callee at 0x3d8590
     // guess: the locations that fill the quest's location aliases, as other merged callers read the result.
     BGSLocation*     FindAliasData(std::uint32_t a_aliasID) const;  // callee at 0x3d8610
-};
-
-class BSFixedString
-{
-public:
-    const char* value;  // 00
 };
 
 extern const BSFixedString g_refAliasTypeName31e0290;  // data at 0x31e0290, the type name reference aliases report

@@ -10,7 +10,8 @@
 // BSPathingLocation, location, navMeshInfo, navMeshInfoArray, pathingCell, triangle, flags, clientData: CRASHLOGGER_PDB(59818@2026.10.24); members only
 // BSPathingLOSGrid_1200960::Func2_1410ED660: CRASHLOGGER_PDB(59818@2026.10.24)
 // BSPathingStreamRead, BSPathingStreamWrite: EXE_RTTI; declared only
-// BSReadWriteLock, LockForWrite, UnlockForWrite, _writerThread, _lock: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN; as in bscore/BSReadWriteLock.h, without the members this function does not need
+// LockForWrite, UnlockForWrite: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN
+// BSReadWriteLock: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through bscore/BSReadWriteLock.h
 // PathingArray_1200960, PathingTableTraits_1200960, LOSGridTable_1200960, LOSGridTable_1200960::Find, LOSGridTable_1200960::SetAt, begin: GUESS(low)
 // Function1200960, Function12012c0, Function1201340, Function1201660, Function1200e20, Function1200fc0, Function11deea0, Read: GUESS(low)
 // grids, cells, radius, lock, refCount, BSPathingLOSGrid_1200960::navMeshInfo, starts, bytes, objects, total, seenShare, seenCount, unseenCount: GUESS(low)
@@ -26,6 +27,7 @@
 #include "bscore/BSTScatterTable.h"
 #include "bscore/BSTSmartPointer_194880.h"
 #include "bscore/MemoryManager.h"
+#include "../../bscore/BSReadWriteLock.h"
 
 class BSNavmeshInfo;
 class BSPathingCell;
@@ -33,18 +35,6 @@ class BSPathingLOSGridCell;
 class BSPathingStreamRead;
 class BSPathingStreamWrite;
 
-// Lets many readers or one writer in at a time.
-class BSReadWriteLock
-{
-public:
-    void LockForWrite();    // callee at 0xce32d0
-    void UnlockForWrite();  // callee at 0xce3520
-
-private:
-    std::uint32_t _writerThread;  // 00; the thread that holds the lock for writing
-    // volatile: other threads change the lock word through interlocked operations while a thread waits for it
-    volatile std::uint32_t _lock;  // 04
-};
 static_assert(sizeof(BSReadWriteLock) == 0x8, "BSReadWriteLock size");
 
 // An engine array whose elements are read by index.

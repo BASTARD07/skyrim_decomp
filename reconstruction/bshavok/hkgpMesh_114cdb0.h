@@ -11,6 +11,7 @@
 // appendToGeometry, hkGeometry, m_vertices: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // a_geometry, a_flipOrientation: GUESS(low); geom and flipOrientation in the cited sibling
 // ElementList, unk00, unk40, a_id, a_edges: GUESS(low)
+// findEdge, a_start, a_end: GUESS(low)
 #pragma once
 
 #include <cstddef>
@@ -45,6 +46,9 @@ public:
 
     // Adds the corners and the triangles of the mesh to a geometry; the triangles can be turned over on the way.
     void appendToGeometry(hkGeometry& a_geometry, bool a_flipOrientation) const;  // compared: 0x11440d0, in bshavok/hkgpMesh_11440d0.cpp
+
+    // Returns the edge that runs from one corner to another, or the null edge when no triangle has it.
+    hkgpMeshBase::Edge findEdge(const hkgpMeshBase::Vertex* a_start, const hkgpMeshBase::Vertex* a_end) const;  // compared: 0x1147420
 
     std::uint8_t                        unk00[0x10];            // 000, the reference counted base object
     ElementList<hkgpMeshBase::Vertex>   m_vertices;             // 010

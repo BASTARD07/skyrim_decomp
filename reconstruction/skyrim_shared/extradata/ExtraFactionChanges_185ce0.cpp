@@ -1,9 +1,11 @@
-// Source exposure: mixed (community headers; 2013 map symbol names and the Fallout 4 sibling, through included headers; the pinned image listing; the included bscore/MemoryContextScope.h, labelled there).
+// Source exposure: mixed (community headers; 2013 map symbol names and the Fallout 4 sibling, through included headers; one name from the public Fallout: New Vegas sibling; the pinned image listing; the included bscore/MemoryContextScope.h, labelled there).
 // Code origin: original reconstruction from the pinned image listing, except the append, which adapts BSTArray::Add of reconstruction/bscore/BSTArray_3aa130.h; the position type comes from reconstruction/unmapped/support/FreeFunction_202ba0.h.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Sibling source: fo4-private@1b765c70 src/BSCore/BSTArray.h:332
 // 0x185ce0 ExtraFactionChanges::Function185ce0
 // CI hash: 0x185ce0 ?Function185ce0@ExtraFactionChanges@@QEAAXPEAVTESNPC@@@Z
+// 0x1857d0 ExtraFactionChanges::RemoveFaction
+// CI hash: 0x1857d0 ?RemoveFaction@ExtraFactionChanges@@QEAAXPEAVTESFaction@@@Z
 // Adapted bodies: AppendFaction, in the included TESActorBaseData_1dd700.h, adapts BSTArray::Add from fo4-private@1b765c70 src/BSCore/BSTArray.h:332 (author-permission).
 // kFactionMemoryContext, kFactionRemoved, scope (local names): GUESS(low)
 // MemoryContextScope: from bscore/MemoryContextScope.h, labelled there
@@ -33,13 +35,13 @@ inline void ExtraFactionChanges::WriteRankEntry(TESFaction* a_faction, std::int8
     }
 }
 
-// Gives a_faction the rank in the change list; a missing faction is skipped. guess: a general helper, so it sets the memory
-// context itself, whatever its caller has set.
-inline void ExtraFactionChanges::SetRank(TESFaction* a_faction, std::int8_t a_rank)
+// Takes the reference out of a_faction: the change list keeps the faction with rank -1. guess: a general helper, so it sets
+// the memory context itself, whatever its caller has set.
+void ExtraFactionChanges::RemoveFaction(TESFaction* a_faction)
 {
     MemoryContextScope scope(kFactionMemoryContext);
     if (a_faction) {
-        WriteRankEntry(a_faction, a_rank);
+        WriteRankEntry(a_faction, kFactionRemoved);
     }
 }
 
@@ -50,7 +52,7 @@ void ExtraFactionChanges::Function185ce0(TESNPC* a_base)
 {
     MemoryContextScope scope(kFactionMemoryContext);
     for (auto it = BeginFaction(a_base->factions); EndFaction(a_base->factions).pointer != it.pointer; ++it.pointer) {
-        SetRank(it.pointer->faction, kFactionRemoved);
+        RemoveFaction(it.pointer->faction);
     }
     for (auto it = BeginFaction(factionChanges); EndFaction(factionChanges).pointer != it.pointer; ++it.pointer) {
         it.pointer->rank = kFactionRemoved;

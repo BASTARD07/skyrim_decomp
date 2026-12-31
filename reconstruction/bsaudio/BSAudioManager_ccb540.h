@@ -19,6 +19,8 @@
 // BSAudioManager::StopAudioThread, SOUND_MSG::Unk39, unk100: GUESS(low)
 // BSAudioManager::Initialize, BSAudioManager::StartAudioThread, BSAudioManager::AcquireMessage, BSAudioInit, BSAudioCallbacks, uiAudioCacheSize, uiMaxAudioCacheSize, uiMaxSizeForCachedSound, uiAudioHWThread, fMasterVolume, bUseNullImpl, bCacheSounds, SystemName, Callbacks, InitSettings, AudioCallbacks: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // freeMessages, processedMessages, SoundMessageStack, size, bottomless, top: CRASHLOGGER_PDB(59818@2026.10.24)
+// BSAudioManager::Shutdown: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); at src/f4staging/f4blk_141ac0000_a_f4_mbstarray.cpp:160 there
+// SoundMessageList::Clear, SoundMessageStack::Clear: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // audioThreadID, SoundMessageStack::Push, SetCaching, GetFlag, kAudioInitContext, kMessagePoolSize, kThreadStackSize, kThreadPriority, unk00, unk08, unk10, unk24, unk30, unk38, unk174, a_init, a_bit, a_enabled, a_message, a_size, a_milliseconds: GUESS(low)
 // Adapted bodies: BSSoundMessage::BSSoundMessage and AcquireMessage from momusdigital/f4_decomp@ac7151ed src/f4global/f4g_141ac9c60.cpp:103 and :225 (CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_141ac9c60.cpp:103
@@ -132,6 +134,7 @@ class SoundMessageList
 {
 public:
     void AddTail(BSSoundMessage* a_message);  // callee at 0xcd4e30
+    void Clear();                             // callee at 0xcd4ea0
 };
 
 // The pool of messages.
@@ -139,6 +142,7 @@ class SoundMessageStack
 {
 public:
     void Push(BSSoundMessage*& a_message);  // callee at 0xcd50a0
+    void Clear();                          // callee at 0xcd5210
 
     std::uint32_t   size;        // 00
     bool            bottomless;  // 04
@@ -245,6 +249,9 @@ class BSAudioManager
 public:
     // Creates the audio system, the message pool and the audio thread.
     void Initialize(BSAudioInit& a_init);  // compared: 0xcca900
+
+    // Stops the audio thread and drops the sounds and messages that still wait.
+    void Shutdown();  // compared: 0xccae20
 
     // Stops every sound, and can wait until none is active or a_timeout milliseconds have passed.
     void KillAll(bool a_block, std::uint32_t a_timeout);  // compared: 0xccb540

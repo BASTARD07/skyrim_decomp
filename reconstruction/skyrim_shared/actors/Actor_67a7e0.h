@@ -12,17 +12,21 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140da0000_7_o2.cpp:150 resembles Actor::GetCharController (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // AutoMemContext: from bscore/AutoMemContext.h; BSFixedString: from bscore/BSFixedString.h; BSHandleRefObject, NiPointer, BSPointerHandle, BSPointerHandleSmartPointer, BSPointerHandleManagerInterface: from skyrim_shared/refs/BSPointerHandleLookup.h; labelled there
 // Actor::Update, a_delta: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// TESForm, BSTEventSink, TESObjectREFR, Actor, PlayerCharacter, MagicTarget, ActorValueOwner, ActorState, IMovementState, IMovementInterface, IPostAnimationChannelUpdateFunctor, IAnimationGraphManagerHolder, NiRefObject, NiAVObject, BSFaceGenAnimationData, BSISoundDescriptor, BGSSoundDescriptorForm, bhkCharacterController, hkpCharacterContext, CombatController, TESObjectWEAP, TESWaterForm, TESAttackDamageForm, TESObjectCELL, TESPackage, TESRace, PlayerCamera, ShadowSceneNode, UI, BGSAction, BGSDefaultObjectManager: STANDIN EXE_RTTI; partial views, only what the compared code uses is declared
+// TESForm, TESObjectREFR, Actor, PlayerCharacter, MagicTarget, ActorValueOwner, ActorState, IMovementState, IMovementInterface, IPostAnimationChannelUpdateFunctor, NiRefObject, NiAVObject, BSFaceGenAnimationData, BSISoundDescriptor, BGSSoundDescriptorForm, bhkCharacterController, hkpCharacterContext, CombatController, TESObjectWEAP, TESWaterForm, TESAttackDamageForm, TESObjectCELL, TESPackage, TESRace, PlayerCamera, ShadowSceneNode, UI, BGSAction, BGSDefaultObjectManager: STANDIN EXE_RTTI; partial views, only what the compared code uses is declared
+// BSTEventSink: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through bscore/BSTEventSink.h
+// IAnimationGraphManagerHolder: EXE_RTTI STANDIN; through gamebryo/nianimation/IAnimationGraphManagerHolder_194880.h
 // NiLight, NiNode, TESBoundObject, BSTransformDeltaEvent, bhkCharacterMoveFinishEvent, BSAnimationGraphEvent: EXE_RTTI; declared only
-// NiPoint3, NiMatrix3, NiMatrix3::entry, NiBound, NiBound::center, NiBound::radius, OBJ_REFR, objectReference, angle, location, LOADED_REF_DATA, relevantWaterHeight, RACE_DATA, BSSoundHandle, BSAudioManager, BSReadWriteLock, ExtraDataList, AIProcess, ActorPackage, InventoryChanges, InventoryEntryData, InventoryEntryData::object, PackageLocation, PACKAGE_DATA, TES, Calendar: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views, only what the compared code uses is declared
-// NiRefObject::DeleteThis, NiRefObject::IncRefCount, NiRefObject::DecRefCount, NiAVObject::AsNode, NiAVObject::worldBound, soundID, assumeSuccess, state, kInvalidID, GetSingleton, ProcessEvent, Play, Stop, IsPlaying, IsValid, SetVolume, SetPosition, SetObjectToFollow, IsAttacking, Set3DUpdateFlag, GetHour, TES::GetWaterHeight, attackLoopSound, IsAttached: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// NiMatrix3, NiMatrix3::entry, NiBound, NiBound::center, NiBound::radius, OBJ_REFR, objectReference, angle, location, LOADED_REF_DATA, relevantWaterHeight, RACE_DATA, BSSoundHandle, BSAudioManager, ExtraDataList, AIProcess, ActorPackage, InventoryChanges, InventoryEntryData, InventoryEntryData::object, PackageLocation, PACKAGE_DATA, TES, Calendar: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views, only what the compared code uses is declared
+// NiPoint3: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through gamebryo/nimain/NiPoint3_2dfa60.h
+// BSReadWriteLock: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through bscore/BSReadWriteLock.h
+// NiRefObject::DeleteThis, NiRefObject::IncRefCount, NiRefObject::DecRefCount, NiAVObject::AsNode, NiAVObject::worldBound, soundID, assumeSuccess, state, kInvalidID, GetSingleton, Play, Stop, IsPlaying, IsValid, SetVolume, SetPosition, SetObjectToFollow, IsAttacking, Set3DUpdateFlag, GetHour, TES::GetWaterHeight, attackLoopSound, IsAttached: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // GetFaceGenAnimationData, Get3D1, Get3D2, Is3rdPersonVisible, GetFireNode, IsDead, DrawWeaponMagicHands, PutCreatedPackage, IsInCombat, IsInvulnerable, GetActorValue, GetPermanentActorValue, GetBaseActorValue, GetDangerous, GetAttackDamage, GetCollisionFilterInfo, IsPlayerTeammate, GetCharController: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); matched to the slots of the pinned image
 // data, parentCell, loadedData, extraList, cellState, kAttached, boolBits, boolFlags, currentProcess, dialogueItemTarget, currentCombatTarget, underWaterTimer, combatController, race, RACE_DATA::flags, packData, PACKAGE_DATA::packFlags, PACKAGE_DATA::packType, modifiedPackageFlag, deathTime, numPausesGame, GameIsPaused, objects, objectInit, DEFAULT_OBJECT, kActionBleedoutStart, TESForm::sourceFiles, TESForm::formFlags, TESForm::formID, TESForm::inGameFormFlags, TESForm::formType, MagicTarget::postUpdateDispelList, MagicTarget::flags, memSizeAndFlags, referenceCount, stateManager, maxLinearAcceleration, maxLinearVelocity, gain: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // GetSubmergeLevel, CreatePackage, SetPackType, CFilter::GetSystemGroup: COMMUNITY(powerof3/CommonLibSSE@654e55f, GPL-3.0)
 // QueueDialogueToSay, Actor::GetCollisionFilter: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // SetPackageLocation: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0)
 // ActorState1, ActorState2, actorState1, actorState2, sitSleepState, lifeState, knockState, forceSneak, weaponState, SIT_SLEEP_STATE, kIsSleeping, KNOCK_STATE_ENUM, kNormal, WEAPON_STATE, kWantToDraw, kWantToSheathe, GetWeaponState, ActorValue, kHealth, kWaterBreathing, kWaterWalking: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// ACTOR_LIFE_STATE, kDying, kUnconcious, kEssentialDown, kBleedout, CFilter, CFilter::filter, hkpCharacterStateType, kOnGround, kInAir, kSwimming, NiRefObject::_refCount, RACE_DATA::shieldObject, ActionInput::priority, PACKAGE_TYPE, kUseItemAt, kUseWeapon, kSurface, PackageLocation::locType, PackageLocation::rad, PackageLocation::data, ExtraDataList::presence, ExtraDataList::lock, BSReadWriteLock::writerThread, BSReadWriteLock::lock, hkpCharacterContext::characterType, hkpCharacterContext::currentState, hkpCharacterContext::previousState, hkpCharacterContext::filterEnable: CRASHLOGGER_PDB(59818@2026.10.24)
+// ACTOR_LIFE_STATE, kDying, kUnconcious, kEssentialDown, kBleedout, CFilter, CFilter::filter, hkpCharacterStateType, kOnGround, kInAir, kSwimming, NiRefObject::_refCount, RACE_DATA::shieldObject, ActionInput::priority, PACKAGE_TYPE, kUseItemAt, kUseWeapon, kSurface, PackageLocation::locType, PackageLocation::rad, PackageLocation::data, ExtraDataList::presence, ExtraDataList::lock, hkpCharacterContext::characterType, hkpCharacterContext::currentState, hkpCharacterContext::previousState, hkpCharacterContext::filterEnable: CRASHLOGGER_PDB(59818@2026.10.24)
 // context, wantState, fallStartHeight, fallTime, swimFloatHeight, bhkCharacterController::flags: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); as the merged bshavok/bhkCharacterController_675110.h has them
 // Actor::DamageHealth, IsMovementAnimationDriven, SwimsOnly, UpdateCachedValueData_1405ED420, StopMovement, TESObjectREFR::MakeInventoryChanges, GetWaterHeight, ActorProcess::GetCurrentPackage, BuildSoundDataFromDescriptor, GetSoundHandleByName: CRASHLOGGER_PDB(59818@2026.10.24)
 // ActionInput, ActionInput::source, ActionInput::target, ActionInput::action, ActionOutput, animEvent, targetAnimEvent, result, sequence, animObjIdle, sequenceIndex, BGSActionData, BGSActionData::flags, TESActionData, Process: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); as in the merged skyrim_shared/actors/Actor_693200.h
@@ -45,6 +49,11 @@
 #include "bscore/AutoMemContext.h"
 #include "bscore/BSFixedString.h"
 #include "skyrim_shared/refs/BSPointerHandleLookup.h"
+#include "TESForm_67a7e0.h"
+#include "../../bscore/BSReadWriteLock.h"
+#include "../../bscore/BSTEventSink.h"
+#include "../../gamebryo/nianimation/IAnimationGraphManagerHolder_194880.h"
+#include "../../gamebryo/nimain/NiPoint3_2dfa60.h"
 
 struct BSAnimationGraphEvent;
 class BSTransformDeltaEvent;
@@ -66,24 +75,6 @@ inline bool TestBit(std::uint32_t a_flags, std::uint32_t a_bit)
     return (a_flags >> a_bit) & 1;
 }
 
-// Partial view: only the destructor and the one function of every sink.
-template <class Event>
-class BSTEventSink
-{
-public:
-    virtual ~BSTEventSink();      // 00
-    virtual void ProcessEvent();  // 01
-};
-
-struct NiPoint3
-{
-    NiPoint3() : x(0.0f), y(0.0f), z(0.0f) {}
-    NiPoint3(const NiPoint3& a_other) : x(a_other.x), y(a_other.y), z(a_other.z) {}
-
-    float x;  // 00
-    float y;  // 04
-    float z;  // 08
-};
 static_assert(sizeof(NiPoint3) == 0xC, "NiPoint3 size");
 
 struct NiMatrix3
@@ -201,11 +192,6 @@ struct ReferenceLight
     NiLight* light;  // 00
 };
 
-struct BSReadWriteLock
-{
-    std::uint32_t writerThread;  // 00
-    std::uint32_t lock;          // 04
-};
 static_assert(sizeof(BSReadWriteLock) == 0x8, "BSReadWriteLock size");
 
 class ExtraDataList
@@ -222,33 +208,6 @@ public:
     BSReadWriteLock lock;      // 18
 };
 static_assert(sizeof(ExtraDataList) == 0x20, "ExtraDataList size");
-
-class TESForm
-{
-public:
-    virtual ~TESForm();  // 00
-    virtual void Slot01(); virtual void Slot02(); virtual void Slot03(); virtual void Slot04(); virtual void Slot05();
-    virtual void Slot06(); virtual void Slot07(); virtual void Slot08(); virtual void Slot09(); virtual void Slot0A();
-    virtual void Slot0B(); virtual void Slot0C(); virtual void Slot0D(); virtual void Slot0E(); virtual void Slot0F();
-    virtual void Slot10(); virtual void Slot11(); virtual void Slot12(); virtual void Slot13(); virtual void Slot14();
-    virtual void Slot15(); virtual void Slot16(); virtual void Slot17(); virtual void Slot18(); virtual void Slot19();
-    virtual void Slot1A(); virtual void Slot1B(); virtual void Slot1C(); virtual void Slot1D(); virtual void Slot1E();
-    virtual void Slot1F(); virtual void Slot20(); virtual void Slot21(); virtual void Slot22(); virtual void Slot23();
-    virtual void Slot24(); virtual void Slot25(); virtual void Slot26(); virtual void Slot27(); virtual void Slot28();
-    virtual void Slot29(); virtual void Slot2A(); virtual void Slot2B(); virtual void Slot2C(); virtual void Slot2D();
-    virtual void Slot2E(); virtual void Slot2F(); virtual void Slot30(); virtual void Slot31(); virtual void Slot32();
-    virtual void Slot33(); virtual void Slot34(); virtual void Slot35(); virtual void Slot36(); virtual void Slot37();
-    virtual void Slot38(); virtual void Slot39(); virtual void Slot3A();
-
-    void*         sourceFiles;      // 08
-    std::uint32_t formFlags;        // 10
-    std::uint32_t formID;           // 14
-    std::uint16_t inGameFormFlags;  // 18
-    std::uint8_t  formType;         // 1A
-    std::uint8_t  unk1B;            // 1B
-    std::uint32_t unk1C;            // 1C
-};
-static_assert(sizeof(TESForm) == 0x20, "TESForm size");
 
 class BGSSoundDescriptorForm : public TESForm, public BSISoundDescriptor
 {
@@ -544,12 +503,6 @@ struct OBJ_REFR
     NiPoint3        location;         // 14
 };
 static_assert(sizeof(OBJ_REFR) == 0x20, "OBJ_REFR size");
-
-class IAnimationGraphManagerHolder
-{
-public:
-    virtual ~IAnimationGraphManagerHolder();  // 00
-};
 
 // A placed reference.
 class TESObjectREFR :

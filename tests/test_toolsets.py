@@ -25,7 +25,7 @@ import toolsets
 
 HAVOK_PIN = 'tools/verifier/pinned/19.00.23918.sha256'
 VS2015 = (toolsets.HAVOK, toolsets.VS2015_U1)
-SECOND = (*VS2015, toolsets.VS2005)
+SECOND = (*VS2015, toolsets.VS2005, toolsets.VS2017_154)
 
 
 def sha(data):
@@ -345,7 +345,7 @@ class ContribRouting(unittest.TestCase):
         self.assertIsNone(contrib.second_toolchain_id('other'))
         ctx = contrib.Ctx(repo=ROOT, platform='linux', interactive=False, env={})
         for toolset, info in contrib.SECOND_TOOLCHAINS.items():
-            self.assertRegex(info['licence'], r'https://(visualstudio|download)\.microsoft\.com/')
+            self.assertRegex(info['licence'], r'https://(visualstudio|download|go)\.microsoft\.com/')
             self.assertEqual(toolsets.toolset_of_recipe(ROOT, info['recipe'], strict=True), toolset)
             with mock.patch.object(contrib, 'check_toolchain', return_value={'status': 'ok', 'root': '/x'}), \
                     self.assertRaises(contrib.Stop) as caught:
@@ -363,7 +363,7 @@ class ContribRouting(unittest.TestCase):
                 cmd = ctx.run.call_args.args[0]
                 installer = contrib.SECOND_TOOLCHAINS[toolset]['installer']
                 self.assertEqual(Path(cmd[2]).name, installer)
-                if toolset in VS2015:
+                if toolset != toolsets.VS2005:
                     self.assertEqual(cmd[cmd.index('--toolset') + 1], toolset)
                 else:
                     self.assertNotIn('--toolset', cmd)
@@ -435,6 +435,44 @@ class InstallerPins(unittest.TestCase):
             for toolset in VS2015:
                 self.assertEqual(vs2015_u2.main(['install', '--toolset', toolset, '--root', tmp,
                                                  '--iso', str(Path(tmp) / 'x')]), 7)
+
+
+class Vs2017Installer(unittest.TestCase):
+    def test_it_downloads_the_three_packages_at_the_pins_of_the_default_setup(self):
+        import vs2017_toolset
+        pins = vs2017_toolset.source_pins()
+        self.assertEqual(set(pins), {'MSVC_WINE_URL', 'MSVC_WINE_COMMIT', 'VSMAN_URL', 'VSMAN_SHA256'})
+        cmd = vs2017_toolset.download_command(Path('w'), Path('m'), Path('k'), Path('d'))
+        self.assertEqual(cmd[-3:], [f'Microsoft.VisualC.14.11.{name}' for name in
+                                    ('Tools.HostX64.TargetX64', 'CRT.Headers', 'CRT.x64.Desktop')])
+        self.assertIn('--skip-recommended', cmd)
+        self.assertEqual(cmd[cmd.index('--with-default') + 1], 'no')
+
+    def test_a_clone_left_behind_is_removed_and_cloned_again(self):
+        import vs2017_toolset
+
+        class Cloned(Exception):
+            pass
+
+        with tempfile.TemporaryDirectory() as tmp:
+            left = Path(tmp) / 'msvc-wine' / '.git' / 'objects'
+            left.mkdir(parents=True)
+            (left / 'x').write_bytes(b'x')
+            (left / 'x').chmod(0o444)
+            with mock.patch.object(vs2017_toolset, 'run', side_effect=Cloned) as run, self.assertRaises(Cloned):
+                vs2017_toolset.fetch(Path(tmp))
+            self.assertEqual(run.call_args.args[0][:2], ['git', 'clone'])
+            self.assertFalse((Path(tmp) / 'msvc-wine').exists())
+
+    def test_binaries_that_differ_and_a_missing_licence_flag_are_refused(self):
+        import vs2017_toolset
+        with tempfile.TemporaryDirectory() as tmp:
+            with mock.patch.object(vs2017_toolset, 'fetch') as fetch:
+                self.assertEqual(vs2017_toolset.main(['install', '--root', tmp]), 7)
+                fetch.assert_not_called()
+            (Path(tmp) / 'cl.exe').write_bytes(b'x')
+            with self.assertRaisesRegex(vs2017_toolset.SetupError, 'compiler binaries differ'):
+                vs2017_toolset.verify_pins(Path(tmp))
 
 
 class Vs2005Installer(unittest.TestCase):

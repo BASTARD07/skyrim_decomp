@@ -42,6 +42,7 @@
 // HurtfulContact_1066c60, HurtfulContactTraits_1066c60, HurtfulContactTable_1066c60, hurtfulContacts, rigidBody, normal, velocity, SetAt, HashKey: GUESS(low)
 // GetReal, ToNiPoint3, kHavokToGame, g_zeroVector_1066c60, GetHavokVelocity, motionLinearVelocity, refCount, pObject, Unk_02, Unk_03, Unk_04, Unk_05, unk00, unk00C, unk010, unk020: GUESS(low)
 // a_other, a_scale, a_vector, a_point, a_entity, a_body, a_key, a_value, a_crc, a_physicsBody, a_contact, real, released, previousValue: GUESS(low)
+// hkpRigidBody::IsHurtfulBody: CRASHLOGGER_PDB(59818@2026.10.24)
 #pragma once
 
 #include <cstddef>
@@ -203,6 +204,8 @@ static_assert(offsetof(hkpEntity, motionLinearVelocity) == 0x230, "hkpEntity::mo
 
 class hkpRigidBody : public hkpEntity
 {
+public:
+    static bool IsHurtfulBody(hkpRigidBody* a_body);  // callee at 0x1066970
 };
 
 class bhkWorldObject : public NiRefObject

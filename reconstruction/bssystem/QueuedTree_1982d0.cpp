@@ -22,7 +22,7 @@ void QueuedTree_1982d0::LoadTreeModel()
     const BSPointerHandle<TESObjectREFR> handle = refHandle;
     RefrPointer17ed00                    reference(handle);
     if (reference) {
-        auto* const tree = static_cast<TESObjectTREE*>(reference->baseObject);
+        auto* const tree = static_cast<TESObjectTREE*>(reference->data.objectReference);
         tree->Function1eb580(this, GetModelContext());
         std::uint32_t kind = Function1aa120(tree);
         if (reference->Function2e49c0()) {

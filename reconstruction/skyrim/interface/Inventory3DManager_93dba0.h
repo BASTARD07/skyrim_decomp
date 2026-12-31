@@ -2,14 +2,17 @@
 // Code origin: original reconstruction from the pinned image listing; the handle release has the steps of the merged bssystem/BSPointerHandleManager_1c7bb0.cpp.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Inventory3DManager, Inventory3DManager::itemPos, Inventory3DManager::tempRef, Inventory3DManager::loadedModels, LoadedInventoryModel, LoadedInventoryModel::itemBase, LoadedInventoryModel::modelObj, LoadedInventoryModel::spModel, LoadedInventoryModel::unk18: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN; partial views
-// NiAVObject, MenuEventHandler, TESObjectREFR, BSPointerHandle, TESForm, TESForm::formType, TESBoundObject, AlchemyItem, FormType, FormType::AlchemyItem: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN
-// TESForm::IsCreated, MenuControls, MenuControls::UnregisterHandler, Inventory3DManager::UnloadInventoryItem: CRASHLOGGER_PDB(59818@2026.10.24)
+// NiAVObject, MenuEventHandler, TESObjectREFR, BSPointerHandle, TESBoundObject, AlchemyItem: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN
+// MenuControls, MenuControls::UnregisterHandler, Inventory3DManager::UnloadInventoryItem: CRASHLOGGER_PDB(59818@2026.10.24)
 // Inventory3DManager::UnloadModel: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); the name the merged Inventory3DManager_93eb20.h uses
 // BSPointerHandle::value, BGSCreatedObjectManager, BGSCreatedObjectManager::DecrementRef, UI3DSceneManager, UI3DSceneManager::Function98adc0, Inventory3DManager::Function93dba0, CreatedFormReference, CreatedFormReference::form: GUESS(low)
 // ReleaseHandle: GUESS(low)
 // TESObjectREFR::CreateRefHandle: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // g_createdObjectManager219e588, g_uiSceneManager3230a00, g_menuControls31dfd78, g_byte3257cd8: GUESS(low)
-// unk00, unk08, unk1C, unk40: GUESS(low); neutral names
+// unk08, unk1C, unk40: GUESS(low); neutral names
+// TESForm::IsCreated: CRASHLOGGER_PDB(59818@2026.10.24); the PDB uses the same name
+// TESForm: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); this class and the types declared with it are labelled in the included skyrim_shared/forms/TESForm.h
+// TESForm::formType, FormType, FormType::AlchemyItem: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through skyrim_shared/forms/TESForm.h
 #pragma once
 
 #include <cstddef>
@@ -18,6 +21,7 @@
 #include "../../bscore/BSTArray_ce0a20.h"
 #include "../../bssystem/BSPointerHandleManager_1c7bb0.h"
 #include "../../gamebryo/nimain/NiPointer.h"
+#include "../../skyrim_shared/forms/TESForm.h"
 
 class TESBoundObject;
 class AlchemyItem;
@@ -26,22 +30,6 @@ class AlchemyItem;
 class NiAVObject : public NiRefObject
 {
 };
-
-enum class FormType : std::uint8_t
-{
-    AlchemyItem = 0x2E
-};
-
-// Partial view of the class: this unit reads the form type.
-class TESForm
-{
-public:
-    bool IsCreated() const;  // callee at 0x1e6010
-
-    std::uint8_t unk00[0x1A];  // 00
-    FormType     formType;     // 1A
-};
-static_assert(offsetof(TESForm, formType) == 0x1A, "form type offset");
 
 // A number that names a placed object in the handle table.
 struct BSPointerHandle

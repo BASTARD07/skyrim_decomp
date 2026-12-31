@@ -10,7 +10,7 @@
 // GetUseWeaponPackageData, TargetType, kReference, kObject, kUseWeapon, kUseWeaponProcedure, unk00 to unk100: GUESS(low)
 // TESPackage::CreatePackage, SetPackType: COMMUNITY(powerof3/CommonLibSSE@654e55f, GPL-3.0)
 // ComputeLastTimeProcessed: COMMUNITY(meh321/AddressLibraryDatabase@0379cb6, permission)
-// ActorProcess: STANDIN GUESS(low); partial view, only what this function reads
+// ActorProcess: CRASHLOGGER_PDB(59818@2026.10.24); through skyrim/ai/ActorProcess_3ac6e0.h
 // locType, rad, PackageLocation::data: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // targType, target, value: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // PackageTarget::unk14: GUESS(low)
@@ -18,6 +18,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include "../../skyrim/ai/ActorProcess_3ac6e0.h"
 
 class TESForm;
 class TESObjectREFR;
@@ -112,12 +113,6 @@ public:
     std::uint32_t procedureType;  // D8
 };
 static_assert(offsetof(TESPackage, procedureType) == 0xD8, "TESPackage::procedureType offset");
-
-class ActorProcess
-{
-public:
-    void ComputeLastTimeProcessed();  // compared callee: 0x6e8370
-};
 
 class Actor
 {

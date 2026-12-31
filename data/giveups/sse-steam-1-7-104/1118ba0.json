@@ -20,6 +20,22 @@
         "kind": "draft",
         "ref": "drafts/sse-steam-1-7-104/1118ba0.cpp"
       }
+    },
+    {
+      "category": "control-flow",
+      "tried": [
+        "about 22 forms: compares, ternary forms, scope of the node, index types"
+      ],
+      "still_differs": "the target branches for the largest value, the draft takes the maximum without a branch; about 17% of the instructions",
+      "suspected_cause": "form of the maximum",
+      "best_similarity": 83.0,
+      "similarity_basis": "share of equal instructions in a local variant checker",
+      "model": "claude-code",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
     }
   ]
 }

@@ -13,7 +13,8 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1403b0000_a_f4.cpp:61 resembles BSHandleRefObject::DecRefCount (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140bf0000_8_o2.cpp:287 resembles BSPointerHandleManagerInterface::GetSmartPointer (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_140da19f0.cpp:1105 resembles Actor::GetActorBase (not opened while drafting; nothing was adapted from it; CC0-1.0)
-// TESForm, BSHandleRefObject, TESObjectREFR, Actor, PlayerCharacter, MagicTarget, ActorValueOwner, ActorState, ExtraDataList, IAnimationGraphManagerHolder, TESActorBaseData, TESBoundObject, TESActorBase, OBJ_REFR, BOUND_DATA, Setting, NiPointer, BSPointerHandle, BSPointerHandleManagerInterface, TESDeathEvent, BSTEventSource, BSTEventSink, BSTArray, BSSpinLock, ScriptEventSourceHolder, NiPoint3: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN; only what this function uses is declared
+// BSHandleRefObject, TESObjectREFR, Actor, PlayerCharacter, MagicTarget, ActorValueOwner, ActorState, ExtraDataList, IAnimationGraphManagerHolder, TESActorBaseData, TESBoundObject, TESActorBase, OBJ_REFR, BOUND_DATA, Setting, NiPointer, BSPointerHandle, BSPointerHandleManagerInterface, TESDeathEvent, BSTEventSource, BSTEventSink, BSTArray, ScriptEventSourceHolder, NiPoint3: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN; only what this function uses is declared
+// BSSpinLock: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN; declared in the included bscore/BSSpinLock.h
 // ActorProcess: STANDIN CRASHLOGGER_PDB(59818@2026.10.24); CommonLibSSE-NG calls it AIProcess
 // BSPointerHandleSmartPointer: STANDIN GUESS(low) SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); the name the merged header skyrim_shared/refs/BSPointerHandleSmartPointer.h gives this smart pointer
 // BSTAnimationEventSink: STANDIN GUESS(low); the event sink base of a reference, BSTEventSink of animation graph events in CommonLibSSE-NG
@@ -24,7 +25,7 @@
 // ACTOR_LIFE_STATE, ACTOR_LIFE_STATE::kDead, SIT_SLEEP_STATE, SIT_SLEEP_STATE::kNormal, ObjectRefHandle, ActorHandle, Setting::data, Setting::name: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // kMurderAlarm, kSetOnDeath, kPlayerTeammate, kCanDoFavor, kEssential: CRASHLOGGER_PDB(59818@2026.10.24); bit positions of Actor::BOOL_BITS and Actor::BOOL_FLAGS
 // boolBits, updateTargetTimer, criticalStage, currentProcess, dialogueItemTarget, currentCombatTarget, myKiller, combatController, boolFlags, postUpdateDispelList: CRASHLOGGER_PDB(59818@2026.10.24); Actor and MagicTarget
-// sourceFiles, formFlags, formID, inGameFormFlags, formType, parentCell, loadedData, extraList, refScale, modelState, preDestroyed: CRASHLOGGER_PDB(59818@2026.10.24); TESForm and TESObjectREFR
+// parentCell, loadedData, extraList, refScale, modelState, preDestroyed: CRASHLOGGER_PDB(59818@2026.10.24); TESObjectREFR
 // ClearRunOncePackage, GetScriptEventSourceHolder: CRASHLOGGER_PDB(59818@2026.10.24)
 // SetGreetingTimer, EndCurrentPackage, ClearCurrentPackage: GUESS(low); names after the merged units of the same callees
 // ProcessDeath: GUESS(low); as merged callers of 0x6a1170 name it
@@ -34,7 +35,7 @@
 // ActorSmartPointer, ObjectRefSmartPointer, BSPointerHandleSmartPointer::value_type, NiPointer::Attach: GUESS(low)
 // BSPointerHandleManagerInterface::value_type: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // TESObjectREFR::data, OBJ_REFR::objectReference, OBJ_REFR::angle, OBJ_REFR::location, TESBoundObject::boundData, BOUND_DATA::boundMin, BOUND_DATA::boundMax, Actor::GetActorBase, ActorState::actorState1, ActorState::actorState2, BSHandleRefObject::kRefCountMask, BSTArray::data, BSTArray::capacity, BSTArray::size: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// BSSpinLock::owningThread, BSSpinLock::lockCount: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); names only
+// BSSpinLock::owningThread, BSSpinLock::lockCount: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); the sibling uses the same names; declared in the included bscore/BSSpinLock.h
 // ExtraDataList::data: CRASHLOGGER_PDB(59818@2026.10.24); BaseExtraList
 // ExtraDataList::lockOwner, ExtraDataList::lockCount, ExtraDataList::presence, refCount: GUESS(low); members named as in merged units
 // g_playerHandle3230774, g_player3230778, g_nullHandle219e55c: GUESS(low); as in the merged units
@@ -49,12 +50,15 @@
 // SetTarget, a_target, SetCurrentActionComplete, a_complete: GUESS(low); as in the merged skyrim/ai/ActorProcess_6e9330.h, but SetTarget takes the handle by value as in the merged skyrim/ai/ActorProcess_3ac6e0.h
 // Function725300, Function2ff700, Function2ffa40, a_ignoreReservations: GUESS(low); the names of the merged units at these addresses
 // BSPathingRequest, BSTSmartPointer: declared only; the types are in the header of the unit that uses them
-// Slot001 through Slot0E4, unk*, a_*, event, killer, dying, kNoMarker: GUESS(low); undeclared virtual functions, unknown ranges, parameter and local names
+// Slot03B through Slot0E4, unk*, a_*, event, killer, dying, kNoMarker: GUESS(low); undeclared virtual functions, unknown ranges, parameter and local names
+// TESForm: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); this class and the types declared with it are labelled in the included skyrim_shared/forms/TESForm.h
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
 #include <intrin.h>
+#include "../../bscore/BSSpinLock.h"
+#include "../forms/TESForm.h"
 
 class Actor;
 class BSExtraData;
@@ -205,79 +209,6 @@ public:
 static_assert(sizeof(Setting) == 0x18, "setting size");
 
 extern Setting g_essentialInvulnerableSetting20b71e0;  // data at 0x20b71e0
-
-class TESForm
-{
-public:
-    virtual ~TESForm();  // 000
-    virtual void Slot001();  // 001
-    virtual void Slot002();  // 002
-    virtual void Slot003();  // 003
-    virtual void Slot004();  // 004
-    virtual void Slot005();  // 005
-    virtual void Slot006();  // 006
-    virtual void Slot007();  // 007
-    virtual void Slot008();  // 008
-    virtual void Slot009();  // 009
-    virtual void Slot00A();  // 00A
-    virtual void Slot00B();  // 00B
-    virtual void Slot00C();  // 00C
-    virtual void Slot00D();  // 00D
-    virtual void Slot00E();  // 00E
-    virtual void Slot00F();  // 00F
-    virtual void Slot010();  // 010
-    virtual void Slot011();  // 011
-    virtual void Slot012();  // 012
-    virtual void Slot013();  // 013
-    virtual void Slot014();  // 014
-    virtual void Slot015();  // 015
-    virtual void Slot016();  // 016
-    virtual void Slot017();  // 017
-    virtual void Slot018();  // 018
-    virtual void Slot019();  // 019
-    virtual void Slot01A();  // 01A
-    virtual void Slot01B();  // 01B
-    virtual void Slot01C();  // 01C
-    virtual void Slot01D();  // 01D
-    virtual void Slot01E();  // 01E
-    virtual void Slot01F();  // 01F
-    virtual void Slot020();  // 020
-    virtual void Slot021();  // 021
-    virtual void Slot022();  // 022
-    virtual void Slot023();  // 023
-    virtual void Slot024();  // 024
-    virtual void Slot025();  // 025
-    virtual void Slot026();  // 026
-    virtual void Slot027();  // 027
-    virtual void Slot028();  // 028
-    virtual void Slot029();  // 029
-    virtual void Slot02A();  // 02A
-    virtual void Slot02B();  // 02B
-    virtual void Slot02C();  // 02C
-    virtual void Slot02D();  // 02D
-    virtual void Slot02E();  // 02E
-    virtual void Slot02F();  // 02F
-    virtual void Slot030();  // 030
-    virtual void Slot031();  // 031
-    virtual void Slot032();  // 032
-    virtual void Slot033();  // 033
-    virtual void Slot034();  // 034
-    virtual void Slot035();  // 035
-    virtual void Slot036();  // 036
-    virtual void Slot037();  // 037
-    virtual void Slot038();  // 038
-    virtual void Slot039();  // 039
-    virtual void Slot03A();  // 03A
-
-    void*         sourceFiles;      // 08
-    std::uint32_t formFlags;        // 10
-    std::uint32_t formID;           // 14
-    std::uint16_t inGameFormFlags;  // 18
-    std::uint8_t  formType;         // 1A
-    std::uint8_t  unk1B;            // 1B
-    std::uint32_t unk1C;            // 1C
-};
-static_assert(sizeof(TESForm) == 0x20, "form size");
 
 // The reference count shares its word with the index of the object's handle.
 class BSHandleRefObject
@@ -530,12 +461,6 @@ struct BSTArray
     std::uint32_t unk0C;     // 0C
     std::uint32_t size;      // 10
     std::uint32_t unk14;     // 14
-};
-
-struct BSSpinLock
-{
-    std::uint32_t owningThread;  // 00
-    std::uint32_t lockCount;     // 04
 };
 
 // The sinks of one kind of event, those waiting to be added or removed while an event is being sent, and their lock.

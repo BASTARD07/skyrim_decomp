@@ -3,7 +3,7 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1419c0000_b_o2.cpp:91 hkArray::copy, hkArray::pushBack (CC0-1.0)
 // Adapted bodies: hkArrayOps::CopyElements from hkArray::copy; hkArrayOps::ReserveOne, hkArrayOps::PushBack and hkArrayOps::Append from hkArray::pushBack
-// hkArrayOps, End, CopyElements, ReserveOne, PushBack, Append, hkHeapArray, kNotOwned, a_array, a_target, a_source, a_count, a_value: GUESS(low)
+// hkArrayOps, End, CopyElements, ReserveOne, PushBack, Append, hkHeapArray, kNotOwned, ClearAndDeallocate, a_array, a_target, a_source, a_count, a_value, back: GUESS(low)
 #pragma once
 
 #include <cstdint>
@@ -72,6 +72,21 @@ struct hkHeapArray : hkArray<T>
     {
         this->_data = nullptr;
         this->_size = 0;
+        this->_capacityAndFlags = kNotOwned;
+    }
+
+    // The element added last; the array is not empty.
+    const T& back() const { return this->_data[this->_size - 1]; }
+
+    // Empties the array and gives the storage it owns back to the container heap.
+    void ClearAndDeallocate()
+    {
+        this->_size = 0;
+        if (this->_capacityAndFlags >= 0) {
+            hkContainerHeapAllocator::getAllocator().BufFree(
+                this->_data, (this->_capacityAndFlags & hkArrayUtil::kCapacityMask) * static_cast<std::int32_t>(sizeof(T)));
+        }
+        this->_data = nullptr;
         this->_capacityAndFlags = kNotOwned;
     }
 };

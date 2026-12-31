@@ -2,8 +2,8 @@
 // Code origin: original reconstruction from the pinned image listing; names as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // ActorMover, ActorMover::actor: CRASHLOGGER_PDB(59818@2026.10.24)
-// Actor, IMovementInterface, IMovementQueryPathFollowing, MovementControllerNPC: EXE_RTTI
-// TESObjectREFR, BSTSmartPointer, BSIntrusiveRefCounted, ObjectRefHandle, BSPointerHandle, NiPoint3, x, y, z: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// IMovementQueryPathFollowing, MovementControllerNPC: EXE_RTTI
+// BSTSmartPointer, BSIntrusiveRefCounted, ObjectRefHandle: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // MovementMessageDoor, MovementMessageActivateDoor, PathingDoor, PathingDoor::QDoor, IncRef, DecRef, uiRefCount, pPtr: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); names only
 // BSPathingLocation, navMeshInfo, navMeshInfoArray, pathingCell, triangle, flags, clientData: CRASHLOGGER_PDB(59818@2026.10.24)
 // location, handle, unk0C, unk2C, a_other, a_key, a_door, a_action, a_parameter, a_location: GUESS(low)
@@ -19,20 +19,18 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_1405416b0.cpp:34 resembles BSTSmartPointer::Release (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // a_ptr: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // BSPathingDoor, BSPathingDoor::GetType, GetPtr, MovementMessage, spDoor, QMovementControllerNPC: GUESS(low)
+// BSPointerHandle: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through skyrim_shared/refs/BSPointerHandleLookup.h
+// NiPoint3: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the name this unit was drafted with; declared in the included gamebryo/nimain/NiPoint3_f23b90.h, which names its own source
+// TESObjectREFR: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through skyrim_shared/refs/TESObjectREFR_2e6f30.h
+// Actor: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) EXE_RTTI; through skyrim_shared/actors/Actor_6d32c0.h
+// IMovementInterface: EXE_RTTI; through skyrim/ai/movement/IMovementState_122cb80.h
 #pragma once
+
+#include "../../../skyrim_shared/actors/Actor_6d32c0.h"
 
 #include <cstddef>
 #include <cstdint>
 #include <intrin.h>
-
-class TESObjectREFR;
-
-template <class T>
-class BSPointerHandle
-{
-public:
-    std::uint32_t handle;  // 00
-};
 
 using ObjectRefHandle = BSPointerHandle<TESObjectREFR>;
 
@@ -74,13 +72,6 @@ private:
     }
 
     T* pPtr;  // 00
-};
-
-struct NiPoint3
-{
-    float x;  // 0
-    float y;  // 4
-    float z;  // 8
 };
 
 class BSNavmeshInfo;
@@ -144,12 +135,6 @@ public:
     static std::uint32_t GetClassType();  // callee at 0x1217570
 };
 
-class IMovementInterface
-{
-public:
-    virtual ~IMovementInterface();  // 00
-};
-
 // Answers questions about the path being followed.
 class IMovementQueryPathFollowing : public IMovementInterface
 {
@@ -190,12 +175,6 @@ public:
     virtual void Slot02();             // 02
     // Returns the controller's implementation of the interface the key names, or null.
     virtual void* QueryInterface(const MovementInterfaceKey* a_key);  // 03
-};
-
-class Actor
-{
-public:
-    const BSTSmartPointer<MovementControllerNPC>& QMovementControllerNPC() const;  // callee at 0x6a51b0
 };
 
 // Sends an actor's wishes to the movement system.

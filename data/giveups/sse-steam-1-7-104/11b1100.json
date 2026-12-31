@@ -18,6 +18,21 @@
       "best_code": {
         "kind": "none"
       }
+    },
+    {
+      "category": "register-schedule",
+      "tried": [
+        "several hundred source forms scored with a direct compile",
+        "child access in several forms"
+      ],
+      "still_differs": "the node and the key stand in each other's register",
+      "suspected_cause": "the insert method of the tree",
+      "model": "claude-sonnet-5-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
     }
   ]
 }

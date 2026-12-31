@@ -1,37 +1,26 @@
 // Source exposure: mixed (community declarations; CrashLogger PDB names; the pinned image listing; skyrim_shared/refs/BSPointerHandle_4792c0.h, labelled there; sibling sources through the origin check).
 // Code origin: original reconstruction from the pinned image listing; names as labelled below.
-// Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_008e0000_o2.cpp:22380 resembles NiPoint3::operator= (found by the origin check after the unit was written; CC0-1.0)
-// Sibling source: momusdigital/f4_decomp@ac7151ed include/NiPoint3.h:54 resembles NiPoint3::operator= (found by the origin check after the unit was written; CC0-1.0)
+// Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_008e0000_o2.cpp:22380 resembles NiPoint3::operator= (found by the origin check after the unit was written; CC0-1.0); NiPoint3 is in the included gamebryo/nimain/NiPoint3_2dfa60.h
+// Sibling source: momusdigital/f4_decomp@ac7151ed include/NiPoint3.h:54 resembles NiPoint3::operator= (found by the origin check after the unit was written; CC0-1.0); NiPoint3 is in the included gamebryo/nimain/NiPoint3_2dfa60.h
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// TESForm, TESObjectREFR, TESWorldSpace, Actor, SetLastRiddenMount, QLastRiddenMount, ActorState, bhkCharacterController, MovementControllerNPC, IMovementInterface, PlayerCamera, cameraTarget, NiPoint3, BSFixedString: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views
+// TESObjectREFR, TESWorldSpace, Actor, SetLastRiddenMount, QLastRiddenMount, ActorState, bhkCharacterController, MovementControllerNPC, IMovementInterface, PlayerCamera, cameraTarget, BSFixedString: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views
+// NiPoint3: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through gamebryo/nimain/NiPoint3_2dfa60.h
 // TESObjectREFR::GetWorldSpace: COMMUNITY(meh321/AddressLibraryDatabase@0379cb6, permission)
 // TESObjectREFR::IsAnOwner, BGSDynamicPersistenceManager, DemoteReference, PromoteReference: CRASHLOGGER_PDB(59818@2026.10.24)
 // ActorHandle, ActorHandlePtr, NiPointer, BSHandleRefObject: from skyrim_shared/refs/BSPointerHandle_4792c0.h, labelled there
 // PlayerCharacter::Function75ddc0, GetInterface, GetDefaultObject, position, movement, unk<offset>, Slot<number>, Function<address>, g_<name><address>, InputControls31a5690, IMovementSpeed75ddc0, kDefaultObject16A, the parameters and the locals: GUESS(low)
+// TESForm: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); this class and the types declared with it are labelled in the included skyrim_shared/forms/TESForm.h
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
 
 #include "skyrim_shared/refs/BSPointerHandle_4792c0.h"
+#include "../forms/TESForm.h"
+#include "../../gamebryo/nimain/NiPoint3_2dfa60.h"
 
 class BSFixedString;
 class TESWorldSpace;
-
-struct NiPoint3
-{
-    NiPoint3& operator=(const NiPoint3& a_rhs)
-    {
-        x = a_rhs.x;
-        y = a_rhs.y;
-        z = a_rhs.z;
-        return *this;
-    }
-
-    float x;  // 00
-    float y;  // 04
-    float z;  // 08
-};
 
 // Tells whether two handles name the same actor.
 inline bool operator==(const ActorHandle& a_lhs, const ActorHandle& a_rhs)
@@ -39,74 +28,6 @@ inline bool operator==(const ActorHandle& a_lhs, const ActorHandle& a_rhs)
     return a_lhs.handle == a_rhs.handle;
 }
 
-class TESForm
-{
-public:
-    virtual ~TESForm();  // 00
-    virtual void Slot01();
-    virtual void Slot02();
-    virtual void Slot03();
-    virtual void Slot04();
-    virtual void Slot05();
-    virtual void Slot06();
-    virtual void Slot07();
-    virtual void Slot08();
-    virtual void Slot09();
-    virtual void Slot0A();
-    virtual void Slot0B();
-    virtual void Slot0C();
-    virtual void Slot0D();
-    virtual void Slot0E();
-    virtual void Slot0F();
-    virtual void Slot10();
-    virtual void Slot11();
-    virtual void Slot12();
-    virtual void Slot13();
-    virtual void Slot14();
-    virtual void Slot15();
-    virtual void Slot16();
-    virtual void Slot17();
-    virtual void Slot18();
-    virtual void Slot19();
-    virtual void Slot1A();
-    virtual void Slot1B();
-    virtual void Slot1C();
-    virtual void Slot1D();
-    virtual void Slot1E();
-    virtual void Slot1F();
-    virtual void Slot20();
-    virtual void Slot21();
-    virtual void Slot22();
-    virtual void Slot23();
-    virtual void Slot24();
-    virtual void Slot25();
-    virtual void Slot26();
-    virtual void Slot27();
-    virtual void Slot28();
-    virtual void Slot29();
-    virtual void Slot2A();
-    virtual void Slot2B();
-    virtual void Slot2C();
-    virtual void Slot2D();
-    virtual void Slot2E();
-    virtual void Slot2F();
-    virtual void Slot30();
-    virtual void Slot31();
-    virtual void Slot32();
-    virtual void Slot33();
-    virtual void Slot34();
-    virtual void Slot35();
-    virtual void Slot36();
-    virtual void Slot37();
-    virtual void Slot38();
-    virtual void Slot39();
-    virtual void Slot3A();
-
-    void*         unk08;  // 08
-    std::uint32_t unk10;  // 10
-    std::uint32_t unk14;  // 14
-    std::uint64_t unk18;  // 18
-};
 static_assert(sizeof(TESForm) == 0x20, "TESForm size");
 
 class TESObjectREFR : public TESForm, public BSHandleRefObject

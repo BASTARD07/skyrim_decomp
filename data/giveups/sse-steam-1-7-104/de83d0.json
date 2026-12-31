@@ -16,6 +16,22 @@
       "best_code": {
         "kind": "none"
       }
+    },
+    {
+      "category": "register-schedule",
+      "tried": [
+        "Compared an explicit remaining count and an inclusive upper bound with an indexed entry reset helper."
+      ],
+      "still_differs": "The inclusive bound fixes the extra empty-table guard but three memory accesses swap their base and index registers.",
+      "suspected_cause": "Using the entry reset helper reproduces the same addressing difference as the shared table template on related units.",
+      "best_similarity": 68.59,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
     }
   ]
 }

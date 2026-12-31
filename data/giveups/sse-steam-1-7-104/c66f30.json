@@ -18,6 +18,22 @@
       "best_code": {
         "kind": "none"
       }
+    },
+    {
+      "category": "register-schedule",
+      "tried": [
+        "orders of the arguments, a constructor of the element"
+      ],
+      "still_differs": "two arguments of the growth call are set in another order",
+      "suspected_cause": "the growth helper of the map",
+      "best_similarity": 91.94,
+      "similarity_basis": "aligned matching bytes of the last compare",
+      "model": "claude-sonnet-5-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
     }
   ]
 }

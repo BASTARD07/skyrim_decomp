@@ -24,6 +24,56 @@
         "kind": "draft",
         "ref": "drafts/sse-steam-1-7-104/1246930.cpp"
       }
+    },
+    {
+      "category": "register-schedule",
+      "tried": [
+        "an inlined set member that stores the number before the pointer, returned by a getter by value",
+        "an integer for the zeroed field, which stopped a pointer load from moving up",
+        "about ten spellings of the path to the interface pointer",
+        "other return types and boolean forms"
+      ],
+      "still_differs": "One extra copy of the interface pointer into the first argument register before its null test, and another register for the vtable of the last release.",
+      "suspected_cause": "The accessor that yields the interface pointer probably has another inline shape.",
+      "best_similarity": 94.51,
+      "similarity_basis": "similarity of the instruction sequence in a private scorer, addresses ignored",
+      "model": "claude-opus-5-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    },
+    {
+      "category": "register-schedule",
+      "tried": [
+        "several hundred source forms scored with a direct compile",
+        "an inline setter and a getter that returns a smart pointer"
+      ],
+      "still_differs": "two registers in the test of the path",
+      "suspected_cause": "an accessor of the path",
+      "model": "claude-sonnet-5-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    },
+    {
+      "category": "register-schedule",
+      "tried": [
+        "7 forms of the accessors: smart pointer by value, member set, integer zero"
+      ],
+      "still_differs": "two registers differ; about 7% of the instructions",
+      "suspected_cause": "register allocation",
+      "best_similarity": 93.0,
+      "similarity_basis": "share of equal instructions in a local variant checker",
+      "model": "claude-code",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
     }
   ]
 }

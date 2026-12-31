@@ -15,12 +15,13 @@
 // BGSStoryManagerTreeVisitor, BGSStoryManagerTreeVisitor::VisitControl: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); only the type is needed for the slot signature
 // BGSStoryManagerTreeForm::AcceptVisitor: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) OBSERVED; slot 3E, only the slot matters here
 // TESCondition, TESCondition::head: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); one pointer, sized from the 0x48 class size
-// BSTArray, BSTArray::data, ::capacity, ::size: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); layout (data, capacity, size) read from the listing, NG wraps it in an allocator
+// BSTArray: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through bscore/BSScrapArray.h
 #pragma once
 
 #include <cstdint>
 
 #include "TESForm_535ce0.h"
+#include "../../bscore/BSScrapArray.h"
 
 class BGSStoryManagerTreeVisitor {
 public:
@@ -71,15 +72,6 @@ public:
 };
 static_assert(sizeof(BGSStoryManagerNodeBase) == 0x48, "layout");
 
-template <class T>
-class BSTArray {
-public:
-    T*            data;      // 00
-    std::uint32_t capacity;  // 08
-    std::uint32_t pad0C;     // 0C
-    std::uint32_t size;      // 10
-    std::uint32_t pad14;     // 14
-};
 static_assert(sizeof(BSTArray<void*>) == 0x18, "layout");
 
 class BGSStoryManagerBranchNode : public BGSStoryManagerNodeBase {

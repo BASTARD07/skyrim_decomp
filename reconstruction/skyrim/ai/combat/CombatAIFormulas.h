@@ -4,14 +4,14 @@
 // CombatAIFormulas, CombatAIFormulas::CalcAdvanceRanges, CombatAIFormulas::CalcMeleeAttackChance, CombatAIFormulas::CalcEffectiveDistance, CombatUtilities: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // CombatAIFormulas::CalcOffensiveMult, CombatAIFormulas::CalcDefensiveMult, CombatAIFormulas::Interpolate, CombatAIFormulas::MapRangeClamped, CombatUtilities::IsTargetIncapacitated, CombatUtilities::CalculateAnticipatedLocation, CombatUtilities::CalculateDistanceSquared: GUESS(low); the name is ours, the Fallout 4 source has none of that name in that scope
 // CombatAIFormulas::Function8f1ef0, CombatUtilities::GetDistance86b240, CombatUtilities::Function868e80, Actor::unk000, Actor::unk060, Actor::unk0D0: GUESS(low)
-// Actor, Actor::actorState1, Actor::actorState2, Actor::combatController, NiPoint3: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// Actor, Actor::actorState1, Actor::actorState2, Actor::combatController: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// NiPoint3: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through gamebryo/nimain/NiPoint3_2dfa60.h
 // Actor::position: GUESS(low)
 // Actor::GetCombatStyle, CombatController, CombatController::state, CombatController::inventory, CombatInventory, CombatState: CRASHLOGGER_PDB(59818@2026.10.24)
 // TESCombatStyle: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // CombatState::lastAttackTimeStamp: CRASHLOGGER_PDB(59818@2026.10.24)
 // CombatState::unk00, CombatState::unk28, CombatInventory::unk000, TESCombatStyle::unk00, TESCombatStyle::unk48, TESCombatStyle::unk4C, TESCombatStyle::unk50, TESCombatStyle::unk68: GUESS(low)
 // CombatController::combatGroup, CombatInventory::unk1A0: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// NiPoint3::x, NiPoint3::y, NiPoint3::z: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // AITimeStamp: CRASHLOGGER_PDB(59818@2026.10.24)
 // Min, Max: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // AITimeStamp::time, AITimeStamp::GetAge: GUESS(low); the name is ours, the Fallout 4 source has none of that name in that scope
@@ -28,6 +28,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include "../../../gamebryo/nimain/NiPoint3_2dfa60.h"
 
 extern float gFloat324430c;
 
@@ -42,15 +43,6 @@ inline T Max(T a_first, T a_second)
 {
     return a_first > a_second ? a_first : a_second;
 }
-
-struct NiPoint3
-{
-    NiPoint3() : x(0.0f), y(0.0f), z(0.0f) {}
-
-    float x;  // 00
-    float y;  // 04
-    float z;  // 08
-};
 
 // A moment on the combat clock.
 struct AITimeStamp

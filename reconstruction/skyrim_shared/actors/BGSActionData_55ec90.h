@@ -2,26 +2,21 @@
 // Code origin: original reconstruction from the pinned image listing; the scratch array is included from bscore/BSTArray.h
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // BGSActionData: EXE_RTTI
-// ActionInput, ActionOutput, ActionOutput::animEvent, ActionOutput::targetAnimEvent, ActionOutput::result, ActionOutput::sequence, ActionOutput::animObjIdle, ActionOutput::sequenceIndex, BSFixedString: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); as in the merged unit skyrim_shared/actors/BGSActionData_78db90.h, whose destructor is declared only
+// ActionInput, ActionOutput, ActionOutput::animEvent, ActionOutput::targetAnimEvent, ActionOutput::result, ActionOutput::sequence, ActionOutput::animObjIdle, ActionOutput::sequenceIndex: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); as in the merged unit skyrim_shared/actors/BGSActionData_78db90.h, whose destructor is declared only
 // UtilsClipData: STANDIN CRASHLOGGER_PDB(59818@2026.10.24); the element that the merged unit unmapped/support/FreeFunction_547760.h destroys
 // ActionWithClips55ec90, ClipArray55ec90, action, clips, flags, unk00, unk08, unk14, unk2C, unk5C: GUESS(low)
 // BSScrapArrayAllocator, BSTArrayBase: from the included header, labelled there
+// BSFixedString: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); declared and labelled in the included bscore/BSFixedString.h
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
 
 #include "../../bscore/BSTArray.h"
+#include "../../bscore/BSFixedString.h"
 
 class TESIdleForm;
 
-class BSFixedString
-{
-public:
-    ~BSFixedString();  // callee at 0xeb1100
-
-    const char* data;  // 00
-};
 static_assert(sizeof(BSFixedString) == 0x8, "BSFixedString size");
 
 class ActionInput

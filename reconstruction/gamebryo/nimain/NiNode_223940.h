@@ -1,10 +1,10 @@
-// Source exposure: mixed (community declarations; FO4 sibling and FNV sibling bodies as carried by the merged units; CrashLogger PDB names; other repository units; the pinned image listing).
+// Source exposure: mixed (community declarations; FO4 sibling and FNV sibling bodies as carried by the merged units; CrashLogger PDB names; other repository units; the pinned image listing, Fallout 3 sibling resemblances, executable RTTI).
 // Code origin: declarations; the bodies follow the sources named under Adapted bodies, the others are original.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// Adapted bodies: NiPointer::~NiPointer and NiPointer::operator=, from the merged gamebryo/nimain/NiPointer_f54030.h, whose source is the class at momusdigital/f4_decomp@ac7151ed include/NiPointer.h:14 (CC0-1.0); NiRefObject::IncRefCount and NiRefObject::DecRefCount, from the merged gamebryo/nimain/NiPointer.h, whose sources are cited there.
+// Adapted bodies: NiPointer::~NiPointer and NiPointer::operator=, from the merged gamebryo/nimain/NiPointer_f54030.h, whose source is the class at momusdigital/f4_decomp@ac7151ed include/NiPointer.h:14 (CC0-1.0). The reference counting comes from gamebryo/nimain/NiObject_150ed00.h, which follows NiPointer.h.
 // Sibling source: momusdigital/f4_decomp@ac7151ed include/NiPointer.h:14
-// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_141c1b240.cpp:29 resembles NiRefObject::IncRefCount (not opened while drafting; nothing was adapted from it; CC0-1.0)
-// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140090000_0_f4.cpp:626 resembles NiRefObject::DecRefCount (not opened while drafting; nothing was adapted from it; CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_141c1b240.cpp:29 resembles the former NiRefObject::IncRefCount (not opened while drafting; nothing was adapted from it; CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140090000_0_f4.cpp:626 resembles the former NiRefObject::DecRefCount (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e src/bsmenu/debugtext_ob1_variant.cpp:1535 resembles NiPointer::~NiPointer (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/bssystem/archive.cpp:2513 resembles NiPointer::~NiPointer (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140300000_4_o2.cpp:963 resembles NiPointer::~NiPointer (not opened while drafting; nothing was adapted from it; CC0-1.0)
@@ -12,53 +12,32 @@
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e src/bsshader/shadowscenenode.cpp:72 resembles NiPointer::operator= (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_004c0000_o2_2.cpp:1754 resembles NiPointer::operator= (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140260000_4_o2.cpp:439 resembles NiPointer::operator= (not opened while drafting; nothing was adapted from it; CC0-1.0)
-// NiRefObject, NiPointer: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); declared again because the merged NiPointer.h declares a NiRefObject and an assignment of another order, and NiPointer_f54030.h has no constructor from an object
-// NiRefObject::DeleteThis, NiRefObject::DecRefCount, NiRefObject::_refCount, NiPointer::_ptr, a_rhs: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// NiRefObject::IncRefCount: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0)
-// NiObject, NiAVObject, NiNode, NiAVObjectPalette, NiTimeController, NiControllerManager, BSFixedString, FixedStrings: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views, only the members and slots used here
-// NiObject::GetRTTI, NiObject::AsNode, NiObject::AsSwitchNode, NiObject::AsFadeNode, NiObject::AsMultiBoundNode, NiObject::AsGeometry, NiObject::AsTriStrips, NiObject::AsTriShape, NiObject::AsSegmentedTriShape, NiObject::AsSubIndexTriShape, NiObject::AsDynamicTriShape, NiObject::AsNiGeometry, NiObject::AsNiTriBasedGeom, NiObject::AsNiTriShape, NiObject::AsParticlesGeom, NiObject::AsLinesGeom, NiObject::AsBhkNiCollisionObject, NiObject::AsBhkBlendCollisionObject, NiObject::AsBhkAttachmentCollisionObject, NiObject::AsBhkRigidBody, NiObject::AsBhkLimitedHingeConstraint, NiObject::CreateClone, NiObject::LoadBinary, NiObject::LinkObject, NiObject::RegisterStreamables, NiObject::SaveBinary, NiObject::IsEqual, NiObject::ProcessClone, NiObject::PostLinkObject, NiObject::StreamCanSkip, NiObject::GetStreamableRTTI, NiObject::GetBlockAllocationSize, NiObject::GetGroup, NiObject::SetGroup, NiObject::AsNiControllerManager: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); slots in the community order, declared only
-// BSDynamicTriShape, BSFadeNode, BSGeometry, BSLines, BSMultiBoundNode, BSSegmentedTriShape, BSSubIndexTriShape, BSTriShape, NiCloningProcess, NiControllerManager, NiGeometry, NiNode, NiObjectGroup, NiParticles, NiStream, NiSwitchNode, NiTriBasedGeom, NiTriShape, NiTriStrips, bhkAttachmentCollisionObject, bhkBlendCollisionObject, bhkLimitedHingeConstraint, bhkNiCollisionObject, bhkRigidBody: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); names only
+// NiPointer: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); NiPointer.h would redefine NiRefObject. NiPointer_f54030.h lacks the constructor from an object.
+// NiRefObject::DecRefCount, NiPointer::_ptr, a_rhs: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// NiAVObject, NiNode, NiAVObjectPalette, NiTimeController, NiControllerManager, FixedStrings: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views, only the members and slots used here
+// NiControllerManager, NiNode: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); names only
 // NiControllerManager::objectPalette, BSXFlags, BSXFlags::value, NiAVObject::GetBSXFlags, NiAVObject::GetController: CRASHLOGGER_PDB(59818@2026.10.24)
-// FixedStrings::GetSingleton, FixedStrings::editorMarker, FixedStrings::editorMarker0, FixedStrings::editorMarker1, FixedStrings::editorMarker2, BSFixedString::_data: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// NiRTTI, NiRTTI::name, NiRTTI::baseRTTI: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); only its address is used
+// FixedStrings::GetSingleton, FixedStrings::editorMarker, FixedStrings::editorMarker0, FixedStrings::editorMarker1, FixedStrings::editorMarker2: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // BSVisitControl: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); only passed over here
 // g_idleShowMarkers: GUESS(low); a global switch, named as in the merged unit FreeFunction_226790.h
 // g_rtti331dd58: GUESS(low); named by its address as in the merged BSFadeNode_14e6850.h, the record of NiControllerManager
 // Function226790: GUESS(low); named as in the merged unit FreeFunction_226790.h
-// EditorMarkerContext, EditorMarkerContext::palette, EditorMarkerContext::root, ProcessEditorMarkers, BSXFlags::Bit, BSXFlags::IsSet, BSXFlags::Clear, a_bit, a_object, a_context, a_root, manager, previous, count, unk*: GUESS(low)
+// EditorMarkerContext, EditorMarkerContext::palette, EditorMarkerContext::root, ProcessEditorMarkers, BSXFlags::Bit, BSXFlags::IsSet, BSXFlags::Clear, a_bit, a_object, a_context, a_root, manager, previous, unk*: GUESS(low)
 // BSXFlags::kEditorMarker: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // NiAVObjectPalette::GetAVObject, NiAVObjectPalette::SetAVObject, a_name: GUESS(low)
+// BSFixedString: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); declared and labelled in the included bscore/BSFixedString.h
+// NiObject: EXE_RTTI; through gamebryo/nimain/NiObject_150ed00.h
+// NiRTTI: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through gamebryo/nimain/NiObject_150ed00.h
+// NiRefObject: EXE_RTTI; through gamebryo/nimain/NiObject_150ed00.h
+// NiRefObject::IncRefCount: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0); the name this unit was drafted with; declared in the included gamebryo/nimain/NiObject_150ed00.h, which names its own source
+// NiObject, NiRefObject: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the names this unit was drafted with; declared in the included gamebryo/nimain/NiObject_150ed00.h, which names its own source
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
-#include <intrin.h>
+#include "../../bscore/BSFixedString.h"
+#include "NiObject_150ed00.h"
 
-// An engine object that counts its holders.
-class NiRefObject
-{
-public:
-    virtual ~NiRefObject();     // 00
-    virtual void DeleteThis();  // 01
-
-    void IncRefCount()
-    {
-        // Several engine threads can take a reference at the same time.
-        _InterlockedIncrement(&_refCount);
-    }
-
-    void DecRefCount()
-    {
-        // Several engine threads can drop a reference at the same time.
-        const long count = _InterlockedDecrement(&_refCount);
-        if (count == 0) {
-            DeleteThis();
-        }
-    }
-
-    long          _refCount;  // 08
-    std::uint32_t unk0C;      // 0C
-};
 static_assert(sizeof(NiRefObject) == 0x10, "NiRefObject size");
 
 // Holds one reference to an object that counts its holders itself.
@@ -108,12 +87,6 @@ public:
     T* _ptr;  // 00
 };
 
-// A pooled string: equal strings share their characters.
-class BSFixedString
-{
-public:
-    const char* _data;  // 00
-};
 static_assert(sizeof(BSFixedString) == 0x8, "BSFixedString size");
 
 // The shared table of names. Partial view: only the ones used are named.
@@ -132,82 +105,11 @@ public:
 static_assert(offsetof(FixedStrings, editorMarker) == 0xF8, "FixedStrings::editorMarker offset");
 static_assert(offsetof(FixedStrings, editorMarker2) == 0x110, "FixedStrings::editorMarker2 offset");
 
-class BSDynamicTriShape;
-class BSFadeNode;
-class BSGeometry;
-class BSLines;
-class BSMultiBoundNode;
-class BSSegmentedTriShape;
-class BSSubIndexTriShape;
-class BSTriShape;
-class NiCloningProcess;
-class NiGeometry;
-class NiObjectGroup;
-class NiParticles;
-class NiStream;
-class NiSwitchNode;
-class NiTriBasedGeom;
-class NiTriShape;
-class NiTriStrips;
-class bhkAttachmentCollisionObject;
-class bhkBlendCollisionObject;
-class bhkLimitedHingeConstraint;
-class bhkNiCollisionObject;
-class bhkRigidBody;
 class NiControllerManager;
 class NiNode;
 class NiAVObject;
 class NiTimeController;
 
-// The engine's own type record of a class.
-class NiRTTI
-{
-public:
-    const char*   name;      // 00
-    const NiRTTI* baseRTTI;  // 08
-};
-
-// The root of the engine objects; the slots stand in the community order.
-class NiObject : public NiRefObject
-{
-public:
-    ~NiObject() override;                                                    // 00
-    virtual const NiRTTI* GetRTTI() const;                                   // 02
-    virtual NiNode* AsNode();                                                // 03
-    virtual NiSwitchNode* AsSwitchNode();                                    // 04
-    virtual BSFadeNode* AsFadeNode();                                        // 05
-    virtual BSMultiBoundNode* AsMultiBoundNode();                            // 06
-    virtual BSGeometry* AsGeometry();                                        // 07
-    virtual NiTriStrips* AsTriStrips();                                      // 08
-    virtual BSTriShape* AsTriShape();                                        // 09
-    virtual BSSegmentedTriShape* AsSegmentedTriShape();                      // 0A
-    virtual BSSubIndexTriShape* AsSubIndexTriShape();                        // 0B
-    virtual BSDynamicTriShape* AsDynamicTriShape();                          // 0C
-    virtual NiGeometry* AsNiGeometry();                                      // 0D
-    virtual NiTriBasedGeom* AsNiTriBasedGeom();                              // 0E
-    virtual NiTriShape* AsNiTriShape();                                      // 0F
-    virtual NiParticles* AsParticlesGeom();                                  // 10
-    virtual BSLines* AsLinesGeom();                                          // 11
-    virtual bhkNiCollisionObject* AsBhkNiCollisionObject();                  // 12
-    virtual bhkBlendCollisionObject* AsBhkBlendCollisionObject();            // 13
-    virtual bhkAttachmentCollisionObject* AsBhkAttachmentCollisionObject();  // 14
-    virtual bhkRigidBody* AsBhkRigidBody();                                  // 15
-    virtual bhkLimitedHingeConstraint* AsBhkLimitedHingeConstraint();        // 16
-    virtual NiObject* CreateClone(NiCloningProcess& a_cloning);              // 17
-    virtual void LoadBinary(NiStream& a_stream);                             // 18
-    virtual void LinkObject(NiStream& a_stream);                             // 19
-    virtual bool RegisterStreamables(NiStream& a_stream);                    // 1A
-    virtual void SaveBinary(NiStream& a_stream);                             // 1B
-    virtual bool IsEqual(NiObject* a_object);                                // 1C
-    virtual void ProcessClone(NiCloningProcess& a_cloning);                  // 1D
-    virtual void PostLinkObject(NiStream& a_stream);                         // 1E
-    virtual bool StreamCanSkip();                                            // 1F
-    virtual const NiRTTI* GetStreamableRTTI() const;                         // 20
-    virtual std::uint32_t GetBlockAllocationSize() const;                    // 21
-    virtual NiObjectGroup* GetGroup() const;                                 // 22
-    virtual void SetGroup(NiObjectGroup* a_group);                           // 23
-    virtual NiControllerManager* AsNiControllerManager();                    // 24
-};
 static_assert(sizeof(NiObject) == 0x10, "NiObject size");
 
 // The names of the objects below one root, each with its object.

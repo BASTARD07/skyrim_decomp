@@ -2,7 +2,7 @@
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
 // Sizing::mpSizer, Sizing::mpBoxSizer: EXE_RTTI
-// SizerItem, Flag, kFlag_All, kFlag_Left, kFlag_Top, kFlag_Bottom, kFlag_Right, kFlag_Skipped, kFlag_Hidden, a_width, a_height, a_proportion, a_flags, a_border, a_sizer, element, sizer, proportion, flags, border, bounds, IsSkipped, Height, Width, kSizerKind, Reset, HitTest, SetBounds, AddSpace, Add, a_element, InsertSpace, a_index, Insert, Unknown12, Unknown13, Unknown14, Unknown15, Layout, Unknown17, Unknown18, Unknown19, Unknown1A, Unknown1B, ItemAt, items, Direction, kDirection_Row, Draw, fixedSize, unk74, direction: GUESS(low)
+// SizerItem, Flag, kFlag_All, kFlag_Left, kFlag_Top, kFlag_Bottom, kFlag_Right, kFlag_Skipped, kFlag_Hidden, a_width, a_height, a_proportion, a_flags, a_border, a_sizer, element, sizer, proportion, flags, border, bounds, IsSkipped, Height, Width, kSizerKind, Reset, HitTest, SetBounds, AddSpace, Add, a_element, InsertSpace, a_index, Insert, Unknown12, Unknown13, Unknown14, Unknown15, Layout, Unknown17, Unknown18, Unknown19, Unknown1A, Unknown1B, ItemAt, AddBorder, RemoveBorder, a_area, items, Direction, kDirection_Row, Draw, fixedSize, unk74, direction: GUESS(low)
 #pragma once
 
 #include <cstddef>
@@ -43,12 +43,21 @@ namespace Sizing
             bounds.Set(0.0f, 0.0f, a_width, a_height);
         }
 
+        SizerItem(mpSizer& a_sizer, UI_element& a_element, std::int32_t a_proportion,
+            std::uint32_t a_flags, std::int32_t a_border);
+
         static void* operator new(std::size_t a_size) { return MemoryManager::Instance().Allocate(a_size, 0, false); }
 
         bool IsSkipped() const { return (flags & kFlag_Skipped) != 0; }
 
         float Height();  // callee at 0x15fa350
         float Width();   // callee at 0x15fa3e0
+
+        // The area with the border added on the sides that the flags name.
+        UIRect AddBorder(const UIRect& a_area) const;  // compared: 0x15fa1a0
+
+        // The area without the border on the sides that the flags name.
+        UIRect RemoveBorder(const UIRect& a_area) const;  // compared: 0x15fa250
 
         UI_element*   element;     // 00
         std::uint32_t flags;       // 08
@@ -78,7 +87,7 @@ namespace Sizing
         virtual void InsertSpace(std::uint32_t a_index, float a_width, float a_height, std::int32_t a_proportion,
             std::uint32_t a_flags, std::int32_t a_border);            // 10
         virtual void Insert(std::uint32_t a_index, UI_element* a_element, std::int32_t a_proportion,
-            std::uint32_t a_flags, std::int32_t a_border);            // 11
+            std::uint32_t a_flags, std::int32_t a_border);            // 11, compared: 0x15f99c0
         virtual void Unknown12();                                     // 12
         virtual void Unknown13();                                     // 13
         virtual void Unknown14();                                     // 14

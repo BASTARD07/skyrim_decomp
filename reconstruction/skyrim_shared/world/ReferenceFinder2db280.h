@@ -1,41 +1,21 @@
 // Source exposure: mixed (the pinned image listing and its run-time type information; CrashLogger PDB names; CommonLibSSE-NG declarations; F4 sibling).
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// BSHandleRefObject, TESForm, TESObject, TESObjectREFR, TESObjectCELL: EXE_RTTI STANDIN; only what these functions need is declared
+// BSHandleRefObject: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through skyrim_shared/refs/BSHandleRefObject.h
+// TESForm, TESObject, TESObjectREFR, TESObjectCELL: EXE_RTTI STANDIN; only what these functions need is declared
 // ReferencePtr, FindVisit, FindVisitRef, ReferenceEntries, ReferenceFinder2db280: GUESS(low) STANDIN; only what these functions need is declared
-// BSHandleRefObject::DeleteThis, BSHandleRefObject::DecRefCount, TESObjectCELL::references: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// BSHandleRefObject::DecRefCount, TESObjectCELL::references: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // TESObjectCELL::EnterReferenceListLock, TESObjectCELL::ExitReferenceListLock: CRASHLOGGER_PDB(59818@2026.10.24)
-// kStrongMask, unk08, Release, object, found, base, loaded, visit, Walk2dba60, FindReference, unk00: GUESS(low); offsets and sizes are from the listing
+// unk08, Release, object, found, base, loaded, visit, Walk2dba60, FindReference, unk00: GUESS(low); offsets and sizes are from the listing
 // LookupByEditorID: CRASHLOGGER_PDB(59818@2026.10.24)
-// BSHandleRefObject::refCount: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); spelled with a leading underscore there
-// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140fe0000_8_f4.cpp:941 resembles BSHandleRefObject::DecRefCount (found by the origin check after drafting; not opened; CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140fe0000_8_f4.cpp:941 resembles BSHandleRefObject::DecRefCount (found by the origin check after drafting; not opened; CC0-1.0); BSHandleRefObject is in the included skyrim_shared/refs/BSHandleRefObject.h
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140f00000_a_f4.cpp:533 resembles ReferencePtr::~ReferencePtr (found by the origin check after drafting; not opened; CC0-1.0)
 // Adapted bodies: none
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
-#include <intrin.h>
-
-// The low ten bits of the count are the strong holders.
-class BSHandleRefObject
-{
-public:
-    static constexpr std::uint32_t kStrongMask = 0x3FF;
-
-    virtual ~BSHandleRefObject();  // 00
-    virtual void DeleteThis();     // 01
-    void DecRefCount()
-    {
-        const std::uint32_t count = static_cast<std::uint32_t>(_InterlockedDecrement(&refCount));  // atomic: other threads hold the object too
-        if ((count & kStrongMask) == 0) {
-            DeleteThis();
-        }
-    }
-
-    // volatile: changed only through the interlocked intrinsics
-    volatile long refCount;  // 08
-};
+#include "../refs/BSHandleRefObject.h"
 
 class TESForm
 {

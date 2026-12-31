@@ -9,8 +9,8 @@
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e src/bsmenu/debugtext_ob1_variant.cpp:1535 resembles NiPointer::~NiPointer (found by the origin check after drafting; not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/bsshader/imagespaceshadermenuunpack.cpp:36 resembles NiPointer::~NiPointer (found by the origin check after drafting; not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Setting: from bsmain/Setting_116fda0.h, labelled there
-// PlayerCharacter, Actor, ActorState, ActorValueOwner, BaseFormComponent, TESObjectREFR, TESForm, BSHandleRefObject, MagicTarget, ProcessLists, TESObjectCELL, TESWorldSpace, TESBoundObject, NiPointer, NiPoint3, BSTEventSink, BSAnimationGraphEvent, IAnimationGraphManagerHolder, BaseExtraList, ExtraDataList, OBJ_REFR, BSPointerHandle, ObjectRefHandle, PACKAGE_PROCEDURE_TYPE: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views, only what this function uses is declared
-// BSHandleRefObject::DecRefCount, BSHandleRefObject::DeleteThis, kRefCountMask, sourceFiles, formFlags, formID, inGameFormFlags, formType, flags, data, presence, objectReference, angle, location, refScale, modelState, preDestroyed, x, y, z: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// PlayerCharacter, Actor, ActorState, ActorValueOwner, TESObjectREFR, BSHandleRefObject, MagicTarget, ProcessLists, TESObjectCELL, TESWorldSpace, TESBoundObject, NiPointer, NiPoint3, BSTEventSink, BSAnimationGraphEvent, IAnimationGraphManagerHolder, BaseExtraList, ExtraDataList, OBJ_REFR, BSPointerHandle, ObjectRefHandle, PACKAGE_PROCEDURE_TYPE: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views, only what this function uses is declared
+// BSHandleRefObject::DecRefCount, BSHandleRefObject::DeleteThis, kRefCountMask, flags, data, presence, objectReference, angle, location, refScale, modelState, preDestroyed, x, y, z: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // parentCell, loadedData, extraList, postUpdateDispelList, ActorState1, ActorState::GetFlyState, actorState1, flyState, FLY_STATE, kNone, kPerching, PlayerFlags, playerFlags, aiControlledPackage: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the offsets come from the listing
 // Actor::boolFlags, kGettingOnOffMount, kAlarm: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the offset comes from the listing
 // Actor::GetMount, Actor::IsInMidair, Actor::IsOverEncumbered, TESObjectREFR::CreateRefHandle: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
@@ -20,6 +20,7 @@
 // sNoFastTravelDefault, sNoFastTravelCell, sNoFastTravelScriptBlock, sNoFastTravelOverencumbered, sNoFastTravelInAir, sNoFastTravelHostileActorsNear, sFastTravelNoTravelHealthDamage, sNoFastTravelAlarm, PlayerCharacter::CanFastTravel, ProcessLists::IsActorTargetingREFinPackage: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // g_flyingMountGroundedMessage, PlayerCharacter::CanFastTravelFromHere, RefrDispatcher::GetSingleton, fastTravelEnabled, IsGettingOnOffMount, refCount, ptr, handle, extraData, buffer, silent, mountOut, reference, packageType, onlyHigh, text, sound, cancelIfAlreadyQueued: GUESS(low)
 // unk*: GUESS(low)
+// TESForm: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); this class and the types declared with it are labelled in the included skyrim_shared/forms/TESForm.h
 #pragma once
 
 #include <cstddef>
@@ -27,6 +28,7 @@
 #include <intrin.h>
 
 #include "../../bsmain/Setting_116fda0.h"
+#include "../forms/TESForm.h"
 
 class TESBoundObject;
 struct BSAnimationGraphEvent;
@@ -62,27 +64,6 @@ public:
 
 class TESObjectREFR;
 using ObjectRefHandle = BSPointerHandle<TESObjectREFR>;
-
-class BaseFormComponent
-{
-public:
-    virtual ~BaseFormComponent();  // 00
-};
-
-class TESForm : public BaseFormComponent
-{
-public:
-    ~TESForm() override;  // 00
-
-    void*         sourceFiles;      // 08
-    std::uint32_t formFlags;        // 10
-    std::uint32_t formID;           // 14
-    std::uint16_t inGameFormFlags;  // 18
-    std::uint8_t  formType;         // 1A
-    std::uint8_t  unk1B;            // 1B
-    std::uint32_t unk1C;            // 1C
-};
-static_assert(sizeof(TESForm) == 0x20, "TESForm size");
 
 class BSHandleRefObject
 {
@@ -143,8 +124,9 @@ struct BaseExtraList
     void* presence;  // 08
 };
 
-struct ExtraDataList
+class ExtraDataList
 {
+public:
     BaseExtraList extraData;  // 00
     std::uint64_t unk10;      // 10
 };

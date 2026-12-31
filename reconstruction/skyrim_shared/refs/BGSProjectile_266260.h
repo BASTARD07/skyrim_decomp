@@ -14,13 +14,15 @@
 // TESForm, TESObject, TESBoundObject, BGSProjectile, TESObjectREFR, Actor, Projectile, TESDataHandler, TESObjectCELL, TESWorldSpace, TESNPC: EXE_RTTI; partial views
 // BGSProjectile::Activate, TESObjectREFR::SetOwner, TESDataHandler::CreateReferenceAtLocation, TESObjectREFR::AsProjectile: CRASHLOGGER_PDB(59818@2026.10.24); AsProjectile is the name CrashLogger gives the slot
 // Projectile::Kill: CRASHLOGGER_PDB(59818@2026.10.24); CrashLogger names the function at 0x7f9d70 under FlameProjectile, it is called here on any projectile
-// TESForm::Activate, TESForm::formType, FormType, FormType::ActorCharacter, BGSProjectileData, BGSProjectileData::flags, BGSProjectile::data, OBJ_REFR, OBJ_REFR::objectReference, OBJ_REFR::angle, OBJ_REFR::location, TESObjectREFR::data, TESObjectREFR::parentCell, TESObjectREFR::GetWorldspace, TESObjectREFR::ActivateRef, Projectile::TurnOff, Projectile::ammoSource, Projectile::flags, Actor::GetActorBase, NiPoint3, NiPoint3::x, NiPoint3::y, NiPoint3::z, NiPointer, NiPointer::reset, BSHandleRefObject, BSHandleRefObject::IncRefCount, BSHandleRefObject::DecRefCount, BSHandleRefObject::kRefCountMask, NiRefObject::DeleteThis, BGSPrimitive, TESAmmo, a_targetRef, a_activatorRef, a_arg3, a_object, a_targetCount, a_owner, a_noDeactivateSound, a_base, a_location, a_rotation, a_targetCell, a_selfWorldSpace, a_alreadyCreatedRef, a_primitive, a_linkedRoomRefHandle, a_forcePersist, a_arg11, a_activator, a_arg2, a_count, a_defaultProcessingOnly: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// TESForm::Activate, TESForm::formType, FormType, FormType::ActorCharacter, BGSProjectileData, BGSProjectileData::flags, BGSProjectile::data, OBJ_REFR, OBJ_REFR::objectReference, OBJ_REFR::angle, OBJ_REFR::location, TESObjectREFR::data, TESObjectREFR::parentCell, TESObjectREFR::GetWorldspace, TESObjectREFR::ActivateRef, Projectile::TurnOff, Projectile::ammoSource, Projectile::flags, Actor::GetActorBase, NiPointer, NiPointer::reset, BSHandleRefObject, BSHandleRefObject::IncRefCount, BSHandleRefObject::DecRefCount, BSHandleRefObject::kRefCountMask, NiRefObject::DeleteThis, BGSPrimitive, a_targetRef, a_activatorRef, a_arg3, a_object, a_targetCount, a_owner, a_noDeactivateSound, a_base, a_location, a_rotation, a_targetCell, a_selfWorldSpace, a_alreadyCreatedRef, a_primitive, a_linkedRoomRefHandle, a_forcePersist, a_arg11, a_activator, a_arg2, a_count, a_defaultProcessingOnly: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // FlagBitSet266260, BGSProjectileData::FlagBit, kCanTurnOffBit, kCanPickUpBit, Projectile::kChainShatterBit, ObjectRefHandle, a_handle, LookedUpRef266260, LookupReference17ebe0, LookupHandle266260, HandleEntry266260, HandleEntry266260::flags, HandleEntry266260::object, g_referenceHandles266260, kIndexMask, kAgeMask, kInUseBit, kIndexShift, g_dataHandler219ded8, ObjectRefHandle::native, NiPointer::ptr, old, native, index, entry, remaining, unk*, Slot*: GUESS(low)
+// NiPoint3: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through gamebryo/nimain/NiPoint3_2dfa60.h
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
 #include <intrin.h>
+#include "../../gamebryo/nimain/NiPoint3_2dfa60.h"
 
 class BGSPrimitive;
 class TESNPC;
@@ -37,13 +39,6 @@ inline bool FlagBitSet266260(std::uint32_t a_flags, std::uint32_t a_bit)
 enum class FormType : std::uint8_t
 {
     ActorCharacter = 0x3E
-};
-
-struct NiPoint3
-{
-    float x;  // 00
-    float y;  // 04
-    float z;  // 08
 };
 
 class TESObjectREFR;

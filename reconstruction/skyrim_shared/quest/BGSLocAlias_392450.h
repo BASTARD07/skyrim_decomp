@@ -4,27 +4,18 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140560000_a_f4.cpp:158
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // BGSLocAlias, BGSBaseAlias: EXE_RTTI
-// BSFixedString, TESCondition, BGSBaseAlias::aliasName, BGSBaseAlias::owningQuest, BGSBaseAlias::aliasID, BGSBaseAlias::flags, BGSBaseAlias::fillType: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// TESCondition, BGSBaseAlias::aliasName, BGSBaseAlias::owningQuest, BGSBaseAlias::aliasID, BGSBaseAlias::flags, BGSBaseAlias::fillType: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // BGSLocAlias::forcedLocation, BGSLocAlias::forcedFromAlias, BGSLocAlias::forcedAliasFilter, BGSLocAlias::forcedFromEvent, BGSLocAlias::forcedEventData, BGSLocAlias::externalQuest, BGSLocAlias::externalAlias: GUESS(low); pForcedLoc, uiForcedFromAlias, pForcedFromAliasFilter, uiForcedFromEvent, uiForcedEventData, pExternalQuest and uiExternalAlias in momusdigital/f4_decomp; fitted to the offsets of this build
-// BSFixedString::~BSFixedString, BSFixedString::text, a_text, ScatterTable, ScatterTable::Entry, ScatterTable::Entry::key, ScatterTable::unk00, ScatterTable::capacity, ScatterTable::free, ScatterTable::unk14, ScatterTable::sentinel, ScatterTable::unk20, ScatterTable::entries, ScatterTable::Remove, HashPointer_ce25f0, a_hash, a_pointer, a_key, hash, entry, previous, g_209a378, TESQuest: GUESS(low); the table is named by its address
+// ScatterTable, ScatterTable::Entry, ScatterTable::Entry::key, ScatterTable::unk00, ScatterTable::capacity, ScatterTable::free, ScatterTable::unk14, ScatterTable::sentinel, ScatterTable::unk20, ScatterTable::entries, ScatterTable::Remove, HashPointer_ce25f0, a_hash, a_pointer, a_key, hash, entry, previous, g_209a378, TESQuest: GUESS(low); the table is named by its address
 // ScatterTable::Entry::value, ScatterTable::Entry::next, next: GUESS(low); members of our own table view and a local variable
-// BGSLocAlias::conditions, BSFixedString::BSFixedString, a_rhs, TESCondition::head: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// BGSLocAlias::conditions, TESCondition::head: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// BSFixedString: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); declared and labelled in the included bscore/BSFixedString.h
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
 #include <cstring>
-
-// The shared text of a fixed string.
-class BSFixedString
-{
-public:
-    explicit BSFixedString(const char* a_text);  // callee at 0x34c4c0
-    BSFixedString(const BSFixedString& a_rhs);   // callee at 0xeb1040
-    ~BSFixedString();                            // callee at 0xeb1100
-
-    const char* text;  // 00
-};
+#include "../../bscore/BSFixedString.h"
 
 class TESQuest;
 

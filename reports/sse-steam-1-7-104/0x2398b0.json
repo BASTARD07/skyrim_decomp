@@ -27,23 +27,31 @@
           "/Ireconstruction",
           "/showIncludes"
         ],
-        "object_sha256": "21e63a39c109b81779b1fda6eee2b4e1c4bcad437f9175431e0fa99766267302",
+        "object_sha256": "7b8b3a0c77c692a8bcedbb5bcf62daba0ef0657f40c976b9205f3fb4d499eaa5",
         "opened_equals_closure": true,
         "repository_files_opened": [
           "reconstruction/bscore/AutoMemContext.h",
+          "reconstruction/bscore/BSReadWriteLock.h",
+          "reconstruction/bscore/BSTEventSink.h",
           "reconstruction/bscore/MemoryManager.h",
+          "reconstruction/gamebryo/nianimation/IAnimationGraphManagerHolder_194880.h",
+          "reconstruction/gamebryo/nimain/NiPoint3_f23b90.h",
+          "reconstruction/skyrim_shared/forms/BaseFormComponent.h",
+          "reconstruction/skyrim_shared/forms/ExtraDataList_1e1fd0.h",
           "reconstruction/skyrim_shared/forms/TESContainer_1e0a10.h",
+          "reconstruction/skyrim_shared/forms/TESForm.h",
           "reconstruction/skyrim_shared/inventory/InventoryChanges_2398b0.cpp",
           "reconstruction/skyrim_shared/inventory/InventoryChanges_2398b0.h",
           "reconstruction/skyrim_shared/refs/BSHandleRefObject.h",
           "reconstruction/skyrim_shared/refs/BSPointerHandleLookup.h",
+          "reconstruction/skyrim_shared/refs/TESObjectREFR_2e6f30.h",
           "reconstruction/unmapped/support/FreeFunction_234120.h"
         ]
       }
     }
   },
   "ci_confirmation": {
-    "base_sha": "024042dbfda8cd21877d0cf6bbaea0834bb6e5ac",
+    "base_sha": "5d307461573c7908ea5bbf95d146e558a07621a0",
     "build_id": "sse-steam-1-7-104",
     "compiler_pins_sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf",
     "conclusion": "success",
@@ -54,7 +62,7 @@
       "machine": "homelab-podman",
       "os": "linux"
     },
-    "head_sha": "b490339d4032b7f365a435728df4d003c53ccc6b",
+    "head_sha": "21da7de2eef41d440b150a78c11ac76da860cd86",
     "host_id": "github-windows-native",
     "job": "hash",
     "kind": "pr-check-hash",
@@ -67,10 +75,10 @@
     "recipe_sha256": "b1119bb6d7e96bcd776dd4e4ac598fb74441d25e055ecd1c733a71482655bcfc",
     "result": "hash-match",
     "run_attempt": 1,
-    "run_id": 52642306197,
+    "run_id": 52897243518,
     "rva": "0x2398b0",
     "schema": 2,
-    "source_sha256": "fb0ab6ba68355db67c0721a5bfa23d9c3350a6470d8ee0b267198831ab6254bc",
+    "source_sha256": "a599e370312df1250c6ab793c2d29646a419134b9ecbc60d162f120fa0b4c60d",
     "status": "pass",
     "symbols": [
       "?GetFirstFoodEntry@InventoryChanges@@QEAAPEAVInventoryEntryData@@XZ"
@@ -106,7 +114,7 @@
         "candidate": {
           "code_section_sha256": "ef9c3776d8d7d1b69b91be380a33f7119e6c5a2e5111027a94782f2eb226f321",
           "code_sections": 3,
-          "object_sha256": "21e63a39c109b81779b1fda6eee2b4e1c4bcad437f9175431e0fa99766267302"
+          "object_sha256": "7b8b3a0c77c692a8bcedbb5bcf62daba0ef0657f40c976b9205f3fb4d499eaa5"
         },
         "comparator": {
           "source_sha256": "6bf71d89b21ea1da2659302269501becec45984942f017f52a1b71d339d08e46",
@@ -190,7 +198,7 @@
         "result": "pass",
         "source": {
           "path": "reconstruction/skyrim_shared/inventory/InventoryChanges_2398b0.cpp",
-          "source_revision": "fb0ab6ba68355db67c0721a5bfa23d9c3350a6470d8ee0b267198831ab6254bc"
+          "source_revision": "a599e370312df1250c6ab793c2d29646a419134b9ecbc60d162f120fa0b4c60d"
         },
         "symbol_map_sha256": "f327d55209192c1d345bb7195282b1f732ffb052ec5c8814bfd23eb289ca4d93",
         "target": {
@@ -203,16 +211,24 @@
   ],
   "source": {
     "compiled": "reconstruction/skyrim_shared/inventory/InventoryChanges_2398b0.cpp",
-    "digest": "fb0ab6ba68355db67c0721a5bfa23d9c3350a6470d8ee0b267198831ab6254bc",
+    "digest": "a599e370312df1250c6ab793c2d29646a419134b9ecbc60d162f120fa0b4c60d",
     "digest_method": "tu-sha256-v2",
     "translation_unit": [
       "reconstruction/bscore/AutoMemContext.h",
+      "reconstruction/bscore/BSReadWriteLock.h",
+      "reconstruction/bscore/BSTEventSink.h",
       "reconstruction/bscore/MemoryManager.h",
+      "reconstruction/gamebryo/nianimation/IAnimationGraphManagerHolder_194880.h",
+      "reconstruction/gamebryo/nimain/NiPoint3_f23b90.h",
+      "reconstruction/skyrim_shared/forms/BaseFormComponent.h",
+      "reconstruction/skyrim_shared/forms/ExtraDataList_1e1fd0.h",
       "reconstruction/skyrim_shared/forms/TESContainer_1e0a10.h",
+      "reconstruction/skyrim_shared/forms/TESForm.h",
       "reconstruction/skyrim_shared/inventory/InventoryChanges_2398b0.cpp",
       "reconstruction/skyrim_shared/inventory/InventoryChanges_2398b0.h",
       "reconstruction/skyrim_shared/refs/BSHandleRefObject.h",
       "reconstruction/skyrim_shared/refs/BSPointerHandleLookup.h",
+      "reconstruction/skyrim_shared/refs/TESObjectREFR_2e6f30.h",
       "reconstruction/unmapped/support/FreeFunction_234120.h"
     ]
   },

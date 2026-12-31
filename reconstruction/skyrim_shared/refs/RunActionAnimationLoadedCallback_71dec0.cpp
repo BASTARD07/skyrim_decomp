@@ -30,7 +30,7 @@ void RunActionAnimationLoadedCallback_71dec0::Slot01(void*, LoadedAnimations* a_
     actionData.animObjIdle = unk38;
     if (!actionData.Process()) {
         if (actionData.source && actionData.source == g_player31df300 && g_player3230778->aiControlledPackage &&
-            actionData.animEvent.HasValue() && _strnicmp(actionData.animEvent.data, g_pairedPrefix18e9e78, kPrefixLength) == 0) {
+            actionData.animEvent.HasValue() && _strnicmp(actionData.animEvent.value, g_pairedPrefix18e9e78, kPrefixLength) == 0) {
             BSPointerHandleSmartPointer<BSPointerHandleManagerInterface<TESObjectREFR>> partner(g_player3230778->GetProcess()->GetTarget());
             if (partner) {
                 Actor* const partnerActor = partner->formType == TESForm::kActorCharacter ? static_cast<Actor*>(partner.get()) : nullptr;

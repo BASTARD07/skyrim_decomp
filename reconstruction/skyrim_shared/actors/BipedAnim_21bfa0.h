@@ -5,8 +5,9 @@
 // AttachArmorAddonLight: CRASHLOGGER_PDB(59818@2026.10.24)
 // AttachBipedObject, SetName: from gamebryo/nimain/NiNode_21f3b0.h and gamebryo/nimain/NiNode_ee1330.h, labelled there; the classes that hold them here are stand-ins
 // AttachObject, Function21ce30, BipedNode_21bfa0, BipedPart_21bfa0, kSlotCount, unk04, unk28, unk30, unk38, unk40, unk48, unk50, unk58, unk60, unk68, unk69, unk70, unk2774, g_itemNameFormat1803058: GUESS(low)
+// BipedAnim::QueueArmorForSlot, BipedAnim::QueueArmorModel, a_priority, a_parent, a_file: GUESS(low)
 // a_source, a_object, a_slot, a_firstPerson, a_unk, a_biped, a_reference, a_name, a_rhs, apObject: GUESS(low)
-// TESObjectREFR, PlayerCharacter, PlayerCharacter::Function748cf0, ReferencePtr, ObjectRefHandle, g_player3230778: from skyrim_shared/refs/TESObjectREFR_69ff80.h; NiNode, NiAVObject, NiPointer: from the included scene headers; BSTSmartPointer: from bscore/BSTSmartPointer_8f9eb0.h; BSString: from bscore/BSString_60b4f0.h; labelled there
+// TESObjectREFR, PlayerCharacter, PlayerCharacter::Function748cf0, ReferencePtr, ObjectRefHandle, g_player3230778: from skyrim_shared/refs/TESObjectREFR_69ff80.h; NiNode, NiAVObject: from gamebryo/nimain/NiAVObject_8fcd50.h; NiPointer: from gamebryo/nimain/NiPointer_f54030.h; BSTSmartPointer: from bscore/BSTSmartPointer_8f9eb0.h; BSString: from bscore/BSString_60b4f0.h; labelled there
 #pragma once
 
 #include <cstddef>
@@ -19,6 +20,7 @@
 
 class BGSTextureSet;
 class TESObjectARMA;
+class QueuedFile;
 
 // noinline: own body at 0x19b940, compared in the merged unit unmapped/support/Obj19b940.cpp
 extern template NiPointer<NiAVObject>& NiPointer<NiAVObject>::operator=(NiAVObject* a_rhs);  // callee at 0x19b940
@@ -52,6 +54,8 @@ public:
     static constexpr std::int32_t kSlotCount = 42;
 
     void        AttachObject(void* a_source, NiNode* a_object, std::int32_t a_slot);  // compared: 0x21bfa0
+    void        QueueArmorForSlot(std::uint32_t a_priority, QueuedFile* a_parent, std::int32_t a_slot);  // compared: 0x21bca0
+    void        QueueArmorModel(std::uint32_t a_priority, QueuedFile* a_parent, NiPointer<QueuedFile>& a_file, std::int32_t a_slot);  // compared: 0x21bd50
     NiAVObject* Function21ce30(NiNode* a_object, std::int32_t a_slot, bool a_firstPerson, bool a_unk, void* a_source);  // callee at 0x21ce30
 
     std::uint32_t   unk04;                        // 0004

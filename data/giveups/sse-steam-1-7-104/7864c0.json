@@ -19,6 +19,20 @@
       "best_code": {
         "kind": "none"
       }
+    },
+    {
+      "category": "other",
+      "tried": [
+        "a null argument; a smart pointer that stays empty, which gives the right code"
+      ],
+      "still_differs": "without the empty pointer one store is missing",
+      "suspected_cause": "what the original puts into the pointer before the detection call",
+      "model": "claude-code",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
     }
   ]
 }

@@ -2,29 +2,20 @@
 // Code origin: original reconstruction from the pinned image listing; names as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // BaseFormComponent, TESModel, TESModelTextureSwap: EXE_RTTI
-// BSFixedString, BGSTextureSet, AlternateTexture: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views
+// BGSTextureSet, AlternateTexture: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views
 // InitializeDataComponent, ClearDataComponent, CopyComponent, model, textures, alternateTextures, numAlternateTextures, textureSet, index3D, name3D: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // AutoMemContext: from bscore/AutoMemContext.h, labelled there
 // TESModel::unk18, TESModel::unk20, TESModelTextureSwap::unk34, BaseFormComponent::Slot04 to BaseFormComponent::Slot06: GUESS(low)
 // TESModelTextureSwap::AddAlternateTexture, kMemoryContextModels, kNoIndex3D: GUESS(low)
 // Adapted bodies: none known.
+// BSFixedString: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); declared and labelled in the included bscore/BSFixedString.h
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
 
 #include "../../bscore/AutoMemContext.h"
-
-class BSFixedString
-{
-public:
-    BSFixedString() : data(nullptr) {}
-    ~BSFixedString();                                         // callee at 0xeb1100
-    BSFixedString& operator=(const BSFixedString& a_other);   // callee at 0xeb11e0
-    BSFixedString& operator=(const char* a_text);             // callee at 0xeb1120
-
-    const char* data;  // 00
-};
+#include "../../bscore/BSFixedString.h"
 
 class BGSTextureSet;
 

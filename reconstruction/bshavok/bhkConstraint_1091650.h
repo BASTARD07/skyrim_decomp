@@ -6,22 +6,16 @@
 // bhkConstraint::LinkObject: CRASHLOGGER_PDB(59818@2026.10.24)
 // bhkRefObject, bhkRefObject::SetReferencedObject, bhkRefObject::AdjustRefCount, bhkRefObject::referencedObject, bhkSerializable, bhkSerializable::GetWorld1, bhkSerializable::GetWorld2, bhkSerializable::MoveToWorld, bhkSerializable::RemoveFromCurrentWorld, bhkSerializable::Unk_2B, bhkSerializable::Unk_2C, bhkSerializable::Unk_2D, bhkSerializable::Unk_2E, bhkSerializable::Unk_2F, bhkSerializable::Unk_30, bhkSerializable::Unk_31, hkpWorld, ahkpWorld, bhkWorld, hkReferencedObject: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // bhkSerializable::LinkObject: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// NiStream::GetNumberOfLinkIDs, NiStream::GetObjectFromLinkID: GUESS(low); as in the merged bshavok/bhkRigidBody.h
+// NiStream::GetNumberOfLinkIDs, NiStream::GetObjectFromLinkID: CRASHLOGGER_PDB(59818@2026.10.24); through gamebryo/nimain/NiStream_f06bd0.h
 // bhkCinfo, bhkCinfo::unk00, bhkCinfo::unk08, bhkConstraintCinfo, bhkConstraintCinfo::~bhkConstraintCinfo, bhkConstraintCinfo::entityA, bhkConstraintCinfo::entityB, bhkSerializable::cinfo, bhkConstraint::GetCinfo, a_cinfo, a_free, a_created: GUESS(low)
+// NiStream: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through gamebryo/nimain/NiStream_f06bd0.h
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
 
 #include "declarations/NiObject.h"
-
-// Only the two calls the function makes are declared.
-class NiStream
-{
-public:
-    std::uint32_t GetNumberOfLinkIDs();   // callee at 0xee53f0
-    NiObject*     GetObjectFromLinkID();  // callee at 0xee5390
-};
+#include "../gamebryo/nimain/NiStream_f06bd0.h"
 
 class bhkWorld;
 class hkpWorld;

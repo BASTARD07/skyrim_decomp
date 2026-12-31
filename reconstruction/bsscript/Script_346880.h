@@ -14,42 +14,9 @@
 
 #include <cstdint>
 #include <cstddef>
+#include "BSSimpleList_346700.h"
 
 struct SCRIPT_EVENT_OBJECT;
-
-template <class T>
-class BSSimpleList
-{
-public:
-    BSSimpleList() : m_item(), m_pkNext(0) {}
-    ~BSSimpleList();  // compared: 0x346880 for T = SCRIPT_EVENT_OBJECT*
-    void RemoveAll(void (*pfnDelete)(BSSimpleList*, void*), void* pData);
-
-    T m_item;                // 0
-    BSSimpleList* m_pkNext;  // 8
-};
-
-template <class T>
-inline void BSSimpleList<T>::RemoveAll(void (*pfnDelete)(BSSimpleList*, void*), void* pData)
-{
-    while (m_pkNext) {
-        BSSimpleList* pkNext = m_pkNext->m_pkNext;
-        m_pkNext->m_pkNext = 0;
-        if (pfnDelete) {
-            pfnDelete(m_pkNext, pData);
-        } else {
-            delete m_pkNext;
-        }
-        m_pkNext = pkNext;
-    }
-    m_item = T();
-}
-
-template <class T>
-inline BSSimpleList<T>::~BSSimpleList()
-{
-    RemoveAll(0, 0);
-}
 
 class Script
 {

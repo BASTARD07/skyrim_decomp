@@ -5,6 +5,9 @@
 // hkpWorldExtension, hkpConstraintListener, hkpPhysicsSystem, hkpWorldCinfo, hkpEndOfStepCallbackUtil: EXE_RTTI
 // hkpWorld: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN
 // Element18_b5c710, Element20_b5c710: STANDIN GUESS(low); the sizes are those that the destructor of the arrays frees
+// manager, unk08, unk10, collision, unk18: GUESS(low); the members of the two elements are read from the listing
+// hkpSimpleConstraintContactMgr: EXE_RTTI
+// PostSimulationCallback: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // unk00, unk20, unk30, unk40, getCinfo, getPhysicsSystems, a_cinfo, a_systems, requireCollisionCallbackUtil, findWorldExtension, addWorldExtension, kCollisionCallback, a_world, a_id, a_extension, extension, unk10, unk18, unk1C, unk28: GUESS(low); members are named by their offset, which with the size is from the listing
 #pragma once
 
@@ -49,16 +52,22 @@ public:
     void               addWorldExtension(hkpWorldExtension* a_extension);               // callee at 0xb59680
 };
 
-// Array elements of which only the size is known.
+class hkpSimpleConstraintContactMgr;
+
+// A contact whose callbacks wait.
 struct Element18_b5c710
 {
-    std::uint64_t unk00[3];  // 00
+    hkpSimpleConstraintContactMgr* manager;  // 00
+    void*                          unk08;    // 08
+    std::int32_t                   unk10;    // 10
 };
 static_assert(sizeof(Element18_b5c710) == 0x18, "Element18_b5c710 size");
 
+// A contact that was added during the step, with what keeps the order of such contacts.
 struct Element20_b5c710
 {
-    std::uint64_t unk00[4];  // 00
+    Element18_b5c710 collision;  // 00
+    std::uint64_t    unk18;      // 18
 };
 static_assert(sizeof(Element20_b5c710) == 0x20, "Element20_b5c710 size");
 
@@ -67,6 +76,8 @@ class hkpEndOfStepCallbackUtil : public hkReferencedObject, public hkpWorldPostS
 {
 public:
     hkpEndOfStepCallbackUtil();  // callee at 0xb810b0
+
+    void PostSimulationCallback(hkpWorld* a_world) override;  // compared: 0xb81280
 
     std::int32_t              unk18;  // 18
     hkBool                    unk1C;  // 1C

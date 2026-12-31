@@ -1,22 +1,22 @@
 // Source exposure: mixed (community declarations; CrashLogger PDB names; the pinned image listing; through bscore/AutoMemContext.h, FO4 PDB hints and sibling sources).
 // Code origin: original reconstruction from the pinned image listing; the loop over the worn objects follows the merged unit skyrim_shared/actors/PlayerCharacter_2fd480
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// TESForm, BSHandleRefObject, BSTEventSink, IAnimationGraphManagerHolder, TESObjectREFR, BSAnimationGraphEvent, BipedAnim: EXE_RTTI; only the members used here are declared
+// BSHandleRefObject, BSTEventSink, IAnimationGraphManagerHolder, TESObjectREFR, BSAnimationGraphEvent, BipedAnim: EXE_RTTI; only the members used here are declared
 // UpdateAnimationBIPObjectVisitor: CRASHLOGGER_PDB(59818@2026.10.24)
 // BSAnimationUpdateData, BSAnimationUpdateData::deltaTime, BSAnimationUpdateData::unkFunctionPtr, BSAnimationUpdateData::refr, BSAnimationUpdateData::optionalEyePosition, BSAnimationUpdateData::updateFunctor, BSAnimationUpdateData::flags, BSAnimationUpdateData::unk2A, BSAnimationUpdateData::unk2B, BSAnimationUpdateData::unk2C, BSAnimationUpdateData::unk2D, BSAnimationUpdateData::unk2E, BSAnimationUpdateData::unk2F, IPostAnimationChannelUpdateFunctor, NiPoint3: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // IAnimationGraphManagerHolder::UpdateAnimationGraphManager, TESObjectREFR::ModifyAnimationUpdateData, TESObjectREFR::GetBiped2, BSTSmartPointer, BIPOBJECT, BipedAnim::objects, a_delta, a_data: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// TESObjectREFR::UpdateAnimation2fdeb0, BSAnimationUpdateData::BSAnimationUpdateData, TESForm::Slot01 to TESForm::Slot3A, TESObjectREFR::Slot3B to TESObjectREFR::Slot78, TESObjectREFR::Slot7A to TESObjectREFR::Slot7E, TESObjectREFR::QueryUpdateFlag, BSTSmartPointer::pointee, BipedAnim::kObjectCount, UpdateAnimationBIPObjectVisitor::updateData, a_object: GUESS(low)
+// TESObjectREFR::UpdateAnimation2fdeb0, BSAnimationUpdateData::BSAnimationUpdateData, TESObjectREFR::Slot3B to TESObjectREFR::Slot78, TESObjectREFR::Slot7A to TESObjectREFR::Slot7E, TESObjectREFR::QueryUpdateFlag, BSTSmartPointer::pointee, BipedAnim::kObjectCount, UpdateAnimationBIPObjectVisitor::updateData, a_object: GUESS(low)
 // BSAnimationUpdateData::unkFunctionPtr is named a function pointer by CommonLibSSE-NG and typed void* there; it has a function pointer type here
 // AutoMemContext: from bscore/AutoMemContext.h, labelled there
-// TESForm::sourceFiles, TESForm::formFlags, TESForm::formID, TESForm::inGameFormFlags, TESForm::formType: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// TESForm::unk1B, TESForm::unk1C: GUESS(low)
 // BGSTextureSet, NiAVObject, NiNode, TESModel, TESObjectARMA, BIPOBJECT::item, BIPOBJECT::addon, BIPOBJECT::part, BIPOBJECT::skinTexture, BIPOBJECT::partClone, BIPOBJECT::unk28, BIPOBJECT::unk30, BIPOBJECT::unk38, BIPOBJECT::unk40, BIPOBJECT::unk48, BIPOBJECT::unk50, BIPOBJECT::unk58, BIPOBJECT::weaponManager, BIPOBJECT::unk68, BIPOBJECT::unk70, BipedAnim::refCount, BipedAnim::root, BSHandleRefObject::refCount: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// TESForm: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); this class and the types declared with it are labelled in the included skyrim_shared/forms/TESForm.h
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
 
 #include "bscore/AutoMemContext.h"
+#include "../../skyrim_shared/forms/TESForm.h"
 
 class IPostAnimationChannelUpdateFunctor;
 class TESObjectREFR;
@@ -110,77 +110,6 @@ public:
     BSAnimationUpdateData* updateData;  // 00
 };
 
-class TESForm
-{
-public:
-    virtual ~TESForm();  // 00
-    virtual void Slot01();
-    virtual void Slot02();
-    virtual void Slot03();
-    virtual void Slot04();
-    virtual void Slot05();
-    virtual void Slot06();
-    virtual void Slot07();
-    virtual void Slot08();
-    virtual void Slot09();
-    virtual void Slot0A();
-    virtual void Slot0B();
-    virtual void Slot0C();
-    virtual void Slot0D();
-    virtual void Slot0E();
-    virtual void Slot0F();
-    virtual void Slot10();
-    virtual void Slot11();
-    virtual void Slot12();
-    virtual void Slot13();
-    virtual void Slot14();
-    virtual void Slot15();
-    virtual void Slot16();
-    virtual void Slot17();
-    virtual void Slot18();
-    virtual void Slot19();
-    virtual void Slot1A();
-    virtual void Slot1B();
-    virtual void Slot1C();
-    virtual void Slot1D();
-    virtual void Slot1E();
-    virtual void Slot1F();
-    virtual void Slot20();
-    virtual void Slot21();
-    virtual void Slot22();
-    virtual void Slot23();
-    virtual void Slot24();
-    virtual void Slot25();
-    virtual void Slot26();
-    virtual void Slot27();
-    virtual void Slot28();
-    virtual void Slot29();
-    virtual void Slot2A();
-    virtual void Slot2B();
-    virtual void Slot2C();
-    virtual void Slot2D();
-    virtual void Slot2E();
-    virtual void Slot2F();
-    virtual void Slot30();
-    virtual void Slot31();
-    virtual void Slot32();
-    virtual void Slot33();
-    virtual void Slot34();
-    virtual void Slot35();
-    virtual void Slot36();
-    virtual void Slot37();
-    virtual void Slot38();
-    virtual void Slot39();
-    virtual void Slot3A();
-
-    void*         sourceFiles;      // 08
-    std::uint32_t formFlags;        // 10
-    std::uint32_t formID;           // 14
-    std::uint16_t inGameFormFlags;  // 18
-    std::uint8_t  formType;         // 1A
-    std::uint8_t  unk1B;            // 1B
-    std::uint32_t unk1C;            // 1C
-};
 static_assert(sizeof(TESForm) == 0x20, "TESForm size");
 
 class BSHandleRefObject

@@ -10,12 +10,12 @@
 // Empties the actor's entry and passes the actor on; false when it has none. guess: the callee handles an actor that waited.
 bool Function7dc630(SmallArrayHolder7dbdc0* a_holder, Actor* a_actor)
 {
-    const ActorHandle handle = a_actor->CreateHandle687400();
+    const ActorHandle handle = a_actor->GetHandle();
     bool found = false;
     for (std::uint32_t i = 0; i < a_holder->array.size && !found; ++i) {
-        if (GetEntry7dc630(a_holder, i).actor._handle == handle._handle) {
+        if (GetEntry7dc630(a_holder, i).actor.handle == handle.handle) {
             found = true;
-            GetEntry7dc630(a_holder, i).actor._handle = gNullHandle;
+            GetEntry7dc630(a_holder, i).actor.handle = gNullHandle;
             Function7dc760(a_actor);
         }
     }

@@ -26,21 +26,29 @@
           "/Gy",
           "/showIncludes"
         ],
-        "object_sha256": "9c8c58b228735d3d7ff27fbbf2240d35cbcf42c5b52b0b75c5343611c9314061",
+        "object_sha256": "baa90ce110b1671df288a79aad53f95c2a01db47d34eb2945d13c7a67c4467ae",
         "opened_equals_closure": true,
         "repository_files_opened": [
+          "reconstruction/bscore/BSFixedString.h",
           "reconstruction/bscore/BSSpinLockGuard_9c2260.h",
           "reconstruction/bscore/BSStorage.h",
+          "reconstruction/bscore/BSTHashMap_3d5c70.h",
+          "reconstruction/bscore/BSTScatterTable.h",
+          "reconstruction/bscore/BSTScatterTableKernel_12b7770.h",
           "reconstruction/bscore/ByteOrder.h",
+          "reconstruction/bscore/ForEachResult.h",
+          "reconstruction/bscore/MemoryManager.h",
           "reconstruction/generated/crashlogger_pdb/types/SeekMode.h",
           "reconstruction/unmapped/support/CallbackMgr9c1e60.cpp",
-          "reconstruction/unmapped/support/CallbackMgr9c1e60.h"
+          "reconstruction/unmapped/support/CallbackMgr9c1e60.h",
+          "reconstruction/unmapped/support/Function_9cad00.h",
+          "reconstruction/unmapped/support/Obj9cde40.h"
         ]
       }
     }
   },
   "ci_confirmation": {
-    "base_sha": "94247544de69c7b30b37ad0715cc262acb128df8",
+    "base_sha": "58512feb7ad753f37814e6e3e0fcda58a853d7ff",
     "build_id": "sse-steam-1-7-104",
     "compiler_pins_sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf",
     "conclusion": "success",
@@ -51,7 +59,7 @@
       "machine": "maintainer-mac",
       "os": "macos"
     },
-    "head_sha": "8a65f3a6cf26a846f6f2b44b64165c8ae8227883",
+    "head_sha": "736da2c0c1a627e5d7401b9e79c386e8a48d0815",
     "host_id": "github-windows-native",
     "job": "hash",
     "kind": "pr-check-hash",
@@ -64,10 +72,10 @@
     "recipe_sha256": "923a7ef7ea6d9792a66669014f059f40af29e111b065f2ae6b0a6835d7f4e838",
     "result": "hash-match",
     "run_attempt": 1,
-    "run_id": 52627118990,
+    "run_id": 52954867428,
     "rva": "0x9cd610",
     "schema": 2,
-    "source_sha256": "c53ac32eb333da15d35f343cc3d3f3aa25c0ca29c70fc6d1a6b62ec35a13a57c",
+    "source_sha256": "db18aee15e9321721f7e96bf541f1bf020ce7ea09e0a349fa348250a619d11e7",
     "status": "pass",
     "symbols": [
       "?Save@?$CallbackMgr9c1e60@UKindB9c1e60@@@@QEAA_NAEAVBSStorage@@@Z"
@@ -101,9 +109,9 @@
       "report": {
         "acceptance": "not-evaluated",
         "candidate": {
-          "code_section_sha256": "95973d428a8b4e8212cd6f1df8bef6cff1c239b60ed0a56d3c5c5714bdda52ed",
+          "code_section_sha256": "17f76c9b6c0229aaa494b0202f82a5d0b5e4fa7eda97a0b7b2673a0f0c3e41d9",
           "code_sections": 2,
-          "object_sha256": "9c8c58b228735d3d7ff27fbbf2240d35cbcf42c5b52b0b75c5343611c9314061"
+          "object_sha256": "baa90ce110b1671df288a79aad53f95c2a01db47d34eb2945d13c7a67c4467ae"
         },
         "comparator": {
           "source_sha256": "6bf71d89b21ea1da2659302269501becec45984942f017f52a1b71d339d08e46",
@@ -179,9 +187,9 @@
         "result": "pass",
         "source": {
           "path": "reconstruction/unmapped/support/CallbackMgr9c1e60.cpp",
-          "source_revision": "c53ac32eb333da15d35f343cc3d3f3aa25c0ca29c70fc6d1a6b62ec35a13a57c"
+          "source_revision": "db18aee15e9321721f7e96bf541f1bf020ce7ea09e0a349fa348250a619d11e7"
         },
-        "symbol_map_sha256": "6a6cfb6b0e8a252d8684fd1582a7f7d724c60f8e347b2b9af8f330f67ff51ef9",
+        "symbol_map_sha256": "5a75ec0f2c7afd103c84e8670213dcee642cd641809b4c7354fb2a585d2b3ffc",
         "target": {
           "expected_image_sha256": "846efccf0c1374d71f892907f46549560f2fcb0a75cb87a3eed438baa0f1402f",
           "image_sha256": "846efccf0c1374d71f892907f46549560f2fcb0a75cb87a3eed438baa0f1402f"
@@ -192,21 +200,29 @@
   ],
   "source": {
     "compiled": "reconstruction/unmapped/support/CallbackMgr9c1e60.cpp",
-    "digest": "c53ac32eb333da15d35f343cc3d3f3aa25c0ca29c70fc6d1a6b62ec35a13a57c",
+    "digest": "db18aee15e9321721f7e96bf541f1bf020ce7ea09e0a349fa348250a619d11e7",
     "digest_method": "tu-sha256-v2",
     "translation_unit": [
+      "reconstruction/bscore/BSFixedString.h",
       "reconstruction/bscore/BSSpinLockGuard_9c2260.h",
       "reconstruction/bscore/BSStorage.h",
+      "reconstruction/bscore/BSTHashMap_3d5c70.h",
+      "reconstruction/bscore/BSTScatterTable.h",
+      "reconstruction/bscore/BSTScatterTableKernel_12b7770.h",
       "reconstruction/bscore/ByteOrder.h",
+      "reconstruction/bscore/ForEachResult.h",
+      "reconstruction/bscore/MemoryManager.h",
       "reconstruction/generated/crashlogger_pdb/types/SeekMode.h",
       "reconstruction/unmapped/support/CallbackMgr9c1e60.cpp",
-      "reconstruction/unmapped/support/CallbackMgr9c1e60.h"
+      "reconstruction/unmapped/support/CallbackMgr9c1e60.h",
+      "reconstruction/unmapped/support/Function_9cad00.h",
+      "reconstruction/unmapped/support/Obj9cde40.h"
     ]
   },
   "submitter": "schmuck176",
   "symbol_map": {
-    "path": "reports/sse-steam-1-7-104/unit-symbols/6a6cfb6b0e8a252d8684fd1582a7f7d724c60f8e347b2b9af8f330f67ff51ef9.json",
-    "sha256": "6a6cfb6b0e8a252d8684fd1582a7f7d724c60f8e347b2b9af8f330f67ff51ef9"
+    "path": "reports/sse-steam-1-7-104/unit-symbols/5a75ec0f2c7afd103c84e8670213dcee642cd641809b4c7354fb2a585d2b3ffc.json",
+    "sha256": "5a75ec0f2c7afd103c84e8670213dcee642cd641809b4c7354fb2a585d2b3ffc"
   },
   "toolchain_pin": {
     "path": "tools/verifier/pinned.sha256",

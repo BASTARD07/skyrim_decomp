@@ -3,6 +3,7 @@
 // SPDX-License-Identifier: CC0-1.0
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2.json
 // 0x14dc860 BuildInstructionOffsetMapFunctor::`scalar deleting destructor'
+// CI hash: 0x14dc860 ??_GBuildInstructionOffsetMapFunctor@@UEAAPEAXI@Z
 // Adapted bodies: none
 #include "BuildInstructionOffsetMapFunctor_14dc860.h"
 

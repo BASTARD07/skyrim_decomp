@@ -15,7 +15,7 @@ void ContentList_5843a0::AddSorted(const BSPlatform::BSUserContent& a_content)
         return;
     }
     for (std::uint32_t i = 0; i < contents.QSize(); ++i) {
-        if (HasKeyAt(i, a_content)) {
+        if (contents.HasKeyAt(i, a_content)) {
             return;
         }
     }

@@ -14,7 +14,7 @@ extern const SplineEvaluator g_splineEvaluators[];  // 0x20c8590, one entry for 
 extern const hkVector4       g_identityRotation;   // 0x19ba510, the rotation (0, 0, 0, 1)
 
 // guess: reads the head of a curve and the knots around a time; the result is the number of the span the time lies in.
-std::int32_t ReadKnots(const std::uint8_t*& a_data, std::int32_t& a_lastPoint, std::int32_t& a_degree, std::uint8_t a_time, float a_frame, float* a_knots);  // callee at 0xc4df90
+std::int32_t ReadKnots(const std::uint8_t*& a_data, std::int32_t& a_lastPoint, std::int32_t& a_degree, std::uint8_t a_time, float a_frame, float* a_knots);  // compared: 0xc4df90
 
 // Samples a rotation track at one time and moves a_data past the track. The upper half of the mask marks a track that moves,
 // the lower half one that stands still; a track with neither is the identity and has no data.

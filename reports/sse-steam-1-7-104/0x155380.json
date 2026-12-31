@@ -13,7 +13,7 @@
       "_CL_"
     ],
     "hosts": {
-      "mac-wine": {
+      "homelab-wine": {
         "command_flags": [
           "/nologo",
           "/c",
@@ -26,9 +26,11 @@
           "/Gy",
           "/showIncludes"
         ],
-        "object_sha256": "4f6455120180cd5b520c2d92e9ce662280f33669ea3bb2f0505c1c9a1f9d9cbc",
+        "object_sha256": "723344478969e07e12bbacde6241a75e5ff276ddf71d500464e56da0392397b3",
         "opened_equals_closure": true,
         "repository_files_opened": [
+          "reconstruction/skyrim_shared/forms/BaseFormComponent.h",
+          "reconstruction/skyrim_shared/forms/TESForm.h",
           "reconstruction/skyrim_shared/magic/SpellItem_155380.cpp",
           "reconstruction/skyrim_shared/magic/SpellItem_155380.h"
         ]
@@ -36,18 +38,18 @@
     }
   },
   "ci_confirmation": {
-    "base_sha": "86f4c20465e91fdcb7331d135009e5591b2dcd25",
+    "base_sha": "ce3b07005028a8cee37dee159f386e8010b12f47",
     "build_id": "sse-steam-1-7-104",
     "compiler_pins_sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf",
     "conclusion": "success",
     "event": "pull_request",
     "first_host": {
-      "host_id": "mac-wine",
+      "host_id": "homelab-wine",
       "loader": "wine",
-      "machine": "maintainer-mac",
-      "os": "macos"
+      "machine": "homelab-podman",
+      "os": "linux"
     },
-    "head_sha": "6776bbe08b5fca90c8b0b54e0572b51802a1f7a7",
+    "head_sha": "455bf0fc6e28f8317d0ea070f04892d892bca0a4",
     "host_id": "github-windows-native",
     "job": "hash",
     "kind": "pr-check-hash",
@@ -60,10 +62,10 @@
     "recipe_sha256": "923a7ef7ea6d9792a66669014f059f40af29e111b065f2ae6b0a6835d7f4e838",
     "result": "hash-match",
     "run_attempt": 1,
-    "run_id": 52597302151,
+    "run_id": 52876103914,
     "rva": "0x155380",
     "schema": 2,
-    "source_sha256": "6c79b41b480be9c72b25e0091b0f923f087b801b5ea1c49c4a995090ea181f8c",
+    "source_sha256": "b01f7506c86a8bd2d5cd67dd010bc89fc27eb3f7841c8e73cfc089e2abb9c302",
     "status": "pass",
     "symbols": [
       "?IgnoreLOS@SpellItem@@UEBA_NXZ"
@@ -91,14 +93,14 @@
   "reproduction": "Compile with the pinned recipe and compare with tools/verifier/attempt on a registered first host; the second host is the pr-check.yml hash job of the recorded run, which compiles the same source and checks the published target hashes.",
   "runs": [
     {
-      "compared_on": "mac-wine",
-      "compiled_on": "mac-wine",
+      "compared_on": "homelab-wine",
+      "compiled_on": "homelab-wine",
       "report": {
         "acceptance": "not-evaluated",
         "candidate": {
           "code_section_sha256": "a738963c0317e436a3ecaddb000742d7deafe7dcdb0c859f7c918662f9571bdf",
           "code_sections": 1,
-          "object_sha256": "4f6455120180cd5b520c2d92e9ce662280f33669ea3bb2f0505c1c9a1f9d9cbc"
+          "object_sha256": "723344478969e07e12bbacde6241a75e5ff276ddf71d500464e56da0392397b3"
         },
         "comparator": {
           "source_sha256": "6bf71d89b21ea1da2659302269501becec45984942f017f52a1b71d339d08e46",
@@ -159,7 +161,7 @@
         "result": "pass",
         "source": {
           "path": "reconstruction/skyrim_shared/magic/SpellItem_155380.cpp",
-          "source_revision": "6c79b41b480be9c72b25e0091b0f923f087b801b5ea1c49c4a995090ea181f8c"
+          "source_revision": "b01f7506c86a8bd2d5cd67dd010bc89fc27eb3f7841c8e73cfc089e2abb9c302"
         },
         "symbol_map_sha256": "e6b20747ec8f3f54cbaa4b61fd430ef2b964fd2d2f59ae019c01e1d997c47cc3",
         "target": {
@@ -172,9 +174,11 @@
   ],
   "source": {
     "compiled": "reconstruction/skyrim_shared/magic/SpellItem_155380.cpp",
-    "digest": "6c79b41b480be9c72b25e0091b0f923f087b801b5ea1c49c4a995090ea181f8c",
+    "digest": "b01f7506c86a8bd2d5cd67dd010bc89fc27eb3f7841c8e73cfc089e2abb9c302",
     "digest_method": "tu-sha256-v2",
     "translation_unit": [
+      "reconstruction/skyrim_shared/forms/BaseFormComponent.h",
+      "reconstruction/skyrim_shared/forms/TESForm.h",
       "reconstruction/skyrim_shared/magic/SpellItem_155380.cpp",
       "reconstruction/skyrim_shared/magic/SpellItem_155380.h"
     ]

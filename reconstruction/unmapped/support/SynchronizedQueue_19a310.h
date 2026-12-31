@@ -93,7 +93,7 @@ public:
 // Makes an empty queue: one node without a value, an uninitialised hazard list, and the table of the threads' interfaces.
 // The memory is taken in allocation context 4.
 template <class T>
-SynchronizedQueue_19a310<T>::SynchronizedQueue_19a310(std::uint32_t a_maxThreads, std::uint32_t a_deleteBatchSize) : lock{ 0, 0 }
+SynchronizedQueue_19a310<T>::SynchronizedQueue_19a310(std::uint32_t a_maxThreads, std::uint32_t a_deleteBatchSize)
 {
     AutoMemContext context(4);
     count = 0;

@@ -1,7 +1,8 @@
 // Source exposure: mixed (community declarations; the executable's run-time type information; CrashLogger PDB names; the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// BoundItemEffect, BSTEventSink, ActorInventoryEvent: EXE_RTTI
+// BoundItemEffect, ActorInventoryEvent: EXE_RTTI
+// BSTEventSink: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through declarations/BSTEventSink.h
 // BoundItemEffect::ProcessEvent, BSEventNotifyControl, BSTEventSource, ActiveEffect, ActiveEffect::AdjustForPerks, ActiveEffect::OnAdd, ActiveEffect::OnRemove, ActiveEffect::GetVisualsTarget, ActiveEffect::Update, ActiveEffect::EvaluateConditions, ActiveEffect::IsCausingHealthDamage, ActiveEffect::SetLocation, ActiveEffect::SaveGame, ActiveEffect::LoadGame, ActiveEffect::FinishLoadGame, ActiveEffect::Revert, ActiveEffect::Compare, ActiveEffect::HandleEvent, ActiveEffect::SwitchAttachedRoot, ActiveEffect::HandleQueuedStart, ActiveEffect::ShouldDispelOnDeath, ActiveEffect::GetAllowMultipleCastingSourceStacking, ActiveEffect::ClearTargetImpl, ActiveEffect::~ActiveEffect, MagicTarget, MagicItem, Actor, TESObjectREFR, NiPoint3, BGSSaveFormBuffer, BGSLoadFormBuffer, BSFixedString, NiNode, caster, spell, target, castingSource, a_event, a_eventSource, a_arg2, a_caster, a_target, a_delta, a_forceUpdate, a_location, a_buf, a_otherEffect, a_eventName, a_root, a_attachRoot: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // MagicTarget::sub_140552840: CRASHLOGGER_PDB(59818@2026.10.24)
 // unk00, unk04, unk08, unk38, unk48, unk58, unk8C, a_arg1, a_arg3, a_arg4, a_arg5: GUESS(low)
@@ -9,6 +10,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include "../../declarations/BSTEventSink.h"
 
 class Actor;
 class BGSLoadFormBuffer;
@@ -27,14 +29,6 @@ enum class BSEventNotifyControl : std::int32_t
 
 template <class Event>
 class BSTEventSource;
-
-template <class Event>
-class BSTEventSink
-{
-public:
-    virtual ~BSTEventSink() {}                                                                                  // 00
-    virtual BSEventNotifyControl ProcessEvent(const Event* a_event, BSTEventSource<Event>* a_eventSource) = 0;  // 01
-};
 
 // Partial view of the inventory event delivered to equipped-item effects.
 struct ActorInventoryEvent

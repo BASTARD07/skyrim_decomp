@@ -12,15 +12,18 @@
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 include/NiPoint3.h:30 resembles NiPoint3::Dot (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed include/NiPoint3.h:89 resembles NiPoint3::Dot (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// BSOcclusionPlane, BSOcclusionShape, TestAgainstPlanes, UpdateCorners, NiFrustumPlanes, NiPlane, NiPoint3, NiPoint2, NiMatrix3, translation, rotation, visibilityState, updateFacesOrVertices, size, frustumPlanes, corners, edgeFlags, twoSided, unkF8: CRASHLOGGER_PDB(59818@2026.10.24)
-// NiObject, NiRefObject: STANDIN CRASHLOGGER_PDB(59818@2026.10.24)
+// BSOcclusionPlane, BSOcclusionShape, TestAgainstPlanes, UpdateCorners, NiFrustumPlanes, NiPlane, NiPoint3, NiPoint2, translation, rotation, visibilityState, updateFacesOrVertices, size, frustumPlanes, corners, edgeFlags, twoSided, unkF8: CRASHLOGGER_PDB(59818@2026.10.24)
+// NiMatrix3: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through gamebryo/nimain/NiMatrix3_ede280.h
+// NiObject: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) EXE_RTTI; through gamebryo/nimain/NiObject.h
 // normal, constant, cullingPlanes, activePlanes, basePlaneStates, unk68, unk6C, Dot: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // WhichSide: SYMBOLS(fo4-pdb)
-// Side, kNoSide, kPositiveSide, kNegativeSide, Distance, IsPlaneActive, refCount, unk0C: GUESS(low)
+// Side, kNoSide, kPositiveSide, kNegativeSide, Distance, IsPlaneActive: GUESS(low)
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
+#include "NiMatrix3_ede280.h"
+#include "NiObject.h"
 
 struct NiPoint2
 {
@@ -43,11 +46,6 @@ struct NiPoint3
     float z;
 };
 static_assert(sizeof(NiPoint3) == 0x0C, "NiPoint3 size");
-
-struct NiMatrix3
-{
-    float entry[3][3];
-};
 
 struct NiPlane
 {
@@ -95,18 +93,6 @@ struct NiFrustumPlanes
     std::uint32_t unk6C;
 };
 static_assert(sizeof(NiFrustumPlanes) == 0x70, "NiFrustumPlanes size");
-
-class NiRefObject
-{
-public:
-    virtual ~NiRefObject();
-    std::uint32_t refCount;
-    std::uint32_t unk0C;
-};
-
-class NiObject : public NiRefObject
-{
-};
 
 class BSOcclusionShape : public NiObject
 {

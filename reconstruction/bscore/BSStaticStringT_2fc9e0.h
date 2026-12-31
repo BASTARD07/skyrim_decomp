@@ -11,6 +11,8 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140a90000_e_f4.cpp:82 resembles BSStringT::BSStringT (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_140befe80.cpp:289 resembles BSStringT::~BSStringT (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_140729bc0.cpp:44 resembles BSStringT::QString (not opened while drafting; nothing was adapted from it; CC0-1.0)
+// MakeLower, Format: GUESS(low); added for unmapped/support/FreeFunction_5ff540
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_142570000_6_o2.cpp:740 resembles BSStringT::MakeLower (found by the origin check after drafting; not opened; nothing was adapted from it; CC0-1.0)
 // BSStringT, BSStringT::Set, FixedLengthMemoryManagementPol, FixedLengthMemoryManagementPol::Allocate: SYMBOLS(tesv-2013-map); as in the merged unit unmapped/support/BSStringT_19ebc0.h
 // BSStaticStringT, Deallocate, arpString, QString, pString, sLen, sMaxLen: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // buffer, CopyFrom, sourceLength, copied, a_maxLength, a_length, a_string: GUESS(low); the names of the merged unit unmapped/support/BSStringT_19ebc0.h
@@ -65,6 +67,17 @@ public:
 
     // The text, never null.
     const T* QString() const { return pString ? pString : g_emptyText1b58020; }
+
+    // Turns the letters of the text into small ones.
+    void MakeLower()
+    {
+        if (pString) {
+            _strlwr_s(pString, sLen + 1);
+        }
+    }
+
+    // Writes a formatted text into the string.
+    void Format(const T* a_format, ...);  // callee at 0x1c9390
 
 private:
     // Copies characters from a source that may overlap the storage, ends them and returns the length to record.

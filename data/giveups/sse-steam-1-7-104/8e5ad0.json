@@ -18,6 +18,38 @@
       "best_code": {
         "kind": "none"
       }
+    },
+    {
+      "category": "other",
+      "tried": [
+        "array accessors by reference and by pointer",
+        "size from a base class"
+      ],
+      "still_differs": "the form that fits needs a null test on the address of a member, which can never matter",
+      "suspected_cause": "a generic helper over an array pointer",
+      "model": "claude-sonnet-5-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    },
+    {
+      "category": "inline-set",
+      "tried": [
+        "an array writer that accepts a missing array",
+        "the count read through the base class"
+      ],
+      "still_differs": "how the goals are counted and written",
+      "suspected_cause": "not known",
+      "best_similarity": 77.3,
+      "similarity_basis": "matching code bytes",
+      "model": "gpt-6.3-astra",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
     }
   ]
 }

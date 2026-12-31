@@ -1,4 +1,4 @@
-// Source exposure: mixed (community declarations; CrashLogger PDB names; the pinned image listing; Fallout 4 decompilation momusdigital/f4_decomp@ac7151ed; Fallout 4 sibling (f4_decomp) bodies named by the origin check only, not opened).
+// Source exposure: mixed (community declarations; CrashLogger PDB names; the pinned image listing; Fallout 4 decompilation momusdigital/f4_decomp@ac7151ed; Fallout 4 sibling (f4_decomp) bodies named by the origin check only, not opened, RTTI).
 // Code origin: adapted from the Fallout 4 decompilation cited below; layouts, offsets, slots and constants from the pinned image listing
 // Adapted bodies: CombatInventoryItemMagic::CalculateScore from momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141040000_e_f4.cpp (CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141040000_e_f4.cpp:719
@@ -13,13 +13,17 @@
 // Setting::GetFloatValue, Setting::floatValue, Setting::settingName: GUESS(low); the setting class follows the merged header skyrim_shared/actors/Character_8f23e0.h
 // fCombatRangedDistance, fCombatInventoryRangedScoreMult: OBSERVED; the settings' own names in the image
 // CombatMagicItemData::Evaluate, CombatMagicItemData::score, target, caster, unk00, CombatController_82eaf0, combatStyle, a_item, a_type: GUESS(low)
-// BSHandleRefObject, NiPointer, BSPointerHandle, BSPointerHandleManagerInterface, BSPointerHandleSmartPointer: from the shared header BSPointerHandleLookup.h, labelled there
 // sourceFiles, formFlags, formID, inGameFormFlags, formType: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); members of TESForm, sourceFiles is a struct of one pointer there
-// TESForm::unk1B, TESForm::unk1C: GUESS(low)
 // CombatStyleGeneralData::offensiveMult, CombatStyleGeneralData::defensiveMult, CombatStyleGeneralData::groupOffensiveMult, CombatStyleGeneralData::meleeScoreMult, CombatStyleGeneralData::rangedScoreMult, CombatStyleGeneralData::unarmedScoreMult: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); in the general data of the combat style there
 // CombatController::combatGroup, CombatController::state, CombatController::inventory, CombatController::blackboard, CombatController::behaviorController, CombatController::attackerHandle, CombatController::targetHandle, CombatController::previousTargetHandle, CombatController::startedCombat: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the first members of CombatController there
 // unk08, unk10, unk18, unk30, unk34, unk36, unk37, unk38, unk40: GUESS(low)
+// TESForm: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through skyrim_shared/forms/TESForm.h
+// TESObjectREFR: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) EXE_RTTI; through skyrim_shared/refs/TESObjectREFR_2e6f30.h
+// BSHandleRefObject: from skyrim_shared/refs/BSHandleRefObject.h, labelled there
+// NiPointer, BSPointerHandle, BSPointerHandleManagerInterface, BSPointerHandleSmartPointer: from skyrim_shared/refs/BSPointerHandleLookup.h, labelled there
 #pragma once
+
+#include "../../../skyrim_shared/refs/TESObjectREFR_2e6f30.h"
 
 #include "../../../skyrim_shared/refs/BSPointerHandleLookup.h"
 
@@ -29,25 +33,6 @@ struct CombatGroup;
 struct CombatInventory;
 struct CombatState;
 class MagicItem;
-
-class TESForm
-{
-public:
-    virtual ~TESForm();
-
-    void*         sourceFiles;      // 08
-    std::uint32_t formFlags;        // 10
-    std::uint32_t formID;           // 14
-    std::uint16_t inGameFormFlags;  // 18
-    std::uint8_t  formType;         // 1A
-    std::uint8_t  unk1B;            // 1B
-    std::uint32_t unk1C;            // 1C
-};
-static_assert(sizeof(TESForm) == 0x20, "TESForm size");
-
-class TESObjectREFR : public TESForm, public BSHandleRefObject
-{
-};
 
 // A game setting: a virtual table, the value and the setting's name.
 class Setting

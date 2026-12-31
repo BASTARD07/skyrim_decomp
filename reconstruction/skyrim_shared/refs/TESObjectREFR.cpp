@@ -36,6 +36,7 @@
 // Drafted by v-macrev, assisted by claude-sonnet-5-5.
 #include "TESObjectREFR.h"
 #include "../inventory/InventoryChanges.h"
+#include "../forms/TESDataHandler_1e6010.h"
 
 #include <limits>
 

@@ -2143,6 +2143,29 @@ class OldBaseTests(Replay):
             self.run_pr()
         self.assertEqual((self.w.compiled, self.w.reviewers.calls), ([(7, self.old[:8])], []))
 
+    def test_a_retry_on_a_newer_main_does_not_trust_the_precheck_of_the_older_one(self):
+        """The review stopped, main moved a header of the unit, and the retry finds the compare bound to the old text."""
+        self.ci_compiled()
+        with mock.patch.object(self.bot, 'review', side_effect=pr_bot.Stop('the reviewer is away')), \
+                contextlib.suppress(pr_bot.Stop):
+            self.run_pr()
+        state = self.w.state(self.bot, 7)
+        self.assertEqual((state.get('precheck'), state.get('review_text')), ({}, None))
+        self.w.move_main({'reconstruction/fx/Shared.h': '// Moved on again.\n'})
+        self.bot.precheck = lambda *args, **kw: {0x1000: self.lines}
+        with self.assertRaisesRegex(pr_bot.HeadMoved, 'the branch was behind main'):
+            self.run_pr()
+        self.assertEqual(self.w.reviewers.calls, [])
+
+    def test_a_retry_on_the_same_main_keeps_the_precheck(self):
+        self.ci_compiled()
+        with mock.patch.object(self.bot, 'review', side_effect=pr_bot.Stop('the reviewer is away')), \
+                contextlib.suppress(pr_bot.Stop):
+            self.run_pr()
+        self.bot.precheck = mock.Mock()
+        self.run_pr()
+        self.bot.precheck.assert_not_called()
+
     def test_the_author_is_told_to_merge_main_when_the_bot_cannot(self):
         self.main_got_a_companion()
         with mock.patch.object(self.bot, 'merge_newer_main', return_value=None):
@@ -2202,6 +2225,25 @@ class OldBaseTests(Replay):
         self.assertEqual(unseen(new, map={}), [], 'no result at all')
         self.assertEqual(unseen(new, map={'1': 'pass'}, skipped=True), [], 'the run compiled nothing on purpose')
         self.assertEqual(unseen(new, head='0' * 40, map={'1': 'pass'}), [], 'the head cannot be read')
+
+    def test_a_missing_row_counts_when_main_changed_what_the_unit_includes(self):
+        """The branch has the unit, but only a newer header of main makes the PR's change reach it."""
+        self.main_got_a_companion()
+        with contextlib.suppress(pr_bot.HeadMoved), mock.patch.object(self.bot, 'merge_newer_main'):
+            self.run_pr()
+        state, own = self.w.state(self.bot, 7), unit_path(0x1000)
+        state.set('ci', {'map': {'1': 'pass'}})
+        closure = pr_bot.check_source_digest.include_closure
+
+        def unseen():
+            return self.bot.units_ci_never_saw(self.old, state, {own: [0x1000]})
+        self.assertEqual(unseen(), [])
+        header = 'reconstruction/fx/NewerOnMain.h'
+        (self.bot.tree / header).parent.mkdir(parents=True, exist_ok=True)
+        (self.bot.tree / header).write_text('// Includes a header that the PR changes.\n')
+        with mock.patch.object(pr_bot.check_source_digest, 'include_closure',
+                               lambda root, cpp, roots=None: {*closure(root, cpp, roots), header}):
+            self.assertEqual(unseen(), [own])
 
     def test_a_ci_run_of_the_same_source_is_compared_on_the_head_as_it_is(self):
         self.ci_compiled()

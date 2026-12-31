@@ -28,7 +28,7 @@
           "reconstruction",
           "/showIncludes"
         ],
-        "object_sha256": "6fd515429cc1d33876263aa757e284ddcd74a0150cd79baa345c8988918381ba",
+        "object_sha256": "ca827c4833af4f777039175d83d186c0dba5eb4ab11ac8b08bbe4becbd133f0a",
         "opened_equals_closure": true,
         "repository_files_opened": [
           "reconstruction/bscore/BSSpinLockGuard_14b8dd0.h",
@@ -48,7 +48,7 @@
     }
   },
   "ci_confirmation": {
-    "base_sha": "94247544de69c7b30b37ad0715cc262acb128df8",
+    "base_sha": "1390c524d85e2cceae374e8f368b8e9a0f089e00",
     "build_id": "sse-steam-1-7-104",
     "compiler_pins_sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf",
     "conclusion": "success",
@@ -59,7 +59,7 @@
       "machine": "maintainer-mac",
       "os": "macos"
     },
-    "head_sha": "8a65f3a6cf26a846f6f2b44b64165c8ae8227883",
+    "head_sha": "51a3a9588aa3cadfb6809a1f47b741243b0af13d",
     "host_id": "github-windows-native",
     "job": "hash",
     "kind": "pr-check-hash",
@@ -72,10 +72,10 @@
     "recipe_sha256": "1698d9007b615136ca0b49cc9429352698c68e3ff6b29a322f01b867d3d843d2",
     "result": "hash-match",
     "run_attempt": 1,
-    "run_id": 52627118990,
+    "run_id": 52924316790,
     "rva": "0x9e6fe0",
     "schema": 2,
-    "source_sha256": "f3f192ce423923425b9026cd61168c74195d47e2034ae7a4c74778881c2795b5",
+    "source_sha256": "d456cb1b03327557a5284736582d7f29847a7a4985d719f12bc3c4191998df46",
     "status": "pass",
     "symbols": [
       "?LoadWait@SkyrimVM@@QEAA_NAEAVBSStorage@@IIAEAVWaitQueue@@@Z"
@@ -111,7 +111,7 @@
         "candidate": {
           "code_section_sha256": "91016a33baa72d81626f127bc881e27716eced1b47e83d2b239470b10e4d578f",
           "code_sections": 2,
-          "object_sha256": "6fd515429cc1d33876263aa757e284ddcd74a0150cd79baa345c8988918381ba"
+          "object_sha256": "ca827c4833af4f777039175d83d186c0dba5eb4ab11ac8b08bbe4becbd133f0a"
         },
         "comparator": {
           "source_sha256": "6bf71d89b21ea1da2659302269501becec45984942f017f52a1b71d339d08e46",
@@ -189,7 +189,7 @@
         "result": "pass",
         "source": {
           "path": "reconstruction/bsscript/SkyrimVM_9e6fe0.cpp",
-          "source_revision": "f3f192ce423923425b9026cd61168c74195d47e2034ae7a4c74778881c2795b5"
+          "source_revision": "d456cb1b03327557a5284736582d7f29847a7a4985d719f12bc3c4191998df46"
         },
         "symbol_map_sha256": "086516c51dc7e0442170511ccda87ae9c7a51c4be05dc03eb7c785df9c0d9600",
         "target": {
@@ -202,7 +202,7 @@
   ],
   "source": {
     "compiled": "reconstruction/bsscript/SkyrimVM_9e6fe0.cpp",
-    "digest": "f3f192ce423923425b9026cd61168c74195d47e2034ae7a4c74778881c2795b5",
+    "digest": "d456cb1b03327557a5284736582d7f29847a7a4985d719f12bc3c4191998df46",
     "digest_method": "tu-sha256-v2",
     "translation_unit": [
       "reconstruction/bscore/BSSpinLockGuard_14b8dd0.h",

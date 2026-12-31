@@ -274,6 +274,48 @@ class UnchangedAcceptedTests(unittest.TestCase):
         got = self.unchanged('int A::f() { return 1; }\nint A::g() { return 2; }\nint A::h() { return 3; }\n')
         self.assertEqual(got, set())
 
+    def renamed(self, before, after, record='A::Function10'):
+        """Units where the source names 0x10 `A::f` and its record holds an older name."""
+        inventory = json.loads((self.tree / 'data/progress.json').read_text())
+        inventory['functions'][0]['name'] = record
+        self.write('data/progress.json', json.dumps(inventory))
+        self.write('reconstruction/a/A.h', 'struct A;\n')
+        self.base = {'reconstruction/a/A.cpp': before}
+        return self.unchanged(after)
+
+    LINED = '// 0x10 A::f\nint A::f() { return 1; }\nint A::g() { return 2; }\n'
+
+    def test_an_outdated_recorded_name_is_looked_up_by_the_units_own_line(self):
+        self.assertEqual(self.renamed(self.LINED, self.LINED + 'int A::h() { return 3; }\n'), {0x10, 0x20})
+        declared = self.LINED.replace('// 0x10 A::f', '// 0x10 int A::f(int a_x)')
+        self.assertEqual(self.renamed(declared, declared), {0x10, 0x20})
+
+    def test_a_changed_body_under_an_outdated_recorded_name_is_reviewed(self):
+        self.assertEqual(self.renamed(self.LINED, self.LINED.replace('return 1', 'return 9')), {0x20})
+
+    def test_a_line_that_changed_or_is_missing_on_one_side_locates_nothing(self):
+        other = self.LINED.replace('// 0x10 A::f', '// 0x10 A::g')
+        plain = self.LINED.replace('// 0x10 A::f\n', '')
+        for before, after in ((self.LINED, other), (other, self.LINED), (plain, self.LINED), (self.LINED, plain),
+                              (plain, plain)):
+            with self.subTest(before=before, after=after):
+                self.assertEqual(self.renamed(before, after), {0x20})
+
+    def test_two_lines_that_disagree_or_a_template_name_locate_nothing(self):
+        for line in ('// 0x10 A::f\n// 0x10 A::g', '// 0x10 A<int>::f'):
+            with self.subTest(line):
+                text = self.LINED.replace('// 0x10 A::f', line)
+                self.assertEqual(self.renamed(text, text), {0x20})
+
+    def test_a_line_in_another_file_of_the_include_closure_locates_nothing(self):
+        text = '#include "Other.h"\n' + self.LINED.replace('// 0x10 A::f\n', '')
+        self.write('reconstruction/a/Other.h', '// 0x10 A::f\n')
+        self.assertEqual(self.renamed(text, text), {0x20})
+
+    def test_a_recorded_name_the_source_still_has_is_not_replaced_by_the_line(self):
+        text = self.LINED.replace('// 0x10 A::f', '// 0x10 A::g')
+        self.assertEqual(self.renamed(text, text.replace('return 1', 'return 9'), record='A::f'), {0x20})
+
     def header_change(self, cpp, before, after, base_cpp=None):
         self.base = {'reconstruction/a/A.cpp': base_cpp or cpp, 'reconstruction/a/A.h': before}
         self.write('reconstruction/a/A.cpp', cpp)
@@ -298,12 +340,12 @@ class UnchangedAcceptedTests(unittest.TestCase):
         self.assertEqual(self.header_change(cpp, 'inline int A::f() { return 1; }\n', 'inline int A::f() { return 3; }\n'),
                          [{0x20}, set()])
 
-    def test_for_credit_the_name_on_the_units_own_line_locates_the_function(self):
+    def test_the_name_on_the_units_own_line_locates_the_function_for_review_and_credit(self):
         cpp = '// 0x10 int Other()\n#include "A.h"\nint A::g() { return 2; }\n'
         self.assertEqual(self.header_change(cpp, 'inline int Other() { return 1; }\n', 'inline int Other() { return 3; }\n'),
                          [{0x20}, set()])
         self.assertEqual(self.header_change(cpp, 'inline int Other() { return 1; }\n',
-                                            'struct B;\ninline int Other() { return 1; }\n'), [{0x20}, {0x10}])
+                                            'struct B;\ninline int Other() { return 1; }\n'), [{0x10, 0x20}, {0x10}])
 
     def test_for_credit_a_template_body_that_changed_in_a_shared_header_is_a_change(self):
         cpp = '// 0x10 n::Unpack<A>\n#include "A.h"\ntemplate A *n::Unpack<A>(int);\n'

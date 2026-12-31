@@ -34,6 +34,22 @@
       "best_code": {
         "kind": "none"
       }
+    },
+    {
+      "category": "control-flow",
+      "tried": [
+        "Compared an explicit count with an inclusive last index, a trailing entry array, reversed pointer addition and compiler modes."
+      ],
+      "still_differs": "The inclusive last index fixes the loop length. Three accesses to the current entry use the opposite base and index.",
+      "suspected_cause": "A common table accessor may compute the entry offset separately from loading the table.",
+      "best_similarity": 68.59,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
     }
   ]
 }

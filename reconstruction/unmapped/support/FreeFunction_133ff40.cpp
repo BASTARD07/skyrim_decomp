@@ -8,7 +8,7 @@
 // Handles special operation codes when the sentinel check triggers, otherwise logs low-id calls and delegates.
 std::uint64_t Function133ff40(std::int32_t a_param1, std::int32_t a_param2, void* a_param3)
 {
-    const std::uint64_t result = Callee1341550();
+    const std::uint64_t result = Callee1341550(a_param1, a_param2);
     if (result != 0xBADF00D0BADF00D0ULL) {
         return result;
     }

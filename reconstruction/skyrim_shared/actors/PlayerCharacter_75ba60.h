@@ -7,7 +7,8 @@
 // BSHandleRefObject, NiPointer, BSPointerHandle, BSPointerHandleManagerInterface, GetSmartPointer, get: from skyrim_shared/refs/BSPointerHandleLookup.h, labelled there
 // PlayerCharacter, Actor, Projectile, TESObjectREFR, TESForm, TESFaction: EXE_RTTI
 // PlayerCharacter::TrackRune, PlayerCharacter::SetAssumedIdentity, PlayerCharacter::ClearAssumedIdentity, PlayerCharacter::GetAssumedIdentity, PlayerCharacter::IsInFaction, PlayerCharacter::ForEachRune: SYMBOLS(tesv-2013-map)
-// ActorHandle, ProjectileHandle, BSTArray, BSTArrayBase, BSTArrayHeapAllocator, _size, _capacity, _data, runesCast, assumedIdentity, currentProcess, AIProcess: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// ActorHandle, ProjectileHandle, runesCast, assumedIdentity, currentProcess, AIProcess: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// BSTArray: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through bscore/BSScrapArray.h
 // unk08, unk30, unk100, unk550: GUESS(low)
 // TESForm::~TESForm, bhkCharacterController, hkpCollidable, hkVector4, MagicSystem: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // Actor::AddShout, Actor::AttachArrow, Actor::CalcArmorRating, Actor::CalcUnarmedDamage, Actor::CalculateCachedOwnerIsInCombatantFaction: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
@@ -86,13 +87,14 @@
 // BSPointerHandle<Projectile>::get: OBSERVED
 // a_out, Unk00, Function75b9d0, Unk01, a_handEntry, a_rightHand, a_a, a_b, a_flag00, a_flag01, UpdateFactionsA, a_runeVisitor, Visitor: GUESS(low)
 // BSPointerHandleManager: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// T, Allocator: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// T: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
 
 #include "../refs/BSPointerHandleLookup.h"
+#include "../../bscore/BSScrapArray.h"
 
 class Actor;
 class ActorCause;
@@ -335,24 +337,6 @@ public:
 
 using ProjectileHandle = BSPointerHandle<Projectile>;
 using ActorHandle = BSPointerHandle<Actor>;
-
-class BSTArrayBase
-{
-private:
-    std::uint32_t _size;
-};
-
-class BSTArrayHeapAllocator
-{
-public:
-    void* _data;
-    std::uint32_t _capacity;
-};
-
-template <class T, class Allocator = BSTArrayHeapAllocator>
-class BSTArray : public Allocator, public BSTArrayBase
-{
-};
 
 class AIProcess;
 

@@ -14,7 +14,7 @@
 // FailRequest_131f0b0, FailRequest_12da290, FailRequest_12dafa0, FailRequest_131f2c0: GUESS(low)
 // kNotReady, kNoSession, kInvalidParameter, kLogLevel, Text_1ae3b68, Text_1ae3be8: GUESS(low)
 // GetClientQueues, CloneForService, MakeUnique, FailWithoutSession, memory, clone, proxy: GUESS(low)
-// Login1431f40, HandleReply_1434090, a_unk1B1, Login13c6ca0, unk190, callback, unk1B0, unk1B1: GUESS(low) STANDIN; that they are logins is a guess from the callback's type
+// Login1431f40, HandleReply_1434090, a_unk1B1, Login13c6ca0, OnlineLock1431f40, lock, callback, unk1B0, unk1B1: GUESS(low) STANDIN; that they are logins is a guess from the callback's type
 // AccountInfoOperation13b6370, AccountInfoParams1324660, unk158, unk170, unk174: GUESS(low) STANDIN; the names follow the callback's type
 // ReleaseNoteRequest1352660, ReleaseNoteUpdateRequest136f7b0, ReleaseNoteUpdate136f7b0: GUESS(low) STANDIN; the names follow the paths that the constructors use
 // a_contentId, a_releaseNoteId: OBSERVED; the image's messages name the parameters so
@@ -23,6 +23,7 @@
 // session, firstSession, secondSession, thirdSession, a_firstService, a_secondService, a_thirdService, a_params, a_update, a_text: GUESS(low)
 // a_service, a_callback, a_result, a_session, a_firstSession, a_secondSession, a_thirdSession, a_client, a_queues, a_operation, a_request, a_release, a_args: GUESS(low)
 // ServiceRequest, Response134aa20, Response1351880, Function1305bc0, Function128c1a0, Owner128c340, Function128c360, Function128c380, Obj12d7c70, Obj12d7cb0, gLogChannel_20d5040: from the included headers, labelled there
+// GuardB_12f0880: from FreeFunction_12f0880.h, labelled there; ScopedValB_12ef440: from FreeFunction_12ef440.h, labelled there; Proxy_12e0d30: from FreeFunction_12e0d30.h, labelled there
 #pragma once
 
 #include <cstddef>
@@ -39,6 +40,7 @@
 #include "FreeFunction_128c360.h"
 #include "FreeFunction_128c380.h"
 #include "FreeFunction_1305bc0.h"
+#include "FreeFunction_13821d0.h"
 #include "FreeFunction_14261c0.h"
 #include "Obj12d7c70.h"
 #include "Obj12d7cb0.h"
@@ -48,6 +50,9 @@
 #include "ServiceRequest_1351880.h"
 
 class Session;
+struct GuardB_12f0880;
+struct ScopedValB_12ef440;
+struct Proxy_12e0d30;
 
 namespace bnet
 {
@@ -161,6 +166,10 @@ public:
         return operations.Start(std::move(a_operation));
     }
 
+    // Each file operation reaches the queue with its own release function.
+    bnet::AsyncOperationProxy Start(GuardB_12f0880&& a_operation);  // external: 0x12ee740
+    Proxy_12e0d30 Start(ScopedValB_12ef440&& a_operation);         // external: 0x12ee6b0
+
     bnet::AsyncOperationProxy Submit_13485b0(bnet::UniquePtr<ServiceRequestBase>&& a_request);  // callee at 0x13485b0
 
     OperationList    operations;     // 010
@@ -216,6 +225,12 @@ bnet::UniquePtr<T> MakeUnique(void (*a_release)(T*), Args&&... a_args)
     return bnet::UniquePtr<T>(new (memory) T(std::forward<Args>(a_args)...), a_release);
 }
 
+// A lock that is ready for use once it is made.
+struct OnlineLock1431f40 : public Lock13821d0
+{
+    OnlineLock1431f40();  // callee at 0x13821d0
+};
+
 // What the logins have in common. Its constructor takes one of their sessions, their last three arguments and a flag.
 class Login1431f40 : public SourcedOperation13af5d0
 {
@@ -227,7 +242,7 @@ public:
     void AsyncSlot00() override;   // for the base at 0x120
     float AsyncSlot01() override;  // for the base at 0x120
 
-    std::uint8_t                  unk190[0x08];  // 190
+    OnlineLock1431f40             lock;          // 190
     bnet::UniquePtr<AuthCallback> callback;      // 198
     CallbackQueues                queues;        // 1A8
     bool                          unk1B0;        // 1B0

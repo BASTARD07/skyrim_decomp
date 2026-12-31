@@ -10,7 +10,6 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140400000_9_f4.cpp:535 (declares AdjustArrowsInQuiver)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140770000_9_f4.cpp:140 (declares GetMinUseDoor)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_140404b30.cpp:404 (declares AsActor)
-// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_1400e1ac0.cpp:44 (declares BSTSmartPointerGamebryoRefCount)
 // Sibling source: momusdigital/f4_decomp@ac7151ed include/NiPoint3.h:53 (the copy constructor of NiPoint3, and its assignment in the next line; read after the match, no other part of this file was used)
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e include/ExtraDataList.h:81 (declares IsEmpty)
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 include/TESForm.h:100 (declares IsStillLoading)
@@ -25,7 +24,7 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140e00000_f_f4.cpp:582 resembles Actor::IsAMount (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1406e0000_d_f4.cpp:984 resembles ActorState::GetSitSleepState (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1403a0000_0_f5_mnipoint2.cpp:98 resembles TESObjectCELL::IsInteriorCell (not opened while drafting; nothing was adapted from it; CC0-1.0)
-// Adapted bodies: the bit tests IsDeleted, IsSkyMarker and IsSkyCell, and AITimeStamp follow the cited files (CC0-1.0); TESObjectREFR::QRefCount follows CharmedBaryon/CommonLibSSE-NG@b93280e src/RE/B/BSHandleRefObject.cpp:32, BSTSmartPointerIntrusiveRefCount::Acquire and Release include/RE/B/BSTSmartPointer.h:9 and :14, NiPoint3::operator+ and operator+= src/RE/N/NiPoint3.cpp:28 and :58 there (MIT).
+// Adapted bodies: the bit tests IsDeleted, IsSkyMarker and IsSkyCell, and AITimeStamp follow the cited files (CC0-1.0); TESObjectREFR::QRefCount follows CharmedBaryon/CommonLibSSE-NG@b93280e src/RE/B/BSHandleRefObject.cpp:32, NiPoint3::operator+ and operator+= src/RE/N/NiPoint3.cpp:28 and :58 there (MIT).
 // TESForm, TESForm::InitializeData, TESForm::ClearData, TESForm::Load, TESForm::LoadPartial, TESForm::LoadEdit, TESForm::CreateDuplicateForm, TESForm::AddChange, TESForm::RemoveChange, TESForm::FindInFileFast, TESForm::CheckSaveGame, TESForm::SaveGame, TESForm::LoadGame, TESForm::InitLoadGame, TESForm::FinishLoadGame, TESForm::Revert, TESForm::InitItemImpl, TESForm::GetDescriptionOwnerFile, TESForm::GetSavedFormType, TESForm::GetFormDetailedString, TESForm::GetKnown, TESForm::GetRandomAnim, TESForm::GetPlayable, TESForm::IsHeadingMarker, TESForm::GetDangerous, TESForm::QHasCurrents, TESForm::GetObstacle, TESForm::QIsLODLandObject, TESForm::GetOnLocalMap, TESForm::GetMustUpdate, TESForm::SetOnLocalMap, TESForm::GetIgnoredBySandbox, TESForm::SetDelete, TESForm::SetAltered, TESForm::SaveObjectBound, TESForm::LoadObjectBound, TESForm::IsBoundObject, TESForm::IsObject, TESForm::IsMagicItem, TESForm::IsWater, TESForm::AsReference1, TESForm::AsReference2, TESForm::GetRefCount, TESForm::GetTextForParsedSubTag, TESForm::Copy, TESForm::BelongsInGroup, TESForm::CreateGroupData, TESForm::GetFormEditorID, TESForm::SetFormEditorID, TESForm::IsParentForm, TESForm::IsParentFormTree, TESForm::IsFormTypeChild, TESForm::Activate, TESForm::SetFormID, TESForm::GetObjectTypeName, TESForm::QAvailableInGame, TESForm::GetFormID, TESForm::sourceFiles, TESForm::formFlags, TESForm::formID, TESForm::inGameFormFlags, TESForm::formType, FormType, FormType::ActorCharacter, FormID, TESFileContainer, TESFileContainer::array, TESFileArray, FORM, FORM_GROUP, TESFile, TESObjectREFR::data, parentCell, loadedData, LOADED_REF_DATA, extraList, refScale, modelState, preDestroyed, GetExclusiveBranch, SetExclusiveBranch, a_branch, GetBoundMax, Get3D1, Get3D2, GetBiped1, GetBiped2, a_firstPerson, BSTSmartPointer, NiAVObject, BipedAnim, MoveHavok, a_forceRec, IsDead, a_notEssential, CreateRefHandle, SetPosition, a_pos, QRefCount, IsDisabled, ObjectRefHandle, ActorHandle, postUpdateDispelList, MagicTarget::flags, GetActorValue, actorState1, actorState2, GetLifeState, GetFlyState, ACTOR_LIFE_STATE, kRestrained, FLY_STATE, kNone, kTakeOff, kCruising, kHovering, kLanding, kPerching, kAction, FormType::Spell, FormType::Door, FormType::Reference, FormType::Shout, ExtraDataType, kAliasInstanceArray, kLargeRefOwnerCells, GetByType, ExtraDataList::Add, ExtraDataList::SetCount, DoorTeleportData, Effect, BSScrapArray, NiNode, TESAmmo, TESActorBase, InventoryEntryData, BSIntrusiveRefCounted, BSIntrusiveRefCounted::_refCount, IncRef, DecRef, BSTSmartPointer::_ptr, BSTSmartPointer::get, BSTSmartPointer::reset, a_rhs, Acquire, Release, a_x, a_y, a_z, Unitize, addedSpells, a_source, a_type, GetCurrent3D, a_id, a_changeFlags, a_count, a_idle, a_effect, a_caster, a_priority, a_biped, a_rotation, a_object, a_spell, BGSKeywordForm::InitializeDataComponent, ClearDataComponent, CopyComponent, Actor::RemoveSpell, BGSMessage, SpellItem, BGSRefAlias, Faction, kTimeLeft, GetBaseObject, GetAction, GetSitSleepState: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // a_mod, a_createEditorID, a_arg2, a_buf, a_bufLen, a_set, a_tag, a_srcForm, a_form, a_allowParentGroups, a_currentOnly, a_group, a_str, a_targetRef, a_activatorRef, a_targetCount, a_updateFile: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the parameters of the methods above
 // TESObject, TESBoundObject, TESBoundObject::BOUND_DATA, BOUND_DATA::boundMin, BOUND_DATA::boundMax, boundData, NiNPShortPoint3, NiPoint3, OBJ_REFR, objectReference, angle, location, TESFullName, GetFullNameLength, GetFullName, fullName, BGSKeyword, BGSKeywordForm, keywords, numKeywords, TESDescription, fileOffset, descriptionText, TESTexture, textureName, TESIcon: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views, the bases as the image's run-time type information gives them
@@ -39,7 +38,7 @@
 // Actor::Function6a2460, a_other, a_kind: GUESS(low); declared as skyrim/ai/ActorProcess_6f6560.h declares it; skyrim_shared/actors/Character_6a2460.cpp compares that address as a member of Character
 // RemoveModifiers, NotifyActorValueListeners, SendActorValueUpdate, GetWorldSpace, GetOwnerActor, UpdateProcessLevel, SetSneaking, GetCurrentTarget, TESForm::GetFullName, ExtraDataList::GetCount, GetScale, GetOwner, IsAnOwner, sub_140552A00, ExtraDataList::GetPrimitive, ExtraDataList::GetMultibound, Actor::EvaluatePackage, Actor::IsPathing, GetLock, REFR_LOCK, GetExtraDataUnsafe, GetPersistentCell: CRASHLOGGER_PDB(59818@2026.10.24)
 // GetActorMover, GetInventoryChanges: COMMUNITY(meh321/AddressLibraryDatabase@0379cb6, permission); the merged skyrim_shared/refs/TESObjectREFR_22b2c0.h gives the second a form type that its body ignores and that no caller in the merged units passes
-// Modifiers, Modifiers::GetAllZero, Modifiers::values, BSReadWriteLock, BSReadLockGuard: from unmapped/support/Modifiers_6e2a10.h and bscore/BSReadWriteLock.h, labelled there
+// Modifiers, Modifiers::GetAllZero, Modifiers::values, BSReadWriteLock, BSReadLockGuard: from unmapped/support/Modifiers_6e2a10.h and bscore/BSReadWriteLock.h, labelled there; the smart pointers and BSIntrusiveRefCounted: from bscore/BSTSmartPointer_6c5220.h
 // Function2eeba0, Function6af250, Function6e1ab0, Function6ad910, Function6d7850: GUESS(low); the names the merged units of these addresses give, or their addresses
 // Function6b6cb0, Function6c5860, Function6d6020, Function6d61e0, kStillLoadingBit, kDisabledBit, kDeletedBit, kSkyBit, kDamageCanBePositiveBit, HasLocalModifiers, FindModifiers, FindOrAddModifiers, Function2efc00, Function3b92f0, Function3b94e0, Function3b96d0, Function6b5240, GetLinkedDoorHandle, a_scale, a_clearOtherActors, a_actor, a_cell, a_other, a_flag, a_extra, a_stream, a_leftHand, a_ammo, a_buffer, a_idles, a_lastIdle, a_endPoint, a_endRotation, a_endTime, a_startVelocity, a_endVelocity, a_startRotationSpeed, a_endRotationSpeed, a_mode, a_checkFactions, a_checkBase, a_stopAfterDispel, a_outType, a_listener, a_root, a_quiver, a_translation, a_newPower, ExtraDataList::GetOcclusionShape, TESObjectREFR::Function2f0380, TESObjectREFR::Function2e6870, TESObjectREFR::MakeRotation, Actor::Function69d450, Actor::Function673b40, FindByType, TESObjectREFR::SetScale: GUESS(low)
 // g_invalidHandle219e55c, g_clock324430c, g_epsilon17ed698, g_actorValueList219dec8, g_actor31df300, g_playerHandle3230774: GUESS(low); the names merged units give these globals
@@ -52,12 +51,6 @@
 // IsStillLoading: SIBLING(momusdigital/f3_decomp@f5bac1b5, CC0-1.0); there a method of TESForm
 // ExtraDataList::IsEmpty: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0)
 // AIProcess, PlayerCharacter and the other event classes: from Actor_6ad970.h
-// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_1401620f0.cpp:122 resembles BSIntrusiveRefCounted::IncRef (not opened while drafting; nothing was adapted from it; CC0-1.0)
-// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141000000_d_f4.cpp:36 resembles BSIntrusiveRefCounted::DecRef (not opened while drafting; nothing was adapted from it; CC0-1.0)
-// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_14011fa60.cpp:48 resembles BSTSmartPointerIntrusiveRefCount::Acquire (not opened while drafting; nothing was adapted from it; CC0-1.0)
-// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_14011fa60.cpp:51 resembles BSTSmartPointerIntrusiveRefCount::Release (not opened while drafting; nothing was adapted from it; CC0-1.0)
-// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_1400e1ac0.cpp:46 resembles BSTSmartPointerGamebryoRefCount::Acquire (names taken from it; CC0-1.0)
-// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_1400e1ac0.cpp:47 resembles BSTSmartPointerGamebryoRefCount::Release (names taken from it; CC0-1.0)
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_008e0000_o2.cpp:22380 resembles NiPoint3::operator= (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e src/bsmenu/tile_ob1_variant.cpp:1387 resembles NiPoint3::operator+ (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_00460000_o2.cpp:16753 resembles NiPoint3::operator+ (not opened while drafting; nothing was adapted from it; CC0-1.0)
@@ -67,13 +60,6 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed include/NiPoint3.h:112 resembles NiPoint3::operator+= (only the copy constructor and the assignment were looked up in this file; this place was not opened and nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140d80000_1_f4.cpp:920
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1401f0000_b_f4.cpp:275 resembles TESObjectREFR::AsActor (not opened while drafting; nothing was adapted from it; CC0-1.0)
-// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1406e0000_e_f4.cpp:60 resembles BSTSmartPointer::BSTSmartPointer (not opened while drafting; nothing was adapted from it; CC0-1.0)
-// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1406e0000_e_f4.cpp:54 resembles BSTSmartPointer::BSTSmartPointer (not opened while drafting; nothing was adapted from it; CC0-1.0)
-// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141290000_d_f4.cpp:160 resembles BSTSmartPointer::~BSTSmartPointer (not opened while drafting; nothing was adapted from it; CC0-1.0)
-// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1401a0000_7_f4.cpp:55 resembles BSTSmartPointer::operator= (not opened while drafting; nothing was adapted from it; CC0-1.0)
-// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_142540000_b_f5_mnipoint3.cpp:76 resembles BSTSmartPointer::operator= (not opened while drafting; nothing was adapted from it; CC0-1.0)
-// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_140e5bbe0.cpp:472 resembles BSTSmartPointer::reset (not opened while drafting; nothing was adapted from it; CC0-1.0)
-// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_140e5bbe0.cpp:482 resembles BSTSmartPointer::reset (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // TESIdleForm, conditions, TESIdleForm::data, childIdles, parentIdle, prevIdle, animFileName, animEventName: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) EXE_RTTI
 // TESModel, GetModel, SetModel, a_model, GetAsModelTextureSwap, TESModelTextureSwap, BSResource::ID, TESModel::model, TESModel::textures, addons, numTextures, numAddons: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) EXE_RTTI
 // BSTSingletonImplicit, BSTSingletonSDM, BSTSingletonSDMOpStaticBuffer: STANDIN EXE_RTTI
@@ -84,6 +70,10 @@
 // ExtraDataList::DropTextDisplayFrom: GUESS(low); the name of the merged skyrim_shared/extradata/ExtraDataList_163110.h
 // Actor::SetAvoidanceDisabled, Actor::CreateActorMover: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); declared only
 // Actor::GetHandle: GUESS(low); declared only
+// ActorState::SetAttackState, Character::StopAttack6c8830: GUESS(low)
+// ActorState::GetAttackState, ATTACK_STATE_ENUM, ATTACK_STATE_ENUM::kNone, ATTACK_STATE_ENUM::kBowAttached, ATTACK_STATE_ENUM::kBowDrawn, Actor::DetachArrow: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// MagicTarget::ResultsCollector: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
+// TESBoundObject::GetObjectFullNameLength: GUESS(low); the merged unit skyrim_shared/forms/TESBoundObject_1e8420.cpp names this address sub_140196DD0 and declares it without a result; its source ends with Slot04 of TESFullName, the member declared below as GetFullNameLength, so the result declared here is that length
 #pragma once
 
 #include <cmath>
@@ -93,6 +83,7 @@
 
 #include "../bscore/BSFixedString.h"
 #include "../bscore/BSReadWriteLock.h"
+#include "../bscore/BSTSmartPointer_6c5220.h"
 #include "../declarations/BSTEventSink.h"
 #include "../declarations/BaseFormComponent.h"
 #include "../skyrim_shared/refs/BSPointerHandleLookup.h"
@@ -156,166 +147,6 @@ class BSScrapArray;
 using FormID = std::uint32_t;
 using ActorHandle = BSPointerHandle<Actor>;
 using ObjectRefHandle = BSPointerHandle<TESObjectREFR>;
-
-// The reference count that shared objects carry as a base class.
-struct BSIntrusiveRefCounted
-{
-    // The count is shared across threads.
-    void IncRef() { _InterlockedIncrement(&_refCount); }
-
-    // The count is shared across threads.
-    std::uint32_t DecRef() { return static_cast<std::uint32_t>(_InterlockedDecrement(&_refCount)); }
-
-    long _refCount{ 0 };  // 00
-};
-static_assert(sizeof(BSIntrusiveRefCounted) == 0x4, "BSIntrusiveRefCounted size");
-
-// How most shared objects are held: the last holder deletes the object.
-template <class T>
-struct BSTSmartPointerIntrusiveRefCount
-{
-    static void Acquire(T* a_object) { a_object->IncRef(); }
-
-    static void Release(T* a_object)
-    {
-        if (a_object->DecRef() == 0)
-        {
-            delete a_object;
-        }
-    }
-};
-
-// How an object that counts for itself is held, such as one of the scene graph's base class.
-template <class T>
-struct BSTSmartPointerGamebryoRefCount
-{
-    static void Acquire(T* a_object) { a_object->IncRefCount(); }
-    static void Release(T* a_object) { a_object->DecRefCount(); }
-};
-
-// Holds one reference to a shared object.
-template <class T, template <class> class RefManager = BSTSmartPointerIntrusiveRefCount>
-class BSTSmartPointer
-{
-public:
-    // Starts out empty.
-    BSTSmartPointer() :
-        _ptr(nullptr)
-    {}
-
-    // Starts to share the object, if there is one.
-    explicit BSTSmartPointer(T* a_object) :
-        _ptr(a_object)
-    {
-        if (a_object)
-        {
-            RefManager<T>::Acquire(a_object);
-        }
-    }
-
-    BSTSmartPointer(const BSTSmartPointer& a_rhs) :
-        _ptr(a_rhs._ptr)
-    {
-        if (_ptr)
-        {
-            RefManager<T>::Acquire(_ptr);
-        }
-    }
-
-    // Shares the object of a pointer to a derived class.
-    template <class Y>
-    BSTSmartPointer(const BSTSmartPointer<Y, RefManager>& a_rhs) :
-        _ptr(a_rhs.get())
-    {
-        if (_ptr)
-        {
-            RefManager<T>::Acquire(_ptr);
-        }
-    }
-
-    ~BSTSmartPointer()
-    {
-        T* const held = _ptr;
-        if (held)
-        {
-            RefManager<T>::Release(held);
-        }
-    }
-
-    // Shares the other pointer's object first, then lets go of the old one.
-    BSTSmartPointer& operator=(const BSTSmartPointer& a_rhs)
-    {
-        if (a_rhs._ptr != _ptr)
-        {
-            T* const old = _ptr;
-            T* const object = a_rhs._ptr;
-            if (object)
-            {
-                RefManager<T>::Acquire(object);
-            }
-            _ptr = object;
-            if (old)
-            {
-                RefManager<T>::Release(old);
-            }
-        }
-        return *this;
-    }
-
-    // The same for a pointer to a derived class.
-    template <class Y>
-    BSTSmartPointer& operator=(const BSTSmartPointer<Y, RefManager>& a_rhs)
-    {
-        T* const object = a_rhs.get();
-        T* const old = _ptr;
-        if (object)
-        {
-            RefManager<T>::Acquire(object);
-        }
-        _ptr = object;
-        if (old)
-        {
-            RefManager<T>::Release(old);
-        }
-        return *this;
-    }
-
-    // Holds another object.
-    void reset(T* a_object)
-    {
-        T* const old = _ptr;
-        if (a_object != old)
-        {
-            if (a_object)
-            {
-                RefManager<T>::Acquire(a_object);
-            }
-            _ptr = a_object;
-            if (old)
-            {
-                RefManager<T>::Release(old);
-            }
-        }
-    }
-
-    // Lets go of the object.
-    void reset()
-    {
-        T* const old = _ptr;
-        if (old)
-        {
-            _ptr = nullptr;
-            RefManager<T>::Release(old);
-        }
-    }
-
-    T* get() const { return _ptr; }
-    T* operator->() const { return _ptr; }
-    explicit operator bool() const { return _ptr != nullptr; }
-
-private:
-    T* _ptr;  // 00
-};
 
 namespace BSResource
 {
@@ -521,6 +352,9 @@ public:
         NiNPShortPoint3 boundMin;  // 0
         NiNPShortPoint3 boundMax;  // 6
     };
+
+    // The length of the full name of this object.
+    std::uint32_t GetObjectFullNameLength();  // callee at 0x1e8420
 
     BOUND_DATA    boundData;  // 20
     std::uint32_t unk2C;      // 2C
@@ -810,6 +644,7 @@ class MagicTarget
 {
 public:
     struct SpellDispelData;
+    class ResultsCollector;  // defined in unmapped/support/MagicTarget_5d1ae0.h
 
     virtual ~MagicTarget();  // 00
 
@@ -871,6 +706,14 @@ enum class FLY_STATE : std::uint32_t
     kAction = 6
 };
 
+// The attack states this header's users name.
+enum class ATTACK_STATE_ENUM : std::uint32_t
+{
+    kNone = 0,
+    kBowAttached = 9,
+    kBowDrawn = 10
+};
+
 // How an actor stands, lives and flies, packed into two words.
 class ActorState : public IMovementState
 {
@@ -880,6 +723,10 @@ public:
     std::uint32_t    GetSitSleepState() const { return (actorState1 >> 14) & 0xF; }  // guess: 0 stands for neither sitting nor sleeping
 
     void Function6e1ab0(bool a_switch1);  // callee at 0x6e1ab0
+
+    // The attack state is the top four bits of the first state word.
+    ATTACK_STATE_ENUM GetAttackState() const { return static_cast<ATTACK_STATE_ENUM>(actorState1 >> 28); }
+    void SetAttackState(ATTACK_STATE_ENUM a_state) { actorState1 = (actorState1 & 0x0FFFFFFF) | (static_cast<std::uint32_t>(a_state) << 28); }
 
     std::uint32_t actorState1;  // 08
     std::uint32_t actorState2;  // 0C
@@ -934,7 +781,9 @@ public:
     virtual void SlotBB(); virtual void SlotBC(); virtual void SlotBD(); virtual void SlotBE(); virtual void SlotBF();
     virtual void SlotC0(); virtual void SlotC1(); virtual void SlotC2(); virtual void SlotC3(); virtual void SlotC4();
     virtual void SlotC5(); virtual void SlotC6(); virtual void SlotC7(); virtual void SlotC8(); virtual void SlotC9();
-    virtual void SlotCA(); virtual void SlotCB(); virtual void SlotCC(); virtual void SlotCD(); virtual void SlotCE();
+    virtual void SlotCA(); virtual void SlotCB(); virtual void SlotCC(); virtual void SlotCD();
+    virtual void DetachArrow(const BSTSmartPointer<BipedAnim>& a_biped);  // CE
+
     virtual void SlotCF(); virtual void SlotD0(); virtual void SlotD1(); virtual void SlotD2(); virtual void SlotD3();
     virtual void SlotD4(); virtual void SlotD5(); virtual void SlotD6(); virtual void SlotD7(); virtual void SlotD8();
     virtual void SlotD9(); virtual void SlotDA(); virtual void SlotDB(); virtual void SlotDC(); virtual void SlotDD();
@@ -1143,6 +992,8 @@ public:
     std::uint32_t Function6a6dd0() const;  // callee at 0x6a6dd0, the place of the movement type for the way the character moves
     bool Function6ae740(Movement::MaxSpeeds* a_speeds);  // compared: 0x6ae740
     void SetSelectedPower(TESForm* a_newPower);  // compared: 0x6d6e90
+    // Ends the character's attack: a drawn bow is lowered (with its arrow put away); any other attack is stopped through an idle action.
+    void StopAttack6c8830();  // compared: 0x6c8830
 };
 
 inline Actor* TESObjectREFR::AsActor() { return formType == FormType::ActorCharacter ? static_cast<Actor*>(this) : nullptr; }

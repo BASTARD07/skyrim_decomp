@@ -27,7 +27,7 @@
           "/Ireconstruction",
           "/showIncludes"
         ],
-        "object_sha256": "41e7e7859cf902191878b3edcbefcb05026fb5d383f4f8a9923ba4075704b8d6",
+        "object_sha256": "ee62becff22fa10ca5a402f89cf5aace09642428878e85b9b9068e0224b8808a",
         "opened_equals_closure": true,
         "repository_files_opened": [
           "reconstruction/bscore/AutoMemContext.h",
@@ -37,6 +37,8 @@
           "reconstruction/bscore/BSTScatterTable.h",
           "reconstruction/bscore/BSTScatterTableKernel_12b7770.h",
           "reconstruction/bscore/MemoryManager.h",
+          "reconstruction/skyrim_shared/forms/BaseFormComponent.h",
+          "reconstruction/skyrim_shared/forms/TESForm.h",
           "reconstruction/skyrim_shared/pathfinding/BSNavmeshInfoSearch_11c7d90.h",
           "reconstruction/skyrim_shared/pathfinding/BSPathingLocation.h",
           "reconstruction/skyrim_shared/pathfinding/Pathing.h",
@@ -51,7 +53,7 @@
     }
   },
   "ci_confirmation": {
-    "base_sha": "d7df7ed8588540f0d400b8573ae39ade0c69cfb5",
+    "base_sha": "58512feb7ad753f37814e6e3e0fcda58a853d7ff",
     "build_id": "sse-steam-1-7-104",
     "compiler_pins_sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf",
     "conclusion": "success",
@@ -62,7 +64,7 @@
       "machine": "maintainer-mac",
       "os": "macos"
     },
-    "head_sha": "603dc64884a984681aaf4f80682038a764ee3ee6",
+    "head_sha": "736da2c0c1a627e5d7401b9e79c386e8a48d0815",
     "host_id": "github-windows-native",
     "job": "hash",
     "kind": "pr-check-hash",
@@ -75,10 +77,10 @@
     "recipe_sha256": "a6df3f3f1af44ec7ba9c6e181357718ee3fa4577d33abb58c3176ae33fd52d2c",
     "result": "hash-match",
     "run_attempt": 1,
-    "run_id": 52586022037,
+    "run_id": 52954867428,
     "rva": "0x4d9fd0",
     "schema": 2,
-    "source_sha256": "3ea22e3a48512abcc4585a50fab6628be106b41a22a1de14db08adaaeb3bbfdb",
+    "source_sha256": "8c81dffebf1a87901f5aa6fd0c5ad0529dbd5e54d103e10b67fa8ad97633bcf4",
     "status": "pass",
     "symbols": [
       "?Function4d9fd0@Pathing_4d9fd0@@QEAA_NAEAVBSPathingLocation@@0PEAVBSPathingLockData@@AEAV?$BSPointerHandle@VTESObjectREFR@@@@W4DOOR_LOCK_DISPOSITION@BSPathing@@PEAM@Z"
@@ -114,7 +116,7 @@
         "candidate": {
           "code_section_sha256": "00adc467e5966b68b098f69c1770e463f5ba8bfde8c6b374187043d04a6e0f32",
           "code_sections": 8,
-          "object_sha256": "41e7e7859cf902191878b3edcbefcb05026fb5d383f4f8a9923ba4075704b8d6"
+          "object_sha256": "ee62becff22fa10ca5a402f89cf5aace09642428878e85b9b9068e0224b8808a"
         },
         "comparator": {
           "source_sha256": "6bf71d89b21ea1da2659302269501becec45984942f017f52a1b71d339d08e46",
@@ -216,7 +218,7 @@
         "result": "pass",
         "source": {
           "path": "reconstruction/skyrim_shared/pathfinding/Pathing_4d9fd0.cpp",
-          "source_revision": "3ea22e3a48512abcc4585a50fab6628be106b41a22a1de14db08adaaeb3bbfdb"
+          "source_revision": "8c81dffebf1a87901f5aa6fd0c5ad0529dbd5e54d103e10b67fa8ad97633bcf4"
         },
         "symbol_map_sha256": "1122cdd5453932223834710ca87bc213ced4a4f37db64a3ab3f3667754ae96c0",
         "target": {
@@ -229,7 +231,7 @@
   ],
   "source": {
     "compiled": "reconstruction/skyrim_shared/pathfinding/Pathing_4d9fd0.cpp",
-    "digest": "3ea22e3a48512abcc4585a50fab6628be106b41a22a1de14db08adaaeb3bbfdb",
+    "digest": "8c81dffebf1a87901f5aa6fd0c5ad0529dbd5e54d103e10b67fa8ad97633bcf4",
     "digest_method": "tu-sha256-v2",
     "translation_unit": [
       "reconstruction/bscore/AutoMemContext.h",
@@ -239,6 +241,8 @@
       "reconstruction/bscore/BSTScatterTable.h",
       "reconstruction/bscore/BSTScatterTableKernel_12b7770.h",
       "reconstruction/bscore/MemoryManager.h",
+      "reconstruction/skyrim_shared/forms/BaseFormComponent.h",
+      "reconstruction/skyrim_shared/forms/TESForm.h",
       "reconstruction/skyrim_shared/pathfinding/BSNavmeshInfoSearch_11c7d90.h",
       "reconstruction/skyrim_shared/pathfinding/BSPathingLocation.h",
       "reconstruction/skyrim_shared/pathfinding/Pathing.h",

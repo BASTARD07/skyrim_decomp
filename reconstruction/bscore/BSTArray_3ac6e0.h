@@ -15,6 +15,7 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140ba0000_6_o2.cpp:64 resembles BSTArray::begin (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140ba0000_6_o2.cpp:66 resembles BSTArray::end (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_142530000_c_f5_mbstarray-nipoint3copy-nipoint3math-nipoint3ops-nipoint3.cpp:258 resembles BSTArray::Clear (not opened while drafting; nothing was adapted from it; CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_140bd8890.cpp:437 resembles BSTArray::Clear (found by the origin check after its loop was changed; not opened; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_1413fcb30.cpp:223 resembles BSTArray::SetSize (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_140148c40.cpp:134 resembles BSTArray::~BSTArray (found by the origin check; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_140317520.cpp:55 resembles BSTArray::operator[] (found by the origin check; nothing was adapted from it; CC0-1.0)
@@ -24,7 +25,7 @@
 // BSTArray, BSTArrayHeapAllocator, BSTArrayBase, data, capacity, size, begin, end, BSContainer, ForEachResult, kStop, kContinue: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); one view for all units. The merged headers of the array each have a part of it: no iteration, no resize or other member names
 // QSize, BSTArrayIterator, iterator, pEntry, apEntry, aRhs, ForEach, arFunctor, eResult, it, itEnd, SetSize, Clear, ConstructDefaultItems, DestructItems, aiNewSize, abFreeMemory, aiStartIndex, aiCount, QBuffer, QAllocSize, Allocate, Reallocate, Deallocate, Compare, GetSortedIndex, InsertSorted, index: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // AddUninitialized: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); the merged unit bscore/BSTArrayAppendBase.cpp calls the function AppendIndex, on a stand-in class
-// a_functor, a_capacity, a_itemSize, a_num, a_elemSize, a_oldSize, a_frontCount, a_shiftCount, a_pos, a_left, a_right, a_item, a_grower, a_block, a_room, a_index, a_elementBytes, item, count, result, slot, found, total, low, high, middle, entry, order, InsertSlotce0ab0, unk04, unk0C: GUESS(low)
+// a_functor, a_capacity, a_itemSize, a_num, a_elemSize, a_oldSize, a_frontCount, a_shiftCount, a_pos, a_left, a_right, a_item, a_grower, a_block, a_room, a_index, a_elementBytes, items, count, result, slot, found, total, low, high, middle, entry, order, InsertSlotce0ab0, unk04, unk0C: GUESS(low)
 // The body behind BSTArrayHeapAllocator::Deallocate is shared by several classes in the image; main compares it as BGSTypedKeywordValueArray::Clear
 // array_reserve::IAllocatorFunctor: from unmapped/represented/BSTArrayReserve.h, labelled there
 // BSTArrayAllocatorFunctor, BSTArrayReserve, IAllocatorFunctor: from the included headers, labelled there
@@ -124,12 +125,11 @@ public:
     // Destroys every element, and frees the storage on request.
     void Clear(bool abFreeMemory)
     {
-        T* item = static_cast<T*>(QBuffer());
-        if (item) {
+        if (QBuffer()) {
+            T* const items = static_cast<T*>(QBuffer());
             const std::uint32_t count = size;
             for (std::uint32_t i = 0; i < count; ++i) {
-                item->~T();
-                ++item;
+                items[i].~T();
             }
             if (abFreeMemory) {
                 Deallocate();

@@ -2,14 +2,16 @@
 // Code origin: original reconstruction from the pinned image listing; names and layouts as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // PlayerCamera::Update: CRASHLOGGER_PDB(59818@2026.10.24)
-// PlayerCamera, TESCamera, TESCameraState, ThirdPersonState, FirstPersonState, PlayerControls, PlayerCharacter, Actor, TESObjectREFR, TESForm, AIProcess: EXE_RTTI
+// PlayerCamera, TESCamera, TESCameraState, ThirdPersonState, FirstPersonState, PlayerControls, PlayerCharacter, Actor, TESObjectREFR, AIProcess: EXE_RTTI
 // TESCamera::Update, TESCamera::SetState, TESCamera::SetCameraRoot, TESCamera::rotationInput, TESCamera::translationInput, TESCamera::zoomInput, TESCamera::cameraRoot, TESCamera::currentState, TESCamera::enabled: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // PlayerCamera::cameraTarget, PlayerCamera::tempReturnStates, PlayerCamera::cameraStates, PlayerCamera::unk120, PlayerCamera::rigidBody, PlayerCamera::objectFadeHandle, PlayerCamera::lock, PlayerCamera::worldFOV, PlayerCamera::firstPersonFOV, PlayerCamera::pos, PlayerCamera::idleTimer, PlayerCamera::yaw: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // PlayerCamera::allowAutoVanityMode, PlayerCamera::bowZoomedIn, PlayerCamera::isWeapSheathed, PlayerCamera::isProcessed, CameraStates, CameraState, kFirstPerson, kAutoVanity, kPCTransition, kTween, kThirdPerson, kTotal: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // TESCameraState::Begin, TESCameraState::End, TESCameraState::Update, TESCameraState::GetRotation, TESCameraState::GetTranslation, TESCameraState::SaveGame, TESCameraState::LoadGame, TESCameraState::Revert, TESCameraState::camera, TESCameraState::id: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // ThirdPersonState::ProcessWeaponDrawnChange, ThirdPersonState::GetFreeRotationMode, ThirdPersonState::SetFreeRotationMode, ThirdPersonState::freeRotation, FirstPersonState::sittingRotation: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // Setting, Setting::Data, Setting::data, Setting::name, Setting::GetBool, Setting::GetFloat, b, f, BSSpinLock, BSSpinLock::_owningThread, BSSpinLock::_lockCount, BSSpinLockGuard: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// Actor::GetHeading, Actor::currentProcess, NiPoint3, NiPoint3::x, NiPoint3::y, NiPoint3::z, NiPoint2, NiMatrix3, NiTransform, NiTransform::rotate, NiTransform::translate, NiTransform::scale, NiAVObject::world, NiNode, bhkRigidBody, BSHandleRefObject, NiPointer: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// Actor::GetHeading, Actor::currentProcess, NiPoint2::x, NiPoint2, NiTransform::translate, NiAVObject::world, NiNode, bhkRigidBody, BSHandleRefObject, NiPointer: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// NiTransform: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through gamebryo/nimain/NiPoint3_331c458.h
+// NiPoint3: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through gamebryo/nimain/NiPoint3_331c458.h
 // PlayerCamera::PopParentCameraState, PlayerCamera::SetCameraState, PlayerControls::IsCamSwitchControlsEnabled, PlayerControlsData, PlayerControlsData::moveInputVec, PlayerControlsData::lookInputVec, PlayerControlsData::prevMoveVec, PlayerControlsData::prevLookVec, PlayerControlsData::unk20, PlayerControlsData::autoMove, PlayerControlsData::running, PlayerControlsData::unk26: CRASHLOGGER_PDB(59818@2026.10.24)
 // Actor::IsOnFlyingMount, AIProcess::RandomlyPlaySpecialIdles: CRASHLOGGER_PDB(59818@2026.10.24)
 // PlayerCharacter::singleton: STANDIN GUESS(low); the global pointer other merged units bind under this name
@@ -19,8 +21,8 @@
 // PlayerCamera::singletonStorage: GUESS(low); the storage of the singleton base
 // PlayerCamera::unk158, PlayerCamera::unk15C, PlayerCamera::unk164, PlayerCamera::unk165: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // CameraReturnStates, CameraReturnStates::capacity, CameraReturnStates::local, CameraReturnStates::storage, CameraReturnStates::size, TESCameraState::refCount, TESCameraState::unk0C, TESCameraState::unk1C, ThirdPersonState::gap20, FirstPersonState::gap20: GUESS(low)
-// TESForm::gap08, Actor::gap30, NiAVObject::gap00, PlayerControls::gap00, BSHandleRefObject::refCount, BSHandleRefObject::unk0C, HandleManager18ff80, HandleManager18ff80::GetSmartPointer, HandleEntry, HandleEntry::flags, HandleEntry::unk04, HandleEntry::ptr, g_handleTable, BSPointerHandle, BSPointerHandle::handle, BSPointerHandleLookup, BSPointerHandleLookup::Lookup: STANDIN GUESS(low); the names of the shared header skyrim_shared/refs/BSPointerHandleLookup.h and of the merged units that call 0x18ff80
-// TESForm::SlotNN, TESObjectREFR::SlotNN, Actor::SlotNN, ThirdPersonState::Slot09, ThirdPersonState::Slot0A: GUESS(low); virtual slots this unit does not call
+// Actor::gap30, NiAVObject::gap00, PlayerControls::gap00, BSHandleRefObject::refCount, BSHandleRefObject::unk0C, HandleManager18ff80, HandleManager18ff80::GetSmartPointer, HandleEntry, HandleEntry::flags, HandleEntry::unk04, HandleEntry::ptr, g_handleTable, BSPointerHandle, BSPointerHandle::handle, BSPointerHandleLookup, BSPointerHandleLookup::Lookup: STANDIN GUESS(low); the names of the shared header skyrim_shared/refs/BSPointerHandleLookup.h and of the merged units that call 0x18ff80
+// TESObjectREFR::SlotNN, Actor::SlotNN, ThirdPersonState::Slot09, ThirdPersonState::Slot0A: GUESS(low); virtual slots this unit does not call
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e src/bsmenu/debugtext_ob1_variant.cpp:1535 resembles NiPointer::~NiPointer (found by the origin check after drafting; not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/bsshader/imagespaceshadermenuunpack.cpp:36 resembles NiPointer::~NiPointer (found by the origin check after drafting; not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_1403754a0.cpp:53 resembles BSHandleRefObject::IncRefCount (found by the origin check after drafting; not opened while drafting; nothing was adapted from it; CC0-1.0)
@@ -29,12 +31,15 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_140540610.cpp:146 resembles NiPointer::operator= (found by the origin check after drafting; not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141ad0000_1_f4_mbstarray.cpp:52 resembles NiPointer::reset (found by the origin check after drafting; not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Adapted bodies: none known. The handle smart pointer and its lookup body follow this project's shared header skyrim_shared/refs/BSPointerHandleLookup.h, with the release's decremented count named as in our unit skyrim/ai/AIProcess_6f0a20.h from PR #4558 (not accepted there, so not in the tree); BSHandleRefObject::DecRefCount follows, same shape, CharmedBaryon/CommonLibSSE-NG@b93280e src/RE/B/BSHandleRefObject.cpp:12 (MIT), through that unit, the NG body was not opened; the guard's destructor follows the merged unit unmapped/support/PersistentFormManager_63f130.h. The origin check reports NiPointer::~NiPointer as similar to momusdigital/fnv_decomp@2b07cb3e src/bsmenu/debugtext_ob1_variant.cpp:1535 and momusdigital/f3_decomp@f5bac1b5 src/bsshader/imagespaceshadermenuunpack.cpp:36 (CC0-1.0); those files were not opened while drafting; nothing was adapted from them.
+// TESForm: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); this class and the types declared with it are labelled in the included skyrim_shared/forms/TESForm.h
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
 
 #include <intrin.h>
+#include "../../skyrim_shared/forms/TESForm.h"
+#include "../../gamebryo/nimain/NiPoint3_331c458.h"
 
 extern "C" __declspec(dllimport) std::uint32_t __stdcall GetCurrentThreadId();
 
@@ -219,15 +224,6 @@ struct NiPoint2
     float y;  // 04
 };
 
-struct NiPoint3
-{
-    NiPoint3(const NiPoint3& a_rhs) : x(a_rhs.x), y(a_rhs.y), z(a_rhs.z) {}
-
-    float x;  // 00
-    float y;  // 04
-    float z;  // 08
-};
-
 struct NiQuaternion
 {
     float w;  // 00
@@ -236,17 +232,6 @@ struct NiQuaternion
     float z;  // 0C
 };
 
-struct NiMatrix3
-{
-    float entry[3][3];  // 00
-};
-
-struct NiTransform
-{
-    NiMatrix3 rotate;     // 00
-    NiPoint3  translate;  // 24
-    float     scale;      // 30
-};
 static_assert(offsetof(NiTransform, translate) == 0x24, "translate offset");
 
 class NiAVObject
@@ -286,70 +271,6 @@ public:
     char* name;  // 10
 };
 
-class TESForm
-{
-public:
-    virtual ~TESForm();  // 00
-    virtual void Slot01();
-    virtual void Slot02();
-    virtual void Slot03();
-    virtual void Slot04();
-    virtual void Slot05();
-    virtual void Slot06();
-    virtual void Slot07();
-    virtual void Slot08();
-    virtual void Slot09();
-    virtual void Slot0A();
-    virtual void Slot0B();
-    virtual void Slot0C();
-    virtual void Slot0D();
-    virtual void Slot0E();
-    virtual void Slot0F();
-    virtual void Slot10();
-    virtual void Slot11();
-    virtual void Slot12();
-    virtual void Slot13();
-    virtual void Slot14();
-    virtual void Slot15();
-    virtual void Slot16();
-    virtual void Slot17();
-    virtual void Slot18();
-    virtual void Slot19();
-    virtual void Slot1A();
-    virtual void Slot1B();
-    virtual void Slot1C();
-    virtual void Slot1D();
-    virtual void Slot1E();
-    virtual void Slot1F();
-    virtual void Slot20();
-    virtual void Slot21();
-    virtual void Slot22();
-    virtual void Slot23();
-    virtual void Slot24();
-    virtual void Slot25();
-    virtual void Slot26();
-    virtual void Slot27();
-    virtual void Slot28();
-    virtual void Slot29();
-    virtual void Slot2A();
-    virtual void Slot2B();
-    virtual void Slot2C();
-    virtual void Slot2D();
-    virtual void Slot2E();
-    virtual void Slot2F();
-    virtual void Slot30();
-    virtual void Slot31();
-    virtual void Slot32();
-    virtual void Slot33();
-    virtual void Slot34();
-    virtual void Slot35();
-    virtual void Slot36();
-    virtual void Slot37();
-    virtual void Slot38();
-    virtual void Slot39();
-    virtual void Slot3A();
-    std::uint8_t gap08[0x18];  // 08
-};
 static_assert(sizeof(TESForm) == 0x20, "form base size");
 
 class TESObjectREFR : public TESForm, public BSHandleRefObject

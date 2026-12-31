@@ -1,26 +1,30 @@
-// Source exposure: mixed (the pinned image listing; the executable's run-time type information; CrashLogger PDB names and layout; community declarations; FNV and FO3 sibling files named as resemblances only, not opened; Fallout 4 sibling (f4_decomp) body named by the origin check only, not opened).
+// Source exposure: mixed (CrashLogger PDB names, the pinned image, community declarations, New Vegas and Fallout 3 sibling helpers through gamebryo/nimain/NiPointer.h, public Fallout 4 sibling resemblance, executable RTTI).
 // Code origin: original reconstruction from the pinned image listing; names as labelled below.
-// Adapted bodies: none known. The origin check reports NiPointer::~NiPointer as similar to momusdigital/fnv_decomp@2b07cb3e src/bsmenu/debugtext_ob1_variant.cpp:1535 and momusdigital/f3_decomp@f5bac1b5 src/bsshader/imagespaceshadermenuunpack.cpp:36 (CC0-1.0); those files were not opened while drafting and nothing was adapted from them.
-// Sibling source: momusdigital/fnv_decomp@2b07cb3e src/bsmenu/debugtext_ob1_variant.cpp:1535 resembles NiPointer::~NiPointer (not opened while drafting; nothing was adapted from it; CC0-1.0)
-// Sibling source: momusdigital/f3_decomp@f5bac1b5 src/bsshader/imagespaceshadermenuunpack.cpp:36 resembles NiPointer::~NiPointer (not opened while drafting; nothing was adapted from it; CC0-1.0)
+// Adapted bodies: gamebryo/nimain/NiPointer.h supplies the NiPointer destructor adapted from the New Vegas and Fallout 3 siblings credited there.
+// Sibling source: momusdigital/fnv_decomp@2b07cb3e src/bsmenu/debugtext_ob1_variant.cpp:1535 resembles the former NiPointer::~NiPointer (not opened while drafting; nothing was adapted from it; CC0-1.0)
+// Sibling source: momusdigital/f3_decomp@f5bac1b5 src/bsshader/imagespaceshadermenuunpack.cpp:36 resembles the former NiPointer::~NiPointer (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // BGSSceneActionPackage, BGSSceneAction: EXE_RTTI; the merged headers of BGSSceneActionPackage do not declare this virtual member
 // BGSSceneAction::actorID, BGSSceneAction::startPhase, BGSSceneAction::endPhase, BGSSceneAction::flags, BGSSceneAction::index, BGSSceneActionPackage::packages, BGSScene, BGSScene::parentQuest, TESQuest, TESQuest::CreateRefHandleByAliasID, TESPackage: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // BGSSceneActionPackage::IsRunningPackage, BGSSceneActionPackage::currentPackageIndex, BGSSceneActionPackage::unk24, BGSSceneAction::Slot01 to BGSSceneAction::Slot07, BGSSceneAction::unk14, BGSSceneAction::unk1C, BGSScene::unk00, PackageArray3ac630, PackageArray3ac630::Data, PackageArray3ac630::data, PackageArray3ac630::capacity, PackageArray3ac630::size, a_scene, a_package, a_ref, a_handle, a_aliasID: GUESS(low)
 // TESObjectREFR, TESForm: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); only the place of its handle base
-// BSPointerHandle, BSPointerHandleSmartPointer, BSPointerHandleSmartPointer::BSPointerHandleSmartPointer, BSPointerHandleManagerInterface, BSPointerHandleManagerInterface::GetSmartPointer, BSPointerHandleManagerInterface::value_type, BSHandleRefObject, BSHandleRefObject::DeleteThis, BSHandleRefObject::DecRefCount, NiPointer, NiPointer::get, NiPointer::NiPointer, NiPointer::~NiPointer: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the merged skyrim_shared/refs/BSPointerHandleSmartPointer.h has the same names in another form
-// BSHandleRefObject::refCount, BSHandleRefObject::unk0C, BSHandleRefObject::kRefCountMask, BSPointerHandle::handle, NiPointer::ptr, Manager, T, running, actor, handle, count, a_out: GUESS(low)
+// BSPointerHandle, BSPointerHandleSmartPointer, BSPointerHandleSmartPointer::BSPointerHandleSmartPointer, BSPointerHandleManagerInterface, BSPointerHandleManagerInterface::GetSmartPointer, BSPointerHandleManagerInterface::value_type, BSHandleRefObject, BSHandleRefObject::DeleteThis, BSHandleRefObject::DecRefCount, NiPointer::get: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the merged skyrim_shared/refs/BSPointerHandleSmartPointer.h has the same names in another form
+// BSHandleRefObject::refCount, BSHandleRefObject::unk0C, BSHandleRefObject::kRefCountMask, BSPointerHandle::handle, Manager, T, running, actor, handle, count, a_out: GUESS(low)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140490000_b_f4.cpp:46 resembles BSHandleRefObject::DecRefCount (not opened while drafting; nothing was adapted from it; CC0-1.0)
-// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1403b0000_a_f4.cpp:78 resembles NiPointer::~NiPointer (not opened while drafting; nothing was adapted from it; CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1403b0000_a_f4.cpp:78 resembles the former NiPointer::~NiPointer (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_1401c0040.cpp:458 resembles BSPointerHandleSmartPointer::BSPointerHandleSmartPointer (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // TESForm::sourceFiles, formFlags, formID, inGameFormFlags, formType: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); NG wraps the file pointer in a class of its own
 // TESForm::unk1B, unk1C: GUESS(low)
+// NiPointer: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through gamebryo/nimain/NiPointer.h
+// NiPointer::NiPointer, NiPointer::~NiPointer: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the names this unit was drafted with; declared in the included gamebryo/nimain/NiPointer.h, which names its own source
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
 
 #include <intrin.h>
+#include "../actors/TESForm_2b67f0.h"
+#include "../../gamebryo/nimain/NiPointer.h"
 
 // A counted object that handles can name; the low ten bits of the word are the count.
 class BSHandleRefObject
@@ -44,25 +48,6 @@ public:
     std::uint32_t unk0C;     // 0C
 };
 static_assert(sizeof(BSHandleRefObject) == 0x10, "BSHandleRefObject size");
-
-// Holds one count on its object.
-template <class T>
-class NiPointer
-{
-public:
-    NiPointer() : ptr(nullptr) {}
-    ~NiPointer()
-    {
-        if (ptr) {
-            ptr->DecRefCount();
-        }
-    }
-
-    T* get() const { return ptr; }
-
-private:
-    T* ptr;  // 00
-};
 
 template <class T>
 class BSPointerHandle
@@ -92,21 +77,6 @@ public:
 };
 
 class TESPackage;
-
-class TESForm
-{
-public:
-    virtual ~TESForm();  // 00
-
-    void*         sourceFiles;      // 08
-    std::uint32_t formFlags;        // 10
-    std::uint32_t formID;           // 14
-    std::uint16_t inGameFormFlags;  // 18
-    std::uint8_t  formType;         // 1A
-    std::uint8_t  unk1B;            // 1B
-    std::uint32_t unk1C;            // 1C
-};
-static_assert(sizeof(TESForm) == 0x20, "TESForm size");
 
 class TESObjectREFR : public TESForm, public BSHandleRefObject
 {

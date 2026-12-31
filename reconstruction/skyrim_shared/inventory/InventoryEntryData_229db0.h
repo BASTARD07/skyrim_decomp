@@ -1,7 +1,8 @@
 // Source exposure: mixed (the pinned image listing; run-time type information; community declarations; CrashLogger PDB names; sibling decompilation code through the included list header).
 // Code origin: original reconstruction from the pinned image listing; the list methods come from the included header.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// InventoryEntryData, InventoryEntryData::object, InventoryEntryData::extraLists, InventoryEntryData::countDelta, BaseExtraList::data, BaseExtraList::presence, BaseExtraList::PresenceBitfield, BSReadWriteLock, writerThread, lockCount, _extraData, _lock: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// InventoryEntryData, InventoryEntryData::object, InventoryEntryData::extraLists, InventoryEntryData::countDelta, BaseExtraList::data, BaseExtraList::presence, BaseExtraList::PresenceBitfield, _extraData, _lock: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// BSReadWriteLock: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through bscore/BSReadWriteLock.h
 // BaseExtraList, ExtraDataList: EXE_RTTI STANDIN
 // ExtraDataList::ExtraDataList, ExtraDataList::~ExtraDataList, ExtraDataList::SetCount, SetOwnerForm: CRASHLOGGER_PDB(59818@2026.10.24)
 // BSSimpleList, MemoryManager: from the included header, labelled there
@@ -13,17 +14,11 @@
 #include <cstdint>
 
 #include "leaves/SimpleListDeletingDtor.h"
+#include "../../bscore/BSReadWriteLock.h"
 
 class BSExtraData;
 class TESBoundObject;
 class TESForm;
-
-class BSReadWriteLock
-{
-public:
-    std::uint32_t writerThread;  // 0
-    std::uint32_t lockCount;     // 4
-};
 
 class BaseExtraList
 {

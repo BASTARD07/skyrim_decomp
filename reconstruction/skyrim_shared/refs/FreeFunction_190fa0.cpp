@@ -13,21 +13,7 @@ BSMultiBoundRoom* CreateMultiBound190fa0(BSPointerHandle<TESObjectREFR> a_handle
 
     BSPointerHandleSmartPointer<BSPointerHandleManagerInterface<TESObjectREFR>> ref(a_handle);
     if (ref) {
-        BSMultiBoundShape* shape;
-        if (fabsf(ref->angle.x) < 0.01f && fabsf(ref->angle.y) < 0.01f && fabsf(ref->angle.z) < 0.01f) {
-            shape = new BSMultiBoundAABB();
-            static_cast<BSMultiBoundAABB*>(shape)->size = *ref->Function301a50();
-            shape->SetCenter(ref->location);
-        } else {
-            shape = new BSMultiBoundOBB();
-            BSMultiBoundOBB* const box = static_cast<BSMultiBoundOBB*>(shape);
-            box->size = *ref->Function301a50();
-            box->rotation = g_identityMatrix20ced98;
-            NiTransform transform;
-            ref->GetTransform(transform);
-            shape->MoveToWorld(transform);
-        }
-
+        BSMultiBoundShape* const shape = MakeMultiBoundShape(*ref);
         room = new BSMultiBoundRoom();
         BSMultiBound* const bound = new BSMultiBound();
         bound->data = shape;

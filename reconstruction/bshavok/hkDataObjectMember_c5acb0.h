@@ -1,12 +1,13 @@
-// Source exposure: binary-analysis (the pinned image listing and its run-time type information).
+// Source exposure: mixed (the pinned image listing; through bshavok/FreeFunction_c750a0.h, names of the public Fallout 4 sibling decompilation).
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
 // hkDataClassImpl, hkDataObjectImpl: EXE_RTTI STANDIN; only what these functions need is declared
-// name, owner, type, unk18, size, unk28, Unk00, Unk01, Unk02, Unk03, Unk04, Unk05, Unk06, Unk07, Unk08, Unk09, GetMemberInfo, FindMember, GetClass, hkDataObjectMember, GetType, object: GUESS(low); offsets and sizes are from the listing
+// name, owner, type, unk18, size, unk28, Unk00, Unk01, Unk03, Unk04, Unk05, Unk06, Unk07, Unk08, Unk09, GetMemberInfo, FindMember, GetClass, hkDataObjectMember, GetType, object: GUESS(low); offsets and sizes are from the listing
 // MemberInfo: GUESS(low) STANDIN; only what these functions need is declared
 // Bases left out: hkDataClassImpl (hkDataRefCounted); hkDataObjectImpl (hkDataRefCounted)
 // AsInt, AsReal, AsVec, AsObject, AsString, SetInt, SetReal, SetVector, SetObject, SetString: GUESS(low)
 // Node_cbd1f0: from ClassResolver_cbd1f0.h, labelled there
+// getName: from bshavok/FreeFunction_c750a0.h, labelled there
 #pragma once
 
 #include <cstddef>
@@ -35,7 +36,7 @@ class hkDataClassImpl
 public:
     virtual void Unk00();
     virtual void Unk01();
-    virtual void Unk02();
+    virtual const char* getName() const;  // 02
     virtual void Unk03();
     virtual void Unk04();
     virtual void Unk05();
@@ -54,10 +55,16 @@ public:
     virtual const hkDataClassImpl* GetClass() const;
 };
 struct Node_cbd1f0;
+// Arrayc6cf30, AsArray, GetObject: GUESS(low); DataObject_c6d670 from TagfileWriter_c6d670.h
+struct Arrayc6cf30;
+class DataObject_c6d670;
 
 class hkDataObjectMember
 {
 public:
+    Arrayc6cf30 AsArray() const;        // callee at 0xc5ac30
+    // Same conversion as AsObject, returning the tagfile writer's handle type.
+    DataObject_c6d670 GetObject() const; // callee at 0xc5ac60
     std::int32_t GetType() const;
     std::int32_t AsInt() const;                         // callee at 0xc5abd0
     float        AsReal() const;                        // callee at 0xc5abf0

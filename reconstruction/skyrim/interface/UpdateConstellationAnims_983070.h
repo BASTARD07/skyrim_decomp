@@ -5,6 +5,7 @@
 // ActorValueList, ActorValueList::GetActorValueInfo, TESCondition, TESCondition::IsTrue: CRASHLOGGER_PDB(59818@2026.10.24)
 // BGSSkillPerkTreeNode, index, children, parents, perk, BGSPerk, a_perk, perkConditions, IAnimationGraphManagerHolder, NotifyAnimationGraph, ActorValueInfo, perkTree, PlayerCharacter, GetLevel, TESObjectREFR: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views
 // Visit, Function69f920, PerkTree9812b0, PerkTree9812b0::Visit9812b0, PerkFinder9812b0, PerkFinder9812b0::PerkFinder9812b0, ScrapSet446b20, PerkTreeVisitor4469c0, Star983070, StarLine983070: GUESS(low)
+// Star983070::GetPerkState, BGSPerk::GetRequiredLevel, a_line: GUESS(low)
 // level, selectedSkill, result, visited, lines, kind, skill, perkIndex, a_star, a_visitor, a_perkIndex, a_index, a_event, a_subject, a_target, unk<offset>: GUESS(low)
 // g_player3230778, g_event32589c8, g_event32589d0, g_event32589e0, g_event32589f0: GUESS(low)
 #pragma once
@@ -47,6 +48,9 @@ public:
     std::uint16_t unk52;  // 52
     std::uint32_t unk54;  // 54
     TESCondition  perkConditions;  // 58
+
+    // The level in the data of the perk; the player has to be above it.
+    std::int8_t GetRequiredLevel() const { return level; }
 };
 static_assert(offsetof(BGSPerk, level) == 0x51, "BGSPerk::level offset");
 static_assert(offsetof(BGSPerk, perkConditions) == 0x58, "BGSPerk::perkConditions offset");
@@ -180,6 +184,9 @@ class StarLine983070 : public IAnimationGraphManagerHolder
 class Star983070 : public IAnimationGraphManagerHolder
 {
 public:
+    // How far the player is with the perk, or with one line to a child of it; compared: 0x983ba0 (Star983070_983ba0.cpp).
+    std::uint32_t GetPerkState(std::uint32_t a_line) const;
+
     std::uint64_t unk10;  // 10
     std::uint64_t unk18;  // 18
     std::uint64_t unk20;  // 20

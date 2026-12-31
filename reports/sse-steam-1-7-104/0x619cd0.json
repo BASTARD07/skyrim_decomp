@@ -26,7 +26,7 @@
           "/Gy",
           "/showIncludes"
         ],
-        "object_sha256": "0fd6372addc157bf54aa9eb5ddd23e932abd9fd82e2bea2655ff8aac7fef0ceb",
+        "object_sha256": "b5d4988487bd93243f9d2e09864ec6cc2cad4285d31ca1a3e3b44b5cd5ed0767",
         "opened_equals_closure": true,
         "repository_files_opened": [
           "reconstruction/bscore/AutoMemContext.h",
@@ -37,6 +37,7 @@
           "reconstruction/bscore/BSTScatterTableKernel_12b7770.h",
           "reconstruction/bscore/MemoryManager.h",
           "reconstruction/skyrim_shared/forms/BaseFormComponent.h",
+          "reconstruction/skyrim_shared/forms/TESDataHandler_1e6010.h",
           "reconstruction/skyrim_shared/forms/TESForm.h",
           "reconstruction/skyrim_shared/refs/BSHandleRefObject.h",
           "reconstruction/skyrim_shared/saveload/BGSSaveLoadChangesMap_613570.h",
@@ -52,7 +53,7 @@
     }
   },
   "ci_confirmation": {
-    "base_sha": "d7642816a0009c3a9d4eb463c50b01a1b40c12de",
+    "base_sha": "58512feb7ad753f37814e6e3e0fcda58a853d7ff",
     "build_id": "sse-steam-1-7-104",
     "compiler_pins_sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf",
     "conclusion": "success",
@@ -63,7 +64,7 @@
       "machine": "maintainer-mac",
       "os": "macos"
     },
-    "head_sha": "1384836b4c8727bbe5be56e37513c2ad090b6b1a",
+    "head_sha": "736da2c0c1a627e5d7401b9e79c386e8a48d0815",
     "host_id": "github-windows-native",
     "job": "hash",
     "kind": "pr-check-hash",
@@ -76,10 +77,10 @@
     "recipe_sha256": "923a7ef7ea6d9792a66669014f059f40af29e111b065f2ae6b0a6835d7f4e838",
     "result": "hash-match",
     "run_attempt": 1,
-    "run_id": 52619840191,
+    "run_id": 52954867428,
     "rva": "0x619cd0",
     "schema": 2,
-    "source_sha256": "68dfd408b1ea0e02ab2cc74b6acd5c806de873089052b2253f7431905ecfc74a",
+    "source_sha256": "88019114d5f2c1e412b188d60ffa5d74d23e5aa28787d7afcacb6ca16d02228c",
     "status": "pass",
     "symbols": [
       "?CheckInitialData@BGSSaveLoadGame@@QEAAIPEAVWin32FileType@@PEAVBGSLoadFormData@@PEAVBGSSaveLoadFormIDMap@@@Z"
@@ -115,7 +116,7 @@
         "candidate": {
           "code_section_sha256": "5d0692341a0488ab18362c162d59b45078ffae91e8f359d85fabb83a74a18682",
           "code_sections": 1,
-          "object_sha256": "0fd6372addc157bf54aa9eb5ddd23e932abd9fd82e2bea2655ff8aac7fef0ceb"
+          "object_sha256": "b5d4988487bd93243f9d2e09864ec6cc2cad4285d31ca1a3e3b44b5cd5ed0767"
         },
         "comparator": {
           "source_sha256": "6bf71d89b21ea1da2659302269501becec45984942f017f52a1b71d339d08e46",
@@ -178,7 +179,7 @@
         "result": "pass",
         "source": {
           "path": "reconstruction/skyrim_shared/saveload/BGSSaveLoadGame_619cd0.cpp",
-          "source_revision": "68dfd408b1ea0e02ab2cc74b6acd5c806de873089052b2253f7431905ecfc74a"
+          "source_revision": "88019114d5f2c1e412b188d60ffa5d74d23e5aa28787d7afcacb6ca16d02228c"
         },
         "symbol_map_sha256": "1e4bee5f80de6510f6da8ce5a718ecd10055b8936198365fa9ac75e518b3ee1a",
         "target": {
@@ -191,7 +192,7 @@
   ],
   "source": {
     "compiled": "reconstruction/skyrim_shared/saveload/BGSSaveLoadGame_619cd0.cpp",
-    "digest": "68dfd408b1ea0e02ab2cc74b6acd5c806de873089052b2253f7431905ecfc74a",
+    "digest": "88019114d5f2c1e412b188d60ffa5d74d23e5aa28787d7afcacb6ca16d02228c",
     "digest_method": "tu-sha256-v2",
     "translation_unit": [
       "reconstruction/bscore/AutoMemContext.h",
@@ -202,6 +203,7 @@
       "reconstruction/bscore/BSTScatterTableKernel_12b7770.h",
       "reconstruction/bscore/MemoryManager.h",
       "reconstruction/skyrim_shared/forms/BaseFormComponent.h",
+      "reconstruction/skyrim_shared/forms/TESDataHandler_1e6010.h",
       "reconstruction/skyrim_shared/forms/TESForm.h",
       "reconstruction/skyrim_shared/refs/BSHandleRefObject.h",
       "reconstruction/skyrim_shared/saveload/BGSSaveLoadChangesMap_613570.h",

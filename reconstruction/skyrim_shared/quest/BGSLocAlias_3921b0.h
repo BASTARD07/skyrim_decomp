@@ -5,18 +5,20 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140320000_8_f4.cpp:95 resembles TESCondition::operator new (operatornew in the origin check; not opened while drafting; nothing was adapted from it; CC0-1.0)
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // BGSLocAlias, BGSBaseAlias: EXE_RTTI
-// BSFixedString, TESCondition, BGSBaseAlias::aliasName, BGSBaseAlias::owningQuest, BGSBaseAlias::aliasID, BGSBaseAlias::flags, BGSBaseAlias::fillType: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// TESCondition, BGSBaseAlias::aliasName, BGSBaseAlias::owningQuest, BGSBaseAlias::aliasID, BGSBaseAlias::flags, BGSBaseAlias::fillType: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // BGSLocAlias::forcedLocation, BGSLocAlias::forcedFromAlias, BGSLocAlias::forcedAliasFilter, BGSLocAlias::forcedFromEvent, BGSLocAlias::forcedEventData, BGSLocAlias::externalQuest, BGSLocAlias::externalAlias: GUESS(low); pForcedLoc, uiForcedFromAlias, pForcedFromAliasFilter, uiForcedFromEvent, uiForcedEventData, pExternalQuest and uiExternalAlias in momusdigital/f4_decomp; fitted to the offsets of this build
 // MemoryManager: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // g_369a810, g_369ac98: GUESS(low); the heap and its state, named by their addresses
-// MemoryManager::SetUpOnce, MemoryManager::GetBlock, TakeBlock, a_state, BSFixedString::~BSFixedString, BSFixedString::text, a_text, TESQuest: GUESS(low)
+// MemoryManager::SetUpOnce, MemoryManager::GetBlock, TakeBlock, a_state, TESQuest: GUESS(low)
 // kNone: GUESS(low); the value for no alias, not the alias flag of this name in CommonLibSSE-NG
 // a_size, a_alignment, a_aligned: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the parameter names of MemoryManager::Allocate and MemoryManager::Reallocate there
-// BGSLocAlias::conditions, BSFixedString::BSFixedString, a_rhs, TESCondition::head: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// BGSLocAlias::conditions, TESCondition::head: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// BSFixedString: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); declared and labelled in the included bscore/BSFixedString.h; the const char* constructor called here is at 0x34c4c0
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
+#include "../../bscore/BSFixedString.h"
 
 // The engine heap.
 class MemoryManager
@@ -39,17 +41,6 @@ inline void* TakeBlock(std::size_t a_size)
 }
 
 constexpr std::uint32_t kNone = 0xFFFFFFFF;
-
-// The shared text of a fixed string.
-class BSFixedString
-{
-public:
-    explicit BSFixedString(const char* a_text);  // callee at 0x34c4c0
-    BSFixedString(const BSFixedString& a_rhs);   // callee at 0xeb1040
-    ~BSFixedString();                            // callee at 0xeb1100
-
-    const char* text;  // 00
-};
 
 class TESQuest;
 

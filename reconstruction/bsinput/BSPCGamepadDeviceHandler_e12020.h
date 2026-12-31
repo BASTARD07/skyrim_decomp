@@ -3,14 +3,16 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Adapted bodies: none
 // BSPCGamepadDeviceHandler, BSPCGamepadDeviceHandler::InitializeDelegate, BSPCGamepadDeviceHandler::currentPCGamePadDelegate, BSIInputDevice, BSInputDevice, BSGamepadDevice, BSPCGamepadDeviceDelegate, BSWin32GamepadDevice, BSPCOrbisGamepadDevice: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) EXE_RTTI
-// BSIInputDevice::~BSIInputDevice, BSIInputDevice::Initialize, BSIInputDevice::Process, BSIInputDevice::Release, BSIInputDevice::GetKeyMapping, BSIInputDevice::GetMappingKey, BSIInputDevice::GetMappedKeycode, BSIInputDevice::IsEnabled, BSIInputDevice::Reset, BSPCGamepadDeviceDelegate::gamepadDeviceHandler, BSGamepadDevice::connected, BSGamepadDevice::listeningForInput, BSTEventSource, BSGamepadEvent, BSFixedString: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// BSIInputDevice::~BSIInputDevice, BSIInputDevice::Initialize, BSIInputDevice::Process, BSIInputDevice::Release, BSIInputDevice::GetKeyMapping, BSIInputDevice::GetMappingKey, BSIInputDevice::GetMappedKeycode, BSIInputDevice::IsEnabled, BSIInputDevice::Reset, BSPCGamepadDeviceDelegate::gamepadDeviceHandler, BSGamepadDevice::connected, BSGamepadDevice::listeningForInput, BSGamepadEvent, BSFixedString: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// BSTEventSource: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through leaves/BSTEventSource.h
 // BSGamepadDevice::userIndex, BSGamepadDevice::padCE, BSInputEventQueue, BSInputEventQueue::EnqueueDeviceConnectEvent, MemoryManager, MemoryManager::Allocate, XInputGetCapabilities, scePadClose: CRASHLOGGER_PDB(59818@2026.10.24)
 // MemoryManager::SetUpOnce, MemoryManager::Instance: GUESS(low); the names the shared bscore/MemoryManager.h uses
-// XINPUT_CAPABILITIES, XINPUT_CAPABILITIES::bytes, kXInputFlagGamepad, kXInputSuccess, kMaxGamepads, kDeviceGamepad, PadInfoe12020, PadInfoe12020::unk00, PadInfoe12020::connected, PadInfoe12020::unk4D, Functione7b450, Functione7b860, g_memoryManager369a810, g_memoryManagerState369ac98, g_inputEventQueue325a7d8, BSInputDevice::unk08, BSTEventSource::unk00, BSPCOrbisGamepadDevice::unkD8, BSWin32GamepadDevice::unkD8, a_userIndex, a_flags, a_capabilities, a_bytes, a_align, a_wantAligned, a_state, a_handle, a_info, a_index, a_unk2, a_unk3, a_unk4, a_deviceKind, a_isConnected, a_keyId, a_mappingName, a_delta, a_outCode: GUESS(low)
+// XINPUT_CAPABILITIES, XINPUT_CAPABILITIES::bytes, kXInputFlagGamepad, kXInputSuccess, kMaxGamepads, kDeviceGamepad, PadInfoe12020, PadInfoe12020::unk00, PadInfoe12020::connected, PadInfoe12020::unk4D, Functione7b450, Functione7b860, g_memoryManager369a810, g_memoryManagerState369ac98, g_inputEventQueue325a7d8, BSInputDevice::unk08, BSPCOrbisGamepadDevice::unkD8, BSWin32GamepadDevice::unkD8, a_userIndex, a_flags, a_capabilities, a_bytes, a_align, a_wantAligned, a_state, a_handle, a_info, a_index, a_unk2, a_unk3, a_unk4, a_deviceKind, a_isConnected, a_keyId, a_mappingName, a_delta, a_outCode: GUESS(low)
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
+#include "../leaves/BSTEventSource.h"
 
 class BSFixedString;
 class BSPCGamepadDeviceHandler;
@@ -91,14 +93,6 @@ public:
 static_assert(sizeof(BSInputDevice) == 0x70, "BSInputDevice is 0x70 bytes");
 
 class BSGamepadEvent;
-
-template <class Event>
-class BSTEventSource
-{
-public:
-    // 00, the sink lists and their lock
-    std::uint8_t unk00[0x58];
-};
 
 class BSGamepadDevice : public BSInputDevice, public BSTEventSource<BSGamepadEvent>
 {

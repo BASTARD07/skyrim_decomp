@@ -1,42 +1,32 @@
-// Source exposure: mixed (Fallout 4 sibling decompilation; community declarations; CrashLogger PDB names; the pinned image listing).
+// Source exposure: mixed (Fallout 4 sibling decompilation; community declarations; CrashLogger PDB names; the pinned image listing, RTTI).
 // Code origin: the body is adapted from the Fallout 4 decompilation; layout, offsets and callees come from the pinned image listing.
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140790000_2_f4.cpp:128
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // PathingRequestFly: EXE_RTTI
 // PathingRequestFly::Write, BSPathingStreamWrite, BSPathingStreamWrite::WriteBool, BSPathingStreamWrite::WriteFloat, BSPathingStreamWrite::WriteForm: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
-// TESForm, TESObjectREFR, TESIdleForm, TESForm::formID: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); only the members used here are declared
-// PathingRequest, PathingRequest::Write_4e3380, PathingRequest::unk00, BSPathingStreamWrite::WriteFormID, BSPathingStreamWrite::Slot00, BSPathingStreamWrite::Slot02 to BSPathingStreamWrite::Slot09, TESForm::unk08, TESForm::unk18, PathingRequestFly::unk120: GUESS(low)
+// TESIdleForm: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); only the members used here are declared
+// PathingRequest, PathingRequest::Write_4e3380, BSPathingStreamWrite::WriteFormID, BSPathingStreamWrite::Slot00, BSPathingStreamWrite::Slot02 to BSPathingStreamWrite::Slot09, PathingRequestFly::unk120: GUESS(low)
 // ObjectRefHandle: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); as in the shared header skyrim_shared/refs/BSPointerHandleSmartPointer.h
 // PathingRequestFly::idle, PathingRequestFly::idleTargetSpeed, PathingRequestFly::useHeightOffset, PathingRequestFly::heightOffsetMin, PathingRequestFly::heightOffsetMax, PathingRequestFly::ref: GUESS(low); our own names; where the Fallout 4 source has a counterpart it is spelled differently
 // ObjectRefHandlePtr: GUESS(low); our own names; CommonLibSSE-NG spells the counterpart differently or has none
 // PathingRequest::refCount: CRASHLOGGER_PDB(59818@2026.10.24)
 // PathingRequest::unk00C to PathingRequest::unk0F8: GUESS(low)
+// TESForm: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through skyrim_shared/forms/TESForm.h
+// TESObjectREFR: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) EXE_RTTI; through skyrim_shared/refs/TESObjectREFR_2e6f30.h
 #pragma once
+
+#include "../refs/TESObjectREFR_2e6f30.h"
 
 #include <cstddef>
 #include <cstdint>
 
 #include "skyrim_shared/refs/BSPointerHandleLookup.h"
 
-class TESObjectREFR;
 using ObjectRefHandle = BSPointerHandle<TESObjectREFR>;
 using ObjectRefHandlePtr = BSPointerHandleSmartPointer<BSPointerHandleManagerInterface<TESObjectREFR>>;
 
-class TESForm
-{
-public:
-    virtual ~TESForm();
-
-    std::uint8_t  unk08[0xC];  // 08
-    std::uint32_t formID;      // 14
-    std::uint8_t  unk18[0x8];  // 18
-};
 static_assert(offsetof(TESForm, formID) == 0x14, "TESForm::formID offset");
 static_assert(sizeof(TESForm) == 0x20, "TESForm size");
-
-class TESObjectREFR : public TESForm, public BSHandleRefObject
-{
-};
 
 class TESIdleForm : public TESForm
 {

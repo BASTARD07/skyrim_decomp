@@ -1,10 +1,10 @@
 // Source exposure: mixed (community declarations; sibling names and bodies, through merged units; names from a sibling symbol map (tesv-2013-map), through a merged unit; CrashLogger PDB names and layouts; the image's run-time type information; the pinned image listing; the sources of the merged headers cited below).
 // Code origin: reconstructed from the pinned image listing with adapted bodies as listed under Adapted bodies; names as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// Adapted bodies: Find, AddUnique and RemoveFast, from the merged bscore/BSTArray_4c9920.h, which credits momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140750000_7_f4_mbstarray.cpp:79 (CC0-1.0); the two-step Add with ConstructItems, from the merged bsscript/SkyrimVM_9d96a0.h; BSIntrusiveRefCounted, BSTSmartPointer, the allocators, the allocator functor and the sized constructor and destructor of BSScrapArray, from the merged bscore/BSScrapArray.h, which follows CharmedBaryon/CommonLibSSE-NG@b93280e (MIT); BSWriteLockGuard, from the merged bscore/BSReadWriteLock.h, after CommonLibSSE-NG@b93280e src/RE/B/BSAtomic.cpp (MIT)
+// Adapted bodies: Find, AddUnique and RemoveFast, from the merged bscore/BSTArray_4c9920.h, which credits momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140750000_7_f4_mbstarray.cpp:79 (CC0-1.0); the two-step Add with ConstructItems, from the merged bsscript/SkyrimVM_9d96a0.h; BSIntrusiveRefCounted, BSTSmartPointer, the allocators, the allocator functor and the sized constructor and destructor of BSScrapArray, from the merged bscore/BSScrapArray.h, which follows CharmedBaryon/CommonLibSSE-NG@b93280e (MIT); BSWriteLockGuard, from the merged bscore/BSReadWriteLock.h, after CommonLibSSE-NG@b93280e src/RE/B/BSAtomic.cpp (MIT); BSWriteLockGuard is in the included bscore/BSReadWriteLock.h
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140750000_7_f4_mbstarray.cpp:79 (Find, AddUnique, RemoveFast; by way of the merged header)
 // Sibling source: fo4-private@1b765c70 src/BSCore/BSTArray.h:332 (Add; by way of the merged bscore/BSScrapArray.h; the file itself was not used)
-// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140380000_0_f4.cpp:522 resembles BSWriteLockGuard::BSWriteLockGuard (found by the origin check; not opened for this file; CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140380000_0_f4.cpp:522 resembles BSWriteLockGuard::BSWriteLockGuard (found by the origin check; not opened for this file; CC0-1.0); BSWriteLockGuard is in the included bscore/BSReadWriteLock.h
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_1401620f0.cpp:123 resembles BSIntrusiveRefCounted::DecRef (found by the origin check; not opened for this file; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140d80000_9_o2.cpp:154 resembles BSTSmartPointer::~BSTSmartPointer (found by the origin check; not opened for this file; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_140088e30.cpp:96 resembles BSTArray::operator[] (found by the origin check; not opened for this file; CC0-1.0)
@@ -18,12 +18,15 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141cd0000_9_f5_mbsscraparray-bstarray-nipoint2-nipoint3copy-nipoint3math-nipoint3ops-nipoint3.cpp:82 resembles BSScrapArray::Add (found by the origin check; not opened for this file; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141af0000_3_f4_mbstarray.cpp:78 resembles BSScrapArray::AddUninitialized (found by the origin check; not opened for this file; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_14011b8c0.cpp:256 resembles BSScrapArray::ConstructItems (found by the origin check; not opened for this file; CC0-1.0)
-// NavMeshObstacleManager, CellAttachDetachEvent, NavMesh, BSNavmesh, TESForm, TESChildCell, BSTEventSink: EXE_RTTI; partial views, only what the compared code uses is declared
-// BSTEventSink::ProcessEvent, BSTEventSource, BSEventNotifyControl, kContinue, kStop: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the function is in slot 1 of NavMeshObstacleManager's table in the image. CrashLogger names it Handle
+// NavMeshObstacleManager, CellAttachDetachEvent, NavMesh, BSNavmesh, TESForm, TESChildCell: EXE_RTTI; partial views, only what the compared code uses is declared
+// BSTEventSink: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through bscore/BSTEventSink.h
+// BSTEventSink::ProcessEvent, BSTEventSource, kContinue: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the function is in slot 1 of NavMeshObstacleManager's table in the image. CrashLogger names it Handle
+// BSEventNotifyControl: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through bscore/BSTEventSink.h
 // sourceFiles, formFlags, formID, inGameFormFlags, formType: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // TESObjectCELL: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); only the accessor is declared
 // NavMeshArray, BSNavmeshInfo, BSNavmeshEdgeHandle: CRASHLOGGER_PDB(59818@2026.10.24); the members of the handle are named as in the merged BSNavmesh11e0010.h
-// BSReadWriteLock, LockForWrite, UnlockForWrite, _writerThread, _lock, BSWriteLockGuard, a_lock: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); as in the merged bscore/BSReadWriteLock.h
+// BSReadWriteLock: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through bscore/BSReadWriteLock.h
+// BSWriteLockGuard: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through bscore/BSReadWriteLock.h
 // BSIntrusiveRefCounted, _refCount, DecRef, BSTSmartPointer, _ptr, operator->, operator[], a_pos, a_rhs: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); as in the merged bscore/BSScrapArray.h
 // BSTArray, BSTArrayBase, BSTArrayHeapAllocator, BSScrapArrayAllocator, ScrapHeap, _allocator, _data, _capacity, _size, size, data: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); as in the merged bscore/BSScrapArray.h
 // BSScrapArray: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); an alias of its BSTArray there, a class of its own here
@@ -38,46 +41,21 @@
 // g_obstacleLock31ecc80: GUESS(low); as in the merged NavMeshObstacleManager_4c9920.cpp
 // GetNavMeshes2bcd60, GetNavMesh2d46a0, GetInfo11deea0: GUESS(low); the number is an address
 // Status, kPreDetach, cell, status, navmeshes, openEdges: GUESS(low); the value is from the image, the meanings from where they are used
-// _lockObject, held, items, i, tail, moved, unk08, unk0A, unk0C, unk14, unk1B, unk1C, unk228: GUESS(low)
+// held, items, i, tail, moved, unk08, unk0A, unk0C, unk14, unk228: GUESS(low)
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
 #include <intrin.h>
 #include <new>
+#include "../actors/TESForm_2b67f0.h"
+#include "../../bscore/BSReadWriteLock.h"
+#include "../../bscore/BSTEventSink.h"
 
 class ScrapHeap;
 struct BSNavmeshInfo;
 
-// A lock for many readers or one writer.
-class BSReadWriteLock
-{
-public:
-    void LockForWrite();    // callee at 0xce32d0
-    void UnlockForWrite();  // callee at 0xce3520
-
-private:
-    std::uint32_t _writerThread;  // 00
-    std::uint32_t _lock;          // 04
-};
 static_assert(sizeof(BSReadWriteLock) == 0x8, "BSReadWriteLock size");
-
-// Holds the write side of a lock for the length of a scope.
-class BSWriteLockGuard
-{
-public:
-    explicit BSWriteLockGuard(BSReadWriteLock& a_lock) : _lockObject(&a_lock) { _lockObject->LockForWrite(); }
-    // Gives the lock back.
-    ~BSWriteLockGuard()
-    {
-        if (_lockObject) {
-            _lockObject->UnlockForWrite();
-        }
-    }
-
-private:
-    BSReadWriteLock* _lockObject;  // 00
-};
 
 // Guards the queues of the manager.
 extern BSReadWriteLock g_obstacleLock31ecc80;  // rva: 0x31ecc80
@@ -334,21 +312,6 @@ struct BSNavmeshEdgeHandle
 static_assert(offsetof(BSNavmeshEdgeHandle, edgeIndex) == 0x10, "BSNavmeshEdgeHandle::edgeIndex offset");
 static_assert(sizeof(BSNavmeshEdgeHandle) == 0x18, "BSNavmeshEdgeHandle size");
 
-class TESForm
-{
-public:
-    virtual ~TESForm();  // 00
-
-    void*         sourceFiles;      // 08
-    std::uint32_t formFlags;        // 10
-    std::uint32_t formID;           // 14
-    std::uint16_t inGameFormFlags;  // 18
-    std::uint8_t  formType;         // 1A
-    std::uint8_t  unk1B;            // 1B
-    std::uint32_t unk1C;            // 1C
-};
-static_assert(sizeof(TESForm) == 0x20, "TESForm size");
-
 class TESChildCell
 {
 public:
@@ -401,21 +364,6 @@ struct CellAttachDetachEvent
 
 template <class Event>
 class BSTEventSource;
-
-enum class BSEventNotifyControl : std::uint32_t
-{
-    kContinue = 0,
-    kStop = 1
-};
-
-// Receives the events of one kind.
-template <class Event>
-class BSTEventSink
-{
-public:
-    virtual ~BSTEventSink() {}  // 00
-    virtual BSEventNotifyControl ProcessEvent(const Event* a_event, BSTEventSource<Event>* a_eventSource) = 0;  // 01
-};
 
 // Keeps the obstacles that placed objects make on the navigation meshes.
 class NavMeshObstacleManager : public BSTEventSink<CellAttachDetachEvent>

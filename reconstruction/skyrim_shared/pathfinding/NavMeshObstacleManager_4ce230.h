@@ -1,25 +1,26 @@
 // Source exposure: mixed (sibling sources through the included headers and merged units; community declarations; CrashLogger PDB names; the image's run-time type information; the pinned image listing).
 // Code origin: reconstructed from the pinned image listing with adapted bodies as listed under Adapted bodies; names as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// Adapted bodies: RemoveKey, from BSTScatterTable::RemoveAt in bscore/BSTHashMap_3dad50.h, which credits momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1405d0000_f_o2.cpp:957 (CC0-1.0); GetValue, from BSTScatterTableKernel::GetAt in bscore/BSTScatterTableKernel_640b30.h, which credits momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140750000_9_f4.cpp:344 (CC0-1.0); IsLargeEnough, NiPoint3::operator- and AddUnchecked4cdfb0, matching peer unit NavMeshObstacleManager_4cdfb0.h in this PR. The origin check reports NiPoint3::operator- (src/RE/N/NiPoint3.cpp:33) as similar to CharmedBaryon/CommonLibSSE-NG@b93280e (MIT); those files were not opened while drafting and nothing was adapted from them.
+// Adapted bodies: RemoveKey, from BSTScatterTable::RemoveAt in bscore/BSTHashMap_3dad50.h, which credits momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1405d0000_f_o2.cpp:957 (CC0-1.0); GetValue, from BSTScatterTableKernel::GetAt in bscore/BSTScatterTableKernel_640b30.h, which credits momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140750000_9_f4.cpp:344 (CC0-1.0); IsLargeEnough and AddUnchecked4cdfb0, matching peer unit NavMeshObstacleManager_4cdfb0.h. The NiPoint3 helpers come from gamebryo/nimain/NiPoint3_2dfa60.h, which adapts them from CommonLibSSE-NG.
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1405d0000_f_o2.cpp:957
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140750000_9_f4.cpp:344
-// Sibling source: momusdigital/fnv_decomp@2b07cb3e src/bsmenu/tile_ob1_variant.cpp:1386 resembles NiPoint3::operator- (not opened while drafting; nothing was adapted from it; CC0-1.0)
-// Sibling source: momusdigital/f3_decomp@f5bac1b5 src/bsshader/bsshaderbloodsplatter.cpp:258 resembles NiPoint3::operator- (not opened while drafting; nothing was adapted from it; CC0-1.0)
-// Sibling source: momusdigital/f4_decomp@ac7151ed include/NiPoint3.h:104 resembles NiPoint3::operator- (not opened while drafting; nothing was adapted from it; CC0-1.0)
+// Sibling source: momusdigital/fnv_decomp@2b07cb3e src/bsmenu/tile_ob1_variant.cpp:1386 resembles the former NiPoint3::operator- (not opened while drafting; nothing was adapted from it; CC0-1.0)
+// Sibling source: momusdigital/f3_decomp@f5bac1b5 src/bsshader/bsshaderbloodsplatter.cpp:258 resembles the former NiPoint3::operator- (not opened while drafting; nothing was adapted from it; CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed include/NiPoint3.h:104 resembles the former NiPoint3::operator- (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // NavMeshObstacleManager, BSNavmeshObstacleData, BSNavmeshReferenceObstacleArray, CellAttachDetachEvent, NavMesh, BSNavmesh, TESForm, TESChildCell, bhkRigidBody: EXE_RTTI STANDIN; partial views, only what the compared code uses is declared
 // NavMeshObstacleManager::UpdateObstaclesForReference, ObstacleA, FormIDMap, QueuedRefsToAddA, QueuedRefsToRemoveA, ObstaclesUpdateA, ObstaclesToAddToUpdateA, ObstaclesToRemoveFromUpdateA, ColObjToObstacleMap, RemoveFirstEqualFast, ObstacleTaskData: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); as in the merged NavMeshObstacleManager_4cade0.h and NavMeshObstacleManager_4ceea0.h
 // TESObjectREFR, bhkNiCollisionObject: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); only named
 // BSNavmeshInfo: CRASHLOGGER_PDB(59818@2026.10.24); only named
-// NiPoint3, NiPoint3::operator-, NiPoint3::NiPoint3, x, y, z, a_x, a_y, a_z, a_rhs, sourceFiles, formFlags, TESForm::formID, inGameFormFlags, formType: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// x, y, z, sourceFiles, formFlags, TESForm::formID, inGameFormFlags, formType: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // g_minHeight20b3270, g_minWidth20b3288: GUESS(low); the number is an address
 // GetTaskData4ce6f0, AddOperation4d5680, FindNavMeshes4d42d0, GetInfo11deea0, Function4cf210, Function4cf130, RebuildObstacles4d0a00, HashKeyce2570: GUESS(low); the number is an address
-// ObstacleOperationType4cdfb0, kAdd, kRemove: GUESS(low); as in peer unit NavMeshObstacleManager_4cdfb0.h in this PR
+// ObstacleOperationType4cdfb0, kAdd, kRemove: GUESS(low); as in peer unit NavMeshObstacleManager_4cdfb0.h
 // rigidBody: GUESS(low); as in the merged NavMesh_4bc2b0.h. The sibling names the table that has it as key after a collision object
 // ReferenceMap, ObstacleMap, ObstaclePointer, BSNavmeshReferenceObstacleArray::formID, boundsMin, boundsMax, isLarge, navmeshInfos, IsLargeEnough, GetValue, RemoveKey, AddUnchecked4cdfb0, height, width, size, hash, entry, previous, next, index, a_formID, a_ref, a_map, a_key, a_value, a_out, a_array, a_item, a_info, a_body, a_obstacle, a_obstacles, a_operation, a_navmeshes: GUESS(low)
 // BSNavmeshObstacleData::unk10, unk20, unk94, unkB8, BSNavmeshReferenceObstacleArray::unk14, TESForm::unk1B, TESForm::unk1C, NavMeshObstacleManager::unk08: GUESS(low); placeholders, purpose unknown
 // obstacles, obstacle, navmeshes, navmesh, last, info, i, j: GUESS(low); locals of the compared function
 // BSTHashMap, BSTScatterTable, BSTScatterTable::CalcHash: from bscore/BSTHashMap_3dad50.h; BSTArray, BSScrapArray, BSTSmartPointer, BSIntrusiveRefCounted, BSTArrayAllocatorFunctor: from bscore/BSScrapArray.h; BSTEventSink: from bscore/BSTEventSink.h; NiRefObject: from gamebryo/nimain/NiRefObject_435d30.h; NiPointer: from gamebryo/nimain/NiPointer_f54030.h; labelled there
+// NiPoint3: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through gamebryo/nimain/NiPoint3_2dfa60.h
 #pragma once
 
 #include <cstddef>
@@ -32,6 +33,8 @@
 #include "bscore/BSTHashMap_3dad50.h"
 #include "gamebryo/nimain/NiPointer_f54030.h"
 #include "gamebryo/nimain/NiRefObject_435d30.h"
+#include "../actors/TESForm_2b67f0.h"
+#include "../../gamebryo/nimain/NiPoint3_2dfa60.h"
 
 class TESObjectREFR;
 class bhkNiCollisionObject;
@@ -40,34 +43,6 @@ struct CellAttachDetachEvent;
 
 extern float g_minHeight20b3270;  // data at 0x20b3270
 extern float g_minWidth20b3288;   // data at 0x20b3288
-
-struct NiPoint3
-{
-    // Sets the three parts.
-    NiPoint3(float a_x, float a_y, float a_z) : x(a_x), y(a_y), z(a_z) {}
-
-    // Gives the difference of each part.
-    NiPoint3 operator-(const NiPoint3& a_rhs) const { return NiPoint3(x - a_rhs.x, y - a_rhs.y, z - a_rhs.z); }
-
-    float x;  // 00
-    float y;  // 04
-    float z;  // 08
-};
-
-class TESForm
-{
-public:
-    virtual ~TESForm();  // 00
-
-    void*         sourceFiles;      // 08
-    std::uint32_t formFlags;        // 10
-    std::uint32_t formID;           // 14
-    std::uint16_t inGameFormFlags;  // 18
-    std::uint8_t  formType;         // 1A
-    std::uint8_t  unk1B;            // 1B
-    std::uint32_t unk1C;            // 1C
-};
-static_assert(sizeof(TESForm) == 0x20, "TESForm size");
 
 class TESChildCell
 {

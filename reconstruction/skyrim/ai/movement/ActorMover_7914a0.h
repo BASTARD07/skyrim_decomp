@@ -7,12 +7,13 @@
 // ActorMover::UpdateRotateActorToPoint, arTargetPoint, FACE_TARGET_POINT_LEVEL, FACE_TARGET_POINT: GUESS(low)
 // GetRequestResult, REQUEST_RESULT, REQUEST_PENDING, REQUEST_FINISHED, REQUEST_UNKNOWN: GUESS(low); the values are those the matched 0x11d4080 returns
 // BSPathingLocation, uiClientData, BSPathingStart, BSPathingGoal, SetLocation, SetFaceTarget, BSPathingFaceTarget, FACE_TARGET_TYPE, FACE_TARGET_NONE, FACE_TARGET_ANGLE, eType, Point, fAngle: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
-// BSPathingRequest, SetOrigin, SetDestination, PathingRequestRotate, Pathing, MakePathingLocation, NiPoint3, Start, Goal, Location: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
+// BSPathingRequest, SetOrigin, SetDestination, PathingRequestRotate, Pathing, MakePathingLocation, Start, Goal, Location: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
+// NiPoint3: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); through gamebryo/nimain/NiPoint3_f23b90.h
 // IMovementInterface, RegisterInterface, GetInterface, IMovementSetGoal, SetGoal, BSTSmartPointer, Acquire, Release, GetPtr, pPtr, IncRef, DecRef, uiRefCount: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // FLY_STATE and its values, Actor::GetFlyState, Actor::actorState1: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // Slot<number>, unk<offset>, fAngleTolerance, g_pathing31df208: GUESS(low); names chosen here
 // BSFixedString: from bscore/BSFixedString.h, labelled there
-// Sibling source: momusdigital/f4_decomp@ac7151ed include/NiPoint3.h:54 holds the same helper as NiPoint3::operator= (as recorded in ActorMover_790c30.h; CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed include/NiPoint3.h:54 holds the same helper as NiPoint3::operator= (as recorded in ActorMover_790c30.h; CC0-1.0); NiPoint3 is in the included gamebryo/nimain/NiPoint3_f23b90.h
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_140404b30.cpp:57 holds the same helper as BSTSmartPointer::~BSTSmartPointer (as recorded in ActorMover_790c30.h; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_1405416b0.cpp:34 holds the same helper as BSTSmartPointer::Release (as recorded in ActorMover_790c30.h; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_1406cf600.cpp:127 holds the same helper as BSPathingRequest::IncRef (as recorded in ActorMover_790c30.h; CC0-1.0)
@@ -23,7 +24,7 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140760000_f_f4_mbsintrusiverefcounted-bsscraparray-bstarray-nipoint3.cpp:79 holds the same helper as BSTSmartPointer::BSTSmartPointer (as recorded in ActorMover_790c30.h; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140850000_3_o2.cpp:358 holds the same helper as MovementControllerNPC::DecRef (as recorded in ActorMover_790c30.h; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140ec0000_d_f4.cpp:291 holds the same helper as MovementControllerNPC::IncRef (as recorded in ActorMover_790c30.h; CC0-1.0)
-// Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_008e0000_o2.cpp:22380 resembles NiPoint3::operator= (as recorded in ActorMover_790c30.h; not opened while drafting; nothing was adapted from it; CC0-1.0)
+// Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_008e0000_o2.cpp:22380 resembles NiPoint3::operator= (as recorded in ActorMover_790c30.h; not opened while drafting; nothing was adapted from it; CC0-1.0); NiPoint3 is in the included gamebryo/nimain/NiPoint3_f23b90.h
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140ea0000_b_f4.cpp:106 resembles Actor::GetFlyState (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Actor::IsFlying: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // arspRequest, TypeString: GUESS(low)
@@ -34,23 +35,7 @@
 #include <intrin.h>
 
 #include "bscore/BSFixedString.h"
-
-class NiPoint3
-{
-public:
-    NiPoint3() {}
-    NiPoint3& operator=(const NiPoint3& arPoint)
-    {
-        x = arPoint.x;
-        y = arPoint.y;
-        z = arPoint.z;
-        return *this;
-    }
-
-    float x;  // 0
-    float y;  // 4
-    float z;  // 8
-};
+#include "../../../gamebryo/nimain/NiPoint3_f23b90.h"
 
 // Holds one reference to an object that counts its own.
 template <class T>

@@ -414,6 +414,7 @@ class hkpMaxSizeMotion : public hkpMotion
 {
 public:
     hkpMaxSizeMotion() { savedMotion = nullptr; }
+    static void* operator new(std::size_t a_size);  // from the heap of the thread; a unit that makes one defines it
 };
 static_assert(sizeof(hkpMaxSizeMotion) == 0x140, "hkpMaxSizeMotion size");
 
@@ -451,7 +452,7 @@ static_assert(sizeof(SpuCollisionCallback) == 0x10, "SpuCollisionCallback size")
 
 class hkpEntityListener;
 
-// hkpEntity; its virtual functions beyond those of hkpWorldObject are not declared yet.
+// hkpEntity; only one of its own virtual functions is declared.
 class hkpEntity : public hkpWorldObject
 {
 public:
@@ -460,6 +461,8 @@ public:
     void RemoveContactListener(hkpContactListener* a_listener);  // callee at 0xb4af40
 
     explicit hkpEntity(const hkpShape* a_shape);  // compared: 0xb4b7c0
+
+    virtual void DeallocateInternalArrays();  // 06
 
     hkpMaterial                         material;                              // 0D0
     std::uint32_t                       unkDC;                                 // 0DC
@@ -496,7 +499,11 @@ static_assert(sizeof(hkpEntity) == 0x2D0, "hkpEntity size");
 class hkpRigidBody : public hkpEntity
 {
 public:
+    explicit hkpRigidBody(const HavokBodySettings& a_cinfo);  // callee at 0xb4c880
+    static void* operator new(std::size_t a_size);  // from the heap of the thread; a unit that makes one defines it
+
     hkMotionState* GetMotionState() override;
+    virtual hkpRigidBody* Clone() const;  // 07, compared: 0xb4d810
     void SetMass(float a_mass);                                                                        // callee at 0xb4cdd0
     void GetCinfo(HavokBodySettings& a_cinfoOut);                                                      // callee at 0xb4cbd0
     hkpMotion* GetStoredMotion();                                                                      // callee at 0xb4d460, the stored dynamic motion or null

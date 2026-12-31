@@ -4,7 +4,9 @@
 // ActorProcess, ActorProcess::high, HighProcessData, ActorPackage, ActorPackage::modifiedPackageFlag, ActorPackage::preferredSpeed: CRASHLOGGER_PDB(59818@2026.10.24); partial views
 // HighProcessData::unk45C: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); a byte whose meaning is not known
 // ActorPackage::packageLock, ActorPackage::package, ActorPackage::data, ActorPackage::target, ActorPackage::currentProcedureIndex, ActorPackage::packageStartTime, ActorPackage::modifiedInterruptFlag, ActorPackage::actorPackageFlags: CRASHLOGGER_PDB(59818@2026.10.24); target is kept as the plain handle value
-// BSSpinLock, BSSpinLock::_owningThread, BSSpinLock::_lockCount, ActorPackageData, TESPackage: CRASHLOGGER_PDB(59818@2026.10.24)
+// ActorPackageData, TESPackage: CRASHLOGGER_PDB(59818@2026.10.24)
+// BSSpinLock: CRASHLOGGER_PDB(59818@2026.10.24); the PDB has the same class; declared in the included bscore/BSSpinLock.h
+// BSSpinLock: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); declared in the included bscore/BSSpinLock.h
 // ActorProcess::middleLow, ActorProcess::middleHigh, MiddleLowProcessData, MiddleHighProcessData: CRASHLOGGER_PDB(59818@2026.10.24)
 // ActorPackage::kPreferredSpeedBit: GUESS(low); the number of the bit that the community headers call the preferred speed flag of a package
 // ActorProcess::GetCurrentPackage: CRASHLOGGER_PDB(59818@2026.10.24)
@@ -42,6 +44,8 @@
 #include "../../bscore/BSTEventSink.h"
 #include "../../bscore/BSTSmartPointer_739a40.h"
 #include "../../skyrim_shared/refs/BSPointerHandleLookup.h"
+#include "../../skyrim_shared/actors/TESForm_2b67f0.h"
+#include "../../bscore/BSSpinLock.h"
 
 // The speeds that the movement system reads for a mover.
 class IMovementParameters : public BSIntrusiveRefCounted
@@ -116,21 +120,6 @@ class BSExtraData;
 class TESBoundObject;
 class TESObjectCELL;
 struct BSAnimationGraphEvent;
-
-class TESForm
-{
-public:
-    virtual ~TESForm();  // 00
-
-    void*         sourceFiles;      // 08
-    std::uint32_t formFlags;        // 10
-    std::uint32_t formID;           // 14
-    std::uint16_t inGameFormFlags;  // 18
-    std::uint8_t  formType;         // 1A
-    std::uint8_t  unk1B;            // 1B
-    std::uint32_t unk1C;            // 1C
-};
-static_assert(sizeof(TESForm) == 0x20, "TESForm size");
 
 class IAnimationGraphManagerHolder
 {
@@ -243,13 +232,6 @@ public:
 
 class ActorPackageData;
 class TESPackage;
-
-// A lock that the thread holding it may take again.
-struct BSSpinLock
-{
-    std::uint32_t _owningThread;  // 0
-    std::uint32_t _lockCount;     // 4
-};
 
 // The package that an actor runs.
 class ActorPackage

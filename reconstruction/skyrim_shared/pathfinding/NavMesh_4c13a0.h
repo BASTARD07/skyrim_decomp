@@ -10,7 +10,8 @@
 // BSNavmesh::~BSNavmesh, BSNavmesh::QNavmeshID, NavMesh::~NavMesh, NavMesh::IsDeleted, BSNavmeshInfoMap::~BSNavmeshInfoMap, BSNavmeshInfoMap::a_id: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // BSNavmesh::vertices, BSNavmesh::triangles, BSNavmesh::extraEdgeInfo, BSNavmesh::doorPortals, BSNavmesh::closedDoors, BSNavmesh::coverArray, BSNavmesh::meshGrid, BSNavmesh::obstacles, BSNavmesh::triangleToObstacleMap, BSNavmesh::unk0F0, BSNavmesh::parentCell: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); coverArray holds plain indices as in the merged BSNavmesh_11e0480.h, obstacles and the map are plain pointers here
 // BSNavmeshVertex, BSNavmeshTriangle, BSNavmeshEdgeExtraInfo, BSNavmeshTriangleDoorPortal, BSNavmeshClosedDoorInfo: CRASHLOGGER_PDB(59818@2026.10.24)
-// NiPoint3, x, y, z, BSNavmeshVertex::location: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// BSNavmeshVertex::location: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// NiPoint3: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through gamebryo/nimain/NiPoint3_2dfa60.h
 // BSNavmeshTriangle::vertices, BSNavmeshTriangle::triangles, triangleFlags, traversalFlags: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // BSNavmeshTriangleEdgePortal, otherMeshID, triangle, edgeIndex, BSNavmeshEdgeExtraInfo::type, BSNavmeshEdgeExtraInfo::portal: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // BSNavmeshTriangleDoorPortal::door, BSNavmeshTriangleDoorPortal::owningTriangleIndex, BSNavmeshClosedDoorInfo::door, BSNavmeshClosedDoorInfo::triangleIndex: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
@@ -42,6 +43,7 @@
 #include "skyrim_shared/forms/BaseFormComponent.h"
 #include "skyrim_shared/forms/TESChildCell.h"
 #include "skyrim_shared/forms/TESFile_262b20.h"
+#include "../../gamebryo/nimain/NiPoint3_2dfa60.h"
 
 class BGSLoadFormBuffer;
 class BGSSaveFormBuffer;
@@ -205,13 +207,6 @@ class BSNavmeshInfo
 {
 public:
     void SetNavmesh(BSNavmesh* a_navmesh);  // callee at 0x11eaac0
-};
-
-struct NiPoint3
-{
-    float x;  // 00
-    float y;  // 04
-    float z;  // 08
 };
 
 // A corner of the mesh.

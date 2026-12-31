@@ -10,8 +10,11 @@
 // GetThisSideHeading: GUESS(low); slot 0C copies the same value of this side's door that GetOtherSideHeading copies of the other side's door
 // IsDoorOpen, IsDoorClosed, IsDoorOpening, IsDoorClosing: GUESS(low); named as in the merged PathingDoor_4e0f60.h
 // Slot01 to Slot05, Slot0E: GUESS(low)
-// BSIntrusiveRefCounted, BSIntrusiveRefCounted::_refCount, TESForm, TESForm::formType, FormType, FormType::Reference, TESObjectREFR, QRefCount, CreateRefHandle, ObjectRefHandle: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views
-// DoorTeleportData, linkedDoor, position, rotation, DoorTeleportData::flags, NiPoint3: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// TESForm, TESForm::formType, FormType, FormType::Reference, TESObjectREFR, QRefCount, CreateRefHandle, ObjectRefHandle: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views
+// BSIntrusiveRefCounted: EXE_RTTI; through bscore/BSIntrusiveRefCounted.h
+// BSIntrusiveRefCounted::_refCount: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through bscore/BSIntrusiveRefCounted.h
+// DoorTeleportData, linkedDoor, position, rotation, DoorTeleportData::flags: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// NiPoint3: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through gamebryo/nimain/NiPoint3_2dfa60.h
 // GetTeleportData: COMMUNITY(meh321/AddressLibraryDatabase@0379cb6, permission); as in the merged bsscript/Actor_6c5220.h
 // GetTeleportRotation: GUESS(low); 0x3010e0 returns the address of the rotation in the door's teleport data, or of a default value
 // Pathing: STANDIN EXE_RTTI; partial view, its bases and members are left out
@@ -25,6 +28,8 @@
 #include <cstdint>
 
 #include "../actors/Actor_67ef20.h"
+#include "../../bscore/BSIntrusiveRefCounted.h"
+#include "../../gamebryo/nimain/NiPoint3_2dfa60.h"
 
 class BSPathingLocation;
 class TESObjectREFR;
@@ -36,13 +41,6 @@ using ObjectRefHandle = BSPointerHandle_67ef20<TESObjectREFR>;
 using ObjectRefHandlePtr = BSPointerHandleSmartPointer_67ef20<BSPointerHandleManagerInterface_67ef20<TESObjectREFR>>;
 
 extern const std::uint32_t g_invalidHandle219e55c;  // data at 0x219e55c
-
-struct NiPoint3
-{
-    float x;  // 00
-    float y;  // 04
-    float z;  // 08
-};
 
 // Where a door leads to.
 struct DoorTeleportData
@@ -127,11 +125,6 @@ public:
 };
 
 extern Pathing* g_pathing31df208;  // data at 0x31df208
-
-struct BSIntrusiveRefCounted
-{
-    long _refCount;  // 00
-};
 
 // The base of the doors that paths can lead through.
 class BSPathingDoor : public BSIntrusiveRefCounted

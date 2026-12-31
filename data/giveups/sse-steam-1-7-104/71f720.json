@@ -18,6 +18,36 @@
       "best_code": {
         "kind": "none"
       }
+    },
+    {
+      "category": "register-schedule",
+      "tried": [
+        "Compared an aggregate and a named argument constructor, explicit widening, a named priority, initial reserve and a typed event."
+      ],
+      "still_differs": "The event and values align after widening the second argument early. Two saved registers still use earlier stack slots.",
+      "suspected_cause": "A temporary in the argument setup may occupy a different home slot.",
+      "best_similarity": 97.06,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    },
+    {
+      "category": "register-schedule",
+      "tried": [
+        "6 forms: the second argument through another width, named and scoped temporaries"
+      ],
+      "still_differs": "the stack places of two saved registers",
+      "suspected_cause": "another form of the second argument",
+      "model": "claude-code",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
     }
   ]
 }

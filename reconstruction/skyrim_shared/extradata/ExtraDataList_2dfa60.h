@@ -11,6 +11,8 @@
 // GetRadius, GetLeveledItemBase, GetStartingWorldOrCell, GetActivateRefChildren: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // GetActivateChildrenTimer, SetActivateChildrenTimer: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0)
 // GetReferenceHandle: CRASHLOGGER_PDB(59818@2026.10.24); the merged ExtraDataList_164c80.h writes the place of the returned handle as a parameter
+// GetOwner: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// GetCount: CRASHLOGGER_PDB(59818@2026.10.24)
 // DropTextDisplayFrom, message, quest, Function172a00: GUESS(low); the names of the merged units that compare these callees
 // a_alias, a_timer, a_reference, SetStartingPlace: GUESS(low)
 // BGSMessage, BGSRefAlias, TESForm, TESLevItem, TESObjectREFR, TESQuest, REF_ACTIVATE_DATA, BSSimpleList: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); forward-declared only
@@ -62,6 +64,8 @@ class ExtraDataList
 {
 public:
     BSExtraData*                      GetByType(ExtraDataType a_type) const;                        // callee at 0x17e840
+    TESForm*                          GetOwner();                                                   // callee at 0x164570
+    std::int16_t                      GetCount() const;                                             // callee at 0x1648f0
     TESForm*                          GetStartingWorldOrCell();                                     // callee at 0x1708d0
     float                             GetRadius() const;                                            // callee at 0x16c300
     TESLevItem*                       GetLeveledItemBase();                                         // callee at 0x166f90

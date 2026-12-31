@@ -2,7 +2,7 @@
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
 // UI_bottomBar: EXE_RTTI
-// Hint, kHint_0, kHint_2, kHint_3, Draw, HitTest, ClearSelection, Arrange, ShowHint, a_hint, HideHint, SetHintText, SetPage, a_page, RemoveButton, a_label, SetButtonText, SetButtonActive, HideButton, ShowButton, FindButtonItem, Group, groups, unk68, sizer: GUESS(low)
+// Hint, kHint_0, kHint_1, kHint_2, kHint_3, kHint_4, kHint_5, Draw, HitTest, ClearSelection, Arrange, ShowHint, a_hint, HideHint, SetHintText, SetPage, a_page, RemoveButton, a_label, SetButtonText, SetButtonActive, HideButton, ShowButton, FindButtonItem, Group, groups, unk68, sizer: GUESS(low)
 #pragma once
 
 #include <cstddef>
@@ -21,8 +21,11 @@ public:
     enum Hint : std::uint32_t
     {
         kHint_0 = 0,
+        kHint_1 = 1,
         kHint_2 = 2,
-        kHint_3 = 3
+        kHint_3 = 3,
+        kHint_4 = 4,
+        kHint_5 = 5
     };
 
     virtual ~UI_bottomBar();                                     // 00

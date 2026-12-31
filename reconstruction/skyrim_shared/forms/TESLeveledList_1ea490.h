@@ -6,7 +6,7 @@
 // unk13, unk18, formID, size, uncompressedSize, form, changeFlags, oldChangeFlags, LoadDataEndian: CRASHLOGGER_PDB(59818@2026.10.24)
 // LoadGame, ReadFormID, AddScriptAddedObject, a_owner, GetForm, LookupFormByID, ClearScriptAddedObjects_1e9ff0, CreateScriptAddedObject_1e8a60, kScriptAddedChange, Function10c240, operator new[], operator delete[]: GUESS(low)
 // a_size, a_ptr, a_id, a_formID, a_level, a_count, a_form, a_extra, numObjects, id, listedForm, level, count, context, object, oldObjects, newObjects, unk0C: GUESS(low)
-// TESForm, BaseFormComponent, BGSLoadGameBuffer, AddChange, FormID: declared and labelled in the included skyrim_shared/forms/TESForm.h
+// TESForm, BaseFormComponent, BGSLoadGameBuffer, AddChange, FormID: declared and labelled in the included skyrim_shared/forms/TESForm.h and skyrim_shared/forms/BGSLoadFormBuffer_1e5770.h
 // MemoryManager, Instance, Allocate, Deallocate: declared and labelled in the included bscore/MemoryManager.h
 // AutoMemContext: declared and labelled in the included bscore/AutoMemContext.h
 #pragma once
@@ -17,6 +17,7 @@
 #include "bscore/AutoMemContext.h"
 #include "bscore/MemoryManager.h"
 #include "skyrim_shared/forms/TESForm.h"
+#include "BGSLoadFormBuffer_1e5770.h"
 #include "unmapped/support/FreeFunction_10c240.h"
 
 // The game's array allocation: arrays live on the engine heap.
@@ -49,7 +50,7 @@ public:
     std::uint32_t oldChangeFlags;    // 1C
 };
 
-// The shared skyrim_shared/forms/TESForm.h folds the record header into the buffer; the image calls the header's own function.
+// The shared skyrim_shared/forms/BGSLoadFormBuffer_1e5770.h folds the record header into the buffer; the image calls the header's own function.
 class BGSLoadFormBuffer_1ea490 : public BGSLoadGameBuffer, public BGSLoadFormData_1ea490
 {
 public:

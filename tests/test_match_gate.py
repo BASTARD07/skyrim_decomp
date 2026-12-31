@@ -327,6 +327,21 @@ class MatchGateTests(GateFixture, unittest.TestCase):
         with mock.patch.object(check, 'XAPOBASE_RANGE', range(0x1000, end - 1)):
             self.assertGateRejects('XAPOBase range only')
 
+    def test_cl_19_11_record_must_lie_wholly_in_one_pad_range(self):
+        compiler = json.loads(self.recipe_bytes)['compiler']['binary_sha256']
+        self.write(PIN, f'{"c" * 64}  cl.exe\n')
+        self.write(check.VS2017_154_PIN, f'{compiler}  cl.exe\n')
+        self.record['toolchain_pin'] = {'path': check.VS2017_154_PIN,
+                                        'sha256': sha256((self.root / check.VS2017_154_PIN).read_bytes())}
+        self.save_record()
+        self.assertGateRejects('pad library ranges only')  # the synthetic function at 0x1010 is outside both
+        start, end = self.fn['rva'], self.fn['rva'] + self.fn['size']
+        with mock.patch.object(check, 'PAD_RANGES', (range(0x8000, 0x9000), range(start, end))):
+            self.check()
+        # the end of one range and the start of the next do not add up to one range
+        with mock.patch.object(check, 'PAD_RANGES', (range(start, end - 1), range(end - 1, end + 1))):
+            self.assertGateRejects('pad library ranges only')
+
     def test_stale_toolchain_pin_rejected(self):
         self.write(PIN, (self.root / PIN).read_text() + f'{"d" * 64}  link.exe\n')
         self.assertGateRejects('toolchain pin is stale')

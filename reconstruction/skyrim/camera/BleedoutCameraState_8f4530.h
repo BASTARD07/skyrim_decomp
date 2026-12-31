@@ -3,7 +3,7 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // BleedoutCameraState, rotationMtx, zoom, pitch, yaw, randHeading, animatedBone, activeSound, useCurrentHeading: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // BleedoutCameraState::UpdateTranslation, BleedoutCameraState::GetTargetPos: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
-// BSSoundHandle, BSSoundHandle::soundID, BSSoundHandle::assumeSuccess, BSSoundHandle::state: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views
+// BSSoundHandle: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through bsaudio/BSSoundHandle_164a40.h
 // a_translation, a_rotation: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // g_zeroPoint331c458: GUESS(low); the name most merged units use for this global
 // unk*: GUESS(low)
@@ -24,6 +24,7 @@
 #include "../../bscore/BSIntrusiveRefCounted.h"
 #include "../../gamebryo/nimain/NiAVObject_150ed00.h"
 #include "../../skyrim_shared/actors/Actor_73c5c0.h"
+#include "../../bsaudio/BSSoundHandle_164a40.h"
 
 using RefHandle = std::uint32_t;
 
@@ -129,13 +130,6 @@ static_assert(sizeof(ThirdPersonState) == 0xE8, "ThirdPersonState size");
 
 extern const NiPoint3 g_zeroPoint331c458;  // data at 0x331c458
 
-class BSSoundHandle
-{
-public:
-    std::uint32_t soundID;        // 0
-    bool          assumeSuccess;  // 4
-    std::uint32_t state;          // 8
-};
 static_assert(sizeof(BSSoundHandle) == 0xC, "BSSoundHandle size");
 
 class BleedoutCameraState : public ThirdPersonState

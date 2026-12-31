@@ -3,10 +3,12 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Adapted bodies: Actor::IsEssential, from IsEssential in the merged skyrim_shared/actors/Actor_676140.cpp; the constructors and the destructor of BGSActionData and TESActionData and BGSDefaultObjectManager::GetObject, from the merged bsscript/Actor_675110.h
 // Community source: BGSDefaultObjectManager::GetObject resembles CharmedBaryon/CommonLibSSE-NG@b93280e include/RE/B/BGSDefaultObjectManager.h:1028 (MIT) and powerof3/CommonLibSSE@654e55f include/RE/B/BGSDefaultObjectManager.h:476 (GPL-3.0); found by the origin check, the body here comes from the merged bsscript/Actor_675110.h and nothing was adapted from those files
-// TESForm, BSTEventSink, Actor, TESObjectREFR, MagicTarget, ActorState, IMovementState, IMovementInterface, IPostAnimationChannelUpdateFunctor, BSFaceGenAnimationData, BGSKeyword: STANDIN EXE_RTTI; partial views
-// TESNPC, TESClass, TESPackage, PlayerCamera, ControlMap, BSAudioManager, TaskQueueInterface, InventoryChanges, ExtraDataList, BSSoundHandle, NiAVObject, BSSpinLock, BSTArray: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views, only what the code uses is declared
-// TESForm::sourceFiles, TESForm::formFlags, TESForm::formID, TESForm::inGameFormFlags, TESForm::formType, MagicTarget::postUpdateDispelList, MagicTarget::flags: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// ExtraDataList::data, ExtraDataList::presence, BSSpinLock::_owningThread, BSSpinLock::_lockCount: CRASHLOGGER_PDB(59818@2026.10.24)
+// BSTEventSink, Actor, TESObjectREFR, MagicTarget, ActorState, IMovementState, IMovementInterface, IPostAnimationChannelUpdateFunctor, BSFaceGenAnimationData, BGSKeyword: STANDIN EXE_RTTI; partial views
+// TESNPC, TESClass, TESPackage, PlayerCamera, ControlMap, BSAudioManager, TaskQueueInterface, InventoryChanges, ExtraDataList, BSSoundHandle, NiAVObject, BSTArray: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views, only what the code uses is declared
+// BSSpinLock: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); declared in the included bscore/BSSpinLock.h
+// MagicTarget::postUpdateDispelList, MagicTarget::flags: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// ExtraDataList::data, ExtraDataList::presence: CRASHLOGGER_PDB(59818@2026.10.24)
+// BSSpinLock: CRASHLOGGER_PDB(59818@2026.10.24); the PDB has the same class; declared in the included bscore/BSSpinLock.h
 // BSTArray::data, BSTArray::capacity, BSTArray::size, BSTEventSource::sinks, BSTEventSource::pendingRegisters, BSTEventSource::pendingUnregisters, BSTEventSource::lock, BSTEventSource::notifying: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // Actor::SetLifeState: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the name of the actor function that changes the life state, matched by behaviour
 // ACTOR_LIFE_STATE, kAlive, kDying, kDead, kUnconcious, kReanimate, kRecycle, kRestrained, kEssentialDown, kBleedout: CRASHLOGGER_PDB(59818@2026.10.24)
@@ -14,7 +16,7 @@
 // kEssentialBit, kProtectedBit: GUESS(low); after the enumerators kEssential and kProtected of Actor::BOOL_FLAGS in CommonLibSSE-NG (MIT)
 // ActorState::GetLifeState, Actor::IsEssential, Actor::GetCurrentPackage: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // ActorState::SetLifeState, a_includeProtected, ActorState1::unk13, IsDown: GUESS(low)
-// GetFaceGenAnimationData, Get3D2, IsInCombat, extraList, boolBits, boolFlags, currentProcess, AddChange, a_changeFlags, ProcessEvent: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// GetFaceGenAnimationData, Get3D2, IsInCombat, extraList, boolBits, boolFlags, currentProcess, ProcessEvent: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // TESObjectREFR::objectReference: GUESS(low); after OBJ_REFR::objectReference in CommonLibSSE-NG (MIT)
 // kLifeStateChange: GUESS(low); after ChangeFlags::kLifeState in CommonLibSSE-NG (MIT)
 // StopMovement, IsCombatTarget, ExtraDataList::GetInventoryChanges, BSSoundHandle::Stop, IsTaskPoolRequired, ShowNotification991a30, StoreControls, LoadStoredControls, ToggleControls: CRASHLOGGER_PDB(59818@2026.10.24); the address suffix is ours
@@ -40,6 +42,8 @@
 // g_essentialNoDamageSetting, g_bleedoutRateSetting, g_essentialDeathTimeSetting, g_bleedingOutMessageSetting: GUESS(low); role names for the settings read by SetLifeState
 // g_actor31df300, g_player3230778, g_taskQueue3242650, g_playerCamera31a5478, g_controlMap31a5690: GUESS(low); the names merged units give these globals
 // SlotNN, unkNN, kObjectCount, the other parameters: GUESS(low)
+// TESForm: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); this class and the types declared with it are labelled in the included skyrim_shared/forms/TESForm.h
+// TESForm::AddChange: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through skyrim_shared/forms/TESForm.h
 #pragma once
 
 #include <cstddef>
@@ -48,6 +52,8 @@
 #include "bscore/BSFixedString.h"
 #include "gamebryo/nianimation/IAnimationGraphManagerHolder_675110.h"
 #include "skyrim_shared/refs/BSPointerHandle_2e7400.h"
+#include "../../bscore/BSSpinLock.h"
+#include "../forms/TESForm.h"
 
 class Actor;
 class NiAVObject;
@@ -66,35 +72,6 @@ public:
     virtual ~BSTEventSink();      // 00
     virtual void ProcessEvent();  // 01
 };
-
-// Partial view: only the function that notes a change is typed.
-class TESForm
-{
-public:
-    virtual ~TESForm();  // 00
-    virtual void Slot01(); virtual void Slot02(); virtual void Slot03(); virtual void Slot04(); virtual void Slot05();
-    virtual void Slot06(); virtual void Slot07(); virtual void Slot08(); virtual void Slot09();
-    virtual bool AddChange(std::uint32_t a_changeFlags);  // 0A
-    virtual void Slot0B(); virtual void Slot0C(); virtual void Slot0D(); virtual void Slot0E(); virtual void Slot0F();
-    virtual void Slot10(); virtual void Slot11(); virtual void Slot12(); virtual void Slot13(); virtual void Slot14();
-    virtual void Slot15(); virtual void Slot16(); virtual void Slot17(); virtual void Slot18(); virtual void Slot19();
-    virtual void Slot1A(); virtual void Slot1B(); virtual void Slot1C(); virtual void Slot1D(); virtual void Slot1E();
-    virtual void Slot1F(); virtual void Slot20(); virtual void Slot21(); virtual void Slot22(); virtual void Slot23();
-    virtual void Slot24(); virtual void Slot25(); virtual void Slot26(); virtual void Slot27(); virtual void Slot28();
-    virtual void Slot29(); virtual void Slot2A(); virtual void Slot2B(); virtual void Slot2C(); virtual void Slot2D();
-    virtual void Slot2E(); virtual void Slot2F(); virtual void Slot30(); virtual void Slot31(); virtual void Slot32();
-    virtual void Slot33(); virtual void Slot34(); virtual void Slot35(); virtual void Slot36(); virtual void Slot37();
-    virtual void Slot38(); virtual void Slot39(); virtual void Slot3A();
-
-    void*         sourceFiles;      // 08
-    std::uint32_t formFlags;        // 10
-    std::uint32_t formID;           // 14
-    std::uint16_t inGameFormFlags;  // 18
-    std::uint8_t  formType;         // 1A
-    std::uint8_t  unk1B;            // 1B
-    std::uint32_t unk1C;            // 1C
-};
-static_assert(sizeof(TESForm) == 0x20, "TESForm size");
 
 // Whether an actor lives, and if not quite, how.
 enum class ACTOR_LIFE_STATE : std::uint32_t
@@ -505,13 +482,6 @@ public:
     {}
     bool Process() override;  // 05, callee at 0x78db80
 };
-
-struct BSSpinLock
-{
-    std::uint32_t _owningThread;  // 00
-    std::uint32_t _lockCount;     // 04
-};
-static_assert(sizeof(BSSpinLock) == 0x08, "BSSpinLock size");
 
 template <class T>
 struct BSTArray

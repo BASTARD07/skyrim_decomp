@@ -5,7 +5,8 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Actor::InitiateEscortFollowerPackage, CopyAllFlags, CreateEscortFollowerPackage, AddFollower, GetNoCombatAlert: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // TESPackage::GetCustomPackageData, IPackageDataAIWorldLocationHandle, PACKAGE_DATA: CRASHLOGGER_PDB(59818@2026.10.24)
-// Actor, Actor::PutCreatedPackage, AddChange, TESPackage, TESForm, TESObjectREFR, BSHandleRefObject, TESCombatStyle, ExtraDataList, packFlags, packType, interruptOverrideType, maxSpeed, foBehaviorFlags, packageSpecificFlags, packData, combatStyle, procedureType, currentProcess, extraList: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// BSHandleRefObject: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through skyrim_shared/refs/BSHandleRefObject.h
+// Actor, Actor::PutCreatedPackage, AddChange, TESPackage, TESForm, TESObjectREFR, TESCombatStyle, ExtraDataList, packFlags, packType, interruptOverrideType, maxSpeed, foBehaviorFlags, packageSpecificFlags, packData, combatStyle, procedureType, currentProcess, extraList: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // ActorProcess::SetTarget, RefHandle, CreateActorHandle, GetActorHandle, GetRefHandle, g_nullHandle, kEscortFollower, kEscortFollowerProcedure, kNoCombatAlert, kFollowerChange, refCount, unk00 to unk88, SetNoCombatAlert: GUESS(low)
 // SavePackageToExtraData, SetActionHeadTrackTarget: GUESS(low); the Fallout 4 decompilation has this name on AIProcess
 // TESPackage::CreatePackage, SetPackType: COMMUNITY(powerof3/CommonLibSSE@654e55f, GPL-3.0)
@@ -17,6 +18,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include "../refs/BSHandleRefObject.h"
 
 class Actor;
 class TESCombatStyle;
@@ -336,14 +338,6 @@ public:
 };
 static_assert(sizeof(TESForm) == 0x20, "TESForm size");
 
-class BSHandleRefObject
-{
-public:
-    virtual ~BSHandleRefObject();  // 00
-
-    std::uint32_t refCount;  // 08
-    std::uint32_t unk0C;     // 0C
-};
 static_assert(sizeof(BSHandleRefObject) == 0x10, "BSHandleRefObject size");
 
 class TESObjectREFR : public TESForm, public BSHandleRefObject

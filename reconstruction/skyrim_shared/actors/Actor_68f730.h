@@ -2,20 +2,21 @@
 // Code origin: original reconstruction from the pinned image listing; names and prototypes as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Actor, PlayerCharacter, TESObjectREFR, TESForm, MagicTarget, ActorValueOwner, ActorState, TESPackage, DialoguePackage: EXE_RTTI STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views, only what the code uses is declared
-// NiPoint3, ExtraDataList: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); non-polymorphic partial views
+// ExtraDataList: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); non-polymorphic partial views
+// NiPoint3: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through gamebryo/nimain/NiPoint3_2dfa60.h
 // Actor::EndDialogue, Actor::GetCurrentPackage, Actor::updateTargetTimer, Actor::currentProcess, Actor::boolFlags, kInRandomScene: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the flag here as a bit number
 // ActorState::actorState1, ActorState::actorState2, PlayerCharacter::closestConversation, ActorHandle, ObjectRefHandle: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // TESForm::sourceFiles, TESForm::formFlags, TESForm::formID, TESForm::inGameFormFlags, TESForm::formType: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // TESObjectREFR::parentCell, TESObjectREFR::loadedData, TESObjectREFR::extraList, TESObjectREFR::refScale, TESObjectREFR::modelState, TESObjectREFR::preDestroyed: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // TESObjectREFR::fldobjectReference, TESObjectREFR::rotation, TESObjectREFR::position: CRASHLOGGER_PDB(59818@2026.10.24)
-// NiPoint3::x, NiPoint3::y, NiPoint3::z, MagicTarget::postUpdateDispelList, MagicTarget::flags: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// MagicTarget::postUpdateDispelList, MagicTarget::flags: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // PACKAGE_DATA, packFlags, packType, packData: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN; partial views
 // PACKAGE_TYPE, kInGameDialogue: CRASHLOGGER_PDB(59818@2026.10.24)
 // Actor::IsInDialogue: CRASHLOGGER_PDB(59818@2026.10.24); as in the merged skyrim/ai/ActorProcess_6f70a0.h
 // TESPackage::GetDialogueDoNotControlTarget: CRASHLOGGER_PDB(59818@2026.10.24)
 // DialoguePackage::GetActorStartedConversation, DialoguePackage::GetTargetOfConversation: GUESS(low); as in the merged skyrim/ai/AIProcess_7146e0.h
 // ActorProcess, ActorProcess::ClearRunOncePackage, ActorProcess::StopCurrentIdle: CRASHLOGGER_PDB(59818@2026.10.24) STANDIN; partial view
-// ActorProcess::GetPackageThatIsRunning: CRASHLOGGER_PDB(59818@2026.10.24) COMMUNITY(meh321/AddressLibraryDatabase@0379cb6, permission)
+// ActorProcess::GetPackageThatIsRunning: COMMUNITY(meh321/AddressLibraryDatabase@0379cb6, permission)
 // ActorProcess::GetHeadtrackTarget, HeadtrackType, kDialogue, SetDefaultHeadtrackTarget: GUESS(low); after the merged units of these addresses
 // ClearLipAnim: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // ActorProcess::GetRunOncePackage, RestorePackage, ClearDialogueHeadtrackTarget, Function6f51e0, package: GUESS(low); the first two after the merged skyrim_shared/actors/Actor_687080.h
@@ -32,6 +33,8 @@
 #include "../../bscore/AutoMemContext.h"
 #include "../refs/BSPointerHandleLookup.h"
 #include "../refs/HandleManager18ff80.h"
+#include "TESForm_67a7e0.h"
+#include "../../gamebryo/nimain/NiPoint3_2dfa60.h"
 
 class Actor;
 class TESObjectREFR;
@@ -47,43 +50,11 @@ using ObjectRefHandle = BSPointerHandle<TESObjectREFR>;
 using ActorPtr18ff80 = BSPointerHandleSmartPointer<HandleManager18ff80<Actor>>;
 using ObjectRefPtr17ed00 = BSPointerHandleSmartPointer<BSPointerHandleManagerInterface<TESObjectREFR>>;
 
-class TESForm
-{
-public:
-    virtual ~TESForm();  // 00
-    virtual void Slot01(); virtual void Slot02(); virtual void Slot03(); virtual void Slot04(); virtual void Slot05();
-    virtual void Slot06(); virtual void Slot07(); virtual void Slot08(); virtual void Slot09(); virtual void Slot0A();
-    virtual void Slot0B(); virtual void Slot0C(); virtual void Slot0D(); virtual void Slot0E(); virtual void Slot0F();
-    virtual void Slot10(); virtual void Slot11(); virtual void Slot12(); virtual void Slot13(); virtual void Slot14();
-    virtual void Slot15(); virtual void Slot16(); virtual void Slot17(); virtual void Slot18(); virtual void Slot19();
-    virtual void Slot1A(); virtual void Slot1B(); virtual void Slot1C(); virtual void Slot1D(); virtual void Slot1E();
-    virtual void Slot1F(); virtual void Slot20(); virtual void Slot21(); virtual void Slot22(); virtual void Slot23();
-    virtual void Slot24(); virtual void Slot25(); virtual void Slot26(); virtual void Slot27(); virtual void Slot28();
-    virtual void Slot29(); virtual void Slot2A(); virtual void Slot2B(); virtual void Slot2C(); virtual void Slot2D();
-    virtual void Slot2E(); virtual void Slot2F(); virtual void Slot30(); virtual void Slot31(); virtual void Slot32();
-    virtual void Slot33(); virtual void Slot34(); virtual void Slot35(); virtual void Slot36(); virtual void Slot37();
-    virtual void Slot38(); virtual void Slot39(); virtual void Slot3A();
-
-    void*         sourceFiles;      // 08
-    std::uint32_t formFlags;        // 10
-    std::uint32_t formID;           // 14
-    std::uint16_t inGameFormFlags;  // 18
-    std::uint8_t  formType;         // 1A
-    std::uint8_t  unk1B;            // 1B
-    std::uint32_t unk1C;            // 1C
-};
-static_assert(sizeof(TESForm) == 0x20, "TESForm size");
-
-struct NiPoint3
-{
-    float x;  // 0
-    float y;  // 4
-    float z;  // 8
-};
 static_assert(sizeof(NiPoint3) == 0xC, "NiPoint3 size");
 
-struct ExtraDataList
+class ExtraDataList
 {
+public:
     void*         unk00;  // 00
     void*         unk08;  // 08
     std::uint32_t unk10;  // 10

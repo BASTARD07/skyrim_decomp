@@ -8,9 +8,9 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_1401fb870.cpp:158 resembles ReferencePtr::~ReferencePtr (found by the origin check on the finished unit; the body here was on main before; nothing was adapted from it; CC0-1.0)
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // BSTEventSink_TESActivateEvent_::Handle: COMMUNITY(meh321/AddressLibraryDatabase@0379cb6, permission)
-// kScriptMemoryContext, ArgumentList, SingleReferenceArguments, SendRegisteredEvent, SkyrimVM::Handle, ScriptEventName, ReportMissingEventName, entry: GUESS(low)
+// kScriptMemoryContext, ArgumentList, SingleReferenceArguments, SendRegisteredEvent, SkyrimVM::Handle, ScriptEventName, ReportMissingEventName: GUESS(low)
 // SkyrimVM::impl: CRASHLOGGER_PDB(59818@2026.10.24)
-// SkyrimVM, IFreezeQuery, IVirtualMachine, SendEvent, IFunctionArguments, BSFixedString, TESObjectREFR, VMHandle: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// SkyrimVM, IFreezeQuery, IVirtualMachine, SendEvent, IFunctionArguments, TESObjectREFR, VMHandle: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // TESActivateEvent, TESActivateEvent::objectActivated, TESActivateEvent::actionRef: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // IObjectHandlePolicy, HandleIsType, IsHandleObjectAvailable, EmptyHandle, GetHandleForObject: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // GetObjectHandlePolicy1: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
@@ -20,12 +20,14 @@
 // TESObjectREFR::unk00, TESObjectREFR::unk1B, TESObjectREFR::unk1C: GUESS(low); not used here, the types are guesses
 // VMSinkPrefix::unk08: GUESS(low); not used here, the types are guesses
 // SkyrimVM::unk018, SkyrimVM::unk020, SkyrimVM::unk028, SkyrimVM::unk030, SkyrimVM::unk038, SkyrimVM::unk040, SkyrimVM::unk048, SkyrimVM::unk050, SkyrimVM::unk058, SkyrimVM::unk060, SkyrimVM::unk068, SkyrimVM::unk070, SkyrimVM::unk078, SkyrimVM::unk080, SkyrimVM::unk088, SkyrimVM::unk090, SkyrimVM::unk098, SkyrimVM::unk0A0, SkyrimVM::unk0A8, SkyrimVM::unk0B0, SkyrimVM::unk0B8, SkyrimVM::unk0C0, SkyrimVM::unk0C8, SkyrimVM::unk0D0, SkyrimVM::unk0D8, SkyrimVM::unk0E0, SkyrimVM::unk0E8, SkyrimVM::unk0F0, SkyrimVM::unk0F8, SkyrimVM::unk100, SkyrimVM::unk108, SkyrimVM::unk110, SkyrimVM::unk118, SkyrimVM::unk120, SkyrimVM::unk128, SkyrimVM::unk130, SkyrimVM::unk138, SkyrimVM::unk140, SkyrimVM::unk148, SkyrimVM::unk150, SkyrimVM::unk158, SkyrimVM::unk160, SkyrimVM::unk168, SkyrimVM::unk170, SkyrimVM::unk178, SkyrimVM::unk180, SkyrimVM::unk188, SkyrimVM::unk190, SkyrimVM::unk198, SkyrimVM::unk1A0, SkyrimVM::unk1A8, SkyrimVM::unk1B0, SkyrimVM::unk1B8, SkyrimVM::unk1C0, SkyrimVM::unk1C8, SkyrimVM::unk1D0, SkyrimVM::unk1D8, SkyrimVM::unk1E0, SkyrimVM::unk1E8, SkyrimVM::unk1F0, SkyrimVM::unk1F8, SkyrimVM::unk200, SkyrimVM::unk208: GUESS(low); not used here, the types are guesses
+// BSFixedString: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); declared and labelled in the included bscore/BSFixedString.h
 #pragma once
 
 #include <cstdint>
 #include <intrin.h>
 
 #include "bscore/AutoMemContext.h"
+#include "../bscore/BSFixedString.h"
 
 using VMHandle = std::uint64_t;
 
@@ -72,16 +74,6 @@ struct TESActivateEvent
 {
     TESObjectREFR* objectActivated;  // 00
     TESObjectREFR* actionRef;         // 08
-};
-
-class BSFixedString
-{
-public:
-    explicit BSFixedString(const char* a_text);
-    ~BSFixedString();
-
-private:
-    const char* entry;  // 00
 };
 
 void ReportMissingEventName();

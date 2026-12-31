@@ -1,43 +1,21 @@
-// Source exposure: mixed (community declarations; CrashLogger PDB names; Fallout 4 PDB names through a merged header; the pinned image listing).
+// Source exposure: mixed (community declarations; CrashLogger PDB names; Fallout 4 PDB names through a merged header; the pinned image listing, sibling symbol files, RTTI).
 // Code origin: the class follows the merged header unmapped/support/PathingLockData_4e25f0.h; the constructor is an original reconstruction from the pinned image listing
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // PathingLockData, ActorLockData: CRASHLOGGER_PDB(59818@2026.10.24)
-// Actor, TESObjectREFR, TESForm, ActorHandle: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); only the bases are declared
-// PathingRefCounted, PathingRefCounted::refCount, BSPathingLockDataBase, PathingLockData::hActor, ::lockData, ::unk40, ActorLockData::uiOtherKeyCount: GUESS(low)
+// ActorHandle: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// PathingRefCounted, PathingRefCounted::refCount, BSPathingLockDataBase, PathingLockData::hActor, PathingLockData::lockData, PathingLockData::unk40, ActorLockData::uiOtherKeyCount: GUESS(low)
 // HandleManager18ff80, HandleManager18ff80::GetSmartPointer, ActorPointer18ff80: STANDIN GUESS(low); the names of the merged unit skyrim/magic/CommandEffect_5c4d80.h
 // a_actor, a_rhs, a_hActor, a_unk40, a_handle, a_out: GUESS(low)
-// TESForm::sourceFiles, formFlags, formID, inGameFormFlags, formType: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); NG wraps the file pointer in a class of its own
-// TESForm::unk1B, unk1C: GUESS(low)
+// formFlags, formID, inGameFormFlags, formType: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); NG wraps the file pointer in a class of its own
 // TESActorBase, TESKey, ActorLockData::pActorBase, ActorLockData::pKey1, ActorLockData::pKey2, ActorLockData::pOtherKeysA: SYMBOLS(fo4-pdb); as in the merged header skyrim_shared/actors/ActorLockData_268420.h
+// TESForm::sourceFiles: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through skyrim_shared/forms/TESForm.h
+// Actor: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) EXE_RTTI; through skyrim_shared/actors/Actor_6d32c0.h
 #pragma once
+
+#include "../actors/Actor_6d32c0.h"
 
 #include <cstddef>
 #include <cstdint>
-
-#include "../refs/BSPointerHandleLookup.h"
-
-class TESForm
-{
-public:
-    virtual ~TESForm();  // 00
-
-    void*         sourceFiles;      // 08
-    std::uint32_t formFlags;        // 10
-    std::uint32_t formID;           // 14
-    std::uint16_t inGameFormFlags;  // 18
-    std::uint8_t  formType;         // 1A
-    std::uint8_t  unk1B;            // 1B
-    std::uint32_t unk1C;            // 1C
-};
-static_assert(sizeof(TESForm) == 0x20, "TESForm size");
-
-class TESObjectREFR : public TESForm, public BSHandleRefObject
-{
-};
-
-class Actor : public TESObjectREFR
-{
-};
 
 using ActorHandle = BSPointerHandle<Actor>;
 

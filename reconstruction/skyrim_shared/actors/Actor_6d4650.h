@@ -6,7 +6,7 @@
 // Actor, AIProcess, MagicItem, SpellItem, TESActorBase, TESRace, TESSpellList: EXE_RTTI STANDIN; partial views with what the function uses
 // Actor::FindASpellToUse, QSpellCount, GetSpellItem, SpellAddable, GetLeveledSpells, SetCurrentPackageSpell, BSRandom, UnsignedInt: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // PACKAGE_OBJECT_TYPE, TESLevSpell, TESShout, SpellData, spells, levSpells, shouts, numSpells, numlevSpells, numShouts, actorEffects, race, currentProcess: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// SpellType, kDisease, kAbility, Delivery, kSelf, kTouch, kAimed, CannotCastReason, kOK, kItemCharge: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN; only the values used here
+// SpellType, kDisease, kAbility, Delivery, kSelf, kTouch, kAimed, CannotCastReason, kOK, kMagicka, kItemCharge: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN; only the values used here
 // GetSpellType, GetDelivery, CheckCast, a_spell, a_dualCast, a_reason, GetActorBase: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // aMin, aMax, aeSpellType, abDualCast, apReason: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // a_actor, a_rhs: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
@@ -15,17 +15,19 @@
 // GetCurrentProcess: GUESS(low); an accessor as in the merged skyrim_shared/actors/Actor_180a90.h
 // Single_1ea850, StaticSingleton, Op1ea850, a_generator, a_limit: GUESS(low) STANDIN; as in the merged skyrim/ai/combat/CombatPath.h
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_140da19f0.cpp:1105 resembles Actor::GetActorBase (found by the origin check after drafting; not opened while drafting; nothing was adapted from it; CC0-1.0)
+// HighProcessData, high: CRASHLOGGER_PDB(59818@2026.10.24)
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
 
 #include "bscore/AutoMemContext.h"
-#include "bscore/BSSimpleList.h"
+#include "bscore/BSSimpleList_183cb0.h"
 #include "skyrim_shared/refs/TESObjectREFR_180a90.h"
 #include "skyrim_shared/forms/TESBoundObject_2ffd70.h"
 
 class Actor;
+struct HighProcessData;
 class TESLevSpell;
 class TESShout;
 
@@ -59,6 +61,7 @@ namespace MagicSystem
     enum class CannotCastReason : std::uint32_t
     {
         kOK = 0,
+        kMagicka = 1,
         kItemCharge = 5
     };
 }
@@ -134,9 +137,13 @@ static_assert(offsetof(TESRace, spells) == 0x40, "TESRace::spells offset");
 class AIProcess
 {
 public:
-    BSSimpleList<SpellItem*>* GetLeveledSpells(Actor* a_actor, bool a_includeDiseases);  // callee at 0x6fdae0
+    BSSimpleList<SpellItem*>* GetLeveledSpells(Actor* a_actor, bool a_includeDiseases);  // compared: 0x6fdae0
     void                      SetCurrentPackageSpell(MagicItem* a_spell);                 // callee at 0x71fe40
+
+    std::uint8_t     unk00[0x10];  // 00
+    HighProcessData* high;         // 10
 };
+static_assert(offsetof(AIProcess, high) == 0x10, "AIProcess::high offset");
 
 // A person or creature in the world. Partial view: the bases after the first and most members are left out.
 class Actor : public TESObjectREFR

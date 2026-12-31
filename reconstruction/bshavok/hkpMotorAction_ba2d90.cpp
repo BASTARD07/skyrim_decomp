@@ -1,4 +1,5 @@
 // Source exposure: mixed (the pinned image listing and its run-time type information; CrashLogger PDB names; CommonLibSSE-NG declarations through the included headers; the name and signature of one function in a file of the FNV sibling that is tagged as named from original Havok source, seen in a search and not used).
+// While drafting, a search for the function's name showed its declaration and source tag in the FNV sibling's motor action file, which is marked as SDK text; no body was read and nothing was taken from it.
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
 // Recipe: reconstruction/recipes/msvc-19.00.23918-o2-noeh-root-includes.json

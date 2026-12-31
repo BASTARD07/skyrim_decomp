@@ -2,20 +2,15 @@
 // Code origin: original reconstruction from the pinned image listing
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // TES::Function1aa880: GUESS(low)
-// TES, TESWorldSpace, TESObjectCELL, GridCellArray, BSReadWriteLock, BSReadWriteLock::LockForRead, BSReadWriteLock::UnlockForRead: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views
+// TES, TESWorldSpace, TESObjectCELL, GridCellArray, BSReadWriteLock::LockForRead, BSReadWriteLock::UnlockForRead: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views
+// BSReadWriteLock: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through bscore/BSReadWriteLock.h
 // GridCellArray::GetCellSlot, Function140ce2570, CellMap1aa880, CellEntry1aa880, CellReadGuard1aa880, TESObjectCELL::IsUsable, TESWorldSpace::GetCell, g_cellLock31df4d0, g_uGridsToLoad2079eb0, g_bufferSize2077768, g_tls_0x5d8, capacity, sentinel, entries, key, value, next, unk00, unk10, unk20, unk80, find, lock, hash, a_world, a_lock, a_hash, a_key, a_value: GUESS(low) STANDIN
 // TES::gridCells, TES::exteriorBuffer, TESObjectCELL::formFlags, TESWorldSpace::cellMap, a_x, a_y: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
-
-class BSReadWriteLock
-{
-public:
-    void LockForRead();    // callee at 0xce3250
-    void UnlockForRead();  // callee at 0xce3510
-};
+#include "../bscore/BSReadWriteLock.h"
 
 extern BSReadWriteLock g_cellLock31df4d0;     // data at 0x31df4d0
 extern std::uint32_t   g_uGridsToLoad2079eb0;  // data at 0x2079eb0

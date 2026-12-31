@@ -19,8 +19,22 @@
       "harness": "sr.cmd",
       "lane": "contributor",
       "best_code": {
-        "kind": "draft",
+        "kind": "draft-history",
         "ref": "drafts/sse-steam-1-7-104/2bbc80.cpp"
+      }
+    },
+    {
+      "category": "inline-set",
+      "tried": [
+        "the destructor in the class with two owned members"
+      ],
+      "still_differs": "the deleting destructor stays out of line only when a second place in the unit deletes such an object",
+      "suspected_cause": "another function of the original file that deletes exterior data",
+      "model": "claude-sonnet-5-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
       }
     }
   ]

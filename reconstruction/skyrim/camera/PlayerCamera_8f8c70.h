@@ -1,18 +1,16 @@
-// Source exposure: mixed (pinned image and the cited public declarations).
+// Source exposure: mixed (pinned image and the cited public declarations, community declarations, CrashLogger PDB names, RTTI).
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Code origin: partial camera declarations follow the existing PlayerCamera unit and the cited public headers.
 // PlayerCamera, TESCamera, cameraTarget: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// Actor: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) EXE_RTTI; through skyrim_shared/actors/Actor_6d32c0.h
+// Actor::IsOnFlyingMount: CRASHLOGGER_PDB(59818@2026.10.24); through skyrim_shared/actors/Actor_6d32c0.h
 #pragma once
+
+#include "../../skyrim_shared/actors/Actor_6d32c0.h"
 
 #include <cstddef>
 #include <cstdint>
-// Actor: EXE_RTTI
-class Actor {
-public:
-    bool Function6abb10() const;
-};
 
-// BSTPoint2, BSTPoint3: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 struct Point2 {
     float x;
     float y;
@@ -65,7 +63,7 @@ static_assert(offsetof(TESCameraState, id) == 0x18, "camera state ID offset");
 // CameraSceneObject, IronSightsState, IronSightsState::cameraObject, VATSCameraState, TweenCameraState, PlayerCameraInput: STANDIN GUESS(low)
 // localTranslateZ: GUESS(medium); offset agrees with NiAVObject::local.translate.z.
 struct CameraSceneObject {
-    std::uint8_t padding00[0x74];
+    std::uint8_t unknown00[0x74];
     float localTranslateZ;
 };
 
@@ -73,9 +71,9 @@ class FirstPersonState : public TESCameraState {
 public:
     void Function8f5370(Actor* actor);
 
-    std::uint8_t padding20[0x58 - 0x20];
+    std::uint8_t unknown20[0x58 - 0x20];
     CameraSceneObject* firstPersonCameraObj;
-    std::uint8_t padding60[0x84 - 0x60];
+    std::uint8_t unknown60[0x84 - 0x60];
     std::uint32_t overrideFlags;
     bool flag88;
     bool flag89;
@@ -92,11 +90,11 @@ public:
 
     void Function8fda40(Point3& result, bool configured);
 
-    std::uint8_t padding20[0x10];
+    std::uint8_t unknown20[0x10];
     CameraSceneObject* thirdPersonCameraObj;
-    std::uint8_t padding38[0xD4 - 0x38];
+    std::uint8_t unknown38[0xD4 - 0x38];
     Point2 freeRotation;
-    std::uint8_t paddingDC[4];
+    std::uint8_t unknownDC[4];
     bool toggleAnimCam;
 };
 
@@ -123,7 +121,7 @@ public:
 };
 
 // ActorHandle: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// ActorHandle::value, ActorHandle::GetTarget, FunctionSlot declarations, padding, Function declarations: STANDIN GUESS(low)
+// ActorHandle::value, ActorHandle::GetTarget, FunctionSlot declarations, Function declarations: STANDIN GUESS(low)
 // ActorPointer, ActorPointer::pointer: STANDIN GUESS(medium)
 struct ActorPointer {
     Actor* pointer;
@@ -219,3 +217,16 @@ static_assert(offsetof(PlayerCamera, worldFOV) == 0x13C, "world FOV offset");
 static_assert(offsetof(PlayerCamera, idleTimer) == 0x150, "idle timer offset");
 static_assert(offsetof(FirstPersonState, overrideFlags) == 0x84, "first-person state field offset");
 static_assert(offsetof(ThirdPersonState, toggleAnimCam) == 0xE0, "third-person state field offset");
+
+// defaultFirstPersonFOV, defaultWorldFOV, playerHandle: GUESS(low)
+extern float defaultFirstPersonFOV;
+extern float defaultWorldFOV;
+extern unsigned playerHandle;
+
+// cameraOriginX, cameraOriginY, cameraOriginZ, vanityModeRestricted, cameraInput, cameraActor: GUESS(low)
+extern float cameraOriginX;
+extern float cameraOriginY;
+extern float cameraOriginZ;
+extern bool vanityModeRestricted;
+extern PlayerCameraInput* cameraInput;
+extern Actor* cameraActor;

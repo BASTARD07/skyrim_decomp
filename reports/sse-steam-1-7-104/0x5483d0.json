@@ -13,7 +13,7 @@
       "_CL_"
     ],
     "hosts": {
-      "mac-wine": {
+      "homelab-wine": {
         "command_flags": [
           "/nologo",
           "/c",
@@ -28,10 +28,9 @@
           "reconstruction",
           "/showIncludes"
         ],
-        "object_sha256": "b560ddaf80dd54ec233b131823ac22ba2e9c8f6361636cf50953c924229fbe25",
+        "object_sha256": "f7561794b1656fb8df87bb50b3f70cf0e05f86766122287b00699d83eb03bca6",
         "opened_equals_closure": true,
         "repository_files_opened": [
-          "reconstruction/bscore/BSReadWriteLock.h",
           "reconstruction/bscore/BSScrapArray.h",
           "reconstruction/skyrim_shared/forms/BaseFormComponent.h",
           "reconstruction/skyrim_shared/forms/TESForm.h",
@@ -43,18 +42,18 @@
     }
   },
   "ci_confirmation": {
-    "base_sha": "d7df7ed8588540f0d400b8573ae39ade0c69cfb5",
+    "base_sha": "ce3b07005028a8cee37dee159f386e8010b12f47",
     "build_id": "sse-steam-1-7-104",
     "compiler_pins_sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf",
     "conclusion": "success",
     "event": "pull_request",
     "first_host": {
-      "host_id": "mac-wine",
+      "host_id": "homelab-wine",
       "loader": "wine",
-      "machine": "maintainer-mac",
-      "os": "macos"
+      "machine": "homelab-podman",
+      "os": "linux"
     },
-    "head_sha": "603dc64884a984681aaf4f80682038a764ee3ee6",
+    "head_sha": "455bf0fc6e28f8317d0ea070f04892d892bca0a4",
     "host_id": "github-windows-native",
     "job": "hash",
     "kind": "pr-check-hash",
@@ -67,10 +66,10 @@
     "recipe_sha256": "d3b77ebfa44411a6c999e79068c1f0b70b8c41803da5a354f306ee41714b3217",
     "result": "hash-match",
     "run_attempt": 1,
-    "run_id": 52586022037,
+    "run_id": 52876103914,
     "rva": "0x5483d0",
     "schema": 2,
-    "source_sha256": "03990f081a2179cad902d06f06d13d9a182356544837ed51f2473672690cf9f7",
+    "source_sha256": "30441d2e53e524ef8fd88442ce0c49fd60457446a1cd0c4f52dac799da305522",
     "status": "pass",
     "symbols": [
       "?Function5483d0@@YAMPEAUOwner5483d0@@@Z"
@@ -99,14 +98,14 @@
   "reproduction": "Compile with the pinned recipe and compare with tools/verifier/attempt on a registered first host; the second host is the pr-check.yml hash job of the recorded run, which compiles the same source and checks the published target hashes.",
   "runs": [
     {
-      "compared_on": "mac-wine",
-      "compiled_on": "mac-wine",
+      "compared_on": "homelab-wine",
+      "compiled_on": "homelab-wine",
       "report": {
         "acceptance": "not-evaluated",
         "candidate": {
           "code_section_sha256": "8767b65d5366d2450486eb2dccd9126471c6c444b5e4072d20669f65b3e50a90",
           "code_sections": 6,
-          "object_sha256": "b560ddaf80dd54ec233b131823ac22ba2e9c8f6361636cf50953c924229fbe25"
+          "object_sha256": "f7561794b1656fb8df87bb50b3f70cf0e05f86766122287b00699d83eb03bca6"
         },
         "comparator": {
           "source_sha256": "6bf71d89b21ea1da2659302269501becec45984942f017f52a1b71d339d08e46",
@@ -211,7 +210,7 @@
         "result": "pass",
         "source": {
           "path": "reconstruction/unmapped/support/FreeFunction_5483d0.cpp",
-          "source_revision": "03990f081a2179cad902d06f06d13d9a182356544837ed51f2473672690cf9f7"
+          "source_revision": "30441d2e53e524ef8fd88442ce0c49fd60457446a1cd0c4f52dac799da305522"
         },
         "symbol_map_sha256": "1e24340c70dc23f1dc753a03942dc7d4dd13bfc5b2cb6870d4b5a5ae9530a36c",
         "target": {
@@ -224,10 +223,9 @@
   ],
   "source": {
     "compiled": "reconstruction/unmapped/support/FreeFunction_5483d0.cpp",
-    "digest": "03990f081a2179cad902d06f06d13d9a182356544837ed51f2473672690cf9f7",
+    "digest": "30441d2e53e524ef8fd88442ce0c49fd60457446a1cd0c4f52dac799da305522",
     "digest_method": "tu-sha256-v2",
     "translation_unit": [
-      "reconstruction/bscore/BSReadWriteLock.h",
       "reconstruction/bscore/BSScrapArray.h",
       "reconstruction/skyrim_shared/forms/BaseFormComponent.h",
       "reconstruction/skyrim_shared/forms/TESForm.h",

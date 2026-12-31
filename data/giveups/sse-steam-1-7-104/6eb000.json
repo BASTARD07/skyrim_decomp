@@ -37,6 +37,39 @@
       "best_code": {
         "kind": "none"
       }
+    },
+    {
+      "category": "inline-set",
+      "tried": [
+        "about 12 forms: guard scope, other loops, element copy types"
+      ],
+      "still_differs": "the element is copied in one move, where the target uses two; about 29% of the instructions",
+      "suspected_cause": "type of the array element",
+      "best_similarity": 71.0,
+      "similarity_basis": "share of equal instructions in a local variant checker",
+      "model": "claude-code",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    },
+    {
+      "category": "register-schedule",
+      "tried": [
+        "append from a constant reference, which settles the copy of the element",
+        "the merged Find and own search helpers"
+      ],
+      "still_differs": "the base of the entry goes through another register in both searches; 406 of 410 bytes",
+      "suspected_cause": "unknown",
+      "best_similarity": 94.15,
+      "similarity_basis": "aligned matching bytes of the last compare",
+      "model": "claude-sonnet-5-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
     }
   ]
 }

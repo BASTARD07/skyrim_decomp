@@ -11,12 +11,15 @@
 // TESTrackedStatsEvent: CRASHLOGGER_PDB(59818@2026.10.24); a base of SkyrimVM there
 // TESTrapHitEvent, TESTriggerEvent, TESTriggerEnterEvent, TESTriggerLeaveEvent, TESUniqueIDChangeEvent, TESSwitchRaceCompleteEvent, TESPlayerBowShotEvent, TESFastTravelEndEvent: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); include/RE/S/ScriptEventSourceHolder.h
 // BSTEventSource, ScriptEventSourceHolder, GetSingleton: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// sinks, pendingRegisters, pendingUnregisters, lock, notifying, BSTArray, BSSpinLock, owningThread, lockCount: CRASHLOGGER_PDB(59818@2026.10.24); as in the merged bsscript/SkyrimVM_9e27f0.h
+// sinks, pendingRegisters, pendingUnregisters, lock, notifying, BSTArray: CRASHLOGGER_PDB(59818@2026.10.24); as in the merged bsscript/SkyrimVM_9e27f0.h
+// BSSpinLock: CRASHLOGGER_PDB(59818@2026.10.24); the PDB has the same class; declared in the included bscore/BSSpinLock.h
+// BSSpinLock: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); declared in the included bscore/BSSpinLock.h
 // data, capacity, size, unk0C, unk14: GUESS(low)
 // SkyrimVM::UnregisterScriptEventSinks, SkyrimVM::UnregisterScriptEvent, BSTEventSource::DetachSink, UnmodelledSinkRegion: GUESS(low); event source member names
 #pragma once
 
 #include <cstdint>
+#include "../bscore/BSSpinLock.h"
 
 struct TESActivateEvent;
 struct TESActiveEffectApplyRemoveEvent;
@@ -82,12 +85,6 @@ struct BSTArray
     std::uint32_t unk0C; // 0C
     std::uint32_t size; // 10
     std::uint32_t unk14; // 14
-};
-
-struct BSSpinLock
-{
-    std::uint32_t owningThread; // 00
-    std::uint32_t lockCount; // 04
 };
 
 // Tells its sinks about one kind of event. Sinks that come or go during a call wait in the two pending lists.

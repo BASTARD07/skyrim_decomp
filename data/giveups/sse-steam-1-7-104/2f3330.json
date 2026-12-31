@@ -22,6 +22,39 @@
       "best_code": {
         "kind": "none"
       }
+    },
+    {
+      "category": "register-schedule",
+      "tried": [
+        "several hundred source forms scored with a direct compile",
+        "a cast in each case"
+      ],
+      "still_differs": "two offsets are kept in registers by the draft",
+      "suspected_cause": "the accessor of the container",
+      "best_similarity": 77.84,
+      "similarity_basis": "aligned matching bytes of the last compare",
+      "model": "claude-sonnet-5-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    },
+    {
+      "category": "register-schedule",
+      "tried": [
+        "Tried both an embedded component and multiple inheritance with a switch, a local result and separate checks."
+      ],
+      "still_differs": "Two inline container lookups share their offset arithmetic.",
+      "suspected_cause": "The original accessor may use a different combination of casts and branches.",
+      "best_similarity": 60.89,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
     }
   ]
 }

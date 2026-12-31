@@ -3,7 +3,7 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // GASPrototypeBase: STANDIN CRASHLOGGER_PDB(59818@2026.10.24); declared again because none of the merged views, GASPrototypeBase.h among them, has a function reference whose assignment is the function at 0xd16820
 // Attachd13210, SetConstructor, constructor, unk20, unk38: GUESS(low); the names of the merged GASPrototypeBase.h where it has the member
-// FunctionReferenced13210, FunctionValued13210, kPrototypeText, kConstructorText, kHiddenMember, a_function, a_object, a_context, a_constructor, function: GUESS(low) STANDIN
+// FunctionReferenced13210, FunctionValued13210, ConversionMethoddb5180, kPrototypeText, kConstructorText, kHiddenMember, a_function, a_object, a_context, a_constructor, function: GUESS(low) STANDIN
 // BoundFunction, GASValue, MemberValue, GASObject, GASStringContext, GASGlobalContext: from GASFnCall_d0c840.h, labelled there
 #pragma once
 
@@ -23,11 +23,14 @@ public:
 };
 static_assert(sizeof(FunctionReferenced13210) == 0x18, "FunctionReferenced13210 size");
 
+class ConversionMethoddb5180;
+
 // A script value that holds a function.
 class FunctionValued13210 : public GASValue
 {
 public:
     explicit FunctionValued13210(const BoundFunction& a_function);  // callee at 0xd0baa0
+    explicit FunctionValued13210(const ConversionMethoddb5180& a_function);  // callee at 0xd0baa0
 };
 static_assert(sizeof(FunctionValued13210) == 0x20, "FunctionValued13210 size");
 

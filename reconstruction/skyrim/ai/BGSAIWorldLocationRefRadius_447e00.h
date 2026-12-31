@@ -4,30 +4,18 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // BGSAIWorldLocation, BGSAIWorldLocationRefRadius: EXE_RTTI
 // BGSAIWorldLocationRefRadius::BGSAIWorldLocationRefRadius, BGSAIWorldLocationRefRadius::radius, BGSAIWorldLocationRefRadius::height, BGSAIWorldLocationRefRadius::angleTolerance: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
-// TESForm, TESObjectREFR, TESBoundObject, ObjectRefHandle: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); only the members used here are declared
+// TESObjectREFR, TESBoundObject, ObjectRefHandle: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); only the members used here are declared
 // TESObjectREFR::CreateRefHandle_2f60c0, TESObjectREFR::IsFurniture_2ffa40, g_form31df270, g_form31df268, kDegreesToRadians, g_minHeight20a0298, g_minFurnitureRadius209f9c8, g_furnitureAngle20a0e38, g_minRadius20a0280, g_angle20a0e98, g_minMarkerRadius209f9e0, g_markerAngle20a0e50: GUESS(low)
 // BGSAIWorldLocationRefRadius::preferSoftPathing: GUESS(low); our own names; where the Fallout 4 source has a counterpart it is spelled differently
 // BGSAIWorldLocationRefRadius::ref, TESObjectREFR::baseObject: GUESS(low); our own names; CommonLibSSE-NG spells the counterpart differently or has none
-// TESForm::sourceFiles, TESForm::formFlags, TESForm::formID, TESForm::inGameFormFlags, TESForm::formType: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// TESForm: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); this class and the types declared with it are labelled in the included skyrim_shared/forms/TESForm.h
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
 
 #include "skyrim_shared/refs/BSPointerHandleLookup.h"
-
-class TESForm
-{
-public:
-    virtual ~TESForm();
-
-    void* sourceFiles;              // 08
-    std::uint32_t formFlags;        // 10
-    std::uint32_t formID;           // 14
-    std::uint16_t inGameFormFlags;  // 18
-    std::uint8_t formType;          // 1A
-};
-static_assert(sizeof(TESForm) == 0x20, "TESForm size");
+#include "../../skyrim_shared/forms/TESForm.h"
 
 class TESBoundObject;
 class TESObjectREFR;

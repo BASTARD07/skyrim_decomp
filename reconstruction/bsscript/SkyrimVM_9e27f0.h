@@ -2,7 +2,9 @@
 // Code origin: original reconstruction using the pinned image and labelled declarations.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // SkyrimVM, ScriptEventSourceHolder, GetSingleton, BSTEventSink, BSTEventSource, AddEventSink, IFreezeQuery, IStackCallbackSaveInterface: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); known TES event names
-// sinks, pendingRegisters, pendingUnregisters, lock, notifying, BSTArray, BSSpinLock, owningThread, lockCount: CRASHLOGGER_PDB(59818@2026.10.24)
+// sinks, pendingRegisters, pendingUnregisters, lock, notifying, BSTArray: CRASHLOGGER_PDB(59818@2026.10.24)
+// BSSpinLock: CRASHLOGGER_PDB(59818@2026.10.24); the PDB has the same class; declared in the included bscore/BSSpinLock.h
+// BSSpinLock: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); declared in the included bscore/BSSpinLock.h
 // data, capacity, size, unk0C, unk14: GUESS(low)
 // TESAmiiboTouchEvent, TESAmiiboForcedStopDetectionEvent: EXE_RTTI
 // RegisterEventSinks, MemoryContextScope, gMemoryContext_tls_0x768: GUESS(low); source member names
@@ -11,6 +13,7 @@
 #pragma once
 
 #include <cstdint>
+#include "../bscore/BSSpinLock.h"
 
 namespace RE
 {
@@ -80,12 +83,6 @@ namespace RE
         std::uint32_t unk0C;     // 0C
         std::uint32_t size;      // 10
         std::uint32_t unk14;     // 14
-    };
-
-    struct BSSpinLock
-    {
-        std::uint32_t owningThread;  // 00
-        std::uint32_t lockCount;     // 04
     };
 
     template <class Event>

@@ -27,7 +27,7 @@
           "/Ireconstruction",
           "/showIncludes"
         ],
-        "object_sha256": "e55ef22026838bf3a5f00ddf69c574b527d26d1f452b999d8f148a354d293994",
+        "object_sha256": "1c4b31649fc3c3386d8d8d7d09ee094a1910805c4b3ae5c8bce9a9dc03ee253b",
         "opened_equals_closure": true,
         "repository_files_opened": [
           "reconstruction/bscore/BSTArray_ce0a20.h",
@@ -36,6 +36,8 @@
           "reconstruction/skyrim/ai/BSPointerHandleManagerInterface.h",
           "reconstruction/skyrim/magic/PeakValueModifierEffect_5da550.cpp",
           "reconstruction/skyrim/magic/PeakValueModifierEffect_5da550.h",
+          "reconstruction/skyrim_shared/forms/BaseFormComponent.h",
+          "reconstruction/skyrim_shared/forms/TESForm.h",
           "reconstruction/skyrim_shared/magic/Effect_153790.h",
           "reconstruction/skyrim_shared/magic/SpellItem_155380.h"
         ]
@@ -43,7 +45,7 @@
     }
   },
   "ci_confirmation": {
-    "base_sha": "86f4c20465e91fdcb7331d135009e5591b2dcd25",
+    "base_sha": "58512feb7ad753f37814e6e3e0fcda58a853d7ff",
     "build_id": "sse-steam-1-7-104",
     "compiler_pins_sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf",
     "conclusion": "success",
@@ -54,7 +56,7 @@
       "machine": "maintainer-mac",
       "os": "macos"
     },
-    "head_sha": "6776bbe08b5fca90c8b0b54e0572b51802a1f7a7",
+    "head_sha": "736da2c0c1a627e5d7401b9e79c386e8a48d0815",
     "host_id": "github-windows-native",
     "job": "hash",
     "kind": "pr-check-hash",
@@ -67,10 +69,10 @@
     "recipe_sha256": "b1119bb6d7e96bcd776dd4e4ac598fb74441d25e055ecd1c733a71482655bcfc",
     "result": "hash-match",
     "run_attempt": 1,
-    "run_id": 52597302151,
+    "run_id": 52954867428,
     "rva": "0x5da550",
     "schema": 2,
-    "source_sha256": "19e7b321c9b8a6252e70fca6c847791338a6f612f1b87beaf35fa340d3791b78",
+    "source_sha256": "0e2a9860aaeab085b55047abfc8d1b6658f4e81818dcabdd9472f3b820c63f9c",
     "status": "pass",
     "symbols": [
       "??_GPeakValueModifierEffect@@UEAAPEAXI@Z"
@@ -106,7 +108,7 @@
         "candidate": {
           "code_section_sha256": "887d26f15ab52750c7906b3b5d6284737ac0ad17758ee031e7217c31cc30a175",
           "code_sections": 1,
-          "object_sha256": "e55ef22026838bf3a5f00ddf69c574b527d26d1f452b999d8f148a354d293994"
+          "object_sha256": "1c4b31649fc3c3386d8d8d7d09ee094a1910805c4b3ae5c8bce9a9dc03ee253b"
         },
         "comparator": {
           "source_sha256": "6bf71d89b21ea1da2659302269501becec45984942f017f52a1b71d339d08e46",
@@ -186,7 +188,7 @@
         "result": "pass",
         "source": {
           "path": "reconstruction/skyrim/magic/PeakValueModifierEffect_5da550.cpp",
-          "source_revision": "19e7b321c9b8a6252e70fca6c847791338a6f612f1b87beaf35fa340d3791b78"
+          "source_revision": "0e2a9860aaeab085b55047abfc8d1b6658f4e81818dcabdd9472f3b820c63f9c"
         },
         "symbol_map_sha256": "039d6d29c50924e44c6b46b7cf49c37306e6d7f7f98370ebd2efd53622738ec9",
         "target": {
@@ -199,7 +201,7 @@
   ],
   "source": {
     "compiled": "reconstruction/skyrim/magic/PeakValueModifierEffect_5da550.cpp",
-    "digest": "19e7b321c9b8a6252e70fca6c847791338a6f612f1b87beaf35fa340d3791b78",
+    "digest": "0e2a9860aaeab085b55047abfc8d1b6658f4e81818dcabdd9472f3b820c63f9c",
     "digest_method": "tu-sha256-v2",
     "translation_unit": [
       "reconstruction/bscore/BSTArray_ce0a20.h",
@@ -208,6 +210,8 @@
       "reconstruction/skyrim/ai/BSPointerHandleManagerInterface.h",
       "reconstruction/skyrim/magic/PeakValueModifierEffect_5da550.cpp",
       "reconstruction/skyrim/magic/PeakValueModifierEffect_5da550.h",
+      "reconstruction/skyrim_shared/forms/BaseFormComponent.h",
+      "reconstruction/skyrim_shared/forms/TESForm.h",
       "reconstruction/skyrim_shared/magic/Effect_153790.h",
       "reconstruction/skyrim_shared/magic/SpellItem_155380.h"
     ]

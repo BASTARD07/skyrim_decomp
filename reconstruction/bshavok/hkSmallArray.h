@@ -3,10 +3,12 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // hkSmallArray: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // data, size, capacityAndFlags: CRASHLOGGER_PDB(59818@2026.10.24)
-// IndexOf, a_element, i, kDontDeallocate: GUESS(low)
+// PushBack, GrowSmallArray, a_array, a_elementSize, IndexOf, a_element, i, kDontDeallocate: GUESS(low)
 #pragma once
 
 #include <cstdint>
+
+void GrowSmallArray(void* a_array, std::int32_t a_elementSize);  // callee at 0xc02080
 
 // A small Havok array.
 template <class T>
@@ -28,6 +30,15 @@ public:
             }
         }
         return -1;
+    }
+
+    // Adds a copy of a_element at the end.
+    void PushBack(const T& a_element)
+    {
+        if (size == (capacityAndFlags & 0x3FFF)) {
+            GrowSmallArray(this, sizeof(T));
+        }
+        data[size++] = a_element;
     }
 
     T*            data;              // 00

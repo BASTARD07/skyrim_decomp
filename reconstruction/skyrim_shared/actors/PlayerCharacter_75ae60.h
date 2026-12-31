@@ -1,9 +1,14 @@
-// Source exposure: mixed (the pinned image listing; CrashLogger PDB names).
+// Source exposure: mixed (the pinned image listing; CrashLogger PDB names, community declarations).
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // CreateRefHandleId: CRASHLOGGER_PDB(59818@2026.10.24)
-// PlayerCharacter, Function75ae60, BSHandleSource, flags28, kInvalidRefHandle, GetRefHandle, CreateRefHandleId parameters: GUESS(low)
+// BSHandleSource, flags28, kInvalidRefHandle, GetRefHandle, CreateRefHandleId parameters: GUESS(low)
+// Function75ae60: GUESS(low); through skyrim_shared/actors/PlayerCharacter_741580.h
+// PlayerCharacter: GUESS(low); the name this unit was drafted with; declared in the included skyrim_shared/actors/PlayerCharacter_741580.h, which names its own source
+// actorDoingPlayerCommand: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through skyrim_shared/actors/PlayerCharacter_741580.h
 #pragma once
+
+#include "PlayerCharacter_741580.h"
 
 #include <cstddef>
 #include <cstdint>
@@ -21,7 +26,7 @@ static_assert(offsetof(BSHandleSource, flags28) == 0x28, "BSHandleSource flags28
 extern std::uint32_t kInvalidRefHandle;
 
 // Writes a fresh reference handle for a_subject into a_out.
-void CreateRefHandleId(std::uint32_t* a_out, BSHandleSource* a_subject) noexcept;
+void CreateRefHandleId(std::uint32_t* a_out, BSHandleSource* a_subject);
 
 // Returns the handle of a_subject: the invalid handle when none of the low ten flag bits is
 // set, otherwise a fresh one. The same test appears in BSPointerHandleManagerInterface_687400.cpp,
@@ -35,15 +40,3 @@ inline std::uint32_t GetRefHandle(BSHandleSource* a_subject)
     CreateRefHandleId(&handle, a_subject);
     return handle;
 }
-
-class PlayerCharacter
-{
-public:
-    // Stores the invalid handle when there is no subject or it carries none of the low ten flag
-    // bits, and a computed handle otherwise.
-    void Function75ae60(BSHandleSource* a_subject);
-
-    std::uint8_t  unkPrefix[0x8A4]; // 00
-    std::uint32_t currentHandle;    // 8A4
-};
-static_assert(offsetof(PlayerCharacter, currentHandle) == 0x8A4, "currentHandle offset");

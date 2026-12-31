@@ -35,6 +35,9 @@
 // NiPoint3, Function1e0bf0: from gamebryo/nimain/NiPoint3_edbd10.h and unmapped/support/FreeFunction_1e0bf0.h, labelled there
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e src/bsmenu/debugtext_ob1_variant.cpp:1535 resembles NiPointer::~NiPointer (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/bsshader/imagespaceshadermenuunpack.cpp:36 resembles NiPointer::~NiPointer (not opened while drafting; nothing was adapted from it; CC0-1.0)
+// MapMarkerData, ObjectRefHandle: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); declared here by name only
+// TESObjectREFR::GetMapMarkerData: GUESS(low); the name the merged header skyrim_shared/conditions/ConditionFunctions_32fc80.h gives the callee at 0x301120
+// TESObjectREFR::CreateRefHandle: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 #pragma once
 
 #include <cstddef>
@@ -159,6 +162,8 @@ struct OBJ_REFR
 static_assert(sizeof(OBJ_REFR) == 0x20, "OBJ_REFR size");
 
 struct REFR_LIGHT;
+struct MapMarkerData;
+class ObjectRefHandle;
 
 class ExtraDataList
 {
@@ -214,6 +219,9 @@ public:
 
     bool IsSpecialKind();        // callee at 0x2f51b0
     bool IsUsableLight() const;  // callee at 0x2f5210
+
+    MapMarkerData*  GetMapMarkerData();  // callee at 0x301120
+    ObjectRefHandle CreateRefHandle();   // callee at 0x2f60c0
 
     void Function2e7860(bool a_option);  // callee at 0x2e7860
     void Function2e7930(bool a_option);  // callee at 0x2e7930
