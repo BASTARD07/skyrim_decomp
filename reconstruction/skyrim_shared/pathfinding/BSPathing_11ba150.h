@@ -176,12 +176,8 @@ private:
     }
 
     // The last holder deletes the array.
-    void Release(BSPathingAvoidNodeArray* a_nodes)  // also at 0x4ee980
-    {
-        if (a_nodes && a_nodes->DecRef() == 0) {
-            delete a_nodes;
-        }
-    }
+    // Declared only: the image calls it out of line, here and in the units that expand the destructor of the filters.
+    void Release(BSPathingAvoidNodeArray* a_nodes);  // callee at 0x4ee980
 
     BSPathingAvoidNodeArray* nodes;  // 00
 };

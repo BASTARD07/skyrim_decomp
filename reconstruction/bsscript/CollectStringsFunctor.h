@@ -4,6 +4,8 @@
 // BSScript, UnlinkedTypes, InstructionStream, InstructionFunctor, CollectStringsFunctor: EXE_RTTI
 // InstructionStream: EXE_RTTI STANDIN; the scope of the functor class and the function that shows the instructions to it; its data members are not declared
 // Visit, Argument, Argument::kind, Argument::unk08, Kind, kName, kText, CollectedText, Function14a2140, Function14a2180, StringCollector, Function14ab270, Function14ab2b0, collector, a_argument, a_out, a_text: GUESS(low)
+// instructionCount: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); as in the merged unmapped/support/Owner14d85d0_14d85d0.h
+// unk00: GUESS(low)
 // InternString: CRASHLOGGER_PDB(59818@2026.10.24); a function of WritableStringTable there, which is the class that StringCollector stands for
 // VisitInstruction, ForEachInstruction, a_opcode, a_argCount: from unmapped/support/Owner14d85d0_14d85d0.h, labelled there; its Owner14d85d0 and InstructionVisitor14d85d0 are InstructionStream and InstructionFunctor here
 // a_functor, a_collector: GUESS(low)
@@ -67,6 +69,9 @@ namespace BSScript
 
             // Shows every instruction to the functor, and then its arguments.
             void ForEachInstruction(InstructionFunctor& a_functor) const;  // external: 0x14d85d0
+
+            std::uint64_t unk00;             // 00
+            std::uint32_t instructionCount;  // 08
         };
 
         // Collects the strings that the instructions use.

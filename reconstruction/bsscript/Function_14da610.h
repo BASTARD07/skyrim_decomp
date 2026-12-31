@@ -7,6 +7,7 @@
 // CollectStrings, StringArray, unk12, unk1C, a_collector: GUESS(low); the first after the name of the functor class that it uses
 // BSTArray, BSScrapArrayAllocator: from bscore/BSTArray_ce0a20.h, labelled there
 // BSScript, UnlinkedTypes, InstructionStream, CollectStringsFunctor, StringCollector, CollectedText, BSFixedString: from bsscript/CollectStringsFunctor.h, labelled there
+// Function::Save, a_table, a_storage, WritableStringTable, BSStorage: labelled in bsscript/Function_14da7d0.h and bscore/BSStorage.h
 #pragma once
 
 #include <cstddef>
@@ -15,8 +16,12 @@
 #include "bscore/BSTArray_ce0a20.h"
 #include "bsscript/CollectStringsFunctor.h"
 
+class BSStorage;
+
 namespace BSScript
 {
+    class WritableStringTable;
+
     namespace UnlinkedTypes
     {
         // A function of a script as its file holds it, before the types in it are looked up. Partial view: the instructions go on after it.
@@ -27,6 +32,8 @@ namespace BSScript
 
             // Hands every string that the function uses to the collector.
             void CollectStrings(StringCollector* a_collector);  // compared: 0x14da610
+            // Writes the function to a save; false when the storage fails.
+            bool Save(const WritableStringTable& a_table, BSStorage& a_storage);  // compared: 0x14da7d0
 
             BSFixedString     returnTypeName;      // 00
             BSFixedString     docString;           // 08

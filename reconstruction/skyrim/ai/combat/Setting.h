@@ -45,6 +45,7 @@ extern Setting fCombatFlankingStalkRange;  // data at 0x20a2330
 extern Setting fCombatTargetLocationRepositionAngleMult;  // data at 0x20a2408
 extern Setting fCombatCoverWaitLookOffsetDistance;  // data at 0x20a2690
 extern Setting fCombatCoverAttackMaxWaitTime;  // data at 0x20a26f0
+extern Setting fCombatDiveBombOffsetPercent;  // data at 0x20a2750
 extern Setting fCombatOrbitDistance;  // data at 0x20a2768
 extern Setting fCombatFlyingAttackTargetDistanceThreshold;  // data at 0x20a29f0
 extern Setting fCombatMagicDefaultLongDuration;  // data at 0x20a2a20

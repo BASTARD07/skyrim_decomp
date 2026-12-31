@@ -16,6 +16,8 @@
 // Unk01, Unk02, Unk03, Unk04, Unk05, Unk06, Unk07, Unk09, Unk0A, Unk0B, Unk0C, Unk0D, Unk0E, Unk0F, Unk10, Unk11, Unk12, Unk13, Unk14, Unk16, Unk17, Unk18, Unk19, Unk1A, Unk1B, Unk1C, Unk1D, Unk1E, Unk1F, Unk20, Unk21, Unk22, Unk23, Unk24, Unk25, Unk26, Unk27, Unk28, Unk29, Unk2A, Unk2B, Unk2C, Unk2D, Unk2E, Unk2F, Unk30, Unk31, Unk32, Unk33, Unk34, Unk35, Unk36, Unk37, Unk38, Unk39, Unk3A, Unk3B, Unk3C, Unk3D, Unk3E, Unk3F, Unk40, Unk41, Unk42, Unk43, Unk44, Unk45, Unk46: GUESS(low)
 // x, y, data, matPerspective, matView, matWorld, matrix3D, matrix, parent, screenToWorld, mousePosition, drag, character, lockCenter, bound, boundLeft, boundTop, boundRight, boundBottom, offset: GUESS(low)
 // unk00, unk000, unk08, unk38, unk138, unk9D0, a_other, a_value, a_out, a_point, a_member, a_opcodeFlags, a_checkParents, a_inherit: GUESS(low)
+// CornerPoint_d321a0, DisplayObjectBase::Functiond34340, DisplayObjectBase::Functiond34090, GMatrix3D::MultiplyMatrix, GMatrix3D::Append, a_first, a_second, a_corners, a_transform, a_flag, a_world, unk008: GUESS(low)
+// GFxMovieView: from bsscaleform/GFxMovieView_907130.h, labelled there
 // GASValue: from thirdparty/scaleform/GASFnCall_d0c840.h, labelled there
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1421e0000_7_gs.cpp:675 resembles DisplayObjectBase::GetWorldMatrix (found by the similarity check after the draft; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_14225c9f0.cpp:1281 resembles DisplayObjectBase::GetWorldMatrix (found by the similarity check after the draft; nothing was adapted from it; CC0-1.0)
@@ -25,6 +27,7 @@
 #include <cstddef>
 #include <cstdint>
 
+#include "../../bsscaleform/GFxMovieView_907130.h"
 #include "GASFnCall_d0c840.h"
 
 // A place in the plane.
@@ -42,6 +45,13 @@ struct Point_d321a0
         return *this;
     }
 
+    float x;  // 00
+    float y;  // 04
+};
+
+// A point of a corner of a character, in the clip space or on the visible frame.
+struct CornerPoint_d321a0
+{
     float x;  // 00
     float y;  // 04
 };
@@ -76,6 +86,15 @@ class GMatrix3D
 {
 public:
     GMatrix3D();  // callee at 0xd02350
+
+    void MultiplyMatrix(const GMatrix3D& a_first, const GMatrix3D& a_second);  // callee at 0xd015b0
+
+    // Multiplies this matrix, from a copy, by another one.
+    void Append(const GMatrix3D& a_other)
+    {
+        const GMatrix3D copy = *this;
+        MultiplyMatrix(copy, a_other);
+    }
 
     float data[4][4];  // 00
 };
@@ -117,10 +136,10 @@ struct DragState_d321a0
 };
 
 // The movie, up to the state of the drag.
-class GFxMovieRoot
+class GFxMovieRoot : public GFxMovieView
 {
 public:
-    std::uint8_t         unk000[0x100];    // 0000
+    std::uint8_t         unk008[0xF8];     // 0008
     const GMatrix3D*     perspective3D;    // 0100
     const GMatrix3D*     view3D;           // 0108
     ScreenToWorld screenToWorld;    // 0110
@@ -151,8 +170,8 @@ public:
     virtual void Unk0B();  // 0B
     virtual void Unk0C();  // 0C
     virtual void Unk0D();  // 0D
-    virtual void Unk0E();  // 0E
-    virtual void Unk0F();  // 0F
+    virtual void Unk0E(CornerPoint_d321a0* a_corners, const GMatrix3D& a_transform, bool a_flag);  // 0E
+    virtual GRectF Unk0F(const GMatrix3D& a_transform, bool a_flag);  // 0F
     virtual void Unk10();  // 10
     virtual void Unk11();  // 11
     virtual void Unk12();  // 12
@@ -188,6 +207,8 @@ public:
     virtual void Unk30();  // 30
 
     bool HasMatrix3D(bool a_checkParents);                             // callee at 0xd35f00
+    void Functiond34340(CornerPoint_d321a0* a_corners, const GMatrix3D* a_world);  // compared: 0xd34340
+    GRectF Functiond34090(const GMatrix3D* a_world);                               // compared: 0xd34090
     void GetWorldMatrix3D(GMatrix3D* a_out) const;                     // callee at 0xd35810
 
     // Writes the matrix composed down the parent chain.
