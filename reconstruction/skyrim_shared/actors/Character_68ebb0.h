@@ -1,12 +1,10 @@
-// Source exposure: mixed (community headers, CrashLogger PDB names and the pinned image listing).
+// Source exposure: mixed (community headers; the pinned image listing).
 // Code origin: original, from the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Character, AIProcess, currentProcess: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// Character::Function68ebb0, AIProcess::Function6f60e0, Function242a60, Function242bf0, Function246fe0, Handle246fe0: STANDIN GUESS(low)
+// Character::Function68ebb0, AIProcess::Function6f60e0, Function242a60, Function242bf0, Function246fe0, Handle246fe0, unk00: STANDIN GUESS(low)
 #pragma once
 
-#include "AIProcess_66fc60.h"
-#include "Character_674d70.h"
 #include <cstddef>
 #include <cstdint>
 
@@ -26,4 +24,18 @@ struct Handle246fe0
     void* object;  // 00
 };
 
+class AIProcess
+{
+public:
+    void Function6f60e0(void** a_arg);
+};
+
+class Character
+{
+public:
+    void Function68ebb0(void* a_object, bool a_flag);
+
+    std::uint8_t unk00[0xF8];  // 00
+    AIProcess* currentProcess;  // F8
+};
 static_assert(offsetof(Character, currentProcess) == 0xF8, "currentProcess offset");

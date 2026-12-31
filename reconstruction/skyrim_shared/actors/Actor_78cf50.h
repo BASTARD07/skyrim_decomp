@@ -4,7 +4,7 @@
 // Actor: STANDIN GUESS(low); for the draft of this unit
 // Function78cf50, Function2e6710, Function1573e0, Lock, Unlock, SpinLock, SubObject, RefObject, SmartPtr: GUESS(low)
 // flags204, sub, value14, refs, Run: GUESS(low)
-// SpinLock::owningThread, SpinLock::lockCount: GUESS(low); the two words of BSSpinLock in bscore/BSSpinLock.h, whose Unlock is inline while this one is called
+// SpinLock::owningThread, SpinLock::lockCount: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); names from bscore/BSSpinLock.h. That this lock has the same two words is inferred: its Unlock is called, the one there is inline.
 // Actor: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // Actor::Function6d2f90, Actor::Function6d3120, Actor::Function6d31f0, GetValue, Query, GetBit15: GUESS(low)
 #pragma once
