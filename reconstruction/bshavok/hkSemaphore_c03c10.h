@@ -1,4 +1,4 @@
-// Source exposure: mixed (pinned image listing; CrashLogger PDB names; FO4 layout hint).
+// Source exposure: mixed (pinned image listing; CrashLogger PDB names; a member name from the Fallout 4 symbol file, fo4-pdb; FO4 layout hint).
 // Code origin: original, from the pinned image listing; names from the CrashLogger PDB.
 // hkSemaphore::acquire: CRASHLOGGER_PDB(59818@2026.10.24)
 // hkSemaphore::release: as in the merged hkSemaphore_c03c30.h
