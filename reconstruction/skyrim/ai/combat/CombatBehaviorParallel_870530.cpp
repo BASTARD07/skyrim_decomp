@@ -2,7 +2,7 @@
 // Code origin: adapted from CombatBehaviorParallel::Update in CombatBehaviorParallel_870380.cpp, following momusdigital/f4_decomp@ac7151ed (CC0-1.0).
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // 0x870530 CombatBehaviorParallel::Abort
-// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1410c0000_4_o2.cpp:294 (CC0-1.0), through CombatBehaviorParallel_870380.cpp
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1410c0000_4_o2.cpp:294
 // Adapted bodies: CombatBehaviorParallel::Abort uses the thread walks from CombatBehaviorParallel::Update without the failure and wait policy checks.
 #include "CombatBehaviorParallel_870530.h"
 

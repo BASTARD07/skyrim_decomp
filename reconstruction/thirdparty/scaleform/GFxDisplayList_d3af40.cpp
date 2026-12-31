@@ -1,5 +1,5 @@
 // Source exposure: mixed (community headers and CrashLogger names through the included headers; the pinned image listing).
-// Code origin: original reconstruction with the search from the merged RemoveAtDepth
+// Code origin: written from the pinned image listing; the search is adapted from the merged RemoveAtDepth.
 // SPDX-License-Identifier: CC0-1.0
 // 0xd3af40 GFxDisplayList::MarkAtDepth
 // Adapted bodies: resource search from DisplayListView_d3b3c0::RemoveAtDepth in unmapped/support/DisplayListView_d3b3c0.cpp (CC0-1.0)

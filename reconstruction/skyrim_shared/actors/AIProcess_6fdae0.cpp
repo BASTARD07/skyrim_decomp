@@ -1,11 +1,12 @@
 // Source exposure: mixed (community headers, CrashLogger PDB names, the Fallout 4, Fallout 3, New Vegas and private Fallout 4 siblings through the included headers, the pinned image listing).
-// Code origin: original, with the spell filters and list cleanup of the existing actor and leveled spell units
+// Code origin: the walk over the leveled spells is written from the pinned image listing; the spell filters and the list cleanup are adapted from the cited sibling bodies.
 // SPDX-License-Identifier: CC0-1.0
 // 0x6fdae0 AIProcess::GetLeveledSpells
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
-// Adapted bodies: the spell checks follow Actor_6d4650.cpp (momusdigital/f4_decomp@ac7151ed, CC0-1.0) and the list cleanup follows TESLevSpell_272cb0.cpp (momusdigital/f4_decomp@ac7151ed and momusdigital/fnv_decomp@2b07cb3e, CC0-1.0)
-// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140310000_e_o2.cpp:247 through TESLevSpell_272cb0.cpp
-// Sibling source: momusdigital/fnv_decomp@2b07cb3e src/fallout_shared/teslevspell.cpp:281 through TESLevSpell_272cb0.cpp
+// Adapted bodies: the spell checks follow the first file below, as in Actor_6d4650.cpp, and the list cleanup follows the other two, as in TESLevSpell_272cb0.cpp (CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_140e110f0.cpp:200
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140310000_e_o2.cpp:247
+// Sibling source: momusdigital/fnv_decomp@2b07cb3e src/fallout_shared/teslevspell.cpp:281
 #include "AIProcess_6fdae0.h"
 
 // Cache the actor's leveled spells, skipping abilities and optionally diseases.

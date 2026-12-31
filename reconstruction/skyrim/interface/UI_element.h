@@ -135,3 +135,13 @@ static_assert(offsetof(UI_element, bounds) == 0x0C, "UI_element::bounds");
 static_assert(offsetof(UI_element, owner) == 0x20, "UI_element::owner");
 static_assert(offsetof(UI_element, children) == 0x38, "UI_element::children");
 static_assert(sizeof(UI_element) == 0x58, "UI_element size");
+
+// Read the incoming edges together before updating the element's rectangle.
+inline void UI_element::SetBounds(const UIRect& a_bounds)
+{
+    const float left = a_bounds.left;
+    const float top = a_bounds.top;
+    const float right = a_bounds.right;
+    const float bottom = a_bounds.bottom;
+    bounds.Set(left, top, right, bottom);
+}

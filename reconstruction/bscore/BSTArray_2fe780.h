@@ -1,5 +1,5 @@
 // Source exposure: mixed (the pinned image listing; through the included header: sibling game-code names and bodies, 2013 map names, type information of the image, CrashLogger PDB names, community headers).
-// Code origin: original; the array and its functions come from the included header.
+// Code origin: an instantiation of the shared array; its functions stand in the included header and are credited there.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // BSTArray, BSTArray::Remove, BSTArrayIterator, BSTSmallArrayHeapAllocator, iSize: from bscore/BSTArray_ce0a20.h, labelled there
 // SmallArray_2fe780: GUESS(low); see the comment at the type

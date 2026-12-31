@@ -1,5 +1,5 @@
 // Source exposure: mixed (the pinned image listing, community declarations and the public Fallout 4 sibling through the shared manager).
-// Code origin: original reconstruction using the shared manager and the notification loop from the adjacent manager method.
+// Code origin: written from the pinned image listing with the shared manager; the notification loop is adapted from the adjacent manager method.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-reconstruction.json
 // 0xbc1600 BSAnimationGraphManager::NotifyAnimationGraph

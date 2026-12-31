@@ -1,8 +1,8 @@
 // Source exposure: mixed (community headers; names from momusdigital/f4_decomp@ac7151ed (CC0-1.0) through the text parameters; the pinned image listing).
-// Code origin: original; the listing and community declarations only
+// Code origin: written from the pinned image listing and the community declarations.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // 0x1608200 UI_Text2::Function1608200
-// Adapted bodies: UIShapeRef::operator= through UI_Text.h, from CharmedBaryon/CommonLibSSE-NG@b93280e include/RE/G/GPtr.h:110 (MIT)
+// Adapted bodies: none in this file; UIShapeRef::operator=, which the function uses, stands in UI_Text.h and is credited there (CharmedBaryon/CommonLibSSE-NG@b93280e include/RE/G/GPtr.h:110, MIT)
 #include "UI_Text2_1608200.h"
 
 // Translate both edges by each enclosing element's origin.

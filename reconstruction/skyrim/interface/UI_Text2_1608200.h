@@ -1,5 +1,5 @@
 // Source exposure: mixed (community headers; names from momusdigital/f4_decomp@ac7151ed (CC0-1.0) through the text parameters; the pinned image listing).
-// Code origin: original; the listing and community declarations only
+// Code origin: written from the pinned image listing and the community declarations.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // UI_Text2, Function1608200, label, altLabel, style, useAltLabel, holderD0, shape: from skyrim/interface/UI_Text2.h, labelled there
 // UI_element, bounds, parent: from skyrim/interface/UI_element.h, labelled there

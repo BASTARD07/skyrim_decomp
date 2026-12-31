@@ -1,5 +1,5 @@
 // Source exposure: mixed (community headers and Fallout 4 sibling names through the included headers; the pinned image listing).
-// Code origin: original save logic from the pinned image, with the table walk from the merged SavedTable.
+// Code origin: the saving of one entry is written from the pinned image listing; the walk over the table is adapted from the cited sibling bodies.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // KindB9c1e60, Table9c1e60, SaveVisitor9c1e60, Visit, a_visitor, saved, storage: from CallbackMgr9c1e60.h, labelled there
 // Obj9cde40, Function9cf350, entries: from Obj9cde40.h, labelled there

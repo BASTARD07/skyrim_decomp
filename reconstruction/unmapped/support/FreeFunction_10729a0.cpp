@@ -1,5 +1,5 @@
 // Source exposure: mixed (the pinned image listing, community headers and the Fallout 3, New Vegas and Fallout 4 siblings through the included headers).
-// Code origin: original reconstruction using the shared hash table and counted pointer.
+// Code origin: the lookup by name is written from the pinned image listing; HashKey is adapted from the cited sibling body.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-reconstruction.json
 // 0x10729a0 HasNamedObject_10729a0

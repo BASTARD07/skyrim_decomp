@@ -1,5 +1,5 @@
 // Source exposure: mixed (the pinned image listing; the public Fallout 4 sibling decompilation; the sources of the included headers).
-// Code origin: original declarations; slots and callees come from the pinned image listing.
+// Code origin: the declarations are written from the pinned image listing, their slots and callees included.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // HashMapTable, HashMapTable::ForEach, a_functor: from bscore/BSTHashMap_3d5c70.h, labelled there
 // NavMeshObstacleManager, IDebugText, Print, DebugTextPrinterFunctor, BSNavmeshReferenceObstacleArray, ObstacleA, Navmeshes, GetNavMeshID, TESForm, GetFormEditorID, GetFormID, auiFormID, arspArray, text: from NavMeshObstacleManager_4ca3e0.h, labelled there

@@ -70,12 +70,6 @@ template <class T>
 class AttachedReference
 {
 public:
-    // Takes one more reference to an object that is known by a plain pointer.
-    explicit AttachedReference(T* apObject) : pObject(apObject)
-    {
-        Attach(apObject);
-    }
-
     // Takes one more reference to the other pointer's object.
     AttachedReference(const AttachedReference& arOther) : pObject(arOther.pObject)
     {

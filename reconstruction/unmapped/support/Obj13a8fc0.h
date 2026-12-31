@@ -30,6 +30,7 @@ static_assert(offsetof(Base13a8fc0, source) == 0x158, "Base13a8fc0::source offse
 static_assert(sizeof(Base13a8fc0) == 0x198, "Base13a8fc0 size");
 
 // Derived composite operation that publishes its job status word, detaches from its peer, and releases two owned handles on destruction.
+// Its own versions of the functions that the base leaves open are not declared yet, so the class counts as abstract here.
 class Obj13a8fc0 : public Base13a8fc0
 {
 public:

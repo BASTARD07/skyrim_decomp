@@ -1,9 +1,10 @@
 // Source exposure: mixed (community headers, CrashLogger PDB names, the public Fallout 4 sibling through the movement units and the pinned image listing).
-// Code origin: original selection logic; the path update follows MovementPathManagerArbiter::RestartPath
+// Code origin: the selection is written from the pinned image listing; the path update is adapted from the cited sibling body.
 // SPDX-License-Identifier: CC0-1.0
 // 0x11d4c30 Chooser_11d4880::Function11d4c30
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
-// Adapted bodies: path update from momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1424f0000_f_f4.cpp:416 (CC0-1.0) through MovementPathManagerArbiter_11d3c00.cpp
+// Adapted bodies: the path update follows the file below (CC0-1.0), in the form it has in MovementPathManagerArbiter::RestartPath in MovementPathManagerArbiter_11d3c00.cpp
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1424f0000_f_f4.cpp:416
 #include "Chooser_11d4880_11d4c30.h"
 
 // Acts on the selected path proposal and tells the caller when to mark completed proposals.

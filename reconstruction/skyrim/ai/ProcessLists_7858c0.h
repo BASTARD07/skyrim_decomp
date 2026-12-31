@@ -4,10 +4,9 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140f00000_e_f4.cpp:543
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e src/fallout/ai/processlists.cpp:3827 (ProcessLists::StopAllActorsInDialog of an earlier game, the same steps)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140f00000_e_f5.cpp:123 (ProcessLists::DistanceListCompareFn)
-// BSTSmallArray: from bscore/BSTArray_ce0980.h; Actor: from skyrim_shared/refs/TESObjectREFR_2f60c0.h; labelled there
 // ProcessLists, ProcessLists::highActorHandles: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial view, highActorHandles at 0x30 as in RE/P/ProcessLists.h
 // StopAllActorsInDialog, DistanceListCompareFn, ahCompare1, ahCompare2, RemoveReferenceMuzzleFlash, ReferDestructorNullOut, NullOutTargetRef, NullOutActorInCrimeList: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
-// CollectLandingAvoidActors, a_actors, g_processLists219e570, a_reference, a_destroying, unk00: GUESS(low); the global named as in other merged units
+// g_processLists219e570, a_reference, a_destroying, unk00: GUESS(low); the global named as in other merged units
 #pragma once
 
 #include <cstddef>
@@ -21,7 +20,6 @@
 class ProcessLists
 {
 public:
-    void                CollectLandingAvoidActors(BSTSmallArray<Actor*, 128>& a_actors);  // compared: 0x8aef80
     void                RemoveReferenceMuzzleFlash(TESObjectREFR* a_reference);                                // callee at 0x784960
     void                ReferDestructorNullOut(TESObjectREFR* a_reference);                                    // callee at 0x780240
     void                NullOutTargetRef(TESObjectREFR* a_reference, bool a_destroying);                      // callee at 0x77efb0

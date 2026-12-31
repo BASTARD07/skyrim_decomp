@@ -1,5 +1,5 @@
 // Source exposure: mixed (the pinned image listing, community declarations and the public Fallout 4 sibling through the shared manager).
-// Code origin: original reconstruction using the shared manager and the notification loop from the adjacent manager method.
+// Code origin: written from the pinned image listing with the shared manager; the notification loop is adapted from the adjacent manager method.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // BSAnimationGraphManager, DependentManager, GetManager, dependentManagers, graphs, updateLock, dependentManagerLock: from gamebryo/nianimation/BSAnimationGraphManager_bc2bb0.h, labelled there
 // BShkbAnimationGraph, BShkbAnimationGraph::NotifyAnimationGraph: from gamebryo/nianimation/BShkbAnimationGraph_bd3b40.h, labelled there

@@ -5,16 +5,6 @@
 // Adapted bodies: none
 #include "UI_Button3_15f1800.h"
 
-// Read the incoming edges together before updating the element's rectangle.
-inline void UI_element::SetBounds(const UIRect& a_bounds)
-{
-    const float left = a_bounds.left;
-    const float top = a_bounds.top;
-    const float right = a_bounds.right;
-    const float bottom = a_bounds.bottom;
-    bounds.Set(left, top, right, bottom);
-}
-
 // Fits the label inside the button with its left inset and equal top and bottom margins.
 void UI_Button3::SetBounds(const UIRect& a_bounds)
 {

@@ -1,5 +1,5 @@
 // Source exposure: mixed (the pinned image listing and community and symbol declarations through the included headers).
-// Code origin: original collector using the shared load heap and array.
+// Code origin: the collector is written from the pinned image listing with the shared load heap and array; the .cpp names the adapted body.
 // SPDX-License-Identifier: CC0-1.0
 // LoadHeapbeba00, Loadbeba00, RemoveFinished, SwapItems, DestroyItems, a_collector, holder, items, priority, size, count: from LoadHeapbeba00_beba00.h, labelled there
 // Recordbebc80, Functionbe9b10: from FreeFunction_bebc80.h, labelled there
