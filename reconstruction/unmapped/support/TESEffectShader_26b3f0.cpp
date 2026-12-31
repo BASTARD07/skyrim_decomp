@@ -1,4 +1,4 @@
-// Source exposure: mixed (FNV sibling; the pinned image listing; community declarations; the sources of the included bscore/AutoMemContext.h, bscore/AutoScrapBuffer_117f070.h, unmapped/support/FreeFunction_26d190.h, unmapped/support/Obj26d2a0.h, skyrim_shared/forms/EffectShaderData_26ad90.h, skyrim_shared/forms/TESForm_262b20.h and skyrim_shared/forms/TESFile_262b20.h, CrashLogger PDB names, FO4 PDB names, run-time type information and sibling symbol names among them, labelled there).
+// Source exposure: mixed (FNV sibling; the pinned image listing; community declarations; the sources of the included bscore/AutoMemContext.h, bscore/AutoScrapBuffer_117f070.h, unmapped/support/FreeFunction_26d190.h, unmapped/support/Obj26d2a0.h, skyrim_shared/forms/EffectShaderData_26ad90.h, skyrim_shared/forms/TESForm_262b20.h, skyrim_shared/forms/TESFile_262b20.h and skyrim_shared/forms/TESFullName_3c8410.h, CrashLogger PDB names, FO4 PDB names, run-time type information and sibling symbol names among them, labelled there).
 // Code origin: original reconstruction from the pinned image listing; names as labelled in the header.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Adapted bodies: none
@@ -57,19 +57,19 @@ bool TESEffectShader::Load(TESFile* a_file)
             }
             break;
         case kICON:
-            fillTexture.ReadTextureData(a_file);
+            TESTexture::ReadTextureData(&fillTexture, a_file);
             break;
         case kICO2:
-            particleShaderTexture.ReadTextureData(a_file);
+            TESTexture::ReadTextureData(&particleShaderTexture, a_file);
             break;
         case kNAM7:
-            holesTexture.ReadTextureData(a_file);
+            TESTexture::ReadTextureData(&holesTexture, a_file);
             break;
         case kNAM8:
-            membranePaletteTexture.ReadTextureData(a_file);
+            TESTexture::ReadTextureData(&membranePaletteTexture, a_file);
             break;
         case kNAM9:
-            particlePaletteTexture.ReadTextureData(a_file);
+            TESTexture::ReadTextureData(&particlePaletteTexture, a_file);
             break;
         case kOBND:
             LoadObjectBound(a_file);
