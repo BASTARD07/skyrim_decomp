@@ -5,7 +5,7 @@
 // ConsoleFunctions::ExtractMod: CRASHLOGGER_PDB(59818@2026.10.24); CrashLogger name without its old-build address suffix
 // SCRIPT_PARAMETER, ScriptData, ScriptLocals, TESObjectREFR: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the parameter types of SCRIPT_FUNCTION::Execute_t (RE/S/SCRIPT_FUNCTION.h)
 // a_paramInfo, a_scriptData, a_thisObj, a_containingObj, a_scriptObj, a_locals, a_opcodeOffsetPtr: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the parameter names of Script::ParseParameters there
-// Script, Script::ParseParameters: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) OBSERVED; the script-data pointer follows CommonLibSSE-NG
+// Script, Script::ParseParameters: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) OBSERVED; declared as in the merged unit bsscript/ConsoleFunctions_37fdb0.h
 // FixedString260, FixedString260::Format, FixedString260::c_str, buffer, data, size, capacity, a_format: GUESS(low) STANDIN; declared as in the merged unit bsscript/ConsoleFunctions_37fdb0.h
 // BSString: from bscore/BSString_60b4f0.h, labelled there
 // BSGameDataSystemUtility: EXE_RTTI STANDIN; the members up to the one this command reads, as in the merged unit skyrim_shared/saveload/BGSSaveLoadManager_6273f0.h
@@ -17,13 +17,15 @@
 // kNameSize, modName, directory, manifestPath, scriptPath, folder, system: GUESS(low)
 #pragma once
 
-#include "ConsoleFunctions.h"
-#include "GameFunctions_36abf0.h"
-
 #include <cstddef>
 #include <cstdint>
 
 #include "bscore/BSString_60b4f0.h"
+
+struct SCRIPT_PARAMETER;
+class ScriptData;
+class ScriptLocals;
+class TESObjectREFR;
 
 // A string held in its own fixed buffer.
 struct FixedString260
@@ -38,7 +40,8 @@ struct FixedString260
         data = nullptr;
     }
 
-    void Format(const char* a_format, ...);  // compared callee: 0x1c9390
+    // noexcept: as the merged bsscript/ConsoleFunctions_37fdb0.h declares it (a formatter that cannot throw).
+    void Format(const char* a_format, ...) noexcept;  // compared callee: 0x1c9390
 
     // Returns the text, or the empty text when there is none.
     const char* c_str() const { return data ? data : g_emptyText1b58020; }
@@ -85,3 +88,19 @@ extern const char* g_text20b4760;
 extern const char  g_format1843290[];
 extern const char  g_format1843298[];
 extern const char  g_format18432b0[];
+
+class Script
+{
+public:
+    static bool ParseParameters(const SCRIPT_PARAMETER* a_paramInfo, ScriptData* a_scriptData, std::uint32_t& a_opcodeOffsetPtr,
+                                TESObjectREFR* a_thisObj, TESObjectREFR* a_containingObj, Script* a_scriptObj,
+                                ScriptLocals* a_locals, ...);  // compared callee: 0x344ca0
+};
+
+class ConsoleFunctions
+{
+public:
+    static bool ExtractMod(const SCRIPT_PARAMETER* a_paramInfo, ScriptData* a_scriptData, TESObjectREFR* a_thisObj,
+                           TESObjectREFR* a_containingObj, Script* a_scriptObj, ScriptLocals* a_locals, double&,
+                           std::uint32_t& a_opcodeOffsetPtr);  // compared: 0x37fa50
+};

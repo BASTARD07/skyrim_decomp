@@ -1,5 +1,5 @@
 // Source exposure: mixed (community declarations and names; CrashLogger PDB names; the executable's run-time type information; names from a 2013 linker map and a Fallout 4 symbol file; sibling f4_decomp names; a sibling body of f3_decomp through bscore/AutoMemContext.h; the pinned image listing).
-// Code origin: the handler follows the pinned image listing; the adapted AutoMemContext bodies are in bscore/AutoMemContext.h; names as labelled below
+// Code origin: original reconstruction from the pinned image listing; the allocation guard is in bscore/AutoMemContext.h, which credits it; names as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // ConsoleFunctions::RefreshINI: CRASHLOGGER_PDB(59818@2026.10.24); CrashLogger names it ConsoleFunc::handler::RefreshINI
 // INISettingCollection::~INISettingCollection, INISettingCollection::OpenHandle, INISettingCollection::CloseHandle, INISettingCollection::subKey: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
