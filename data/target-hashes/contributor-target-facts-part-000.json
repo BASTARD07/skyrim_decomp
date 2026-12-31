@@ -2503,16 +2503,6 @@
     "size": 158
    }
   },
-  "0x1f4500": {
-   "crashlogger": {
-    "class": "BGSAnimSoundStateManager",
-    "convention": "thiscall",
-    "label": "CRASHLOGGER_PDB(59818@2026.10.24)",
-    "name": "BGSAnimSoundStateManager::~BGSAnimSoundStateManager",
-    "prototype": "void (BGSAnimSoundStateManager*)",
-    "size": 501
-   }
-  },
   "0x1f4700": {
    "crashlogger": {
     "class": "BGSAnimSoundStateManager",
@@ -2700,13 +2690,6 @@
    "crashlogger": {
     "label": "CRASHLOGGER_PDB(59818@2026.10.24)",
     "size": 208
-   }
-  },
-  "0x202650": {
-   "crashlogger": {
-    "label": "CRASHLOGGER_PDB(59818@2026.10.24)",
-    "name": "IsEligibleAttachNode",
-    "size": 509
    }
   },
   "0x203230": {
@@ -9540,6 +9523,18 @@
    "crashlogger": {
     "label": "CRASHLOGGER_PDB(59818@2026.10.24)",
     "size": 153
+   }
+  },
+  "0x44bf20": {
+   "crashlogger": {
+    "label": "CRASHLOGGER_PDB(59818@2026.10.24)",
+    "size": 524
+   }
+  },
+  "0x44c1c0": {
+   "crashlogger": {
+    "label": "CRASHLOGGER_PDB(59818@2026.10.24)",
+    "size": 152
    }
   },
   "0x46a0": {

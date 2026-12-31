@@ -127,7 +127,7 @@ milestone coordinator and reviewer contact.
 
 1. **Claim per class.** Run `./sr claim --class <ClassName> --skip-conflicts` for the classes you start. Each class belongs
    to one workstream (the tables below); do not claim another workstream's class without a comment on its task issue.
-   A claim lapses after 24 hours without activity and anyone may take it over, so keep a PR or comment moving.
+   A claim lapses after 24 hours without activity (from January 2, 2027: 24 hours after it was opened) and anyone may take it over.
 2. **General rounds skip claimed classes.** `./sr next`, `claim --skip-conflicts` and the project's own queue read the same
    claim issues, so a claimed function is not offered to anyone else. Claims are advisory, not locks; staying inside
    your own classes is what avoids duplicated work.
@@ -145,7 +145,7 @@ The PR bot refreshes this block and the tracking and task issue bodies during ho
 
 <!-- inventory:start -->
 
-Build `sse-steam-1-7-104`. The published queue lists 18868 of 18868 ready functions. Matched functions come from `data/progress.json`, and functions under 189 open claim issues are counted as claimed.
+Build `sse-steam-1-7-104`. The published queue lists 18868 of 18868 ready functions. Matched functions come from `data/progress.json`, and functions under 191 open claim issues are counted as claimed.
 
 | Workstream | Known | Matched | Matched % | Claimed | Ready | Waiting | Unlisted | Open bytes |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|
