@@ -1,21 +1,14 @@
-// Source exposure: mixed (pinned image and cited public declarations).
+// Source exposure: mixed (CrashLogger PDB names through gamebryo/nimain/NiPoint3_edbd10.h; pinned image and cited public declarations).
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Code origin: partial spline value and parameter layout follows the pinned accesses.
 // NiBSplinePoint3Interpolator: EXE_RTTI
 // LoadBinary, SaveBinary, IsEqual: COMMUNITY(meh321/AddressLibraryDatabase@0379cb6, permission)
 // CopyMembers, GetChannelPosed, GetChannelHandle, SetChannelHandle, value, channelHandle: GUESS(low)
+// NiPoint3, x, y, z: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 #pragma once
 
 #include "NiBSplineInterpolator.h"
-
-// NiPoint3, x, y, z: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-class NiPoint3
-{
-public:
-    float x;
-    float y;
-    float z;
-};
+#include "../nimain/NiPoint3_edbd10.h"
 
 class NiBSplinePoint3Interpolator : public NiBSplineInterpolator
 {

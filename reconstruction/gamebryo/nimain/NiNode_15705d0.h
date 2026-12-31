@@ -13,13 +13,11 @@
 #include <cstddef>
 #include <cstdint>
 
-class NiPoint3
-{
-public:
-    float x;  // 0
-    float y;  // 4
-    float z;  // 8
-};
+#include "NiPoint3_edbd10.h"
+
+static_assert(offsetof(NiPoint3, x) == 0, "NiPoint3::x offset");
+static_assert(offsetof(NiPoint3, y) == 4, "NiPoint3::y offset");
+static_assert(offsetof(NiPoint3, z) == 8, "NiPoint3::z offset");
 
 extern const NiPoint3 g_niPointZero;  // 0x331c458
 

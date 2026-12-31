@@ -1,5 +1,7 @@
 // Source exposure: mixed (names and declarations from community headers; the listing of the pinned
 // image).
+// Code origin: original reconstruction from the pinned image and community declarations.
+// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Adapted bodies: none.
 // 0xfd2da0 BSXFlags::CreateClone
 // 0xfd2de0 BSXFlags::RegisterStreamables

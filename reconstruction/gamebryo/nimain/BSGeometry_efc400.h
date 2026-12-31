@@ -1,29 +1,22 @@
-// Source exposure: mixed (community declarations; CrashLogger PDB names; the pinned image listing).
+// Source exposure: mixed (CrashLogger PDB layout and community declarations through bssystem/NiBinaryStream.h; community declarations; CrashLogger PDB names; the pinned image listing).
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Code origin: original reconstruction from pinned-image observations and community headers.
 // BSGeometry, BSGeometry::~BSGeometry, BSGeometry::GetRTTI, BSGeometry::AsGeometry, BSGeometry::LoadBinary, BSGeometry::LinkObject, BSGeometry::RegisterStreamables, BSGeometry::SaveBinary, BSGeometry::IsEqual, BSGeometry::ProcessClone, BSGeometry::PostLinkObject, BSGeometry::AttachProperty, BSGeometry::SetSelectiveUpdateFlags, BSGeometry::UpdateDownwardPass, BSGeometry::UpdateSelectedDownwardPass, BSGeometry::UpdateRigidDownwardPass, BSGeometry::UpdateWorldBound, BSGeometry::OnVisible, BSGeometry::AsMultiIndexTriShape, BSGeometry::AsSkinnedDecalTriShape, BSGeometry::Unk_37, NiBinaryStream, NiStream, NiStream::SaveLinkID, NiStream::oStr, NiStream::Unk_07, NiBound, NiProperty, NiSkinInstance, modelBound, skinInstance, vertexDesc: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // alphaProperty, shaderProperty: CRASHLOGGER_PDB(59818@2026.10.24)
 // BSMultiIndexTriShape, BSSkinnedDecalTriShape, NiBinaryStream, NiStream, NiBound, NiProperty, NiSkinInstance: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// absoluteCurrentPos, writeFn, vptr, readFn, Unk_00, Unk_01, Unk_02, Unk_03, Unk_04, Unk_05, Unk_06, Unk_08, Unk_09, Unk_0A, Unk_0B, unknown00, unknown08, unknown0C, unknown138, unknown150: GUESS(low)
+// Unk_00, Unk_01, Unk_02, Unk_03, Unk_04, Unk_05, Unk_06, Unk_08, Unk_09, Unk_0A, Unk_0B, unknown08, unknown138, unknown150: GUESS(low)
+// NiBound::center, NiBound::radius: CRASHLOGGER_PDB(59818@2026.10.24)
 #pragma once
 
 #include <cstdint>
 #include "declarations/NiAVObject.h"
+#include "../../bssystem/NiBinaryStream.h"
+#include "NiPoint3_fe54f0.h"
 
 class BSMultiIndexTriShape;
 class BSSkinnedDecalTriShape;
 class NiProperty;
 class NiSkinInstance;
-
-class NiBinaryStream
-{
-public:
-    void* vptr;                               // 00
-    std::uint32_t absoluteCurrentPos;         // 08
-    std::uint32_t unknown0C;                  // 0C
-    void* readFn;                             // 10
-    std::uint32_t (*writeFn)(NiBinaryStream*, const void*, std::uint32_t, std::uint32_t*, std::uint32_t);  // 18
-};
 
 class NiStream
 {
@@ -51,8 +44,10 @@ class NiBound
 public:
     void SaveBinary(NiStream& a_stream);
 
-    std::uint8_t unknown00[0x10];             // 00
+    NiPoint3 center;  // 00
+    float radius;     // 0C
 };
+static_assert(sizeof(NiBound) == 0x10, "bound size");
 
 class BSGeometry : public NiAVObject
 {

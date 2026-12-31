@@ -5,37 +5,18 @@
 // BSNodeReferences::dtor_deleting: CRASHLOGGER_PDB(59818@2026.10.24)
 // NiTPrimitiveArray: SYMBOLS(fo4-pdb)
 // DeleteThis, _refCount: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// ReleaseStorage, ReleaseBlockeaca30, ClearSlots, g_refObjectCount331c620, refNodes, slots, allotted, used, filled, step, unk0C: GUESS(low)
-// Adapted bodies: none; the NiRefObject destructor's object-count decrement is written from the listing.
+// ReleaseStorage, ReleaseBlockeaca30, ClearSlots, refNodes, slots, allotted, used, filled, step: GUESS(low)
+// NiRefObject::ms_totalObjects: GUESS(low); the live-object counter at 0x331c620
+// Adapted bodies: none in this file. Reference counting is in gamebryo/nianimation/NiInterpolator.h, credited there.
 #pragma once
 
 #include <cstdint>
-#include <intrin.h>
+
+#include "../nianimation/NiInterpolator.h"
 
 class NiAVObject;
 
 void ReleaseBlockeaca30(void* block);
-
-extern long g_refObjectCount331c620;
-
-class NiRefObject
-{
-public:
-    virtual ~NiRefObject()
-    {
-        // the live-object count is shared between threads, so it is decremented atomically
-        _InterlockedDecrement(&g_refObjectCount331c620);
-    }
-    virtual void DeleteThis();
-
-    // 08
-    std::uint32_t _refCount;
-    std::uint32_t unk0C;
-};
-
-class NiObject : public NiRefObject
-{
-};
 
 template <class T>
 class NiTMallocInterface
