@@ -1,5 +1,6 @@
 // Source exposure: mixed (the pinned image listing; the Fallout 4 sibling decompilation, through the included header; the declarations of the included header, labelled there).
 // Code origin: original reconstruction from the pinned image listing; the insertion into a list is adapted from this project, see below.
+// ListBin_1191880::PullBest: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // ListBin1, ListBin2, TreeBin1, Mask, Roots: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); as in FreeBin_1192510.h
 // FreeBin_1191880, ListBin_1191880, TreeBin_1191880, FreeBlocks, Unlink, listNode, idx, root: GUESS(low); a view of FreeBin_1192510, which keeps its members private
 // Pull: as in the merged AllocBitSet2_11a6a60.h
@@ -17,6 +18,9 @@
 // Lists of free blocks, one list for each size, with a mask of the lists in use.
 struct ListBin_1191880
 {
+    // Takes the first block with room for an aligned run out of its list, searching the lists from an index on.
+    BinLNode_1192510* PullBest(std::size_t a_index, std::size_t a_blocks, std::size_t a_shift, std::size_t a_alignMask);  // compared: 0x1191dd0
+
     void Pull(std::size_t idx, BinLNode_1192510* node)
     {
         BinLNode_1192510* const root = Roots[idx];
