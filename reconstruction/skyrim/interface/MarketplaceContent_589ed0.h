@@ -2,7 +2,7 @@
 // Code origin: written from the pinned image listing; the source class, the string, the array and the key come from the included headers.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // MarketplaceContent: STANDIN EXE_RTTI; as in the merged unmapped/support/FreeFunction_58c5e0.h
-// MarketplaceContent::CopyFrom_589ed0, Clear_575d80, a_other, a_array, a_release, id, name, primaryTask, secondaryTask, unkNN, items: GUESS(low)
+// MarketplaceContent::CopyFrom_589ed0, ClearItems_575d80, a_other, a_array, a_release, id, name, primaryTask, secondaryTask, unkNN, itemsC8: GUESS(low)
 // Content_58a580, NumberedText_58a580, Task_58a580, Item_58a580, AppendMoved_58a580: from unmapped/support/FreeFunction_58a580.h, labelled there
 // BSPlatform::BSContentId, BSString, BSTArray, BSTArrayHeapAllocator: from the included headers, labelled there
 // Adapted bodies: BSString::BSString(const BSString&), BSString::operator= and BSString::c_str of the included bscore/BSString_10d710.h, after CharmedBaryon/CommonLibSSE-NG@b93280e include/RE/B/BSString.h:102 (MIT)
@@ -43,13 +43,13 @@ public:
     BSString unk98;                                                           // 98
     std::shared_ptr<Task_58a580> primaryTask;                                 // A8
     std::shared_ptr<Task_58a580> secondaryTask;                               // B8
-    BSTArray<std::shared_ptr<Item_58a580>, BSTArrayHeapAllocator> items;      // C8
+    BSTArray<std::shared_ptr<Item_58a580>, BSTArrayHeapAllocator> itemsC8;    // C8
 };
 static_assert(offsetof(MarketplaceContent, id) == 0x08, "MarketplaceContent::id offset");
 static_assert(offsetof(MarketplaceContent, name) == 0x50, "MarketplaceContent::name offset");
 static_assert(offsetof(MarketplaceContent, unk8A) == 0x8A, "MarketplaceContent::unk8A offset");
 static_assert(offsetof(MarketplaceContent, primaryTask) == 0xA8, "MarketplaceContent::primaryTask offset");
-static_assert(offsetof(MarketplaceContent, items) == 0xC8, "MarketplaceContent::items offset");
+static_assert(offsetof(MarketplaceContent, itemsC8) == 0xC8, "MarketplaceContent::itemsC8 offset");
 
 // Destroys the pointers of an array, releases its storage when asked, and counts no elements.
-void Clear_575d80(BSTArray<std::shared_ptr<Item_58a580>, BSTArrayHeapAllocator>& a_array, bool a_release);  // callee at 0x575d80
+void ClearItems_575d80(BSTArray<std::shared_ptr<Item_58a580>, BSTArrayHeapAllocator>& a_array, bool a_release);  // callee at 0x575d80

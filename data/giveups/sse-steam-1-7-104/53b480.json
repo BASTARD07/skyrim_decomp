@@ -8,7 +8,7 @@
       "tried": [
         "one draft: 767 of 795 bytes"
       ],
-      "still_differs": "the image tests the cursor of the hash table for null inside its own loop, a form the project refuses; one stack slot serves all counts",
+      "still_differs": "the image tests the cursor of the hash table for null inside its own loop, a form the project refuses; the counts share one local there",
       "suspected_cause": "the iterator of the original table",
       "best_similarity": 27.55,
       "similarity_basis": "aligned matching bytes of the last compare",

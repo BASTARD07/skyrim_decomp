@@ -28,7 +28,7 @@ extern const char  g_pathFormat1905aa8[];        // data at 0x1905aa8
 extern const char  g_joinFormat17f6b9c[];  // data at 0x17f6b9c; two texts one after the other
 extern const char  g_text1905a90[];        // data at 0x1905a90
 extern const char* g_text20b4760;          // data at 0x20b4760
-extern char*       g_contentFolder20b4ce8;          // data at 0x20b4ce8
+extern const char* g_contentFolder20b4ce8;    // data at 0x20b4ce8
 
 int FormatText(char* a_buffer, std::size_t a_size, const char* a_format, ...);  // callee at 0x118990
 

@@ -5,6 +5,7 @@
 // 0xd9efb0 GASColorProto::setTransform
 // CI hash: 0xd9efb0 ?setTransform@GASColorProto@@SAXAEBVGASFnCall@@@Z
 // Adapted bodies, all MIT and treated as adapted: CountedPtr::~CountedPtr, shaped like CharmedBaryon/CommonLibSSE-NG@b93280e include/RE/G/GPtr.h:77; RefCountBase::AddRef, shaped like CharmedBaryon/CommonLibSSE-NG@b93280e src/RE/G/GRefCountNTSImpl.cpp:5.
+// Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_00560000_o2.cpp:15053 resembles CountedPtr::~CountedPtr (as the included GFxSprite_d606c0.h says; not opened; nothing was adapted from it; CC0-1.0)
 #include "GASColorProto_d9efb0.h"
 
 // Changes the parts of the color transform of the character that the object of the argument has members for. The factors are

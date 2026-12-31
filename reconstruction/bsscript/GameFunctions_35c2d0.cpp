@@ -4,7 +4,7 @@
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2.json
 // 0x35c2d0 GameFunctions::EquipItem
 // CI hash: 0x35c2d0 ?EquipItem@GameFunctions@@SA_NPEBUSCRIPT_PARAMETER@@PEAVScriptData@@PEAVTESObjectREFR@@2PEAVScript@@PEAVScriptLocals@@AEANAEAI@Z
-// Adapted bodies: Actor::EquipItem of Actor_a00040.cpp (this project); BSString::Set, ::VFormat, ::Format, ::c_str and ::~BSString of the included Actor_a00040.h (credits there)
+// Adapted bodies: Actor::EquipItem of Actor_a00040.cpp (this project); BSString::Set of the included Actor_a00040.h (credits there)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140550000_6_f5.cpp:33 resembles BSString::~BSString (as the included Actor_a00040.h says; not opened; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_00600000_o2.cpp:34356 resembles BSString::~BSString (as the included Actor_a00040.h says; not opened; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_00bc0000_o2.cpp:14621 resembles BSString::c_str (as the included Actor_a00040.h says; not opened; nothing was adapted from it; CC0-1.0)
@@ -31,6 +31,7 @@ bool GameFunctions::EquipItem(const SCRIPT_PARAMETER* a_paramInfo, ScriptData* a
         return false;
     }
 
+    // The reference is tested for null before the checked cast, although the cast also accepts null.
     if (a_thisObj) {
         Actor* const actor = dynamic_cast<Actor*>(a_thisObj);
         bool         preventRemoval = false;

@@ -10,7 +10,7 @@
         "forms of the end point as a helper, a conditional, a pointer and a structure",
         "std::fabs, an own helper and a range helper, with and without fast floats"
       ],
-      "still_differs": "8 bytes too short; the image keeps the mask of the absolute value in a register and stores the end point once after the branches",
+      "still_differs": "8 bytes too short; the forms of the absolute value and of the choice of the end point are not found yet",
       "suspected_cause": "unknown",
       "best_similarity": 50.26,
       "similarity_basis": "aligned matching bytes of the last compare",

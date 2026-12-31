@@ -56,8 +56,7 @@ void GASTextFieldProto::replaceText(const GASFnCall& a_call)
                 g_globalHeap3275ae0->Free(buffer);
             }
 
-            TextEditor* editor = field->document->editor;
-            if (editor && editor->GetCursorPosition() > newLength) {
+            if (field->document->editor && field->document->editor->GetCursorPosition() > newLength) {
                 field->document->editor->SetCursorPosition(newLength, false);
             }
             if (paragraphFormat) {

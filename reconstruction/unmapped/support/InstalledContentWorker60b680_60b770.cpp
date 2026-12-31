@@ -6,6 +6,7 @@
 // CI hash: 0x60b770 ?Function60b770@InstalledContentWorker60b680@@QEAAXXZ
 // Adapted bodies: VisitFiles and InstalledContentWorker60b680::ScanDataFolder, from InstalledContentWorker_60bb90.h and .cpp (this project); BSTArray::~BSTArray, ::Clear and ::DestroyItems of bscore/BSTArray_ce0980.h, after bscore/BSTArray.h and bscore/BSTArray_585690.h (CommonLibSSE-NG, MIT)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140750000_a_f4_mbsscraparray-bstarray.cpp:109 resembles BSTArray::DestroyItems (as the included bscore/BSTArray_ce0980.h says; not opened; nothing was adapted from it; CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1424f0000_c_o2.cpp:417 resembles BSTArray::data (as the included bscore/BSTArray_ce0980.h says; not opened; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_1403cae20.cpp:125 resembles BSTArray::~BSTArray (as the included bscore/BSTArray_ce0980.h says; not opened; nothing was adapted from it; CC0-1.0)
 // Community source: BSTArray::~BSTArray resembles CharmedBaryon/CommonLibSSE-NG@b93280e include/RE/B/BSTArray.h:427 (as the included bscore/BSTArray_ce0980.h says; MIT)
 #include "InstalledContentWorker60b680_60b770.h"

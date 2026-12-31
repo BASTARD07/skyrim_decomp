@@ -9,7 +9,7 @@
         "named values for the height and the last segment",
         "nested loops, row values, forms of the half height, orders of the declarations"
       ],
-      "still_differs": "same length; the registers of the two arrays are swapped, and the centre of the upper cap stays in a register in the image",
+      "still_differs": "same length; the order in which the two arrays and the centre of the upper cap are used is not found yet",
       "suspected_cause": "unknown; a permuter run would be the next step",
       "best_similarity": 40.51,
       "similarity_basis": "aligned matching bytes of the last compare",

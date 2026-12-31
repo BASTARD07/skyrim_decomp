@@ -9,7 +9,7 @@
         "the order of the locals of 0x6df010, narrower scopes, helpers",
         "the slot test at each use"
       ],
-      "still_differs": "same length; the frame is 16 bytes smaller in the image, other registers for the actor, the form and the options",
+      "still_differs": "same length; the locals and their scopes are not the original ones yet",
       "suspected_cause": "unknown",
       "best_similarity": 38.99,
       "similarity_basis": "aligned matching bytes of the last compare",

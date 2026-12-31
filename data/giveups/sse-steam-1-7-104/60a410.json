@@ -8,7 +8,7 @@
       "tried": [
         "the forms of the merged 0x60a920"
       ],
-      "still_differs": "34 of 764 bytes; the image tests a text that is known not to be empty, and a temporary key sits one slot higher",
+      "still_differs": "34 of 764 bytes; the image tests a text that is known not to be empty, and the place of a temporary key is not found yet",
       "suspected_cause": "the same test as in the merged 0x60a920",
       "best_similarity": 95.55,
       "similarity_basis": "aligned matching bytes of the last compare",

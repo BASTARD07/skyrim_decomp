@@ -8,7 +8,7 @@
       "tried": [
         "one draft of the right size with a few orders of the locals"
       ],
-      "still_differs": "same length; the stack slots are shifted by 8 bytes and registers differ",
+      "still_differs": "same length; the locals are not the original ones yet",
       "suspected_cause": "unknown",
       "best_similarity": 50.87,
       "similarity_basis": "aligned matching bytes of the last compare",

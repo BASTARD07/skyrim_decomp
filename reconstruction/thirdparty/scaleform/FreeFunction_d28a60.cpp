@@ -21,7 +21,7 @@ static inline GASValue* ValueBelowTop(PagedStackcf69d0<GASValue>& a_stack, std::
     return result;
 }
 
-// Takes two items off the stack; the slow way is only needed when they are not on one page.
+// Takes two items off the stack; the slow way is needed when the new top would lie before the current page.
 static inline void PopTwo(PagedStackcf69d0<GASValue>& a_stack)
 {
     // Compares flat addresses, so that no pointer before the page is formed.
@@ -57,6 +57,7 @@ void Functiond28a60(ScriptExecution_d2b000* a_state)
                     object->AddInterface(&a_state->env->stringContext, count, nullptr);
                     for (std::int32_t i = 0; i < count; ++i) {
                         GASValue* const item = ValueBelowTop(a_state->env->stack, i);
+                        // NOTE: The original reads the value without a test, although there is none below the bottom of the stack.
                         if (IsFunction(*item)) {
                             const BoundFunction implemented = item->ToFunction_d0df40(a_state->env);
                             if (implemented.function) {

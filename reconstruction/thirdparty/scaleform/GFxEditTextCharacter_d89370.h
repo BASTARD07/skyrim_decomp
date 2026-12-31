@@ -5,7 +5,8 @@
 // TextDocument::GetLineOffset_e4d8d0, TextDocument::AppendHtml_e48610: CRASHLOGGER_PDB(59818@2026.10.24); members of DocView there
 // TextFormat::Merge_dffb60, ParagraphFormat::Merge_e00070, GASTextFormatObject::SetTextFormat_dcaa70, GASTextFormatObject::SetParagraphFormat_dca300, GASTextFormatObject::textFormat, GASTextFormatObject::paragraphFormat, StyledText::SetNewTextFormat_e45180, StyledText::SetNewParagraphFormat_e450a0, StyledText::newParagraphFormat, StyledText::newTextFormat, HtmlImageArray::images, HtmlImageArray::size, HtmlImageArray::capacity, HtmlImageArray::heap, TextSelection::GetBegin, TextSelection::GetEnd, TextSelection::Smaller, TextSelection::Larger, TextSelection::anchor, TextSelection::cursor, TextEditor::kRichClipboardBit, TextEditor::UsesRichClipboard, TextEditor::Copy_e51400, TextEditor::Cut_e51570, TextEditor::Paste_e53160, TextEditor::selection, TextEditor::flags, TextDocument::kNotFound, TextDocument::kMeasure, TextDocument::SetNewTextFormat, TextDocument::SetNewParagraphFormat, TextDocument::GetCharIndexAtPoint_e4cb30, TextDocument::text, TextDocument::editor, TextStyle::sheet, GFxEditTextCharacter::SetSelection, GFxEditTextCharacter::GetCaretIndex, GFxEditTextCharacter::GetBeginIndex, GFxEditTextCharacter::GetEndIndex, GFxEditTextCharacter::HasStyleSheet, GFxEditTextCharacter::LoadImages_d97610, GFxEditTextCharacter::document, GFxEditTextCharacter::style: GUESS(low)
 // GASTextFormatObject, HtmlImageArray, TextSelection, TextEditor, TextDocument, TextStyle: GUESS(low) STANDIN
-// TextFormat::AddRef, TextFormat::Release, ParagraphFormat::AddRef, ParagraphFormat::Release, StyledText::GetLength, StyledText::GetFormats, TextDocument::GetStyledText, TextDocument::ReplaceText, TextDocument::SetTextFormat, TextDocument::SetParagraphFormat, TextEditor::GetCursorPosition, TextEditor::SetCursorPosition: GUESS(low); for the compared function at 0xd89af0
+// TextFormat::AddRef, TextFormat::Release, ParagraphFormat::AddRef, ParagraphFormat::Release, StyledText::GetLength, StyledText::GetFormats, TextDocument::GetStyledText, TextDocument::ReplaceText, TextEditor::GetCursorPosition, TextEditor::SetCursorPosition: GUESS(low); for the compared function at 0xd89af0
+// TextDocument::SetTextFormat, TextDocument::SetParagraphFormat: CRASHLOGGER_PDB(59818@2026.10.24); members of DocView there
 // GStringDH, GStringDH::heap, GColor, GColor::colorData: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); declarations only, the constructor of GColor is ours
 // TextFormat::kBlack, TextFormat::references, TextFormat::fontList, TextFormat::url, TextFormat::imageDesc, TextFormat::fontHandle, TextFormat::color, TextFormat::unk3C, TextFormat::unk40, TextFormat::presentMask, ParagraphFormat::references, ParagraphFormat::tabStops, ParagraphFormat::unk10, ParagraphFormat::presentMask: GUESS(low)
 // Adapted bodies: none.
@@ -108,7 +109,7 @@ public:
     void SetNewTextFormat_e45180(const TextFormat& a_format);
     void SetNewParagraphFormat_e450a0(const ParagraphFormat& a_format);
     std::size_t GetLength() const;  // callee at 0xe40800
-    void GetFormats(TextFormat** a_format, ParagraphFormat** a_paragraphFormat, std::size_t a_index);  // callee at 0xe41ca0
+    bool GetFormats(TextFormat** a_format, ParagraphFormat** a_paragraphFormat, std::size_t a_index) const;  // callee at 0xe41ca0
 
     std::uint64_t unk00[6];               // 00
     ParagraphFormat* newParagraphFormat;  // 30

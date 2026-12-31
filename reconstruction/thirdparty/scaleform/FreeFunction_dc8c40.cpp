@@ -5,6 +5,7 @@
 // 0xdc8c40 Functiondc8c40
 // CI hash: 0xdc8c40 ?Functiondc8c40@@YAXAEBVGASFnCall@@@Z
 // Adapted bodies, all MIT and treated as adapted: CollectedPtr::~CollectedPtr, shaped like CharmedBaryon/CommonLibSSE-NG@b93280e include/RE/G/GPtr.h:77, through thirdparty/scaleform/GASFnCall_d0c840.h
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_142060000_5_o2.cpp:185 resembles GASRefCountBase::AddRef (as the included GASFnCall_d0c840.h says; not opened; nothing was adapted from it; CC0-1.0)
 #include "FreeFunction_dc8c40.h"
 
 // Returns the called TextFormat object, or a new one, with the members that the arguments give.

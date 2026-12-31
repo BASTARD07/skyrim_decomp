@@ -9,7 +9,7 @@
         "an own hash iterator in several forms",
         "forms of the node reference and of the loop"
       ],
-      "still_differs": "same length; the pointer to the set and the pointer to the value swap registers",
+      "still_differs": "same length; the form of the walk through the set is not found yet",
       "suspected_cause": "the iterator class of the original hash table",
       "best_similarity": 81.42,
       "similarity_basis": "aligned matching bytes of the last compare",
