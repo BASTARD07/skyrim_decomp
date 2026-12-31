@@ -14,7 +14,7 @@
 // IsWithinRange, a_loc, reorientTarget: GUESS(low)
 // BSSimpleList, NiMatrix3, ObjectRefHandle, TESObjectREFR: from the included headers, labelled there
 // Projectile: EXE_RTTI
-// Projectile, unk1D0, member layout and names except shapePhantom, reorientTarget and unk16C: CRASHLOGGER_PDB(59818@2026.10.24)
+// Projectile, unk1D0, member layout and names except shapePhantom, reorientTarget, unk16C, unk1D4, flags1D6 and unk1D7: CRASHLOGGER_PDB(59818@2026.10.24)
 // ActorCause, BGSExplosion, BSLight, EffectSetting, InventoryEntryData, MagicItem, QueuedFile, TESObjectWEAP, bhkSimpleShapePhantom: CRASHLOGGER_PDB(59818@2026.10.24)
 // ProcessImpacts, CleanUpPointersOnDisable, Kill, ReadFromSaveGame, QueueModelLoads, sub_14074BCD0: CRASHLOGGER_PDB(59818@2026.10.24)
 // SaveGame, LoadGame, Revert, IsMissileProjectile, IsGrenadeProjectile, IsFlameProjectile, IsBeamProjectile, Unk_A6, IsBarrierProjectile, OnKill, Process3D, PostLoad3D, a_root: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)

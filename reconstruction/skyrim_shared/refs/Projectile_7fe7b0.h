@@ -2,10 +2,10 @@
 // Code origin: original reconstruction from the pinned image listing; names as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Projectile, Projectile::shooter, Projectile::spell, Projectile::castingSource, MagicSystem::CastingSource, TESObjectREFR::GetMagicCaster, TESObjectREFR::GetFireNode, MagicCaster, MagicCaster::GetMagicNode, MagicItem, NiNode, a_source: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); slots 5C and 8B of RE/T/TESObjectREFR.h, slot 0E of RE/M/MagicCaster.h, and the members at 0x128, 0x160 and 0x168 (RE/P/Projectile.h puts its runtime data 8 bytes later after 1.6.629)
-// TESObjectREFR::Slot01 to TESObjectREFR::Slot5B, TESObjectREFR::Slot5D to TESObjectREFR::Slot8A, TESObjectREFR::Slot8C to TESObjectREFR::SlotAD, MagicCaster::Slot00 to MagicCaster::Slot0D, Projectile::unk30, Projectile::unk12C: STANDIN GUESS(low)
+// TESObjectREFR::Slot01 to TESObjectREFR::Slot5B, TESObjectREFR::Slot5D to TESObjectREFR::Slot8A, TESObjectREFR::Slot8C to TESObjectREFR::SlotA1, Projectile::SlotA2 to Projectile::SlotAD, MagicCaster::Slot00 to MagicCaster::Slot0D, Projectile::unk30, Projectile::unk12C: STANDIN GUESS(low)
 // TESForm: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the destructor occupies slot 00
 // TESForm::unk08: GUESS(low)
-// TESObjectREFR, ObjectRefHandle: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the reference includes slots through AE
+// TESObjectREFR, ObjectRefHandle: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the last slot of the reference is A1
 // RefPtr: STANDIN GUESS(low); a local name for the shared smart pointer
 // Projectile::Function7fe200: GUESS(low)
 // Projectile::GetFireNode: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); slot 8B

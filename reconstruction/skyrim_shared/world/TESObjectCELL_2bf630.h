@@ -20,7 +20,7 @@
 // GetGroupSubBlockKey: SYMBOLS(fo4-pdb)
 // GetGroupBlockKey: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0)
 // Flag, kIsInteriorCell, kHasWater, IsInteriorCell, GetCoordinates, EXTERIOR_DATA, INTERIOR_DATA, exterior, cellX, cellY, maxHeightData, lodVisData, worldX, worldY, landHideFlags, BGSTerrainVisibilityData: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// EXTERIOR_DATA: OBSERVED; also called CellCoordinates in the block key unit
+// cellX, cellY: OBSERVED; the draft of the block key unit called this pair CellCoordinates
 // GetFogPower, ReplaceNavMeshArray, StoreWaterHeight, SetLandHidden, GetHeightSteps, Function2c0280, ContainsWater, FormatDebugName, EnsureLoaded: GUESS(low)
 // MaxHeightGrid, floorHeight, steps, land, newArray, newLevel, a_quadrant, a_hidden, output, DebugText: GUESS(low)
 // ReferenceSet::Entry::next: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
