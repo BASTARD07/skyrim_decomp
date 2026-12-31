@@ -44,6 +44,7 @@
 // BSPathing: EXE_RTTI STANDIN
 // BSPathing::GetAllLoadedNavmeshes2: CRASHLOGGER_PDB(59818@2026.10.24); slot 03 of its table there
 // Function11becf0, Slot01, Slot02: GUESS(low)
+// Function11bee50, Function11b70b0, ReadSettings: GUESS(low); as in the merged Pathing.h and BSPathingLocation.h
 #pragma once
 
 #include <cstddef>
@@ -61,6 +62,8 @@ class BSPathingStreamRead;
 class BSPathingStreamWrite;
 class IDebugText;
 class IMovementParameters;
+struct IPathSmootherRayCast;
+struct PathRequestSettings;
 struct Key4e5b10;
 struct Value4e5b10;
 
@@ -174,6 +177,9 @@ public:
 
     // guess: moves the location to the closest navmesh triangle, with the default filter; false when there is none.
     bool Function11b7580();  // callee at 0x11b7580
+
+    // guess: works out the navmesh and the triangle of the location when they are not known yet; false when there are none.
+    bool Function11b70b0();  // callee at 0x11b70b0
 
     // Hands out the loaded navmesh and the triangle; false when there is none.
     bool GetNavMeshAndTriangle(BSTSmartPointer<BSNavmesh>& a_navMeshOut, std::uint16_t& a_triangleOut) const;  // callee at 0x11b6f20
@@ -357,6 +363,9 @@ class PathingRequest : public BSPathingRequest
 {
 public:
     ~PathingRequest() override;  // 00
+
+    // guess: copies some of the request's options.
+    void ReadSettings(PathRequestSettings& a_output) const;  // callee at 0x11cbfd0
 };
 
 // A request for a point at some distance from a place.
@@ -473,6 +482,10 @@ public:
     // guess: smooths a path along the triangles from one point to another; false when it cannot.
     bool Function11becf0(const PathingRequest& a_request, BSPathingSolution& a_solution, const NiPoint3& a_from, const NiPoint3& a_to,
         const PathStepArray<BSFastNavmeshTriLocation>& a_triangles, const PathStepArray<BSFastNavmeshEdgeHandle>& a_edges);  // callee at 0x11becf0
+
+    // guess: as Function11becf0, with the ray cast that the caller hands in.
+    bool Function11bee50(const BSPathingRequest& a_request, BSPathingSolution& a_solution, IPathSmootherRayCast& a_rayCast, const NiPoint3& a_from, const NiPoint3& a_to,
+        const PathStepArray<BSFastNavmeshTriLocation>& a_triangles, const PathStepArray<BSFastNavmeshEdgeHandle>& a_edges);  // callee at 0x11bee50
 
     // guess: gives a point that suits a close point request; false when the start is on no loaded navmesh or the search fails.
     bool Function4d7ec0(const BSTSmartPointer<PathingRequestClosePoint>& a_request, NiPoint3& a_pointOut);  // compared: 0x4d7ec0

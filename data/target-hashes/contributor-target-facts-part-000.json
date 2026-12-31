@@ -1107,12 +1107,6 @@
     "size": 298
    }
   },
-  "0x16b220": {
-   "crashlogger": {
-    "label": "CRASHLOGGER_PDB(59818@2026.10.24)",
-    "size": 678
-   }
-  },
   "0x16c670": {
    "crashlogger": {
     "label": "CRASHLOGGER_PDB(59818@2026.10.24)",
@@ -3254,12 +3248,6 @@
    "crashlogger": {
     "label": "CRASHLOGGER_PDB(59818@2026.10.24)",
     "size": 64
-   }
-  },
-  "0x22d340": {
-   "crashlogger": {
-    "label": "CRASHLOGGER_PDB(59818@2026.10.24)",
-    "size": 661
    }
   },
   "0x22d5e0": {
@@ -5774,12 +5762,6 @@
     "size": 307
    }
   },
-  "0x2fe780": {
-   "crashlogger": {
-    "label": "CRASHLOGGER_PDB(59818@2026.10.24)",
-    "size": 196
-   }
-  },
   "0x2ff270": {
    "crashlogger": {
     "label": "CRASHLOGGER_PDB(59818@2026.10.24)",
@@ -6905,13 +6887,6 @@
     "label": "CRASHLOGGER_PDB(59818@2026.10.24)",
     "name": "ConsoleFunc::handler::ConfigureDDOF",
     "size": 905
-   }
-  },
-  "0x37ddc0": {
-   "crashlogger": {
-    "label": "CRASHLOGGER_PDB(59818@2026.10.24)",
-    "name": "ConsoleFunc__handler::_ConfigureIBLF_14031F630",
-    "size": 1490
    }
   },
   "0x37e4e0": {
@@ -9364,15 +9339,6 @@
     "size": 414
    }
   },
-  "0x451b00": {
-   "crashlogger": {
-    "convention": "thiscall",
-    "label": "CRASHLOGGER_PDB(59818@2026.10.24)",
-    "name": "AutoRegisterFactory_BSTDerivedCreator_CombatProjectileAimController_CombatObject::BSTCreateFactoryManager_uint_CombatObject_256::Func1",
-    "prototype": "void (hkpWorldExtension*)",
-    "size": 148
-   }
-  },
   "0x4521a0": {
    "crashlogger": {
     "label": "CRASHLOGGER_PDB(59818@2026.10.24)",
@@ -9589,6 +9555,40 @@
    "crashlogger": {
     "label": "CRASHLOGGER_PDB(59818@2026.10.24)",
     "size": 833
+   }
+  },
+  "0x46c5d0": {
+   "crashlogger": {
+    "label": "CRASHLOGGER_PDB(59818@2026.10.24)",
+    "size": 2274
+   }
+  },
+  "0x46d190": {
+   "crashlogger": {
+    "class": "CombatInventoryItemScroll",
+    "convention": "fastcall",
+    "label": "CRASHLOGGER_PDB(59818@2026.10.24)",
+    "name": "CombatInventoryItemScroll::GetOptimalRange",
+    "prototype": "float (CombatInventoryItemScroll*)",
+    "size": 347
+   }
+  },
+  "0x46da20": {
+   "crashlogger": {
+    "label": "CRASHLOGGER_PDB(59818@2026.10.24)",
+    "size": 1110
+   }
+  },
+  "0x46edc0": {
+   "crashlogger": {
+    "label": "CRASHLOGGER_PDB(59818@2026.10.24)",
+    "size": 82
+   }
+  },
+  "0x4703c0": {
+   "crashlogger": {
+    "label": "CRASHLOGGER_PDB(59818@2026.10.24)",
+    "size": 6659
    }
   },
   "0x4b70": {
