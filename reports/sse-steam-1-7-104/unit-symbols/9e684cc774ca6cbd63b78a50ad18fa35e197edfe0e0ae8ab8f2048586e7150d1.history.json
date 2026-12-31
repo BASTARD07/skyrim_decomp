@@ -1,0 +1,14 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/9e684cc774ca6cbd63b78a50ad18fa35e197edfe0e0ae8ab8f2048586e7150d1.json",
+  "versions": [
+    {
+      "sha256": "9e684cc774ca6cbd63b78a50ad18fa35e197edfe0e0ae8ab8f2048586e7150d1",
+      "base": null,
+      "added": [
+        "?Function6455e0@BGSSkillPerkTreeNode@@QEAAXPEAV1@@Z",
+        "?Move@BSTArrayBase@@QEAAXPEAXIIII@Z"
+      ]
+    }
+  ]
+}
