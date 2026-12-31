@@ -5,14 +5,14 @@
 // material, limitContactImpulseUtilAndFlag, damageMultiplier, breakableBody, solverData, storageIndex, contactPointCallbackDelay, constraintsMaster, constraintsSlave, constraintRuntime, simulationIsland, autoRemoveLevel, numShapeKeysInContactPointProperties, responseModifierFlags, uid, spuCollisionCallback, motion, contactListeners, actions, localFrame, extendedListeners, npData: OBSERVED; names and offsets from the image's reflection data of hkpEntity
 // type: OBSERVED; name and offset from the image's reflection data of hkpMotion
 // hkpMotion, hkpMaxSizeMotion, hkpSphereMotion, hkpBoxMotion, hkpKeyframedRigidMotion, hkpFixedRigidMotion, hkpThinBoxMotion, hkpCharacterMotion, hkSmallArray, hkArray: declared and labelled in the included headers
-// MotionType, kSphereInertia, kBoxInertia, kKeyframed, kFixed, kThinBoxInertia, kCharacter: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); as in the merged hkpRigidBody_b4db00.h; the classes that the constructor picks fix the values
+// MotionType, kSphereInertia, kBoxInertia, kKeyframed, kFixed, kThinBoxInertia, kCharacter: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); as in the merged hkpMotion_105a590.h; the classes that the constructor picks fix the values
 // hkpWorldObject_b4b930: STANDIN EXE_RTTI; hkpWorldObject, whose merged declaration cannot be included beside the motion classes
 // world, userData, collidable, multiThreadCheck, name, properties, treeData: OBSERVED; names and offsets from the image's reflection data of hkpWorldObject
 // shape, shapeKey, motion, parent, ownerOffset, forceCollideOntoPpu, shapeSizeOnSpu, broadPhaseHandle, boundingVolumeData, allowedPenetrationDepth, collisionEntries: OBSERVED; names and offsets from the image's reflection data of hkpCdBody and hkpCollidable
 // id, objectQualityType, collisionFilterInfo, min, expansionMin, expansionShift, max, expansionMax, numChildShapeAabbs, capacityChildShapeAabbs, childShapeAabbs, childShapeKeys, threadId, stackTraceId, markCount, markBitStack: OBSERVED; names and offsets from the image's reflection data of the parts of hkpCollidable and of hkMultiThreadCheck
 // MultiThreadCheck, BroadPhaseHandle, BoundingVolumeData, Collidable: GUESS(low) STANDIN; the parts above under local names, their merged declarations cannot be included here
-// hkpProperty: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// a_flag, unk1F: GUESS(low)
+// hkpProperty, hkpShape, hkpShapeModifier, hkMotionState, hkWorldOperation::Result, SetShape, UpdateShape, GetMotionState: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); as in the merged hkpWorldObject_b5dc00.h
+// a_flag, a_shape, a_modifier, unk1F: GUESS(low)
 #pragma once
 
 #include <cstddef>
@@ -38,6 +38,13 @@ enum class MotionType : std::uint8_t
 };
 
 class hkpProperty;
+class hkpShape;
+class hkpShapeModifier;
+class hkMotionState;
+namespace hkWorldOperation
+{
+    enum class Result;
+}
 
 // What bodies and phantoms have in common.
 class hkpWorldObject_b4b930 : public hkReferencedObject
@@ -94,7 +101,10 @@ public:
     };
 
     explicit hkpWorldObject_b4b930(hkFinishLoadedObjectFlag a_flag);  // callee at 0xb5dc00
-    ~hkpWorldObject_b4b930() override;
+    ~hkpWorldObject_b4b930() override;                                               // 00
+    virtual hkWorldOperation::Result SetShape(const hkpShape* a_shape);              // 03
+    virtual hkWorldOperation::Result UpdateShape(hkpShapeModifier* a_modifier);      // 04
+    virtual hkMotionState*           GetMotionState();                               // 05
 
     void*                world;             // 010
     std::uint64_t        userData;          // 018
