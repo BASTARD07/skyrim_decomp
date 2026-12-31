@@ -19,4 +19,4 @@ Tried the shared quest query, separate object reads after the playability test, 
 
 ## Spelling that fixed it
 
-Unsolved. The original cleanup includes a filter destructor and additional states absent from the simple node traversal.
+Unsolved. A filter destructor could account for the additional cleanup states. The state count alone does not identify the object.
