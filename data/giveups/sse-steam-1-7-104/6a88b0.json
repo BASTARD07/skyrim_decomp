@@ -1,0 +1,28 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x6a88b0",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "new path of an actor, 1141 of 1157 bytes: walk result read afterwards; read under the lock (right); null local before, after or assigned in the loop",
+        "helper that returns the found actor (stored draft, no source shows it); output parameter; result local",
+        "return inside the loop; walk inside the array class; iterator loop; functor by value; lock that cannot throw (probe)",
+        "flag setter with if/else (right) and conditional; one general setter; two separate or-assignments",
+        "order against the combat style; style setter and local; nested package data",
+        "flag read as bool, mask and word; fast float recipe"
+      ],
+      "still_differs": "the target keeps a null from the start for the actor found by the walk and reads the result only after the loop, before the unlock; the package flags use another register",
+      "suspected_cause": "not known",
+      "best_similarity": 91.8,
+      "similarity_basis": "instruction or byte similarity of the best local variant",
+      "model": "claude-opus-5-6",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x1944d0",
+  "records": [
+    {
+      "category": "other",
+      "tried": [
+        "queues the animation files of a reference, a full byte match exists, not offered: four empty fixed-size string objects that nothing uses: matches"
+      ],
+      "still_differs": "the image sets up four fixed-size strings that the function never uses",
+      "suspected_cause": "suspected: they belong to an inlined step whose use of them was removed",
+      "model": "claude-opus-5-6",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

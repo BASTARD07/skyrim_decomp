@@ -1,0 +1,25 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x5c0150",
+  "records": [
+    {
+      "category": "control-flow",
+      "tried": [
+        "cast check of an actor caster, a full byte match exists, not offered: early returns: registers saved too early",
+        "one exit (right); order of the cases",
+        "result stored in each case, or once with fall through: matches, but stores true over a true result",
+        "no store at the end of the three cases: 16 bytes short",
+        "eight further forms without the repeated store"
+      ],
+      "still_differs": "the image has a target of its own for three cases that set the result to the value it already has; source for that would be a store without effect",
+      "suspected_cause": "not known",
+      "model": "claude-opus-5-6",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

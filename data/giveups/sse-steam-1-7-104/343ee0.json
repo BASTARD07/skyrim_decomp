@@ -21,6 +21,23 @@
       "best_code": {
         "kind": "none"
       }
+    },
+    {
+      "category": "control-flow",
+      "tried": [
+        "runs the lines of a file as console commands, full match exists, not offered: loop directly on the member list: 1153 of 1141 bytes",
+        "the same with an item accessor, as for or endless loop, or with a has-items method: 1153 or more",
+        "loop through a pointer or reference to the list, a delete-items method or free template: 1194 bytes",
+        "a null test of the list address in the loop condition: matches"
+      ],
+      "still_differs": "the only matching loop tests the address of a member list for null, which review refuses",
+      "suspected_cause": "the lists may have been emptied through a function that takes a pointer to the list",
+      "model": "claude-opus-5-6",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
     }
   ]
 }
