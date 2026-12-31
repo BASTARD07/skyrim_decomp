@@ -1,4 +1,4 @@
-// Source exposure: mixed (community headers; the pinned image listing).
+// Source exposure: mixed (community headers; the pinned image listing, sibling source).
 // Code origin: original reconstruction from the pinned image listing; names and prototypes as labelled below
 // SPDX-License-Identifier: CC0-1.0
 // 0x2ffa60 TESObjectREFR::Function2ffa60
@@ -14,7 +14,7 @@ inline bool TestBit(std::uint32_t a_flags, std::uint32_t a_bit)
 
 bool TESObjectREFR::Function2ffa60()
 {
-    TESBoundObject* base = objectReference;
+    TESBoundObject* base = data.objectReference;
     if (base && base->formType == 0x28) {
         return TestBit(base->furnitureFlags, 26);
     }

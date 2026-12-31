@@ -1,18 +1,21 @@
-// Source exposure: mixed (the pinned image listing; community declarations; the public Fallout 4 sibling decompilation; the Fallout 3 sibling decompilation; names from the symbol files of sibling builds; sibling bodies that the origin check or an index names, not opened).
+// Source exposure: mixed (the pinned image listing; community declarations; the public Fallout 4 sibling decompilation; the Fallout 3 sibling decompilation; names from the symbol files of sibling builds; sibling bodies that the origin check or an index names, not opened, RTTI).
 // Code origin: adapted from the cited sibling body and checked against the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1403e0000_1_f4.cpp:1172
 // ObjectRefHandle, TESObjectCELL::AddActivatingRef: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
-// TESForm, TESObjectREFR, LOADED_CELL_DATA, TESObjectCELL: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN; only what the compared code uses is declared
-// TESForm::Slot01 to TESForm::Slot09, TESForm::unk08, LOADED_CELL_DATA::unk000, TESObjectCELL::unk000: GUESS(low); placeholders, purpose unknown
-// TESForm::AddChange, LOADED_CELL_DATA::activatingRefs, TESObjectCELL::loadedData: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// LOADED_CELL_DATA, TESObjectCELL: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN
+// LOADED_CELL_DATA::unk000, TESObjectCELL::unk000: GUESS(low); placeholders, purpose unknown
+// LOADED_CELL_DATA::activatingRefs, TESObjectCELL::loadedData: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // RefrPointer17ebe0: GUESS(low); the number is an address
 // RefHandleList, RefHandleList::operator new, RefHandleList::IsEmpty, RefHandleList::AddHead, RefHandleList::AddTail, RefHandleList::item, RefHandleList::next: GUESS(low)
-// a_flags: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // a_item, a_size, a_ref: GUESS(low)
 // TESObjectCELL::AddActivatingRef: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); the steps of the body
 // Adapted bodies: the steps of AddActivatingRef, from momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1403e0000_1_f4.cpp:1172 (CC0-1.0)
+// TESObjectREFR: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) EXE_RTTI; through skyrim_shared/refs/TESObjectREFR_2e6f30.h
+// TESForm::AddChange: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through skyrim_shared/forms/TESForm.h
 #pragma once
+
+#include "../refs/TESObjectREFR_2e6f30.h"
 
 #include <cstddef>
 #include <cstdint>
@@ -24,28 +27,6 @@
 class TESObjectREFR;
 
 using ObjectRefHandle = BSPointerHandle<TESObjectREFR>;
-
-class TESForm
-{
-public:
-    virtual ~TESForm();                               // 00
-    virtual void Slot01();                            // 01
-    virtual void Slot02();                            // 02
-    virtual void Slot03();                            // 03
-    virtual void Slot04();                            // 04
-    virtual void Slot05();                            // 05
-    virtual void Slot06();                            // 06
-    virtual void Slot07();                            // 07
-    virtual void Slot08();                            // 08
-    virtual void Slot09();                            // 09
-    virtual void AddChange(std::uint32_t a_flags);  // 0A
-
-    std::uint8_t unk08[0x18];  // 08
-};
-
-class TESObjectREFR : public TESForm, public BSHandleRefObject
-{
-};
 
 using RefrPointer17ebe0 = BSPointerHandleSmartPointer<HandleManager17ebe0<TESObjectREFR>>;
 

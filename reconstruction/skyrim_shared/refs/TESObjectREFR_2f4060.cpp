@@ -1,4 +1,4 @@
-// Source exposure: binary-analysis (the pinned image listing).
+// Source exposure: binary-analysis (the pinned image listing, sibling source).
 // Code origin: original reconstruction from the pinned image listing; names and prototypes as labelled below
 // SPDX-License-Identifier: CC0-1.0
 // 0x2f4060 TESObjectREFR::CheckFlagByKind
@@ -15,7 +15,7 @@ static inline bool TestBit(std::uint32_t a_flags, std::uint32_t a_bit)
 bool TESObjectREFR::CheckFlagByKind() const
 {
     bool result = false;
-    const TESObjectREFR* actor = formType == 0x3E ? this : nullptr;
+    const TESObjectREFR* actor = formType == FormType::ActorCharacter ? this : nullptr;
     if (actor && formID != 7) {
         result = TestBit(formFlags, 9);
     } else if (TestBit(formFlags, 23)) {

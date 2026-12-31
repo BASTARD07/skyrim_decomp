@@ -1,4 +1,4 @@
-// Source exposure: binary-analysis (the pinned image listing).
+// Source exposure: binary-analysis (the pinned image listing, sibling source).
 // Code origin: original reconstruction from the pinned image listing; names and prototypes as labelled below
 // SPDX-License-Identifier: CC0-1.0
 // 0x2f5210 TESObjectREFR::IsUsableLight
@@ -17,7 +17,7 @@ bool TESObjectREFR::IsUsableLight() const
     if ((formFlags & 0x820) != 0) {
         return false;
     }
-    if (baseObject->formType == 0x1D && TestBit(formFlags, 23)) {
+    if (data.objectReference->formType == FormType::Door && TestBit(formFlags, 23)) {
         return false;
     }
     return true;
