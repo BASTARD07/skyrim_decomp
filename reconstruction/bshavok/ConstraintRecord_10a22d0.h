@@ -39,7 +39,7 @@ struct RecordBody_10a22d0
 };
 static_assert(offsetof(RecordBody_10a22d0, info) == 0x78, "RecordBody_10a22d0 info offset");
 
-// A vector that is assigned as a whole but has no copy constructor of its own. hkVector4 of the included header has one.
+// guess: a vector of the solver, assigned as a whole; the image copies the three of a record apart from their neighbours.
 struct SolverVector
 {
     SolverVector& operator=(const SolverVector& a_value)
@@ -68,7 +68,7 @@ struct SolverTriplet
 // One constraint with the data the solver needs for it.
 struct ConstraintRecord_10a22d0
 {
-    ConstraintRecord_10a22d0(const ConstraintRecord_10a22d0& a_source);             // callee at 0x10a23c0
+    ConstraintRecord_10a22d0(const ConstraintRecord_10a22d0& a_source);             // compared: 0x10a23c0
     ConstraintRecord_10a22d0& operator=(const ConstraintRecord_10a22d0& a_source);  // callee at 0x10a2610
 
     const hkpConstraintInstance* constraint;  // 000

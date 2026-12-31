@@ -14,7 +14,7 @@ void CallbackReset128d6b0::ClearLogHandler()
 {
     {
         Callable128b700<Signature128b700> none;
-        g_logHandler3351380 = std::move(none);
+        g_logSink3351380 = std::move(none);
     }
-    g_enabled3351350 = false;
+    g_enabled_3351350 = 0;
 }

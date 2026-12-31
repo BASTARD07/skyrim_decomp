@@ -23,8 +23,8 @@ struct PtrHolder_12f9da0
     void* ptr;
 };
 
-// A value that may be missing: a flag and, behind it, the place of the value. Ending one that holds a value makes it empty,
-// as the optional types of that time do. Two of them stand one after the other, 0x10 bytes apart.
+// A value that may be missing: a flag and, behind it, the place of the value. Ending one that holds a value makes it empty;
+// guess: its destructor calls the same Reset that empties it in use. Two of them stand one after the other, 0x10 bytes apart.
 template <class T>
 struct Optional_12f9da0
 {

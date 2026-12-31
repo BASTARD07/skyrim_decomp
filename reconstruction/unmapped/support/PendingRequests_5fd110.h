@@ -1,7 +1,7 @@
 // Source exposure: mixed (the pinned image listing; declarations of the included headers).
 // Code origin: written from the pinned image listing; the entry and the request types come from this project's BNETRequester_5f8e60.h and ConsoleEntry_5fcc20.h.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// WaitingForm5fd110, Platform5fd110, g_platform5fd110, TextOf5fd110, SameText5fd110, Function5fccb0, Function1257f70, Function5fd110: GUESS(low) STANDIN
+// WaitingForm5fd110, Platform5fd110, g_platform31e0138, TextOf5fd110, SameText5fd110, Function5fccb0, Function1257f70, Function5fd110: GUESS(low) STANDIN; other merged headers declare g_platform31e0138 with their own views of the platform
 // _stricmp: the C library's function
 // Adapted bodies: none
 #pragma once
@@ -20,7 +20,7 @@ public:
     void Function1257f70(Form32049c0* a_form);  // callee at 0x1257f70, declared only
 };
 
-extern Platform5fd110* g_platform5fd110;  // global at 0x31e0138
+extern Platform5fd110* g_platform31e0138;  // global at 0x31e0138
 
 // Puts a form with its handler at the front of a_list.
 void Function5fccb0(Form32049c0* a_form, std::shared_ptr<void> a_handler, WaitingForm5fd110** a_list);  // callee at 0x5fccb0, declared only

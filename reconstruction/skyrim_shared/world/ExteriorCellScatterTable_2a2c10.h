@@ -30,7 +30,8 @@ struct ExteriorCellScatterTraits
     typedef ExteriorCellEntry EntryType;
 };
 
-// A callback for the entries that the table gives up.
+// A callback for the entries that the table gives up. guess: the image calls its empty function for every entry, so the
+// clearing got it as a callable object that holds the function.
 struct EntryCallback2a2c10
 {
     void operator()(ExteriorCellEntry* a_entry, NiPointer<CellLoaderTask>* a_value) const { function(a_entry, a_value); }

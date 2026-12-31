@@ -13,5 +13,5 @@
 void CallbackReset128ead0::ClearCheckHandler()
 {
     Callable128b700<Signature128e7e0> none;
-    g_checkHandler3351420 = std::move(none);
+    g_failureFunction3351420 = std::move(none);
 }
