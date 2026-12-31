@@ -2226,6 +2226,25 @@ class OldBaseTests(Replay):
         self.assertEqual(unseen(new, map={'1': 'pass'}, skipped=True), [], 'the run compiled nothing on purpose')
         self.assertEqual(unseen(new, head='0' * 40, map={'1': 'pass'}), [], 'the head cannot be read')
 
+    def test_a_missing_row_counts_when_main_changed_what_the_unit_includes(self):
+        """The branch has the unit, but only a newer header of main makes the PR's change reach it."""
+        self.main_got_a_companion()
+        with contextlib.suppress(pr_bot.HeadMoved), mock.patch.object(self.bot, 'merge_newer_main'):
+            self.run_pr()
+        state, own = self.w.state(self.bot, 7), unit_path(0x1000)
+        state.set('ci', {'map': {'1': 'pass'}})
+        closure = pr_bot.check_source_digest.include_closure
+
+        def unseen():
+            return self.bot.units_ci_never_saw(self.old, state, {own: [0x1000]})
+        self.assertEqual(unseen(), [])
+        header = 'reconstruction/fx/NewerOnMain.h'
+        (self.bot.tree / header).parent.mkdir(parents=True, exist_ok=True)
+        (self.bot.tree / header).write_text('// Includes a header that the PR changes.\n')
+        with mock.patch.object(pr_bot.check_source_digest, 'include_closure',
+                               lambda root, cpp, roots=None: {*closure(root, cpp, roots), header}):
+            self.assertEqual(unseen(), [own])
+
     def test_a_ci_run_of_the_same_source_is_compared_on_the_head_as_it_is(self):
         self.ci_compiled()
         self.run_pr()
