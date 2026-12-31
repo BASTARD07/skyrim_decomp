@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0xdf8400",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "Tried a shared loader, a separate service snapshot, a counted source holder and a by-value payload."
+      ],
+      "still_differs": "The immediate path builds the argument block in a different order. The deferred path calls the source interface directly.",
+      "suspected_cause": "The original interface may be obtained through a binding object with a different ownership boundary.",
+      "best_similarity": 44.94,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

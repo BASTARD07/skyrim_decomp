@@ -1547,7 +1547,8 @@ def bind(task_dir, obj_path, image_path=None, objdump=None, repo=REPO, *, source
                                              if n in referenced})
     source_root = repo if source_root is None else source_root
     hints = {**default_rvas, **unit_hints(source_root, task), **load_hints(task_dir)}
-    tls_hints = {**default_tls, **load_tls_hints(task_dir)}
+    own_tls = load_tls_hints(task_dir)
+    tls_hints = {**default_tls, **own_tls}
     tls_used = set()
     names = Names(find_undname(objdump))
     defined = defined_functions(obj)
@@ -1899,7 +1900,9 @@ def bind(task_dir, obj_path, image_path=None, objdump=None, repo=REPO, *, source
                 report['references'].append({'symbol': ref, 'rva': hex(value), 'how': how,
                                              **({'from': 'funclet'} if is_funclet else {})})
                 report['changed'] = True
-    for key, offset in tls_hints.items():
+    # Only a hint the task gives itself: a CRT default is offered whenever the object names the symbol, and
+    # there an emitted helper that nothing compares may be its only user.
+    for key, offset in own_tls.items():
         if key not in tls_used:
             report['ignored_hints'].append({'hint': key, 'rva': f'tls:{hex(offset)}',
                                             'reason': 'no SECREL reference of a compared function or funclet has that name'})

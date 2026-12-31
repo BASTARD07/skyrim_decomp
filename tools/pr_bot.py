@@ -2601,8 +2601,8 @@ def pdb_advisory_lines(decision):
     found = decision.get('pdb_advisory') or []
     if not found:
         return []
-    return ['Advisory (does not block the merge): these functions disagree with a known PDB name, prototype or size '
-            'and the unit does not say why. Fix it, or add a short comment saying why it differs '
+    return ['Advisory (does not block the merge): these functions disagree with a known PDB name, prototype or size. '
+            'If the unit does not already explain why, correct the discrepancy or add a short explanation '
             '(`python3 tools/pdb_facts.py <rva>` lists the facts):'] + [f'- {line}' for line in found[:20]] + (
         [f'- and {len(found) - 20} more'] if len(found) > 20 else [])
 
