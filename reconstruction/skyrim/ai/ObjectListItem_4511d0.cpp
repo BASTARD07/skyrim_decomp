@@ -9,8 +9,13 @@
 // CI hash: 0x453370 ?ConstructItems@?$BSTArray@VObjectListItem@@VBSTArrayHeapAllocator@@@@QEAAXII@Z
 // 0x453540 BSTArray<ObjectListItem,BSTArrayHeapAllocator>::Remove
 // CI hash: 0x453540 ?Remove@?$BSTArray@VObjectListItem@@VBSTArrayHeapAllocator@@@@QEAAXII@Z
+// 0x4521a0 Function4521a0
+// CI hash: 0x4521a0 ?Function4521a0@@YAXPEAVBGSPackageDataObjectList@@@Z
 // Adapted bodies: none
 #include "ObjectListItem_4511d0.h"
+
+#include "../../unmapped/support/FreeFunction_1b53a0.h"
+#include "BGSPackageDataObjectList_451cf0.h"
 
 // An item starts with no reference and the default values.
 ObjectListItem::ObjectListItem() :
@@ -18,7 +23,7 @@ ObjectListItem::ObjectListItem() :
     object(nullptr),
     unk20(kNewItemUnk20),
     unk24(kNoItemIndex),
-    unk28(0),
+    unk28(0.0f),
     unk2C(g_defaultFloat)
 {
 }
@@ -30,9 +35,37 @@ ObjectListItem::~ObjectListItem()
     object = nullptr;
     unk20 = 0;
     unk24 = kNoItemIndex;
-    unk28 = 0;
+    unk28 = 0.0f;
     unk2C = g_defaultFloat;
 }
 
 template void BSTArray<ObjectListItem, BSTArrayHeapAllocator>::ConstructItems(std::uint32_t, std::uint32_t);
 template void BSTArray<ObjectListItem, BSTArrayHeapAllocator>::Remove(std::uint32_t, std::uint32_t);
+
+// Skips the leading entries whose slot 6 answers 0, then exchanges each entry, from the last one down, with a random one before it.
+void Function4521a0(BGSPackageDataObjectList* a_list)
+{
+    BSTArray<ObjectListItem, BSTArrayHeapAllocator>& items = a_list->items;
+    if (items.size <= 1) {
+        return;
+    }
+    std::uint32_t first = 0;
+    while (first < items.size) {
+        if (items[first].Unk_06() != 0) {
+            break;
+        }
+        ++first;
+    }
+    ObjectListItem held;
+    std::uint32_t last = items.size - 1;
+    while (last > first) {
+        static Generator_ce4400 generator;
+        const std::uint32_t picked = generator.Functionce44e0(last - first) + first;
+        if (last != picked) {
+            held = items[last];
+            items[last] = items[picked];
+            items[picked] = held;
+        }
+        --last;
+    }
+}

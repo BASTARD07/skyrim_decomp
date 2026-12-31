@@ -1,9 +1,30 @@
 // Source exposure: mixed (the pinned image listing; declarations of the included header, labelled there).
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
+// 0x129ee0 Function129ee0
+// CI hash: 0x129ee0 ?Function129ee0@@YA_NH_K@Z
 // 0x12a020 Function12a020
+// CI hash: 0x12a020 ?Function12a020@@YAXHV?$function@$$A6AXXZ@std@@H_K@Z
 // Adapted bodies: none.
 #include "FreeFunction_12a020.h"
+
+// Looks through the entries of the key for one of the owner. Only the first bucket of the key counts.
+bool Function129ee0(std::int32_t a_key, std::uint64_t a_owner)
+{
+    for (std::uint32_t i = 0u; i < g_entries_12a020.QSize(); ++i) {
+        const Entry_12a020* entry = g_entries_12a020[i];
+        if (a_key == entry->key) {
+            while (entry != nullptr) {
+                if (entry->owner == a_owner) {
+                    return true;
+                }
+                entry = entry->next;
+            }
+            return false;
+        }
+    }
+    return false;
+}
 
 // Inserts a_node into the priority-ordered bucket for a_key, or appends a new bucket.
 static inline void InsertEntry_12a020(std::int32_t a_key, Entry_12a020* a_node)
@@ -44,17 +65,8 @@ static inline void InsertEntry_12a020(std::int32_t a_key, Entry_12a020* a_node)
 void Function12a020(std::int32_t a_key, std::function<void()> a_callback, std::int32_t a_priority, std::uint64_t a_owner)
 {
     if (g_enabled_12a020) {
-        for (std::uint32_t i = 0u; i < g_entries_12a020.QSize(); ++i) {
-            Entry_12a020* entry = g_entries_12a020[i];
-            if (a_key == entry->key) {
-                while (entry != nullptr) {
-                    if (entry->owner == a_owner) {
-                        return;
-                    }
-                    entry = entry->next;
-                }
-                break;
-            }
+        if (Function129ee0(a_key, a_owner)) {
+            return;
         }
 
         Entry_12a020* const node = new Entry_12a020(a_key, a_callback, a_priority, a_owner);
