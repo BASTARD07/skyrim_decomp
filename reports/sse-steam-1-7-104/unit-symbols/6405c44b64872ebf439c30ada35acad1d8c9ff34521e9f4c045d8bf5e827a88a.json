@@ -1,0 +1,78 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "__imp_TlsGetValue": {
+      "rva": 24937496,
+      "size": null
+    },
+    "?Build@hkpMoppDefaultSplitter@@UEAAPEAUMoppTreeNode@@PEAVhkpMoppMediator@@PEAVhkpMoppCostFunction@@PEAVhkpMoppAssembler@@AEBUSplitterParams@@AEAUSplitterScratch@@@Z": {
+      "rva": 17995120,
+      "size": 437
+    },
+    "?g_memoryRouterTlsSlot@@3IA": {
+      "rva": 52799556,
+      "size": null
+    },
+    "?Allocate@hkMemoryAllocator@@QEAAPEAXH@Z": {
+      "rva": 11155984,
+      "size": null
+    },
+    "?CutPrimitives@hkpMoppDefaultSplitter@@QEAAPEAUMoppTreeNode@@PEAUMoppInnerNode@@PEAUMoppPrimitiveList@@HH@Z": {
+      "rva": 17995936,
+      "size": null
+    },
+    "?Free@hkMemoryAllocator@@QEAAXPEAX@Z": {
+      "rva": 11156080,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "__imp_TlsGetValue",
+        "rva": "0x17c8418",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Build@hkpMoppDefaultSplitter@@UEAAPEAUMoppTreeNode@@PEAVhkpMoppMediator@@PEAVhkpMoppCostFunction@@PEAVhkpMoppAssembler@@AEBUSplitterParams@@AEAUSplitterScratch@@@Z",
+        "rva": "0x1129570",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_memoryRouterTlsSlot@@3IA",
+        "rva": "0x325a844",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Allocate@hkMemoryAllocator@@QEAAPEAXH@Z",
+        "rva": "0xaa3a10",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?CutPrimitives@hkpMoppDefaultSplitter@@QEAAPEAUMoppTreeNode@@PEAUMoppInnerNode@@PEAUMoppPrimitiveList@@HH@Z",
+        "rva": "0x11298a0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Free@hkMemoryAllocator@@QEAAXPEAX@Z",
+        "rva": "0xaa3a70",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}
