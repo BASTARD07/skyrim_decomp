@@ -16,6 +16,22 @@
       "best_code": {
         "kind": "none"
       }
+    },
+    {
+      "category": "register-schedule",
+      "tried": [
+        "Used shared handle table, iterator, write guards and smart pointer, then varied handle copies, reset order and lookup visibility."
+      ],
+      "still_differs": "The size is close but the lookup keeps a different value live and changes register choices throughout both maps.",
+      "suspected_cause": "The handle release path may be an inlined manager method accepting an object handle rather than its raw value.",
+      "best_similarity": 42.35,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
     }
   ]
 }

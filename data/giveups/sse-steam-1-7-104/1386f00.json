@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x1386f00",
+  "records": [
+    {
+      "category": "eh-frame",
+      "tried": [
+        "Compared direct and factored service construction and conversion to its linking base using shared typed declarations."
+      ],
+      "still_differs": "The endpoint is built with different register assignments. Both versions have overlapping exception funclets.",
+      "suspected_cause": "The registration and queue ownership transfer may use a different return-object lifetime.",
+      "best_similarity": 75.72,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

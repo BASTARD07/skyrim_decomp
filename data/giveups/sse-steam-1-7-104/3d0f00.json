@@ -16,6 +16,22 @@
       "best_code": {
         "kind": "none"
       }
+    },
+    {
+      "category": "control-flow",
+      "tried": [
+        "Used shared BSSimpleList for both lists, tried different orders for reading the item and advancing, and varied the filter and cleanup."
+      ],
+      "still_differs": "Reading the quest first aligns the loop. The filter branch and recursive destructor calls differ.",
+      "suspected_cause": "An earlier instantiation of the destructor may affect inlining of the two cleanup loops.",
+      "best_similarity": 92.61,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
     }
   ]
 }

@@ -1,4 +1,4 @@
-// Source exposure: mixed (sibling symbol map; the pinned image listing; the public Fallout 4 sibling decompilation for the name and the members of the data that is filled; community declarations through the included headers).
+// Source exposure: mixed (sibling symbol map; the pinned image listing; the public Fallout 4 sibling decompilation for the name and the members of the data that is filled; community declarations).
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // IdleSelectionMovementData, currentVelocity, currentAngularVelocity, worldVelocity, rotationDelta, localVelocity, angularVelocity, type, BuildSelectionData: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); the sibling gives the names to a movement idle selector of another kind

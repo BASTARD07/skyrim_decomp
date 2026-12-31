@@ -28,6 +28,9 @@
 // BGSProcessContext::rParams, BGSProcessContext::rExecState, BGSProcessParams::pActor, spPathRequest: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); rParams and rExecState as in merged units
 // CreateRefHandle_2f60c0, TESObjectREFR::HasFlag13, SetGoalKind, kGoalKindPoint: GUESS(low)
 // g_player3230778, g_form31df270, kDegreesToRadians, kDefaultTargetRadius, kPathingMemoryContext, kFlyingFlagBit: GUESS(low)
+// ActorValue, ActorValueOwner, GetActorValue, kWaterWalking: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); only the value and the slot used
+// Actor::IsPathing: CRASHLOGGER_PDB(59818@2026.10.24)
+// Function674540, Function679c80, actorValueOwner: GUESS(low)
 // a_actor, a_goal, a_cell, a_worldSpace, a_avoidNodes, a_heading, a_tolerance, a_rhs, a_size: GUESS(low)
 // PathingRequestFly::hRef, pIdle, fIdleTargetSpeed, fHeightOffsetMin, fHeightOffsetMax, bUseHeightOffset: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); the order there, the offsets of the last ones are not checked here
 // BSPathingLocation::location, BSPathingLocation::navMeshInfo, BSPathingLocation::flags, BSPathingStart, BSPathingRestrictions, BSPathingSearchParameters, BSPathingActorAttributes, tangent, zDelta, goalRadius, normalizeSpeedAtGoal, avoidNodeArray, radius, height, lockData, start, restrictions, actorAttributes, BSPathingActorAttributes::data, BSNavmeshInfo, BSPathingCell: CRASHLOGGER_PDB(59818@2026.10.24)
@@ -322,9 +325,26 @@ enum class FLY_STATE : std::uint32_t
     kPerching = 5
 };
 
+// Which of the values of an actor is meant.
+enum class ActorValue : std::int32_t
+{
+    kWaterWalking = 58
+};
+
+// The part of an actor that answers for its values. Partial view.
+class ActorValueOwner
+{
+public:
+    virtual ~ActorValueOwner();                        // 00
+    virtual float GetActorValue(ActorValue a_value);  // 01
+};
+
 class Actor : public TESObjectREFR
 {
 public:
+    bool         IsPathing() const;         // callee at 0x6a6980
+    bool         Function674540() const;    // callee at 0x674540
+    std::int32_t Function679c80();          // callee at 0x679c80
     float GetFlightRadius() const;                                                // callee at 0x685930
     bool  SetPathfindingGoal(const BSTSmartPointer<BSPathingRequest>& a_request);  // callee at 0x6a56b0
     void  BuildRequest(const BSTSmartPointer<BSPathingRequest>& a_request, const NiPoint3& a_goal, TESObjectCELL* a_cell, TESWorldSpace* a_worldSpace, float a_radius,
@@ -334,7 +354,9 @@ public:
     // What the actor is doing about flying.
     FLY_STATE GetFlyState() const { return static_cast<FLY_STATE>((actorState1 >> 18) & 7); }
 
-    std::uint64_t unkA0[5];        // A0
+    std::uint64_t   unkA0[3];         // A0
+    ActorValueOwner actorValueOwner;  // B8
+    std::uint64_t   unkC0;            // C0
     std::uint32_t actorState1;     // C8
     std::uint32_t unkCC[11];       // CC
     ActorProcess* currentProcess;  // F8

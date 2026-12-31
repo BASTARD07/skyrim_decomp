@@ -16,6 +16,22 @@
       "best_code": {
         "kind": "none"
       }
+    },
+    {
+      "category": "register-schedule",
+      "tried": [
+        "Shared smart pointer and scatter table, explicit in-place chain removal, loop bound and alias search variants."
+      ],
+      "still_differs": "Different iterator handling and register allocation while clearing aliases.",
+      "suspected_cause": "The original probably combines erase and advance in a mutable iterator helper.",
+      "best_similarity": 52.45,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
     }
   ]
 }
