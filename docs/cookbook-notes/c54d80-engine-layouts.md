@@ -19,4 +19,4 @@ Compared whole matrix copies and explicit columns with several start clamps and 
 
 ## Spelling that fixed it
 
-Unsolved. A conditional move for the lower bound is folded into the branch that chooses the first matrix.
+Unsolved. Clamping the starting index may change how the compiler selects the first matrix.
