@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0xebae20",
+  "records": [
+    {
+      "category": "other",
+      "tried": [
+        "read only; no draft"
+      ],
+      "still_differs": "the original tests its own object and an object that was read before for null",
+      "suspected_cause": "the smart pointer of the job list",
+      "model": "claude-sonnet-5-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}
