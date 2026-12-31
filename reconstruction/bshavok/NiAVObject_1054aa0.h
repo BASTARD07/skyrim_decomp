@@ -9,7 +9,7 @@
 // NiAVObject::name, NiAVObject::controllers, NiAVObject::extra, NiAVObject::extraDataSize, NiAVObject::maxSize, NiAVObject::parent, NiAVObject::parentIndex: CRASHLOGGER_PDB(59818@2026.10.24)
 // ConvertTriShapesToBSTriShape: CRASHLOGGER_PDB(59818@2026.10.24); a member function of NiNode there
 // PooledName_1054aa0: GUESS(low) STANDIN; a view of the engine's pooled strings
-// GetLength, StartsWith, own, start, CollectEmitterMeshes: GUESS(low)
+// IsFixedOrKeyframed, GetLength, StartsWith, own, start, CollectEmitterMeshes: GUESS(low)
 // NiRTTILink, NiAVObject::unk3C, NiAVObject::unk48, NiNode::unk110, NiNode::unk120, NiNode::childrenSize, NiRTTILink::parent, bhkNiCollisionObject::unk1A, bhkNiCollisionObject::unk1C: GUESS(low) STANDIN
 // NiRTTI_bhkCollisionObject, NiRTTI_bhkRigidBody, IsKindOf, CastToCollisionObject, CastToRigidBody, WithLayer, SetCollisionLayerVisitor, SetCollisionLayerVisitor::layer: GUESS(low)
 // SlotNN: GUESS(low) STANDIN; the unnamed slots of the tables
@@ -54,6 +54,8 @@ public:
     virtual void Slot2A(); virtual void Slot2B(); virtual void Slot2C(); virtual void Slot2D();
     virtual void Slot2E(); virtual void Slot2F();
     virtual bool Slot30();  // 30
+
+    bool IsFixedOrKeyframed() const;  // compared: 0x106b110
 
     std::uint16_t   flags;  // 18
     std::uint16_t   unk1A;  // 1A
