@@ -1,0 +1,32 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/b9c07b09f3967f3a89f85b54ffc250d6c1c13ce6ea9a52704c5055fd7767dddc.json",
+  "versions": [
+    {
+      "sha256": "b9c07b09f3967f3a89f85b54ffc250d6c1c13ce6ea9a52704c5055fd7767dddc",
+      "base": null,
+      "added": [
+        "__real@3f800000",
+        "__real@40000000",
+        "__real@40400000",
+        "__real@40800000",
+        "__real@40a00000",
+        "__real@40c00000",
+        "__real@40e00000",
+        "__real@41000000",
+        "__CxxFrameHandler3",
+        "?Halton@@YAMMM@Z",
+        "fmodf",
+        "??0Obj101c190@@QEAA@XZ",
+        "??0BSTArrayHeapAllocator@@QEAA@XZ",
+        "??0BSTArrayBase@@QEAA@XZ",
+        "??_7?$BSTArrayAllocatorFunctor@VBSTArrayHeapAllocator@@@@6B@",
+        "?Reserve@BSTArrayBase@@QEAAXAEBVIAllocatorFunctor@1@III@Z",
+        "??1?$NiPointer@VNiRefObject@@@@QEAA@XZ",
+        "??1?$BSTArray@UCameraStateData@@VBSTArrayHeapAllocator@@@@QEAA@XZ",
+        "??1BSTArrayHeapAllocator@@QEAA@XZ",
+        "??1?$BSTArrayAllocatorFunctor@VBSTArrayHeapAllocator@@@@UEAA@XZ"
+      ]
+    }
+  ]
+}

@@ -1,8 +1,8 @@
 // Source exposure: mixed (pinned image listing, CrashLogger PDB names and community declarations; 2013 map names; sibling source f4_decomp, only named by the origin check).
-// Code origin: original reconstruction; names as labelled in the header.
+// Code origin: original function body; names as labelled in the header.
 // 0x9ddd80 SkyrimVM::ProcessEvent
 // CI hash: 0x9ddd80 ?ProcessEvent@SkyrimVM@@UEAA?AW4NotifyControl@BSEvent@@AEBUTESPackageEvent@@PEAV?$BSTEventSource@UTESPackageEvent@@@@@Z
-// Adapted bodies: none
+// Adapted bodies: none in this file. The header credits its inline helpers.
 #include "SkyrimVM_9ddd80.h"
 
 // Runs the package fragment for a package start, end or change and sends the matching

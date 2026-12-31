@@ -22,6 +22,23 @@
         "kind": "draft",
         "ref": "drafts/sse-steam-1-7-104/e09640.cpp"
       }
+    },
+    {
+      "category": "register-schedule",
+      "tried": [
+        "Compared a while loop with scoped indices, a reference to the current text object and a reference to the entire entry. Kept the closest point local."
+      ],
+      "still_differs": "The while loop with a pointer to the text object and a reference to its bounds preserved the instruction sequence. The running character count and current object exchanged registers. The for loop with an entry reference was fourteen bytes longer.",
+      "suspected_cause": "The later glyph scan aligned in the best build. Check the two values that cross the inverse transform in the first loop. The scoped-count variant scored worse.",
+      "best_similarity": 95.62,
+      "similarity_basis": "829/867 aligned matching bytes in the best local comparison",
+      "model": "gpt-6.3-astra",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "note",
+        "ref": "docs/cookbook-notes/e09640-indexed-character-search.md"
+      }
     }
   ]
 }

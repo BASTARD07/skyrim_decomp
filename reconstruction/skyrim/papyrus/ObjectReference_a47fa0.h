@@ -20,19 +20,7 @@
 
 #include <cstddef>
 #include <cstdint>
-
-enum class Severity : std::uint32_t
-{
-    kError = 2
-};
-
-class VM
-{
-public:
-    virtual ~VM();                                                                          // 00
-    virtual void Slot01();                                                                  // 01
-    virtual void TraceStack(const char* a_str, std::uint32_t a_stackID, Severity a_severity);  // 02
-};
+#include "VM.h"
 
 static_assert(sizeof(NiPoint3) == 0x0C, "NiPoint3 size");
 

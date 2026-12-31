@@ -1,0 +1,122 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "__CxxFrameHandler3": {
+      "rva": 22714324,
+      "size": null
+    },
+    "??0Obj7dbc80@@QEAA@XZ": {
+      "rva": 8240256,
+      "size": 304
+    },
+    "?g_obj7dbc80@@3PEAVObj7dbc80@@EA": {
+      "rva": 52704056,
+      "size": null
+    },
+    "??0BSTArrayBase@@QEAA@XZ": {
+      "rva": 13502832,
+      "size": null
+    },
+    "??_7?$BSTArrayAllocatorFunctor@V?$SmallArrayStorage5e9f70@$0KA@@@@@6B@": {
+      "rva": 26459688,
+      "size": null
+    },
+    "?InitialReserve@BSTArrayBase@@QEAA_NAEBVIAllocatorFunctor@1@II@Z": {
+      "rva": 13502960,
+      "size": null
+    },
+    "?g_invalid7dbc80@@3IB": {
+      "rva": 35251548,
+      "size": null
+    },
+    "??1Singleton7dbc80@@QEAA@XZ": {
+      "rva": 8242960,
+      "size": null
+    },
+    "??1BSTArrayBase@@QEAA@XZ": {
+      "rva": 13503648,
+      "size": null
+    },
+    "??1?$BSTArrayAllocatorFunctor@V?$SmallArrayStorage5e9f70@$0KA@@@@@UEAA@XZ": {
+      "rva": 8242944,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "__CxxFrameHandler3",
+        "rva": "0x15a97d4",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??0Obj7dbc80@@QEAA@XZ",
+        "rva": "0x7dbc80",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_obj7dbc80@@3PEAVObj7dbc80@@EA",
+        "rva": "0x3243338",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??0BSTArrayBase@@QEAA@XZ",
+        "rva": "0xce0970",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??_7?$BSTArrayAllocatorFunctor@V?$SmallArrayStorage5e9f70@$0KA@@@@@6B@",
+        "rva": "0x193be28",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?InitialReserve@BSTArrayBase@@QEAA_NAEBVIAllocatorFunctor@1@II@Z",
+        "rva": "0xce09f0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_invalid7dbc80@@3IB",
+        "rva": "0x219e55c",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??1Singleton7dbc80@@QEAA@XZ",
+        "rva": "0x7dc710",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??1BSTArrayBase@@QEAA@XZ",
+        "rva": "0xce0ca0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??1?$BSTArrayAllocatorFunctor@V?$SmallArrayStorage5e9f70@$0KA@@@@@UEAA@XZ",
+        "rva": "0x7dc700",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

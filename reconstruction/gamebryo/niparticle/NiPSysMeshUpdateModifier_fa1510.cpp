@@ -3,6 +3,7 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
 // 0xfa1510 NiPSysMeshUpdateModifier::CopyMembers
+// CI hash: 0xfa1510 ?CopyMembers@NiPSysMeshUpdateModifier@@QEAAXPEAV1@AEAVNiCloningProcess@@@Z
 // Adapted bodies: NiTArray::SetAt and SetAtGrow from gamebryo/nimain/NiTArrayfa3e90.h, which takes them from momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141c60000_6_f4.cpp:302 (CC0-1.0); NiPSysMeshUpdateModifier::SetMeshAt from momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141c60000_1_f4.cpp:114 (CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141c60000_5_f4.cpp:115 resembles NiPSysMeshUpdateModifier::CopyMembers (found by the origin check after drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141c60000_1_f4.cpp:114 (NiPSysMeshUpdateModifier::SetMeshAt)

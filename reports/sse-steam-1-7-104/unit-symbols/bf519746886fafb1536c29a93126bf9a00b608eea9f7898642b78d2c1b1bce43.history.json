@@ -1,0 +1,36 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/bf519746886fafb1536c29a93126bf9a00b608eea9f7898642b78d2c1b1bce43.json",
+  "versions": [
+    {
+      "sha256": "bf519746886fafb1536c29a93126bf9a00b608eea9f7898642b78d2c1b1bce43",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "__std_terminate",
+        "?ProcessEvent@SkyrimVM@@UEAA?AW4BSEventNotifyControl@@PEBUTESFurnitureEvent@@PEAV?$BSTEventSource@UTESFurnitureEvent@@@@@Z",
+        "_Init_thread_epoch",
+        "?$TSS0@?1??ProcessEvent@SkyrimVM@@UEAA?AW4BSEventNotifyControl@@PEBUTESFurnitureEvent@@PEAV?$BSTEventSource@UTESFurnitureEvent@@@@@Z@4HA",
+        "?$TSS1@?1??ProcessEvent@SkyrimVM@@UEAA?AW4BSEventNotifyControl@@PEBUTESFurnitureEvent@@PEAV?$BSTEventSource@UTESFurnitureEvent@@@@@Z@4HA",
+        "??_7SingleObjectRefrHandleArgument@@6B@",
+        "?sitEvent@?1??ProcessEvent@SkyrimVM@@UEAA?AW4BSEventNotifyControl@@PEBUTESFurnitureEvent@@PEAV?$BSTEventSource@UTESFurnitureEvent@@@@@Z@4VScriptEventName@@A",
+        "?RelayEvent@SkyrimVM@@QEAAX_KPEAVBSFixedString@@PEAVIFunctionArguments@BSScript@@PEAUISendEventFilter@1@@Z",
+        "?getUpEvent@?1??ProcessEvent@SkyrimVM@@UEAA?AW4BSEventNotifyControl@@PEBUTESFurnitureEvent@@PEAV?$BSTEventSource@UTESFurnitureEvent@@@@@Z@4VScriptEventName@@A",
+        "??1IFunctionArguments@BSScript@@UEAA@XZ",
+        "_Init_thread_header",
+        "??_C@_07FDHDKHOA@OnGetUp@",
+        "??0BSFixedString@@QEAA@PEBD@Z",
+        "??__FgetUpEvent@?1??ProcessEvent@SkyrimVM@@UEAA?AW4BSEventNotifyControl@@PEBUTESFurnitureEvent@@PEAV?$BSTEventSource@UTESFurnitureEvent@@@@@Z@YAXXZ",
+        "atexit",
+        "_Init_thread_footer",
+        "??_C@_05EDNMMDNI@OnSit@",
+        "??__FsitEvent@?1??ProcessEvent@SkyrimVM@@UEAA?AW4BSEventNotifyControl@@PEBUTESFurnitureEvent@@PEAV?$BSTEventSource@UTESFurnitureEvent@@@@@Z@YAXXZ",
+        "_Init_thread_abort",
+        "??1ScriptMemoryScope@@QEAA@XZ",
+        "??1SingleObjectRefrHandleArgument@@UEAA@XZ",
+        "??1BSFixedString@@QEAA@XZ",
+        "?g_memoryContext_tls_0x768@@3IA"
+      ]
+    }
+  ]
+}

@@ -4,9 +4,9 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // BSTEventSink, BSTEventSource, ProcessEvent, TESForm, formType, BSFixedString, SkyrimScript, ObjectBindPolicy, IFunctionArguments, IVirtualMachine, VMHandle, IObjectHandlePolicy, HandleIsType, IsHandleObjectAvailable, EmptyHandle, GetHandleForObject, GetObjectHandlePolicy1, DispatchMethodCall2: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // ScriptMemoryScope, helper names, remaining declaration names, padding and unlabelled virtual slots: GUESS(low)
-// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_142780000_e_f4.cpp:128 resembles ScriptMemoryScope::~ScriptMemoryScope (found by the origin check when the shared header was split out, without opening that file; whether the original draft used it is not recorded; CC0-1.0)
 #pragma once
 
+#include "ScriptMemoryScope.h"
 #include <cstdint>
 
 using VMHandle = std::uint64_t;
@@ -41,25 +41,6 @@ class IStackCallbackFunctor;
 template <class T>
 class IntrusivePtr;
 using CallbackPtr = IntrusivePtr<IStackCallbackFunctor>;
-
-extern __declspec(thread) std::uint32_t g_memoryContext_tls_0x768;
-
-class ScriptMemoryScope
-{
-public:
-    explicit ScriptMemoryScope(std::uint32_t a_context) : previous(g_memoryContext_tls_0x768)
-    {
-        g_memoryContext_tls_0x768 = a_context;
-    }
-
-    ~ScriptMemoryScope()
-    {
-        g_memoryContext_tls_0x768 = previous;
-    }
-
-private:
-    std::uint32_t previous;
-};
 
 constexpr std::uint32_t kScriptMemoryContext = 20;
 

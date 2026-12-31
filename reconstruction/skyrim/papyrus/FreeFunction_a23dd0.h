@@ -7,9 +7,7 @@
 
 #include <cstddef>
 #include <cstdint>
-
-struct StaticFunctionTag {
-};
+#include "VMState.h"
 
 class InfoVMState {
 public:

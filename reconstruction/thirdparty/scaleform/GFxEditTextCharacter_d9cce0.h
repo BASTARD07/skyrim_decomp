@@ -2,20 +2,13 @@
 // Code origin: original, from the pinned image listing; names from the CrashLogger PDB and from solved units of this repository, as labelled in the header
 // SPDX-License-Identifier: CC0-1.0
 // GFxMovieRoot, Scaleform::Render::Text::DocView, Scaleform::GFx::Text::EditorKit: CRASHLOGGER_PDB(59818@2026.10.24)
-// GFxEditTextCharacter, GFxEditTextCharacter::Functiond9cce0, GFxEditTextCharacter::CreateEditorKit, GFxEditTextCharacter::OwningRoot, EditorKit::Functione538b0, StyledText, StyledText::Functione40800, kRootTextDirty, rootFlags, editorKit, styledText, document, arg1, arg2, limit, root, unk*, Slot*: GUESS(low)
+// GFxEditTextCharacter, GFxEditTextCharacter::Functiond9cce0, GFxEditTextCharacter::CreateEditorKit, GFxEditTextCharacter::OwningRoot, EditorKit::Functione538b0, StyledText, StyledText::Functione40800, kRootTextDirty, editorKit, styledText, document, arg1, arg2, limit, root, unk*, Slot*: GUESS(low)
+// GFxMovieRoot::flags: CRASHLOGGER_PDB(59818@2026.10.24)
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
-
-class GFxMovieRoot
-{
-public:
-    std::uint8_t unk0000[0x25E0];
-    // 25E0
-    std::uint32_t rootFlags;
-};
-static_assert(0x25E0 == offsetof(GFxMovieRoot, rootFlags), "movie root flag word");
+#include "GFxMovieRoot_d4b680.h"
 
 namespace Scaleform
 {

@@ -3,11 +3,13 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // GFxEditTextCharacter, GRefCountNTSImpl, GRefCountNTSImpl::Release, GFxMovieRoot, GASObject, GASObjectInterface, Scaleform::Render::Text::DocView, Scaleform::GFx::Text::EditorKit: CRASHLOGGER_PDB(59818@2026.10.24)
 // GRefCountImplCore, _refCount, GRefCountNTSImpl::AddRef, GPtr, GASObjectInterface::__proto__: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// GFxEditTextCharacter::Functiond90520, OwningRoot, SharedText, AssignText, SharedText::Functione53ae0, SharedText::Functione538a0, EditorKit::ReplaceSharedText, EditorKit::Functione51d30, DocView::GetEditorKit, GetObjectType, ScriptOwnerd90520, FindOwnedObject, GetOwnedObject, kEmptyWideText1a273a8, kRootTextDirty, kOwnerType, document, editorKit, objectInterface, prototype, ownedObject, rootFlags, held, object, source, chars, length, value, unk*, Slot*: GUESS(low)
+// GFxEditTextCharacter::Functiond90520, OwningRoot, SharedText, AssignText, SharedText::Functione53ae0, SharedText::Functione538a0, EditorKit::ReplaceSharedText, EditorKit::Functione51d30, DocView::GetEditorKit, GetObjectType, ScriptOwnerd90520, FindOwnedObject, GetOwnedObject, kEmptyWideText1a273a8, kRootTextDirty, kOwnerType, document, editorKit, objectInterface, prototype, ownedObject, held, object, source, chars, length, value, unk*, Slot*: GUESS(low)
+// GFxMovieRoot::flags: CRASHLOGGER_PDB(59818@2026.10.24)
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
+#include "GFxMovieRoot_d4b680.h"
 
 class GRefCountImplCore
 {
@@ -161,14 +163,6 @@ public:
     void* ownedObject;
 };
 static_assert(offsetof(ScriptOwnerd90520, ownedObject) == 0x70, "ScriptOwnerd90520::ownedObject offset");
-
-class GFxMovieRoot
-{
-public:
-    std::uint8_t unk00[0x25E0];
-    // 25E0
-    std::uint32_t rootFlags;
-};
 
 // An empty text, shared read-only data.
 // The same global appears in other units with their own stand-in types; this unit models only what it uses.

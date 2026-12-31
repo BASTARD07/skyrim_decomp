@@ -1,0 +1,14 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/04094a7617ae71cc4143bd15dd74f97b66e16dc6b2d0546b2e980bb3e07ba2a3.json",
+  "versions": [
+    {
+      "sha256": "04094a7617ae71cc4143bd15dd74f97b66e16dc6b2d0546b2e980bb3e07ba2a3",
+      "base": null,
+      "added": [
+        "?BranchRemoveChild@@YA_NPEAVBGSStoryManagerBranchNode@@PEAVBGSStoryManagerNodeBase@@_N@Z",
+        "?Functionce0980@Unlockce0980@@SAXPEAX0IIII@Z"
+      ]
+    }
+  ]
+}

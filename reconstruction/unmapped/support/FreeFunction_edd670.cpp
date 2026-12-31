@@ -10,6 +10,7 @@
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/nipsysrotationmodifier_layout_support.h:361 (similar body: NiPointer::operator=; CC0-1.0)
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // 0xedd670 Functionedd670
+// CI hash: 0xedd670 ?Functionedd670@@YAXPEAVNiTLargeArray_edd670@@I@Z
 #include "FreeFunction_edd670.h"
 
 // Resizes the pointer array to uiCapacity, releasing truncated elements and reallocating backing storage.

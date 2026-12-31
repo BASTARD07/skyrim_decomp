@@ -27,7 +27,7 @@
           "/Ireconstruction",
           "/showIncludes"
         ],
-        "object_sha256": "3860f12f2a28050867f35681cece4fd3f7200c915fbdcc4aa0b012fe845d673f",
+        "object_sha256": "fc768db858702ea7a5a8e09ed9f60da7186b20c4f342e0081dc77e75e584abde",
         "opened_equals_closure": true,
         "repository_files_opened": [
           "reconstruction/bscore/BSScrapArray.h",
@@ -44,7 +44,7 @@
     }
   },
   "ci_confirmation": {
-    "base_sha": "9fb852b50d0a0000db133c2a4d980ed33ab3fb84",
+    "base_sha": "1aeb9a0edf24dc64a566cf2d86e3864c45d406f5",
     "build_id": "sse-steam-1-7-104",
     "compiler_pins_sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf",
     "conclusion": "success",
@@ -55,7 +55,7 @@
       "machine": "maintainer-mac",
       "os": "macos"
     },
-    "head_sha": "5f7c8bf2252ebbd7e0464fbcbfdb54e889f65463",
+    "head_sha": "e0b097ec3bf885078a491d4af50c105580030435",
     "host_id": "github-windows-native",
     "job": "hash",
     "kind": "pr-check-hash",
@@ -68,10 +68,10 @@
     "recipe_sha256": "a6df3f3f1af44ec7ba9c6e181357718ee3fa4577d33abb58c3176ae33fd52d2c",
     "result": "hash-match",
     "run_attempt": 1,
-    "run_id": 53008332875,
+    "run_id": 53021404903,
     "rva": "0x6f4070",
     "schema": 2,
-    "source_sha256": "6023a71f41159080f176d9ef17b1986ed867053db3c2eb6eb604a1232d70392d",
+    "source_sha256": "699378b93e39323c4557fc5af6d122cdb868958074806ce774e08a85b643b535",
     "status": "pass",
     "symbols": [
       "?AddAvoidPathingArea@AIProcess@@QEAAXPEAVActor@@AEBUNiPoint3@@MMPEAVTESObjectREFR@@@Z"
@@ -107,7 +107,7 @@
         "candidate": {
           "code_section_sha256": "ee5010e16bcc5b01ce89b0724a80e930054de3bae3d6be01a1f63a0761ff5d7d",
           "code_sections": 1,
-          "object_sha256": "3860f12f2a28050867f35681cece4fd3f7200c915fbdcc4aa0b012fe845d673f"
+          "object_sha256": "fc768db858702ea7a5a8e09ed9f60da7186b20c4f342e0081dc77e75e584abde"
         },
         "comparator": {
           "source_sha256": "6bf71d89b21ea1da2659302269501becec45984942f017f52a1b71d339d08e46",
@@ -172,9 +172,9 @@
         "result": "pass",
         "source": {
           "path": "reconstruction/skyrim/ai/AIProcess_6ed650.cpp",
-          "source_revision": "6023a71f41159080f176d9ef17b1986ed867053db3c2eb6eb604a1232d70392d"
+          "source_revision": "699378b93e39323c4557fc5af6d122cdb868958074806ce774e08a85b643b535"
         },
-        "symbol_map_sha256": "54b0788d0f73d8480f2ed3e76a160722ab8b1798088d1e9fbf22004b05f3bf3c",
+        "symbol_map_sha256": "7cad58b3f67b5a5256caa78ec29192fcf81754c6a758d083240f636f88e711fa",
         "target": {
           "expected_image_sha256": "846efccf0c1374d71f892907f46549560f2fcb0a75cb87a3eed438baa0f1402f",
           "image_sha256": "846efccf0c1374d71f892907f46549560f2fcb0a75cb87a3eed438baa0f1402f"
@@ -185,7 +185,7 @@
   ],
   "source": {
     "compiled": "reconstruction/skyrim/ai/AIProcess_6ed650.cpp",
-    "digest": "6023a71f41159080f176d9ef17b1986ed867053db3c2eb6eb604a1232d70392d",
+    "digest": "699378b93e39323c4557fc5af6d122cdb868958074806ce774e08a85b643b535",
     "digest_method": "tu-sha256-v2",
     "translation_unit": [
       "reconstruction/bscore/BSScrapArray.h",
@@ -201,8 +201,8 @@
   },
   "submitter": "redwatchwanderer",
   "symbol_map": {
-    "path": "reports/sse-steam-1-7-104/unit-symbols/54b0788d0f73d8480f2ed3e76a160722ab8b1798088d1e9fbf22004b05f3bf3c.json",
-    "sha256": "54b0788d0f73d8480f2ed3e76a160722ab8b1798088d1e9fbf22004b05f3bf3c"
+    "path": "reports/sse-steam-1-7-104/unit-symbols/7cad58b3f67b5a5256caa78ec29192fcf81754c6a758d083240f636f88e711fa.json",
+    "sha256": "7cad58b3f67b5a5256caa78ec29192fcf81754c6a758d083240f636f88e711fa"
   },
   "toolchain_pin": {
     "path": "tools/verifier/pinned.sha256",

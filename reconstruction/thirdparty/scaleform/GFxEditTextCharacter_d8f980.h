@@ -1,9 +1,9 @@
 // Source exposure: mixed (community headers and CommonLibSSE-NG src/RE/G bodies; the pinned image listing; the caller at 0xd99c20).
 // Code origin: the growable-array template machinery is adapted from CharmedBaryon/CommonLibSSE-NG@b93280e; EditTextArray is a stand-in for the template instance the image holds, checked against the pinned image listing. Stamped as the shape the caller at 0xd99c20 reaches on two 0x18-byte members.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// Adapted bodies: GArrayDefaultPolicy::NeverShrinking, GetMinCapacity, GetGranularity, GetCapacity, SetCapacity and GMemory::AllocAutoHeap, Realloc, Free follow CharmedBaryon/CommonLibSSE-NG@b93280e include/RE/G/GArrayDefaultPolicy.h:16 to 21 and src/RE/G/GMemory.cpp:47 to 74 (MIT); GConstructorMov::Construct, ConstructArray, Destruct, DestructArray, IsMovable, GAllocatorBaseGH::Alloc, Realloc, Free, GAllocatorGH and GArrayDataBase::Reserve, ResizeNoConstruct and GArrayData::Resize and GArrayBase::Clear follow include/RE/G/GConstructorMov.h:12 to 78, include/RE/G/GAllocatorBaseGH.h:10 to 30, include/RE/G/GAllocatorBaseLH.h:10 to 30, include/RE/G/GArrayDataBase.h:46 to 100, include/RE/G/GArrayData.h:26 to 51 and include/RE/G/GArrayBase.h:296 to 304 there (MIT).
+// Adapted bodies: GArrayDefaultPolicy::NeverShrinking, GetMinCapacity, GetGranularity, GetCapacity, SetCapacity and GMemory::AllocAutoHeap, Realloc, Free follow CharmedBaryon/CommonLibSSE-NG@b93280e include/RE/G/GArrayDefaultPolicy.h:16 to 21 and src/RE/G/GMemory.cpp:47 to 74 (MIT); GConstructorMov::Construct, ConstructArray, Destruct, DestructArray, IsMovable, GAllocatorBaseGH::Alloc, Realloc, Free, GAllocatorGH and GArrayDataBase::Reserve, ResizeNoConstruct and GArrayData::Resize and GArrayBase::Clear follow include/RE/G/GConstructorMov.h:12 to 78, include/RE/G/GAllocatorBaseGH.h:10 to 30, include/RE/G/GAllocatorBaseLH.h:10 to 30, include/RE/G/GArrayDataBase.h:46 to 100, include/RE/G/GArrayData.h:26 to 51 and include/RE/G/GArrayBase.h:296 to 304 there (MIT). The heap and policy helpers are in thirdparty/scaleform/Arrayd36de0_d36de0.h, credited there.
 // GArrayDefaultPolicy, GConstructorMov, GAllocatorBaseGH, GAllocatorGH, GArrayDataBase, GArrayData, GArrayBase, GMemory, ValueType, AllocatorType, SizePolicyType, BaseType, SelfType, data, size, policy, capacity, NeverShrinking, GetMinCapacity, GetGranularity, GetCapacity, SetCapacity, a_capacity, Construct, ConstructArray, Destruct, DestructArray, IsMovable, a_ptr, a_source, a_count, a_array, kStatID, Alloc, Realloc, Free, a_heapAddr, a_size, a_newSize, a_oldPtr, AllocAutoHeap, a_newCapacity, a_newCount, gran, newCapacity, newData, i, oldSize, ResizeNoConstruct, Resize, Clear: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); declarations and adapted template bodies (GAllocatorBaseGH::Alloc follows the image's local-heap shape, GMemory::AllocAutoHeap with an AllocInfo, as in the accepted Arrayd99000 unit, not NG's global-heap Alloc)
-// GMemoryHeap, a_this, a_info: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial copy from Arrayd99000_d99000.h, holding only the virtual slots reached here
+// GMemoryHeap, a_this, a_info: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); declarations based on Arrayd99000_d99000.h
 // GMemoryHeap::Slot01, GMemoryHeap::Slot02, GMemoryHeap::Slot03, GMemoryHeap::Slot04, GMemoryHeap::Slot05, GMemoryHeap::Slot06, GMemoryHeap::Slot07, GMemoryHeap::Slot08, GMemoryHeap::Slot09, GMemoryHeap::Slot0A, GMemoryHeap::Slot0D, AllocInfo::statId, a_statId: GUESS(low)
 // AllocInfo: STANDIN GUESS(low); placeholder layout for the allocation statistics id
 // GMemory::pGlobalHeap: GUESS(low); the heap pointer the accepted Arrayd99000 unit names so
@@ -14,62 +14,7 @@
 #include <cstdint>
 #include <new>
 
-using UPInt = std::uint64_t;
-
-struct AllocInfo
-{
-    explicit AllocInfo(std::uint32_t a_statId) : statId(a_statId) {}
-
-    std::uint32_t statId;  // 00
-};
-
-// A partial view of GMemoryHeap: only the virtual slots this unit reaches are declared.
-class GMemoryHeap
-{
-public:
-    virtual ~GMemoryHeap();
-    virtual void Slot01();
-    virtual void Slot02();
-    virtual void Slot03();
-    virtual void Slot04();
-    virtual void Slot05();
-    virtual void Slot06();
-    virtual void Slot07();
-    virtual void Slot08();
-    virtual void Slot09();
-    virtual void Slot0A();
-    virtual void* Realloc(void* a_oldPtr, UPInt a_newSize);
-    virtual void Free(void* a_ptr);
-    virtual void Slot0D();
-    virtual void* AllocAutoHeap(const void* a_this, UPInt a_size, const AllocInfo* a_info);
-};
-
-class GMemory
-{
-public:
-    // Allocates from the heap that owns a_ptr through the global heap.
-    static void* AllocAutoHeap(const void* a_ptr, UPInt a_count, const AllocInfo& a_info) { return pGlobalHeap->AllocAutoHeap(a_ptr, a_count, &a_info); }
-
-    // Reallocates through the global heap.
-    static void* Realloc(void* a_ptr, UPInt a_newCount) { return pGlobalHeap->Realloc(a_ptr, a_newCount); }
-
-    // Frees through the global heap.
-    static void Free(void* a_ptr) { pGlobalHeap->Free(a_ptr); }
-
-    static GMemoryHeap* pGlobalHeap;
-};
-
-// Growable-array capacity policy: granularity 4, no minimum, may shrink.
-struct GArrayDefaultPolicy
-{
-    bool NeverShrinking() const { return false; }
-    UPInt GetMinCapacity() const { return 0; }
-    UPInt GetGranularity() const { return 4; }
-    UPInt GetCapacity() const { return capacity; }
-    void SetCapacity(UPInt a_capacity) { capacity = a_capacity; }
-
-    UPInt capacity;  // 00
-};
+#include "Arrayd36de0_d36de0.h"
 
 // Placement and destruction helpers of the Scaleform array allocators.
 template <class T>

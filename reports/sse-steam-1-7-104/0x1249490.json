@@ -28,7 +28,7 @@
           "reconstruction",
           "/showIncludes"
         ],
-        "object_sha256": "23819cd7e5331fec66246c02f0066519f6c108ca786411343e7470a672db0c6f",
+        "object_sha256": "a7fa9514d8a4e74064531826e77bf840229dd1b1be9b3853739ab9b1c1de18c0",
         "opened_equals_closure": true,
         "repository_files_opened": [
           "reconstruction/bscore/BSFastNavmeshVertHandle_1249490.cpp",
@@ -44,7 +44,7 @@
     }
   },
   "ci_confirmation": {
-    "base_sha": "8fcf844a9df5043f6be8b9d0a74677593f17ed1e",
+    "base_sha": "6b4c07f2b6007300bb46e139f126e280377d4d79",
     "build_id": "sse-steam-1-7-104",
     "compiler_pins_sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf",
     "conclusion": "success",
@@ -55,7 +55,7 @@
       "machine": "maintainer-mac",
       "os": "macos"
     },
-    "head_sha": "47fa5fd838e20e9b8b4544155c920261318d9c36",
+    "head_sha": "6bf59c128283448293c92fe2f5b6f33a7720dde9",
     "host_id": "github-windows-native",
     "job": "hash",
     "kind": "pr-check-hash",
@@ -68,10 +68,10 @@
     "recipe_sha256": "1698d9007b615136ca0b49cc9429352698c68e3ff6b29a322f01b867d3d843d2",
     "result": "hash-match",
     "run_attempt": 1,
-    "run_id": 53010932373,
+    "run_id": 53019403680,
     "rva": "0x1249490",
     "schema": 2,
-    "source_sha256": "00a5fc018e0d6a867da8429698ef24fc9a065c1be53ccda7378ca7e6936845b0",
+    "source_sha256": "8b8e88abb57617d7f9f524696e129fb1491dd008cfd913d0669b128a0e1f7337",
     "status": "pass",
     "symbols": [
       "??$AppendTo@VBSScrapArrayAllocator_ec2770@@@?$BSTArray_11c15f0@UBSFastNavmeshVertHandle@@VBSScrapArrayAllocator_ec2770@@@@QEBA_NAEAV0@@Z"
@@ -107,7 +107,7 @@
         "candidate": {
           "code_section_sha256": "b01ae2b175e6c0e6fad3820739127f122b422b5ed9ae464cb0752928b2fc4d63",
           "code_sections": 3,
-          "object_sha256": "23819cd7e5331fec66246c02f0066519f6c108ca786411343e7470a672db0c6f"
+          "object_sha256": "a7fa9514d8a4e74064531826e77bf840229dd1b1be9b3853739ab9b1c1de18c0"
         },
         "comparator": {
           "source_sha256": "6bf71d89b21ea1da2659302269501becec45984942f017f52a1b71d339d08e46",
@@ -189,7 +189,7 @@
         "result": "pass",
         "source": {
           "path": "reconstruction/bscore/BSFastNavmeshVertHandle_1249490.cpp",
-          "source_revision": "00a5fc018e0d6a867da8429698ef24fc9a065c1be53ccda7378ca7e6936845b0"
+          "source_revision": "8b8e88abb57617d7f9f524696e129fb1491dd008cfd913d0669b128a0e1f7337"
         },
         "symbol_map_sha256": "cfc6d12d2fbcb886bd83859e557d42b422c8ead729ae730dc18eaf1888931702",
         "target": {
@@ -202,7 +202,7 @@
   ],
   "source": {
     "compiled": "reconstruction/bscore/BSFastNavmeshVertHandle_1249490.cpp",
-    "digest": "00a5fc018e0d6a867da8429698ef24fc9a065c1be53ccda7378ca7e6936845b0",
+    "digest": "8b8e88abb57617d7f9f524696e129fb1491dd008cfd913d0669b128a0e1f7337",
     "digest_method": "tu-sha256-v2",
     "translation_unit": [
       "reconstruction/bscore/BSFastNavmeshVertHandle_1249490.cpp",

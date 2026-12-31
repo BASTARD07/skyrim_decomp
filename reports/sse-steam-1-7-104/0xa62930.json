@@ -26,7 +26,7 @@
           "/Gy",
           "/showIncludes"
         ],
-        "object_sha256": "88f73e05cce33dcdece7c8a9f458f7dff4de6040ce790738476236c9cb4c7316",
+        "object_sha256": "09e9e649b6f0f0dc56970e6c24f5192498a56ac1619750f0cffc5786f38f3350",
         "opened_equals_closure": true,
         "repository_files_opened": [
           "reconstruction/bscore/BSReadWriteLock.h",
@@ -36,6 +36,7 @@
           "reconstruction/skyrim/papyrus/Sound_a62690.h",
           "reconstruction/skyrim/papyrus/Sound_a62930.cpp",
           "reconstruction/skyrim/papyrus/Sound_a62930.h",
+          "reconstruction/skyrim/papyrus/VM.h",
           "reconstruction/skyrim_shared/forms/BaseFormComponent.h",
           "reconstruction/skyrim_shared/forms/ExtraDataList_1e1fd0.h",
           "reconstruction/skyrim_shared/forms/TESForm.h",
@@ -46,7 +47,7 @@
     }
   },
   "ci_confirmation": {
-    "base_sha": "5d307461573c7908ea5bbf95d146e558a07621a0",
+    "base_sha": "ac55350ec10686a387fce166d7adcb2135267f93",
     "build_id": "sse-steam-1-7-104",
     "compiler_pins_sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf",
     "conclusion": "success",
@@ -57,7 +58,7 @@
       "machine": "homelab-podman",
       "os": "linux"
     },
-    "head_sha": "21da7de2eef41d440b150a78c11ac76da860cd86",
+    "head_sha": "7fc082e0a6e224ed21c9833783714da8897cdb6d",
     "host_id": "github-windows-native",
     "job": "hash",
     "kind": "pr-check-hash",
@@ -70,10 +71,10 @@
     "recipe_sha256": "923a7ef7ea6d9792a66669014f059f40af29e111b065f2ae6b0a6835d7f4e838",
     "result": "hash-match",
     "run_attempt": 1,
-    "run_id": 52897243518,
+    "run_id": 53016512784,
     "rva": "0xa62930",
     "schema": 2,
-    "source_sha256": "40b94f4c0836de0e539e07ab6ac196428fba20db34817b5b3fb6c3abbc9e68d8",
+    "source_sha256": "03aa930558bee5a4334b38d008cff97039993ad78579ed5c8ab41897beaaac19",
     "status": "pass",
     "symbols": [
       "?StopInstance@Sound@papyrus@@SAXPEAVVM@@IPEAUStaticFunctionTag@@I@Z"
@@ -109,7 +110,7 @@
         "candidate": {
           "code_section_sha256": "a96953d314241f473aa83915a7ee256d6c3f3ade3dd3230ba91a2521c2d5efb2",
           "code_sections": 1,
-          "object_sha256": "88f73e05cce33dcdece7c8a9f458f7dff4de6040ce790738476236c9cb4c7316"
+          "object_sha256": "09e9e649b6f0f0dc56970e6c24f5192498a56ac1619750f0cffc5786f38f3350"
         },
         "comparator": {
           "source_sha256": "6bf71d89b21ea1da2659302269501becec45984942f017f52a1b71d339d08e46",
@@ -172,7 +173,7 @@
         "result": "pass",
         "source": {
           "path": "reconstruction/skyrim/papyrus/Sound_a62930.cpp",
-          "source_revision": "40b94f4c0836de0e539e07ab6ac196428fba20db34817b5b3fb6c3abbc9e68d8"
+          "source_revision": "03aa930558bee5a4334b38d008cff97039993ad78579ed5c8ab41897beaaac19"
         },
         "symbol_map_sha256": "2844d4e20e673a9e0b4dc2f1905993b6551b6599c28926c639a5fa24477402b8",
         "target": {
@@ -185,7 +186,7 @@
   ],
   "source": {
     "compiled": "reconstruction/skyrim/papyrus/Sound_a62930.cpp",
-    "digest": "40b94f4c0836de0e539e07ab6ac196428fba20db34817b5b3fb6c3abbc9e68d8",
+    "digest": "03aa930558bee5a4334b38d008cff97039993ad78579ed5c8ab41897beaaac19",
     "digest_method": "tu-sha256-v2",
     "translation_unit": [
       "reconstruction/bscore/BSReadWriteLock.h",
@@ -195,6 +196,7 @@
       "reconstruction/skyrim/papyrus/Sound_a62690.h",
       "reconstruction/skyrim/papyrus/Sound_a62930.cpp",
       "reconstruction/skyrim/papyrus/Sound_a62930.h",
+      "reconstruction/skyrim/papyrus/VM.h",
       "reconstruction/skyrim_shared/forms/BaseFormComponent.h",
       "reconstruction/skyrim_shared/forms/ExtraDataList_1e1fd0.h",
       "reconstruction/skyrim_shared/forms/TESForm.h",

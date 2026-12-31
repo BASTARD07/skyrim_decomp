@@ -8,9 +8,10 @@
 // GLock, GLock::Locker, GLock::Locker::lock, GLock::Lock, GLock::Unlock, GLock::cs, GMemoryHeap, GMemoryHeap::Free: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // EnterCriticalSection, LeaveCriticalSection: Windows API names
 // CriticalSection, debugInfo, lockCount, recursionCount, owningThread, lockSemaphore, spinCount: GUESS(low)
-// GMemoryHeap::Slot01, GMemoryHeap::Slot02, GMemoryHeap::Slot03, GMemoryHeap::Slot04, GMemoryHeap::Slot05, GMemoryHeap::Slot06, GMemoryHeap::Slot07, GMemoryHeap::Slot08, GMemoryHeap::Slot09, GMemoryHeap::Slot0A, GMemoryHeap::Slot0B: GUESS(low)
 // g_globalHeap3275ae0, LoadProcessNode::prev, LoadProcessNode::next, LoadProcessNode::value, LoadProcessList::prev, LoadProcessList::next, GFxLoaderTask, unk00: GUESS(low)
 #pragma once
+
+#include "../../bsscaleform/GMemoryHeap_3275ae0.h"
 #include <cstddef>
 #include <cstdint>
 
@@ -43,25 +44,6 @@ public:
     CriticalSection cs;
 };
 static_assert(sizeof(GLock) == 0x28, "GLock size is 0x28");
-
-class GMemoryHeap {
-public:
-    virtual ~GMemoryHeap() = default;
-    virtual void Slot01();
-    virtual void Slot02();
-    virtual void Slot03();
-    virtual void Slot04();
-    virtual void Slot05();
-    virtual void Slot06();
-    virtual void Slot07();
-    virtual void Slot08();
-    virtual void Slot09();
-    virtual void Slot0A();
-    virtual void Slot0B();
-    virtual void Free(void* block);
-};
-
-extern GMemoryHeap* g_globalHeap3275ae0;
 
 struct LoadProcessNode {
     LoadProcessNode* prev;

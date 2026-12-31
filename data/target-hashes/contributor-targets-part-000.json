@@ -1732,12 +1732,6 @@
       "window": true
     },
     {
-      "rva": 1495040,
-      "size": 773,
-      "extent_source": "local-function-table",
-      "window": true
-    },
-    {
       "rva": 1495824,
       "size": 779,
       "extent_source": "local-function-table",
@@ -3853,12 +3847,6 @@
       "window": true
     },
     {
-      "rva": 2321328,
-      "size": 823,
-      "extent_source": "local-function-table",
-      "window": true
-    },
-    {
       "rva": 2322816,
       "size": 313,
       "extent_source": "local-function-table",
@@ -4938,12 +4926,6 @@
       "window": true
     },
     {
-      "rva": 2787136,
-      "size": 806,
-      "extent_source": "local-function-table",
-      "window": true
-    },
-    {
       "rva": 2796496,
       "size": 293,
       "extent_source": "local-function-table",
@@ -5055,12 +5037,6 @@
     {
       "rva": 2835600,
       "size": 895,
-      "extent_source": "local-function-table",
-      "window": true
-    },
-    {
-      "rva": 2836512,
-      "size": 677,
       "extent_source": "local-function-table",
       "window": true
     },
@@ -6872,12 +6848,6 @@
     {
       "rva": 3524016,
       "size": 71,
-      "extent_source": "local-function-table",
-      "window": true
-    },
-    {
-      "rva": 3524096,
-      "size": 917,
       "extent_source": "local-function-table",
       "window": true
     },
@@ -10554,27 +10524,6 @@
       "window": true
     },
     {
-      "rva": 4947680,
-      "size": 566,
-      "extent_source": "local-function-table",
-      "class": "BSTerrainEffect",
-      "window": true
-    },
-    {
-      "rva": 4948256,
-      "size": 542,
-      "extent_source": "local-function-table",
-      "class": "BSTerrainEffect",
-      "window": true
-    },
-    {
-      "rva": 4948800,
-      "size": 426,
-      "extent_source": "local-function-table",
-      "class": "BSTerrainEffect",
-      "window": true
-    },
-    {
       "rva": 4953664,
       "size": 457,
       "extent_source": "local-function-table",
@@ -11077,12 +11026,6 @@
       "size": 1209,
       "extent_source": "local-function-table",
       "class": "NavMeshSearchSLPoint",
-      "window": true
-    },
-    {
-      "rva": 5188976,
-      "size": 1217,
-      "extent_source": "local-function-table",
       "window": true
     },
     {
@@ -12464,12 +12407,6 @@
       "window": true
     },
     {
-      "rva": 5768800,
-      "size": 609,
-      "extent_source": "local-function-table",
-      "window": true
-    },
-    {
       "rva": 5769424,
       "size": 493,
       "extent_source": "local-function-table",
@@ -12556,12 +12493,6 @@
     {
       "rva": 5806272,
       "size": 1546,
-      "extent_source": "local-function-table",
-      "window": true
-    },
-    {
-      "rva": 5808576,
-      "size": 950,
       "extent_source": "local-function-table",
       "window": true
     },
@@ -13935,12 +13866,6 @@
       "window": true
     },
     {
-      "rva": 6321920,
-      "size": 1497,
-      "extent_source": "local-function-table",
-      "window": true
-    },
-    {
       "rva": 6326752,
       "size": 836,
       "extent_source": "local-function-table",
@@ -14621,12 +14546,6 @@
       "window": true
     },
     {
-      "rva": 6585248,
-      "size": 543,
-      "extent_source": "local-function-table",
-      "window": true
-    },
-    {
       "rva": 6585808,
       "size": 492,
       "extent_source": "local-function-table",
@@ -14758,12 +14677,6 @@
     {
       "rva": 6616816,
       "size": 208,
-      "extent_source": "local-function-table",
-      "window": true
-    },
-    {
-      "rva": 6617040,
-      "size": 685,
       "extent_source": "local-function-table",
       "window": true
     },
@@ -16223,12 +16136,6 @@
       "window": true
     },
     {
-      "rva": 7352432,
-      "size": 488,
-      "extent_source": "local-function-table",
-      "window": true
-    },
-    {
       "rva": 7353824,
       "size": 1494,
       "extent_source": "local-function-table",
@@ -16888,13 +16795,6 @@
       "rva": 7596752,
       "size": 2381,
       "extent_source": "local-function-table",
-      "window": true
-    },
-    {
-      "rva": 7608352,
-      "size": 334,
-      "extent_source": "local-function-table",
-      "class": "PlayerCharacter",
       "window": true
     },
     {
@@ -19023,6 +18923,109 @@
       "rva": 8414112,
       "size": 795,
       "extent_source": "local-function-table",
+      "window": true
+    },
+    {
+      "rva": 8415408,
+      "size": 465,
+      "extent_source": "local-function-table",
+      "window": true
+    },
+    {
+      "rva": 8416064,
+      "size": 426,
+      "extent_source": "local-function-table",
+      "window": true
+    },
+    {
+      "rva": 8416688,
+      "size": 455,
+      "extent_source": "local-function-table",
+      "window": true
+    },
+    {
+      "rva": 8417152,
+      "size": 4158,
+      "extent_source": "local-function-table",
+      "window": true
+    },
+    {
+      "rva": 8422544,
+      "size": 711,
+      "extent_source": "local-function-table",
+      "window": true
+    },
+    {
+      "rva": 8423712,
+      "size": 702,
+      "extent_source": "local-function-table",
+      "window": true
+    },
+    {
+      "rva": 8424432,
+      "size": 170,
+      "extent_source": "local-function-table",
+      "window": true
+    },
+    {
+      "rva": 8424608,
+      "size": 971,
+      "extent_source": "local-function-table",
+      "window": true
+    },
+    {
+      "rva": 8430352,
+      "size": 406,
+      "extent_source": "local-function-table",
+      "class": "CombatAimController",
+      "window": true
+    },
+    {
+      "rva": 8432608,
+      "size": 588,
+      "extent_source": "local-function-table",
+      "class": "CombatTrackTargetAimController",
+      "window": true
+    },
+    {
+      "rva": 8435280,
+      "size": 752,
+      "extent_source": "local-function-table",
+      "window": true
+    },
+    {
+      "rva": 8436432,
+      "size": 648,
+      "extent_source": "local-function-table",
+      "class": "CombatProjectileAimController",
+      "window": true
+    },
+    {
+      "rva": 8439840,
+      "size": 323,
+      "extent_source": "local-function-table",
+      "class": "CombatProjectileAimController",
+      "window": true
+    },
+    {
+      "rva": 8442320,
+      "size": 681,
+      "extent_source": "local-function-table",
+      "class": "CombatProjectileAimController",
+      "window": true
+    },
+    {
+      "rva": 8445792,
+      "size": 183,
+      "extent_source": "local-function-table",
+      "class": "CombatAnimation",
+      "window": true
+    },
+    {
+      "rva": 8445984,
+      "size": 196,
+      "extent_source": "local-function-table",
+      "class": "CombatAnimation",
       "window": true
     }
   ]

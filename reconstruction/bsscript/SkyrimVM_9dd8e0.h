@@ -1,21 +1,20 @@
 // Source exposure: mixed (pinned image listing, CrashLogger names and community declarations).
 // Code origin: original declarations with labelled names and interface order.
-// Adapted bodies: SkyrimVM::SendAndRelayEvent is similar to CommonLibSSE-NG@b93280e src/RE/S/SkyrimVM.cpp (MIT).
+// Adapted bodies: none in this file. SkyrimVM::SendAndRelayEvent is in bsscript/SkyrimVM.h, credited there.
+// SkyrimVM::SendAndRelayEvent: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); for the draft of this unit, the body is in bsscript/SkyrimVM.h
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // SkyrimVM: EXE_RTTI
 // impl, TESObjectREFRTranslationEvent: CRASHLOGGER_PDB(59818@2026.10.24)
 // BSTSmartPointer, BSTEventSource, ProcessEvent, IVirtualMachine, SendEvent, BSScrapArray, Variable, IFunctionArguments, its call operator, RelayEvent, SendAndRelayEvent, kContinue, ISendEventFilter, TESObjectREFR, formType, IObjectHandlePolicy, GetHandleForObject, GetObjectHandlePolicy: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // BSTEventSink: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through bscore/BSTEventSink.h
 // BSEventNotifyControl: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through bscore/BSTEventSink.h
-// BSTSmartPointer::pointer, unmodelled ranges, slot placeholders, BSFixedString::entry, SkyrimVMEventPrefix, subject, result, Result and its values, local event-name identifiers, ScriptEventName, ReportMissingEventName: GUESS(low)
+// unmodelled ranges, slot placeholders, SkyrimVMEventPrefix, subject, result, Result and its values, local event-name identifiers, ScriptEventName, ReportMissingEventName: GUESS(low)
 // ZeroFunctionArguments: EXE_RTTI
 #pragma once
 
+#include "ScriptEventName.h"
+#include "SkyrimVM.h"
 #include <cstdint>
-#include "BSTSmartPointer_9dc350.h"
-#include "../bscore/BSTEventSink.h"
-
-template <class Event> class BSTEventSource;
 
 class TESObjectREFR
 {
@@ -30,22 +29,6 @@ struct TESObjectREFRTranslationEvent
 
     TESObjectREFR* subject;  // 000
     Result result;          // 008
-};
-
-void ReportMissingEventName();
-
-// A script event name. The missing-name check is folded away when the name is a literal.
-class ScriptEventName :
-    public BSFixedString
-{
-public:
-    explicit ScriptEventName(const char* a_name) :
-        BSFixedString(a_name)
-    {
-        if (!a_name) {
-            ReportMissingEventName();
-        }
-    }
 };
 
 template <class T> class BSScrapArray;
@@ -67,96 +50,4 @@ namespace BSScript
         ~ZeroFunctionArguments() override;
         bool operator()(BSScrapArray<Variable>& destination) const override;
     };
-
-    class IObjectHandlePolicy
-    {
-    public:
-        virtual ~IObjectHandlePolicy();
-        virtual void Slot01() = 0;
-        virtual void Slot02() = 0;
-        virtual std::uint64_t EmptyHandle() const = 0;
-        virtual std::uint64_t GetHandleForObject(std::uint32_t type, const TESObjectREFR* object) const = 0;
-    };
-
-    class IVirtualMachine
-    {
-    public:
-        virtual ~IVirtualMachine();
-        virtual void Slot01() = 0;
-        virtual void Slot02() = 0;
-        virtual void Slot03() = 0;
-        virtual void Slot04() = 0;
-        virtual void Slot05() = 0;
-        virtual void Slot06() = 0;
-        virtual void Slot07() = 0;
-        virtual void Slot08() = 0;
-        virtual void Slot09() = 0;
-        virtual void Slot0A() = 0;
-        virtual void Slot0B() = 0;
-        virtual void Slot0C() = 0;
-        virtual void Slot0D() = 0;
-        virtual void Slot0E() = 0;
-        virtual void Slot0F() = 0;
-        virtual void Slot10() = 0;
-        virtual void Slot11() = 0;
-        virtual void Slot12() = 0;
-        virtual void Slot13() = 0;
-        virtual void Slot14() = 0;
-        virtual void Slot15() = 0;
-        virtual void Slot16() = 0;
-        virtual void Slot17() = 0;
-        virtual void Slot18() = 0;
-        virtual void Slot19() = 0;
-        virtual void Slot1A() = 0;
-        virtual void Slot1B() = 0;
-        virtual void Slot1C() = 0;
-        virtual void Slot1D() = 0;
-        virtual void Slot1E() = 0;
-        virtual void Slot1F() = 0;
-        virtual void Slot20() = 0;
-        virtual void Slot21() = 0;
-        virtual void Slot22() = 0;
-        virtual void Slot23() = 0;
-        virtual void SendEvent(std::uint64_t handle, const BSFixedString& eventName, IFunctionArguments* args) = 0;
-        virtual void Slot25() = 0;
-        virtual void Slot26() = 0;
-        virtual void Slot27() = 0;
-        virtual void Slot28() = 0;
-        virtual void Slot29() = 0;
-        virtual void Slot2A() = 0;
-        virtual void Slot2B() = 0;
-        virtual void Slot2C() = 0;
-        virtual IObjectHandlePolicy* GetObjectHandlePolicy() = 0;
-    };
 }
-
-// Other interface subobjects precede this unit's event sink.
-class SkyrimVMEventPrefix
-{
-public:
-    virtual ~SkyrimVMEventPrefix();
-
-private:
-    std::uint8_t unk008[0xc0];
-};
-
-class SkyrimVM : public SkyrimVMEventPrefix, public BSTEventSink<TESObjectREFRTranslationEvent>
-{
-public:
-    struct ISendEventFilter
-    {
-        virtual bool matchesFilter(std::uint64_t handle) = 0;
-    };
-
-    BSEventNotifyControl ProcessEvent(const TESObjectREFRTranslationEvent* event, BSTEventSource<TESObjectREFRTranslationEvent>* source) override;
-    void RelayEvent(std::uint64_t handle, BSFixedString* eventName, BSScript::IFunctionArguments* args, ISendEventFilter* filter);
-
-    void SendAndRelayEvent(std::uint64_t handle, BSFixedString* eventName, BSScript::IFunctionArguments* args)
-    {
-        impl->SendEvent(handle, *eventName, args);
-        RelayEvent(handle, eventName, args, nullptr);
-    }
-
-    std::uint8_t unk0D0[0x140];
-    BSTSmartPointer<BSScript::IVirtualMachine> impl;  // 210
-};
