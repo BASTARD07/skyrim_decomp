@@ -37,6 +37,20 @@
       "best_code": {
         "kind": "none"
       }
+    },
+    {
+      "category": "eh-frame",
+      "tried": [
+        "about 30 forms on a new draft without an empty destructor"
+      ],
+      "still_differs": "the state after the call to 0x687400; the order of the listener store",
+      "suspected_cause": "the clean-up of an object that the call builds",
+      "model": "claude-code",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
     }
   ]
 }

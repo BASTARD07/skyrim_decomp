@@ -19,6 +19,20 @@
         "kind": "local",
         "ref": ".local/giveups/sse-steam-1-7-104/982f20/1"
       }
+    },
+    {
+      "category": "layout-unknown",
+      "tried": [
+        "about 10 forms with the fast floating point recipe"
+      ],
+      "still_differs": "how the smart pointer is passed; registers",
+      "suspected_cause": "a copy constructor on the shared smart pointer",
+      "model": "claude-code",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
     }
   ]
 }

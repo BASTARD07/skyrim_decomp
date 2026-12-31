@@ -18,6 +18,22 @@
       "best_code": {
         "kind": "none"
       }
+    },
+    {
+      "category": "inline-set",
+      "tried": [
+        "early returns, helpers, an outside template, every recipe with root includes"
+      ],
+      "still_differs": "the original writes the release out in one exit only; 474 against 434 bytes",
+      "suspected_cause": "the inline budget",
+      "best_similarity": 62.67,
+      "similarity_basis": "aligned matching bytes of the last compare",
+      "model": "claude-sonnet-5-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
     }
   ]
 }

@@ -1268,12 +1268,6 @@
     "size": 32
    }
   },
-  "0x1857d0": {
-   "crashlogger": {
-    "label": "CRASHLOGGER_PDB(59818@2026.10.24)",
-    "size": 268
-   }
-  },
   "0x1858f0": {
    "crashlogger": {
     "label": "CRASHLOGGER_PDB(59818@2026.10.24)",
@@ -2301,13 +2295,6 @@
     "name": "BGSOpenCloseForm::GetOpenState",
     "prototype": "void (BGSOpenCloseForm_aa7b1447*)",
     "size": 304
-   }
-  },
-  "0x1db5e0": {
-   "crashlogger": {
-    "label": "CRASHLOGGER_PDB(59818@2026.10.24)",
-    "name": "_anonymous_namespace___InitItemPerkRankDataVisitor__dtor",
-    "size": 111
    }
   },
   "0x1dc190": {
@@ -3914,15 +3901,6 @@
     "size": 171
    }
   },
-  "0x259000": {
-   "crashlogger": {
-    "convention": "thiscall",
-    "label": "CRASHLOGGER_PDB(59818@2026.10.24)",
-    "name": "TESRegionObjectList::dtor_deleting",
-    "prototype": "void (BSParticleShaderProperty_d994b2f7*)",
-    "size": 217
-   }
-  },
   "0x259ae0": {
    "crashlogger": {
     "label": "CRASHLOGGER_PDB(59818@2026.10.24)",
@@ -4007,12 +3985,6 @@
    "crashlogger": {
     "label": "CRASHLOGGER_PDB(59818@2026.10.24)",
     "size": 280
-   }
-  },
-  "0x25f2b0": {
-   "crashlogger": {
-    "label": "CRASHLOGGER_PDB(59818@2026.10.24)",
-    "size": 271
    }
   },
   "0x25fae0": {
@@ -4779,12 +4751,6 @@
   "0x2b0380": {
    "crashlogger": {
     "label": "CRASHLOGGER_PDB(59818@2026.10.24)"
-   }
-  },
-  "0x2b04b0": {
-   "crashlogger": {
-    "label": "CRASHLOGGER_PDB(59818@2026.10.24)",
-    "size": 453
    }
   },
   "0x2b0850": {
@@ -9511,6 +9477,75 @@
     "size": 1938
    }
   },
+  "0x445700": {
+   "crashlogger": {
+    "label": "CRASHLOGGER_PDB(59818@2026.10.24)",
+    "size": 636
+   }
+  },
+  "0x445d60": {
+   "crashlogger": {
+    "convention": "thiscall",
+    "label": "CRASHLOGGER_PDB(59818@2026.10.24)",
+    "name": "ActorValueInfo::Load",
+    "prototype": "void (BGSAttackDataForm_d5edfa82*)",
+    "size": 1167
+   }
+  },
+  "0x4462d0": {
+   "crashlogger": {
+    "label": "CRASHLOGGER_PDB(59818@2026.10.24)",
+    "size": 236
+   }
+  },
+  "0x446460": {
+   "crashlogger": {
+    "label": "CRASHLOGGER_PDB(59818@2026.10.24)",
+    "size": 236
+   }
+  },
+  "0x446550": {
+   "crashlogger": {
+    "label": "CRASHLOGGER_PDB(59818@2026.10.24)",
+    "size": 350
+   }
+  },
+  "0x4466b0": {
+   "crashlogger": {
+    "label": "CRASHLOGGER_PDB(59818@2026.10.24)",
+    "size": 202
+   }
+  },
+  "0x4469c0": {
+   "crashlogger": {
+    "label": "CRASHLOGGER_PDB(59818@2026.10.24)",
+    "size": 190
+   }
+  },
+  "0x447490": {
+   "crashlogger": {
+    "label": "CRASHLOGGER_PDB(59818@2026.10.24)",
+    "size": 452
+   }
+  },
+  "0x447660": {
+   "crashlogger": {
+    "label": "CRASHLOGGER_PDB(59818@2026.10.24)",
+    "size": 452
+   }
+  },
+  "0x448540": {
+   "crashlogger": {
+    "label": "CRASHLOGGER_PDB(59818@2026.10.24)",
+    "size": 134
+   }
+  },
+  "0x44a110": {
+   "crashlogger": {
+    "label": "CRASHLOGGER_PDB(59818@2026.10.24)",
+    "size": 163
+   }
+  },
   "0x46a0": {
    "crashlogger": {
     "label": "CRASHLOGGER_PDB(59818@2026.10.24)",
@@ -9590,18 +9625,6 @@
     "label": "CRASHLOGGER_PDB(59818@2026.10.24)",
     "name": "OAPIPELINE::GetOptimalMatrixMixFunction",
     "size": 294
-   }
-  },
-  "0x7b90": {
-   "crashlogger": {
-    "label": "CRASHLOGGER_PDB(59818@2026.10.24)",
-    "size": 58
-   }
-  },
-  "0x7c00": {
-   "crashlogger": {
-    "label": "CRASHLOGGER_PDB(59818@2026.10.24)",
-    "size": 58
    }
   },
   "0x818c0": {
@@ -9778,27 +9801,6 @@
     "size": 126
    }
   },
-  "0xcaf00": {
-   "crashlogger": {
-    "label": "CRASHLOGGER_PDB(59818@2026.10.24)",
-    "size": 32
-   }
-  },
-  "0xcaf40": {
-   "crashlogger": {
-    "convention": "thiscall",
-    "label": "CRASHLOGGER_PDB(59818@2026.10.24)",
-    "name": "ConcreteObjectFormFactory_BGSAssociationType_123_82_5_::Func1",
-    "prototype": "void (hkpWorldExtension*)",
-    "size": 32
-   }
-  },
-  "0xcb050": {
-   "crashlogger": {
-    "label": "CRASHLOGGER_PDB(59818@2026.10.24)",
-    "size": 32
-   }
-  },
   "0xcc4a0": {
    "crashlogger": {
     "class": "BGSAssociationType",
@@ -9807,12 +9809,6 @@
     "name": "BGSAssociationType::InitializeDataComponent",
     "prototype": "void (BGSEquipSlot*)",
     "size": 441
-   }
-  },
-  "0xde950": {
-   "crashlogger": {
-    "label": "CRASHLOGGER_PDB(59818@2026.10.24)",
-    "size": 32
    }
   },
   "0xe3bc0": {
