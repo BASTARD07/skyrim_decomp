@@ -1,18 +1,15 @@
 // Source exposure: mixed (community declarations; the sibling momusdigital/f4_decomp@ac7151ed; the executable's run-time type information; the pinned image listing).
 // Code origin: adapted from the cited sibling bodies, corrected to the pinned image listing
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141af0000_5_f4.cpp:921 (skipping the voice container), :909 (the two flags), :858 (GetStreaming), :774 (Stream::Open) in BSXAudio2DataSrc::DoQueuedSyncOpen
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141af0000_5_f4.cpp:921 (skipping the voice container), :909 (the two flags), :858 (GetStreaming) in BSXAudio2DataSrc::DoQueuedSyncOpen
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141350000_8_f4.cpp:241 resembles StreamBase::DecRef (not opened while drafting; nothing was adapted from it; CC0-1.0)
-// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140110000_d_f4.cpp:174 resembles Stream::Open (not opened while drafting; nothing was adapted from it; CC0-1.0)
-// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140bc0000_c_f4_mbsscraparray-bstarray.cpp:69 resembles Stream::Read (not opened while drafting; nothing was adapted from it; CC0-1.0)
-// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140bc0000_c_f4_mbsscraparray-bstarray.cpp:44 resembles StreamBase::IsWritable (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_00500000_o2.cpp:29680 resembles Min (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_141af69c0.cpp:188 (Min)
-// Adapted bodies: StreamBase::Close from the merged bssystem/BSIStream_fe4e10.h; StreamBase::DecRef from the merged bssystem/AsyncArchiveStream_eca6c0.h; Stream::Read from the merged bsscript/VirtualMachine_9ce6d0.h; Stream::Open, StreamBase::IsWritable, GetStreaming, VoiceContainer::IsVoiceContainer and VoiceContainer::QSize from the sibling body above, Min from the second one
-// BSResource, ErrorCode, kNone, kNotExist, kUnsupported, SeekMode, kSet, ID, Info, StreamBase, Stream, AsyncStream, DoOpen, DoClose, DoGetKey, DoGetInfo, DoClone, DoRead, DoWrite, DoSeek, DoSetEndOfStream, DoGetName, DoCreateAsync, DecRef, IsWritable, totalSize, flags, kRefCountBeg, kRefCountMask, kWritable, a_info, a_out, a_buffer, a_toRead, a_read, a_toWrite, a_written, a_toSeek, a_mode, a_sought, a_dst, a_streamOut: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// Adapted bodies: StreamBase::Close from the merged bssystem/BSIStream_fe4e10.h; StreamBase::DecRef from the merged bssystem/AsyncArchiveStream_eca6c0.h; GetStreaming, VoiceContainer::IsVoiceContainer and VoiceContainer::QSize from the sibling body above, Min from the second one
+// BSResource, ErrorCode, kNone, kNotExist, kUnsupported, SeekMode, kSet, ID, Info, StreamBase, Stream, AsyncStream, DoOpen, DoClose, DoGetKey, DoGetInfo, DoClone, DoRead, DoWrite, DoSeek, DoSetEndOfStream, DoGetName, DoCreateAsync, DecRef, totalSize, flags, kRefCountBeg, kRefCountMask, a_info, a_out, a_buffer, a_toRead, a_read, a_toWrite, a_written, a_toSeek, a_mode, a_sought, a_dst, a_streamOut: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // BSXAudio2DataSrc: EXE_RTTI; a partial view with the members of its bases
 // DoFinishAsyncOpen, RiffFile, ScanRiff, XAudio2CompatibleFormat, RiffMetaData, XAud2SoundBuffer, XA2Format, RiffData, AsyncBuffer, pDPDSArray, LeadBuff, spAsyncStream, DoQueuedSyncOpen: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
-// wFormatTag, nChannels, nSamplesPerSec, nAvgBytesPerSec, nBlockAlign, wBitsPerSample, uiDataOffset, uiDataSize, uiDPDSOffset, uiDPDSCount, uiFlags, pBuffer, uiBufferSize, pData, uiSize, GetStreaming, Open, Close, Read: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
+// wFormatTag, nChannels, nSamplesPerSec, nAvgBytesPerSec, nBlockAlign, wBitsPerSample, uiDataOffset, uiDataSize, uiDPDSOffset, uiDPDSCount, uiFlags, pBuffer, uiBufferSize, pData, uiSize, GetStreaming, Close: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // PacketAlignedBuffer: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // Min: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // kAudioMemoryContext, VoiceContainer, tag, dataSize, QSize, IsVoiceContainer, QFileSize, GetResident, kTag, kSwappedTag, kValid, kResident, kStreaming, kAccessBits, kFormatPacked, operator new[], CopyBytes_10c240: GUESS(low)
@@ -56,7 +53,6 @@ namespace BSResource
     class StreamBase
     {
     public:
-        static constexpr long kWritable = 0x1;
         static constexpr long kAccessBits = 0xE;
         static constexpr long kRefCountBeg = 0x1000;
         static constexpr long kRefCountMask = ~0xFFF;
@@ -93,8 +89,6 @@ namespace BSResource
             return desired & kRefCountMask;
         }
 
-        bool IsWritable() const { return (flags & kWritable) != 0; }
-
         std::uint32_t totalSize;  // 08
         std::uint32_t unk0C;      // 0C
         long          flags;      // 10
@@ -105,23 +99,6 @@ namespace BSResource
     class Stream : public StreamBase
     {
     public:
-        // Marks the stream as open and opens it.
-        ErrorCode Open()
-        {
-            long seen;
-            do {
-                seen = flags;
-                // interlocked: streams are shared between threads
-            } while (_InterlockedCompareExchange(&flags, seen | kAccessBits, seen) != seen);
-            return DoOpen();
-        }
-
-        // Reads from a stream that is not open for writing.
-        ErrorCode Read(void* a_buffer, std::uint64_t a_toRead, std::uint64_t& a_read) const
-        {
-            return IsWritable() ? ErrorCode::kUnsupported : DoRead(a_buffer, a_toRead, a_read);
-        }
-
         virtual void DoClone(BSTSmartPointer<Stream>& a_out) const = 0;                                                // 05
         virtual ErrorCode DoRead(void* a_buffer, std::uint64_t a_toRead, std::uint64_t& a_read) const = 0;             // 06
         virtual ErrorCode DoWrite(const void* a_buffer, std::uint64_t a_toWrite, std::uint64_t& a_written) const = 0;  // 07

@@ -134,7 +134,7 @@ bool TESWaterSystem::ComputeWaterVisibility(TESWaterObject* a_water, const NiPoi
                 shadowScene->TestGeometryVisibility(boundNode, a_viewPoint, *a_culler);
                 visible = IsWaterObjectVisible(a_water->shape.get());
                 if (visible) {
-                    visible = IsVisiblePastOccluders1514e70(a_viewPoint, *a_culler, boundNode->multiBound.get());
+                    visible = IsVisiblePastOccluders1514ce0(a_viewPoint, *a_culler, boundNode->multiBound.get());
                 }
             }
         } else {

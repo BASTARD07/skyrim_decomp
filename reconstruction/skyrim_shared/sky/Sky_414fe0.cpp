@@ -45,6 +45,7 @@ void Sky::HandleClimateChange()
                     property->SetSlot(0, texture);
                 }
             }
+            // NOTE: original asks for the last texture loaded, which is that of the sun when the climate names no glare.
             sun->sunGlareNode->SetDisplayObject(texture != nullptr);
         }
 

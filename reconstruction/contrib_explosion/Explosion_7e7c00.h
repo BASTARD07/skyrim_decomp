@@ -9,7 +9,7 @@
 // Explosion::RunLOSPick, m_iRadiusAsInt: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // Explosion, BGSExplosion, BGSExplosionData, BGSExplosionData::flags, BGSExplosion::data, NiObject, NiObjectNET, TESBoundObject, TESObject, BOUND_DATA, boundData, boundMin, boundMax, NiNPShortPoint3, NiAVObject, NiBound, center, worldBound, PlayerCharacter, Character, bhkWorld, PickObject, a_pickData, TESObjectCELL: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views, only what the compared code uses
 // kIgnoreLOSCheck: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); there a mask in the enum Flag, here the place of that bit
-// hkpAllRayHitTempCollector, hkpRayHitCollector: EXE_RTTI STANDIN; as in the merged skyrim_shared/refs/ConeProjectile_7e2c80.h. The constructor at 0x6b9ee0 stores the table of hkpAllRayHitTempCollector, although the merged unit of that address names the class hkpAllRayHitCollector
+// hkpAllRayHitTempCollector, hkpRayHitCollector: EXE_RTTI STANDIN; as in the merged skyrim_shared/refs/ConeProjectile_7e2c80.h. The merged unit of its constructor at 0x6b9ee0 names the class hkpAllRayHitCollector; the type information of the object says hkpAllRayHitTempCollector
 // GetbhkWorld: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); as in the merged skyrim_shared/world/TESObjectCELL.h
 // Setting, GetFloat, BufFree, kDontDeallocate: from the included bsmain/Setting_116fda0.h, bshavok/hkMemoryAllocator_aaa830.h and bshavok/hkArray.h, labelled there
 // hkContainerTempAllocator, hkContainerTempAllocator::Allocator: EXE_RTTI STANDIN; as in the merged bshavok/hkOwnedArraybd85e0.h

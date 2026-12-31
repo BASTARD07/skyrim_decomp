@@ -3,6 +3,7 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Adapted bodies: InventoryChanges::GetOwnerHandle from the merged skyrim_shared/inventory/InventoryEntryData_2284d0.h; BGSListForm::ForEachForm, BSTArray and its iterators from the merged skyrim/interface/BGSListForm_9a7b90.h (MIT); TESObjectREFR::AsActor from the merged skyrim_shared/refs/TESObjectREFR_69ff80.h
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140630000_2_f4.cpp:265 resembles TESObjectREFR::AsActor (not opened while drafting; nothing was adapted from it; CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_1404bc550.cpp:9 resembles BSTArrayIterator (opened after drafting, to compare; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140100000_a_o2.cpp:862 resembles BSTArrayIterator::operator* (named by the origin check after a member was renamed; not opened; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1402a0000_6_f2.cpp:132 resembles BSTArrayIterator::operator++ (named by the origin check after a member was renamed; not opened; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140120000_9_f4.cpp:87 resembles BSTArrayIterator::operator* (not opened while drafting; nothing was adapted from it; CC0-1.0)
@@ -177,7 +178,8 @@ template <class T>
 class BSTArrayIterator
 {
 public:
-    // Copies the place.
+    // Copies the place. The class of the same name in the sibling file f4g_1404bc550.cpp has this constructor and the
+    // destructor below as well (lines 9 and 10).
     BSTArrayIterator(const BSTArrayIterator& other) : item(other.item) {}
     // Owns nothing.
     ~BSTArrayIterator() {}

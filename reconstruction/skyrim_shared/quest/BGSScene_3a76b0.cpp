@@ -9,19 +9,26 @@
 #include "BGSScene_3a76b0.h"
 
 // Whether all actors of a scene can take part in it. A random scene also has to wait for the shared delay, which starts anew.
+// Asks the actors one after another, as long as the answers ask for the next one. Returns whether anybody was asked.
+inline bool BGSScene::AskActors(CanActorsRunSceneFunctor& a_functor)
+{
+    bool asked = false;
+    for (const std::uint32_t actor : actors) {
+        asked = true;
+        if (a_functor(actor) != CanActorsRunSceneFunctor::kContinue) {
+            break;
+        }
+    }
+    return asked;
+}
+
 inline bool BGSScene::CanActorsRunScene()
 {
     bool canRun = true;
     CanActorsRunSceneFunctor functor;
     functor.scene = this;
     Function3a8540();
-    const BSTArray<std::uint32_t>& sceneActors = actors;
-    if (sceneActors.begin() != sceneActors.end()) {
-        for (const std::uint32_t actor : sceneActors) {
-            if (functor(actor) != CanActorsRunSceneFunctor::kContinue) {
-                break;
-            }
-        }
+    if (AskActors(functor)) {
         canRun = functor.canRun;
     }
     if (unkB5) {

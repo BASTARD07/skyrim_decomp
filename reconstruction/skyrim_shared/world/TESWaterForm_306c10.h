@@ -37,8 +37,9 @@ inline bool TestBit(std::uint32_t a_flags, std::uint32_t a_bit)
 // The type ImageSpace, which the shared list of form types leaves out.
 constexpr FormType kImageSpaceType = static_cast<FormType>(0x59);
 
-// Partial view: the slots after the destructor are left out.
 class QueuedFile;
+
+// Partial view: the slots after the destructor are left out.
 class BSISoundDescriptor
 {
 public:

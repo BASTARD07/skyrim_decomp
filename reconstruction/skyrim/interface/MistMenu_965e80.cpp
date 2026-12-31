@@ -80,7 +80,7 @@ bool MistMenu::Function965e80(float a_scale, NiPoint3 a_rotation, NiPoint3 a_tra
         Function224420(mistModel.get());
     }
 
-    // The name of the model is this type name while no model is asked for; the scene is then set up without one.
+    // The merged menu code gives the model this name when it wants no model; the scene is then set up without one.
     if (isLoaded || g_string3258450.value == ClassTypeLeaf545380::QClassType().value) {
         InitLoadScreen3D(g_string3258450.value == g_string3258448.value ? g_defaultText20bb730 : a_text);
         g_flag3258428 = false;

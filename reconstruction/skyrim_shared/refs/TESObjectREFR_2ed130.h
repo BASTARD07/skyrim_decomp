@@ -15,7 +15,7 @@
 // hkpShape::userData, hkpShape::type, OBJ_REFR, data, parentCell, extraList, angle, location, objectReference, Get3D2, SetPosition, SetRotation, GetPosition, GetRotation: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // Predestroy, GetEditorLocation1, UpdateSoundCallBack, SetDialogueWithPlayer, DamageObject, GetFullLODRef, GetSequencer, HasKeywordHelper, CheckForCurrentAliasPackage, GetCurrentScene, SetCurrentScene, UpdateInDialogue, GetExclusiveBranch, SetExclusiveBranch, PauseCurrentDialogue, SetActorCause, GetActorCause, GetStartingLocation, SetStartingPosition, RemoveItem, DoTrap1, AddObjectToContainer, GetLookingAtLocation, GetMagicCaster, GetMagicTarget, IsChild, GetFaceNodeSkinned, GetFaceNode, GetFaceGenAnimationData, InitHavok, Load3D, Release3DRelatedData, Set3D, ShouldBackgroundClone, Get3D1: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); as in the merged TESObjectREFR_2e6f30.h
 // a_endSceneAction, a_flag, a_forceGreet, a_topic, a_objectHealth, a_keyword, a_scene, a_response, a_unused, a_branch, a_cause, a_pos, a_item, a_count, a_reason, a_extraList, a_moveToRef, a_dropLoc, a_rotate, a_object, a_fromRefr, a_source, a_backgroundLoading, a_queue3DTasks, a_firstPerson, a_world, a_position, a_rotation: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// bhkRefObject, bhkSerializable, bhkShape, bhkSphereRepShape, bhkConvexShape, bhkSphereShape: EXE_RTTI STANDIN; as in the merged bshavok/bhkSphereShape_7e1e60.h, which cannot be included: its constructor first stores the radius, and the image does not
+// bhkRefObject, bhkSerializable, bhkShape, bhkSphereRepShape, bhkConvexShape, bhkSphereShape: EXE_RTTI STANDIN; as in the merged bshavok/bhkSphereShape_7e1e60.h, which is not included because its constructor differs from the one here
 // SetReferencedObject, AdjustRefCount, referencedObject, GetWorld1, GetWorld2, MoveToWorld, RemoveFromCurrentWorld, bhkWorld, hkpWorld, ahkpWorld, a_increment, a_stream: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // bhkCinfo, bhkSphereShapeCinfo, bhkSphereShapeCinfo::radius, bhkSerializable::cinfo, objectCount, BuildShapeWrapper, a_wrapper, a_cinfo, a_created, info, a_radius, a_free, kHavokScale: GUESS(low); as in that merged header
 // bhkCinfoArray, bhkCinfoProperty, properties, Release, FreeElements: GUESS(low); as in the merged bshavok/bhkRigidBody.h
@@ -31,7 +31,7 @@
 // NiExtraData::name, NiIntegerExtraData::value: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // NiUpdateData, NiUpdateData::time, NiUpdateData::flags, TESObjectCELL, GetbhkWorld: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // CollisionData, layer, a_size, a_data: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// hkVector4, quad, a_rhs: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); as in the merged ConeProjectile_7e2920.h
+// hkVector4, quad, a_rhs, hkQuaternion, hkQuaternion::vec: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); as in the merged ConeProjectile_7e2920.h
 // Function2f6800, ToHavok, PRIMITIVE_TYPE, kNone, kBox, kSphere, kPlane, BGSPrimitive::type, extents: GUESS(low)
 // result, a_point, a_extraData, a_halfExtents, a_cinfo, a_created, a_body, a_root, unk*: GUESS(low)
 // AutoMemContext, MemoryManager, NiObject, bhkCollisionObject, hkArray, hkArrayUtil, hkContainerHeapAllocator, getAllocator, BSTArrayBase, BSTArrayHeapAllocator, BSReadWriteLock, hkReferencedObject, TESForm, BSHandleRefObject, BSTEventSink, IAnimationGraphManagerHolder, NiPoint3, NiMatrix3, NiTransform, NiQuaternion: from the included headers, labelled there
@@ -325,7 +325,6 @@ public:
     static std::uint32_t objectCount;
 };
 
-// A sphere.
 // The values a sphere is built from.
 struct bhkSphereShapeCinfo : bhkCinfo
 {
@@ -402,7 +401,7 @@ struct bhkCinfoArray : hkArray<T>
     ~bhkCinfoArray() { Release(); }
 
     // Empties the array and gives its storage back.
-    void Release() noexcept
+    void Release()
     {
         this->_size = 0;
         if (this->_capacityAndFlags >= 0) {

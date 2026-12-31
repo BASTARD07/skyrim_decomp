@@ -85,6 +85,7 @@ bool TESImageSpaceModifier::Load(TESFile* a_mod)
             break;
         default:
             if (static_cast<std::uint32_t>(type - kFirstTrack) <= 0xFF) {
+                // NOTE: original trusts the file here: both numbers can be larger than the tables.
                 const std::int32_t value = type & 0x3F;
                 const std::int32_t layer = (type >> 6) & 3;
                 layers[value][layer] = LoadFloatTrack2a8460(a_mod, data.layers[value][layer], data.animatable, g_multAddDefault207b7d8[layer]);

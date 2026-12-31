@@ -8,7 +8,7 @@
 // TESObjectREFR::GetCurrentScene, ACTOR_LIFE_STATE, ActorState1, ActorState1::lifeState, actorState1: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // MenuTopicManager, MenuTopicManager::waitingToAdvance: CRASHLOGGER_PDB(59818@2026.10.24) STANDIN; a partial view
 // Actor::CanBeActivated, SCENE_ACTOR_FLAG, SAF_NOPLAYERACTIVATION: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); CrashLogger has only an address name and the class Character for this function
-// TESObjectREFR::AsActor: GUESS(low); the checked cast of the merged skyrim_shared/actors/Actor_676930.h
+// TESObjectREFR::AsActor: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); the merged skyrim_shared/actors/Actor_676930.h has it too
 // ShowNotification991a30, a_text, a_sound, a_cancelIfAlreadyQueued, g_menuTopicManager31df408, g_sSceneBlockingActorActivation20af858, SlotNN, unkNN, unknownNN: GUESS(low); placeholders named by address, slot or offset
 // Setting, BGSScene, TESForm, BSHandleRefObject: from the included headers, labelled there
 // BSTEventSink, IAnimationGraphManagerHolder, BSAnimationGraphEvent: from the included headers, labelled there

@@ -63,6 +63,7 @@ void TESObjectREFR::InitHavokForPrimitiveTrigger()
             }
         }
 
+        // NOTE: original does not ask whether the primitive is of a kind that has a shape.
         bhkRigidBodyCinfo info;
         info.shape = static_cast<hkpShape*>(shape->referencedObject);
         info.rigidBody.shape = info.shape;

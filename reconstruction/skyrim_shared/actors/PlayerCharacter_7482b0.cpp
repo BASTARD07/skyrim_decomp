@@ -68,6 +68,7 @@ void PlayerCharacter::ReturnToLastKnownGoodPosition(bool a_positionPlayer)
     }
     if (cell) {
         actorToMove->SetParentCell(cell);
+        // NOTE: original sets the cell of the player once more when it is the player who is moved.
         if (actorToMove.get() == this) {
             SetParentCell(cell);
         }

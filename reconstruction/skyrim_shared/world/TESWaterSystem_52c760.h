@@ -15,7 +15,7 @@
 // GetWorldSpace: GUESS(low); as merged units have them
 // ComputeWaterVisibility, IsWaterObjectVisible, TestBaseVisibility: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // BSMBCullResult, cullResult, FindVisibility, ProcessMultiBoundShape: GUESS(low); as the merged units and the image's name table have them
-// TestCachedAABBVisibility, TestGeometryVisibility, IsVisiblePastOccluders1514e70, NodeInFrustum, Main: GUESS(low); as the merged units have them
+// TestCachedAABBVisibility, TestGeometryVisibility, IsVisiblePastOccluders1514e70, IsVisiblePastOccluders1514ce0, NodeInFrustum, Main: GUESS(low); as the merged units have them
 // g_tes32303b8, g_shadowSceneNode20d68b0, g_multiBoundRoomRTTI, g_portalSharedNodeRTTI, g_rttiMultiBoundNode332e3c0: GUESS(low); as the merged units have them
 // a_water, a_viewPoint, a_object, a_shape, a_node, a_states, a_count, a_target, a_camera, childrenCapacity, unk*, Unk*, NiRefObject::refCount: GUESS(low)
 // BSTArray, TESForm, TESFullName, TESModel: from the included headers, labelled there
@@ -305,7 +305,7 @@ public:
 
 // Whether no occluder of the scene hides the volume from the view point.
 bool IsVisiblePastOccluders1514e70(const NiPoint3& a_viewPoint, BSCullingProcess& a_culler, BSMultiBoundShape* a_shape);  // callee at 0x1514e70
-bool IsVisiblePastOccluders1514e70(const NiPoint3& a_viewPoint, BSCullingProcess& a_culler, BSMultiBound* a_bound);       // callee at 0x1514ce0
+bool IsVisiblePastOccluders1514ce0(const NiPoint3& a_viewPoint, BSCullingProcess& a_culler, BSMultiBound* a_bound);       // callee at 0x1514ce0
 
 bool NodeInFrustum(NiAVObject* a_object, NiCamera* a_camera);  // callee at 0x224640
 

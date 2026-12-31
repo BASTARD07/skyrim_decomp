@@ -5,7 +5,6 @@
 // Recipe: reconstruction/recipes/o2-fpfast-root-includes.json
 // 0x18adb0 ExtraAttachedArrows3D::DataItem::FinishLoadGame
 // Adapted bodies: ExtraAttachedArrows3D::DataItem::FinishLoadGame from the cited sibling (CC0-1.0)
-// Recipe reason: the absolute value of a float is taken without a round trip through double, which only the fast floating-point recipe gives.
 #include "ExtraAttachedArrows3D_18adb0.h"
 
 // Replaces the empty node of a loaded arrow by a copy of the arrow's model and hangs it on the body part it was saved with. An arrow without that part is cleared.

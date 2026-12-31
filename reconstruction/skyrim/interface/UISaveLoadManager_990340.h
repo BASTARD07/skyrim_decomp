@@ -9,7 +9,7 @@
 // UISaveLoadManager, entryList, menuName, batchSize, BGSSaveLoadManager, characterID, sub_140588740: CRASHLOGGER_PDB(59818@2026.10.24) STANDIN; partial views, declared again because the merged ones leave out members that are read here
 // gamebryoTexture, renderTarget, filePath: CRASHLOGGER_PDB(59818@2026.10.24)
 // NiObject, NiTexture, BSScaleformExternalTexture, SetTexture, FxDelegateArgs, _movieView, _args, _numArgs, GFxMovieView, a_pos, a_texture, UISaveLoadManager::unk58, screenshotTexture, bgs::saveload::Request: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views
-// CharacterKey, kModded, IsModded, SetModded, a_modded, flags, currentKey, a_key, GetSaveFileEntries, Function6259e0, a_request, RequestSaveList, a_movie, a_setRecentCharacter, unk00, unk54, GetRaceName, GetPlayTime, GetSaveTime, g_saveLoadManager3223e60, g_oldestSaveVersion1908e30: GUESS(low)
+// CharacterKey, flags, currentKey, a_key, GetSaveFileEntries, Function6259e0, a_request, RequestSaveList, a_movie, a_setRecentCharacter, unk00, unk54, GetRaceName, GetPlayTime, GetSaveTime, g_saveLoadManager3223e60, g_oldestSaveVersion1908e30: GUESS(low)
 // Function116f100, a_value, a_text, a_truth, a_index, a_entry, a_args, kUndefinedType990340, ClearValue990340, SetBoolean990340, GetSaveGame990340, GetSaveDate990340, unk0C, g_name19851f0, g_name19851f8, g_name1974148, g_name1985208, g_name1985214, g_name1985220, g_name1985230, g_text19852e8: GUESS(low)
 // BSTArray, BSTSmartPointer, BSString, GFxValue, GPtr, NiRefObject, NiPointer, FileTime_edbc20, SystemTime_edbc20: from the included headers, labelled there
 #pragma once
@@ -126,20 +126,6 @@ public:
     // guess: tells one character's saves from another's.
     struct CharacterKey
     {
-        static constexpr std::uint32_t kModded = 1 << 0;
-
-        bool IsModded() const { return (flags & kModded) != 0; }
-
-        // Remembers whether the character has played with mods.
-        void SetModded(bool a_modded)
-        {
-            if (a_modded) {
-                flags |= kModded;
-            } else {
-                flags &= ~kModded;
-            }
-        }
-
         std::uint32_t characterID;  // 00
         std::uint32_t flags;        // 04
     };
