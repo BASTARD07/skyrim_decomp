@@ -11,7 +11,8 @@
 struct Point3 { float x,y,z; }; struct Matrix3 { float value[3][3]; }; struct Transform { Matrix3 rotation; Point3 translation; float scale; };
 #include <cstdint>
 #include "../forms/TESForm.h"
-class BSFixedString; struct FORM; struct FORM_GROUP; class TESBoundObject; using FormID = std::uint32_t; class TESFile; class BGSSaveFormBuffer; class BGSLoadFormBuffer; class TESObjectREFR; enum class FormType : unsigned char;
+#include "../forms/ExtraDataList_1e1fd0.h"
+class BSFixedString; class FORM; class FORM_GROUP; class TESBoundObject; using FormID = std::uint32_t; class TESFile; class BGSSaveFormBuffer; class BGSLoadFormBuffer; class TESObjectREFR; enum class FormType : unsigned char;
 class NiRefObject { public: virtual ~NiRefObject(); unsigned refCount, pad; };
 class BSHandleRefObject : public NiRefObject {};
 class EventSink { public: virtual ~EventSink(); };

@@ -1,4 +1,4 @@
-// Source exposure: mixed (community declarations; CrashLogger PDB names; the pinned image listing; Fallout 4 decompilation momusdigital/f4_decomp@ac7151ed; Fallout 4 sibling (f4_decomp) bodies named by the origin check only, not opened).
+// Source exposure: mixed (community declarations; CrashLogger PDB names; the pinned image listing; Fallout 4 decompilation momusdigital/f4_decomp@ac7151ed; Fallout 4 sibling (f4_decomp) bodies named by the origin check only, not opened, RTTI).
 // Code origin: adapted from the Fallout 4 decompilation cited below; layouts, offsets, slots and constants from the pinned image listing
 // Adapted bodies: ActorKnowledge::ActorKnowledge from momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140f50000_d_f4_mbstarray.cpp (CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140f50000_d_f4_mbstarray.cpp:192
@@ -8,41 +8,23 @@
 // ActorKnowledge::ActorKnowledge: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // actor, a_actor, a_target: GUESS(low); the Fallout source has hOwner
 // target: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); NG has it at 14 as here
-// NiRefObject, BSTArray, BSTArrayHeapAllocator, BSTArrayBase, TESObjectREFR, Actor: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) EXE_RTTI
+// NiRefObject, BSTArray, BSTArrayHeapAllocator, BSTArrayBase: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) EXE_RTTI
 // NiRefObject::refCount: GUESS(low); NG has the count as _refCount
-// g_refObjectCount331c620, SharedPointer, ObjectHandle, CreateHandle, MakeHandle, g_nullHandle, ActorKnowledgeEntry, entries, unk00, unk18, time1C, unk20, unk40, time44, ptr: GUESS(low)
+// g_refObjectCount331c620, SharedPointer, ObjectHandle, CreateHandle, MakeHandle, g_nullHandle, ActorKnowledgeEntry, entries, unk18, time1C, unk20, unk40, time44, ptr: GUESS(low)
 // kRefCountMask: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); NG declares it in BSHandleRefObject
 // data, capacity, size: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); NG has these members as _data, _capacity and _size
-// sourceFiles, formFlags, formID, inGameFormFlags, formType: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); members of TESForm, sourceFiles is a struct of one pointer there
-// TESObjectREFR::unk1B, TESObjectREFR::unk1C, TESObjectREFR::unk20: GUESS(low)
+// TESObjectREFR: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) EXE_RTTI; through skyrim_shared/refs/TESObjectREFR_2e6f30.h
+// Actor: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) EXE_RTTI; through skyrim_shared/actors/Actor_6d32c0.h
 #pragma once
+
+#include "../../skyrim_shared/actors/Actor_6d32c0.h"
 
 #include <cfloat>
 #include <cstddef>
 #include <cstdint>
 #include <intrin.h>
 
-class TESObjectREFR
-{
-public:
-    static constexpr std::uint32_t kRefCountMask = 0x3FF;
-
-    std::uint64_t unk00;            // 00
-    void*         sourceFiles;      // 08
-    std::uint32_t formFlags;        // 10
-    std::uint32_t formID;           // 14
-    std::uint16_t inGameFormFlags;  // 18
-    std::uint8_t  formType;         // 1A
-    std::uint8_t  unk1B;            // 1B
-    std::uint32_t unk1C;            // 1C
-    std::uint64_t unk20;            // 20
-    std::uint32_t refCount;         // 28
-};
 static_assert(offsetof(TESObjectREFR, refCount) == 0x28, "TESObjectREFR::refCount offset");
-
-class Actor : public TESObjectREFR
-{
-};
 
 struct ObjectHandle
 {

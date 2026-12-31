@@ -36,6 +36,8 @@ MAPPED = next(f['rva'] for f in progress_io.load(ROOT / 'data/progress.json')['f
               if f['status'] == 'mapped' and contrib.PLAIN_NAME.fullmatch(f.get('name') or ''))
 
 
+from claim_dates import setUpModule  # noqa: E402,F401  (the rules before RULES_FROM)
+
 class FakeGitHub:
     one_short_try = contextlib.nullcontext
 
@@ -1656,6 +1658,36 @@ class SubmitTests(Base):
     def state(self):
         return (self.git('rev-parse', 'HEAD'), self.git('status', '--porcelain'), self.git('diff', '--cached'),
                 self.git('branch', '--list'))
+
+    def test_an_open_own_pull_request_is_updated_after_its_claim_closed(self):
+        self.assertEqual(self.submit()[0], 0)
+        body = (self.tdir / 'pr-body.md').read_text()
+        self.assertIn('Claim: #7', body)
+        now = datetime.now(timezone.utc)
+        claim = {'number': 7, 'title': 'claim: x', 'state': 'closed', 'user': {'login': 'me'}, 'assignees': [],
+                 'body': f'```text\nskyrim-claim-v1 {TARGET["build_id"]}\n0x{self.RVA:x}\n```',
+                 'created_at': (now - timedelta(hours=40)).isoformat(),
+                 'closed_at': (now - timedelta(hours=16)).isoformat()}
+        pr = {'number': 3, 'state': 'open', 'title': 't', 'body': body, 'user': {'login': 'me'},
+              'created_at': (now - timedelta(hours=30)).isoformat(),
+              'head': {'ref': 'contrib/synthetic', 'sha': 'a' * 40,
+                       'repo': {'full_name': 'contributor/skyrim-research'}},
+              'base': {'ref': 'main', 'repo': {'full_name': contrib.UPSTREAM}}}
+
+        class Gh(FakeGitHub):
+            def api(self, path):
+                if '/pulls?' in path:
+                    return [pr]
+                if path == 'user':
+                    return {'login': 'me'}
+                return claim if path.endswith('/issues/7') else super().api(path)
+
+        self.fake = lambda gh=None: gh
+        code, out = self.submit(Gh())
+        self.assertEqual((code, out['blockers']), (0, []), out)
+        self.assertIn('Claim: #7', (self.tdir / 'pr-body.md').read_text())
+        pr['body'] = 'no claim line'
+        self.assertNotEqual(self.submit(Gh())[0], 0)
 
     def test_the_preview_runs_the_edited_header_check(self):
         # #7455: preflight refused this header, submit did not, and the bot held the pull request.

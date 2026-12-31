@@ -4,7 +4,7 @@
 // NiFloatsExtraDataPoint3Controller, NiExtraDataController, NiSingleInterpController: EXE_RTTI
 // GetCtlrID: COMMUNITY(meh321/AddressLibraryDatabase@0379cb6, permission)
 // extraDataName, ctlrID, unk08, unk58, idNumber, Functioneac790, Functioneebce0, Functioneaca30, g_format1a59278, a_byteCount, a_buffer, a_format, a_text, a_number, a_memory: GUESS(low)
-// BSFixedString: CRASHLOGGER_PDB(59818@2026.10.24); declared in the included bscore/BSFixedString.h
+// BSFixedString::operator=: CRASHLOGGER_PDB(59818@2026.10.24); declared in the included bscore/BSFixedString.h, which names another source for it
 // BSFixedString: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); declared and labelled in the included bscore/BSFixedString.h
 #pragma once
 

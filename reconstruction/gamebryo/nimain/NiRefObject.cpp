@@ -3,15 +3,12 @@
 // Adapted bodies: none
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140180000_3_f4.cpp:49 resembles NiRefObject::~NiRefObject (found by the origin check after drafting; not opened; CC0-1.0)
 // 0x213be0 NiRefObject::~NiRefObject
-// niRefObjectTotalCount: GUESS(low); the global count at RVA 0x331c620
 #include "NiRefObject.h"
-
-extern "C" long niRefObjectTotalCount;
 
 // Defined here so that the compiler emits the vftable and, beside it, the
 // deleting destructor that is compared (cookbook rule 14).
 NiRefObject::~NiRefObject()
 {
     // the object count is shared across threads, so the decrement must be atomic
-    _InterlockedDecrement(&niRefObjectTotalCount);
+    _InterlockedDecrement(&ms_totalObjects);
 }

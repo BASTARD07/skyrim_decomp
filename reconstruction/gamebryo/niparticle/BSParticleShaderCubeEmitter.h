@@ -1,6 +1,5 @@
 // Source exposure: mixed (names and declarations from community headers; base classes, sizes and
 // the compared functions from the pinned image).
-// Code origin: original reconstruction from the pinned image listing; names and declarations as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // BSParticleShaderCubeEmitter: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) EXE_RTTI
 // BSParticleShaderEmitter: STANDIN EXE_RTTI
@@ -10,7 +9,7 @@
 #pragma once
 
 #include <cstdint>
-#include "../nimain/NiRefObject_1588d50.h"
+#include "../nimain/NiRefObject.h"
 
 class NiPoint3;
 

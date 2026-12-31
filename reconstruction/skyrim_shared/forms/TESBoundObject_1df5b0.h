@@ -4,7 +4,7 @@
 // TESForm, formType, TESBipedModelForm, TESModelTextureSwap, TESIcon, TESTexture, worldModels, inventoryIcons, textureName: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // TESObjectREFR, GetOwner, TESNPC, IsFemale: CRASHLOGGER_PDB(59818@2026.10.24)
 // TESBoundObject: GUESS(low)
-// BSFixedString: CRASHLOGGER_PDB(59818@2026.10.24); declared in the included bscore/BSFixedString.h
+// BSFixedString::HasValue: CRASHLOGGER_PDB(59818@2026.10.24); declared in the included bscore/BSFixedString.h, which names another source for it
 // BSFixedString: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); declared and labelled in the included bscore/BSFixedString.h
 #pragma once
 

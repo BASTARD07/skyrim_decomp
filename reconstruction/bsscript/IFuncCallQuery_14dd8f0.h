@@ -21,6 +21,7 @@
 #include "../bscore/BSIntrusiveRefCounted.h"
 #include "../bscore/BSScrapArray_bea4f0.h"
 #include "../bscore/BSStorage.h"
+#include "WritableStringTable_14ab620.h"
 #include "../bscore/BSTSmartPointer_194880.h"
 
 namespace BSScript
@@ -82,14 +83,6 @@ namespace BSScript
         void*                           data;            // 30
     };
     static_assert(sizeof(ObjectTypeInfo) == 0x38, "ObjectTypeInfo size");
-
-    // The table of the strings that a save shares.
-    class WritableStringTable
-    {
-    public:
-        // Writes the place of a string in the table; false when the storage fails.
-        bool WriteString(BSStorage& a_storage, const BSFixedString& a_string) const;  // external: 0x14ab680
-    };
 
     // What the script machine offers while it saves and loads.
     class IVMSaveLoadInterface

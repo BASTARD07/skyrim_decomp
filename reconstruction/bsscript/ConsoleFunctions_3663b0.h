@@ -13,7 +13,7 @@
 // IAnimationGraphManagerHolder::GetAnimationGraphManagerImpl: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); vtable slot 2 (RE/I/IAnimationGraphManagerHolder.h)
 // BSTSmartPointer, BSIntrusiveRefCounted: from bscore/BSTSmartPointer.h, labelled there
 // Function36d9e0: GUESS(low); given the graph manager, the two names and the reference; its result says whether the event was received
-// a_manager, a_eventName, a_graphName, a_ref, TESForm::unk08, BSTEventSink::Slot01, IAnimationGraphManagerHolder::Slot01, eventName, graphName, ok, manager: GUESS(low)
+// a_manager, a_eventName, a_graphName, a_ref, TESForm::unk08, BSTEventSink::Slot01, eventName, graphName, ok, manager: GUESS(low)
 // g_format183ec60, g_format183ec98: GUESS(low); the messages for an event that was not received and for a reference without a graph
 // g_31dfb70: GUESS(low); the console log pointer, as named in the merged unit skyrim_shared/conditions/Script.h
 // ConsoleLog, ConsoleLog::Function90f1b0: from skyrim/interface/ConsoleLog_90f1b0.h, labelled there

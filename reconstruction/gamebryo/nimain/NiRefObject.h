@@ -13,7 +13,7 @@
 // IncRefCount, DecRefCount: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // _refCount: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) OBSERVED; NG declares it volatile, which orders the constructor's stores differently from the image, so it is declared without volatile here
 // unk0C, count: GUESS(low)
-// ms_totalObjects: GUESS(low); NG reaches the counter through GetTotalObjectCount()
+// ms_totalObjects: GUESS(low); the global count at RVA 0x331c620; NG reaches the counter through GetTotalObjectCount()
 #pragma once
 
 #include <intrin.h>
@@ -32,9 +32,9 @@ public:
 	// hot path: reference counts are bumped atomically
 	void IncRefCount() { _InterlockedIncrement(reinterpret_cast<volatile long*>(&_refCount)); }
 
+	// hot path: reference counts are dropped atomically; the last release deletes the object
 	void DecRefCount()
 	{
-		// hot path: reference counts are dropped atomically
 		// count: GUESS(low); the count after this release.
 		long count = _InterlockedDecrement(reinterpret_cast<volatile long*>(&_refCount));
 		if (count == 0) {

@@ -14,7 +14,7 @@ std::uint32_t Character::Function6a0f50() const
         ObjectRefHandle    handle;
         const RefPtr17ed00 reference(currentProcess->Function725300(handle));
         if (reference) {
-            const TESFurniture* const furniture = reinterpret_cast<const TESFurniture*>(reference->objectReference);
+            const TESFurniture* const furniture = reinterpret_cast<const TESFurniture*>(reference->data.objectReference);
             if (furniture->CanSit()) {
                 result = 1;
             } else if (furniture->CanSleep()) {

@@ -19,7 +19,7 @@
 // TESObjectREFR::position: CRASHLOGGER_PDB(59818@2026.10.24)
 // ReferencePositionInSpace, space: GUESS(low); as in the merged skyrim_shared/refs/TESObjectREFR_2f0b70.h, whose position member ReferencePositionInSpace repeats
 // CombatAreaRadius::location: GUESS(low)
-// TESForm, TESObjectREFR, Actor, MagicTarget, ActorValueOwner, ExtraDataList, CombatState, CombatGroup, NiPoint3: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views with only what the compared code uses
+// TESObjectREFR, Actor, MagicTarget, ActorValueOwner, ExtraDataList, CombatState, CombatGroup, NiPoint3: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views with only what the compared code uses
 // ActorState1, actorState1, flyState, ActorState: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // ExtraDataList::HasType: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // ExtraDataList::lock, AITimer::Start, controller, areaForm, type, active, tracking, radius, unk204b00, isAMount, unk*: GUESS(low)
@@ -37,6 +37,7 @@
 // CombatState::lastAttackedTimeStamp: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); spelled fLastAttackedTimeStamp there, as here in the merged CombatController.h
 // TESObjectREFR::GetReferencePositionInSpace: GUESS(low); the name of the merged skyrim_shared/refs/TESObjectREFR_2f0b70.h
 // MakeRef: GUESS(low)
+// TESForm: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); this class and the types declared with it are labelled in the included skyrim_shared/forms/TESForm.h
 #pragma once
 
 #include <cfloat>
@@ -46,6 +47,7 @@
 #include "bscore/BSReadWriteLock.h"
 #include "bsmain/SettingT.h"
 #include "skyrim/ai/BSPointerHandleManagerInterface.h"
+#include "../../../skyrim_shared/forms/TESForm.h"
 
 struct NiPoint3
 {
@@ -66,16 +68,6 @@ struct NiPoint3
     float y;  // 04
     float z;  // 08
 };
-
-class TESForm
-{
-public:
-    virtual ~TESForm();
-
-    std::uint8_t unk08[0x18];  // 08
-};
-static_assert(sizeof(TESForm) == 0x20, "TESForm size");
-
 
 // A position and the space that holds it.
 struct ReferencePositionInSpace

@@ -2,12 +2,18 @@
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // QueuedTree_1982d0: EXE_RTTI STANDIN; a view of QueuedTree, whose merged headers QueuedTree_198280.h and QueuedReference.h bring a handle without a lookup
-// TESObjectREFR, TESForm, TESObjectTREE, TESBoundObject, TESModel, baseObject, sourceFiles, formFlags, formID, inGameFormFlags, formType, pad1B, pad1C: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views
-// ModelRequest, kind, flags, Function2e49c0, Function1eb580, Function1aa120, Function1d1790, g_modelContext_tls_0x5d4, GetModelContext: GUESS(low)
+// TESObjectTREE, TESBoundObject, TESModel: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// ModelRequest, kind, flags, Function1eb580, Function1aa120, Function1d1790, g_modelContext_tls_0x5d4, GetModelContext: GUESS(low)
 // memoryContext, dependencyCount, firstModelDependency, refHandle, LoadTreeModel, Slot*, unk*: GUESS(low)
 // a_queued, a_context, a_base, a_model, a_request: GUESS(low)
-// Slot01 to Slot18, unk04, unk008, unk01C, unk084, unk08C, unk20, unk30: GUESS(low); placeholders for what is not used here
+// Slot01 to Slot18, unk04, unk008, unk01C, unk084, unk08C, unk20: GUESS(low); placeholders for what is not used here
+// TESObjectREFR: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) EXE_RTTI; through skyrim_shared/refs/TESObjectREFR_2e6f30.h
+// TESForm: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through skyrim_shared/forms/TESForm.h
+// Function2e49c0: GUESS(low); through skyrim_shared/refs/TESObjectREFR_2e6f30.h
+// TESObjectREFR::data, OBJ_REFR::objectReference: from skyrim_shared/refs/TESObjectREFR_2e6f30.h, labelled there
 #pragma once
+
+#include "../skyrim_shared/refs/TESObjectREFR_2e6f30.h"
 
 #include <cstddef>
 #include <cstdint>
@@ -25,19 +31,6 @@ public:
     void Function1eb580(QueuedTree_1982d0* a_queued, std::uint32_t a_context);  // callee at 0x1eb580
 };
 
-class TESForm
-{
-public:
-    virtual ~TESForm();
-
-    void*         sourceFiles;      // 08
-    std::uint32_t formFlags;        // 10
-    std::uint32_t formID;           // 14
-    std::uint16_t inGameFormFlags;  // 18
-    std::uint8_t  formType;         // 1A
-    std::uint8_t  pad1B;            // 1B
-    std::uint32_t pad1C;            // 1C
-};
 static_assert(sizeof(TESForm) == 0x20, "TESForm size");
 
 // What references in the world are made of.
@@ -51,16 +44,6 @@ static_assert(sizeof(TESBoundObject) == 0x30, "TESBoundObject size");
 class TESObjectTREE : public TESBoundObject, public TESModel
 {
 };
-
-class TESObjectREFR : public TESForm, public BSHandleRefObject
-{
-public:
-    bool Function2e49c0();  // compared elsewhere: 0x2e49c0
-
-    std::uint8_t    unk30[0x10];  // 30
-    TESBoundObject* baseObject;   // 40
-};
-static_assert(offsetof(TESObjectREFR, baseObject) == 0x40, "TESObjectREFR::baseObject offset");
 
 // guess: how a model is to be prepared, by the kind of object it is for.
 struct ModelRequest

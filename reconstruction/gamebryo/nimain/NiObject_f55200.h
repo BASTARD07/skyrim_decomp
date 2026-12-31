@@ -6,7 +6,7 @@
 // NiPointer, MemoryManager, InterpArrayItem, IDTag, NiInterpolator, NiInterpController, NiBlendInterpolator, NiTextKeyExtraData, NiControllerManager, NiAVObject, NiStringPalette, BSAnimNote: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // NiPointer::NiPointer, NiPointer::~NiPointer, _ptr, _refCount, interpolator, interpCtlr, blendInterp, blendIdx, avObjectName, propertyType, ctlrType, ctlrID, interpolatorID, name, arraySize, arrayGrowBy, interpArray, idTagArray, seqWeight, textKeys, cycleType, frequency, beginKeyTime, endKeyTime, lastTime, weightedLastTime, lastScaledTime, owner, state, offset, startTime, endTime, destFrame, partnerSequence, accumRootName, accumRoot, deprecatedStringPalette, curAnimNIdx, unkA2, unkA4, animNotes, numNotes, removableObjects, unkB3, unkB4: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // SequenceHeapObject, g_memoryManager, g_memoryManagerState, kFloatLowest, kFloatHighest, kNoAnimNote, unk0C, unk19, unk1A, unk1C, unk34, unk5C, unk7C: GUESS(low)
-// BSFixedString: CRASHLOGGER_PDB(59818@2026.10.24); declared in the included bscore/BSFixedString.h
+// BSFixedString::Copy: CRASHLOGGER_PDB(59818@2026.10.24); declared in the included bscore/BSFixedString.h, which names another source for it
 // BSFixedString: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); declared and labelled in the included bscore/BSFixedString.h
 #pragma once
 

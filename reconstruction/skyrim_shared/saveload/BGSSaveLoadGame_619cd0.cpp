@@ -6,6 +6,7 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140cd0000_f_o2.cpp:270
 // Adapted bodies: BGSSaveLoadGame::CheckInitialData, from momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140cd0000_f_o2.cpp:270 (CC0-1.0)
 #include "BGSSaveLoadGame_619cd0.h"
+#include "../forms/TESDataHandler_1e6010.h"
 
 constexpr std::uint32_t kCellFormType = 0x3C;
 constexpr FormType      kWorldSpaceFormType = static_cast<FormType>(0x47);

@@ -1,4 +1,4 @@
-// Source exposure: mixed (community declarations; CrashLogger PDB names; the pinned image listing).
+// Source exposure: mixed (community declarations; CrashLogger PDB names; the pinned image listing; sibling sources).
 // Code origin: original reconstruction from the pinned image listing; names as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // GameFunctions: GUESS(low); a static container for script command handlers; the original owner is unverified
@@ -14,7 +14,7 @@
 // Actor::UpdateAlpha: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); formType at 0x1A, currentProcess at 0xF8, UpdateAlpha in vtable slot 0xE0 (RE/A/Actor.h)
 // AIProcess::SetAlpha: CRASHLOGGER_PDB(59818@2026.10.24); CrashLogger names it ActorProcess::SetAlpha_140680D70; the merged unit skyrim/ai/ActorProcess.h compares the same function under another name
 // a_alpha: GUESS(low); named after the parameter of CommonLibSSE-NG's Actor::SetAlpha
-// TESObjectREFR::AsActor: GUESS(low); a form-type checked cast to Actor
+// TESObjectREFR::AsActor: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); through bsscript/Actor_6c5220.h
 // g_player3230778: GUESS(low); declared as in the merged unit bsscript/Actor_6abc00.h
 // alpha, fade, reference, actor, low, kMaxAlpha, kInstantOffset: GUESS(low)
 // TESForm::formType, Actor::currentProcess: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through bsscript/Actor_6c5220.h

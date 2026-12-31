@@ -3,7 +3,7 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // BoneLODEntryfffdb0, BoneLODEntryfffdb0::distance, BoneLODEntryfffdb0::unk04, BoneLODEntryfffdb0::boneName: GUESS(low)
 // BoneLODListfffdb0, BoneLODListfffdb0::~BoneLODListfffdb0, ListBufferfffdb0, ListBufferfffdb0::Free, ListBufferfffdb0::entries, ListBufferfffdb0::room, ListBufferfffdb0::unk0C, ListLengthfffdb0, ListLengthfffdb0::length, ListLengthfffdb0::unk04: GUESS(low)
-// BSFixedString: GUESS(low); the string release at 0xeb1100; declared in the included bscore/BSFixedString.h
+// BSFixedString::~BSFixedString: GUESS(low); the string release at 0xeb1100; declared in the included bscore/BSFixedString.h
 // BSFixedString: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); declared and labelled in the included bscore/BSFixedString.h
 #pragma once
 

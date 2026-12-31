@@ -18,6 +18,22 @@
       "best_code": {
         "kind": "none"
       }
+    },
+    {
+      "category": "register-schedule",
+      "tried": [
+        "edge helpers, loop forms, a helper for each triangle"
+      ],
+      "still_differs": "two pairs of values lie in swapped registers; 262 against 265 bytes",
+      "suspected_cause": "unknown",
+      "best_similarity": 20.75,
+      "similarity_basis": "aligned matching bytes of the last compare",
+      "model": "claude-sonnet-5-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
     }
   ]
 }

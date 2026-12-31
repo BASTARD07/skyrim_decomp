@@ -9,7 +9,7 @@
 // Return whether the actor can dual-cast the equipped item when no caster slot is active.
 bool PlayerCharacter::Function6d6b50()
 {
-    MagicItem* item = unk1C8;
+    MagicItem* item = selectedSpells[0];
     if (!item) {
         return false;
     }
@@ -32,7 +32,7 @@ bool PlayerCharacter::Function6d6b50()
     if (mask != 0) {
         return false;
     }
-    if (item != unk1D0) {
+    if (item != selectedSpells[1]) {
         return false;
     }
     if (item->Unk_53() != 0) {
