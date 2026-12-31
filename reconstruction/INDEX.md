@@ -43453,6 +43453,7 @@ integrated source (`docs/verification.md`, "Stale acceptances and delta reviews"
 | `skyrim_shared/actors/Actor_6874c0` | `Actor::Function6874c0` (GUESS) | `sse-steam-1-7-104` / `0x6874c0` / 197 | `o2-fpfast` | `reports/sse-steam-1-7-104/0x6874c0.json` | matched | full | - |
 | `skyrim_shared/actors/Character_6878c0` | `Character::Function6878c0` (GUESS) | `sse-steam-1-7-104` / `0x6878c0` / 108 | `msvc-19.16.27054-o2-root-includes` | `reports/sse-steam-1-7-104/0x6878c0.json` | matched | full | - |
 | `skyrim_shared/actors/Character_687940` | `Character::Function687940` (GUESS) | `sse-steam-1-7-104` / `0x687940` / 90 | `msvc-19.16.27054-o2-root-includes` | `reports/sse-steam-1-7-104/0x687940.json` | matched | full | - |
+| `bsscript/Actor_6879a0` | `Actor::Function6879a0` (GUESS) | `sse-steam-1-7-104` / `0x6879a0` / 116 | `msvc-19.16.27054-o2-root-includes` | `reports/sse-steam-1-7-104/0x6879a0.json` | matched | full | - |
 | `skyrim_shared/actors/Actor_6767b0` | `Actor::IsKnockedDown` (GUESS) | `sse-steam-1-7-104` / `0x687a20` / 14 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x687a20.json` | matched | full | open |
 | `skyrim_shared/actors/Character_687a40` | `Character::Function687a40` (GUESS) | `sse-steam-1-7-104` / `0x687a40` / 118 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x687a40.json` | matched | full | - |
 | `skyrim_shared/actors/Actor_674b70` | `Actor::IsMovementAnimationDriven` (COMMUNITY) | `sse-steam-1-7-104` / `0x687ac0` / 61 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x687ac0.json` | matched | full | - |
