@@ -47,7 +47,7 @@ NiRefObjectInline::NiRefObjectInline()
 NiRefObjectInline::~NiRefObjectInline()
 {
     // the object count is shared across threads, so the decrement must be atomic
-    _InterlockedDecrement(&niRefObjectTotalCount);
+    _InterlockedDecrement(&NiRefObject::ms_totalObjects);
 }
 
 ShadowRefLeaf::~ShadowRefLeaf()

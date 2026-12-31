@@ -1,7 +1,6 @@
 // Source exposure: mixed (names and declarations from community headers; base classes, sizes and
 // 0xfda6e0 compared function
 // the compared functions from the pinned image).
-// Code origin: original reconstruction from the pinned image listing; names and declarations as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // BSPortalGraph: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) EXE_RTTI
 // BSPortalGraph::~BSPortalGraph: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
@@ -10,7 +9,7 @@
 
 #include <cstdint>
 #include <cstddef>
-#include "NiRefObject_1588d50.h"
+#include "NiRefObject.h"
 
 class BSPortalGraph : public NiRefObject
 {

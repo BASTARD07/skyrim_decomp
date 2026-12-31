@@ -7,7 +7,7 @@
 #pragma once
 
 #include <cstdint>
-#include "NiRefObject_1588d50.h"
+#include "NiRefObject.h"
 
 class BSPortalGraphEntry : public NiRefObject
 {
