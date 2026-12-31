@@ -1,10 +1,12 @@
-// Source exposure: mixed (pinned image listing; CrashLogger PDB names).
+// Source exposure: mixed (community declarations, pinned image listing; CrashLogger PDB names).
 // Code origin: original, from the pinned image listing; names and base layout also from the CrashLogger PDB.
 // TESObjectSTAT, dtor: CRASHLOGGER_PDB(59818@2026.10.24)
 // TESBoundObject, TESModelTextureSwap: CRASHLOGGER_PDB(59818@2026.10.24)
+// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 #pragma once
 
 #include <cstdint>
+#include "TESObjectDOOR_28577c.h"
 
 class TESBoundObject
 {
@@ -17,19 +19,6 @@ public:
     std::uint64_t unk28;                // 28
 };
 static_assert(sizeof(TESBoundObject) == 0x30, "TESBoundObject size");
-
-class TESModelTextureSwap
-{
-public:
-    virtual ~TESModelTextureSwap();     // 00
-    std::uint64_t unk08;                // 08
-    std::uint64_t unk10;                // 10
-    std::uint64_t unk18;                // 18
-    std::uint64_t unk20;                // 20
-    std::uint64_t unk28;                // 28
-    std::uint64_t unk30;                // 30
-};
-static_assert(sizeof(TESModelTextureSwap) == 0x38, "TESModelTextureSwap size");
 
 class TESObjectSTAT : public TESBoundObject, public TESModelTextureSwap
 {

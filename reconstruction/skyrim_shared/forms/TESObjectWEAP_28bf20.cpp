@@ -3,7 +3,7 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Recipe: reconstruction/recipes/o2-fpfast-root-includes.json
 // 0x28bf20 TESObjectWEAP::Function28bf20
-// Adapted bodies: none in this unit; the shared header it includes names its own.
+// Adapted bodies: none in this file. The scope guard is credited in bscore/AutoMemContext.h.
 #include "TESObjectWEAP_28bf20.h"
 
 static_assert(offsetof(TESObjectWEAP, unk168) == 0x168, "unk168 offset");
@@ -14,11 +14,8 @@ void TESObjectWEAP::Function28bf20(float a_value)
 {
     if (a_value != g_comparisonFloat207b16c && unk168 == nullptr) {
         AutoMemContext context(0x65);
-        if (g_memoryManagerGuard != 2) {
-            g_memoryManager.EnsureInit(&g_memoryManagerGuard);
-        }
-        unk168 = reinterpret_cast<AllocatedBlock28bf20*>(
-            g_memoryManager.Allocate(sizeof(AllocatedBlock28bf20), 0, false));
+        unk168 = reinterpret_cast<AllocatedBlock28bb50*>(
+            MemoryManager::Instance().Allocate(sizeof(AllocatedBlock28bb50), 0, false));
     }
     if (unk168 != nullptr) {
         unk168->value10 = a_value;

@@ -1,5 +1,5 @@
 // Source exposure: mixed (community declarations; sibling-build symbol names; permitted sibling game code; CrashLogger symbol lookup; pinned-image observations).
-// Code origin: declarations only; TESAIForm and BaseFormComponent are unit-local partial copies of the community layout; AIDATA_GAME and ACTOR_AGGRO_RADIUS follow the community declarations in full; the CopyAIData body in the .cpp is adapted from the permitted sibling
+// Code origin: declarations only; TESAIForm is a partial view of the community layout; AIDATA_GAME and ACTOR_AGGRO_RADIUS follow the community declarations in full; the CopyAIData body in the .cpp is adapted from the permitted sibling
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // TESAIForm: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // TESAIForm::aiData, AIDATA_GAME, ACTOR_AGGRO_RADIUS: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
@@ -9,13 +9,9 @@
 #include <cstddef>
 #include <cstdint>
 
-// BaseFormComponent: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); unit-local partial copy declaring only the destructor
+// BaseFormComponent: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through skyrim_shared/forms/BaseFormComponent.h
 // BaseFormComponent::~BaseFormComponent: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-class BaseFormComponent {
-public:
-    // Destroys the component.
-    virtual ~BaseFormComponent();
-};
+#include "BaseFormComponent.h"
 
 // ACTOR_AGGRO_RADIUS, kWarn, kWarnAndAttack, kAttack, kTotal: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 struct ACTOR_AGGRO_RADIUS {

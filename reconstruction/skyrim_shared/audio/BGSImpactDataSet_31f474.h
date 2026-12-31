@@ -1,20 +1,14 @@
-// Source exposure: mixed (pinned image listing; CrashLogger PDB names).
+// Source exposure: mixed (community declarations, pinned image listing; CrashLogger PDB names).
 // Code origin: original, from the pinned image listing; names and layout also from the CrashLogger PDB.
 // BGSImpactDataSet, BGSImpactDataSet::dtor: CRASHLOGGER_PDB(59818@2026.10.24)
 // TESForm, BGSPreloadable: CRASHLOGGER_PDB(59818@2026.10.24)
-// TESForm unk08, unk10, unk18: GUESS(low)
+// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
+// TESForm::~TESForm: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 #pragma once
 
 #include <cstdint>
+#include "../forms/TESForm_333dd0.h"
 
-class TESForm
-{
-public:
-    virtual ~TESForm();                 // 00
-    std::uint64_t unk08;                // 08
-    std::uint64_t unk10;                // 10
-    std::uint64_t unk18;                // 18
-};
 static_assert(sizeof(TESForm) == 0x20, "TESForm size");
 
 class BGSPreloadable
