@@ -40,7 +40,8 @@ inline void* LoadedLandData::operator new(std::size_t a_size)
     return MemoryManager::Instance().Allocate(a_size, 0, false);
 }
 
-// Starts without shapes, with an inverted height range and with the default texture in every quadrant.
+// Starts without shapes, with an inverted height range and with the default texture in every quadrant. The body is the one that the merged
+// unmapped/support/LoadedLandData_2b4cf0.cpp compiles at 0x2b4cf0; here it is inline, because the function of this unit expands it.
 inline LoadedLandData::LoadedLandData() :
     heightExtents(FLT_MAX, -FLT_MAX),
     cellX(0),

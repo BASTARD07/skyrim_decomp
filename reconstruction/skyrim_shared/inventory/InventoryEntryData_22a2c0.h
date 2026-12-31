@@ -14,7 +14,7 @@
 // InventoryEntryData::InventoryEntryData: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // InventoryEntryData::AddExtraList: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // ExtraDataList::HasLeveledItem: SYMBOLS(tesv-2013-map); as in the merged skyrim_shared/extradata/ExtraDataList_164840.h
-// ExtraDataList::GetCount: CRASHLOGGER_PDB(59818@2026.10.24); as in the merged skyrim_shared/extradata/ExtraDataList_164600.h
+// ExtraDataList::GetCount: CRASHLOGGER_PDB(59818@2026.10.24)
 // worn, leftHand, deleteList, eitherHand, bytes, value, second, prev, cursor, rest, link, extra: GUESS(low)
 // Adapted bodies: none
 #pragma once

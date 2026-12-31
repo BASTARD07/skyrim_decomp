@@ -2,11 +2,8 @@
 // Code origin: original reconstruction from the pinned image listing; the class sits in an unnamed namespace in the image; names as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // BSScript, UnlinkedTypes, InstructionStream, InstructionFunctor, CollectStringsFunctor: EXE_RTTI
-// InstructionStream: EXE_RTTI STANDIN; the scope of the functor class and the function that shows the instructions to it; of its data members only the number of instructions is named
+// InstructionStream: EXE_RTTI STANDIN; the scope of the functor class and the function that shows the instructions to it; its data members are not declared
 // Visit, Argument, Argument::kind, Argument::unk08, Kind, kName, kText, CollectedText, Function14a2140, Function14a2180, StringCollector, Function14ab270, Function14ab2b0, collector, a_argument, a_out, a_text: GUESS(low)
-// instructionCount: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); as in the merged unmapped/support/Owner14d85d0_14d85d0.h
-// unk00: GUESS(low)
-// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_142780000_b_o2.cpp:362 (the file of instructionCount, as the merged unmapped/support/Owner14d85d0_14d85d0.h cites it; not opened)
 // InternString: CRASHLOGGER_PDB(59818@2026.10.24); a function of WritableStringTable there, which is the class that StringCollector stands for
 // VisitInstruction, ForEachInstruction, a_opcode, a_argCount: from unmapped/support/Owner14d85d0_14d85d0.h, labelled there; its Owner14d85d0 and InstructionVisitor14d85d0 are InstructionStream and InstructionFunctor here
 // a_functor, a_collector: GUESS(low)
@@ -55,7 +52,7 @@ namespace BSScript
             void InternString(const BSFixedString& a_text);     // external: 0x14aafe0
         };
 
-        // The instructions of a function. Partial view: only the start, up to the number of instructions, is declared.
+        // The instructions of a function. Partial view: no data member is declared.
         class InstructionStream
         {
         public:
@@ -70,9 +67,6 @@ namespace BSScript
 
             // Shows every instruction to the functor, and then its arguments.
             void ForEachInstruction(InstructionFunctor& a_functor) const;  // external: 0x14d85d0
-
-            std::uint64_t unk00;             // 00
-            std::uint32_t instructionCount;  // 08
         };
 
         // Collects the strings that the instructions use.

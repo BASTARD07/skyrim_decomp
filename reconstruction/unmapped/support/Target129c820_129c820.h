@@ -114,9 +114,8 @@ public:
     void operator()(Payload129c820 a_params) const;  // compared: 0x129c820
 };
 
-// The platforms that a piece of content or a bundle was made for: in the block of the list when it has one, else in place.
+// The platforms that a piece of content or a bundle was made for.
 static inline ListSpan<std::uint64_t> PlatformsOf129c820(const InlineList<std::uint64_t, 9>& a_list)
 {
-    const std::size_t count = a_list.count;
-    return ListSpan<std::uint64_t>(a_list.begin != a_list.end ? a_list.begin : a_list.items, count);
+    return ListSpan<std::uint64_t>(a_list.Items(), a_list.Size());
 }

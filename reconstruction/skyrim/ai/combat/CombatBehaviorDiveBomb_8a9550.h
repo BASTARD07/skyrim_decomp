@@ -24,8 +24,9 @@
 // CharmedBaryon/CommonLibSSE-NG@b93280e src/RE/N/NiRefObject.cpp:29 resembles NiRefObject::DecRefCount (found by the origin check; not opened; nothing was adapted from it; MIT)
 // CombatBehaviorDiveBomb, DiveBombSpeedController, CombatPathSpeedController, CombatObject: EXE_RTTI STANDIN; partial views, only what the compared code uses is declared
 // NiRefObject, NiRefObject::DeleteThis, NiRefObject::IncRefCount, NiRefObject::DecRefCount, CombatObject::GetObjectType, CombatObject::SaveGame, CombatObject::LoadGame: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN
-// CombatPath, CombatPath::Start, CombatPathUtilities::CreatePath, CombatUtilities, CombatUtilities::CalculateAnticipatedLocation, CombatInventory, CombatInventory::optimalMinRange: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); as in the merged units of this folder
+// CombatPath, CombatPath::Start, CombatPathUtilities::CreatePath, CombatUtilities, CombatUtilities::CalculateAnticipatedLocation, CombatInventory::optimalMinRange: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); as in the merged units of this folder
 // ObjectRefHandle, Cross: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN
+// CombatInventory: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN; as in CombatActorRef.h
 // Unitize: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); as in gamebryo/nimain/NiPoint3_f23b90.h
 // CurrentController: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); as in skyrim/ai/combat/CombatPath.h
 // CombatBehaviorController, CombatBehaviorController::combatController, GetRandomNumber: CRASHLOGGER_PDB(59818@2026.10.24)
