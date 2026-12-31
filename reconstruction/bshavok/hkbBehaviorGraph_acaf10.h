@@ -1,4 +1,4 @@
-// Source exposure: mixed (the pinned image listing and its run-time type information; CommonLibSSE-NG declarations; through hkPointerMap_acaf10.h, hkpCdBody_b3fce0.h, the sources named there).
+// Source exposure: mixed (the pinned image listing and its run-time type information; CommonLibSSE-NG declarations; through bshavok/hkPointerMap_acaf10.h, hkpCdBody_b3fce0.h, the sources named there).
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // hkbNode, hkbBehaviorGraph, hkbCharacter: EXE_RTTI STANDIN; only what these functions need is declared
@@ -8,6 +8,8 @@
 // Adapted bodies: none
 // Bases left out: hkbBehaviorGraph (hkbGenerator); hkbCharacter (hkReferencedObject)
 #pragma once
+
+#include "hkbCharacter.h"
 
 #include <cstddef>
 #include <cstdint>
@@ -33,11 +35,4 @@ public:
     hkBool                isActive;      // 12C
     hkBool                isLinked;      // 12D
     hkBool                updateActive;  // 12E
-};
-
-class hkbCharacter
-{
-public:
-    std::uint8_t      unk00[0x58];    // 00
-    hkbBehaviorGraph* behaviorGraph;  // 58
 };

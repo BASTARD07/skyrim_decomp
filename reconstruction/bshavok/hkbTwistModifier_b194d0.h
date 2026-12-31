@@ -1,4 +1,4 @@
-// Source exposure: mixed (the pinned image listing and its run-time type information; CommonLibSSE-NG declarations; through hkpCdBody_b3fce0.h, community declarations).
+// Source exposure: mixed (the pinned image listing and its run-time type information; CommonLibSSE-NG declarations; through bshavok/hkpCdBody_b3fce0.h, community declarations).
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // hkaSkeleton, hkbCharacterSetup, hkbCharacter, hkbTwistModifier: EXE_RTTI STANDIN; only what these functions need is declared
@@ -7,6 +7,8 @@
 // unk00, parentIndices, GetBoneChain, Activate, unk10, startBoneIndex, endBoneIndex, unk68, boneChainIndices, parentBoneIndices: GUESS(low); offsets and sizes are from the listing
 // Bases left out: hkaSkeleton (hkReferencedObject); hkbCharacterSetup (hkReferencedObject); hkbCharacter (hkReferencedObject); hkbTwistModifier (hkbModifier, hkbNode, hkbBindable)
 #pragma once
+
+#include "hkbContext.h"
 
 #include <cstddef>
 #include <cstdint>
@@ -30,12 +32,6 @@ class hkbCharacter
 public:
     std::uint8_t             unk00[0x50];  // 00
     const hkbCharacterSetup* setup;        // 50
-};
-
-class hkbContext
-{
-public:
-    hkbCharacter* character;  // 00
 };
 
 hkBool GetBoneChain(const hkaSkeleton* a_skeleton, std::int16_t a_startBone, std::int16_t a_endBone, hkArray<std::int16_t>& a_chainOut);  // callee at 0xbf2560

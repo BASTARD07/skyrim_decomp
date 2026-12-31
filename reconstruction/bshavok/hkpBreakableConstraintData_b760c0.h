@@ -1,15 +1,17 @@
 // Source exposure: mixed (the pinned image listing and its run-time type information; CrashLogger PDB names and layout; through the included headers, the sibling decompilation and CommonLibSSE-NG declarations).
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// hkpBreakableConstraintData: EXE_RTTI; the partial view of hkpBreakableConstraintData_b76750.h ends before the members used here
-// hkpConstraintData, userData: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); declared again because its merged header declares the shorter hkpBreakableConstraintData
+// hkpBreakableConstraintData: EXE_RTTI
+// hkpConstraintData, userData: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // hkpConstraintOwner, hkpConstraintInfo, constraintInfo, hkConstraintInternal, callbackRequest, runtime, hkpConstraintBrokenEvent, hkpConstraintRepairedEvent, hkClass, hkpConstraintTrackerData, world, constraintInstance, eventSource, eventSourceDetails, actualImpulse, impulseLimit, maxSizeOfSchema, sizeOfSchemas, numSolverResults, numSolverElemTemps: CRASHLOGGER_PDB(59818@2026.10.24)
 // hkpSimulationIsland: GUESS(medium); the constraint owner that has a world
 // hkpWorld: EXE_RTTI
 // SetBroken, OnConstraintBroken, OnConstraintRepaired, brokenOffset, solverResultLimit, unk18, unk3A, unk00, unk23, kCallbackRequest04, a_instance, a_broken, a_impulse, a_event: GUESS(low)
-// Ownerb82550, Ownerb82550::Functionb82550, Ownerb826b0, Ownerb826b0::Functionb826b0: GUESS(low) STANDIN; declared again because their headers bring another hkpConstraintInstance
-// g_unk3263b30: GUESS(low) STANDIN; from unmapped/support/Objb50b90.h
+// Ownerb82550, Ownerb82550::Functionb82550, Ownerb826b0, Ownerb826b0::Functionb826b0: GUESS(low) STANDIN
+// g_unk3263b30: GUESS(low) STANDIN; also named in unmapped/support/Objb50b90.h
 #pragma once
+
+#include "hkpConstraintInfo.h"
 
 #include <cstddef>
 #include <cstdint>
@@ -33,14 +35,6 @@ struct hkConstraintInternal
     std::uint8_t* runtime;         // 30
 };
 static_assert(offsetof(hkConstraintInternal, runtime) == 0x30, "hkConstraintInternal::runtime offset");
-
-struct hkpConstraintInfo
-{
-    std::int32_t maxSizeOfSchema;     // 00
-    std::int32_t sizeOfSchemas;       // 04
-    std::int32_t numSolverResults;    // 08
-    std::int32_t numSolverElemTemps;  // 0C
-};
 
 class hkpConstraintOwner : public hkReferencedObject
 {
