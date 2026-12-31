@@ -160,8 +160,8 @@
       "strikes": 0,
       "auto_merge_eligible": true,
       "label": null,
-      "verified_matches": 487,
-      "matched_bytes": 172711
+      "verified_matches": 498,
+      "matched_bytes": 176103
     },
     "durakstoneeater": {
       "handle": "durakstoneeater",
@@ -279,6 +279,15 @@
       "label": null,
       "verified_matches": 53,
       "matched_bytes": 27417
+    },
+    "moppy771": {
+      "handle": "moppy771",
+      "false_claims": 0,
+      "strikes": 0,
+      "auto_merge_eligible": true,
+      "label": null,
+      "verified_matches": 1,
+      "matched_bytes": 8
     },
     "moreirapenna2": {
       "handle": "moreirapenna2",
