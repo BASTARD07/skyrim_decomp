@@ -20,7 +20,9 @@ Obj1005070::Obj1005070(NiNode* source, bool wrap) : NiNode(0)
         if (name) {
             strcpy_s(buffer, size, name);
         }
-        // NOTE: original appends the suffix but does not assign the result to either node.
+        // NOTE: original appends even with no source name. In that case this code has not
+        // written a terminator, and the allocator contract does not promise a cleared buffer.
+        // Neither node receives the result and there is no visible release here.
         strcat_s(buffer, size, g_nameSuffix);
         NiNode::AttachChild(source, true);
     } else {
