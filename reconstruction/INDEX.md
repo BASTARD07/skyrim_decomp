@@ -32806,6 +32806,7 @@ integrated source (`docs/verification.md`, "Stale acceptances and delta reviews"
 | `skyrim/ai/BGSAIWorldLocationRefRadius_4483c0` | `Function4483c0` (GUESS) | `sse-steam-1-7-104` / `0x4483c0` / 96 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x4483c0.json` | matched | full | - |
 | `skyrim/ai/BGSAIWorldLocationRefRadius_448430` | `Function448430` (GUESS) | `sse-steam-1-7-104` / `0x448430` / 112 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x448430.json` | matched | full | - |
 | `skyrim/ai/BGSAIWorldLocationRefRadius_448430` | `Function4484b0` (GUESS) | `sse-steam-1-7-104` / `0x4484b0` / 125 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x4484b0.json` | matched | full | - |
+| `skyrim/ai/BGSAIWorldLocationRefRadius_448540` | `Function448540` (GUESS) | `sse-steam-1-7-104` / `0x448540` / 134 | `msvc-19.16.27054-o2-root-includes` | `reports/sse-steam-1-7-104/0x448540.json` | matched | full | - |
 | `skyrim/ai/Owner4485d0` | `Function4485d0` (GUESS) | `sse-steam-1-7-104` / `0x4485d0` / 9 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x4485d0.json` | matched | full | - |
 | `skyrim_shared/facegen/Owner4485e0` | `Function4485e0` (GUESS) | `sse-steam-1-7-104` / `0x4485e0` / 6 | `o2-fpfast` | `reports/sse-steam-1-7-104/0x4485e0.json` | matched | full | - |
 | `skyrim/ai/BGSAIWorldLocationRefRadius_4485f0` | `Function4485f0` (GUESS) | `sse-steam-1-7-104` / `0x4485f0` / 213 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x4485f0.json` | matched | full | - |
@@ -45030,6 +45031,7 @@ integrated source (`docs/verification.md`, "Stale acceptances and delta reviews"
 | `unmapped/support/FreeFunction_6dd610` | `Function6dd610` (GUESS) | `sse-steam-1-7-104` / `0x6dd610` / 255 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x6dd610.json` | matched | full | - |
 | `skyrim_shared/actors/Actor_6dd720` | `Actor::Function6dd720` (GUESS) | `sse-steam-1-7-104` / `0x6dd720` / 131 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x6dd720.json` | matched | full | - |
 | `unmapped/support/Obj6dd900` | `Function6dd900` (GUESS) | `sse-steam-1-7-104` / `0x6dd900` / 199 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x6dd900.json` | matched | full | - |
+| `unmapped/support/Obj6dd9d0` | `Function6dd9d0` (GUESS) | `sse-steam-1-7-104` / `0x6dd9d0` / 131 | `msvc-19.16.27054-o2-root-includes` | `reports/sse-steam-1-7-104/0x6dd9d0.json` | matched | full | - |
 | `unmapped/support/FreeFunction_6dda60` | `Function6dda60` (GUESS) | `sse-steam-1-7-104` / `0x6dda60` / 292 | `msvc-19.16.27054-o2-root-includes` | `reports/sse-steam-1-7-104/0x6dda60.json` | matched | full | - |
 | `skyrim_shared/inventory/EquippedItems_6ddb90` | `Function6ddb90` (GUESS) | `sse-steam-1-7-104` / `0x6ddb90` / 699 | `msvc-19.16.27054-o2-reconstruction` | `reports/sse-steam-1-7-104/0x6ddb90.json` | matched | full | - |
 | `unmapped/support/FreeFunction_6dde60` | `Function6dde60` (GUESS) | `sse-steam-1-7-104` / `0x6dde60` / 277 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x6dde60.json` | matched | full | - |
