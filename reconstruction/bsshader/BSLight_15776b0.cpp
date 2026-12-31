@@ -6,13 +6,21 @@
 // 0x15776b0 BSLight::AttachNodeChildren
 // CI hash: 0x15776b0 ?AttachNodeChildren@BSLight@@QEAAXPEAVNiNode@@PEAVBSCullingProcess@@_N@Z
 // Adapted bodies: none
+// IsCandidate, a_light, a_object, a_strict: GUESS(low)
 #include "BSLight_15776b0.h"
+
+// guess: whether the light may be attached to an object at all. Without a_strict every object qualifies.
+static inline bool IsCandidate(const BSLight& a_light, const NiAVObject* a_object, bool a_strict)
+{
+    return !a_strict || TestBit(a_object->flags, 26) || a_light.objectNode || TestBit(a_object->flags, 11);
+}
 
 // Attaches what lies below a node. Directly below the shadow scene node, a child with a multi-bound counts only when the light reaches that bound.
 void BSLight::AttachNodeChildren(NiNode* a_node, BSCullingProcess* a_culling, bool a_arg3)
 {
     NiNode* node = a_node ? a_node->AsNode() : nullptr;
-    if (a_arg3 && !TestBit(node->flags, 26) && !objectNode && !TestBit(node->flags, 11)) {
+    // NOTE: original quirk: with a_arg3 the flags of the node are read before the test for a missing node.
+    if (!IsCandidate(*this, node, a_arg3)) {
         return;
     }
     if (!node) {
@@ -37,14 +45,14 @@ void BSLight::AttachNodeChildren(NiNode* a_node, BSCullingProcess* a_culling, bo
                 bool reached = true;
                 if (!TestBit(childNode->flags, 11)) {
                     BSMultiBoundNode* room = childNode->AsMultiBoundNode();
-                    if (room && (!a_arg3 || TestBit(room->flags, 26) || objectNode || TestBit(room->flags, 11))) {
+                    if (room && IsCandidate(*this, room, a_arg3)) {
                         reached = room->multiBound->data->CheckBound(lightBound) != 0;
                     }
                 }
                 if (reached) {
                     for (std::uint32_t j = 0; j < childNode->childrenSize; ++j) {
                         NiAVObject* grandChild = childNode->children[j];
-                        if (grandChild && (!a_arg3 || TestBit(grandChild->flags, 26) || objectNode || TestBit(grandChild->flags, 11))) {
+                        if (grandChild && IsCandidate(*this, grandChild, a_arg3)) {
                             AttachSubtree(grandChild, a_culling, a_arg3);
                         }
                     }
