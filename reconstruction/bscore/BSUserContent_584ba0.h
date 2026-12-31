@@ -113,7 +113,7 @@ namespace BSPlatform
         const char* Function125e450(std::uint32_t a_index) const;  // callee at 0x125e450, declared only
         // The picture with this index, or null.
         std::shared_ptr<ContentObject1B0> Function125dfb0(std::uint32_t a_index) const;  // callee at 0x125dfb0, declared only
-        // The last of the pieces at 228, in the order of their times.
+        // guess: the last of the pieces at 228 in the order of their times, as in the merged unmapped/support/ItemList_125e360.h.
         std::shared_ptr<ContentObject228> Function125e360() const;  // callee at 0x125e360, declared only
         // The size of the download.
         std::uint64_t GetFileSize() const { return fileSize; }

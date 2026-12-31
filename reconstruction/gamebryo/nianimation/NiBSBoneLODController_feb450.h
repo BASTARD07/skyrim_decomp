@@ -117,7 +117,8 @@ class NiBSBoneLODController : public NiTimeController
 public:
     void LoadBinary(NiStream& a_stream) override;
     void ProcessClone(NiCloningProcess& a_cloning) override;
-    void SetLOD(std::uint32_t a_level);  // callee at 0xfebae0
+    // Shows the bones of one level; false when there is no such level or it is shown already.
+    bool SetLOD(std::int32_t a_level);  // callee at 0xfebae0
     std::uint32_t current;
     std::uint32_t levels;
     GroupArray groups;

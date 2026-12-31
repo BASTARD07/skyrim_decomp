@@ -13,6 +13,7 @@ bool BSScript::UnlinkedTypes::Function::Save(const WritableStringTable& a_table,
 {
     bool success = a_table.WriteString(a_storage, returnTypeName) && a_table.WriteFixedString(a_storage, docString) &&
         a_storage.WriteValue(userFlags) == BSStorageDefs::ErrorCode::kNone;
+    // The byte of flags as a script function has it and as a native function has it.
     const std::uint8_t globalFlags = isGlobal ? kGlobalFunctionBit : 0;
     const std::uint8_t nativeFlags = globalFlags | kNativeFunctionBit;
     const std::uint8_t flags = !isNative ? globalFlags : nativeFlags;

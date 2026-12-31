@@ -40,5 +40,5 @@ void NiBSBoneLODController::ProcessClone(NiCloningProcess& a_cloning)
 
     const std::uint32_t level = clone->current;
     clone->current = 0xFFFFFFFF;
-    clone->SetLOD(level);
+    clone->SetLOD(static_cast<std::int32_t>(level));
 }

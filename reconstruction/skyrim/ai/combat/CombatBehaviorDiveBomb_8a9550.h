@@ -23,13 +23,13 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140180000_8_o2.cpp:753 resembles NiRefObject::DecRefCount (found by the origin check; not opened; nothing was adapted from it; CC0-1.0)
 // CharmedBaryon/CommonLibSSE-NG@b93280e src/RE/N/NiRefObject.cpp:29 resembles NiRefObject::DecRefCount (found by the origin check; not opened; nothing was adapted from it; MIT)
 // CombatBehaviorDiveBomb, DiveBombSpeedController, CombatPathSpeedController, CombatObject: EXE_RTTI STANDIN; partial views, only what the compared code uses is declared
-// NiRefObject, NiRefObject::DeleteThis, NiRefObject::refCount, CombatObject::GetObjectType, CombatObject::SaveGame, CombatObject::LoadGame: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN
-// CombatPath::Start, CombatPathUtilities::CreatePath, CombatUtilities::CalculateAnticipatedLocation, CombatInventory, CombatInventory::optimalMinRange: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); as in the merged units of this folder
+// NiRefObject, NiRefObject::DeleteThis, NiRefObject::IncRefCount, NiRefObject::DecRefCount, CombatObject::GetObjectType, CombatObject::SaveGame, CombatObject::LoadGame: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN
+// CombatPath, CombatPath::Start, CombatPathUtilities::CreatePath, CombatUtilities, CombatUtilities::CalculateAnticipatedLocation, CombatInventory, CombatInventory::optimalMinRange: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); as in the merged units of this folder
 // ObjectRefHandle, Cross: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN
 // Unitize: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); as in gamebryo/nimain/NiPoint3_f23b90.h
 // CurrentController: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); as in skyrim/ai/combat/CombatPath.h
 // CombatBehaviorController, CombatBehaviorController::combatController, GetRandomNumber: CRASHLOGGER_PDB(59818@2026.10.24)
-// CombatBehaviorDiveBomb::Enter, CombatBehaviorDiveBomb::path, CombatPath::SetSpeedController, DiveBombSpeedController::targetHandle, Add, RandomFloat, StaticSingleton, StaticSingleton::Op1ea850, Single_1ea850, g_refObjectCount331c620, g_unitZ20ced68, unk00, unk000, a_point, a_left, a_right, a_sum, a_target, a_actor, a_minimum, a_maximum: GUESS(low)
+// CombatBehaviorDiveBomb::Enter, CombatBehaviorDiveBomb::path, CombatPath::SetSpeedController, DiveBombSpeedController::targetHandle, NiRefObject::refCount, CombatPathSpeedController::UpdateSpeed, Add, RandomFloat, StaticSingleton, StaticSingleton::Op1ea850, Single_1ea850, g_refObjectCount331c620, g_unitZ20ced68, unk00, unk000, a_path, a_point, a_left, a_right, a_sum, a_target, a_actor, a_minimum, a_maximum: GUESS(low)
 // CombatActorLock, CombatController, NiPointer, CombatBehaviorThread, g_currentThread_tls_0x6a0, fCombatAnticipateTime, fCombatDiveBombOffsetPercent: declared and labelled in the included headers; the two settings are called what their own names say in the image
 #pragma once
 
@@ -129,10 +129,14 @@ public:
     virtual void          LoadGame(BGSLoadGameBuffer* a_buffer);  // 04
 };
 
+class CombatPath;
+
 // Sets how fast a path is followed.
 class CombatPathSpeedController : public CombatObject
 {
 public:
+    virtual void UpdateSpeed(CombatPath* a_path);  // 05
+
     static void* operator new(std::size_t a_size) throw() { return MemoryManager::Instance().Allocate(a_size, 0, false); }
 };
 
@@ -150,7 +154,9 @@ class DiveBombSpeedController : public CombatPathSpeedController
 public:
     explicit DiveBombSpeedController(ObjectRefHandle a_target) : targetHandle(a_target) {}
 
-    std::uint32_t GetObjectType() override;  // 02
+    std::uint32_t GetObjectType() override;                        // 02
+    void          SaveGame(BGSSaveGameBuffer* a_buffer) override;  // 03, compared in the merged unit of 0x8ae830
+    void          UpdateSpeed(CombatPath* a_path) override;        // 05, compared in the merged unit of 0x8ae960
 
     ObjectRefHandle targetHandle;  // 10
 };

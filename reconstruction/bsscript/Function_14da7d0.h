@@ -35,9 +35,9 @@ namespace BSScript
     class WritableStringTable
     {
     public:
-        // Writes the place of a string in the table; false when the storage fails.
+        // Writes a string by way of WriteFixedString; false when that fails.
         bool WriteString(BSStorage& a_storage, const BSFixedString& a_string) const;  // external: 0x14ab680
-        // The other way to write a string. guess: that it is the one for texts that the table does not have to keep.
+        // Writes the index of a string that the table holds; false when the table does not hold it or the storage fails.
         bool WriteFixedString(BSStorage& a_storage, const BSFixedString& a_string) const;  // external: 0x14ab550
     };
 
