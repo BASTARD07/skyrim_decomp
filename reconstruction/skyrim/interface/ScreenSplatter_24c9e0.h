@@ -19,7 +19,7 @@
 // fBloodSplatterFadeStart, fBloodSplatterFlareOffsetScale, fBloodSplatterFlareMult: OBSERVED; the names that the setting objects at these addresses hold in the image
 // NiExtraData, name: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // QueueNiRefObjectForDeferredRelease: CRASHLOGGER_PDB(59818@2026.10.24)
-// ScreenSplatter::Update, time, life, fade, count, g_screenSplatter31a5000, g_secondsSinceLastFrame3275608, g_flareOffsetScale3435c14, g_flareMult20d6d98, g_flareFade20d6d9c: GUESS(low)
+// ScreenSplatter::unk00, ScreenSplatter::unk21, ScreenSplatter::Update, time, life, fade, count, g_screenSplatter31a5000, g_secondsSinceLastFrame3275608, g_flareOffsetScale3435c14, g_flareMult20d6d98, g_flareFade20d6d9c: GUESS(low)
 // GetEntryObject_fd66f0: GUESS(low); the name of bssystem/FreeFunction_fd66f0.cpp, which has a pointer to any object and a resource entry as parameters; the types here are those that this caller holds
 // NiAVObject, NiNode, NiRefObject, NiObject, NiUpdateData, children, _data, _freeIdx, DetachChildAt2, GetExtraDataByName, UpdateObjectUpwards: from NiAVObject_193770.h, labelled there
 // Function24db10, StaticHolder_24db10, SmartPtr_24db10, ptrs, flags: from unmapped/support/FreeFunction_24db10.h, labelled there

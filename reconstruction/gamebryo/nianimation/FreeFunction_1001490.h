@@ -7,7 +7,8 @@
 // Decals_1001390, Decals_1001390::Decals_1001390, count, positions, directions, kCount, g_zeroPoint331c458: GUESS(low) STANDIN; as in the merged unmapped/support/Decals_1001390.h, whose own NiPoint3 cannot stand beside the one used here
 // DecalGroupArgs1001190, owner, extra: GUESS(low); as in the merged gamebryo/nimain/NiAVObject_1001190.h
 // name, rotate, translate, scale, local, children: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// entry, childCount, maxSize, unk00, unk18, unk7C, unk110, GetColumn, g_decalGroupName20cfbd0, a_args, a_node, a_column, a_out, a_name, a_data: GUESS(low)
+// entry: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// freeIdx, maxSize, unk00, unk18, unk7C, unk110, GetColumn, g_decalGroupName20cfbd0, a_args, a_node, a_column, a_out, a_name, a_data: GUESS(low)
 #pragma once
 
 #include <cstddef>
@@ -61,13 +62,13 @@ public:
     std::uint8_t   unk110[8];      // 110
     NiAVObject**   children;       // 118
     std::uint16_t  maxSize;        // 120
-    std::uint16_t  childCount;     // 122
+    std::uint16_t  freeIdx;        // 122, one past the last place in use
 };
 
 // Up to eight places with a direction each.
 struct Decals_1001390
 {
-    static constexpr std::uint16_t kCount = 8;
+    static constexpr std::size_t kCount = 8;
 
     Decals_1001390();  // body at 0x1001390
 

@@ -49,6 +49,7 @@ void BSScript::Internal::VirtualMachine::ProcessObjectCleanup(float a_budget, st
             break;
         }
         if (a_budget > 0.0f) {
+            // Once set, the flag stays set.
             done = QueryPerformanceCounterTicks() - start > limit ? true : done;
         }
     }

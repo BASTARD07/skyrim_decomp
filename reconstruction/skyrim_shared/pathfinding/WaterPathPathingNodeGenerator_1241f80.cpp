@@ -29,7 +29,8 @@ static inline void Unitize(NiPoint3& a_point)
     }
 }
 
-// Casts a ray along the navmesh under the segment and builds the nodes from the crossings that lie under water.
+// Casts a ray along the navmesh from one end of the segment to the other and builds the nodes from the crossings at which the navmesh
+// lies above the plane. guess: the plane is the surface of the water.
 bool WaterPathPathingNodeGenerator::GenerateNodesForSegment(const BSFastNavmeshEdgeLocation& a_exit, const BSFastNavmeshEdgeLocation& a_entry)
 {
     NiPoint3 direction;

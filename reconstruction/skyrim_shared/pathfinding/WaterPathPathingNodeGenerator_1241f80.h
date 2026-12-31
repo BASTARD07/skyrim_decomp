@@ -95,7 +95,7 @@ bool BSTArray<BSFastNavmeshEdgeLocation, BSScrapArrayAllocator>::InsertAt(std::u
 bool Function1243e70(const BSTArray<BSFastNavmeshEdgeLocation, BSScrapArrayAllocator>& a_input, PathingNodeArray_12418c0& a_output,
     const NiPoint3& a_direction, float a_tolerance, float a_radius);  // callee at 0x1243e70
 
-// Keeps the crossings of a ray that lie under water and makes the nodes of the path from them.
+// Keeps the crossings of a ray at which the navmesh lies above a plane and makes the nodes of the path from them.
 class RaisedEdgeCollector1242a30
 {
 public:

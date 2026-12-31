@@ -24,8 +24,8 @@ struct Element93cb20
     BSFixedString                                     name;   // 20
     BSTArray<Element93c370, BSTArrayHeapAllocator>    unk28;  // 28
     std::uint32_t                                     unk40;  // 40
-    void*                                             unk48;  // 48
-    void*                                             unk50;  // 50
+    std::uint64_t                                     unk48;  // 48
+    std::uint64_t                                     unk50;  // 50
     std::uint32_t                                     unk58;  // 58
 };
 static_assert(offsetof(Element93cb20, unk28) == 0x28, "Element93cb20::unk28 offset");
