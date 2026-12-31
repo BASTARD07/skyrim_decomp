@@ -56,6 +56,23 @@
       "best_code": {
         "kind": "none"
       }
+    },
+    {
+      "category": "register-schedule",
+      "tried": [
+        "Naming the cell slot, pairing the grid coordinates and putting the cell update in a lambda that captures the detach flag by reference all gave identical code."
+      ],
+      "still_differs": "All 97 instructions line up. Only three stack offsets differ. Both field stores and the reference passed to UpdateObjectUpwards put the same eight-byte NiUpdateData in the third incoming home slot. The target uses the fourth.",
+      "suspected_cause": "The final aggregate is the useful lead. Keep its two fields and reference argument intact. Reshaping the earlier grid traversal did not change where the compiler placed it.",
+      "best_similarity": 94.62,
+      "similarity_basis": "334/353 aligned matching bytes in the best local comparison",
+      "model": "gpt-6.3-astra",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "note",
+        "ref": "docs/cookbook-notes/1aaa40-tes-update-lifetime.md"
+      }
     }
   ]
 }
