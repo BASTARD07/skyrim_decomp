@@ -3,12 +3,12 @@
 // Adapted bodies: InventoryChanges::FindEntry, from this project's own skyrim_shared/inventory/InventoryChanges_23bcd0.h
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // a_object, InventoryChanges, InventoryChanges::entryList, InventoryChanges::owner, InventoryEntryData, InventoryEntryData::object, InventoryEntryData::extraLists, InventoryEntryData::countDelta: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// TESContainer, ContainerObject, TESContainer::containerObjects, TESContainer::numContainerObjects, ContainerObject::count, ContainerObject::obj, ContainerObject::itemExtra, TESBoundObject: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// TESContainer, ContainerObject, TESContainer::containerObjects, TESContainer::numContainerObjects, ContainerObject::count, ContainerObject::obj, ContainerObject::itemExtra, TESBoundObject, TESObjectREFR: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // BSSimpleList, BSSimpleList::Remove, BSSimpleList::m_item, BSSimpleList::m_pkNext: from leaves/SimpleListDeletingDtor.h, labelled there
 // GetTemper_1648c0, GetCharge_164950, IsWorn_164630, TESObjectREFR::GetContainer: CRASHLOGGER_PDB(59818@2026.10.24); free-function stand-ins for the ExtraDataList members of those names
 // InventoryChanges::FindEntry, a_unused, a_refFormID, searching, node, extraNode, extra, ref: adapted from the project's own reconstruction/skyrim_shared/inventory/InventoryChanges_23bcd0.h
 // ExtraDataList_234120, Ref_234120, GetRefHandle, presence, SimpleListNode_234120, BSPointerHandleSmartPointer, BSPointerHandleManagerInterface: from unmapped/support/FreeFunction_234120.h and the skyrim_shared/refs/BSPointerHandleLookup.h it includes, labelled there
-// InventoryChanges::GetContainer, InventoryChanges::ClearContainerItemExtras, IsNonZero, kEpsilon, ClearTemper_16e860, ClearCharge_16e890, GetValue_164920, ClearValue_16e880, ClearWorn_16e830, unk04, vtable, objects, i, list, a_value, a_list, a_eitherHand, a_leftHand: GUESS(low)
+// InventoryChanges::GetContainer, InventoryChanges::ClearContainerItemExtras, IsNonZero, kEpsilon, ClearTemper_16e860, ClearCharge_16e890, GetValue_164920, ClearValue_16e880, ClearWorn_16e830, unk04, vtable, container, count, objects, i, list, a_value, a_list, a_eitherHand, a_leftHand: GUESS(low)
 #pragma once
 
 #include <cmath>

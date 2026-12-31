@@ -35,6 +35,7 @@ void InventoryChanges::ClearContainerItemExtras()
             if (IsNonZero(GetValue_164920(extra))) {
                 ClearValue_16e880(extra);
             }
+            // NOTE: original passes the bool result of IsWorn through the same non-zero float tolerance check as the three float getters above.
             if (IsNonZero(IsWorn_164630(extra, true, false))) {
                 ClearWorn_16e830(extra, false);
             }
