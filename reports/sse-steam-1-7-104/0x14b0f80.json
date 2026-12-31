@@ -28,7 +28,7 @@
           "reconstruction",
           "/showIncludes"
         ],
-        "object_sha256": "d448af814b347b0049129c43391d6650498670c8c1124478eea705989f97537a",
+        "object_sha256": "4c17d0ab0fd18b9ba2cf380d973a30bb88a8878e9888b7e53fc9dc69b8243ef7",
         "opened_equals_closure": true,
         "repository_files_opened": [
           "reconstruction/bscore/AutoMemContext.h",
@@ -46,7 +46,7 @@
     }
   },
   "ci_confirmation": {
-    "base_sha": "1390c524d85e2cceae374e8f368b8e9a0f089e00",
+    "base_sha": "fa92988997103abc31808a23820f20a1c369afcb",
     "build_id": "sse-steam-1-7-104",
     "compiler_pins_sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf",
     "conclusion": "success",
@@ -57,7 +57,7 @@
       "machine": "maintainer-mac",
       "os": "macos"
     },
-    "head_sha": "51a3a9588aa3cadfb6809a1f47b741243b0af13d",
+    "head_sha": "fc3af4eefc53010373255b47ae0414ac7977e2d5",
     "host_id": "github-windows-native",
     "job": "hash",
     "kind": "pr-check-hash",
@@ -70,10 +70,10 @@
     "recipe_sha256": "1698d9007b615136ca0b49cc9429352698c68e3ff6b29a322f01b867d3d843d2",
     "result": "hash-match",
     "run_attempt": 1,
-    "run_id": 52924316790,
+    "run_id": 52925747793,
     "rva": "0x14b0f80",
     "schema": 2,
-    "source_sha256": "9b05b4a34bba2ca4a2337b24dc6df5de3c2417cfa007d56051bdf57e09404cbe",
+    "source_sha256": "b2759a042e1cb20853326affa685d09d8356f451c643a78459108de7026b7aa1",
     "status": "pass",
     "symbols": [
       "?GetScriptObjectType1@VirtualMachine_14b0f80@Internal@BSScript@@UEAA_NAEBVBSFixedString@@AEAV?$BSTSmartPointer@VObjectTypeInfo@BSScript@@@@@Z"
@@ -109,7 +109,7 @@
         "candidate": {
           "code_section_sha256": "a7a591c6f5b40e262f11d4ed8cb6a90108cd8ea84208c71fac84a0fe20824934",
           "code_sections": 3,
-          "object_sha256": "d448af814b347b0049129c43391d6650498670c8c1124478eea705989f97537a"
+          "object_sha256": "4c17d0ab0fd18b9ba2cf380d973a30bb88a8878e9888b7e53fc9dc69b8243ef7"
         },
         "comparator": {
           "source_sha256": "6bf71d89b21ea1da2659302269501becec45984942f017f52a1b71d339d08e46",
@@ -193,7 +193,7 @@
         "result": "pass",
         "source": {
           "path": "reconstruction/bsscript/VirtualMachine_14b0f80.cpp",
-          "source_revision": "9b05b4a34bba2ca4a2337b24dc6df5de3c2417cfa007d56051bdf57e09404cbe"
+          "source_revision": "b2759a042e1cb20853326affa685d09d8356f451c643a78459108de7026b7aa1"
         },
         "symbol_map_sha256": "e8faf56f1fddf8800ec1f780e2e65b7fd2fed184c2ad602f89bbfaf80df599b6",
         "target": {
@@ -206,7 +206,7 @@
   ],
   "source": {
     "compiled": "reconstruction/bsscript/VirtualMachine_14b0f80.cpp",
-    "digest": "9b05b4a34bba2ca4a2337b24dc6df5de3c2417cfa007d56051bdf57e09404cbe",
+    "digest": "b2759a042e1cb20853326affa685d09d8356f451c643a78459108de7026b7aa1",
     "digest_method": "tu-sha256-v2",
     "translation_unit": [
       "reconstruction/bscore/AutoMemContext.h",
