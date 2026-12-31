@@ -18250,6 +18250,7 @@ integrated source (`docs/verification.md`, "Stale acceptances and delta reviews"
 | `skyrim_shared/extradata/ExtraDataList_16cf10` | `Function16cf10` (GUESS) | `sse-steam-1-7-104` / `0x16cf10` / 128 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x16cf10.json` | matched | full | - |
 | `skyrim_shared/extradata/Owner16cfa0` | `Function16cfa0` (GUESS) | `sse-steam-1-7-104` / `0x16cfa0` / 33 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x16cfa0.json` | matched | full | - |
 | `skyrim_shared/extradata/Owner16cfd0` | `Function16cfd0` (GUESS) | `sse-steam-1-7-104` / `0x16cfd0` / 33 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x16cfd0.json` | matched | full | - |
+| `unmapped/support/Obj16d000` | `Function16d000` (GUESS) | `sse-steam-1-7-104` / `0x16d000` / 773 | `msvc-19.16.27054-o2-gs-root-includes` | `reports/sse-steam-1-7-104/0x16d000.json` | matched | full | - |
 | `unmapped/support/FreeFunction_16d630` | `Function16d630` (GUESS) | `sse-steam-1-7-104` / `0x16d630` / 198 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x16d630.json` | matched | full | - |
 | `leaves/ExtraDataListMore_01` | `ExtraDataList::Function16d700` (GUESS) | `sse-steam-1-7-104` / `0x16d700` / 210 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x16d700.json` | matched | full | - |
 | `skyrim_shared/extradata/ExtraDataList_16d7e0` | `ExtraDataList::Function16d7e0` (GUESS) | `sse-steam-1-7-104` / `0x16d7e0` / 99 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x16d7e0.json` | matched | full | - |
