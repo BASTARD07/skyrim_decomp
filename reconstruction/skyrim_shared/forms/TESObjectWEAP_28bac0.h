@@ -57,7 +57,7 @@ public:
     TESForm* unknown208;            // 208
     std::uint8_t unknown210[8];
     std::uint32_t soundLevel;
-    std::uint8_t unknown21C[4];  // 210
+    std::uint8_t unknown21C[4];  // 21C
 };
 static_assert(sizeof(TESObjectWEAP) == 0x220, "TESObjectWEAP size");
 

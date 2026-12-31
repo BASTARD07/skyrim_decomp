@@ -8,7 +8,7 @@
 // OBJ_BOOK::Teaches, OBJ_BOOK::Teaches::actorValueToAdvance, OBJ_BOOK::Teaches::spell, OBJ_BOOK::teaches: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); hoisted here out of OBJ_BOOK data, a skill or a spell
 // inventoryModel: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // TESObjectSTAT: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); forward declaration only
-// TESObject, TESBoundObject: STANDIN EXE_RTTI; through skyrim_shared/forms/TESBoundAnimObject.h
+// TESObject, TESBoundObject: STANDIN EXE_RTTI; empty stand-ins over TESForm, the NG bases are not declared
 // unk20, unk88: GUESS(low); the NG bases TESFullName, TESModelTextureSwap, TESIcon and TESValueForm sit in this range and are kept as bytes
 // LoadBaseSubobject, SaveBaseSubobject: GUESS(low); the image calls them on this+0x88 with the buffer; the names are invented
 // g_activateVerbPlain, g_activateVerbTake, g_activateVerbSteal, FormatString: GUESS(low); the globals hold string pointers the image selects between, the format helper takes a format and two strings
@@ -19,7 +19,6 @@
 // TESForm: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through skyrim_shared/forms/TESForm.h
 #pragma once
 
-#include "TESBoundAnimObject.h"
 #include "../refs/TESObjectREFR_2e6f30.h"
 
 #include <cstdint>
@@ -28,6 +27,18 @@
 class BSString;
 class SpellItem;
 class TESObjectSTAT;
+
+// TESObject: STANDIN EXE_RTTI
+class TESObject : public TESForm
+{
+public:
+};
+
+// TESBoundObject: STANDIN EXE_RTTI
+class TESBoundObject : public TESObject
+{
+public:
+};
 
 // LoadBaseSubobject, SaveBaseSubobject: GUESS(low); the image calls them with the address of this+0x88 and the buffer
 void LoadBaseSubobject(void* a_sub, BGSLoadFormBuffer* a_buf);

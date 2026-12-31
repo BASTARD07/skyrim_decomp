@@ -7,7 +7,7 @@
 // TESObjectBOOK::InitItemImpl: CRASHLOGGER_PDB(59818@2026.10.24)
 // OBJ_BOOK: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // OBJ_BOOK::Flag, kAdvancesActorValue, kTeachesSpell, OBJ_BOOK::Teaches, flags, type, teaches, actorValueToAdvance, spell, TESObjectBOOK::data, inventoryModel: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// AddCompileIndex, GetFile, LookupByID, a_id, a_file, a_idx, a_formID, a_set: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); NG declares them on TESForm, declared here because the shared TESForm.h has none
+// AddCompileIndex, GetFile, LookupByID, a_id, a_file, a_idx, a_formID, a_set: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); NG declares them on TESForm; the shared TESForm.h has only the lookup, spelled LookupFormById, so they are declared here
 // SetFormFlag, Function1ed110, Function1d2dc0, Function1db770, Function1d89d0: GUESS(low); callees whose names are unknown
 // BOUND_DATA, boundMin, boundMax, boundData, fullName, model, textures, addons, numTextures, numAddons, alternateTextures, numAlternateTextures, textureName, weight, fileOffset, BGSMessageIcon::icon, DestructibleObjectData, BGSDestructibleObjectForm::data, BGSKeyword, keywords, numKeywords: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // pickupSound, putdownSound, BGSSoundDescriptorForm, descriptionText: CRASHLOGGER_PDB(59818@2026.10.24); the text is a string class of four bytes there and a plain word here
