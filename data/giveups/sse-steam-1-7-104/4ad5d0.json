@@ -1,0 +1,28 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x4ad5d0",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "vertex blending for a decal, 140 of 273 instructions: matrix rows through a loop, as three members and as an array",
+        "load, subtract, scale and add as value functions and in place; one expression for each row",
+        "rows by constructor, brace list, assignment and helper with result or out parameter",
+        "temporaries before and inside the loop; translation before and after the weights; scaling right after loading",
+        "weights as locals, array, structure and out parameters; position read before the weights",
+        "clamp as conditional on one and two variables, by minimum and maximum helpers, by intrinsics",
+        "last weight in one and two steps; sum in one and three steps",
+        "splat once or for each row; precise and fast floats"
+      ],
+      "still_differs": "the original computes the weights before it reads the bones and keeps the fourth in memory, ours computes them just before use; it reads the third row before the second",
+      "suspected_cause": "suspected: the way the weights are held or passed",
+      "model": "claude-opus-5-6",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

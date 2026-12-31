@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x6804d0",
+  "records": [
+    {
+      "category": "other",
+      "tried": [
+        "warning package of a guard, full match exists, not offered: type and reference set on the local target after the package copied it: matches"
+      ],
+      "still_differs": "the package takes a copy of the empty target first, so the two later writes have no effect",
+      "suspected_cause": "suspected: the original really sets the target too late",
+      "model": "claude-opus-5-6",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

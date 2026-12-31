@@ -1,0 +1,27 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x685360",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "moves the teleport location for followers, 1421 of 1421 bytes, 338 of 341 instructions: default and fast float recipe: the same result",
+        "point operators by constructor, by copy and compound assignment, field by field, with named sums and results",
+        "plus operator starting from the left or the right point; both sum orders; compound add",
+        "check point as a plain expression (products right, last two sums not), declared first and assigned later",
+        "product first, then the target; copy of the target, then the product; named step; named radius step",
+        "negation by operator, by component, by minus one; offset named and not named",
+        "step scaled in place, subtracted in place; factor by reference; separate distance test"
+      ],
+      "still_differs": "the operand order of a few float additions or multiplications",
+      "suspected_cause": "suspected: a local or an inlined helper of the original is missing, since the order seems to depend on how many come before",
+      "model": "claude-opus-5-6",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

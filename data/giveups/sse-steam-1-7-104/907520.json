@@ -19,6 +19,24 @@
       "best_code": {
         "kind": "none"
       }
+    },
+    {
+      "category": "control-flow",
+      "tried": [
+        "hands the text of a book over, full match exists, not offered: text copy written out in both branches, or one small helper called in both: matches",
+        "helper that returns the copy, or a struct by value: the compiler joins both copies",
+        "struct with an assign method; helper with two outputs, also with locals",
+        "one copy after the optional name call; name call inside the condition",
+        "source chosen by a conditional reference; helper with early return"
+      ],
+      "still_differs": "the same copy of the same text stands in both branches of one test; source for that repeats the call without need",
+      "suspected_cause": "not known",
+      "model": "claude-opus-5-6",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
     }
   ]
 }
