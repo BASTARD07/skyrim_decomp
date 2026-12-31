@@ -18,7 +18,7 @@
 // InventoryEntryData::GetCountDelta: GUESS(low); as in the merged unit skyrim/ai/combat/CombatInventory824850.h
 // ExtraDataList::Function1604f0, a_set: GUESS(low); as in the merged unit skyrim_shared/extradata/ExtraDataList_1604f0.h; presumably marks the item as one that cannot be taken off
 // ExtraDataList::HasExtraData: CRASHLOGGER_PDB(59818@2026.10.24)
-// a_type: GUESS(low); as in the merged unit skyrim_shared/extradata/ExtraDataList_2410c0.h
+// a_type: GUESS(low); the name follows the merged skyrim_shared/extradata/ExtraDataList_2410c0.h
 // InventoryChanges::Function23cb30: GUESS(low); returns a new inventory entry for the item, which the caller deletes, or null
 // InventoryChanges::Function22c310: GUESS(low); changes the carried count of an item
 // PlayerCharacter::Function7481c0, a_extraList, a_form, a_text, a_sound, a_cancelIfAlreadyQueued, a_format, a_other, a_eitherHand, a_leftHand: GUESS(low)

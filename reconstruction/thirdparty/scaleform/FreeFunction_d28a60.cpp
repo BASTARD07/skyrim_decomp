@@ -59,7 +59,7 @@ void Functiond28a60(ScriptExecution_d2b000* a_state)
             if (function.function->GetMember(context, context->GetBuiltin(kPrototype), &prototype)) {
                 GASObject* const object = prototype.ToObject_d0e3b0(a_state->env);
                 if (object) {
-                    // Without a constructor the number is how many interfaces will follow.
+                    // guess: without a constructor the number is how many interfaces will follow.
                     object->AddInterface(&a_state->env->stringContext, count, nullptr);
                     for (std::int32_t i = 0; i < count; ++i) {
                         GASValue* const item = ValueBelowTop(a_state->env->stack, i);
