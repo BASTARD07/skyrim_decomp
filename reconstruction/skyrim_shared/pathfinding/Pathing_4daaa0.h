@@ -1,13 +1,9 @@
-// Source exposure: binary-analysis (the pinned image listing).
+// Source exposure: mixed (the pinned image listing, run-time type information, community declarations, CrashLogger PDB names, sibling sources and symbol files through the included headers).
+// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
+// SPDX-License-Identifier: GPL-3.0-or-later (powerof3/CommonLibSSE declarations; full text: licenses/CommonLibSSE-GPL-3.0.txt)
 // Code origin: original, from the pinned image listing.
-// Pathing, Function4daaa0, Function4dcf90: GUESS(low)
+// Pathing: EXE_RTTI
+// Function4daaa0, Function4dcf90: GUESS(low)
 #pragma once
 
-#include <cstdint>
-
-class Pathing
-{
-public:
-    static void Function4dcf90(void* a_object, const std::uint64_t* a_value);
-    static void Function4daaa0(void* a_unused, void* a_object, std::uint64_t a_value);
-};
+#include "Pathing.h"

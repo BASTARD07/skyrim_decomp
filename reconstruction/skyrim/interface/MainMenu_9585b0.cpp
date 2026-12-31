@@ -17,7 +17,7 @@ int MainMenu::Function9585b0(void* a_owner, const SaveLoadEvent* a_event)
             }
             // fall through
         case 1:
-            Function116ec00(g_interfaceStrings21a05c8->mainMenu, 0, 13);
+            Function116ec00(InterfaceStrings::liveInstance->mainMenu, 0, 13);
             break;
         case 0:
             g_owner3223e60->Function625850(0xD0002000);

@@ -1,34 +1,20 @@
-// Source exposure: mixed (community declarations and the pinned image listing).
+// Source exposure: mixed (community declarations, CrashLogger layout and the pinned image listing).
 // Code origin: original declaration view from the pinned image and labelled community declarations.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // NonActorMagicTarget, NonActorMagicTarget::targetObject, NonActorMagicTarget::activeEffects: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // BSExtraData, MagicTarget, TESObjectREFR, ActiveEffect, BSSimpleList: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // BSExtraData::~BSExtraData, BSExtraData::next, MagicTarget::~MagicTarget, MagicTarget::postUpdateDispelList, BSSimpleList::~BSSimpleList: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // BSSimpleList::Node, BSSimpleList::Node::item, BSSimpleList::Node::next, BSSimpleList::_listHead: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// MagicTarget::unk10: GUESS(low); not used here, the types are guesses
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
 
+#include "../../skyrim_shared/extradata/BSExtraData_185420.h"
+#include "../../skyrim_shared/magic/MagicTarget_5d26e0.h"
+
 class TESObjectREFR;
 class ActiveEffect;
-class SpellDispelData;
-
-class BSExtraData
-{
-public:
-    virtual ~BSExtraData() {}
-    BSExtraData* next;
-};
-
-class MagicTarget
-{
-public:
-    virtual ~MagicTarget();
-    SpellDispelData* postUpdateDispelList;
-    std::uint64_t unk10;  // 10
-};
 
 template <class T>
 class BSSimpleList

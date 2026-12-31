@@ -1,35 +1,23 @@
-// Source exposure: mixed (community declarations; CrashLogger PDB names and layout; the pinned image listing).
+// Source exposure: mixed (community declarations; CrashLogger PDB names and layout; the pinned image listing and the sources credited in the reference headers).
 // Code origin: original reconstruction from the pinned image listing; names as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// StaggerEffect, StaggerEffect::Start, ActiveEffect, ActiveEffect::Start, ActiveEffect::caster, ActiveEffect::target, ActiveEffect::GetMagnitude, MagicTarget: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); Start is slot 14 of RE/A/ActiveEffect.h, caster at 0x34 and target at 0x50; GetMagnitude as in the merged unit skyrim/magic/AbsorbEffect_5b9e70.h
+// StaggerEffect, StaggerEffect::Start, ActiveEffect, ActiveEffect::Start, ActiveEffect::caster, ActiveEffect::target, ActiveEffect::GetMagnitude, MagicTarget: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); Start is slot 14 of RE/A/ActiveEffect.h, caster at 0x34 and target at 0x50
 // Actor::GetStagger: CRASHLOGGER_PDB(59818@2026.10.24); declared static here because the caster may be absent
-// MagicTarget::GetOwnerActor: COMMUNITY(meh321/AddressLibraryDatabase@0379cb6, permission); the merged unit skyrim_shared/magic/MagicTarget_5d26e0.h uses the same name
+// MagicTarget::GetOwnerActor: COMMUNITY(meh321/AddressLibraryDatabase@0379cb6, permission); callee at 0x5d26e0
 // ActiveEffect::Slot00 to ActiveEffect::Slot13, ActiveEffect::unk08, ActiveEffect::unk38, Actor::Function69fc00, a_aggressor, a_target, a_unk, a_magnitude, a_stagger: GUESS(low)
-// TESForm: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); only the size is declared
-// TESForm::unk08: GUESS(low)
-// TESObjectREFR, ObjectRefHandle: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); only the bases are declared
-// Actor, ActorHandle: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); only the bases are declared
+// TESForm: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// TESObjectREFR, ObjectRefHandle: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// Actor, ActorHandle: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // ActorRefPtr, RefPtr17ebe0, RefPtr: STANDIN GUESS(low); local names for the shared smart pointer
-// BSPointerHandleManagerInterface, HandleManager17ebe0, BSPointerHandleSmartPointer, NiPointer, BSPointerHandle, BSHandleRefObject: from skyrim_shared/refs/BSPointerHandleLookup.h, labelled there
+// BSPointerHandleManagerInterface, HandleManager17ebe0, BSPointerHandleSmartPointer, NiPointer, BSPointerHandle, BSHandleRefObject: from the included reference headers, labelled there
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
 
 #include "../../skyrim_shared/refs/BSPointerHandleLookup.h"
-
-class TESForm
-{
-public:
-    virtual ~TESForm();  // 00
-
-    std::uint8_t unk08[0x18];  // 08
-};
-static_assert(sizeof(TESForm) == 0x20, "TESForm size");
-
-class TESObjectREFR : public TESForm, public BSHandleRefObject
-{
-};
+#include "../../skyrim_shared/magic/MagicTarget_5d26e0.h"
+#include "../../skyrim_shared/refs/TESObjectREFR_2e6f30.h"
 
 using ObjectRefHandle = BSPointerHandle<TESObjectREFR>;
 
@@ -42,12 +30,6 @@ public:
 
 using ActorHandle = BSPointerHandle<Actor>;
 using ActorRefPtr = BSPointerHandleSmartPointer<BSPointerHandleManagerInterface<Actor>>;
-
-class MagicTarget
-{
-public:
-    Actor* GetOwnerActor();  // compared callee: 0x5d26e0
-};
 
 class ActiveEffect
 {
