@@ -36,6 +36,7 @@ constexpr std::uint32_t kScriptFormType = 0x13;
 // Script records and list nodes use the engine heap.
 struct ScriptHeapObject
 {
+    // Allocate the record or list entry from the engine heap.
     static void* operator new(std::size_t a_bytes)
     {
         return MemoryManager::Instance().Allocate(a_bytes, 0, false);

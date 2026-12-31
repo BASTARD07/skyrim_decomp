@@ -88,7 +88,9 @@ bool Script::Load(TESFile* a_mod)
             FormIDStorage::Store(parentQuest, questID);
             break;
         case kReferenceChunk:
-            // The value is read past and not kept.
+            // Read the RNAM word in the same way as the other fields, then discard it.
+            // The in-place conversion has an observable write even here. ByteOrder::Swap uses
+            // SwapNumber(volatile std::uint32_t&) in bscore/ByteOrder.h.
             a_mod->ReadData(&referenceID, sizeof(referenceID));
             if (a_mod->IsBigEndian()) {
                 ByteOrder::Swap(referenceID);
