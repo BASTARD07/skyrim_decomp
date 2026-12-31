@@ -1,15 +1,19 @@
-// Source exposure: mixed (the pinned image listing and its run-time type information; CommonLibSSE-NG declarations; CrashLogger PDB names; through hkpWorld_b5e5d0.h, the sources named there, with sibling decompilation code).
+// Source exposure: mixed (the pinned image listing and its run-time type information; CommonLibSSE-NG declarations; CrashLogger PDB names; a 2013 map name, taken from a label on main; through hkpWorld_b5e5d0.h, the sources named there, with sibling decompilation code).
 // Code origin: original reconstruction from the pinned image listing; the inputs of a cast and the table of the dispatcher follow the merged hkpWorld_b59d80.h and hkpWorldLinearCaster_c052e0.h.
+// Adapted bodies: Length3 is that of the merged bshavok/hkSimpleLocalFrame_ab5410.h (this project)
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // hkpShape, hkpCollisionDispatcher, hkpSimpleShapePhantom: EXE_RTTI STANDIN; only what the cast needs is declared
 // hkpCdPointCollector, hkpCollisionInput, hkpProcessCollisionInput, hkpLinearCastCollisionInput, hkpLinearCastInput: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN; declared again because the merged views cannot be included beside hkpWorld_b5e5d0.h
 // dispatcher, weldClosestPoints, forceAcceptContactPoints, tolerance, filter, convexListFilter, createPredictiveAgents, aabb32Info, path, maxExtraPenetration, cachedPathLength, config, to, startPointTolerance: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// hkpCollisionAgentConfig, Aabb32Info, bitOffsetLow, bitOffsetHigh, bitScale, LinearCastFunc, AgentFuncs, agent2Types, agent2Func, linearCastFunc, kNumShapeTypes: as the merged headers named above label them
+// hkpCollisionAgentConfig, Aabb32Info, bitOffsetLow, bitOffsetHigh, bitScale: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// AgentFuncs, agent2Types, agent2Func, linearCastFunc: CRASHLOGGER_PDB(59818@2026.10.24)
+// hkpSimpleShapePhantom::CollisionDetail: SYMBOLS(tesv-2013-map); as the merged hkpSimpleShapePhantom_b62b90.h labels it
+// LinearCastFunc, kNumShapeTypes: GUESS(low)
 // hkpShapePhantom::SetPositionAndLinearCast: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); declared there at slot 0F
 // collisionDetails: CRASHLOGGER_PDB(59818@2026.10.24)
 // hkpShape::userData, hkpShape::type: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // hkpCastingPhantom: STANDIN GUESS(low); only a view, not a class of the original: the members of hkpShapePhantom that the hkpShapePhantom of hkpWorld_b5e5d0.h leaves out
-// transform, a_position, a_input, a_castCollector, a_startCollector, a_bodyA, a_bodyB, a_typeA, a_typeB, a_path, a_vector, a_transform, a_tolerance, a_aabb, CollisionDetail, GetLinearCastFunc, Set, SetPath, Length3, Slot01, Slot02, Slot03, Slot04, Slot05, Slot06, GetAabb, unk00, unk10, unk20, unk6B0, unkD0, unk130, unk60: GUESS(low)
+// transform, a_position, a_input, a_castCollector, a_startCollector, a_bodyA, a_bodyB, a_typeA, a_typeB, a_path, a_vector, a_transform, a_tolerance, a_aabb, CollisionDetail::collidable, GetLinearCastFunc, Set, SetPath, Length3, Slot01, Slot02, Slot03, Slot04, Slot05, Slot06, GetAabb, unk00, unk10, unk20, unk6B0, unkD0, unk130, unk60: GUESS(low)
 // hkTransform, rotation, translation: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN; as in the merged hkpCdBody_b3fce0.h, which cannot be included beside hkpWorld_b5e5d0.h
 #pragma once
 

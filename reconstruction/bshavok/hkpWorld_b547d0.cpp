@@ -14,16 +14,16 @@ void hkpWorld_b547d0::getCinfo(hkpWorldCinfo* a_cinfo) const
 {
     a_cinfo->gravity = gravity;
     a_cinfo->broadPhaseQuerySize = broadPhaseQuerySize;
-    a_cinfo->broadPhaseWorldAabb.min = broadPhaseWorldAabb.min;
-    a_cinfo->broadPhaseWorldAabb.max = broadPhaseWorldAabb.max;
-    a_cinfo->collisionTolerance = collisionInput->collisionTolerance;
+    a_cinfo->broadPhaseWorldAabb.min = broadPhaseExtents.min;
+    a_cinfo->broadPhaseWorldAabb.max = broadPhaseExtents.max;
+    a_cinfo->collisionTolerance = collisionInput->tolerance;
     a_cinfo->collisionFilter = collisionFilter;
     a_cinfo->convexListFilter = convexListFilter;
     a_cinfo->broadPhaseBorderBehaviour = broadPhaseBorder ? broadPhaseBorder->broadPhaseBorderBehaviour : kNoBorderAction;
     a_cinfo->mtPostponeAndSortBroadPhaseBorderCallbacks = broadPhaseBorder ? broadPhaseBorder->mtPostponeAndSortBroadPhaseBorderCallbacks : hkBool(false);
-    a_cinfo->useKdTree = queryTree ? queryTree->type == hkpTreeWorldManager_b547d0::kKdTree : false;
-    a_cinfo->useMultipleTree = queryTree ? queryTree->type == hkpTreeWorldManager_b547d0::kMultipleTree : false;
-    a_cinfo->autoUpdateKdTree = autoUpdateKdTree;
+    a_cinfo->useKdTree = kdTreeManager ? kdTreeManager->type == hkpTreeWorldManager_b547d0::kKdTree : false;
+    a_cinfo->useMultipleTree = kdTreeManager ? kdTreeManager->type == hkpTreeWorldManager_b547d0::kMultipleTree : false;
+    a_cinfo->autoUpdateKdTree = autoUpdateTree;
     a_cinfo->expectedMaxLinearVelocity = collisionDispatcher->expectedMaxLinearVelocity;
     a_cinfo->expectedMinPsiDeltaTime = collisionDispatcher->expectedMinPsiDeltaTime;
     a_cinfo->snapCollisionToConvexEdgeThreshold = snapCollisionToConvexEdgeThreshold;
@@ -61,10 +61,10 @@ void hkpWorld_b547d0::getCinfo(hkpWorldCinfo* a_cinfo) const
     a_cinfo->numToisTillAllowedPenetrationToi = numToisTillAllowedPenetrationToi;
     a_cinfo->numToisTillAllowedPenetrationToiHigher = numToisTillAllowedPenetrationToiHigher;
     a_cinfo->numToisTillAllowedPenetrationToiForced = numToisTillAllowedPenetrationToiForced;
-    a_cinfo->enableDeactivation = enableDeactivation;
+    a_cinfo->enableDeactivation = wantDeactivation;
     a_cinfo->simulationType = simulationType;
     a_cinfo->frameMarkerPsiSnap = simulation->frameMarkerPsiSnap;
-    a_cinfo->enableSimulationIslands = enableSimulationIslands;
+    a_cinfo->enableSimulationIslands = wantSimulationIslands;
     a_cinfo->processActionsInSingleThread = processActionsInSingleThread;
     a_cinfo->allowIntegrationOfIslandsWithoutConstraintsInASeparateJob = allowIntegrationOfIslandsWithoutConstraintsInASeparateJob;
     a_cinfo->minDesiredIslandSize = minDesiredIslandSize;

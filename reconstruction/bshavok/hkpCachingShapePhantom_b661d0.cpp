@@ -4,7 +4,7 @@
 // Recipe: reconstruction/recipes/msvc-19.00.23918-o2-noeh-root-includes.json
 // 0xb661d0 hkpCachingShapePhantom::SetPositionAndLinearCast
 // CI hash: 0xb661d0 ?SetPositionAndLinearCast@hkpCachingShapePhantom@@UEAAXAEBUhkVector4@@AEBUhkpLinearCastInput@@AEAVhkpCdPointCollector@@PEAV4@@Z
-// Adapted bodies: none.
+// Adapted bodies: none in this file; the included header names the one it has.
 #include "hkpCachingShapePhantom_b661d0.h"
 
 // Moves the phantom, with a box that covers the whole way of the cast, and lets the agent of each body near it do the cast.

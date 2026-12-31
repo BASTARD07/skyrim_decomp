@@ -3,7 +3,8 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // hkpCollisionAgent, hkpCachingShapePhantom: EXE_RTTI STANDIN; only what the cast needs is declared
 // hkpShapePhantom::SetPositionAndLinearCast, hkpCachingShapePhantom::collisionDetails: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// LinearCast, a_position, a_input, a_castCollector, a_startCollector, a_bodyA, a_bodyB, hkpCollisionDetail, agent, collidable, Slot01, Slot02, Slot03, Slot04: GUESS(low); as in the merged hkpCollisionInput_b665c0.h
+// hkpCollisionDetail, agent, collidable: GUESS(low); as in the merged hkpCollisionInput_b665c0.h
+// LinearCast, a_position, a_input, a_castCollector, a_startCollector, a_bodyA, a_bodyB, Slot01, Slot02, Slot03, Slot04: GUESS(low)
 #pragma once
 
 #include "hkpSimpleShapePhantom_b62350.h"
@@ -15,8 +16,8 @@ public:
     // Virtual slots whose names do not matter here.
     virtual void Slot01();
     virtual void Slot02();
-    virtual void Slot03();
-    virtual void Slot04();
+    virtual void Slot03();  // GetPenetrations in the merged hkpCollisionInput_b665c0.h
+    virtual void Slot04();  // GetClosestPoints there
     virtual void LinearCast(const hkpCdBody& a_bodyA, const hkpCdBody& a_bodyB, const hkpLinearCastCollisionInput& a_input,
         hkpCdPointCollector& a_castCollector, hkpCdPointCollector* a_startCollector);  // 05
 };

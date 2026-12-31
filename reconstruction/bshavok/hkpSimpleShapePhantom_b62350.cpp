@@ -4,7 +4,7 @@
 // Recipe: reconstruction/recipes/msvc-19.00.23918-o2-noeh-root-includes.json
 // 0xb62350 hkpSimpleShapePhantom::SetPositionAndLinearCast
 // CI hash: 0xb62350 ?SetPositionAndLinearCast@hkpSimpleShapePhantom@@UEAAXAEBUhkVector4@@AEBUhkpLinearCastInput@@AEAVhkpCdPointCollector@@PEAV4@@Z
-// Adapted bodies: none.
+// Adapted bodies: none in this file; the included header names the one it has.
 #include "hkpSimpleShapePhantom_b62350.h"
 
 // Moves the phantom, with a box that covers the whole way of the cast, and casts its shape against each body near it.
