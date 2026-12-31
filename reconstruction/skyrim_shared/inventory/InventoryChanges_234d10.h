@@ -1,24 +1,21 @@
-// Source exposure: mixed (community headers; the project's own accepted InventoryChanges units; the pinned image listing).
+// Source exposure: mixed (community headers; the project's own accepted InventoryChanges units; the pinned image listing, CrashLogger PDB names, RTTI).
 // Code origin: original reconstruction from the pinned image listing; the FindEntry inline body is the project's own accepted InventoryChanges_23bcd0.h one.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// InventoryChanges, InventoryChanges::entryList, InventoryChanges::owner, InventoryEntryData, InventoryEntryData::object, InventoryEntryData::extraLists, InventoryEntryData::countDelta, TESBoundObject, TESObjectREFR, TESContainer, ContainerObject, containerObjects, numContainerObjects, count, obj: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// InventoryChanges, InventoryChanges::entryList, InventoryChanges::owner, InventoryEntryData, InventoryEntryData::object, InventoryEntryData::extraLists, InventoryEntryData::countDelta, TESBoundObject, TESContainer, ContainerObject, containerObjects, numContainerObjects, count, obj: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // InventoryChanges::FindEntry: adapted from the project's own reconstruction/skyrim_shared/inventory/InventoryChanges_23bcd0.h
-// TESObjectREFR::GetContainer: CRASHLOGGER_PDB(59818@2026.10.24)
-// TESContainer::HasItem: from reconstruction/skyrim_shared/forms/TESContainer_1e0a10.h, labelled there
 // InventoryChanges::Function234d10, formType, a_type, a_count, found, entry, item: GUESS(low)
+// TESObjectREFR::GetContainer: CRASHLOGGER_PDB(59818@2026.10.24); the name this unit was drafted with; declared in the included skyrim_shared/refs/TESObjectREFR_2e6f30.h, which names its own source
+// TESObjectREFR: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) EXE_RTTI; through skyrim_shared/refs/TESObjectREFR_2e6f30.h
+// TESContainer::HasItem: from skyrim_shared/forms/TESContainer_1e0a10.h, labelled there
 #pragma once
+
+#include "../refs/TESObjectREFR_2e6f30.h"
 
 #include <cstddef>
 #include <cstdint>
 
 #include "../forms/TESContainer_1e0a10.h"
 #include "../../unmapped/support/FreeFunction_234120.h"
-
-class TESObjectREFR
-{
-public:
-    TESContainer* GetContainer() const;  // callee at 0x2e8660
-};
 
 // The form type a bound object declares for itself, one byte near the end of the form header.
 class TESBoundObject

@@ -1,21 +1,25 @@
-// Source exposure: mixed (community declarations; CrashLogger PDB names; the executable's RTTI; the pinned image listing).
+// Source exposure: mixed (community declarations; CrashLogger PDB names; the executable's RTTI; the pinned image listing, sibling sources).
 // Code origin: original reconstruction from the pinned image listing; names as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // BGSPackageDataRefOLD, BGSPackageDataBasicTemplate, BGSNamedPackageData, IAITarget, IPackageDataAIWorldLocationHandle, IAIWorldLocationHandle, IPackageData: EXE_RTTI; the bases and their offsets follow the RTTI of the BGSPackageDataRefOLD vftable that holds 0x44dd90 (IPackageData at 0x8)
 // IPackageData::GetDataAsString: CRASHLOGGER_PDB(59818@2026.10.24) COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); slot 0A of RE/I/IPackageData.h, which returns bool and takes only a_dst; the compared code leaves no return value, so it is declared void here
-// IPackageDataAIWorldLocationHandle, BSString, a_dst, TESObjectREFR, TESObjectREFR::parentCell, TESObjectCELL, ObjectRefHandle: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); parentCell is at 0x60 of RE/T/TESObjectREFR.h; only the members the compared code uses are declared
+// IPackageDataAIWorldLocationHandle, BSString, a_dst, TESObjectCELL, ObjectRefHandle: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // BSString::Set: GUESS(low); the name the merged headers skyrim_shared/forms/TESGlobal.h and skyrim_shared/world/TESImageSpaceModifier.h give the callee at RVA 0x10d710
-// BGSPackageDataBasicTemplate::data, BGSNamedPackageData::unk10, BSString::Function127190, a_fmt, a_str, a_len, kRefInCellFormat, kRefFormat, kNoRefText, IPackageData::Slot01..Slot09, TESObjectREFR::unk30, RefPtr17ebe0: GUESS(low)
+// BGSPackageDataBasicTemplate::data, BGSNamedPackageData::unk10, BSString::Function127190, a_fmt, a_str, a_len, kRefInCellFormat, kRefFormat, kNoRefText, IPackageData::Slot01..Slot09, RefPtr17ebe0: GUESS(low)
 // a_unused: GUESS(low); never read; the compared code shows a second, unread argument after a_dst. The merged units BGSPackageDataRefOLD_44dc70.cpp, BGSPackageDataRefOLD_44dcf0.cpp and BGSPackageDataObjectList_451e30.h also keep arguments the image never reads
-// HandleManager17ebe0, BSPointerHandleSmartPointer, NiPointer, BSPointerHandle, BSHandleRefObject: from skyrim_shared/refs/BSPointerHandleLookup.h, labelled there
-// TESForm: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); this class and the types declared with it are labelled in the included skyrim_shared/forms/TESForm.h
+// TESObjectREFR::parentCell: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through skyrim_shared/refs/TESObjectREFR_2e6f30.h
+// TESForm: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through skyrim_shared/forms/TESForm.h
+// TESObjectREFR: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) EXE_RTTI; through skyrim_shared/refs/TESObjectREFR_2e6f30.h
+// HandleManager17ebe0, BSPointerHandleSmartPointer, NiPointer, BSPointerHandle: from skyrim_shared/refs/BSPointerHandleLookup.h, labelled there
+// BSHandleRefObject: from skyrim_shared/refs/BSHandleRefObject.h, labelled there
 #pragma once
+
+#include "../../skyrim_shared/refs/TESObjectREFR_2e6f30.h"
 
 #include <cstddef>
 #include <cstdint>
 
 #include "../../skyrim_shared/refs/BSPointerHandleLookup.h"
-#include "../../skyrim_shared/forms/TESForm.h"
 
 class BSString
 {
@@ -31,12 +35,6 @@ class TESObjectCELL : public TESForm
 {
 };
 
-class TESObjectREFR : public TESForm, public BSHandleRefObject
-{
-public:
-    std::uint8_t   unk30[0x30];  // 30
-    TESObjectCELL* parentCell;   // 60
-};
 static_assert(offsetof(TESObjectREFR, parentCell) == 0x60, "TESObjectREFR::parentCell offset");
 
 using ObjectRefHandle = BSPointerHandle<TESObjectREFR>;

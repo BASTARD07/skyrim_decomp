@@ -2,7 +2,7 @@
 // Code origin: adapted from the cited sibling body and checked against the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1406c0000_1_f4.cpp:240
-// TESObjectREFR, IPackageData, BGSPackageDataBool: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN; only what the compared code uses is declared
+// IPackageData, BGSPackageDataBool: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN
 // ObjectRefHandle, BGSProcessParams::pDataList, BGSPackageDataBool::GetValue, BGSProcedureAcquireExecState::kCountNotSet, BGSProcedureAcquire::GetCountParam, BGSProcedureAcquire::IsSet, BGSProcedureAcquire::GoToNext, BGSProcedureAcquire::Parameters: GUESS(low)
 // BGSProcessParams, AITargetContext, IAITarget, BGSPackageDataTarget, BGSPackageDataInt, IProcedureTreeExecState, BGSProcessContext, BGSProcedureAcquireExecState, ParameterArray: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0) STANDIN; only what the compared code uses is declared
 // BGSProcessParams::pActor, BGSProcessParams::pTarget, AITargetContext::pActor, AITargetContext::pTarget, IAITarget::HasNextTarget, IAITarget::NextTarget, BGSPackageDataInt::uiFlags, BGSPackageDataInt::iValue, BGSPackageDataBool::bValue, BGSProcessContext::rParams, BGSProcessContext::rExecState: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
@@ -12,21 +12,17 @@
 // a_actor, a_target, a_context, a_allowStealing, a_allowPickpocketing, a_allowKilling, a_index, a_packageData, a_default, a_data: GUESS(low)
 // BGSProcedureAcquire::InitExecState: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); the steps of the body
 // Adapted bodies: the steps of InitExecState, from momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1406c0000_1_f4.cpp:240 (CC0-1.0)
+// TESObjectREFR: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) EXE_RTTI; through skyrim_shared/refs/TESObjectREFR_2e6f30.h
 #pragma once
+
+#include "../../skyrim_shared/refs/TESObjectREFR_2e6f30.h"
 
 #include <cstddef>
 #include <cstdint>
 
-#include "../../skyrim_shared/forms/TESForm.h"
 #include "../../skyrim_shared/refs/BSPointerHandleLookup.h"
 
 class Actor;
-
-// A placed reference, reduced to its two bases.
-class TESObjectREFR : public TESForm, public BSHandleRefObject
-{
-};
-static_assert(sizeof(TESObjectREFR) == 0x30, "TESObjectREFR size");
 
 using ObjectRefHandle = BSPointerHandle<TESObjectREFR>;
 
