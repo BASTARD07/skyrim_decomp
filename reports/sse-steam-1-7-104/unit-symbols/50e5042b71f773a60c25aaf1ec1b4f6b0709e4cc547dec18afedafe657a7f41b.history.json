@@ -1,0 +1,36 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/50e5042b71f773a60c25aaf1ec1b4f6b0709e4cc547dec18afedafe657a7f41b.json",
+  "versions": [
+    {
+      "sha256": "50e5042b71f773a60c25aaf1ec1b4f6b0709e4cc547dec18afedafe657a7f41b",
+      "base": null,
+      "added": [
+        "__real@3f800000",
+        "__CxxFrameHandler3",
+        "__std_terminate",
+        "??0AttackContext_8b7a60@@QEAA@PEAVEquipItem_8b7a60@@I@Z",
+        "?g_currentThread_tls_0x6a0_8b7a60@@3PEAVCombatThread_8b7a60@@EA",
+        "??0BSTArrayHeapAllocator_ce0cb0@@QEAA@XZ",
+        "??0BSTArrayBase_ce0970@@QEAA@XZ",
+        "?GetSmartPointer@?$BSPointerHandleManagerInterface@VActor_8b7a60@@@@SA_NAEBV?$BSPointerHandle@VActor_8b7a60@@@@AEAV?$NiPointer@VActor_8b7a60@@@@@Z",
+        "?GetLeftHandEquip@BGSDefaultObjectManager@@SAPEAXXZ",
+        "?g_bashReach20a57b0@@3MA",
+        "?Function1544f0@@YAPEAUFixedStrings_8b7a60@@XZ",
+        "?g_memoryManagerState@@3IA",
+        "?g_memoryManager@@3VMemoryManager@@A",
+        "?SetUpOnce@MemoryManager@@QEAAXPEAI@Z",
+        "?Allocate@MemoryManager@@QEAAPEAX_KH_N@Z",
+        "?g_maxRangeOffset20a1990@@3MA",
+        "?g_minRangeOffset20a1978@@3MA",
+        "??0CombatMeleeAimController_8b7a60@@QEAA@PEAVCombatController_8b7a60@@IMM@Z",
+        "??1?$BSTArray_ce0cb0@PEAX@@QEAA@XZ",
+        "??1?$NiPointer@VCombatAimController_8b7a60@@@@QEAA@XZ",
+        "??1CombatActorLock_8b7a60@@QEAA@XZ",
+        "??3@YAXPEAX_K@Z",
+        "??1BSTArrayHeapAllocator_ce0cb0@@QEAA@XZ",
+        "??1?$NiPointer@VActor_8b7a60@@@@QEAA@XZ"
+      ]
+    }
+  ]
+}

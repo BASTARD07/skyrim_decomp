@@ -13,7 +13,7 @@
       "_CL_"
     ],
     "hosts": {
-      "mac-wine": {
+      "homelab-wine": {
         "command_flags": [
           "/nologo",
           "/c",
@@ -27,10 +27,11 @@
           "/Ireconstruction",
           "/showIncludes"
         ],
-        "object_sha256": "591fff7660e50f8610e54702383928b8ddb0714b5781984a9a557cb6e85d4d35",
+        "object_sha256": "1391ac4c2b9fd2acbe69e96b996ab1a929673e91afb5ceaa3cd80545141415be",
         "opened_equals_closure": true,
         "repository_files_opened": [
           "reconstruction/bscore/BSStaticStringT_2fc9e0.h",
+          "reconstruction/bscore/BSTEventSink.h",
           "reconstruction/bsscript/IObjectHandlePolicy.h",
           "reconstruction/bsscript/SkyrimVM.h",
           "reconstruction/skyrim/interface/ConsoleLog_90f1b0.h",
@@ -41,18 +42,18 @@
     }
   },
   "ci_confirmation": {
-    "base_sha": "790f6d79a3ba8e905fffe614a603d164ddf44b93",
+    "base_sha": "ac55350ec10686a387fce166d7adcb2135267f93",
     "build_id": "sse-steam-1-7-104",
     "compiler_pins_sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf",
     "conclusion": "success",
     "event": "pull_request",
     "first_host": {
-      "host_id": "mac-wine",
+      "host_id": "homelab-wine",
       "loader": "wine",
-      "machine": "maintainer-mac",
-      "os": "macos"
+      "machine": "homelab-podman",
+      "os": "linux"
     },
-    "head_sha": "ebdd47f75af6a75c336f4c4f12f3c005f717fe8f",
+    "head_sha": "7fc082e0a6e224ed21c9833783714da8897cdb6d",
     "host_id": "github-windows-native",
     "job": "hash",
     "kind": "pr-check-hash",
@@ -65,10 +66,10 @@
     "recipe_sha256": "b1119bb6d7e96bcd776dd4e4ac598fb74441d25e055ecd1c733a71482655bcfc",
     "result": "hash-match",
     "run_attempt": 1,
-    "run_id": 52893394900,
+    "run_id": 53016512784,
     "rva": "0x3825e0",
     "schema": 2,
-    "source_sha256": "ffda47fa8e9ffbceee164b29a35a5d3357e21131329f6f6ca66a31eba75002dd",
+    "source_sha256": "23db7f5ce4e9ad41c291dc3e2735f86917fc8caf476906d699fa20a9603c48b9",
     "status": "pass",
     "symbols": [
       "?Visit@PrintPapyrusObjectsOnMagicEffectToConsole@@UEAAHPEAUEffect_3825e0@@@Z"
@@ -97,14 +98,14 @@
   "reproduction": "Compile with the pinned recipe and compare with tools/verifier/attempt on a registered first host; the second host is the pr-check.yml hash job of the recorded run, which compiles the same source and checks the published target hashes.",
   "runs": [
     {
-      "compared_on": "mac-wine",
-      "compiled_on": "mac-wine",
+      "compared_on": "homelab-wine",
+      "compiled_on": "homelab-wine",
       "report": {
         "acceptance": "not-evaluated",
         "candidate": {
           "code_section_sha256": "f6164c7ddc49322ca012444d4b537398559bc64977dbedf9857b428357fd5fe7",
           "code_sections": 3,
-          "object_sha256": "591fff7660e50f8610e54702383928b8ddb0714b5781984a9a557cb6e85d4d35"
+          "object_sha256": "1391ac4c2b9fd2acbe69e96b996ab1a929673e91afb5ceaa3cd80545141415be"
         },
         "comparator": {
           "source_sha256": "6bf71d89b21ea1da2659302269501becec45984942f017f52a1b71d339d08e46",
@@ -186,7 +187,7 @@
         "result": "pass",
         "source": {
           "path": "reconstruction/unmapped/support/PrintPapyrusObjectsOnMagicEffectToConsole.cpp",
-          "source_revision": "ffda47fa8e9ffbceee164b29a35a5d3357e21131329f6f6ca66a31eba75002dd"
+          "source_revision": "23db7f5ce4e9ad41c291dc3e2735f86917fc8caf476906d699fa20a9603c48b9"
         },
         "symbol_map_sha256": "25dc97e9b1012bbc0857ffb8d1a64fc8cd739d1001afc4d72ac350a0b2b57177",
         "target": {
@@ -199,10 +200,11 @@
   ],
   "source": {
     "compiled": "reconstruction/unmapped/support/PrintPapyrusObjectsOnMagicEffectToConsole.cpp",
-    "digest": "ffda47fa8e9ffbceee164b29a35a5d3357e21131329f6f6ca66a31eba75002dd",
+    "digest": "23db7f5ce4e9ad41c291dc3e2735f86917fc8caf476906d699fa20a9603c48b9",
     "digest_method": "tu-sha256-v2",
     "translation_unit": [
       "reconstruction/bscore/BSStaticStringT_2fc9e0.h",
+      "reconstruction/bscore/BSTEventSink.h",
       "reconstruction/bsscript/IObjectHandlePolicy.h",
       "reconstruction/bsscript/SkyrimVM.h",
       "reconstruction/skyrim/interface/ConsoleLog_90f1b0.h",

@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/556a0188999018d34b2ea00f652aec47dbe6111b57ceb87df7d895badb21d3da.json",
+  "versions": [
+    {
+      "sha256": "556a0188999018d34b2ea00f652aec47dbe6111b57ceb87df7d895badb21d3da",
+      "base": null,
+      "added": [
+        "local-ulio4dnz-g4juwren-eeo52fv5-4r2jt2rz-ez7nbxf6-wq7e65i6-kvha",
+        "?g_threadMemoryTable3337af8@@3VThreadMemoryTable_17b4fc0@@A",
+        "??1ThreadMemoryTable_17b4fc0@@QEAA@XZ"
+      ]
+    }
+  ]
+}

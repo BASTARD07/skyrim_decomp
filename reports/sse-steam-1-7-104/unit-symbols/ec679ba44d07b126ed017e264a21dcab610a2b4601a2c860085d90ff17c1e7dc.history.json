@@ -1,0 +1,31 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/ec679ba44d07b126ed017e264a21dcab610a2b4601a2c860085d90ff17c1e7dc.json",
+  "versions": [
+    {
+      "sha256": "ec679ba44d07b126ed017e264a21dcab610a2b4601a2c860085d90ff17c1e7dc",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "?ProcessEvent@SkyrimVM@@UEAA?AW4BSEventNotifyControl@@PEBUTESActorLocationChangeEvent@@PEAV?$BSTEventSource@UTESActorLocationChangeEvent@@@@@Z",
+        "_Init_thread_epoch",
+        "?g_memoryContext_tls_0x768@@3IA",
+        "?$TSS0@?1??ProcessEvent@SkyrimVM@@UEAA?AW4BSEventNotifyControl@@PEBUTESActorLocationChangeEvent@@PEAV?$BSTEventSource@UTESActorLocationChangeEvent@@@@@Z@4HA",
+        "?eventName@?1??ProcessEvent@SkyrimVM@@UEAA?AW4BSEventNotifyControl@@PEBUTESActorLocationChangeEvent@@PEAV?$BSTEventSource@UTESActorLocationChangeEvent@@@@@Z@4VScriptEventName@@A",
+        "?RelayEvent@SkyrimVM@@QEAAX_KAEBVBSFixedString@@PEAVIFunctionArguments@BSScript@@PEAUISendEventFilter@1@@Z",
+        "??1IFunctionArguments@BSScript@@UEAA@XZ",
+        "_Init_thread_header",
+        "?g_eventName1991f40@@3QBDB",
+        "??0BSFixedString@@QEAA@PEBD@Z",
+        "??__FeventName@?1??ProcessEvent@SkyrimVM@@UEAA?AW4BSEventNotifyControl@@PEBUTESActorLocationChangeEvent@@PEAV?$BSTEventSource@UTESActorLocationChangeEvent@@@@@Z@YAXXZ",
+        "atexit",
+        "_Init_thread_footer",
+        "_Init_thread_abort",
+        "??1AutoMemContext@@QEAA@XZ",
+        "??1BSFixedString@@QEAA@XZ",
+        "??_7ActorLocationChangeArguments@?A0xfc22f7f9@@6B@",
+        "??1ActorLocationChangeArguments@?A0xfc22f7f9@@UEAA@XZ"
+      ]
+    }
+  ]
+}

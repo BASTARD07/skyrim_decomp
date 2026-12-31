@@ -4,6 +4,7 @@
 // Adapted bodies: Map_216dd0::GetAt and SetAt follow NiTMapBase in reconstruction/bssystem/NiStream_ee3980.h:672-698 (CC0-1.0/MIT); RefPtr_216dd0::operator= follows NiPointer in reconstruction/gamebryo/nimain/NiTMapBase_2d6430.h:66-92 (MIT); global operator new follows reconstruction/bscore/BSTScatterTableHeapAllocator_14c9830.h:39 (MIT).
 // entry: GUESS(low)
 // 0x216dd0 AddEntry_216dd0
+// CI hash: 0x216dd0 ?AddEntry_216dd0@@YAXPEAUOwner_216dd0@@PEAVRefObj_216dd0@@_KPEAX@Z
 
 #include "FreeFunction_216dd0.h"
 

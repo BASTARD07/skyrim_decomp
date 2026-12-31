@@ -3,7 +3,6 @@
 // Adapted bodies: BSFixedString::~BSFixedString is similar to CommonLibSSE-NG@b93280e include/RE/B/BSFixedString.h (MIT).
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140010000_d_f4.cpp:14 resembles BSFixedString::~BSFixedString (found by the origin check after drafting; not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140430000_8_o2.cpp:415 resembles ObjectPtr::Retain (found by the origin check after drafting; not opened while drafting; nothing was adapted from it; CC0-1.0)
-// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_142780000_e_f4.cpp:128 resembles ScriptMemoryScope::~ScriptMemoryScope (found by the origin check after drafting; not opened while drafting; nothing was adapted from it; CC0-1.0)
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // SkyrimVM::impl: CRASHLOGGER_PDB(59818@2026.10.24)
 // SkyrimVM, BSTEventSink, BSTEventSource, ProcessEvent, TESPerkEntryRunEvent, IVirtualMachine, VMHandle, Actor, TESForm, BSHandleRefObject, formType, BSFixedString, SkyrimScript::FragmentSystem, IFunctionArguments, IObjectHandlePolicy, HandleIsType, IsHandleObjectAvailable, EmptyHandle, GetHandleForObject, GetObjectHandlePolicy1, DispatchMethodCall2, IStackCallbackFunctor: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
@@ -12,6 +11,7 @@
 // BSHandleRefObject::ReleaseHandle, counted: GUESS(low)
 #pragma once
 
+#include "ScriptMemoryScope.h"
 #include <cstdint>
 #include <intrin.h>
 
@@ -162,25 +162,6 @@ private:
 };
 
 using CallbackPtr = IntrusivePtr<IStackCallbackFunctor>;
-
-extern __declspec(thread) std::uint32_t g_memoryContext_tls_0x768;
-
-class ScriptMemoryScope
-{
-public:
-    explicit ScriptMemoryScope(std::uint32_t a_context) : previous(g_memoryContext_tls_0x768)
-    {
-        g_memoryContext_tls_0x768 = a_context;
-    }
-
-    ~ScriptMemoryScope()
-    {
-        g_memoryContext_tls_0x768 = previous;
-    }
-
-private:
-    std::uint32_t previous;
-};
 
 constexpr std::uint32_t kScriptMemoryContext = 20;
 

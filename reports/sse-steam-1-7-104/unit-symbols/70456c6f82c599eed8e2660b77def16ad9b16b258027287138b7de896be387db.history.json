@@ -1,0 +1,30 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/70456c6f82c599eed8e2660b77def16ad9b16b258027287138b7de896be387db.json",
+  "versions": [
+    {
+      "sha256": "70456c6f82c599eed8e2660b77def16ad9b16b258027287138b7de896be387db",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "?RegisterHierarchy_14c91e0@@YAXPEAUGraph_14c91e0@@AEBV?$SmartPtr_14c91e0@UNode_14c91e0@@@@AEBV?$SmartPtr_14c91e0@UParent_14c91e0@@@@@Z",
+        "?FindNode_14c91e0@@YA_NPEAUTable_14c91e0@@AEBUFixedString_14c91e0@@AEAV?$SmartPtr_14c91e0@UNode_14c91e0@@@@@Z",
+        "?g_memoryManagerState@@3IA",
+        "?g_memoryManager@@3VMemoryManager@@A",
+        "?SetUpOnce@MemoryManager@@QEAAXPEAI@Z",
+        "?Allocate@MemoryManager@@QEAAPEAX_KH_N@Z",
+        "??0Node_14c91e0@@QEAA@AEBUFixedString_14c91e0@@@Z",
+        "??1NodeArray_14c91e0@@QEAA@XZ",
+        "??1FixedString_14c91e0@@QEAA@XZ",
+        "??3@YAXPEAX_K@Z",
+        "?Insert@Entries_14c91e0@@QEAA_NAEBUFixedString_14c91e0@@AEBV?$SmartPtr_14c91e0@UNode_14c91e0@@@@AEAUInsertSink_14c91e0@@@Z",
+        "??_7?$BSTArrayAllocatorFunctor@VBSTArrayHeapAllocator@@@@6B@",
+        "?AddUninitialized@BSTArrayBase@@QEAAIAEBVIAllocatorFunctor@1@II@Z",
+        "??1Parent_14c91e0@@QEAA@XZ",
+        "??1?$SmartPtr_14c91e0@UParent_14c91e0@@@@QEAA@XZ",
+        "??1?$SmartPtr_14c91e0@UNode_14c91e0@@@@QEAA@XZ",
+        "??1?$BSTArrayAllocatorFunctor@VBSTArrayHeapAllocator@@@@UEAA@XZ"
+      ]
+    }
+  ]
+}

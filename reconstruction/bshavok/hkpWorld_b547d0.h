@@ -1,13 +1,17 @@
-// Source exposure: mixed (the pinned image listing and its run-time type information; CrashLogger PDB names and layout; through the included headers, the sources named there).
-// Code origin: original reconstruction from the pinned image listing; the members of the world are those of the CrashLogger PDB
+// Source exposure: mixed (the pinned image listing, its run-time type information and its reflection data; CrashLogger PDB names; community declarations; through the included headers, the sources named there).
+// Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// hkpWorld_b547d0, hkpSimulation_b547d0, hkpTreeWorldManager_b547d0, hkpProcessCollisionInput_b547d0, hkpCollisionDispatcher_b547d0, hkpBroadPhaseBorder_b547d0: STANDIN CRASHLOGGER_PDB(59818@2026.10.24); the classes without the suffix, declared again because no merged view has the members that the settings are read from
-// simulation, gravity, memoryWatchDog, kdTreeManager, autoUpdateTree, collisionInput, collisionFilter, collisionDispatcher, convexListFilter, processActionsInSingleThread, allowIntegrationOfIslandsWithoutConstraintsInASeparateJob, minDesiredIslandSize, wantSimulationIslands, useHybridBroadphase, snapCollisionToConvexEdgeThreshold, snapCollisionToConcaveEdgeThreshold, enableToiWeldRejection, wantDeactivation, shouldActivateOnRigidBodyTransformChange, deactivationReferenceDistance, toiCollisionResponseRotateNormal, maxSectorsPerMidphaseCollideTask, maxSectorsPerNarrowphaseCollideTask, processToisMultithreaded, maxEntriesPerToiMidphaseCollideTask, maxEntriesPerToiNarrowphaseCollideTask, maxNumToiCollisionPairsSinglethreaded, simulationType, numToisTillAllowedPenetrationSimplifiedToi, numToisTillAllowedPenetrationToi, numToisTillAllowedPenetrationToiHigher, numToisTillAllowedPenetrationToiForced, broadPhaseBorder, solverInfo, broadPhaseExtents, broadPhaseNumMarkers, sizeOfToiEventQueue, broadPhaseQuerySize, broadPhaseUpdateSize, contactPointGeneration: CRASHLOGGER_PDB(59818@2026.10.24)
-// tolerance, config, enableDeprecatedWelding, allowToSkipConfirmedCallbacks, expectedMaxLinearVelocity, expectedMinPsiDeltaTime, type, postponeAndSortCallbacks, frameMarkerPsiSnap: CRASHLOGGER_PDB(59818@2026.10.24)
+// hkpWorld_b547d0, hkpSimulation_b547d0, hkpCollisionDispatcher_b547d0, hkpBroadPhaseBorder_b547d0: EXE_RTTI STANDIN; the classes without the suffix, declared again because no merged view has the members that the settings are read from
+// hkpTreeWorldManager_b547d0, hkpProcessCollisionInput_b547d0: STANDIN CRASHLOGGER_PDB(59818@2026.10.24); the classes without the suffix, declared again for the same reason
 // hkpCollisionAgentConfig_b547d0: STANDIN GUESS(low); named after the hkpCollisionAgentConfig that the merged hkpWorld_b59d80.h declares without members
 // hkpWorldCinfo, hkpWorldExtension, getCinfo, findWorldExtension: from the included headers, labelled there; hkpSolverInfo from hkpSolverInfo_10d9d10.h
-// unk018, unk030, unk080, unk0A0, unk0E8, unk128, unk18C, unk298, unk10, unk14, unk18, unk30, a_cinfo, a_id: GUESS(low)
-// iterativeLinearCastEarlyOutDistance, iterativeLinearCastMaxIterations, kKdTree, kMultipleTree, kNoBorderAction: GUESS(low); named after the settings they are compared with or stored in
+// simulation, gravity, memoryWatchDog, kdTreeManager, autoUpdateTree, collisionInput, collisionFilter, collisionDispatcher, convexListFilter, processActionsInSingleThread, allowIntegrationOfIslandsWithoutConstraintsInASeparateJob, minDesiredIslandSize, wantSimulationIslands, snapCollisionToConvexEdgeThreshold, snapCollisionToConcaveEdgeThreshold, enableToiWeldRejection, wantDeactivation, shouldActivateOnRigidBodyTransformChange, deactivationReferenceDistance, toiCollisionResponseRotateNormal, maxSectorsPerMidphaseCollideTask, maxSectorsPerNarrowphaseCollideTask, processToisMultithreaded, maxEntriesPerToiMidphaseCollideTask, maxEntriesPerToiNarrowphaseCollideTask, maxNumToiCollisionPairsSinglethreaded: OBSERVED; names and offsets from the image's reflection data of hkpWorld
+// simulationType, numToisTillAllowedPenetrationSimplifiedToi, numToisTillAllowedPenetrationToi, numToisTillAllowedPenetrationToiHigher, numToisTillAllowedPenetrationToiForced, broadPhaseBorder, broadPhaseExtents, broadPhaseNumMarkers, sizeOfToiEventQueue, broadPhaseQuerySize, contactPointGeneration: OBSERVED; names and offsets from the image's reflection data of hkpWorld
+// frameMarkerPsiSnap: OBSERVED; name and offset from the image's reflection data of hkpSimulation
+// tolerance: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); there a member of the base hkpCollisionInput
+// solverInfo, hkpTreeWorldManager_b547d0::type, hkpProcessCollisionInput_b547d0::config: CRASHLOGGER_PDB(59818@2026.10.24)
+// enableDeprecatedWelding, allowToSkipConfirmedCallbacks, iterativeLinearCastEarlyOutDistance, iterativeLinearCastMaxIterations, expectedMaxLinearVelocity, expectedMinPsiDeltaTime, broadPhaseBorderBehaviour, mtPostponeAndSortBroadPhaseBorderCallbacks: GUESS(medium); each is named after the hkpWorldCinfo member that getCinfo stores it in
+// unk00, unk018, unk030, unk080, unk0A0, unk0E8, unk128, unk18C, unk298, unk41C, unk10, unk14, a_cinfo, a_id, kKdTree, kMultipleTree, kNoBorderAction: GUESS(low)
 #pragma once
 
 #include <cstddef>
@@ -73,11 +77,11 @@ static_assert(offsetof(hkpCollisionDispatcher_b547d0, expectedMaxLinearVelocity)
 class hkpBroadPhaseBorder_b547d0 : public hkReferencedObject
 {
 public:
-    std::uint8_t unk10[0x50];               // 10
-    std::int32_t type;                      // 60
-    hkBool       postponeAndSortCallbacks;  // 64
+    std::uint8_t unk10[0x50];                                 // 10
+    std::int32_t broadPhaseBorderBehaviour;                   // 60
+    hkBool       mtPostponeAndSortBroadPhaseBorderCallbacks;  // 64
 };
-static_assert(offsetof(hkpBroadPhaseBorder_b547d0, type) == 0x60, "hkpBroadPhaseBorder_b547d0::type offset");
+static_assert(offsetof(hkpBroadPhaseBorder_b547d0, broadPhaseBorderBehaviour) == 0x60, "hkpBroadPhaseBorder_b547d0::broadPhaseBorderBehaviour offset");
 
 // The physics world.
 class hkpWorld_b547d0 : public hkReferencedObject
@@ -108,7 +112,6 @@ public:
     std::uint32_t                    minDesiredIslandSize;                                       // 124
     std::uint8_t                     unk128[0x20];                                               // 128
     hkBool                           wantSimulationIslands;                                      // 148
-    hkBool                           useHybridBroadphase;                                        // 149
     float                            snapCollisionToConvexEdgeThreshold;                         // 14C
     float                            snapCollisionToConcaveEdgeThreshold;                        // 150
     hkBool                           enableToiWeldRejection;                                     // 154
@@ -135,7 +138,7 @@ public:
     std::int32_t                     broadPhaseNumMarkers;                                       // 410
     std::int32_t                     sizeOfToiEventQueue;                                        // 414
     std::int32_t                     broadPhaseQuerySize;                                        // 418
-    std::int32_t                     broadPhaseUpdateSize;                                       // 41C
+    std::uint8_t                     unk41C[0x4];                                                // 41C
     std::int8_t                      contactPointGeneration;                                     // 420
 };
 static_assert(offsetof(hkpWorld_b547d0, memoryWatchDog) == 0x78, "hkpWorld_b547d0::memoryWatchDog offset");

@@ -1,5 +1,5 @@
 // Source exposure: mixed (pinned image listing, CrashLogger PDB names and community declarations).
-// Code origin: original declaration view; name sources are labelled below.
+// Code origin: declarations from the pinned image and labelled sources, with the inline adaptations listed below.
 // Adapted bodies: SkyrimVM::SendAndRelayEvent is similar to CommonLibSSE-NG@b93280e src/RE/S/SkyrimVM.cpp (MIT).
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // SkyrimVM::impl, SkyrimVM::RelayEvent: CRASHLOGGER_PDB(59818@2026.10.24)
@@ -10,27 +10,11 @@
 // BSFixedString: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); declared and labelled in the included bscore/BSFixedString.h
 #pragma once
 
+#include "ScriptEventName.h"
 #include <cstdint>
 #include <intrin.h>
-#include "../bscore/BSFixedString.h"
 
 using VMHandle = std::uint64_t;
-
-void ReportMissingEventName();
-
-// A script event name. The missing-name check is folded away when the name is a literal.
-class ScriptEventName :
-    public BSFixedString
-{
-public:
-    explicit ScriptEventName(const char* a_name) :
-        BSFixedString(a_name)
-    {
-        if (!a_name) {
-            ReportMissingEventName();
-        }
-    }
-};
 
 namespace BSScript
 {

@@ -1,0 +1,36 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/bcccaafbe5dfe6153620f412510c598fe8ed3c2b9ca870f224e3b7a311d8292c.json",
+  "versions": [
+    {
+      "sha256": "bcccaafbe5dfe6153620f412510c598fe8ed3c2b9ca870f224e3b7a311d8292c",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "?ProcessEvent@SkyrimVM@@UEAA?AW4BSEventNotifyControl@@PEBUTESObjectLoadedEvent@@PEAV?$BSTEventSource@UTESObjectLoadedEvent@@@@@Z",
+        "_Init_thread_epoch",
+        "?$TSS0@?1??ProcessEvent@SkyrimVM@@UEAA?AW4BSEventNotifyControl@@PEBUTESObjectLoadedEvent@@PEAV?$BSTEventSource@UTESObjectLoadedEvent@@@@@Z@4HA",
+        "?$TSS1@?1??ProcessEvent@SkyrimVM@@UEAA?AW4BSEventNotifyControl@@PEBUTESObjectLoadedEvent@@PEAV?$BSTEventSource@UTESObjectLoadedEvent@@@@@Z@4HA",
+        "?GetHandleForFormID@@YA_KI@Z",
+        "??_7ZeroFunctionArguments@BSScript@@6B@",
+        "?loadEvent@?1??ProcessEvent@SkyrimVM@@UEAA?AW4BSEventNotifyControl@@PEBUTESObjectLoadedEvent@@PEAV?$BSTEventSource@UTESObjectLoadedEvent@@@@@Z@4VScriptEventName@@A",
+        "?RelayEvent@SkyrimVM@@QEAAX_KPEAVBSFixedString@@PEAVIFunctionArguments@BSScript@@PEAUISendEventFilter@1@@Z",
+        "??1ZeroFunctionArguments@BSScript@@UEAA@XZ",
+        "?unloadEvent@?1??ProcessEvent@SkyrimVM@@UEAA?AW4BSEventNotifyControl@@PEBUTESObjectLoadedEvent@@PEAV?$BSTEventSource@UTESObjectLoadedEvent@@@@@Z@4VScriptEventName@@A",
+        "?OnObjectUnloaded@HandlePolicy@@QEAAXXZ",
+        "_Init_thread_header",
+        "??_C@_08OJKMEPJJ@OnUnload@",
+        "??0BSFixedString@@QEAA@PEBD@Z",
+        "??__FunloadEvent@?1??ProcessEvent@SkyrimVM@@UEAA?AW4BSEventNotifyControl@@PEBUTESObjectLoadedEvent@@PEAV?$BSTEventSource@UTESObjectLoadedEvent@@@@@Z@YAXXZ",
+        "atexit",
+        "_Init_thread_footer",
+        "??_C@_06FEOMBGJC@OnLoad@",
+        "??__FloadEvent@?1??ProcessEvent@SkyrimVM@@UEAA?AW4BSEventNotifyControl@@PEBUTESObjectLoadedEvent@@PEAV?$BSTEventSource@UTESObjectLoadedEvent@@@@@Z@YAXXZ",
+        "_Init_thread_abort",
+        "??1ScriptMemoryScope@@QEAA@XZ",
+        "??1BSFixedString@@QEAA@XZ",
+        "?g_memoryContext_tls_0x768@@3IA"
+      ]
+    }
+  ]
+}
