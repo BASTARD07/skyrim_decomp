@@ -4,6 +4,7 @@
 // Adapted bodies: the destructor, through ClearEach, from the merged unmapped/support/FreeFunction_66c880 (CC0-1.0)
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-reconstruction.json
 // 0x5410e0 ScatterTable_5410e0::~ScatterTable_5410e0
+// CI hash: 0x5410e0 ??1ScatterTable_5410e0@@QEAA@XZ
 #include "BoxTableTraits_5410e0.h"
 
 // Destroys the entries, gives their block back and leaves the table empty.

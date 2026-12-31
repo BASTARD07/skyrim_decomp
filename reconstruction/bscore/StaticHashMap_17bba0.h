@@ -12,8 +12,8 @@
 // Called for an entry before it goes away. It has nothing to do; the merged unmapped/leaves/Leaf17eec0 of the same address declares no parameters.
 inline void ReleaseValue17eec0(const std::uint32_t* a_key, bool* a_value) {}  // callee at 0x17eec0
 
-// A callback for the entries that the table gives up. guess: the image calls its empty function for every entry, so the
-// clearing got it as a callable object that holds the function.
+// A callback for the used entries that the table gives up. Its function is empty but is called for each of them. guess: that
+// the clearing got it as an object holding the function, and not as the plain function, is not proven.
 struct EntryCallback17bba0
 {
     void operator()(const std::uint32_t* a_key, bool* a_value) const { function(a_key, a_value); }

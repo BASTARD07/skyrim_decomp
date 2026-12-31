@@ -51,8 +51,8 @@ struct ScatterTableTraits_293de0
     using EntryType = Entry_293de0;
 };
 
-// A callback for the entries that the table gives up. guess: the image calls its empty function for every entry, so the
-// clearing got it as a callable object that holds the function.
+// A callback for the used entries that the table gives up. Its function is empty but is called for each of them. guess: that
+// the clearing got it as an object holding the function, and not as the plain function, is not proven.
 struct EntryCallback293de0
 {
     void operator()(Entry_293de0* a_entry, TaskPointer293de0* a_value) const { function(a_entry, a_value); }

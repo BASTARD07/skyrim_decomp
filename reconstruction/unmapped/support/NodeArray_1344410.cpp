@@ -20,6 +20,7 @@ inline void DestroyElement(T* a_element)
     }
 }
 
+// Destroys the first a_count nodes in order; their block stays.
 inline void DestroyNodes(Node1344410* a_nodes, std::size_t a_count)
 {
     for (std::size_t i = 0; i < a_count; ++i) {

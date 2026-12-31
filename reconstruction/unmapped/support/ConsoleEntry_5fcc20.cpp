@@ -6,6 +6,7 @@
 // 0x5f7950 BNETRequester::PendingRequests::Take_5f7950
 // CI hash: 0x5f7950 ?Take_5f7950@PendingRequests@BNETRequester@@QEAA_NPEAVForm32049c0@@AEAURequest@2@@Z
 // 0x5fd110 Function5fd110
+// CI hash: 0x5fd110 ?Function5fd110@@YA_NHPEBDAEAPEAUConsoleEntry_5fcc20@@AEAUDetails@BNETRequester@@PEAPEAUWaitingForm@PendingRequests@3@@Z
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-reconstruction.json
 // Adapted bodies: none
 // TextOf: from the included PendingRequests_5fd110.h, labelled there

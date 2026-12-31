@@ -2,6 +2,7 @@
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // 0x164630 ExtraDataList::IsWorn
+// CI hash: 0x164630 ?IsWorn@ExtraDataList@@QEBA_N_N0@Z
 // Adapted bodies: none
 #include "ExtraDataList_164630.h"
 

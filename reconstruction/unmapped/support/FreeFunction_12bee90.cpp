@@ -2,6 +2,7 @@
 // Code origin: original reconstruction written from the pinned image listing; pattern follows unmapped/support/FreeFunction_12bf700.cpp (this project, MIT).
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // 0x12bee90 Function12bee90
+// CI hash: 0x12bee90 ?Function12bee90@@YA_JPEAUService_12bee90@@PEBUQuery_12bee90@@V?$function@$$A6AXW4BNetResult@BSPlatform@@_KAEBV?$BSTArray@VBSUserContent@BSPlatform@@VBSTArrayHeapAllocator@@@@@Z@std@@@Z
 // Adapted bodies: none
 #include "FreeFunction_12bee90.h"
 

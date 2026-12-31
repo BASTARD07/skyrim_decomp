@@ -1,5 +1,5 @@
 // Source exposure: mixed (the pinned image listing; community source zlib 1.2.7; its copy in the sibling decompilation).
-// Code origin: adapted from zlib 1.2.7 (trees.c); adapted bodies: _tr_init. Changed: the debug counters and the call that builds the static trees at run time are left out, this build has neither.
+// Code origin: adapted from zlib 1.2.7 (trees.c); adapted bodies: _tr_init. Changed: the debug counters and the call that builds the static trees at run time are left out, this build has neither; the three static descriptors are declared extern, the parameter list is a prototype and the comment is reworded.
 // SPDX-License-Identifier: Zlib (altered from zlib 1.2.7, Copyright (C) 1995-2012 Jean-loup Gailly and Mark Adler; full text: licenses/zlib-1.2.7.txt)
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2.json
 // 0xa9c300 _tr_init

@@ -26,8 +26,8 @@ static_assert(sizeof(Entry_1209ec0) == 0x18, "the step from one slot to the next
 // Called for an entry before it goes away. It has nothing to do; the merged unmapped/leaves/Leaf120a5b0.cpp of the same address declares no parameters.
 inline void DiscardEntry120a5b0(std::uint64_t* a_key, BSTSmartPointer<CountedObject>* a_value) {}  // callee at 0x120a5b0
 
-// A callback for the entries that the table gives up. guess: the image calls its empty function for every entry, so the
-// clearing got it as a callable object that holds the function.
+// A callback for the used entries that the table gives up. Its function is empty but is called for each of them. guess: that
+// the clearing got it as an object holding the function, and not as the plain function, is not proven.
 struct EntryCallback1209ec0
 {
     void operator()(std::uint64_t* a_key, BSTSmartPointer<CountedObject>* a_value) const { function(a_key, a_value); }
