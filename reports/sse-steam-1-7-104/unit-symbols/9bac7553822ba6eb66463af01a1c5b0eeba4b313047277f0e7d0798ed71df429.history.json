@@ -1,0 +1,24 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/9bac7553822ba6eb66463af01a1c5b0eeba4b313047277f0e7d0798ed71df429.json",
+  "versions": [
+    {
+      "sha256": "9bac7553822ba6eb66463af01a1c5b0eeba4b313047277f0e7d0798ed71df429",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "__std_terminate",
+        "??RSoundCategoryFunctor5eade0@@QEAAHAEAUActorSound5eade0@@@Z",
+        "?GetSmartPointer@?$HandleManager18ff80@VActor@@@@SA_NAEBV?$BSPointerHandle@VActor@@@@AEAV?$NiPointer@VActor@@@@@Z",
+        "?Function672e00@@YA_NPEAVTESObjectREFR@@@Z",
+        "?g_nonDialogSubCategory20b4c00@@3UNonDialogSubCategory@@A",
+        "?g_nonDialogSubCategory20b4c10@@3UNonDialogSubCategory@@A",
+        "?g_fadeSeconds20b4b80@@3MA",
+        "?ClampFadeTimeSeconds@BSAudioUtil@@YAGM@Z",
+        "??1?$BSPointerHandleSmartPointer@V?$HandleManager18ff80@VActor@@@@@@QEAA@XZ",
+        "??1?$NiPointer@VActor@@@@QEAA@XZ",
+        "?SetSoundCategory@BSSoundHandle@@QEBAXPEAVBSISoundCategory@@G@Z"
+      ]
+    }
+  ]
+}

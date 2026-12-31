@@ -18,6 +18,20 @@
       "best_code": {
         "kind": "none"
       }
+    },
+    {
+      "category": "register-schedule",
+      "tried": [
+        "about 14 forms of a visitor that fills five slots"
+      ],
+      "still_differs": "registers, one load per block and the sign of a constant, a worse form than the earlier record",
+      "suspected_cause": "the reference is read again in every block",
+      "model": "claude-code",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
     }
   ]
 }

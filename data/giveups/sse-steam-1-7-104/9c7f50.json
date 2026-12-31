@@ -18,6 +18,20 @@
       "best_code": {
         "kind": "none"
       }
+    },
+    {
+      "category": "register-schedule",
+      "tried": [
+        "4 forms of the smart pointer, the list base and the null test"
+      ],
+      "still_differs": "extra temporaries from the pointer and the element, a worse form than the earlier record",
+      "suspected_cause": "the new object and the element are made by helpers",
+      "model": "claude-code",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
     }
   ]
 }

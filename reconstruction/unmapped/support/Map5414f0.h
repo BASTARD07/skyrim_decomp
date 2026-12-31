@@ -6,7 +6,7 @@
 // HashKeyce25f0: from the included header bsinput/BSInputDevice_d6eeb0.h, labelled there; CommonLibSSE-NG calls it CRC32Calculator::SizeOf64
 // Shared5414f0, Shared9f1430, Shared14ca0d0, Shared14ca1a0, Part540f60: GUESS(low) STANDIN; members follow the calls and the size of the release
 // Shared14ca0d0::~Shared14ca0d0: GUESS(low); the merged unit FreeFunction_1491e00 compares the same address as a free function
-// unk00, unk08, unk10, unk38, unk40, unk50: GUESS(low)
+// PartItem540f60, TaggedText540f60, data, first, second, unk20, unk08, unk10, unk38, unk40, unk50, entries, size: GUESS(low)
 // BSTHashMap, table: from the included header bsscript/BSTScatterTableBase_9bad10.h, labelled there
 // BSTSmartPointer, BSIntrusiveRefCounted, KeySet29c8f0, FirstPart14c7830, SecondPart14c7830, ScatterTable_3eb420, BSTArray_1c6510: from the included headers, labelled there
 // Adapted bodies: Map7c82f0::Find, reconstruction/unmapped/support/Map7c82f0.cpp, MIT; its loop is that of UIntMap3df830::Find, reconstruction/bssystem/UIntMap3df830_3df830.cpp, CC0-1.0.
@@ -43,15 +43,33 @@ inline void ShareInto5414f0(BSTSmartPointer<T>& a_target, const BSTSmartPointer<
     }
 }
 
-// A member destroyed out of line; the size fills the space up to the next member.
+// A text of an entry. The low bit of its address is a tag, as in the merged unmapped/support/FreeFunction_3ec3b0.h.
+struct TaggedText540f60
+{
+    char*         data;   // 00
+    std::uint64_t unk08;  // 08
+};
+static_assert(sizeof(TaggedText540f60) == 0x10, "TaggedText540f60 size");
+
+// An entry of the array below. The merged unit of its destructor, unmapped/support/FreeFunction_3ec3b0.cpp, frees the two texts.
+struct PartItem540f60
+{
+    TaggedText540f60 first;   // 00
+    TaggedText540f60 second;  // 10
+    std::uint64_t    unk20;   // 20
+};
+static_assert(sizeof(PartItem540f60) == 0x28, "the step between two entries");
+
+// An array destroyed out of line.
 struct Part540f60
 {
     ~Part540f60();  // callee at 0x540f60
 
-    std::uint64_t unk00;  // 00
-    std::uint64_t unk08;  // 08
-    std::uint64_t unk10;  // 10
+    PartItem540f60* entries;  // 00
+    std::uint64_t   unk08;    // 08
+    std::uint32_t   size;     // 10
 };
+static_assert(sizeof(Part540f60) == 0x18, "Part540f60 size");
 
 // guess: a shared object that holds a table and an array.
 class Shared5414f0 : public BSIntrusiveRefCounted

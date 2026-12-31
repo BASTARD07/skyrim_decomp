@@ -18,6 +18,22 @@
       "best_code": {
         "kind": "none"
       }
+    },
+    {
+      "category": "other",
+      "tried": [
+        "9 forms: one lookup, else-if chain, flag tests, closed ranges, a helper that returns the tag"
+      ],
+      "still_differs": "with tests that all count, the second type lookup or a branch is missing",
+      "suspected_cause": "the type tests of the original are inline functions with ranges that overlap",
+      "best_similarity": 100.0,
+      "similarity_basis": "aligned matching bytes of the last compare",
+      "model": "claude-code",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
     }
   ]
 }
