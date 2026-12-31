@@ -2,13 +2,13 @@
 // Code origin: original reconstruction from the pinned image listing; names as labelled below.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Base form: local stand-ins (no ancestor has a shared header).
-// GASEnvironment, GASEnvironment::FindTarget, GASEnvironment::~GASEnvironment, GASEnvironment::IsVerboseActionErrors, GFxLogBase::~GFxLogBase, GFxLogBase::IsVerboseActionErrors: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// GASEnvironment, GASEnvironment::~GASEnvironment, GASEnvironment::IsVerboseActionErrors, GFxLogBase::~GFxLogBase, GFxLogBase::IsVerboseActionErrors, GASGlobalContext::unk000: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // GFxLogConstants, GFxLogBase, GFxASCharacter, GASGlobalContext, GASStringManager: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // GASEnvironment::FindTarget, GASEnvironment::globalContext: CRASHLOGGER_PDB(59818@2026.10.24)
 // GASStringNode, GASString, ReleaseNode: CRASHLOGGER_PDB(59818@2026.10.24); layout as in the merged GASStringNode_d0aa20.h
-// GFxASCharacter::GetRootMovie, GFxASCharacter::ResolveCharacter, GASGlobalContext::builtins, GASGlobalContext::stringManager, GASGlobalContext::kEmptyString, GASGlobalContext::kBuiltinCount: GUESS(low)
+// GFxASCharacter::GetRootMovie, GFxASCharacter::ResolveCharacter, GASGlobalContext::builtins, GASGlobalContext::kEmptyString, GASGlobalContext::kBuiltinCount: GUESS(low)
 // GASEnvironment::target, GASEnvironment::flags186, LogScriptError_d2b860, g_invalidTargetPathFmt_1a295d8: GUESS(low)
-// AddRef, Release, CreateString, CreateStringNode, data, lowercase, refCount, hash, size, node, unk000, unk008, unk187, a_path, a_flags, a_text, a_size, a_name, a_isRoot, a_level, a_rhs, a_node, a_env, a_fmt, a_arg: GUESS(low)
+// AddRef, Release, CreateString, CreateStringNode, data, lowercase, refCount, hash, size, node, unk008, unk187, a_path, a_flags, a_text, a_size, a_name, a_isRoot, a_level, a_rhs, a_node, a_env, a_fmt, a_arg: GUESS(low)
 // Slot00..Slot42: GUESS(low)
 #pragma once
 
