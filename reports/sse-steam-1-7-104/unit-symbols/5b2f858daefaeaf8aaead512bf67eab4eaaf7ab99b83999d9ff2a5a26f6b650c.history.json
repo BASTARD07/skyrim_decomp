@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/5b2f858daefaeaf8aaead512bf67eab4eaaf7ab99b83999d9ff2a5a26f6b650c.json",
+  "versions": [
+    {
+      "sha256": "5b2f858daefaeaf8aaead512bf67eab4eaaf7ab99b83999d9ff2a5a26f6b650c",
+      "base": null,
+      "added": [
+        "local-djh5jg2t-ibkx37u6-otve4yqu-ql3tzx6x-wgcvw5yd-7mxnxpj5-rjqa",
+        "?g_tempEffectFactoriesInitialized@@3_NA",
+        "?g_tempEffectFactories@@3PAPEAVITempEffectFactory@@A",
+        "memset",
+        "?g_tempEffectFactoryGeometryDecal@@3V?$ConcreteTempEffectFactory@VBSTempEffect@@$02@@A",
+        "local-hzrmfbfq-uyvdoplf-kq4kqct3-aqfwvira-u7aycdoy-ne42gtw6-irqa",
+        "atexit"
+      ]
+    }
+  ]
+}

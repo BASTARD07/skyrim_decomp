@@ -1,45 +1,14 @@
-// Source exposure: mixed (community headers; CrashLogger PDB names; the pinned image listing).
+// Source exposure: mixed (community headers; CrashLogger PDB names; the pinned image listing, community and sibling sources through skyrim_shared/pathfinding/BSPathingLocation.h).
 // Code origin: original reconstruction from the pinned image listing; names as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // BSPathingLocation, BSPathingCell, BSTSmartPointer: CRASHLOGGER_PDB(59818@2026.10.24)
-// Pathing, Pathing::Function4d7280, Pathing::FindCell4dae30, PathingSubject4d7280, unk00, position, BSPathingCell::references, BSPathingCell::spare0C, BSTSmartPointer::cell, held, unk08, unk10, unk18, unk20, unk28, unk2A, unk2B, unk2C: GUESS(low)
-// NiPoint3: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through gamebryo/nimain/NiPoint3_2dfa60.h
-// Adapted bodies: none
-// Resembles CharmedBaryon/CommonLibSSE-NG@b93280e include/RE/B/BSTSmartPointer.h:107, for the reference release (found by the author's similarity scan after drafting; the body was not opened while drafting; nothing was adapted from it)
+// Pathing, Pathing::Function4d7280, Pathing::FindCell4dae30, PathingSubject4d7280, unk00, position: GUESS(low)
+// BSPathingCell::references, BSPathingCell::spare0C, BSTSmartPointer::cell, held, unk08, unk10, unk18, unk20, unk28, unk2A, unk2B, unk2C: GUESS(low); for the draft of this unit
+// NiPoint3: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through skyrim_shared/pathfinding/BSPathingLocation.h
+// Adapted bodies: none in this file. The pointer and reference count are in bscore/BSScrapArray.h, credited there.
 #pragma once
 
-#include <cstdint>
-#include <intrin.h>
-#include "../../gamebryo/nimain/NiPoint3_2dfa60.h"
-
-class BSPathingCell
-{
-public:
-    virtual ~BSPathingCell();
-
-    // the count is shared between threads
-    // volatile: updated with interlocked operations in this unit
-    volatile long references;
-    std::uint32_t spare0C;
-};
-
-template <class T>
-class BSTSmartPointer
-{
-public:
-    BSTSmartPointer() : cell(nullptr) {}
-
-    ~BSTSmartPointer()
-    {
-        T* const held = cell;
-        // the last release frees the cell, counted atomically across threads
-        if (held != nullptr && _InterlockedDecrement(&held->references) == 0) {
-            delete held;
-        }
-    }
-
-    T* cell;
-};
+#include "BSPathingLocation.h"
 
 struct PathingSubject4d7280
 {
@@ -47,21 +16,6 @@ struct PathingSubject4d7280
     NiPoint3 position;
 };
 
-class BSPathingLocation
-{
-public:
-    BSPathingLocation(const NiPoint3& spot, const BSTSmartPointer<BSPathingCell>& owningCell);
-
-    std::uint64_t unk00;
-    std::uint64_t unk08;
-    void* unk10;
-    void* unk18;
-    BSTSmartPointer<BSPathingCell> unk20;
-    std::uint16_t unk28;
-    std::uint8_t unk2A;
-    std::uint8_t unk2B;
-    std::uint32_t unk2C;
-};
 static_assert(0x30 == sizeof(BSPathingLocation), "pathing location size");
 
 class Pathing

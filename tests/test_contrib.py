@@ -853,9 +853,23 @@ class CompareTests(Base):
         self.assertEqual(code, contrib.OK, data)
         self.assertEqual(data['functions'][0]['reason'], 'all-checks-passed')
         self.assertEqual(data['compiler'], 'override')
+        self.assertEqual(data['pdb_advisories'], [])
         self.assertIn('submit', nxt)
         text = json.dumps({k: v for k, v in data.items() if k != 'private_dir'})
         self.assertNotIn(sp.CODE.hex()[:16], text)
+
+    def test_compare_keeps_pdb_warnings_in_both_summaries_without_changing_the_verdict(self):
+        warnings = ['0x1000: name differs', '0x1000: size differs']
+        with unittest.mock.patch.object(contrib, 'pdb_warnings', return_value=warnings):
+            code, data, nxt = contrib.run_compare(self.ctx_, 'contrib-synthetic')
+        self.assertEqual((code, data['functions'][0]['result']), (contrib.OK, 'pass'), data)
+        self.assertIn('submit', nxt)
+        for warning in warnings:
+            self.assertIn(f'PDB warning (advisory; a byte match decides): {warning}', self.ctx_.log)
+        self.assertEqual(data['pdb_advisories'], warnings)
+        tdir = self.private / 'tasks/contrib-synthetic'
+        for path in (Path(data['private_dir']) / 'summary.json', tdir / 'last-compare.json'):
+            self.assertEqual(json.loads(path.read_text())['pdb_advisories'], warnings, path)
 
     def test_a_helper_named_for_another_function_is_advised_without_changing_the_verdict(self):
         # The same object each time but for the helper's name, hinted to the callee the target really calls.

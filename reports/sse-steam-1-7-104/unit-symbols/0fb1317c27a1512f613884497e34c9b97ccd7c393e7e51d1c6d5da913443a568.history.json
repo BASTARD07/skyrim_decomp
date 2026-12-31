@@ -1,0 +1,14 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/0fb1317c27a1512f613884497e34c9b97ccd7c393e7e51d1c6d5da913443a568.json",
+  "versions": [
+    {
+      "sha256": "0fb1317c27a1512f613884497e34c9b97ccd7c393e7e51d1c6d5da913443a568",
+      "base": null,
+      "added": [
+        "?FindEffectMatchingDefault@MagicItem@@QEAAPEAUEffect@@XZ",
+        "?Function14d670@@YAPEAVEffectSetting@@XZ"
+      ]
+    }
+  ]
+}

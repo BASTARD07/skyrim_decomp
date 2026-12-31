@@ -4492,7 +4492,7 @@ def _run_compare(ctx, ident, root, retry, quiet, draft_rva, timer):
                'image_sha256_pinned': True, 'comparator': first.get('comparator'),
                'contract_version': first.get('contract_version'), 'functions': results,
                'refused_headers': refused, 'refused_source': refused_code, 'stale_ci_hashes': stale_hashes,
-               'name_advisories': name_advisories,
+               'name_advisories': name_advisories, 'pdb_advisories': warnings,
                'bind': [line.strip() for line in bind_lines], 'retry': retry_notes, 'practice': task.get('contrib', {}).get('practice', False),
                'private_dir': str(out)}
     passed = sum(r['result'] == 'pass' for r in results)
