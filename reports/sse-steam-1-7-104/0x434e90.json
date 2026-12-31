@@ -26,13 +26,14 @@
           "/Gy",
           "/showIncludes"
         ],
-        "object_sha256": "5bd87d1d00580238a82ffea6f32a7f9f4b1b83ae5b3891128781457718fbb090",
+        "object_sha256": "7c2a02f912c5932a63cef02022d0f142f4b8b160356cbabaa23a9a92a7ac5ce4",
         "opened_equals_closure": true,
         "repository_files_opened": [
           "reconstruction/bscore/BSFixedString.h",
           "reconstruction/bscore/BSTArray_301750.h",
           "reconstruction/bssystem/BSQueuedResourceCollection_193770.h",
           "reconstruction/bssystem/BSQueuedResourceCollection_42bf50.h",
+          "reconstruction/bssystem/ID_bea4f0.h",
           "reconstruction/bssystem/ModelEntry_193770.h",
           "reconstruction/gamebryo/nimain/NiPointer.h",
           "reconstruction/skyrim_shared/facegen/BSFaceGenModelMeshData_434e90.cpp",
@@ -45,7 +46,7 @@
     }
   },
   "ci_confirmation": {
-    "base_sha": "5b192d9880440ace8d33803a4c9033e52dad0266",
+    "base_sha": "8fcf844a9df5043f6be8b9d0a74677593f17ed1e",
     "build_id": "sse-steam-1-7-104",
     "compiler_pins_sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf",
     "conclusion": "success",
@@ -56,7 +57,7 @@
       "machine": "maintainer-mac",
       "os": "macos"
     },
-    "head_sha": "b740d2989e6d0e0d955da7e224728ed05a9d1ee2",
+    "head_sha": "47fa5fd838e20e9b8b4544155c920261318d9c36",
     "host_id": "github-windows-native",
     "job": "hash",
     "kind": "pr-check-hash",
@@ -69,10 +70,10 @@
     "recipe_sha256": "923a7ef7ea6d9792a66669014f059f40af29e111b065f2ae6b0a6835d7f4e838",
     "result": "hash-match",
     "run_attempt": 1,
-    "run_id": 52968469299,
+    "run_id": 53010932373,
     "rva": "0x434e90",
     "schema": 2,
-    "source_sha256": "89d879412117011fbe6135a2eadfc3e9f87eae52f7b1ba438e5338a736c8310c",
+    "source_sha256": "eb938ef305faeb3c692f84afb7849dc507b743540dd4d9a2702ff0958dd0df98",
     "status": "pass",
     "symbols": [
       "??1BSFaceGenModelMeshData@@QEAA@XZ"
@@ -108,7 +109,7 @@
         "candidate": {
           "code_section_sha256": "2c0b9919108772cd65e7a8f03e0120303f0e0ab336fc8bb266028ef85b9694d6",
           "code_sections": 1,
-          "object_sha256": "5bd87d1d00580238a82ffea6f32a7f9f4b1b83ae5b3891128781457718fbb090"
+          "object_sha256": "7c2a02f912c5932a63cef02022d0f142f4b8b160356cbabaa23a9a92a7ac5ce4"
         },
         "comparator": {
           "source_sha256": "6bf71d89b21ea1da2659302269501becec45984942f017f52a1b71d339d08e46",
@@ -187,7 +188,7 @@
         "result": "pass",
         "source": {
           "path": "reconstruction/skyrim_shared/facegen/BSFaceGenModelMeshData_434e90.cpp",
-          "source_revision": "89d879412117011fbe6135a2eadfc3e9f87eae52f7b1ba438e5338a736c8310c"
+          "source_revision": "eb938ef305faeb3c692f84afb7849dc507b743540dd4d9a2702ff0958dd0df98"
         },
         "symbol_map_sha256": "4d2345c69e2d36a7fb8832fd922c40d90d0d3d6e86298bb3ace6d7e50aecd30d",
         "target": {
@@ -200,13 +201,14 @@
   ],
   "source": {
     "compiled": "reconstruction/skyrim_shared/facegen/BSFaceGenModelMeshData_434e90.cpp",
-    "digest": "89d879412117011fbe6135a2eadfc3e9f87eae52f7b1ba438e5338a736c8310c",
+    "digest": "eb938ef305faeb3c692f84afb7849dc507b743540dd4d9a2702ff0958dd0df98",
     "digest_method": "tu-sha256-v2",
     "translation_unit": [
       "reconstruction/bscore/BSFixedString.h",
       "reconstruction/bscore/BSTArray_301750.h",
       "reconstruction/bssystem/BSQueuedResourceCollection_193770.h",
       "reconstruction/bssystem/BSQueuedResourceCollection_42bf50.h",
+      "reconstruction/bssystem/ID_bea4f0.h",
       "reconstruction/bssystem/ModelEntry_193770.h",
       "reconstruction/gamebryo/nimain/NiPointer.h",
       "reconstruction/skyrim_shared/facegen/BSFaceGenModelMeshData_434e90.cpp",

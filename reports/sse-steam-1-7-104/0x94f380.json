@@ -13,7 +13,7 @@
       "_CL_"
     ],
     "hosts": {
-      "homelab-wine": {
+      "mac-wine": {
         "command_flags": [
           "/nologo",
           "/c",
@@ -27,13 +27,19 @@
           "/Ireconstruction",
           "/showIncludes"
         ],
-        "object_sha256": "24625584fbe7fa63fe04279a4735f6a35b4b978437de726b2ad226521daaef1f",
+        "object_sha256": "402e20f7c49f5b412e4b2f34aa33d70d09c0365c281e5470941b86b3a5e48784",
         "opened_equals_closure": true,
         "repository_files_opened": [
           "reconstruction/bscore/BSFixedString.h",
+          "reconstruction/bscore/BSTHashMap_3d90a0.h",
+          "reconstruction/bscore/BSTScatterTable.h",
+          "reconstruction/bscore/BSTScatterTableKernel_12b7770.h",
+          "reconstruction/bscore/MemoryManager.h",
           "reconstruction/gamebryo/nimain/NiAVObject.h",
           "reconstruction/gamebryo/nimain/NiObject.h",
+          "reconstruction/gamebryo/nimain/NiPointer_2fbd10.h",
           "reconstruction/gamebryo/nimain/NiRefObject.h",
+          "reconstruction/gamebryo/nimain/SceneObjectRef.h",
           "reconstruction/skyrim/interface/LockpickingMenu_94f380.cpp",
           "reconstruction/skyrim/interface/LockpickingMenu_94f380.h"
         ]
@@ -41,18 +47,18 @@
     }
   },
   "ci_confirmation": {
-    "base_sha": "3aac4d9ee9c24f84df6fd2162c5200e2a84b2b9a",
+    "base_sha": "8fcf844a9df5043f6be8b9d0a74677593f17ed1e",
     "build_id": "sse-steam-1-7-104",
     "compiler_pins_sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf",
     "conclusion": "success",
     "event": "pull_request",
     "first_host": {
-      "host_id": "homelab-wine",
+      "host_id": "mac-wine",
       "loader": "wine",
-      "machine": "homelab-podman",
-      "os": "linux"
+      "machine": "maintainer-mac",
+      "os": "macos"
     },
-    "head_sha": "f7c185347608cfd6c4c4dcfcd70d62cd82c5c65c",
+    "head_sha": "47fa5fd838e20e9b8b4544155c920261318d9c36",
     "host_id": "github-windows-native",
     "job": "hash",
     "kind": "pr-check-hash",
@@ -65,10 +71,10 @@
     "recipe_sha256": "b1119bb6d7e96bcd776dd4e4ac598fb74441d25e055ecd1c733a71482655bcfc",
     "result": "hash-match",
     "run_attempt": 1,
-    "run_id": 52974725336,
+    "run_id": 53010932373,
     "rva": "0x94f380",
     "schema": 2,
-    "source_sha256": "7b5078284a2715b59745a3b96f182c65b35a5f65f170d77950c3f3d0f844e00b",
+    "source_sha256": "23de3022122b5e6f9436f84e3f5474f880443d075676ba98442be18e286303b6",
     "status": "pass",
     "symbols": [
       "?AdvanceAnimations@LockpickingMenu_94f380@@QEAAXXZ"
@@ -97,14 +103,14 @@
   "reproduction": "Compile with the pinned recipe and compare with tools/verifier/attempt on a registered first host; the second host is the pr-check.yml hash job of the recorded run, which compiles the same source and checks the published target hashes.",
   "runs": [
     {
-      "compared_on": "homelab-wine",
-      "compiled_on": "homelab-wine",
+      "compared_on": "mac-wine",
+      "compiled_on": "mac-wine",
       "report": {
         "acceptance": "not-evaluated",
         "candidate": {
           "code_section_sha256": "ea7a00e705008a040a1c963e663ebcba0acfc1d3c5ad7e8620df3b315fe0ba8d",
           "code_sections": 1,
-          "object_sha256": "24625584fbe7fa63fe04279a4735f6a35b4b978437de726b2ad226521daaef1f"
+          "object_sha256": "402e20f7c49f5b412e4b2f34aa33d70d09c0365c281e5470941b86b3a5e48784"
         },
         "comparator": {
           "source_sha256": "6bf71d89b21ea1da2659302269501becec45984942f017f52a1b71d339d08e46",
@@ -168,7 +174,7 @@
         "result": "pass",
         "source": {
           "path": "reconstruction/skyrim/interface/LockpickingMenu_94f380.cpp",
-          "source_revision": "7b5078284a2715b59745a3b96f182c65b35a5f65f170d77950c3f3d0f844e00b"
+          "source_revision": "23de3022122b5e6f9436f84e3f5474f880443d075676ba98442be18e286303b6"
         },
         "symbol_map_sha256": "78fb8d2c31ba440638c9708056f7037b74a9de0850055b13d5781789ddf45182",
         "target": {
@@ -181,13 +187,19 @@
   ],
   "source": {
     "compiled": "reconstruction/skyrim/interface/LockpickingMenu_94f380.cpp",
-    "digest": "7b5078284a2715b59745a3b96f182c65b35a5f65f170d77950c3f3d0f844e00b",
+    "digest": "23de3022122b5e6f9436f84e3f5474f880443d075676ba98442be18e286303b6",
     "digest_method": "tu-sha256-v2",
     "translation_unit": [
       "reconstruction/bscore/BSFixedString.h",
+      "reconstruction/bscore/BSTHashMap_3d90a0.h",
+      "reconstruction/bscore/BSTScatterTable.h",
+      "reconstruction/bscore/BSTScatterTableKernel_12b7770.h",
+      "reconstruction/bscore/MemoryManager.h",
       "reconstruction/gamebryo/nimain/NiAVObject.h",
       "reconstruction/gamebryo/nimain/NiObject.h",
+      "reconstruction/gamebryo/nimain/NiPointer_2fbd10.h",
       "reconstruction/gamebryo/nimain/NiRefObject.h",
+      "reconstruction/gamebryo/nimain/SceneObjectRef.h",
       "reconstruction/skyrim/interface/LockpickingMenu_94f380.cpp",
       "reconstruction/skyrim/interface/LockpickingMenu_94f380.h"
     ]
