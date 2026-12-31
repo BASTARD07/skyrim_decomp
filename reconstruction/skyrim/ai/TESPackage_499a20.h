@@ -1,4 +1,4 @@
-// Source exposure: mixed (the public New Vegas sibling decompilation; community declarations; the pinned image listing).
+// Source exposure: mixed (the public New Vegas sibling decompilation; community declarations; the executable's run-time type information; the pinned image listing).
 // Code origin: adapted from the cited sibling body, corrected to the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e src/fallout_shared/package.cpp:495
@@ -7,6 +7,7 @@
 // IsReadyToRun, SandboxGetLocationIsLinkedRef: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0); the first is the free function TESPackage_IsReadyToRun there
 // GetLocType: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); declared in src/f4global/f4g_14071aa30.cpp, used by the merged TESPackage_49d800.h too
 // TESPackage, TESObjectREFR, TESObjectREFR::GetLinkedRef, BGSKeyword, PackageLocation, PACKAGE_DATA: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views
+// IAIWorldLocationHandle: EXE_RTTI STANDIN; partial view
 // packData, packLoc, packFlags, packType, interruptOverrideType, maxSpeed, foBehaviorFlags, packageSpecificFlags, PACKAGE_PROCEDURE_TYPE, kTravel, kSandbox, kPatrol, kNearLinkedReference: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // a_keyword: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // kSandboxAtLinkedRefBit, a_reference, unk07, unk2C, unk30: GUESS(low)
@@ -20,15 +21,22 @@
 
 class BGSKeyword;
 
-// Partial view of a placed object: only its linked references.
+// Partial view of a placed object: only its linked references; the bases after the handle target are left out.
 class TESObjectREFR : public TESForm, public BSHandleRefObject
 {
 public:
     TESObjectREFR* GetLinkedRef(BGSKeyword* a_keyword);  // callee at 0x302050
 };
 
-// Where a package takes place.
-class PackageLocation
+// What names a place. Partial view: the slots after the destructor are left out.
+class IAIWorldLocationHandle
+{
+public:
+    virtual ~IAIWorldLocationHandle();  // 00
+};
+
+// Where a package takes place. Partial view: its members are left out.
+class PackageLocation : public IAIWorldLocationHandle
 {
 public:
     static constexpr std::int32_t kNearLinkedReference = 6;
@@ -44,8 +52,7 @@ enum PACKAGE_PROCEDURE_TYPE : std::int8_t
     kPatrol = 13
 };
 
-
-
+// How a package runs.
 struct PACKAGE_DATA
 {
     std::uint32_t packFlags;              // 0

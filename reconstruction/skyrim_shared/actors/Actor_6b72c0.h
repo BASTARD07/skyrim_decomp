@@ -13,7 +13,7 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // SPDX-License-Identifier: GPL-3.0-or-later (powerof3/CommonLibSSE declarations; full text: licenses/CommonLibSSE-GPL-3.0.txt)
 // Actor, TESObjectREFR, extraList, refScale, TESNPC, originalRace, GetActorBase, TESRace, skin, TESObjectARMO, armorAddons, TESObjectARMA, TESBoundObject, ExtraDataList, BSExtraData, next, ExtraResourcesPreload, InventoryChanges, entryList, InventoryEntryData, object, extraLists, countDelta, BSSimpleList, item, BSTArray, data, size, capacity: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views
-// TESObject: EXE_RTTI STANDIN
+// TESObject, TESBoundAnimObject, TESActorBase: EXE_RTTI STANDIN; partial views
 // boundData: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); as plain numbers, like the merged skyrim_shared/forms/TESBoundObject_262530.h
 // BSTask, IOTask: EXE_RTTI STANDIN; as in the merged bssystem/BSQueuedResourceCollection_194880.h
 // Run, Finish, Cancel, GetDescription, Process, PostProcess, GenerateKey, Requeue, a_previousState, a_unk, a_dest, a_maxCount, a_newPriority, BSTask::refCount, IOTask::IncRefCount, IOTask::DecRefCount: COMMUNITY(powerof3/CommonLibSSE@654e55f, GPL-3.0)
@@ -23,7 +23,7 @@
 // ExtraDataList::GetInventoryChanges, ExtraDataList::Add, TESObjectREFR::GetContainer, QueuedFile::BeginProcessing: CRASHLOGGER_PDB(59818@2026.10.24)
 // BSAutoQueuedResourceCollection, TESModelDB, TESModelDB::TESQueuedHandles, QueuedFile: EXE_RTTI
 // QueueAddonsFunctor, QueueAddons: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); there in the step that loads another suit of armor ahead
-// Actor::Function6b72c0, Actor::Function6b7260, objectReference, InventoryChanges::GetContainer, FindEntry, IsEmpty, taskData, ForEach, resources, handles, parent, priority, models, sex, kPreloadPriority, g_player31df300: GUESS(low)
+// Actor::Function6b72c0, Actor::Function6b7260, objectReference, InventoryChanges::GetContainer, FindEntry, IsEmpty, taskData, ForEach, resources, handles, parent, priority, models, sex, kPreloadPriority, g_actor31df300: GUESS(low)
 // a_priority, a_parent, a_object, a_visitor, a_unused, a_refFormID, a_extra, a_models, a_sex, a_addons, a_functor, unk*: GUESS(low)
 // TESContainer, ContainerObject, NiPointer, NiPointer::Acquire, NiPointer::Release, TESForm, FormType, BSHandleRefObject: from the included headers, labelled there
 // The merged Character_6b7260.h has the callee at 0x6b7260 on Character; the merged Actor_67a7e0.h calls the function of this unit on an Actor
@@ -192,6 +192,7 @@ public:
     std::uint32_t unk14;     // 14
 };
 
+// A piece of armor. Partial view: the bases after the object are counted in the gap.
 class TESObjectARMO : public TESBoundObject
 {
 public:
@@ -200,6 +201,7 @@ public:
 };
 static_assert(offsetof(TESObjectARMO, armorAddons) == 0x208, "TESObjectARMO::armorAddons offset");
 
+// A race. Partial view: the bases after the form are counted in the gap, and the skin stands here though it belongs to one of them.
 class TESRace : public TESForm
 {
 public:
@@ -208,12 +210,26 @@ public:
 };
 static_assert(offsetof(TESRace, skin) == 0x58, "TESRace::skin offset");
 
-class TESNPC : public TESBoundObject
+// Partial view: its slots are left out; members it has none.
+class TESBoundAnimObject : public TESBoundObject
+{
+};
+
+// What the bases of persons and creatures have in common. Partial view: the bases after the object are counted in the gap.
+class TESActorBase : public TESBoundAnimObject
+{
+public:
+    std::uint8_t unk30[0x120];  // 30
+};
+static_assert(sizeof(TESActorBase) == 0x150, "TESActorBase size");
+
+// The base object of a person or a creature. Partial view: the bases after the first are counted in the gap.
+class TESNPC : public TESActorBase
 {
 public:
     std::int32_t IsFemale() const;  // callee at 0x3afeb0
 
-    std::uint8_t unk30[0x1B8];  // 30
+    std::uint8_t unk150[0x98];  // 150
     TESRace*     originalRace;  // 1E8
 };
 static_assert(offsetof(TESNPC, originalRace) == 0x1E8, "TESNPC::originalRace offset");
@@ -316,4 +332,4 @@ public:
     void Function6b72c0();  // compared: 0x6b72c0
 };
 
-extern Actor* g_player31df300;  // data at 0x31df300
+extern Actor* g_actor31df300;  // data at 0x31df300

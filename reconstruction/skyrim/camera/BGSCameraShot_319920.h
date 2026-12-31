@@ -15,10 +15,11 @@
 // NiCamera::SetViewFrustum: GUESS(low); as in the merged NiCamera_eefae0.h
 // NiMatrix3, NiTransform, entry, rotate, translate, scale, a_xAngle, a_yAngle, a_zAngle: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views
 // NiMatrix3::ToEulerAnglesXYZ: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); as in the merged NiAVObject_f23b90.h
-// NiAVObject, NiNode, NiUpdateData, time, local, world, children, TESObjectREFR, Actor, Actor::IsDead, a_notEssential, Character, PlayerCharacter, PlayerCamera, VATS, attacker, SceneGraph, SceneGraph::camera, BSAudioManager, BSAudioManager::GetSingleton: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views
+// NiAVObject, NiNode, NiUpdateData, time, local, world, children, TESObjectREFR, Actor, Actor::IsDead, a_notEssential, Character, PlayerCharacter, PlayerCamera, VATS, attacker, BSSceneGraph, BSSceneGraph::camera, SceneGraph, BSAudioManager, BSAudioManager::GetSingleton: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views
 // BSAudioManager::GetSoundHandleByName: CRASHLOGGER_PDB(59818@2026.10.24)
 // BGSCameraShot::FollowsBone, ObjectRefHandle, ObjectRefPtr17ebe0, childrenCapacity, childrenSize, childrenGrowthSize, hasRotationKeys, targetReference, NiNode::GetFirstChild, TransformPoints, Function8f89b0, Function8f92f0, Function8f9310: GUESS(low); the names merged units use where they have one
 // g_playerCamera31a5478, g_player3230778, g_vats31a5720, g_worldSceneGraph3230740, g_screenWidth, g_screenHeight, g_shotStartPoint31df580, g_shotEndPoint31df590, g_shotActive31df560, g_shotSoundPlaying31df561, g_shotUnk31df564, g_shotUnk31df568, g_shotDuration31df56c, kShotEnterSound182d5c0: GUESS(low); as in merged units
+// NiPointer, BSHandleRefObject: from the included headers, labelled there
 // g_shotCameraOffset31df570, g_shotMoveDistance207beb8, g_nearDistance207bed0, operator==, Length, Slot3B to Slot98, unk*, a_* not named above: GUESS(low)
 #pragma once
 
@@ -133,14 +134,14 @@ public:
 };
 static_assert(offsetof(NiCamera, viewFrustum) == 0x150, "NiCamera::viewFrustum offset");
 
-// Partial view: the bases that are used.
+// Partial view: the bases after the handle target are left out.
 class TESObjectREFR : public TESForm, public BSHandleRefObject
 {
 public:
     NiMatrix3& GetRotationMatrix(NiMatrix3& a_rotation) const;  // callee at 0x2eedd0
 };
 
-// Partial view: the slots up to the one that is called. Slots 3B to 98 belong to the reference.
+// Partial view: the slots up to the one that is called; the bases after the reference are left out. Slots 3B to 98 belong to the reference.
 class Actor : public TESObjectREFR
 {
 public:
@@ -245,6 +246,7 @@ class Character : public Actor
 {
 };
 
+// Partial view: the event sources and sinks after the character are left out.
 class PlayerCharacter : public Character
 {
 };
@@ -274,21 +276,25 @@ public:
 };
 static_assert(offsetof(VATS, attacker) == 0xA8, "VATS::attacker offset");
 
-// Partial view: the camera the world is drawn with.
-class SceneGraph
+// The root of a scene with the camera that draws it. Partial view: the members after the camera are left out.
+class BSSceneGraph : public NiNode
 {
 public:
-    std::uint8_t unk000[0x128];  // 000
-    NiCamera*    camera;         // 128
+    NiCamera* camera;  // 128
+};
+
+// The scene of the world.
+class SceneGraph : public BSSceneGraph
+{
 };
 static_assert(offsetof(SceneGraph, camera) == 0x128, "SceneGraph::camera offset");
 
-extern PlayerCamera*    g_playerCamera31a5478;     // data at 0x31a5478
-extern PlayerCharacter* g_player3230778;           // data at 0x3230778
-extern VATS*            g_vats31a5720;             // data at 0x31a5720
-extern SceneGraph*      g_worldSceneGraph3230740;  // data at 0x3230740
-extern std::uint32_t    g_screenWidth;             // data at 0x33363c4
-extern std::uint32_t    g_screenHeight;            // data at 0x33363c8
+extern PlayerCamera*         g_playerCamera31a5478;     // data at 0x31a5478
+extern PlayerCharacter*      g_player3230778;           // data at 0x3230778
+extern VATS*                 g_vats31a5720;             // data at 0x31a5720
+extern NiPointer<SceneGraph> g_worldSceneGraph3230740;  // data at 0x3230740
+extern std::uint32_t         g_screenWidth;             // data at 0x33363c4
+extern std::uint32_t         g_screenHeight;            // data at 0x33363c8
 
 extern bool     g_shotActive31df560;        // data at 0x31df560
 extern bool     g_shotSoundPlaying31df561;  // data at 0x31df561

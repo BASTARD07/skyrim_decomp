@@ -1,11 +1,12 @@
 // Source exposure: mixed (community declarations; the executable's run-time type information; CrashLogger PDB names; a Fallout 4 sibling name through a merged header; merged units; the pinned image listing; the sources of the included headers).
 // Code origin: drafted from the pinned image listing
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// RaceSexMenu, BSSceneGraph, SceneGraph, MenuEventHandler, TESCamera, TESNPC, TESActorBase, TESActorBaseData, TESContainer, TESSpellList, TESAIForm, TESFullName: EXE_RTTI STANDIN; partial views. The merged RaceSexMenu_9718d0.h cannot be included: its camera and name classes leave out the slots called here
+// RaceSexMenu, BSSceneGraph, SceneGraph, MenuEventHandler, TESCamera, TESNPC, TESActorBase, TESActorBaseData, TESContainer, TESSpellList, TESAIForm, TESFullName, BGSDestructibleObjectForm, BGSSkinForm, BGSKeywordForm, BGSAttackDataForm, BGSPerkRankArray, TESRaceForm, BGSOverridePackCollection: EXE_RTTI STANDIN; partial views. The merged RaceSexMenu_9718d0.h cannot be included: its camera and name classes leave out the slots called here
 // RaceSexMenu::Accept, RaceSexMenu::PostCreate, a_processor, CallbackProcessor, unk040, camera, unk140, unk170, unk188, unk190, unk194, sex, unk19C, unk19E, unk1A0, unk1A1, unk1A2, unk1A4, RaceSexCamera, SetCameraRoot, a_root, Update, rotationInput, translationInput, zoomInput, cameraRoot, currentState, enabled, TESCameraState, registered, GetFullNameLength, GetFullName, InitializeDataComponent, ClearDataComponent, CopyComponent, a_rhs, fullName, MenuControls, MenuControls::RegisterHandler, a_handler, BSScaleformManager, LoadMovie, a_menu, a_viewOut, a_fileName, a_mode, a_backGroundAlpha, ScaleModeType, kExactFit, UIMessageQueue, UIMessageQueue::AddMessage, a_menuName, a_type, a_data, UI_MESSAGE_TYPE, kHide, IUIMessageData, NiQuaternion, w, x, y, z, unk0D, SceneGraph: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// FACTION_RANK, ACTOR_BASE_DATA, faction, rank, actorBaseFlags, magickaOffset, staminaOffset, level, calcLevelMin, calcLevelMax, speedMult, baseDisposition, templateUseFlags, healthOffset, bleedoutOverride, actorData, deathItem, voiceType, baseTemplateForm, templateForms, factions, containerObjects, numContainerObjects, allowStolenItems, actorEffects, aiData, aiPackages, keywords, numKeywords, data, skin, attackDataMap, perks, perkCount, race, spectatorOverRidePackList, observeCorpseOverRidePackList, guardWarnOverRidePackList, enterCombatOverRidePackList: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); as in the merged bsscript/Actor_6ad970.h
 // FromRotation: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); as in the merged gamebryo/nimain/NiTransform_3508d0.h
 // ImageSpaceEffectHDR, CameraPlace, CameraTurn, position, rotation, from, to, duration, translation, ResetCameraPoses: GUESS(low); as in the merged units ImageSpaceEffectHDR_153d830.h, RaceSexMenu_96b7d0.h, RaceSexMenu_971640.h and RaceSexCamera_9677d0.h
-// a_rotation, unk19F, unk0E, unk54, unk08, Clear, IsHidden, GetChildAt, a_object, a_node, a_index, kMenuMemoryContext, Function153d830, Function96cfe0, Function96d520, Function96b930, Function96ab10, g_worldSceneGraph3230740, g_cameraPlace3258560, g_cameraTurn3258478, g_scaleformManager369b060, g_menuControls31dfd78, g_messageQueue21a05c0, g_interfaceStrings21a05c8, g_moviePath197ee70, g_setNameMethod197ee80: GUESS(low)
+// a_rotation, unk19F, unk0E, unk54, Clear, IsHidden, GetChildAt, a_object, a_node, a_index, kMenuMemoryContext, Function153d830, Function96cfe0, Function96d520, Function96b930, Function96ab10, g_worldSceneGraph3230740, g_cameraPlace3258560, g_cameraTurn3258478, g_scaleformManager369b060, g_menuControls31dfd78, g_uiMessageQueue21a05c0, g_interfaceStrings21a05c8, g_moviePath197ee70, g_setNameMethod197ee80: GUESS(low)
 #pragma once
 
 #include <cstddef>
@@ -18,9 +19,20 @@
 #include "skyrim/interface/InterfaceStrings_660a60.h"
 #include "skyrim_shared/refs/TESObjectREFR_6b2000.h"
 
+class BGSKeyword;
+class BGSListForm;
+class BGSVoiceType;
 class CallbackProcessor;
 class IUIMessageData;
+class MenuOpenCloseEvent;
 class TESCameraState;
+class TESFaction;
+class TESLevItem;
+class TESObjectARMO;
+class TESRace;
+struct ContainerObject;
+struct DestructibleObjectData;
+struct SpellData;
 
 // The memory context that menus allocate in.
 constexpr std::uint32_t kMenuMemoryContext = 0x46;
@@ -70,34 +82,65 @@ class SceneGraph : public BSSceneGraph
 {
 };
 
-// The basic values of an actor. Partial view: its own slots are left out, as in the four parts below.
+// The rank that an actor has in a faction.
+struct FACTION_RANK
+{
+    TESFaction* faction;  // 00
+    std::int8_t rank;     // 08
+};
+static_assert(sizeof(FACTION_RANK) == 0x10, "FACTION_RANK size");
+
+// The numbers and flags every actor starts from.
+struct ACTOR_BASE_DATA
+{
+    std::uint32_t actorBaseFlags;    // 00
+    std::int16_t  magickaOffset;     // 04
+    std::int16_t  staminaOffset;     // 06
+    std::uint16_t level;             // 08
+    std::uint16_t calcLevelMin;      // 0A
+    std::uint16_t calcLevelMax;      // 0C
+    std::uint16_t speedMult;         // 0E
+    std::uint16_t baseDisposition;   // 10
+    std::uint16_t templateUseFlags;  // 12
+    std::int16_t  healthOffset;      // 14
+    std::int16_t  bleedoutOverride;  // 16
+};
+static_assert(sizeof(ACTOR_BASE_DATA) == 0x18, "ACTOR_BASE_DATA size");
+
+// The basic values of an actor. Partial view: its own slots are left out, as in the component classes below.
 class TESActorBaseData : public BaseFormComponent
 {
 public:
-    std::uint64_t unk08[10];  // 08
+    ACTOR_BASE_DATA        actorData;         // 08
+    TESLevItem*            deathItem;         // 20
+    BGSVoiceType*          voiceType;         // 28
+    TESForm*               baseTemplateForm;  // 30
+    TESForm**              templateForms;     // 38
+    BSTArray<FACTION_RANK> factions;          // 40
 };
 static_assert(sizeof(TESActorBaseData) == 0x58, "TESActorBaseData size");
 
 class TESContainer : public BaseFormComponent
 {
 public:
-    std::uint64_t unk08[2];  // 08
+    ContainerObject** containerObjects;     // 08
+    std::uint32_t     numContainerObjects;  // 10
+    bool              allowStolenItems;     // 14
 };
-static_assert(sizeof(TESContainer) == 0x18, "TESContainer size");
 
 class TESSpellList : public BaseFormComponent
 {
 public:
-    std::uint64_t unk08;  // 08
+    SpellData* actorEffects;  // 08
 };
-static_assert(sizeof(TESSpellList) == 0x10, "TESSpellList size");
 
+// How an actor base behaves.
 class TESAIForm : public BaseFormComponent
 {
 public:
-    std::uint64_t unk08[4];  // 08
+    std::uint64_t aiData[2];      // 08
+    void*         aiPackages[2];  // 18
 };
-static_assert(sizeof(TESAIForm) == 0x28, "TESAIForm size");
 
 // The name that the player reads.
 class TESFullName : public BaseFormComponent
@@ -114,19 +157,80 @@ public:
 };
 static_assert(sizeof(TESFullName) == 0x10, "TESFullName size");
 
-// Partial view: the bases after the name are left out.
+// The keywords of a form.
+class BGSKeywordForm : public BaseFormComponent
+{
+public:
+    BGSKeyword**  keywords;     // 08
+    std::uint32_t numKeywords;  // 10
+};
+static_assert(sizeof(BGSKeywordForm) == 0x18, "BGSKeywordForm size");
+
+class BGSDestructibleObjectForm : public BaseFormComponent
+{
+public:
+    DestructibleObjectData* data;  // 08
+};
+
+class BGSSkinForm : public BaseFormComponent
+{
+public:
+    TESObjectARMO* skin;  // 08
+};
+
+class BGSAttackDataForm : public BaseFormComponent
+{
+public:
+    void* attackDataMap;  // 08
+};
+
+class BGSPerkRankArray : public BaseFormComponent
+{
+public:
+    void*         perks;      // 08
+    std::uint32_t perkCount;  // 10
+};
+
+// What the bases of persons and creatures have in common. Partial view: its own slots are left out.
 class TESActorBase :
-    public TESBoundAnimObject,  // 000
-    public TESActorBaseData,    // 030
-    public TESContainer,        // 088
-    public TESSpellList,        // 0A0
-    public TESAIForm,           // 0B0
-    public TESFullName          // 0D8
+    public TESBoundAnimObject,         // 000
+    public TESActorBaseData,           // 030
+    public TESContainer,               // 088
+    public TESSpellList,               // 0A0
+    public TESAIForm,                  // 0B0
+    public TESFullName,                // 0D8
+    public ActorValueOwner,            // 0E8
+    public BGSDestructibleObjectForm,  // 0F0
+    public BGSSkinForm,                // 100
+    public BGSKeywordForm,             // 110
+    public BGSAttackDataForm,          // 128
+    public BGSPerkRankArray            // 138
 {
 };
-static_assert(sizeof(TESActorBase) == 0xE8, "TESActorBase size up to the name");
+static_assert(sizeof(TESActorBase) == 0x150, "TESActorBase size");
 
-class TESNPC : public TESActorBase
+class TESRaceForm : public BaseFormComponent
+{
+public:
+    TESRace* race;  // 08
+};
+
+class BGSOverridePackCollection : public BaseFormComponent
+{
+public:
+    BGSListForm* spectatorOverRidePackList;      // 08
+    BGSListForm* observeCorpseOverRidePackList;  // 10
+    BGSListForm* guardWarnOverRidePackList;      // 18
+    BGSListForm* enterCombatOverRidePackList;    // 20
+};
+static_assert(sizeof(BGSOverridePackCollection) == 0x28, "BGSOverridePackCollection size");
+
+// Partial view: its slots and members are left out.
+class TESNPC :
+    public TESActorBase,                     // 000
+    public TESRaceForm,                      // 150
+    public BGSOverridePackCollection,        // 160
+    public BSTEventSink<MenuOpenCloseEvent>  // 188
 {
 };
 
@@ -173,7 +277,7 @@ public:
 };
 static_assert(sizeof(MenuEventHandler) == 0x10, "MenuEventHandler size");
 
-// Hands the player's input to the menus.
+// Hands the player's input to the menus. Partial view: its bases and members are left out.
 class MenuControls
 {
 public:
@@ -203,6 +307,7 @@ public:
     void AddMessage(const BSFixedString& a_menuName, UI_MESSAGE_TYPE a_type, IUIMessageData* a_data);  // callee at 0x1b47f0
 };
 
+// Turns bright places into glare. Partial view: its base, its slots and its members are left out.
 class ImageSpaceEffectHDR
 {
 public:
@@ -249,7 +354,7 @@ extern CameraPlace           g_cameraPlace3258560;       // data at 0x3258560
 extern CameraTurn            g_cameraTurn3258478;        // data at 0x3258478
 extern BSScaleformManager*   g_scaleformManager369b060;  // data at 0x369b060
 extern MenuControls*         g_menuControls31dfd78;      // data at 0x31dfd78
-extern UIMessageQueue*       g_messageQueue21a05c0;      // data at 0x21a05c0
+extern UIMessageQueue*       g_uiMessageQueue21a05c0;    // data at 0x21a05c0
 extern InterfaceStrings*     g_interfaceStrings21a05c8;  // data at 0x21a05c8
 
 extern const char g_moviePath197ee70[];      // rva: 0x197ee70

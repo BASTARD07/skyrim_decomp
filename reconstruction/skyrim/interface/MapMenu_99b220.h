@@ -3,10 +3,11 @@
 // Adapted bodies: MapMenu::sub_1408E4360 from the merged skyrim/interface/MapMenu_99bbf0.cpp, unchanged
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_140c94010.cpp:106 (declares BSSoundCategoryHandle; no body taken; CC0-1.0)
-// MapMenu, IMenu, MenuControls, MenuEventHandler, MapInputHandler, MapMoveHandler, MapLookHandler, MapZoomHandler, IMapCameraCallbacks, MapCamera, LocalMapMenu, SceneGraph: EXE_RTTI STANDIN; partial views, only what the destructor needs is declared
+// MapMenu, IMenu, MenuControls, MenuEventHandler, MapInputHandler, MapMoveHandler, MapLookHandler, MapZoomHandler, IMapCameraCallbacks, TESCamera, MapCamera, FxDelegateHandler, LocalMapMenu, SceneGraph: EXE_RTTI STANDIN; partial views, only what the destructor needs is declared
 // MapMenu::localMapMenu, MapMenu::cameraRootRef, MapMenu::playerMarkerPosition, MapMenu::mapMarkers, MapMenu::markerData, MapMenu::camera, MapMenu::unk30530, MapMenu::worldSpace, MapMenu::mapMovie, MapMenu::selectedMarker, MapMenu::cameraPickOrigin, MapMenu::cameraPickDirection, MapMenu::unk30574, MapMenu::unk30580, MapMenu::controlsReady, MapMenu::sub_1408E4360, MenuControls::RegisterHandler, MenuControls::UnregisterHandler, a_handler, SceneGraph: CRASHLOGGER_PDB(59818@2026.10.24)
-// MapMenu::~MapMenu, RUNTIME_DATA::moveHandler, RUNTIME_DATA::lookHandler, RUNTIME_DATA::zoomHandler, MenuEventHandler::registered, MapLookHandler::unk18, uiMovie, depthPriority, menuFlags, inputContext, fxDelegate, UI_MENU_FLAGS::kUsesCursor, IMapCameraCallbacks::Unk_00, IMapCameraCallbacks::Unk_01, MenuOpenCloseEvent, TESWorldSpace, FxDelegate, NiPoint3, TES, UI, BSTEventSource, RemoveEventSink, a_sink, kStatsMuteCategory: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// MapMenu::~MapMenu, RUNTIME_DATA::moveHandler, RUNTIME_DATA::lookHandler, RUNTIME_DATA::zoomHandler, _refCount, MenuEventHandler::registered, MapLookHandler::unk18, uiMovie, depthPriority, menuFlags, inputContext, fxDelegate, UI_MENU_FLAGS::kUsesCursor, IMapCameraCallbacks::Unk_00, IMapCameraCallbacks::Unk_01, MenuOpenCloseEvent, TESWorldSpace, FxDelegate, NiPoint3, TES, UI, BSTEventSource, RemoveEventSink, a_sink, kStatsMuteCategory: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // BSSoundCategoryHandle: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
+// NiPointer: from the included header, labelled there
 // SceneGraph::SetFOV: COMMUNITY(meh321/AddressLibraryDatabase@0379cb6, permission)
 // menuOpenCloseSource, ClampFadeTimeSeconds, MarkerArray_99b220, a_category, a_milliseconds, a_seconds, a_fov, a_immediate, a_camera, a_unk4, a_flag, a_enable, a_handlerMask, kHandlerCount, kAllHandlers, kMenuMemoryContext, handlers, handler, context, Function6656e0, Function665710, Functioncd4940, Function9a0360, category, every unkNN, every global named after its address: GUESS(low)
 #pragma once
@@ -20,6 +21,7 @@
 #include "bscore/BSTSmartPointer_8f9eb0.h"
 #include "bsscaleform/BSTArray_93b930.h"
 #include "bsscaleform/GFxMovieView_907130.h"
+#include "gamebryo/nimain/NiPointer.h"
 #include "skyrim/interface/UIMessageQueue.h"
 #include "skyrim_shared/audio/BGSSoundCategory_329980.h"
 #include "skyrim_shared/forms/BGSDefaultObjectManager_6a4840.h"
@@ -37,14 +39,24 @@ constexpr std::uint32_t kUsesCursor = 1u << 2;
 // The category that is quiet while the stats menu is open, in the list of default objects.
 constexpr std::uint32_t kStatsMuteCategory = 143;
 
-// Declared again: the merged views with a destructor of their own come with another movie class.
-class IMenu
+// What answers calls from a movie. Partial view: its counting bases stand here as the count.
+class FxDelegateHandler
 {
 public:
-    virtual ~IMenu();  // callee at 0x116ed80
+    virtual ~FxDelegateHandler();  // 00
 
-    std::uint32_t      unk08;          // 08
-    std::uint32_t      unk0C;          // 0C
+    std::uint32_t _refCount;  // 08
+    std::uint32_t unk0C;      // 0C
+};
+static_assert(sizeof(FxDelegateHandler) == 0x10, "FxDelegateHandler size");
+
+// Declared again: the merged views with a destructor of their own come with another movie class.
+// Partial view: the virtual functions after the destructor are left out.
+class IMenu : public FxDelegateHandler
+{
+public:
+    ~IMenu() override;  // callee at 0x116ed80
+
     GPtr<GFxMovieView> uiMovie;        // 10
     std::int8_t        depthPriority;  // 18
     std::uint8_t       unk19[0x3];     // 19
@@ -88,7 +100,7 @@ class MapZoomHandler : public MapInputHandler
 {
 };
 
-// Hands the input to the menus.
+// Hands the input to the menus. Partial view: its bases are left out and only the two calls are declared.
 class MenuControls
 {
 public:
@@ -169,13 +181,23 @@ public:
 };
 static_assert(sizeof(LocalMapMenu) == 0x30400, "LocalMapMenu size");
 
-// The camera over the map.
-class MapCamera
+// A camera of the game. Partial view: the virtual functions after the destructor are left out.
+class TESCamera
 {
 public:
-    virtual ~MapCamera();  // callee at 0x9966a0
+    virtual ~TESCamera();  // 00
 
-    std::uint64_t  unk08[0x9];  // 08
+    std::uint64_t unk08[0x6];  // 08
+};
+static_assert(sizeof(TESCamera) == 0x38, "TESCamera size");
+
+// The camera over the map.
+class MapCamera : public TESCamera
+{
+public:
+    ~MapCamera() override;  // callee at 0x9966a0
+
+    std::uint64_t  unk38[0x3];  // 38
     TESWorldSpace* worldSpace;  // 50
     std::uint64_t  unk58[0x7];  // 58
 };
@@ -190,7 +212,7 @@ struct IMapCameraCallbacks
 
 extern MenuControls* g_menuControlsSingleton;    // rva: 0x31dfd78
 extern UI*           g_ui219e5c0;                // rva: 0x219e5c0
-extern SceneGraph*   g_worldSceneGraph3230740;   // rva: 0x3230740
+extern NiPointer<SceneGraph> g_worldSceneGraph3230740;  // rva: 0x3230740
 extern TES*          g_tes32303b8;               // rva: 0x32303b8
 extern float         g_fov20d6b88;               // rva: 0x20d6b88
 extern std::uint16_t g_fadeMilliseconds20aeb88;  // rva: 0x20aeb88

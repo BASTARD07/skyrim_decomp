@@ -4,7 +4,7 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140e70000_3_o2.cpp:1353
 // Adapted bodies: AIProcess::KnockParalyze and ActorState::GetKnockState and SetKnockState, from momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140e70000_3_o2.cpp:1353, :1196 and :1197 (CC0-1.0); GetSitSleepState follows GetKnockState
 // AIProcess, middleLow, middleHigh, MiddleLowProcessData, MiddleHighProcessData, ClearMuzzleFlashes, Actor, BOOL_BITS, kParalyzed, boolBits, StopInteractingQuick, a_unk02, InterruptCast, TESObjectREFR, parentCell, Get3D2, kHavokMoved, TESObjectCELL, GetbhkWorld, bhkWorld, MagicTarget, ActorValueOwner: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views
-// ActorState, ActorState1, actorState1, sitSleepState, knockState, SIT_SLEEP_STATE, kNormal, kWantToStand, KNOCK_STATE_ENUM, kOut, kGetUp, NiAVObject, UpdateRigidConstraints, SetCollisionLayerAndGroup, a_enable, a_arg2, a_arg3, a_collisionLayer, a_group, COL_LAYER, kDeadBip, IAnimationGraphManagerHolder, SetGraphVariableInt, FixedStrings, FixedStrings::GetSingleton, iGetUpType, BSAnimationGraphEvent: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// ActorState, ActorState1, actorState1, sitSleepState, knockState, SIT_SLEEP_STATE, kNormal, kWantToStand, KNOCK_STATE_ENUM, kOut, kGetUp, NiAVObject, UpdateRigidConstraints, SetCollisionLayerAndGroup, a_enable, a_arg2, a_arg3, a_collisionLayer, a_group, COL_LAYER, kDeadBip, IAnimationGraphManagerHolder, SetGraphVariableInt, FixedStrings, FixedStrings::GetSingleton, iGetUpType, BSAnimationGraphEvent, IMovementState, BSTransformDeltaEvent, bhkCharacterMoveFinishEvent, IPostAnimationChannelUpdateFunctor: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // AIProcess::KnockParalyze, InitRagdollFunctor, GetCollisionFilterInfo: CRASHLOGGER_PDB(59818@2026.10.24)
 // arActor, ForEachAnimationGraph, SetPhysicsWorldFunctor, SetPhysicsWorldFunctor::world, GetKnockState, SetKnockState: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // GetSitSleepState: SYMBOLS(tesv-2013-map); as in the merged skyrim/ai/AIProcess_7237c0.h
@@ -20,10 +20,13 @@
 #include "skyrim_shared/refs/BSHandleRefObject.h"
 
 class BSAnimationGraphEvent;
+class bhkCharacterMoveFinishEvent;
 class bhkWorld;
+class BSTransformDeltaEvent;
 class MiddleHighProcessData;
 class MiddleLowProcessData;
 
+// Partial view: the bases after the form are left out.
 class TESObjectCELL : public TESForm
 {
 public:
@@ -35,6 +38,7 @@ enum class COL_LAYER : std::uint32_t
     kDeadBip = 0x20
 };
 
+// Partial view: its bases are left out and only the calls are declared.
 class NiAVObject
 {
 public:
@@ -136,11 +140,17 @@ struct ActorState1
 };
 static_assert(sizeof(ActorState1) == 0x4, "ActorState1 size");
 
-// What an actor is doing. The other virtual functions are not declared: nothing here calls one.
-class ActorState
+// What a mover tells about itself. Partial view: its base and the slots after the destructor are left out.
+struct IMovementState
+{
+    virtual ~IMovementState();  // 00
+};
+
+// What an actor is doing. The virtual functions after the destructor are not declared: nothing here calls one.
+class ActorState : public IMovementState
 {
 public:
-    virtual ~ActorState();  // 00
+    ~ActorState() override;  // 00
 
     SIT_SLEEP_STATE  GetSitSleepState() const { return static_cast<SIT_SLEEP_STATE>(actorState1.sitSleepState); }
     KNOCK_STATE_ENUM GetKnockState() const { return static_cast<KNOCK_STATE_ENUM>(actorState1.knockState); }
@@ -179,11 +189,22 @@ struct CollisionFilterInfo
     std::uint32_t value;  // 00
 };
 
+// Called after the animation has moved the bones. Partial view: the slot after the destructor is left out.
+class IPostAnimationChannelUpdateFunctor
+{
+public:
+    virtual ~IPostAnimationChannelUpdateFunctor();  // 00
+};
+
+// Partial view: the members after the last one here are left out.
 class Actor :
-    public TESObjectREFR,    // 000
-    public MagicTarget,      // 0A0
-    public ActorValueOwner,  // 0B8
-    public ActorState        // 0C0
+    public TESObjectREFR,                              // 000
+    public MagicTarget,                                // 0A0
+    public ActorValueOwner,                            // 0B8
+    public ActorState,                                 // 0C0
+    public BSTEventSink<BSTransformDeltaEvent>,        // 0D0
+    public BSTEventSink<bhkCharacterMoveFinishEvent>,  // 0D8
+    public IPostAnimationChannelUpdateFunctor          // 0E0
 {
 public:
     enum BOOL_BITS : std::uint32_t
@@ -197,8 +218,7 @@ public:
 
     bool IsParalyzed() const { return (boolBits & kParalyzed) != 0; }
 
-    std::uint8_t  unk0D0[0x18];  // 0D0
-    std::uint32_t boolBits;      // 0E8
+    std::uint32_t boolBits;  // 0E8
 };
 static_assert(offsetof(Actor, actorState1) == 0xC8, "Actor::actorState1 offset");
 static_assert(offsetof(Actor, boolBits) == 0xE8, "Actor::boolBits offset");

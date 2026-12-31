@@ -10,7 +10,8 @@
 // NiRTTI_BSFaceGenNiNode: GUESS(low); the type record at 0x31e76d8, taken for that of BSFaceGenNiNode because the object is then read as one
 // RACE_DATA, TESRace::data, RACE_DATA::flags: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // kFaceGenHeadBit: GUESS(low); the bit number of the community race flag kFaceGenHead
-// childrenTable, childrenCapacity, childrenFreeIdx, childrenSize, childrenGrowth, HasFaceGenHead, IsKindOf, CastToFaceGenNiNode, a_object, a_type, a_data, a_root, unk fields: GUESS(low)
+// childrenCapacity, childrenSize, childrenGrowthSize: GUESS(low); as in the merged gamebryo/nimain/NiAVObject_f23b90.h
+// HasFaceGenHead, IsKindOf, CastToFaceGenNiNode, a_object, a_type, a_data, a_root, unk fields: GUESS(low)
 // NiObjectNET, NiAVObject, NiNode, NiTransform, rotate, translate, scale, name, controllers, extra, extraDataSize, parent, parentIndex, collisionObject, local, world, previousWorld, worldBound, NiAVObject::flags, userData, fadeAmount, lastUpdatedFrameCounter, flags02, NiTimeController, NiExtraData, a_name, a_flag: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); as in the merged gamebryo/nimain/NiAVObject_150ed00.h, whose point class clashes with that of the reference
 // NiAVObject::GetBoneFromName: COMMUNITY(meh321/AddressLibraryDatabase@0379cb6, permission)
 // NiObject, NiRTTI, NiBound, NiMatrix3, NiPoint3, BSFixedString, TESObjectREFR, TESForm: from the included headers, labelled there
@@ -81,12 +82,12 @@ static_assert(sizeof(NiAVObject) == 0x110, "NiAVObject size");
 class NiNode : public NiAVObject
 {
 public:
-    void*         childrenTable;     // 110
-    NiAVObject**  children;          // 118
-    std::uint16_t childrenCapacity;  // 120
-    std::uint16_t childrenFreeIdx;   // 122
-    std::uint16_t childrenSize;      // 124
-    std::uint16_t childrenGrowth;    // 126
+    void*         unk110;              // 110
+    NiAVObject**  children;            // 118
+    std::uint16_t childrenCapacity;    // 120
+    std::uint16_t childrenSize;        // 122, one past the last used place
+    std::uint16_t unk124;              // 124
+    std::uint16_t childrenGrowthSize;  // 126
 };
 static_assert(sizeof(NiNode) == 0x128, "NiNode size");
 

@@ -34,6 +34,6 @@ void RaceSexMenu::PostCreate()
         g_menuControls31dfd78->RegisterHandler(this);
         ImageSpaceEffectHDR::Function153d830();
     } else {
-        g_messageQueue21a05c0->AddMessage(g_interfaceStrings21a05c8->raceSexMenu, UI_MESSAGE_TYPE::kHide, nullptr);
+        g_uiMessageQueue21a05c0->AddMessage(g_interfaceStrings21a05c8->raceSexMenu, UI_MESSAGE_TYPE::kHide, nullptr);
     }
 }

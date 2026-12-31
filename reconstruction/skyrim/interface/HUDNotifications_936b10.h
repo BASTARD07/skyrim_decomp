@@ -28,7 +28,22 @@ class Matrixd02350
 public:
     Matrixd02350();  // callee at 0xd02350
 
-    float unk00[4][4];  // 00
+    float unk00;  // 00
+    float unk04;  // 04
+    float unk08;  // 08
+    float unk0C;  // 0C
+    float unk10;  // 10
+    float unk14;  // 14
+    float unk18;  // 18
+    float unk1C;  // 1C
+    float unk20;  // 20
+    float unk24;  // 24
+    float unk28;  // 28
+    float unk2C;  // 2C
+    float unk30;  // 30
+    float unk34;  // 34
+    float unk38;  // 38
+    float unk3C;  // 3C
 };
 static_assert(sizeof(Matrixd02350) == 0x40, "Matrixd02350 size");
 
@@ -151,14 +166,14 @@ static_assert(offsetof(HUDNotifications, questRoot) == 0x40, "HUDNotifications::
 static_assert(offsetof(HUDNotifications, levelPoints) == 0x74, "HUDNotifications::levelPoints offset");
 static_assert(sizeof(HUDNotifications) == 0x78, "HUDNotifications size");
 
-// The skills of the player; only one function is declared.
+// The skills of the player. Partial view: only one function is declared.
 class PlayerSkills
 {
 public:
     void Function78dc60(float* a_experience, float* a_nextExperience);  // callee at 0x78dc60
 };
 
-// The player; partial view.
+// The player. Partial view: its bases are part of unk000.
 class PlayerCharacter
 {
 public:

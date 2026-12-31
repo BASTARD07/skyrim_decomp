@@ -81,8 +81,8 @@ struct BSPathingGoal
 };
 static_assert(sizeof(BSPathingGoal) == 0x50, "BSPathingGoal size");
 
-// How fast a mover goes, speeds up and slows down.
-class IMovementParameters
+// How fast a mover goes, speeds up and slows down. Partial view: the slots after 03 are left out.
+class IMovementParameters : public BSIntrusiveRefCounted
 {
 public:
     virtual ~IMovementParameters();         // 00

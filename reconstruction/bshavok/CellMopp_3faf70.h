@@ -11,7 +11,7 @@
 // CellMopp, rigidBodies, ahkpWorld, userData: CRASHLOGGER_PDB(59818@2026.10.24) STANDIN; partial views
 // bhkRefObject, bhkSerializable, bhkWorldObject, bhkEntity, bhkRigidBody, bhkWorld, hkpWorld, GetPosition, GetRotation, a_object, GetWorld1, MoveToWorld, SetPosition, SetRotation, referencedObject, NiPoint2, a_world, a_position, a_rotation: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN; partial views
 // Add, IsInWorld, SetBodyColor, GetQuarterTurnX, a_spacing, a_color, a_point, kWorldToHavok, unk fields, SlotNN: GUESS(low)
-// NiObject, NiTObjectArray, NiPointer, NiPoint3, hkVector4, hkQuaternion, VectorLength, hkColor: from the included headers, labelled there
+// NiObject, NiTObjectArray, NiPointer, NiPoint3, hkVector4, hkQuaternion, VectorLength::Normalize4, hkColor: from the included headers, labelled there
 #pragma once
 
 #include <cstddef>

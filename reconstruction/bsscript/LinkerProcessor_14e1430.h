@@ -13,7 +13,7 @@
 // CheckOverriddenFunction, CheckStateFunction, emptyStateName33d3b50, ClassMap, type, a_function: GUESS(low); as in bsscript/LinkerProcessor_14e1790.h
 // CheckProperty, CheckNamedState, FindClass, ForEachMemberFunction, ForEachNamedState, linker, className, failed, check: GUESS(low)
 // a_linker, a_name, a_info, a_type, a_functor, a_parents, a_stateName, a_classes: GUESS(low)
-// ObjectTypeInfo and the other names: from the included header and those it includes, labelled there
+// ObjectTypeInfo, GetCRC32 and the other names: from the included header and those it includes, labelled there
 #pragma once
 
 #include "bsscript/ObjectTypeInfo_1492e00.h"

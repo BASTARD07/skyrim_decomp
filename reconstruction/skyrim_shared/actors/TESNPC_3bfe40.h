@@ -63,6 +63,7 @@ struct TintMaskLists
 };
 static_assert(sizeof(TintMaskLists) == 0x20, "TintMaskLists size");
 
+// The player. Partial view: its bases are counted in the gap.
 class PlayerCharacter
 {
 public:

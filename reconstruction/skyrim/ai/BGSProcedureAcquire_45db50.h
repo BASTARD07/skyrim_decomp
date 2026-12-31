@@ -5,7 +5,8 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1406e0000_c_f5.cpp:323
 // Adapted bodies: BGSProcedureAcquire::ProcessHigh, from momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1406c0000_1_f4.cpp:480 (CC0-1.0); BGSPackageDataBool::QData, from src/f4staging/f4blk_1406e0000_c_f5.cpp:323 there, as in the merged skyrim/ai/BGSProcedureBase_477d50.h
 // Source note: SubProcessActivate, SubProcessSneakAndActivate and SubProcedureComplete replace the placeholder names Function45dd80, Update and Function45e000 of the merged units; the sibling's body calls them in the same places
-// BGSProcedureAcquire, BGSProcedureAcquireExecState: STANDIN EXE_RTTI; partial views; the templates between them and their bases are left out
+// BGSProcedureAcquire, BGSProcedureAcquireExecState: STANDIN EXE_RTTI; partial views; the template between the procedure and its base is left out
+// BGSTypedItem, T, Base: GUESS(low); the template of the run-time type information as in the merged BGSProcedureBase_477d50.h
 // GetPackageThatIsRunning: CRASHLOGGER_PDB(59818@2026.10.24)
 // ProcessHigh, SubProcessActivate, SubProcessSneakAndActivate, SubProcedureComplete, arContext, abSuccess, EnterCombat, uiCount, hAcquireRef, eAcquireType, pAcquired: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // IPackageData, BGSPackageDataBool: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) EXE_RTTI; as in the merged BGSProcedureBase_477d50.h
@@ -68,8 +69,14 @@ enum class ACQUIRE_TYPE : std::uint32_t
     kUnk5 = 5
 };
 
+// An execution state that knows its type.
+template <class T, class Base>
+class BGSTypedItem : public Base
+{
+};
+
 // What a running acquire procedure remembers between steps.
-class BGSProcedureAcquireExecState : public IProcedureTreeExecState
+class BGSProcedureAcquireExecState : public BGSTypedItem<BGSProcedureAcquireExecState, IProcedureTreeExecState>
 {
 public:
     std::uint32_t                  uiCount;       // 08

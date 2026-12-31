@@ -11,6 +11,7 @@
 // RefDataArray, pOwner: GUESS(low); as in the merged QueuedPromoteLocationReferencesTask_29cf70.h
 // BGSLargeRefData, CellPromoteTaskMap: STANDIN SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); partial view; the merged Owner290f90 is the same object under a placeholder name and hides the task map
 // TESObjectCELL, IsInteriorCell, kIsInteriorCell, TESWorldSpace, TESObjectREFR, TES, ExtraDataList, ExtraLargeRefOwnerCells, worldSpace, parentCell, extraList, largeRefData, GetByType, a_type: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views
+// BSExtraData, TESFullName: from the included headers, labelled there
 // BSSpinLockGuard::BSSpinLockGuard, a_lock, _lock: from bscore/BSSpinLockGuard_199fa0.h, labelled there
 // GetWorldSpaceOfExteriorCell: COMMUNITY(meh321/AddressLibraryDatabase@0379cb6, permission)
 // GetSkyCell, cellFlags: CRASHLOGGER_PDB(59818@2026.10.24)
@@ -29,6 +30,7 @@
 
 #include "bscore/AutoMemContext.h"
 #include "skyrim/ai/BSPointerHandleManagerInterface.h"
+#include "skyrim_shared/extradata/BSExtraData.h"
 #include "skyrim_shared/forms/TESForm_3f2180.h"
 #include "unmapped/support/Owner290f90.h"
 
@@ -43,7 +45,7 @@ __declspec(noinline) inline BSSpinLockGuard::BSSpinLockGuard(BSSpinLock& a_lock)
 }
 
 // A cell of the world. Partial view: its flags and the world space it lies in.
-class TESObjectCELL : public TESForm
+class TESObjectCELL : public TESForm, public TESFullName
 {
 public:
     static constexpr std::uint16_t kIsInteriorCell = 1 << 0;
@@ -56,7 +58,7 @@ public:
 
     TESWorldSpace* GetWorldSpaceOfExteriorCell();  // callee at 0x294230
 
-    std::uint64_t  unk20[4];      // 020
+    std::uint64_t  unk30[2];      // 030
     std::uint16_t  cellFlags;     // 040
     std::uint64_t  unk48[28];     // 048
     TESWorldSpace* worldSpace;    // 128
@@ -64,8 +66,8 @@ public:
 static_assert(offsetof(TESObjectCELL, cellFlags) == 0x40, "TESObjectCELL::cellFlags offset");
 static_assert(offsetof(TESObjectCELL, worldSpace) == 0x128, "TESObjectCELL::worldSpace offset");
 
-// The cells that own a large reference.
-class ExtraLargeRefOwnerCells
+// The cells that own a large reference. Partial view: its members are left out.
+class ExtraLargeRefOwnerCells : public BSExtraData
 {
 public:
     // noexcept: the merged Obj294130::GetUnk28 only takes a spin lock and reads a field, and the caller starts its protected
@@ -85,7 +87,7 @@ public:
     std::uint64_t unk10;     // 10
 };
 
-// Partial view of a placed object.
+// Partial view of a placed object: the bases after the handle target are part of unk30.
 class TESObjectREFR : public TESForm, public BSHandleRefObject
 {
 public:

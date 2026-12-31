@@ -13,6 +13,7 @@
 // GetOwnerActor: COMMUNITY(meh321/AddressLibraryDatabase@0379cb6, permission); as in the merged skyrim_shared/magic/MagicTarget_5d26e0.h
 // AdjustForPerks, OnAdd, OnRemove, GetVisualsTarget, EvaluateConditions, IsCausingHealthDamage, SetLocation, SaveGame, LoadGame, FinishLoadGame, Revert, Compare, HandleEvent, SwitchAttachedRoot, HandleQueuedStart, ShouldDispelOnDeath, GetAllowMultipleCastingSourceStacking, ClearTargetImpl, Start, Finish, CanFinish, CheckCustomSkillUseConditions, GetCustomSkillUseMagnitudeMultiplier: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); as in the merged skyrim/magic/ActiveEffect_5bd8f0.h; the effect, actor and reference classes stand alike in SummonCreatureEffect_5e3c70.h, whose headers bring another point type
 // a_caster, a_target, a_forceUpdate, a_buf, a_otherEffect, a_eventName, a_attachRoot, a_mult, spell, effect, source, hitEffects, displacementSpell, duration, magnitude, ActiveEffect::flags, conditionStatus, usUniqueID, castingSource, MagicItem, Effect, refScale: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// a_effect: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); as in BSTempEffect::GetStackableMatch
 // GetBestSummonLocation: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // GetHeading, a_ignoreRaceSettings, GetBaseObject, EffectSetting: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // GetBoundRadius: COMMUNITY(powerof3/CommonLibSSE@654e55f, GPL-3.0)
@@ -23,7 +24,7 @@
 // a_root, a_arg3, a_arg4: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // SummonCreatureEffect::DoSummon, ActiveEffect::IsExpired, Actor::UpdateCommandedActor, Actor::StartBeingSummoned, SetCommandingActor: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); IsExpired is Function5bb910 and StartBeingSummoned is Function6d85d0 in their merged units; SetCommandingActor is a member of AIProcess there
 // ActorProcess, HasTypeUnsafe: GUESS(low); as in the merged skyrim/ai/ActorProcess_726ce0.h and skyrim_shared/inventory/InventoryEntryData_22a610.h
-// ActorPointer, AttachPlacementEffect, GetChildAt, a_node, GameSettingCollection, g_longestSummonDelay20ab850, g_taskQueue3242650, g_invalidHandle219e55c, kPlacementNodeIndex, kRiddenTimeFactor, kModelReady, kIsAMountBit, a_effect, a_parent, a_index, a_object, a_commander, a_commanded, a_activeEffect, a_result, presence, ExtraDataList::data, a_actor, guard, unkBA, unk*, Slot*: GUESS(low)
+// ActorPointer, AttachPlacementEffect, GetChildAt, a_node, GameSettingCollection, g_longestSummonDelay20ab850, g_taskQueue3242650, g_invalidHandle219e55c, kPlacementNodeIndex, kRiddenTimeFactor, kModelReady, kIsAMountBit, a_parent, a_index, a_object, a_commander, a_commanded, a_activeEffect, a_result, presence, ExtraDataList::data, a_actor, guard, unkBA, unk*, Slot*: GUESS(low)
 // NiPointer, BSPointerHandle, BSPointerHandleSmartPointer, BSPointerHandleManagerInterface, BSHandleRefObject, NiObject, NiRefObject: from skyrim_shared/refs/BSPointerHandle_194880.h, labelled there
 #pragma once
 
@@ -71,6 +72,7 @@ public:
 };
 extern TaskQueueInterface* g_taskQueue3242650;  // data at 0x3242650
 
+// A cell of the world. Partial view: the name base, its slots and its members are left out.
 class TESObjectCELL : public TESForm
 {
 public:

@@ -10,7 +10,8 @@
 // pPatrolData, spPathRequest: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); as in the merged BGSProcedurePatrol_47a880.h and BGSProcedurePatrol_47ac50.h
 // IPackageData, BGSPackageDataBool: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) EXE_RTTI; as in the merged BGSProcedureBase_477d50.h
 // BGSNamedPackageData, NameAndFlags, QData: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); as in that header
-// PatrolActorPackageData, BGSProcedurePatrolExecState, IAIWorldLocation, BGSAIWorldLocation, BGSAIWorldLocationRefRadius: STANDIN EXE_RTTI; partial views
+// BGSTypedItem, T, Base: GUESS(low); the template of the run-time type information as in the merged BGSProcedureBase_477d50.h
+// ActorPackageData, TESObjectACTI, PatrolActorPackageData, BGSProcedurePatrolExecState, IAIWorldLocation, BGSAIWorldLocation, BGSAIWorldLocationRefRadius: STANDIN EXE_RTTI; partial views
 // Actor, currentProcess, TESObjectREFR, TESFurniture, ActorPackage, modifiedPackageFlag, BSPathingRequest: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views
 // DidPathingFail: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0); the name only
 // GetDistanceBetweenSquared: COMMUNITY(meh321/AddressLibraryDatabase@0379cb6, permission)
@@ -39,13 +40,18 @@ public:
     virtual ~BSPathingRequest();  // 00
 };
 
-class TESFurniture : public TESBoundObject
+// Partial view: only the first base is declared.
+class TESObjectACTI : public TESBoundAnimObject
+{
+};
+
+class TESFurniture : public TESObjectACTI
 {
 public:
     bool CanSleep() const;  // callee at 0x26e6a0
 };
 
-// Partial view of a placed object.
+// Partial view of a placed object: the bases after the handle target are part of unk30.
 class TESObjectREFR : public TESForm, public BSHandleRefObject
 {
 public:
@@ -80,7 +86,7 @@ public:
     void          SetMovementSpeed(Actor* a_actor, std::uint32_t a_speedIndex, bool a_checkAlwaysRun);  // callee at 0x6f5b00
 };
 
-// Partial view of an actor: how it gets along on its path.
+// Partial view of an actor: how it gets along on its path. The bases after the reference are part of unkA0.
 class Actor : public TESObjectREFR
 {
 public:
@@ -92,6 +98,12 @@ public:
     ActorProcess* currentProcess;  // F8
 };
 static_assert(offsetof(Actor, currentProcess) == 0xF8, "Actor::currentProcess offset");
+
+// An item that knows its type.
+template <class T, class Base>
+class BGSTypedItem : public Base
+{
+};
 
 // A place that a package names.
 class IAIWorldLocation
@@ -105,7 +117,7 @@ class BGSAIWorldLocation : public IAIWorldLocation
 };
 
 // The surroundings of a reference.
-class BGSAIWorldLocationRefRadius : public BGSAIWorldLocation
+class BGSAIWorldLocationRefRadius : public BGSTypedItem<BGSAIWorldLocationRefRadius, BGSAIWorldLocation>
 {
 public:
     BGSAIWorldLocationRefRadius(const NiPointer<TESObjectREFR>& a_ref, float a_radius, float a_height);  // callee at 0x447e00
@@ -140,8 +152,15 @@ struct PatrolFurniture
     PackageTarget* pTarget;   // 18
 };
 
-// The points a patrolling actor walks and where it is among them.
-class PatrolActorPackageData
+// What an actor keeps about the package it runs. Partial view: the slots after the destructor are left out.
+class ActorPackageData
+{
+public:
+    virtual ~ActorPackageData();  // 00
+};
+
+// The points a patrolling actor walks and where it is among them. Partial view: its members are left out.
+class PatrolActorPackageData : public ActorPackageData
 {
 public:
     ObjectRefHandle Function7bc520() const;                               // callee at 0x7bc520; the point the actor is bound for
@@ -149,7 +168,7 @@ public:
 };
 
 // The nested state that sits an actor down or lays it down.
-class BGSProcedureSitSleepExecState : public IProcedureTreeExecState
+class BGSProcedureSitSleepExecState : public BGSTypedItem<BGSProcedureSitSleepExecState, IProcedureTreeExecState>
 {
 public:
     void InitSit(PatrolFurniture* a_target);    // callee at 0x486810
@@ -182,7 +201,7 @@ extern const void* const g_execStateKind31ec960;         // data at 0x31ec960
 extern float             g_patrolArrivalPadding20a0f70;  // data at 0x20a0f70
 
 // What a running patrol remembers between steps.
-class BGSProcedurePatrolExecState : public IProcedureTreeExecState
+class BGSProcedurePatrolExecState : public BGSTypedItem<BGSProcedurePatrolExecState, IProcedureTreeExecState>
 {
 public:
     float Function47c4a0() const;  // callee at 0x47c4a0; the radius of the patrol point

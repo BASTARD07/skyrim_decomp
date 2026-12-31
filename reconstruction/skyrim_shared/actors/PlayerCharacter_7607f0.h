@@ -106,6 +106,7 @@ inline bool TESObjectREFR::IsDisabled() const
     return ((formFlags >> kDisabledBit) & 1) != 0;
 }
 
+// A world with its own map. Partial view: the bases after the form, its slots and its members are left out.
 class TESWorldSpace : public TESForm
 {
 };
@@ -152,6 +153,7 @@ struct LocationDiscovery
     static BSTEventSource<Event>* GetEventSource();  // callee at 0x76ee80
 };
 
+// Partial view: the bases after the reference are left out.
 class Actor : public TESObjectREFR
 {
 };
@@ -160,7 +162,7 @@ class Character : public Actor
 {
 };
 
-// Partial view, like the two classes above: what an actor has of its own is counted in the gap.
+// Partial view, like the two classes above: what an actor has of its own and the event bases of the player are counted in the gap.
 class PlayerCharacter : public Character
 {
 public:

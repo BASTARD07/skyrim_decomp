@@ -84,6 +84,7 @@ public:
 };
 static_assert(sizeof(TESBoundObject) == 0x30, "TESBoundObject size");
 
+// What a magic effect does. Partial view: the bases after the form are counted in the gap.
 class EffectSetting : public TESForm
 {
 public:
@@ -265,6 +266,7 @@ struct CheckLineOfSightFilterMisc : public BSPathing::CheckLineOfSightFilter
     bool largeObject;  // 08
 };
 
+// Finds ways for actors. Partial view: the bases after the first are left out.
 class Pathing : public BSPathing
 {
 public:

@@ -1,9 +1,9 @@
 // Source exposure: mixed (pinned image listing and RTTI; sibling sources; CrashLogger PDB; community declarations; the merged headers named below).
 // Code origin: adapted from the cited sibling body, corrected to the pinned image listing; declarations as in the merged BSPathing_11ba150.h and BSNavmeshSearchMaxCostFilters_4f0960.h, declared again because the image gives the avoid nodes back through a call here, where the first of them does it in place
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// Adapted bodies: BSPathBuilder::RunNavMeshSearch, from the first cited sibling file (CC0-1.0); OwningSmallArray::~OwningSmallArray and PlainSmallArray::~PlainSmallArray, from the merged BSPathing_11ba150.h, which follow BSTArray::clear of CharmedBaryon/CommonLibSSE-NG@b93280e (MIT)
+// Adapted bodies: BSPathBuilder::RunNavMeshSearch, from src/f4staging/f4blk_142520000_7_f4.cpp:269 of the cited sibling (CC0-1.0); OwningSmallArray::~OwningSmallArray and PlainSmallArray::~PlainSmallArray, from the merged BSPathing_11ba150.h, which follow BSTArray::clear of CharmedBaryon/CommonLibSSE-NG@b93280e (MIT)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_142520000_7_f4.cpp:269
-// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140780000_a_f5_mbstarrayheap-bstarray-nipoint3copy-nipoint3math-nipoint3ops-nipoint3.cpp:512 (the filters; read through the merged BSPathing_11ba150.h, not opened; CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140780000_a_f5_mbstarrayheap-bstarray-nipoint3copy-nipoint3math-nipoint3ops-nipoint3.cpp:512 (the filters; their declarations were taken over from the merged unit of 0x11ba150, which cites this file; not opened; CC0-1.0)
 // BSPathBuilder, BSNavmeshSearch, AStarSearch, BSNavmeshSearchFilters, INavmeshSearchFilterSet: STANDIN EXE_RTTI
 // QNavmeshID: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // RunNavMeshSearch, IPathBuilderTracker, startNode, goalNode, standardFilters, navmeshSearch, success: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
@@ -176,7 +176,7 @@ struct NavmeshSearchHighLevelSolutionFilter
     BSNavmeshArrayLock                  LockMeshes;          // 008
 };
 
-// Has no members; it only stands for a rule.
+// Has no members, as in the merged unit of 0x11ba150; it only stands for a rule.
 struct NavmeshSearchLedgeFilter
 {
 };

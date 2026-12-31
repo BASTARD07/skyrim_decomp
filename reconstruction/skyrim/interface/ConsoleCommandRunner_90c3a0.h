@@ -8,7 +8,8 @@
 // Script, Script::text, ScriptLocals, ScriptLocals::localList, SCRIPT_LOCAL, ScriptCompiler: CRASHLOGGER_PDB(59818@2026.10.24)
 // CompileAndRun_Impl, a_translator, a_kind, a_targetRef, COMPILER_NAME, kDefaultCompiler, kSystemWindowCompiler, g_31dfb70: as in the merged bsscript/Script_343d00.h, labelled there; Function343e70: as in the merged bsscript/Script_343e70.h
 // SCRIPT_LOCAL::id, SCRIPT_LOCAL::value: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// TESObjectREFR: EXE_RTTI STANDIN; partial view
+// TESObjectREFR, Actor: EXE_RTTI STANDIN; partial views
+// BSHandleRefObject: from the included header, labelled there
 // ConsoleCommandRunner, ScriptLocalLink, ForEachReference, scripts, locals, commandText, item, next, first, formID, log, guard, g_actor31df300, g_consoleCompiler3255e38, g_commandLineFormat1970dc8, a_*, unk*: GUESS(low); the first is a closure without a name in the sibling
 #pragma once
 
@@ -18,12 +19,18 @@
 
 #include "ConsoleLog_90f1b0.h"
 #include "skyrim_shared/forms/TESForm.h"
+#include "skyrim_shared/refs/BSHandleRefObject.h"
 #include "skyrim_shared/world/ForEachReferenceFunc_3db3d0.h"
 
 class ScriptCompiler;
 
-// A thing placed in the world. Partial view: only what it has as a form.
-class TESObjectREFR : public TESForm
+// A thing placed in the world. Partial view: the bases after the handle target are left out.
+class TESObjectREFR : public TESForm, public BSHandleRefObject
+{
+};
+
+// Partial view: the bases after the reference are left out.
+class Actor : public TESObjectREFR
 {
 };
 
@@ -82,7 +89,7 @@ struct ConsoleCommand
 };
 static_assert(offsetof(ConsoleCommand, kConditionScript) == 0x80, "ConsoleCommand::kConditionScript offset");
 
-extern TESObjectREFR*  g_actor31df300;             // rva: 0x31df300, the player
+extern Actor*          g_actor31df300;             // rva: 0x31df300, the player
 extern ConsoleLog*     g_31dfb70;                  // rva: 0x31dfb70
 extern ScriptCompiler* g_consoleCompiler3255e38;   // rva: 0x3255e38
 extern const char      g_commandLineFormat1970dc8[];  // rva: 0x1970dc8, a name, a form ID and the command

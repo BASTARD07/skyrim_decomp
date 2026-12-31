@@ -15,7 +15,7 @@
 // hkpWorldRayCastInput, from, to, enableShapeCollectionFilter, hkpWorldRayCastOutput, rootCollidable, hkpShapeRayCastOutput, shapeKeys, shapeKeyIndex: STANDIN CRASHLOGGER_PDB(59818@2026.10.24)
 // filterInfo, normal, hitFraction, extraInfo, shapeKey, Reset: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // bhkCharacterController::GetFilter, a_filter, a_collidee, a_collisionLocation, a_world, kFirstFreeGroup, ToHavok, kHavokScale, a_point, result, SetStart, a_start, SetEnd, a_end: GUESS(low)
-// ImpactListNode, item, next, g_zeroVector19ba670, g_collisionFilter21a3e00, unk*, Unk_*: GUESS(low)
+// ImpactListNode, item, next, g_vector19ba670, g_collisionFilter21a3e00, unk*, Unk_*: GUESS(low)
 // TESObjectREFR, NiPoint3, NiRefObject: from the included headers, labelled there
 // Community source: CharmedBaryon/CommonLibSSE-NG@b93280e src/RE/H/hkVector4.cpp:6 resembles hkVector4::operator= (not opened while drafting; nothing was adapted from it; MIT)
 // Community source: CharmedBaryon/CommonLibSSE-NG@b93280e include/RE/B/bhkCollisionFilter.h:23 resembles bhkCollisionFilter::GetNewSystemGroup (opened after drafting; nothing was adapted from it; MIT)
@@ -59,7 +59,7 @@ struct hkVector4
     __m128 quad;  // 00
 };
 
-extern const hkVector4 g_zeroVector19ba670;  // data at 0x19ba670
+extern const hkVector4 g_vector19ba670;  // data at 0x19ba670
 
 // Turns game units into the units of the physics library.
 constexpr float kHavokScale = 0.0142875f;
@@ -195,7 +195,7 @@ static_assert(sizeof(hkpWorldRayCastOutput) == 0x60, "hkpWorldRayCastOutput size
 struct bhkPickData
 {
     bhkPickData() :
-        ray(g_zeroVector19ba670), aabbCache(nullptr), closestRayHitCollector(nullptr), allRayHitCollector(nullptr), allRayHitTempCollector(nullptr), pickFailed(false)
+        ray(g_vector19ba670), aabbCache(nullptr), closestRayHitCollector(nullptr), allRayHitCollector(nullptr), allRayHitTempCollector(nullptr), pickFailed(false)
     {}
 
     // Sets where the ray starts.
@@ -204,7 +204,7 @@ struct bhkPickData
     // Sets where the ray ends. guess: a ray of zero says that the end counts.
     void SetEnd(const hkVector4& a_end)
     {
-        ray = g_zeroVector19ba670;
+        ray = g_vector19ba670;
         rayInput.to = a_end;
     }
 

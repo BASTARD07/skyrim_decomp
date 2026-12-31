@@ -11,7 +11,7 @@
 // Loads ahead what the actor will wear, all but the player: the skin of its original race, the armor its base object comes with and still has, and the armor it was given.
 void Actor::Function6b72c0()
 {
-    if (this != g_player31df300 && GetActorBase() && GetActorBase()->originalRace && GetActorBase()->originalRace->skin) {
+    if (this != g_actor31df300 && GetActorBase() && GetActorBase()->originalRace && GetActorBase()->originalRace->skin) {
         Function6b7260();
 
         ExtraResourcesPreload* const preload = new ExtraResourcesPreload();

@@ -7,7 +7,8 @@
 // BGSProcedureUseWeapon, BGSProcedureUseWeaponExecState: STANDIN EXE_RTTI; partial views; the merged BGSProcedureUseWeapon.h lacks this slot and its state class hides the target handle in unk28
 // InitExecState, IAITarget, GetTargetHandle, HasNextTarget, BGSPackageDataTarget, AITargetContext, pLocation, hAttacker, hAttackTarget: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // AITargetContext::pActor, pQuest: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
-// IAIWorldLocation: STANDIN EXE_RTTI; partial view
+// IAIWorldLocation, IAIWorldLocationHandle, IPackageDataAIWorldLocationHandle: STANDIN EXE_RTTI; partial views
+// BGSTypedItem, BGSProcedureTyped, IPackageData: from the included headers, labelled there
 // IsValid: GUESS(medium); as in the merged BGSProcessContext.h
 // Actor, currentProcess, TESObjectREFR, ExtraDataList, BSExtraData, extraList: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views
 // kGameOnlyExtra: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
@@ -38,7 +39,7 @@ public:
     std::uint64_t unk10;     // 10
 };
 
-// Partial view of a placed object.
+// Partial view of a placed object: the bases after the handle target are part of unk30.
 class TESObjectREFR : public TESForm, public BSHandleRefObject
 {
 public:
@@ -57,7 +58,7 @@ public:
     void Function727d10(bool a_value);  // callee at 0x727d10
 };
 
-// Partial view of an actor.
+// Partial view of an actor: the bases after the reference are part of unkA0.
 class Actor : public TESObjectREFR
 {
 public:
@@ -112,14 +113,25 @@ public:
     TESQuest* pQuest;  // 08
 };
 
-// Something that names targets one after the other.
-class IAITarget
+// What names a place or a target.
+class IAIWorldLocationHandle
 {
 public:
-    virtual ~IAITarget();                                                     // 00
-    virtual void            Slot01();                                         // 01
-    virtual void            Slot02();                                         // 02
-    virtual void            Slot03();                                         // 03
+    virtual ~IAIWorldLocationHandle();  // 00
+    virtual void Slot01();             // 01
+    virtual void Slot02();             // 02
+    virtual void Slot03();             // 03
+};
+
+// A place or a target in a package's data.
+class IPackageDataAIWorldLocationHandle : public IAIWorldLocationHandle, public IPackageData
+{
+};
+
+// Something that names targets one after the other. Partial view: the slots after 09 are left out.
+class IAITarget : public IPackageDataAIWorldLocationHandle
+{
+public:
     virtual ObjectRefHandle GetTargetHandle(AITargetContext& a_context) const;  // 04
     virtual void            Slot05();                                         // 05
     virtual void            Slot06();                                         // 06
@@ -129,7 +141,7 @@ public:
 };
 
 // A target in a package's data.
-class BGSPackageDataTarget : public IAITarget, public IPackageData
+class BGSPackageDataTarget : public IAITarget
 {
 };
 
@@ -159,7 +171,7 @@ public:
 };
 
 // What a running use weapon procedure remembers between steps.
-class BGSProcedureUseWeaponExecState : public IProcedureTreeExecState
+class BGSProcedureUseWeaponExecState : public BGSTypedItem<BGSProcedureUseWeaponExecState, IProcedureTreeExecState>
 {
 public:
     const IAIWorldLocation* pLocation;      // 08
@@ -172,7 +184,7 @@ static_assert(offsetof(BGSProcedureUseWeaponExecState, hAttackTarget) == 0x2C, "
 static_assert(sizeof(BGSProcedureUseWeaponExecState) == 0x40, "the size the creator allocates");
 
 // The package procedure that attacks a target from a place.
-class BGSProcedureUseWeapon : public BGSProcedureBase
+class BGSProcedureUseWeapon : public BGSProcedureTyped<BGSProcedureBase>
 {
 public:
     void InitExecState(BGSProcessContext& a_context) const override;  // 09, compared: 0x4913a0

@@ -18,7 +18,7 @@
 #include "../../declarations/BSTEventSink.h"
 #include "../../skyrim_shared/saveload/TESForm_148de0.h"
 
-// Partial views of the kinds of form that can be favourites: only the base chain is declared.
+// Partial views of the kinds of form that can be favourites: only the chain of first bases is declared.
 class TESObject : public TESForm
 {
 };
@@ -27,14 +27,17 @@ class TESBoundObject : public TESObject
 {
 };
 
+// Partial view: the bases after the first are left out, here and in the two classes below.
 class TESObjectWEAP : public TESBoundObject
 {
 };
 
+// Partial view.
 class MagicItem : public TESBoundObject
 {
 };
 
+// Partial view.
 class TESShout : public TESForm
 {
 };

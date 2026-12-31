@@ -12,7 +12,7 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1412a0000_d_f4_mbsintrusiverefcounted-bstarrayheap.cpp:154 resembles MessageBoxData::operator new (found by the origin check after drafting; not opened; nothing was adapted from it; CC0-1.0)
 // MessageBoxMenu, IMessageBoxCallback, OldMessageBoxCallback, MessageBoxData, IUIMessageData, TES, UIMessageQueue: EXE_RTTI
 // MessageBoxMenu::CreateMessage, MessageBoxMenu::Create, MessageBoxMenu::QueueMessage: CRASHLOGGER_PDB(59818@2026.10.24)
-// BSTArray::Add: from the included array header, labelled there
+// BSTArray::Add, IMenu: from the included headers, labelled there
 // BSIntrusiveRefCounted, IncRef, DecRef, _refCount, BSTSmartPointer, _ptr, a_rhs, a_message, IMessageBoxCallback::Run, IMessageBoxCallback::Message, IMessageBoxCallback::unk0C, a_msg, MessageBoxData::bodyText, MessageBoxData::buttonText, MessageBoxData::unk38, MessageBoxData::unk3C, MessageBoxData::callback, MessageBoxData::unk48, MessageBoxData::unk4C, MessageBoxData::unk4D, MessageBoxData::unk4E, MessageBoxData::unk4F, IUIMessageData::unk08, TES::unk138: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // MessageText9625f0, ButtonTexts9625f0, AddText, AddTexts, MessageBoxFunction, OldMessageBoxCallback::function, IUIMessageData::unk09, TES::unk137, held, old, a_function, a_size, a_text, a_first, a_rest, a_body, a_buttonTexts, a_callback, a_unk3, a_type, a_unk5, a_button, every global named after its address: GUESS(low)
 #pragma once
@@ -27,6 +27,7 @@
 #include "bscore/BSString_60b4f0.h"
 #include "bscore/BSTArray_3c39c0.h"
 #include "bscore/MemoryManager.h"
+#include "skyrim/interface/IMenu_945050.h"
 
 class UIMessageQueue;
 
@@ -223,8 +224,8 @@ public:
     bool         unk138;         // 138
 };
 
-// The menu that shows a message; only the functions that make one are declared.
-class MessageBoxMenu
+// The menu that shows a message. Partial view: only the functions that make one are declared.
+class MessageBoxMenu : public IMenu
 {
 public:
     static bool Create(const MessageText9625f0& a_text, const BSTSmartPointer<IMessageBoxCallback>& a_callback, bool a_unk3,
@@ -234,7 +235,7 @@ public:
     static bool QueueMessage(MessageBoxData* a_message);  // callee at 0x962a90
 };
 
-extern TES*            g_tes32303b8;                      // rva: 0x32303b8
-extern UIMessageQueue* g_messageQueue21a05c0;             // rva: 0x21a05c0
-extern std::uint32_t   g_queuedMessageCount3258418;       // rva: 0x3258418
+extern TES*            g_tes32303b8;                         // rva: 0x32303b8
+extern UIMessageQueue* g_uiMessageQueue21a05c0;              // rva: 0x21a05c0
+extern std::uint32_t   g_queuedMessageCount3258418;          // rva: 0x3258418
 extern bool            g_messageBoxTypeDisabled32583d8[31];  // rva: 0x32583d8

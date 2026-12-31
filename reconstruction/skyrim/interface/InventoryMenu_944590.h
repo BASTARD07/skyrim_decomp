@@ -13,6 +13,7 @@
 // PlaySound: CRASHLOGGER_PDB(59818@2026.10.24)
 // InventoryEntryData::GetSoulValue, InventoryEntryData::GetItemMaxCharge, InventoryEntryData::Function229a20, InventoryEntryData::GetFirstExtraList, ItemList::Function905370, ItemList::Function946260, InventoryMenu::Function944590, SoulGemCollector944590, found, a_visitor: GUESS(low); the first two as in the merged InventoryEntry228bc0.h and InventoryEntry2288c0.h
 // BSTEventSource, BSTEventSource::SendEvent, a_event, Character, BGSKeyword: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN
+// BSHandleRefObject: from the included header, labelled there
 // Event_9468f0: GUESS(low) STANDIN; as in the merged leaves/EventSourceSend_02.h
 // kReusableSoulGemKeyword: OBSERVED; the image describes this place in its list of default objects so; the community header has 216
 // GetEventSource946b30, Function421830, Function946fe0, GetReusableSoulGemKeyword: GUESS(low)
@@ -26,6 +27,7 @@
 #include "bscore/BSScrapArray.h"
 #include "skyrim/interface/FxDelegateArgs_94bb30.h"
 #include "skyrim/interface/IMenu.h"
+#include "skyrim_shared/refs/BSHandleRefObject.h"
 #include "skyrim_shared/world/BGSDefaultObjectManager.h"
 
 class BGSSoundDescriptorForm;
@@ -217,11 +219,11 @@ enum class ActorValue : std::int32_t
 };
 
 // Declared again: no merged header has both of the slots used here with these parameters. The other slots are
-// placeholders.
-class TESObjectREFR : public TESForm
+// placeholders. Partial view: the bases after the handle target are left out.
+class TESObjectREFR : public TESForm, public BSHandleRefObject
 {
 public:
-    InventoryChanges* GetInventoryChanges() const;  // callee at 0x22b2c0
+    InventoryChanges* GetInventoryChanges() const;  // callee at 0x22b2c0; the merged body has a FormType parameter it does not use
 
     virtual void Slot3B(); virtual void Slot3C(); virtual void Slot3D(); virtual void Slot3E(); virtual void Slot3F();
     virtual void Slot40(); virtual void Slot41(); virtual void Slot42(); virtual void Slot43(); virtual void Slot44();
@@ -248,6 +250,7 @@ public:
     virtual void Slot9D(); virtual void Slot9E(); virtual void Slot9F();
 };
 
+// Partial view: the bases after the reference are left out.
 class Actor : public TESObjectREFR
 {
 public:
@@ -281,6 +284,7 @@ class Character : public Actor
 {
 };
 
+// Partial view: the event sources and sinks after the character are left out.
 class PlayerCharacter : public Character
 {
 public:

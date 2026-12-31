@@ -20,7 +20,7 @@ inline bool MessageBoxMenu::Create(const MessageText9625f0& a_text, const BSTSma
 {
     AutoMemContext context(kMenuMemoryContext);
     bool           result = false;
-    if (!g_tes32303b8->unk137 && !g_tes32303b8->unk138 && g_messageQueue21a05c0 &&
+    if (!g_tes32303b8->unk137 && !g_tes32303b8->unk138 && g_uiMessageQueue21a05c0 &&
         (g_queuedMessageCount3258418 < kMaxQueued || a_type == kTypePastFullQueue) && a_type <= kLastType &&
         !g_messageBoxTypeDisabled32583d8[a_type]) {
         QueueMessage(new MessageBoxData(a_text, a_buttonTexts, a_callback, a_unk3, a_type, a_unk5));

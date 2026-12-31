@@ -1,13 +1,13 @@
-// Source exposure: mixed (community declarations; the image's run-time type information; CrashLogger PDB names; sibling game code through bscore/BSTArray_301750.h; the pinned image listing).
+// Source exposure: mixed (community declarations; the image's run-time type information; CrashLogger PDB names; sibling game code through bscore/BSTArray_301750.h and skyrim_shared/refs/BSHandleRefObject.h; the pinned image listing).
 // Code origin: drafted from the pinned image listing
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Actor::IsEquipped: CRASHLOGGER_PDB(59818@2026.10.24); the name of the Papyrus native
-// Actor, TESObjectREFR, BSScript::IVirtualMachine: EXE_RTTI STANDIN; partial views, only what the code uses is declared, and only the first base
+// Actor, TESObjectREFR, BSScript::IVirtualMachine: EXE_RTTI STANDIN; partial views, only what the code uses is declared
 // BGSListForm, forms, GetInventoryChanges, TraceStack, InventoryChanges, ExtraDataList, a_object, a_item, a_severity: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN
 // InventoryChanges::FindEntry234260, a_unk, a_leftHand: GUESS(low); as in bsscript/Actor_a03560.h
 // a_vm, a_stackId, a_self, a_text, kErrorSeverity, g_noItemText19955c8, Slot01: GUESS(low)
 // GetInventoryChanges: the call hands over no argument, as in bsscript/Actor_a03560.h; its merged unit declares a form type
-// BSTArray, TESForm, FormType: from the included headers, labelled there
+// BSTArray, TESForm, FormType, BSHandleRefObject: from the included headers, labelled there
 #pragma once
 
 #include <cstddef>
@@ -15,6 +15,7 @@
 
 #include "../bscore/BSTArray_301750.h"
 #include "../skyrim_shared/forms/TESForm.h"
+#include "../skyrim_shared/refs/BSHandleRefObject.h"
 
 class ExtraDataList;
 
@@ -50,14 +51,14 @@ public:
     ExtraDataList* FindEntry234260(TESForm* a_object, void* a_unk, bool a_leftHand);  // callee at 0x234260
 };
 
-// Partial view.
-class TESObjectREFR : public TESForm
+// Partial view: the bases after the handle target are left out.
+class TESObjectREFR : public TESForm, public BSHandleRefObject
 {
 public:
     InventoryChanges* GetInventoryChanges();  // callee at 0x22b2c0
 };
 
-// Partial view.
+// Partial view: the bases after the reference are left out.
 class Actor : public TESObjectREFR
 {
 public:

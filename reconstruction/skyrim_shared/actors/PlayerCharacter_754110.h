@@ -4,8 +4,8 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140ea0000_f_f4.cpp:157
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141dc0000_b_f4.cpp:53 resembles WorldLock (named by the merged bshavok/bhkWorld_109ae50.h; not opened while drafting; nothing was adapted from it; CC0-1.0)
-// hkReferencedObject, hkpWorld, ahkpWorld, hkpWorldObject, hkpEntity, hkpRigidBody, hkpAction, hkpUnaryAction, hkpMouseSpringAction, bhkRefObject, bhkSerializable, bhkAction, bhkUnaryAction, bhkMouseSpringAction, bhkWorld: STANDIN EXE_RTTI; partial views, the merged Havok headers use another NiPointer than the references here
-// ahkpWorld::userData, hkpUnaryAction::entity, hkpRigidBody::activate: CRASHLOGGER_PDB(59818@2026.10.24)
+// hkBaseObject, hkReferencedObject, hkpWorld, ahkpWorld, hkpWorldObject, hkpEntity, hkpRigidBody, hkpAction, hkpUnaryAction, hkpMouseSpringAction, bhkRefObject, bhkSerializable, bhkAction, bhkUnaryAction, bhkMouseSpringAction, bhkWorld: STANDIN EXE_RTTI; partial views, the merged Havok headers use another NiPointer than the references here
+// ahkpWorld::userData, hkpSimulationIsland, hkpAction::world, hkpAction::island, hkpAction::userData, hkpAction::name, hkpUnaryAction::entity, hkpRigidBody::activate: CRASHLOGGER_PDB(59818@2026.10.24)
 // hkpWorldObject::world, SetReferencedObject, AdjustRefCount, referencedObject, GetWorld1, GetWorld2, MoveToWorld, RemoveFromCurrentWorld, a_object, a_increment, a_world: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // LockForRead, UnlockForRead, LockForWrite, UnlockForWrite: SYMBOLS(tesv-2013-map)
 // WorldLock, WorldLock::world, WorldLock::mode, WorldLockMode, kRead, kWrite, kReleased, a_mode: GUESS(low); as in the merged bshavok/bhkRigidBody.h
@@ -25,15 +25,23 @@
 #include "skyrim_shared/refs/TESObjectREFR_194880.h"
 
 class bhkWorld;
+class hkpSimulationIsland;
 
 // The allocation context of the work on the grab springs.
 constexpr std::uint32_t kGrabSpringContext = 0x31;
 
-// Havok's counted object.
-class hkReferencedObject
+// The root of Havok's classes.
+class hkBaseObject
 {
 public:
-    virtual ~hkReferencedObject();  // 00
+    virtual ~hkBaseObject();  // 00
+};
+
+// Havok's counted object. Partial view: the slots after the destructor are left out.
+class hkReferencedObject : public hkBaseObject
+{
+public:
+    ~hkReferencedObject() override;  // 00
 
     std::uint64_t unk08;  // 08
 };
@@ -69,10 +77,14 @@ public:
     void activate();  // callee at 0xb4aff0
 };
 
+// Something that acts on the bodies of a world. Partial view: its slots are left out.
 class hkpAction : public hkReferencedObject
 {
 public:
-    std::uint64_t unk10[4];  // 10
+    hkpWorld*            world;     // 10
+    hkpSimulationIsland* island;    // 18
+    std::uint64_t        userData;  // 20
+    const char*          name;      // 28
 };
 static_assert(sizeof(hkpAction) == 0x30, "hkpAction size");
 
@@ -228,6 +240,7 @@ static_assert(offsetof(ScriptEventSourceHolder, grabReleaseEvent) == 0x580, "Scr
 
 ScriptEventSourceHolder* GetScriptEventSourceHolder();  // callee at 0x1da8f0
 
+// Partial view: the bases after the reference are counted in the gap.
 class Actor : public TESObjectREFR
 {
 public:
@@ -257,6 +270,7 @@ struct PlayerFlags
     bool         shouldUpdateCrosshair : 1;  // 4
 };
 
+// Partial view: the event bases after the character are counted in the gap.
 class PlayerCharacter : public Character
 {
 public:

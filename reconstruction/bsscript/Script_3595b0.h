@@ -29,6 +29,7 @@ using ObjectRefHandle = BSPointerHandle<TESObjectREFR>;
 extern const NiPoint3      g_zeroPoint331c458;      // data at 0x331c458
 extern const std::uint32_t g_invalidHandle219e55c;  // data at 0x219e55c
 
+// Partial view: the bases after the form are left out.
 class TESObjectCELL : public TESForm
 {
 public:
@@ -42,6 +43,7 @@ public:
 };
 static_assert(offsetof(TESObjectCELL, cellFlags) == 0x40, "TESObjectCELL::cellFlags offset");
 
+// Partial view: its bases are left out and only the call is declared.
 class TES
 {
 public:
@@ -57,7 +59,7 @@ public:
 class ExtraDataList
 {
 public:
-    ObjectRefHandle GetReferenceHandle() const;  // callee at 0x164c80
+    ObjectRefHandle GetReferenceHandle() const;  // callee at 0x164c80; the merged unit of that address writes the returned handle through a pointer
 
     void*         data;       // 00
     void*         presence;   // 08
@@ -72,6 +74,7 @@ struct OBJ_REFR
     NiPoint3        location;         // 14
 };
 
+// Partial view: the bases after the handle target are part of unk30.
 class TESObjectREFR : public TESForm, public BSHandleRefObject
 {
 public:
@@ -171,7 +174,7 @@ public:
     virtual void Slot98();  // 98
     virtual bool IsDead(bool a_notEssential = true) const;  // 99
 
-    InventoryChanges* GetInventoryChanges() const;                    // callee at 0x22b2c0
+    InventoryChanges* GetInventoryChanges() const;                    // callee at 0x22b2c0; the merged body has a FormType parameter it does not use
     TESWorldSpace*    GetWorldSpace() const;                          // callee at 0x2f3e00
     void              SetPosition(const NiPoint3& a_position);        // callee at 0x2f0ef0
     void              SetRotation(const NiPoint3& a_angle);           // callee at 0x2f0c30
@@ -199,6 +202,7 @@ static_assert(offsetof(TESObjectREFR, parentCell) == 0x60, "TESObjectREFR::paren
 static_assert(offsetof(TESObjectREFR, extraList) == 0x70, "TESObjectREFR::extraList offset");
 static_assert(sizeof(TESObjectREFR) == 0xA0, "TESObjectREFR size");
 
+// Partial view: the bases after the reference are left out.
 class Actor : public TESObjectREFR
 {
 public:
@@ -228,6 +232,7 @@ class Character : public Actor
 {
 };
 
+// Partial view: the event sources and sinks after the character are left out.
 class PlayerCharacter : public Character
 {
 public:
@@ -238,7 +243,7 @@ public:
 extern NiPointer<PlayerCharacter> g_player3230778;  // data at 0x3230778
 extern TES*                       g_tes32303b8;     // data at 0x32303b8
 
-void UpdateCollisionObject106b550(NiAVObject* a_object, bool a_arg);  // callee at 0x106b550
+void UpdateCollisionObject106b550(NiAVObject* a_object, bool a_arg);  // callee at 0x106b550; BSFadeNode::UpdateCollisionObject in the merged unit of that address, a name of a class this object need not have
 
 class Script : public TESForm
 {
