@@ -32,7 +32,7 @@
 
 #include <cstddef>
 #include <cstdint>
-#include <xmmintrin.h>
+#include <intrin.h>
 
 #include "gamebryo/nimain/NiPoint3_f23b90.h"
 #include "gamebryo/nimain/NiRefObject_435d30.h"
