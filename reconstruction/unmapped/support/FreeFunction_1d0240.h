@@ -11,7 +11,7 @@
 // AutoMemContext, HashKey: from bscore/AutoMemContext.h and bscore/BSTHashMap4b6800.h, labelled there
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1412f0000_3_f4.cpp:544
 // FormID, ScatterEntry1e3350, pTable, pSentinel, uiSize, uiFree, pNext, key, value: from skyrim_shared/forms/TESForm_1e3350.h, labelled there
-// ReleaseTempIDs_1d0240, TempIDEntry_1d0240, Begin, End, Owner, owner, file, table, context, position, hash, first, current, limit: GUESS(low)
+// ReleaseTempIDs_1d0240, TempIDEntry_1d0240, Begin, End, GetAt_1d0240, owner, stored, file, table, context, position, hash, first, current, limit: GUESS(low)
 // FirstUsed, Remove, entry, end, following, victim, previous, found: GUESS(low)
 #pragma once
 
@@ -57,16 +57,6 @@ struct TempIDIterator_1d0240
     static TempIDEntry_1d0240* End(const TempIDTable1cf4c0& table)
     {
         return table.pTable ? table.pTable + table.uiSize : nullptr;
-    }
-
-    // A cursor for a table without storage has no owner.
-    TESFile* Owner() const
-    {
-        TESFile* owner = nullptr;
-        if (entry) {
-            owner = entry->value;
-        }
-        return owner;
     }
 
     // Moves on to the next occupied slot.
@@ -115,5 +105,13 @@ struct TempIDIterator_1d0240
     TempIDEntry_1d0240* entry;
     TempIDEntry_1d0240* end;
 };
+
+// Copies the file stored at a position. Without an entry nothing is copied, as in GetAt of bscore/BSTHashMap_3dad50.h.
+inline void GetAt_1d0240(const TempIDEntry_1d0240* stored, TESFile*& owner)
+{
+    if (stored) {
+        owner = stored->value;
+    }
+}
 
 void ReleaseTempIDs_1d0240(TESFile* file);  // compared: 0x1d0240

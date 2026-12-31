@@ -4,6 +4,9 @@
 // HeapBlock, begin, end, capacityEnd, Size, Clear, InlineText, Append, Get, heap, length, inlineText, FixedText, Set, unk00, text, HeaderName, HeaderValue, RequestBody, unk1020, gText1af2148, MakeAgentText: GUESS(low) STANDIN; gText1af2148 is not yet defined in this repository
 // ServiceRequestBase, ServiceRequest, Response, GetUnk23038, SetUnk23038, GetResponseText, SetResponseText, GetResponseUnk78, SetResponseUnk78, GetBody, GetBodyLength, GetBody2, GetBodyLength2, GetUnk3B8, Unk_02, Unk_03, Unk_04, Unk_0D, Unk_0F, AddHeader, AddAgentHeader, unk00008, unk003B8, unk01378, body, response, release, unk23038, unk078: GUESS(low) STANDIN; partial views
 // gGlobalAllocFn, gGlobalFreeFn, RecordUpdates, CountWideCharacters_128ebf0, NullCheckedLogForwarders, Wrap1328a50: GUESS(low) STANDIN; declared in the included headers
+// SetHeader, SetBody, HideRequestList, HideRequestValue, HideResponseList, HideResponseValue: GUESS(low)
+// a_name, a_value, a_headers, a_host, a_port, a_path, a_method, a_flag1, a_flag2, a_flag3, a_field: GUESS(low)
+// HeaderList13772d0: from HeaderList13772d0.h, labelled there
 #pragma once
 
 #include <cstddef>
@@ -120,10 +123,13 @@ extern const wchar_t gText1af2148[];
 // guess: returns the value of that header.
 HeaderValue MakeAgentText();
 
+class HeaderList13772d0;
+
 // The part that every request has. Only the functions and members that the requests use are named.
 class ServiceRequestBase
 {
 public:
+    ServiceRequestBase(const char* a_host, std::uint16_t a_port, const char* a_path, std::uint32_t a_method, bool a_flag1, bool a_flag2, bool a_flag3);  // external: 0x13d3800
     virtual ~ServiceRequestBase();                                      // 00
     virtual std::uint64_t  GetUnk23038() const;                         // 01
     virtual void           Unk_02();                                    // 02
@@ -143,6 +149,12 @@ public:
     virtual void           SetUnk23038(std::uint64_t a_value);          // 10
 
     void AddHeader(const HeaderName& a_name, const HeaderValue& a_value);
+    void SetHeader(const wchar_t* a_name, const wchar_t* const& a_value);  // external: 0x1349740
+    void SetBody(const HeaderList13772d0& a_headers);                      // external: 0x13d3d60
+    void HideRequestList(const char* a_field);    // external: 0x13d41d0
+    void HideRequestValue(const char* a_field);   // external: 0x13d4330
+    void HideResponseList(const char* a_field);   // external: 0x13d4490
+    void HideResponseValue(const char* a_field);  // external: 0x13d45f0
 
     std::uint8_t               unk00008[0x3B0];    // 00008
     InlineText<wchar_t, 0x7D0> unk003B8;           // 003B8
