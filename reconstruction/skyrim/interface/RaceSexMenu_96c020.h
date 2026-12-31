@@ -13,14 +13,18 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140260000_4_o2.cpp:439 resembles NiPointer::operator= (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_140b1f0d0.cpp:45 resembles NiPointer::operator= (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140130000_8_o2.cpp:136 resembles NiPointer::operator= (not opened while drafting; nothing was adapted from it; CC0-1.0)
+// Declarations derived from powerof3/CommonLibSSE are GPL-3.0 (its licence).
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// RaceSexMenu, PlayerCharacter, TESNPC, BGSHeadPart, NiRTTI, NiObject, NiAVObject, BSGeometry, BSTriShape, BSFaceGenNiNode, NiSourceTexture, BSShaderMaterial, BSLightingShaderMaterialFacegen, BSTextureSet, BGSTextureSet: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// NiRefObject, NiPointer, NiSourceTexture, NiRefObject::IncRefCount, NiRefObject::DecRefCount, NiRefObject::DeleteThis, NiPointer::NiPointer, NiPointer::~NiPointer, NiPointer::operator=: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// PlayerCharacter::GetFaceNodeSkinned, BGSHeadPart::type, BGSHeadPart::formEditorID, BGSHeadPart::HeadPartType, HeadPartType::kFace, BSShaderProperty::material, BSLightingShaderMaterialFacegen::tintTexture, BSShaderMaterial::diffuseTexture, NiObject::GetRTTI, NiObject::AsTriShape: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// SPDX-License-Identifier: GPL-3.0-or-later (powerof3/CommonLibSSE declarations; full text: licenses/CommonLibSSE-GPL-3.0.txt)
+// RaceSexMenu, PlayerCharacter, TESNPC, BGSHeadPart, NiRTTI, NiObject, NiAVObject, BSGeometry, BSTriShape, BSFaceGenNiNode, NiSourceTexture, BSShaderProperty, BSShaderMaterial, BSLightingShaderMaterialFacegen, BSTextureSet, BGSTextureSet: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// NiRefObject, NiPointer, NiRefObject::IncRefCount, NiRefObject::DecRefCount, NiRefObject::DeleteThis, NiPointer::NiPointer, NiPointer::~NiPointer, NiPointer::operator=: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// PlayerCharacter::GetFaceNodeSkinned, BGSHeadPart::type, BGSHeadPart::formEditorID, BGSHeadPart::HeadPartType, HeadPartType::kFace, BSShaderProperty::material, BSLightingShaderMaterialFacegen::tintTexture, BSLightingShaderMaterialBase::diffuseTexture, NiObject::GetRTTI, NiObject::AsTriShape: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// BSGeometry::shaderProperty: COMMUNITY(powerof3/CommonLibSSE@654e55f, GPL-3.0); declared there as a NiPointer at offset 128, a raw pointer here
 // BSLightingShaderMaterialFacegen::OnLoadTextureSet: CRASHLOGGER_PDB(59818@2026.10.24)
 // TESNPC::GenerateFlattenedHeadPartArray: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // PlayerCharacter::GetActorBase: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// RaceSexMenu::Function96c020, NiAVObject::GetBoneFromName, BSTriShape::shaderProperty, BSLightingShaderProperty, BSLightingShaderProperty::ValidateGeometryFlags, BSLightingShaderProperty::InitializeShader, BGSTextureSet::Function32d700, g_player3230778, g_lightingShaderRtti33d49d8, a_searchAll, a_textureSet, unk*: GUESS(low)
+// NiAVObject::GetBoneFromName: COMMUNITY(meh321/AddressLibraryDatabase@0379cb6, permission)
+// RaceSexMenu::Function96c020, BSLightingShaderProperty, BSLightingShaderProperty::ValidateGeometryFlags, BSLightingShaderProperty::InitializeShader, BGSTextureSet::Function32d700, g_player3230778, g_lightingShaderRtti33d49d8, a_searchAll, a_textureSet, unk*: GUESS(low)
 // a_name: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 #pragma once
 
@@ -43,12 +47,14 @@ public:
     virtual ~NiRefObject();     // 00
     virtual void DeleteThis();  // 01
 
-    void IncRefCount() noexcept
+    // Increases the reference count atomically.
+    void IncRefCount()
     {
         // Reference counts are updated atomically across engine threads.
         _InterlockedIncrement(reinterpret_cast<volatile long*>(&_refCount));
     }
 
+    // Decreases the reference count and deletes the object when it reaches zero.
     void DecRefCount()
     {
         // Reference counts are updated atomically across engine threads.
@@ -68,9 +74,8 @@ template <class T>
 class NiPointer
 {
 public:
-    NiPointer() : _ptr(nullptr) {}
-
-    NiPointer(T* a_ptr) noexcept
+    // Stores a pointer and takes a reference when it is not null.
+    NiPointer(T* a_ptr)
     {
         if (a_ptr) {
             a_ptr->IncRefCount();
@@ -78,8 +83,10 @@ public:
         _ptr = a_ptr;
     }
 
+    // Copies a smart pointer, taking another reference.
     NiPointer(const NiPointer& a_rhs) : NiPointer(a_rhs._ptr) {}
 
+    // Releases the held reference and deletes the object when it reaches zero.
     ~NiPointer()
     {
         if (_ptr) {
@@ -87,8 +94,10 @@ public:
         }
     }
 
+    // Copies another smart pointer.
     NiPointer& operator=(const NiPointer& a_rhs) { return *this = a_rhs._ptr; }
 
+    // Replaces the held pointer and releases the old reference.
     NiPointer& operator=(T* a_rhs)
     {
         if (_ptr != a_rhs) {
@@ -104,6 +113,7 @@ public:
         return *this;
     }
 
+    // Clears the pointer and releases its reference.
     NiPointer& operator=(decltype(nullptr))
     {
         T* old = _ptr;
@@ -189,8 +199,8 @@ public:
 class BSGeometry : public NiAVObject
 {
 public:
-    std::uint8_t             unk010[0x118];   // 010
-    BSLightingShaderProperty* shaderProperty;  // 128
+    std::uint8_t      unk010[0x118];   // 010
+    BSShaderProperty* shaderProperty;  // 128
 };
 static_assert(offsetof(BSGeometry, shaderProperty) == 0x128, "shaderProperty offset");
 
