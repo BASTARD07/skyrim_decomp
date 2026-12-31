@@ -1,5 +1,6 @@
 // Source exposure: mixed (CrashLogger PDB names; the pinned image listing, community declarations).
 // Code origin: original reconstruction from the pinned image listing; names as labelled below
+// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // SendTrespassAlarm: CRASHLOGGER_PDB(59818@2026.10.24)
 // AlarmTarget: STANDIN GUESS(low)
 // AlarmTarget::Function683c70, Helper344ca0: GUESS(low)
@@ -8,8 +9,8 @@
 // Actor: STANDIN CRASHLOGGER_PDB(59818@2026.10.24); the name this unit was drafted with; declared in the included skyrim_shared/actors/Actor_6d32c0.h, which names its own source
 // TESObjectREFR::formType: CRASHLOGGER_PDB(59818@2026.10.24); the name this unit was drafted with; inherited from TESForm in the included skyrim_shared/forms/TESForm.h, which names its own source
 // Actor::criticalStage, Actor::currentProcess: CRASHLOGGER_PDB(59818@2026.10.24); the names this unit was drafted with; declared in the included skyrim_shared/actors/Actor_6d32c0.h, which names its own source
-// Actor::boolFlags: from skyrim_shared/actors/Actor_6d32c0.h, labelled there
-// TESObjectREFR::data, OBJ_REFR::objectReference: from skyrim_shared/refs/TESObjectREFR_2e6f30.h, labelled there
+// Actor::boolFlags: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through skyrim_shared/actors/Actor_6d32c0.h
+// TESObjectREFR::data, OBJ_REFR::objectReference: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through skyrim_shared/refs/TESObjectREFR_2e6f30.h
 #pragma once
 
 #include "../../skyrim_shared/actors/Actor_6d32c0.h"

@@ -7,7 +7,7 @@
 // BSTSmartPointer, ActorMover::actor, _ptr: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // ActorMover::Function78fca0, MovementControllerNPC::QueryInterface, MovementControllerNPC::AddReference, MovementControllerNPC::Release, MovementControllerNPC::references, MovementNotifyTarget3350980, MovementNotifyTarget3350980::Query01, MovementInterfaceKey, g_movementInterfaceKey3350980, controller, UnkNN, unk*: GUESS(low)
 // Actor: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) EXE_RTTI; through skyrim_shared/actors/Actor_6d32c0.h
-// Actor::QMovementControllerNPC: from skyrim_shared/actors/Actor_6d32c0.h, labelled there
+// Actor::QMovementControllerNPC: GUESS(low); through skyrim_shared/actors/Actor_6d32c0.h
 #pragma once
 
 #include "Actor_6d32c0.h"

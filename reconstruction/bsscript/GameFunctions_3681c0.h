@@ -13,7 +13,8 @@
 // TESForm, FormType::ActorCharacter, TESForm::formType, FormType: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through skyrim_shared/forms/TESForm.h
 // TESObjectREFR: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) EXE_RTTI; through skyrim_shared/refs/TESObjectREFR_2e6f30.h
 // Actor: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) EXE_RTTI; through skyrim_shared/actors/Actor_6d32c0.h
-// CanPayCrimeGold, Actor33cae0: from unmapped/support/FreeFunction_33cae0.h, labelled there
+// CanPayCrimeGold: CRASHLOGGER_PDB(59818@2026.10.24); through unmapped/support/FreeFunction_33cae0.h
+// Actor33cae0: STANDIN GUESS(low); through unmapped/support/FreeFunction_33cae0.h
 #pragma once
 
 #include "../skyrim_shared/actors/Actor_6d32c0.h"

@@ -1,5 +1,6 @@
 // Source exposure: mixed (CrashLogger PDB names and layouts; the pinned image listing, community declarations).
 // Code origin: original reconstruction from the pinned image listing; names as labelled below
+// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // GetCrimeGoldNonviolent: CRASHLOGGER_PDB(59818@2026.10.24)
 // GoldSource: STANDIN GUESS(low)
 // GoldSource::Slot000, GoldSource::Slot001, GoldSource::Slot002, GoldSource::Slot003, GoldSource::Slot004, GoldSource::Slot005, GoldSource::Slot006: GUESS(low)
@@ -51,8 +52,9 @@
 // Actor: STANDIN CRASHLOGGER_PDB(59818@2026.10.24); the name this unit was drafted with; declared in the included skyrim_shared/actors/Actor_6d32c0.h, which names its own source
 // TESObjectREFR::formType: CRASHLOGGER_PDB(59818@2026.10.24); the name this unit was drafted with; inherited from TESForm in the included skyrim_shared/forms/TESForm.h, which names its own source
 // Actor::criticalStage, Actor::currentProcess: CRASHLOGGER_PDB(59818@2026.10.24); the names this unit was drafted with; declared in the included skyrim_shared/actors/Actor_6d32c0.h, which names its own source
-// Actor::boolFlags, Actor::GetCrimeFaction: from skyrim_shared/actors/Actor_6d32c0.h, labelled there
-// FormType, FormType::ActorCharacter: from skyrim_shared/forms/TESForm.h, labelled there
+// Actor::boolFlags: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through skyrim_shared/actors/Actor_6d32c0.h
+// Actor::GetCrimeFaction: CRASHLOGGER_PDB(59818@2026.10.24); through skyrim_shared/actors/Actor_6d32c0.h
+// FormType, FormType::ActorCharacter: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through skyrim_shared/forms/TESForm.h
 #pragma once
 
 #include "../../skyrim_shared/actors/Actor_6d32c0.h"

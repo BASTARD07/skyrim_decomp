@@ -7,8 +7,9 @@
 // HandleOrPtr_560e30::handle, HandleOrPtr_560e30::ptr, ActorLookup_560e30::ref, ActorLookup_560e30::raw: GUESS(low)
 // TESForm: STANDIN EXE_RTTI; the name this unit was drafted with; declared in the included skyrim_shared/forms/TESForm.h, which names its own source
 // Actor: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) EXE_RTTI; through skyrim_shared/actors/Actor_6d32c0.h
-// BSHandleRefObject: from skyrim_shared/refs/BSHandleRefObject.h, labelled there
-// NiPointer, BSPointerHandle, BSPointerHandleManagerInterface, BSPointerHandleSmartPointer: from skyrim_shared/refs/BSPointerHandleLookup.h, labelled there
+// BSHandleRefObject: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through skyrim_shared/refs/BSHandleRefObject.h
+// NiPointer, BSPointerHandle, BSPointerHandleManagerInterface: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through skyrim_shared/refs/BSPointerHandleLookup.h
+// BSPointerHandleSmartPointer: STANDIN SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); through skyrim_shared/refs/BSPointerHandleLookup.h
 #pragma once
 
 #include "../../skyrim_shared/actors/Actor_6d32c0.h"

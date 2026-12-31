@@ -12,8 +12,9 @@
 // TESObjectREFR: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) EXE_RTTI; through skyrim_shared/refs/TESObjectREFR_2e6f30.h
 // TESObjectREFR::GetCurrentScene: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through skyrim_shared/refs/TESObjectREFR_2e6f30.h
 // Actor: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) EXE_RTTI; through skyrim_shared/actors/Actor_6d32c0.h
-// ConsoleLog, ConsoleLog::Function90f1b0: from skyrim/interface/ConsoleLog_90f1b0.h, labelled there
-// Script_tls_0x600, g_31dfb70: from skyrim_shared/conditions/Script.h, labelled there
+// ConsoleLog, ConsoleLog::Function90f1b0: GUESS(low); through skyrim/interface/ConsoleLog_90f1b0.h
+// Script_tls_0x600: STANDIN GUESS(low); through skyrim_shared/conditions/Script.h
+// g_31dfb70: GUESS(low); through skyrim_shared/conditions/Script.h
 #pragma once
 
 #include "../actors/Actor_6d32c0.h"

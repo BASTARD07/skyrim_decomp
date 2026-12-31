@@ -1,11 +1,11 @@
 // Source exposure: mixed (CrashLogger PDB names and the contributor-owned pack, community declarations).
 // Code origin: original reconstruction written from the pinned image listing; names from CrashLogger PDB as labelled.
-// SPDX-License-Identifier: CC0-1.0
+// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // WeaponEnchantmentController, WeaponEnchantmentController::GetParticleAttachExtent, AIProcess, AIProcess::GetCurrentWeapon, NiAVObject: CRASHLOGGER_PDB(59818@2026.10.24)
 // WeaponEnchantmentController::Slot00 to WeaponEnchantmentController::Slot0E, WeaponEnchantmentController::GetAttachRoot, WeaponEnchantmentController::caster, WeaponEnchantmentController::target, WeaponEnchantmentController::unk18, MagicCaster, MagicCaster::Slot00 to MagicCaster::Slot14, MagicCaster::GetCastingSource, InventoryEntryData, InventoryEntryData::object, NiUpdateData, NiUpdateData::time, NiUpdateData::flags, NiAVObject::Functionee0930, NiAVObject::unk00, NiAVObject::worldTranslate, NiAVObject::unkAC, NiAVObject::worldBoundCenter, NiAVObject::worldBoundRadius, a_leftHand, a_data: GUESS(low)
 // Actor, Actor::currentProcess: CRASHLOGGER_PDB(59818@2026.10.24); the names this unit was drafted with; declared in the included skyrim_shared/actors/Actor_6d32c0.h, which names its own source
 // TESForm, TESForm::formType: GUESS(low); the names this unit was drafted with; declared in the included skyrim_shared/forms/TESForm.h, which names its own source
-// FormType, FormType::Weapon: from skyrim_shared/forms/TESForm.h, labelled there
+// FormType, FormType::Weapon: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through skyrim_shared/forms/TESForm.h
 #pragma once
 
 #include "../../skyrim_shared/actors/Actor_6d32c0.h"

@@ -5,7 +5,7 @@
 // BGSScene, BGSSceneAction, TESQuest, ObjectRefHandle: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // scene, actor, parentQuest, actorId, flags, nativeHandle, GetAliasHandle, GetType, ApplyToActor, unknown00, unknown0C, unknown10: GUESS(low)
 // Actor: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) EXE_RTTI; through skyrim_shared/actors/Actor_6d32c0.h
-// BSPointerHandle::handle: from skyrim_shared/refs/BSPointerHandleLookup.h, labelled there
+// BSPointerHandle::handle: STANDIN GUESS(low); through skyrim_shared/refs/BSPointerHandleLookup.h
 #pragma once
 
 #include "../../skyrim_shared/actors/Actor_6d32c0.h"

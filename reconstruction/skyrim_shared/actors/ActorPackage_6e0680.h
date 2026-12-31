@@ -13,10 +13,12 @@
 // TESObjectREFR: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) EXE_RTTI; through skyrim_shared/refs/TESObjectREFR_2e6f30.h
 // TESForm, TESForm::formID, TESForm::SaveGame: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through skyrim_shared/forms/TESForm.h
 // Actor: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) EXE_RTTI; through skyrim_shared/actors/Actor_6d32c0.h
-// BGSSaveGameBuffer: from skyrim_shared/saveload/BGSSaveGameBuffer.h, labelled there
-// TESDataHandler, dataHandler: from skyrim/controls/TESDataHandler.h, labelled there
-// BSPointerHandle, HandleManager17ebe0: from skyrim_shared/refs/BSPointerHandleLookup.h, labelled there
-// BSHandleRefObject: from skyrim_shared/refs/BSHandleRefObject.h, labelled there
+// BGSSaveGameBuffer: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) EXE_RTTI; through skyrim_shared/saveload/BGSSaveGameBuffer.h
+// TESDataHandler: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through skyrim/controls/TESDataHandler.h
+// dataHandler: GUESS(low); through skyrim/controls/TESDataHandler.h
+// BSPointerHandle: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through skyrim_shared/refs/BSPointerHandleLookup.h
+// HandleManager17ebe0: STANDIN GUESS(low); through skyrim_shared/refs/BSPointerHandleLookup.h
+// BSHandleRefObject: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through skyrim_shared/refs/BSHandleRefObject.h
 #pragma once
 
 #include "Actor_6d32c0.h"

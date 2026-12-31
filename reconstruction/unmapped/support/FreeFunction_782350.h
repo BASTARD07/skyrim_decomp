@@ -11,7 +11,7 @@
 // TESObjectREFR: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) EXE_RTTI; through skyrim_shared/refs/TESObjectREFR_2e6f30.h
 // Actor::SetAngryWithPlayerFlag: GUESS(low); through skyrim_shared/actors/Actor_6d32c0.h
 // Actor: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) EXE_RTTI; through skyrim_shared/actors/Actor_6d32c0.h
-// FormType::ActorCharacter: from skyrim_shared/forms/TESForm.h, labelled there
+// FormType::ActorCharacter: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through skyrim_shared/forms/TESForm.h
 #pragma once
 
 #include "../../skyrim_shared/actors/Actor_6d32c0.h"

@@ -8,7 +8,8 @@
 // AITimeStamp::timeStamp, BSTArray::unk0C, BSTArray::unk14, CombatTarget::unk0C, CombatTarget::unk90, CombatTarget::IsLost, CombatTarget::GetDetectLevel: GUESS(low); 0x687400 returns the handle through its second argument
 // Actor: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) EXE_RTTI; through skyrim_shared/actors/Actor_6d32c0.h
 // Actor::GetHandle: GUESS(low); through skyrim_shared/actors/Actor_6d32c0.h
-// BSPointerHandle, BSPointerHandle::handle: from skyrim_shared/refs/BSPointerHandleLookup.h, labelled there
+// BSPointerHandle: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through skyrim_shared/refs/BSPointerHandleLookup.h
+// BSPointerHandle::handle: STANDIN GUESS(low); through skyrim_shared/refs/BSPointerHandleLookup.h
 #pragma once
 
 #include "../../../skyrim_shared/actors/Actor_6d32c0.h"

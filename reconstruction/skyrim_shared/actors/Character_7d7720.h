@@ -6,7 +6,7 @@
 // BSIntrusiveRefCounted, BSIntrusiveRefCounted::IncRef, BSIntrusiveRefCounted::DecRef, BSIntrusiveRefCounted::_refCount: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // Character::QueryMovementInterface7d7720, MovementControllerNPC::QueryInterface7d7720, MovementInterface7d7720, MovementInterfaceId7d7720, g_movementInterfaceId324f0b0, Slot01, Slot02: GUESS(low)
 // Actor: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) EXE_RTTI; through skyrim_shared/actors/Actor_6d32c0.h
-// Actor::QMovementControllerNPC: from skyrim_shared/actors/Actor_6d32c0.h, labelled there
+// Actor::QMovementControllerNPC: GUESS(low); through skyrim_shared/actors/Actor_6d32c0.h
 #pragma once
 
 #include "Actor_6d32c0.h"

@@ -6,8 +6,9 @@
 // Entry7dc630, Entry7dc630::unk00, Entry7dc630::actor, Entry7dc630::unk1C, GetEntry7dc630, Function7dc630, Function7dc760, a_holder, a_index, a_actor, handle, found: GUESS(low)
 // Actor: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) EXE_RTTI; through skyrim_shared/actors/Actor_6d32c0.h
 // Actor::GetHandle: GUESS(low); through skyrim_shared/actors/Actor_6d32c0.h
-// SmallArrayHolder7dbdc0, SmallArrayHolder7dbdc0::array, SmallArrayAllocator7dbdc0::Storage: from unmapped/support/SmallArrayHolder7dbdc0_7dbdc0.h, labelled there
-// BSPointerHandle, BSPointerHandle::handle: from skyrim_shared/refs/BSPointerHandleLookup.h, labelled there
+// SmallArrayHolder7dbdc0, SmallArrayHolder7dbdc0::array, SmallArrayAllocator7dbdc0::Storage: GUESS(low); through unmapped/support/SmallArrayHolder7dbdc0_7dbdc0.h
+// BSPointerHandle: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through skyrim_shared/refs/BSPointerHandleLookup.h
+// BSPointerHandle::handle: STANDIN GUESS(low); through skyrim_shared/refs/BSPointerHandleLookup.h
 #pragma once
 
 #include "../../skyrim_shared/actors/Actor_6d32c0.h"

@@ -10,8 +10,8 @@
 // CombatBehaviorTree::root: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // BSFixedString: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through bscore/BSFixedString.h
 // Actor: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) EXE_RTTI; through skyrim_shared/actors/Actor_6d32c0.h
-// BSPointerHandle, BSPointerHandleManagerInterface, NiPointer: from skyrim_shared/refs/BSPointerHandleLookup.h, labelled there
-// BSHandleRefObject: from skyrim_shared/refs/BSHandleRefObject.h, labelled there
+// BSPointerHandle, BSPointerHandleManagerInterface, NiPointer: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through skyrim_shared/refs/BSPointerHandleLookup.h
+// BSHandleRefObject: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through skyrim_shared/refs/BSHandleRefObject.h
 #pragma once
 
 #include "../../../skyrim_shared/actors/Actor_6d32c0.h"

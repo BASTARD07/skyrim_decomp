@@ -13,8 +13,8 @@
 // Actor: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) EXE_RTTI; through skyrim_shared/actors/Actor_6d32c0.h
 // IMovementInterface: EXE_RTTI; through skyrim/ai/movement/IMovementState_122cb80.h
 // TESForm::LookupFormById: CRASHLOGGER_PDB(59818@2026.10.24); through skyrim_shared/forms/TESForm.h
-// BSTArrayAllocator, BSTArraySize: from bscore/IOManager.h, labelled there
-// FormType::ActorCharacter: from skyrim_shared/forms/TESForm.h, labelled there
+// BSTArrayAllocator, BSTArraySize: STANDIN GUESS(low); through bscore/IOManager.h
+// FormType::ActorCharacter: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through skyrim_shared/forms/TESForm.h
 #pragma once
 
 #include "../../../skyrim_shared/actors/Actor_6d32c0.h"

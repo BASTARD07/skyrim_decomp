@@ -5,7 +5,8 @@
 // fCombatStrafeDistanceMin, fCombatStrafeDistanceMax, fCombatStrafeMinDistanceRadiusMult: OBSERVED; the names of the settings in the image
 // Actor: STANDIN GUESS(low); the name this unit was drafted with; declared in the included skyrim_shared/actors/Actor_6d32c0.h, which names its own source
 // Actor::GetBoundRadius: CRASHLOGGER_PDB(59818@2026.10.24); through skyrim_shared/actors/Actor_6d32c0.h
-// Setting, GetFloat: from skyrim/ai/combat/Setting.h, labelled there
+// Setting: STANDIN EXE_RTTI; through skyrim/ai/combat/Setting.h
+// GetFloat: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through skyrim/ai/combat/Setting.h
 // Generator_ce4400, Functionce44e0: from unmapped/support/FreeFunction_1b53a0.h, labelled there
 #pragma once
 

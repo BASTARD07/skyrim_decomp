@@ -1,6 +1,6 @@
 // Source exposure: mixed (the listing of the pinned image; names from the sibling declarations used by the adapted body, community declarations, RTTI, CrashLogger PDB names and layout).
 // Code origin: member names and the stream interface adapted from the sibling; offsets and slots read from the listing
-// SPDX-License-Identifier: CC0-1.0
+// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Sibling source: fo4-private@1b765c70 src/Game/AI/Movement/MovementPlannerAgentWarp.cpp:110
 // MovementPlannerAgentWarp, MovementPlannerAgentWarp::SaveGame: EXE_RTTI SIBLING(fo4-private@1b765c70, author-permission)
 // MovementPlannerAgentWarp::LastFailureLocation, WarpLocation, fWarpTimer, pActor, eState, uiPathFailureCount, BSPathingLocation, BSPathingLocation::Write, BSPathingStreamWrite, BSPathingStreamWrite::DoWrite, BSPathingStreamWrite::DoWriteNumericID: SIBLING(fo4-private@1b765c70, author-permission)
@@ -9,7 +9,7 @@
 // BSPathingLocation::location, navMeshInfo, navMeshInfoArray, pathingCell, triangle, flags, clientData, BSNavmeshInfo, BSPathingCell, BSTArray: CRASHLOGGER_PDB(59818@2026.10.24); the layout in skyrim_shared/pathfinding/BSPathingLocation.h
 // BSPathingLocation::unk0C, unk2C: GUESS(low)
 // NiPoint3: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); through gamebryo/nimain/NiPoint3_f23b90.h
-// TESForm::formID: from skyrim_shared/forms/TESForm.h, labelled there
+// TESForm::formID: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through skyrim_shared/forms/TESForm.h
 #pragma once
 
 #include "../../../skyrim_shared/actors/Actor_6d32c0.h"

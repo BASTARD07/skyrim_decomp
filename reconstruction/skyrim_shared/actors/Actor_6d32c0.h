@@ -1,6 +1,6 @@
 // Source exposure: mixed (community declarations, CrashLogger PDB names, sibling and symbol names, run-time type information and pinned image observations from the reconstructed units).
 // Code origin: The state fields follow ActorState_785fe0.h. The remaining declarations combine the reconstructed actor units.
-// Adapted bodies: GetLifeState and GetFlyState follow CommonLibSSE-NG@b93280e include/RE/A/ActorState.h (MIT) via TESObjectREFR_2f60c0.h and Actor_744320.h. IsGuard follows the flag test in Actor_3308c0.h.
+// Adapted bodies: GetLifeState and GetFlyState follow CommonLibSSE-NG@b93280e include/RE/A/ActorState.h (MIT) via TESObjectREFR_2f60c0.h and Actor_744320.h.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Callee names from meh321/AddressLibraryDatabase 0379cb6 used with the author's permission as reported by the maintainer.
 // Actor: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) EXE_RTTI
@@ -29,7 +29,7 @@
 // ACTOR_LIFE_STATE, ATTACK_STATE_ENUM, FLY_STATE, KNOCK_STATE_ENUM, SIT_SLEEP_STATE, WEAPON_STATE, actorState1, actorState2: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // movingBack, movingForward, movingRight, movingLeft, walking, running, sprinting, sneaking, swimming, sitSleepState, flyState, lifeState, knockState, meleeAttackState: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // talkingToPlayer, forceRun, forceSneak, headTracking, reanimating, weaponState, wantBlocking, flightBlocked, recoil, allowFlying, staggered: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// GetAttackState, GetLifeState, GetKnockState, GetSitSleepState, FORMTYPE: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// GetLifeState, GetSitSleepState, FORMTYPE: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // boolBits, updateTargetTimer, criticalStage, currentProcess, dialogueItemTarget, currentCombatTarget, myKiller, checkMyDeadBodyTimer, voiceTimer, underWaterTimer: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // thiefCrimeStamp, actionValue, timerOnAction, editorLocCoord, editorLocRot, editorLocForm, editorLocation, actorMover, movementController, combatController, vendorFaction: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // emotionType, emotionValue, intimidateBribeDayStamp, magicCasters, selectedSpells, selectedPower, race, equippedWeight, boolFlags, avStorage, exclusiveBranch: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
@@ -68,7 +68,6 @@
 // GetCurrentShout, IsMoving, CanFlyHere: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // EvaluatePackage: CRASHLOGGER_PDB(59818@2026.10.24)
 // GetFlyState, GetCurrentPackage: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// GetCurrentProcess: GUESS(low)
 // AdjustProjectileSource: GUESS(low) STANDIN
 // ACTOR_COMBAT_STATE: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // UseSkill: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
@@ -146,23 +145,21 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140e10000_0_o2.cpp:723 (AddSpell, declaration)
 // Sibling source: fo4-private@1b765c70 src/Game/AI/Actor_Magic.cpp:386 (GetMagicTarget, declaration)
 // UpdateCachedRadius6a7910, UpdateCachedEyeLevel6a7bd0, Function6cc570, UpdateCachedWalkSpeed, UpdateCachedFastWalkSpeed, UpdateCachedJogSpeed, UpdateCachedRunSpeed, Function6d87a0: GUESS(low)
-// kIsAMount, IsAMount, GetRace, calculateVendorFactionTimer: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// GetRace, calculateVendorFactionTimer: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // baseEmotionValue, emotionTimer: GUESS(low)
 // BOOL_FLAGS, kBribedByPlayer, kAttackOnSight: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// kIsInKillMove, kIsCommandedActor, IsGuard: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// kIsInKillMove: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // kProcessMeBit, kPlayerTeammateBit, kWidthCached, kLengthCached, kForwardLengthCached, Function6e14f0, Function6b2330: GUESS(low)
-// kGuard, kParalyzed: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // IsRunning: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) CRASHLOGGER_PDB(59818@2026.10.24)
 // Function6a7fb0, WarpEntry: STANDIN GUESS(low)
 // Functiona009d0, Function68c170: GUESS(low)
 // Crime: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// PROCESS_TYPE, IsCommandedActor, DoReset3D: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// PROCESS_TYPE, DoReset3D: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // DoReset3D: CRASHLOGGER_PDB(59818@2026.10.24)
 // BSTEventSource: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); forward declaration in bscore/BSTEventSink.h
 // BSScript: EXE_RTTI; namespace of IVirtualMachine
 // ActorValueOwner::~ActorValueOwner: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); as in ActorValueOwner_421dc0.h
 // IPostAnimationChannelUpdateFunctor::~IPostAnimationChannelUpdateFunctor: STANDIN GUESS(low); destructor slot
-// Actor::IsParalyzed: GUESS(low); the flag test in Actor.h
 // Actor::Function6d32c0: GUESS(low) STANDIN; named from its address as in skyrim/ai/Actor_6d32c0.h, a variant of GetMount. The CrashLogger names call it Actor::GetMount.
 // Actor::Function6c4c10, Actor::UpdateCachedRadius6a7910, Actor::UpdateCachedEyeLevel6a7bd0: STANDIN GUESS(low); what their callers declare. Character_6c4c10.h, Character_6a7910.h and Character_6a7bd0.h define them on Character.
 // Actor::GetPositionOrZero6b57f0: STANDIN GUESS(low); Actor is a placeholder owner, the body reads 0x78 bytes before the pointer it is given
@@ -366,9 +363,7 @@ public:
     std::uint16_t Function6e14f0() const;  // callee at 0x6e14f0
     bool DoGetMoveModeBits(std::uint16_t a_bits) const;  // callee at 0x6e1530
     // Readers of the packed state words.
-    ATTACK_STATE_ENUM GetAttackState() const { return actorState1.meleeAttackState; }
     ACTOR_LIFE_STATE GetLifeState() const { return actorState1.lifeState; }
-    KNOCK_STATE_ENUM GetKnockState() const { return actorState1.knockState; }
     SIT_SLEEP_STATE GetSitSleepState() const { return actorState1.sitSleepState; }
 
     ActorState1 actorState1;  // 08
@@ -687,25 +682,14 @@ public:
         kAttackOnSight = 1u << 15
     };
 
-    static constexpr std::uint32_t kIsCommandedActor = 1u << 16;
     static constexpr std::uint32_t kPlayerTeammateBit = 26;
     static constexpr std::uint32_t kProcessMeBit = 1;
-    static constexpr std::uint32_t kGuard = 1u << 30;
-    static constexpr std::uint32_t kParalyzed = 1u << 31;
     static constexpr std::uint32_t kWidthCached = 0x2;
     static constexpr std::uint32_t kLengthCached = 0x4;
     static constexpr std::uint32_t kForwardLengthCached = 0x8000;
-    // Tests of single flags in the two flag words.
-    bool IsCommandedActor() const { return (boolFlags & kIsCommandedActor) != 0; }
-    bool IsGuard() const { return (boolBits & kGuard) != 0; }
-    bool IsParalyzed() const { return (boolBits & kParalyzed) != 0; }
-    static constexpr std::uint32_t kIsAMount = 1u << 1;
-    // Tells whether the actor can be ridden.
-    bool IsAMount() const { return (boolFlags & kIsAMount) != 0; }
     // Hands out members that other units read through a call.
     TESRace* GetRace() const { return race; }
 
-    AIProcess* GetCurrentProcess() const { return currentProcess; }
     // Reads the flight state from the packed state word.
     FLY_STATE GetFlyState() const { return actorState1.flyState; }
 

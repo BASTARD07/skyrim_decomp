@@ -17,10 +17,13 @@
 // BSTEventSink: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through bscore/BSTEventSink.h
 // Actor: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) EXE_RTTI; through skyrim_shared/actors/Actor_6d32c0.h
 // TESForm::LookupFormById: CRASHLOGGER_PDB(59818@2026.10.24); through skyrim_shared/forms/TESForm.h
-// BGSLoadGameBuffer: from skyrim_shared/saveload/BGSLoadGameBuffer_637e70.h, labelled there; BSFixedString: from bscore/BSFixedString.h, labelled there
-// LoadValue, ObjectRefHandle: from skyrim/ai/SandBoxActorPackageData_7bf6b0.h, labelled there; Obj178ba50: from unmapped/support/Obj178ba50.h, labelled there
-// BSHandleRefObject: from skyrim_shared/refs/BSHandleRefObject.h, labelled there
-// BSPointerHandle: from skyrim_shared/refs/BSPointerHandleLookup.h, labelled there
+// BGSLoadGameBuffer: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through skyrim_shared/saveload/BGSLoadGameBuffer_637e70.h
+// BSFixedString: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through bscore/BSFixedString.h
+// LoadValue: GUESS(low); through skyrim/ai/SandBoxActorPackageData_7bf6b0.h
+// ObjectRefHandle: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through skyrim/ai/SandBoxActorPackageData_7bf6b0.h
+// Obj178ba50: STANDIN GUESS(low); through unmapped/support/Obj178ba50.h
+// BSHandleRefObject: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through skyrim_shared/refs/BSHandleRefObject.h
+// BSPointerHandle: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through skyrim_shared/refs/BSPointerHandleLookup.h
 #pragma once
 
 #include "../../skyrim_shared/actors/Actor_6d32c0.h"

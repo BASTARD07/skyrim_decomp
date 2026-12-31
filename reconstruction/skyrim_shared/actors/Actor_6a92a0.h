@@ -1,4 +1,4 @@
-// Source exposure: mixed (community declarations; CrashLogger PDB names; the image's run-time type information; the Fallout 4 symbol file, through a merged unit; the pinned image listing; the sources the included headers name).
+// Source exposure: mixed (community declarations; CrashLogger PDB names; the image's run-time type information; the Fallout 4 symbol file, through a merged unit; the pinned image listing; the sources the included headers name, sibling declarations).
 // Code origin: reconstructed from the pinned image listing with adapted bodies as listed under Adapted bodies.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Adapted bodies: the constructors and destructor of BGSActionData and TESActionData and BGSDefaultObjectManager::GetObject from the merged unit bsscript/Actor_675110.h
@@ -23,8 +23,10 @@
 // Actor::currentProcess: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through skyrim_shared/actors/Actor_6d32c0.h
 // Actor::Function6a92a0: GUESS(low); through skyrim_shared/actors/Actor_6d32c0.h
 // Actor: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) EXE_RTTI; through skyrim_shared/actors/Actor_6d32c0.h
-// ActionInput, ACTIONPRIORITY: from skyrim_shared/actors/ActionInput_675110.h, labelled there; BSFixedStringCI: from unmapped/support/FreeFunction_549640.h, labelled there
-// BSFixedString: from bscore/BSFixedString.h, labelled there
+// ActionInput: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through skyrim_shared/actors/ActionInput_675110.h
+// ACTIONPRIORITY: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); through skyrim_shared/actors/ActionInput_675110.h
+// BSFixedStringCI: STANDIN EXE_RTTI; through unmapped/support/FreeFunction_549640.h
+// BSFixedString: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through bscore/BSFixedString.h
 // ExtraDataList: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the name this unit was drafted with; declared in the included skyrim_shared/forms/ExtraDataList_1e1fd0.h, which names its own source
 #pragma once
 

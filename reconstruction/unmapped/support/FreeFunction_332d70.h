@@ -7,9 +7,10 @@
 // TESObjectREFR::GetReferenceName: COMMUNITY(meh321/AddressLibraryDatabase@0379cb6, permission); through skyrim_shared/refs/TESObjectREFR_2e6f30.h
 // Actor::IsOnFlyingMount: CRASHLOGGER_PDB(59818@2026.10.24); through skyrim_shared/actors/Actor_6d32c0.h
 // Actor: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) EXE_RTTI; through skyrim_shared/actors/Actor_6d32c0.h
-// Script_tls_0x600, g_31dfb70: from skyrim_shared/conditions/Script.h, labelled there
-// ConsoleLog: from skyrim/interface/ConsoleLog_90f1b0.h, labelled there
-// FormType::ActorCharacter: from skyrim_shared/forms/TESForm.h, labelled there
+// Script_tls_0x600: STANDIN GUESS(low); through skyrim_shared/conditions/Script.h
+// g_31dfb70: GUESS(low); through skyrim_shared/conditions/Script.h
+// ConsoleLog: GUESS(low); through skyrim/interface/ConsoleLog_90f1b0.h
+// FormType::ActorCharacter: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through skyrim_shared/forms/TESForm.h
 #pragma once
 
 #include "../../skyrim_shared/actors/Actor_6d32c0.h"

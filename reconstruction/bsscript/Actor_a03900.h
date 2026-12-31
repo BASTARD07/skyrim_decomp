@@ -9,7 +9,7 @@
 // Actor::Functiona03900: GUESS(low); through skyrim_shared/actors/Actor_6d32c0.h
 // Actor: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) EXE_RTTI; through skyrim_shared/actors/Actor_6d32c0.h
 // TESObjectREFR: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) EXE_RTTI; through skyrim_shared/refs/TESObjectREFR_2e6f30.h
-// Actor::sub_1405CF640: from skyrim_shared/actors/Actor_6d32c0.h, labelled there
+// Actor::sub_1405CF640: CRASHLOGGER_PDB(59818@2026.10.24); through skyrim_shared/actors/Actor_6d32c0.h
 #pragma once
 
 #include "../skyrim_shared/actors/Actor_6d32c0.h"

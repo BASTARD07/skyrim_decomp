@@ -3,7 +3,7 @@
 // Code origin: partial camera declarations follow the existing PlayerCamera unit and the cited public headers.
 // PlayerCamera, TESCamera, cameraTarget: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // Actor: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) EXE_RTTI; through skyrim_shared/actors/Actor_6d32c0.h
-// Actor::IsOnFlyingMount: from skyrim_shared/actors/Actor_6d32c0.h, labelled there
+// Actor::IsOnFlyingMount: CRASHLOGGER_PDB(59818@2026.10.24); through skyrim_shared/actors/Actor_6d32c0.h
 #pragma once
 
 #include "../../skyrim_shared/actors/Actor_6d32c0.h"

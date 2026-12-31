@@ -9,7 +9,7 @@
 // Actor: SYMBOLS(fo4-pdb) CRASHLOGGER_PDB(59818@2026.10.24); the name this unit was drafted with; declared in the included skyrim_shared/actors/Actor_6d32c0.h, which names its own source
 // Actor::GetSoul: SYMBOLS(fo4-pdb) CRASHLOGGER_PDB(59818@2026.10.24); through skyrim_shared/actors/Actor_6d32c0.h
 // Actor::currentProcess, Actor::GetLevel: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) OBSERVED; the names this unit was drafted with; declared in the included skyrim_shared/actors/Actor_6d32c0.h, which names its own source
-// Actor::OwnerIsNPC: from skyrim_shared/actors/Actor_6d32c0.h, labelled there
+// Actor::OwnerIsNPC: CRASHLOGGER_PDB(59818@2026.10.24); through skyrim_shared/actors/Actor_6d32c0.h
 #pragma once
 
 #include "Actor_6d32c0.h"
