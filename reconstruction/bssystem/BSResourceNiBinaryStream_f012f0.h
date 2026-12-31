@@ -14,7 +14,7 @@
 // Adapted bodies: none from a sibling; the reference and flag loops of StreamBase follow the merged bsscript/Store_9ceac0.h
 // BSResourceNiBinaryStream, stream, buffer, streamPos, NiBinaryStream, good, seek, tell, get_info, set_endian_swap, a_numBytes, a_buf, a_doSwap, _absoluteCurrentPos, _readFn, _writeFn, BufferInfo, StreamBase, Stream, DoOpen, totalSize, flags, ErrorCode, kNone, kRefCountBeg, kRefCountMask, BSTSmartPointer, _ptr, a_rhs, get, a_componentSizes, a_numComponents: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // arpStream, abPrefetchAll, abUseOwnBuffers: GUESS(low); as in the merged bsmain/BSModelDB_fc86e0.h
-// SetFlags, Open, kWriteMode, kUnk1, kUnk2, kUnk3, TestBit, Allocate121170, Functionf01910, Functionf01980, unk0C, a_stream, a_size, a_streamFlags, a_flags, a_bit, kStreamMemContext: GUESS(low)
+// SetFlags, Open, kUnbuffered, kWriteMode, kUnk1, kUnk2, kUnk3, TestBit, Allocate121170, Functionf01910, Functionf01980, unk0C, a_stream, a_size, a_streamFlags, a_flags, a_bit, kStreamMemContext: GUESS(low)
 // IncRef, DecRef, IsWritable, ReadFn, WriteFn, a_buffer, a_this, a_bytes: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // StreamBuffer, StateFlags, SF_WRITEABLE, rStream, uiStartPosInStream, uiEndPosInStream, uiPosInStream, uiBufferSize, pBuffer, uiFlags: GUESS(medium); names of the template StreamBuffer in momusdigital/f4_decomp@ac7151ed src/f4global/f4g_141b87da0.cpp (CC0-1.0); the guess is that it is the same class
 #pragma once

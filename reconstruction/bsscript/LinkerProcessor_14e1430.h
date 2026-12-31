@@ -123,7 +123,7 @@ namespace BSScript
     // Shows each property of a linked class to a functor until it asks to stop.
     // The copy for CheckProperty that the parents go through: callee at 0x14e1fb0
     template <class F>
-    BSContainer::ForEachResult ForEachProperty(const ObjectTypeInfo* a_type, F& a_functor, ParentTraversalOrder a_parents)
+    inline BSContainer::ForEachResult ForEachProperty(const ObjectTypeInfo* a_type, F& a_functor, ParentTraversalOrder a_parents)
     {
         BSContainer::ForEachResult result = BSContainer::ForEachResult::kContinue;
         if (a_type->IsLinkedValid()) {
@@ -147,7 +147,7 @@ namespace BSScript
 
     // Shows each function that a linked class has outside its named states to a functor until it asks to stop.
     template <class F>
-    BSContainer::ForEachResult ForEachMemberFunction(const ObjectTypeInfo* a_type, F& a_functor, ParentTraversalOrder a_parents)
+    inline BSContainer::ForEachResult ForEachMemberFunction(const ObjectTypeInfo* a_type, F& a_functor, ParentTraversalOrder a_parents)
     {
         BSContainer::ForEachResult result = BSContainer::ForEachResult::kContinue;
         if (a_type->IsLinkedValid()) {

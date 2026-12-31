@@ -1,8 +1,9 @@
 // Source exposure: mixed (Fallout: New Vegas sibling source; the pinned image listing; community declarations; CrashLogger PDB names; sibling and community sources through the included headers).
 // Code origin: adapted from the cited sibling body, corrected to the pinned image listing
-// Adapted bodies: CellMopp::PlaceGridObjects from the sibling line below; CellMopp::IsInWorld as in the merged CellMopp_3fa4e0.h
+// Adapted bodies: CellMopp::PlaceGridObjects from the sibling line below; CellMopp::IsInWorld as in the merged CellMopp_3fa4e0.h; bhkWorld::Add from its sibling line
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e src/havok/unplaced/cellmopp.cpp:427 (CellMopp::PlaceGridObjects; CC0-1.0)
+// Sibling source: momusdigital/fnv_decomp@2b07cb3e src/fallout_shared/tesobjectrefr.cpp:17825 (bhkWorld::Add, with the test for an object; opened after drafting; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140830000_5_f4_mnipoint3.cpp:125 (ToHavok; opened after drafting, for the name; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140d90000_c_o2_mnipoint3copy-nipoint3ops.cpp:59 resembles ToHavok (opened after drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_00780000_o2.cpp:55256 resembles ToHavok (not opened while drafting; nothing was adapted from it; CC0-1.0)
@@ -10,7 +11,8 @@
 // ToHavok: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // CellMopp, rigidBodies, ahkpWorld, userData: CRASHLOGGER_PDB(59818@2026.10.24) STANDIN; partial views
 // bhkRefObject, bhkSerializable, bhkWorldObject, bhkEntity, bhkRigidBody, bhkWorld, hkpWorld, GetPosition, GetRotation, a_object, GetWorld1, MoveToWorld, SetPosition, SetRotation, referencedObject, NiPoint2, a_world, a_position, a_rotation: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN; partial views
-// Add, IsInWorld, SetBodyColor, GetQuarterTurnX, a_spacing, a_color, a_point, kWorldToHavok, unk fields, SlotNN: GUESS(low)
+// bhkWorld::Add: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0)
+// IsInWorld, SetBodyColor, GetQuarterTurnX, a_spacing, a_color, a_point, kWorldToHavok, unk fields, SlotNN: GUESS(low)
 // NiObject, NiTObjectArray, NiPointer, NiPoint3, hkVector4, hkQuaternion, VectorLength::Normalize4, hkColor: from the included headers, labelled there
 #pragma once
 
@@ -97,13 +99,8 @@ public:
 class bhkWorld : public bhkSerializable
 {
 public:
-    // Moves an object into this world, if there is one.
-    void Add(bhkSerializable* a_object)
-    {
-        if (a_object) {
-            a_object->MoveToWorld(this);
-        }
-    }
+    // Moves an object into this world; false without an object or when it did not move.
+    bool Add(bhkSerializable* a_object) { return a_object ? a_object->MoveToWorld(this) : false; }
 };
 
 void SetBodyColor(hkReferencedObject* a_object, std::uint32_t a_color);  // callee at 0x10824a0

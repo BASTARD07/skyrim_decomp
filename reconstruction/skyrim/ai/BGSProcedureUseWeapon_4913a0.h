@@ -8,6 +8,7 @@
 // InitExecState, IAITarget, GetTargetHandle, HasNextTarget, BGSPackageDataTarget, AITargetContext, pLocation, hAttacker, hAttackTarget: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // AITargetContext::pActor, pQuest: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // IAIWorldLocation, IAIWorldLocationHandle, IPackageDataAIWorldLocationHandle: STANDIN EXE_RTTI; partial views
+// kIndexMask, kAgeMask, kInUseBit, kIndexShift: GUESS(low); as in the included skyrim/ai/BSPointerHandleManagerInterface.h
 // BGSTypedItem, BGSProcedureTyped, IPackageData: from the included headers, labelled there
 // IsValid: GUESS(medium); as in the merged BGSProcessContext.h
 // Actor, currentProcess, TESObjectREFR, ExtraDataList, BSExtraData, extraList: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views

@@ -6,7 +6,7 @@
 // Adapted bodies: none
 #include "Actor_69bba0.h"
 
-// Returns the animation data of the actor's face; the process looks it up from the head model when it holds none yet.
+// Returns the animation data of the actor's face; when the process holds none yet, it is looked up in the head model and handed to the process.
 BSFaceGenAnimationData* Actor::GetFaceGenAnimationData()
 {
     BSFaceGenAnimationData* animationData = nullptr;

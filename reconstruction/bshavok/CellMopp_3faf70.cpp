@@ -2,6 +2,7 @@
 // Code origin: adapted from the cited sibling body, corrected to the pinned image listing
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e src/havok/unplaced/cellmopp.cpp:427 (CellMopp::PlaceGridObjects; CC0-1.0)
+// Sibling source: momusdigital/fnv_decomp@2b07cb3e src/fallout_shared/tesobjectrefr.cpp:17825 (bhkWorld::Add, with the test for an object; opened after drafting; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140830000_5_f4_mnipoint3.cpp:125 (ToHavok; opened after drafting, for the name; CC0-1.0)
 // Adapted bodies: CellMopp::PlaceGridObjects
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json

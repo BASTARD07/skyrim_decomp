@@ -6,7 +6,7 @@
 // BGSListForm, forms, GetInventoryChanges, TraceStack, InventoryChanges, ExtraDataList, a_object, a_item, a_severity: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN
 // InventoryChanges::FindEntry234260, a_unk, a_leftHand: GUESS(low); as in bsscript/Actor_a03560.h
 // a_vm, a_stackId, a_self, a_text, kErrorSeverity, g_noItemText19955c8, Slot01: GUESS(low)
-// GetInventoryChanges: the call hands over no argument, as in bsscript/Actor_a03560.h; its merged unit declares a form type
+// GetInventoryChanges: declared without a parameter, as in the merged bsscript/Actor_a03560.h; its own merged unit declares a form type
 // BSTArray, TESForm, FormType, BSHandleRefObject: from the included headers, labelled there
 #pragma once
 
