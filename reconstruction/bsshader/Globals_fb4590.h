@@ -6,35 +6,4 @@
 // Globals: GUESS(low); placeholder name
 #pragma once
 
-struct NiBinaryStream;
-struct NiStream;
-
-
-// Stand-in layout: the members and virtual slots the function uses, at the target offsets; the padding is a guess.
-struct NiBinaryStream
-{
-  public:
-    char padding_0_[8];
-    unsigned int m_uiBytesRead;
-    char padding_c_[12];
-    int(* m_pfnRead)(NiBinaryStream*, void*, unsigned int, unsigned int*, int);
-};
-
-struct NiStream
-{
-    unsigned int m_uiUnknown;
-    unsigned int version;
-    unsigned char m_ucPadding[0x244];
-    NiBinaryStream* m_pUnderlyingStream;
-
-    void ResetStreamState();
-};
-
-struct Helper
-{
-    void Func00b70260(NiStream& stream);
-};
-
-struct Globals
-{
-};
+#include "Globals_c42ce0.h"

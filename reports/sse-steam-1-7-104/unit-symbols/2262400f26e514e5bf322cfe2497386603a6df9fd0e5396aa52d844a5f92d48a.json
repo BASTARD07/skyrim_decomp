@@ -1,0 +1,45 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "?Functionf66e30@NiPathInterpolator@@SAXPEAVNiBinaryStream@@PEAXI@Z": {
+      "rva": 16150064,
+      "size": 45
+    },
+    "?Functionf66eb0@NiPathInterpolator@@SAXPEAVNiBinaryStream@@PEAXI@Z": {
+      "rva": 16150192,
+      "size": 45
+    },
+    "?Functionf66ee0@NiPathInterpolator@@SAXPEAVNiBinaryStream@@PEAXI@Z": {
+      "rva": 16150240,
+      "size": 48
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "?Functionf66e30@NiPathInterpolator@@SAXPEAVNiBinaryStream@@PEAXI@Z",
+        "rva": "0xf66e30",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Functionf66eb0@NiPathInterpolator@@SAXPEAVNiBinaryStream@@PEAXI@Z",
+        "rva": "0xf66eb0",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Functionf66ee0@NiPathInterpolator@@SAXPEAVNiBinaryStream@@PEAXI@Z",
+        "rva": "0xf66ee0",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

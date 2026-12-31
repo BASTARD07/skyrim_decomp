@@ -32,6 +32,23 @@
       "best_code": {
         "kind": "none"
       }
+    },
+    {
+      "category": "inline-set",
+      "tried": [
+        "Extracting the old ragdoll cleanup into a member left a separate call and reduced the body from 296 to 173 bytes against 291."
+      ],
+      "still_differs": "With cleanup in the setter, the draft saves a register just before recording whether the ragdoll pointer changed. In the target, the comparison result is available before that save.",
+      "suspected_cause": "Moving the cleanup out of line changed the order in which calls were paired with targets. Recheck the release and bit field resize calls by role before relying on positional bindings.",
+      "best_similarity": 85.22,
+      "similarity_basis": "248/291 aligned matching bytes in the best local comparison",
+      "model": "gpt-6.3-astra",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "note",
+        "ref": "docs/cookbook-notes/ac6b80-ragdoll-driver-member.md"
+      }
     }
   ]
 }

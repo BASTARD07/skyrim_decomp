@@ -21,6 +21,20 @@
         "kind": "draft",
         "ref": "drafts/sse-steam-1-7-104/c238a0.cpp"
       }
+    },
+    {
+      "category": "inline-set",
+      "tried": [
+        "about 30 forms; the published draft with a forced helper, a body without a helper"
+      ],
+      "still_differs": "with the forced helper the store and reload of a sum are missing; without it the code is far off, a worse form than the earlier record",
+      "suspected_cause": "the original helper is part of a vector class",
+      "model": "claude-code",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
     }
   ]
 }

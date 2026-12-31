@@ -1,28 +1,18 @@
-// Source exposure: mixed (the pinned image listing; sibling-symbol layout).
+// Source exposure: mixed (community declarations and CrashLogger PDB layout through gamebryo/niparticle/NiPSysModifier_fa12b0.h; the pinned image listing; sibling-symbol layout).
 // Code origin: original reconstruction from the pinned image listing.
 // NiPSysAgeDeathModifier: CRASHLOGGER_PDB(59818@2026.10.24)
 // NiPSysModifier, NiPSysModifier::NiPSysModifier: OBSERVED
 // m_bSpawnOnDeath, m_pkSpawnModifier, NiPSysSpawnModifier: SYMBOLS(fo4-pdb)
-// unk08, unk10, unk18, unk20, unk28: GUESS(low)
+// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
 
+#include "NiPSysModifier_fa12b0.h"
+
 class NiPSysSpawnModifier;
 
-class NiPSysModifier
-{
-public:
-    NiPSysModifier();
-    virtual ~NiPSysModifier();
-
-    std::uint64_t unk08;
-    std::uint64_t unk10;
-    std::uint64_t unk18;
-    std::uint64_t unk20;
-    std::uint64_t unk28;
-};
 static_assert(sizeof(NiPSysModifier) == 0x30, "NiPSysModifier size");
 
 class NiPSysAgeDeathModifier : public NiPSysModifier

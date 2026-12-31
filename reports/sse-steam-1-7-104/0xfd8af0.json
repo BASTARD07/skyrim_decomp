@@ -28,20 +28,22 @@
           "reconstruction",
           "/showIncludes"
         ],
-        "object_sha256": "c92607a2a3b1649dfd0ac1723d68c32eb7810a9d41c319f9a0dd14f75203db81",
+        "object_sha256": "52620d7e03b8262e12619b327c3362e2838a1f3d3d08d91e3c1194e433821001",
         "opened_equals_closure": true,
         "repository_files_opened": [
+          "reconstruction/bscore/BSFixedString.h",
           "reconstruction/bscore/MemoryManager.h",
           "reconstruction/gamebryo/nimain/BSWindModifier_fd8af0.cpp",
           "reconstruction/gamebryo/nimain/BSWindModifier_fd8af0.h",
           "reconstruction/gamebryo/nimain/NiObject.h",
-          "reconstruction/gamebryo/nimain/NiRefObject.h"
+          "reconstruction/gamebryo/nimain/NiRefObject.h",
+          "reconstruction/gamebryo/niparticle/NiPSysModifier_fa12b0.h"
         ]
       }
     }
   },
   "ci_confirmation": {
-    "base_sha": "3aac4d9ee9c24f84df6fd2162c5200e2a84b2b9a",
+    "base_sha": "4ac2ce96242b2a9a9824fd630a7dd6dc8c4c7484",
     "build_id": "sse-steam-1-7-104",
     "compiler_pins_sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf",
     "conclusion": "success",
@@ -52,7 +54,7 @@
       "machine": "homelab-podman",
       "os": "linux"
     },
-    "head_sha": "f7c185347608cfd6c4c4dcfcd70d62cd82c5c65c",
+    "head_sha": "be2668301e980efbfb954feca3fff9e6a8d225df",
     "host_id": "github-windows-native",
     "job": "hash",
     "kind": "pr-check-hash",
@@ -65,10 +67,10 @@
     "recipe_sha256": "1698d9007b615136ca0b49cc9429352698c68e3ff6b29a322f01b867d3d843d2",
     "result": "hash-match",
     "run_attempt": 1,
-    "run_id": 52974725336,
+    "run_id": 53034741285,
     "rva": "0xfd8af0",
     "schema": 2,
-    "source_sha256": "91a6240b4e23c4bc7045b11d1e34816c6f018fdc8ddc8bff1485f3fa3ee6967c",
+    "source_sha256": "c27b2c0589d1790d41a60617671c33c5444cca78e908cfae52c7a7e7ccc70cf6",
     "status": "pass",
     "symbols": [
       "?CreateClone@BSWindModifier@@UEAAPEAVNiObject@@AEAVNiCloningProcess@@@Z"
@@ -104,7 +106,7 @@
         "candidate": {
           "code_section_sha256": "c29a45ed6a4f9b347548ed398818e59ca64979c36c4540f4a6e227acb3a83d79",
           "code_sections": 2,
-          "object_sha256": "c92607a2a3b1649dfd0ac1723d68c32eb7810a9d41c319f9a0dd14f75203db81"
+          "object_sha256": "52620d7e03b8262e12619b327c3362e2838a1f3d3d08d91e3c1194e433821001"
         },
         "comparator": {
           "source_sha256": "6bf71d89b21ea1da2659302269501becec45984942f017f52a1b71d339d08e46",
@@ -183,7 +185,7 @@
         "result": "pass",
         "source": {
           "path": "reconstruction/gamebryo/nimain/BSWindModifier_fd8af0.cpp",
-          "source_revision": "91a6240b4e23c4bc7045b11d1e34816c6f018fdc8ddc8bff1485f3fa3ee6967c"
+          "source_revision": "c27b2c0589d1790d41a60617671c33c5444cca78e908cfae52c7a7e7ccc70cf6"
         },
         "symbol_map_sha256": "7449b9f5c56d57817260f056499f78359b18d4cd38671e97e903795906825818",
         "target": {
@@ -196,14 +198,16 @@
   ],
   "source": {
     "compiled": "reconstruction/gamebryo/nimain/BSWindModifier_fd8af0.cpp",
-    "digest": "91a6240b4e23c4bc7045b11d1e34816c6f018fdc8ddc8bff1485f3fa3ee6967c",
+    "digest": "c27b2c0589d1790d41a60617671c33c5444cca78e908cfae52c7a7e7ccc70cf6",
     "digest_method": "tu-sha256-v2",
     "translation_unit": [
+      "reconstruction/bscore/BSFixedString.h",
       "reconstruction/bscore/MemoryManager.h",
       "reconstruction/gamebryo/nimain/BSWindModifier_fd8af0.cpp",
       "reconstruction/gamebryo/nimain/BSWindModifier_fd8af0.h",
       "reconstruction/gamebryo/nimain/NiObject.h",
-      "reconstruction/gamebryo/nimain/NiRefObject.h"
+      "reconstruction/gamebryo/nimain/NiRefObject.h",
+      "reconstruction/gamebryo/niparticle/NiPSysModifier_fa12b0.h"
     ]
   },
   "submitter": "computergiraffics",

@@ -9,6 +9,11 @@
 // unk00, unk08, unk10, unkFC0, unkFC1, unk1040, unk23038, Slot01: GUESS(low); members and a virtual slot whose use is unknown
 // ServiceRequestBase, Unk_03, Unk_04, SetResponseText, SetResponseUnk78, GetBody, GetBodyLength, Buffer128b600: GUESS(low) STANDIN; declared in the included headers
 // bnet::Callback, bnet::HttpResponseInfo, bnet::UniquePtr, bnet_std::void_t: EXE_RTTI; declared in the included headers. Which of the callbacks these requests take is a guess
+// ServiceRequest: from ServiceRequest.h, labelled there
+// HeaderList13772d0, FieldNameList: from ServiceRequestBase_13d41d0.h and its includes, labelled there
+// ServiceRequestBase_13d3800: GUESS(low) STANDIN; ServiceRequestBase with functions that ServiceRequest.h does not declare, no class of its own
+// HideRequestValue, HideRequestList, HideResponseValue, HideResponseList: GUESS(low) STANDIN; the names of ServiceRequestBase_13d41d0.h
+// SetHeader, AddHeaders, host, port, method, a_host, a_port, a_path, a_method, a_flag1, a_flag2, a_flag3, a_name, a_headers, a_field: GUESS(low)
 #pragma once
 
 #include <cstddef>
@@ -17,7 +22,7 @@
 
 #include "Buffer128b600.h"
 #include "Callback.h"
-#include "ServiceRequest.h"
+#include "ServiceRequestBase_13d41d0.h"
 
 // The full address of a request: text with room for 3999 characters and the terminator in place.
 struct RequestUrl
@@ -43,12 +48,12 @@ struct RequestSettings
     // Gives back what the members hold. The callee of the one with a RequestUrl is at 0x12eeb90.
     ~RequestSettings();
 
-    std::uint32_t unk00;             // 00
-    std::uint64_t unk08;             // 08
-    std::uint16_t unk10;             // 10
-    Url           url;               // 18
-    std::uint8_t  headers[0x20420];  // guess: a list of headers to send
-    std::uint64_t lists[4][0x3D];    // four lists; each starts with its count
+    std::uint32_t      method;  // 00
+    const char*        host;    // 08
+    std::uint16_t      port;    // 10
+    Url                url;     // 18
+    HeaderList13772d0  headers;
+    FieldNameList<10>  lists[4];
 };
 
 using FullSettings = RequestSettings<RequestUrl>;
@@ -58,6 +63,9 @@ static_assert(offsetof(FullSettings, lists) == 0x21400, "FullSettings::lists");
 static_assert(sizeof(FullSettings) == 0x21BA0, "FullSettings size");
 
 using PathSettings = RequestSettings<const char*>;
+static_assert(offsetof(PathSettings, host) == 0x08, "PathSettings::host");
+static_assert(offsetof(PathSettings, port) == 0x10, "PathSettings::port");
+static_assert(offsetof(PathSettings, url) == 0x18, "PathSettings::url");
 static_assert(offsetof(PathSettings, headers) == 0x20, "PathSettings::headers");
 static_assert(offsetof(PathSettings, lists) == 0x20440, "PathSettings::lists");
 static_assert(sizeof(PathSettings) == 0x20BE0, "PathSettings size");
@@ -88,6 +96,8 @@ static_assert(offsetof(RequestDocument, memberCount) == 0x28, "RequestDocument::
 class RequestContent : public Buffer128b600
 {
 public:
+    RequestContent();  // external: 0x12ffec0
+
     // Takes over the text of a_other.
     // noexcept: the exception data of the image marks 0x1378d60 as a function that cannot throw.
     RequestContent& operator=(RequestContent&& a_other) noexcept;  // callee at 0x1378d60
@@ -121,12 +131,49 @@ struct ByteBuffer
 template <class Reply>
 using ReplyCallback = bnet::Callback<Reply, bnet::HttpResponseInfo>;
 
-// A request that sends text and tells a callback about the reply.
-template <class Reply>
-class DocumentRequestBase : public ServiceRequestBase
+// ServiceRequestBase with its constructor and the functions these requests call on it. ServiceRequest.h does not declare them;
+// ServiceRequestBase_13d41d0.h does for the last four, in a view of its own that a client cannot take as a request.
+class ServiceRequestBase_13d3800 : public ServiceRequestBase
 {
 public:
-    // Callees at 0x1376a90 and 0x1376c50 (void_t), 0x1376e60 and 0x1377020 (SinkPointer).
+    ServiceRequestBase_13d3800(const char* a_host, std::uint16_t a_port, const char* a_path, std::uint32_t a_method,
+        bool a_flag1, bool a_flag2, bool a_flag3);  // callee at 0x13d3800
+    ~ServiceRequestBase_13d3800() override;         // 00, callee at 0x13283c0
+
+    void SetHeader(const wchar_t* a_name, const wchar_t* const& a_value);  // callee at 0x1349740
+
+    // Adds every header of a_headers to those of the request. Request13dba50_13dba50.h calls it SetBody.
+    void AddHeaders(const HeaderList13772d0& a_headers);  // callee at 0x13d3d60
+
+    void HideRequestValue(const char* a_field);   // callee at 0x13d4330
+    void HideRequestList(const char* a_field);    // callee at 0x13d41d0
+    void HideResponseValue(const char* a_field);  // callee at 0x13d45f0
+    void HideResponseList(const char* a_field);   // callee at 0x13d4490
+};
+static_assert(sizeof(ServiceRequestBase_13d3800) == sizeof(ServiceRequestBase), "ServiceRequestBase_13d3800 adds no members");
+
+// A service request whose response belongs to a callback.
+template <class Reply>
+class ServiceRequest<ReplyCallback<Reply>> : public ServiceRequestBase_13d3800
+{
+public:
+    ServiceRequest(const char* a_host, std::uint16_t a_port, const char* a_path, std::uint32_t a_method,
+        bnet::UniquePtr<ReplyCallback<Reply>>&& a_callback, bool a_flag1, bool a_flag2, bool a_flag3);
+    ~ServiceRequest() override;  // 00, 0x134a320 for void_t and 0x1378980 for SinkPointer
+
+    RequestContent                        content;   // 21FB8
+    bnet::UniquePtr<ReplyCallback<Reply>> callback;  // 23028
+    std::uint64_t                         unk23038;  // 23038
+};
+static_assert(sizeof(ServiceRequest<ReplyCallback<SinkPointer>>) == 0x23040, "ServiceRequest size");
+
+// A request that sends text and tells a callback about the reply.
+template <class Reply>
+class DocumentRequestBase : public ServiceRequest<ReplyCallback<Reply>>
+{
+public:
+    // RequestUrl overloads at 0x1376a90 (void_t) and 0x1376e60 (SinkPointer).
+    // PathSettings overloads compared: 0x1376c50 (void_t), 0x1377020 (SinkPointer).
     template <class Url>
     DocumentRequestBase(const RequestSettings<Url>& a_settings, bnet::UniquePtr<ReplyCallback<Reply>>&& a_callback);
     // Callees at 0x13788b0 (void_t) and 0x1378910 (SinkPointer).
@@ -136,10 +183,6 @@ public:
     void        SetResponseUnk78(std::int64_t a_value) override;  // 08
     const char* GetBody() const override;                         // 09
     std::size_t GetBodyLength() const override;                   // 0A
-
-    RequestContent                        content;   // 21FB8
-    bnet::UniquePtr<ReplyCallback<Reply>> callback;  // 23028
-    std::uint64_t                         unk23038;  // 23038
 };
 
 // A request whose text is written from a document.

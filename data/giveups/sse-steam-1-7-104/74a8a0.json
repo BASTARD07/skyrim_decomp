@@ -1,0 +1,25 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x74a8a0",
+  "records": [
+    {
+      "category": "other",
+      "tried": [
+        "update of an instanced quest objective, 957 of 978 bytes, 217 of 267 instructions: elements built by a loop; slot pointer; null-tested slot and assignment",
+        "order of found and count; base reference; list reference; else in place of return",
+        "functor named and scoped; counting lambda; shift lambda",
+        "destroy loops: static, member, while, iterator, item pointer; element or iterator with an empty destructor",
+        "removal by predicate and at a position; find over base and data; bounds test in the loop"
+      ],
+      "still_differs": "the image forms the address of the size field separately and uses it again; the size is read again after the counting loop only on one path",
+      "suspected_cause": "not known",
+      "model": "claude-opus-5-6",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

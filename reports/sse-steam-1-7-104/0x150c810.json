@@ -1,0 +1,274 @@
+{
+  "build": {
+    "added_flags": [
+      "/showIncludes"
+    ],
+    "claim": "Build facts are self-reported by each compile host (tools/verifier/unit_build.py build record). tools/check.py verifies only that they are present and consistent with the runs and the translation unit.",
+    "cleared_environment": [
+      "CL",
+      "EXTERNAL_INCLUDE",
+      "INCLUDE",
+      "LIB",
+      "LIBPATH",
+      "_CL_"
+    ],
+    "hosts": {
+      "homelab-wine": {
+        "command_flags": [
+          "/nologo",
+          "/c",
+          "/O2",
+          "/MD",
+          "/GS-",
+          "/EHsc",
+          "/GR",
+          "/fp:precise",
+          "/Gy",
+          "/Ireconstruction",
+          "/showIncludes"
+        ],
+        "object_sha256": "4c34814cf87b5080981a35c5673da309bcc1a33e7d7ffbbb6bea90c56ef785f6",
+        "opened_equals_closure": true,
+        "repository_files_opened": [
+          "reconstruction/bsshader/BSAutoLock.h",
+          "reconstruction/bsshader/BSCullingProcess_1581e90.h",
+          "reconstruction/bsshader/BSShaderAccumulator_1581e90.h",
+          "reconstruction/bsshader/BSShadowDirectionalLight_1581e90.h",
+          "reconstruction/bsshader/BSShadowLight_1581e90.h",
+          "reconstruction/bsshader/BSTArrayAllocatorFunctor_150c000.h",
+          "reconstruction/bsshader/CullBound_10dfb0.h",
+          "reconstruction/bsshader/NiCamera_1581e90.h",
+          "reconstruction/bsshader/NiCullingProcess_1581e90.h",
+          "reconstruction/bsshader/NiFrustum.h",
+          "reconstruction/bsshader/NiLight_1581e90.h",
+          "reconstruction/bsshader/ShadowLightTail.h",
+          "reconstruction/bsshader/ShadowSceneNode_R5D.h",
+          "reconstruction/bsshader/ShadowSceneNode_R5D1.cpp",
+          "reconstruction/bsshader/ShadowSceneNode_R5D1.h",
+          "reconstruction/bsshader/ShadowmapDescriptor.h",
+          "reconstruction/declarations/NiAVObject.h",
+          "reconstruction/declarations/NiNode.h",
+          "reconstruction/declarations/NiObject.h",
+          "reconstruction/declarations/NiObjectNET.h",
+          "reconstruction/declarations/NiRefObject.h"
+        ]
+      }
+    }
+  },
+  "ci_confirmation": {
+    "base_sha": "56b5bc1855a305d960d5d390a37faa59ddde3533",
+    "build_id": "sse-steam-1-7-104",
+    "compiler_pins_sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf",
+    "conclusion": "success",
+    "event": "pull_request",
+    "first_host": {
+      "host_id": "homelab-wine",
+      "loader": "wine",
+      "machine": "homelab-podman",
+      "os": "linux"
+    },
+    "head_sha": "6d98faa8445683fb1c1660414486841c49e0885a",
+    "host_id": "github-windows-native",
+    "job": "hash",
+    "kind": "pr-check-hash",
+    "layout_sha256": "2d6b8575dae9b17de35fff99fc46193bb3e5f485a73540e71e6a555f8133fc99",
+    "loader": "native",
+    "machine": "github-hosted-windows",
+    "map_status": "pass",
+    "normalized_sha256": "b7f46c912486414b3156833c44942fcd1b6eb9717bc85ce3d4b2b7872e3aa206",
+    "os": "windows",
+    "recipe_sha256": "b1119bb6d7e96bcd776dd4e4ac598fb74441d25e055ecd1c733a71482655bcfc",
+    "result": "hash-match",
+    "run_attempt": 1,
+    "run_id": 53035201151,
+    "rva": "0x150c810",
+    "schema": 2,
+    "source_sha256": "a58ca4af7a46644f716a9f5bc70fb448044e77a371b8d190d46456276b10016a",
+    "status": "pass",
+    "symbols": [
+      "?AddLight@ShadowSceneNode@@QEAAPEAVBSLight@@PEAVNiLight@@PEAULIGHT_CREATE_PARAMS@@@Z"
+    ],
+    "target": {
+      "extraction": "linked-reference-inference",
+      "layout_sha256": "2d6b8575dae9b17de35fff99fc46193bb3e5f485a73540e71e6a555f8133fc99",
+      "normalized_sha256": "b7f46c912486414b3156833c44942fcd1b6eb9717bc85ce3d4b2b7872e3aa206",
+      "rva": 22071312,
+      "size": 758
+    },
+    "toolset": "MATCH",
+    "unit": "reconstruction/bsshader/ShadowSceneNode_R5D1.cpp",
+    "workflow": ".github/workflows/pr-check.yml"
+  },
+  "function_id": "sse-steam-1-7-104-0x150c810",
+  "match_record_schema": 2,
+  "notes": [
+    "Second host: the pr-check hash job (target-hash commitments, no game bytes in CI); the first host's comparator report is verbatim."
+  ],
+  "recipe": {
+    "path": "reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json",
+    "sha256": "b1119bb6d7e96bcd776dd4e4ac598fb74441d25e055ecd1c733a71482655bcfc"
+  },
+  "reproduction": "Compile with the pinned recipe and compare with tools/verifier/attempt on a registered first host; the second host is the pr-check.yml hash job of the recorded run, which compiles the same source and checks the published target hashes.",
+  "runs": [
+    {
+      "compared_on": "homelab-wine",
+      "compiled_on": "homelab-wine",
+      "report": {
+        "acceptance": "not-evaluated",
+        "candidate": {
+          "code_section_sha256": "9b43b83467ee3b6d54555ba8a114e58f81d9cd282914bfc010233f19d6c7d2a7",
+          "code_sections": 8,
+          "object_sha256": "4c34814cf87b5080981a35c5673da309bcc1a33e7d7ffbbb6bea90c56ef785f6"
+        },
+        "comparator": {
+          "source_sha256": "6bf71d89b21ea1da2659302269501becec45984942f017f52a1b71d339d08e46",
+          "version": "0.6.1-runtime"
+        },
+        "contract_version": 2,
+        "coverage": {
+          "aliases_declared": [],
+          "code_bytes_by_reference": 88,
+          "code_bytes_exact": 670,
+          "code_bytes_total": 758,
+          "eh": {
+            "bytes": 256,
+            "handlers": {
+              "__CxxFrameHandler3": 1
+            },
+            "int_fields": 25,
+            "ref_fields": 25,
+            "structures": {
+              "funcinfo": 1,
+              "ip_to_state": 12,
+              "unwind_map_entry": 7
+            },
+            "type_names_compared": 0
+          },
+          "funclet_bytes_by_reference": 28,
+          "funclet_bytes_exact": 127,
+          "funclet_bytes_total": 155,
+          "funclet_end_evidence": {
+            "compared-code": 2,
+            "pdata-end": 4,
+            "pdata-start": 1
+          },
+          "funclet_ranges": [
+            [
+              24313430,
+              12
+            ],
+            [
+              24313442,
+              12
+            ],
+            [
+              24313454,
+              12
+            ],
+            [
+              24313466,
+              29
+            ],
+            [
+              24313495,
+              29
+            ],
+            [
+              24313524,
+              29
+            ],
+            [
+              24313553,
+              32
+            ]
+          ],
+          "funclet_sections": 7,
+          "relocations_by_type": {
+            "REL32": 27,
+            "REL32_1": 1,
+            "SECREL": 1
+          },
+          "self_rva_fields": 0,
+          "unwind": "covered",
+          "unwind_bytes_exact": 56,
+          "unwind_chained_entries": 0,
+          "unwind_entries": 5
+        },
+        "detail": "all contract v2 checks passed",
+        "function": {
+          "build_id": "sse-steam-1-7-104",
+          "rva": 22071312,
+          "size": 758,
+          "symbol": "?AddLight@ShadowSceneNode@@QEAAPEAVBSLight@@PEAVNiLight@@PEAULIGHT_CREATE_PARAMS@@@Z"
+        },
+        "reason": "all-checks-passed",
+        "recipe": {
+          "compiler_binary_sha256": "5d118b3d66dd574616ea5be3b74d20793a4f37a0fa067cf09c52388a8c492e7e",
+          "compiler_version": "19.16.27054 for x64 (toolset dir 14.16.27023, VS 2017 15.9.85 manifest)",
+          "flags": [
+            "/nologo",
+            "/c",
+            "/O2",
+            "/MD",
+            "/GS-",
+            "/EHsc",
+            "/GR",
+            "/fp:precise",
+            "/Gy",
+            "/Ireconstruction"
+          ],
+          "recipe_sha256": "b1119bb6d7e96bcd776dd4e4ac598fb74441d25e055ecd1c733a71482655bcfc"
+        },
+        "report_schema": 1,
+        "result": "pass",
+        "source": {
+          "path": "reconstruction/bsshader/ShadowSceneNode_R5D1.cpp",
+          "source_revision": "a58ca4af7a46644f716a9f5bc70fb448044e77a371b8d190d46456276b10016a"
+        },
+        "symbol_map_sha256": "034ea655081f3d6aa7c2d6852f4356c879e6e95f1dd3ff5977d0da71a9dfd7e7",
+        "target": {
+          "expected_image_sha256": "846efccf0c1374d71f892907f46549560f2fcb0a75cb87a3eed438baa0f1402f",
+          "image_sha256": "846efccf0c1374d71f892907f46549560f2fcb0a75cb87a3eed438baa0f1402f"
+        },
+        "task_id": "sse-steam-1-7-104-0x150c810"
+      }
+    }
+  ],
+  "source": {
+    "compiled": "reconstruction/bsshader/ShadowSceneNode_R5D1.cpp",
+    "digest": "a58ca4af7a46644f716a9f5bc70fb448044e77a371b8d190d46456276b10016a",
+    "digest_method": "tu-sha256-v2",
+    "translation_unit": [
+      "reconstruction/bsshader/BSAutoLock.h",
+      "reconstruction/bsshader/BSCullingProcess_1581e90.h",
+      "reconstruction/bsshader/BSShaderAccumulator_1581e90.h",
+      "reconstruction/bsshader/BSShadowDirectionalLight_1581e90.h",
+      "reconstruction/bsshader/BSShadowLight_1581e90.h",
+      "reconstruction/bsshader/BSTArrayAllocatorFunctor_150c000.h",
+      "reconstruction/bsshader/CullBound_10dfb0.h",
+      "reconstruction/bsshader/NiCamera_1581e90.h",
+      "reconstruction/bsshader/NiCullingProcess_1581e90.h",
+      "reconstruction/bsshader/NiFrustum.h",
+      "reconstruction/bsshader/NiLight_1581e90.h",
+      "reconstruction/bsshader/ShadowLightTail.h",
+      "reconstruction/bsshader/ShadowSceneNode_R5D.h",
+      "reconstruction/bsshader/ShadowSceneNode_R5D1.cpp",
+      "reconstruction/bsshader/ShadowSceneNode_R5D1.h",
+      "reconstruction/bsshader/ShadowmapDescriptor.h",
+      "reconstruction/declarations/NiAVObject.h",
+      "reconstruction/declarations/NiNode.h",
+      "reconstruction/declarations/NiObject.h",
+      "reconstruction/declarations/NiObjectNET.h",
+      "reconstruction/declarations/NiRefObject.h"
+    ]
+  },
+  "submitter": "awarebayes",
+  "symbol_map": {
+    "path": "reports/sse-steam-1-7-104/unit-symbols/034ea655081f3d6aa7c2d6852f4356c879e6e95f1dd3ff5977d0da71a9dfd7e7.json",
+    "sha256": "034ea655081f3d6aa7c2d6852f4356c879e6e95f1dd3ff5977d0da71a9dfd7e7"
+  },
+  "toolchain_pin": {
+    "path": "tools/verifier/pinned.sha256",
+    "sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf"
+  }
+}

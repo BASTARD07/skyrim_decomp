@@ -32,6 +32,22 @@
       "best_code": {
         "kind": "none"
       }
+    },
+    {
+      "category": "register-schedule",
+      "tried": [
+        "17 forms with locals, references and helpers around the manager"
+      ],
+      "still_differs": "the place of one load",
+      "suspected_cause": "the visitor and the manager are set up by one helper",
+      "best_similarity": 97.0,
+      "similarity_basis": "share of equal instructions in a local variant checker",
+      "model": "claude-code",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
     }
   ]
 }

@@ -18,6 +18,21 @@
       "best_code": {
         "kind": "none"
       }
+    },
+    {
+      "category": "other",
+      "tried": [
+        "weather function, 786 bytes: nothing drafted in this batch",
+        "an earlier draft matched locally, not offered as source"
+      ],
+      "still_differs": "the matching draft writes dozens of colour values in one table; the project rules allow 8 values per table and no splitting",
+      "suspected_cause": "not a compiler difference; the limit on table values stands against the known form",
+      "model": "claude-opus-5-6",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
     }
   ]
 }

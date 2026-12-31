@@ -1,0 +1,30 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x2383b0",
+  "records": [
+    {
+      "category": "inline-set",
+      "tried": [
+        "item count of an inventory, 296 of 419 instructions: while in place of for; continue and early exits; found flag, found loop, break",
+        "helpers without the inline word, static, external, defined after the use; noexcept getter (experiment)",
+        "local for the extra count; entry null test first and nested; one more null test",
+        "lists negated; condition rewritten by De Morgan; parameter for worn items; list as an argument",
+        "8-bit and int local in the second switch; and-assignment of counts; find without the reference search",
+        "stolen-data test moved earlier or enclosing tests removed: it is expanded",
+        "total dropped in the second loop: 83.1 percent",
+        "both helpers forced inline: 415 of 419, diagnosis only"
+      ],
+      "still_differs": "the stolen-data test and the extra total count are not expanded in the first loop, where they stand deep in tests",
+      "suspected_cause": "not known",
+      "best_similarity": 70.6,
+      "similarity_basis": "instruction or byte similarity of the best local variant",
+      "model": "claude-opus-5-6",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

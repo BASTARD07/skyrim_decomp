@@ -1,0 +1,200 @@
+{
+  "build": {
+    "added_flags": [
+      "/showIncludes"
+    ],
+    "claim": "Build facts are self-reported by each compile host (tools/verifier/unit_build.py build record). tools/check.py verifies only that they are present and consistent with the runs and the translation unit.",
+    "cleared_environment": [
+      "CL",
+      "EXTERNAL_INCLUDE",
+      "INCLUDE",
+      "LIB",
+      "LIBPATH",
+      "_CL_"
+    ],
+    "hosts": {
+      "homelab-wine": {
+        "command_flags": [
+          "/nologo",
+          "/c",
+          "/O2",
+          "/MD",
+          "/GS-",
+          "/EHsc",
+          "/GR",
+          "/fp:precise",
+          "/Gy",
+          "/showIncludes"
+        ],
+        "object_sha256": "5a4c1adbd4661433efa925348be357ebdb7fd4f010b7098cdc1c828a835e95f9",
+        "opened_equals_closure": true,
+        "repository_files_opened": [
+          "reconstruction/bsshader/ID3D11DeviceContext_100a4c0.h",
+          "reconstruction/bsshader/Renderer_100c980.h",
+          "reconstruction/bsshader/Renderer_100d3f0.cpp",
+          "reconstruction/bsshader/Renderer_100d3f0.h"
+        ]
+      }
+    }
+  },
+  "ci_confirmation": {
+    "base_sha": "56b5bc1855a305d960d5d390a37faa59ddde3533",
+    "build_id": "sse-steam-1-7-104",
+    "compiler_pins_sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf",
+    "conclusion": "success",
+    "event": "pull_request",
+    "first_host": {
+      "host_id": "homelab-wine",
+      "loader": "wine",
+      "machine": "homelab-podman",
+      "os": "linux"
+    },
+    "head_sha": "a339b79457a52631df32aeed1f650c86dc465beb",
+    "host_id": "github-windows-native",
+    "job": "hash",
+    "kind": "pr-check-hash",
+    "layout_sha256": "966f5ed1d55a2db1eef2bd8b689e413438479dd124fa6bc6cb6eb1458eae6884",
+    "loader": "native",
+    "machine": "github-hosted-windows",
+    "map_status": "pass",
+    "normalized_sha256": "da0fb74f0a1784d835eb73ae70b5f1b6cb9de18176aa74d589bab2290c42473b",
+    "os": "windows",
+    "recipe_sha256": "923a7ef7ea6d9792a66669014f059f40af29e111b065f2ae6b0a6835d7f4e838",
+    "result": "hash-match",
+    "run_attempt": 1,
+    "run_id": 53027920739,
+    "rva": "0x100d3f0",
+    "schema": 2,
+    "source_sha256": "0912b75eb7f3211bb3417282830b4dff4765d3f67a601aa2a95b7069ecf7ca05",
+    "status": "pass",
+    "symbols": [
+      "?DrawDynamicLines@Renderer@BSGraphics@@QEAAXPEAUDynamicLineShape@2@II@Z"
+    ],
+    "target": {
+      "extraction": "linked-reference-inference",
+      "layout_sha256": "966f5ed1d55a2db1eef2bd8b689e413438479dd124fa6bc6cb6eb1458eae6884",
+      "normalized_sha256": "da0fb74f0a1784d835eb73ae70b5f1b6cb9de18176aa74d589bab2290c42473b",
+      "rva": 16831472,
+      "size": 298
+    },
+    "toolset": "MATCH",
+    "unit": "reconstruction/bsshader/Renderer_100d3f0.cpp",
+    "workflow": ".github/workflows/pr-check.yml"
+  },
+  "drafter_model": "gemini-4-neon",
+  "function_id": "sse-steam-1-7-104-0x100d3f0",
+  "match_record_schema": 2,
+  "notes": [
+    "Second host: the pr-check hash job (target-hash commitments, no game bytes in CI); the first host's comparator report is verbatim."
+  ],
+  "recipe": {
+    "path": "reconstruction/recipes/msvc-19.16.27054-o2.json",
+    "sha256": "923a7ef7ea6d9792a66669014f059f40af29e111b065f2ae6b0a6835d7f4e838"
+  },
+  "reproduction": "Compile with the pinned recipe and compare with tools/verifier/attempt on a registered first host; the second host is the pr-check.yml hash job of the recorded run, which compiles the same source and checks the published target hashes.",
+  "runs": [
+    {
+      "compared_on": "homelab-wine",
+      "compiled_on": "homelab-wine",
+      "report": {
+        "acceptance": "not-evaluated",
+        "candidate": {
+          "code_section_sha256": "82a9cc5949956b5ed36924f1b2b9a06b67f034dd38b6c8d356858d35e6535049",
+          "code_sections": 1,
+          "object_sha256": "5a4c1adbd4661433efa925348be357ebdb7fd4f010b7098cdc1c828a835e95f9"
+        },
+        "comparator": {
+          "source_sha256": "6bf71d89b21ea1da2659302269501becec45984942f017f52a1b71d339d08e46",
+          "version": "0.6.1-runtime"
+        },
+        "contract_version": 2,
+        "coverage": {
+          "aliases_declared": [],
+          "code_bytes_by_reference": 56,
+          "code_bytes_exact": 242,
+          "code_bytes_total": 298,
+          "eh": {
+            "bytes": 16,
+            "handlers": {},
+            "int_fields": 0,
+            "ref_fields": 0,
+            "structures": {},
+            "type_names_compared": 0
+          },
+          "funclet_bytes_by_reference": 0,
+          "funclet_bytes_exact": 0,
+          "funclet_bytes_total": 0,
+          "funclet_end_evidence": {},
+          "funclet_ranges": [],
+          "funclet_sections": 0,
+          "relocations_by_type": {
+            "REL32": 12,
+            "REL32_1": 1,
+            "REL32_4": 1
+          },
+          "self_rva_fields": 0,
+          "unwind": "covered",
+          "unwind_bytes_exact": 16,
+          "unwind_chained_entries": 0,
+          "unwind_entries": 1
+        },
+        "detail": "all contract v2 checks passed",
+        "function": {
+          "build_id": "sse-steam-1-7-104",
+          "rva": 16831472,
+          "size": 298,
+          "symbol": "?DrawDynamicLines@Renderer@BSGraphics@@QEAAXPEAUDynamicLineShape@2@II@Z"
+        },
+        "reason": "all-checks-passed",
+        "recipe": {
+          "compiler_binary_sha256": "5d118b3d66dd574616ea5be3b74d20793a4f37a0fa067cf09c52388a8c492e7e",
+          "compiler_version": "19.16.27054 for x64 (toolset dir 14.16.27023, VS 2017 15.9.85 manifest)",
+          "flags": [
+            "/nologo",
+            "/c",
+            "/O2",
+            "/MD",
+            "/GS-",
+            "/EHsc",
+            "/GR",
+            "/fp:precise",
+            "/Gy"
+          ],
+          "recipe_sha256": "923a7ef7ea6d9792a66669014f059f40af29e111b065f2ae6b0a6835d7f4e838"
+        },
+        "report_schema": 1,
+        "result": "pass",
+        "source": {
+          "path": "reconstruction/bsshader/Renderer_100d3f0.cpp",
+          "source_revision": "0912b75eb7f3211bb3417282830b4dff4765d3f67a601aa2a95b7069ecf7ca05"
+        },
+        "symbol_map_sha256": "79f175b8e09caef88942eae523ab65bfc94f952ffa3e5993a5b1ad1a4d3d9e8e",
+        "target": {
+          "expected_image_sha256": "846efccf0c1374d71f892907f46549560f2fcb0a75cb87a3eed438baa0f1402f",
+          "image_sha256": "846efccf0c1374d71f892907f46549560f2fcb0a75cb87a3eed438baa0f1402f"
+        },
+        "task_id": "sse-steam-1-7-104-0x100d3f0"
+      }
+    }
+  ],
+  "source": {
+    "compiled": "reconstruction/bsshader/Renderer_100d3f0.cpp",
+    "digest": "0912b75eb7f3211bb3417282830b4dff4765d3f67a601aa2a95b7069ecf7ca05",
+    "digest_method": "tu-sha256-v2",
+    "translation_unit": [
+      "reconstruction/bsshader/ID3D11DeviceContext_100a4c0.h",
+      "reconstruction/bsshader/Renderer_100c980.h",
+      "reconstruction/bsshader/Renderer_100d3f0.cpp",
+      "reconstruction/bsshader/Renderer_100d3f0.h"
+    ]
+  },
+  "submitter": "aivv73",
+  "symbol_map": {
+    "path": "reports/sse-steam-1-7-104/unit-symbols/79f175b8e09caef88942eae523ab65bfc94f952ffa3e5993a5b1ad1a4d3d9e8e.json",
+    "sha256": "79f175b8e09caef88942eae523ab65bfc94f952ffa3e5993a5b1ad1a4d3d9e8e"
+  },
+  "toolchain_pin": {
+    "path": "tools/verifier/pinned.sha256",
+    "sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf"
+  }
+}

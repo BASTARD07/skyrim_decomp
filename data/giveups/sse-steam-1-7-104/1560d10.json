@@ -18,6 +18,25 @@
       "best_code": {
         "kind": "none"
       }
+    },
+    {
+      "category": "register-schedule",
+      "tried": [
+        "render pass index of a batch renderer, 250 of 333 instruction lines: group in a helper and by reference; pool cast order; guard constructor without noexcept",
+        "item by value and reference; callback by value and const reference; optional callback with fallback new",
+        "own front insertion; order of locals; flag order in the loop; for loop; previous and next spelling",
+        "key by value, reference and pointer; value as int, unsigned, temporary and through a wrapper",
+        "const technique; local copy; added local for the last node; three slot spellings; float recipe",
+        "callback by const reference with a by-reference sorted insert: gives the frame, but leaves extra tests and reloads"
+      ],
+      "still_differs": "the target sets up a frame register and keeps the technique on the stack, ours keeps it in a register, so the register numbers shift; two stack places are exchanged",
+      "suspected_cause": "suspected: the compiler takes a frame register once it counts enough stack references",
+      "model": "claude-opus-5-6",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
     }
   ]
 }

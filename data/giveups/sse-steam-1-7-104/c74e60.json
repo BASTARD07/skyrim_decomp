@@ -34,6 +34,23 @@
       "best_code": {
         "kind": "none"
       }
+    },
+    {
+      "category": "register-schedule",
+      "tried": [
+        "Passed the incoming item by const reference and the existing item by value to a less-than helper. Used the shared array append helper for the tail."
+      ],
+      "still_differs": "The 177-byte draft loads the heap data pointer before the incoming patch index. The target reads the index first. This ties the earlier aligned score with the VS 2015 Update 2 recipe.",
+      "suspected_cause": "Changing how the existing item reaches the comparison did not settle the order of the two loop inputs. Check how the incoming key is obtained before the first iteration while preserving insertion after equal keys.",
+      "best_similarity": 96.61,
+      "similarity_basis": "171/177 aligned matching bytes in the best local comparison",
+      "model": "gpt-6.3-astra",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "note",
+        "ref": "docs/cookbook-notes/c74e60-comparison-load-order.md"
+      }
     }
   ]
 }

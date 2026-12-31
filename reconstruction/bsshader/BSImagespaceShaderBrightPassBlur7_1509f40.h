@@ -7,19 +7,7 @@
 
 #include <cstddef>
 
-// One preprocessor definition handed to the shader compiler; a list ends with an all-null entry.
-struct ShaderMacro
-{
-    void Set(const char* a_name, const char* a_definition)
-    {
-        symbol = a_name;
-        value = a_definition;
-    }
-
-    const char* symbol;  // 00
-    const char* value;   // 08
-};
-static_assert(0x10 == sizeof(ShaderMacro), "two text pointers per macro");
+#include "ShaderMacro.h"
 
 extern const char kTapCountMacroName[];
 extern const char kTapCount7Value[];

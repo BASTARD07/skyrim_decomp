@@ -35,6 +35,20 @@
       "best_code": {
         "kind": "none"
       }
+    },
+    {
+      "category": "control-flow",
+      "tried": [
+        "about 25 forms of the comparison helper, the flags and the controller"
+      ],
+      "still_differs": "without a store of a time stamp that nothing reads, the lookup of the time stamp differs",
+      "suspected_cause": "the original clears storage and then builds the default in it",
+      "model": "claude-code",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
     }
   ]
 }

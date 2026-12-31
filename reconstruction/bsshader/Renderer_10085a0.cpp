@@ -1,9 +1,9 @@
-// Source exposure: mixed (community declarations; CrashLogger PDB names; the pinned image listing; names from the 2013 linker map symbol file, through bsscript/BSTScatterTableBase_9bb380.h).
-// Code origin: original reconstruction from the pinned image listing and community headers.
+// Source exposure: mixed (community declarations; CrashLogger PDB names; the pinned image listing; names from the 2013 linker map symbol file, following bsscript/BSTScatterTableBase_9bb380.h).
+// Code origin: reconstructed from the pinned image listing and community headers.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // 0x10085a0 BSGraphics::Renderer::Shutdown
 // CI hash: 0x10085a0 ?Shutdown@Renderer@BSGraphics@@QEAAXXZ
-// Adapted bodies: InputLayoutMap::ReleaseAll (in the header) follows ClearEachImpl of the merged bsscript/BSTScatterTableBase_9bb380.h; Shutdown itself: none
+// Adapted bodies: none in this file. InputLayoutMap::ReleaseAll in Renderer_10085a0.h follows ClearEachImpl in bsscript/BSTScatterTableBase_9bb380.h.
 #include "Renderer_10085a0.h"
 
 namespace BSGraphics

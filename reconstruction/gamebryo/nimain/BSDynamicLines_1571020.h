@@ -1,10 +1,10 @@
 // Source exposure: mixed (the pinned image listing and its RTTI; CrashLogger PDB names; community declarations through the included header).
-// Code origin: original reconstruction from the pinned image listing; the base class and the stream come from the merged header of 0xefc150.
+// Code origin: ReadValues follows the cited local SaveBinaryValue implementation. The geometry loader follows the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // BSDynamicLines: EXE_RTTI
 // BSDynamicLines::LoadBinary: CRASHLOGGER_PDB(59818@2026.10.24)
 // BSGeometry, LoadBinary, modelBound, vertexDesc: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// GeometryRenderer331d7c0, g_geometryRenderer331d7c0, lineCount, vertexCount, unk15C, unk140, rendererData: GUESS(low); as in the merged BSLines_15709f0.h
+// GeometryRenderer331d7c0, g_geometryRenderer331d7c0, lineCount, vertexCount, unk15C, unk140, rendererData: GUESS(low)
 // BSGeometry_efc150, BSDynamicLines_1571020, ReadValues, unk120, unk150, CreateLines, Slot00..Slot14, dynamicDataSize, unk164, unk168, dynamicData: GUESS(low)
 // a_input, a_values, a_count, a_stream, a_vertexDesc, a_vertexCount, a_indexCount: GUESS(low)
 // Adapted bodies: ReadValues, whose shape is that of SaveBinaryValue of 0xf171e0 (unmapped/support/NiTriShapeData_f171e0.h)
@@ -15,7 +15,7 @@
 
 #include "BSGeometry_efc150.h"
 
-// The renderer-side owner of geometry buffers; the merged views of this class stop before the slot used here.
+// The renderer-side owner of geometry buffers.
 class GeometryRenderer331d7c0
 {
 public:
@@ -45,7 +45,7 @@ public:
 };
 extern GeometryRenderer331d7c0* g_geometryRenderer331d7c0;
 
-// A view of BSGeometry: the merged one, whose stream types are used here, keeps the renderer data inside a gap.
+// This geometry view exposes the renderer data used to create the line buffers.
 class BSGeometry_efc150 : public NiAVObject
 {
 public:
@@ -62,16 +62,16 @@ static_assert(offsetof(BSGeometry_efc150, rendererData) == 0x138, "rendererData 
 static_assert(offsetof(BSGeometry_efc150, vertexDesc) == 0x148, "vertexDesc offset");
 static_assert(sizeof(BSGeometry_efc150) == 0x158, "BSGeometry size");
 
-// Lines whose vertices change at run time. BSLines, between this class and BSGeometry, is left out: its merged views have other bases.
+// Lines whose vertices change at run time.
 class BSDynamicLines_1571020 : public BSGeometry_efc150
 {
 public:
     // Reads a_count values as components of their own size.
     template <class T>
-    static void ReadValues(NiBinaryStream* a_input, T* a_values, std::uint32_t a_count = 1)
+    static inline void ReadValues(NiBinaryStream* a_input, T* a_values, std::uint32_t a_count = 1)
     {
         std::uint32_t componentSize = sizeof(T);
-        a_input->absoluteCurrentPos += a_input->readFn(a_input, a_values, a_count * static_cast<std::uint32_t>(sizeof(T)), &componentSize, 1);
+        a_input->_absoluteCurrentPos += a_input->_readFn(a_input, a_values, a_count * static_cast<std::uint32_t>(sizeof(T)), &componentSize, 1);
     }
 
     void LoadBinary(NiStream& a_stream) override;  // compared: 0x1571020

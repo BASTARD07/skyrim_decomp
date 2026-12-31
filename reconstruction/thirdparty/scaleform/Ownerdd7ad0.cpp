@@ -3,6 +3,7 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-noeh-reconstruction.json
 // 0xdd7ad0 Ownerdd7ad0::Functiondd7ad0
+// CI hash: 0xdd7ad0 ?Functiondd7ad0@Ownerdd7ad0@@QEAAPEAVGRefCountNTSImpl@@XZ
 // Adapted bodies: none.
 #include "Ownerdd7ad0.h"
 
@@ -12,8 +13,7 @@ GRefCountNTSImpl* Ownerdd7ad0::Functiondd7ad0()
     GRefCountNTSImpl*            result = nullptr;
     const GPtr<GRefCountNTSImpl> resolved = weak.Resolve();
     if (resolved) {
-        const GPtr<GRefCountNTSImpl> held(resolved);  // guess: the original hands the object through a second pointer
-        result = held.get();
+        result = PlainPointer(resolved);
     }
     return result;
 }

@@ -1,0 +1,47 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/968922b48a32a739ec98f343081078e0b3f24a46df7462a0488c6a7572fed78e.json",
+  "versions": [
+    {
+      "sha256": "968922b48a32a739ec98f343081078e0b3f24a46df7462a0488c6a7572fed78e",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "__std_terminate",
+        "?Shutdown@BSAudioManager_cca730@@SAXXZ",
+        "?g_memoryContext_tls_0x768@@3IA",
+        "?StopAudio_cd6840@@YAXXZ",
+        "?g_audioService_3273938@@3PEAVAudioService_cca730@@EA",
+        "?g_audioManager_3273930@@3PEAVBSAudioManager_cca730@@EA",
+        "?g_messagePool_3273928@@3PEAUMessagePool_cca730@@EA",
+        "??3@YAXPEAX_K@Z",
+        "??1SoundMessageList_cca730@@QEAA@XZ",
+        "??1SoundMessageStack_cca730@@QEAA@XZ",
+        "??1BSFixedString@@QEAA@XZ",
+        "??1SoundList_cd2320@@QEAA@XZ",
+        "??1TableBody_cd25a0@@QEAA@XZ",
+        "?DestroyEntry_cd34f0@TableBody_cd1a50@@SAXPEAX@Z",
+        "?Clear_cd1a50@TableBody_cd1a50@@QEAAXP6AXPEAX@Z_N@Z",
+        "??1TableBody_cd24e0@@QEAA@XZ",
+        "??1TableBody_cd2420@@QEAA@XZ",
+        "??1AutoMemContext@@QEAA@XZ",
+        "??0BSAudioManager_cca730@@QEAA@XZ",
+        "?g_sentinel20cc308@@3IB",
+        "?g_sentinel20cc304@@3IB",
+        "?g_sentinel20cc300@@3IB",
+        "?g_sentinel20cc2fc@@3IB",
+        "?QEmptyString_17eed0@@YAAEBVBSFixedString@@XZ",
+        "??0BSFixedString@@QEAA@AEBV0@@Z",
+        "?g_memoryManagerState@@3IA",
+        "?g_memoryManager@@3VMemoryManager@@A",
+        "?SetUpOnce@MemoryManager@@QEAAXPEAI@Z",
+        "?Allocate@MemoryManager@@QEAAPEAX_KH_N@Z",
+        "??1?$SoundTable_cca730@UTableBody_cd2420@@@@QEAA@XZ",
+        "??1?$SoundTable_cca730@UTableBody_cd24e0@@@@QEAA@XZ",
+        "??1?$SoundTable_cca730@UTableBody_cd1a50@@@@QEAA@XZ",
+        "??1?$SoundTable_cca730@UTableBody_cd25a0@@@@QEAA@XZ",
+        "??1BSAudioInit_cca730@@QEAA@XZ"
+      ]
+    }
+  ]
+}
