@@ -43,17 +43,23 @@
 // kIsSitting, kIsSleeping, GetSitSleepState, GetFaceGenAnimationData, BSFaceGenAnimationData: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // StopInteractingQuick, a_unk02: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); as in the merged skyrim_shared/actors/Actor_6d2a40.h
 // InitiateGetUpPackage: CRASHLOGGER_PDB(59818@2026.10.24); as in the merged skyrim/ai/ActorProcess_7016d0.h
-// InitiateMovementBlockedPackage: CRASHLOGGER_PDB(59818@2026.10.24); as in the merged skyrim_shared/actors/Actor_680db0.h
+// InitiateMovementBlockedPackage: CRASHLOGGER_PDB(59818@2026.10.24); as declared in skyrim_shared/actors/Actor_180a90.h, included by Actor_680db0.h
 // ClearFurniture: CRASHLOGGER_PDB(59818@2026.10.24); as in the merged skyrim_shared/actors/Actor_6d2a40.h
 // DidPathingFail: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0); as in the merged skyrim/ai/ActorProcess_7016d0.h
 // GetPathingRequest6a5bc0, a_request: GUESS(low); as in the merged skyrim/ai/ActorProcess_6f5b00.h
-// SetTarget, a_target, SetCurrentActionComplete, a_complete: GUESS(low); as in the merged skyrim/ai/ActorProcess_6e9330.h, but SetTarget takes the handle by value as in the merged skyrim/ai/ActorProcess_3ac6e0.h
+// SetTarget: CRASHLOGGER_PDB(59818@2026.10.24); as in skyrim/ai/ActorProcess_3ac6e0.h, which also passes the handle by value
+// a_target: GUESS(low)
+// SetCurrentActionComplete: GUESS(low); as in skyrim/ai/ActorProcess_6e9330.h
+// a_complete: GUESS(low)
 // Function725300, Function2ff700, Function2ffa40, a_ignoreReservations: GUESS(low); the names of the merged units at these addresses
 // BSPathingRequest, BSTSmartPointer: declared only; the types are in the header of the unit that uses them
 // Slot03B through Slot0E4, unk*, a_*, event, killer, dying, kNoMarker: GUESS(low); undeclared virtual functions, unknown ranges, parameter and local names
 // TESForm: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); this class and the types declared with it are labelled in the included skyrim_shared/forms/TESForm.h
 #pragma once
 
+#include "IPostAnimationChannelUpdateFunctor_73c5c0.h"
+#include "ActorValueOwner_675110.h"
+#include "../../gamebryo/nimain/NiPoint3_fe54f0.h"
 #include <cstddef>
 #include <cstdint>
 #include <intrin.h>
@@ -265,13 +271,6 @@ public:
     std::int32_t  lockCount;  // 14
 };
 static_assert(sizeof(ExtraDataList) == 0x18, "extra data list size");
-
-struct NiPoint3
-{
-    float x;  // 00
-    float y;  // 04
-    float z;  // 08
-};
 
 struct BOUND_DATA
 {
@@ -526,12 +525,6 @@ public:
 };
 static_assert(sizeof(MagicTarget) == 0x18, "magic target size");
 
-class ActorValueOwner
-{
-public:
-    virtual ~ActorValueOwner();  // 00
-};
-
 class ActorState
 {
 public:
@@ -555,12 +548,6 @@ class CharacterMoveFinishEventSink
 {
 public:
     virtual ~CharacterMoveFinishEventSink();  // 00
-};
-
-class IPostAnimationChannelUpdateFunctor
-{
-public:
-    virtual ~IPostAnimationChannelUpdateFunctor();  // 00
 };
 
 class Actor :

@@ -11,14 +11,15 @@
 // GetPositionImpl, SetPositionImpl, a_pos, a_applyCenterOffset, a_forceWarp, flags, pitchAngle, rollAngle, GetHeading, a_ignoreRaceSettings, ProcessEvent, a_event, a_source, a_out, a_point, a_position, a_angleZ, postUpdateDispelList: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // SetAnimationDelta, SetAnimationAngleMod, SetAnimationAngleModX, SetAnimationAngleModZ, GetCharController, processLevel: GUESS(medium); after the community AIProcess / character-controller names
 // ActorProcess, Actor::IsInRagdollState, TESObjectREFR::SetPosition: CRASHLOGGER_PDB(59818@2026.10.24)
-// TESObjectREFR::SetRotationZ: GUESS(medium); the name of the merged unit skyrim_shared/refs/TESObjectREFR_2f0e20.h
+// TESObjectREFR::SetRotationZ: GUESS(medium); the method name on TESObjectREFR_2f0e20 in skyrim_shared/refs/TESObjectREFR_2f0e20.h
 // RagdollSystemUtils, HasRagdollFunctor, bSuccess, MovementUtils::ComputeRotationFromEulerAngles: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); also the names in the merged units skyrim_shared/actors/HasRagdollFunctor_555f30.h and skyrim_shared/actors/Actor_67da60.h
-// VisitGraphs6b7c40: GUESS(low); after the merged unit gamebryo/nianimation/IAnimationGraphManagerHolder_6b7b30.h
+// VisitGraphs6b7c40: GUESS(low); after VisitGraphs in gamebryo/nianimation/IAnimationGraphManagerHolder_6b7b30.h
 // GetRagdollTransform, GetActiveRagdollTransform, g_identityTransform20cefc0, delta, GetProcessLevel, IsNoSim, kAnimAngleMod, kNoSimBit, kNoProcess, kHighLevel, GraphArray: GUESS(low)
 // a_delta, a_angles, a_angle, a_holder, a_functor, a_matrix, a_scale, Unk* and unk*: GUESS(low)
 // TESForm: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); this class and the types declared with it are labelled in the included skyrim_shared/forms/TESForm.h
 #pragma once
 
+#include "MagicTarget_73c5c0.h"
 #include <cstddef>
 #include <cstdint>
 #include <intrin.h>
@@ -306,18 +307,6 @@ public:
 static_assert(offsetof(TESObjectREFR, data) == 0x40, "TESObjectREFR::data offset");
 static_assert(sizeof(TESObjectREFR) == 0xA0, "TESObjectREFR size");
 
-// Something that magic can affect. Partial view.
-class MagicTarget
-{
-public:
-    virtual ~MagicTarget();  // 00
-
-    void*         postUpdateDispelList;  // 08
-    std::uint8_t  flags;                 // 10
-    std::uint8_t  unk11;                 // 11
-    std::uint16_t unk12;                 // 12
-    std::uint32_t unk14;                 // 14
-};
 static_assert(sizeof(MagicTarget) == 0x18, "MagicTarget size");
 
 // A person or creature. Partial view.

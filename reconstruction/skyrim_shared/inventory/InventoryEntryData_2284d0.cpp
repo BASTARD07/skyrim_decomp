@@ -3,8 +3,10 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e src/fallout_shared/inventorychanges.cpp:1003
+// BSSimpleList::AddTail: SIBLING(fo4-private@1b765c70, author-permission); body follows bscore/BSSimpleList_14d290.h
+// Sibling source: fo4-private@1b765c70 src/BSCore/BSSimpleList.h:210
 // 0x2284d0 InventoryEntryData::Function2284d0
-// Adapted bodies: Function2284d0 from the merge loop of the cited sibling source (CC0-1.0); BSSimpleList::Remove from the merged bscore/BSSimpleList_4a2b70.h, BSSimpleList::RemoveAll from the merged leaves/SimpleListDeletingDtor.h, BSSimpleList::AddTail from the merged bscore/BSSimpleList_240a90.h
+// Adapted bodies: Function2284d0 from the merge loop of the cited sibling source (CC0-1.0); BSSimpleList::Remove from the merged bscore/BSSimpleList_4a2b70.cpp, BSSimpleList::RemoveAll from the merged leaves/SimpleListDeletingDtor.h, BSSimpleList::AddTail from the merged bscore/BSSimpleList_14d290.h
 #include "InventoryEntryData_2284d0.h"
 
 // Takes over a list of extra data: joins it with a stack that has the same data, or adds it as a stack of its own.

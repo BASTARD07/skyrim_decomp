@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0xe323a0",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "Tried a shared renderer, a quad builder taking an origin and extents, a color factory and copying the transform before translation."
+      ],
+      "still_differs": "The quad and draw calls agree, including all four corners. Loads of the second matrix row and the scale factors are scheduled differently.",
+      "suspected_cause": "The source matrix may have had a small inlined translation or copy helper with a different order of component reads.",
+      "best_similarity": 94.75,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

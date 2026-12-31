@@ -1,0 +1,89 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "local-djh5jg2t-ibkx37u6-otve4yqu-ql3tzx6x-wgcvw5yd-7mxnxpj5-rjqa": {
+      "rva": 553968,
+      "size": 68
+    },
+    "?g_tempEffectFactoriesInitialized@@3_NA": {
+      "rva": 52349556,
+      "size": null
+    },
+    "?g_tempEffectFactories@@3PAPEAVITempEffectFactory@@A": {
+      "rva": 52349632,
+      "size": null
+    },
+    "memset": {
+      "rva": 22714360,
+      "size": null
+    },
+    "?g_tempEffectFactoryGeometryDecal@@3V?$ConcreteTempEffectFactory@VBSTempEffect@@$02@@A": {
+      "rva": 34287296,
+      "size": null
+    },
+    "local-hzrmfbfq-uyvdoplf-kq4kqct3-aqfwvira-u7aycdoy-ne42gtw6-irqa": {
+      "rva": 24694784,
+      "size": null
+    },
+    "atexit": {
+      "rva": 22706480,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "local-djh5jg2t-ibkx37u6-otve4yqu-ql3tzx6x-wgcvw5yd-7mxnxpj5-rjqa",
+        "rva": "0x873f0",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_tempEffectFactoriesInitialized@@3_NA",
+        "rva": "0x31eca74",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_tempEffectFactories@@3PAPEAVITempEffectFactory@@A",
+        "rva": "0x31ecac0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "memset",
+        "rva": "0x15a97f8",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_tempEffectFactoryGeometryDecal@@3V?$ConcreteTempEffectFactory@VBSTempEffect@@$02@@A",
+        "rva": "0x20b2ec0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "local-hzrmfbfq-uyvdoplf-kq4kqct3-aqfwvira-u7aycdoy-ne42gtw6-irqa",
+        "rva": "0x178d000",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "atexit",
+        "rva": "0x15a7930",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

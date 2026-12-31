@@ -6,19 +6,12 @@
 // Adapted bodies: none
 #include "NiBSplineFloatInterpolator_f7a520.h"
 
-// WriteScalar: GUESS(low); raw scalar write with stream position accounting; a static template helper
-// reached from the compared function 0xf7a520, so it carries no line of its own
-template <class T>
-static void WriteScalar(NiBinaryStream* output, const T& value)
-{
-    std::uint32_t size = sizeof(value);
-    output->_absoluteCurrentPos += output->_writeFn(output, &value, size, &size, 1);
-}
+#include "../nimain/NiStreamValue.h"
 
 // Saves the spline handle state and then the value and channel handle.
 void NiBSplineFloatInterpolator::SaveBinary(NiStream& stream)
 {
     NiBSplineInterpolator::SaveBinary(stream);
-    WriteScalar(stream.oStr, value);
-    WriteScalar(stream.oStr, channelHandle);
+    NiStreamValue::Write(stream.oStr, value);
+    NiStreamValue::Write(stream.oStr, channelHandle);
 }

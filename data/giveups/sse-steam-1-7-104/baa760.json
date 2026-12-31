@@ -18,6 +18,20 @@
       "best_code": {
         "kind": "none"
       }
+    },
+    {
+      "category": "register-schedule",
+      "tried": [
+        "about 25 forms of the return type, the place of the call and early returns"
+      ],
+      "still_differs": "the original has the call twice, a worse form than the earlier record",
+      "suspected_cause": "the original returns from both paths",
+      "model": "claude-code",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
     }
   ]
 }

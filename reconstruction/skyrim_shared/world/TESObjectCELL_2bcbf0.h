@@ -4,20 +4,32 @@
 // TESObjectCELL, TESObjectLAND: EXE_RTTI
 // TESObjectCELL::GetLand: CRASHLOGGER_PDB(59818@2026.10.24)
 // TESObjectCELL::IsInteriorCell, TESObjectCELL::cellFlags, TESObjectCELL::cellLand, TESForm::formFlags: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// TESObjectLAND::AttachToCell2ad240, TESObjectCELL::IsLandSkipped, HasFormFlagBit, flagWord, bitIndex, kLandMemoryContext2bcbf0, land, owner, unk*: GUESS(low)
+// TESObjectLAND::AttachToCell2ad240, HasFormFlagBit, flagWord, bitIndex, kLandMemoryContext2bcbf0, land, owner, unk2C: GUESS(low)
+// TESChildCell, TESChildCell::GetSaveParentCell, TESObjectLAND::data, TESObjectLAND::parentCell, TESObjectLAND::loadedData, LoadedLandData: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// TESObjectLAND, TESChildCell, QueuedFile, QueuedTextures, ParentCell: CRASHLOGGER_PDB(59818@2026.10.24); ParentCell is also called parentCell
 #pragma once
+
+#include "TESObjectCELL_2bf630.h"
 
 #include <cstddef>
 #include <cstdint>
 
 #include "../../bscore/AutoMemContext.h"
 
-class TESObjectCELL;
+class QueuedFile;
 
-class TESObjectLAND
+class TESChildCell
+{
+public:
+    virtual ~TESChildCell();                        // 00
+    virtual TESObjectCELL* GetSaveParentCell() = 0;  // 01
+};
+
+class TESObjectLAND : public TESForm, public TESChildCell
 {
 public:
     TESObjectLAND();
+    TESObjectCELL* GetSaveParentCell() override;  // 01
 
     // Allocated through the game's memory manager.
     static void* operator new(std::size_t size);
@@ -25,9 +37,15 @@ public:
     // Links the new land record to the cell that owns it.
     void AttachToCell2ad240(TESObjectCELL* owner);
 
-    // 00
-    std::uint8_t unk00[0x48];
+    struct LoadedLandData;
+
+    std::uint32_t         data;            // 28
+    std::uint32_t         unk2C;           // 2C
+    TESObjectCELL*        parentCell;      // 30
+    NiPointer<QueuedFile> QueuedTextures;  // 38
+    LoadedLandData*       loadedData;      // 40
 };
+static_assert(offsetof(TESObjectLAND, parentCell) == 0x30, "land parent offset");
 static_assert(sizeof(TESObjectLAND) == 0x48, "the size the allocation asks for");
 
 // The memory context land records are made under.
@@ -38,27 +56,3 @@ inline bool HasFormFlagBit(std::uint32_t flagWord, std::uint32_t bitIndex)
 {
     return ((flagWord >> bitIndex) & 1) != 0;
 }
-
-class TESObjectCELL
-{
-public:
-    bool IsInteriorCell() const { return (cellFlags & 1) != 0; }
-
-    // Form flag bits 10 and 13 both mean no land is wanted for this cell.
-    bool IsLandSkipped() const { return HasFormFlagBit(formFlags, 10) || HasFormFlagBit(formFlags, 13); }
-
-    TESObjectLAND* GetLand();
-
-    // 00
-    std::uint8_t unk00[0x10];
-    // 10
-    std::uint32_t formFlags;
-    // 14
-    std::uint8_t unk14[0x2C];
-    // 40
-    std::uint8_t cellFlags;
-    // 41
-    std::uint8_t unk41[0x2F];
-    // 70
-    TESObjectLAND* cellLand;
-};

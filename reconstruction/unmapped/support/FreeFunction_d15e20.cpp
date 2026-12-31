@@ -3,6 +3,7 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-noeh.json
 // 0xd15e20 ScriptObject_d15e20::ScriptObject_d15e20
+// CI hash: 0xd15e20 ??0ScriptObject_d15e20@@QEAA@PEAVGASEnvironment@@PEAVGRefCountNTSImpl@@HHPEBUArguments_d15e20@@H@Z
 // Adapted bodies: none.
 #include "FreeFunction_d15e20.h"
 
@@ -28,6 +29,7 @@ ScriptObject_d15e20::ScriptObject_d15e20(GASEnvironment* a_env, GRefCountNTSImpl
         }
     }
     if (a_kind != 3 && a_kind != 4) {
+        // The cast is needed because the merged environment names its clip by another partial class.
         Target_d15e20* const target = reinterpret_cast<Target_d15e20*>(a_env->sprite);
         targetHandle = target->GetHandle();
         unk68 = target->Slot15();

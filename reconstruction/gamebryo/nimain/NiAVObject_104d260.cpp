@@ -1,4 +1,4 @@
-// Source exposure: mixed (CrashLogger PDB names; pinned-image observations).
+// Source exposure: mixed (community declarations through gamebryo/nimain/BSXFlags.h; CrashLogger PDB names; pinned-image observations).
 // Code origin: original reconstruction from the pinned-image listing and CrashLogger PDB names
 // SPDX-License-Identifier: CC0-1.0
 // 0x104d260 NiAVObject::SetHavokFrictionRecursive
@@ -12,11 +12,8 @@ bool NiAVObject::SetHavokFrictionRecursive(NiAVObject* top, float friction, bool
     if (!top) {
         return false;
     }
-    if (!force) {
-        BSXFlags* bsx = top->GetBSXFlags();
-        if (!bsx || !(bsx->flagWord & BSXFlags::kHasHavokBit)) {
-            return false;
-        }
+    if (!force && !BSXFlags::HasHavokFlag(top->GetBSXFlags())) {
+        return false;
     }
 
     FrictionWalkParams params;

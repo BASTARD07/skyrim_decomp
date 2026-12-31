@@ -7,6 +7,8 @@
 // Character::Function6a6dd0, FlightPhase6a6dd0, FlightPhase6a6dd0::kGrounded, FlightPhase6a6dd0::kPerched, kMoveBit80, kMoveBit100, kMoveBit200, kMoveBit400, unk*: GUESS(low)
 #pragma once
 
+#include "ActorValueOwner_675110.h"
+#include "MagicTarget_73c5c0.h"
 #include <cstdint>
 
 class TESObjectREFR
@@ -16,21 +18,6 @@ public:
 
     // 08
     std::uint8_t unk08[0x98];
-};
-
-class MagicTarget
-{
-public:
-    virtual ~MagicTarget();
-
-    // 08
-    std::uint8_t unk08[0x10];
-};
-
-class ActorValueOwner
-{
-public:
-    virtual ~ActorValueOwner();
 };
 
 // Only the two values this unit tests are named; the others stay numeric.

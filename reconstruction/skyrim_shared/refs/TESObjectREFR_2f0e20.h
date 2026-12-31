@@ -1,5 +1,5 @@
 // Source exposure: mixed (community declarations; CrashLogger PDB names; sibling source through the merged TESObjectREFR_2f0da0.h; the pinned image listing).
-// Code origin: original; the class view follows the merged sibling TESObjectREFR_2f0da0.h
+// Code origin: declarations based on TESObjectREFR_2f0da0.h. The rotation setter follows the Y setter in TESObjectREFR_2f0da0.cpp.
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_004e0000_o2.cpp:49422 (TestBit resembles it, as the merged TESObjectREFR_2f0da0.h records; the body was not opened while drafting; nothing was adapted from it; CC0-1.0)
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // TESObjectREFR_2f0e20, Actor_2f0e20: STANDIN GUESS(low); views of TESObjectREFR and Actor
@@ -10,10 +10,11 @@
 // TESObjectREFR_2f0e20::SetRotationZ: GUESS(low); named after its siblings SetRotationX and SetRotationY
 // TESObjectREFR_2f0e20::ResetStartingPosition2e7310: GUESS(low); named as in TESObjectREFR_2f0da0.h
 // TESObjectREFR_2f0e20::AsActor, TESObjectREFR_2f0e20::Slot000 to TESObjectREFR_2f0e20::Slot009, TESObjectREFR_2f0e20::unk08, TESObjectREFR_2f0e20::unk1B, WrapAngle, kTwoPi, kActorFormType: GUESS(low)
-// Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_008e0000_o2.cpp:22380, resembled by NiPoint3::operator= (found by the author's similarity scan after drafting; the body was not opened while drafting; nothing was adapted from it)
-// Sibling source: momusdigital/f4_decomp@ac7151ed include/NiPoint3.h:54 holds the same helper as NiPoint3::operator= (found by the origin check; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_140d95240.cpp:1117 holds the same helper as TestBit (found by the origin check; CC0-1.0)
+// Adapted bodies: none in this header. The point operations are in gamebryo/nimain/NiPoint3_2dfa60.h, credited there.
 #pragma once
+
+#include "../../gamebryo/nimain/NiPoint3_2dfa60.h"
 
 #include <cstddef>
 #include <cstdint>
@@ -21,20 +22,6 @@
 class TESBoundObject;
 class TESObjectCELL;
 
-struct NiPoint3
-{
-    NiPoint3& operator=(const NiPoint3& a_other)
-    {
-        x = a_other.x;
-        y = a_other.y;
-        z = a_other.z;
-        return *this;
-    }
-
-    float x;  // 00
-    float y;  // 04
-    float z;  // 08
-};
 static_assert(sizeof(NiPoint3) == 0xC, "NiPoint3 size");
 
 struct OBJ_REFR

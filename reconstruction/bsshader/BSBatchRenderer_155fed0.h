@@ -6,18 +6,4 @@
 // slotCount: GUESS(low)
 #pragma once
 
-struct BSRenderPass;
-class BSBatchRenderer
-{
-public:
-    enum { slotCount = 5 };
-    struct PassGroup
-    {
-        BSRenderPass* passes[slotCount];
-        unsigned int validPassBits;
-    };
-
-    bool GetNextPassSlotInGroup(unsigned int group, unsigned int* slot);
-    unsigned char unrecovered000[8];
-    PassGroup* renderPass;
-};
+#include "BSBatchRenderer_155eec0.h"

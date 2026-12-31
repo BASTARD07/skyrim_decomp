@@ -3,21 +3,27 @@
 // Code origin: original reconstruction from the pinned image listing.
 // hkCpuJobThreadPool_10e5130: EXE_RTTI STANDIN; hkSemaphore_10e4ee0.h identifies the class but leaves out the thread and startup parameters
 // AddThread, workerThreads, numThreads: GUESS(low); named as in hkSemaphore_10e4ee0.h, whose SetNumThreads calls this function
-// PoolData_10e5130, Worker_10e5130, WorkerEntry_10e52b0, shared, thread, index, processor, flags, stackSize, threadName, worker, info, a_worker: GUESS(low)
-// unk00, unk14, unk22, unk30, unk38: GUESS(low)
+// PoolData_10e5130, Worker_10e5130, WorkerEntry_10e52b0, shared, thread, index, processor, isStopping, clearTimers, wake, timerStart, timerEnd, jobQueue, workerFinished, timerBufferSize, stackSize, threadName, worker, info, a_worker: GUESS(low)
+// unk18: GUESS(low)
+// Objbf96b0, hkSemaphore: from the included headers, labelled there
 #pragma once
 
 #include "bshavok/hkReferencedObject.h"
 #include "bshavok/hkThread_ab3680.h"
 #include "bshavok/HkpObj_ab37d0.h"
+#include "bshavok/hkSemaphore_c03c10.h"
 
-std::uint32_t __stdcall WorkerEntry_10e52b0(void* a_worker);  // thread entry at 0x10e52b0
+class Objbf96b0;
+
+std::uint32_t __stdcall WorkerEntry_10e52b0(void* a_worker);  // compared: 0x10e52b0
 
 struct PoolData_10e5130
 {
-    std::uint8_t unk00[0x10];
+    Objbf96b0*   jobQueue;
+    hkSemaphore  workerFinished;
     std::int32_t numThreads;
-    std::uint8_t unk14[0xC];
+    std::int32_t timerBufferSize;
+    std::uint8_t unk18[0x8];
     const char*  threadName;
     std::int32_t stackSize;
 };
@@ -28,10 +34,11 @@ struct Worker_10e5130
     hkThread_ab3680   thread;
     std::int32_t      index;
     std::int32_t      processor;
-    std::uint16_t     flags;
-    std::uint8_t      unk22[0xE];
-    void*             unk30;
-    void*             unk38;
+    bool              isStopping;
+    bool              clearTimers;
+    hkSemaphore       wake;
+    char*             timerStart;
+    char*             timerEnd;
 };
 static_assert(sizeof(Worker_10e5130) == 0x40, "worker size");
 

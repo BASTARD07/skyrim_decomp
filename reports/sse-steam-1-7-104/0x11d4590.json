@@ -13,7 +13,7 @@
       "_CL_"
     ],
     "hosts": {
-      "mac-wine": {
+      "homelab-wine": {
         "command_flags": [
           "/nologo",
           "/c",
@@ -26,13 +26,14 @@
           "/Gy",
           "/showIncludes"
         ],
-        "object_sha256": "bc64c5b170e23147169f36f5d4955eb8996cb7c1121d29369f8c6dc03a98a45b",
+        "object_sha256": "1e5363bb03f765e0e23966d10e3187c483156cd843df0e6c9ca1c46568759d15",
         "opened_equals_closure": true,
         "repository_files_opened": [
           "reconstruction/bscore/BSReadWriteLock.h",
           "reconstruction/bscore/BSTArray_3aa130.h",
           "reconstruction/bscore/BSTSmartPointer.h",
           "reconstruction/bscore/MemoryManager.h",
+          "reconstruction/skyrim/ai/movement/IMovementInterface.h",
           "reconstruction/skyrim/ai/movement/IMovementSetGoal_11d5a40.h",
           "reconstruction/skyrim/ai/movement/MovementArbiter.h",
           "reconstruction/skyrim_shared/pathfinding/BSPathingNode.h",
@@ -46,18 +47,18 @@
     }
   },
   "ci_confirmation": {
-    "base_sha": "6b4c07f2b6007300bb46e139f126e280377d4d79",
+    "base_sha": "301129285ce7953575bdb10260b4b3aa2c86c68d",
     "build_id": "sse-steam-1-7-104",
     "compiler_pins_sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf",
     "conclusion": "success",
     "event": "pull_request",
     "first_host": {
-      "host_id": "mac-wine",
+      "host_id": "homelab-wine",
       "loader": "wine",
-      "machine": "maintainer-mac",
-      "os": "macos"
+      "machine": "homelab-podman",
+      "os": "linux"
     },
-    "head_sha": "6bf59c128283448293c92fe2f5b6f33a7720dde9",
+    "head_sha": "8047aea0b9e6a596b63ead6403be5c507d01b928",
     "host_id": "github-windows-native",
     "job": "hash",
     "kind": "pr-check-hash",
@@ -70,10 +71,10 @@
     "recipe_sha256": "923a7ef7ea6d9792a66669014f059f40af29e111b065f2ae6b0a6835d7f4e838",
     "result": "hash-match",
     "run_attempt": 1,
-    "run_id": 53019403680,
+    "run_id": 53026331186,
     "rva": "0x11d4590",
     "schema": 2,
-    "source_sha256": "1d9bd940cbfb3a17d10fcdd9933e712c373a7839d37f48ec8f72272966100a98",
+    "source_sha256": "75d9cc02931ea8ed3d1b47df3e3b15d936c252d3ee255735bbf1ff4be91ab56c",
     "status": "pass",
     "symbols": [
       "?HasRequestInState2@MovementPathManagerArbiter_11d4470@@UEAA_NXZ"
@@ -102,14 +103,14 @@
   "reproduction": "Compile with the pinned recipe and compare with tools/verifier/attempt on a registered first host; the second host is the pr-check.yml hash job of the recorded run, which compiles the same source and checks the published target hashes.",
   "runs": [
     {
-      "compared_on": "mac-wine",
-      "compiled_on": "mac-wine",
+      "compared_on": "homelab-wine",
+      "compiled_on": "homelab-wine",
       "report": {
         "acceptance": "not-evaluated",
         "candidate": {
           "code_section_sha256": "a1cdbbb0c4dae07ebb8ecf34551c944675e5785767a605dae85ae9eaa295a9b7",
           "code_sections": 1,
-          "object_sha256": "bc64c5b170e23147169f36f5d4955eb8996cb7c1121d29369f8c6dc03a98a45b"
+          "object_sha256": "1e5363bb03f765e0e23966d10e3187c483156cd843df0e6c9ca1c46568759d15"
         },
         "comparator": {
           "source_sha256": "6bf71d89b21ea1da2659302269501becec45984942f017f52a1b71d339d08e46",
@@ -188,7 +189,7 @@
         "result": "pass",
         "source": {
           "path": "reconstruction/unmapped/support/MovementPathManagerArbiter_11d4470_11d4590.cpp",
-          "source_revision": "1d9bd940cbfb3a17d10fcdd9933e712c373a7839d37f48ec8f72272966100a98"
+          "source_revision": "75d9cc02931ea8ed3d1b47df3e3b15d936c252d3ee255735bbf1ff4be91ab56c"
         },
         "symbol_map_sha256": "7b478179a30b6dfbe350ef570bee19ef63d6bdf1a2552df0fd64e37e863d8c73",
         "target": {
@@ -201,13 +202,14 @@
   ],
   "source": {
     "compiled": "reconstruction/unmapped/support/MovementPathManagerArbiter_11d4470_11d4590.cpp",
-    "digest": "1d9bd940cbfb3a17d10fcdd9933e712c373a7839d37f48ec8f72272966100a98",
+    "digest": "75d9cc02931ea8ed3d1b47df3e3b15d936c252d3ee255735bbf1ff4be91ab56c",
     "digest_method": "tu-sha256-v2",
     "translation_unit": [
       "reconstruction/bscore/BSReadWriteLock.h",
       "reconstruction/bscore/BSTArray_3aa130.h",
       "reconstruction/bscore/BSTSmartPointer.h",
       "reconstruction/bscore/MemoryManager.h",
+      "reconstruction/skyrim/ai/movement/IMovementInterface.h",
       "reconstruction/skyrim/ai/movement/IMovementSetGoal_11d5a40.h",
       "reconstruction/skyrim/ai/movement/MovementArbiter.h",
       "reconstruction/skyrim_shared/pathfinding/BSPathingNode.h",

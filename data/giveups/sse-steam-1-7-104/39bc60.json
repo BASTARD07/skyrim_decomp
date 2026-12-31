@@ -18,6 +18,20 @@
       "best_code": {
         "kind": "none"
       }
+    },
+    {
+      "category": "register-schedule",
+      "tried": [
+        "about 14 forms of a new draft with the merged array class"
+      ],
+      "still_differs": "registers and the form of the search loop, a worse form than the earlier record",
+      "suspected_cause": "the arrays are read again in every step",
+      "model": "claude-code",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
     }
   ]
 }

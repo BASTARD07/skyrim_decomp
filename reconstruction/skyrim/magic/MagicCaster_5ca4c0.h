@@ -1,7 +1,12 @@
-// Source exposure: binary-analysis (the pinned image listing).
+// Source exposure: mixed (the pinned image listing and shared community declarations).
+// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Code origin: original, from the pinned image listing.
-// MagicCaster, Function5ca4c0, CallRecord, Function5cede0, owner, reserved, codeLow, codeHigh, kind: GUESS(low)
+// MagicCaster: GUESS(low); for the draft of this unit
+// Function5ca4c0, CallRecord, Function5cede0, owner, reserved, codeLow, codeHigh, kind: GUESS(low)
+// MagicCaster: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through skyrim/magic/MagicCaster_5cd200.h
 #pragma once
+
+#include "MagicCaster_5cd200.h"
 
 #include <cstddef>
 #include <cstdint>
@@ -15,10 +20,3 @@ struct CallRecord
     std::uint8_t  kind : 3;  // 12, low three bits; the upper five are not set here
 };
 static_assert(offsetof(CallRecord, codeHigh) == 0x11, "CallRecord code offset");
-
-class MagicCaster
-{
-public:
-    static std::uintptr_t Function5cede0(CallRecord* a_record);                          // callee
-    static std::uintptr_t Function5ca4c0(void* a_owner, void* a_unused, bool a_flag);
-};

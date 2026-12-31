@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/3dd6ee9b7c36db75a7366b224ec681262f69778a0a99a6e2880bbd5f5e9b26c1.json",
+  "versions": [
+    {
+      "sha256": "3dd6ee9b7c36db75a7366b224ec681262f69778a0a99a6e2880bbd5f5e9b26c1",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "?MakeTask_1296e60@@YA?AV?$shared_ptr@VTask_1296e60@@@std@@UTextPairKey@BSPlatform@@PEBX@Z",
+        "?g_memoryManagerState@@3IA",
+        "?g_memoryManager@@3VMemoryManager@@A",
+        "?SetUpOnce@MemoryManager@@QEAAXPEAI@Z",
+        "?Allocate@MemoryManager@@QEAAPEAX_KH_N@Z",
+        "??0TextPairKey@BSPlatform@@QEAA@AEBU01@@Z",
+        "??0Task_1296e60@@QEAA@UTextPairKey@BSPlatform@@PEBX@Z",
+        "??$_Setpd@PEAVTask_1296e60@@UTaskDeleter_1296e60@@@?$shared_ptr@VTask_1296e60@@@std@@AEAAXPEAVTask_1296e60@@UTaskDeleter_1296e60@@@Z",
+        "??1TextPairKey@BSPlatform@@QEAA@XZ",
+        "??3@YAXPEAX_K@Z"
+      ]
+    }
+  ]
+}

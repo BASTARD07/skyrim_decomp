@@ -1,4 +1,4 @@
-// Source exposure: mixed (CrashLogger PDB names; pinned-image observations).
+// Source exposure: mixed (community declarations through gamebryo/nimain/BSXFlags.h; CrashLogger PDB names; pinned-image observations).
 // Code origin: original reconstruction from the pinned-image listing and CrashLogger PDB names
 // SPDX-License-Identifier: CC0-1.0
 // 0x104cb00 NiAVObject::WalkCollisionObjectsWithValue
@@ -12,11 +12,8 @@ bool NiAVObject::WalkCollisionObjectsWithValue(NiAVObject* object, std::uint32_t
     if (!object) {
         return false;
     }
-    if (!force) {
-        BSXFlags* bsx = object->GetBSXFlags();
-        if (!bsx || !(bsx->flagWord & BSXFlags::kHasHavokBit)) {
-            return false;
-        }
+    if (!force && !BSXFlags::HasHavokFlag(object->GetBSXFlags())) {
+        return false;
     }
 
     CollisionWalkParams params;

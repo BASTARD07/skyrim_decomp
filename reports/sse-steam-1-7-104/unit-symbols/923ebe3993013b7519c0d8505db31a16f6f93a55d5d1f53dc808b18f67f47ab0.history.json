@@ -1,0 +1,14 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/923ebe3993013b7519c0d8505db31a16f6f93a55d5d1f53dc808b18f67f47ab0.json",
+  "versions": [
+    {
+      "sha256": "923ebe3993013b7519c0d8505db31a16f6f93a55d5d1f53dc808b18f67f47ab0",
+      "base": null,
+      "added": [
+        "__real@3eaaaa9f",
+        "?IsGoal@?$CombatNavmeshSearchT@VCombatPathingGoalPolicyExitWater@@VCombatPathingSearchPolicyStandard@@@@UEAA_NPEAU?$AStarNode@UBSFastNavmeshTriLocation@@UBSFastNavmeshEdgeHandle@@@@@Z"
+      ]
+    }
+  ]
+}

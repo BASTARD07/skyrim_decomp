@@ -353,7 +353,7 @@ public:
     ActorMover*     GetActorMover();                                                           // callee at 0x6a5540
     bool             RequestRotate(NiPoint3 a_location, float a_angleTolerance);                // callee at 0x6a5bf0
     bool             ComputePathLookAtPoint(float a_minDistance, float a_maxDistance, float a_lookAhead, NiPoint3& a_point) const;  // callee at 0x6a7360
-    void            Function6b4ec0(NiPointer<TESObjectREFR>& a_target);                        // inline helper; finds the actor most worth looking at
+    void            Function6b4ec0(NiPointer<TESObjectREFR>& a_target);                        // compared: 0x6b4ec0; finds the actor most worth looking at
 
     // Clears the target of a race that turns the head with animations.
     void StopHeadTracking();

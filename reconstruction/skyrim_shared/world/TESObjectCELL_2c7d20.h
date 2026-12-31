@@ -4,20 +4,16 @@
 // NiPoint3, x, y, z: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // CellMopp, quarters, bodies, unk10: GUESS(low) STANDIN; following unmapped/support/CellMopp_3fa430.h
 // CellRoot, CellLoadedData, children, count, GetAt, a_index, root, GetWorld, GetReferenceCenter, kPhysicsContext, Function2c7d20, Function16f000, Function16f200, Function16f330, Function2cc880, g_world, a_center, a_world, a_mopp, a_cell, a_list, a_bytes, world, center, context, mopp, child, unk00, unk120: GUESS(low)
+// Adapted bodies: none in this header. The point operations are in gamebryo/nimain/NiPoint3_2dfa60.h, credited there.
 #pragma once
+
+#include "../../gamebryo/nimain/NiPoint3_2dfa60.h"
 
 #include "../../bscore/MemoryManager.h"
 #include "../../bshavok/bhkWorld_104a570.h"
 #include "../../unmapped/support/CellMopp_3fa430.h"
 
 #include "TESObjectCELL_2bbc80.h"
-
-struct NiPoint3
-{
-    // Start the reference center at the origin.
-    NiPoint3() : x(0.0f), y(0.0f), z(0.0f) {}
-    float x, y, z;
-};
 
 class CellMopp : public NiRefObject_3fa430
 {
@@ -34,7 +30,6 @@ static_assert(sizeof(CellMopp) == 0xF0, "collision data");
 
 NiRefObject* Function16f330(ExtraDataList* a_list);
 bhkWorld* Function2cc880(NiPoint3& a_center, TESObjectCELL* a_cell);
-
 
 struct CellRoot
 {

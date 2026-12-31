@@ -20,6 +20,22 @@
       "best_code": {
         "kind": "none"
       }
+    },
+    {
+      "category": "eh-frame",
+      "tried": [
+        "std::shared_ptr with make_shared; a small counted reference of our own whose release is only declared"
+      ],
+      "still_differs": "it passes with noexcept on both declarations, but no cleanup is alive at the first two calls, so that is not allowed; the library form expands the release in place",
+      "suspected_cause": "the original compiler saw both bodies",
+      "best_similarity": 100.0,
+      "similarity_basis": "aligned matching bytes of the last compare",
+      "model": "claude-code",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
     }
   ]
 }

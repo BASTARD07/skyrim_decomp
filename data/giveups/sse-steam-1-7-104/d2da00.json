@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0xd2da00",
+  "records": [
+    {
+      "category": "control-flow",
+      "tried": [
+        "Tried both paged stacks with a typed register array, shared reverse destruction, and separate reserve and resize paths."
+      ],
+      "still_differs": "Best 556/569 with indexed register reset. Padding moved from the size store to the second stack loop.",
+      "suspected_cause": "The compiler may have seen a different inlining boundary in the register array resize.",
+      "best_similarity": 97.72,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

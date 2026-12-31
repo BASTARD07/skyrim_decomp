@@ -37,10 +37,10 @@ CLAIM_LAPSE = timedelta(hours=24)
 CLAIM_MIN_AGE = timedelta(minutes=15)
 CLAIM_FIRST_FROM_PR = 3214
 MAX_LINKED_CLAIMS = 20
-# The sunset of the old claim rules: 12:00 PM New York time on Saturday, January 2, 2027. Before it claims behave
+# The sunset of the old claim rules: 12:00 PM New York time on Tuesday, January 5, 2027. Before it claims behave
 # as they always have (activity renews them, and an open PR holds the claim it links); from it on the rules below
 # apply. The bot's sweep and claim gate and `contrib.py` all read this one constant (docs/go.md names the same date).
-RULES_FROM = datetime(2027, 1, 2, 17, 0, tzinfo=timezone.utc)
+RULES_FROM = datetime(2027, 1, 5, 17, 0, tzinfo=timezone.utc)
 MAX_ACCOUNT_CLAIM_FUNCTIONS = 1000  # unmatched functions in one account's live claims
 RECLAIM_COOLDOWN = timedelta(hours=24)
 REFUSED_LABEL = 'claim-refused'  # set by the sweep (maintainers only): such a claim held nothing
@@ -58,7 +58,7 @@ CAP_COMMENT = (f'Closed: account claim limit exceeded (at most {MAX_ACCOUNT_CLAI
                "one account's claims). Finish or release existing claims before opening new ones.")
 OVERLAP_COMMENT = ('Closed: overlaps an older active claim from another contributor. Remove the overlapping functions '
                    'or use `--skip-conflicts` when claiming.')
-RULES_DATE = '12:00 PM New York time on Saturday, January 2, 2027'
+RULES_DATE = '12:00 PM New York time on Tuesday, January 5, 2027'
 # The claims policy as one text, for claim issues and the claim command (docs/go.md, "Claims"): until RULES_FROM
 # and from it on (`claim_rules`).
 OLD_CLAIM_RULES = ('This claim lapses after 24 hours without activity (a comment, an update or a linked pull request); '
@@ -92,7 +92,7 @@ def claim_rules(now=None):
 
 IDLE_DRAFT_COMMENT = ('Closed: this draft had no activity for 24 hours and every claim it links has closed (claims '
                       'policy in docs/go.md). Your branch is untouched; to continue, claim the functions again (from '
-                      'January 2, 2027, not before 24 hours after your claim on them closed) and open a new pull request.')
+                      'January 5, 2027, not before 24 hours after your claim on them closed) and open a new pull request.')
 # A linked claim issue the bot could not read (perhaps a GitHub failure on its side): the PR bot's fix deadline
 # never runs on a hold that names one.
 UNREAD_CLAIM = 'could not be read as a claim issue'

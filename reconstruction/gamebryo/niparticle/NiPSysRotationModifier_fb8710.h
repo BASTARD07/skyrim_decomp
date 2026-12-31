@@ -1,21 +1,15 @@
-// Source exposure: mixed (names from the community PDB table; the pinned image listing).
+// Source exposure: mixed (community declarations and CrashLogger PDB layout through gamebryo/niparticle/NiPSysModifier_fa12b0.h; names from the community PDB table; the pinned image listing).
 // Code origin: original; written from the listing and community PDB names.
 // NiPSysRotationModifier, NiPSysRotationModifier::CopyMembers: CRASHLOGGER_PDB(59818@2026.10.24)
-// NiCloningProcess, NiPSysModifier, NiPSysModifier::CopyMembers, unk00, rotationSpeed, rotationSpeedVar, rotationAngle, rotationAngleVar, axisX, axisY, axisZ, randomAxis, randomRotSpeedSign: GUESS
+// NiCloningProcess, NiPSysModifier, NiPSysModifier::CopyMembers: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// rotationSpeed, rotationSpeedVar, rotationAngle, rotationAngleVar, axisX, axisY, axisZ, randomAxis, randomRotSpeedSign: GUESS
+// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
 
-class NiCloningProcess;
-
-class NiPSysModifier
-{
-public:
-    void CopyMembers(NiPSysModifier* a_dest, NiCloningProcess& a_clone);
-
-    std::uint8_t unk00[0x30];
-};
+#include "NiPSysModifier_fa12b0.h"
 
 class NiPSysRotationModifier : public NiPSysModifier
 {

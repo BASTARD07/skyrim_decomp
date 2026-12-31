@@ -1,5 +1,7 @@
 // Source exposure: mixed (names and declarations from community headers; the listing of the pinned
 // image).
+// Code origin: original reconstruction from the pinned image and community declarations.
+// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Adapted bodies: none.
 // 0xeae190 NiBinaryStream::get_info
 // 0xeae130 NiBinaryStream::ctor
@@ -15,7 +17,7 @@ void NiBinaryStream::get_info(BufferInfo& a_buf)
 
 NiBinaryStream::NiBinaryStream()
 {
-    unknown10 = 0;
-    unknown18 = 0;
-    unknown08 = 0;
+    _readFn = nullptr;
+    _writeFn = nullptr;
+    _absoluteCurrentPos = 0;
 }

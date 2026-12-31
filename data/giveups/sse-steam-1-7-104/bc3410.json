@@ -18,6 +18,20 @@
       "best_code": {
         "kind": "none"
       }
+    },
+    {
+      "category": "register-schedule",
+      "tried": [
+        "about 25 forms"
+      ],
+      "still_differs": "registers, and moves around the copy of a smart pointer, a worse form than the earlier record",
+      "suspected_cause": "the copy of the smart pointer",
+      "model": "claude-code",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
     }
   ]
 }

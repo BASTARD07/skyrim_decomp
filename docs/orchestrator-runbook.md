@@ -100,7 +100,7 @@ Contributor claims are closed separately: the PR bot runs `claims.sweep` at most
 `python3 tools/claims.py sweep [--dry-run]` does the same by hand. Any open `claim:` issue whose
 functions are all `matched` on `origin/main` gets one closing comment; so does any claim with unmatched
 functions that has seen no activity (its own update, comments, linked pull requests) for 24 hours. From 12:00 PM
-New York time on Saturday, January 2, 2027 (`claims.RULES_FROM`) it instead closes every unfinished claim 24 hours
+New York time on Tuesday, January 5, 2027 (`claims.RULES_FROM`) it instead closes every unfinished claim 24 hours
 after it was opened, and refuses (with the `claim-refused` label) a newer claim whose author already held the same
 functions (an open claim, or one closed within 24 hours), that overlaps another author's older claim, or that takes
 its author past 1,000 unmatched functions. The same pass closes a draft idle for 24 hours once
