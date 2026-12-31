@@ -52,9 +52,8 @@ struct Worldcbe460
 // hkTempArray frees the buffer. This specialization must destroy each nested array first.
 struct Pendingcbe460 : hkTempArray<Descriptioncbe460>
 {
-    // Forced inline for the same nested cleanup as hkArray::~hkArray in hkReferencedObject_af3a50.h.
     // The temporary allocator owns the outer storage. Each field array belongs to the heap allocator.
-    __forceinline ~Pendingcbe460()
+    ~Pendingcbe460()
     {
         auto* first = _data;
         for (int i = _size - 1; i >= 0; --i) {
