@@ -17,8 +17,8 @@
 // NiTObjectArray: STANDIN EXE_RTTI; as in gamebryo/niparticle/NiMeshPSysData_fa3800.h
 // GetRTTI, AsNode, AsSwitchNode, AsFadeNode, AsMultiBoundNode, AsGeometry, AsTriStrips, AsTriShape, AsSegmentedTriShape, AsSubIndexTriShape, AsDynamicTriShape, AsNiGeometry, AsNiTriBasedGeom, AsNiTriShape, AsParticlesGeom, AsLinesGeom, AsBhkNiCollisionObject, AsBhkBlendCollisionObject, AsBhkAttachmentCollisionObject, AsBhkRigidBody, AsBhkLimitedHingeConstraint, CreateClone, LoadBinary: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // hasRotations, maxNumVertices, bound, rotations, rotationAngles, rotationAxes, particleInfo, rotationSpeeds, addedParticleCount, addedParticlesBase, _absoluteCurrentPos, _readFn, iStr, NiTObjectArray::NiTObjectArray, a_maxSize, a_growBy: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// NOTE: the CrashLogger record calls the callee at 0xee50f0 AddLinkID; the merged units call it LoadLinkID.
-// LoadLinkID: GUESS(low); the name of the merged units
+// The CrashLogger record calls the callee at 0xee50f0 AddLinkID; some merged units call it LoadLinkID.
+// LoadLinkID: GUESS(low); the name of some merged units
 // MeshPool, MeshPoolList, GetSize, SetAt, poolSize, pools, Functionfa3800: GUESS(low); as in gamebryo/niparticle/NiMeshPSysData_fa3800.h
 // nifMaxVersion: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // ReadValue, unkB0, a_stream, a_value, a_index, a_pool: GUESS(low)

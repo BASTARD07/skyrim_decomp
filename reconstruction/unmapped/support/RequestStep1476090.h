@@ -72,7 +72,8 @@ class RequestStep1476090 : public PrimaryBase130a390, public Node130a390
 {
 public:
     void Slot02() override;                         // 02, compared: 0x1476210
-    // The same call stands as a function of its own at 0x1476660, compiled in FreeFunction_1476660.cpp.
+    // Asks the request for the response. Slot 2 has it expanded; the same call stands as a function of its own at 0x1476660, compiled in
+    // FreeFunction_1476660.cpp for a view of this class.
     std::uint64_t Fetch1476660(void** a_response) { return request->Function13d67d0(unk58, a_response); }
     void Slot03() override;                         // 03, compared: 0x1476090
     // The derived classes fill these slots.

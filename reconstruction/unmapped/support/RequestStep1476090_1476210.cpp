@@ -8,7 +8,8 @@
 #include "RequestStep1476090_1476210.h"
 
 // Starts the request. A step that must not send, or was cancelled, or whose request or reply fails, keeps the result and
-// logs it. A failure of slot 7 is kept without a message. Otherwise the request is handed on and the progress is set to one half.
+// logs it. A failure of slot 7 is kept without a message. Otherwise the request is described
+// in the log and the progress is set to one half.
 void RequestStep1476090::Slot02()
 {
     constexpr std::uint64_t kNotSentResult1476210 = 0x2000000020000;

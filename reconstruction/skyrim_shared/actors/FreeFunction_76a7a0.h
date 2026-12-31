@@ -1,14 +1,16 @@
 // Source exposure: mixed (community declarations; CrashLogger PDB names; run-time type information; the pinned image listing; the sibling and other sources the included headers name).
 // Code origin: adapted in the button array, the reference pointer, the strings and the smart pointer through the included headers; the function itself from the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// Adapted bodies: NiPointer::~NiPointer (gamebryo/nimain/NiPointer.h), BSTArray::DestructItems (bscore/BSTArray_ce0a20.h), BSTSmartPointer's members (bscore/BSTSmartPointer_73cb60.h), BSStringT::Init and BSStringT's copy (bscore/BSStringT_10d660.h); BSTArray::operator[] with the form of CharmedBaryon/CommonLibSSE-NG@b93280e include/RE/B/BSTArray.h:469 (MIT; bscore/BSTArray_ce0a20.h)
+// Adapted bodies: NiPointer::~NiPointer (gamebryo/nimain/NiPointer.h), BSTArray::DestructItems (bscore/BSTArray_ce0a20.h), BSTSmartPointer's members (bscore/BSTSmartPointer_73cb60.h), BSStringT::Init and BSStringT's copy (bscore/BSStringT_10d660.h); BSTArray::operator[] with the form of CharmedBaryon/CommonLibSSE-NG@b93280e include/RE/B/BSTArray.h:469 (MIT; bscore/BSTArray_ce0a20.h); ButtonTexts76a7a0::AddText and AddCopy follow BSTArray::Add of the same header (fo4-private@1b765c70 src/BSCore/BSTArray.h:332, author-permission)
+// Sibling source: fo4-private@1b765c70 src/BSCore/BSTArray.h:332 (through that header; the file itself was not opened)
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e src/bsmenu/debugtext_ob1_variant.cpp:1535
 // Sibling source: fo4-private@1b765c70 src/BSCore/BSTArray.h:447
 // Sibling source: fo4-private@1b765c70 src/BSCore/BSString.h:234
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140cf0000_2_o2.cpp:349 resembles IMessageBoxCallback::operator new (found by the origin check after drafting; not opened; nothing was adapted from it; CC0-1.0)
 // ActivateChoiceMenuCallbackFunctor, IMessageBoxCallback: EXE_RTTI
 // BGSEntryPointFunctionDataActivateChoice, label, perk, appliedSpell, flags: CRASHLOGGER_PDB(59818@2026.10.24) STANDIN; partial view
-// GetActivateText, objectReference, GetBaseObject: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// objectReference, GetBaseObject: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// GetActivateText: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the image passes a third argument, a_unk, which is not declared there
 // TESBoundObject, TESObjectREFR, IAnimationGraphManagerHolder: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN; partial views
 // AnimationGraphEventSink: GUESS(low) STANDIN
 // Function76a7a0, Unk3B, Unk3C, Unk3D, Unk3E, Unk3F, Unk40, Unk41, Unk42, Unk43, Unk44, Unk45, Unk46, Unk47, Unk48, Unk49, Unk4A, Unk4B: GUESS(low)

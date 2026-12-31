@@ -4,7 +4,8 @@
 // Recipe: reconstruction/recipes/o2-fpfast-root-includes.json
 // 0x76a7a0 Function76a7a0
 // CI hash: 0x76a7a0 ?Function76a7a0@@YA_NAEAV?$BSPointerHandle@VTESObjectREFR@@@@@Z
-// Adapted bodies: NiPointer::~NiPointer, BSTArray::DestructItems, BSTSmartPointer's members, BSStringT::Init and BSStringT's copy, through the headers named in the header; BSTArray::operator[] with the form of CharmedBaryon/CommonLibSSE-NG@b93280e include/RE/B/BSTArray.h:469 (MIT; bscore/BSTArray_ce0a20.h)
+// Adapted bodies: NiPointer::~NiPointer, BSTArray::DestructItems, BSTSmartPointer's members, BSStringT::Init and BSStringT's copy, through the headers named in the header; BSTArray::operator[] with the form of CharmedBaryon/CommonLibSSE-NG@b93280e include/RE/B/BSTArray.h:469 (MIT; bscore/BSTArray_ce0a20.h); ButtonTexts76a7a0::AddText and AddCopy follow BSTArray::Add of the same header (fo4-private@1b765c70 src/BSCore/BSTArray.h:332, author-permission)
+// Sibling source: fo4-private@1b765c70 src/BSCore/BSTArray.h:332 (through that header; the file itself was not opened)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140cf0000_2_o2.cpp:349 resembles IMessageBoxCallback::operator new (found by the origin check after drafting; not opened; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e src/bsmenu/debugtext_ob1_variant.cpp:1535
 // Sibling source: fo4-private@1b765c70 src/BSCore/BSTArray.h:447

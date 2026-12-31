@@ -1,4 +1,4 @@
-// Source exposure: mixed (community declarations; run-time type information; the pinned image listing; the sibling and other sources the included headers name).
+// Source exposure: mixed (community declarations; CrashLogger PDB names; run-time type information; the pinned image listing; the sibling and other sources the included headers name).
 // Code origin: adapted in the smart pointer and the string from the included headers; names as labelled in the header.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Recipe: reconstruction/recipes/o2-fpfast-root-includes.json
