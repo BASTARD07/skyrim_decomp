@@ -1,11 +1,11 @@
-// Source exposure: mixed (declarations of or names from skyrim/ai/movement/MovementControllerAI_1213070.h, skyrim/ai/movement/MovementControllerAI_12133a0.h and skyrim/ai/movement/MovementControllerNPC_796550.h, labelled there; bscore/BSFixedString.h, bscore/BSTArray_3c39c0.h, bscore/BSTSmartPointer_73cb60.h and unmapped/support/Obj1216ea0.h, labelled there; two names of the sibling momusdigital/f4_decomp@ac7151ed; the executable's RTTI, its run-time type names; the pinned image listing).
+// Source exposure: mixed (declarations of or names from skyrim/ai/movement/MovementControllerAI_1213070.h, skyrim/ai/movement/MovementControllerAI_12133a0.h and skyrim/ai/movement/MovementControllerNPC_796550.h, labelled there; bscore/BSFixedString.h, bscore/BSTArray_3c39c0.h, bscore/BSTSmartPointer_73cb60.h and unmapped/support/Obj1216ea0.h, labelled there; two names of the sibling momusdigital/f4_decomp@ac7151ed; CrashLogger PDB names; the executable's RTTI, its run-time type names; the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing; names as labelled below
 // SPDX-License-Identifier: CC0-1.0
 // MovementControllerAI, IMovementControllerRegisterInterface, MovementArbiter, MovementAgent, BSPathingStreamSimpleBufferRead: EXE_RTTI; the members and functions that this unit does not use are left out
 // MovementControllerAI::ActivateSet, MovementControllerActiveSetDescription: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); as in the merged skyrim/ai/movement/MovementControllerNPC_796550.h, which calls 0x1214580 by this name
 // IMovementControllerRegisterInterface::FindRegistrant, MovementRegistrant: GUESS(low); as in the merged skyrim/ai/movement/MovementControllerNPC_796550.h
 // arbiters, agents: GUESS(low); named as in the merged skyrim/ai/movement/MovementControllerAI_1213070.h
-// ActiveSmartPtr_1214580, ActiveSmartPtr_1214580::get, pointerAndActive: STANDIN GUESS(low); the entry that skyrim/ai/movement/MovementControllerAI_12133a0.h calls ActiveArbiterSmartPtr, here for arbiters and agents
+// ActiveSmartPtr_1214580, ActiveSmartPtr_1214580::get, ClearActive, kActive, pointerAndActive: STANDIN GUESS(low); the entry that skyrim/ai/movement/MovementControllerAI_12133a0.h calls ActiveArbiterSmartPtr, here for arbiters and agents
 // BSPathingStreamSimpleBufferRead::buffer, cursor, bufferSize: GUESS(low); as in the merged unmapped/support/BSPathingStreamSimpleBufferRead_11eb7e0.h, which shows neither the virtual functions nor the constructor
 // SetChange_1214580, SetEntry_1214580, AgentTargets_1214580, index, source, name, type, data, dataSize, controller, registrant: GUESS(low)
 // CollectChanges12158a0, StopAgents1216450, ForEachArbiter, ForEachAgent, LoadArbiters, LoadAgents, GetNames, GetName, Slot00 to Slot0F, Attach, Connect, Index, Action: GUESS(low)
@@ -19,6 +19,10 @@
 // BSTArray, BSScrapArrayAllocator, BSTSmallArray, AppendTo, _size: from bscore/BSTArray_3c39c0.h, labelled there
 // BSIntrusiveRefCounted, BSTSmartPointer: from bscore/BSTSmartPointer_73cb60.h, labelled there
 // Obj1216ea0, Function1216ea0: from unmapped/support/Obj1216ea0.h, labelled there
+// GetPipelineStage, GetPipelineStageInterface, RemoveAgent, Kill, Deactivate, UnregisterWithController: CRASHLOGGER_PDB(59818@2026.10.24)
+// PipelineStageName: STANDIN GUESS(low); as in MovementHandlerArbiter_1223c90.h
+// a_stage: GUESS(low)
+// IPipelineStageInterface: EXE_RTTI; as in MovementAgentPathFollowerStandard_11cce60.h
 #pragma once
 
 #include <cstddef>
@@ -57,6 +61,8 @@ public:
 };
 static_assert(sizeof(BSPathingStreamSimpleBufferRead) == 0x20, "BSPathingStreamSimpleBufferRead size");
 
+class PipelineStageName;
+class IPipelineStageInterface;
 class MovementAgent;
 class MovementRegistrant;
 class MovementControllerAI;
@@ -66,7 +72,7 @@ class MovementArbiter : public BSIntrusiveRefCounted
 {
 public:
     virtual ~MovementArbiter();                                                          // 00
-    virtual void                 Slot01();                                               // 01
+    virtual const PipelineStageName* GetPipelineStage();                                  // 01
     virtual const BSFixedString& GetName();                                              // 02
     virtual void                 Slot03();                                               // 03
     virtual void                 Slot04(MovementControllerAI* a_controller);             // 04
@@ -81,6 +87,7 @@ public:
     virtual void                 Slot0D();                                               // 0D
     virtual void                 Slot0E();                                               // 0E
     virtual void                 Slot0F(const BSTSmartPointer<MovementAgent>& a_agent);  // 0F
+    virtual bool                 RemoveAgent(const BSTSmartPointer<MovementAgent>& a_agent);  // 10
 
     MovementRegistrant* registrant;  // 10
 };
@@ -93,11 +100,14 @@ public:
     virtual ~MovementAgent();                                                        // 00
     virtual const BSFixedString& GetName();                                          // 01
     virtual void                 Slot02();                                           // 02
-    virtual void                 Slot03();                                           // 03
+    virtual IPipelineStageInterface* GetPipelineStageInterface(const PipelineStageName* a_stage);  // 03
     virtual void                 Slot04(MovementControllerAI* a_controller);         // 04
     virtual void                 Slot05();                                           // 05
     virtual void                 Slot06();                                           // 06
     virtual void                 Slot07(BSPathingStreamSimpleBufferRead& a_stream);  // 07
+    virtual void                 Kill();                                             // 08
+    virtual void                 Deactivate();                                       // 09
+    virtual void                 UnregisterWithController();                         // 0A
 
     MovementRegistrant* registrant;  // 10
 };
@@ -108,8 +118,13 @@ template <class T>
 class ActiveSmartPtr_1214580
 {
 public:
-    // The object without that bit.
-    T* get() const { return reinterpret_cast<T*>(pointerAndActive & ~static_cast<std::uintptr_t>(1)); }
+    static constexpr std::uintptr_t kActive = 1;
+
+    // Return the object without its active flag.
+    T* get() const { return reinterpret_cast<T*>(pointerAndActive & ~kActive); }
+
+    // Exclude the object from updates while keeping its pointer.
+    void ClearActive() { pointerAndActive &= ~kActive; }
 
     std::uintptr_t pointerAndActive;  // 00
 };
@@ -193,7 +208,7 @@ public:
         BSTArray<std::uint32_t, BSScrapArrayAllocator>& a_list4, BSTArray<std::uint32_t, BSScrapArrayAllocator>& a_list5,
         BSTArray<SetChange_1214580, BSScrapArrayAllocator>& a_startedArbiters, BSTArray<SetChange_1214580, BSScrapArrayAllocator>& a_startedAgents);  // callee at 0x12158a0
     bool StopAgents1216450(std::uint32_t (*a_index)(std::uint32_t), const AgentTargets_1214580& a_targets,
-        BSTArray<std::uint32_t, BSScrapArrayAllocator>& a_agents);  // callee at 0x1216450
+        BSTArray<std::uint32_t, BSScrapArrayAllocator>& a_agents);  // compared: 0x1216450
 
     // Runs an action on the listed arbiters for as long as it returns 1; true when it reached the end.
     template <class Index, class Action, class T>
