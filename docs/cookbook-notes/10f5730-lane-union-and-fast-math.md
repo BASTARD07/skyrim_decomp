@@ -7,7 +7,7 @@
 - Outcome: fixed
 - Cause: instruction-order
 - Best score: 926/926 bytes; native local comparator PASS
-- Attempts: 2
+- Attempts: 5
 
 ## What differed
 
@@ -30,3 +30,6 @@ in another way.
 
 Fast floating point flags (recipe `msvc-19.00.23918-o2-fpfast-noeh-root-includes`) let more natural spellings match here. In 0xc98fd0, a
 relative with the same compiler, tests written as `distance > 0.0f` match only with them.
+
+The match is sensitive to things that should not matter: taking the size of the text buffer from a constant in an included header instead of
+a constant declared in the function changes the order of two instructions near the vector code. Compare again after every tidy-up.

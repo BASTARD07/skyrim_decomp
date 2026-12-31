@@ -1,11 +1,11 @@
 // Source exposure: mixed (the pinned image listing; the public Fallout 4 sibling decompilation and the other sources named in the included merged headers).
 // Code origin: original reconstruction from the pinned image listing; corners, faces and edges come from the included merged header.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// HullData_10f5730, vertices, triangles, planes, origin, scale, dimensions, unk1C0, unk1C6, flag0E, unk00F, unk030, unk048, unk070, unk110, unk130, unk1BC, unk1C4: GUESS(low)
+// HullData_10f5730, unk000, vertices, triangles, planes, origin, scale, dimensions, unk1C0, unk1C6, flag0E, unk00F, unk030, unk048, unk070, unk110, unk130, unk1BC, unk1C4: GUESS(low)
 // Vector_10f5730, quad, lanes, GetW, SetW, a_other, a_value, g_zeros19ba4b0, g_threes19ba4a0, g_halves19ba490, g_allocator20bce08: GUESS(low)
 // AddEdgePlanes10f5730, a_hull, a_cosine, a_out: GUESS(low)
 // g_text1a97698, g_text1a976b0, g_text1a97700: as in bshavok/hkgpConvexHull_10f34f0.h
-// hkgpConvexHullImpl::Vertex, Triangle, Edge, isMaster, twin: from bshavok/hkgpConvexHullImpl_10fb610.h, labelled there
+// hkgpConvexHullImpl::Vertex, Triangle, Edge, isOrdered, isNaked, twin, next, triangle, index: from bshavok/hkgpConvexHullImpl_10fb610.h, labelled there
 #pragma once
 
 #include <cstddef>

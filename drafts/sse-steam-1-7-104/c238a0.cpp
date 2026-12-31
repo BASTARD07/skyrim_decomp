@@ -6,9 +6,9 @@
 // 0xc238a0 AddLinearRowc238a0
 // Adapted bodies: the marking of the entry from AddAngularEntry in the merged bshavok/FreeFunction_c22910.cpp
 // kEntryType, entry: GUESS(low)
-// LinearEntryc238a0, row, turning, LinearRowc238a0, linear, angular, type, number, unk30, unk34, LinearDrivec238a0, positionA, positionB, axis, BuildLinearRow, AddLinearRowc238a0: GUESS(low)
+// LinearEntryc238a0, row, LinearRowc238a0, linear, angular, type, number, unk30, unk34, LinearDrivec238a0, positionA, positionB, axis, BuildLinearRow, AddLinearRowc238a0: GUESS(low)
 // a_positionA, a_positionB, a_axis, a_input, a_scale, a_numerator, a_row, a_drive, a_cursor, first, second, SetCross, SetRotated, SumOfFour, a_out, a_left, a_right, a_rotation, a_vector, turnA, turnB, armA, armB, squaresA, squaresB, weights, total, pairs, sum, share, inverse, offset, unk38: GUESS(low)
-// JacobianInput, Accumulator_10d9270, weight, rotation, Rotate, unk70, hkVector4: from bshavok/FreeFunction_c22be0.h, labelled there or in the headers that it includes
+// JacobianInput, Accumulator_10d9270, weight, rotation, Rotate, unk70, unk20, RotationColumns_10d9270, hkVector4: from bshavok/FreeFunction_c22be0.h, labelled there or in the headers that it includes
 // VectorDirection, Cross, DotValue3: from bshavok/VectorDirection.h, labelled there
 #include <cfloat>
 #include <cstddef>

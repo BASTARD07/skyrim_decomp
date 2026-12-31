@@ -1,8 +1,9 @@
 // Source exposure: mixed (the pinned image listing; the public Fallout 4 sibling decompilation; through the included merged header, the sources named there).
 // Code origin: the edge follows the cited sibling; the rest is written from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
-// Triangle_1141fc0, TriangleList_1141fc0, Add, Edge_1141fc0, kIndexMask, unk00: GUESS(low)
-// hkgpMesh_1141fc0, triangles, SplitTriangle, a_triangle, a_index, a_position, a_link, a_other: GUESS(low)
+// Triangle_1141fc0, Edge_1141fc0, TriangleList_1141fc0: STANDIN GUESS(low); bshavok/hkgpMeshBase.h has Triangle and Edge but cannot be included beside the header used here
+// Add: GUESS(low); as TriangleList1147360::Add in unmapped/support/MeshBuilder1147360.h
+// kIndexMask, unk00, hkgpMesh_1141fc0, triangles, SplitTriangle, a_triangle, a_index, a_position, a_link, a_other: GUESS(low)
 // m_next, m_prev, m_vertices, m_links, m_triangle, m_index, link, uid, bind: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141940000_a_f4_mhkdisablemathconstructors.cpp:393
 // Adapted bodies: Edge_1141fc0 with its constructors, link, uid and bind, from Edge in the sibling source above
@@ -13,8 +14,6 @@
 #include <cstdint>
 
 #include "bshavok/hkgpMesh_1141ea0.h"
-
-struct Triangle_1141fc0;
 
 // A triangle of the mesh, as far as it is needed here.
 struct Triangle_1141fc0

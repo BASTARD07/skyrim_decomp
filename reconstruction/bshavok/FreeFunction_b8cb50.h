@@ -2,7 +2,7 @@
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Functionb8cb50, a_target, a_source: GUESS(low); as in bshavok/FreeFunction_b8c9b0.h
-// InfoBlocksb8cb50, blocks, ContactVectorb8cb50, quad, ContactPointb8cb50, position, normal: GUESS(low)
+// InfoBlocksb8cb50, blocks, ContactVectorb8cb50, quad, a_other, ContactPointb8cb50, position, normal: GUESS(low)
 // ContactAtom: from bshavok/hkpSimpleContactConstraintData_b7ded0.h, labelled there
 #pragma once
 

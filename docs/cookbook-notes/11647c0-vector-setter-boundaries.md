@@ -22,7 +22,8 @@ registers and the order were wrong almost everywhere: 23 percent of the instruct
 
 ## Spelling that fixed it
 
-Keep every value in a vector object, and let each setter write the whole expression into the member itself, without another helper inside:
+Keep the values between the steps in vector objects, and let the difference and cross product setters write the whole expression into the
+member itself, without another helper inside. Only the last step, three dot products at once, may use plain locals and a transpose helper:
 
 ```cpp
 static inline void SetCross(hkVector4& a_out, const hkVector4& a_first, const hkVector4& a_second)

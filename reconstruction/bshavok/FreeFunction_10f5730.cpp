@@ -6,9 +6,9 @@
 // Adapted bodies: none
 #include "FreeFunction_10f5730.h"
 
-// IsEdgeOrdered, GetPlane, Dot3, DotValue, Splat, IsAboveZero, GetInverseSquareRoot, GetPosition, PushBack: GUESS(low)
+// Hull, IsEdgeOrdered, GetPlane, Dot3, DotValue, Splat, IsAboveZero, GetInverseSquareRoot, GetPosition, PushBack: GUESS(low)
 // a_edge, a_triangle, a_first, a_second, a_number, a_vertex, a_array, a_item, products, value, difference, estimate, product, half, grid, position: GUESS(low)
-// kBufferSize, kMessageError, kUnset1C6Id, kUnset1C6Line, kSolidDimensions, buffer, stream, triangle, i, edge, other, plane, otherPlane, sum, lengthSquared, vertex, distance: GUESS(low)
+// kTextSize, kMessageError, kUnset1C6Id, kUnset1C6Line, kSolidDimensions, buffer, stream, triangle, i, edge, other, plane, otherPlane, sum, lengthSquared, vertex, distance: GUESS(low)
 
 using Hull = hkgpConvexHullImpl;
 
@@ -18,6 +18,7 @@ static inline bool IsEdgeOrdered(const Hull::Edge& a_edge)
     return Hull::Vertex::isOrdered(a_edge.triangle()->m_vertices[a_edge.index()], a_edge.next().triangle()->m_vertices[a_edge.next().index()]);
 }
 
+// The plane in which a triangle lies.
 static inline const Vector_10f5730& GetPlane(const HullData_10f5730& a_hull, const Hull::Triangle& a_triangle)
 {
     return a_hull.planes._data[a_triangle.m_plane.m_planeIndex];
@@ -30,6 +31,7 @@ static inline __m128 Dot3(const Vector_10f5730& a_first, const Vector_10f5730& a
     return _mm_add_ss(_mm_shuffle_ps(products, products, _MM_SHUFFLE(2, 2, 2, 2)), _mm_add_ss(_mm_shuffle_ps(products, products, _MM_SHUFFLE(1, 1, 1, 1)), products));  // z + (y + x)
 }
 
+// The same as a number.
 static inline float DotValue(const Vector_10f5730& a_first, const Vector_10f5730& a_second)
 {
     float value;
@@ -43,6 +45,7 @@ static inline __m128 Splat(__m128 a_number)
     return _mm_shuffle_ps(a_number, a_number, _MM_SHUFFLE(0, 0, 0, 0));  // the lowest lane everywhere
 }
 
+// Whether the lowest lane is above zero.
 static inline bool IsAboveZero(__m128 a_number)
 {
     const __m128 difference = _mm_sub_ps(g_zeros19ba4b0, a_number);  // below zero when the number is above it
@@ -68,6 +71,7 @@ static inline Vector_10f5730 GetPosition(const HullData_10f5730& a_hull, const H
     return position;
 }
 
+// Adds an item at the end of an array, which grows when it is full.
 static inline void PushBack(hkArray<Vector_10f5730>& a_array, const Vector_10f5730& a_item)
 {
     if (a_array._size == (a_array._capacityAndFlags & hkArrayUtil::kCapacityMask)) {
@@ -78,17 +82,17 @@ static inline void PushBack(hkArray<Vector_10f5730>& a_array, const Vector_10f57
 }
 
 // For each edge at which two different planes of a hull meet: adds a plane that leans halfway between the two and touches the hull, when the
-// cosine of the angle between them is below the limit. Such planes cut off sharp edges when the hull is made larger.
+// cosine of the angle between them is below the limit. guess: such planes cut off sharp edges when the hull is made larger.
 void AddEdgePlanes10f5730(const HullData_10f5730& a_hull, float a_cosine, hkArray<Vector_10f5730>& a_out)
 {
-    constexpr std::int32_t  kBufferSize = 0x200;
+    constexpr std::int32_t  kTextSize = 0x200;
     constexpr std::int32_t  kMessageError = 3;
     constexpr std::uint32_t kUnset1C6Id = 0x79F9D886;
     constexpr std::int32_t  kUnset1C6Line = 359;
     constexpr std::int32_t  kSolidDimensions = 3;
 
     if (!a_hull.unk1C6) {
-        char buffer[kBufferSize];
+        char buffer[kTextSize];
         hkErrStream stream(buffer, sizeof(buffer));
         (stream << g_text1a97698).Functionaaf120(a_hull.unk1C0) << g_text1a976b0;
         if (g_hkError->Message(kMessageError, kUnset1C6Id, buffer, g_text1a97700, kUnset1C6Line)) {
@@ -101,7 +105,8 @@ void AddEdgePlanes10f5730(const HullData_10f5730& a_hull, float a_cosine, hkArra
     }
     for (Hull::Triangle* triangle = a_hull.triangles; triangle; triangle = triangle->m_next) {
         for (int i = 0; i < 3; ++i) {
-            // Two triangles share an edge; it is handled only from the side where its corners are in order.
+            // Two triangles share an edge; it is handled only from the side where its corners are in order, or where there is no neighbour.
+            // NOTE: original then reads the plane number of the neighbour without a check, although it can be missing
             const Hull::Edge edge(triangle, i);
             const Hull::Triangle* const other = edge.twin().triangle();
             if (!IsEdgeOrdered(edge) && !edge.isNaked()) {

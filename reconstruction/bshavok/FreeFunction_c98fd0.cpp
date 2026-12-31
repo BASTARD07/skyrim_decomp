@@ -24,6 +24,7 @@ static inline __m128 Multiply(const __m128& a_first, const __m128& a_second)
     return _mm_shuffle_ps(products, products, _MM_SHUFFLE(0, 0, 0, 0));  // copied to all lanes
 }
 
+// Whether the first number is less than the second one.
 static inline bool IsLess(const __m128& a_first, const __m128& a_second)
 {
     __m128 difference = _mm_sub_ps(a_first, a_second);                            // below zero when the first is less
@@ -31,8 +32,8 @@ static inline bool IsLess(const __m128& a_first, const __m128& a_second)
     return (_mm_movemask_ps(difference) & 1) != 0;  // the sign of the lowest lane
 }
 
-// Looks at the corners of a triangle in turn and marks, at each one, one of the two edges that meet there as passed, unless one of them is
-// marked already. Returns the number of the first edge whose distance is still above zero, or -1.
+// Looks at the corners of a triangle in turn and marks, at each one, one of the two edges that meet there as passed, unless the
+// distance of one of them is below zero already. Returns the number of the first edge whose distance is still above zero, or -1.
 std::int32_t FindOuterEdgec98fd0(const __m128& a_point, const __m128* a_triangle, float* a_distances)
 {
     constexpr float kPassed = -1.0f;

@@ -9,5 +9,6 @@
 
 #include "bshavok/hkpBroadPhase_c0cfe0.h"
 
-// Moves the places of every box down after a box was taken out of the lists. The sweep itself is passed too, but not used.
+// guess: may be a member of the sweep, like ShiftNodes in bshavok/hkpBroadPhase_c0cfe0.h; the sweep is passed, but not used.
+// Moves the places of every box down after a box was taken out of the lists.
 void ShiftNodesBackc11390(hkp3AxisSweep* a_sweep, hkp3AxisSweep::hkpBpNode* a_nodes, std::int32_t a_numNodes, const hkp3AxisSweep::hkpBpNode& a_removed);  // compared: 0xc11390

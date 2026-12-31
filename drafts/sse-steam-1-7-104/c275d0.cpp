@@ -7,7 +7,7 @@
 // Adapted bodies: none
 // Reciprocal, SumOfThree, a_value, a_vector, estimate, xy, sum, result, local, resistance, turning, moving, w: GUESS(low)
 // SolverBodyc275d0, unk00, weight, unk70, rotation, Velocityc275d0, linear, angular, Functionc275d0, a_body, a_velocity, g_epsilon19ba540: GUESS(low)
-// RotationColumns_10d9270, columnX, columnY, columnZ: from bshavok/VelocityExport_10d9270.h, labelled there
+// RotationColumns_10d9270, columnX, columnY, columnZ, hkVector4: from bshavok/VelocityExport_10d9270.h, labelled there or in the headers that it includes
 // RotationMath, RotateInverse: from bshavok/RotationMath.h, labelled there
 #include <cstddef>
 #include <cstdint>

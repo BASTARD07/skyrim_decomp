@@ -4,7 +4,7 @@
 // Recipe: reconstruction/recipes/msvc-19.00.23918-o2-noeh-root-includes.json
 // 0xb8cb50 Functionb8cb50
 // Adapted bodies: none
-// GetPoints, GetProperties, CopyWords, a_atom, a_count, to, from, point, sourcePoint, property, sourceProperty, stride, i: GUESS(low)
+// GetPoints, GetProperties, CopyWords, a_atom, a_count, source, to, from, point, sourcePoint, property, sourceProperty, stride, i: GUESS(low)
 #include "FreeFunction_b8cb50.h"
 
 // The contacts, right behind the head.

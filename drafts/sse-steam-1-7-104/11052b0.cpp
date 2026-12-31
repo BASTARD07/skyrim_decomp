@@ -8,7 +8,7 @@
 // CharacterState_11052b0, unk000, worldFromModel, poseModelSpace, numBones, hkbBehaviorClient_11052b0, GetBoneTransform, a_characterId, a_bone, a_out: GUESS(low)
 // Function1104fb0: as in bshavok/hkbBehaviorClient_1105a60.h
 // g_identityRotation19ba510, g_ones1829440, g_negHalf19ba520: GUESS(low)
-// hkQsTransform, hkVector4: from bshavok/hkQsTransform_aa83c0.h, labelled there or in the header that it includes
+// hkQsTransform: from bshavok/hkQsTransform_aa83c0.h, labelled there or in the header that it includes
 #include <cstddef>
 #include <cstdint>
 

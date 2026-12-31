@@ -14,6 +14,7 @@ static inline void SetSub(hkVector4& a_out, const hkVector4& a_to, const hkVecto
     a_out.quad = _mm_sub_ps(a_to.quad, a_from.quad);  // subtracts all lanes at once
 }
 
+// The cross product of two vectors.
 static inline void SetCross(hkVector4& a_out, const hkVector4& a_first, const hkVector4& a_second)
 {
     // The lanes in the orders yzx and zxy.
@@ -32,8 +33,8 @@ static inline void SetDots(hkVector4& a_out, const hkVector4& a_vector, const hk
     a_out.quad = _mm_add_ps(_mm_add_ps(first, second), third);  // adds up the three products
 }
 
-// Works out one number for each edge of a triangle, the opposite corner's first; it is below zero when the point is outside of that
-// edge. Returns one bit for each number below zero.
+// Works out one number for each edge of a triangle, for the edge opposite the first corner first; it is below zero when the point is on
+// the inner side of that edge. Returns one bit for each number below zero, so all three bits for a point inside.
 std::int32_t Function11647c0(hkVector4& a_sides, const hkVector4& a_point, const hkVector4* a_triangle)
 {
     constexpr std::int32_t kThreeLanes = 7;

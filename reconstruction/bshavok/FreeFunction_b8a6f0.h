@@ -1,7 +1,7 @@
 // Source exposure: mixed (the pinned image listing; through the included merged headers, the sources named there).
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// SchemaBufferb8a6f0, begin, end, cursor, unk18, SolverBuffersb8a6f0, unk00, schemas, bufferOfPriority, elemTempEnd, elemTempCursor: GUESS(low)
+// SchemaBufferb8a6f0, begin, end, cursor, unk18, SolverBuffersb8a6f0, unk00, schemas, bufferOfPriority, unkA8, elemTempEnd, elemTempCursor: GUESS(low)
 // HasRoomb8a6f0, a_buffers, a_constraints, a_count, kNumSchemaBuffers: GUESS(low)
 // hkpConstraintInstance, hkConstraintInternal, priority, internal, sizeOfSchemas, numSolverElemTemps: from bshavok/FreeFunction_b87570.h, labelled there
 // hkBool: from the headers that it includes, labelled there

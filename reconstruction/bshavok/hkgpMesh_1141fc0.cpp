@@ -1,9 +1,11 @@
-// Source exposure: mixed (the pinned image listing; through the included merged header, the sources named there).
+// Source exposure: mixed (the pinned image listing; the public Fallout 4 sibling decompilation; through the included merged header, the sources named there).
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
 // Recipe: reconstruction/recipes/msvc-19.00.23918-o2-noeh-root-includes.json
 // 0x1141fc0 hkgpMesh_1141fc0::SplitTriangle
-// Adapted bodies: List::Allocate from the merged bshavok/hkgpAbstractMeshDefinitions_1152240.cpp; the new corner from Split in the merged bshavok/hkgpMesh_1141ea0.cpp
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141940000_a_f4_mhkdisablemathconstructors.cpp:239
+// Adapted bodies: List::Allocate from the merged bshavok/hkgpAbstractMeshDefinitions_1152240.cpp, which follows the cited sibling (CC0-1.0); the new corner from Split in the merged bshavok/hkgpMesh_1141ea0.cpp
+// T, item, a_value: GUESS(low)
 // fresh, vertex, second, third: GUESS(low)
 #include "hkgpMesh_1141fc0.h"
 
