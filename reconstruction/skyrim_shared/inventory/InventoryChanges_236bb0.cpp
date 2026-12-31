@@ -1,4 +1,4 @@
-// Source exposure: mixed (community declarations; CrashLogger PDB names and sibling sources, through the included headers; the pinned image listing).
+// Source exposure: mixed (community declarations; CrashLogger PDB names, sibling sources and the 2013 map symbol names (HasLeveledItem), through the included headers; the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2.json
@@ -22,7 +22,7 @@ static inline bool HasLeveledList(const BSSimpleList<ExtraDataList*>* a_link)
 }
 
 // Looks for the first entry with a list that is worn and fits a_slot, and makes an entry of the same object with that list.
-InventoryEntryData* InventoryChanges::Function236bb0(std::int32_t a_slot, bool a_armorOnly, bool a_skipWeapons, bool a_left)
+InventoryEntryData* InventoryChanges::Function236bb0(std::int32_t a_slot, bool a_armorOnly, bool a_lightInsteadOfWeapon, bool a_left)
 {
     AutoMemContext context(kInventoryMemoryContext);
     for (BSSimpleList<InventoryEntryData*>* node = entryList; node && node->item; node = node->next) {
@@ -39,12 +39,12 @@ InventoryEntryData* InventoryChanges::Function236bb0(std::int32_t a_slot, bool a
             if (extra->IsWorn(false, a_left)) {
                 switch (entry->object->formType) {
                 case kLightFormType:
-                    if (a_skipWeapons) {
+                    if (a_lightInsteadOfWeapon) {
                         found = true;
                     }
                     break;
                 case kWeaponFormType: {
-                    if (!a_skipWeapons) {
+                    if (!a_lightInsteadOfWeapon) {
                         const TESObjectWEAP* const weapon = static_cast<const TESObjectWEAP*>(entry->object);
                         if (a_slot == kFirstWeaponSlot) {
                             if (weapon->animationType != kBowType && weapon->animationType != kCrossbowType) {

@@ -14,7 +14,8 @@
 
 // Scaled, AddUnchecked, added, found, crossings, outline, segment, hits, offset, a_unit, a_radius, a_array, a_point: GUESS(low)
 
-// Appends a copy of a point. NOTE: original: the game code, unlike BSScrapArray::Add it does not test the index, so running out of memory is not handled.
+// Appends a copy of a point.
+// NOTE: The original does not test the index here, as BSScrapArray::Add does, so it does not handle running out of memory.
 static inline void AddUnchecked(BSScrapArray<NiPoint3>& a_array, const NiPoint3& a_point)
 {
     const std::uint32_t index = a_array.AddUninitialized(BSTArrayAllocatorFunctor<BSScrapArrayAllocator>(&a_array), a_array._capacity, sizeof(NiPoint3));
@@ -34,6 +35,7 @@ std::uint32_t Function1248700(const FlatCircle& a_circle, const BSScrapArray<Out
     BSScrapArray<NavXY> found;
     for (std::uint32_t i = 0; i < a_outlines.size(); ++i) {
         const Outline1248700& outline = a_outlines.data()[i];
+        // NOTE: The original does not test for an empty outline: the count of edges then wraps around to a very large number.
         for (std::uint32_t j = 0; j < outline.points.size() - 1; ++j) {
             CircleSegment       segment(outline.points[j], outline.points[j + 1]);
             CircleIntersections hits;

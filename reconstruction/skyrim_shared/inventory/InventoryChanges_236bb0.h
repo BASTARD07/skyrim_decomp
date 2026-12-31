@@ -1,11 +1,11 @@
-// Source exposure: mixed (community declarations; CrashLogger PDB names and sibling sources, through the included headers; the pinned image listing).
+// Source exposure: mixed (community declarations; CrashLogger PDB names, sibling sources and the 2013 map symbol names (HasLeveledItem), through the included headers; the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // InventoryChanges, InventoryChanges::entryList, TESForm, TESForm::formType, TESBoundObject, BGSBipedObjectForm, TESObjectWEAP, TESObjectWEAP::animationType: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views
 // GetBipedObjectForm, FillsBipedSlot: as in the merged skyrim_shared/inventory/IItemChangeVisitor_974850.h
 // gWeaponSlotMasks: GUESS(low); as in the merged skyrim_shared/inventory/InventoryChanges.h
 // InventoryChanges::Function236bb0: GUESS(low); as the merged callers name it
-// a_slot, a_armorOnly, a_skipWeapons, a_left, a_link, HasLeveledList: GUESS(low)
+// a_slot, a_armorOnly, a_lightInsteadOfWeapon, a_left, a_link, HasLeveledList: GUESS(low)
 // kArmorFormType, kLightFormType, kWeaponFormType, kAmmoFormType, kNoSlot, kFirstWeaponSlot, kLastWeaponSlot, kAmmoSlot, kBowType, kCrossbowType, kInventoryMemoryContext, unk1B: GUESS(low)
 // InventoryEntryData, ExtraDataList, BSSimpleList: from skyrim_shared/inventory/InventoryEntryData_22a2c0.h, labelled there
 // AutoMemContext: from bscore/AutoMemContext.h, labelled there
@@ -79,7 +79,7 @@ class InventoryChanges
 {
 public:
     // Makes an entry for what is worn in a slot, or null.
-    InventoryEntryData* Function236bb0(std::int32_t a_slot, bool a_armorOnly, bool a_skipWeapons, bool a_left);  // compared: 0x236bb0
+    InventoryEntryData* Function236bb0(std::int32_t a_slot, bool a_armorOnly, bool a_lightInsteadOfWeapon, bool a_left);  // compared: 0x236bb0
 
     BSSimpleList<InventoryEntryData*>* entryList;  // 00
 };

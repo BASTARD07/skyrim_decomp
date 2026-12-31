@@ -21,11 +21,11 @@ void MarketplaceContent::Update(BSPlatform::BSUserContent* a_content)
     if (BSPlatform::BSBethesdaPlatform::instance->Function1257a00(a_content->unk88.c_str())) {
         unk98.Set(a_content->unk88.c_str());
     }
-    if (!primaryTask || !static_cast<const Task_58a580*>(primaryTask.get())->IsFinished()) {
-        primaryTask = a_content->GetUnk190();
+    if (!unkA8 || !static_cast<const Task_58a580*>(unkA8.get())->IsFinished()) {
+        unkA8 = a_content->GetUnk190();
     }
-    if (!secondaryTask || !static_cast<const Task_58a580*>(secondaryTask.get())->IsFinished()) {
-        secondaryTask = a_content->GetUnk1A0();
+    if (!unkB8 || !static_cast<const Task_58a580*>(unkB8.get())->IsFinished()) {
+        unkB8 = a_content->GetUnk1A0();
     }
     if (unkC8.QSize() == 0) {
         const std::uint32_t count = a_content->unk1B0.QSize();

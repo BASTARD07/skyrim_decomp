@@ -26,6 +26,8 @@
 // The allocation context of the land data.
 constexpr std::uint32_t kLandMemoryContext = 0x6C;
 
+// Declared again: the merged skyrim_shared/world/LoadedLandData_2b4ad0.h, which has them, cannot stand beside the header above, since both define
+// LoadedLandData, NiPoint2 and hkpMoppCode.
 // The records kept for later use: how many there are, how many are in use, the lock, the first one and the link that the next kept record goes into.
 extern std::uint32_t    g_freeCount31dee80;
 extern std::uint32_t    g_usedCount31dee84;

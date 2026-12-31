@@ -4,7 +4,7 @@
 // Adapted bodies: BSString::operator= and BSString::c_str of the included bscore/BSString_10d710.h, treated as adapted, have the form of BSStringT in CharmedBaryon/CommonLibSSE-NG@b93280e include/RE/B/BSString.h:102 (MIT)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_142560000_e_o2.cpp:175 resembles BSString::operator= (as the included bscore/BSString_10d710.h says; not opened; nothing was adapted from it; CC0-1.0)
 // MarketplaceContent: STANDIN EXE_RTTI; as in the merged unmapped/support/FreeFunction_58c5e0.h
-// MarketplaceContent::Update, MarketplaceContent::Refresh, a_content, key, unk30, unk40, unk50, unk68, unk70, unk78, unk88, unk89, unk8A, unk8B, unk8C, unk8D, unk8E, unk8F, unk90, unk98, primaryTask, secondaryTask, unkC8: GUESS(low) STANDIN
+// MarketplaceContent::Update, MarketplaceContent::Refresh, a_content, key, unk30, unk40, unk50, unk68, unk70, unk78, unk88, unk89, unk8A, unk8B, unk8C, unk8D, unk8E, unk8F, unk90, unk98, unkA8, unkB8, unkC8: GUESS(low) STANDIN
 // BSPlatform::ContentObject228, unk00, unk98: GUESS(low) STANDIN; the class is only named in bscore/BSUserContent_584ba0.h
 // Task_58a580, IsFinished, AppendMoved_58a580: from unmapped/support/FreeFunction_58a580.h, labelled there
 // BSPlatform::BSBethesdaPlatform, instance: from skyrim/controls/BSBethesdaPlatform_1251ea0.h, labelled there
@@ -27,8 +27,8 @@ public:
     BSString      unk98;      // 98
 };
 
-// One item of the in-game store. Declared again because the content that this function reads has its
-// members in the types of bscore/BSUserContent_584ba0.h; the closest merged view, MarketplaceContent_589ed0.h, has those of another source.
+// One item of the in-game store. Partial view, up to C8. Declared again: the closest merged view, the one in unmapped/support/FreeFunction_58c5e0.h,
+// has at C8 an allocator and a number where this function appends to one array and reads its size. The names are those of that view.
 class MarketplaceContent
 {
 public:
@@ -56,11 +56,11 @@ public:
     bool                     unk8F;          // 8F
     bool                     unk90;          // 90
     BSString                 unk98;          // 98
-    std::shared_ptr<void>    primaryTask;    // A8, a Task_58a580
-    std::shared_ptr<void>    secondaryTask;  // B8, a Task_58a580
+    std::shared_ptr<void>    unkA8;          // A8, a Task_58a580
+    std::shared_ptr<void>    unkB8;          // B8, a Task_58a580
     BSTArray<std::shared_ptr<BSPlatform::ContentObject1B0>, BSTArrayHeapAllocator> unkC8;  // C8
 };
 static_assert(offsetof(MarketplaceContent, unk50) == 0x50, "MarketplaceContent::unk50 offset");
 static_assert(offsetof(MarketplaceContent, unk98) == 0x98, "MarketplaceContent::unk98 offset");
-static_assert(offsetof(MarketplaceContent, primaryTask) == 0xA8, "MarketplaceContent::primaryTask offset");
+static_assert(offsetof(MarketplaceContent, unkA8) == 0xA8, "MarketplaceContent::unkA8 offset");
 static_assert(offsetof(MarketplaceContent, unkC8) == 0xC8, "MarketplaceContent::unkC8 offset");

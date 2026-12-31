@@ -24,7 +24,9 @@ LoadedLandData* LoadedLandData::GetData()
             data = g_freeHead31dee88;
             g_freeHead31dee88 = data->unk49C8;
             --g_freeCount31dee80;
-            g_freeTail207b800 = g_freeHead31dee88 ? g_freeTail207b800 : &g_freeHead31dee88;
+            if (!g_freeHead31dee88) {
+                g_freeTail207b800 = &g_freeHead31dee88;
+            }
         }
     }
     if (!data) {

@@ -4,10 +4,11 @@
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
 // 0x14da7d0 BSScript::UnlinkedTypes::Function::Save
 // CI hash: 0x14da7d0 ?Save@Function@UnlinkedTypes@BSScript@@QEAA_NAEBVWritableStringTable@3@AEAVBSStorage@@@Z
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_142780000_f_o2.cpp:292 (the file of the names of WriteInstructionsFunctor, as the merged bsscript/WriteInstructionsFunctor_14dbc20.h cites it; not opened)
 // Adapted bodies: BSTArray::operator[], treated as adapted, has the form of CharmedBaryon/CommonLibSSE-NG@b93280e include/RE/B/BSTArray.h:469 (MIT); it stands in the included bscore/BSTArray_ce0a20.h
 #include "Function_14da7d0.h"
 
-// Writes the types, the flags and the strings of the function; a native function has neither local variables nor instructions.
+// Writes the types, the flags, the strings and the instructions of the function; a native function has neither local variables nor instructions.
 bool BSScript::UnlinkedTypes::Function::Save(const WritableStringTable& a_table, BSStorage& a_storage)
 {
     bool success = a_table.WriteString(a_storage, returnTypeName) && a_table.WriteFixedString(a_storage, docString) &&
@@ -42,5 +43,5 @@ bool BSScript::UnlinkedTypes::Function::Save(const WritableStringTable& a_table,
     }
     return success &&
         a_storage.WriteValue(static_cast<std::uint16_t>(instructionStream.instructionCount)) == BSStorageDefs::ErrorCode::kNone &&
-        SaveInstructions14da7d0(instructionStream, a_table, a_storage);
+        WriteInstructions14da7d0(instructionStream, a_table, a_storage);
 }
