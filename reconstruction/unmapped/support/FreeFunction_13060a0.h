@@ -4,6 +4,8 @@
 // Owner13060a0, Function13060a0, SendRequest, Out13060a0, TextTag13060a0, CleanupGuard13060a0, FixedText13060a0, RequestBase13060a0, Request13060a0, Slot00, Unk00, Unk01, Unk02, State13060a0, Context13060a0, GetContext12fc5f0: GUESS(low)
 // len, text, unk00, unk08, unk18, unk20, unk78, inlineText, unk298, unk2A0, unk2A8, text2B0, text4C0, unk6C8, flag6D0, unk6D1, cleanup, cleanupCtx, cleanupFn, peer, lock, readyB958, busyB959, state1A70, a_owner, a_request, req, state: GUESS(low)
 // InlineText130c6e0: from the included header, labelled there
+// SendTimedRequest, startedAt, attempted: GUESS(low)
+// bnet::AsyncOperationProxy: from Owner_13977f0.h, labelled there
 #pragma once
 
 #include <cstddef>
@@ -98,6 +100,8 @@ static_assert(offsetof(Context13060a0, state1A70) == 0x1A70, "state1A70 offset")
 
 Context13060a0* GetContext12fc5f0();  // callee at 0x12fc5f0
 
+namespace bnet { class AsyncOperationProxy; }
+
 class Owner13060a0;
 
 // Handle returned for an async request (same layout as bnet::AsyncOperationProxy in PeerLink1284e80.h).
@@ -132,4 +136,11 @@ public:
 
     // Builds a result from a default request when the global state is ready and idle.
     Out13060a0 Function13060a0();  // compared: 0x13060a0
+    bnet::AsyncOperationProxy SendTimedRequest(Request13060a0& a_request);  // compared: 0x1305ca0
+
+    std::uint8_t unk00[0x20];  // 00
+    std::int64_t startedAt;    // 20
+    bool         attempted;    // 28
 };
+static_assert(offsetof(Owner13060a0, startedAt) == 0x20, "start time offset");
+static_assert(offsetof(Owner13060a0, attempted) == 0x28, "request flag offset");
