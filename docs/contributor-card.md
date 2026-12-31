@@ -56,7 +56,7 @@ for a split unit, or `FreeFunction_<rva>.cpp` for a free function, in an area fr
 private log, `<private store>/contrib/timings/compare.jsonl`; `python3 tools/phase_timer.py <log> compare`
 shows median and p90 per phase.
 
-Until 12:00 PM New York time on Saturday, January 2, 2027, claims lapse 24 hours after your last activity, but not while
+Until 12:00 PM New York time on Tuesday, January 5, 2027, claims lapse 24 hours after your last activity, but not while
 an open PR of yours that is not a draft links them (a draft idle for 24 hours holds nothing). From then on a claim
 lapses 24 hours after it was opened, comments and edits do not renew it, you cannot claim the same functions again for
 24 hours after it closes, one account holds at most 1,000 unmatched functions, and only an open PR that is not a draft
