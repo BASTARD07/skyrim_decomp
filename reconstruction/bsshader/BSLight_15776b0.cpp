@@ -15,7 +15,7 @@ static inline bool IsCandidate(const BSLight& a_light, const NiAVObject* a_objec
     return !a_strict || TestBit(a_object->flags, 26) || a_light.objectNode || TestBit(a_object->flags, 11);
 }
 
-// Attaches what lies below a node. Directly below the shadow scene node, a child with a multi-bound counts only when the light reaches that bound.
+// Attaches what lies below a node to the light. Directly below the shadow scene node, a child with a multi-bound counts only when the light reaches that bound.
 void BSLight::AttachNodeChildren(NiNode* a_node, BSCullingProcess* a_culling, bool a_arg3)
 {
     NiNode* node = a_node ? a_node->AsNode() : nullptr;
