@@ -4,7 +4,7 @@
 // BSDynamicTriShape, BSTriShape, LoadBinary, dynamicData, dataSize: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // NiBinaryStream: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through gamebryo/nimain/NiStream_f06bd0.h
 // NiStream: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through gamebryo/nimain/NiStream_f06bd0.h
-// iStr, _absoluteCurrentPos, _readFn: CRASHLOGGER_PDB(59818@2026.10.24)
+// iStr, _absoluteCurrentPos, _readFn: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through gamebryo/nimain/NiStream_f06bd0.h
 // NiMalloc, NiFree, NiStreamLoadBinary, ResizeDynamicData, unknown08, unknown168, unknown174: GUESS(low) STANDIN
 #pragma once
 

@@ -12,7 +12,7 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140000000_4_f4.cpp:96 (similar body: StreamBase::DecRef, CC0-1.0; found by the origin check after drafting, not opened, nothing adapted)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140bd0000_e_o2.cpp:719 (similar body: BSTSmartPointer::operator=, CC0-1.0; found by the origin check after drafting, not opened, nothing adapted)
 // Adapted bodies: none known. The origin check reports StreamBase::DecRef as similar to momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140000000_4_f4.cpp:96 and BSTSmartPointer::operator= as similar to momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140bd0000_e_o2.cpp:719 (CC0-1.0); those files were not opened while drafting; nothing was adapted from them.
-// BSFixedString: CRASHLOGGER_PDB(59818@2026.10.24); declared in the included bscore/BSFixedString.h
+// BSFixedString::Copy: CRASHLOGGER_PDB(59818@2026.10.24); declared in the included bscore/BSFixedString.h, which names another source for it
 // BSFixedString: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); declared and labelled in the included bscore/BSFixedString.h
 #pragma once
 

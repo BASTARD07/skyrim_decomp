@@ -3,7 +3,7 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // WeaponAnimationGraphManagerHolder, BSAnimationGraphManager: EXE_RTTI
 // IAnimationGraphManagerHolder: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through gamebryo/nianimation/IAnimationGraphManagerHolder_6b6920.h
-// IAnimationGraphManagerHolder::GetAnimationGraphManagerImpl, BSTSmartPointer, _ptr, BSFixedString: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// IAnimationGraphManagerHolder::GetAnimationGraphManagerImpl, BSTSmartPointer, _ptr: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // WeaponAnimationGraphManagerHolder::AdoptGraphStateFrom, BSAnimationGraphManager::ShareGraphStateWith, BSAnimationGraphManager::useCount, BSTSmartPointer::DropReference, WeaponAnimationGraphManagerHolder::unk08: GUESS(low)
 // Adapted bodies: none
 // The BSTSmartPointer destructor and release resemble CharmedBaryon/CommonLibSSE-NG@b93280e include/RE/B/BSTSmartPointer.h:108 (MIT) (found by the author's similarity scan after drafting; the body was not opened while drafting; nothing was adapted from it)
@@ -13,7 +13,6 @@
 #include <cstdint>
 #include "IAnimationGraphManagerHolder_6b6920.h"
 
-class BSFixedString;
 
 template <class T>
 class BSTSmartPointer;

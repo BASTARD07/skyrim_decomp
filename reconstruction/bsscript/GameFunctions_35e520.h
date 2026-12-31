@@ -28,7 +28,6 @@
 // Actor::postUpdateDispelList: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // Actor::unkA0, Actor::unkB0, Actor::unkB8, Actor::unkC0, Actor::unkC8, Actor::unkCC, Actor::unkD0, Actor::unkD8, Actor::unkE0: GUESS(low); not used here, the types are guesses
 // TESObjectREFR::refCount: GUESS(low); the count of the base BSHandleRefObject in CommonLibSSE-NG
-// ExtraDataList::data: GUESS(low); CommonLibSSE-NG has them in BaseExtraList
 #pragma once
 
 #include <cstddef>

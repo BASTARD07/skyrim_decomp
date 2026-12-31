@@ -9,7 +9,6 @@
 // TESForm: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); this class and the types declared with it are labelled in the included skyrim_shared/forms/TESForm.h
 #pragma once
 
-#include <cstddef>
 #include "../../skyrim_shared/forms/TESForm.h"
 
 class Actor;

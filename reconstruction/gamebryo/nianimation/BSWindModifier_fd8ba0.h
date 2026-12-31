@@ -5,14 +5,11 @@
 // NiPSysModifier: EXE_RTTI COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) OBSERVED; through gamebryo/niparticle/NiPSysModifier.h
 // CopyMembers, CopyBase: GUESS(low)
 #pragma once
-#include <cstdint>
 #include "../niparticle/NiPSysModifier.h"
 // NiObject: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) EXE_RTTI; through gamebryo/niparticle/NiPSysModifier.h
 // NiExtraData, name: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // CopyBase: GUESS(low)
 class NiExtraData : public NiObject { public: const char* name; };
-// name: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-class NiParticleSystem;
 class BSWindModifier : public NiPSysModifier {
 public:
     void CopyMembers(BSWindModifier* a_dest);

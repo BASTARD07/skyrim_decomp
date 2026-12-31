@@ -2,7 +2,7 @@
 // Code origin: declarations from the pinned image listing and the cited sources; the bodies named under Adapted bodies come from the sibling; names as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // SPDX-License-Identifier: GPL-3.0-or-later (powerof3/CommonLibSSE declarations; full text: licenses/CommonLibSSE-GPL-3.0.txt)
-// Adapted bodies: BSPathfindingTemporary's constructor and destructor and BSPathingGoal::SetLocation follow the first sibling file below (CC0-1.0); the NiPoint3 copy constructor and operator= have the component-wise bodies of the ones in BSPathingLocation.h; NiPoint3 is in the included gamebryo/nimain/NiPoint3_2dfa60.h
+// Adapted bodies: BSPathfindingTemporary's constructor and destructor and BSPathingGoal::SetLocation follow the first sibling file below (CC0-1.0); the NiPoint3 copy constructor and operator= have the component-wise bodies of the ones in BSPathingLocation.h; NiPoint3 is in the included gamebryo/nimain/NiPoint3_2dfa60.h. This file defines no NiPoint3 bodies.
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_140769830.cpp:142 (BSPathfindingTemporary; BSPathingGoal::SetLocation stands there too)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140760000_9_f4_mbsscraparray-bstarray.cpp:266 (the parameters and types of the request overload)
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_008e0000_o2.cpp:22380 resembles NiPoint3::operator= (not opened while drafting; nothing was adapted from it; CC0-1.0); NiPoint3 is in the included gamebryo/nimain/NiPoint3_2dfa60.h

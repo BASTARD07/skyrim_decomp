@@ -16,7 +16,7 @@
 // PlayerIDKey, PlayerIDKey::id, PlayerIDKey::flags, a_key, a_id, a_name, a_str, a_end, a_base, g_format1843e28, g_format1843e60, text, end, id, key, idString: GUESS(low)
 // g_31dfb70: GUESS(low); the console log pointer, as named in the merged unit skyrim_shared/conditions/Script.h
 // ConsoleLog, ConsoleLog::Function90f1b0: from skyrim/interface/ConsoleLog_90f1b0.h, labelled there
-// BSFixedString: GUESS(medium); the string release at 0xeb1100, as in the merged unit bsinput/ButtonEvent_7b1690.h; declared in the included bscore/BSFixedString.h
+// BSFixedString::~BSFixedString: GUESS(medium); the string release at 0xeb1100, as in the merged unit bsinput/ButtonEvent_7b1690.h; declared in the included bscore/BSFixedString.h
 // BSFixedString: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); declared and labelled in the included bscore/BSFixedString.h
 #pragma once
 

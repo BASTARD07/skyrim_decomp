@@ -9,9 +9,7 @@
 // NiChildArray, data, capacity, size, growBy: GUESS(low)
 #pragma once
 
-#include <cstdint>
 #include <cstddef>
-#include "declarations/NiObjectNET.h"
 #include "../../declarations/NiAVObject.h"
 
 struct AccumulateSceneGraphContext;

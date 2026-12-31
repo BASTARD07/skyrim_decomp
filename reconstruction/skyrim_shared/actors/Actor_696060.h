@@ -47,15 +47,8 @@
 #include "skyrim_shared/refs/BSPointerHandleLookup.h"
 #include "../forms/TESForm.h"
 
-class TESBoundObject;
-class TESObjectREFR;
-
-enum class FormType : std::uint8_t;
-
-class Actor;
 class NiAVObject;
 class PlayerCharacter;
-class TESObjectREFR;
 
 extern "C" __declspec(dllimport) void __stdcall Sleep(unsigned long a_milliseconds);
 

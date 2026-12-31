@@ -14,8 +14,6 @@
 #include "../refs/BSPointerHandleLookup.h"
 #include "../../declarations/NiAVObject.h"
 
-// NiRTTI: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-class NiRTTI;
 
 // TESForm: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); 112 slots precede Get3D2.
 class TESForm

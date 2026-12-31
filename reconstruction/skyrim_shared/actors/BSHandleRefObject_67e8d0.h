@@ -5,7 +5,7 @@
 // BSHandleRefObject: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through skyrim_shared/refs/BSHandleRefObject.h
 // TESForm, BSTEventSink: STANDIN EXE_RTTI
 // unk08: STANDIN GUESS(low)
-// TESForm::Unk_00, BSHandleRefObject::Unk_00, BSTEventSink::Unk_00: GUESS(low)
+// TESForm::Unk_00, BSTEventSink::Unk_00: GUESS(low)
 #pragma once
 
 #include <cstddef>

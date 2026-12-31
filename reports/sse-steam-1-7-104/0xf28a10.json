@@ -27,7 +27,7 @@
           "/Ireconstruction",
           "/showIncludes"
         ],
-        "object_sha256": "7b6e4e15d695a109e89e09f193fa06356c3a297d9b335d5b21e459d0573d608c",
+        "object_sha256": "a0db42bd0d546d0dbd19f683007797848e2400cf3617794f2e8b1f933d12ebf8",
         "opened_equals_closure": true,
         "repository_files_opened": [
           "reconstruction/gamebryo/nimain/NiPoint3_f23b90.h",
@@ -39,7 +39,7 @@
     }
   },
   "ci_confirmation": {
-    "base_sha": "236e019c19d4646c359f1346e16616a1f1e1b700",
+    "base_sha": "7bce7b810edda05b89f1fe3e1af004d5f89ad0ad",
     "build_id": "sse-steam-1-7-104",
     "compiler_pins_sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf",
     "conclusion": "success",
@@ -50,7 +50,7 @@
       "machine": "maintainer-mac",
       "os": "macos"
     },
-    "head_sha": "2f7f600b8548639ea5ddc64cc3e1285124f3dd51",
+    "head_sha": "7885e1001389b16c330b7c4a0d5847ebfe7562e4",
     "host_id": "github-windows-native",
     "job": "hash",
     "kind": "pr-check-hash",
@@ -63,10 +63,10 @@
     "recipe_sha256": "b1119bb6d7e96bcd776dd4e4ac598fb74441d25e055ecd1c733a71482655bcfc",
     "result": "hash-match",
     "run_attempt": 1,
-    "run_id": 52884026693,
+    "run_id": 52892337368,
     "rva": "0xf28a10",
     "schema": 2,
-    "source_sha256": "000b9912e7d86d1f97e6773adefa93a7cba48f1bda819feefb46242ee7723186",
+    "source_sha256": "01142042ac4c786d449e1e7fe22c9bf998110251ab4693b5a06a2b9a74138a4f",
     "status": "pass",
     "symbols": [
       "?OverlapsOnSecondNormalCrossEdge1@@YA_NPEAUTriangleSweep@@@Z"
@@ -102,7 +102,7 @@
         "candidate": {
           "code_section_sha256": "5f32931ad1e561bdfdd9837594ff99b3bf1671c4fd60a6fce7766fa3411e4dd5",
           "code_sections": 1,
-          "object_sha256": "7b6e4e15d695a109e89e09f193fa06356c3a297d9b335d5b21e459d0573d608c"
+          "object_sha256": "a0db42bd0d546d0dbd19f683007797848e2400cf3617794f2e8b1f933d12ebf8"
         },
         "comparator": {
           "source_sha256": "6bf71d89b21ea1da2659302269501becec45984942f017f52a1b71d339d08e46",
@@ -164,7 +164,7 @@
         "result": "pass",
         "source": {
           "path": "reconstruction/unmapped/support/FreeFunction_f28a10.cpp",
-          "source_revision": "000b9912e7d86d1f97e6773adefa93a7cba48f1bda819feefb46242ee7723186"
+          "source_revision": "01142042ac4c786d449e1e7fe22c9bf998110251ab4693b5a06a2b9a74138a4f"
         },
         "symbol_map_sha256": "b962213a999d19b2056da8eb6ed31bde991f88e1daacb1ba04bc20e462ef22c7",
         "target": {
@@ -177,7 +177,7 @@
   ],
   "source": {
     "compiled": "reconstruction/unmapped/support/FreeFunction_f28a10.cpp",
-    "digest": "000b9912e7d86d1f97e6773adefa93a7cba48f1bda819feefb46242ee7723186",
+    "digest": "01142042ac4c786d449e1e7fe22c9bf998110251ab4693b5a06a2b9a74138a4f",
     "digest_method": "tu-sha256-v2",
     "translation_unit": [
       "reconstruction/gamebryo/nimain/NiPoint3_f23b90.h",

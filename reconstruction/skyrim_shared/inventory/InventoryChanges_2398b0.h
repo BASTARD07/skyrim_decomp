@@ -1,15 +1,20 @@
-// Source exposure: mixed (community declarations; CrashLogger PDB names; the executable's run-time type information; the pinned image listing).
+// Source exposure: mixed (community declarations; CrashLogger PDB names; the executable's run-time type information; the pinned image listing, sibling symbol files, sibling sources).
 // Code origin: original reconstruction from the pinned image listing; names as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // TESBoundObject, MagicItem, IngredientItem, AlchemyItem: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views; the run-time type information has the class names too
 // MagicItem::IsFood, InventoryChanges, InventoryEntryData: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // InventoryEntryData::object, InventoryEntryData::extraLists, InventoryEntryData::countDelta, InventoryChanges::entryList, InventoryChanges::owner: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// TESObjectREFR, TESObjectREFR::GetContainer: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // InventoryChanges::FindEntry, entry, node, searching, extraNode, extra, ref: from the merged InventoryChanges_23bcd0.h and its unit, whose body is repeated here
-// InventoryChanges::GetFirstFoodEntry, InventoryChanges::GetContainer, InventoryEntryData::GetCountDelta, kInventoryContext, TESBoundObject::BoundSlot, TESBoundObject::unk20, MagicItem::MagicSlot: GUESS(low)
-// MemoryManager, AutoMemContext, TESContainer, ContainerObject: declared and labelled in the included bscore/MemoryManager.h, bscore/AutoMemContext.h and forms/TESContainer_1e0a10.h
-// TESForm: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); this class and the types declared with it are labelled in the included skyrim_shared/forms/TESForm.h
+// InventoryChanges::GetFirstFoodEntry, InventoryChanges::GetContainer, InventoryEntryData::GetCountDelta, kInventoryContext, TESBoundObject::BoundSlot*, TESBoundObject::unk20, MagicItem::MagicSlot*: GUESS(low)
+// TESObjectREFR: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) EXE_RTTI; through skyrim_shared/refs/TESObjectREFR_2e6f30.h
+// TESObjectREFR::GetContainer: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through skyrim_shared/refs/TESObjectREFR_2e6f30.h
+// TESForm: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through skyrim_shared/forms/TESForm.h
+// MemoryManager: from bscore/MemoryManager.h, labelled there
+// AutoMemContext: from bscore/AutoMemContext.h, labelled there
+// TESContainer, ContainerObject: from skyrim_shared/forms/TESContainer_1e0a10.h, labelled there
 #pragma once
+
+#include "../refs/TESObjectREFR_2e6f30.h"
 
 #include <cstddef>
 #include <cstdint>
@@ -18,7 +23,6 @@
 #include "bscore/MemoryManager.h"
 #include "skyrim_shared/forms/TESContainer_1e0a10.h"
 #include "unmapped/support/FreeFunction_234120.h"
-#include "../forms/TESForm.h"
 
 // The memory context that inventory data is counted under.
 constexpr std::uint32_t kInventoryContext = 0x62;
@@ -93,12 +97,6 @@ public:
     std::int32_t countDelta;         // 10
 };
 static_assert(sizeof(InventoryEntryData) == 0x18, "InventoryEntryData size");
-
-class TESObjectREFR
-{
-public:
-    TESContainer* GetContainer() const;  // callee at 0x2e8660
-};
 
 class InventoryChanges
 {
