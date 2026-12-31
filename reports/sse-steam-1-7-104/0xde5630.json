@@ -25,7 +25,7 @@
           "/Gy",
           "/showIncludes"
         ],
-        "object_sha256": "c07a4fa1e68739d793952edab05529ebb34d35efd0e698b17c64ae1d74153f48",
+        "object_sha256": "34fcc9a983e459ba0e1338c91f9cb0c586071e9b186aaa76cc4d5f546feaa065",
         "opened_equals_closure": true,
         "repository_files_opened": [
           "reconstruction/thirdparty/scaleform/Color_e75010.h",
@@ -44,7 +44,7 @@
     }
   },
   "ci_confirmation": {
-    "base_sha": "38be15dbd88c86104093839353501b6866e33e2a",
+    "base_sha": "22f7775305e9a4e133000b62a6d6a808c3669f44",
     "build_id": "sse-steam-1-7-104",
     "compiler_pins_sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf",
     "conclusion": "success",
@@ -55,7 +55,7 @@
       "machine": "maintainer-mac",
       "os": "macos"
     },
-    "head_sha": "ae3437a35a1ba34d04b55dce8b0d4bfc5a5bd0aa",
+    "head_sha": "cd35c83045ecbe0320b2e001727e6a31494cccea",
     "host_id": "github-windows-native",
     "job": "hash",
     "kind": "pr-check-hash",
@@ -68,10 +68,10 @@
     "recipe_sha256": "eafbadf9a928c17ca727034b0ad9a22770946c43f24b9313cb271482d5044b48",
     "result": "hash-match",
     "run_attempt": 1,
-    "run_id": 52957433012,
+    "run_id": 52979580090,
     "rva": "0xde5630",
     "schema": 2,
-    "source_sha256": "cc00b8ffa38ebfdf9cd00a9c5265826acdae1bea958fb55b9615b90fd6ba3fee",
+    "source_sha256": "881bac26cf44626f3147aa9894261c8d9ab58e15299efc3b23d7d24dbbf7f7a8",
     "status": "pass",
     "symbols": [
       "?GetMemberRaw@GASColorMatrixFilterObject@@UEAA_NPEAVGASEnvironment@@AEBVASConstString@@PEAVGASValue@@@Z"
@@ -107,7 +107,7 @@
         "candidate": {
           "code_section_sha256": "7796be3a92163dc0b7c60db975c42ee1ab600c97139c2b29d9fb0fd568a0073d",
           "code_sections": 1,
-          "object_sha256": "c07a4fa1e68739d793952edab05529ebb34d35efd0e698b17c64ae1d74153f48"
+          "object_sha256": "34fcc9a983e459ba0e1338c91f9cb0c586071e9b186aaa76cc4d5f546feaa065"
         },
         "comparator": {
           "source_sha256": "6bf71d89b21ea1da2659302269501becec45984942f017f52a1b71d339d08e46",
@@ -173,7 +173,7 @@
         "result": "pass",
         "source": {
           "path": "reconstruction/thirdparty/scaleform/GASColorMatrixFilterObject_de5630.cpp",
-          "source_revision": "cc00b8ffa38ebfdf9cd00a9c5265826acdae1bea958fb55b9615b90fd6ba3fee"
+          "source_revision": "881bac26cf44626f3147aa9894261c8d9ab58e15299efc3b23d7d24dbbf7f7a8"
         },
         "symbol_map_sha256": "961f1ea5121b4d7e7c17a1c90e48d931a91641ab82de0f3e0d701ea3e3f5695c",
         "target": {
@@ -186,7 +186,7 @@
   ],
   "source": {
     "compiled": "reconstruction/thirdparty/scaleform/GASColorMatrixFilterObject_de5630.cpp",
-    "digest": "cc00b8ffa38ebfdf9cd00a9c5265826acdae1bea958fb55b9615b90fd6ba3fee",
+    "digest": "881bac26cf44626f3147aa9894261c8d9ab58e15299efc3b23d7d24dbbf7f7a8",
     "digest_method": "tu-sha256-v2",
     "translation_unit": [
       "reconstruction/thirdparty/scaleform/Color_e75010.h",
