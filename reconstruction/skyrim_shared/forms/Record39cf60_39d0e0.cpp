@@ -10,6 +10,7 @@
 
 // Replace the settings, copying the entries and giving each name its own storage.
 // NOTE: original does not test for a copy onto itself, which would leave both arrays empty.
+// NOTE: original does not test whether the arrays could grow; it copies every entry all the same.
 void Record39cf60::CopyFrom(const Record39cf60& a_other)
 {
     entries.Clear(true);

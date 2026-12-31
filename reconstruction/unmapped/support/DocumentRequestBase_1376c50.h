@@ -40,6 +40,7 @@ inline void VisitFieldNames(const FieldNameList<10>& a_list, Visitor a_visit)
 }
 
 // Adds the supplied headers and marks the request and response fields to hide in the log.
+// Only for settings whose address is a path; the base class takes the path as text.
 template <class Reply>
 template <class Url>
 inline DocumentRequestBase<Reply>::DocumentRequestBase(const RequestSettings<Url>& a_settings, bnet::UniquePtr<ReplyCallback<Reply>>&& a_callback) :

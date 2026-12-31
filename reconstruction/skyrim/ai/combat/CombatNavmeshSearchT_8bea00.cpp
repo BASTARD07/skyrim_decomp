@@ -13,6 +13,7 @@ inline bool NavmeshTriangleHandle::IsWater() const
 }
 
 // Save the center of a dry triangle only when the current node's parent also stands on dry ground.
+// The policy keeps its search, which the merged 0x8bd370 sets when it makes the search, and does not use the one handed over.
 inline GoalTest CombatPathingGoalPolicyExitWater::IsGoal(const BSFastNavmeshTriLocation& a_location, CombatNavmeshSearch*)
 {
     const auto* mesh = a_location.navMesh;
