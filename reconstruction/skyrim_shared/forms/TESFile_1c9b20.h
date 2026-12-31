@@ -1,4 +1,4 @@
-// Source exposure: mixed (CrashLogger PDB layout; community declarations; 2013 map names through the merged TESFile headers; the pinned image listing).
+// Source exposure: mixed (CrashLogger PDB layout; community declarations; 2013 map names through the merged TESFile headers; FO4 sibling similarity reported by the origin check, body not opened; the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing; the layout follows generated/crashlogger_pdb/types/TESFile.h.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // TESFile, FORM_1c9b20, WIN32_FIND_DATAA_1c9b20, FILETIME_1c9b20: CRASHLOGGER_PDB(59818@2026.10.24); the members of TESFile and of these types too; the last three have a suffix here
