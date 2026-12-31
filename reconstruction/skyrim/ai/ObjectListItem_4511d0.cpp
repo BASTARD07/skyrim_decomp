@@ -42,7 +42,7 @@ ObjectListItem::~ObjectListItem()
 template void BSTArray<ObjectListItem, BSTArrayHeapAllocator>::ConstructItems(std::uint32_t, std::uint32_t);
 template void BSTArray<ObjectListItem, BSTArrayHeapAllocator>::Remove(std::uint32_t, std::uint32_t);
 
-// Skips the leading entries whose slot 6 answers 0, then exchanges each entry, from the last one down, with a random one before it.
+// Skips the leading entries whose acquire type is 0, then exchanges each entry, from the last one down, with a random one before it.
 void Function4521a0(BGSPackageDataObjectList* a_list)
 {
     BSTArray<ObjectListItem, BSTArrayHeapAllocator>& items = a_list->items;
@@ -51,7 +51,7 @@ void Function4521a0(BGSPackageDataObjectList* a_list)
     }
     std::uint32_t first = 0;
     while (first < items.size) {
-        if (items[first].Unk_06() != 0) {
+        if (items[first].GetAcquireType() != 0) {
             break;
         }
         ++first;
