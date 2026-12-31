@@ -5,6 +5,7 @@
 // 0xa9c300 _tr_init
 // CI hash: 0xa9c300 ?_tr_init@@YAXPEAUinternal_state@@@Z
 // Adapted bodies: _tr_init, from madler/zlib@30a1c7065dc1dc2c2ed68ed403792b660bfdd805 trees.c (Zlib)
+// Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_00ba0000_o2.cpp:1773 resembles _tr_init (another copy of the same zlib function)
 #include "FreeFunction_a9c300.h"
 
 // Prepares the tree data for a new stream.
