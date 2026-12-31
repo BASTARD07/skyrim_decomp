@@ -1,15 +1,16 @@
 // Source exposure: mixed (community headers; sibling source; the pinned image listing).
-// Code origin: adapted from the community CommonLibSSE-NG declarations and bodies and from the cited sibling bodies listed under Adapted bodies; the other bodies are original (Original:); the pointer member follows the community form.
+// Code origin: declarations follow the community CommonLibSSE-NG class; the bodies under Adapted bodies are adapted from the cited sibling bodies, the others are original (Original:).
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e src/bsmenu/debugtext_ob1_variant.cpp:1535 (similar body: NiPointer::~NiPointer)
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/bssystem/archive.cpp:2513 (similar body: NiPointer::~NiPointer)
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e src/staging/blk_00c40000_od_ob1_variant_helpers_variant.cpp:126 (similar body: NiPointer::operator*)
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_004a0000_o2.cpp:40412 (similar body: NiPointer::operator*)
-// Sibling source: momusdigital/fnv_decomp@2b07cb3e src/bsshader/shadowscenenode.cpp:72 (similar body: NiPointer::operator=)
-// Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_004c0000_o2_2.cpp:1754 (similar body: NiPointer::operator=)
-// Adapted bodies: NiPointer::~NiPointer, NiPointer::operator=(T*) and NiPointer::operator* (the Sibling source lines above; the community bodies in include/RE/N/NiSmartPointer.h have the same form)
+// Sibling source: momusdigital/fnv_decomp@2b07cb3e src/bsshader/shadowscenenode.cpp:72 (similar body: NiPointer::operator=(const NiPointer&); operator=(T*) is at line 61 there)
+// Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_004c0000_o2_2.cpp:1754 (similar body: NiPointer::operator=(const NiPointer&); operator=(T*) is at line 1746 there)
+// Adapted bodies: NiPointer::~NiPointer, NiPointer::operator*, NiPointer::operator=(const NiPointer&) and NiPointer::operator=(T*) (the Sibling source lines above). The cited operator=(T*) bodies release the old reference first; this one takes the new reference first.
+// Community bodies: include/RE/N/NiSmartPointer.h has operator*, get and operator-> in the same form; its constructors and destructor do the same work through helpers, and it has no operator=(T*) or operator T*.
 // Sibling pins: permitted by AGENTS.md ('Keep private inputs private'): momusdigital/fnv_decomp@2b07cb3e and momusdigital/f3_decomp@f5bac1b5, both CC0-1.0.
-// Original: NiPointer::{NiPointer(), NiPointer(T*), NiPointer(const NiPointer&), operator=(const NiPointer&), operator T*, operator bool, get, operator->} (written here; the one-line constructors and accessors have the same form as the community ones)
+// Original: NiPointer::{NiPointer(), NiPointer(T*), NiPointer(const NiPointer&), operator T*, operator bool, get, operator->} (written here)
 // NiPointer, _ptr: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // NiRefObject and its members: from the included gamebryo/nimain/NiRefObject.h, credited there
 // NiPointer::~NiPointer, NiPointer::operator=, NiPointer::operator*: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0)
