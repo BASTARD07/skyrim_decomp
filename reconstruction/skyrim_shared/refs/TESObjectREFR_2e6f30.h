@@ -30,6 +30,7 @@
 // a_object, a_extraList, a_count, a_fromRefr, a_source, a_backgroundLoading, a_firstPerson, a_velocity, a_queue3DTasks: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // a_item, a_reason, a_moveToRef, a_dropLoc, a_rotate: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // a_activator, a_arg2, a_defaultProcessingOnly, a_keyword: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// a_cause, a_flag, a_forceGreet, a_topic: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the parameters of SetActorCause and SetDialogueWithPlayer
 // Unk_*, unk90, unk9C, remaining parameter names: GUESS(low); slot and storage offsets, descriptive argument names.
 // Function2f3d30, Function2f1e50, Function17fcd0: GUESS(low); named by callee RVA.
 // ForwardExtraList, QueryExtraList: GUESS(low); calls on the extra list.

@@ -4,12 +4,12 @@
 // ScriptEventSourceHolder, BSTEventSource, TESEquipEvent: EXE_RTTI
 // TESEquipEvent::actor, TESEquipEvent::baseObject, TESEquipEvent::originalRefr, TESEquipEvent::equipped, NiPointer, IncRefCount, DecRefCount: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // ScriptEventSourceHolder::Function6c2af0, ScriptEventSourceHolder::gap00, ScriptEventSourceHolder::equipEvents, BSTEventSource::Dispatch, BSTEventSource::gap00, TESEquipEvent::slotID, NiPointer::held, Retain, item, equippedNow, wornSlot, sourceRef, baseForm, originalRef: GUESS(low)
-// Adapted bodies: None. The sibling comparisons cover Retain, the local NiPointer helpers and the former reference count helpers. The latter now come from skyrim_shared/refs/BSHandleRefObject.h.
+// Adapted bodies: None. The sibling comparisons cover Retain, the local NiPointer helpers and the reference count helpers. The latter come from skyrim_shared/refs/BSHandleRefObject.h.
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_00680000_o2.cpp:34027
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e src/bsmenu/debugtext_ob1_variant.cpp:1535
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/bssystem/archive.cpp:2513
-// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_1403754a0.cpp:53 resembles the former BSHandleRefObject::IncRefCount (not opened while drafting; nothing was adapted from it; CC0-1.0). The compiled body comes from skyrim_shared/refs/BSHandleRefObject.h.
-// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140000000_9_f4.cpp:18 resembles the former BSHandleRefObject::DecRefCount (not opened while drafting; nothing was adapted from it; CC0-1.0). The compiled body comes from skyrim_shared/refs/BSHandleRefObject.h.
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_1403754a0.cpp:53 resembles BSHandleRefObject::IncRefCount (not opened while drafting; nothing was adapted from it; CC0-1.0). The compiled body comes from skyrim_shared/refs/BSHandleRefObject.h.
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140000000_9_f4.cpp:18 resembles BSHandleRefObject::DecRefCount (not opened while drafting; nothing was adapted from it; CC0-1.0). The compiled body comes from skyrim_shared/refs/BSHandleRefObject.h.
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140b30000_d_f4.cpp:516 resembles Retain (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140170000_4_o2.cpp:902 resembles NiPointer::NiPointer (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140390000_2_f4.cpp:844 resembles NiPointer::operator= (not opened while drafting; nothing was adapted from it; CC0-1.0)

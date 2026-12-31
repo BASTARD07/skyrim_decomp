@@ -1,8 +1,8 @@
 // Source exposure: mixed (community headers; sibling decompilation code; CrashLogger PDB names and layouts, names from a sibling symbol file through BSTArray_ce0a20.h; a sibling body named below, found by the origin check after drafting; the pinned image listing, RTTI).
 // Code origin: original declarations from the pinned image listing; names as labelled below, some of them from the sibling body that the .cpp cites.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_1403754a0.cpp:53 (similar to the former BSHandleRefObject::IncRefCount, CC0-1.0; found by the origin check after drafting, not opened, nothing adapted). The compiled body comes from skyrim_shared/refs/BSHandleRefObject.h.
-// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140000000_9_f4.cpp:18 (similar to the former BSHandleRefObject::DecRefCount, CC0-1.0; found by the origin check after drafting, not opened, nothing adapted). The compiled body comes from skyrim_shared/refs/BSHandleRefObject.h.
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_1403754a0.cpp:53 (similar to BSHandleRefObject::IncRefCount, CC0-1.0; found by the origin check after drafting, not opened, nothing adapted). The compiled body comes from skyrim_shared/refs/BSHandleRefObject.h.
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140000000_9_f4.cpp:18 (similar to BSHandleRefObject::DecRefCount, CC0-1.0; found by the origin check after drafting, not opened, nothing adapted). The compiled body comes from skyrim_shared/refs/BSHandleRefObject.h.
 // Adapted bodies: none; the cited bodies are only look-alikes
 // BSPointerHandle, kRefCountMask, ObjectRefHandle, CombatSearchDoor, doorHandle, linkedDoorHandle: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // refCount: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); the name this unit was drafted with; declared in the included skyrim_shared/refs/BSHandleRefObject.h, which names its own source

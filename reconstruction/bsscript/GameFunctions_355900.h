@@ -8,7 +8,7 @@
 // a_result: GUESS(low); named after the parameter of CommonLibSSE-NG's SCRIPT_FUNCTION::Execute_t
 // Script, Script::ParseParameters: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) OBSERVED; called as in the merged unit bsscript/Script_351170.h, with the script-data pointer CommonLibSSE-NG declares
 // TESFullName, TESFaction: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); TESFaction derives from TESForm and TESFullName, whose subobject sits at 0x20 (RE/T/TESFaction.h, RE/T/TESFullName.h); only the members the compared code uses are declared
-// TESFullName::GetFullNameLength, TESFullName::GetFullName: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); slots 0x01 to 0x05 (RE/B/BaseFormComponent.h, RE/T/TESFullName.h)
+// TESFullName::GetFullNameLength, TESFullName::GetFullName: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); slots 0x04 and 0x05 (RE/B/BaseFormComponent.h, RE/T/TESFullName.h)
 // TESFaction::Function3b4f50: GUESS(low); presumably returns the reaction of this faction to the other one as a number; the merged unit bsscript/FreeFunction_a366c0.h holds the same address under a placeholder name
 // g_format183e2f8: GUESS(low); the message printing both faction names and the reaction
 // a_otherFaction, faction, otherFaction: GUESS(low)
