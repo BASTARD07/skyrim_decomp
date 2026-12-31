@@ -1,7 +1,9 @@
 // Source exposure: mixed (the pinned image listing; community declarations and CrashLogger PDB names through the included headers).
 // Code origin: original reconstruction from the pinned image listing; the declarations come from the included headers.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// BSEffectShader, Function1578ad0, NiAlphaProperty, alphaFlags, GetAlphaBlending, BSShaderProperty, alpha, a_alphaProperty, a_property, a_alphaTest: from bsshader/BSEffectShader_1557090.h, labelled there
+// BSEffectShader, NiAlphaProperty, BSShaderProperty: from bsshader/BSEffectShader_1557090.h, labelled there
+// alphaFlags, GetAlphaBlending, alpha: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); declared in bsshader/BSEffectShader_1557090.h
+// Function1578ad0, a_alphaProperty, a_property, a_alphaTest: GUESS(low); declared in bsshader/BSEffectShader_1557090.h
 // g_state157a5a0, SetBlendMode, SetAlphaTest: from bsshader/BSParticleShader_157a5a0.h, labelled there
 // AlphaFunction, kOne, kZero, kSrcColor, kDestColor, kSrcAlpha, kInvSrcAlpha, kInvDestAlpha: CRASHLOGGER_PDB(59818@2026.10.24); from generated/crashlogger_pdb/types/AlphaFunction.h, labelled there
 // BlendMode_1578ad0, kBlendNone, kBlendNormal, kBlendAdditive, kBlendDestinationColor, kBlendMultiply: GUESS(low)

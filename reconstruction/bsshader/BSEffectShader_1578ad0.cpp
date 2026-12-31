@@ -22,6 +22,7 @@ void BSEffectShader::Function1578ad0(NiAlphaProperty* a_alphaProperty, BSShaderP
 
     if (a_property->alpha < 1.0f || blend) {
         if (blend) {
+            // Any other pair of factors keeps the blend mode that was set before.
             if (SourceBlend_1578ad0(*a_alphaProperty) == AlphaFunction::kSrcAlpha && DestinationBlend_1578ad0(*a_alphaProperty) == AlphaFunction::kInvSrcAlpha) {
                 g_state157a5a0.SetBlendMode(kBlendNormal);
             } else if ((SourceBlend_1578ad0(*a_alphaProperty) == AlphaFunction::kSrcAlpha && DestinationBlend_1578ad0(*a_alphaProperty) == AlphaFunction::kOne) ||
