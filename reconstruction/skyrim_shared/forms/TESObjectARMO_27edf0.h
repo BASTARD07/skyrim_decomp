@@ -11,7 +11,8 @@
 #include <cstddef>
 #include "BGSDualCastData.h"
 
-// TODO bases: the available class context also lists TESFullName, TESRaceForm, TESEnchantableForm, TESValueForm, TESWeightForm, BGSDestructibleObjectForm, BGSPickupPutdownSounds, TESBipedModelForm, BGSEquipType, BGSBipedObjectForm, BGSBlockBashData, BGSKeywordForm, TESDescription after the first base; add them in that order if a compared function needs them (cookbook rule 25). GetDefaultKeyword is a virtual method of the omitted BGSKeywordForm.
+// TODO bases: the available class context also lists TESFullName, TESRaceForm, TESEnchantableForm, TESValueForm, TESWeightForm, BGSDestructibleObjectForm, BGSPickupPutdownSounds, TESBipedModelForm, BGSEquipType, BGSBipedObjectForm, BGSBlockBashData, BGSKeywordForm, TESDescription after the first base; add them in that order if a compared function needs them (cookbook rule 25).
+// Left out with BGSKeywordForm: its virtual BGSKeyword* GetDefaultKeyword() const, slot 05 of that base's own table, which TESObjectARMO overrides: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 
 class TESObjectARMO : public TESBoundObject
 {
