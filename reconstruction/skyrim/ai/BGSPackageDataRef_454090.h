@@ -1,4 +1,4 @@
-// Source exposure: mixed (the pinned image listing; community declarations; address library names; CrashLogger PDB names and layouts; the public Fallout 4 sibling decompilation; community declarations, image RTTI and CrashLogger size through skyrim/ai/IPackageData.h).
+// Source exposure: mixed (the pinned image listing; community declarations; address library names; CrashLogger PDB names and layouts; the public Fallout 4 sibling decompilation).
 // Code origin: adapted from the cited sibling body and checked against the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1406b0000_1_f4.cpp:533
@@ -18,8 +18,6 @@
 // Adapted bodies: the steps of UnitTestBGSPackageDataRef, from momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1406b0000_1_f4.cpp:533 (CC0-1.0)
 #pragma once
 
-#include "IPackageData.h"
-
 #include <cstddef>
 #include <cstdint>
 
@@ -33,6 +31,12 @@ class CRC32Calculator
 {
 public:
     static void SizeOf64(std::uint32_t& a_crc, std::uint64_t a_data);  // callee at 0xce25f0
+};
+
+class IPackageData
+{
+public:
+    virtual ~IPackageData();  // 00
 };
 
 class IAITarget

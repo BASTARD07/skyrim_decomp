@@ -7,7 +7,7 @@
 // PackageDataLocationAt08, PackageDataLocationAt10, PackageDataLocationAt18, location, unk05, unk08, unk10, unk00, unk2C: STANDIN GUESS(low)
 // GetType, GetDataLocation, type, kLocationType7: GUESS(low)
 // PackageLocation, PackageLocation::Function4a3480: from skyrim/ai/PackageLocation_4a3480.h, labelled there
-// Adapted bodies: GetDataLocation and the package data views, from TESPackage::GetLocationRadius (skyrim/ai/TESPackage_49e750.cpp, MIT)
+// Adapted bodies: GetDataLocation and the package data views, from TESPackage::GetLocationRadius (skyrim/ai/TESPackage_49e750.h and .cpp, MIT)
 #pragma once
 
 #include "TESPackageData_7bbaf0.h"

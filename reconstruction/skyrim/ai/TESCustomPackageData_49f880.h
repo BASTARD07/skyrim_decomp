@@ -116,8 +116,6 @@ public:
 };
 static_assert(sizeof(BGSPackageDataList) == 0x18, "BGSPackageDataList size");
 
-// Partial view: only the destructor.
-
 class TESCustomPackageData : public TESPackageData
 {
 public:
