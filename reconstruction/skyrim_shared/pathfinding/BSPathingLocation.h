@@ -47,17 +47,21 @@
 // CheckValid: COMMUNITY(powerof3/CommonLibSSE@654e55f, GPL-3.0)
 // BSPathingCellManager, GetExteriorCellWidth, GetPathingCell, IsCloseTo, FindPotentialNavmeshesForLocation1, FindPotentialNavmeshesForLocation2, FindConnectedNavmeshesForLocation3, FindConnectedNavmeshesForLocation4, FindConnectedNavmeshesForLocation5, FindConnectedNavmeshesForLocation6, GetWaterHeight: COMMUNITY(powerof3/CommonLibSSE@654e55f, GPL-3.0)
 // a_location, a_radius, a_navMeshesOut, a_navMeshOut, a_hintCell, a_cell, a_cellOut, a_loc1, a_cell1, a_loc2, a_cell2, a_tolerance: COMMUNITY(powerof3/CommonLibSSE@654e55f, GPL-3.0)
-// ReadFloat, ReadUInt32, WriteFloat, WriteUInt32: GUESS(low); as in the solved units BSPathingAvoidNode_11fe7f0.h and unmapped/support/FreeFunction_11b8320.h, with the results of the classes that implement them
+// ReadFloat, ReadUInt32: GUESS(low); names as in BSPathingAvoidNode_11fe7f0.h, with the return types of the implementing classes
+// WriteFloat, WriteUInt32: GUESS(low); names as in unmapped/support/FreeFunction_11b8320.h, with the return types of the implementing classes
 // SetLocation, PathRequestSettings, ReadSettings, a_output, HasClientDataFlag4, kClientDataFlag4, kNoTriangle, g_instance31eccb8, a_value, a_navMesh, a_triangle, a_point, a_height, a_triangleOut, a_cells, a_newLocation, a_size: GUESS(low)
 // unk04, unk0C, unk2C, unk34, unk44, unk4C, Slot00, Slot02, Slot03: GUESS(low)
 // BSPathingLocation::GetPathingCell: GUESS(low); as in the solved unit BSPathingLocation_11b81e0.h
 // PathingCell::GetWorldSpace, BSPathingSolution::SetLoadedVirtualNodeIndices: CRASHLOGGER_PDB(59818@2026.10.24); the first as in the solved unit PathingCell.h
 // BSPathingSolution::AddVirtualPathingNode, a_first, a_last: from the solved unit Pathing_11be0f0.h, labelled there; BSPathingSolution::AddNode, a_tangent: from the solved unit Pathing_11be8f0.h, labelled there
 // BSNavmesh::Function11e2320, BSNavmesh::Function11e71f0, BSPathingLocation::Function11b6e50, BSPathingLocation::Function11b70b0: GUESS(low)
+// BSPathingCell::unk0C: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); name and offset as in BSPathingCell.h
+// BSPathingLocation::QValid, PathingCell::GetExteriorCell: CRASHLOGGER_PDB(59818@2026.10.24)
+// BSPathingLocation::Function11b6bf0, BSPathingLocation::Function11b6cf0: GUESS(low)
 #pragma once
 
-#include "bscore/BSScrapArray.h"
-#include "bscore/MemoryManager.h"
+#include "../../bscore/BSScrapArray.h"
+#include "../../bscore/MemoryManager.h"
 
 class BSPathingAvoidNode;
 class BSPathingLockData;
@@ -151,7 +155,10 @@ public:
     virtual bool          QAttached() const = 0;                                           // 08
     virtual bool          QLoaded() const = 0;                                             // 09
     virtual bool          IsInSameSpace(BSTSmartPointer<BSPathingCell>* a_otherCell) = 0;  // 0A
+
+    std::uint32_t unk0C;  // 0C
 };
+static_assert(offsetof(BSPathingCell, unk0C) == 0x0C, "BSPathingCell::unk0C offset");
 static_assert(sizeof(BSPathingCell) == 0x10, "BSPathingCell size");
 
 // The form ids that name a cell.
@@ -169,7 +176,8 @@ static_assert(sizeof(PathingCellInfo) == 0x8, "PathingCellInfo size");
 class PathingCell : public BSPathingCell
 {
 public:
-    TESObjectCELL* GetCell();
+    TESObjectCELL* GetCell();          // 0x4e0340
+    TESObjectCELL* GetExteriorCell();  // 0x4e02f0
     TESForm*       GetWorldSpace() const;  // null when the form of the cell is no world space
 
     PathingCellInfo pathingCellInfo;  // 10
@@ -247,6 +255,10 @@ public:
 
     // Gives the pathing cell of the location.
     const BSTSmartPointer<BSPathingCell>& GetPathingCell() const;  // callee at 0x11b7070
+
+    void Function11b6bf0(const NiPoint3& a_point);                                              // callee at 0x11b6bf0
+    void Function11b6cf0(const NiPoint3& a_location, const BSTSmartPointer<BSPathingCell>& a_cell);  // callee at 0x11b6cf0
+    bool QValid() const;  // 0x11b7d40
 
     bool HasNavMeshData() const;  // callee at 0x11b7080
 
@@ -417,7 +429,7 @@ static_assert(sizeof(BSPathingRequest) == 0x100, "BSPathingRequest size");
 class PathingRequest : public BSPathingRequest
 {
 public:
-    ~PathingRequest() override;                         // 00
+    ~PathingRequest() override;                         // 00, callee at 0x4e3290
     void Read(BSPathingStreamRead* a_stream) override;  // 04; callee at 0x4e3390
 
     // guess: copies some of the request's options.

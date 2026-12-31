@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/045ac6c2f59d3e67b6fb8f4d39281ccc9bdfc57d6b66ff61a1490e7e4c07ce94.json",
+  "versions": [
+    {
+      "sha256": "045ac6c2f59d3e67b6fb8f4d39281ccc9bdfc57d6b66ff61a1490e7e4c07ce94",
+      "base": null,
+      "added": [
+        "?Function6b2330@PlayerCharacter@@QEAAXPEAUItemData6b2330@@_NPEAVNiAVObject@@1@Z",
+        "?Function1544f0@@YAPEAUNodeNameTable6b2330@@XZ",
+        "?GetBoneFromName@NiAVObject@@QEAAPEAV1@PEBUBSFixedString@@_N@Z",
+        "?Function2887e0@@YAPEBUBSFixedString@@H@Z",
+        "?Functioneb12c0@@YA_NPEBUBSFixedString@@PEBD@Z",
+        "?Function288950@@YAPEBUBSFixedString@@HH@Z",
+        "?Function665980@@YAXPEAVNiAVObject@@PEBUBSFixedString@@1_N@Z",
+        "?g_state219e5d0@@3PEAVGarbageCollector_64e070@@EA",
+        "?Function64e180@GarbageCollector_64e070@@QEAAXPEAVNiAVObject@@@Z"
+      ]
+    }
+  ]
+}

@@ -16,6 +16,7 @@
 // PackageTarget::unk14: GUESS(low)
 #pragma once
 
+#include "PACKAGE_DATA_67fd10.h"
 #include <cstddef>
 #include <cstdint>
 #include "../../skyrim/ai/ActorProcess_3ac6e0.h"
@@ -80,18 +81,6 @@ public:
     std::uint16_t volleyShotsMax;     // 22
 };
 static_assert(offsetof(TESUseWeaponPackageData, volleyShotsMax) == 0x22, "TESUseWeaponPackageData::volleyShotsMax offset");
-
-struct PACKAGE_DATA
-{
-    std::uint32_t packFlags;             // 00
-    std::uint8_t packType;               // 04
-    std::uint8_t interruptOverrideType;  // 05
-    std::uint8_t maxSpeed;               // 06
-    std::uint8_t unk07;                  // 07
-    std::uint16_t foBehaviorFlags;       // 08
-    std::uint16_t packageSpecificFlags;  // 0A
-};
-static_assert(sizeof(PACKAGE_DATA) == 0xC, "PACKAGE_DATA size");
 
 class TESPackage
 {

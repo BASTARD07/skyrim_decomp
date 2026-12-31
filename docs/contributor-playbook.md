@@ -333,7 +333,7 @@ The full rows are in [code-rules.md](code-rules.md) and [contributor-lessons.md]
   fix those functions in a follow-up PR if you wish; nothing requires it:
   `gh pr list --repo <owner>/<repo> --state merged --author @me --label unfixed-functions`.
   An hourly job removes the label once each of them is matched or your claim on it has lapsed or been released
-  ([claims](go.md#6-claim-the-whole-batch-first)). From January 2, 2027 a claim cannot be renewed, so open the follow-up PR early.
+  ([claims](go.md#6-claim-the-whole-batch-first)). From January 5, 2027 a claim cannot be renewed, so open the follow-up PR early.
 - Its "merged and recorded" list also names functions it re-verified because your PR touched a
   header they include. Count your own functions from your units' address lines.
 - Merging `main` into the branch keeps your self-review valid as long as the merge leaves the PR's own files

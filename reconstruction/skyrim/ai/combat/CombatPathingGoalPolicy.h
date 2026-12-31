@@ -26,8 +26,10 @@
 // navMesh, triIndex, SaveDataEndian, LoadDataEndian: CRASHLOGGER_PDB(59818@2026.10.24)
 // GetClassType: SIBLING(fo4-private@1b765c70, author-permission)
 // NavmeshTriangleHandle, ObjectRefHandle, BSTHashTable: GUESS(low) STANDIN
+// BSNavmeshTriangle, BSNavmesh::vertices, BSNavmesh::triangles: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // BSTSmartPointer: EXE_RTTI STANDIN; for the one in bscore/BSTSmartPointer.h
 // ptr, GetTypeId, CopyTo, InitSearch, IncRefCount, DecRefCount, refCount, GetSquaredDistance, GetDistance, IsWithin, g_invalidPosition, GetID, position, edge: GUESS(low)
+// NavmeshTriangleHandle::IsWater: GUESS(low)
 // GenerateCRC, handle, SaveObject, SaveHandle, SaveValue, LoadObject, LoadHandle, LoadValue, Init, GetCost, GetNodeID, pathingRequest, GoalTest, kNo: GUESS(low)
 // kGoal, kFallback, Finish, Attach, BSTHashTableTraits, Slot*, unk*: GUESS(low)
 // Adapted bodies: the copy constructor and Attach of NiPointer, after AttachedReference of the merged bscore/CountedReference.h. The origin check reports NiPoint3::operator-, SqrLength and Length as similar to CharmedBaryon/CommonLibSSE-NG@b93280e src/RE/N/NiPoint3.cpp (MIT), and BSTSmartPointerIntrusiveRefCount::Acquire and Release to include/RE/B/BSTSmartPointer.h (MIT); those bodies were not opened while drafting and nothing was adapted from them.
@@ -305,13 +307,22 @@ private:
     }
 };
 
+struct BSNavmeshTriangle;
+
 // A loaded navigation mesh.
 class BSNavmesh
 {
 public:
     virtual ~BSNavmesh();                 // 00
     virtual std::uint32_t GetID() const;  // 01
+
+    std::uint8_t             unk08[0x8];   // 08
+    const NiPoint3*          vertices;     // 10
+    std::uint8_t             unk18[0x10];  // 18
+    const BSNavmeshTriangle* triangles;    // 28
 };
+static_assert(offsetof(BSNavmesh, vertices) == 0x10, "BSNavmesh::vertices offset");
+static_assert(offsetof(BSNavmesh, triangles) == 0x28, "BSNavmesh::triangles offset");
 
 // One triangle of a navigation mesh.
 struct NavmeshTriangleHandle
@@ -327,6 +338,8 @@ struct NavmeshTriangleHandle
     }
 
     bool operator==(const NavmeshTriangleHandle& a_other) const { return navMesh == a_other.navMesh && triIndex == a_other.triIndex; }
+
+    bool IsWater() const;
 
     // The triangle's number among those of every loaded mesh.
     std::uint32_t GetID() const { return navMesh->GetID() << 16 | triIndex; }

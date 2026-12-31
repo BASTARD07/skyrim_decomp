@@ -5,6 +5,7 @@
 // CharacterPrimaryBase, unk08, IMovementControllerRegisterInterface::unk08: GUESS(low)
 #pragma once
 
+#include "IMovementControllerRegisterInterface_73aac0.h"
 #include <cstdint>
 
 class CharacterPrimaryBase
@@ -14,13 +15,6 @@ public:
     std::uint64_t unk08[0x17];        // 08, pads the base to 0xC0
 };
 static_assert(sizeof(CharacterPrimaryBase) == 0xC0, "CharacterPrimaryBase size");
-
-class IMovementControllerRegisterInterface
-{
-public:
-    virtual ~IMovementControllerRegisterInterface();  // 00
-    std::uint64_t unk08;                              // 08
-};
 
 class Character : public CharacterPrimaryBase, public IMovementControllerRegisterInterface
 {

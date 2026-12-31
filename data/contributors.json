@@ -34,8 +34,8 @@
       "strikes": 0,
       "auto_merge_eligible": true,
       "label": null,
-      "verified_matches": 8781,
-      "matched_bytes": 769930
+      "verified_matches": 8827,
+      "matched_bytes": 777470
     },
     "bastard07": {
       "handle": "bastard07",
@@ -160,8 +160,8 @@
       "strikes": 0,
       "auto_merge_eligible": true,
       "label": null,
-      "verified_matches": 502,
-      "matched_bytes": 178447
+      "verified_matches": 509,
+      "matched_bytes": 181598
     },
     "durakstoneeater": {
       "handle": "durakstoneeater",
@@ -268,8 +268,8 @@
       "strikes": 0,
       "auto_merge_eligible": true,
       "label": null,
-      "verified_matches": 475,
-      "matched_bytes": 79350
+      "verified_matches": 477,
+      "matched_bytes": 80604
     },
     "maddsoap": {
       "handle": "maddsoap",
@@ -286,8 +286,8 @@
       "strikes": 0,
       "auto_merge_eligible": true,
       "label": null,
-      "verified_matches": 8,
-      "matched_bytes": 5017
+      "verified_matches": 13,
+      "matched_bytes": 8669
     },
     "moreirapenna2": {
       "handle": "moreirapenna2",
@@ -439,8 +439,8 @@
       "strikes": 0,
       "auto_merge_eligible": true,
       "label": null,
-      "verified_matches": 89,
-      "matched_bytes": 31000
+      "verified_matches": 102,
+      "matched_bytes": 36500
     },
     "sresende-ux": {
       "handle": "sresende-ux",
@@ -610,8 +610,8 @@
       "strikes": 0,
       "auto_merge_eligible": true,
       "label": null,
-      "verified_matches": 334,
-      "matched_bytes": 55773
+      "verified_matches": 338,
+      "matched_bytes": 57195
     }
   }
 }

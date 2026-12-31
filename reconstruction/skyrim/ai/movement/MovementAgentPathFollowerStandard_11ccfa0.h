@@ -1,4 +1,4 @@
-// Source exposure: mixed (community headers; the pinned image listing).
+// Source exposure: mixed (community headers; the pinned image listing, community declarations and CrashLogger PDB names through skyrim/ai/movement/IMovementInterface.h).
 // Code origin: original reconstruction from the pinned image listing; names as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // MovementAgentPathFollowerStandard, MovementAgent, IPipelineStageInterface, IMovementPlannerAgent, IMovementPathManagerAgent, IMovementQueryPathFollowing, IMovementSetPathFollowing, IMovementPlayIdleResult, IMovementHandlerAgent: EXE_RTTI
@@ -6,35 +6,21 @@
 // MovementAgentPathFollowerStandard::RegisterInterfaces, RegisterInterface, UnregisterInterface, refCount, movementState, unk048, registerInterface, queryPathFollowingName, setPathFollowingName: GUESS(low)
 #pragma once
 
+#include "IMovementPlannerAgent.h"
+#include "IMovementSetPathFollowing.h"
+
 #include <cstddef>
 #include <cstdint>
-
-class IMovementInterface
-{
-public:
-    virtual ~IMovementInterface();  // 00
-};
 
 class IMovementState : public IMovementInterface
 {
 };
 
-class IPipelineStageInterface
-{
-public:
-    virtual ~IPipelineStageInterface();  // 00
-};
-
-class IMovementPlannerAgent : public IPipelineStageInterface {};
-class IMovementPathManagerAgent : public IPipelineStageInterface {};
-class IMovementQueryPathFollowing : public IMovementInterface {};
-class IMovementSetPathFollowing : public IMovementInterface {};
 class IMovementPlayIdleResult
 {
 public:
     virtual ~IMovementPlayIdleResult();  // 00
 };
-class IMovementHandlerAgent : public IPipelineStageInterface {};
 
 class MovementAgent
 {

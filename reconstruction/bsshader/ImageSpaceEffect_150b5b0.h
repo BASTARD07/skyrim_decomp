@@ -8,16 +8,12 @@
 // The inventory calls 0x150b5b0 ImageSpaceEffect::Function150b5b0; the argument and base call show an override of the Render slot.
 #pragma once
 
+#include "ImageSpaceEffectParam.h"
+
 #include <cstdint>
 #include <cstddef>
 
 class BSTriShape;
-
-class ImageSpaceEffectParam
-{
-public:
-    virtual ~ImageSpaceEffectParam();
-};
 
 template <class T>
 class NiTPrimitiveArray

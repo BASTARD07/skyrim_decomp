@@ -27,7 +27,7 @@
           "/Ireconstruction",
           "/showIncludes"
         ],
-        "object_sha256": "a686d9910a2ecc6ff1d753f55b2fd505dd3d4dfa3b053d58beb7296c4608843d",
+        "object_sha256": "7ff2556fc3027ca17d9369e48eee6c87c385dc980ec70976fd2ac96465cb99ca",
         "opened_equals_closure": true,
         "repository_files_opened": [
           "reconstruction/bscore/AutoMemContext.h",
@@ -40,6 +40,7 @@
           "reconstruction/bssystem/QueuedPromoteQuestTask_3e0a50.h",
           "reconstruction/declarations/BSTEventSink.h",
           "reconstruction/declarations/BaseFormComponent.h",
+          "reconstruction/skyrim_shared/inventory/InventoryEntryData.h",
           "reconstruction/skyrim_shared/inventory/InventoryEntryData_2284d0.cpp",
           "reconstruction/skyrim_shared/inventory/InventoryEntryData_2284d0.h",
           "reconstruction/skyrim_shared/refs/BSHandleRefObject.h",
@@ -50,7 +51,7 @@
     }
   },
   "ci_confirmation": {
-    "base_sha": "236e019c19d4646c359f1346e16616a1f1e1b700",
+    "base_sha": "6ffcb957674e40a639c57469d161a8dd7fd3fcec",
     "build_id": "sse-steam-1-7-104",
     "compiler_pins_sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf",
     "conclusion": "success",
@@ -61,7 +62,7 @@
       "machine": "homelab-podman",
       "os": "linux"
     },
-    "head_sha": "0d61eb630aaac59bee1ad5e917446e3391ad9b19",
+    "head_sha": "c5743f2a72ee8f8463fbad98322c2461c27ed771",
     "host_id": "github-windows-native",
     "job": "hash",
     "kind": "pr-check-hash",
@@ -74,10 +75,10 @@
     "recipe_sha256": "b1119bb6d7e96bcd776dd4e4ac598fb74441d25e055ecd1c733a71482655bcfc",
     "result": "hash-match",
     "run_attempt": 1,
-    "run_id": 52885960046,
+    "run_id": 53027709694,
     "rva": "0x2284d0",
     "schema": 2,
-    "source_sha256": "7868a5e6b550510b977d6f4cef8addcfd7adca17a5c9e30a5db5bf92f1360cf9",
+    "source_sha256": "59b028463a67bf0b7e6fb2b37b6ad07a505a3fe51b1ae68a102f5663ebde280a",
     "status": "pass",
     "symbols": [
       "?Function2284d0@InventoryEntryData@@QEAAXPEAVExtraDataList@@@Z"
@@ -113,7 +114,7 @@
         "candidate": {
           "code_section_sha256": "136c7b65af86af34bef664db894461dae1269e731cf0ed625e1898227776e6fc",
           "code_sections": 1,
-          "object_sha256": "a686d9910a2ecc6ff1d753f55b2fd505dd3d4dfa3b053d58beb7296c4608843d"
+          "object_sha256": "7ff2556fc3027ca17d9369e48eee6c87c385dc980ec70976fd2ac96465cb99ca"
         },
         "comparator": {
           "source_sha256": "6bf71d89b21ea1da2659302269501becec45984942f017f52a1b71d339d08e46",
@@ -178,7 +179,7 @@
         "result": "pass",
         "source": {
           "path": "reconstruction/skyrim_shared/inventory/InventoryEntryData_2284d0.cpp",
-          "source_revision": "7868a5e6b550510b977d6f4cef8addcfd7adca17a5c9e30a5db5bf92f1360cf9"
+          "source_revision": "59b028463a67bf0b7e6fb2b37b6ad07a505a3fe51b1ae68a102f5663ebde280a"
         },
         "symbol_map_sha256": "7fca6bf42bb7c0389137c05db6ff6eec8cf83e27fa917b6414bbae7985dcb5fa",
         "target": {
@@ -191,7 +192,7 @@
   ],
   "source": {
     "compiled": "reconstruction/skyrim_shared/inventory/InventoryEntryData_2284d0.cpp",
-    "digest": "7868a5e6b550510b977d6f4cef8addcfd7adca17a5c9e30a5db5bf92f1360cf9",
+    "digest": "59b028463a67bf0b7e6fb2b37b6ad07a505a3fe51b1ae68a102f5663ebde280a",
     "digest_method": "tu-sha256-v2",
     "translation_unit": [
       "reconstruction/bscore/AutoMemContext.h",
@@ -204,6 +205,7 @@
       "reconstruction/bssystem/QueuedPromoteQuestTask_3e0a50.h",
       "reconstruction/declarations/BSTEventSink.h",
       "reconstruction/declarations/BaseFormComponent.h",
+      "reconstruction/skyrim_shared/inventory/InventoryEntryData.h",
       "reconstruction/skyrim_shared/inventory/InventoryEntryData_2284d0.cpp",
       "reconstruction/skyrim_shared/inventory/InventoryEntryData_2284d0.h",
       "reconstruction/skyrim_shared/refs/BSHandleRefObject.h",

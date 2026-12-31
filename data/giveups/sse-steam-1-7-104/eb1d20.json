@@ -1,0 +1,26 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0xeb1d20",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "setter of a shared wide string, 1388 of 1379 bytes, 354 of 427 instruction lines: documented library compare against the merged alias",
+        "hash helpers with and without a shared step, 16-bit hashes, operand order; folding by ternary and unsigned range",
+        "lock by reference, pointer, helper and direct; wide test by helper, mask and shift",
+        "lookups as helper and as direct loops; insertion helper; separate current pointer; nested ifs",
+        "bodies of 0xeb27d0 and 0xeb28a0 visible: as inline one is expanded, as template both",
+        "the same kept out of line by an attribute: 363 of 427, a probe only, no evidence for the attribute"
+      ],
+      "still_differs": "the target keeps the entry in a saved register over the library compare, ours reloads it; register of the first hash, one operand order, a branch against a conditional move",
+      "suspected_cause": "tested for the reload only: it goes when the bodies of 0xeb27d0 and 0xeb28a0 are visible; suspected: the original compiler saw both bodies",
+      "model": "claude-opus-5-6",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

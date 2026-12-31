@@ -35,6 +35,23 @@
       "best_code": {
         "kind": "none"
       }
+    },
+    {
+      "category": "register-schedule",
+      "tried": [
+        "An indexed accessor, an index-first pointer sum and an early continue for null bodies each tied the best score."
+      ],
+      "still_differs": "Testing the unsigned listener count for nonzero before a signed do-while search, with the listener conversion inside the nonnull body case, reproduced the empty check. The draft also reloads the body after the removal call.",
+      "suspected_cause": "The first remaining difference is the base and index order on that reload. The initial lookup already has the desired order. Keep the two accesses distinct when investigating the callback.",
+      "best_similarity": 97.86,
+      "similarity_basis": "183/187 aligned matching bytes in the best local comparison",
+      "model": "gpt-6.3-astra",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "note",
+        "ref": "docs/cookbook-notes/bb26c0-listener-count-test.md"
+      }
     }
   ]
 }

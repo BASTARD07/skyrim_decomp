@@ -7,12 +7,12 @@
 
 Effect* MagicItem::FindEffectMatchingDefault()
 {
-    for (std::uint32_t i = 0; i < effectCount; ++i) {
-        Effect* effect = effects[i];
+    for (std::uint32_t i = 0; i < effects.size; ++i) {
+        Effect* effect = effects.data[i];
         if (effect) {
             EffectSetting* base = effect->baseEffect;
             if (base == Function14d670())
-                return effects[i];
+                return effects.data[i];
         }
     }
     return nullptr;

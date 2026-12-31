@@ -1,0 +1,26 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x99d2d0",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "map menu function, same length, 273 of 283 instructions: range loop, index loop, do/while; pointer pairs with the end first, last or from begin; own empty test",
+        "cached count; early return on empty; list pointer with null test",
+        "iterator classes with and without copy constructor and destructor",
+        "for-each with an enum result; visitor as temporary, as local and made before the test",
+        "visiting method on the player, the array and a free template",
+        "accessor; static member; player local; result variable"
+      ],
+      "still_differs": "in the loop over the current map markers of the player, the registers of the player pointer and the list count differ",
+      "suspected_cause": "not known",
+      "model": "claude-opus-5-6",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

@@ -1,24 +1,18 @@
-// Source exposure: mixed (community declarations; the executable's run-time type information; CrashLogger PDB names; the pinned image listing).
+// Source exposure: mixed (community declarations; the executable's run-time type information; CrashLogger PDB names; the pinned image listing, community and sibling sources through skyrim_shared/pathfinding/BSPathingLocation.h).
 // Code origin: original reconstruction from the pinned image listing; names as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // MovementStateFollowPath, MovementStateTweener, MovementAgent, IMovementState: EXE_RTTI; IMovementState is the base at 18, the bases without members are left out
 // BSPathingLocation: STANDIN CRASHLOGGER_PDB(59818@2026.10.24)
-// NiPoint3: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through gamebryo/nimain/NiPoint3_2dfa60.h
+// NiPoint3: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through skyrim_shared/pathfinding/BSPathingLocation.h
 // BSPathingLocation::Function11b6bf0, IMovementState::Slot01, IMovementState::GetLocation, IMovementState::GetPoint, MovementAgent::unk08, MovementAgent::source10, a_location, a_point: GUESS(low)
 // MovementSource_1234250, MovementSource_1234250::Slot00, MovementSource_1234250::Slot01, MovementSource_1234250::GetLocation: GUESS(low) STANDIN; the object a movement agent asks for its location
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
-#include "../../../gamebryo/nimain/NiPoint3_2dfa60.h"
+#include "../../../skyrim_shared/pathfinding/BSPathingLocation.h"
 
 static_assert(sizeof(NiPoint3) == 0xC, "NiPoint3 size");
-
-class BSPathingLocation
-{
-public:
-    void Function11b6bf0(const NiPoint3& a_point);  // callee at 0x11b6bf0
-};
 
 class MovementSource_1234250
 {

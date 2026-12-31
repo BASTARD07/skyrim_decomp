@@ -7,6 +7,8 @@
 // ID3D11DeviceContext, IDXGISwapChain, ID3D11Resource, ID3D11Texture2D, ID3D11Buffer, ID3D11RenderTargetView, ID3D11ShaderResourceView, ID3D11UnorderedAccessView, ID3D11VertexShader, ID3D11PixelShader, ID3D11ComputeShader, ID3D11ClassInstance, D3D11_RECT, D3D11Guid: GUESS(low) STANDIN
 #pragma once
 
+#include "RenderTargetData.h"
+
 #include <cstddef>
 #include <cstdint>
 
@@ -15,17 +17,6 @@
 
 namespace BSGraphics
 {
-    struct RenderTargetData
-    {
-        ID3D11Texture2D*           texture;      // 00
-        ID3D11Texture2D*           textureCopy;  // 08
-        ID3D11RenderTargetView*    RTV;          // 10
-        ID3D11ShaderResourceView*  SRV;          // 18
-        ID3D11ShaderResourceView*  SRVCopy;      // 20
-        ID3D11UnorderedAccessView* UAV;          // 28
-    };
-    static_assert(sizeof(RenderTargetData) == 0x30, "RenderTargetData size");
-
     struct RendererData
     {
         std::uint8_t     unknown00[0x0A48];    // 0000

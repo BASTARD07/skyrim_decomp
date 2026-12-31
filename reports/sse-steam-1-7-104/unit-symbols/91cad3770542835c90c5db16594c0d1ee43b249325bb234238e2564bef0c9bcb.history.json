@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/91cad3770542835c90c5db16594c0d1ee43b249325bb234238e2564bef0c9bcb.json",
+  "versions": [
+    {
+      "sha256": "91cad3770542835c90c5db16594c0d1ee43b249325bb234238e2564bef0c9bcb",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "__std_terminate",
+        "?FindEntryWithEffect@InventoryChanges@@QEAAPEAVInventoryEntryData@@PEAVEffectSetting@@@Z",
+        "??_7FindByEffectSettingFunctor@@6B@",
+        "?GetContainer@TESObjectREFR@@QEBAPEAVTESContainer@@XZ",
+        "??_R0?AVAlchemyItem@@@8",
+        "??_R0?AVTESBoundObject@@@8",
+        "__RTDynamicCast",
+        "?Traverse@MagicItem@@QEBAXAEAVMagicItemTraversalFunctor@@@Z",
+        "?HasItem@TESContainer@@QEAA_NPEAVTESBoundObject@@@Z",
+        "??1FindByEffectSettingFunctor@@UEAA@XZ"
+      ]
+    }
+  ]
+}

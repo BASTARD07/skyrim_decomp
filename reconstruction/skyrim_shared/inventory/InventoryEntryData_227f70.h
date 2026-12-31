@@ -1,9 +1,9 @@
-// Source exposure: mixed (community declarations; the executable's run-time type information; CrashLogger PDB names; sibling-build symbol names through an included shared header; sibling source fnv_decomp through the merged unit that Append follows; the pinned image listing). The F4 sibling resemblance was identified by the origin check.
+// Source exposure: mixed (community declarations; the executable's run-time type information; CrashLogger PDB names; sibling-build symbol names through an included shared header; sibling source fnv_decomp through the merged unit that Append follows; the pinned image listing). The F4 sibling is credited for resemblance only.
 // Code origin: the list class follows the merged InventoryEntryData_227ef0.h and the append step the merged bsscript/Script_344620.h; the copy itself is written from the pinned image listing; names as labelled below
-// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140f00000_6_o2.cpp:134 resembles BSSimpleList::operatornew (CC0-1.0, comparison only, nothing adapted in this revision).
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140f00000_6_o2.cpp:134 resembles BSSimpleList::operatornew (CC0-1.0, comparison only, nothing adapted).
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // MemoryManager: from bscore/MemoryManager.h; labelled there
-// InventoryEntryData, BSSimpleList: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); declared again because the merged InventoryEntryData_227ef0.h has neither the copy constructor nor a node that starts with an item
+// InventoryEntryData, BSSimpleList: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // InventoryEntryData::InventoryEntryData, a_rhs, object, extraLists, countDelta, item, next: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); CrashLogger calls the function DeepCopy, but it clears a new object first and returns it
 // ExtraDataList: from skyrim_shared/extradata/ExtraDataList_15a2f0.h, labelled there
 // TESBoundObject: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); only named as a pointer type
@@ -12,13 +12,13 @@
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e src/fallout_shared/tesscript.cpp:1281 and :1599 (cited by the merged bsscript/Script_344620.h, which Append follows; not opened here)
 #pragma once
 
+#include "InventoryEntryData.h"
+
 #include <cstddef>
 #include <cstdint>
 
 #include "../../bscore/MemoryManager.h"
 #include "../extradata/ExtraDataList_15a2f0.h"
-
-class TESBoundObject;
 
 // A singly linked list whose head node is stored in place.
 template <class T>
@@ -65,16 +65,3 @@ public:
     BSSimpleList* next;  // 08
 };
 static_assert(sizeof(BSSimpleList<ExtraDataList*>) == 0x10, "BSSimpleList size");
-
-class InventoryEntryData
-{
-public:
-    InventoryEntryData(const InventoryEntryData& a_rhs);  // compared: 0x227f70
-
-    TESBoundObject* object;                    // 00
-    BSSimpleList<ExtraDataList*>* extraLists;  // 08
-    std::int32_t countDelta;                   // 10
-    std::uint32_t unk14;                       // 14
-};
-static_assert(offsetof(InventoryEntryData, countDelta) == 0x10, "InventoryEntryData::countDelta offset");
-static_assert(sizeof(InventoryEntryData) == 0x18, "InventoryEntryData size");

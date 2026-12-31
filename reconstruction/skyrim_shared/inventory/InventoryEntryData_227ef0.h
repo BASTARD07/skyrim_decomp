@@ -6,6 +6,8 @@
 // Adapted bodies: none
 #pragma once
 
+#include "InventoryEntryData.h"
+
 #include <cstddef>
 #include <cstdint>
 
@@ -15,13 +17,9 @@ class MemoryManager
 public:
     void* Allocate(std::uint32_t size, std::int32_t alignment, bool alignmentRequired);
 };
-// The same global appears in other units with their own stand-in types; this unit models only what it uses.
 extern MemoryManager g_memoryManager369a810;
 extern std::uint32_t g_heapGuard369ac98;
 void InitMemoryManager(MemoryManager* manager, std::uint32_t* guard);
-
-class TESBoundObject;
-class ExtraDataList;
 
 // A singly linked list whose head node is stored in place.
 template <class T>
@@ -47,19 +45,3 @@ public:
     // 08
     BSSimpleList* next;
 };
-
-class InventoryEntryData
-{
-public:
-    InventoryEntryData(TESBoundObject* boundObject, std::int32_t count);
-
-    // 00
-    TESBoundObject* object;
-    // 08
-    BSSimpleList<ExtraDataList*>* extraLists;
-    // 10
-    std::int32_t countDelta;
-    // 14
-    std::uint32_t unk14;
-};
-static_assert(0x18 == sizeof(InventoryEntryData), "an inventory entry takes 0x18 bytes");

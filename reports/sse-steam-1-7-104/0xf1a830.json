@@ -13,7 +13,7 @@
       "_CL_"
     ],
     "hosts": {
-      "mac-wine": {
+      "homelab-wine": {
         "command_flags": [
           "/nologo",
           "/c",
@@ -26,7 +26,7 @@
           "/Gy",
           "/showIncludes"
         ],
-        "object_sha256": "d877a1e8723ac75cb138e0bf7fa6659eef31173c5b7dce7eba6d1f672f427e80",
+        "object_sha256": "f023a7fa7ae62c59234ca40640e61ae2d547dad4872201c60b0f9ba522ce9cef",
         "opened_equals_closure": true,
         "repository_files_opened": [
           "reconstruction/bscore/AllocationInterface.h",
@@ -36,6 +36,7 @@
           "reconstruction/bscore/Unlockeac790.h",
           "reconstruction/bscore/Unlockeaca30.h",
           "reconstruction/bsshader/ImageSpaceEffectDepthOfField_1550840.h",
+          "reconstruction/bsshader/ImageSpaceEffectParam.h",
           "reconstruction/unmapped/support/Ownerf1a830_f1a830.cpp",
           "reconstruction/unmapped/support/Ownerf1a830_f1a830.h"
         ]
@@ -43,18 +44,18 @@
     }
   },
   "ci_confirmation": {
-    "base_sha": "96c8770c426b5227d537ddbf6ba7c327893d6a59",
+    "base_sha": "56b5bc1855a305d960d5d390a37faa59ddde3533",
     "build_id": "sse-steam-1-7-104",
     "compiler_pins_sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf",
     "conclusion": "success",
     "event": "pull_request",
     "first_host": {
-      "host_id": "mac-wine",
+      "host_id": "homelab-wine",
       "loader": "wine",
-      "machine": "maintainer-mac",
-      "os": "macos"
+      "machine": "homelab-podman",
+      "os": "linux"
     },
-    "head_sha": "f5c128d0aac64bee223e75f7f41774e0f8029743",
+    "head_sha": "a339b79457a52631df32aeed1f650c86dc465beb",
     "host_id": "github-windows-native",
     "job": "hash",
     "kind": "pr-check-hash",
@@ -67,10 +68,10 @@
     "recipe_sha256": "923a7ef7ea6d9792a66669014f059f40af29e111b065f2ae6b0a6835d7f4e838",
     "result": "hash-match",
     "run_attempt": 1,
-    "run_id": 52937242165,
+    "run_id": 53027920739,
     "rva": "0xf1a830",
     "schema": 2,
-    "source_sha256": "62f360a87689e40442bc60676bb15ec17197c9a532240309563dac02fd88dffc",
+    "source_sha256": "508048d75a649ab58f3837f173c425e3558c604f4d35d8634aa22e95452658dd",
     "status": "pass",
     "symbols": [
       "?Functionf1a830@Ownerf1a830@@SAXXZ"
@@ -99,14 +100,14 @@
   "reproduction": "Compile with the pinned recipe and compare with tools/verifier/attempt on a registered first host; the second host is the pr-check.yml hash job of the recorded run, which compiles the same source and checks the published target hashes.",
   "runs": [
     {
-      "compared_on": "mac-wine",
-      "compiled_on": "mac-wine",
+      "compared_on": "homelab-wine",
+      "compiled_on": "homelab-wine",
       "report": {
         "acceptance": "not-evaluated",
         "candidate": {
           "code_section_sha256": "588f002d0dac12e3f1aa9e4be0a8b8234684ebf6c766c0ed48547f812ddae9bf",
           "code_sections": 2,
-          "object_sha256": "d877a1e8723ac75cb138e0bf7fa6659eef31173c5b7dce7eba6d1f672f427e80"
+          "object_sha256": "f023a7fa7ae62c59234ca40640e61ae2d547dad4872201c60b0f9ba522ce9cef"
         },
         "comparator": {
           "source_sha256": "6bf71d89b21ea1da2659302269501becec45984942f017f52a1b71d339d08e46",
@@ -184,7 +185,7 @@
         "result": "pass",
         "source": {
           "path": "reconstruction/unmapped/support/Ownerf1a830_f1a830.cpp",
-          "source_revision": "62f360a87689e40442bc60676bb15ec17197c9a532240309563dac02fd88dffc"
+          "source_revision": "508048d75a649ab58f3837f173c425e3558c604f4d35d8634aa22e95452658dd"
         },
         "symbol_map_sha256": "0fcc29bf0d6815c8a310723ea0b74e2c12088b547467222db3fb273f8cfc9148",
         "target": {
@@ -197,7 +198,7 @@
   ],
   "source": {
     "compiled": "reconstruction/unmapped/support/Ownerf1a830_f1a830.cpp",
-    "digest": "62f360a87689e40442bc60676bb15ec17197c9a532240309563dac02fd88dffc",
+    "digest": "508048d75a649ab58f3837f173c425e3558c604f4d35d8634aa22e95452658dd",
     "digest_method": "tu-sha256-v2",
     "translation_unit": [
       "reconstruction/bscore/AllocationInterface.h",
@@ -207,6 +208,7 @@
       "reconstruction/bscore/Unlockeac790.h",
       "reconstruction/bscore/Unlockeaca30.h",
       "reconstruction/bsshader/ImageSpaceEffectDepthOfField_1550840.h",
+      "reconstruction/bsshader/ImageSpaceEffectParam.h",
       "reconstruction/unmapped/support/Ownerf1a830_f1a830.cpp",
       "reconstruction/unmapped/support/Ownerf1a830_f1a830.h"
     ]

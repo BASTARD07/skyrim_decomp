@@ -22,6 +22,20 @@
       "best_code": {
         "kind": "none"
       }
+    },
+    {
+      "category": "other",
+      "tried": [
+        "bounty for a crime, full match exists, not offered: faction stored in the crime before the calls and once more at the end: matches"
+      ],
+      "still_differs": "the second store writes the same faction again, and no call in between is known to change it",
+      "suspected_cause": "suspected: written twice in the original, the sibling body has both stores",
+      "model": "claude-opus-5-6",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
     }
   ]
 }

@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/e45c376f0fc60c520896c99d9e1aefb4df5cedd43b0a5513be70a76b17fdc23f.json",
+  "versions": [
+    {
+      "sha256": "e45c376f0fc60c520896c99d9e1aefb4df5cedd43b0a5513be70a76b17fdc23f",
+      "base": null,
+      "added": [
+        "__GSHandlerCheck",
+        "??$_Sort_unchecked@PEAUEntry138f780@@UOrder138f780@@@std@@YAXPEAUEntry138f780@@0_JUOrder138f780@@@Z",
+        "__security_cookie",
+        "??$_Partition_by_median_guess_unchecked@PEAUEntry138f780@@UOrder138f780@@@std@@YA?AU?$pair@PEAUEntry138f780@@PEAU1@@0@PEAUEntry138f780@@0UOrder138f780@@@Z",
+        "??$_Insertion_sort_unchecked@PEAUEntry138f780@@UOrder138f780@@@std@@YAPEAUEntry138f780@@PEAU1@QEAU1@UOrder138f780@@@Z",
+        "__security_check_cookie",
+        "??$_Make_heap_unchecked@PEAUEntry138f780@@UOrder138f780@@@std@@YAXPEAUEntry138f780@@0UOrder138f780@@@Z",
+        "??4FixedVector_13916e0@@QEAAAEAV0@$$QEAV0@@Z",
+        "??$_Pop_heap_hole_by_index@PEAUEntry138f780@@U1@UOrder138f780@@@std@@YAXPEAUEntry138f780@@_J1$$QEAU1@UOrder138f780@@@Z",
+        "??1FixedVector_13916e0@@QEAA@XZ"
+      ]
+    }
+  ]
+}

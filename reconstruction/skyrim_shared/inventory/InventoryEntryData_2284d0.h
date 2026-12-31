@@ -15,11 +15,14 @@
 // a_item, a_create, a_data, a_delete, tail, second, following, headNext, current, previous, a_size: GUESS(low)
 // InventoryEntryData::Function2284d0, InventoryEntryData::Function2292f0, InventoryEntryData::Function940d00, InventoryEntryData::Function940e50, a_ref, a_movieObject: GUESS(low)
 // MemoryManager: declared in the included header; ExtraDataList, TESBoundObject: from bsscript/Actor_6c5220.h, labelled there
-// Other units that need an inventory entry or the list include this header.
 // unk14: GUESS(low); unknown members, named by their offsets
 // InventoryChanges, entryList, owner: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // Function2394c0, GetOwnerHandle, a_changed, a_entries: GUESS(low)
+// BSSimpleList::AddTail: SIBLING(fo4-private@1b765c70, author-permission); body follows bscore/BSSimpleList_14d290.h
+// Sibling source: fo4-private@1b765c70 src/BSCore/BSSimpleList.h:210
 #pragma once
+
+#include "InventoryEntryData.h"
 
 #include <cstddef>
 #include <cstdint>
@@ -27,8 +30,6 @@
 #include "../../bscore/MemoryManager.h"
 #include "../../bsscript/Actor_6c5220.h"
 #include "../../bssystem/QueuedPromoteQuestTask_3e0a50.h"
-
-class GFxValue;
 
 // A singly linked list; the first node is the list itself, the others are on the heap.
 template <class T>
@@ -122,9 +123,8 @@ public:
     BSSimpleList* next;  // 08
 };
 
-// Follows the compared body of the merged bscore/BSSimpleList_240a90.h.
 template <class T>
-// noinline: own body at 0x240a90, compared in the merged bscore/BSSimpleList_240a90.h; the image calls it out of line here
+// noinline: 0x2284d0 calls the body at 0x240a90, which the lists of pointers share; bscore/BSSimpleList_240a90.cpp compares it as the list of TESPackage*
 __declspec(noinline) void BSSimpleList<T>::AddTail(const T& a_item, BSSimpleList* (*a_create)(T, void*), void* a_data)
 {
     if (a_item) {
@@ -139,25 +139,6 @@ __declspec(noinline) void BSSimpleList<T>::AddTail(const T& a_item, BSSimpleList
         }
     }
 }
-
-// One item of an inventory, with the stacks that differ from the plain object.
-class InventoryEntryData
-{
-public:
-    ~InventoryEntryData();  // callee at 0x228110
-
-    void Function2284d0(ExtraDataList* a_extra);            // compared: 0x2284d0
-    bool Function2292f0(const TESObjectREFR* a_ref) const;  // compared: 0x2292f0
-
-    bool Function940d00();                         // callee at 0x940d00; guess: whether the menu shows the entry
-    void Function940e50(GFxValue* a_movieObject);  // callee at 0x940e50; guess: describes the entry in the movie's object
-
-    TESBoundObject*               object;      // 00
-    BSSimpleList<ExtraDataList*>* extraLists;  // 08
-    std::int32_t                  countDelta;  // 10
-    std::uint32_t                 unk14;       // 14
-};
-static_assert(sizeof(InventoryEntryData) == 0x18, "InventoryEntryData size");
 
 // Partial view: what a reference carries.
 class InventoryChanges

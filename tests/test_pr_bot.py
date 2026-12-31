@@ -169,6 +169,15 @@ class DecisionTests(unittest.TestCase):
         unreadable = dict(decision, leak_source='unreadable-review')
         self.assertNotIn('review reference', pr_bot.notes_comment(unreadable))
 
+    def test_pdb_advisory_only_asks_for_an_explanation_if_missing(self):
+        decision = self.table('pass', 'pass', 'approve')
+        detail = 'Widget.cpp 0x10: name differs'
+        decision['pdb_advisory'] = [detail]
+        body = pr_bot.comment_body(HEAD, decision)
+        self.assertIn('does not block the merge', body)
+        self.assertIn('If the unit does not already explain', body)
+        self.assertIn(detail, body)
+
     def test_a_function_leak_comment_names_the_place(self):
         args = ([0x10], {0x10: 'pass'}, {0x10: 'pass'}, {0x10: 'approve'})
         review = pr_bot.decide(*args, leak='yes', leak_evidence=['copied-text'])
@@ -3404,6 +3413,7 @@ class MappingLaneTests(unittest.TestCase):
             self.assertIn('later call must have the exception-table entry', ' '.join(text.split()))
             self.assertIn('takes only the pointer and reads the count itself', ' '.join(text.split()))
             self.assertIn('getter that only returns the address of a member', ' '.join(text.split()))
+            self.assertIn('that itself tests for null and returns null is not such a getter', ' '.join(text.split()))
         self.assertIn('a comment that says the original declared it is blocking', ' '.join(brief.split()))
         self.assertIn('under the conditions of checklist item 1', pr_bot.PREAMBLE)
 

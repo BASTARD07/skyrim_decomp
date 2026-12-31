@@ -16,6 +16,7 @@
 // sourceFiles, formFlags, formID, inGameFormFlags, formType: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 #pragma once
 
+#include "PACKAGE_DATA_67fd10.h"
 #include <cstddef>
 #include <cstdint>
 #include "../refs/BSHandleRefObject.h"
@@ -40,18 +41,6 @@ class TESCustomPackageData
 public:
     void CreateEscortFollowerPackage(Actor& a_escorted, const IPackageDataAIWorldLocationHandle* a_destination, float a_minDistance, float a_maxDistance, bool a_stayClose, bool a_waitForEscort);  // callee at 0x49f9a0, declared only
 };
-
-struct PACKAGE_DATA
-{
-    std::uint32_t packFlags;             // 00
-    std::uint8_t packType;               // 04
-    std::uint8_t interruptOverrideType;  // 05
-    std::uint8_t maxSpeed;               // 06
-    std::uint8_t unk07;                  // 07
-    std::uint16_t foBehaviorFlags;       // 08
-    std::uint16_t packageSpecificFlags;  // 0A
-};
-static_assert(sizeof(PACKAGE_DATA) == 0xC, "PACKAGE_DATA size");
 
 class TESPackage
 {

@@ -37,6 +37,23 @@
       "best_code": {
         "kind": "none"
       }
+    },
+    {
+      "category": "inline-set",
+      "tried": [
+        "Returned the whole box from a read guard. Tried a range loop with a default box and an indexed loop with a separate empty return."
+      ],
+      "still_differs": "The range loop produced 463 bytes against 465 but compared a moving pointer to an end pointer. The target counts down six phantoms and only copies the zero vector on the missing data path.",
+      "suspected_cause": "With the indexed loop and separate return the box read became a call and the body shrank to 330 bytes. Check whether the read stays inline before interpreting the zero vector placement.",
+      "best_similarity": 59.35,
+      "similarity_basis": "276/465 aligned matching bytes in the best local comparison",
+      "model": "gpt-6.3-astra",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "note",
+        "ref": "docs/cookbook-notes/4012d0-world-lock-bounds.md"
+      }
     }
   ]
 }

@@ -9,19 +9,6 @@
 // 0x151ef40 BSShaderAccumulator::FinishAccumulatingCommonPasses
 #include "BSShaderAccumulator_151ef40.h"
 
-inline void BSShaderAccumulator::RenderGeometryGroup(int index, unsigned int renderFlags)
-{
-    const unsigned int lastPass = 0x5C006074u;
-    GeometryGroup* group = batchRenderer->geometryGroups[index];
-    if (group) {
-        if ((group->flags & 1u) > 0u) {
-            group->RenderGroup(renderFlags);
-        } else {
-            RenderBatches(1u, lastPass, renderFlags, index);
-        }
-    }
-}
-
 void BSShaderAccumulator::FinishAccumulatingCommonPasses(unsigned int renderFlags)
 {
     if (!camera) {

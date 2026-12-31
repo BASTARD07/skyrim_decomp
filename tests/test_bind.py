@@ -1384,6 +1384,17 @@ class ThreadLocalBindTests(unittest.TestCase):
         self.assertNotIn('_Init_thread_epoch', symbols)
         self.assertEqual(report['unbound_thread_locals'], [fx.TLS_VAR])
 
+    def test_crt_default_that_only_an_uncompared_helper_uses_is_not_listed_as_ignored(self):
+        unit = fx.tls_unit()
+        unit.external('_Init_thread_epoch')  # named in the object, by no relocation of the compared function
+        (self.root / 'obj').write_bytes(unit.coff())
+        self.crt_defaults({fx.TLS_VAR: hex(fx.TLS_OFFSET).replace('0x', 'tls:0x'), '_Init_thread_epoch': 'tls:0x2a08'})
+        report, symbols = self.run_bind()
+        self.assertEqual(report['ignored_hints'], [])
+        self.assertNotIn('_Init_thread_epoch', symbols)
+        report, _ = self.run_bind({'_Init_thread_epoch': 'tls:0x2a08'})  # stated by the task itself: still listed
+        self.assertEqual([h['hint'] for h in report['ignored_hints']], ['_Init_thread_epoch'])
+
     def test_private_hint_overrides_crt_default(self):
         self.crt_defaults({fx.TLS_VAR: 'tls:0x40'})
         _, symbols = self.run_bind({fx.TLS_VAR: hex(fx.TLS_OFFSET).replace('0x', 'tls:0x')})

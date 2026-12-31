@@ -19,6 +19,24 @@
       "best_code": {
         "kind": "none"
       }
+    },
+    {
+      "category": "inline-set",
+      "tried": [
+        "start of a greeting in the topic manager, 188 of 223 instructions when it stands alone: two list classes; class operator delete there or not",
+        "early return; member and static helper that removes and deletes",
+        "two deletes in separate branches, several nestings",
+        "missing list goes to the add or to the delete; quest as a local",
+        "second function in the same file that deletes the same type: full local match, but that function is made up"
+      ],
+      "still_differs": "alone in its file, the deleting destructor is expanded in place, the target calls it; no scored compare was run",
+      "suspected_cause": "suspected: the original stood in one file with other functions that delete the same type; merged 0x5eec80 has three of them",
+      "model": "claude-opus-5-6",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
     }
   ]
 }

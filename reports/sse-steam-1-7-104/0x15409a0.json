@@ -13,7 +13,7 @@
       "_CL_"
     ],
     "hosts": {
-      "mac-wine": {
+      "homelab-wine": {
         "command_flags": [
           "/nologo",
           "/c",
@@ -27,12 +27,14 @@
           "/Ireconstruction",
           "/showIncludes"
         ],
-        "object_sha256": "fd895a73059d84825e588d017f035566db3f0ee20962f2de52b4db14e811a3c0",
+        "object_sha256": "fd84550ff11723ec86822b0f6181da79e4c5d9f6a86fad971dfa26e51314a6dc",
         "opened_equals_closure": true,
         "repository_files_opened": [
           "reconstruction/bscore/AbstractHeap_cebe70.h",
           "reconstruction/bsshader/FreeFunction_15409a0.cpp",
           "reconstruction/bsshader/FreeFunction_15409a0.h",
+          "reconstruction/bsshader/ID3D11DeviceContext_100a4c0.h",
+          "reconstruction/bsshader/RenderTargetData.h",
           "reconstruction/bsshader/Renderer_1008c40.h",
           "reconstruction/bsshader/State_ea270.h",
           "reconstruction/unmapped/support/FreeFunction_10149a0.h",
@@ -42,18 +44,18 @@
     }
   },
   "ci_confirmation": {
-    "base_sha": "236e019c19d4646c359f1346e16616a1f1e1b700",
+    "base_sha": "56b5bc1855a305d960d5d390a37faa59ddde3533",
     "build_id": "sse-steam-1-7-104",
     "compiler_pins_sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf",
     "conclusion": "success",
     "event": "pull_request",
     "first_host": {
-      "host_id": "mac-wine",
+      "host_id": "homelab-wine",
       "loader": "wine",
-      "machine": "maintainer-mac",
-      "os": "macos"
+      "machine": "homelab-podman",
+      "os": "linux"
     },
-    "head_sha": "abd4dd5d01fb51d20fd609bca25d3f7779c67e5e",
+    "head_sha": "a339b79457a52631df32aeed1f650c86dc465beb",
     "host_id": "github-windows-native",
     "job": "hash",
     "kind": "pr-check-hash",
@@ -66,10 +68,10 @@
     "recipe_sha256": "a6df3f3f1af44ec7ba9c6e181357718ee3fa4577d33abb58c3176ae33fd52d2c",
     "result": "hash-match",
     "run_attempt": 1,
-    "run_id": 52887583463,
+    "run_id": 53027920739,
     "rva": "0x15409a0",
     "schema": 2,
-    "source_sha256": "c5f857a659fb501eb337129641bf6029cd2227b707731529234211e7e583ca1a",
+    "source_sha256": "80b7ef61e1bca7711ba456cf9aa252fa0421eb625a448095e8ac36ece654bc67",
     "status": "pass",
     "symbols": [
       "?Function15409a0@@YAXPEAVHelper1540780@@HH_N@Z"
@@ -98,14 +100,14 @@
   "reproduction": "Compile with the pinned recipe and compare with tools/verifier/attempt on a registered first host; the second host is the pr-check.yml hash job of the recorded run, which compiles the same source and checks the published target hashes.",
   "runs": [
     {
-      "compared_on": "mac-wine",
-      "compiled_on": "mac-wine",
+      "compared_on": "homelab-wine",
+      "compiled_on": "homelab-wine",
       "report": {
         "acceptance": "not-evaluated",
         "candidate": {
           "code_section_sha256": "a293e05828c5a0b3c0aa0711979e115c882f6f15a023206f19c8e1fb78047e32",
           "code_sections": 1,
-          "object_sha256": "fd895a73059d84825e588d017f035566db3f0ee20962f2de52b4db14e811a3c0"
+          "object_sha256": "fd84550ff11723ec86822b0f6181da79e4c5d9f6a86fad971dfa26e51314a6dc"
         },
         "comparator": {
           "source_sha256": "6bf71d89b21ea1da2659302269501becec45984942f017f52a1b71d339d08e46",
@@ -169,7 +171,7 @@
         "result": "pass",
         "source": {
           "path": "reconstruction/bsshader/FreeFunction_15409a0.cpp",
-          "source_revision": "c5f857a659fb501eb337129641bf6029cd2227b707731529234211e7e583ca1a"
+          "source_revision": "80b7ef61e1bca7711ba456cf9aa252fa0421eb625a448095e8ac36ece654bc67"
         },
         "symbol_map_sha256": "93156096d3856d2d9fc88e932d5e235dd69e800d59407071db2d9bcf4153dcff",
         "target": {
@@ -182,12 +184,14 @@
   ],
   "source": {
     "compiled": "reconstruction/bsshader/FreeFunction_15409a0.cpp",
-    "digest": "c5f857a659fb501eb337129641bf6029cd2227b707731529234211e7e583ca1a",
+    "digest": "80b7ef61e1bca7711ba456cf9aa252fa0421eb625a448095e8ac36ece654bc67",
     "digest_method": "tu-sha256-v2",
     "translation_unit": [
       "reconstruction/bscore/AbstractHeap_cebe70.h",
       "reconstruction/bsshader/FreeFunction_15409a0.cpp",
       "reconstruction/bsshader/FreeFunction_15409a0.h",
+      "reconstruction/bsshader/ID3D11DeviceContext_100a4c0.h",
+      "reconstruction/bsshader/RenderTargetData.h",
       "reconstruction/bsshader/Renderer_1008c40.h",
       "reconstruction/bsshader/State_ea270.h",
       "reconstruction/unmapped/support/FreeFunction_10149a0.h",
