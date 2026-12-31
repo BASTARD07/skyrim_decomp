@@ -10,7 +10,6 @@
 // BSWin32SystemUtility::GetProcessUtility, BSWin32SystemUtility::~BSWin32SystemUtility, BSWin32SystemUtility::Slot01, BSWin32SystemUtility::Slot02, BSWin32SystemUtility::Slot03, a_ticket, a_byteCount: GUESS(low); as in skyrim/interface/LoginMenu_57d2a0.h
 // Request57d090, Request57d090::id, Request57d090::unk04, LoginMenu::Function57bcb0, Function57c510, Function57c360, Function60f560, Function57c1b0, Function57d090: GUESS(low)
 // Owner992430, Function992430: from unmapped/support/Owner992430_992430.h, labelled there
-// The unit of 0x60f560 has a request item and a result of its own as the parameters of the callback; the callbacks passed here take a plain pointer and a number.
 // LoginMenu: EXE_RTTI
 // g_array3204da0, g_array3204db8, g_flag3204d0c, g_string3204d60, g_string3204d70, g_callback3204dd0, g_uiMessageQueue21a05c0, g_interfaceStrings21a05c8: GUESS(low); addresses and names as in the merged units that use them
 // a_context, a_code, a_name, a_password, a_callback, a_owner, a_menuName, a_type, a_data, a_resultCode, a_result, a_requestId, a_id: GUESS(low)
