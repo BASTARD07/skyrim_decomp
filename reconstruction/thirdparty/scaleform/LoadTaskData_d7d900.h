@@ -4,6 +4,7 @@
 // AddFrameName, frameLoading, frameLock, frameLabels: CRASHLOGGER_PDB(59818@2026.10.24)
 // LoadTaskData_d7d900, unk08, unkDC, unk160, unk1A0, loadState, exportLock, exports, invExports, Functiond7f260: GUESS(low) STANDIN; a partial view of the loading data of a movie
 // ExportHandle_d7f260, ExportRef_d7f260, ExportsMap_d7f260, InvExportRef_d7f260, InvExportsMap_d7f260, ExportLockGuard_d7f260, ExportHandle_AddRef_d7f260, ExportHandle_Release_d7f260, GString_Assign_d7f260: GUESS(low) STANDIN
+// Pair, Find, Set, FindIndexCore, type, unk04, ptr, value, rid, a_other, a_value, a_ptr, a_dst, a_src, a_rid, a_symbol, a_handle: GUESS(low)
 // FrameLabels_d7d900, LabelKey_d7d900, LabelRef_d7d900, Entry, Table, Iterator, FindIndex, Add, GetEntry, IsAtEnd, Get: GUESS(low)
 // next, hash, label, frame, count, mask, table, owner, index, a_label, a_frame, a_name, a_log, a_memAddr, a_ref, a_hash, a_key, a_owner, a_index: GUESS(low)
 // GString, GString::DataDesc, GString::BernsteinHashFunctionCIS, GLock, GLock::Locker: declared and labelled in the included GString.h and GRefCountImplCore.h
@@ -215,6 +216,29 @@ public:
 
     void Add(void* a_memAddr, const InvExportRef_d7f260& a_ref, std::uint64_t a_hash);
 
+    std::int64_t FindIndexCore(const std::uint32_t& a_rid, std::size_t a_hash) const
+    {
+        if (!table) {
+            return -1;
+        }
+        const std::size_t bucket = a_hash & table->mask;
+        std::int64_t idx = static_cast<std::int64_t>(bucket);
+        Entry* entry = &table->GetEntry(idx);
+        if (entry->next == -2 || entry->hash != bucket) {
+            return -1;
+        }
+        while (true) {
+            if (entry->hash == bucket && entry->value.rid == a_rid) {
+                return idx;
+            }
+            idx = entry->next;
+            if (idx == -1) {
+                return -1;
+            }
+            entry = &table->GetEntry(idx);
+        }
+    }
+
     void Set(const std::uint32_t& a_rid, const GString& a_label)
     {
         const InvExportRef_d7f260 ref{ &a_rid, &a_label };
@@ -224,26 +248,10 @@ public:
             ridHash = (ridHash * 65599) + ridBytes[i];
         }
 
-        if (table) {
-            const std::size_t bucket = ridHash & table->mask;
-            std::int64_t idx = static_cast<std::int64_t>(bucket);
-            Entry* entry = &table->GetEntry(idx);
-            if (entry->next != -2 && entry->hash == bucket) {
-                while (true) {
-                    if (entry->hash == bucket && entry->value.rid == a_rid) {
-                        if (idx >= 0) {
-                            table->GetEntry(idx).value.Set(a_rid, a_label);
-                            return;
-                        }
-                        break;
-                    }
-                    idx = entry->next;
-                    if (idx == -1) {
-                        break;
-                    }
-                    entry = &table->GetEntry(idx);
-                }
-            }
+        const std::int64_t idx = FindIndexCore(a_rid, ridHash);
+        if (idx >= 0) {
+            table->GetEntry(idx).value.Set(a_rid, a_label);
+            return;
         }
         Add(this, ref, ridHash);
     }
