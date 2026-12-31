@@ -1,4 +1,4 @@
-// Source exposure: mixed (the pinned image listing).
+// Source exposure: mixed (the pinned image listing and CrashLogger PDB names and layouts).
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
 // 0xddb770 GFxButtonCharacter::Functionddb770
@@ -11,13 +11,13 @@ void GFxButtonCharacter::Functionddb770(bool a_set)
     SetFlag(kFlagBit0, a_set);
     GFxMovieRoot* root = GetMovieRoot();
     if (root) {
-        const bool second = !a_set && IsBitSet(root->rootFlags, GFxMovieRoot::kRootFlagBit11);
+        const bool second = !a_set && IsBitSet(root->flags, GFxMovieRoot::kRootFlagBit11);
         if (second != HasFlag(kFlagBit3)) {
             SetFlag(kFlagBit3, second);
             if (parent && !parent->HasFlag(kFlagBit3)) {
                 Slot4A();
             }
         }
-        GetMovieRoot()->rootFlags |= 1u << GFxMovieRoot::kRootFlagBit10;
+        GetMovieRoot()->flags |= 1u << GFxMovieRoot::kRootFlagBit10;
     }
 }

@@ -8,12 +8,12 @@
 // When the document has a layout helper, lets it run and then flags the movie root.
 void GFxEditTextCharacter::Functiond991e0()
 {
-    TextLayoutHelperd991e0* helper = document->layoutHelper;
+    Scaleform::GFx::Text::EditorKit* helper = document->editorKit;
     if (helper) {
         helper->Functione534d0();
         GFxMovieRoot* root = GetMovieRoot();
         if (root) {
-            root->flags |= kNeedsRedisplayd991e0;
+            root->flags |= kRootTextDirty;
         }
     }
 }

@@ -1,26 +1,16 @@
-// Source exposure: mixed (the pinned image listing).
+// Source exposure: mixed (the pinned image listing and CrashLogger PDB names and layouts).
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
 // GFxButtonCharacter: GUESS(medium) STANDIN; the table that has this function is the one of the merged GFxButtonCharacter_dd6d20.h, which declares its slots up to 1B only
-// GFxMovieRoot, rootFlags, flags, parent, unk0000, unk008, unk038, IsBitSet, HasFlag, SetFlag, a_flags, Functionddb770: GUESS(low)
+// flags, parent, unk008, unk038, IsBitSet, HasFlag, SetFlag, a_flags, Functionddb770: GUESS(low)
 // kFlagBit0, kFlagBit3, kRootFlagBit10, kRootFlagBit11, a_set, a_bit, a_value, root, second: GUESS(low)
 // GetMovieRoot, Slot00 to Slot4A: GUESS(low); slot names unknown but for one
+// GFxMovieRoot, GFxMovieRoot::flags: CRASHLOGGER_PDB(59818@2026.10.24)
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
-
-// The root of a movie, up to the last member used.
-class GFxMovieRoot
-{
-public:
-    static constexpr std::uint32_t kRootFlagBit10 = 10;  // set here
-    static constexpr std::uint32_t kRootFlagBit11 = 11;  // read here
-
-    std::uint8_t  unk0000[0x25E0];  // 0000
-    std::uint32_t rootFlags;        // 25E0
-};
-static_assert(offsetof(GFxMovieRoot, rootFlags) == 0x25E0, "GFxMovieRoot::rootFlags offset");
+#include "GFxMovieRoot_d4b680.h"
 
 // A button on the stage.
 class GFxButtonCharacter

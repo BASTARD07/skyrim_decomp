@@ -4,13 +4,11 @@
 // GFxMovieRoot: STANDIN CRASHLOGGER_PDB(59818@2026.10.24)
 // GFxSprite: STANDIN CRASHLOGGER_PDB(59818@2026.10.24)
 // GFxMovieRoot::timeline: CRASHLOGGER_PDB(59818@2026.10.24)
-// unk00: GUESS(low)
 // GFxSprite::Slot00, GFxSprite::Slot01, GFxSprite::Slot02, GFxSprite::Slot03, GFxSprite::Slot04, GFxSprite::Slot05, GFxSprite::Slot06, GFxSprite::Slot07, GFxSprite::Slot08, GFxSprite::Slot09, GFxSprite::Slot10, GFxSprite::Slot11, GFxSprite::Slot12, GFxSprite::Slot13, GFxSprite::Slot14, GFxSprite::Slot15, GFxSprite::Slot16, GFxSprite::Slot17, GFxSprite::Slot18, GFxSprite::Slot19, GFxSprite::Slot20, GFxSprite::Slot21, GFxSprite::Slot22, GFxSprite::Slot23, GFxSprite::Slot24, GFxSprite::Slot25, GFxSprite::Slot26, GFxSprite::Slot27, GFxSprite::Slot28, GFxSprite::Slot29, GFxSprite::Slot30, GFxSprite::Slot31, GFxSprite::Slot32, GFxSprite::Slot33, GFxSprite::Slot34, GFxSprite::Slot35, GFxSprite::Slot36, GFxSprite::Slot37, GFxSprite::Slot38, GFxSprite::Slot39, GFxSprite::Slot40, GFxSprite::Slot41, GFxSprite::Slot42, GFxSprite::Slot43, GFxSprite::Slot44, GFxSprite::Slot45, GFxSprite::Slot46, GFxSprite::Slot47, GFxSprite::Slot48, GFxSprite::Slot49, GFxSprite::Slot50, GFxSprite::Slot51, GFxSprite::Slot52, GFxSprite::Slot53, GFxSprite::Slot54, GFxSprite::Slot55, GFxSprite::Slot56, GFxSprite::Slot57, GFxSprite::Slot58, GFxSprite::Slot59, GFxSprite::Slot60, GFxSprite::Slot61, GFxSprite::Slot62, GFxSprite::Slot63, GFxSprite::Slot64, GFxSprite::Slot65, GFxSprite::Slot66, GFxSprite::Slot67, GFxSprite::Slot68, GFxSprite::Slot69, GFxSprite::Slot70, GFxSprite::Slot71, GFxSprite::Slot72, GFxSprite::Slot73, GFxSprite::Slot74, GFxSprite::Slot75, GFxSprite::Slot76, GFxSprite::Slot77, GFxSprite::Slot78, GFxSprite::Slot79, GFxSprite::Slot80, GFxSprite::Slot81, GFxSprite::Slot82: GUESS(low)
 // Adapted bodies: none
 #pragma once
 
-#include <cstddef>
-#include <cstdint>
+#include "GFxMovieRoot_d4b680.h"
 
 class GFxSprite
 {
@@ -99,13 +97,3 @@ public:
     virtual void Slot81();
     virtual void Slot82();
 };
-
-class GFxMovieRoot
-{
-public:
-    void SetPlayState();  // compared: 0xd526b0
-
-    std::uint8_t unk00[0x58];
-    GFxSprite* timeline;
-};
-static_assert(offsetof(GFxMovieRoot, timeline) == 0x58, "timeline sits at 0x58");

@@ -8,8 +8,7 @@
 // Adapted bodies: none
 #pragma once
 
-#include <cstddef>
-#include <cstdint>
+#include "GFxMovieRoot_d4b680.h"
 
 struct MemoryContextImpl
 {
@@ -19,13 +18,3 @@ struct MemoryContextImpl
 static_assert(offsetof(MemoryContextImpl, refCountCollector) == 0x18, "refCountCollector sits at 0x18");
 
 void Function256a0(void* a_arg);
-
-class GFxMovieRoot
-{
-public:
-    void ForceCollectGarbage();  // compared: 0xd47e10
-
-    std::uint8_t unk00[0x28];
-    MemoryContextImpl* memoryContext;
-};
-static_assert(offsetof(GFxMovieRoot, memoryContext) == 0x28, "memoryContext sits at 0x28");

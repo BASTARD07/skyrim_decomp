@@ -1,4 +1,4 @@
-// Source exposure: mixed (the pinned image listing).
+// Source exposure: mixed (the pinned image listing and CrashLogger PDB names and layouts).
 // Code origin: original reconstruction from the pinned image listing; names as labelled below
 // SPDX-License-Identifier: CC0-1.0
 // 0xd994f0 GFxEditTextCharacter::Functiond994f0
@@ -9,6 +9,6 @@ void GFxEditTextCharacter::Functiond994f0()
 {
     GFxMovieRoot* root = GetMovieRoot();
     if (root) {
-        root->flags25E0 |= 0x400;
+        root->flags |= 0x400;
     }
 }
