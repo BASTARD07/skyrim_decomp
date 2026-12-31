@@ -56397,6 +56397,7 @@ integrated source (`docs/verification.md`, "Stale acceptances and delta reviews"
 | `unmapped/support/Obj8f2cf0` | `Function8f2cf0` (GUESS) | `sse-steam-1-7-104` / `0x8f2cf0` / 40 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x8f2cf0.json` | matched | full | - |
 | `unmapped/support/Obj8f2d20` | `Function8f2d20` (GUESS) | `sse-steam-1-7-104` / `0x8f2d20` / 23 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x8f2d20.json` | matched | full | - |
 | `leaves/BaseMemberDeletingDtor` | `Function8f2d40` (GUESS) | `sse-steam-1-7-104` / `0x8f2d40` / 64 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x8f2d40.json` | matched | full | - |
+| `unmapped/support/Obj8f2d80` | `Function8f2d80` (GUESS) | `sse-steam-1-7-104` / `0x8f2d80` / 193 | `msvc-19.16.27054-o2-root-includes` | `reports/sse-steam-1-7-104/0x8f2d80.json` | matched | full | - |
 | `unmapped/support/Obj8f2fe0` | `Character::Function8f2fe0` (GUESS) | `sse-steam-1-7-104` / `0x8f2fe0` / 73 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x8f2fe0.json` | matched | full | - |
 | `skyrim_shared/actors/Character_8f31f0` | `Character::Function8f31f0` (GUESS) | `sse-steam-1-7-104` / `0x8f31f0` / 65 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x8f31f0.json` | matched | full | - |
 | `unmapped/support/FreeFunction_8f3240` | `Function8f3240` (GUESS) | `sse-steam-1-7-104` / `0x8f3240` / 14 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x8f3240.json` | matched | full | - |
