@@ -32,6 +32,22 @@
       "best_code": {
         "kind": "none"
       }
+    },
+    {
+      "category": "control-flow",
+      "tried": [
+        "12 forms of the list class, its removal and the compare order"
+      ],
+      "still_differs": "that second walk and one branch",
+      "suspected_cause": "the destructor of the list class goes inline once more",
+      "best_similarity": 94.0,
+      "similarity_basis": "share of equal instructions in a local variant checker",
+      "model": "claude-code",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
     }
   ]
 }

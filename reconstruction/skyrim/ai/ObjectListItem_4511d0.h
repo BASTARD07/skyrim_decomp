@@ -1,10 +1,14 @@
-// Source exposure: mixed (community headers; declarations from another unit; the image's run-time type information; the pinned image listing).
+// Source exposure: mixed (community headers; sibling sources named by the origin check only; declarations from another unit; the image's run-time type information; the pinned image listing).
 // Code origin: original, from the pinned image listing; layout follows the unit of 0x4532a0.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// ObjectListItem, IAIWorldLocationHandle, IPackageData: EXE_RTTI
+// ObjectListItem, IAIWorldLocationHandle, IPackageData, BGSPackageDataObjectList: EXE_RTTI
 // BSTArray, BSTArray::data, BSTArray::size, BSTArrayHeapAllocator, BSTArrayHeapAllocator::data, BSTArrayHeapAllocator::capacity, a_start, a_count: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // BSTArray::ConstructItems, BSTArray::DestructItems, BSTArray::Remove, RemoveElements_ce0980: GUESS(low)
-// IAIWorldLocationHandle::Unk_01, ::Unk_02, ::Unk_03, a_arg1, a_arg2: GUESS(low)
+// Adapted bodies: none known. BSTArray::operator[] follows, same shape, CharmedBaryon/CommonLibSSE-NG@b93280e include/RE/B/BSTArray.h:469 (BSTArray::operator[]), MIT; that body was not opened.
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1406a0000_f_o2.cpp:945 resembles ObjectListItem::operator= (not opened while drafting; nothing was adapted from it; CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_1400cd930.cpp:20 resembles BSTArray::operator[] (not opened while drafting; nothing was adapted from it; CC0-1.0)
+// Function4521a0, a_list, a_pos, a_rhs: GUESS(low)
+// IAIWorldLocationHandle::Unk_01, ::Unk_02, ::Unk_03, ::Unk_04, ::Unk_05, ::Unk_06, a_arg1, a_arg2: GUESS(low)
 // ObjectListItem::handle, ::unk14, ::object, ::unk20, ::unk24, ::unk28, ::unk2C, g_invalidHandle, g_defaultFloat, kNewItemUnk20, kNoItemIndex: GUESS(low)
 #pragma once
 
@@ -30,6 +34,9 @@ public:
     virtual void Unk_01();  // 01
     virtual void Unk_02();  // 02
     virtual bool Unk_03(void* a_arg1, void* a_arg2);  // 03
+    virtual void Unk_04();  // 04
+    virtual void Unk_05();  // 05
+    virtual std::int32_t Unk_06();  // 06, an item answers with its unk24
 };
 
 // Second interface of a list item.
@@ -46,12 +53,25 @@ public:
     ObjectListItem();              // compared: 0x4511d0
     ~ObjectListItem() override;    // compared: 0x450da0
 
+    // Copies what an entry names. unk28 stays as it is: the original does not copy it either.
+    ObjectListItem& operator=(const ObjectListItem& a_rhs)
+    {
+        if (this != &a_rhs) {
+            handle = a_rhs.handle;
+            object = a_rhs.object;
+            unk24 = a_rhs.unk24;
+            unk20 = a_rhs.unk20;
+            unk2C = a_rhs.unk2C;
+        }
+        return *this;
+    }
+
     std::uint32_t handle;  // 10
     std::uint32_t unk14;   // 14
     void*         object;  // 18
     std::uint32_t unk20;   // 20
     std::int32_t  unk24;   // 24
-    std::uint32_t unk28;   // 28
+    float         unk28;   // 28
     float         unk2C;   // 2C
 };
 static_assert(sizeof(ObjectListItem) == 0x30, "ObjectListItem size");
@@ -80,6 +100,8 @@ public:
 
     // Erases a_count elements starting at index a_start and closes the gap.
     void Remove(std::uint32_t a_start, std::uint32_t a_count);
+
+    T& operator[](std::uint32_t a_pos) { return static_cast<T*>(A::data)[a_pos]; }
 
     std::uint32_t size;  // 10
 };
@@ -119,3 +141,8 @@ void BSTArray<T, A>::Remove(std::uint32_t a_start, std::uint32_t a_count)
         size -= a_count;
     }
 }
+
+class BGSPackageDataObjectList;
+
+// guess: puts the entries of a list in a random order. Called once, from 0x4683b0.
+void Function4521a0(BGSPackageDataObjectList* a_list);  // compared: 0x4521a0

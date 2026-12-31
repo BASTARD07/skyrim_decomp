@@ -2,11 +2,13 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Code origin: original reconstruction from pinned-image observations and community headers.
 // BSLight, BSLight::~BSLight, BSLight::Unk_02, BSLight::Unk_03, NiLight, NiAVObject, NiNode, BSGeometry, BSCullingProcess, BSMultiBoundRoom, BSPortalSharedNode, NiRTTI, x, y, z, GetRTTI, AsNode, AsGeometry, light, radius, center, worldBound, flags, children, portalStrict, objectNode: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// BSLight::AttachSubtree, BSLight::AttachGeometry, BSPortalGraphEntry::FindVisibility, portalGraphEntry: CRASHLOGGER_PDB(59818@2026.10.24)
+// BSLight::AttachNodeChildren, BSLight::AttachSubtree, BSLight::AttachGeometry, BSPortalGraphEntry::FindVisibility, portalGraphEntry: CRASHLOGGER_PDB(59818@2026.10.24)
 // NiLight, NiAVObject, NiNode, BSGeometry, BSCullingProcess, BSMultiBoundRoom, BSPortalSharedNode, BSPortalGraphEntry, NiRTTI: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// TestBit, IsInRange, IsNodeVisible, PosAdjustState, posAdjust, g_renderMode, g_zeroPoint, g_posAdjustState, NiRTTI_NiDirectionalLight, NiRTTI_PortalTypeA, NiRTTI_PortalTypeB, worldTranslate, childrenSize, NiLight::Unk_00, NiLight::Unk_01, NiAVObject::Unk_00, NiAVObject::Unk_01, NiAVObject::Unk_04, NiAVObject::Unk_05, NiAVObject::Unk_06, unknown00, unknown08, unknown10, unknown50, unknownAC, unknownF8, unknown110, unknown120, unknown138: GUESS(low)
+// TestBit, IsInRange, IsNodeVisible, PosAdjustState, posAdjust, g_renderMode, g_zeroPoint, g_posAdjustState, NiRTTI_NiDirectionalLight, NiRTTI_PortalTypeA, NiRTTI_PortalTypeB, worldTranslate, childrenSize, NiLight::Unk_00, NiLight::Unk_01, NiAVObject::Unk_00, NiAVObject::Unk_01, NiAVObject::Unk_04, NiAVObject::Unk_05, unknown00, unknown08, unknown10, unknown50, unknownAC, unknownF8, unknown110, unknown120, unknown138: GUESS(low)
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_004e0000_o2.cpp -- TestBit; independently reconstructed overlap, CC0-1.0.
 // NiBound: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through gamebryo/nimain/NiPoint3_331c458.h
+// AsMultiBoundNode, NiAVObject::parent, BSMultiBoundNode: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// g_shadowSceneNodeRTTI33d4100, unknown38: GUESS(low)
 // NiPoint3: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through gamebryo/nimain/NiPoint3_331c458.h
 #pragma once
 
@@ -16,6 +18,7 @@
 #include "../gamebryo/nimain/NiPoint3_331c458.h"
 
 class BSGeometry;
+class BSMultiBoundNode;
 class BSMultiBoundRoom;
 class BSPortalSharedNode;
 class NiNode;
@@ -48,6 +51,7 @@ struct PosAdjustState
 extern const NiRTTI NiRTTI_NiDirectionalLight;
 extern const NiRTTI NiRTTI_PortalTypeA;
 extern const NiRTTI NiRTTI_PortalTypeB;
+extern const NiRTTI g_shadowSceneNodeRTTI33d4100;  // data at 0x33d4100; its initializer names ShadowSceneNode
 extern std::uint32_t g_renderMode;
 extern const NiPoint3 g_zeroPoint;
 extern PosAdjustState* g_posAdjustState;
@@ -75,10 +79,12 @@ public:
     virtual NiNode* AsNode();                // 03
     virtual void Unk_04();                   // 04
     virtual void Unk_05();                   // 05
-    virtual void Unk_06();                   // 06
+    virtual BSMultiBoundNode* AsMultiBoundNode();  // 06
     virtual BSGeometry* AsGeometry();        // 07
 
-    std::uint8_t unknown08[0xDC];            // 08
+    std::uint8_t unknown08[0x28];            // 08
+    NiNode* parent;                          // 30
+    std::uint8_t unknown38[0xAC];            // 38
     NiBound worldBound;                      // E4
     std::uint32_t flags;                     // F4
     std::uint8_t unknownF8[0x18];            // F8
@@ -111,6 +117,7 @@ public:
 
     void AttachGeometry(BSGeometry* a_geometry);
     void AttachSubtree(NiAVObject* a_object, BSCullingProcess* a_culling, bool a_arg3);  // compared: 0x1577480
+    void AttachNodeChildren(NiNode* a_node, BSCullingProcess* a_culling, bool a_arg3);  // compared: 0x15776b0
 
     bool IsInRange(const NiBound& a_bound) const
     {
