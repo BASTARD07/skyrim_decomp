@@ -8,7 +8,9 @@
 class BSAutoLock
 {
 public:
-    explicit BSAutoLock(BSSpinLock* a_lock);
+    // noexcept: the exception data of 0x150cb10, 0x150e1f0 and 0x150e780, which use this guard, has no entry for the
+    // call that takes the lock, and taking a spin lock only spins and yields.
+    explicit BSAutoLock(BSSpinLock* a_lock) noexcept;
     ~BSAutoLock()
     {
         if (lock) {
