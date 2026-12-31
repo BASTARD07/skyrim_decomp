@@ -14,7 +14,6 @@
 // RaisedEdgeCollector1242a30: STANDIN GUESS(low); the merged BSNavmeshRaycast_1242a30.h has its plane members only and brings a scrap array without a destructor
 // Function1243e70: GUESS(low) STANDIN; declared again with the types this caller holds (merged unmapped/support/FreeFunction_1243e70.h)
 // BSTArray, BSTArrayBase, BSScrapArrayAllocator: STANDIN EXE_RTTI; partial views of the classes of bscore/BSTArray_ce0a20.h
-// Add, InsertAt, Deallocate, QSize: as in bscore/BSTArray_ce0a20.h and bscore/BSScrapArray.h, labelled there
 // edges, start, end, direction, tolerance, nodes, Unitize, a_*: GUESS(low)
 // fMaxDistanceFromNavmeshMult: OBSERVED; the name the setting object at 0x20d4bf0 holds in the image
 // BSTArrayBase::iSize, BSScrapArrayAllocator::pHeap, BSScrapArrayAllocator::pBuffer, BSScrapArrayAllocator::iAllocSize, RaisedEdgeCollector1242a30::radius: GUESS(low)
