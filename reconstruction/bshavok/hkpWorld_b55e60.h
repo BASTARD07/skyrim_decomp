@@ -2,13 +2,14 @@
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // hkpWorld, hkpSimulationIsland: EXE_RTTI STANDIN; only what this function needs is declared
-// dirtySimulationIslands, pendingOperationsCount, pendingBodyOperationsCount, criticalOperationsLockCount, blockExecutingPendingOperations, pendingOperationQueueCount: OBSERVED; names and offsets from the image's reflection data of hkpWorld
+// dirtySimulationIslands, pendingOperationsCount, pendingBodyOperationsCount, criticalOperationsLockCount, criticalOperationsLockCountForPhantoms, criticalOperationsAllowed, blockExecutingPendingOperations, pendingOperationQueueCount: OBSERVED; names and offsets from the image's reflection data of hkpWorld
 // hkpSimulationIsland::world, dirtyListIndex: CRASHLOGGER_PDB(59818@2026.10.24)
 // hkpWorldCallbackUtil, fireActionRemoved: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0); names only, as in the merged hkpWorldCallbackUtil_b69d40.h; there the class name is the prefix of its free functions
 // hkInplaceArray, storage: CRASHLOGGER_PDB(59818@2026.10.24)
 // DetachAction, PutIslandOnDirtyList, UnlockCriticalOperations, Functionb5c3e0, Functionb5c400, RemoveAction_b7be10, FreeArrayBuffer, CopyItems, RemoveUnordered, kNotOnDirtyList: GUESS(low)
-// a_world, a_action, a_island, a_array, a_index, a_allocator, a_buffer, a_numElements, a_to, a_toIndex, a_from, a_fromIndex, a_count, unk010, unk070, unk0FC, unk101, unk00, unk28: GUESS(low)
+// a_world, a_action, a_island, a_array, a_index, a_allocator, a_buffer, a_numElements, a_to, a_toIndex, a_from, a_fromIndex, a_count, unk010, unk070, unk102, unk00, unk28: GUESS(low)
 // hkpAction, hkpEntity, hkArray, hkSmallArray, g_containerHeapAllocator: from the included headers, labelled there
+// Adapted bodies: UnlockCriticalOperations takes the same steps as the one in the merged hkpWorld_b54b70.h
 #pragma once
 
 #include <cstddef>
@@ -125,9 +126,10 @@ public:
     std::int32_t                  pendingOperationsCount;           // 0F0
     std::int32_t                  pendingBodyOperationsCount;       // 0F4
     std::int32_t                  criticalOperationsLockCount;      // 0F8
-    std::int32_t                  unk0FC;                           // 0FC
+    std::int32_t                  criticalOperationsLockCountForPhantoms;  // 0FC
     hkBool                        blockExecutingPendingOperations;  // 100
-    std::uint8_t                  unk101[0xF];                      // 101
+    hkBool                        criticalOperationsAllowed;        // 101
+    std::uint8_t                  unk102[0xE];                      // 102
     std::int32_t                  pendingOperationQueueCount;       // 110
 };
 static_assert(offsetof(hkpWorld, pendingOperationsCount) == 0xF0, "pendingOperationsCount offset");

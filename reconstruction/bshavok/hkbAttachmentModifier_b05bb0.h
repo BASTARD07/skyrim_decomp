@@ -7,8 +7,8 @@
 // hkpCdBody, shape, shapeKey, hkpCdBody::motion, parent, hkpCollidable, ownerOffset, forceCollideOntoPpu, shapeSizeOnSpu, broadPhaseHandle, hkpTypedBroadPhaseHandle, id, hkpTypedBroadPhaseHandle::type, objectQualityType, collisionFilterInfo, userData: CRASHLOGGER_PDB(59818@2026.10.24); as in the merged hkpWorld_b5e5d0.h
 // hkbSymbolIdMap: GUESS(low); only named here
 // hkpShape: EXE_RTTI; only named here
-// hkbEvent, payload, sender: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// Attachment, unk00, Attachment::attacherHandle, Attachment::attacheeHandle, unk68, unk70, AttachmentList, Remove: GUESS(low)
+// hkbEvent, payload, sender, hkbAttachmentManager: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// Attachment, unk00, Attachment::attacherHandle, Attachment::attacheeHandle, unk68, unk70, Remove: GUESS(low)
 // Detach, SendEvent, MarkForWrite, UnmarkForWrite, UpdateCollisionFilterOnEntity, GetWorld, GetAttachments, DispatchEvent, ForgetBody, SetMotionType: GUESS(low)
 // a_context, a_event, a_character, a_eventIdMap, a_body, a_updateMode, a_updateShapes, a_world, a_attachment, a_motionType, a_activation, a_filterUpdate, a_property, a_id, a_payload, a_sender: GUESS(low)
 // AttachmentType, kKeyframe, QualityType, kMoving: GUESS(low); what the values stand for is a guess
@@ -136,7 +136,7 @@ struct Attachment
 };
 static_assert(sizeof(Attachment) == 0x78, "Attachment size");
 
-class AttachmentList
+class hkbAttachmentManager
 {
 public:
     void Remove(hkpWorld* a_world, Attachment* a_attachment);  // callee at 0xafc2a0
@@ -146,7 +146,7 @@ class hkbContext
 {
 public:
     hkpWorld*       GetWorld() const;                                                                                    // callee at 0xacae70
-    AttachmentList* GetAttachments() const;                                                                              // callee at 0xacaec0
+    hkbAttachmentManager* GetAttachments() const;                                                                              // callee at 0xacaec0
     void            DispatchEvent(hkbEvent& a_event, hkbCharacter* a_character, const hkbSymbolIdMap* a_eventIdMap) const;  // callee at 0xacaf90
 
     // Sends the event of a property to a character, when the property names an event and there is a character.
@@ -196,7 +196,7 @@ public:
     hkRefPtr<hkbHandle>          attacheeHandle;          // A0
     std::int32_t                 attacheeLayer;           // A8
     hkpRigidBody*                attacheeRB;              // B0
-    std::uint8_t                 oldMotionType;           // B8; zero when the motion type was not changed
+    std::uint8_t                 oldMotionType;           // B8; guess: zero when there is nothing to restore
     std::uint32_t                oldFilterInfo;           // BC
     Attachment*                  attachment;              // C0
 };

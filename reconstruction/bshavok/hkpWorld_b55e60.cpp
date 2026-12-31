@@ -4,7 +4,7 @@
 // Recipe: reconstruction/recipes/msvc-19.00.23918-o2-noeh-reconstruction.json
 // 0xb55e60 hkpWorld::DetachAction
 // CI hash: 0xb55e60 ?DetachAction@hkpWorld@@QEAAXPEAVhkpAction@@@Z
-// Adapted bodies: none
+// Adapted bodies: none here; UnlockCriticalOperations in the header follows the merged hkpWorld_b54b70.h
 // entities, entity, index, island: GUESS(low)
 #include "hkpWorld_b55e60.h"
 

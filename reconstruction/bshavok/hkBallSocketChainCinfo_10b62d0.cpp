@@ -17,7 +17,8 @@ void hkBallSocketChainCinfo::CloneConstraintData(hkpConstraintData* a_data, NiCl
     if (!data) {
         data = new hkpBallSocketChainData;
     }
-    CopyArray(data->pivots, source->pivots);
+    data->pivots.SetSize(source->pivots._size);
+    data->pivots.CopyElements(data->pivots._data, source->pivots._data, source->pivots._size);
 
     const float scale = a_cloning.scaleX;
     if (scale != 1.0f) {

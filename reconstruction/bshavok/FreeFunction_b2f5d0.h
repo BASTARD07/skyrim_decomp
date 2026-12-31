@@ -1,15 +1,17 @@
-// Source exposure: mixed (the pinned image listing, its strings and its table of member types; CrashLogger PDB names; community declarations; the merged error report of FreeFunction_abb230.h; names from the public Fallout 4 sibling decompilation, which is also named for a resemblance; through hkReferencedObject.h, the sources named there).
+// Source exposure: mixed (the pinned image listing, its strings and its table of member types; CrashLogger PDB names; 2013 map names; community declarations; the merged error report of FreeFunction_abb230.h; names from the public Fallout 4 sibling decompilation, which is also named for a resemblance; through hkReferencedObject.h, the sources named there).
 // Code origin: original reconstruction from the pinned image listing; the stream and error declarations follow bshavok/FreeFunction_abb230.h.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1417f0000_a_f4.cpp:132 resembles getMemberSize (found by a similarity scan after drafting; that file was not opened while drafting; nothing was adapted from it; CC0-1.0)
 // getMemberSize: OBSERVED; the error text of the function names it
 // kBool, kChar, kInt8, kUint8, kInt16, kUint16, kInt32, kUint32, kInt64, kUint64, kReal, kVector4, kQuaternion, kMatrix3, kRotation, kQsTransform, kMatrix4, kTransform, kZero, kPointer, kFunctionPointer, kArray, kInplaceArray, kEnum, kStruct, kSimpleArray, kHomogeneousArray, kVariant, kCString, kUlong, kFlags, kHalf, kStringPtr, kRelArray: OBSERVED; after the type names in the image's table of member types
 // hkClassMember, hkClass, m_name, m_class, m_enum, m_type, m_subtype, m_cArraySize, m_flags, m_offset, m_attributes: CRASHLOGGER_PDB(59818@2026.10.24)
-// Type, getSizeInBytes, getCstyleArraySize, getStructClass, getObjectSize: GUESS(low); named for what the callees read
+// Type: GUESS(low)
+// getSizeInBytes, getCstyleArraySize, getStructClass, getObjectSize: GUESS(low); named for what the callees read
 // hkStructureLayout, LayoutRules: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); as in bshavok/hkObjectSerialize_1159930.h
 // m_rules, pointerSize, littleEndian, reusePadding, emptyBaseOptimization: GUESS(low); as in that header
 // hkOstream, hkOstream::operator<<, hkErrStream, hkErrStream::hkErrStream: STANDIN CRASHLOGGER_PDB(59818@2026.10.24)
-// hkOstream::~hkOstream, hkOstream::unk00, a_text, a_buffer, a_size: GUESS(low); as in bshavok/FreeFunction_abb230.h
+// hkOstream::~hkOstream, hkStreamWriter: SYMBOLS(tesv-2013-map); as in the merged hkgpConvexHull_10f36d0.h
+// hkOstream::writer, a_text, a_buffer, a_size: GUESS(low); as in bshavok/FreeFunction_abb230.h
 // hkError: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); a partial form of the declaration in bshavok/bhkRigidBody.h
 // hkError::Message, g_hkError, a_message, a_id, a_description, a_file, a_line: GUESS(low); as in bshavok/bhkRigidBody.h
 // g_text19e6318, g_file19e6358, a_member, a_rules, a_type: GUESS(low)
@@ -19,6 +21,8 @@
 #include <cstdint>
 
 #include "hkReferencedObject.h"
+
+class hkStreamWriter;
 
 class hkClass
 {
@@ -99,15 +103,17 @@ struct hkStructureLayout
 };
 static_assert(sizeof(hkStructureLayout) == 0x4, "hkStructureLayout size");
 
-// A text stream; only what the function calls is declared.
-class hkOstream
+// Writes text to a stream writer.
+class hkOstream : public hkReferencedObject
 {
 public:
-    ~hkOstream();                               // callee at 0xaaeed0
+    ~hkOstream() override;  // callee at 0xaaeed0
+
     hkOstream& operator<<(const char* a_text);  // callee at 0xaaf000
 
-    std::uint8_t unk00[0x20];  // 00
+    hkStreamWriter* writer;  // 10
 };
+static_assert(sizeof(hkOstream) == 0x18, "hkOstream size");
 
 // A stream that writes its text into a buffer of the caller.
 class hkErrStream : public hkOstream
@@ -115,7 +121,7 @@ class hkErrStream : public hkOstream
 public:
     hkErrStream(void* a_buffer, std::int32_t a_size);  // callee at 0xaa6e90
 };
-static_assert(sizeof(hkErrStream) == 0x20, "hkErrStream size");
+static_assert(sizeof(hkErrStream) == 0x18, "hkErrStream size");
 
 // Havok's error reporter.
 class hkError : public hkReferencedObject
