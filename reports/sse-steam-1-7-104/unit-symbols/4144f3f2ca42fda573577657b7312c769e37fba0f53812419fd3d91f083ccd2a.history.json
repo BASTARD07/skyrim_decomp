@@ -1,0 +1,24 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/4144f3f2ca42fda573577657b7312c769e37fba0f53812419fd3d91f083ccd2a.json",
+  "versions": [
+    {
+      "sha256": "4144f3f2ca42fda573577657b7312c769e37fba0f53812419fd3d91f083ccd2a",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "??0CombatPathRequestWeightedMultiGoal@@QEAA@AEBV?$BSTArray@MVBSScrapArrayAllocator@@@@@Z",
+        "??0BSTArrayHeapAllocator@@QEAA@XZ",
+        "??0BSTArrayBase@@QEAA@XZ",
+        "??_7?$BSTArrayAllocatorFunctor@VBSTArrayHeapAllocator@@@@6B@",
+        "?InitialReserve@BSTArrayBase@@QEAAIAEBVIAllocatorFunctor@1@II@Z",
+        "??_7IAllocatorFunctor@BSTArrayBase@@6B@",
+        "?AddUninitialized@BSTArrayBase@@QEAAIAEBVIAllocatorFunctor@1@II@Z",
+        "??1CombatPathRequestMultiGoal@@QEAA@XZ",
+        "??1BSTArrayHeapAllocator@@QEAA@XZ",
+        "??1BSTArrayBase@@QEAA@XZ",
+        "??1?$BSTArrayAllocatorFunctor@VBSTArrayHeapAllocator@@@@UEAA@XZ"
+      ]
+    }
+  ]
+}

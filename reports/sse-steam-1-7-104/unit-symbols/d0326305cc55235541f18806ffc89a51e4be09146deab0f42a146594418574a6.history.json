@@ -1,0 +1,24 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/d0326305cc55235541f18806ffc89a51e4be09146deab0f42a146594418574a6.json",
+  "versions": [
+    {
+      "sha256": "d0326305cc55235541f18806ffc89a51e4be09146deab0f42a146594418574a6",
+      "base": null,
+      "added": [
+        "__imp_EnterCriticalSection",
+        "__imp_LeaveCriticalSection",
+        "__CxxFrameHandler3",
+        "?Schedule60fa00@@YAXI@Z",
+        "?g_lock3220b20@@3VBSCriticalSection@@A",
+        "?handle60fa00@@3_JA",
+        "?gZeroReasonSeen60f8d0@@3_NA",
+        "?gPending60f8d0@@3V?$BSTArray@UPendingCallback60f8d0@@@@A",
+        "?Free@BSTArrayHeapAllocator@@QEAAXXZ",
+        "?gFlag60f8d0@@3_NA",
+        "?_Xbad_function_call@std@@YAXXZ",
+        "??1?$BSAutoLock@VBSCriticalSection@@@@QEAA@XZ"
+      ]
+    }
+  ]
+}

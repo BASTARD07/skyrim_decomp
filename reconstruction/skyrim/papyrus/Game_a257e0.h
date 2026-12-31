@@ -9,7 +9,7 @@
 // VM, VM::TraceStack: GUESS(low) STANDIN; the script machine, under the short name other papyrus units here use; TraceStack is slot 02
 // TESForm::SetFlagBit6: GUESS(low); the name the merged unit unmapped/support/Unit1e6150.h uses for 0x1e6150
 // g_dataHandler219ded8, g_player3230778: GUESS(low); the names most merged units use for these globals
-// VM::Slot00, VM::Slot01, TESForm::Slot01 to TESForm::Slot16, TESFullName::Slot01 to TESFullName::Slot04, PlayerCharacter::Slot18 to PlayerCharacter::SlotCE, TESForm::unk08, TESForm::unk14, TESFullName::unk08, TESShout::unk30, TESDataHandler::unk00, BSTArrayConstIterator::ptr, BSTArrayBase::elementCount, BSTArrayHeapAllocator::buffer, BSTArrayHeapAllocator::allocSize, Iterator, kShoutFormType, other, item, a_str, a_stackID, a_severity, a_on, a_word, a_vm, a_stackId, a_tag, a_flag, dataHandler, it, shout: GUESS(low)
+// VM::Slot01, TESForm::Slot01 to TESForm::Slot16, TESFullName::Slot01 to TESFullName::Slot04, PlayerCharacter::Slot18 to PlayerCharacter::SlotCE, TESForm::unk08, TESForm::unk14, TESFullName::unk08, TESShout::unk30, TESDataHandler::unk00, BSTArrayConstIterator::ptr, BSTArrayBase::elementCount, BSTArrayHeapAllocator::buffer, BSTArrayHeapAllocator::allocSize, Iterator, kShoutFormType, other, item, a_str, a_stackID, a_severity, a_on, a_word, a_vm, a_stackId, a_tag, a_flag, dataHandler, it, shout: GUESS(low)
 // Owner73e690, Owner73e690::Function73e690, Owner73e720, Owner73e720::Function73e720: GUESS(low); the names the merged units skyrim/interface/Owner73e690.h and Owner73e720.h use
 // TestBit, kUnlockedBit, kText19f898, a_flags, a_bit, wasLocked, firstWord, secondWord, found: GUESS(low); bit 16 of the form flags is read as the unlocked state, a guess
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_004e0000_o2.cpp:49422 resembles TestBit (found by the origin check after drafting; not opened while drafting; nothing was adapted from it; CC0-1.0)
@@ -17,21 +17,9 @@
 
 #include <cstddef>
 #include <cstdint>
+#include "VM.h"
 
 struct StaticFunctionTag;
-
-enum class Severity : std::uint32_t
-{
-    kError = 2
-};
-
-class VM
-{
-public:
-    virtual void Slot00();                                                                    // 00
-    virtual void Slot01();                                                                    // 01
-    virtual void TraceStack(const char* a_str, std::uint32_t a_stackID, Severity a_severity);  // 02
-};
 
 class TESForm
 {

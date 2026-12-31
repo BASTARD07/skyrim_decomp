@@ -2,6 +2,7 @@
 // Code origin: original reconstruction from the pinned image listing; Set_14b1a80 iterator adapted from the sibling cited in the header.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // 0x14b1a80 Function14b1a80
+// CI hash: 0x14b1a80 ?Function14b1a80@@YAXPEAUOwner_14b1a80@@PEAUSet_14b1a80@@PEAX@Z
 // Adapted bodies: Set_14b1a80::iterator, begin, end, FirstUsedEntry (momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140750000_9_f4.cpp:763, CC0-1.0); BSSpinLock and BSSpinLockGuard via included bscore/BSSpinLockGuard_14b8dd0.h.
 #include "FreeFunction_14b1a80.h"
 

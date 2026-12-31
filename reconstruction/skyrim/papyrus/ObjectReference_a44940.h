@@ -15,6 +15,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include "VM.h"
 
 #include <intrin.h>
 #include "BSTSmartPointer_a31e60.h"
@@ -37,22 +38,6 @@ inline MemoryManager* GetMemoryManager()
     }
     return &g_memoryManager369a810;
 }
-
-enum class Severity : std::uint32_t
-{
-    kError = 2
-};
-
-class VM
-{
-public:
-    virtual ~VM();                                                                          // 00
-    virtual void Slot01();                                                                  // 01
-    virtual void TraceStack(const char* a_str, std::uint32_t a_stackID, Severity a_severity);  // 02
-
-    long refCount;  // 08
-};
-static_assert(offsetof(VM, refCount) == 0x08, "VM::refCount offset");
 
 struct ObjectRefHandle
 {

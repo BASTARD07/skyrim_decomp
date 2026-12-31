@@ -2,7 +2,7 @@
 // Code origin: original reconstruction from the pinned image listing; names as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Licence note: GPL-3.0 declarations are only included via CombatBehaviorThread.h; nothing here is adapted from them.
-// NiPoint3_8bc7f0, SmartPtr_8bc7f0, CombatBehaviorController, CurrentController_8bc7f0, CombatPathingRequest_8bc7f0, CombatPathRefBase_8bc7f0, CombatPath_8bc7f0, CombatPathingGoalPolicyExitWater_8bc7f0, CombatPathingSearchPolicy_8bc7f0, CombatPathingSearchPolicyStandard_8bc7f0, CombatPathRequest_8bc7f0, CombatPathRequestGeneric_8bc7f0, CombatPathDestination_8bc7f0, CombatPathDestinationNone_8bc7f0, CombatPathT_8bc7f0, Function8bc7f0, g_zeroPoint331c458_8bc7f0: GUESS(low) STANDIN
+// NiPoint3_8bc7f0, SmartPtr_8bc7f0, CombatPathSpeedController_8bc7f0, CombatBehaviorController, CurrentController_8bc7f0, CombatPathingRequest_8bc7f0, CombatPathRefBase_8bc7f0, CombatPath_8bc7f0, CombatPathingGoalPolicyExitWater_8bc7f0, CombatPathingSearchPolicy_8bc7f0, CombatPathingSearchPolicyStandard_8bc7f0, CombatPathRequest_8bc7f0, CombatPathRequestGeneric_8bc7f0, CombatPathDestination_8bc7f0, CombatPathDestinationNone_8bc7f0, CombatPathT_8bc7f0, Function8bc7f0, g_zeroPoint331c458_8bc7f0: GUESS(low) STANDIN
 // MemoryManager, Actor, CombatController, CombatActorRef, CombatActorLock, NiPointer, CombatBehaviorThread, g_currentThread_tls_0x6a0: from bscore/MemoryManager.h, skyrim/ai/combat/CombatActorRef.h and skyrim/ai/combat/CombatBehaviorThread.h, labelled there
 #pragma once
 
@@ -96,6 +96,15 @@ public:
 };
 static_assert(sizeof(SmartPtr_8bc7f0<CombatPathingRequest_8bc7f0>) == 0x8, "SmartPtr_8bc7f0 size");
 
+// Only the element type of a smart pointer member; the compared function calls neither method. The class name without the
+// address is in the run-time type information of the image, as in skyrim/ai/combat/CombatApproachTargetSpeedController_8ee3f0.h.
+class CombatPathSpeedController_8bc7f0
+{
+public:
+    void IncRef();  // declared only
+    void DecRef();  // declared only
+};
+
 class CombatPathRefBase_8bc7f0
 {
 public:
@@ -147,7 +156,7 @@ public:
     std::uint32_t speed1C;            // 1C
     float               pathRetryTimer20[2];  // 20
     float               timer28[2];           // 28
-    SmartPtr_8bc7f0<void> speedController30;  // 30
+    SmartPtr_8bc7f0<CombatPathSpeedController_8bc7f0> speedController30;  // 30
 };
 static_assert(sizeof(CombatPath_8bc7f0) == 0x38, "CombatPath_8bc7f0 size");
 

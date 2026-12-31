@@ -36,6 +36,7 @@ struct ExtraList_6dde60 {
     static void* operator new(std::size_t size);  // callee: 0x10b9f0
 
     ExtraList_6dde60();                            // callee: 0x157420
+    ~ExtraList_6dde60();                           // callee: 0x157470
     bool IsWorn(bool a, bool b) const;             // callee: 0x164630
     std::uint32_t GetCount() const;                // callee: 0x1573b0
     void CopyFrom(ExtraList_6dde60* source);       // callee: 0x15a520

@@ -69,6 +69,23 @@
       "best_code": {
         "kind": "none"
       }
+    },
+    {
+      "category": "register-schedule",
+      "tried": [
+        "Compared a vector reference with a copied extrusion. Tried scalar conversion and a scalar store at the end of the three-component projection."
+      ],
+      "still_differs": "A scalar store, referenced extrusion and direction-first product together matched the target length. The remaining difference is which input is copied and which is read during the multiply. A version with a copied extrusion and reversed product also reloaded the vertex.",
+      "suspected_cause": "The effect of scalar extraction alone is untested. Keep it fixed when checking how the two inputs stay live across the output write.",
+      "best_similarity": 97.45,
+      "similarity_basis": "229/235 aligned matching bytes in the best local comparison",
+      "model": "gpt-6.3-astra",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "note",
+        "ref": "docs/cookbook-notes/b43c10-extrusion-product.md"
+      }
     }
   ]
 }

@@ -2,6 +2,7 @@
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // 0x5ea590 Function5ea590
+// CI hash: 0x5ea590 ?Function5ea590@@YAHPEBUScatterTable_5ea590@@PEAUTarget5ea590@@@Z
 // Adapted bodies: none
 #include "FreeFunction_5ea590.h"
 

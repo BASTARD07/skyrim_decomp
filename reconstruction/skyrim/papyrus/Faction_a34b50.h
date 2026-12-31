@@ -16,24 +16,12 @@
 
 #include <cstddef>
 #include <cstdint>
+#include "VM.h"
 
 #include "../../skyrim_shared/refs/BSPointerHandleLookup.h"
 
 class TESFaction;
 class PlayerCharacter;
-
-enum class Severity : std::uint32_t
-{
-    kWarning = 1
-};
-
-class VM
-{
-public:
-    virtual ~VM();                                                                          // 00
-    virtual void Slot01();                                                                  // 01
-    virtual void TraceStack(const char* a_str, std::uint32_t a_stackID, Severity a_severity);  // 02
-};
 
 class TESForm
 {

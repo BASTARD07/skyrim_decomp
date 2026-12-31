@@ -1,9 +1,10 @@
-// Source exposure: mixed (the pinned image listing; CommonLibSSE-NG declarations through bscore/BSReadWriteLock.h; unmapped/support/FreeFunction_863860.h).
+// Source exposure: mixed (the pinned image listing; CommonLibSSE-NG declarations through bscore/BSReadWriteLock.h; unmapped/support/FreeFunction_863860.h; the public Fallout 4 sibling, for a resemblance only).
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // BSReadWriteLock, BSReadLockGuard: from bscore/BSReadWriteLock.h, labelled there
 // Buf863860, Helper863ac0, Helper565570: from unmapped/support/FreeFunction_863860.h, labelled there
 // Function864b70, NiPoint3_864b70, ActorValueOwner_864b70, ActorHandle_864b70, Actor_864b70, CombatThreat_864b70, NiPointer_864b70, ThreatCompare_864b70, ThreatList_864b70, ThreatFunctor_864b70, ThreatMap_864b70: GUESS(low)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1401c0000_a_f4.cpp:79 resembles Iterator::operator++ (found by the similarity check, which measures likeness and not origin; the step to the next used entry of a hash table; CC0-1.0)
 #pragma once
 
 #include <cstddef>

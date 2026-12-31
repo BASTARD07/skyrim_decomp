@@ -26,6 +26,10 @@
 #include "gamebryo/nianimation/ProjectDBData_bd3040.h"
 #include "unmapped/support/Obj17b0710.h"
 
+// The animation graph builds an empty queue inline. Havok calls the separate constructor.
+template <class T>
+inline hkQueue<T>::hkQueue() : _data(nullptr), _capacity(0), _head(0), _tail(0), _elementsInUse(0) {}
+
 const BSFixedString& GetEmptyString();  // callee at 0x17eed0
 
 // A string that is never null: a missing text becomes the empty string.

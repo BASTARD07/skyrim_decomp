@@ -13,6 +13,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include "VM.h"
 
 #include <intrin.h>
 #include "BSTSmartPointer_a31e60.h"
@@ -35,15 +36,6 @@ inline MemoryManager* GetMemoryManager()
     }
     return &g_memoryManager369a810;
 }
-
-class VM
-{
-public:
-    virtual ~VM();  // 00
-
-    long refCount;  // 08
-};
-static_assert(offsetof(VM, refCount) == 0x08, "VM::refCount offset");
 
 struct ObjectRefHandle
 {

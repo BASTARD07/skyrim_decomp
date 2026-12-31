@@ -10,6 +10,7 @@
 // TESObjectREFR::GetWorldSpace, TESObjectREFR::CanBeMoved: CRASHLOGGER_PDB(59818@2026.10.24); the names this unit was drafted with; declared in the included skyrim_shared/refs/TESObjectREFR_2e6f30.h, which names its own source
 // TESForm: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through skyrim_shared/forms/TESForm.h
 // TESObjectREFR: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) EXE_RTTI; through skyrim_shared/refs/TESObjectREFR_2e6f30.h
+// BGSAIWorldLocationRefRadius::Function448540: GUESS(low); slot 0xC immediately after Function4484b0, also declared as a plain member
 #pragma once
 
 #include "../../skyrim_shared/refs/TESObjectREFR_2e6f30.h"
@@ -31,6 +32,7 @@ class BGSAIWorldLocationRefRadius
 public:
     TESWorldSpace* Function448430() const;
     bool           Function4484b0() const;
+    bool           Function448540() const;
 
     std::uint8_t    unk00[0x8];  // 00
     ObjectRefHandle hRef;        // 08

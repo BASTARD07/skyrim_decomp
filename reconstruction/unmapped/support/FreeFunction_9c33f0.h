@@ -4,6 +4,7 @@
 // Adapted bodies: global operator new follows reconstruction/bscore/BSTScatterTableHeapAllocator_14c9830.h:39 (MIT).
 // Log_9c33f0, LogTableTraits_9c33f0, LogTable_9c33f0, Timer_9c33f0, Profiler_9c33f0, kStackFormat_9c33f0, kStartFormat_9c33f0, g_profileDir_9c33f0, g_perfFreq_9c33f0, StartStackLog_9c33f0: GUESS(low)
 // unk00, unk08, unk10, unk18, unk20, unk28, unk30, unk38, unk40, unk48, unk50, KeyType, ValueType, EntryType, HashPolicy, StorageType, Find, SetAt, GetTime, Update, startTime, elapsedMs, lock, logs, unk40_98, timer, Write, a_size, a_name, a_dir, a_arg3, a_arg4, a_bufSize, a_msg, a_arg2, a_key, a_val, a_tick, a_self, a_stackId: GUESS(low)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_1400872f0.cpp:10 resembles operatornew (found by the similarity check, which measures likeness and not origin; a one-line helper that asks the engine allocator; CC0-1.0)
 #pragma once
 
 #include <cstddef>

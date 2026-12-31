@@ -9,16 +9,8 @@
 
 #include <cstddef>
 #include <cstdint>
+#include "GFxMovieRoot_d4b680.h"
 #include "GRefCountNTSImpl.h"
-
-class GFxMovieRoot
-{
-public:
-    std::uint8_t unk0000[0x25E0];
-    // 25E0
-    std::uint32_t flags;
-};
-static_assert(0x25E0 == offsetof(GFxMovieRoot, flags), "movie root flag word sits at 0x25E0");
 
 // The reference-counted object these functions forward to; its real class is not identified.
 class TextHelperd993a0 : public GRefCountNTSImpl

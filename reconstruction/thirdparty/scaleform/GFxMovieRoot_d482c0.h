@@ -20,4 +20,5 @@
 
 #include <cstddef>
 #include <cstdint>
+#include "GFxMovieRoot_d48120.h"
 #include "GFxSprite_d482c0.h"

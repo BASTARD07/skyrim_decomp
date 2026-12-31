@@ -2,33 +2,14 @@
 // Code origin: original reconstruction from the pinned image listing; names as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // GMemoryHeap::Free: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// GMemoryHeap, Slot00..Slot0B, g_globalHeap3275ae0: GUESS(low); as in the merged unit skyrim/interface/CursorMenu_92a280.h
+// GMemoryHeap: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through bsscaleform/GMemoryHeap_3275ae0.h
+// g_globalHeap3275ae0: GUESS(low); through bsscaleform/GMemoryHeap_3275ae0.h
 // EditTextStateD912c0, EditTextStateBaseD125c0, SharedBlock, LineCache, refCount, buffer, sharedBlock, scratchBuffer, lineCache, baseBody, gap78, blockTail, cacheTail: GUESS(low)
 #pragma once
 
+#include "../../bsscaleform/GMemoryHeap_3275ae0.h"
 #include <cstddef>
 #include <cstdint>
-
-class GMemoryHeap
-{
-public:
-    virtual void Slot00();
-    virtual void Slot01();
-    virtual void Slot02();
-    virtual void Slot03();
-    virtual void Slot04();
-    virtual void Slot05();
-    virtual void Slot06();
-    virtual void Slot07();
-    virtual void Slot08();
-    virtual void Slot09();
-    virtual void Slot0A();
-    virtual void Slot0B();
-    // slot 12
-    virtual void Free(void* block);
-};
-
-extern GMemoryHeap* g_globalHeap3275ae0;
 
 // A heap block shared between owners; the last owner frees it.
 struct SharedBlock

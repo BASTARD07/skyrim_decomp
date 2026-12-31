@@ -56,8 +56,7 @@ template <class T>
 class hkQueue
 {
 public:
-    // Starts out empty and without storage.
-    hkQueue() : _data(nullptr), _capacity(0), _head(0), _tail(0), _elementsInUse(0) {}
+    hkQueue();  // callee at 0xad18a0 for hkbEvent, also used by CharacterEvents
     ~hkQueue();  // gives the storage back
 
     bool IsEmpty() const { return _elementsInUse == 0; }
@@ -71,6 +70,24 @@ public:
             _head = 0;
         }
         --_elementsInUse;
+    }
+
+    // EnqueueFront: GUESS(low); the high priority insert of 0xbf8910
+    // Put the new element before the current head.
+    void EnqueueFront(const T& a_event)
+    {
+        if (_elementsInUse >= _capacity) {
+            if (_capacity == 0) {
+                SetCapacity(8);
+            } else {
+                SetCapacity(_capacity * 2);
+            }
+        }
+        if (_head == 0) {
+            _head = _capacity;
+        }
+        _data[--_head] = a_event;
+        ++_elementsInUse;
     }
 
     // Adds a copy of a_event at the end and makes more room first when there is none.

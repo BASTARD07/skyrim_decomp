@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0xfde350",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "Tried mirrored camera axes, normalization as a separate helper, gathering columns before reflection and changing the order of the dot product."
+      ],
+      "still_differs": "Gathering all three axes first restores the frame. The forward and up axes still use different registers across normalization.",
+      "suspected_cause": "The lifetime of the unreflected right axis overlaps the temporary basis and changes which elements spill.",
+      "best_similarity": 25.87,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

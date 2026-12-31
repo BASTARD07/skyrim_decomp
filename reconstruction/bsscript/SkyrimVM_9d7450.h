@@ -1,5 +1,5 @@
 // Source exposure: mixed (pinned image listing and labelled declarations; 2013 map names; sibling source f4_decomp: one adapted constructor, otherwise only named by the origin check).
-// Code origin: original reconstruction using the pinned image and labelled declarations, but for the constructor of TypeInfo.
+// Code origin: reconstruction using the pinned image and labelled declarations with the adaptations listed below.
 // Adapted bodies: TypeInfo::TypeInfo from momusdigital/f4_decomp@ac7151ed f4blk_142790000_4_f4.cpp:215, by way of bsscript/IFuncCallQuery_14dd760.h; BSSpinLock::Lock and BSSpinLock::Unlock have the steps of the community bodies; no other is known. The origin check reports AutoMemContext::AutoMemContext as similar to the sibling body cited below (CC0-1.0)
 //   and Variable::~Variable (one call to its clean-up member) as similar to powerof3/CommonLibSSE@654e55f src/RE/V/Variable.cpp (GPL-3.0); the unit was drafted from the pinned image listing, and no reuse of either body is known.
 // TypeInfo, TypeInfo::RawType, kNone, varType, value: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
@@ -49,6 +49,7 @@
 // IVirtualMachine::FormatAndPostMessage, IVirtualMachine::Update: CRASHLOGGER_PDB(59818@2026.10.24)
 #pragma once
 
+#include "ScriptEventName.h"
 #include <cstddef>
 #include <cstdint>
 #include <intrin.h>
@@ -175,34 +176,6 @@ private:
 // g_text_1991f00, g_text_1991f10: GUESS(low) STANDIN; the names of the two update events
 extern const char g_text_1991f00[];
 extern const char g_text_1991f10[];
-
-class BSFixedString
-{
-public:
-    explicit BSFixedString(const char* a_text);
-    ~BSFixedString();
-
-private:
-    const char* entry;  // 00
-};
-
-void ReportMissingEventName();
-
-// A script event name. The constructor reports a missing text, for callers that pass a pointer; the callers here pass arrays.
-// The report is a guess taken over from the merged script event units (SkyrimVM_9db370.h). That there was a call after the
-// string was made is seen in the target: its unwind map keeps the step that destroys the string there.
-class ScriptEventName :
-    public BSFixedString
-{
-public:
-    explicit ScriptEventName(const char* a_name) :
-        BSFixedString(a_name)
-    {
-        if (!a_name) {
-            ReportMissingEventName();
-        }
-    }
-};
 
 using VMHandle = std::uint64_t;
 using VMStackID = std::uint32_t;

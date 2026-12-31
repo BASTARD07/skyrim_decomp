@@ -7,7 +7,7 @@
 // a_volume: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // VM, VM::TraceStack: GUESS(low) STANDIN; the script machine, under the short name other papyrus units here use; TraceStack is slot 02
 // BSAudioManager::Functioncca610: GUESS(low); the name the merged units bsaudio/BSXAudio2GameSound_cd5410.h and BSXAudio2GameSound_cda2e0.h use
-// VM::Slot00, VM::Slot01, kText19b13b8, kText19b13e0, kText19b1400, kText19b1448, kText19b1478, kPlayFlags, a_tag, a_instance, a_soundID, a_vm, a_stackId, a_self, a_source, a_str, a_stackID, a_severity, a_handle, a_formId, a_buildFlags, a_object, a_x, a_y, a_z, node, id, handle, result: GUESS(low)
+// VM::Slot01, kText19b13b8, kText19b13e0, kText19b1400, kText19b1448, kText19b1478, kPlayFlags, a_tag, a_instance, a_soundID, a_vm, a_stackId, a_self, a_source, a_str, a_stackID, a_severity, a_handle, a_formId, a_buildFlags, a_object, a_x, a_y, a_z, node, id, handle, result: GUESS(low)
 // TESForm, TESForm::formID: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through skyrim_shared/forms/TESForm.h
 // TESObjectREFR: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) EXE_RTTI; through skyrim_shared/refs/TESObjectREFR_2e6f30.h
 // TESObjectREFR::Get3D2, OBJ_REFR::location, TESObjectREFR::data: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through skyrim_shared/refs/TESObjectREFR_2e6f30.h
@@ -20,19 +20,7 @@
 
 #include <cstddef>
 #include <cstdint>
-
-enum class Severity : std::uint32_t
-{
-    kError = 2
-};
-
-class VM
-{
-public:
-    virtual void Slot00();                                                                    // 00
-    virtual void Slot01();                                                                    // 01
-    virtual void TraceStack(const char* a_str, std::uint32_t a_stackID, Severity a_severity);  // 02
-};
+#include "VM.h"
 
 class NiAVObject;
 struct StaticFunctionTag;

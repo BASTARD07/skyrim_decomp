@@ -6,7 +6,7 @@
 // hkLifoAllocator: EXE_RTTI STANDIN; declared again because the merged views over hkReferencedObject_af3a50.h, in hkLifoAllocator_ace230.h and hkLifoAllocator_bf6460.h, leave out the base class and the later members
 // hkpBroadPhaseHandle, hkpTypedBroadPhaseHandle, hkpCdBody, hkpCollidable, hkpBroadPhaseHandlePair, hkpTypedBroadPhaseDispatcher: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN; declared again because hkpWorld_b5ded0.h, which has them, also defines hkpWorld, without this function
 // broadPhase, broadPhaseDispatcher, broadPhaseQuerySize, collidable, broadPhaseHandle, collisionFilterInfo, objectQualityType, ownerOffset, forceCollideOntoPpu, shapeSizeOnSpu, shape, shapeKey, motion, parent, userData, type: OBSERVED; names and offsets from the image's reflection data
-// hkpShape, hkpShapeModifier, hkMotionState, hkWorldOperation, Result, SetShape, UpdateShape, GetMotionState, world, id, a_shape, a_shapeModifier, hkClass, hkStatisticsCollector, hkArrayBase, hkAabbUint32, GetClassType, CalcContentStatistics, a_class: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// hkpShape, hkpShapeModifier, hkMotionState, hkWorldOperation, Result, SetShape, UpdateShape, GetMotionState, world, id, a_shape, a_shapeModifier, hkClass, hkStatisticsCollector, hkAabbUint32, GetClassType, CalcContentStatistics, a_class: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // BroadPhaseType, Capabilities, GetType, GetCapabilityDelegate, AddObject1, AddObject2, AddObjectBatch, RemoveObject, a_cap, a_object, a_aabb, a_pairsOut, a_addObjectList, a_addAabbList, a_newPairs, a_collector: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // Implementation, impl, SlabSize, Cur, End, FirstNonLifoEnd, CachedEmptySlab, SlabAllocator, LargeAllocator, InternalAllocator, BlockFree: CRASHLOGGER_PDB(59818@2026.10.24)
 // hkLocalArray: SIBLING(momusdigital/f3_decomp@f5bac1b5, CC0-1.0) STANDIN; the name and what it does, through hkpCharacterProxy_b9f720.h; declared again for the same reason
@@ -26,9 +26,15 @@
 // phantoms, simulation, boundingVolumeData, DeallocateInternalArrays, GetType, CalcAabb, AddOverlappingCollidable, IsOverlappingCollidableAdded, RemoveOverlappingCollidable, EnsureDeterministicOrder, Clone, UpdateShapeCollectionFilter, a_aabb: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // RemoveEntityBatch, RemovePhantomBatch, Functionb5e890, Functionb6f8e0, a_entities, a_numEntities, a_phantoms, a_numPhantoms, a_entity, unk018, unk88, unk1A8: GUESS(low)
 // pendingOperationsCount, pendingBodyOperationsCount: CRASHLOGGER_PDB(59818@2026.10.24)
+// UpdateAabbsUInt32, Defragment, CheckDeterminism, GetAllAabbs, GetAabb, GetExtents, QuerySingleAabb, ReQuerySingleObject, a_allAabbs, a_worldMinOut, a_worldMaxOut: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// UpdateFilterOnPhantom: OBSERVED; the end of the timer name that the function itself writes
+// Functionb5e070, FilterUpdateMode, kIgnoreShapeCollections, kProcessShapeCollections, a_mode: GUESS(low)
 // ExecutePendingOperations, ExecutePendingBodyOperations: GUESS(low); each named after the count that is tested before the call; other merged views of the world have the two names the other way round
 // UnlockCriticalOperations, collisionInput, criticalOperationsLockCount, blockExecutingPendingOperations, pendingOperationQueueCount, hkpProcessCollisionInput, unk0D0, unk0FC, unk101, unk114: as in the merged bshavok/hkpWorld_b65f20.h and hkpWorld_b59800.h, labelled there
 // Adapted bodies: UnlockCriticalOperations follows the merged bshavok/hkpWorld_b65f20.h; the hkLocalArray constructor and destructor, FastAlloc, FastFree, GetStackAllocator, GetBlockSize and FreeStack follow the helpers in the merged headers named above.
+// hkpWorld::collisionDispatcher: OBSERVED; name and offset from the image's reflection data
+// hkpCollisionDispatcher: EXE_RTTI; declared only
+// AddPhantomBatch, Functionb6f880, unk0E0: GUESS(low)
 #pragma once
 
 #include <cstddef>
@@ -46,10 +52,9 @@ class hkpBroadPhaseHandle;
 class hkpEntity;
 class hkpPhantom;
 class hkpSimulation;
+class hkpCollisionDispatcher;
 struct hkpProcessCollisionInput;
 struct hkAabbUint32;
-template <class T>
-class hkArrayBase;
 
 namespace hkWorldOperation
 {
@@ -187,7 +192,7 @@ public:
 };
 static_assert(sizeof(hkpBroadPhaseHandlePair) == 0x10, "hkpBroadPhaseHandlePair size");
 
-// Finds the pairs of objects whose boxes overlap; the slots behind UpdateAabbs are left out.
+// Finds the pairs of objects whose boxes overlap; the slots behind ReQuerySingleObject are left out.
 class hkpBroadPhase : public hkReferencedObject
 {
 public:
@@ -201,13 +206,23 @@ public:
     virtual const hkpBroadPhase* GetCapabilityDelegate(Capabilities a_cap) const;                                                                                          // 04
     virtual void AddObject2(hkpBroadPhaseHandle* a_object, const hkAabb& a_aabb, hkArray<hkpBroadPhaseHandlePair>& a_pairsOut) = 0;                                        // 05
     virtual void AddObject1(hkpBroadPhaseHandle* a_object, const hkAabbUint32& a_aabb, hkArray<hkpBroadPhaseHandlePair>& a_pairsOut) = 0;                                  // 06
-    virtual void AddObjectBatch(const hkArrayBase<hkpBroadPhaseHandle*>& a_addObjectList, const hkArrayBase<hkAabb>& a_addAabbList, hkArray<hkpBroadPhaseHandlePair>& a_newPairs) = 0;  // 07
+    // CommonLibSSE-NG has the base of hkArray in the two batch calls, a class that this view of the array leaves out.
+    virtual void AddObjectBatch(const hkArray<hkpBroadPhaseHandle*>& a_addObjectList, const hkArray<hkAabb>& a_addAabbList, hkArray<hkpBroadPhaseHandlePair>& a_newPairs) = 0;  // 07
     virtual void RemoveObject(hkpBroadPhaseHandle* a_object, hkArray<hkpBroadPhaseHandlePair>& a_pairsOut) = 0;                                                            // 08
-    // CommonLibSSE-NG has the base of hkArray here, a class that this view of the array leaves out.
     virtual void RemoveObjectBatch(const hkArray<hkpBroadPhaseHandle*>& a_removeObjectList, hkArray<hkpBroadPhaseHandlePair>& a_delPairsOut) = 0;                        // 09
     virtual std::int32_t GetNumObjects() const = 0;                                                                                                                        // 0A
     virtual void UpdateAabbs(hkpBroadPhaseHandle** a_objects, const hkAabb* a_aabbs, std::int32_t a_numObjects, hkArray<hkpBroadPhaseHandlePair>& a_addedPairs,
         hkArray<hkpBroadPhaseHandlePair>& a_removedPairs) = 0;                                                                                                             // 0B
+    // The same for boxes in the numbers of the broad phase.
+    virtual void UpdateAabbsUInt32(hkpBroadPhaseHandle** a_objects, const hkAabbUint32* a_aabbs, std::int32_t a_numObjects, hkArray<hkpBroadPhaseHandlePair>& a_addedPairs,
+        hkArray<hkpBroadPhaseHandlePair>& a_removedPairs) = 0;                                                                                                             // 0C
+    virtual void Defragment() = 0;                                                                                                                                          // 0D
+    virtual void CheckDeterminism();                                                                                                                                        // 0E
+    virtual void GetAllAabbs(hkArray<hkAabb>& a_allAabbs) const = 0;                                                                                                        // 0F
+    virtual void GetAabb(const hkpBroadPhaseHandle* a_object, hkAabb& a_aabb) const = 0;                                                                                    // 10
+    virtual void GetExtents(hkVector4& a_worldMinOut, hkVector4& a_worldMaxOut) const = 0;                                                                                  // 11
+    virtual void QuerySingleAabb(const hkAabb& a_aabb, hkArray<hkpBroadPhaseHandlePair>& a_pairsOut) const = 0;                                                             // 12
+    virtual void ReQuerySingleObject(const hkpBroadPhaseHandle* a_object, hkArray<hkpBroadPhaseHandlePair>& a_pairsOut) const = 0;                                          // 13
 
     // Takes the lock of the broad phase, if it has one.
     void Lock()
@@ -306,6 +321,7 @@ public:
     virtual void UpdateShapeCollectionFilter();   // 0D
     virtual void DeallocateInternalArrays();      // 0E
 
+    void Functionb6f880();  // callee at 0xb6f880
     void Functionb6f8e0();  // callee at 0xb6f8e0
     void Functionb6fe70();                              // callee at 0xb6fe70
     void setBoundingVolumeData(const hkAabb& a_aabb);  // callee at 0xb6fdb0
@@ -394,9 +410,19 @@ public:
     void queueOperation(const hkWorldOperation::BaseOperation& a_operation);       // callee at 0xb5c280
     void RemoveEntityBatch(hkpEntity** a_entities, std::int32_t a_numEntities);    // compared: 0xb55500
     void RemovePhantomBatch(hkpPhantom** a_phantoms, std::int32_t a_numPhantoms);  // compared: 0xb56780
+    void AddPhantomBatch(hkpPhantom** a_phantoms, std::int32_t a_numPhantoms);     // compared: 0xb56160
     void Functionb5e890(hkpEntity* a_entity);                                      // callee at 0xb5e890
 
     void Functionb5e5d0(hkpShapePhantom* a_phantom);  // compared: 0xb5e5d0
+    void Functionb5e070(hkpEntity* a_entity);         // compared: 0xb5e070
+
+    // How much of a changed filter is looked at again.
+    enum class FilterUpdateMode : std::int32_t
+    {
+        kIgnoreShapeCollections = 0,
+        kProcessShapeCollections = 1
+    };
+    void UpdateFilterOnPhantom(hkpPhantom* a_phantom, FilterUpdateMode a_mode);  // compared: 0xb57710
 
     hkpSimulation*                simulation;            // 010
     std::uint8_t                  unk018[0x70];          // 018
@@ -408,7 +434,8 @@ public:
     std::uint8_t                  unk0A8[0x20];          // 0A8
     hkpProcessCollisionInput*     collisionInput;        // 0C8
     hkpCollisionFilter*           collisionFilter;       // 0D0
-    std::uint8_t                  unk0D8[0x18];          // 0D8
+    hkpCollisionDispatcher*       collisionDispatcher;   // 0D8
+    std::uint8_t                  unk0E0[0x10];          // 0E0
     std::int32_t                  pendingOperationsCount;           // 0F0
     std::int32_t                  pendingBodyOperationsCount;       // 0F4
     std::int32_t                  criticalOperationsLockCount;      // 0F8

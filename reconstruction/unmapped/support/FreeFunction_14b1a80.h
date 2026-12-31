@@ -4,6 +4,7 @@
 // Function14b1a80, ScrapAlloc_14b1a80, TreeNode_14b1a80, BTreePolicy_14b1a80, ScrapSet_14b1a80, Table_14b1a80, HashMap_14b1a80, SetEntry_14b1a80, Set_14b1a80, Field160_14b1a80, Owner_14b1a80, Functor_14b1a80, g_sentinel_14b1a80: GUESS(low) STANDIN
 // BSSpinLock, BSSpinLockGuard, ScopedCtx_147420: from included merged headers, labelled there
 // Set_14b1a80::iterator, Set_14b1a80::begin, Set_14b1a80::end, Set_14b1a80::FirstUsedEntry: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); adapted from src/f4staging/f4blk_140750000_9_f4.cpp:763
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1406a0000_4_f4.cpp:228 resembles iterator::operator++ (found by the similarity check, which measures likeness and not origin; the step to the next used entry of a hash table; CC0-1.0)
 #pragma once
 
 #include <cstddef>

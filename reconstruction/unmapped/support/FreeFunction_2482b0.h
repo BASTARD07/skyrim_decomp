@@ -1,10 +1,11 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// Source exposure: mixed (the pinned image listing; merged MIT/CC0-1.0 headers bscore/AutoMemContext.h, bscore/MemoryManager.h, gamebryo/nimain/NiPointer.h, ImageSpaceShaderParam_152ae10.h).
+// Source exposure: mixed (the pinned image listing; merged MIT/CC0-1.0 headers bscore/AutoMemContext.h, bscore/MemoryManager.h, gamebryo/nimain/NiPointer.h, ImageSpaceShaderParam_152ae10.h; the public Fallout 4 sibling, for a resemblance only).
 // Code origin: original reconstruction from the pinned image listing.
 // Adapted bodies: ResizeConstantGroup2482b0 adapted from ImageSpaceShaderParam::ResizeConstantGroup in reconstruction/bsshader/ImageSpaceShaderParam_150b630.cpp:11 (MIT); NiRefObject2482b0 and NiPointer2482b0 adapted from reconstruction/gamebryo/nimain/NiPointer.h (MIT); AutoMemContext in AutoMemContext.h.
 // LocalMapCullingProcess2482b0, BSCullingProcess2482b0, CullDescriptor2482b0, LocalMapCamera2482b0, BSShaderAccumulator2482b0, NiCamera2482b0, NiRefObject2482b0, NiPointer2482b0, ResizeConstantGroup2482b0, kConstantGroupContext2482b0: GUESS(low) STANDIN
 // BSCullingProcess2482b0::camera, cameraRelatedUpdates, updateAccumulateFlag, ignorePreprocess, doCustomCullPlanes, portalGraphEntry, baseCullMode, compoundFrustum, cullingProcess: CRASHLOGGER_PDB(59818@2026.10.24)
 // DeleteThis, IncRefCount, DecRefCount, get, a_rhs, a_visibleSet, a_maxBatchCount, a_size, a_block, a_param, a_vertexCount, a_pixelCount, count, old, next, context, cullDesc, localMapCamera, shaderAccumulator, shaderParam, unk30350, unk30358, accumulator, camera, cullMode, renderMode, refCount, ptr, vftable, unk08, unk0C, unk10, unk18, unk20, unk54, unk60, unk61, unk120, unk154, unk3019C, unk301A8: GUESS(low)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_1400872f0.cpp:10 resembles operatornew (found by the similarity check, which measures likeness and not origin; a one-line helper that asks the engine allocator; CC0-1.0)
 #pragma once
 
 #include <cstddef>

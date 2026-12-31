@@ -12,7 +12,7 @@ void Scaleform::GFx::Clipboard::Functiond9d270(const Render::Text::StyledText& o
     if (styledText) {
         styledText->Release();
     }
-    GMemoryHeap* heap = g_globalHeap3275ae0;
+    GMemoryHeap* heap = g_globalHeap;
     SharedPartd8dbe0* part = new (heap) SharedPartd8dbe0(heap, true);
     styledText = new (heap) Render::Text::StyledText(part);
     other.Functione3dc20(styledText, 0, static_cast<std::size_t>(-1));

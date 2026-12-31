@@ -6,7 +6,7 @@
 // Stub, stub, GetString, EmptyFixedString, UnpackFloat, UnpackArgument: GUESS(low)
 #pragma once
 
-#include "NativeFunctionBase.h"
+#include "NativeFunction2.h"
 
 class TESObjectREFR;
 
@@ -42,62 +42,6 @@ namespace BSScript
         }
         return 0.0f;
     }
-
-    template <class Base, class R, class A0, class A1>
-    class NativeFunction2 : public NativeFunctionBase
-    {
-    public:
-        using Stub = R (*)(IVirtualMachine* a_vm, std::uint32_t a_stackID, Base* a_base, A0 a_arg0, A1 a_arg1);
-
-        bool MarshallAndDispatch(Variable& a_baseValue, IVirtualMachine& a_vm, std::uint32_t a_stackID,
-            Variable& a_resultValue, const StackFrame& a_frame) const override  // 16
-        {
-            const Stack* stack = a_frame.parent;
-            std::uint32_t page = stack->GetPageForFrame(&a_frame);
-            A0 arg0 = UnpackArgument<A0>(a_frame, 0, page, a_vm);
-            A1 arg1 = UnpackArgument<A1>(a_frame, 1, page, a_vm);
-            Stub callback = stub;
-            Base* base = UnpackObject<Base>(a_baseValue, a_vm);
-            if (!base) {
-                return false;
-            }
-            R value = callback(&a_vm, a_stackID, base, arg0, arg1);
-            Variable result = PackObject(value, a_vm);
-            a_resultValue = result;
-            return true;
-        }
-
-        Stub stub;  // 50
-    };
-
-    template <class Base, class A0, class A1>
-    class NativeFunction2<Base, void, A0, A1> : public NativeFunctionBase
-    {
-    public:
-        using Stub = void (*)(IVirtualMachine* a_vm, std::uint32_t a_stackID, Base* a_base, A0 a_arg0, A1 a_arg1);
-
-        bool MarshallAndDispatch(Variable& a_baseValue, IVirtualMachine& a_vm, std::uint32_t a_stackID,
-            Variable& a_resultValue, const StackFrame& a_frame) const override  // 16
-        {
-            const Stack* stack = a_frame.parent;
-            std::uint32_t page = stack->GetPageForFrame(&a_frame);
-            A0 arg0 = UnpackArgument<A0>(a_frame, 0, page, a_vm);
-            A1 arg1 = UnpackArgument<A1>(a_frame, 1, page, a_vm);
-            Stub callback = stub;
-            bool success = true;
-            Base* base = UnpackObject<Base>(a_baseValue, a_vm);
-            if (base) {
-                callback(&a_vm, a_stackID, base, arg0, arg1);
-            } else {
-                success = false;
-            }
-            Variable result(NoneVariable());
-            a_resultValue = result;
-            return success;
-        }
-
-        Stub stub;  // 50
-    };
 
     extern template class NativeFunction2<TESObjectREFR, void, const BSFixedString&, float>;
 }
