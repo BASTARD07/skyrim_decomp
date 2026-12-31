@@ -9,7 +9,7 @@
 // Subdivide a page-aligned segment into free blocks of one size class.
 void* AllocateSmallSegment(SmallBlockAllocator* allocator, unsigned index)
 {
-    AutoLock_1194a80 lock(&g_mgr_1194a80->unk888);
+    AutoLock_1194a80 lock(&g_mgr333fdf0->unk888);
     const std::size_t stride = (index + 1) << allocator->minShift;
     constexpr std::size_t pageSize = 4096;
     std::size_t segmentSize = pageSize;
