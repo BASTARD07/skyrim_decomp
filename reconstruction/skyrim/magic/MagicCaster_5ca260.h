@@ -8,7 +8,9 @@
 // MagicCaster::CastSpell, BGSCastMagicEvent: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // MagicCaster::State::kStart, MagicCaster::State::kDisabled, MagicCaster::State::kBusy: GUESS(low); STATE_START, STATE_DISABLED and STATE_BUSY in the Fallout 4 body, kUnk01, kUnk07 and kUnk08 in CommonLibSSE-NG
 // MagicItem::Function151330: name from the merged unit that holds the function
-// CastPermanentMagicFunctor and its members, CastPermanentMagic, BGSCastMagicEvent::GetIndex, BGSCastMagicEvent::casterHandle, BGSCastMagicEvent::targetHandle, BGSCastMagicEvent::location, BGSCastMagicEvent::spell, CalcDualCastCost_4221c0, MagicCaster::SetDesiredTarget_5cd270, g_castMagicEventIndex_20b3ad4, Slot00 to Slot15, unk00, unk08, unk12_2: GUESS(low); local names after what the code does
+// CastPermanentMagicFunctor and its members, CastPermanentMagic, BGSCastMagicEvent::GetIndex, BGSCastMagicEvent::casterHandle, BGSCastMagicEvent::targetHandle, BGSCastMagicEvent::location, BGSCastMagicEvent::spell, CalcDualCastCost_4221c0, MagicCaster::SetDesiredTarget_5cd270, g_castMagicEventIndex_20b3ad4, Slot00 to Slot15, unk08, unk12_2: GUESS(low); local names after what the code does
+// BGSStoryEventManager::registeredEvents, registeredEventIDs, events, eventArrayLock: CRASHLOGGER_PDB(59818@2026.10.24); as in bsmain/Main_65b1f0.h
+// StoryEventArray, StoryEventIdTable, StoryEventLock and their members: GUESS(low); the layout of skyrim_shared/quest/BGSStoryEventManager_532f90.h
 // Community source: BGSStoryEventManager::AddEvent adapted from CharmedBaryon/CommonLibSSE-NG@b93280e include/RE/B/BGSStoryEventManager.h:26 (the template over AddEvent_Impl; MIT, licence notice as in the SPDX line)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1403c0000_3_f4.cpp:1096 resembles BGSStoryEventManager::AddEvent (found by the origin check after drafting; not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Actor::GetIsDualCasting, Actor::IsInActiveCombat: CRASHLOGGER_PDB(59818@2026.10.24); through skyrim_shared/actors/Actor_6d32c0.h
@@ -64,9 +66,37 @@ public:
     MagicItem*    spell;         // 10
 };
 
+// Keeps the story events waiting to be handled and the ids registered for them.
 class BGSStoryEventManager
 {
 public:
+    struct StoryEventArray
+    {
+        void*         data;      // 00
+        std::uint32_t capacity;  // 08
+        std::uint32_t unk0C;     // 0C
+        std::uint32_t size;      // 10
+        std::uint32_t unk14;     // 14
+    };
+
+    struct StoryEventIdTable
+    {
+        std::uint64_t unk00;      // 00
+        std::uint32_t unk08;      // 08
+        std::uint32_t capacity;   // 0C
+        std::uint32_t freeCount;  // 10
+        std::uint32_t freeIndex;  // 14
+        const void*   sentinel;   // 18
+        std::uint64_t unk20;      // 20
+        void*         entries;    // 28
+    };
+
+    struct StoryEventLock
+    {
+        std::uint32_t owningThread;  // 00
+        std::uint32_t lockCount;     // 04
+    };
+
     BGSStoryEventManager();   // callee at 0x532f90, declared only
     ~BGSStoryEventManager();  // declared only
 
@@ -85,7 +115,10 @@ public:
 
     std::uint32_t AddEvent_Impl(std::uint32_t a_index, const void* a_event);  // callee at 0x5339b0, declared only
 
-    std::uint8_t unk00[0x68];  // 00
+    StoryEventArray   registeredEvents;    // 00
+    StoryEventIdTable registeredEventIDs;  // 18
+    StoryEventArray   events;              // 48
+    StoryEventLock    eventArrayLock;      // 60
 };
 static_assert(sizeof(BGSStoryEventManager) == 0x68, "BGSStoryEventManager size");
 

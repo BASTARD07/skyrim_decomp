@@ -5,7 +5,8 @@
 // Adapted bodies: none
 #include "Actor_6b6590.h"
 
-static int GetFlag137(const AIProcess* currentProcess)
+// Reads the flag byte of the process; -1 without a process, so that this does not count as a clear flag.
+inline int GetFlag137(const AIProcess* currentProcess)
 {
     if (currentProcess) {
         return currentProcess->flag137;

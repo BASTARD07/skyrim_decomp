@@ -29,6 +29,7 @@ public:
     static std::uint32_t GetSoulLevelValue(std::uint32_t a_value);  // callee at 0x28ef80
 };
 
+// The soul level for the level of the actor, or 0 when it has no process or Function728580 holds for it.
 inline std::uint32_t Actor::GetSoulLevel()
 {
     if (currentProcess && !currentProcess->Function728580()) {
