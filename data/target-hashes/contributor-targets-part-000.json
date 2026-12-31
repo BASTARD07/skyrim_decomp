@@ -3593,12 +3593,6 @@
       "window": true
     },
     {
-      "rva": 2210976,
-      "size": 163,
-      "extent_source": "local-function-table",
-      "window": true
-    },
-    {
       "rva": 2211296,
       "size": 437,
       "extent_source": "local-function-table",
@@ -3705,12 +3699,6 @@
     {
       "rva": 2244592,
       "size": 246,
-      "extent_source": "local-function-table",
-      "window": true
-    },
-    {
-      "rva": 2251872,
-      "size": 189,
       "extent_source": "local-function-table",
       "window": true
     },
@@ -4848,13 +4836,6 @@
     {
       "rva": 2727072,
       "size": 1064,
-      "extent_source": "local-function-table",
-      "class": "BGSLocation",
-      "window": true
-    },
-    {
-      "rva": 2729712,
-      "size": 83,
       "extent_source": "local-function-table",
       "class": "BGSLocation",
       "window": true
@@ -9283,12 +9264,6 @@
       "window": true
     },
     {
-      "rva": 4356640,
-      "size": 568,
-      "extent_source": "local-function-table",
-      "window": true
-    },
-    {
       "rva": 4357568,
       "size": 300,
       "extent_source": "local-function-table",
@@ -10046,12 +10021,6 @@
     {
       "rva": 4634448,
       "size": 429,
-      "extent_source": "local-function-table",
-      "window": true
-    },
-    {
-      "rva": 4634896,
-      "size": 548,
       "extent_source": "local-function-table",
       "window": true
     },
@@ -11686,12 +11655,6 @@
       "window": true
     },
     {
-      "rva": 5316896,
-      "size": 526,
-      "extent_source": "local-function-table",
-      "window": true
-    },
-    {
       "rva": 5322720,
       "size": 1144,
       "extent_source": "local-function-table",
@@ -13192,12 +13155,6 @@
       "window": true
     },
     {
-      "rva": 5876000,
-      "size": 585,
-      "extent_source": "local-function-table",
-      "window": true
-    },
-    {
       "rva": 5876592,
       "size": 479,
       "extent_source": "local-function-table",
@@ -13218,12 +13175,6 @@
     {
       "rva": 5880256,
       "size": 364,
-      "extent_source": "local-function-table",
-      "window": true
-    },
-    {
-      "rva": 5886000,
-      "size": 537,
       "extent_source": "local-function-table",
       "window": true
     },
@@ -14329,12 +14280,6 @@
       "window": true
     },
     {
-      "rva": 6299664,
-      "size": 476,
-      "extent_source": "local-function-table",
-      "window": true
-    },
-    {
       "rva": 6301504,
       "size": 654,
       "extent_source": "local-function-table",
@@ -15113,12 +15058,6 @@
     {
       "rva": 6586320,
       "size": 1219,
-      "extent_source": "local-function-table",
-      "window": true
-    },
-    {
-      "rva": 6587552,
-      "size": 566,
       "extent_source": "local-function-table",
       "window": true
     },
@@ -17905,12 +17844,6 @@
       "window": true
     },
     {
-      "rva": 7776160,
-      "size": 1064,
-      "extent_source": "local-function-table",
-      "window": true
-    },
-    {
       "rva": 7807616,
       "size": 154,
       "extent_source": "local-function-table",
@@ -18991,6 +18924,81 @@
     {
       "rva": 8247872,
       "size": 696,
+      "extent_source": "local-function-table",
+      "window": true
+    },
+    {
+      "rva": 8250176,
+      "size": 993,
+      "extent_source": "local-function-table",
+      "class": "ArrowProjectile",
+      "window": true
+    },
+    {
+      "rva": 8253328,
+      "size": 1574,
+      "extent_source": "local-function-table",
+      "class": "BarrierProjectile",
+      "window": true
+    },
+    {
+      "rva": 8259952,
+      "size": 229,
+      "extent_source": "local-function-table",
+      "class": "BeamProjectile",
+      "window": true
+    },
+    {
+      "rva": 8260752,
+      "size": 954,
+      "extent_source": "local-function-table",
+      "class": "BeamProjectile",
+      "window": true
+    },
+    {
+      "rva": 8264544,
+      "size": 150,
+      "extent_source": "local-function-table",
+      "class": "ConeProjectile",
+      "window": true
+    },
+    {
+      "rva": 8265152,
+      "size": 138,
+      "extent_source": "local-function-table",
+      "class": "ConeProjectile",
+      "window": true
+    },
+    {
+      "rva": 8265888,
+      "size": 1835,
+      "extent_source": "local-function-table",
+      "class": "ConeProjectile",
+      "window": true
+    },
+    {
+      "rva": 8268064,
+      "size": 849,
+      "extent_source": "local-function-table",
+      "class": "ConeProjectile",
+      "window": true
+    },
+    {
+      "rva": 8269392,
+      "size": 1183,
+      "extent_source": "local-function-table",
+      "class": "ConeProjectile",
+      "window": true
+    },
+    {
+      "rva": 8271376,
+      "size": 249,
+      "extent_source": "local-function-table",
+      "window": true
+    },
+    {
+      "rva": 8271632,
+      "size": 219,
       "extent_source": "local-function-table",
       "window": true
     }
