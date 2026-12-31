@@ -44,7 +44,7 @@ NiRefObjectInline::NiRefObjectInline()
 {
 }
 
-NiRefObjectInline::~NiRefObjectInline()
+inline NiRefObjectInline::~NiRefObjectInline()
 {
     // the object count is shared across threads, so the decrement must be atomic
     _InterlockedDecrement(&NiRefObject::ms_totalObjects);
