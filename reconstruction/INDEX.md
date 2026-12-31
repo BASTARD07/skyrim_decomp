@@ -25609,6 +25609,7 @@ integrated source (`docs/verification.md`, "Stale acceptances and delta reviews"
 | `skyrim_shared/refs/TESObjectREFR_2e9000` | `Function2e9000` (GUESS) | `sse-steam-1-7-104` / `0x2e9000` / 285 | `msvc-19.16.27054-o2-reconstruction` | `reports/sse-steam-1-7-104/0x2e9000.json` | matched | full | - |
 | `unmapped/support/TESObjectREFR_2e9340` | `TESObjectREFR::Function2e9340` (GUESS) | `sse-steam-1-7-104` / `0x2e9340` / 571 | `msvc-19.16.27054-o2-root-includes` | `reports/sse-steam-1-7-104/0x2e9340.json` | matched | full | - |
 | `skyrim_shared/refs/TESObjectREFR_2e99f0` | `TESObjectREFR::Function2e99f0` (GUESS) | `sse-steam-1-7-104` / `0x2e99f0` / 146 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x2e99f0.json` | matched | full | - |
+| `skyrim_shared/refs/TESObjectREFR_2e9a90` | `TESObjectREFR::Function2e9a90` (GUESS) | `sse-steam-1-7-104` / `0x2e9a90` / 122 | `msvc-19.16.27054-o2-root-includes` | `reports/sse-steam-1-7-104/0x2e9a90.json` | matched | full | - |
 | `unmapped/support/Obj2e9b10` | `Function2e9b10` (GUESS) | `sse-steam-1-7-104` / `0x2e9b10` / 3 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x2e9b10.json` | matched | full | - |
 | `unmapped/leaves/Leaf2e9e10` | `Leaf2e9e10::Invoke` (GUESS) | `sse-steam-1-7-104` / `0x2e9e10` / 3 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x2e9e10.json` | matched | family | open |
 | `unmapped/leaves/Leaf2e9e20` | `Leaf2e9e20::Invoke` (GUESS) | `sse-steam-1-7-104` / `0x2e9e20` / 3 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x2e9e20.json` | matched | family | open |
