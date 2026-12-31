@@ -1,7 +1,8 @@
-// Source exposure: binary-analysis (the pinned image listing).
+// Source exposure: mixed (community declarations of the renderer classes; the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing.
-// SPDX-License-Identifier: CC0-1.0
+// SPDX-License-Identifier: GPL-3.0-or-later (powerof3/CommonLibSSE declarations; full text: licenses/CommonLibSSE-GPL-3.0.txt)
 // 0x152dcd0 Function152dcd0
+// CI hash: 0x152dcd0 ?Function152dcd0@@YA_NPEAUBloodSplatterShader_152dcd0@@I@Z
 // Adapted bodies: none
 #include "FreeFunction_152dcd0.h"
 

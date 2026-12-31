@@ -1,0 +1,36 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/704fd68784206ef7163650d7d35ca449983cf535e3dc081a6a503212c715b33d.json",
+  "versions": [
+    {
+      "sha256": "704fd68784206ef7163650d7d35ca449983cf535e3dc081a6a503212c715b33d",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "__std_terminate",
+        "?ProcessEvent@SkyrimVM@@UEAA?AW4BSEventNotifyControl@@PEBUTESDeathEvent@@PEAV?$BSTEventSource@UTESDeathEvent@@@@@Z",
+        "_Init_thread_epoch",
+        "?$TSS0@?1??ProcessEvent@SkyrimVM@@UEAA?AW4BSEventNotifyControl@@PEBUTESDeathEvent@@PEAV?$BSTEventSource@UTESDeathEvent@@@@@Z@4HA",
+        "?$TSS1@?1??ProcessEvent@SkyrimVM@@UEAA?AW4BSEventNotifyControl@@PEBUTESDeathEvent@@PEAV?$BSTEventSource@UTESDeathEvent@@@@@Z@4HA",
+        "??_7SingleActorArgument@@6B@",
+        "?deathEvent@?1??ProcessEvent@SkyrimVM@@UEAA?AW4BSEventNotifyControl@@PEBUTESDeathEvent@@PEAV?$BSTEventSource@UTESDeathEvent@@@@@Z@4VScriptEventName@@A",
+        "?RelayEvent@SkyrimVM@@QEAAX_KPEAVBSFixedString@@PEAVIFunctionArguments@BSScript@@PEAUISendEventFilter@1@@Z",
+        "?dyingEvent@?1??ProcessEvent@SkyrimVM@@UEAA?AW4BSEventNotifyControl@@PEBUTESDeathEvent@@PEAV?$BSTEventSource@UTESDeathEvent@@@@@Z@4VScriptEventName@@A",
+        "??1IFunctionArguments@BSScript@@UEAA@XZ",
+        "_Init_thread_header",
+        "??_C@_07PPDJKOGI@OnDying@",
+        "??0BSFixedString@@QEAA@PEBD@Z",
+        "??__FdyingEvent@?1??ProcessEvent@SkyrimVM@@UEAA?AW4BSEventNotifyControl@@PEBUTESDeathEvent@@PEAV?$BSTEventSource@UTESDeathEvent@@@@@Z@YAXXZ",
+        "atexit",
+        "_Init_thread_footer",
+        "??_C@_07JLEMGGN@OnDeath@",
+        "??__FdeathEvent@?1??ProcessEvent@SkyrimVM@@UEAA?AW4BSEventNotifyControl@@PEBUTESDeathEvent@@PEAV?$BSTEventSource@UTESDeathEvent@@@@@Z@YAXXZ",
+        "_Init_thread_abort",
+        "??1ScriptMemoryScope@@QEAA@XZ",
+        "??1SingleActorArgument@@UEAA@XZ",
+        "??1BSFixedString@@QEAA@XZ",
+        "?g_memoryContext_tls_0x768@@3IA"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,239 @@
+{
+  "build": {
+    "added_flags": [
+      "/showIncludes"
+    ],
+    "claim": "Build facts are self-reported by each compile host (tools/verifier/unit_build.py build record). tools/check.py verifies only that they are present and consistent with the runs and the translation unit.",
+    "cleared_environment": [
+      "CL",
+      "EXTERNAL_INCLUDE",
+      "INCLUDE",
+      "LIB",
+      "LIBPATH",
+      "_CL_"
+    ],
+    "hosts": {
+      "mac-wine": {
+        "command_flags": [
+          "/nologo",
+          "/c",
+          "/O2",
+          "/MD",
+          "/GS-",
+          "/EHsc",
+          "/GR",
+          "/fp:precise",
+          "/Gy",
+          "/showIncludes"
+        ],
+        "object_sha256": "676f9fb460abf4bcc79f0e09154bcba1ea0054a6f46ebb26d1d68c4a341b62ef",
+        "opened_equals_closure": true,
+        "repository_files_opened": [
+          "reconstruction/bscore/BSTArray_3aa130.h",
+          "reconstruction/bsshader/BSImagespaceShaderISCompositeLensFlare_14fc270.h",
+          "reconstruction/bsshader/BSImagespaceShaderISDisplayDepth_14fcde0.cpp",
+          "reconstruction/bsshader/BSImagespaceShaderISDisplayDepth_14fcde0.h",
+          "reconstruction/bsshader/ImageEffectLayout.h",
+          "reconstruction/bsshader/ReloadShaderLayout.h",
+          "reconstruction/bsshader/ShaderBaseLayout.h",
+          "reconstruction/bsshader/ShaderRefLayout.h",
+          "reconstruction/bsshader/ShaderTableLayout.h",
+          "reconstruction/gamebryo/nimain/NiBoneMatrixSetterLayout.h"
+        ]
+      }
+    }
+  },
+  "ci_confirmation": {
+    "base_sha": "6b4c07f2b6007300bb46e139f126e280377d4d79",
+    "build_id": "sse-steam-1-7-104",
+    "compiler_pins_sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf",
+    "conclusion": "success",
+    "event": "pull_request",
+    "first_host": {
+      "host_id": "mac-wine",
+      "loader": "wine",
+      "machine": "maintainer-mac",
+      "os": "macos"
+    },
+    "head_sha": "6bf59c128283448293c92fe2f5b6f33a7720dde9",
+    "host_id": "github-windows-native",
+    "job": "hash",
+    "kind": "pr-check-hash",
+    "layout_sha256": "28aa09cf097665b6689252d94d23fd51c6185a86923a38c121199592d84f5cbc",
+    "loader": "native",
+    "machine": "github-hosted-windows",
+    "map_status": "pass",
+    "normalized_sha256": "1bd9653774129f76ea46f738aff8e1bdb209da35b8ed9beff6d00686a6e10688",
+    "os": "windows",
+    "recipe_sha256": "923a7ef7ea6d9792a66669014f059f40af29e111b065f2ae6b0a6835d7f4e838",
+    "result": "hash-match",
+    "run_attempt": 1,
+    "run_id": 53019403680,
+    "rva": "0x14fcde0",
+    "schema": 2,
+    "source_sha256": "8f7f2faff5f1c025169086001f2dcbbef37a5284ca10a6e55b01b40ea391efbe",
+    "status": "pass",
+    "symbols": [
+      "??0BSImagespaceShaderISDisplayDepth_14fcde0@@QEAA@XZ"
+    ],
+    "target": {
+      "extraction": "linked-reference-inference",
+      "layout_sha256": "28aa09cf097665b6689252d94d23fd51c6185a86923a38c121199592d84f5cbc",
+      "normalized_sha256": "1bd9653774129f76ea46f738aff8e1bdb209da35b8ed9beff6d00686a6e10688",
+      "rva": 22007264,
+      "size": 422
+    },
+    "toolset": "MATCH",
+    "unit": "reconstruction/bsshader/BSImagespaceShaderISDisplayDepth_14fcde0.cpp",
+    "workflow": ".github/workflows/pr-check.yml"
+  },
+  "drafter_model": "claude-opus-5-6, claude-sonnet-5-6 and claude-haiku-5-5",
+  "function_id": "sse-steam-1-7-104-0x14fcde0",
+  "match_record_schema": 2,
+  "notes": [
+    "Second host: the pr-check hash job (target-hash commitments, no game bytes in CI); the first host's comparator report is verbatim."
+  ],
+  "recipe": {
+    "path": "reconstruction/recipes/msvc-19.16.27054-o2.json",
+    "sha256": "923a7ef7ea6d9792a66669014f059f40af29e111b065f2ae6b0a6835d7f4e838"
+  },
+  "reproduction": "Compile with the pinned recipe and compare with tools/verifier/attempt on a registered first host; the second host is the pr-check.yml hash job of the recorded run, which compiles the same source and checks the published target hashes.",
+  "runs": [
+    {
+      "compared_on": "mac-wine",
+      "compiled_on": "mac-wine",
+      "report": {
+        "acceptance": "not-evaluated",
+        "candidate": {
+          "code_section_sha256": "64d5c78d2d4da7748cdcf00167aa6dd1952e750b15709aed181593543780c12c",
+          "code_sections": 6,
+          "object_sha256": "676f9fb460abf4bcc79f0e09154bcba1ea0054a6f46ebb26d1d68c4a341b62ef"
+        },
+        "comparator": {
+          "source_sha256": "6bf71d89b21ea1da2659302269501becec45984942f017f52a1b71d339d08e46",
+          "version": "0.6.1-runtime"
+        },
+        "contract_version": 2,
+        "coverage": {
+          "aliases_declared": [],
+          "code_bytes_by_reference": 72,
+          "code_bytes_exact": 350,
+          "code_bytes_total": 422,
+          "eh": {
+            "bytes": 160,
+            "handlers": {
+              "__CxxFrameHandler3": 1
+            },
+            "int_fields": 18,
+            "ref_fields": 18,
+            "structures": {
+              "funcinfo": 1,
+              "ip_to_state": 7,
+              "unwind_map_entry": 5
+            },
+            "type_names_compared": 0
+          },
+          "funclet_bytes_by_reference": 20,
+          "funclet_bytes_exact": 40,
+          "funclet_bytes_total": 60,
+          "funclet_end_evidence": {
+            "int3-padding": 5
+          },
+          "funclet_ranges": [
+            [
+              24303408,
+              12
+            ],
+            [
+              24303424,
+              12
+            ],
+            [
+              24303440,
+              12
+            ],
+            [
+              24303456,
+              12
+            ],
+            [
+              24303472,
+              12
+            ]
+          ],
+          "funclet_sections": 5,
+          "relocations_by_type": {
+            "REL32": 23
+          },
+          "self_rva_fields": 0,
+          "unwind": "covered",
+          "unwind_bytes_exact": 16,
+          "unwind_chained_entries": 0,
+          "unwind_entries": 1
+        },
+        "detail": "all contract v2 checks passed",
+        "function": {
+          "build_id": "sse-steam-1-7-104",
+          "rva": 22007264,
+          "size": 422,
+          "symbol": "??0BSImagespaceShaderISDisplayDepth_14fcde0@@QEAA@XZ"
+        },
+        "reason": "all-checks-passed",
+        "recipe": {
+          "compiler_binary_sha256": "5d118b3d66dd574616ea5be3b74d20793a4f37a0fa067cf09c52388a8c492e7e",
+          "compiler_version": "19.16.27054 for x64 (toolset dir 14.16.27023, VS 2017 15.9.85 manifest)",
+          "flags": [
+            "/nologo",
+            "/c",
+            "/O2",
+            "/MD",
+            "/GS-",
+            "/EHsc",
+            "/GR",
+            "/fp:precise",
+            "/Gy"
+          ],
+          "recipe_sha256": "923a7ef7ea6d9792a66669014f059f40af29e111b065f2ae6b0a6835d7f4e838"
+        },
+        "report_schema": 1,
+        "result": "pass",
+        "source": {
+          "path": "reconstruction/bsshader/BSImagespaceShaderISDisplayDepth_14fcde0.cpp",
+          "source_revision": "8f7f2faff5f1c025169086001f2dcbbef37a5284ca10a6e55b01b40ea391efbe"
+        },
+        "symbol_map_sha256": "86a5d107aed9eafb6998678cb443fe9fb7bae2423b3ead280b1d4ef7071c5548",
+        "target": {
+          "expected_image_sha256": "846efccf0c1374d71f892907f46549560f2fcb0a75cb87a3eed438baa0f1402f",
+          "image_sha256": "846efccf0c1374d71f892907f46549560f2fcb0a75cb87a3eed438baa0f1402f"
+        },
+        "task_id": "sse-steam-1-7-104-0x14fcde0"
+      }
+    }
+  ],
+  "source": {
+    "compiled": "reconstruction/bsshader/BSImagespaceShaderISDisplayDepth_14fcde0.cpp",
+    "digest": "8f7f2faff5f1c025169086001f2dcbbef37a5284ca10a6e55b01b40ea391efbe",
+    "digest_method": "tu-sha256-v2",
+    "translation_unit": [
+      "reconstruction/bscore/BSTArray_3aa130.h",
+      "reconstruction/bsshader/BSImagespaceShaderISCompositeLensFlare_14fc270.h",
+      "reconstruction/bsshader/BSImagespaceShaderISDisplayDepth_14fcde0.cpp",
+      "reconstruction/bsshader/BSImagespaceShaderISDisplayDepth_14fcde0.h",
+      "reconstruction/bsshader/ImageEffectLayout.h",
+      "reconstruction/bsshader/ReloadShaderLayout.h",
+      "reconstruction/bsshader/ShaderBaseLayout.h",
+      "reconstruction/bsshader/ShaderRefLayout.h",
+      "reconstruction/bsshader/ShaderTableLayout.h",
+      "reconstruction/gamebryo/nimain/NiBoneMatrixSetterLayout.h"
+    ]
+  },
+  "submitter": "unwit1",
+  "symbol_map": {
+    "path": "reports/sse-steam-1-7-104/unit-symbols/86a5d107aed9eafb6998678cb443fe9fb7bae2423b3ead280b1d4ef7071c5548.json",
+    "sha256": "86a5d107aed9eafb6998678cb443fe9fb7bae2423b3ead280b1d4ef7071c5548"
+  },
+  "toolchain_pin": {
+    "path": "tools/verifier/pinned.sha256",
+    "sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf"
+  }
+}

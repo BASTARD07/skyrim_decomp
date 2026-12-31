@@ -1105,12 +1105,6 @@
     "size": 379
    }
   },
-  "0x16d000": {
-   "crashlogger": {
-    "label": "CRASHLOGGER_PDB(59818@2026.10.24)",
-    "size": 773
-   }
-  },
   "0x16d310": {
    "crashlogger": {
     "label": "CRASHLOGGER_PDB(59818@2026.10.24)",
@@ -3323,12 +3317,6 @@
     "size": 330
    }
   },
-  "0x236bb0": {
-   "crashlogger": {
-    "label": "CRASHLOGGER_PDB(59818@2026.10.24)",
-    "size": 823
-   }
-  },
   "0x237180": {
    "crashlogger": {
     "class": "InventoryChanges",
@@ -4457,12 +4445,6 @@
     "size": 1273
    }
   },
-  "0x2a8740": {
-   "crashlogger": {
-    "label": "CRASHLOGGER_PDB(59818@2026.10.24)",
-    "size": 806
-   }
-  },
   "0x2aabd0": {
    "crashlogger": {
     "label": "CRASHLOGGER_PDB(59818@2026.10.24)",
@@ -4578,12 +4560,6 @@
    "crashlogger": {
     "label": "CRASHLOGGER_PDB(59818@2026.10.24)",
     "size": 895
-   }
-  },
-  "0x2b4820": {
-   "crashlogger": {
-    "label": "CRASHLOGGER_PDB(59818@2026.10.24)",
-    "size": 677
    }
   },
   "0x2b4f70": {
@@ -6493,13 +6469,6 @@
     "label": "CRASHLOGGER_PDB(59818@2026.10.24)",
     "name": "GameFunc__handler::UnequipAll_1402FF590",
     "size": 71
-   }
-  },
-  "0x35c600": {
-   "crashlogger": {
-    "label": "CRASHLOGGER_PDB(59818@2026.10.24)",
-    "name": "GameFunc::handler::UnequipItem",
-    "size": 917
    }
   },
   "0x35ef80": {
@@ -9588,6 +9557,36 @@
    "crashlogger": {
     "label": "CRASHLOGGER_PDB(59818@2026.10.24)",
     "size": 1880
+   }
+  },
+  "0x480750": {
+   "crashlogger": {
+    "label": "CRASHLOGGER_PDB(59818@2026.10.24)",
+    "size": 1569
+   }
+  },
+  "0x480dd0": {
+   "crashlogger": {
+    "label": "CRASHLOGGER_PDB(59818@2026.10.24)",
+    "size": 705
+   }
+  },
+  "0x481120": {
+   "crashlogger": {
+    "label": "CRASHLOGGER_PDB(59818@2026.10.24)",
+    "size": 1217
+   }
+  },
+  "0x481630": {
+   "crashlogger": {
+    "label": "CRASHLOGGER_PDB(59818@2026.10.24)",
+    "size": 1228
+   }
+  },
+  "0x481b10": {
+   "crashlogger": {
+    "label": "CRASHLOGGER_PDB(59818@2026.10.24)",
+    "size": 1388
    }
   },
   "0x4b70": {

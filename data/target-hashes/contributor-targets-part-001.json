@@ -1,109 +1,6 @@
 {
   "functions": [
     {
-      "rva": 8415408,
-      "size": 465,
-      "extent_source": "local-function-table",
-      "window": true
-    },
-    {
-      "rva": 8416064,
-      "size": 426,
-      "extent_source": "local-function-table",
-      "window": true
-    },
-    {
-      "rva": 8416688,
-      "size": 455,
-      "extent_source": "local-function-table",
-      "window": true
-    },
-    {
-      "rva": 8417152,
-      "size": 4158,
-      "extent_source": "local-function-table",
-      "window": true
-    },
-    {
-      "rva": 8422544,
-      "size": 711,
-      "extent_source": "local-function-table",
-      "window": true
-    },
-    {
-      "rva": 8423712,
-      "size": 702,
-      "extent_source": "local-function-table",
-      "window": true
-    },
-    {
-      "rva": 8424432,
-      "size": 170,
-      "extent_source": "local-function-table",
-      "window": true
-    },
-    {
-      "rva": 8424608,
-      "size": 971,
-      "extent_source": "local-function-table",
-      "window": true
-    },
-    {
-      "rva": 8430352,
-      "size": 406,
-      "extent_source": "local-function-table",
-      "class": "CombatAimController",
-      "window": true
-    },
-    {
-      "rva": 8432608,
-      "size": 588,
-      "extent_source": "local-function-table",
-      "class": "CombatTrackTargetAimController",
-      "window": true
-    },
-    {
-      "rva": 8435280,
-      "size": 752,
-      "extent_source": "local-function-table",
-      "window": true
-    },
-    {
-      "rva": 8436432,
-      "size": 648,
-      "extent_source": "local-function-table",
-      "class": "CombatProjectileAimController",
-      "window": true
-    },
-    {
-      "rva": 8439840,
-      "size": 323,
-      "extent_source": "local-function-table",
-      "class": "CombatProjectileAimController",
-      "window": true
-    },
-    {
-      "rva": 8442320,
-      "size": 681,
-      "extent_source": "local-function-table",
-      "class": "CombatProjectileAimController",
-      "window": true
-    },
-    {
-      "rva": 8445792,
-      "size": 183,
-      "extent_source": "local-function-table",
-      "class": "CombatAnimation",
-      "window": true
-    },
-    {
-      "rva": 8445984,
-      "size": 196,
-      "extent_source": "local-function-table",
-      "class": "CombatAnimation",
-      "window": true
-    },
-    {
       "rva": 8446192,
       "size": 166,
       "extent_source": "local-function-table",
@@ -1371,12 +1268,6 @@
     {
       "rva": 9072752,
       "size": 219,
-      "extent_source": "local-function-table",
-      "window": true
-    },
-    {
-      "rva": 9082192,
-      "size": 980,
       "extent_source": "local-function-table",
       "window": true
     },
@@ -8133,12 +8024,6 @@
       "window": true
     },
     {
-      "rva": 11892496,
-      "size": 794,
-      "extent_source": "local-function-table",
-      "window": true
-    },
-    {
       "rva": 11893296,
       "size": 1214,
       "extent_source": "local-function-table",
@@ -8201,12 +8086,6 @@
     {
       "rva": 11918624,
       "size": 424,
-      "extent_source": "local-function-table",
-      "window": true
-    },
-    {
-      "rva": 11919472,
-      "size": 941,
       "extent_source": "local-function-table",
       "window": true
     },
@@ -12835,12 +12714,6 @@
       "window": true
     },
     {
-      "rva": 12983648,
-      "size": 931,
-      "extent_source": "local-function-table",
-      "window": true
-    },
-    {
       "rva": 12984880,
       "size": 179,
       "extent_source": "local-function-table",
@@ -15494,13 +15367,6 @@
       "window": true
     },
     {
-      "rva": 13710832,
-      "size": 572,
-      "extent_source": "local-function-table",
-      "class": "GASObject",
-      "window": true
-    },
-    {
       "rva": 13712192,
       "size": 257,
       "extent_source": "local-function-table",
@@ -15591,12 +15457,6 @@
     {
       "rva": 13733312,
       "size": 859,
-      "extent_source": "local-function-table",
-      "window": true
-    },
-    {
-      "rva": 13736688,
-      "size": 1610,
       "extent_source": "local-function-table",
       "window": true
     },
@@ -17222,12 +17082,6 @@
       "window": true
     },
     {
-      "rva": 14174416,
-      "size": 700,
-      "extent_source": "local-function-table",
-      "window": true
-    },
-    {
       "rva": 14176880,
       "size": 129,
       "extent_source": "local-function-table",
@@ -18276,6 +18130,144 @@
     {
       "rva": 14667664,
       "size": 680,
+      "extent_source": "local-function-table",
+      "window": true
+    },
+    {
+      "rva": 14669728,
+      "size": 690,
+      "extent_source": "local-function-table",
+      "window": true
+    },
+    {
+      "rva": 14670432,
+      "size": 265,
+      "extent_source": "local-function-table",
+      "window": true
+    },
+    {
+      "rva": 14670704,
+      "size": 994,
+      "extent_source": "local-function-table",
+      "window": true
+    },
+    {
+      "rva": 14671712,
+      "size": 265,
+      "extent_source": "local-function-table",
+      "window": true
+    },
+    {
+      "rva": 14672080,
+      "size": 447,
+      "extent_source": "local-function-table",
+      "window": true
+    },
+    {
+      "rva": 14672528,
+      "size": 406,
+      "extent_source": "local-function-table",
+      "window": true
+    },
+    {
+      "rva": 14673328,
+      "size": 701,
+      "extent_source": "local-function-table",
+      "window": true
+    },
+    {
+      "rva": 14674032,
+      "size": 634,
+      "extent_source": "local-function-table",
+      "window": true
+    },
+    {
+      "rva": 14674720,
+      "size": 136,
+      "extent_source": "local-function-table",
+      "window": true
+    },
+    {
+      "rva": 14675008,
+      "size": 828,
+      "extent_source": "local-function-table",
+      "window": true
+    },
+    {
+      "rva": 14675840,
+      "size": 142,
+      "extent_source": "local-function-table",
+      "window": true
+    },
+    {
+      "rva": 14676432,
+      "size": 1307,
+      "extent_source": "local-function-table",
+      "window": true
+    },
+    {
+      "rva": 14677744,
+      "size": 704,
+      "extent_source": "local-function-table",
+      "window": true
+    },
+    {
+      "rva": 14678880,
+      "size": 1296,
+      "extent_source": "local-function-table",
+      "window": true
+    },
+    {
+      "rva": 14681296,
+      "size": 270,
+      "extent_source": "local-function-table",
+      "window": true
+    },
+    {
+      "rva": 14681616,
+      "size": 300,
+      "extent_source": "local-function-table",
+      "window": true
+    },
+    {
+      "rva": 14682112,
+      "size": 241,
+      "extent_source": "local-function-table",
+      "window": true
+    },
+    {
+      "rva": 14683408,
+      "size": 535,
+      "extent_source": "local-function-table",
+      "window": true
+    },
+    {
+      "rva": 14684096,
+      "size": 928,
+      "extent_source": "local-function-table",
+      "window": true
+    },
+    {
+      "rva": 14685024,
+      "size": 3388,
+      "extent_source": "local-function-table",
+      "window": true
+    },
+    {
+      "rva": 14688416,
+      "size": 3640,
+      "extent_source": "local-function-table",
+      "window": true
+    },
+    {
+      "rva": 14692064,
+      "size": 480,
+      "extent_source": "local-function-table",
+      "window": true
+    },
+    {
+      "rva": 14692928,
+      "size": 116,
       "extent_source": "local-function-table",
       "window": true
     }

@@ -1,0 +1,20 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/ba6a21dcda9fef180642e54855d2524c8425fcc64d5587f0e3443a26124fc7ce.json",
+  "versions": [
+    {
+      "sha256": "ba6a21dcda9fef180642e54855d2524c8425fcc64d5587f0e3443a26124fc7ce",
+      "base": null,
+      "added": [
+        "?Function152dcd0@@YA_NPEAUBloodSplatterShader_152dcd0@@I@Z",
+        "?Helper1589be0@@YAII@Z",
+        "?Helper1589bf0@@YAII@Z",
+        "?BeginTechnique@BloodSplatterShader_152dcd0@@QEAA_NII_N@Z",
+        "?g_shadowState_152dcd0@@3URendererShadowState_152dcd0@@A",
+        "?g_renderTargetIndex_152dcd0@@3HA",
+        "?g_renderer_152dcd0@@3URenderer_152dcd0@@A",
+        "?g_defaultTextureBlack_152dcd0@@3PEAUNiSourceTexture_152dcd0@@EA"
+      ]
+    }
+  ]
+}

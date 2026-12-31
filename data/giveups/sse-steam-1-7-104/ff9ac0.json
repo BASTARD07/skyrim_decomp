@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0xff9ac0",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "Tried explicit separator flags, a path join helper, alternate default path selection and the shared unique log registry."
+      ],
+      "still_differs": "The format selection and registry logic nearly agree, but another saved register changes the frame and argument locations.",
+      "suspected_cause": "The path formatting helper may retain the supplied directory in a different local through the copy.",
+      "best_similarity": 56.53,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

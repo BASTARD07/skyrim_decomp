@@ -2,20 +2,13 @@
 // Code origin: original, from the pinned image listing, CrashLogger PDB names and the merged units of 0xd8fac0, 0xd91f30, 0xd94d60, 0xd9c100, 0xd9df00, 0xe4dee0 and 0xe50060
 // SPDX-License-Identifier: CC0-1.0
 // GFxMovieRoot, Scaleform::Render::Text::DocView, Scaleform::GFx::Text::EditorKit, DocView::SetVScrollOffset: CRASHLOGGER_PDB(59818@2026.10.24)
-// GFxEditTextCharacter, GFxEditTextCharacter::ScrollBy, GFxEditTextCharacter::HasUnk0080, GFxEditTextCharacter::IsUnk0002Set, GFxEditTextCharacter::MarkTextDirty, GFxEditTextCharacter::OwningRoot, DocView::GetVScrollOffset, DocView::GetMaxVScrollOffsete4db20, EditorKit::HasUnk0002, Object110d96270, Object110d96270::HasUnk0020, kUnk*, kRootTextDirty, rootFlags, flags, flags160, editorKit, document, offset, delta, scroll, root, unk*, Slot*: GUESS(low)
+// GFxEditTextCharacter, GFxEditTextCharacter::ScrollBy, GFxEditTextCharacter::HasUnk0080, GFxEditTextCharacter::IsUnk0002Set, GFxEditTextCharacter::MarkTextDirty, GFxEditTextCharacter::OwningRoot, DocView::GetVScrollOffset, DocView::GetMaxVScrollOffsete4db20, EditorKit::HasUnk0002, Object110d96270, Object110d96270::HasUnk0020, kUnk*, kRootTextDirty, flags, flags160, editorKit, document, offset, delta, scroll, root, unk*, Slot*: GUESS(low)
+// GFxMovieRoot::flags: CRASHLOGGER_PDB(59818@2026.10.24)
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
-
-class GFxMovieRoot
-{
-public:
-    std::uint8_t unk0000[0x25E0];
-    // 25E0
-    std::uint32_t rootFlags;
-};
-static_assert(0x25E0 == offsetof(GFxMovieRoot, rootFlags), "movie root flag word");
+#include "GFxMovieRoot_d4b680.h"
 
 namespace Scaleform
 {
@@ -121,10 +114,10 @@ public:
     }
 
     // Sets kRootTextDirty when there is a movie root. guess: this asks it to lay the text out again.
-    void MarkTextDirty()
+    inline void MarkTextDirty()
     {
         if (GFxMovieRoot* const root = OwningRoot()) {
-            root->rootFlags |= kRootTextDirty;
+            root->flags |= kRootTextDirty;
         }
     }
 

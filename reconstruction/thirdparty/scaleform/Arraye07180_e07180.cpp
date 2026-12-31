@@ -3,13 +3,8 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // 0xe07180 Arraye07180::Reserve
 // CI hash: 0xe07180 ?Reserve@Arraye07180@@QEAAXPEBX_K@Z
-// Adapted bodies: Arraye07180::Reserve is adapted from CharmedBaryon/CommonLibSSE-NG@b93280e include/RE/G/GArrayDataBase.h:46 to 80 (GArrayDataBase::Reserve, MIT); GMemory::AllocAutoHeap, GMemory::Realloc and GMemory::Free follow src/RE/G/GMemory.cpp:47 to 74 there, and the GArrayDefaultPolicy accessors include/RE/G/GArrayDefaultPolicy.h:16 to 21 (MIT).
+// Adapted bodies: Arraye07180::Reserve is adapted from CharmedBaryon/CommonLibSSE-NG@b93280e include/RE/G/GArrayDataBase.h:46 to 80 (GArrayDataBase::Reserve, MIT); GMemory::AllocAutoHeap, GMemory::Realloc and GMemory::Free follow src/RE/G/GMemory.cpp:47 to 74 there, and the GArrayDefaultPolicy accessors include/RE/G/GArrayDefaultPolicy.h:16 to 21 (MIT). The heap and policy helpers are in thirdparty/scaleform/Arrayd36de0_d36de0.h, credited there.
 #include "Arraye07180_e07180.h"
-
-namespace
-{
-constexpr std::uint32_t kStatId = 0x103;
-}
 
 // Frees the storage for a zero capacity; otherwise rounds the capacity up to the granularity and reallocates or allocates.
 void Arraye07180::Reserve(const void* a_heapAddr, UPInt a_newCapacity)
@@ -34,6 +29,7 @@ void Arraye07180::Reserve(const void* a_heapAddr, UPInt a_newCapacity)
         if (data) {
             data = static_cast<Elemente07180*>(GMemory::Realloc(data, sizeof(Elemente07180) * newCapacity));
         } else {
+            constexpr std::uint32_t kStatId = 0x103;
             data = static_cast<Elemente07180*>(GMemory::AllocAutoHeap(a_heapAddr, sizeof(Elemente07180) * newCapacity, AllocInfo(kStatId)));
         }
         policy.SetCapacity(newCapacity);

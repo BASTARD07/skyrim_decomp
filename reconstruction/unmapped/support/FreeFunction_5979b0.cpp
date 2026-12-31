@@ -1,8 +1,9 @@
-// Source exposure: mixed (the pinned image listing; included project header with community declarations).
+// Source exposure: mixed (the pinned image listing; included project header with community declarations; the public Fallout 4 sibling, for a resemblance only).
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-reconstruction.json
 // 0x5979b0 Function5979b0
+// CI hash: 0x5979b0 ?Function5979b0@@YAXURequest_5979b0@@@Z
 // Adapted bodies: none (BSString operator== in the paired header follows unmapped/support/ContentRecord_a75d30.h).
 #include "FreeFunction_5979b0.h"
 

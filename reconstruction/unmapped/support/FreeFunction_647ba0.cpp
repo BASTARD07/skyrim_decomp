@@ -2,6 +2,7 @@
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
 // 0x647ba0 Function647ba0
+// CI hash: 0x647ba0 ?Function647ba0@@YAXPEBDAEAV?$BSTArray@UFixedString_647ba0@@VBSScrapArrayAllocator@@@@@Z
 // Adapted bodies: none.
 #include "FreeFunction_647ba0.h"
 

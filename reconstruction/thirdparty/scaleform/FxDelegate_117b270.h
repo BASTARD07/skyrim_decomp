@@ -4,33 +4,14 @@
 // FxDelegate, GFxExternalInterface, GFxState, GRefCountImplCore: EXE_RTTI
 // FxDelegate::~FxDelegate, FxDelegate::callbacks, GRefCountImplCore::~GRefCountImplCore: CRASHLOGGER_PDB(59818@2026.10.24)
 // GMemoryHeap, GMemoryHeap::Free: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// Slot01, Slot02, Slot03, Slot04, Slot05, Slot06, Slot07, Slot08, Slot09, Slot0A, Slot0B, g_globalHeap3275ae0, GRefCountImplCore::refCount, GRefCountImplCore::unk0C, GFxState::gap10, CallbackTable117b270, CallbackTable117b270::table, block: GUESS(low)
+// g_globalHeap3275ae0, GRefCountImplCore::refCount, GRefCountImplCore::unk0C, GFxState::gap10, CallbackTable117b270, CallbackTable117b270::table, block: GUESS(low)
 #pragma once
 
+#include "../../bsscaleform/GMemoryHeap_3275ae0.h"
 #include <cstddef>
 #include <cstdint>
 
 void operator delete(void* block, std::size_t bytes) noexcept;
-
-class GMemoryHeap
-{
-public:
-    virtual ~GMemoryHeap();
-    virtual void Slot01();
-    virtual void Slot02();
-    virtual void Slot03();
-    virtual void Slot04();
-    virtual void Slot05();
-    virtual void Slot06();
-    virtual void Slot07();
-    virtual void Slot08();
-    virtual void Slot09();
-    virtual void Slot0A();
-    virtual void Slot0B();
-    // 0C
-    virtual void Free(void* block);
-};
-extern GMemoryHeap* g_globalHeap3275ae0;
 
 class GRefCountImplCore
 {

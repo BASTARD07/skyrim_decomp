@@ -1,0 +1,78 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "__CxxFrameHandler3": {
+      "rva": 22714324,
+      "size": null
+    },
+    "?Function5e9f70@@YAXAEAVHolder5e9f70@@PEAVObject5e9f70@@@Z": {
+      "rva": 6201200,
+      "size": 153
+    },
+    "??_7?$BSTArrayAllocatorFunctor@V?$SmallArrayStorage5e9f70@$0BA@@@@@6B@": {
+      "rva": 25078608,
+      "size": null
+    },
+    "?AddUninitialized@BSTArrayBase@@QEAAIAEBVIAllocatorFunctor@1@II@Z": {
+      "rva": 13503008,
+      "size": null
+    },
+    "?g_receiver5e9f70@@3PEAVReceiver5e9f70@@EA": {
+      "rva": 52058016,
+      "size": null
+    },
+    "??1?$BSTArrayAllocatorFunctor@V?$SmallArrayStorage5e9f70@$0BA@@@@@UEAA@XZ": {
+      "rva": 1555040,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "__CxxFrameHandler3",
+        "rva": "0x15a97d4",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Function5e9f70@@YAXAEAVHolder5e9f70@@PEAVObject5e9f70@@@Z",
+        "rva": "0x5e9f70",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??_7?$BSTArrayAllocatorFunctor@V?$SmallArrayStorage5e9f70@$0BA@@@@@6B@",
+        "rva": "0x17eab50",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?AddUninitialized@BSTArrayBase@@QEAAIAEBVIAllocatorFunctor@1@II@Z",
+        "rva": "0xce0a20",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_receiver5e9f70@@3PEAVReceiver5e9f70@@EA",
+        "rva": "0x31a57a0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??1?$BSTArrayAllocatorFunctor@V?$SmallArrayStorage5e9f70@$0BA@@@@@UEAA@XZ",
+        "rva": "0x17ba60",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

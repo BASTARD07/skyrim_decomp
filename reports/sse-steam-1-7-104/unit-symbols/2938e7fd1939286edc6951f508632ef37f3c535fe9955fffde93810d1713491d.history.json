@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/2938e7fd1939286edc6951f508632ef37f3c535fe9955fffde93810d1713491d.json",
+  "versions": [
+    {
+      "sha256": "2938e7fd1939286edc6951f508632ef37f3c535fe9955fffde93810d1713491d",
+      "base": null,
+      "added": [
+        "?Function12a280@@YAXPEBUOwner12a280@@@Z",
+        "?gCallbackLists12a280@@3V?$BSTArray@PEAUNode12a280@@VBSTArrayHeapAllocator@@@@A",
+        "?Move@BSTArrayBase@@QEAAXPEAXIIII@Z",
+        "??3@YAXPEAX_K@Z"
+      ]
+    }
+  ]
+}

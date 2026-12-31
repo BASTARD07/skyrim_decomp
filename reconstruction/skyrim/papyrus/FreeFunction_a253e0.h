@@ -7,10 +7,8 @@
 
 #include <cstddef>
 #include <cstdint>
+#include "VMState.h"
 
-struct StaticFunctionTag {
-};
-class VMState;
 class MemoryHeap;
 extern MemoryHeap g_heap;
 extern std::uint32_t g_heapState;

@@ -3,11 +3,13 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // GRefCountNTSImpl, GRefCountNTSImpl::Release, GFxMovieRoot: CRASHLOGGER_PDB(59818@2026.10.24)
 // GRefCountNTSImpl::AddRef: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// GFxEditTextCharacter, GFxEditTextCharacter::ResetDocumentText, GFxEditTextCharacter::OwningRoot, TextDocument, TextDocument::AssignText, TextDocument::SetEditable, TextHost, TextOwner, HeldText, g_emptyText1a273a8, kRootTextDirty, refCount, document, host, owner, rootFlags, held, chars, length, editable, unk*, Slot*: GUESS(low)
+// GFxEditTextCharacter, GFxEditTextCharacter::ResetDocumentText, GFxEditTextCharacter::OwningRoot, TextDocument, TextDocument::AssignText, TextDocument::SetEditable, TextHost, TextOwner, HeldText, g_emptyText1a273a8, kRootTextDirty, refCount, document, host, owner, held, chars, length, editable, unk*, Slot*: GUESS(low)
+// GFxMovieRoot::flags: CRASHLOGGER_PDB(59818@2026.10.24)
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
+#include "GFxMovieRoot_d4b680.h"
 
 // The count is not atomic.
 class GRefCountNTSImpl
@@ -61,14 +63,6 @@ struct TextOwner
     std::uint8_t unk00[0x180];
     // 180
     TextHost* host;
-};
-
-class GFxMovieRoot
-{
-public:
-    std::uint8_t unk00[0x25E0];
-    // 25E0
-    std::uint32_t rootFlags;
 };
 
 // An empty text, shared read-only data.

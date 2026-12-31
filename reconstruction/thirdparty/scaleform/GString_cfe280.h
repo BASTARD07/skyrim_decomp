@@ -3,22 +3,13 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // GString, DataDesc, AddRef: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // Clear: CRASHLOGGER_PDB(59818@2026.10.24)
-// GMemoryHeap, GMemory, pGlobalHeap, Free, NullData, pData, bits, Release, Unk_01..Unk_0B: GUESS(low) STANDIN
+// GMemoryHeap, GMemory, pGlobalHeap, Free, NullData, pData, bits, Release: GUESS(low) STANDIN
 #pragma once
 
+#include "GMemoryHeap_908a10.h"
 #include <cstddef>
 #include <cstdint>
 #include <intrin.h>
-
-class GMemoryHeap
-{
-public:
-    virtual ~GMemoryHeap();
-    virtual void Unk_01(); virtual void Unk_02(); virtual void Unk_03(); virtual void Unk_04();
-    virtual void Unk_05(); virtual void Unk_06(); virtual void Unk_07(); virtual void Unk_08();
-    virtual void Unk_09(); virtual void Unk_0A(); virtual void Unk_0B();
-    virtual void Free(void* ptr);  // 60
-};
 
 class GMemory
 {
