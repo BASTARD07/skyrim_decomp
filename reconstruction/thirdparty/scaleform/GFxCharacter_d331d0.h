@@ -3,7 +3,7 @@
 // The types here are stand-ins shared by the units that include this header, not the project's owner definitions.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // GRefCountBaseGC, GRefCountBaseGC::refCount: CRASHLOGGER_PDB(59818@2026.10.24)
-// GFxCharacter::GetScriptObject, GRefCountBaseGC::Slot00, GRefCountBaseGC::AddRef, GRefCountBaseGC::Release, GRefCountBaseGC::ReleaseInternal, GRefCountBaseGC::unk14, GFxCharacter::unk08, GFxCharacter::unk24: GUESS(low)
+// GFxCharacter::GetBoundScriptObject, GFxCharacter::GetScriptObject, GRefCountBaseGC::Slot00, GRefCountBaseGC::AddRef, GRefCountBaseGC::Release, GRefCountBaseGC::ReleaseInternal, GRefCountBaseGC::unk14, GFxCharacter::unk08, GFxCharacter::unk24: GUESS(low)
 // GFxCharacter::resourceID, ::createdFrame, ::parentClip, ::colorTransform, ::matrix, GFxCharacter::unk70, ::unk78, ::unk80, ::unk88, ::unk8C, ::unk90, ::unk94, ::unk96, GFxSprite, GRefCountBaseGC::unk08, GRefCountBaseGC::unk18: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 #pragma once
 
@@ -37,8 +37,6 @@ public:
     std::uint64_t unk18;
 };
 static_assert(sizeof(GRefCountBaseGC) == 0x20, "collected count base size");
-
-class GASObject;
 
 class GFxSprite;
 
@@ -109,7 +107,8 @@ public:
     virtual void Slot3D();
     virtual void Slot3E();
     virtual void Slot3F();
-    virtual void Slot40();
+    // 40
+    virtual GASObject* GetBoundScriptObject();
     // 41
     virtual GASObject* GetScriptObject();
 

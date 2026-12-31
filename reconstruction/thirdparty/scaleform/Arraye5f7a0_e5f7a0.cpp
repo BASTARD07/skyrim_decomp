@@ -1,15 +1,10 @@
 // Source exposure: mixed (community headers and CommonLibSSE-NG src/RE/G/GMemory.cpp; executable RTTI; the pinned image listing).
-// Code origin: Reserve and the heap and policy helpers are adapted from the cited CommonLibSSE-NG bodies; declarations from community headers. Stamped as a twin of 0xcf7020 (same compiled shape).
+// Code origin: Reserve is adapted from the cited CommonLibSSE-NG bodies; declarations from community headers. Stamped as a twin of 0xcf7020 (same compiled shape).
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // 0xe5f7a0 Arraye5f7a0::Reserve
 // CI hash: 0xe5f7a0 ?Reserve@Arraye5f7a0@@QEAAXPEBX_K@Z
-// Adapted bodies: Arraye5f7a0::Reserve is adapted from CharmedBaryon/CommonLibSSE-NG@b93280e include/RE/G/GArrayDataBase.h:46 to 80 (GArrayDataBase::Reserve, MIT); GMemory::AllocAutoHeap, GMemory::Realloc and GMemory::Free follow src/RE/G/GMemory.cpp:47 to 74 there, and the GArrayDefaultPolicy accessors include/RE/G/GArrayDefaultPolicy.h:16 to 21 (MIT).
+// Adapted bodies: Arraye5f7a0::Reserve is adapted from CharmedBaryon/CommonLibSSE-NG@b93280e include/RE/G/GArrayDataBase.h:46 to 80 (GArrayDataBase::Reserve, MIT); GMemory::AllocAutoHeap, GMemory::Realloc and GMemory::Free follow src/RE/G/GMemory.cpp:47 to 74 there, and the GArrayDefaultPolicy accessors include/RE/G/GArrayDefaultPolicy.h:16 to 21 (MIT). The heap and policy helpers are in thirdparty/scaleform/Arrayd36de0_d36de0.h, credited there.
 #include "Arraye5f7a0_e5f7a0.h"
-
-namespace
-{
-constexpr std::uint32_t kStatId = 2;
-}
 
 // Frees the storage for a zero capacity; otherwise rounds the capacity up to the granularity and reallocates or allocates.
 void Arraye5f7a0::Reserve(const void* a_heapAddr, UPInt a_newCapacity)
@@ -34,6 +29,7 @@ void Arraye5f7a0::Reserve(const void* a_heapAddr, UPInt a_newCapacity)
         if (data) {
             data = static_cast<Elemente5f7a0*>(GMemory::Realloc(data, sizeof(Elemente5f7a0) * newCapacity));
         } else {
+            constexpr std::uint32_t kStatId = 2;
             data = static_cast<Elemente5f7a0*>(GMemory::AllocAutoHeap(a_heapAddr, sizeof(Elemente5f7a0) * newCapacity, AllocInfo(kStatId)));
         }
         policy.SetCapacity(newCapacity);

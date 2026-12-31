@@ -9,27 +9,12 @@
 // Functiond9d270, Functiond9d5b0, SharedPartd8dbe0, Scaleform::Render::Text::StyledText, StyledText::Functione3dc20, ParagraphFormat, defaultParagraphFormat, Slot00 through Slot09, g_globalHeap3275ae0, kEmptyWideText1a273a8, unk*, heap, size, align, part, other, arg1, startPos, endPos, styledText, newText, newLength, sourceText, sourceLength, flag, OnTextChanged, plainText, GetText, GetLength, text, length, reservedText, reservedSize: GUESS(low)
 #pragma once
 
+#include "../../bsscaleform/GMemoryHeap.h"
 #include "GFxEditTextCharacter_d90620.h"
 #include "GRefCountNTSImpl.h"
 
 // The same global appears in other units with their own stand-in types; this unit models only what it uses.
 extern const wchar_t kEmptyWideText1a273a8[];  // rva: 0x1a273a8
-
-class GMemoryHeap
-{
-public:
-    virtual void Slot00();
-    virtual void Slot01();
-    virtual void Slot02();
-    virtual void Slot03();
-    virtual void Slot04();
-    virtual void Slot05();
-    virtual void Slot06();
-    virtual void Slot07();
-    virtual void Slot08();
-    virtual void Slot09();
-    virtual void* Alloc(std::size_t size, std::size_t align);  // 0A
-};
 
 extern GMemoryHeap* g_globalHeap3275ae0;  // rva: 0x3275ae0
 

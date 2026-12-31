@@ -3,7 +3,7 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140b90000_9_f4.cpp:79 resembles GFxValue::~GFxValue (found by the origin check after drafting; not opened for this note, and the unit records no body adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140b50000_1_o2.cpp:27 resembles GFxValue::IsManagedValue (found by the origin check after drafting; not opened for this note, and the unit records no body adapted from it; CC0-1.0)
-// GFxValue, GFxValue::ObjectInterface, GFxValue::ObjectInterface::_movieRoot, GFxMovieRoot, GFxMovieRoot::timeline, GFxSprite, GFxSprite::GetEnvironment: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); GetEnvironment is slot 0x1C as declared there
+// GFxValue, GFxValue::ObjectInterface, GFxValue::ObjectInterface::_movieRoot, GFxMovieRoot, GFxMovieRoot::timeline, GFxSprite, GFxSprite::GetEnvironment: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // GFxValue::ObjectInterface::RemoveElements: CRASHLOGGER_PDB(59818@2026.10.24); CrashLogger gives this name to two addresses and the compared code walks elements without removing any, so the method is named Functioncf8b30
 // GFxValue::ObjectInterface::Functioncf8b30: GUESS(low)
 // GFxValue::ObjectInterface::ArrVisitor, GFxValue::ObjectInterface::ArrVisitor::~ArrVisitor, GFxValue::ObjectInterface::ArrVisitor::Visit, GFxValue::_objectInterface, GFxValue::_type, GFxValue::_value, GFxValue::GFxValue, GFxValue::~GFxValue, GFxValue::kUndefined, GFxValue::SetUndefined, GFxValue::IsManagedValue, GASObjectInterface, GASObjectInterface::~GASObjectInterface, GASObjectInterface::unk08, GASObjectInterface::__proto__, GASRefCountBase, GASRefCountBase::unk08, GASRefCountBase::refCount, GASRefCountBase::unk18, a_result, a_data, a_visitor, a_idx, a_count, a_val: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
@@ -12,12 +12,12 @@
 // GFxValue::ReleaseManagedValue: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the callee the managed-bit test guards, as NG releases a managed value
 // GFxValue::kManagedBitIndex: GUESS(low); the index of the bit that the community header gives as a mask
 // GFxMovieRoot::ASValueToGFxValue, GASArrayObject::GetElementPtr, GASArrayObject::elements, GASArrayObject::size, GASRefCountBase::~GASRefCountBase, a_environment, a_source, a_index, array, element, environment, value, size, requestedEnd, endIdx, i, GASValue::unk00, GFxValue::unk0C, GASArrayObject::unk38, GFxMovieRoot::unk00, GFxMovieRoot::unk60: GUESS(low)
-// Slot01 to Slot1B: GUESS(low); virtual slots whose names are unknown
 // Adapted bodies: CharmedBaryon/CommonLibSSE-NG@b93280e: GFxValue::~GFxValue (src/RE/G/GFxValue.cpp:551, MIT)
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
+#include "GFxSprite_cf45a0.h"
 
 class GASEnvironment;
 class GFxValue;
@@ -27,40 +27,6 @@ class GASValue
 {
 public:
     std::uint8_t unk00[0x20];  // 00
-};
-
-class GFxSprite
-{
-public:
-    virtual ~GFxSprite();
-    virtual void Slot01();
-    virtual void Slot02();
-    virtual void Slot03();
-    virtual void Slot04();
-    virtual void Slot05();
-    virtual void Slot06();
-    virtual void Slot07();
-    virtual void Slot08();
-    virtual void Slot09();
-    virtual void Slot0A();
-    virtual void Slot0B();
-    virtual void Slot0C();
-    virtual void Slot0D();
-    virtual void Slot0E();
-    virtual void Slot0F();
-    virtual void Slot10();
-    virtual void Slot11();
-    virtual void Slot12();
-    virtual void Slot13();
-    virtual void Slot14();
-    virtual void Slot15();
-    virtual void Slot16();
-    virtual void Slot17();
-    virtual void Slot18();
-    virtual void Slot19();
-    virtual void Slot1A();
-    virtual void Slot1B();
-    virtual GASEnvironment* GetEnvironment();  // 1C
 };
 
 class GFxMovieRoot
