@@ -2,12 +2,12 @@
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // hkpCollidableCollidableFilter, hkpShapeCollectionFilter, hkpRayShapeCollectionFilter, hkpRayCollidableFilter, hkpCollisionFilter, hkpEntityListener, hkpEntity, hkpDisableEntityCollisionFilter: EXE_RTTI STANDIN; the merged declarations leave the destructors of the bases out or only declare them
-// hkpEntityListener::EntityAddedCallback, hkpEntityListener::EntityRemovedCallback, hkpEntityListener::EntityShapeSetCallback, hkpEntityListener::EntitySetMotionTypeCallback, hkpEntityListener::EntityDeletedCallback, ExtendedListeners, a_listener, a_entity, a_collidableA, a_collidableB, a_input, a_bodyA, a_bodyB, a_container, a_keyA, a_keyB, a_key, a_collidable, hkpCollidable, hkpCollisionInput, hkpCdBody, hkpShapeContainer, hkpShapeRayCastInput, hkpShape, hkpWorldRayCastInput: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// hkpEntityListener::EntityAddedCallback, hkpEntityListener::EntityRemovedCallback, hkpEntityListener::EntityShapeSetCallback, hkpEntityListener::EntitySetMotionTypeCallback, hkpEntityListener::EntityDeletedCallback, ExtendedListeners, a_entity, a_collidableA, a_collidableB, a_input, a_bodyA, a_bodyB, a_container, a_keyA, a_keyB, a_key, a_collidable, hkpCollidable, hkpCollisionInput, hkpCdBody, hkpShapeContainer, hkpShapeRayCastInput, hkpShape, hkpWorldRayCastInput: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // ExtendedListeners::activationListeners, ExtendedListeners::entityListeners: CRASHLOGGER_PDB(59818@2026.10.24); as in the merged ExtendedListeners_b4abb0.h
 // isCollisionEnabled, numShapeKeyHitsLimitBreached, hkAabb, hkpBvTreeShape: CRASHLOGGER_PDB(59818@2026.10.24)
 // disabledEntities, extendedListeners: OBSERVED; names and offsets from the image's reflection data of the two classes
 // GetExtendedListeners, RemoveEntityListener, HasEntityListener, unk010, unk030: GUESS(low)
-// a_size, a_body, a_collectionBody, a_containerA, a_containerB, a_shape, a_aabb, a_keys, a_keyCapacity: GUESS(low)
+// a_size, a_listener, a_body, a_collectionBody, a_containerA, a_containerB, a_shape, a_aabb, a_keys, a_keyCapacity: GUESS(low)
 #pragma once
 
 #include <cstddef>
