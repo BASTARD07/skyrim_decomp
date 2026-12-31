@@ -14,12 +14,12 @@ const char* FindText1179800(const DebugText* a_debugText, float a_x, float a_y, 
 {
     for (std::uint32_t i = 0; i < a_debugText->drawnTexts.QSize(); ++i) {
         if (a_debugText->drawnTexts.QItems()[i]->line->x == a_x && a_debugText->drawnTexts.QItems()[i]->line->y == a_y && a_debugText->drawnTexts.QItems()[i]->line->unk08 == a_unk08) {
-            return a_debugText->drawnTexts.QItems()[i]->line->text.QString();
+            return a_debugText->drawnTexts.QItems()[i]->line->text.c_str();
         }
     }
     for (int i = 0; i < DebugText::kLineCount; ++i) {
         if (pDebugTextList[i].x == a_x && pDebugTextList[i].y == a_y && pDebugTextList[i].unk08 == a_unk08) {
-            return pDebugTextList[i].text.QString();
+            return pDebugTextList[i].text.c_str();
         }
     }
     return nullptr;
