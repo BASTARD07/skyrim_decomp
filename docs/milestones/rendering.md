@@ -145,17 +145,17 @@ The PR bot refreshes this block and the tracking and task issue bodies during ho
 
 <!-- inventory:start -->
 
-Build `sse-steam-1-7-104`. The published queue lists 18868 of 18868 ready functions. Matched functions come from `data/progress.json`, and functions under 356 open claim issues are counted as claimed.
+Build `sse-steam-1-7-104`. The published queue lists 18868 of 18868 ready functions. Matched functions come from `data/progress.json`, and functions under 361 open claim issues are counted as claimed.
 
 | Workstream | Known | Matched | Matched % | Claimed | Ready | Waiting | Unlisted | Open bytes |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|
 | A: Foundation | 523 | 502 | 96.0% | 4 | 0 | 17 | 0 | 7587 |
-| B: Shaders and materials | 561 | 538 | 95.9% | 6 | 0 | 17 | 0 | 22007 |
+| B: Shaders and materials | 561 | 538 | 95.9% | 7 | 0 | 16 | 0 | 21141 |
 | C: Batching, passes, camera, culling | 380 | 364 | 95.8% | 8 | 0 | 8 | 0 | 5333 |
 | D: Image space, sky, water system | 875 | 845 | 96.6% | 10 | 0 | 20 | 0 | 31106 |
 | E: Shadows | 137 | 126 | 92.0% | 9 | 0 | 2 | 0 | 2240 |
-| **Total A-E** | 2476 | 2375 | 95.9% | 37 | 0 | 64 | 0 | 68273 |
-| Adjacent, not assigned | 1391 | 1335 | 96.0% | 28 | 0 | 28 | 0 | 45030 |
+| **Total A-E** | 2476 | 2375 | 95.9% | 38 | 0 | 63 | 0 | 67407 |
+| Adjacent, not assigned | 1391 | 1335 | 96.0% | 29 | 0 | 27 | 0 | 43730 |
 
 Known counts functions named in the CrashLogger tables or `data/progress.json`. Ready counts available functions in the published queue. Waiting covers give-ups, functions of unknown size and functions absent from the portion of the queue with complete coverage. Unlisted marks unknown readiness when the queue has incomplete coverage or is unavailable. Open bytes sum the sizes of the Ready, Waiting and Unlisted functions.
 
@@ -196,7 +196,7 @@ Scope: shader classes, shader properties, materials, sky and water shaders.
 |---|---:|---:|---:|---:|---:|---:|---|---|
 | B1 Shader classes (lighting, effect, grass, tree, blood, particle, utility) | 76 | 73 | 1 | 0 | 2 | 0 | absent from the ready queue (2) | bsshader |
 | B2 Shader properties and their controllers | 241 | 229 | 2 | 0 | 10 | 0 | absent from the ready queue (9) | bsshader |
-| B3 Shader materials and texture sets | 183 | 177 | 3 | 0 | 3 | 0 | absent from the ready queue (2) | bsshader |
+| B3 Shader materials and texture sets | 183 | 177 | 4 | 0 | 2 | 0 | size unknown (1) | bsshader |
 | B4 Sky and water shaders, properties and materials | 61 | 59 | 0 | 0 | 2 | 0 | absent from the ready queue (2) | bsshader |
 
 <details><summary>Classes of workstream B with unmatched functions</summary>
@@ -212,7 +212,7 @@ Scope: shader classes, shader properties, materials, sky and water shaders.
 | OnLoadTextureSet | B2 | 1 | 0 | 1 | 0 | 0 | 0 | 0 |
 | BSLightingShaderMaterialEnvmap | B3 | 14 | 13 | 0 | 0 | 1 | 0 | 9 |
 | BSLightingShaderMaterialMultiLayerParallax | B3 | 13 | 12 | 1 | 0 | 0 | 0 | 9 |
-| BSLightingShaderMaterialLandscape | B3 | 10 | 8 | 1 | 0 | 1 | 0 | 0 |
+| BSLightingShaderMaterialLandscape | B3 | 10 | 8 | 2 | 0 | 0 | 0 | 0 |
 | BSLightingShaderMaterialFacegenTint | B3 | 9 | 8 | 1 | 0 | 0 | 0 | 3 |
 | BSLightingShaderMaterialHairTint | B3 | 8 | 7 | 0 | 0 | 1 | 0 | 5 |
 | BSWaterShader | B4 | 7 | 5 | 0 | 0 | 2 | 0 | 39 |
@@ -305,7 +305,7 @@ Scope: listed for context, owned by the general rounds.
 |---|---:|---:|---:|---:|---:|---:|---|---|
 | X1 Particle systems and emitters | 838 | 824 | 11 | 0 | 3 | 0 | give-up record, register-schedule (1) | gamebryo |
 | X2 Scaleform UI renderer | 49 | 43 | 3 | 0 | 3 | 0 | absent from the ready queue (3) | thirdparty |
-| X3 Game cameras and camera states | 191 | 177 | 3 | 0 | 11 | 0 | absent from the ready queue (8) | skyrim |
+| X3 Game cameras and camera states | 191 | 177 | 4 | 0 | 10 | 0 | absent from the ready queue (7) | skyrim |
 | X4 Render-related forms, decals, effects, grass and LOD | 313 | 291 | 11 | 0 | 11 | 0 | absent from the ready queue (10) | skyrim_shared |
 
 <details><summary>Classes of adjacent with unmatched functions</summary>
@@ -328,7 +328,7 @@ Scope: listed for context, owned by the general rounds.
 | DragonCameraState | X3 | 15 | 13 | 1 | 0 | 1 | 0 | 0 |
 | HorseCameraState | X3 | 14 | 12 | 0 | 0 | 2 | 0 | 6 |
 | LocalMapCamera | X3 | 12 | 10 | 0 | 0 | 2 | 0 | 0 |
-| VATSCameraState | X3 | 9 | 8 | 0 | 0 | 1 | 0 | 0 |
+| VATSCameraState | X3 | 9 | 8 | 1 | 0 | 0 | 0 | 0 |
 | PlayerCameraTransitionState | X3 | 7 | 5 | 1 | 0 | 1 | 0 | 0 |
 | ShaderReferenceEffect | X4 | 24 | 23 | 1 | 0 | 0 | 0 | 0 |
 | BSTerrainEffect | X4 | 22 | 17 | 3 | 0 | 2 | 0 | 0 |
