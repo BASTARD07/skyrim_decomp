@@ -6,7 +6,7 @@
 // ms_uiObjects: GUESS(low); the count of live reference-counted objects, as in BSFaceGenMorphDataHair_4387f0.h
 // unk08, unk18: GUESS(low); members the destructor does not read
 // BSFixedString: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); declared and labelled in the included bscore/BSFixedString.h
-// NiStream, NiPSysModifier::LoadBinary, NiPSysModifier::SaveBinary: GUESS(low)
+// NiStream, NiPSysModifier::LoadBinary: GUESS(low)
 // NiPSysModifier::SaveBinary: SYMBOLS(tesv-2013-map)
 #pragma once
 

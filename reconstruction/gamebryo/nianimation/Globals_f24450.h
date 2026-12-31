@@ -2,6 +2,7 @@
 // Code origin: declarations and inline bodies adapted from the cited siblings.
 // SPDX-License-Identifier: CC0-1.0
 // LoadEnum: SIBLING(momusdigital/f3_decomp@f5bac1b5, CC0-1.0); sibling name, identity with this function unproven
+// StreamBinView_cf, StreamBinView_cf::Load: SIBLING(momusdigital/f3_decomp@f5bac1b5, CC0-1.0); the fnv_decomp file cited below has the same bodies
 // Globals: GUESS(low); placeholder name
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/gamebryo2.2/corelibs/nianimation/nifloatdata.cpp:363
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e src/gamebryo2.2/corelibs/nianimation/nifloatdata.cpp:305
@@ -34,6 +35,7 @@ struct StreamBinView_cf
     unsigned int (*read)(StreamBinView_cf* stream, void* buffer, unsigned int totalBytes,
                          unsigned int* componentSizes, unsigned int componentCount);
 
+    // Reads one value of a plain type and advances the position.
     template <class T>
     inline void Load(T* value)
     {
@@ -42,6 +44,7 @@ struct StreamBinView_cf
     }
 };
 
+// Reads an enum value, which the stream stores as an unsigned int.
 template <class T>
 inline void LoadEnum(StreamBinView_cf* istr, T& v)
 {
