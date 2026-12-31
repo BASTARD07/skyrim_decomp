@@ -1,8 +1,8 @@
 // Source exposure: mixed (pinned image listing and labelled declarations; 2013 map names).
-// Code origin: original reconstruction from the pinned image.
+// Code origin: original function body from the pinned image.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // 0x9d9d80 SkyrimVM::UnregisterForLOS
-// Adapted bodies: none
+// Adapted bodies: none in this file. The header credits the included allocation and lock helpers.
 #include "SkyrimVM_9d9d80.h"
 
 // Removes the first queued line-of-sight check that matches the handle, viewer and target,
@@ -10,7 +10,7 @@
 void SkyrimVM::UnregisterForLOS(VMHandle handle, FormID viewer, FormID target)
 {
     AutoMemContext context(ScriptRegistryContext);
-    ScopedSpinLock lock(&queuedLOSEventCheckLock);
+    ScopedSpinLock lock(queuedLOSEventCheckLock);
     BSTSmartPointer<LOSDataEvent> event;
     std::uint32_t index = 0;
     bool removed = false;

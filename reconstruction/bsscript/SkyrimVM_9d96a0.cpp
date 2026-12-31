@@ -1,9 +1,9 @@
 // Source exposure: mixed (pinned image listing and labelled declarations; 2013 map names; sibling source f4_decomp, only named by the origin check).
-// Code origin: original reconstruction from the pinned image.
+// Code origin: original function body from the pinned image.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // 0x9d96a0 SkyrimVM::RegisterForUpdateGameTime
 // CI hash: 0x9d96a0 ?RegisterForUpdateGameTime@SkyrimVM@@QEAAXM_KW4UpdateType@@@Z
-// Adapted bodies: none in this file; those of the header are named there
+// Adapted bodies: none in this file. The header credits the included allocation and lock helpers.
 #include "SkyrimVM_9d96a0.h"
 
 // Queues or reschedules a game-time OnUpdate event for a script handle.

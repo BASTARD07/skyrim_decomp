@@ -4,35 +4,13 @@
 // TraceUser: CRASHLOGGER_PDB(59818@2026.10.24); papyrus::Debug::TraceUser
 // BSFixedString: STANDIN CRASHLOGGER_PDB(59818@2026.10.24)
 // BSFixedString::_data, BSFixedString::c_str: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// BSFixedString: :ReleaseEntry, CharT, other, ScriptLogger, ScriptLogger::Slot01, ScriptLogger::Log, FormatBuffer, TraceUserImpl, g_traceEnabled20bcbc8, g_traceManager21a36e0, g_fmt199d9a8, vm, stackId, self, userName, message, severity, result, buf, size, fmt, manager: GUESS(low)
-// Adapted bodies: none
-// Origin note: BSFixedString::~BSFixedString resembles CharmedBaryon/CommonLibSSE-NG@b93280e include/RE/B/BSFixedString.h:58 (MIT); that file was not opened while drafting and nothing was adapted from it.
+// BSFixedString::ReleaseEntry, CharT, a_other, ScriptLogger, ScriptLogger::Slot01, ScriptLogger::Log, FormatBuffer, TraceUserImpl, g_traceEnabled20bcbc8, g_traceManager21a36e0, g_fmt199d9a8, vm, stackId, self, userName, message, severity, result, buf, size, fmt, manager: GUESS(low)
+// Adapted bodies: none in this file. The string helpers are credited in bsscript/BSFixedString_14b2c00.h.
 #pragma once
 #include <cstddef>
 #include <cstdint>
-
-// The pooled string handle, under its PDB spelling BSFixedString<char>. The destructor is inline: the
-// function releases the entry directly on the normal path, and the cleanup on the exception path goes
-// through the destructor's own out-of-line copy.
-template <class CharT>
-class BSFixedString {
-public:
-    BSFixedString(const BSFixedString& other);  // external
-    ~BSFixedString() { ReleaseEntry(); }
-
-    void         ReleaseEntry() noexcept;  // external
-    const CharT* c_str() const { return _data; }
-
-    const CharT* _data;
-};
-static_assert(sizeof(BSFixedString<char>) == 0x08, "BSFixedString size is 0x08");
-
-class ScriptLogger {
-public:
-    virtual ~ScriptLogger() = default;
-    virtual void Slot01();
-    virtual void Log(const char* message, std::uint32_t stackId, std::uint32_t severity);
-};
+#include "../../bsscript/BSFixedString_14b2c00.h"
+#include "ScriptLogger.h"
 
 // Formats a message into the provided fixed-size buffer. It is declared noexcept because the callers'
 // unwind tables record no state change at its call.

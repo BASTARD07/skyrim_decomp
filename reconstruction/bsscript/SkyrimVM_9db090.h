@@ -1,5 +1,5 @@
 // Source exposure: mixed (pinned image listing; community headers; CrashLogger PDB names; Fallout 4 sibling, named by the origin check only).
-// Code origin: original declaration view.
+// Code origin: declarations from the pinned image with the inline adaptation listed below.
 // Adapted bodies: SkyrimVM::SendAndRelayEvent is similar to CommonLibSSE-NG@b93280e src/RE/S/SkyrimVM.cpp (MIT).
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_141308a90.cpp:181 resembles TESObjectREFR::IncRefCount (found by the origin check on the finished unit; the body here was on main before; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_140d99110.cpp:436 resembles TESObjectREFR::DecRefCount (found by the origin check on the finished unit; the body here was on main before; nothing was adapted from it; CC0-1.0)
@@ -23,11 +23,11 @@
 // BSFixedString: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); declared and labelled in the included bscore/BSFixedString.h
 #pragma once
 
+#include "ScriptEventName.h"
 #include <cstdint>
 #include <intrin.h>
 
 #include "bscore/AutoMemContext.h"
-#include "../bscore/BSFixedString.h"
 
 using VMHandle = std::uint64_t;
 
@@ -74,22 +74,6 @@ struct TESActivateEvent
 {
     TESObjectREFR* objectActivated;  // 00
     TESObjectREFR* actionRef;         // 08
-};
-
-void ReportMissingEventName();
-
-// A script event name. A missing name is reported.
-class ScriptEventName :
-    public BSFixedString
-{
-public:
-    explicit ScriptEventName(const char* a_name) :
-        BSFixedString(a_name)
-    {
-        if (!a_name) {
-            ReportMissingEventName();
-        }
-    }
 };
 
 namespace BSScript

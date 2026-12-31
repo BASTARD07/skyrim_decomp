@@ -1,12 +1,11 @@
-// Source exposure: mixed (pinned image listing and labelled declarations; 2013 map names; sibling source f4_decomp, only named by the origin check).
-// Code origin: original reconstruction and declaration view.
-// Adapted bodies: BSSpinLock::Unlock has the branches of the community body; no other is known. The origin check reports AutoMemContext::AutoMemContext as similar to the sibling body cited below (CC0-1.0); the unit was drafted from the pinned image listing, and no reuse of that body is known.
-// Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_005e0000_o2.cpp:27019
+// Source exposure: mixed (pinned image listing and labelled declarations; 2013 map names; sibling source f4_decomp, only named by the origin check). Also includes the Fallout 3 allocation guard through bscore/AutoMemContext.h.
+// Code origin: declarations from the pinned image and labelled sources.
+// Adapted bodies: none in this file. The allocation guard is credited in bscore/AutoMemContext.h and the lock in bsscript/BSSpinLock_336600.h.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // SkyrimVM: EXE_RTTI
 // BSSpinLock, AutoMemContext, SkyrimVM::handlePolicy: CRASHLOGGER_PDB(59818@2026.10.24)
 // BSSpinLock::owningThread, BSSpinLock::lockCount, IObjectHandlePolicy, HandlePolicy, VMHandle, VMTypeID and BSFixedString: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// ScriptRegistryContext, g_memoryContext_tls_0x768, AutoMemContext::previous, ScopedSpinLock, unknown layout padding: GUESS(low)
+// ScriptRegistryContext, g_memoryContext_tls_0x768, ScopedSpinLock, unknown layout padding: GUESS(low)
 // HandleTable, capacity, freeCount, lastFree, sentinel, entries, objectHandlesLock, objectHandles, handleReferences: GUESS(low)
 // GetCurrentThreadId: OBSERVED
 // SkyrimVM::queuedOnUpdateEventLock, SkyrimVM::queuedOnUpdateEvents: CRASHLOGGER_PDB(59818@2026.10.24)
@@ -17,9 +16,6 @@
 // UpdateType, updateTime, timeToSendEvent: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // MemoryManager, allocation members and globals, BSTArrayNoIndex, BSTSmartPointer::ptr, BSTArrayHeapAllocator fields, ScriptWantsUpdate::refCount, FindUpdateItemWithHandleFunctor members, timing values: GUESS(low)
 // SkyrimVM::UpdateQueue, SkyrimVM::GetCurrentVMTime: GUESS(low)
-// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_14008c8d0.cpp:120 resembles AutoMemContext::AutoMemContext (found by the origin check after drafting; not opened while drafting; nothing was adapted from it; CC0-1.0)
-// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_140374670.cpp:13 resembles AutoMemContext::~AutoMemContext (found by the origin check after drafting; not opened while drafting; nothing was adapted from it; CC0-1.0)
-// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141ac0000_c_o2.cpp:484 resembles ScopedSpinLock::~ScopedSpinLock (found by the origin check after drafting; not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1406e0000_5_f4.cpp:467 resembles BSTSmartPointerIntrusiveRefCount::Acquire (found by the origin check after drafting; not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1406e0000_5_f4.cpp:473 resembles BSTSmartPointerIntrusiveRefCount::Release (found by the origin check after drafting; not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_1427448a0.cpp:166 resembles BSTSmartPointer::BSTSmartPointer (found by the origin check after drafting; not opened while drafting; nothing was adapted from it; CC0-1.0)
@@ -35,99 +31,25 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_14011b8c0.cpp:191 resembles Find (found by the origin check after drafting; not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1406f0000_d_o2.cpp:592 resembles BSTBinaryHeap::PushImpl (found by the origin check after drafting; not opened while drafting; nothing was adapted from it; CC0-1.0)
 // BSSpinLock::Unlock: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); same branches as the community body, as in bscore/BSSpinLock.h
+// IsHandleLoaded: SYMBOLS(tesv-2013-map); slot 02 in bsscript/IObjectHandlePolicy.h, also labelled IsHandleObjectAvailable in the registry units
+// AutoMemContext::AutoMemContext, AutoMemContext::~AutoMemContext: SIBLING(momusdigital/f3_decomp@f5bac1b5, CC0-1.0); through bscore/AutoMemContext.h
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
 #include <intrin.h>
 #include <new>
-#include "BSSpinLock_336600.h"
-
-class AutoMemContext
-{
-public:
-    explicit AutoMemContext(std::uint32_t context) :
-        previous(g_memoryContext_tls_0x768)
-    {
-        g_memoryContext_tls_0x768 = context;
-    }
-
-    ~AutoMemContext()
-    {
-        g_memoryContext_tls_0x768 = previous;
-    }
-
-private:
-    std::uint32_t previous;
-};
-
-class ScopedSpinLock
-{
-public:
-    explicit ScopedSpinLock(BSSpinLock& value) noexcept : lock(&value)
-    {
-        lock->Lock(0);
-    }
-
-    ~ScopedSpinLock()
-    {
-        // NOTE: original tests the pointer although it always has one.
-        if (lock) {
-            lock->Unlock();
-        }
-    }
-
-private:
-    BSSpinLock* lock;
-};
-
-using VMHandle = std::uint64_t;
-using VMTypeID = std::uint32_t;
-
-class BSFixedString;
-
-namespace BSScript
-{
-    class IObjectHandlePolicy
-    {
-    public:
-        virtual ~IObjectHandlePolicy();
-        virtual bool HandleIsType(VMTypeID typeID, VMHandle handle) const = 0;
-        virtual bool IsHandleObjectAvailable(VMHandle handle) const = 0;
-        virtual VMHandle EmptyHandle() const = 0;
-        virtual VMHandle GetHandleForObject(VMTypeID typeID, const void* object) const = 0;
-        virtual bool HasParent(VMHandle handle) const = 0;
-        virtual VMHandle GetParentHandle(VMHandle handle) const = 0;
-        virtual VMHandle GetHandleScriptsMovedFrom(VMHandle handle) const = 0;
-        virtual void* GetObjectForHandle(VMTypeID typeID, VMHandle handle) const = 0;
-        virtual void PersistHandle(VMHandle handle) = 0;
-        virtual void ReleaseHandle(VMHandle handle) = 0;
-        virtual void ConvertHandleToString(VMHandle handle, BSFixedString& result) const = 0;
-    };
-}
+#include "ScopedSpinLock.h"
+#include "IObjectHandlePolicy.h"
 
 namespace SkyrimScript
 {
-    // A hash table; what its entries hold is not known.
-    struct HandleTable
-    {
-        std::uint64_t unknown00;  // 00
-        std::uint32_t unknown08;  // 08
-        std::uint32_t capacity;   // 0C
-        std::uint32_t freeCount;  // 10
-        std::uint32_t lastFree;   // 14
-        const void* sentinel;     // 18
-        std::uint64_t unknown20;  // 20
-        void* entries;            // 28
-    };
-    static_assert(sizeof(HandleTable) == 0x30, "HandleTable size");
-
     class HandlePolicy : public BSScript::IObjectHandlePolicy
     {
     public:
         ~HandlePolicy() override;
         bool HandleIsType(VMTypeID typeID, VMHandle handle) const override;
-        bool IsHandleObjectAvailable(VMHandle handle) const override;
+        bool IsHandleLoaded(VMHandle handle) const override;  // 02
         VMHandle EmptyHandle() const override;
         VMHandle GetHandleForObject(VMTypeID typeID, const void* object) const override;
         bool HasParent(VMHandle handle) const override;

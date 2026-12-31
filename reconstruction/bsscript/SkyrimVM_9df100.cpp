@@ -1,7 +1,7 @@
 // Source exposure: mixed (pinned image listing, CrashLogger PDB names and community declarations).
-// Code origin: original reconstruction; names as labelled in the header.
+// Code origin: original function body; names as labelled in the header.
 // 0x9df100 SkyrimVM::ProcessEvent
-// Adapted bodies: none
+// Adapted bodies: none in this file. The header credits its inline helpers.
 #include "SkyrimVM_9df100.h"
 
 std::uint32_t SkyrimVM::ProcessEvent(const TESSellEvent* a_event, BSTEventSource<TESSellEvent>*)

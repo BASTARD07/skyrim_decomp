@@ -1,18 +1,12 @@
 // Source exposure: mixed (the pinned image listing; CrashLogger PDB names).
 // Code origin: original reconstruction from the pinned image listing; names as labelled below
 // SetINIInt: CRASHLOGGER_PDB(59818@2026.10.24); papyrus::utility::SetINIInt
-// ScriptLogger, ScriptLogger: :Slot01, ScriptLogger::Log, IniSetting, IniSetting::intValue, IniSetting::name, FindIniSetting, GetSettingType, FormatBuffer, g_msgWrongType19b24f8, g_msgNotFound19b24b8, vm, stackId, self, settingName, value, name, buf, size, fmt, message, severity, unk00, unk0C: GUESS(low)
+// ScriptLogger, ScriptLogger::Slot01, ScriptLogger::Log, IniSetting, IniSetting::intValue, IniSetting::name, FindIniSetting, GetSettingType, FormatBuffer, g_msgWrongType19b24f8, g_msgNotFound19b24b8, vm, stackId, self, settingName, value, name, buf, size, fmt, message, severity, unk00, unk0C: GUESS(low)
 // Adapted bodies: none
 #pragma once
 #include <cstddef>
 #include <cstdint>
-
-class ScriptLogger {
-public:
-    virtual ~ScriptLogger() = default;
-    virtual void Slot01();
-    virtual void Log(const char* message, std::uint32_t stackId, std::uint32_t severity);
-};
+#include "ScriptLogger.h"
 
 struct IniSetting {
     std::uint8_t unk00[0x08];

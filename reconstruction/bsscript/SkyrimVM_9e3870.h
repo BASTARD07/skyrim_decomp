@@ -1,7 +1,8 @@
 // Source exposure: mixed (the pinned image, community declarations, RTTI, CrashLogger PDB names, the 2013 symbol map and sibling sources).
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Code origin: original declaration view from the pinned image and labelled sources.
-// Adapted bodies: The AutoMemContext constructor and destructor come from gamebryo/nimain/AutoMemContext_9e3870.h. It credits the Fallout 3 sibling for both.
+// Adapted bodies: none in this file. The AutoMemContext constructor and destructor are credited in gamebryo/nimain/AutoMemContext_9e3870.h.
+// AutoMemContext::AutoMemContext, AutoMemContext::~AutoMemContext: SIBLING(momusdigital/f3_decomp@f5bac1b5, CC0-1.0); through gamebryo/nimain/AutoMemContext_9e3870.h
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_005e0000_o2.cpp:27019
 // SkyrimVM, impl, handlePolicy, queuedLOSEventChecks, currentLOSEventCheckIndex, GameScript::DetectionLOSToTarget, LOSEventArguments: CRASHLOGGER_PDB(59818@2026.10.24)
 // BSTArray, BSTArrayBase, BSTArrayHeapAllocator, BSTArrayBase::MoveItems, BSTArrayBase::QSize, BSTArrayBase::QEmpty, BSTArray::RemoveFast, BSTArray::DestructItems: SYMBOLS(tesv-2013-map); BSTArray::MoveItems and their parameter lists
@@ -18,6 +19,7 @@
 // Actor: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) EXE_RTTI; through skyrim_shared/actors/Actor_6d32c0.h
 #pragma once
 
+#include "ScriptEventName.h"
 #include "../skyrim_shared/actors/Actor_6d32c0.h"
 
 #include <cstddef>
@@ -92,32 +94,6 @@ private:
     }
 
     LOSDataEvent* event;
-};
-
-class BSFixedString
-{
-public:
-    explicit BSFixedString(const char* a_text);
-    ~BSFixedString();
-
-private:
-    const char* entry;  // 00
-};
-
-void ReportMissingEventName();
-
-// A script event name. The missing-name check is folded away when the name is a literal.
-class ScriptEventName :
-    public BSFixedString
-{
-public:
-    explicit ScriptEventName(const char* a_name) :
-        BSFixedString(a_name)
-    {
-        if (!a_name) {
-            ReportMissingEventName();
-        }
-    }
 };
 
 class LOSEventArguments;

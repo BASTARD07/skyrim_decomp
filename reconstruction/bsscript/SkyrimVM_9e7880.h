@@ -9,33 +9,8 @@
 // SleepStartDispatcher, ScriptVM, ScriptEventName, ReportMissingEventName, MemoryContextGuard, g_memoryContext_tls_0x768, entry: GUESS(low)
 #pragma once
 
+#include "ScriptEventName.h"
 #include <cstdint>
-
-class BSFixedString
-{
-public:
-    explicit BSFixedString(const char* a_text);
-    ~BSFixedString();
-
-private:
-    const char* entry;  // 00
-};
-
-void ReportMissingEventName();
-
-// A script event name. The missing-name check is folded away when the name is a literal.
-class ScriptEventName :
-    public BSFixedString
-{
-public:
-    explicit ScriptEventName(const char* a_name) :
-        BSFixedString(a_name)
-    {
-        if (!a_name) {
-            ReportMissingEventName();
-        }
-    }
-};
 
 class SleepStartDispatcher;
 class ScriptVM

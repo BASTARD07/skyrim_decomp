@@ -1,8 +1,8 @@
 // Source exposure: mixed (pinned image listing and labelled declarations).
-// Code origin: original reconstruction from the pinned image.
+// Code origin: original function body from the pinned image.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // 0x9d9990 SkyrimVM::UnregisterForUpdateGameTime
-// Adapted bodies: none
+// Adapted bodies: none in this file. The header credits the included allocation and lock helpers.
 #include "SkyrimVM_9d9990.h"
 
 void SkyrimVM::UnregisterForUpdateGameTime(VMHandle handle)
