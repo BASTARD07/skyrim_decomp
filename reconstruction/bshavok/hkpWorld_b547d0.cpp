@@ -3,6 +3,7 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Recipe: reconstruction/recipes/msvc-19.00.23918-o2-fpfast-noeh-root-includes.json
 // 0xb547d0 hkpWorld_b547d0::getCinfo
+// CI hash: 0xb547d0 ?getCinfo@hkpWorld_b547d0@@QEBAXPEAVhkpWorldCinfo@@@Z
 // Adapted bodies: none in this file; the included headers name their own
 #include "hkpWorld_b547d0.h"
 

@@ -3,11 +3,11 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // hkpWorld_b547d0, hkpSimulation_b547d0, hkpTreeWorldManager_b547d0, hkpProcessCollisionInput_b547d0, hkpCollisionDispatcher_b547d0, hkpBroadPhaseBorder_b547d0: STANDIN CRASHLOGGER_PDB(59818@2026.10.24); the classes without the suffix, declared again because no merged view has the members that the settings are read from
 // simulation, gravity, memoryWatchDog, kdTreeManager, autoUpdateTree, collisionInput, collisionFilter, collisionDispatcher, convexListFilter, processActionsInSingleThread, allowIntegrationOfIslandsWithoutConstraintsInASeparateJob, minDesiredIslandSize, wantSimulationIslands, useHybridBroadphase, snapCollisionToConvexEdgeThreshold, snapCollisionToConcaveEdgeThreshold, enableToiWeldRejection, wantDeactivation, shouldActivateOnRigidBodyTransformChange, deactivationReferenceDistance, toiCollisionResponseRotateNormal, maxSectorsPerMidphaseCollideTask, maxSectorsPerNarrowphaseCollideTask, processToisMultithreaded, maxEntriesPerToiMidphaseCollideTask, maxEntriesPerToiNarrowphaseCollideTask, maxNumToiCollisionPairsSinglethreaded, simulationType, numToisTillAllowedPenetrationSimplifiedToi, numToisTillAllowedPenetrationToi, numToisTillAllowedPenetrationToiHigher, numToisTillAllowedPenetrationToiForced, broadPhaseBorder, solverInfo, broadPhaseExtents, broadPhaseNumMarkers, sizeOfToiEventQueue, broadPhaseQuerySize, broadPhaseUpdateSize, contactPointGeneration: CRASHLOGGER_PDB(59818@2026.10.24)
-// tolerance, config, iterativeLinearCastEarlyOutDistance, iterativeLinearCastMaxIterations, enableDeprecatedWelding, allowToSkipConfirmedCallbacks, expectedMaxLinearVelocity, expectedMinPsiDeltaTime, type, postponeAndSortCallbacks, frameMarkerPsiSnap: CRASHLOGGER_PDB(59818@2026.10.24)
-// hkpCollisionAgentConfig_b547d0: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); hkpCollisionAgentConfig there
+// tolerance, config, enableDeprecatedWelding, allowToSkipConfirmedCallbacks, expectedMaxLinearVelocity, expectedMinPsiDeltaTime, type, postponeAndSortCallbacks, frameMarkerPsiSnap: CRASHLOGGER_PDB(59818@2026.10.24)
+// hkpCollisionAgentConfig_b547d0: STANDIN GUESS(low); named after the hkpCollisionAgentConfig that the merged hkpWorld_b59d80.h declares without members
 // hkpWorldCinfo, hkpWorldExtension, getCinfo, findWorldExtension: from the included headers, labelled there; hkpSolverInfo from hkpSolverInfo_10d9d10.h
 // unk018, unk030, unk080, unk0A0, unk0E8, unk128, unk18C, unk298, unk10, unk14, unk18, unk30, a_cinfo, a_id: GUESS(low)
-// kKdTree, kMultipleTree, kNoBorderAction: GUESS(low); named after the settings they are compared with or stored in
+// iterativeLinearCastEarlyOutDistance, iterativeLinearCastMaxIterations, kKdTree, kMultipleTree, kNoBorderAction: GUESS(low); named after the settings they are compared with or stored in
 #pragma once
 
 #include <cstddef>

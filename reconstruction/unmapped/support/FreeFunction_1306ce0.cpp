@@ -4,6 +4,7 @@
 // Adapted bodies: LogLanguageChange1306ce0, from WarnNoCallback13a56d0 (unmapped/support/BatchOperation_13a56d0.h).
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-gs.json
 // 0x1306ce0 NotificationPlayer1306ce0::SetLanguage
+// CI hash: 0x1306ce0 ?SetLanguage@NotificationPlayer1306ce0@@QEAAXI@Z
 // The names are as labelled in the header.
 #include "FreeFunction_1306ce0.h"
 

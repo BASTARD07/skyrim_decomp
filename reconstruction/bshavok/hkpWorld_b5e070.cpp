@@ -3,6 +3,7 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Recipe: reconstruction/recipes/msvc-19.00.23918-o2-noeh-root-includes.json
 // 0xb5e070 hkpWorld::Functionb5e070
+// CI hash: 0xb5e070 ?Functionb5e070@hkpWorld@@QEAAXPEAVhkpEntity@@@Z
 // Adapted bodies: the hkLocalArray constructor and destructor and their helpers follow the header.
 #include "hkpWorld_b5e070.h"
 

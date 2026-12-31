@@ -1,9 +1,9 @@
 // Source exposure: mixed (the pinned image listing and its run-time type information; through the included headers, the sources named there, with sibling decompilation code).
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// hkAabbUint32, min, expansionMin, expansionShift, max, expansionMax: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN; declared in full because the included headers only name the class
+// hkAabbUint32, min, expansionMin, expansionShift, max, expansionMax, shapeKeyByte: CRASHLOGGER_PDB(59818@2026.10.24) STANDIN; declared in full because the included headers only name the class
 // CollideEntities: GUESS(low); the name that the merged hkpCollidableMediator_1160c70.h gives the callee
-// hkpUpdateEntityBroadPhaseOperation, kType, entity, HasValidBox, ExpandBox, a_volume, a_box, unk1F, a_input, a_entities, a_numEntities: GUESS(low)
+// hkpUpdateEntityBroadPhaseOperation, kType, entity, HasValidBox, ExpandBox, a_volume, a_box, a_input, a_entities, a_numEntities: GUESS(low)
 #pragma once
 
 #include <cstddef>
@@ -20,7 +20,7 @@ struct hkAabbUint32
     std::uint8_t  expansionShift;   // 0F
     std::uint32_t max[3];           // 10
     std::uint8_t  expansionMax[3];  // 1C
-    std::uint8_t  unk1F;            // 1F
+    std::uint8_t  shapeKeyByte;     // 1F
 };
 static_assert(sizeof(hkAabbUint32) == 0x20, "hkAabbUint32 size");
 

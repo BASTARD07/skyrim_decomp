@@ -3,6 +3,7 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Recipe: reconstruction/recipes/msvc-19.00.23918-o2-noeh-root-includes.json
 // 0xb57710 hkpWorld::UpdateFilterOnPhantom
+// CI hash: 0xb57710 ?UpdateFilterOnPhantom@hkpWorld@@QEAAXPEAVhkpPhantom@@W4FilterUpdateMode@1@@Z
 // Adapted bodies: the timer helpers and the array helpers follow the headers.
 #include "hkpWorld_b57710.h"
 
