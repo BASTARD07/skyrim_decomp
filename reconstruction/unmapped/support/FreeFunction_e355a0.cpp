@@ -23,7 +23,8 @@ void SetParagraphDisplay_e355a0(void*, StyledParagraphse36170* a_paragraphs, con
     }
 
     const StyleTexte35bf0 value(token);
-    ParagraphDisplay_e355a0 display{};
+    // Each word that the style knows has its own branch; any other word leaves the default.
+    ParagraphDisplay_e355a0 display = ParagraphDisplay_e355a0::kInline;
     if (value.EqualsIgnoringCase(g_text1a3ecf4)) {
         display = ParagraphDisplay_e355a0::kInline;
     } else if (value.EqualsIgnoringCase(g_text1a3ecfc)) {

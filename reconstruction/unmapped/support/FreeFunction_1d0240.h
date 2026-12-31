@@ -8,7 +8,7 @@
 // TempIDIterator_1d0240: GUESS(low) STANDIN
 // Iterator: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); through bscore/BSTScatterTable436e90.h
 // TESFile, TempIDMap1cf4c0, TempIDTable1cf4c0, kFileContext, kTempIDOwner, recordFlags, pOwnedTempIDMap, iOwnerFileCount: from skyrim_shared/forms/TESFile_1cf4c0.h, labelled there
-// AutoMemContext: SIBLING(momusdigital/f3_decomp@f5bac1b5, CC0-1.0); from bscore/AutoMemContext.h
+// AutoMemContext: from bscore/AutoMemContext.h, labelled there
 // HashKey: from bscore/BSTHashMap4b6800.h, labelled there
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1412f0000_3_f4.cpp:544
 // FormID, ScatterEntry1e3350, pTable, pSentinel, uiSize, uiFree, pNext, key, value: from skyrim_shared/forms/TESForm_1e3350.h, labelled there
@@ -24,8 +24,10 @@ using TempIDEntry_1d0240 = ScatterEntry1e3350<FormID, TESFile*>;
 // A cursor over the occupied slots of the file ownership map.
 struct TempIDIterator_1d0240
 {
+    // Starts at a slot; the limit is the end of the slots.
     TempIDIterator_1d0240(TempIDEntry_1d0240* current, TempIDEntry_1d0240* limit) : entry(current), end(limit) {}
 
+    // Returns the first occupied slot from here on, or the limit.
     static TempIDEntry_1d0240* FirstUsed(TempIDEntry_1d0240* current, TempIDEntry_1d0240* limit)
     {
         bool found = false;
@@ -39,6 +41,7 @@ struct TempIDIterator_1d0240
         return current;
     }
 
+    // A cursor at the first occupied slot of the table.
     static TempIDIterator_1d0240 Begin(const TempIDTable1cf4c0& table)
     {
         TempIDIterator_1d0240 first{ nullptr, nullptr };
@@ -51,6 +54,7 @@ struct TempIDIterator_1d0240
         return first;
     }
 
+    // The end of the slots; null for a table without storage.
     static TempIDEntry_1d0240* End(const TempIDTable1cf4c0& table)
     {
         return table.pTable ? table.pTable + table.uiSize : nullptr;
@@ -66,6 +70,7 @@ struct TempIDIterator_1d0240
         return owner;
     }
 
+    // Moves on to the next occupied slot.
     TempIDIterator_1d0240& operator++()
     {
         do {
