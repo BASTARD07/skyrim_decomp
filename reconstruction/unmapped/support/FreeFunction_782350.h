@@ -1,36 +1,24 @@
-// Source exposure: mixed (community declarations, project sources, pinned image listing).
+// Source exposure: mixed (community declarations, project sources, pinned image listing, RTTI).
 // Code origin: new partial views following skyrim/ai/ProcessLists_782700.h and skyrim/ai/Crime.h.
 // Draft: published near miss drafts/sse-steam-1-7-104/782350.cpp of this project, finished here
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// ProcessLists, ProcessLists::globalCrimes, Crime, Crime::crimeFaction, TESFaction, TESForm, TESForm::formType, TESObjectREFR, Actor: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN
-// Crime::criminal, Crime::victim, unk08, unk1B, unk00, unk10: GUESS(low)
-// ProcessLists::HasOtherViolentCrime, g_processLists219e570, TESFaction::SetPlayerEnemy, Actor::SetAngryWithPlayerFlag: GUESS(low)
-// a_lists, a_criminal, a_faction, a_exclude, a_enemy, a_angry, Function782350, CrimeList, kCrimeTypeCount, kActorCharacter, ActorRefPtr, VictimRefPtr: GUESS(low)
+// ProcessLists, ProcessLists::globalCrimes, Crime, Crime::crimeFaction, TESFaction: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN
+// Crime::criminal, Crime::victim, unk00, unk10: GUESS(low)
+// ProcessLists::HasOtherViolentCrime, g_processLists219e570, TESFaction::SetPlayerEnemy: GUESS(low)
+// a_lists, a_criminal, a_faction, a_exclude, a_enemy, Function782350, CrimeList, kCrimeTypeCount, ActorRefPtr, VictimRefPtr: GUESS(low)
 // BSPointerHandle, BSHandleRefObject, BSPointerHandleManagerInterface, BSPointerHandleSmartPointer, BSSimpleList, MemoryManager: from the shared headers below
+// TESForm, TESForm::formType, FormType: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through skyrim_shared/forms/TESForm.h
+// TESObjectREFR: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) EXE_RTTI; through skyrim_shared/refs/TESObjectREFR_2e6f30.h
+// Actor::SetAngryWithPlayerFlag: GUESS(low); through skyrim_shared/actors/Actor_6d32c0.h
+// Actor: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) EXE_RTTI; through skyrim_shared/actors/Actor_6d32c0.h
+// FormType::ActorCharacter: from skyrim_shared/forms/TESForm.h, labelled there
 #pragma once
 
+#include "../../skyrim_shared/actors/Actor_6d32c0.h"
+
 #include "bscore/BSSimpleList_3f31b0.h"
-#include "skyrim_shared/refs/BSPointerHandleLookup.h"
 
-class TESForm
-{
-public:
-    static constexpr std::uint8_t kActorCharacter = 0x3E;
-
-    virtual ~TESForm();
-    std::uint8_t unk08[0x12];
-    std::uint8_t formType;
-    std::uint8_t unk1B[5];
-};
 static_assert(sizeof(TESForm) == 0x20, "TESForm size");
-
-class TESObjectREFR : public TESForm, public BSHandleRefObject {};
-
-class Actor : public TESObjectREFR
-{
-public:
-    void SetAngryWithPlayerFlag(bool a_angry);  // 0x6864b0
-};
 
 class TESFaction
 {
@@ -38,8 +26,9 @@ public:
     void SetPlayerEnemy(bool a_enemy);  // 0x3b4b40
 };
 
-struct Crime
+class Crime
 {
+public:
     std::uint8_t unk00[8];
     BSPointerHandle<TESObjectREFR> victim;
     BSPointerHandle<Actor> criminal;

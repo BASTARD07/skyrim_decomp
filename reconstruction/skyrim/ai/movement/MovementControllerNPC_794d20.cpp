@@ -24,9 +24,9 @@ MovementControllerNPC::MovementControllerNPC(std::uint32_t a_formID) :
     unk1CA(false),
     unk1CB(false)
 {
-    TESForm* form = TESForm::LookupByID(a_formID);
+    TESForm* form = TESForm::LookupFormById(a_formID);
     Actor* found = nullptr;
-    if (form && form->formType == kActorCharacter) {
+    if (form && form->formType == FormType::ActorCharacter) {
         found = static_cast<Actor*>(form);
     }
     actor = found;

@@ -1,25 +1,25 @@
-// Source exposure: mixed (the public Fallout 4 sibling decompilation; community declarations; CrashLogger PDB names; the pinned image listing).
+// Source exposure: mixed (the public Fallout 4 sibling decompilation; community declarations; CrashLogger PDB names; the pinned image listing, RTTI).
 // Code origin: MagicCaster::CastSpell is adapted from the Fallout 4 decompilation; offsets, slots, sizes and constants are read from the pinned image listing
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140c60000_3_o2.cpp:228
 // Adapted bodies: MagicCaster::CastSpell from momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140c60000_3_o2.cpp (CC0-1.0)
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// MagicItem::CalculateCost, Actor::GetIsDualCasting, Actor::IsInActiveCombat, MagicCaster::SetCurrentSpell, BGSStoryEventManager::AddEvent_Impl: CRASHLOGGER_PDB(59818@2026.10.24)
-// MagicCaster, MagicCaster::RequestCastImpl, MagicCaster::GetCasterAsActor, MagicCaster::GetIsDualCasting, MagicCaster::SetDualCasting, MagicCaster::desiredTarget, MagicCaster::currentSpell, MagicCaster::state, MagicCaster::castingTimer, MagicCaster::currentSpellCost, MagicCaster::State, MagicItem, Actor, Actor::GetCurrentLocation, ActorValueOwner, BGSLocation, TESObjectREFR, BGSStoryEventManager, BGSStoryEventManager::AddEvent, BGSStoryEventManager::GetSingleton: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); only the parts used here are declared
+// MagicItem::CalculateCost, MagicCaster::SetCurrentSpell, BGSStoryEventManager::AddEvent_Impl: CRASHLOGGER_PDB(59818@2026.10.24)
+// MagicCaster, MagicCaster::RequestCastImpl, MagicCaster::GetCasterAsActor, MagicCaster::GetIsDualCasting, MagicCaster::SetDualCasting, MagicCaster::desiredTarget, MagicCaster::currentSpell, MagicCaster::state, MagicCaster::castingTimer, MagicCaster::currentSpellCost, MagicCaster::State, MagicItem, ActorValueOwner, BGSLocation, BGSStoryEventManager, BGSStoryEventManager::AddEvent, BGSStoryEventManager::GetSingleton: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // MagicCaster::CastSpell, BGSCastMagicEvent: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // MagicCaster::State::kStart, MagicCaster::State::kDisabled, MagicCaster::State::kBusy: GUESS(low); STATE_START, STATE_DISABLED and STATE_BUSY in the Fallout 4 body, kUnk01, kUnk07 and kUnk08 in CommonLibSSE-NG
 // MagicItem::Function151330: name from the merged unit that holds the function
-// CastPermanentMagicFunctor and its members, CastPermanentMagic, BGSCastMagicEvent::GetIndex, BGSCastMagicEvent::casterHandle, BGSCastMagicEvent::targetHandle, BGSCastMagicEvent::location, BGSCastMagicEvent::spell, CalcDualCastCost_4221c0, MagicCaster::SetDesiredTarget_5cd270, Actor::GetValueOwner, Actor::valueOwner, g_castMagicEventIndex_20b3ad4, Slot00 to Slot15, unk00, unk08, unk12_2: GUESS(low); local names after what the code does
+// CastPermanentMagicFunctor and its members, CastPermanentMagic, BGSCastMagicEvent::GetIndex, BGSCastMagicEvent::casterHandle, BGSCastMagicEvent::targetHandle, BGSCastMagicEvent::location, BGSCastMagicEvent::spell, CalcDualCastCost_4221c0, MagicCaster::SetDesiredTarget_5cd270, g_castMagicEventIndex_20b3ad4, Slot00 to Slot15, unk00, unk08, unk12_2: GUESS(low); local names after what the code does
 // Community source: BGSStoryEventManager::AddEvent adapted from CharmedBaryon/CommonLibSSE-NG@b93280e include/RE/B/BGSStoryEventManager.h:26 (the template over AddEvent_Impl; MIT, licence notice as in the SPDX line)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1403c0000_3_f4.cpp:1096 resembles BGSStoryEventManager::AddEvent (found by the origin check after drafting; not opened while drafting; nothing was adapted from it; CC0-1.0)
+// Actor::GetIsDualCasting, Actor::IsInActiveCombat: CRASHLOGGER_PDB(59818@2026.10.24); through skyrim_shared/actors/Actor_6d32c0.h
+// TESObjectREFR::GetCurrentLocation, TESObjectREFR: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through skyrim_shared/refs/TESObjectREFR_2e6f30.h
+// Actor: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) EXE_RTTI; through skyrim_shared/actors/Actor_6d32c0.h
 #pragma once
+
+#include "../../skyrim_shared/actors/Actor_6d32c0.h"
 
 #include <cstddef>
 #include <cstdint>
-
-class Actor;
-class BGSLocation;
-class MagicCaster;
-class TESObjectREFR;
 
 class MagicItem
 {
@@ -27,22 +27,6 @@ public:
     float CalculateCost(Actor* a_caster) const;  // callee at 0x151780, declared only
     bool  Function151330() const;               // callee at 0x151330, declared only; tells whether the game forbids the spell for now
 };
-
-class ActorValueOwner;
-
-class Actor
-{
-public:
-    bool         GetIsDualCasting() const;    // callee at 0x6d6b30, declared only
-    bool         IsInActiveCombat() const;    // callee at 0x6c9870, declared only
-    BGSLocation* GetCurrentLocation() const;  // callee at 0x2f3b70, declared only; a member of the base class TESObjectREFR
-
-    const ActorValueOwner* GetValueOwner() const { return reinterpret_cast<const ActorValueOwner*>(&valueOwner); }
-
-    std::uint8_t unk00[0xB8];  // 00
-    std::uint64_t valueOwner;   // B8, the base class ActorValueOwner starts here
-};
-static_assert(offsetof(Actor, valueOwner) == 0xB8, "Actor::valueOwner offset");
 
 float CalcDualCastCost_4221c0(const ActorValueOwner* a_caster, float a_cost);  // callee at 0x4221c0, declared only
 

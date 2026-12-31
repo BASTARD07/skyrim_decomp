@@ -1,12 +1,15 @@
-// Source exposure: mixed (the listing of the pinned image; names from the sibling declarations used by the adapted body).
+// Source exposure: mixed (the listing of the pinned image; names from the sibling declarations used by the adapted body, community declarations, RTTI).
 // Code origin: member names and the stream interface adapted from the sibling; offsets and slots read from the listing
 // SPDX-License-Identifier: CC0-1.0
 // Sibling source: fo4-private@1b765c70 src/Game/AI/Movement/MovementPlannerAgentWarp.cpp:110
 // MovementPlannerAgentWarp, MovementPlannerAgentWarp::SaveGame: EXE_RTTI SIBLING(fo4-private@1b765c70, author-permission)
 // MovementPlannerAgentWarp::LastFailureLocation, WarpLocation, fWarpTimer, pActor, eState, uiPathFailureCount, BSPathingLocation, BSPathingLocation::Write, BSPathingStreamWrite, BSPathingStreamWrite::DoWrite, BSPathingStreamWrite::DoWriteNumericID: SIBLING(fo4-private@1b765c70, author-permission)
-// Actor, Actor::iFormID: STANDIN SIBLING(fo4-private@1b765c70, author-permission); only the form id member is modelled
 // BSPathingStreamWrite::DoWrite(unsigned short), BSPathingStreamWrite::DoWrite(unsigned char), BSPathingStreamWrite::unk05, unk06, unk07, unk08, unk09, unk10: GUESS(low); slot placeholders
+// Actor: STANDIN SIBLING(fo4-private@1b765c70, author-permission); the name this unit was drafted with; declared in the included skyrim_shared/actors/Actor_6d32c0.h, which names its own source
+// TESForm::formID: from skyrim_shared/forms/TESForm.h, labelled there
 #pragma once
+
+#include "../../../skyrim_shared/actors/Actor_6d32c0.h"
 
 class BSPathingStreamWrite
 {
@@ -31,13 +34,6 @@ public:
     void Write(BSPathingStreamWrite& a_stream) const;  // bound: 0x11b8320
 
     unsigned char unk00[0x30];  // 00
-};
-
-class Actor
-{
-public:
-    unsigned char unk00[0x14];  // 00
-    unsigned int iFormID;       // 14
 };
 
 class MovementPlannerAgentWarp

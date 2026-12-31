@@ -14,7 +14,7 @@ bool IsOnFlyingMount332d70(TESObjectREFR* a_ref, void*, void*, double& a_result)
     a_result = 0.0;
     Actor* actor = nullptr;
     if (a_ref) {
-        actor = (a_ref->formType == 0x3E) ? static_cast<Actor*>(a_ref) : nullptr;
+        actor = (a_ref->formType == FormType::ActorCharacter) ? static_cast<Actor*>(a_ref) : nullptr;
     }
 
     double value = 0.0;
