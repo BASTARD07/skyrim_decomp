@@ -24,6 +24,7 @@ struct MusicTypeQueue_11b5140
 {
     List6b7650<BSIMusicType*, BSTArrayHeapAllocator> entries;
 
+    // Tells whether left plays after right; an empty place is below every type.
     static bool IsBelow(BSIMusicType* const& left, BSIMusicType* const& right)
     {
         return !left || (right && left->priority > right->priority);

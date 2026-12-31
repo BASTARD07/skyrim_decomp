@@ -27,6 +27,7 @@ void ClearRows_139b980(RowArray_139be60& list);  // external: 0x139b980
 
 template <>
 Item139b980* MoveItems139bae0<Item139b980>(Item139b980* first, Item139b980* last, Item139b980* destination);  // external: 0x138ee20
+// Destroys a run of rows in the heap block, one by one.
 template <>
 inline void HeapItems139bae0<Item139b980>::DestroyRange(Item139b980* item, Item139b980* end)
 {

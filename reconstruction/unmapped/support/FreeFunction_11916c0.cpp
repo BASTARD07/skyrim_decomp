@@ -7,6 +7,7 @@
 #include "FreeFunction_11916c0.h"
 
 namespace {
+// The header of the block that starts here.
 inline FreeBlock11920a0* HeaderAt(std::uint8_t* a_node)
 {
     return reinterpret_cast<FreeBlock11920a0*>(a_node);
@@ -38,11 +39,13 @@ inline std::uint64_t CountBefore(std::uint8_t* a_node)
     return count;
 }
 
+// The block in front of this one.
 inline std::uint8_t* PreviousNode(std::uint8_t* a_node, std::uint64_t a_shift)
 {
     return a_node - (CountBefore(a_node) << a_shift);
 }
 
+// The block behind this one.
 inline std::uint8_t* NextNode(std::uint8_t* a_node, std::uint64_t a_shift)
 {
     return a_node + (CountAt(a_node) << a_shift);

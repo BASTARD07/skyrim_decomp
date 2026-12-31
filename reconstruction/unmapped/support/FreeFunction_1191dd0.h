@@ -33,6 +33,7 @@ struct AlignedListBin_1191dd0
         return nullptr;
     }
 
+    // Takes a node out of its ring.
     static void Unlink(Function1191120Node* a_node)
     {
         a_node->prev->next = a_node->next;
