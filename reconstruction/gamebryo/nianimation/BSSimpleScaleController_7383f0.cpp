@@ -6,7 +6,7 @@
 // 0x7383f0 BSSimpleScaleController::BSSimpleScaleController
 #include "BSSimpleScaleController_7383f0.h"
 
-// The controller starts active (bit 0 set) with the cycle-type bit cleared and every scale value zero.
+// A new controller has bit 0 set, the active flag (bit 3) cleared and every scale value zero.
 BSSimpleScaleController::BSSimpleScaleController()
     : NiTimeController(), fStartScale(0.0f), fEndScale(0.0f), fEndTime(0.0f)
 {
