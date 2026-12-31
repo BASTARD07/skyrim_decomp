@@ -2,10 +2,13 @@
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
 // Function10c0e0, Helper_15a97f2, Function110140, Helper_15a9804, Function110a20, Helper_110680, Function114100, Helper_113b70, Function1194b0, Helper_15e7980, Function119a70, Function120d90, Helper_cf3100, Function120da0, Function120db0, Function1243a0, Helper_124040, Function128640, Helper_1283a0, Function12ae70, Helper_15e45a0, Function12ddb0, Function132690, Helper_15a98ee, Function132720, Helper_15f3690, Function134be0, Helper_134020, Function13b880, Helper_15a6fa8, Function13d990, Function13e460, Function141ac0, Helper_141db0, Function1452b0, Function1cbd50, Helper_1cf4c0, Function1f3d60, Helper_1f3eb0, Function3e1b00, Helper_4a6810, Function4bb680, Helper_4bfb90, Function4bb690, Helper_4bfc60, Function4c86c0, Helper_11f0a70, Function55fe70, Helper_86d900, Function583e70, Helper_10d6a0, Function597d40, Helper_597520, Function5983b0, Helper_597d50, Function598df0, Helper_5985d0, Function5f6f30, Helper_5f6c50, Function60ee40, Helper_ec1d30, Function649010, Helper_64a4f0, Function65de30, Helper_65de40, Function6a1ff0, Helper_1e5860, Function85f7f0, Helper_85f800, Function89b990, Helper_89b9a0, Function89bab0, Helper_89bac0, Helper_8c1080, Helper_8e7090, Helper_9f1dc0, Helper_57f8e0, Helper_a805c0, Helper_a80e40, Helper_a7dc60, Helper_a7dbf0, Helper_a9abb0, Helper_a9acb0, Helper_bd6920, Helper_bd6860, Function8c1070, Function8e7080, Function9e26a0, Functiona6aab0, Functiona80c40, Functiona80c50, Functiona83e40, Functiona86c00, Functiona9aba0, Functiona9aca0, Functionbd3330, Functionbd3340: GUESS(low) STANDIN; clean-room names for forwarding thunks with callee-matched signatures
+// MarketplaceEvent, make_EventHandlerEnabler: from skyrim/interface/MarketplaceEvent_15e4130.h, labelled there
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
+
+#include "../../skyrim/interface/MarketplaceEvent_15e4130.h"
 
 void* Helper_15a97f2(void* a_dst, const void* a_src, std::size_t a_count);  // callee at 0x15a97f2
 int Helper_15a9804(const void* a_lhs, const void* a_rhs, std::size_t a_count);  // callee at 0x15a9804
@@ -15,7 +18,12 @@ void Helper_15e7980(void* a_self);  // callee at 0x15e7980
 void Helper_cf3100(void* a_self);  // callee at 0xcf3100
 void Helper_124040(void* a_allocator);  // callee at 0x124040
 void Helper_1283a0(void* a_self);  // callee at 0x1283a0
-void Helper_15e45a0(void* a_self);  // callee at 0x15e45a0
+// Destroy the event enabler passed to the untyped callback.
+inline void Helper_15e45a0(void* a_self)
+{
+    static_cast<MarketplaceEvent::make_EventHandlerEnabler*>(a_self)->~make_EventHandlerEnabler();
+}
+
 float Helper_15a98ee(float a_angle);  // callee at 0x15a98ee
 void Helper_15f3690(void* a_self);  // callee at 0x15f3690
 void Helper_134020(void* a_self);  // callee at 0x134020
