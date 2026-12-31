@@ -14,7 +14,7 @@ bool PlayerCharacter::InSameWorldSpace(const ObjectRefHandle& a_handle)
     if (IsOnFlyingMount()) {
         BSPointerHandleSmartPointer<HandleManager17ebe0<TESObjectREFR>> ref(a_handle);
         if (ref) {
-            TESObjectREFR* const other = ref->Function302050(false);
+            TESObjectREFR* const other = ref->GetLinkedRef(nullptr);
             if (other != nullptr && ref.get() != other) {
                 // The shared smart pointer does not re-export the raw-pointer assignment of its base.
                 static_cast<NiPointer<TESObjectREFR>&>(ref) = other;

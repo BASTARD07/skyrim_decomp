@@ -8,7 +8,7 @@
 // forwards that object with this pointer and a zero flag, returning the callee's result.
 void* PlayerCharacter::Function691a10()
 {
-    void* target = unkF8;
+    void* target = currentProcess;
     if (target) {
         return Function6fd050(target, this, 0);
     }

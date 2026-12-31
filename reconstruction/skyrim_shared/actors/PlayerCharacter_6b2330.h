@@ -1,9 +1,13 @@
 // Source exposure: mixed (community declarations; the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing; names as labelled below.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// PlayerCharacter, NiAVObject, NiNode, BSFixedString: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// Function6b2330, ItemData6b2330, NodeNameTable6b2330, GlobalState6b2330, Function1544f0, Function2887e0, Function288950, Function64e180, Function665980, Functioneb12c0, GetBoneFromName, AsNode, DetachChildAt, Slot00..Slot39, data, g_state219e5d0, unk08, unkB0, unkD8, unkF4, unk110, unk118, unk120, unk122, unk19D, unk270, a_item, a_equip, a_root, a_sheath, a_name, a_arg2, a_kind, a_flag, a_other, a_child, a_index, a_dst, a_src, kind, table, obj, node, i, child, primary, secondary: GUESS(low)
+// NiAVObject, NiNode, BSFixedString: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// ItemData6b2330, NodeNameTable6b2330, GlobalState6b2330, Function1544f0, Function2887e0, Function288950, Function64e180, Function665980, Functioneb12c0, GetBoneFromName, AsNode, DetachChildAt, Slot00..Slot39, data, g_state219e5d0, unk08, unkB0, unkD8, unkF4, unk110, unk118, unk120, unk122, unk19D, unk270, a_item, a_equip, a_root, a_sheath, a_name, a_arg2, a_kind, a_flag, a_other, a_child, a_index, a_dst, a_src, kind, table, obj, node, i, child, primary, secondary: GUESS(low)
+// Function6b2330: GUESS(low); through skyrim_shared/actors/PlayerCharacter_741580.h
+// PlayerCharacter: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the name this unit was drafted with; declared in the included skyrim_shared/actors/PlayerCharacter_741580.h, which names its own source
 #pragma once
+
+#include "PlayerCharacter_741580.h"
 
 #include <cstddef>
 #include <cstdint>
@@ -131,10 +135,3 @@ bool Functioneb12c0(const BSFixedString* a_name, const char* a_other);  // calle
 void Function665980(NiAVObject* a_root, const BSFixedString* a_dst, const BSFixedString* a_src, bool a_flag);  // callee at 0x665980
 
 extern GlobalState6b2330* g_state219e5d0;
-
-// Partial standalone view: Function6b2330 accesses no member or base offset of PlayerCharacter.
-class PlayerCharacter
-{
-public:
-    void Function6b2330(ItemData6b2330* a_item, bool a_equip, NiAVObject* a_root, bool a_sheath);  // compared: 0x6b2330
-};

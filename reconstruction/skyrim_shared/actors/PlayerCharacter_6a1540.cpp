@@ -18,7 +18,7 @@ void PlayerCharacter::Function6a1540()
         return;
     }
     Local6a1540 local;
-    __m128 angle = _mm_set_ss(field50 * -0.5f);  // Builds the steering-angle scalar.
+    __m128 angle = _mm_set_ss(data.angle.z * -0.5f);  // Builds the steering-angle scalar.
     __m128 rotation = Function15a8050(_mm_cvtss_f32(angle));  // Extracts the angle for the rotation helper.
     __m128 high = _mm_shuffle_ps(rotation, rotation, 1);  // Selects the perpendicular rotation component.
     local.x = 0.0f;
