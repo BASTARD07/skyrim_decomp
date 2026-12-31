@@ -17,13 +17,15 @@ void Obje66a90::Functione66a90(Ctx_e03fe0* ctx, Fille66a90* fills, unsigned numF
         if (multi) {
             FillBinding_e66a90 info[3];
             FillBinding_e66a90* textures[3];
-            for (unsigned i = 0; i < 3; ++i)
+            for (unsigned i = 0; i < 3; ++i) {
                 textures[i] = nullptr;
+            }
             if (numFills) {
                 for (unsigned i = 0; i < count; ++i) {
                     auto* matrix = matrices ? &matrices[styles[i]] : nullptr;
-                    if (styles[i] != ~0u && fills[styles[i]].Build(&info[i], ctx, scale, matrix))
+                    if (styles[i] != ~0u && fills[styles[i]].Build(&info[i], ctx, scale, matrix)) {
                         textures[i] = &info[i];
+                    }
                 }
             }
             renderer->SetFills(mode, textures[0], textures[1], textures[2]);

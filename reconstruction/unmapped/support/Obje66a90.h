@@ -15,7 +15,7 @@ struct Cachee66a90
 
 struct Fille66a90 : Fill_e03fe0
 {
-    // The dispatcher forwards the binding and transform to the selected builder.
+    // The dispatcher appears to forward the binding and transform to the selected builder.
     bool Build(FillBinding_e66a90*, Ctx_e03fe0*, float, Matrix2D_e03fe0*);  // 0xe05000
     unsigned char unk0c[0x2c];
 };

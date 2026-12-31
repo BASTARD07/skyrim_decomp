@@ -3,7 +3,7 @@
 // SPDX-License-Identifier: CC0-1.0
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-gs.json
 // Matrix2D_e03fe0, FillInfo_e03fe0, Renderer_e03fe0, Holder_e03fe0, Ctx_e03fe0, Fill_e03fe0: GUESS(low) STANDIN
-// Functione03fe0, Matrix2D_e03fe0::m, FillInfo_e03fe0::tex, FillInfo_e03fe0::matrix, FillInfo_e03fe0::unk20: GUESS(low)
+// Functione03fe0, FillInfo_e03fe0::tex, FillInfo_e03fe0::matrix, FillInfo_e03fe0::unk20: GUESS(low)
 // Renderer_e03fe0::Slot00 to Renderer_e03fe0::Slot1B, Slot1D, Slot1F to Slot22, Renderer_e03fe0::SetSolidColor, Renderer_e03fe0::SetFillTexture: GUESS(low)
 // Holder_e03fe0::unk00, Holder_e03fe0::renderer18, Ctx_e03fe0::unk00, Ctx_e03fe0::holder68: GUESS(low)
 // Fill_e03fe0::BuildGrad_e05020, Fill_e03fe0::BuildImg_e052a0, Fill_e03fe0::type, Fill_e03fe0::unk01, Fill_e03fe0::color: GUESS(low)
@@ -12,11 +12,13 @@
 #include <cstddef>
 #include <cstdint>
 
+// xRow, yRow: GUESS(low) STANDIN; identity constructor and the 2D determinant indicate two affine rows.
 struct Matrix2D_e03fe0
 {
     Matrix2D_e03fe0();  // external callee: 0xd03aa0
 
-    float m[2][3];  // 00
+    float xRow[3];  // 00
+    float yRow[3];  // 0c
 };
 static_assert(sizeof(Matrix2D_e03fe0) == 0x18, "Matrix2D_e03fe0 size");
 
