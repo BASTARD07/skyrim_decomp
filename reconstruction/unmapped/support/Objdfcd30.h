@@ -17,10 +17,18 @@ struct Objdfcd30
     struct Format
     {
         ~Format(); // 0xd403b0
-        void AddRef() { ++refs; }
+
+        // Record another holder of the format.
+        void AddRef()
+        {
+            ++refs;
+        }
+
+        // The last holder destroys the format and returns its storage to the heap.
         void Release()
         {
-            if (--refs == 0) {
+            --refs;
+            if (refs == 0) {
                 this->~Format();
                 GMemory::pGlobalHeap->Free(this);
             }
@@ -33,8 +41,9 @@ struct Objdfcd30
         // The raw key remains owned by the caller.
         Ref(Format* key)
         {
-            if (key)
+            if (key) {
                 key->AddRef();
+            }
             _ptr = key;
         }
     };

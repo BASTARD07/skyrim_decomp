@@ -11,7 +11,7 @@
 
 ## What differed
 
-Best 446/593. The tag ID uses esi instead of r14d. Buffer reads differ in scheduling before the bounds call.
+Best 446/593. The tag ID occupies a different register. Buffer reads differ in scheduling before the bounds call.
 
 ## Spellings tried that did not help
 
