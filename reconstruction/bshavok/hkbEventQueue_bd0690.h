@@ -56,8 +56,7 @@ template <class T>
 class hkQueue
 {
 public:
-    // Starts out empty and without storage.
-    hkQueue() : _data(nullptr), _capacity(0), _head(0), _tail(0), _elementsInUse(0) {}
+    hkQueue();  // callee at 0xad18a0 for hkbEvent, also used by CharacterEvents
     ~hkQueue();  // gives the storage back
 
     bool IsEmpty() const { return _elementsInUse == 0; }

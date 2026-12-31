@@ -64441,6 +64441,7 @@ integrated source (`docs/verification.md`, "Stale acceptances and delta reviews"
 | `unmapped/support/FreeFunction_adae70` | `Functionadae70` (GUESS) | `sse-steam-1-7-104` / `0xadae70` / 300 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0xadae70.json` | matched | full | - |
 | `unmapped/support/StepItems_adafb0` | `Functionadafb0` (GUESS) | `sse-steam-1-7-104` / `0xadafb0` / 568 | `msvc-19.00.23918-o2-noeh-reconstruction` | `reports/sse-steam-1-7-104/0xadafb0.json` | matched | full | - |
 | `bshavok/HkpObj_adb1f0` | `Functionadb1f0` (GUESS) | `sse-steam-1-7-104` / `0xadb1f0` / 265 | `msvc-19.00.23918-o2-fpfast-noeh` | `reports/sse-steam-1-7-104/0xadb1f0.json` | matched | full | - |
+| `unmapped/support/Objadb300` | `Functionadb300` (GUESS) | `sse-steam-1-7-104` / `0xadb300` / 449 | `msvc-19.00.23918-o2-noeh-root-includes` | `reports/sse-steam-1-7-104/0xadb300.json` | matched | full | - |
 | `bshavok/GraphSync_adb4d0` | `Functionadb4d0` (GUESS) | `sse-steam-1-7-104` / `0xadb4d0` / 361 | `msvc-19.00.23918-o2-noeh` | `reports/sse-steam-1-7-104/0xadb4d0.json` | matched | full | - |
 | `bshavok/LocalArrayOwner_adb640` | `Functionadb640` (GUESS) | `sse-steam-1-7-104` / `0xadb640` / 270 | `msvc-19.00.23918-o2-noeh` | `reports/sse-steam-1-7-104/0xadb640.json` | matched | full | - |
 | `leaves/HavokRouterTableDeallocators1` | `Functionadb750` (GUESS) | `sse-steam-1-7-104` / `0xadb750` / 133 | `msvc-19.00.23918-o2` | `reports/sse-steam-1-7-104/0xadb750.json` | matched | full | - |
@@ -65896,6 +65897,7 @@ integrated source (`docs/verification.md`, "Stale acceptances and delta reviews"
 | `bshavok/hkbVariableBindingSetUtils_b1f140` | `Functionb1f140` (GUESS) | `sse-steam-1-7-104` / `0xb1f140` / 344 | `msvc-19.00.23918-o2-fpfast-noeh` | `reports/sse-steam-1-7-104/0xb1f140.json` | matched | full | - |
 | `bshavok/hkbVariableBindingSetUtils_b1f2a0` | `Functionb1f2a0` (GUESS) | `sse-steam-1-7-104` / `0xb1f2a0` / 340 | `msvc-19.00.23918-o2-fpfast-noeh` | `reports/sse-steam-1-7-104/0xb1f2a0.json` | matched | full | - |
 | `bshavok/hkbVariableBindingSetUtils_b1f400` | `Functionb1f400` (GUESS) | `sse-steam-1-7-104` / `0xb1f400` / 316 | `msvc-19.00.23918-o2-fpfast-noeh` | `reports/sse-steam-1-7-104/0xb1f400.json` | matched | full | - |
+| `unmapped/support/Objb1f750` | `Functionb1f750` (GUESS) | `sse-steam-1-7-104` / `0xb1f750` / 392 | `msvc-19.00.23918-o2-fpfast-noeh-root-includes` | `reports/sse-steam-1-7-104/0xb1f750.json` | matched | full | - |
 | `unmapped/support/hkbCompiledExpressionSet_b1f8e0` | `Functionb1f8e0` (GUESS) | `sse-steam-1-7-104` / `0xb1f8e0` / 54 | `msvc-19.00.23918-o2-noeh` | `reports/sse-steam-1-7-104/0xb1f8e0.json` | matched | full | - |
 | `unmapped/support/hkbCompiledExpressionSet_b210e0` | `Functionb210e0` (GUESS) | `sse-steam-1-7-104` / `0xb210e0` / 106 | `o2-os` | `reports/sse-steam-1-7-104/0xb210e0.json` | matched | full | - |
 | `bshavok/hkbCompiledExpressionSet_b21150` | `Functionb21150` (GUESS) | `sse-steam-1-7-104` / `0xb21150` / 813 | `msvc-19.00.23918-o2-noeh` | `reports/sse-steam-1-7-104/0xb21150.json` | matched | full | - |
@@ -67944,6 +67946,7 @@ integrated source (`docs/verification.md`, "Stale acceptances and delta reviews"
 | `bshavok/hkpProcessList_b80f90` | `Functionb80f90` (GUESS) | `sse-steam-1-7-104` / `0xb80f90` / 139 | `msvc-19.00.23918-o2-noeh-reconstruction` | `reports/sse-steam-1-7-104/0xb80f90.json` | matched | full | - |
 | `bshavok/hkpProcessList_b81030` | `Functionb81030` (GUESS) | `sse-steam-1-7-104` / `0xb81030` / 120 | `msvc-19.00.23918-o2-noeh-reconstruction` | `reports/sse-steam-1-7-104/0xb81030.json` | matched | full | - |
 | `unmapped/support/Ownerb810b0_b810b0` | `Functionb810b0` (GUESS) | `sse-steam-1-7-104` / `0xb810b0` / 82 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0xb810b0.json` | matched | full | - |
+| `bshavok/hkpSimpleConstraintContactMgr_b81110` | `Functionb81110` (GUESS) | `sse-steam-1-7-104` / `0xb81110` / 349 | `msvc-19.00.23918-o2-noeh-root-includes` | `reports/sse-steam-1-7-104/0xb81110.json` | matched | full | - |
 | `bshavok/hkpEndOfStepCallbackUtil_b81280` | `Functionb81280` (GUESS) | `sse-steam-1-7-104` / `0xb81280` / 479 | `msvc-19.00.23918-o2-noeh-root-includes` | `reports/sse-steam-1-7-104/0xb81280.json` | matched | full | - |
 | `unmapped/support/Objb81470` | `Functionb81470` (GUESS) | `sse-steam-1-7-104` / `0xb81470` / 41 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0xb81470.json` | matched | full | - |
 | `bshavok/FreeFunction_b814a0` | `Functionb814a0` (GUESS) | `sse-steam-1-7-104` / `0xb814a0` / 434 | `msvc-19.00.23918-o2-reconstruction` | `reports/sse-steam-1-7-104/0xb814a0.json` | matched | full | - |
@@ -72471,6 +72474,7 @@ integrated source (`docs/verification.md`, "Stale acceptances and delta reviews"
 | `unmapped/support/FlipCollectorcc3a10` | `Functioncc3a10` (GUESS) | `sse-steam-1-7-104` / `0xcc3a10` / 45 | `msvc-19.00.23918-o2-reconstruction` | `reports/sse-steam-1-7-104/0xcc3a10.json` | matched | full | - |
 | `unmapped/support/Objcc3a40` | `Functioncc3a40` (GUESS) | `sse-steam-1-7-104` / `0xcc3a40` / 5 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0xcc3a40.json` | matched | full | - |
 | `leaves/EntryChecks` | `Functioncc3a50` (GUESS) | `sse-steam-1-7-104` / `0xcc3a50` / 43 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0xcc3a50.json` | matched | full | - |
+| `unmapped/support/Objcc3a80` | `Functioncc3a80` (GUESS) | `sse-steam-1-7-104` / `0xcc3a80` / 357 | `msvc-19.00.23918-o2-noeh-root-includes` | `reports/sse-steam-1-7-104/0xcc3a80.json` | matched | full | - |
 | `bshavok/FreeFunction_cc4c40` | `Functioncc4c40` (GUESS) | `sse-steam-1-7-104` / `0xcc4c40` / 408 | `msvc-19.00.23918-o2-fpfast-noeh-reconstruction` | `reports/sse-steam-1-7-104/0xcc4c40.json` | matched | full | - |
 | `unmapped/support/Objcc52f0` | `Functioncc52f0` (GUESS) | `sse-steam-1-7-104` / `0xcc52f0` / 3 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0xcc52f0.json` | matched | full | - |
 | `unmapped/support/Objcc5300` | `Functioncc5300` (GUESS) | `sse-steam-1-7-104` / `0xcc5300` / 3 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0xcc5300.json` | matched | full | - |
