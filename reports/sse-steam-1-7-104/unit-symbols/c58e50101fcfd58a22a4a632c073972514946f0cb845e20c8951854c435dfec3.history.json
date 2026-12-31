@@ -1,0 +1,14 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/c58e50101fcfd58a22a4a632c073972514946f0cb845e20c8951854c435dfec3.json",
+  "versions": [
+    {
+      "sha256": "c58e50101fcfd58a22a4a632c073972514946f0cb845e20c8951854c435dfec3",
+      "base": null,
+      "added": [
+        "?Functionf14d10@NiPSysData@@QEAAXPEAM@Z",
+        "?NiFree@@YAXPEAX@Z"
+      ]
+    }
+  ]
+}

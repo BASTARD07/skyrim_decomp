@@ -1,5 +1,5 @@
-// Source exposure: mixed (the pinned image listing; sibling decompilation code from the FNV sibling; CrashLogger PDB names; through NiFile.h, community declarations).
-// Code origin: original except NiFile::seek, whose body is adapted from the sibling reconstruction named below.
+// Source exposure: mixed (the pinned image listing; sibling decompilation code from the FNV sibling; CrashLogger PDB names; through bssystem/NiFile.h, community declarations).
+// Code origin: NiFile::seek is adapted from the cited sibling. The other methods follow the pinned listing.
 // Adapted bodies: NiFile::seek adapted from the sibling reconstruction momusdigital/fnv_decomp@2b07cb3e src/gamebryo2.2/corelibs/nisystem/console/nifile_console.cpp:172, a contributor reconstruction inside the sibling's Gamebryo tree (docs/authorizations.md), not upstream Gamebryo SDK source; that sibling work is CC0-1.0.
 // NiFile::seek, NiFile_Seek: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0)
 // NiFile::seek: CRASHLOGGER_PDB(59818@2026.10.24); body from the sibling file above, name from the Skyrim PDB
@@ -59,7 +59,7 @@ void NiFile::seek(std::int32_t a_offset, std::int32_t a_whence)
     if (a_whence == 1) {
         std::int32_t newPos = static_cast<std::int32_t>(pos) + a_offset;
         if (newPos >= 0 && newPos < static_cast<std::int32_t>(bufferReadSize)) {
-            unknown08 += static_cast<std::uint32_t>(a_offset);
+            _absoluteCurrentPos += static_cast<std::uint32_t>(a_offset);
             pos = static_cast<std::uint32_t>(newPos);
             return;
         }
@@ -80,7 +80,7 @@ void NiFile::seek(std::int32_t a_offset, std::int32_t a_whence)
     good44 = fseek(file, a_offset, a_whence) == 0;
     if (good44) {
         total = static_cast<std::uint32_t>(ftell(file));
-        unknown08 = total;
+        _absoluteCurrentPos = total;
     }
 }
 

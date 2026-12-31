@@ -1,21 +1,14 @@
-// Source exposure: mixed (pinned image and cited public declarations).
+// Source exposure: mixed (CrashLogger PDB names through gamebryo/nimain/NiPoint3_edbd10.h; pinned image and cited public declarations).
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Code origin: the blend value and associated flag follow the pinned accesses.
 // NiBlendPoint3Interpolator: EXE_RTTI
 // SaveBinary, IsEqual: COMMUNITY(meh321/AddressLibraryDatabase@0379cb6, permission)
 // CopyMembers, SupportsBlendValue, value, valid: GUESS(low)
+// NiPoint3, x, y, z: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 #pragma once
 
 #include "NiBlendInterpolator.h"
-
-// NiPoint3, x, y, z: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-class NiPoint3
-{
-public:
-    float x;
-    float y;
-    float z;
-};
+#include "../nimain/NiPoint3_edbd10.h"
 
 class NiBlendPoint3Interpolator : public NiBlendInterpolator
 {

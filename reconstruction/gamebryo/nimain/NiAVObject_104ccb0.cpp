@@ -1,4 +1,4 @@
-// Source exposure: mixed (CrashLogger PDB names; FNV sibling body shape; pinned-image observations).
+// Source exposure: mixed (community declarations through gamebryo/nimain/BSXFlags.h; CrashLogger PDB names; FNV sibling body shape; pinned-image observations).
 // Code origin: adapted from the cited sibling body; checked against the pinned-image listing; CrashLogger PDB names
 // SPDX-License-Identifier: CC0-1.0
 // 0x104ccb0 NiAVObject::Function104ccb0
@@ -12,7 +12,7 @@
 bool NiAVObject::Function104ccb0(NiAVObject* top, bool setting, bool includeChildren, bool force)
 {
     bool walked = false;
-    if (top && (force || top->HasHavokFlag())) {
+    if (top && (force || BSXFlags::HasHavokFlag(top->GetBSXFlags()))) {
         walked = true;
         Walk104ccb0Params params;
         params.context = nullptr;

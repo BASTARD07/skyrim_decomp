@@ -1,36 +1,17 @@
-// Source exposure: mixed (CrashLogger PDB names; the pinned image listing).
+// Source exposure: mixed (community declarations through gamebryo/nianimation/NiInterpolator.h; CrashLogger PDB names; the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing; names as labelled below
 // SPDX-License-Identifier: CC0-1.0
 // NiSkinPartition, NiObject, NiRefObject: EXE_RTTI
 // NiSkinPartition::~NiSkinPartition, Partition, SimpleArray, partitions, _data: CRASHLOGGER_PDB(59818@2026.10.24)
-// g_refObjectCount331c620, refCount, unk0C, field10, field14, field20, field24, partitionBody: GUESS(low)
+// field10, field14, field20, field24, partitionBody: GUESS(low)
+// NiRefObject::ms_totalObjects: GUESS(low); the live-object counter at 0x331c620
+// Adapted bodies: none in this file. Reference counting is in gamebryo/nianimation/NiInterpolator.h, credited there.
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
-#include <intrin.h>
 
-// Number of live reference-counted objects.
-extern long g_refObjectCount331c620;
-
-class NiRefObject
-{
-public:
-    virtual ~NiRefObject()
-    {
-        // the live-object count is shared across threads
-        _InterlockedDecrement(&g_refObjectCount331c620);
-    }
-
-    std::uint32_t refCount;
-    std::uint32_t unk0C;
-};
-
-class NiObject : public NiRefObject
-{
-public:
-    ~NiObject() override {}
-};
+#include "../nianimation/NiInterpolator.h"
 
 // An owning array made with new[]; the element count lives in the allocation's cookie.
 template <class T>

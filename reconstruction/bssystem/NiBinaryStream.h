@@ -1,4 +1,5 @@
-// Source exposure: mixed (sibling symbol map; names and declarations from community headers; base classes, sizes and
+// Source exposure: mixed (sibling symbol map, community declarations, CrashLogger PDB layout and slots, pinned image).
+// Code origin: Stream declarations follow the cited community headers and the PDB field and slot order.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // NiBinaryStream: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) EXE_RTTI
 // NiBinaryStream::get_info: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
@@ -7,9 +8,12 @@
 // NiBinaryStream::DoByteSwap: SYMBOLS(tesv-2013-map)
 // a_componentSizes: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the parameter name of the stream's read and write calls
 // a_data, a_size, a_componentCount: GUESS(low)
-// unknown08: GUESS(low)
+// _absoluteCurrentPos, _readFn, _writeFn, ReadFn, WriteFn: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// _absoluteCurrentPos, _pad0C, good, seek, tell, get_info, set_endian_swap: CRASHLOGGER_PDB(59818@2026.10.24); _pad0C is the word named unknown0C here
+// NiBinaryStream::~NiBinaryStream, good, seek, tell, set_endian_swap: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 #pragma once
 
+#include <cstddef>
 #include <cstdint>
 
 // BufferInfo: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
@@ -25,15 +29,25 @@ public:
 class NiBinaryStream
 {
 public:
-    virtual void get_info(BufferInfo& a_buf);  // compared: 0xeae190
+    using ReadFn = std::uint32_t(NiBinaryStream*, void*, std::uint32_t, std::uint32_t*, std::uint32_t);
+    using WriteFn = std::uint32_t(NiBinaryStream*, const void*, std::uint32_t, std::uint32_t*, std::uint32_t);
+
+    virtual ~NiBinaryStream();                                    // 00
+    virtual bool good() const;                                    // 01
+    virtual void seek(std::int32_t a_numBytes);                   // 02
+    virtual std::uint32_t tell() const;                           // 03
+    virtual void get_info(BufferInfo& a_buf);                      // 04, compared: 0xeae190
+    virtual void set_endian_swap(bool swap);                       // 05
+
     NiBinaryStream();  // compared: 0xeae130
     static void DoByteSwap(void* a_data, std::uint32_t a_size, const std::uint32_t* a_componentSizes, std::uint32_t a_componentCount);  // compared: 0xeae2e0
 
-    // TODO members: replace part of the padding with the members the bodies read,
-    // keeping every offset and the size check true.
-    std::uint32_t unknown08;  // 08
-    std::uint32_t unknown0C;  // 0C
-    std::uint64_t unknown10;  // 10
-    std::uint64_t unknown18;  // 18
+    std::uint32_t _absoluteCurrentPos;  // 08
+    std::uint32_t unknown0C;               // 0C
+    ReadFn*       _readFn;              // 10
+    WriteFn*      _writeFn;             // 18
 };
+static_assert(offsetof(NiBinaryStream, _absoluteCurrentPos) == 0x08, "stream position offset");
+static_assert(offsetof(NiBinaryStream, _readFn) == 0x10, "read callback offset");
+static_assert(offsetof(NiBinaryStream, _writeFn) == 0x18, "write callback offset");
 static_assert(sizeof(NiBinaryStream) == 0x20, "NiBinaryStream size");

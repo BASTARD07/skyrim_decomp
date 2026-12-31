@@ -28,21 +28,23 @@
           "reconstruction",
           "/showIncludes"
         ],
-        "object_sha256": "52aade8ddde8836c6c1ade08ae5300f6040e4ec055151e6b138a1e307b7566d2",
+        "object_sha256": "35d8da481d486729b5d3bf7b205810d1d748f0476f97caaa50e7a6982e18df7f",
         "opened_equals_closure": true,
         "repository_files_opened": [
           "reconstruction/bscore/AutoMemContext.h",
+          "reconstruction/bscore/BSFixedString.h",
           "reconstruction/bscore/MemoryManager.h",
           "reconstruction/gamebryo/nimain/NiObject.h",
           "reconstruction/gamebryo/nimain/NiRefObject.h",
           "reconstruction/gamebryo/niparticle/NiPSysGrowFadeModifier_fb1420.cpp",
-          "reconstruction/gamebryo/niparticle/NiPSysGrowFadeModifier_fb1420.h"
+          "reconstruction/gamebryo/niparticle/NiPSysGrowFadeModifier_fb1420.h",
+          "reconstruction/gamebryo/niparticle/NiPSysModifier_fa12b0.h"
         ]
       }
     }
   },
   "ci_confirmation": {
-    "base_sha": "3aac4d9ee9c24f84df6fd2162c5200e2a84b2b9a",
+    "base_sha": "4ac2ce96242b2a9a9824fd630a7dd6dc8c4c7484",
     "build_id": "sse-steam-1-7-104",
     "compiler_pins_sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf",
     "conclusion": "success",
@@ -53,7 +55,7 @@
       "machine": "homelab-podman",
       "os": "linux"
     },
-    "head_sha": "f7c185347608cfd6c4c4dcfcd70d62cd82c5c65c",
+    "head_sha": "be2668301e980efbfb954feca3fff9e6a8d225df",
     "host_id": "github-windows-native",
     "job": "hash",
     "kind": "pr-check-hash",
@@ -66,10 +68,10 @@
     "recipe_sha256": "1698d9007b615136ca0b49cc9429352698c68e3ff6b29a322f01b867d3d843d2",
     "result": "hash-match",
     "run_attempt": 1,
-    "run_id": 52974725336,
+    "run_id": 53034741285,
     "rva": "0xfb1420",
     "schema": 2,
-    "source_sha256": "342d82c6b648320f7907de694d8ec6763851009e41ba94883bfe0d6a52f07383",
+    "source_sha256": "94631f6ecd1a61fca15b896c1a4192922ef63761de796c05e5006606686e790d",
     "status": "pass",
     "symbols": [
       "?CreateClone@NiPSysGrowFadeModifier@@UEAAPEAVNiObject@@AEAVNiCloningProcess@@@Z"
@@ -105,7 +107,7 @@
         "candidate": {
           "code_section_sha256": "559ecd0bb40b994524d8049e236dcdb791177e9bfa3f77aebe2a1b32a8999bcb",
           "code_sections": 3,
-          "object_sha256": "52aade8ddde8836c6c1ade08ae5300f6040e4ec055151e6b138a1e307b7566d2"
+          "object_sha256": "35d8da481d486729b5d3bf7b205810d1d748f0476f97caaa50e7a6982e18df7f"
         },
         "comparator": {
           "source_sha256": "6bf71d89b21ea1da2659302269501becec45984942f017f52a1b71d339d08e46",
@@ -190,7 +192,7 @@
         "result": "pass",
         "source": {
           "path": "reconstruction/gamebryo/niparticle/NiPSysGrowFadeModifier_fb1420.cpp",
-          "source_revision": "342d82c6b648320f7907de694d8ec6763851009e41ba94883bfe0d6a52f07383"
+          "source_revision": "94631f6ecd1a61fca15b896c1a4192922ef63761de796c05e5006606686e790d"
         },
         "symbol_map_sha256": "2307ce4a830d49407c651a8927821a26c45722bf017de74357b2f65bde2432a0",
         "target": {
@@ -203,15 +205,17 @@
   ],
   "source": {
     "compiled": "reconstruction/gamebryo/niparticle/NiPSysGrowFadeModifier_fb1420.cpp",
-    "digest": "342d82c6b648320f7907de694d8ec6763851009e41ba94883bfe0d6a52f07383",
+    "digest": "94631f6ecd1a61fca15b896c1a4192922ef63761de796c05e5006606686e790d",
     "digest_method": "tu-sha256-v2",
     "translation_unit": [
       "reconstruction/bscore/AutoMemContext.h",
+      "reconstruction/bscore/BSFixedString.h",
       "reconstruction/bscore/MemoryManager.h",
       "reconstruction/gamebryo/nimain/NiObject.h",
       "reconstruction/gamebryo/nimain/NiRefObject.h",
       "reconstruction/gamebryo/niparticle/NiPSysGrowFadeModifier_fb1420.cpp",
-      "reconstruction/gamebryo/niparticle/NiPSysGrowFadeModifier_fb1420.h"
+      "reconstruction/gamebryo/niparticle/NiPSysGrowFadeModifier_fb1420.h",
+      "reconstruction/gamebryo/niparticle/NiPSysModifier_fa12b0.h"
     ]
   },
   "submitter": "computergiraffics",

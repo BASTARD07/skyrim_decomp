@@ -11,7 +11,7 @@ Scaleform::HeapPT::HeapSegment* HeapSegmentOwner::NewSegment(unsigned type, std:
                                                             std::size_t bookkeeping, bool* retry)
 {
     if (limit && footprint + size > limit && listener) {
-        AutoLock_1194a80 lock(&g_mgr_1194a80->unk888);
+        AutoLock_1194a80 lock(&g_mgr333fdf0->unk888);
         *retry = listener->OnExcess(heap, footprint + size - limit);
         return nullptr;
     }

@@ -1,4 +1,4 @@
-// Source exposure: mixed (CrashLogger PDB names; through NiKeyBasedInterpolator.h, community declarations and the pinned instruction listing).
+// Source exposure: mixed (CrashLogger PDB layout and sibling declaration through gamebryo/nimain/NiQuaternion_ef8d30.h; CrashLogger PDB names; through gamebryo/nianimation/NiKeyBasedInterpolator.h, community declarations and the pinned instruction listing).
 // Code origin: original reconstruction from the pinned instruction listing; no body adapted.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Recipe: reconstruction/recipes/o2-fpfast-root-includes.json
@@ -9,23 +9,17 @@
 // NiQuatTransform, NiQuaternion: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // NiPoint3: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through gamebryo/nimain/NiPoint3_2dfa60.h
 // translation, rotation, scale, value, data: GUESS(low); members named for the measured accesses: transform at 0x18, key data at 0x38
-// IsEqualInterpolatorBase: GUESS(low); the base IsEqual body this override calls with itself and the compared object; declared here because the base header is outside this unit's edit scope
+// IsEqualInterpolatorBase: GUESS(low); the base IsEqual body this override calls with itself and the compared object
 #pragma once
 
 #include <cstdint>
 #include <cstddef>
 #include "NiKeyBasedInterpolator.h"
 #include "../nimain/NiPoint3_2dfa60.h"
+#include "../nimain/NiQuaternion_ef8d30.h"
 
 static_assert(sizeof(NiPoint3) == 0xC, "point size");
 
-struct NiQuaternion
-{
-    float w;
-    float x;
-    float y;
-    float z;
-};
 static_assert(sizeof(NiQuaternion) == 0x10, "quaternion size");
 
 class NiQuatTransform

@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/a1c0b42cbe6886b19340322925a9c116f13ce9c3a30908fb365b7b90dfedd612.json",
+  "versions": [
+    {
+      "sha256": "a1c0b42cbe6886b19340322925a9c116f13ce9c3a30908fb365b7b90dfedd612",
+      "base": null,
+      "added": [
+        "??0NiInterpController@@QEAA@XZ",
+        "??0NiTimeController@@QEAA@XZ",
+        "??_7NiInterpController@@6B@"
+      ]
+    }
+  ]
+}

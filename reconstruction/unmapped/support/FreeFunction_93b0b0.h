@@ -1,6 +1,8 @@
-// Source exposure: mixed (pinned image listing; CrashLogger PDB names; bscore/BSTHashMap_1200650.h iterator).
+// Source exposure: mixed (pinned image listing; CrashLogger PDB names; bscore/BSTHashMap_1200650.h iterator; sibling sources named by the origin check only).
 // Code origin: original reconstruction from the pinned image listing, except the bodies named under Adapted bodies in the .cpp.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_1400a15f0.cpp:144 -- Iterator::operator*; overlap reported by the origin check, CC0-1.0.
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1401c0000_a_f4.cpp:79 -- Iterator::operator++; overlap reported by the origin check, CC0-1.0.
 // Every type, member, global and function declared here (suffix _93b0b0), Function93b0b0: GUESS(low)
 #pragma once
 
@@ -49,7 +51,7 @@ public:
     {
     }
 
-    // User-provided, so each iterator is an object with a non-trivial lifetime.
+    // guess: the iterator class of the original has a destructor of its own that does nothing, as in the merged FreeFunction_550580.h.
     ~TargetIterator_93b0b0() {}
 
     bool operator!=(const TargetIterator_93b0b0& other) const { return current != other.current; }

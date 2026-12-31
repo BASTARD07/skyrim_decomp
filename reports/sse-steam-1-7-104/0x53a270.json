@@ -26,7 +26,7 @@
           "/Gy",
           "/showIncludes"
         ],
-        "object_sha256": "09f1a848192eebf730f9a6c67fa09ab2486f85190694818525f252dfcc0ef805",
+        "object_sha256": "2ef290a57de3db6b7530266433a883c3f9f1f5663c2aee09eab5423d5f07076c",
         "opened_equals_closure": true,
         "repository_files_opened": [
           "reconstruction/bscore/BSScrapArray.h",
@@ -38,7 +38,7 @@
     }
   },
   "ci_confirmation": {
-    "base_sha": "1aeb9a0edf24dc64a566cf2d86e3864c45d406f5",
+    "base_sha": "7a28b40ba5e8349a90b9289e3265664c0aff2f58",
     "build_id": "sse-steam-1-7-104",
     "compiler_pins_sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf",
     "conclusion": "success",
@@ -49,7 +49,7 @@
       "machine": "maintainer-mac",
       "os": "macos"
     },
-    "head_sha": "e0b097ec3bf885078a491d4af50c105580030435",
+    "head_sha": "ef5191f7d61b908aa82b4057196bf829ba845a78",
     "host_id": "github-windows-native",
     "job": "hash",
     "kind": "pr-check-hash",
@@ -62,10 +62,10 @@
     "recipe_sha256": "923a7ef7ea6d9792a66669014f059f40af29e111b065f2ae6b0a6835d7f4e838",
     "result": "hash-match",
     "run_attempt": 1,
-    "run_id": 53021404903,
+    "run_id": 53045756831,
     "rva": "0x53a270",
     "schema": 2,
-    "source_sha256": "a4af77e0c02c8d5fd431ff1537857eb5af52aeba301a9f32307884a10c582fc7",
+    "source_sha256": "a905061b691a6938bf43fb4542faafd957bd00064d3e18b1a3f75fd7d36f9c52",
     "status": "pass",
     "symbols": [
       "?ProcessEvent@BGSStoryTeller@@UEAA?AW4BSEventNotifyControl@@PEBUTESQuestStageItemDoneEvent@@PEAV?$BSTEventSource@UTESQuestStageItemDoneEvent@@@@@Z"
@@ -100,7 +100,7 @@
         "candidate": {
           "code_section_sha256": "6c02680412ec5578e8c54a268cb9942295f8ef99f5fb65a00f28109548ad15cd",
           "code_sections": 1,
-          "object_sha256": "09f1a848192eebf730f9a6c67fa09ab2486f85190694818525f252dfcc0ef805"
+          "object_sha256": "2ef290a57de3db6b7530266433a883c3f9f1f5663c2aee09eab5423d5f07076c"
         },
         "comparator": {
           "source_sha256": "6bf71d89b21ea1da2659302269501becec45984942f017f52a1b71d339d08e46",
@@ -163,7 +163,7 @@
         "result": "pass",
         "source": {
           "path": "reconstruction/skyrim_shared/quest/BGSStoryTeller.cpp",
-          "source_revision": "a4af77e0c02c8d5fd431ff1537857eb5af52aeba301a9f32307884a10c582fc7"
+          "source_revision": "a905061b691a6938bf43fb4542faafd957bd00064d3e18b1a3f75fd7d36f9c52"
         },
         "symbol_map_sha256": "4b438d3ef880df49d6dfddbb6ff82c493efdb21b74c0e7b090b67b20414cff0c",
         "target": {
@@ -176,7 +176,7 @@
   ],
   "source": {
     "compiled": "reconstruction/skyrim_shared/quest/BGSStoryTeller.cpp",
-    "digest": "a4af77e0c02c8d5fd431ff1537857eb5af52aeba301a9f32307884a10c582fc7",
+    "digest": "a905061b691a6938bf43fb4542faafd957bd00064d3e18b1a3f75fd7d36f9c52",
     "digest_method": "tu-sha256-v2",
     "translation_unit": [
       "reconstruction/bscore/BSScrapArray.h",

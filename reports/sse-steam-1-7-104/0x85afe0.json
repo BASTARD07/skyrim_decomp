@@ -27,7 +27,7 @@
           "/Ireconstruction",
           "/showIncludes"
         ],
-        "object_sha256": "e25898fa3c7438d1845c3d3dc65a6f85c5b6593e4d6e2e2f63e7eb63d9456297",
+        "object_sha256": "2f4fbf84b5ea946564daad85195c041e1c1222b50e29a45656e6592edaa2a5ad",
         "opened_equals_closure": true,
         "repository_files_opened": [
           "reconstruction/bscore/BSScrapArray.h",
@@ -41,7 +41,7 @@
     }
   },
   "ci_confirmation": {
-    "base_sha": "1aeb9a0edf24dc64a566cf2d86e3864c45d406f5",
+    "base_sha": "7a28b40ba5e8349a90b9289e3265664c0aff2f58",
     "build_id": "sse-steam-1-7-104",
     "compiler_pins_sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf",
     "conclusion": "success",
@@ -52,7 +52,7 @@
       "machine": "maintainer-mac",
       "os": "macos"
     },
-    "head_sha": "e0b097ec3bf885078a491d4af50c105580030435",
+    "head_sha": "ef5191f7d61b908aa82b4057196bf829ba845a78",
     "host_id": "github-windows-native",
     "job": "hash",
     "kind": "pr-check-hash",
@@ -65,10 +65,10 @@
     "recipe_sha256": "a6df3f3f1af44ec7ba9c6e181357718ee3fa4577d33abb58c3176ae33fd52d2c",
     "result": "hash-match",
     "run_attempt": 1,
-    "run_id": 53021404903,
+    "run_id": 53045756831,
     "rva": "0x85afe0",
     "schema": 2,
-    "source_sha256": "f48e69f72f74ee5ce8894d46c57885808354dd5b4190a396040702711de6aaa5",
+    "source_sha256": "220c01195225ac9eaa3059ce9790d92da4769f64f1379902f464eba36dde0948",
     "status": "pass",
     "symbols": [
       "?CanReserveTarget@CombatTargetReservation@@QEBA_NV?$BSPointerHandle@VActor@@@@AEBVCombatTargetLocationAngle@@@Z"
@@ -104,7 +104,7 @@
         "candidate": {
           "code_section_sha256": "bc450dde2a693262f996ae4fde5e5fdf9d3bf3e620ec67cf8f421705c4bc2ff2",
           "code_sections": 2,
-          "object_sha256": "e25898fa3c7438d1845c3d3dc65a6f85c5b6593e4d6e2e2f63e7eb63d9456297"
+          "object_sha256": "2f4fbf84b5ea946564daad85195c041e1c1222b50e29a45656e6592edaa2a5ad"
         },
         "comparator": {
           "source_sha256": "6bf71d89b21ea1da2659302269501becec45984942f017f52a1b71d339d08e46",
@@ -191,7 +191,7 @@
         "result": "pass",
         "source": {
           "path": "reconstruction/skyrim/ai/combat/CombatTargetReservation_85afe0.cpp",
-          "source_revision": "f48e69f72f74ee5ce8894d46c57885808354dd5b4190a396040702711de6aaa5"
+          "source_revision": "220c01195225ac9eaa3059ce9790d92da4769f64f1379902f464eba36dde0948"
         },
         "symbol_map_sha256": "a1ca019728089e28b83872fc361418c3060c218831d29e4ee0846cad5d9a4af7",
         "target": {
@@ -204,7 +204,7 @@
   ],
   "source": {
     "compiled": "reconstruction/skyrim/ai/combat/CombatTargetReservation_85afe0.cpp",
-    "digest": "f48e69f72f74ee5ce8894d46c57885808354dd5b4190a396040702711de6aaa5",
+    "digest": "220c01195225ac9eaa3059ce9790d92da4769f64f1379902f464eba36dde0948",
     "digest_method": "tu-sha256-v2",
     "translation_unit": [
       "reconstruction/bscore/BSScrapArray.h",
