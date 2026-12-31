@@ -430,8 +430,8 @@
       "strikes": 0,
       "auto_merge_eligible": true,
       "label": null,
-      "verified_matches": 45,
-      "matched_bytes": 14249
+      "verified_matches": 89,
+      "matched_bytes": 31000
     },
     "sresende-ux": {
       "handle": "sresende-ux",
@@ -601,8 +601,8 @@
       "strikes": 0,
       "auto_merge_eligible": true,
       "label": null,
-      "verified_matches": 289,
-      "matched_bytes": 25262
+      "verified_matches": 294,
+      "matched_bytes": 28166
     }
   }
 }
