@@ -1,5 +1,5 @@
-// Source exposure: mixed (community declarations; CrashLogger PDB names; the pinned image listing; through the included headers what they name).
-// Code origin: original reconstruction from the pinned image listing.
+// Source exposure: mixed (the Fallout 4 sibling, through the merged combat group unit; community declarations; CrashLogger PDB names; the pinned image listing; through the included headers what they name).
+// Code origin: adapted in part; see Adapted bodies.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
 // 0x813880 CombatSearchInfo::CombatSearchInfo

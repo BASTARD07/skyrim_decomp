@@ -50,9 +50,9 @@ static_assert(sizeof(TESForm) == 0x20, "TESForm size");
 class TESObjectREFR : public TESForm, public BSHandleRefObject
 {
 public:
-    std::uint8_t unk30[0x1C8];  // 30
+    std::uint8_t unk30[0x70];  // 30
 };
-static_assert(sizeof(TESObjectREFR) == 0x1F8, "size up to the race of an actor");
+static_assert(sizeof(TESObjectREFR) == 0xA0, "TESObjectREFR size");
 
 // Partial view of a race.
 class TESRace
@@ -75,7 +75,8 @@ public:
     // Looks at a point; the last number is scaled by what the actor's function gives.
     void LookAt(const NiPoint3& a_point, float a_tolerance, float a_unk3, float a_scale) { SetLookingAt(a_point, a_tolerance, a_unk3, Function686220() * a_scale); }
 
-    TESRace* race;  // 1F8
+    std::uint8_t unk0A0[0x158];  // 0A0
+    TESRace*     race;           // 1F8
 };
 static_assert(offsetof(Actor, race) == 0x1F8, "Actor::race offset");
 

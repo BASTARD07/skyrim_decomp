@@ -10,7 +10,8 @@
 // CombatAimController::Start: GUESS(low)
 // CombatAimController, flags, Clone, Function80a280: STANDIN EXE_RTTI CRASHLOGGER_PDB(59818@2026.10.24); partial view, as in the merged skyrim/ai/combat/CombatProjectileAimController_80c290.h and CombatAimController.h
 // CombatGroup, BuildTargetLastSeenLocationArray: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); as in the merged skyrim/ai/combat/CombatGroup_81abc0.h
-// Actor, TESObjectREFR, TESForm, position: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views
+// TESObjectREFR::position: GUESS(low); the community headers have the place inside a member with another name
+// Actor, TESObjectREFR, TESForm: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views
 // Actor::GetBoundRadius: GUESS(low); the name merged units use
 // Actor::GetHeight: CRASHLOGGER_PDB(59818@2026.10.24)
 // Actor::UsesEyeHeight685bc0, Actor::GetEyeHeight685b30, a_fromEyes, GetCoverLevel, a_value, a_useFloor, a_roundNearest: GUESS(low); as in merged units
