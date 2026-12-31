@@ -13,7 +13,7 @@
 // chompStart, size: GUESS(low) STANDIN; other files of the Fallout 4 sibling use the first name, the cited function has only a member for the second
 // characterId, nodeName, propertyName, propertyValue, CommandReceiver1123fe0, Receive, callback, commandReceiver: GUESS(low) STANDIN
 // g_tempAllocator20bce00, GetTempAllocator, g_text1a97e90, a_text, a_prefix, a_count, a_command: GUESS(low) STANDIN
-// a_size, a_collector, a_class: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); a_size names the byte count in the allocator draft
+// a_collector, a_class: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // a_characterId, a_nodeName, a_propertyName, a_propertyValue: GUESS(low) STANDIN
 #pragma once
 
