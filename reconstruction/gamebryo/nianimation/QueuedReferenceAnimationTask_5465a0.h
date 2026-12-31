@@ -1,18 +1,20 @@
 // Source exposure: mixed (the executable's run-time type information; community declarations; the pinned image listing; Fallout 4 sibling (f4_decomp) body named by the origin check only, not opened).
 // Code origin: original reconstruction from the pinned image listing; names as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// AnimationSystemUtils::QueuedReferenceAnimationTask: STANDIN EXE_RTTI; declared again because the merged headers give the task no constructor with arguments
-// IAnimationGraphManagerLoadingTask, ProjectPath554c40, ProjectPathArray554c40: from the included header, labelled there
+// AnimationSystemUtils::QueuedReferenceAnimationTask: STANDIN EXE_RTTI; this view declares both constructors that take project paths
+// IAnimationGraphManagerLoadingTask, ProjectPath554c40, ProjectPathArray554c40: declared and credited in gamebryo/nianimation/IAnimationGraphManagerLoadingTask_554c40.h
 // BSHandleRefObject: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through skyrim_shared/refs/BSHandleRefObject.h
 // BSTEventSink: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through bscore/BSTEventSink.h
-// TESForm, TESObjectREFR, IAnimationGraphManagerHolder, BSAnimationGraphEvent: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// GraphReferencePtr, GraphReferencePtr::object, GraphReferencePtr::Attach, a_object, QueuedReferenceAnimationTask::reference, IAnimationGraphManagerHolder::Function553eb0, BSHandleRefObject::IncRefCount, BSHandleRefObject::DecRefCount: GUESS(low)
+// TESForm: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through skyrim_shared/actors/TESForm_2b67f0.h
+// TESObjectREFR, IAnimationGraphManagerHolder, BSAnimationGraphEvent: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// GraphReferencePtr, GraphReferencePtr::object, GraphReferencePtr::Attach, a_object, QueuedReferenceAnimationTask::reference, IAnimationGraphManagerHolder::Function553eb0: GUESS(low)
+// BSHandleRefObject::IncRefCount, BSHandleRefObject::DecRefCount: GUESS(low) STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); local guesses with matching declarations in skyrim_shared/refs/BSHandleRefObject.h
 // a_reference, a_rhs, a_paths, a_count, a_priority: GUESS(low)
-// Adapted bodies: none known. The origin check reports the bodies below as similar; none of those files was opened while drafting and nothing was adapted from them.
+// Adapted bodies: none known. The similarities below concern the reference-counting methods in skyrim_shared/refs/BSHandleRefObject.h.
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_1403754a0.cpp:53 resembles BSHandleRefObject::IncRefCount (not opened while drafting; nothing was adapted from it; CC0-1.0); BSHandleRefObject is in the included skyrim_shared/refs/BSHandleRefObject.h
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140000000_9_f4.cpp:18 resembles BSHandleRefObject::DecRefCount (not opened while drafting; nothing was adapted from it; CC0-1.0); BSHandleRefObject is in the included skyrim_shared/refs/BSHandleRefObject.h
-// TESForm::sourceFiles, formFlags, formID, inGameFormFlags, formType: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); NG wraps the file pointer in a class of its own
-// TESForm::unk1B, unk1C: GUESS(low)
+// TESForm::sourceFiles, formFlags, formID, inGameFormFlags, formType: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through skyrim_shared/actors/TESForm_2b67f0.h. NG wraps the file pointer in a class of its own.
+// TESForm::unk1B, unk1C: GUESS(low); through skyrim_shared/actors/TESForm_2b67f0.h
 #pragma once
 
 #include <cstddef>
