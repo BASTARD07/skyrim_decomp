@@ -1,33 +1,30 @@
-// Source exposure: mixed (community declarations; CrashLogger PDB names; the pinned image listing and its RTTI).
+// Source exposure: mixed (community declarations; CrashLogger PDB names; the pinned image listing and its RTTI, sibling source).
 // Code origin: original reconstruction from the pinned image listing; names as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// TESObjectREFR, BSNavmesh, Pathing, FindTriangleForLocationFilter, FindTriangleForLocationFilterCheckDeltaZ, FindTriangleForLocationWaterFilter: EXE_RTTI; the bases of TESObjectREFR are left out
-// BSPathingLocation, FindTriangleForLocationWaterFilter::FindTriangleForLocationWaterFilter, FindTriangleForLocationFilter::IsValidTri, TESObjectREFR::GetWaterHeight: CRASHLOGGER_PDB(59818@2026.10.24)
-// BSNavmeshTriangle, BSNavmeshTriangle::vertices, BSNavmeshTriangle::triangles, BSNavmesh::triangles, OBJ_REFR, OBJ_REFR::angle, OBJ_REFR::location, TESObjectREFR::data, NiPoint3, NiPoint3::x, NiPoint3::y, NiPoint3::z, OBJ_REFR::objectReference: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// BSNavmesh, Pathing, FindTriangleForLocationFilter, FindTriangleForLocationFilterCheckDeltaZ, FindTriangleForLocationWaterFilter: EXE_RTTI
+// BSPathingLocation, FindTriangleForLocationWaterFilter::FindTriangleForLocationWaterFilter, FindTriangleForLocationFilter::IsValidTri: CRASHLOGGER_PDB(59818@2026.10.24)
+// BSNavmeshTriangle, BSNavmeshTriangle::vertices, BSNavmeshTriangle::triangles, BSNavmesh::triangles: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // BSNavmeshTriangle::flags, BSNavmeshTriangle::IsWater, BSNavmeshTriangle::kWaterBit: GUESS(low); as in the merged unit skyrim_shared/pathfinding/FindTriangleForLocationWaterFilter_11b8fe0
 // NavMeshTrianglePoint, NavMeshTrianglePoint::navMesh, NavMeshTrianglePoint::triangle, NavMeshTrianglePoint::point: GUESS(low); the layout of NavMeshTrianglePoint11b66b0 in the merged unit skyrim_shared/pathfinding/BSPathingLocation_11b66b0
-// TESObjectREFR::IsOverWaterTriangle, Pathing::Function4d71a0, BSPathingLocation::Function11b70d0, BSPathingLocation::GetTrianglePoint11b6fc0, g_pathing, FindTriangleForLocationFilterCheckDeltaZ::maxAbove, FindTriangleForLocationFilterCheckDeltaZ::maxBelow, FindTriangleForLocationWaterFilter::waterHeight, a_waterHeight, a_triangleFilter, a_out, a_ref: GUESS(low)
+// Pathing::Function4d71a0, BSPathingLocation::Function11b70d0, BSPathingLocation::GetTrianglePoint11b6fc0, g_pathing, FindTriangleForLocationFilterCheckDeltaZ::maxAbove, FindTriangleForLocationFilterCheckDeltaZ::maxBelow, FindTriangleForLocationWaterFilter::waterHeight, a_waterHeight, a_triangleFilter, a_out, a_ref: GUESS(low)
 // BSNavmeshInfo, BSNavmeshInfoArray, BSPathingCell, BSPathingLocation::location, BSPathingLocation::navMeshInfo, BSPathingLocation::navMeshInfoArray, BSPathingLocation::pathingCell, BSPathingLocation::triangle, BSPathingLocation::flags, BSPathingLocation::clientData: CRASHLOGGER_PDB(59818@2026.10.24); as in the merged BSPathingLocation_11b66b0.h
 // BSPathingLocation::unk0C, BSPathingLocation::unk2C: GUESS(low)
 // BSNavmesh::unk00, BSNavmesh::unk08, BSNavmesh::unk10, BSNavmesh::unk18, BSNavmesh::unk20: GUESS(low); not used here, the types are guesses
 // NavMeshTrianglePoint::unk0A, NavMeshTrianglePoint::unk0C: GUESS(low); not used here, the types are guesses
-// TESObjectREFR::sourceFiles, TESObjectREFR::formFlags, TESObjectREFR::formID, TESObjectREFR::inGameFormFlags, TESObjectREFR::formType: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// TESObjectREFR::unk00, TESObjectREFR::unk1B, TESObjectREFR::unk1C, TESObjectREFR::unk20, TESObjectREFR::unk30, TESObjectREFR::unk38: GUESS(low); not used here, the types are guesses
-// TESObjectREFR::refCount: GUESS(low); the count of the base BSHandleRefObject in CommonLibSSE-NG
+// TESObjectREFR::GetWaterHeight: CRASHLOGGER_PDB(59818@2026.10.24); the name this unit was drafted with; declared in the included skyrim_shared/refs/TESObjectREFR_2e6f30.h, which names its own source
+// OBJ_REFR::location, TESObjectREFR::data: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through skyrim_shared/refs/TESObjectREFR_2e6f30.h
+// NiPoint3: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the name this unit was drafted with; declared in the included gamebryo/nimain/NiPoint3_f23b90.h, which names its own source
+// NiPoint3: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); through gamebryo/nimain/NiPoint3_f23b90.h
+// NiPoint3::z: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the name this unit was drafted with; declared in the included gamebryo/nimain/NiPoint3_f23b90.h
+// TESObjectREFR::IsOverWaterTriangle: GUESS(low); through skyrim_shared/refs/TESObjectREFR_2e6f30.h
+// OBJ_REFR: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through skyrim_shared/refs/TESObjectREFR_2e6f30.h
+// TESObjectREFR: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) EXE_RTTI; through skyrim_shared/refs/TESObjectREFR_2e6f30.h
 #pragma once
+
+#include "TESObjectREFR_2e6f30.h"
 
 #include <cstddef>
 #include <cstdint>
-
-class TESForm;
-class TESObjectREFR;
-
-struct NiPoint3
-{
-    float x;  // 00
-    float y;  // 04
-    float z;  // 08
-};
 
 struct BSNavmeshTriangle
 {
@@ -124,34 +121,6 @@ public:
 };
 extern Pathing* g_pathing;
 
-struct OBJ_REFR
-{
-    TESForm* objectReference;  // 00
-    NiPoint3 angle;            // 08
-    NiPoint3 location;         // 14
-};
 static_assert(sizeof(OBJ_REFR) == 0x20, "OBJ_REFR size");
 
-class TESObjectREFR
-{
-public:
-    // Tells whether the reference is below the water surface and its navmesh triangle is marked as water.
-    bool IsOverWaterTriangle();  // compared: 0x6a6a40
-
-    float GetWaterHeight() const;  // callee at 0x2f5860
-
-    void* unk00;  // 00
-    void* sourceFiles;  // 08
-    std::uint32_t formFlags;  // 10
-    std::uint32_t formID;  // 14
-    std::uint16_t inGameFormFlags;  // 18
-    std::uint8_t formType;  // 1A
-    std::uint8_t unk1B;  // 1B
-    std::uint32_t unk1C;  // 1C
-    void* unk20;  // 20
-    std::uint32_t refCount;  // 28
-    void* unk30;  // 30
-    void* unk38;  // 38
-    OBJ_REFR     data;         // 40
-};
 static_assert(offsetof(TESObjectREFR, data) == 0x40, "TESObjectREFR::data offset");

@@ -27,20 +27,27 @@
           "/Ireconstruction",
           "/showIncludes"
         ],
-        "object_sha256": "bb3cc5a1601eda35e6d15860fc2ceb7f4b70a2d8db5b78e6736df73724f7d054",
+        "object_sha256": "5ce49a804f512312f78cb85e855e9aad391433ac4ccd9a668f567276c6a07fc1",
         "opened_equals_closure": true,
         "repository_files_opened": [
+          "reconstruction/bscore/BSReadWriteLock.h",
+          "reconstruction/bscore/BSTEventSink.h",
+          "reconstruction/gamebryo/nianimation/IAnimationGraphManagerHolder_194880.h",
+          "reconstruction/gamebryo/nimain/NiPoint3_f23b90.h",
           "reconstruction/skyrim_shared/forms/BGSTalkingActivator_2674b0.cpp",
           "reconstruction/skyrim_shared/forms/BGSTalkingActivator_2674b0.h",
           "reconstruction/skyrim_shared/forms/BaseFormComponent.h",
+          "reconstruction/skyrim_shared/forms/ExtraDataList_1e1fd0.h",
           "reconstruction/skyrim_shared/forms/TESBoundAnimObject.h",
-          "reconstruction/skyrim_shared/forms/TESForm.h"
+          "reconstruction/skyrim_shared/forms/TESForm.h",
+          "reconstruction/skyrim_shared/refs/BSHandleRefObject.h",
+          "reconstruction/skyrim_shared/refs/TESObjectREFR_2e6f30.h"
         ]
       }
     }
   },
   "ci_confirmation": {
-    "base_sha": "ce3b07005028a8cee37dee159f386e8010b12f47",
+    "base_sha": "5d307461573c7908ea5bbf95d146e558a07621a0",
     "build_id": "sse-steam-1-7-104",
     "compiler_pins_sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf",
     "conclusion": "success",
@@ -51,7 +58,7 @@
       "machine": "homelab-podman",
       "os": "linux"
     },
-    "head_sha": "455bf0fc6e28f8317d0ea070f04892d892bca0a4",
+    "head_sha": "21da7de2eef41d440b150a78c11ac76da860cd86",
     "host_id": "github-windows-native",
     "job": "hash",
     "kind": "pr-check-hash",
@@ -64,10 +71,10 @@
     "recipe_sha256": "b1119bb6d7e96bcd776dd4e4ac598fb74441d25e055ecd1c733a71482655bcfc",
     "result": "hash-match",
     "run_attempt": 1,
-    "run_id": 52876103914,
+    "run_id": 52897243518,
     "rva": "0x2674b0",
     "schema": 2,
-    "source_sha256": "3c2415e75aebb9540101b7227ea147a36dbacdde8a8598b62d22e4be4ff98b55",
+    "source_sha256": "ed4003719cddf1f30389f9055c68c26ba95f14d356d3e7f3ba2660f934e08b68",
     "status": "pass",
     "symbols": [
       "?ReadFromSaveGame_140212DC0@BGSTalkingActivator@@QEAAXPEAVBGSLoadFormBuffer@@@Z"
@@ -102,7 +109,7 @@
         "candidate": {
           "code_section_sha256": "01196d60503499cd0a1fb9dd027a17e935c2928a205611890ef0f2c9c95a7599",
           "code_sections": 1,
-          "object_sha256": "bb3cc5a1601eda35e6d15860fc2ceb7f4b70a2d8db5b78e6736df73724f7d054"
+          "object_sha256": "5ce49a804f512312f78cb85e855e9aad391433ac4ccd9a668f567276c6a07fc1"
         },
         "comparator": {
           "source_sha256": "6bf71d89b21ea1da2659302269501becec45984942f017f52a1b71d339d08e46",
@@ -166,7 +173,7 @@
         "result": "pass",
         "source": {
           "path": "reconstruction/skyrim_shared/forms/BGSTalkingActivator_2674b0.cpp",
-          "source_revision": "3c2415e75aebb9540101b7227ea147a36dbacdde8a8598b62d22e4be4ff98b55"
+          "source_revision": "ed4003719cddf1f30389f9055c68c26ba95f14d356d3e7f3ba2660f934e08b68"
         },
         "symbol_map_sha256": "d107daf6b03a00875b82636162b8b5770a77f1b0ee36ce2fb2158508e0ad6230",
         "target": {
@@ -179,14 +186,21 @@
   ],
   "source": {
     "compiled": "reconstruction/skyrim_shared/forms/BGSTalkingActivator_2674b0.cpp",
-    "digest": "3c2415e75aebb9540101b7227ea147a36dbacdde8a8598b62d22e4be4ff98b55",
+    "digest": "ed4003719cddf1f30389f9055c68c26ba95f14d356d3e7f3ba2660f934e08b68",
     "digest_method": "tu-sha256-v2",
     "translation_unit": [
+      "reconstruction/bscore/BSReadWriteLock.h",
+      "reconstruction/bscore/BSTEventSink.h",
+      "reconstruction/gamebryo/nianimation/IAnimationGraphManagerHolder_194880.h",
+      "reconstruction/gamebryo/nimain/NiPoint3_f23b90.h",
       "reconstruction/skyrim_shared/forms/BGSTalkingActivator_2674b0.cpp",
       "reconstruction/skyrim_shared/forms/BGSTalkingActivator_2674b0.h",
       "reconstruction/skyrim_shared/forms/BaseFormComponent.h",
+      "reconstruction/skyrim_shared/forms/ExtraDataList_1e1fd0.h",
       "reconstruction/skyrim_shared/forms/TESBoundAnimObject.h",
-      "reconstruction/skyrim_shared/forms/TESForm.h"
+      "reconstruction/skyrim_shared/forms/TESForm.h",
+      "reconstruction/skyrim_shared/refs/BSHandleRefObject.h",
+      "reconstruction/skyrim_shared/refs/TESObjectREFR_2e6f30.h"
     ]
   },
   "submitter": "v0id-array",

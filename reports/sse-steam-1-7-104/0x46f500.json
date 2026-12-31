@@ -27,21 +27,27 @@
           "/Ireconstruction",
           "/showIncludes"
         ],
-        "object_sha256": "e228e907bb57eaa0e0d7a1416e69be2fcbf38058b1bae0f695cb4db1bbd9cfd1",
+        "object_sha256": "c3aec9772e106957a3e82ea7dccbb2396fc935e8b7192907b57d7218d72e3b50",
         "opened_equals_closure": true,
         "repository_files_opened": [
+          "reconstruction/bscore/BSReadWriteLock.h",
+          "reconstruction/bscore/BSTEventSink.h",
+          "reconstruction/gamebryo/nianimation/IAnimationGraphManagerHolder_194880.h",
+          "reconstruction/gamebryo/nimain/NiPoint3_f23b90.h",
           "reconstruction/skyrim/ai/BGSProcedureFollowTo_46f500.cpp",
           "reconstruction/skyrim/ai/BGSProcedureFollowTo_46f500.h",
           "reconstruction/skyrim_shared/forms/BaseFormComponent.h",
+          "reconstruction/skyrim_shared/forms/ExtraDataList_1e1fd0.h",
           "reconstruction/skyrim_shared/forms/TESForm.h",
           "reconstruction/skyrim_shared/refs/BSHandleRefObject.h",
-          "reconstruction/skyrim_shared/refs/BSPointerHandleLookup.h"
+          "reconstruction/skyrim_shared/refs/BSPointerHandleLookup.h",
+          "reconstruction/skyrim_shared/refs/TESObjectREFR_2e6f30.h"
         ]
       }
     }
   },
   "ci_confirmation": {
-    "base_sha": "ce3b07005028a8cee37dee159f386e8010b12f47",
+    "base_sha": "5d307461573c7908ea5bbf95d146e558a07621a0",
     "build_id": "sse-steam-1-7-104",
     "compiler_pins_sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf",
     "conclusion": "success",
@@ -52,7 +58,7 @@
       "machine": "homelab-podman",
       "os": "linux"
     },
-    "head_sha": "455bf0fc6e28f8317d0ea070f04892d892bca0a4",
+    "head_sha": "21da7de2eef41d440b150a78c11ac76da860cd86",
     "host_id": "github-windows-native",
     "job": "hash",
     "kind": "pr-check-hash",
@@ -65,10 +71,10 @@
     "recipe_sha256": "a6df3f3f1af44ec7ba9c6e181357718ee3fa4577d33abb58c3176ae33fd52d2c",
     "result": "hash-match",
     "run_attempt": 1,
-    "run_id": 52876103914,
+    "run_id": 52897243518,
     "rva": "0x46f500",
     "schema": 2,
-    "source_sha256": "93135e43350bae2b8af70752a39f7217335e2455c5f2312a7c802c94045ca917",
+    "source_sha256": "ff3fdca36c7924379df6a03d98886f65421e5e31eb405a891699cf4d7def176c",
     "status": "pass",
     "symbols": [
       "?Process@BGSProcedureFollowTo@@QEBAXAEAUBGSProcessContext@@@Z"
@@ -104,7 +110,7 @@
         "candidate": {
           "code_section_sha256": "6bb4c9b1cce373c164ac99e27a8cb171187a6a09bf3342e07fcfcfa895773156",
           "code_sections": 3,
-          "object_sha256": "e228e907bb57eaa0e0d7a1416e69be2fcbf38058b1bae0f695cb4db1bbd9cfd1"
+          "object_sha256": "c3aec9772e106957a3e82ea7dccbb2396fc935e8b7192907b57d7218d72e3b50"
         },
         "comparator": {
           "source_sha256": "6bf71d89b21ea1da2659302269501becec45984942f017f52a1b71d339d08e46",
@@ -196,7 +202,7 @@
         "result": "pass",
         "source": {
           "path": "reconstruction/skyrim/ai/BGSProcedureFollowTo_46f500.cpp",
-          "source_revision": "93135e43350bae2b8af70752a39f7217335e2455c5f2312a7c802c94045ca917"
+          "source_revision": "ff3fdca36c7924379df6a03d98886f65421e5e31eb405a891699cf4d7def176c"
         },
         "symbol_map_sha256": "bdcfe9268978a0fcfc81e83c77ef120f3d56e025c18363a2a44b24eef127b830",
         "target": {
@@ -209,15 +215,21 @@
   ],
   "source": {
     "compiled": "reconstruction/skyrim/ai/BGSProcedureFollowTo_46f500.cpp",
-    "digest": "93135e43350bae2b8af70752a39f7217335e2455c5f2312a7c802c94045ca917",
+    "digest": "ff3fdca36c7924379df6a03d98886f65421e5e31eb405a891699cf4d7def176c",
     "digest_method": "tu-sha256-v2",
     "translation_unit": [
+      "reconstruction/bscore/BSReadWriteLock.h",
+      "reconstruction/bscore/BSTEventSink.h",
+      "reconstruction/gamebryo/nianimation/IAnimationGraphManagerHolder_194880.h",
+      "reconstruction/gamebryo/nimain/NiPoint3_f23b90.h",
       "reconstruction/skyrim/ai/BGSProcedureFollowTo_46f500.cpp",
       "reconstruction/skyrim/ai/BGSProcedureFollowTo_46f500.h",
       "reconstruction/skyrim_shared/forms/BaseFormComponent.h",
+      "reconstruction/skyrim_shared/forms/ExtraDataList_1e1fd0.h",
       "reconstruction/skyrim_shared/forms/TESForm.h",
       "reconstruction/skyrim_shared/refs/BSHandleRefObject.h",
-      "reconstruction/skyrim_shared/refs/BSPointerHandleLookup.h"
+      "reconstruction/skyrim_shared/refs/BSPointerHandleLookup.h",
+      "reconstruction/skyrim_shared/refs/TESObjectREFR_2e6f30.h"
     ]
   },
   "submitter": "unwit1",
