@@ -30,6 +30,24 @@
       "best_code": {
         "kind": "none"
       }
+    },
+    {
+      "category": "register-schedule",
+      "tried": [
+        "other constructors of the iterator",
+        "wrappers for the callback",
+        "other loops and argument accessors"
+      ],
+      "still_differs": "the size agrees; the first cleanup flag and the reads of the arguments come in another order",
+      "suspected_cause": "not known",
+      "best_similarity": 97.5,
+      "similarity_basis": "matching code bytes",
+      "model": "gpt-6.3-astra",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
     }
   ]
 }

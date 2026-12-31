@@ -6,9 +6,10 @@
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e src/gamebryo2.2/corelibs/nimain/nistream.cpp:2371 resembles HandleArray_f1ab10::SetAt (found by a reviewer after drafting; not opened while drafting; nothing was adapted from it; CC0-1.0)
 // NiGlobalStringTable_f1ab10: GUESS(low) STANDIN; a partial view of the string table class
 // InsertString, kHandle, stLen: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0)
-// RemoveString, StringBlock_f1ab10, HandleArray_f1ab10, CriticalSection_f1ab10, HashString, ReleaseBlock, AddFirstEmpty, SetAt: GUESS(low) STANDIN
+// RemoveString, StringBlock_f1ab10, HandleArray_f1ab10, HashString, ReleaseBlock, AddFirstEmpty, SetAt: GUESS(low) STANDIN
 // refCount, length, elements, capacity, usedCount, filledCount, growBy, BlockOf, LengthOf, unk04, unk0C, unk3018, a_handle, a_index, a_element: GUESS(low) STANDIN
-// hashArrays, sectionLock, debugInfo, lockCount, recursionCount, owningThread, lockSemaphore, spinCount, g_stringCount331dbd8, g_hashCollisions331dbe0: GUESS(low) STANDIN
+// hashArrays, sectionLock, g_stringCount331dbd8, g_hashCollisions331dbe0: GUESS(low) STANDIN
+// CriticalSection, EnterCriticalSection, LeaveCriticalSection: from bscore/BSThread_ce3fe0.h, labelled there
 #pragma once
 
 #include <cstddef>
@@ -16,19 +17,7 @@
 
 #include "../../bscore/AutoMemContext.h"
 
-// The system's critical section.
-struct CriticalSection_f1ab10
-{
-    void*         debugInfo;       // 00
-    long          lockCount;       // 08
-    long          recursionCount;  // 0C
-    void*         owningThread;    // 10
-    void*         lockSemaphore;   // 18
-    std::uint64_t spinCount;       // 20
-};
-
-extern "C" __declspec(dllimport) void __stdcall EnterCriticalSection(CriticalSection_f1ab10* a_section);
-extern "C" __declspec(dllimport) void __stdcall LeaveCriticalSection(CriticalSection_f1ab10* a_section);
+#include "../../bscore/BSThread_ce3fe0.h"
 
 // What stands in front of the characters of a shared string.
 struct StringBlock_f1ab10
@@ -90,7 +79,8 @@ public:
 
 private:
     // The index of the array the text belongs to.
-    // noexcept: the function at 0xf1adb0 calls nothing, and the unwind data of InsertString has no entry for the call.
+    // noexcept: InsertString's memory context is live and the later AddFirstEmpty has a cleanup state.
+    // The hash reads characters and uses integer arithmetic only, so it cannot throw.
     std::uint32_t HashString(const char* a_text, std::uint32_t a_length) noexcept;  // callee at 0xf1adb0
 
     // The block in front of the characters.
@@ -107,7 +97,7 @@ private:
 
     HandleArray_f1ab10     hashArrays[513];  // 0000
     std::uint8_t           unk3018[0x68];    // 3018
-    CriticalSection_f1ab10 sectionLock;      // 3080
+    CriticalSection        sectionLock;      // 3080
 };
 static_assert(sizeof(NiGlobalStringTable_f1ab10) == 0x30A8, "string table size");
 

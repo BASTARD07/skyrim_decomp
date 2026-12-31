@@ -34,6 +34,23 @@
       "best_code": {
         "kind": "none"
       }
+    },
+    {
+      "category": "signature-wrong",
+      "tried": [
+        "the standard member and inline helpers",
+        "iterator endpoints, which score higher but look the text up twice"
+      ],
+      "still_differs": "the text and its length are assigned in another way",
+      "suspected_cause": "the search is specialized for a start position of zero, the position argument is never read",
+      "best_similarity": 76.79,
+      "similarity_basis": "matching code bytes",
+      "model": "gpt-6.3-astra",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
     }
   ]
 }
