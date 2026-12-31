@@ -1,8 +1,9 @@
 // Source exposure: mixed (the pinned image listing; the executable's run-time type information; the public Fallout 4 sibling decompilation; CrashLogger PDB names, community and sibling declarations through the included headers).
 // Code origin: adapted from the cited sibling; offsets, sizes and constants are read from the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// Adapted bodies: WaterPathPathingNodeGenerator::GenerateNodesForSegment; the constructor and GenerateLocationsAndTangents of the collector follow its use there.
+// Adapted bodies: WaterPathPathingNodeGenerator::GenerateNodesForSegment, and the constructor and GenerateLocationsAndTangents of the collector, which is PathSmootherAddNodeForWaterPath there.
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_142550000_8_f5.cpp:365
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_142550000_8_f5.cpp:294
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_14001dcd0.cpp:36 resembles BSTArray::~BSTArray (found by the origin check; not opened; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140d20000_1_f2.cpp:20 resembles Unitize (found by the origin check; not opened; nothing was adapted from it; CC0-1.0)
 // WaterPathPathingNodeGenerator: EXE_RTTI STANDIN; declared again because the merged WaterPathPathingNodeGenerator_1241da0.h brings another NiPoint3 and location type
@@ -26,6 +27,7 @@
 class PathingNodeArray_12418c0;
 struct AngleSinCosArc;
 struct BSPathSmootherPOV;
+struct BSNavmeshEdgeLocation;
 
 extern SettingT<INISettingCollection> fMaxDistanceFromNavmeshMult;  // data at 0x20d4bf0
 
@@ -142,7 +144,7 @@ extern template bool BSNavmeshRaycast::Cast<FindMatchingEdgeFunctorUseHandles, R
 struct WaterPathPathingNodeGenerator
 {
     virtual ~WaterPathPathingNodeGenerator();                                                          // 00
-    virtual bool AddPathingNode(const BSFastNavmeshEdgeLocation& a_location, const NiPoint3& a_tangent);  // 01
+    virtual bool AddPathingNode(const BSNavmeshEdgeLocation& a_location, const NiPoint3& a_tangent);  // 01
     virtual bool GenerateNodesForArc(const AngleSinCosArc& a_arc, const BSPathSmootherPOV& a_pov, const BSFastNavmeshEdgeLocation& a_exit,
         const BSFastNavmeshEdgeLocation& a_entry);  // 02
     virtual bool GenerateNodesForSegment(const BSFastNavmeshEdgeLocation& a_exit, const BSFastNavmeshEdgeLocation& a_entry);  // 03, compared: 0x1241f80

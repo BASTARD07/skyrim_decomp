@@ -27,9 +27,10 @@ void BSScript::Internal::VirtualMachine::ProcessObjectCleanup(float a_budget, st
     while (!done) {
         if (Function14bc380(objects[index])) {
             // The last element takes the place of the one that is removed.
-            const std::uint32_t after = objects.QSize() - index - 1;
-            const std::uint32_t moved = after < 1 ? after : 1;
-            objects.DestructItems(index, 1);
+            const std::uint32_t count = 1;
+            const std::uint32_t after = objects.QSize() - index - count;
+            const std::uint32_t moved = after < count ? after : count;
+            objects.DestructItems(index, count);
             objects.MoveItems(objects.QItems(), index, objects.QSize() - moved, moved, sizeof(objects[0]));
             objects.iSize = objects.QSize() - 1;
 

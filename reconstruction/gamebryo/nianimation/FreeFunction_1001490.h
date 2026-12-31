@@ -3,7 +3,7 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // ParseDecalPlacementVectorGroupEntry: CRASHLOGGER_PDB(59818@2026.10.24); a member of NiAVObject there; it takes no object, so it is a free function as merged unmapped/support/FreeFunction_10012c0.h declares it
 // NiAVObject, NiNode, NiMatrix3, NiTransform: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN; partial views, the merged NiAVObject headers declare another NiObject than the extra data header
-// NiAVObject::AddExtraData: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// NiAVObject::AddExtraData: CRASHLOGGER_PDB(59818@2026.10.24); as in the merged gamebryo/nimain/NiAVObject_eeac90.h
 // Decals_1001390, Decals_1001390::Decals_1001390, count, positions, directions, kCount, g_zeroPoint331c458: GUESS(low) STANDIN; as in the merged unmapped/support/Decals_1001390.h, whose own NiPoint3 cannot stand beside the one used here
 // DecalGroupArgs1001190, owner, extra: GUESS(low); as in the merged gamebryo/nimain/NiAVObject_1001190.h
 // name, rotate, translate, scale, local, children: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)

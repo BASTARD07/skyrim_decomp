@@ -1,9 +1,9 @@
 // Source exposure: mixed (the pinned image listing; community declarations; CrashLogger PDB names; through the included merged headers also sibling sources).
 // Code origin: original declarations; the member names follow the community class.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// VirtualMachine, attachedScriptsLock, unk93D8, objectsAwaitingCleanup, BSTSmartPointer, Object: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN; only what the compared function uses
+// VirtualMachine, attachedScriptsLock, unk93D8, unk93DC, objectsAwaitingCleanup, BSTSmartPointer, Object: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN; only what the compared function uses
 // VirtualMachine::ProcessObjectCleanup: CRASHLOGGER_PDB(59818@2026.10.24)
-// unk0000, unk93A8, unk93DC, BSTSmartPointer::ptr, g_tickScale20ccad4, a_budget, a_count, a_object: GUESS(low)
+// unk0000, unk93A8, BSTSmartPointer::ptr, g_tickScale20ccad4, a_budget, a_count, a_object: GUESS(low)
 // QueryPerformanceCounterTicks: CRASHLOGGER_PDB(59818@2026.10.24); as in the merged units
 // Function14bc380: GUESS(low); merged bsscript/VirtualMachine_14bc380.h compares this callee under a placeholder class that stands for the element
 #pragma once

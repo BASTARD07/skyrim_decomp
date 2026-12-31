@@ -32,6 +32,7 @@ unsigned int ParseDecalPlacementVectorGroupEntry(DecalGroupArgs1001190* a_args, 
                 ++group->count;
             }
         }
+        // The merged header of the extra data only names the type of its blocks; this is what they hold.
         a_args->extra->blocks[index] = reinterpret_cast<DecalVectorBlock*>(group);
         ++a_args->extra->numBlocks;
     }

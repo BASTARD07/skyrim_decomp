@@ -14,12 +14,13 @@
 // NiPointer::~NiPointer: SIBLING(momusdigital/f3_decomp@f5bac1b5, CC0-1.0)
 // ScreenSplatter: CRASHLOGGER_PDB(59818@2026.10.24) STANDIN; a partial view, ScreenSplatter_24cda0.h lacks the camera and the textures and stands in the node
 // root, camera, wRadius, hRadius, enabled, uiCount, textures, NiSourceTexture: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// BSSplatterExtraData, BSSplatterExtraData::sTag, sTag: SIBLING(fo4-private@1b765c70, author-permission); as labelled in skyrim_shared/facegen/BSSplatterExtraData_24c4c0.h
-// fBloodSplatterFadeStart, fBloodSplatterFlareOffsetScale, fBloodSplatterFlareMult: GUESS(low); the names the game gives the settings at these addresses
+// BSSplatterExtraData: SIBLING(fo4-private@1b765c70, author-permission); as labelled in skyrim_shared/facegen/BSSplatterExtraData_24c4c0.h
+// BSSplatterExtraData::sTag, sTag: GUESS(medium); name from the sibling body, as labelled there
+// fBloodSplatterFadeStart, fBloodSplatterFlareOffsetScale, fBloodSplatterFlareMult: OBSERVED; the names that the setting objects at these addresses hold in the image
 // NiExtraData, name: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // QueueNiRefObjectForDeferredRelease: CRASHLOGGER_PDB(59818@2026.10.24)
 // ScreenSplatter::Update, time, life, fade, count, g_screenSplatter31a5000, g_secondsSinceLastFrame3275608, g_flareOffsetScale3435c14, g_flareMult20d6d98, g_flareFade20d6d9c: GUESS(low)
-// GetEntryObject_fd66f0: GUESS(low); as in bssystem/FreeFunction_fd66f0.cpp
+// GetEntryObject_fd66f0: GUESS(low); the name of bssystem/FreeFunction_fd66f0.cpp, which has a pointer to any object and a resource entry as parameters; the types here are those that this caller holds
 // NiAVObject, NiNode, NiRefObject, NiObject, NiUpdateData, children, _data, _freeIdx, DetachChildAt2, GetExtraDataByName, UpdateObjectUpwards: from NiAVObject_193770.h, labelled there
 // Function24db10, StaticHolder_24db10, SmartPtr_24db10, ptrs, flags: from unmapped/support/FreeFunction_24db10.h, labelled there
 // SettingT, data: from bsmain/SettingT.h, labelled there

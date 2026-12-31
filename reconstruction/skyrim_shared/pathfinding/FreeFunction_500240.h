@@ -6,6 +6,7 @@
 // niPointZero: GUESS(low); as in the merged unit BSPathingStart.h
 // Character, Function3b92f0, TESIdleForm, NiPoint3, BSScrapArray: from Character_3b92f0.h, labelled there
 // AnimIdleLists, CollectIdles3b9c70: as in the merged AnimIdleLists_3b9c70.h, whose idle form stands against that of the actor's header
+// The third parameter of CollectIdles3b9c70 is a TESIdleFormResultList in that header; here it is the scratch array that this caller hands over.
 // NiQuaternion: from gamebryo/nimain/NiQuaternion_f96930.h, labelled there; IndexedEntry, Lookup154440: as in the merged NiFormArray_3b9be0.h
 #pragma once
 

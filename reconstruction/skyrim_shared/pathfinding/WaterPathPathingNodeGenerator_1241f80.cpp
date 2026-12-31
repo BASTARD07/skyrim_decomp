@@ -3,11 +3,12 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Recipe: reconstruction/recipes/o2-fpfast.json
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_142550000_8_f5.cpp:365
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_142550000_8_f5.cpp:294
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_14001dcd0.cpp:36 resembles BSTArray::~BSTArray (found by the origin check; not opened; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140d20000_1_f2.cpp:20 resembles Unitize (found by the origin check; not opened; nothing was adapted from it; CC0-1.0)
 // 0x1241f80 WaterPathPathingNodeGenerator::GenerateNodesForSegment
 // CI hash: 0x1241f80 ?GenerateNodesForSegment@WaterPathPathingNodeGenerator@@UEAA_NAEBUBSFastNavmeshEdgeLocation@@0@Z
-// Adapted bodies: WaterPathPathingNodeGenerator::GenerateNodesForSegment
+// Adapted bodies: WaterPathPathingNodeGenerator::GenerateNodesForSegment; the constructor and GenerateLocationsAndTangents of the collector, in the header
 #include "WaterPathPathingNodeGenerator_1241f80.h"
 
 #include <cmath>
