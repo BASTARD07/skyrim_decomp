@@ -5,7 +5,7 @@
 // Adapted bodies: IsVisiblePastOccluders1514e70 follows the cited function of momusdigital/f4_decomp@ac7151ed (CC0-1.0).
 // IsVisiblePastOccluders1514e70, a_viewPoint, a_culler, a_shape: GUESS(low) STANDIN
 // OccluderPlanes1514e70, OccluderCuller1514e70, camera, planes: GUESS(low) STANDIN; a view of the culling process
-// BoundShape1514e70, Slot25, Slot26, Slot27, Slot28, Slot29, CompletelyWithinFrustum, a_planes: GUESS(low) STANDIN; a view of BSMultiBoundShape
+// BoundShape1514e70, Slot25, Slot26, Slot27, Slot28, WithinFrustum, CompletelyWithinFrustum, a_planes: GUESS(low) STANDIN; a view of BSMultiBoundShape
 // Occluder1514e70, IsPlane, Visibility, kUntested, kVisible, kNotVisible, visibility: GUESS(low) STANDIN; a view of BSOcclusionShape
 // OccluderPlane1514e70, InsidePlanes, TestViewPosition, a_point: GUESS(low) STANDIN; a view of BSOcclusionPlane
 // OccluderBox1514e70, IsPotentiallyVisible, BuildFrustumPlanes, a_camera, frustumPlanes: GUESS(low) STANDIN; a view of BSOcclusionBox
@@ -43,7 +43,7 @@ public:
     virtual void Slot26();                                                             // 26
     virtual void Slot27();                                                             // 27
     virtual void Slot28();                                                             // 28
-    virtual void Slot29();                                                             // 29
+    virtual bool WithinFrustum(const OccluderPlanes1514e70& a_planes) const;            // 29
     virtual bool CompletelyWithinFrustum(const OccluderPlanes1514e70& a_planes) const;  // 2A
 };
 

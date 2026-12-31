@@ -14,6 +14,7 @@
 // BSSimpleList::BSSimpleList, BSSimpleList::~BSSimpleList, BSSimpleList::AddHead, BSSimpleList::RemoveAll, BSSimpleList::m_item, BSSimpleList::m_pkNext: SIBLING(fo4-private@1b765c70, author-permission)
 // BSSimpleList::IsEmpty, BSSimpleList::IsInList, BSSimpleList::RemoveHead, BSSimpleList::Remove, BSSimpleList::AddTail: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0)
 // a_size, a_ptr, a_item, a_create, a_data, node, a_delete, next, previous, last: GUESS(low)
+// BSSimpleList::InsertSorted, Compare, a_compare: GUESS(low)
 #pragma once
 
 #include <cstddef>
@@ -63,6 +64,10 @@ public:
             }
         }
     }
+
+    // Insert before the first item that compares equal or greater.
+    template <class Compare>
+    void InsertSorted(T a_item, Compare a_compare, BSSimpleList* (*a_create)(T, void*) = nullptr, void* a_data = nullptr);
 
     // Puts the item behind the last node, or into the last node while that is empty; an empty item is not stored.
     void AddTail(const T& a_item)
