@@ -1,60 +1,6 @@
 {
   "functions": [
     {
-      "rva": 21186880,
-      "size": 14,
-      "extent_source": "local-function-table",
-      "window": true
-    },
-    {
-      "rva": 21189424,
-      "size": 238,
-      "extent_source": "local-function-table",
-      "window": true
-    },
-    {
-      "rva": 21190784,
-      "size": 125,
-      "extent_source": "local-function-table",
-      "window": true
-    },
-    {
-      "rva": 21191620,
-      "size": 9,
-      "extent_source": "local-function-table",
-      "window": true
-    },
-    {
-      "rva": 21204800,
-      "size": 555,
-      "extent_source": "local-function-table",
-      "window": true
-    },
-    {
-      "rva": 21207360,
-      "size": 566,
-      "extent_source": "local-function-table",
-      "window": true
-    },
-    {
-      "rva": 21209632,
-      "size": 723,
-      "extent_source": "local-function-table",
-      "window": true
-    },
-    {
-      "rva": 21211008,
-      "size": 1213,
-      "extent_source": "local-function-table",
-      "window": true
-    },
-    {
-      "rva": 21212256,
-      "size": 1177,
-      "extent_source": "local-function-table",
-      "window": true
-    },
-    {
       "rva": 21218064,
       "size": 6,
       "extent_source": "local-function-table",

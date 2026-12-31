@@ -1733,12 +1733,6 @@
       "window": true
     },
     {
-      "rva": 1487392,
-      "size": 678,
-      "extent_source": "local-function-table",
-      "window": true
-    },
-    {
       "rva": 1492592,
       "size": 379,
       "extent_source": "local-function-table",
@@ -19023,6 +19017,12 @@
       "size": 259,
       "extent_source": "local-function-table",
       "class": "HitData",
+      "window": true
+    },
+    {
+      "rva": 8323888,
+      "size": 381,
+      "extent_source": "local-function-table",
       "window": true
     }
   ]
