@@ -1,11 +1,16 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Source exposure: mixed (the pinned image listing; community headers; CrashLogger PDB names).
 // Code origin: original reconstruction from the pinned image listing.
-// TESFile, PlayerCharacter, BSContainer::ForEachResult, kStop, kContinue: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// TESFile, BSContainer::ForEachResult, kStop, kContinue: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // compiledFileCollection: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // TESFileCollection, TESFileCollection::files, TESFileCollection::smallFiles: CRASHLOGGER_PDB(59818@2026.10.24)
-// Function1bfa00, Owner_1bfa00, a_dataHandler, a_checkPlayer, FileArray1bfa00, FileArray1bfa00::ForEach, data, capacity, unk0C, size, FileVisitor1bfa00, FileVisitor1bfa00::found, unk000, unkFlagsBED, kFlagBED_3, g_playerCharacterSingleton: GUESS(low)
+// Function1bfa00, Owner_1bfa00, a_dataHandler, a_checkPlayer, FileArray1bfa00, FileArray1bfa00::ForEach, data, capacity, unk0C, size, FileVisitor1bfa00, FileVisitor1bfa00::found, unk000, g_playerCharacterSingleton: GUESS(low)
+// PlayerCharacter: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the name this unit was drafted with; declared in the included skyrim_shared/actors/PlayerCharacter_741580.h, which names its own source
+// playerFlags: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through skyrim_shared/actors/PlayerCharacter_741580.h
+// PlayerFlags::statusFlags: GUESS(low); through skyrim_shared/actors/PlayerCharacter_741580.h
 #pragma once
+
+#include "../../skyrim_shared/actors/PlayerCharacter_741580.h"
 
 #include <cstddef>
 #include <cstdint>
@@ -54,19 +59,6 @@ struct Owner_1bfa00
     TESFileCollection compiledFileCollection;  // D70
 };
 static_assert(offsetof(Owner_1bfa00, compiledFileCollection) == 0xD70, "Owner_1bfa00::compiledFileCollection offset");
-
-class PlayerCharacter
-{
-public:
-    enum : std::uint8_t
-    {
-        kFlagBED_3 = 1 << 3
-    };
-
-    std::uint8_t unk000[0xBED];  // 000
-    std::uint8_t unkFlagsBED;    // BED
-};
-static_assert(offsetof(PlayerCharacter, unkFlagsBED) == 0xBED, "PlayerCharacter::unkFlagsBED offset");
 
 extern PlayerCharacter* g_playerCharacterSingleton;  // 0x3230778
 

@@ -1,10 +1,16 @@
 // Source exposure: mixed (community declarations and the contributor-owned pack).
 // Code origin: original reconstruction from the pinned image listing; names and prototypes as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// PlayerCharacter, ActorMagicCaster, MagicItem, HandleEntryPoint: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// ActorMagicCaster::GetCastingSource, ActorMagicCaster::currentSpell, PlayerCharacter::magicCasters: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// PlayerCharacter::Function6d6b50, PlayerCharacter::unk00, PlayerCharacter::unk1C8, PlayerCharacter::unk1D0, PlayerCharacter::unk1D8, ActorMagicCaster::unk08, ActorMagicCaster::Unk_00..Unk_14, MagicItem::Unk_00..Unk_53, g_dualCastActor, g_playerSingleton, a_entryPoint, a_actor, a_item, a_out, item, mask, cont, i, caster, source, value: GUESS(low)
+// ActorMagicCaster, MagicItem, HandleEntryPoint: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// ActorMagicCaster::GetCastingSource, ActorMagicCaster::currentSpell: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// ActorMagicCaster::unk08, ActorMagicCaster::Unk_00..Unk_14, MagicItem::Unk_00..Unk_53, g_dualCastActor, g_playerSingleton, a_entryPoint, a_actor, a_item, a_out, item, mask, cont, i, caster, source, value: GUESS(low)
+// Actor::magicCasters: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through skyrim_shared/actors/Actor_6d32c0.h
+// PlayerCharacter::Function6d6b50: GUESS(low); through skyrim_shared/actors/PlayerCharacter_741580.h
+// PlayerCharacter: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the name this unit was drafted with; declared in the included skyrim_shared/actors/PlayerCharacter_741580.h, which names its own source
+// selectedSpells: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through skyrim_shared/actors/Actor_6d32c0.h
 #pragma once
+
+#include "PlayerCharacter_741580.h"
 
 #include <cstddef>
 #include <cstdint>
@@ -128,22 +134,6 @@ public:
     MagicItem*   currentSpell;  // 28
 };
 static_assert(offsetof(ActorMagicCaster, currentSpell) == 0x28, "ActorMagicCaster::currentSpell offset");
-
-class PlayerCharacter
-{
-public:
-    bool Function6d6b50();  // compared: 0x6d6b50
-
-    std::uint8_t      unk00[0x1A8];     // 000
-    ActorMagicCaster* magicCasters[4];  // 1A8
-    MagicItem*        unk1C8;           // 1C8
-    MagicItem*        unk1D0;           // 1D0
-    std::uint8_t      unk1D8[0xA08];    // 1D8
-};
-static_assert(offsetof(PlayerCharacter, magicCasters) == 0x1A8, "PlayerCharacter::magicCasters offset");
-static_assert(offsetof(PlayerCharacter, unk1C8) == 0x1C8, "PlayerCharacter::unk1C8 offset");
-static_assert(offsetof(PlayerCharacter, unk1D0) == 0x1D0, "PlayerCharacter::unk1D0 offset");
-static_assert(sizeof(PlayerCharacter) == 0xBE0, "PlayerCharacter size");
 
 extern PlayerCharacter* g_dualCastActor;
 extern PlayerCharacter* g_playerSingleton;

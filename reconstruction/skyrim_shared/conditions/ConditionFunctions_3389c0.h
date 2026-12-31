@@ -3,16 +3,21 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // ConditionFunctions: GUESS(low); the static container as the merged units ConditionFunctions_330290.h and ConditionFunctions_32ffc0.h name it; the original signature is unverified
 // ConditionFunctions::IsPC1stPerson: CRASHLOGGER_PDB(59818@2026.10.24); CrashLogger names it GameFunc::native::IsPC1stPerson
-// PlayerCharacter, PlayerCamera, TESCameraState, VATS, BSTSmallArray: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); only the members the compared code uses are declared
+// PlayerCamera, TESCameraState, VATS, BSTSmallArray: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); only the members the compared code uses are declared
 // VATS::VATSMode, PlayerCamera::currentState, PlayerCamera::tempReturnStates, PlayerCamera::cameraStates, CameraStates, CameraStates::CameraState, CameraStates::kFirstPerson, CameraStates::kVATS, CameraStates::kTotal: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); Is3rdPersonVisible in vtable slot 0x71, VATSMode at 0x20, currentState at 0x28, tempReturnStates at 0x40, cameraStates at 0xB8 (RE/T/TESObjectREFR.h, RE/V/VATS.h, RE/P/PlayerCamera.h, RE/T/TESCamera.h)
 // BSTSmallArray::capacityBits, BSTSmallArray::local, BSTSmallArray::heap, BSTSmallArray::inlineItems, BSTSmallArray::count, BSTSmallArray::Find: GUESS(low); a small array holding its items in place or on the heap, after the NG BSTSmallArray layout
 // g_vats31a5720, g_playerCamera31a5478, g_player3230778: GUESS(low); the spellings of the merged units skyrim/ai/ActorProcess_724450.h, skyrim/controls/PlayerControls_7b0790.h and bsscript/Actor_6abc00.h
 // PlayerCamera::gap00, PlayerCamera::gap30, VATS::unk00, a_param1, a_param2, a_param3, a_result, a_item, camera, firstPerson, index, i, value, kNotFound: GUESS(low)
 // TESObjectREFR::Is3rdPersonVisible: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through skyrim_shared/refs/TESObjectREFR_2e6f30.h
+// g_player3230778: GUESS(low); through skyrim_shared/actors/PlayerCharacter_741580.h
 // TESObjectREFR: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) EXE_RTTI; through skyrim_shared/refs/TESObjectREFR_2e6f30.h
+// PlayerCharacter: EXE_RTTI; through skyrim_shared/actors/PlayerCharacter_741580.h
+// Script_tls_0x600: STANDIN GUESS(low); through skyrim_shared/conditions/Script.h
+// g_31dfb70: GUESS(low); through skyrim_shared/conditions/Script.h
+// PlayerCharacter: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the name this unit was drafted with; declared in the included skyrim_shared/actors/PlayerCharacter_741580.h, which names its own source
 #pragma once
 
-#include "../refs/TESObjectREFR_2e6f30.h"
+#include "../actors/PlayerCharacter_741580.h"
 
 #include <cstddef>
 #include <cstdint>
@@ -20,11 +25,6 @@
 #include "Script.h"
 
 static_assert(sizeof(TESObjectREFR) == 0xA0, "TESObjectREFR size");
-
-class PlayerCharacter : public TESObjectREFR
-{
-public:
-};
 
 class TESCameraState;
 
@@ -91,7 +91,6 @@ static_assert(offsetof(VATS, VATSMode) == 0x20, "VATS::VATSMode offset");
 
 extern VATS*            g_vats31a5720;
 extern PlayerCamera*    g_playerCamera31a5478;
-extern PlayerCharacter* g_player3230778;
 
 class ConditionFunctions
 {

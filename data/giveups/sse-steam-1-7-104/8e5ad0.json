@@ -33,6 +33,23 @@
       "best_code": {
         "kind": "none"
       }
+    },
+    {
+      "category": "inline-set",
+      "tried": [
+        "an array writer that accepts a missing array",
+        "the count read through the base class"
+      ],
+      "still_differs": "how the goals are counted and written",
+      "suspected_cause": "not known",
+      "best_similarity": 77.3,
+      "similarity_basis": "matching code bytes",
+      "model": "gpt-6.3-astra",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
     }
   ]
 }

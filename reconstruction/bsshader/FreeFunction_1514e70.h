@@ -5,20 +5,26 @@
 // Adapted bodies: IsVisiblePastOccluders1514e70 follows the cited function of momusdigital/f4_decomp@ac7151ed (CC0-1.0).
 // IsVisiblePastOccluders1514e70, a_viewPoint, a_culler, a_shape: GUESS(low) STANDIN
 // OccluderPlanes1514e70, OccluderCuller1514e70, camera, planes: GUESS(low) STANDIN; a view of the culling process
-// BoundShape1514e70, Slot25, Slot26, Slot27, Slot28, Slot29, CompletelyWithinFrustum, a_planes: GUESS(low) STANDIN; a view of BSMultiBoundShape
+// BoundShape1514e70, Slot25, Slot26, Slot27, Slot28, WithinFrustum, CompletelyWithinFrustum, a_planes: GUESS(low) STANDIN; a view of BSMultiBoundShape
 // Occluder1514e70, IsPlane, Visibility, kUntested, kVisible, kNotVisible, visibility: GUESS(low) STANDIN; a view of BSOcclusionShape
 // OccluderPlane1514e70, InsidePlanes, TestViewPosition, a_point: GUESS(low) STANDIN; a view of BSOcclusionPlane
 // OccluderBox1514e70, IsPotentiallyVisible, BuildFrustumPlanes, a_camera, frustumPlanes: GUESS(low) STANDIN; a view of BSOcclusionBox
 // OccluderItem1514e70, next, previous, occluder, OccluderGraph1514e70, firstOccluder: GUESS(low) STANDIN
 // OccluderScene1514e70, portalGraph, g_shadowSceneNode20d68b0: GUESS(low) STANDIN; the main shadow scene node
 // MultiBound1514e70, data: GUESS(low) STANDIN; a view of BSMultiBound
-// unk00, unk10, unk14, unk20, unk44, unk48, a_bound: GUESS(low)
+// cullResult, SetCullResult, a_result, a_output, unk00, unk10, unk14, unk20, unk44, unk48, a_bound: GUESS(low)
+// BSMBCullResult: declared in gamebryo/nimain/BSMultiBoundRoom_fce130.h
+// NiColorA: CRASHLOGGER_PDB(59818@2026.10.24)
 // NiAVObject, NiObject, NiPoint3: declared in the included header
 #pragma once
 
+#include <cstddef>
 #include <cstdint>
 
+#include "gamebryo/nimain/BSMultiBoundRoom_fce130.h"
 #include "gamebryo/nimain/NiAVObject.h"
+
+struct NiColorA;
 
 // The planes of a view frustum.
 struct OccluderPlanes1514e70
@@ -43,9 +49,16 @@ public:
     virtual void Slot26();                                                             // 26
     virtual void Slot27();                                                             // 27
     virtual void Slot28();                                                             // 28
-    virtual void Slot29();                                                             // 29
+    virtual bool WithinFrustum(const OccluderPlanes1514e70& a_planes) const;            // 29
     virtual bool CompletelyWithinFrustum(const OccluderPlanes1514e70& a_planes) const;  // 2A
+
+    // Caches the result of the culling test and copies its debug color to the caller. Defined with its only user, 0x1515000.
+    inline NiColorA& SetCullResult(BSMBCullResult a_result, NiColorA& a_output);
+
+    BSMBCullResult cullResult;  // 10
 };
+static_assert(offsetof(BoundShape1514e70, cullResult) == 0x10, "BoundShape1514e70::cullResult offset");
+static_assert(sizeof(BoundShape1514e70) == 0x18, "BoundShape1514e70 size");
 
 // A shape that hides what lies behind it.
 class Occluder1514e70 : public NiObject

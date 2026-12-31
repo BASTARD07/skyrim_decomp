@@ -42,6 +42,22 @@
       "best_code": {
         "kind": "none"
       }
+    },
+    {
+      "category": "register-schedule",
+      "tried": [
+        "Adapted indexed draft using weapon helpers, explicit type comparisons, range conditions and NPC argument variants."
+      ],
+      "still_differs": "Range tests come closest but the base register and the second type subtraction differ.",
+      "suspected_cause": "An alternate weapon animation type wrapper might distinguish the two comparisons.",
+      "best_similarity": 70.45,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
     }
   ]
 }

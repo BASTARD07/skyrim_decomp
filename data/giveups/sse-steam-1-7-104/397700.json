@@ -37,6 +37,24 @@
       "best_code": {
         "kind": "none"
       }
+    },
+    {
+      "category": "register-schedule",
+      "tried": [
+        "iterators, constant and not, and visitors",
+        "helpers for the change of the rank",
+        "other ways to build the event"
+      ],
+      "still_differs": "how long the ranks are kept, and the return paths",
+      "suspected_cause": "not known",
+      "best_similarity": 57.7,
+      "similarity_basis": "matching code bytes",
+      "model": "gpt-6.3-astra",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
     }
   ]
 }
