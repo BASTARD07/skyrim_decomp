@@ -3,7 +3,8 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // BSSoundHandle: from bsaudio/BSSoundHandle_164a40.h; labelled there
 // Actor::TrapSoul, Actor::GetSoul, Actor::GetSoulLevel, Actor::OwnerIsNPC, MagicFormulas::GetActorSoulLevel, TESSoulGem::GetSoulLevelValue: CRASHLOGGER_PDB(59818@2026.10.24)
-// ExtraDataList::GetInventoryChanges, InventoryChanges::VisitInventory, InventoryChanges::RemoveItem, BSAudioManager::BuildSoundDataFromDescriptor, BGSDefaultObjectManager::GetDefaultObject, GetEventSource: CRASHLOGGER_PDB(59818@2026.10.24)
+// ExtraDataList::GetInventoryChanges, InventoryChanges::VisitInventory, InventoryChanges::RemoveItem, BSAudioManager::BuildSoundDataFromDescriptor, GetEventSource: CRASHLOGGER_PDB(59818@2026.10.24); GetEventSource is listed on SoulsTrapped and declared here as a function template
+// BGSDefaultObjectManager::GetDefaultObject: COMMUNITY(meh321/AddressLibraryDatabase@0379cb6, permission); as declared in skyrim_shared/forms/BGSDefaultObjectManager_6a4840.h
 // InventoryChanges::FindBestSoulGemVisitor, InventoryChanges::IItemChangeVisitor: EXE_RTTI
 // IItemChangeVisitor::Visit, a_entryData: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // TESBoundObject, TESObjectREFR, TESObjectREFR::extraList, TESObjectREFR::IsDead, a_notEssential, Actor, Actor::GetLevel, Actor::currentProcess: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN; partial views; NG places currentProcess at 0F0, this build has it at 0F8

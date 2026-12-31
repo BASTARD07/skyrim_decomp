@@ -3,7 +3,7 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // AutoMoveHandler, CanProcess, InputEvent, HasIDCode, QUserEvent, UserEvents, autoMove: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // InputEvent, UserEvents: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// reserved, userEvents: GUESS(low); minimal string storage, unused span and singleton binding.
+// reserved, userEvents: GUESS(low); unused span and singleton binding.
 // 0x7b4ee0 AutoMoveHandler::CanProcess
 // BSFixedString: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); declared and labelled in the included bscore/BSFixedString.h
 #pragma once

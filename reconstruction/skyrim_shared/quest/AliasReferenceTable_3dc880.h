@@ -19,7 +19,7 @@
 // BGSSaveGameBuffer::SaveValue, a_form, a_flags, a_swapSize, a_value: GUESS(low)
 // a_data, a_size: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // RefrPointer17ebe0: GUESS(low); a smart pointer filled through the lookup at 0x17ebe0
-// AliasReferenceSaver, buffer, a_aliasID, a_handle, reference, temporary, location, startLocation, refType, TESForm::unk08, TESForm::unk18, TESObjectREFR::unk30, TESObjectREFR::unk60, OBJ_REFR::unk08: GUESS(low) STANDIN; the visitor has no name in any source
+// AliasReferenceSaver, buffer, a_aliasID, a_handle, reference, temporary, location, startLocation, refType, TESForm::unk08, TESForm::unk18, TESObjectREFR::unk30, TESObjectREFR::unk60: GUESS(low) STANDIN; the visitor has no name in any source
 // BSPointerHandle, BSPointerHandleSmartPointer, HandleManager17ebe0, BSHandleRefObject: from skyrim_shared/refs/BSPointerHandleLookup.h, labelled there
 #pragma once
 

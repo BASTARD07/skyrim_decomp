@@ -23,8 +23,6 @@ public:
     BSExtraData* next;  // 08
 };
 
-// The pooled string; its copy constructor is a separate routine at 0xeb1040.
-
 struct NiPoint3
 {
     NiPoint3(const NiPoint3& a_rhs) : x(a_rhs.x), y(a_rhs.y), z(a_rhs.z) {}

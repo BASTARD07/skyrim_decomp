@@ -12,7 +12,6 @@
 #include <cstdint>
 #include "NiPSysModifier.h"
 
-class NiParticleSystem;
 
 class NiPSysSpawnModifier;
 

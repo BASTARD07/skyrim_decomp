@@ -5,7 +5,7 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // BGSFootIkRaycastInterfaceDB: CRASHLOGGER_PDB(59818@2026.10.24); the class of the functions next to this one, which use the same lock and the same two members
 // TESObjectREFR: EXE_RTTI
-// IAnimationGraphManagerHolder::GetAnimationGraphManagerImpl, BSAnimationGraphManager, BSTSmartPointer, BSAnimationGraphEvent, BSIntrusiveRefCounted, BSFixedString, _refCount, DecRef, _ptr: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// IAnimationGraphManagerHolder::GetAnimationGraphManagerImpl, BSAnimationGraphManager, BSTSmartPointer, BSAnimationGraphEvent, BSIntrusiveRefCounted, _refCount, DecRef, _ptr: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // IAnimationGraphManagerHolder: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through gamebryo/nianimation/IAnimationGraphManagerHolder_6b6920.h
 // BSTEventSink: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through bscore/BSTEventSink.h
 // BGSFootIkRaycastInterfaceDB::Function54a9f0, BSAnimationGraphManager::Function54b940, ReadRaycast54a9f0, ReadRaycastRef54a9f0, GraphMap54a2a0, GraphArray54a420, ReferenceBase54a2a0, g_lock32047d8: STANDIN GUESS(low)
@@ -21,12 +21,11 @@
 #include "../../bscore/BSTEventSink.h"
 #include "../../gamebryo/nianimation/IAnimationGraphManagerHolder_6b6920.h"
 
-class BSFixedString;
 class BSAnimationGraphEvent;
 class BSAnimationGraphManager;
 
-// A reference count that is changed atomically. Declared again, as are the event sink, the smart pointer, the holder, the
-// reference and the graph manager below: the merged bsscript/ConsoleFunctions_3663b0.h has them too, but with a reference on form classes of its own and a manager without the method called here.
+// A reference count that is changed atomically. Declared again, as are the smart pointer, the reference and the graph
+// manager below: the merged bsscript/ConsoleFunctions_3663b0.h has them too, but with a reference on form classes of its own and a manager without the method called here.
 class BSIntrusiveRefCounted
 {
 public:

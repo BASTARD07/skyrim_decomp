@@ -35,7 +35,7 @@
 // ActorSmartPointer, ObjectRefSmartPointer, BSPointerHandleSmartPointer::value_type, NiPointer::Attach: GUESS(low)
 // BSPointerHandleManagerInterface::value_type: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // TESObjectREFR::data, OBJ_REFR::objectReference, OBJ_REFR::angle, OBJ_REFR::location, TESBoundObject::boundData, BOUND_DATA::boundMin, BOUND_DATA::boundMax, Actor::GetActorBase, ActorState::actorState1, ActorState::actorState2, BSHandleRefObject::kRefCountMask, BSTArray::data, BSTArray::capacity, BSTArray::size: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// BSSpinLock::owningThread, BSSpinLock::lockCount: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); the sibling uses the same names; declared in the included bscore/BSSpinLock.h
+// BSSpinLock::owningThread, BSSpinLock::lockCount: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); the sibling uses the same names; declared in the included bscore/BSSpinLock.h
 // ExtraDataList::data: CRASHLOGGER_PDB(59818@2026.10.24); BaseExtraList
 // ExtraDataList::lockOwner, ExtraDataList::lockCount, ExtraDataList::presence, refCount: GUESS(low); members named as in merged units
 // g_playerHandle3230774, g_player3230778, g_nullHandle219e55c: GUESS(low); as in the merged units

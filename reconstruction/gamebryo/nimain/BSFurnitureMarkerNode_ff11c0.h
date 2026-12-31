@@ -3,7 +3,8 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // BSFurnitureMarkerNode: GUESS(low)
 // BSFurnitureMarkerNode::SaveBinary: CRASHLOGGER_PDB(59818@2026.10.24)
-// oStr, WriteValue: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// oStr: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// WriteValue: GUESS(low); through gamebryo/nimain/NiStream_f06bd0.h
 // NiStream: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through gamebryo/nimain/NiStream_f06bd0.h
 // Marker, markers, markerCount, unk0C, unk10, sub_edc070, unk08, MarkerNodeBase: GUESS(low); offsets read from the listing
 #pragma once

@@ -36,8 +36,6 @@ class BSFixedStringCI;
 class TESBoundObject;
 class bhkWorld;
 
-// A text kept once in the shared pool.
-
 // The shared table of names. Partial view: only the one used here is named.
 class FixedStrings
 {

@@ -2,7 +2,8 @@
 // Code origin: original reconstruction from the local listing and labelled declarations.
 // Adapted bodies: none.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// NiCamera, NiPoint3, WorldPtToScrPt, worldToCam, port: CRASHLOGGER_PDB(59818@2026.10.24)
+// NiCamera, WorldPtToScrPt, worldToCam, port: CRASHLOGGER_PDB(59818@2026.10.24)
+// NiPoint3: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through gamebryo/nimain/NiPoint3_2dfa60.h
 // NiRect: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // Recipe: reconstruction/recipes/o2-fpfast.json
 // 0xef0df0 NiCamera::WorldPtToScrPt

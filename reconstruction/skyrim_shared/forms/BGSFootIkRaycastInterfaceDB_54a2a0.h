@@ -5,7 +5,7 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140d80000_9_o2.cpp:154 resembles BSTSmartPointer::~BSTSmartPointer (found by the origin check after drafting; not opened for this note, and the unit records no body adapted from it; CC0-1.0)
 // BGSFootIkRaycastInterfaceDB: CRASHLOGGER_PDB(59818@2026.10.24); the object behind the global at 0x31df418 that the only caller passes to both
 // TESObjectREFR: EXE_RTTI
-// IAnimationGraphManagerHolder::GetAnimationGraphManagerImpl, BSAnimationGraphManager, BSTSmartPointer, BSAnimationGraphEvent, BSIntrusiveRefCounted, BSFixedString, _refCount, DecRef, _ptr: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// IAnimationGraphManagerHolder::GetAnimationGraphManagerImpl, BSAnimationGraphManager, BSTSmartPointer, BSAnimationGraphEvent, BSIntrusiveRefCounted, _refCount, DecRef, _ptr: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // IAnimationGraphManagerHolder: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through gamebryo/nianimation/IAnimationGraphManagerHolder_6b6920.h
 // BSTEventSink: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through bscore/BSTEventSink.h
 // Function54a2a0, Function54a420, Function54a560, Function54a860, BSAnimationGraphManager::Function54baf0, BSAnimationGraphManager::Function54bcd0, BSAnimationGraphManager::Function54b7b0, BSAnimationGraphManager::Function54b580, UpdateGraphsRef54a860, ReferenceBase54a2a0, GraphMap54a2a0, GraphArray54a420, AddGraphs54a2a0, AddGraphsRef54a2a0, RemoveGraphs54a420, RemoveGraphsRef54a420, g_lock32047d8: STANDIN GUESS(low)
@@ -20,7 +20,6 @@
 #include "../../bscore/BSTEventSink.h"
 #include "../../gamebryo/nianimation/IAnimationGraphManagerHolder_6b6920.h"
 
-class BSFixedString;
 class BSAnimationGraphEvent;
 class BSAnimationGraphManager;
 
