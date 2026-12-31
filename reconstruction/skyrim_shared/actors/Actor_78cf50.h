@@ -4,6 +4,7 @@
 // Actor: STANDIN GUESS(low); for the draft of this unit
 // Function78cf50, Function2e6710, Function1573e0, Lock, Unlock, SpinLock, SubObject, RefObject, SmartPtr: GUESS(low)
 // flags204, sub, value14, refs, Run: GUESS(low)
+// SpinLock::owningThread, SpinLock::lockCount: GUESS(low); the two words of BSSpinLock in bscore/BSSpinLock.h, whose Unlock is inline while this one is called
 // Actor: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // Actor::Function6d2f90, Actor::Function6d3120, Actor::Function6d31f0, GetValue, Query, GetBit15: GUESS(low)
 #pragma once
@@ -18,8 +19,10 @@ public:
     void Lock();
     void Unlock();
 
-    std::uint32_t state[2];
+    std::uint32_t owningThread;  // 00
+    std::uint32_t lockCount;     // 04
 };
+static_assert(sizeof(SpinLock) == 0x8, "SpinLock size");
 
 class SubObject
 {

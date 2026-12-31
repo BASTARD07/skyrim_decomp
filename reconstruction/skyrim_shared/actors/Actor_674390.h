@@ -4,7 +4,7 @@
 // Actor, ActorValueOwner, ActorValueOwner::GetActorValue, Actor::IsOnMount: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // PlayerCharacter, PlayerCharacter::singleton: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // Actor::CanRun: GUESS(low); for the draft of this unit
-// Actor::CanRun: COMMUNITY(meh321/AddressLibraryDatabase@0379cb6, permission); as in skyrim_shared/refs/TESObjectREFR_2f60c0.h
+// Actor::CanRun: COMMUNITY(meh321/AddressLibraryDatabase@0379cb6, permission); an unverified entry of that list, as in skyrim_shared/refs/TESObjectREFR_2f60c0.h
 // PlayerCharacter::Function74a4d0: GUESS(low); provisional name from the RVA, the callee has no community name
 // ActorProcess, ActorProcess::Function6f6470: GUESS(low); only the pointer and the one member this unit calls
 // g_unk1431DF300: GUESS(low); the global this is compared against twice, no community name

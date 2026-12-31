@@ -1,15 +1,15 @@
-// Source exposure: mixed (community headers, CrashLogger PDB names and the pinned image listing).
+// Source exposure: mixed (community headers; the pinned image listing).
 // Code origin: original, from the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Character, AIProcess, TESObjectREFR, currentProcess: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// Character::Function6794c0, AIProcess::Function725300, AIProcess::Function7253c0, AIProcess::Function725400, AIProcess::Function726fe0, AIProcess::Function71fec0, Function2f60c0, Function2ff520, RefHandle67f470, g_handle219e55c, value: STANDIN GUESS(low)
-// AIProcess::processLevel: CRASHLOGGER_PDB(59818@2026.10.24); through skyrim_shared/actors/AIProcess_66fc60.h
+// Character::Function6794c0, AIProcess::Function725300, AIProcess::Function7253c0, AIProcess::Function725400, AIProcess::Function726fe0, AIProcess::Function71fec0, Function2f60c0, Function2ff520, RefHandle67f470, g_handle219e55c, value, unk00, unk137: STANDIN GUESS(low)
 #pragma once
 
-#include "AIProcess_66fc60.h"
-#include "Character_674d70.h"
 #include <cstddef>
 #include <cstdint>
+
+class TESObjectREFR;
+class Character;
 
 struct RefHandle67f470
 {
@@ -18,8 +18,28 @@ struct RefHandle67f470
 
 extern RefHandle67f470 g_handle219e55c;
 
-static_assert(offsetof(AIProcess, processLevel) == 0x137, "AIProcess::processLevel offset");
+class AIProcess
+{
+public:
+    RefHandle67f470* Function725300(RefHandle67f470* a_out);
+    std::uint32_t    Function7253c0();
+    bool             Function725400(Character* a_actor);
+    void             Function726fe0(Character* a_actor, const RefHandle67f470& a_handle);
+    void             Function71fec0(Character* a_actor);
 
+    std::uint8_t unk00[0x137];  // 00
+    std::uint8_t unk137;        // 137
+};
+static_assert(offsetof(AIProcess, unk137) == 0x137, "AIProcess::unk137 offset");
+
+class Character
+{
+public:
+    bool Function6794c0(TESObjectREFR* a_target);
+
+    std::uint8_t unk00[0xF8];     // 00
+    AIProcess*   currentProcess;  // F8
+};
 static_assert(offsetof(Character, currentProcess) == 0xF8, "Character::currentProcess offset");
 
 RefHandle67f470* Function2f60c0(TESObjectREFR* a_target, RefHandle67f470* a_out);
