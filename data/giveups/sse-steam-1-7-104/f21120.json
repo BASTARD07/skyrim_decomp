@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0xf21120",
+  "records": [
+    {
+      "category": "control-flow",
+      "tried": [
+        "Tried shared collision records, grouped switch cases, named process result and early returns for the two bounding tests."
+      ],
+      "still_differs": "Separate returns restored the total size but the default branch goes to an earlier zero return. A common exit merges two tests.",
+      "suspected_cause": "Two modes have equivalent contact tests. Keeping the status local does not preserve the distinct exits through optimization.",
+      "best_similarity": 13.11,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}
