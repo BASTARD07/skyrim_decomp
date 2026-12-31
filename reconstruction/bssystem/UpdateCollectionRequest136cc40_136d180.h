@@ -2,7 +2,7 @@
 // Code origin: original reconstruction from the pinned image listing, after the merged 0x136fd30 (UpdateReleaseNotesRequest136f7b0_136fd30).
 // SPDX-License-Identifier: CC0-1.0
 // CollectionParams136cc40, FixedText136d180, CategoryList136d180, ContentVersion136d180, ContentVersionList136d180: GUESS(low) STANDIN; by the keys of the JSON
-// title, description, product, overview, customData, platforms, categories, contentVersions, contentId, loadOrder, beta, maintenance: GUESS(low); named after the key that writes each
+// title, description, product, overview, customData, platforms, categories, contentVersions, contentId, loadOrder, server, client, beta, maintenance: GUESS(low); named after the key that writes each
 // unk00, unk10, unk4F8, length, text, data, end, heap, count, inlineValues: GUESS(low)
 // g_name18eecdc, g_name18f48f0, g_name1aed590, g_name1af2cf8, g_name1af2ce8, g_name1ae0c78, g_name1af2d20, g_name1aed5f8, g_name1af2d38, g_name1af2d48, g_name1af2d50, g_name1af2d58, g_name1af9298, g_name1af92a0, g_quoteMark_1b588fc: GUESS(low); texts of the image, named by address
 // Function136cb90, AddQuoted: GUESS(low) STANDIN
@@ -76,8 +76,8 @@ static_assert(sizeof(CategoryList136d180) == 0x1A0, "CategoryList136d180 size");
 // One entry of the list of versions.
 struct ContentVersion136d180
 {
-    OptionalStorage<const char*> unk00;      // 00
-    OptionalStorage<const char*> unk10;      // 10
+    OptionalStorage<const char*> server;     // 00
+    OptionalStorage<const char*> client;     // 10
     std::uint64_t                loadOrder;  // 20
     const char*                  contentId;  // 28
 };
@@ -104,9 +104,9 @@ struct ContentVersionList136d180
 
 struct CollectionParams136cc40
 {
-    OptionalStorage<FixedText136d180<0x100>> title;            // 000
-    OptionalStorage<FixedString<0x40>>       description;      // 118
-    OptionalStorage<FixedString<0x100>>      product;          // 180
+    OptionalStorage<FixedText136d180<0x100>> product;          // 000
+    OptionalStorage<FixedString<0x40>>       title;            // 118
+    OptionalStorage<FixedString<0x100>>      description;      // 180
     OptionalStorage<FixedString<0x100>>      overview;         // 2A8
     OptionalStorage<FixedString<0x100>>      customData;       // 3D0
     std::uint64_t                            unk4F8;           // 4F8
@@ -116,8 +116,8 @@ struct CollectionParams136cc40
     OptionalStorage<Platforms136fd30>        platforms;        // 6B0
     ContentVersionList136d180                contentVersions;  // 720
 };
-static_assert(offsetof(CollectionParams136cc40, description) == 0x118, "description");
-static_assert(offsetof(CollectionParams136cc40, product) == 0x180, "product");
+static_assert(offsetof(CollectionParams136cc40, title) == 0x118, "title");
+static_assert(offsetof(CollectionParams136cc40, description) == 0x180, "description");
 static_assert(offsetof(CollectionParams136cc40, overview) == 0x2A8, "overview");
 static_assert(offsetof(CollectionParams136cc40, customData) == 0x3D0, "customData");
 static_assert(offsetof(CollectionParams136cc40, beta) == 0x500, "beta");

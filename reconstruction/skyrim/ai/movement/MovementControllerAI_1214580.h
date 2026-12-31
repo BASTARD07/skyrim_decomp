@@ -9,7 +9,7 @@
 // BSPathingStreamSimpleBufferRead::buffer, cursor, bufferSize: GUESS(low); as in the merged unmapped/support/BSPathingStreamSimpleBufferRead_11eb7e0.h, which shows neither the virtual functions nor the constructor
 // SetChange_1214580, SetEntry_1214580, AgentTargets_1214580, index, source, name, type, data, dataSize, controller, registrant: GUESS(low)
 // CollectChanges12158a0, StopAgents1216450, ForEachArbiter, ForEachAgent, LoadArbiters, LoadAgents, GetNames, GetName, Slot00 to Slot0F, Attach, Connect, Index, Action: GUESS(low)
-// a_setDescription, a_controller, a_stream, a_agent, a_arbiters, a_name, a_text, a_changes, a_action, a_agents, a_buffer, a_change, a_entry, a_index, a_list, a_list4, a_list5, a_rhs, a_size, a_targets: GUESS(low)
+// a_setDescription, a_controller, a_stream, a_agent, a_arbiters, a_name, a_text, a_changes, a_action, a_agents, a_buffer, a_change, a_entry, a_index, a_source, a_list, a_list4, a_list5, a_rhs, a_size, a_targets: GUESS(low)
 // a_stoppedArbiters, a_stoppedAgents, a_keptArbiters, a_keptAgents, a_startedArbiters, a_startedAgents, stoppedArbiters, stoppedAgents, keptArbiters, keptAgents, list4, list5, startedArbiters, startedAgents, loadedArbiters, loadedAgents: GUESS(low)
 // i, j, possible, result, agent, stream, controllerNames, descriptionNames: GUESS(low)
 // Function1216eb0, Function1216100, Function12160e0: GUESS(low); named as in the merged unmapped/support/FreeFunction_1216eb0.h, FreeFunction_1216100.h and FreeFunction_12160e0.h

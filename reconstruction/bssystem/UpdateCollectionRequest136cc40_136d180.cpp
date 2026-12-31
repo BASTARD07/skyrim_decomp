@@ -21,14 +21,14 @@ static inline void AddQuoted(WebRequestResult& a_result, const char* a_name, con
 void UpdateCollectionRequest136cc40::WriteBody(const CollectionParams136cc40& a_params)
 {
     result.BeginObject();
+    if (a_params.title.hasValue) {
+        result.Add(g_name18eecdc, a_params.title.value.Get());
+    }
     if (a_params.description.hasValue) {
-        result.Add(g_name18eecdc, a_params.description.value.Get());
+        result.Add(g_name18f48f0, a_params.description.value.Get());
     }
     if (a_params.product.hasValue) {
-        result.Add(g_name18f48f0, a_params.product.value.Get());
-    }
-    if (a_params.title.hasValue) {
-        result.Add(g_name1aed590, a_params.title.value.text);
+        result.Add(g_name1aed590, a_params.product.value.text);
     }
     if (a_params.overview.hasValue) {
         result.Add(g_name1af2cf8, a_params.overview.value.Get());
@@ -59,11 +59,11 @@ void UpdateCollectionRequest136cc40::WriteBody(const CollectionParams136cc40& a_
             result.AddValue(g_name1aed5f8, it->contentId);
             result.AddValue(g_name1af2d38, it->loadOrder);
             result.BeginNamedObject(g_name1af2d48);
-            if (it->unk00.hasValue) {
-                AddQuoted(result, g_name1af2d50, it->unk00.value);
+            if (it->server.hasValue) {
+                AddQuoted(result, g_name1af2d50, it->server.value);
             }
-            if (it->unk10.hasValue) {
-                AddQuoted(result, g_name1af2d58, it->unk10.value);
+            if (it->client.hasValue) {
+                AddQuoted(result, g_name1af2d58, it->client.value);
             }
             result.EndObject();
             result.EndObject();

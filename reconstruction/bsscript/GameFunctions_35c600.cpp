@@ -15,8 +15,8 @@
 #include "GameFunctions_35c600.h"
 
 // The console command that takes an item off an actor. With an item, the worn stack is taken off the hand that the
-// parameters name, the right one unless they name the left one. Without one, the removal setting goes to the first
-// extra data list of the inventory entry, which is made when the entry has none.
+// parameters name, the right one unless they name the left one. Without one, the mark that the item cannot be
+// worn goes to the first extra data list of the inventory entry, which is made when the entry has none.
 bool GameFunctions::UnequipItem(const SCRIPT_PARAMETER* a_paramInfo, ScriptData* a_scriptData, TESObjectREFR* a_thisObj,
                                 TESObjectREFR* a_containingObj, Script* a_scriptObj, ScriptLocals* a_locals, double&,
                                 std::uint32_t& a_opcodeOffsetPtr)
