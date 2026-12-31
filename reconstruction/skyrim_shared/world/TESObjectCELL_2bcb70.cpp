@@ -9,11 +9,11 @@
 float TESObjectCELL::GetFogPower() const
 {
     float result = 1.0f;
-    if ((cellFlags & 1) != 0 && interiorData) {
-        if ((interiorData->lightingTemplateInheritanceFlags & 1) != 0 && lightingTemplate) {
+    if ((cellFlags & 1) != 0 && cellData.interior) {
+        if ((cellData.interior->lightingTemplateInheritanceFlags & 1) != 0 && lightingTemplate) {
             return lightingTemplate->GetFogPower();
         }
-        result = interiorData->fogPower;
+        result = cellData.interior->fogPower;
     }
     return result;
 }

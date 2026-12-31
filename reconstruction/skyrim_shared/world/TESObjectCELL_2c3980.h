@@ -9,7 +9,7 @@
 #include <cstddef>
 #include <cstdint>
 
-class TESObjectCELL;
+#include "TESObjectCELL_2bf630.h"
 
 struct DecalTarget
 {
@@ -40,9 +40,3 @@ public:
 };
 
 extern BGSDecalManager* g_bgsDecalManager;
-
-class TESObjectCELL
-{
-public:
-    void AddDecal(DecalTarget* a_target, void* a_data);
-};

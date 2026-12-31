@@ -10,17 +10,17 @@
 // bit 18 once the projectile speed value reaches the threshold, unless bit 22 is set.
 void ArrowProjectile::Func170_140732120(NiAVObject* a_root)
 {
-    PostLoad3D(a_root);
+    Projectile::PostLoad3D(a_root);
     if (!a_root) {
         return;
     }
     a_root->AsFadeNode03()->Function2e6480(1);
-    if (TestBit(flags1D4, 22)) {
+    if (TestBit(flags, 22)) {
         return;
     }
     const float limit = g_speedLimit20a7490;
     float speed = Function7fbfa0();
     if (speed >= limit) {
-        flags1D4 |= 0x40000;
+        flags |= 0x40000;
     }
 }

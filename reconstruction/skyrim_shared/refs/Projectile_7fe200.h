@@ -1,20 +1,23 @@
-// Source exposure: mixed (community declarations; the pinned image listing).
+// Source exposure: mixed (community declarations, the pinned image listing, CrashLogger PDB names and sibling sources through the handle lookup).
 // Code origin: original reconstruction from the pinned image listing; names as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Projectile, Projectile::shooter, Projectile::spell, Projectile::castingSource, MagicSystem::CastingSource, TESObjectREFR::GetMagicCaster, TESObjectREFR::GetFireNode, MagicCaster, MagicCaster::GetMagicNode, MagicItem, NiNode, a_source: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); slots 5C and 8B of RE/T/TESObjectREFR.h, slot 0E of RE/M/MagicCaster.h, and the members at 0x128, 0x160 and 0x168 (RE/P/Projectile.h puts its runtime data 8 bytes later after 1.6.629)
-// TESObjectREFR::Slot01 to TESObjectREFR::SlotAD, MagicCaster::Slot00 to MagicCaster::Slot0D, Projectile::unk30, Projectile::unk12C: STANDIN GUESS(low)
-// TESForm: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); only the size is declared
+// TESObjectREFR::Slot01 to TESObjectREFR::Slot5B, TESObjectREFR::Slot5D to TESObjectREFR::Slot8A, TESObjectREFR::Slot8C to TESObjectREFR::SlotAD, MagicCaster::Slot00 to MagicCaster::Slot0D, Projectile::unk30, Projectile::unk12C: STANDIN GUESS(low)
+// TESForm: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the destructor occupies slot 00
 // TESForm::unk08: GUESS(low)
-// TESObjectREFR, ObjectRefHandle: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); only the slots and members the compared code uses are declared
+// TESObjectREFR, ObjectRefHandle: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the reference includes slots through AE
 // RefPtr: STANDIN GUESS(low); a local name for the shared smart pointer
-// Projectile::Function7fe200: GUESS(low)
-// BSPointerHandleManagerInterface, HandleManager17ebe0, BSPointerHandleSmartPointer, NiPointer, BSPointerHandle, BSHandleRefObject: from skyrim_shared/refs/BSPointerHandleLookup.h, labelled there
+// Projectile::GetFireNode: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// Projectile::Function7fe200, Projectile::Function7ec8e0, TESObjectREFR::SlotAE: GUESS(low)
+// BSPointerHandleManagerInterface, HandleManager17ebe0, BSPointerHandleSmartPointer, NiPointer, BSPointerHandle: from skyrim_shared/refs/BSPointerHandleLookup.h, labelled there
+// BSHandleRefObject: from skyrim_shared/refs/BSHandleRefObject.h, labelled there
+// Projectile, Projectile::GetDeathForce: CRASHLOGGER_PDB(59818@2026.10.24)
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
 
-#include "../../skyrim_shared/refs/BSPointerHandleLookup.h"
+#include "BSPointerHandleLookup.h"
 #include "MagicCaster_64c530.h"
 
 class TESForm
@@ -168,6 +171,41 @@ public:
     virtual void Slot89();  // 89
     virtual void Slot8A();  // 8A
     virtual NiNode* GetFireNode();  // 8B
+    virtual void Slot8C();  // 8C
+    virtual void Slot8D();  // 8D
+    virtual void Slot8E();  // 8E
+    virtual void Slot8F();  // 8F
+    virtual void Slot90();  // 90
+    virtual void Slot91();  // 91
+    virtual void Slot92();  // 92
+    virtual void Slot93();  // 93
+    virtual void Slot94();  // 94
+    virtual void Slot95();  // 95
+    virtual void Slot96();  // 96
+    virtual void Slot97();  // 97
+    virtual void Slot98();  // 98
+    virtual void Slot99();  // 99
+    virtual void Slot9A();  // 9A
+    virtual void Slot9B();  // 9B
+    virtual void Slot9C();  // 9C
+    virtual void Slot9D();  // 9D
+    virtual void Slot9E();  // 9E
+    virtual void Slot9F();  // 9F
+    virtual void SlotA0();  // A0
+    virtual void SlotA1();  // A1
+    virtual void SlotA2();  // A2
+    virtual void SlotA3();  // A3
+    virtual void SlotA4();  // A4
+    virtual void SlotA5();  // A5
+    virtual void SlotA6();  // A6
+    virtual void SlotA7();  // A7
+    virtual void SlotA8();  // A8
+    virtual void SlotA9();  // A9
+    virtual void SlotAA();  // AA
+    virtual void SlotAB();  // AB
+    virtual void SlotAC();  // AC
+    virtual void SlotAD();  // AD
+    virtual bool SlotAE();  // AE
 };
 
 using ObjectRefHandle = BSPointerHandle<TESObjectREFR>;
@@ -176,7 +214,10 @@ using RefPtr = BSPointerHandleSmartPointer<BSPointerHandleManagerInterface<TESOb
 class Projectile : public TESObjectREFR
 {
 public:
-    MagicCaster* Function7fe200() const;
+    static float GetDeathForce(float value, bool useAlternate);  // compared: 0x41fc60
+    NiNode* GetFireNode() override;  // 8B
+    MagicCaster* Function7fe200() const;  // compared callee: 0x7fe200
+    void Function7ec8e0();  // compared: 0x7ec8e0
 
     std::uint8_t               unk30[0xF8];    // 30
     ObjectRefHandle            shooter;        // 128

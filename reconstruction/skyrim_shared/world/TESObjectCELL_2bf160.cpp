@@ -9,7 +9,7 @@
 // Guess: an exterior cell whose water height equals its world's default keeps no height of its own.
 void TESObjectCELL::StoreWaterHeight(float newLevel)
 {
-    if (!(cellFlags & kInteriorBit) && worldSpace) {
+    if (!(cellFlags & kIsInteriorCell) && worldSpace) {
         if (WaterHeightsMatch(worldSpace->GetDefaultWaterHeight(), newLevel)) {
             waterHeight = kNoOwnWaterHeight;
             return;

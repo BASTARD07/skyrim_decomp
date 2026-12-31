@@ -1,8 +1,10 @@
-// Source exposure: mixed (community declarations; pinned-image observations).
+// Source exposure: mixed (community declarations; CrashLogger PDB layout; pinned-image observations).
 // Code origin: original reconstruction from the pinned-image listing and CrashLogger PDB layout
-// TESObjectCELL, INTERIOR_DATA, BGSLightingTemplate, cellFlags, lightingTemplate, fogPower, lightingTemplateInheritanceFlags: CRASHLOGGER_PDB(59818@2026.10.24)
-// interiorData, GetFogPower, unknown00, unknown48, unknown000, unknown042, unknown070: GUESS(low) STANDIN
+// TESObjectCELL, INTERIOR_DATA, BGSLightingTemplate, BGSLightingTemplate::data, cellFlags, lightingTemplate, fogPower, lightingTemplateInheritanceFlags: CRASHLOGGER_PDB(59818@2026.10.24)
+// GetFogPower, unknown00, unknown48: GUESS(low) STANDIN
 #pragma once
+
+#include "TESObjectCELL_2bf630.h"
 
 #include <cstddef>
 #include <cstdint>
@@ -17,24 +19,11 @@ struct INTERIOR_DATA
 static_assert(offsetof(INTERIOR_DATA, fogPower) == 0x44, "fogPower offset");
 static_assert(offsetof(INTERIOR_DATA, lightingTemplateInheritanceFlags) == 0x58, "inheritanceFlags offset");
 
-class BGSLightingTemplate
-{
-public:
-    float GetFogPower() const;
-};
-
-class TESObjectCELL
+class BGSLightingTemplate : public TESForm
 {
 public:
     float GetFogPower() const;
 
-    std::uint8_t         unknown000[0x40];  // 000
-    std::uint16_t        cellFlags;         // 040
-    std::uint8_t         unknown042[0x26];  // 042
-    INTERIOR_DATA*       interiorData;      // 068
-    std::uint8_t         unknown070[0xC8];  // 070
-    BGSLightingTemplate* lightingTemplate;  // 138
+    INTERIOR_DATA data;  // 20
 };
-static_assert(offsetof(TESObjectCELL, cellFlags) == 0x40, "cellFlags offset");
-static_assert(offsetof(TESObjectCELL, interiorData) == 0x68, "interiorData offset");
-static_assert(offsetof(TESObjectCELL, lightingTemplate) == 0x138, "lightingTemplate offset");
+static_assert(offsetof(BGSLightingTemplate, data) == 0x20, "lighting data offset");

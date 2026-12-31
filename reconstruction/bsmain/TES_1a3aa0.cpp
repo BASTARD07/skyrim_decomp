@@ -17,7 +17,7 @@ TESObjectCELL** TES::FindLoadedCellSlot(TESObjectCELL* cell)
         const std::int32_t slotX = half - currentGridX + cellX;
         const std::int32_t slotY = half - currentGridY + cellY;
         if (slotX < gridLength && slotY < gridLength && slotX >= 0 && slotY >= 0) {
-            result = gridCells->GetCellSlot(slotX, slotY);
+            result = gridCells->Get(slotX, slotY);
             if (result && *result != cell) {
                 result = nullptr;
             }

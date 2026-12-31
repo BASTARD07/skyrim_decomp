@@ -4,8 +4,12 @@
 // Adapted bodies: none
 // TES, TES::gridCells, TES::worldSpace, GridCellArray, GridCellArray::Get, TESObjectCELL, TESObjectCELL::ClearGrassFade, TESWorldSpace: CRASHLOGGER_PDB(59818@2026.10.24)
 // TESDataHandler, TESObjectCELL::cellState: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// TES::Function1a82b0, TESWorldSpace::Function30db20, g_dataHandler219ded8, g_gridsToLoad2079eb0, SetGridIndex, kAnyIndex, kNoCoordinate, kStateLeaving, unk..: GUESS(low)
+// TES::Function1a82b0, TESWorldSpace::Function30db20, g_dataHandler219ded8, g_gridsToLoad2079eb0, SetGridIndex, kAnyIndex, kNoCoordinate, unk..: GUESS(low)
+// TESForm: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the world base follows skyrim_shared/world/TESObjectCELL_2bba70.h
 #pragma once
+
+#include "../skyrim_shared/world/GridCellArray_227190.h"
+#include "../skyrim_shared/world/TESObjectCELL_2bf630.h"
 
 #include <cstddef>
 #include <cstdint>
@@ -18,29 +22,7 @@ extern TESDataHandler* g_dataHandler219ded8;
 // the loaded grid width, a setting value read here only
 extern std::uint32_t g_gridsToLoad2079eb0;
 
-class TESObjectCELL
-{
-public:
-    static constexpr std::uint8_t kStateLeaving = 7;
-
-    // callee at 0x2cb4f0, not compared here
-    void ClearGrassFade();
-
-    void* unk00[0x8];
-    std::uint32_t unk40;
-    // 44
-    std::uint8_t cellState;
-};
-static_assert(offsetof(TESObjectCELL, cellState) == 0x44, "cell state sits at 44");
-
-class GridCellArray
-{
-public:
-    // callee at 0x227120, not compared here: the cell slot at a grid position
-    TESObjectCELL** Get(std::uint32_t x, std::uint32_t y) const;
-};
-
-class TESWorldSpace
+class TESWorldSpace : public TESForm
 {
 public:
     // callee at 0x30db20, not compared here
