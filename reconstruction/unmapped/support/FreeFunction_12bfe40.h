@@ -5,6 +5,7 @@
 // ContentCallback_12bfe40, ContentBatch_12bfe40, OnContent, AddRequest, callback, status, unk44, token, keys, content, kInitialStatus, kNoRequest: GUESS(low) STANDIN; the counterpart of ContentState12c2230 in the merged FreeFunction_12c2230.h, with an array that can take new elements
 // UserContent12c2190: from unmapped/support/ElementArray1272850.h, labelled there
 // CreateContentBatch_12c2230: GUESS(low); the merged CreateContentState12c2230, here with the standard shared pointer as its result
+// a_key, a_callback, a_flag, a_status, a_requestId, a_content, a_other: GUESS(low)
 // ServiceState_12bfe40, unk00, ready0A, ContentClient_12bfe40, Slot00 to Slot08, RequestContent09, RequestContent0A: GUESS(low) STANDIN
 // ContentService_12bfe40, state, clients, unk10, clientCount, RequestAll12bfa00, RequestAll12bfe40: GUESS(low) STANDIN
 // BSString: from bscore/BSString_10d710.h, labelled there
@@ -23,7 +24,7 @@
 // Says which piece of content is asked for.
 struct UserContentKey_12bfe40
 {
-    // 0x125ad10 destroys the strings in this order.
+    // Destroys unk18, then unk08.
     ~UserContentKey_12bfe40();  // callee at 0x125ad10
 
     UserContentKey_12bfe40(const UserContentKey_12bfe40& a_other) :
@@ -73,8 +74,8 @@ static_assert(offsetof(ContentBatch_12bfe40, keys) == 0x50, "ContentBatch_12bfe4
 // Makes the shared state of a batch.
 std::shared_ptr<ContentBatch_12bfe40> CreateContentBatch_12c2230(ContentCallback_12bfe40 a_callback);
 
-// The image has this function of its own at 0x12c2230, and the merged
-// FreeFunction_12c2230.cpp compares it, with a control block that is written out.
+// This body is not compared here and is not an exact copy: the merged FreeFunction_12c2230.cpp has the compared function,
+// which takes the memory from the engine's heap.
 inline std::shared_ptr<ContentBatch_12bfe40> CreateContentBatch_12c2230(ContentCallback_12bfe40 a_callback)
 {
     return std::make_shared<ContentBatch_12bfe40>(a_callback);

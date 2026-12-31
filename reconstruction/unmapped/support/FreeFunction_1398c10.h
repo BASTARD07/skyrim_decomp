@@ -1,7 +1,7 @@
 // Source exposure: mixed (function names from the CrashLogger PDB table through the included headers; the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing; the function follows the merged FreeFunction_1399470 (0x1399470), which makes a request of another kind.
 // SPDX-License-Identifier: CC0-1.0
-// Owner1398c10, ItemList139c330, owner, unk0008, lock, items, PushBack, Queue, Run, MakeResult1418040: GUESS(low) STANDIN; the owner class is not identified
+// Owner1398c10, ItemList139c330, first, owner, unk0008, lock, items, PushBack, Queue, Run, MakeResult1418040: GUESS(low) STANDIN; the owner class is not identified
 // a_target, a_unk08, a_factory, a_item, a_owner, a_counter: GUESS(low); as in the merged FreeFunction_1399470.h
 // Result1399470, Item1399470, CounterRef1399470, ElementOwner1399470, Target1399470, Factory1399470: from FreeFunction_1399470.h, labelled there
 // Lock13821d0, LockGuard_12f9b10: from FreeFunction_12fb5d0.h, labelled there

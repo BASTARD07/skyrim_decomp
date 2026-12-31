@@ -11,7 +11,8 @@
 
 ## What differed
 
-The control flow, the calls and the size agree on the types of the merged GASArrayProto_d67a50.h. The registers do not:
+The calls and the size agree on the types of the merged GASArrayProto_d67a50.h, and so does the control flow, except that
+the target adds the size to a negative start behind a branch. The registers do not agree:
 this source keeps one zero in a register for the whole function, and the target makes a new one before the loop that moves
 the elements down. That shifts the start index, the array and the element pointers to other registers.
 
