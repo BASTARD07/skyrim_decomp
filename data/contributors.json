@@ -349,8 +349,8 @@
       "strikes": 0,
       "auto_merge_eligible": true,
       "label": null,
-      "verified_matches": 880,
-      "matched_bytes": 27158
+      "verified_matches": 883,
+      "matched_bytes": 29884
     },
     "re1010": {
       "handle": "re1010",
@@ -583,8 +583,8 @@
       "strikes": 0,
       "auto_merge_eligible": true,
       "label": null,
-      "verified_matches": 8459,
-      "matched_bytes": 1400390
+      "verified_matches": 8508,
+      "matched_bytes": 1435684
     },
     "wyrmkeep": {
       "handle": "wyrmkeep",
@@ -601,8 +601,8 @@
       "strikes": 0,
       "auto_merge_eligible": true,
       "label": null,
-      "verified_matches": 286,
-      "matched_bytes": 24804
+      "verified_matches": 294,
+      "matched_bytes": 28166
     }
   }
 }

@@ -36,6 +36,22 @@
       "best_code": {
         "kind": "none"
       }
+    },
+    {
+      "category": "control-flow",
+      "tried": [
+        "Used the shared Find method, a cached count, an output slot and an indexed range helper with pre- and post-increment."
+      ],
+      "still_differs": "33/44. The compiler uses a different loop index register.",
+      "suspected_cause": "Index and return value liveness overlap in the inlined lookup.",
+      "best_similarity": 75.0,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
     }
   ]
 }
