@@ -79,6 +79,7 @@ class BSPortalSharedNode : public NiNode
 {
 };
 
+// Tells whether the light reaches the bound; a directional light reaches everything.
 inline bool BSLight::IsInRange(const NiBound& a_bound) const
 {
     NiLight* curLight = light;
@@ -98,6 +99,7 @@ inline bool BSLight::IsInRange(const NiBound& a_bound) const
     return dist < curLight->radius.x;
 }
 
+// Tells whether the portals let the light see the node; only a light with strict portals is tested.
 inline bool BSLight::IsNodeVisible(NiNode* a_node, BSCullingProcess* a_culling) const
 {
     if (!a_culling || !portalStrict) {

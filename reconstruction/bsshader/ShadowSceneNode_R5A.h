@@ -1,4 +1,4 @@
-// Source exposure: mixed (community headers, sibling declarations, Fallout 4 sibling resemblances, and the pinned image listing).
+// Source exposure: mixed (community headers, sibling declarations, CrashLogger PDB names, Fallout 4 sibling resemblances, and the pinned image listing).
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // BSLight, BSShadowLight, BSSpinLock, LIGHT_CREATE_PARAMS: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // frustumCull, shadowmapIndex: CRASHLOGGER_PDB(59818@2026.10.24)
@@ -182,7 +182,8 @@ struct ShadowObjectArray
 #include "ShadowSceneNode_1581e90.h"
 
 // BSShaderManagerState: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the community State class, only the scene node table is declared
-// g_shaderManagerState, ProcessQueuedLights: GUESS(low); the queue processing entry point
+// g_shaderManagerState: GUESS(low)
+// ProcessQueuedLights: CRASHLOGGER_PDB(59818@2026.10.24); through bsshader/ShadowSceneNode_1581e90.h
 struct BSShaderManagerState
 {
     ShadowSceneNode* shadowSceneNode[4];  // 000

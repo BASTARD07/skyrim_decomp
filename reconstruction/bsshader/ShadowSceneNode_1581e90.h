@@ -5,7 +5,7 @@
 // activeLights, shadowCasterLights, sceneGraphIndex: CRASHLOGGER_PDB(59818@2026.10.24)
 // queue arrays, padding: GUESS(low); shapes measured from the listing
 // BSCompoundFrustum, BSPortal: CRASHLOGGER_PDB(59818@2026.10.24)
-// ProcessQueuedLights: GUESS(low); the queue processing entry point
+// ProcessQueuedLights: CRASHLOGGER_PDB(59818@2026.10.24)
 #pragma once
 
 #include <cstdint>

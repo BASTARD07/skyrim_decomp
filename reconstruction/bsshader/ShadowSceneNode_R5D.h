@@ -1,4 +1,4 @@
-// Source exposure: mixed (community headers, sibling declarations, Fallout 4 sibling resemblances, and the pinned image listing).
+// Source exposure: mixed (community headers, sibling declarations, CrashLogger PDB names, Fallout 4 sibling resemblances, and the pinned image listing).
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // BSLight, BSShadowLight, BSSpinLock, LIGHT_CREATE_PARAMS: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // frustumCull, shadowmapIndex, dynamic, portalStrict, affectLand, affectWater, lodFade, shadowLight, sceneGraphIndex, shadowBiasScale: CRASHLOGGER_PDB(59818@2026.10.24)
@@ -398,7 +398,7 @@ struct ShadowObjectArray
     std::uint32_t pad14;
 };
 
-// CullableObject, BSMultiBoundRoom: GUESS(low); a scene object seen through its flags word, the visibility entry point at slot 34 and the portal list of a room
+// CullableObject, BSMultiBoundRoom layout: GUESS(low); a scene object seen through its flags word, the visibility entry point at slot 34 and the portal list of a room
 // OnVisible, flags: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the image passes a second argument to OnVisible that NG does not declare
 class CullableObject : public NiRefCounted
 {
@@ -625,7 +625,8 @@ extern float g_cullBlendScale;
 extern float g_cullBlendValue;
 
 // BSShaderManagerState: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the community State class, only the scene node table is declared
-// g_shaderManagerState, ProcessQueuedLights: GUESS(low); the queue processing entry point
+// g_shaderManagerState: GUESS(low)
+// ProcessQueuedLights: CRASHLOGGER_PDB(59818@2026.10.24)
 struct BSShaderManagerState
 {
     ShadowSceneNode* shadowSceneNode[4];  // 000
