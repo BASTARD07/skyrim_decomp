@@ -5,9 +5,10 @@
 // BSPathingLocation, BSPathingLocation::HasNavMeshData, location, navMeshInfo, BSNavmeshInfo, navMesh, BSNavmesh: CRASHLOGGER_PDB(59818@2026.10.24); partial views
 // Pathing, MakePathingLocation: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); as in the merged skyrim/ai/AIProcess_7146e0.h
 // FindTriangleForLocationFilter, FindTriangleForLocationWaterFilter: EXE_RTTI
+// IsValidTri, NavmeshTriangles, maxAbove, maxBelow: as in the merged skyrim_shared/pathfinding/FindTriangleForLocationWaterFilter_11b8fe0.h, labelled there; its header has another BSPathingLocation, so it is not included
 // ResolveNavmeshAndTriangle, waterHeight, g_pathing31df208: GUESS(low); as in merged headers with these callees
 // GetPathingLocation, IsNear, GetNavMesh, kMaxHeightDifference, position, pathingLocation, locationNavMesh, locationLock: GUESS(low)
-// unk00, unk08, unk0C, unk000, unk18, a_ref, a_location, a_other, a_rhs, a_filter, a_point, a_waterHeight: GUESS(low)
+// unk00, unk0C, unk000, unk18, a_ref, a_location, a_other, a_rhs, a_filter, a_navMesh, a_triangle, a_point, a_waterHeight: GUESS(low)
 #pragma once
 
 #include <cmath>
@@ -18,6 +19,7 @@
 #include "gamebryo/nimain/NiQuatTransform.h"
 
 class BSNavmesh;
+class NavmeshTriangles;
 
 struct BSNavmeshInfo
 {
@@ -29,7 +31,8 @@ struct BSNavmeshInfo
 class FindTriangleForLocationFilter
 {
 public:
-    virtual ~FindTriangleForLocationFilter() {}
+    virtual ~FindTriangleForLocationFilter() {}  // 00
+    virtual bool IsValidTri(const NiPoint3& a_location, const NavmeshTriangles& a_navMesh, std::uint16_t a_triangle, const NiPoint3& a_point) const = 0;  // 01
 };
 
 // Lets a search return only triangles that fit a height of the water.
@@ -38,7 +41,10 @@ class FindTriangleForLocationWaterFilter : public FindTriangleForLocationFilter
 public:
     explicit FindTriangleForLocationWaterFilter(float a_waterHeight);  // callee at 0x11b8fb0
 
-    std::uint8_t unk08[8];     // 08
+    bool IsValidTri(const NiPoint3& a_location, const NavmeshTriangles& a_navMesh, std::uint16_t a_triangle, const NiPoint3& a_point) const override;  // 01
+
+    float        maxAbove;     // 08
+    float        maxBelow;     // 0C
     float        waterHeight;  // 10
 };
 static_assert(sizeof(FindTriangleForLocationWaterFilter) == 0x18, "FindTriangleForLocationWaterFilter size");
