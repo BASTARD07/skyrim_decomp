@@ -1,5 +1,5 @@
-// Source exposure: mixed (community headers; the pinned image listing).
-// Code origin: original; the listing and community declarations only
+// Source exposure: mixed (community headers; CrashLogger PDB names through the included headers; the pinned image listing).
+// Code origin: original, from the listing and community declarations; one community helper is adapted through PagedStackcf69d0.h, see below.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // 0xd5ac40 GFxSprite::~GFxSprite
 // CI hash: 0xd5ac40 ??1GFxSprite@@UEAA@XZ

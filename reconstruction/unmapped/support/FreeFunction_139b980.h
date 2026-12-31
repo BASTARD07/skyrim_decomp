@@ -1,15 +1,12 @@
 // Source exposure: binary-analysis (the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
-// Item139b980, unk00, payload, Payload139b980, DestroyItem139b980, a_item, SmallList139b980, IsInline, unk20, Function139b980, a_list: GUESS(low) STANDIN; a list that keeps its first items in the object
+// Item139b980, unk00, payload, Payload139b980, DestroyItem139b980, a_item, SmallList139b980, IsInline, first, last, capacity, inlineCount, unk20, inlineItems, Function139b980, a_list: GUESS(low) STANDIN; a list that keeps its first items in the object
 // unk08, data, end, limit, count: GUESS(low) STANDIN; the four fields of the payload are those that its destructor resets
-// InlineArray139bae0, heap, inlineItems: from InlineArray139bae0.h, labelled there
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
-
-#include "InlineArray139bae0.h"
 
 // The part of an item that owns memory.
 class Payload139b980
@@ -45,12 +42,18 @@ inline void DestroyItem139b980(Item139b980* a_item)
 }
 
 // A list that keeps a few items in the object and moves all of them to a block when they do not fit.
-struct SmallList139b980 : InlineArray139bae0<Item139b980>
+struct SmallList139b980
 {
     // No block is in use.
-    bool IsInline() const { return heap.IsEmpty(); }
+    bool IsInline() const { return first == last; }
+
+    Item139b980* first;           // 00
+    Item139b980* last;            // 08
+    Item139b980* capacity;        // 10
+    std::size_t  inlineCount;     // 18
+    Item139b980  inlineItems[1];  // 20, guess: how many there are is not known
 };
-static_assert(offsetof(SmallList139b980, count) == 0x18, "SmallList139b980::count offset");
+static_assert(offsetof(SmallList139b980, inlineCount) == 0x18, "SmallList139b980::inlineCount offset");
 static_assert(offsetof(SmallList139b980, inlineItems) == 0x20, "SmallList139b980::inlineItems offset");
 
 void Function139b980(SmallList139b980& a_list);  // compared: 0x139b980

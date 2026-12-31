@@ -1,5 +1,5 @@
-// Source exposure: mixed (community headers; the pinned image listing).
-// Code origin: original; the listing and community declarations only
+// Source exposure: mixed (community headers; CrashLogger PDB names through the included headers; the pinned image listing).
+// Code origin: original, from the listing and the declarations of the included headers.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // GFxSprite, SetMask, IsUsedAsMask, SpriteState_d5ac40, state, movieRoot, displayList, maskLink, scaleBounds, loadState, clipData: from thirdparty/scaleform/GFxSprite_d5de10.h, labelled there
 // GFxDisplayList, DisplayCharacterPtr_d3aec0, entries, size, PageArraycf69d0, DestructArray: from GFxDisplayList_d3aec0.h and PagedStackcf69d0.h, labelled there

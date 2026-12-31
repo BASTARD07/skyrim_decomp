@@ -10,15 +10,15 @@
 void Function139b980(SmallList139b980& a_list)
 {
     if (a_list.IsInline()) {
-        for (std::size_t i = 0; i < a_list.count; ++i) {
+        for (std::size_t i = 0; i < a_list.inlineCount; ++i) {
             a_list.inlineItems[i].~Item139b980();
         }
     } else {
-        Item139b980* const last = a_list.heap.last;
-        for (Item139b980* item = a_list.heap.first; item != last; ++item) {
+        Item139b980* const last = a_list.last;
+        for (Item139b980* item = a_list.first; item != last; ++item) {
             DestroyItem139b980(item);
         }
-        a_list.heap.last = a_list.heap.first;
+        a_list.last = a_list.first;
     }
-    a_list.count = 0;
+    a_list.inlineCount = 0;
 }
