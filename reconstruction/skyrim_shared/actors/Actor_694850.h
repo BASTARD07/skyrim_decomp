@@ -5,8 +5,8 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140da0000_6_f4.cpp:616 resembles AIProcess::GetRunningPackage (found by the origin check after drafting; not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1401f0000_b_f4.cpp:275 resembles TESObjectREFR::AsActor (found by the origin check after drafting; not opened while drafting; nothing was adapted from it; CC0-1.0)
 // AutoMemContext, g_memoryContext_tls_0x768: from bscore/AutoMemContext.h, labelled there
-// BSSpinLock, BSSpinLockGuard: from bscore/BSSpinLockGuard_54a2a0.h, labelled there
-// BSHandleRefObject, NiPointer, BSPointerHandle, BSPointerHandleManagerInterface, BSPointerHandleSmartPointer: from skyrim_shared/refs/BSPointerHandleLookup.h, labelled there
+// BSSpinLock: from bscore/ZeroOverheadHeap.h; BSSpinLockGuard: from bscore/BSSpinLockGuard_54a2a0.h, labelled there
+// BSHandleRefObject: from skyrim_shared/refs/BSHandleRefObject.h; NiPointer, BSPointerHandle, BSPointerHandleManagerInterface, BSPointerHandleSmartPointer: from skyrim_shared/refs/BSPointerHandleLookup.h, labelled there
 // Actor::MoveToHigh: CRASHLOGGER_PDB(59818@2026.10.24)
 // TESForm, TESObjectREFR, Actor, MagicTarget, ActorValueOwner, ActorState: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views of the classes with these names
 // IAnimationGraphManagerHolder: EXE_RTTI STANDIN; through gamebryo/nianimation/IAnimationGraphManagerHolder_194880.h
@@ -26,6 +26,7 @@
 // Function*, Slot*, unk*, a_*, kActorFormType, handle, ptr, refCount, buffer, objectReference, packType, actorBaseFlags, presence, interface128, k*Bit, kRagdollFix, kUnk6, kUnk8, held, TestBit_694850, CreateRefHandle17e4b0: GUESS(low)
 #pragma once
 
+#include "MagicTarget_73c5c0.h"
 #include <cstdint>
 
 #include "../../bscore/AutoMemContext.h"
@@ -515,17 +516,6 @@ public:
 };
 static_assert(sizeof(TESObjectREFR) == 0xA0, "TESObjectREFR size");
 
-class MagicTarget
-{
-public:
-    virtual ~MagicTarget();  // 00
-
-    void*         postUpdateDispelList;  // 08
-    std::uint8_t  flags;                 // 10
-    std::uint8_t  unk11;                 // 11
-    std::uint16_t unk12;                 // 12
-    std::uint32_t unk14;                 // 14
-};
 static_assert(sizeof(MagicTarget) == 0x18, "MagicTarget size");
 
 class ActorValueOwner
