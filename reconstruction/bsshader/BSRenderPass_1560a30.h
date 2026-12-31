@@ -4,7 +4,7 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // BSShader::RestoreGeometry: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // BSRenderPass, RenderPassImmediately_Skinned, BSShader, shader, AutoMemContext: CRASHLOGGER_PDB(59818@2026.10.24)
-// PrepareGeometrySkinned, DrawPass, forceSkinning, g_memoryContext_tls_0x768, renderMemoryContext: GUESS(low)
+// PrepareGeometrySkinned, DrawPass, forceSkinning, renderMemoryContext: GUESS(low)
 #pragma once
 
 class BSShader
@@ -30,4 +30,3 @@ struct BSRenderPass
 
 void PrepareGeometrySkinned(BSRenderPass* pass, BSShader* shader, bool alpha, unsigned int flags);
 extern bool forceSkinning;
-extern __declspec(thread) unsigned int g_memoryContext_tls_0x768;

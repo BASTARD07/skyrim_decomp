@@ -7,14 +7,12 @@
 // Slot00 to Slot06, unk0000, unk0008, a_index, a_name, a_properties, D3D11_TEX2D_VIEW, MipSlice, kWholeTexture: GUESS(low)
 #pragma once
 
+#include "RenderTargetData.h"
+
 #include <cstddef>
 #include <cstdint>
 
-struct ID3D11RenderTargetView;
 struct ID3D11Resource;
-struct ID3D11ShaderResourceView;
-struct ID3D11Texture2D;
-struct ID3D11UnorderedAccessView;
 struct D3D11_SUBRESOURCE_DATA;
 
 enum D3D11_BIND_FLAG
@@ -176,17 +174,6 @@ namespace BSGraphics
         std::uint32_t unk18;                   // 18
     };
     static_assert(sizeof(RenderTargetProperties) == 0x1C, "RenderTargetProperties size");
-
-    struct RenderTargetData
-    {
-        ID3D11Texture2D*           texture;      // 00
-        ID3D11Texture2D*           textureCopy;  // 08
-        ID3D11RenderTargetView*    RTV;          // 10
-        ID3D11ShaderResourceView*  SRV;          // 18
-        ID3D11ShaderResourceView*  SRVCopy;      // 20
-        ID3D11UnorderedAccessView* UAV;          // 28
-    };
-    static_assert(sizeof(RenderTargetData) == 0x30, "RenderTargetData size");
 
     // A window that is drawn into.
     struct RendererWindow
