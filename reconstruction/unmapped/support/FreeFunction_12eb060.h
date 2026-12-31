@@ -3,7 +3,7 @@
 // SPDX-License-Identifier: CC0-1.0
 // Adapted bodies: none.
 // Handler12eb060, State12eb060, Arg12eb060, Stream12eb060, Owner12eb060, Status12eb060, Function12eb060, GetError12b4840, ReadNext12ed9c0, Finish12ec3d0, MemMgrEnsure_cde810_12eb060, MemMgrAlloc_cde250_12eb060, g_memMgrGuard_369ac98_12eb060, g_memMgrInst_369a810_12eb060, g_sentinel_1ae4400_12eb060: GUESS(low) STANDIN
-// state, buffers, sizes, srcData, srcCapacity, owner, stream, status, count, remaining, unk00, kReadyState_12eb060, a_arg, a_status, a_stream, a_buf, a_cap, a_owner, a_err, a_state, a_self, a_guard, a_size, a_align, a_aligned: GUESS(low)
+// data, state, buffers, sizes, srcData, srcCapacity, owner, stream, status, count, remaining, unk00, kReadyState_12eb060, a_arg, a_status, a_stream, a_buf, a_cap, a_owner, a_err, a_state, a_self, a_guard, a_size, a_align, a_aligned: GUESS(low)
 #pragma once
 
 #include <cstddef>
@@ -30,7 +30,8 @@ struct Status12eb060;
 // Stream object supplying received byte count and remaining-length state.
 struct Stream12eb060
 {
-    std::uint8_t unk00[0x38];  // 00
+    std::uint8_t unk00[0x30];  // 00
+    const void*  data;         // 30
     std::size_t  count;        // 38
     std::size_t  remaining;    // 40
 };
