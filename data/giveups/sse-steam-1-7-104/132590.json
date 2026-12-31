@@ -36,6 +36,22 @@
       "best_code": {
         "kind": "none"
       }
+    },
+    {
+      "category": "eh-frame",
+      "tried": [
+        "28 forms of the construct call; try and catch that destroys the object came closest"
+      ],
+      "still_differs": "where the two parameters are kept",
+      "suspected_cause": "The class of the object that is made, which was a stand-in here.",
+      "best_similarity": 94.0,
+      "similarity_basis": "share of equal instructions in a local variant checker",
+      "model": "claude-code",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
     }
   ]
 }
