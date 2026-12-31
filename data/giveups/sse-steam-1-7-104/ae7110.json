@@ -40,7 +40,7 @@
       "tried": [
         "Tried a byte conversion after masking, a stored Havok boolean and a byte-sized option returned by a flag query. All three tied."
       ],
-      "still_differs": "The target keeps the masked value and tests its low byte separately. Each spelling folded the exclusion into a single flag test before sizing the child list.",
+      "still_differs": "All three spellings folded the exclusion into a single flag test. The remaining difference concerns the flag type used to decide whether to count the child.",
       "suspected_cause": "Check the argument type and flag operations in a matching child enumeration method before adding more conversions. The activation reporting branch is separate.",
       "best_similarity": 86.62,
       "similarity_basis": "136/157 aligned matching bytes in the best local comparison",

@@ -11,7 +11,7 @@
 
 ## What differed
 
-The target keeps the masked value and tests its low byte separately. Each spelling folded the exclusion into a single flag test before sizing the child list. Check the argument type and flag operations in a matching child enumeration method before adding more conversions. The activation reporting branch is separate.
+All three spellings folded the exclusion into a single flag test. The remaining difference concerns the flag type used to decide whether to count the child. Check the argument type and flag operations in a matching child enumeration method before adding more conversions. The activation reporting branch is separate.
 
 ## Spellings tried that did not help
 
