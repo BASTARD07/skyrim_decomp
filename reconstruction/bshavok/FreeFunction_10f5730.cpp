@@ -94,7 +94,7 @@ void AddEdgePlanes10f5730(const HullData_10f5730& a_hull, float a_cosine, hkArra
     if (!a_hull.hasIndices) {
         char buffer[kTextSize];
         hkErrStream stream(buffer, sizeof(buffer));
-        (stream << g_text1a97698).Functionaaf120(a_hull.unk1C0) << g_text1a976b0;
+        (stream << g_text1a97698).Functionaaf120(a_hull.uid) << g_text1a976b0;
         if (g_hkError->Message(kMessageError, kNoIndicesId, buffer, g_text1a97700, kNoIndicesLine)) {
             __debugbreak();  // the break the reporter asked for
         }

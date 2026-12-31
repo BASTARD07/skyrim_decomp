@@ -5,8 +5,8 @@
 // Recipe: reconstruction/recipes/msvc-19.00.23918-o2-noeh-root-includes.json
 // 0x11052b0 hkbBehaviorClient_11052b0::GetBoneTransform
 // Adapted bodies: none
-// CharacterState_11052b0, unk000, worldFromModel, poseModelSpace, numBones, hkbBehaviorClient_11052b0, GetBoneTransform, a_characterId, a_bone, a_out: GUESS(low)
-// Function1104fb0: as in bshavok/hkbBehaviorClient_1105a60.h
+// CharacterState_11052b0, unk000, numBones, hkbBehaviorClient_11052b0, GetBoneTransform, a_characterId, a_bone, a_out: GUESS(low)
+// Function1104fb0, worldFromModel, poseModelSpace: as in bshavok/hkbBehaviorClient_1105a60.h and hkbClientCharacterState_1104330.h, labelled there
 // g_identityRotation19ba510, g_ones1829440, g_negHalf19ba520: GUESS(low)
 // hkQsTransform: from bshavok/hkQsTransform_aa83c0.h, labelled there or in the header that it includes
 #include <cstddef>

@@ -39,7 +39,7 @@ void hkgpMesh_1141fc0::SplitTriangle(Triangle_1141fc0* a_triangle, const hkVecto
     second->m_vertices[1] = vertex;
     third->m_vertices[2] = vertex;
 
-    // The edges to the outside go to the new triangles; the inner edges are joined with each other.
+    // Two of the edges to the outside go to the new triangles, the third stays; the inner edges are joined with each other.
     Edge_1141fc0(second, 2).bind(Edge_1141fc0(a_triangle, 2).link());
     Edge_1141fc0(third, 0).bind(Edge_1141fc0(a_triangle, 0).link());
     Edge_1141fc0(a_triangle, 0).bind(Edge_1141fc0(third, 1));

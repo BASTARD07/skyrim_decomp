@@ -2,7 +2,8 @@
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Functionb8cb50, a_target, a_source: GUESS(low); as in bshavok/FreeFunction_b8c9b0.h
-// ContactVectorb8cb50, quad, a_other, ContactPointb8cb50, position, normal: GUESS(low)
+// ContactVectorb8cb50, quad, a_other, ContactPointb8cb50: GUESS(low)
+// position, separatingNormal: CRASHLOGGER_PDB(59818@2026.10.24); as in bshavok/AhkpCharacterProxy_b9d2b0.h
 // ContactAtom: from bshavok/hkpSimpleContactConstraintData_b7ded0.h, labelled there
 #pragma once
 
@@ -23,11 +24,11 @@ struct ContactVectorb8cb50
     __m128 quad;  // 00
 };
 
-// One contact. The contacts stand behind the head of the atom, and the properties of the contacts behind the room for all of them.
+// One contact, laid out as hkContactPoint in bshavok/AhkpCharacterProxy_b9d2b0.h. The contacts stand behind the head of the atom, and the properties of the contacts behind the room for all of them.
 struct ContactPointb8cb50
 {
-    ContactVectorb8cb50 position;  // 00
-    ContactVectorb8cb50 normal;    // 10
+    ContactVectorb8cb50 position;          // 00
+    ContactVectorb8cb50 separatingNormal;    // 10
 };
 static_assert(sizeof(ContactPointb8cb50) == 0x20, "ContactPointb8cb50 size");
 

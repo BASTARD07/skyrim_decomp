@@ -1,7 +1,8 @@
-// Source exposure: mixed (the pinned image listing; the public Fallout 4 sibling decompilation and the other sources named in the included merged headers).
+// Source exposure: mixed (the pinned image listing; the public Fallout 4 sibling decompilation, sibling-build symbol names and the other sources named in the included merged headers).
 // Code origin: original reconstruction from the pinned image listing; corners, faces and edges come from the included merged header.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// HullData_10f5730, unk000, vertices, triangles, planes, origin, scale, dimensions, unk1C0, hasIndices, flag0E, unk00F, unk030, unk048, unk070, unk110, unk130, unk1BC, unk1C4: GUESS(low)
+// HullData_10f5730, unk000, vertices, triangles, planes, origin, scale, dimensions, flag0E, unk00F, unk030, unk048, unk070, unk110, unk130, unk1BC, unk1C4: STANDIN GUESS(low)
+// uid, hasIndices: SYMBOLS(tesv-2013-map); as in bshavok/hkgpConvexHull_10f36d0.h
 // Vector_10f5730, quad, lanes, GetW, SetW, a_other, a_value, g_zeroVector19ba4b0, g_three19ba4a0, g_half19ba490, g_allocator20bce08: GUESS(low)
 // AddEdgePlanes10f5730, a_hull, a_cosine, a_out: GUESS(low)
 // g_text1a97698, g_text1a976b0, g_text1a97700: as in bshavok/hkgpConvexHull_10f34f0.h
@@ -58,9 +59,9 @@ struct HullData_10f5730
     std::uint8_t                  unk130[0x88];   // 130
     std::int32_t                  dimensions;     // 1B8
     std::int32_t                  unk1BC;         // 1BC
-    std::uint32_t                 unk1C0;         // 1C0
+    std::uint32_t                 uid;            // 1C0
     std::uint8_t                  unk1C4[2];      // 1C4
-    bool                          hasIndices;         // 1C6
+    bool                          hasIndices;     // 1C6
 };
 static_assert(offsetof(HullData_10f5730, vertices) == 0x28, "HullData_10f5730::vertices offset");
 static_assert(offsetof(HullData_10f5730, triangles) == 0x40, "HullData_10f5730::triangles offset");

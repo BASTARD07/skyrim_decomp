@@ -1,7 +1,7 @@
 // Source exposure: mixed (the pinned image listing; the public New Vegas sibling decompilation; through the included merged header, the sources named there; CommonLibSSE-NG and CrashLogger PDB names).
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// hkpAgentNnEntry: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); as in bshavok/FreeFunction_b4afa0.h, which cannot be included for its other types
+// hkpAgentNnEntry: STANDIN CRASHLOGGER_PDB(59818@2026.10.24); as in bshavok/FreeFunction_b4afa0.h, which cannot be included for its other types
 // streamCommand, agentType, numContactPoints, size, agentIndexOnCollidable, contactMgr, hkpContactMgr: CRASHLOGGER_PDB(59818@2026.10.24); the members after contactMgr are left out
 // STREAM_CALL, STREAM_CALL_WITH_TIM, STREAM_CALL_AGENT, STREAM_CALL_WITH_TRANSFORM, STREAM_CALL_WITH_TIM_WITH_TRANSFORM, STREAM_CALL_AGENT_WITH_TRANSFORM: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0)
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e src/havok/physics/collide/agent3/machine/1n/hkpagent1nmachineprocess_gs_ehsc_nogs_noehsc_variant_rtm_variant.cpp:520
