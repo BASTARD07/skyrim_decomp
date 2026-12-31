@@ -2,15 +2,14 @@
 // Code origin: original reconstruction from the pinned image listing; names as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // GMemoryHeap::Free: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// GMemoryHeap, g_globalHeap3275ae0: GUESS(low); as in the merged unit skyrim/interface/CursorMenu_92a280.h
+// GMemoryHeap: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through bsscaleform/GMemoryHeap_3275ae0.h
+// g_globalHeap3275ae0: GUESS(low); through bsscaleform/GMemoryHeap_3275ae0.h
 // EditTextStateD912c0, EditTextStateBaseD125c0, SharedBlock, LineCache, refCount, buffer, sharedBlock, scratchBuffer, lineCache, baseBody, gap78, blockTail, cacheTail: GUESS(low)
 #pragma once
 
-#include "../../bsscaleform/GMemoryHeap.h"
+#include "../../bsscaleform/GMemoryHeap_3275ae0.h"
 #include <cstddef>
 #include <cstdint>
-
-extern GMemoryHeap* g_globalHeap3275ae0;
 
 // A heap block shared between owners; the last owner frees it.
 struct SharedBlock

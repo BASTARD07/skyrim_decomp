@@ -1,7 +1,9 @@
-// Source exposure: mixed (the pinned image listing).
+// Source exposure: mixed (community headers; the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing; names as labelled below
 // TimelineSnapshot: STANDIN GUESS(low)
-// TimelineSnapshot::~TimelineSnapshot, TimelineSnapshot::firstPage, TimelineSnapshot::freeNodes, TimelineSnapshot::buffer, TimelineSnapshot::nodes, SnapshotPage, SnapshotPage::next, SnapshotNode, SnapshotNode::prev, SnapshotNode::next, SnapshotNodeList, SnapshotNodeList::prev, SnapshotNodeList::next, GMemoryHeap, GMemoryHeap::Free, g_globalHeap3275ae0, block, unk00, unk08, unk20, unk30: GUESS(low)
+// TimelineSnapshot::~TimelineSnapshot, TimelineSnapshot::firstPage, TimelineSnapshot::freeNodes, TimelineSnapshot::buffer, TimelineSnapshot::nodes, SnapshotPage, SnapshotPage::next, SnapshotNode, SnapshotNode::prev, SnapshotNode::next, SnapshotNodeList, SnapshotNodeList::prev, SnapshotNodeList::next, block, unk00, unk08, unk20, unk30: GUESS(low)
+// GMemoryHeap, GMemoryHeap::Free: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through bsscaleform/GMemoryHeap_3275ae0.h
+// g_globalHeap3275ae0: GUESS(low); through bsscaleform/GMemoryHeap_3275ae0.h
 // Adapted bodies: none
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 #pragma once
