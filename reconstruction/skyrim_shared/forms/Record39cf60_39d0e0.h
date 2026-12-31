@@ -12,6 +12,5 @@
 #include "Record39cf60_39cf60.h"
 #include "BSTArray_39cb90.h"
 
-// The entry array has its own resize routine.
-// noinline: 0x39ee30 is called out of line in the image
-extern template bool BSTArray<Data39d390>::SetSize(std::uint32_t);  // external: 0x39ee30
+// noinline: compared callee 0x39ee30, the resize of this array, which unmapped/support/ResizeArray_29e120.cpp compiles.
+extern template bool BSTArray<Data39d390>::SetSize(std::uint32_t);  // callee at 0x39ee30

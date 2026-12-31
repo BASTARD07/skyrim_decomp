@@ -12,6 +12,5 @@
 #include "Record39c960_39c960.h"
 #include "BSTArray_39cb90.h"
 
-// The entry array has its own resize routine.
-// noinline: 0x39ec80 is called out of line in the image
-extern template bool BSTArray<Entry39cdc0>::SetSize(std::uint32_t);  // external: 0x39ec80
+// noinline: the resize of this array has its own body at 0x39ec80; the merged BGSRagdoll::Load (0x39e0a0) calls it there too.
+extern template bool BSTArray<Entry39cdc0>::SetSize(std::uint32_t);  // callee at 0x39ec80

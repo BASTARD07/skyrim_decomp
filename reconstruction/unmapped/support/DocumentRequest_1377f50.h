@@ -11,7 +11,9 @@
 // bnet::Callback, bnet::HttpResponseInfo, bnet::UniquePtr, bnet_std::void_t: EXE_RTTI; declared in the included headers. Which of the callbacks these requests take is a guess
 // ServiceRequest: from ServiceRequest.h, labelled there
 // HeaderList13772d0, FieldNameList: from ServiceRequestBase_13d41d0.h and its includes, labelled there
-// host, port, method, a_host, a_port, a_path, a_method, a_flag1, a_flag2, a_flag3: GUESS(low)
+// ServiceRequestBase_13d3800: GUESS(low) STANDIN; ServiceRequestBase with functions that ServiceRequest.h does not declare, no class of its own
+// HideRequestValue, HideRequestList, HideResponseValue, HideResponseList: GUESS(low) STANDIN; the names of ServiceRequestBase_13d41d0.h
+// SetHeader, AddHeaders, host, port, method, a_host, a_port, a_path, a_method, a_flag1, a_flag2, a_flag3, a_name, a_headers, a_field: GUESS(low)
 #pragma once
 
 #include <cstddef>
@@ -129,9 +131,30 @@ struct ByteBuffer
 template <class Reply>
 using ReplyCallback = bnet::Callback<Reply, bnet::HttpResponseInfo>;
 
+// ServiceRequestBase with its constructor and the functions these requests call on it. ServiceRequest.h does not declare them;
+// ServiceRequestBase_13d41d0.h does for the last four, in a view of its own that a client cannot take as a request.
+class ServiceRequestBase_13d3800 : public ServiceRequestBase
+{
+public:
+    ServiceRequestBase_13d3800(const char* a_host, std::uint16_t a_port, const char* a_path, std::uint32_t a_method,
+        bool a_flag1, bool a_flag2, bool a_flag3);  // callee at 0x13d3800
+    ~ServiceRequestBase_13d3800() override;         // 00, callee at 0x13283c0
+
+    void SetHeader(const wchar_t* a_name, const wchar_t* const& a_value);  // callee at 0x1349740
+
+    // Adds every header of a_headers to those of the request. Request13dba50_13dba50.h calls it SetBody.
+    void AddHeaders(const HeaderList13772d0& a_headers);  // callee at 0x13d3d60
+
+    void HideRequestValue(const char* a_field);   // callee at 0x13d4330
+    void HideRequestList(const char* a_field);    // callee at 0x13d41d0
+    void HideResponseValue(const char* a_field);  // callee at 0x13d45f0
+    void HideResponseList(const char* a_field);   // callee at 0x13d4490
+};
+static_assert(sizeof(ServiceRequestBase_13d3800) == sizeof(ServiceRequestBase), "ServiceRequestBase_13d3800 adds no members");
+
 // A service request whose response belongs to a callback.
 template <class Reply>
-class ServiceRequest<ReplyCallback<Reply>> : public ServiceRequestBase
+class ServiceRequest<ReplyCallback<Reply>> : public ServiceRequestBase_13d3800
 {
 public:
     ServiceRequest(const char* a_host, std::uint16_t a_port, const char* a_path, std::uint32_t a_method,

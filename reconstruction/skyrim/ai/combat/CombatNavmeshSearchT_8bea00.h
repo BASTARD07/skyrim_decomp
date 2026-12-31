@@ -1,5 +1,5 @@
 // Source exposure: mixed (project combat and navmesh headers, community, CrashLogger PDB and run-time type names, the pinned image listing).
-// Code origin: original exit-water goal test using the shared combat search and policy.
+// Code origin: declarations only; CombatNavmeshSearchT_8bea00.cpp adapts the goal test from reconstruction/unmapped/support/CombatPathingGoalPolicyExitWater_8bd280.cpp in this project.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // CombatNavmeshSearchT, IsGoal, NavmeshNode, currentNode, parent, location: from skyrim/ai/combat/CombatNavmeshSearchT.h, labelled there
 // CombatPathingGoalPolicyExitWater, CombatPathingGoalPolicyExitWater::IsGoal, search, goalPosition: from skyrim/ai/combat/CombatPathingGoalPolicyReturnToCombatArea.h, labelled there

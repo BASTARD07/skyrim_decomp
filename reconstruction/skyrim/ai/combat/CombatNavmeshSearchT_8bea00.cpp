@@ -1,9 +1,9 @@
 // Source exposure: mixed (project combat and navmesh headers, community, CrashLogger PDB and run-time type names, the pinned image listing).
-// Code origin: original exit-water goal test using the shared combat search and policy.
+// Code origin: the wrapper is original; the goal test it calls is adapted from reconstruction/unmapped/support/CombatPathingGoalPolicyExitWater_8bd280.cpp in this project.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // 0x8bea00 CombatNavmeshSearchT<CombatPathingGoalPolicyExitWater, CombatPathingSearchPolicyStandard>::IsGoal
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-reconstruction.json
-// Adapted bodies: triangle center and water tests from CombatPathingGoalPolicyExitWater_8bd280.cpp in this project.
+// Adapted bodies: CombatPathingGoalPolicyExitWater::IsGoal (triangle center and water tests) and NavmeshTriangleHandle::IsWater, from reconstruction/unmapped/support/CombatPathingGoalPolicyExitWater_8bd280.cpp in this project.
 #include "CombatNavmeshSearchT_8bea00.h"
 
 // Check the water flag of a triangle on the mesh.

@@ -10,8 +10,8 @@
 using TaskMap = SynchronizedMap<std::int64_t, NiPointer<BSTask>>;
 static_assert(offsetof(TaskMap, buckets) == 0x18, "map buckets offset");
 
-// noinline: the image calls the scan out of line at 0xfc5de0; SynchronizedMap_fc5de0.cpp compiles it.
-extern template void TaskMap::MapInterface::ScanForDeletedNodes();  // external: 0xfc5de0
+// noinline: compared callee 0xfc5de0, the scan for deleted nodes, which SynchronizedMap_fc5de0.cpp compiles.
+extern template void TaskMap::MapInterface::ScanForDeletedNodes();  // callee at 0xfc5de0
 
 template <>
 bool TaskMap::MapInterface::Find(std::uint32_t a_bucket, const std::int64_t& a_key);  // compared: 0xfc49c0
