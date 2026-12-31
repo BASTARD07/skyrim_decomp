@@ -1,4 +1,4 @@
-// Source exposure: mixed (community declarations, the pinned image listing, CrashLogger PDB names and sibling sources through the handle lookup).
+// Source exposure: mixed (community declarations, the pinned image listing, CrashLogger PDB names and sibling sources through the handle lookup; through the form header, the executable's run-time type information, sibling sources and a sibling symbol map).
 // Code origin: original reconstruction from the pinned image listing; names as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Projectile, Projectile::shooter, Projectile::spell, Projectile::castingSource, MagicSystem::CastingSource, TESObjectREFR::GetMagicCaster, TESObjectREFR::GetFireNode, MagicCaster, MagicCaster::GetMagicNode, MagicItem, NiNode, a_source: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); slots 5C and 8B of RE/T/TESObjectREFR.h, slot 0E of RE/M/MagicCaster.h, and the members at 0x128, 0x160 and 0x168 (RE/P/Projectile.h puts its runtime data 8 bytes later after 1.6.629)

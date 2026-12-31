@@ -1,4 +1,4 @@
-// Source exposure: mixed (community declarations, pinned-image observations, CrashLogger PDB names and sibling sources through the included headers).
+// Source exposure: mixed (community declarations, pinned-image observations, CrashLogger PDB names and sibling sources through the included headers; through the form header, the executable's run-time type information, sibling sources and a sibling symbol map).
 // Code origin: original reconstruction from the pinned-image listing and CrashLogger PDB layout
 // Projectile, GetDeathForce: CRASHLOGGER_PDB(59818@2026.10.24)
 // gAltInMin, gAltInMax, gAltOutMin, gAltOutMax, gInMin, gInMax, gOutMin, gOutMax: GUESS(low)
