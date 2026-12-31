@@ -1,20 +1,23 @@
-// Source exposure: mixed (pinned image listing and project declarations).
+// Source exposure: mixed (pinned image listing and project declarations, including CommonLibSSE-NG and sibling names through the shared headers).
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Recipe: reconstruction/recipes/msvc-19.00.23918-o2-noeh-root-includes.json
 // 0xc612a0 Objc612a0::Functionc612a0
 // Adapted bodies: none.
-// CI hash: 0xc612a0 ?Functionc612a0@Objc612a0@@QEAAPEAUArrayBasec612a0@@HPEAUTypec612a0@@HH@Z
+// CI hash: 0xc612a0 ?Functionc612a0@Objc612a0@@QEAAPEAVhkDataArrayImpl@@HPEAUTypec612a0@@HH@Z
 #include "Objc612a0.h"
 
 // Allocate the storage for a data member. A tuple wraps the array of its component type.
-ArrayBasec612a0* Objc612a0::Functionc612a0(int kind, Typec612a0* type, int width, int count)
+hkDataArrayImpl* Objc612a0::Functionc612a0(int kind, Typec612a0* type, int width, int count)
 {
     const int tuple = 0x20;
     const int typeMask = 0xf;
     if (kind & tuple) {
         auto* elements = Functionc612a0(kind & ~tuple, type, 0, 0);
-        return new Tuplesc612a0(elements, width);
+        auto* result = new ArrayOfTuplesImplementation(elements, width);
+        if (elements)
+            elements->addExternalReference();
+        return result;
     }
 
     switch (kind & typeMask) {
