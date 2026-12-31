@@ -13,7 +13,7 @@
       "_CL_"
     ],
     "hosts": {
-      "mac-wine": {
+      "homelab-wine": {
         "command_flags": [
           "/nologo",
           "/c",
@@ -27,12 +27,11 @@
           "/Ireconstruction",
           "/showIncludes"
         ],
-        "object_sha256": "a7ba9696e154160d2bfdfe1891409582cf1fdc147b45d9ca213f8e4d5d96633c",
+        "object_sha256": "bea37cbab44126a4c69be9dad33c102923972df169e7689e8f711c1a4ca3fadd",
         "opened_equals_closure": true,
         "repository_files_opened": [
           "reconstruction/bscore/BSFixedString.h",
           "reconstruction/bscore/BSFixedStringCS_14dd760.h",
-          "reconstruction/bscore/BSReadWriteLock.h",
           "reconstruction/bscore/BSTArray_ce0a20.h",
           "reconstruction/bscore/BSTSmartPointer_73cb60.h",
           "reconstruction/gamebryo/nimain/NiPointer.h",
@@ -46,18 +45,18 @@
     }
   },
   "ci_confirmation": {
-    "base_sha": "69bc63a41eadaaba0e47228c88dd039d4376e9ca",
+    "base_sha": "ce3b07005028a8cee37dee159f386e8010b12f47",
     "build_id": "sse-steam-1-7-104",
     "compiler_pins_sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf",
     "conclusion": "success",
     "event": "pull_request",
     "first_host": {
-      "host_id": "mac-wine",
+      "host_id": "homelab-wine",
       "loader": "wine",
-      "machine": "maintainer-mac",
-      "os": "macos"
+      "machine": "homelab-podman",
+      "os": "linux"
     },
-    "head_sha": "2163cbcd431e8d27f19a630a11a57d41c0b2469f",
+    "head_sha": "455bf0fc6e28f8317d0ea070f04892d892bca0a4",
     "host_id": "github-windows-native",
     "job": "hash",
     "kind": "pr-check-hash",
@@ -70,10 +69,10 @@
     "recipe_sha256": "b1119bb6d7e96bcd776dd4e4ac598fb74441d25e055ecd1c733a71482655bcfc",
     "result": "hash-match",
     "run_attempt": 1,
-    "run_id": 52825180293,
+    "run_id": 52876103914,
     "rva": "0x73cd00",
     "schema": 2,
-    "source_sha256": "2718ad3e08731c15d3775e8d0169ac05fd95fd515d62219bcf5bd9cfd54dbff5",
+    "source_sha256": "7f579b7fc70c70111920343bb62fef1b6861b97acef87bbf115b43827f7b392b",
     "status": "pass",
     "symbols": [
       "?EndInteractionImpl@MountInteraction@@UEAA_NAEAVTESActionData@@_N@Z"
@@ -102,14 +101,14 @@
   "reproduction": "Compile with the pinned recipe and compare with tools/verifier/attempt on a registered first host; the second host is the pr-check.yml hash job of the recorded run, which compiles the same source and checks the published target hashes.",
   "runs": [
     {
-      "compared_on": "mac-wine",
-      "compiled_on": "mac-wine",
+      "compared_on": "homelab-wine",
+      "compiled_on": "homelab-wine",
       "report": {
         "acceptance": "not-evaluated",
         "candidate": {
           "code_section_sha256": "c78ddb443aadefcb92006da9f9e2668ae2468b1ede827266cfb1fc2711048d9e",
           "code_sections": 10,
-          "object_sha256": "a7ba9696e154160d2bfdfe1891409582cf1fdc147b45d9ca213f8e4d5d96633c"
+          "object_sha256": "bea37cbab44126a4c69be9dad33c102923972df169e7689e8f711c1a4ca3fadd"
         },
         "comparator": {
           "source_sha256": "6bf71d89b21ea1da2659302269501becec45984942f017f52a1b71d339d08e46",
@@ -229,7 +228,7 @@
         "result": "pass",
         "source": {
           "path": "reconstruction/skyrim_shared/refs/MountInteraction_73cd00.cpp",
-          "source_revision": "2718ad3e08731c15d3775e8d0169ac05fd95fd515d62219bcf5bd9cfd54dbff5"
+          "source_revision": "7f579b7fc70c70111920343bb62fef1b6861b97acef87bbf115b43827f7b392b"
         },
         "symbol_map_sha256": "78f4c2a2f659f1a5aecf37342fea35f5a095dec97303ef88e2881446c4a1fde5",
         "target": {
@@ -242,12 +241,11 @@
   ],
   "source": {
     "compiled": "reconstruction/skyrim_shared/refs/MountInteraction_73cd00.cpp",
-    "digest": "2718ad3e08731c15d3775e8d0169ac05fd95fd515d62219bcf5bd9cfd54dbff5",
+    "digest": "7f579b7fc70c70111920343bb62fef1b6861b97acef87bbf115b43827f7b392b",
     "digest_method": "tu-sha256-v2",
     "translation_unit": [
       "reconstruction/bscore/BSFixedString.h",
       "reconstruction/bscore/BSFixedStringCS_14dd760.h",
-      "reconstruction/bscore/BSReadWriteLock.h",
       "reconstruction/bscore/BSTArray_ce0a20.h",
       "reconstruction/bscore/BSTSmartPointer_73cb60.h",
       "reconstruction/gamebryo/nimain/NiPointer.h",

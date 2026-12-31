@@ -10,7 +10,7 @@
 bool Function33da90(TESObjectREFR* a_ref, void*, void*, double* a_result)
 {
     *a_result = 0.0;
-    const Actor* const actor = a_ref ? (a_ref->formType == 0x3E ? static_cast<Actor*>(a_ref) : nullptr) : nullptr;
-    *a_result = actor && TestBit33da90(actor->flags204, kDualCastCheckBit) ? 1.0 : 0.0;
+    const Actor* const actor = a_ref ? (a_ref->formType == FormType::ActorCharacter ? static_cast<Actor*>(a_ref) : nullptr) : nullptr;
+    *a_result = actor && TestBit33da90(actor->boolFlags, kDualCastCheckBit) ? 1.0 : 0.0;
     return true;
 }

@@ -1,6 +1,6 @@
 // Source exposure: mixed (community headers; FNV and Fallout 3 sibling declarations; CrashLogger PDB names; the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing, with adapted container and smart-pointer helpers credited in the header.
-// Adapted bodies: NiPointer::NiPointer, NiPointer::~NiPointer, NiTPointerList::GetNext, NiPoint3::operator=, MemoryContextScope::~MemoryContextScope (sibling CC0-1.0 helpers cited in ShadowSceneNode_1512540.h).
+// Adapted bodies: NiPointer::NiPointer, NiPointer::~NiPointer, NiTPointerList::GetNext, MemoryContextScope::~MemoryContextScope (sibling CC0-1.0 helpers cited in ShadowSceneNode_1512540.h). The NiPoint3 helpers come from gamebryo/nimain/NiPoint3_2dfa60.h, which adapts them from CommonLibSSE-NG.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2.json
 // 0x1512540 ShadowSceneNode::AccumulateLight

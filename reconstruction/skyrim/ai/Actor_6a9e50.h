@@ -1151,8 +1151,6 @@ public:
     void SetIsAMurderer();  // callee at 0x74c500
 };
 
-// A name the game keeps once.
-
 class BGSAction : public TESForm
 {
 };

@@ -26,18 +26,20 @@
           "/Gy",
           "/showIncludes"
         ],
-        "object_sha256": "9dfaf2ddc5ef2243a8e3f9f202ca11cc1f45ffac389e36100c6223dfa2f15031",
+        "object_sha256": "cb25689e42f2c66fbf5cb85bc1e2ab70c2e7c060ea20b471f714053b2533289b",
         "opened_equals_closure": true,
         "repository_files_opened": [
           "reconstruction/bscore/BSFixedString.h",
           "reconstruction/skyrim_shared/dialogue/DialogueResponse_5ed180.cpp",
-          "reconstruction/skyrim_shared/dialogue/DialogueResponse_5ed180.h"
+          "reconstruction/skyrim_shared/dialogue/DialogueResponse_5ed180.h",
+          "reconstruction/skyrim_shared/forms/BaseFormComponent.h",
+          "reconstruction/skyrim_shared/forms/TESForm.h"
         ]
       }
     }
   },
   "ci_confirmation": {
-    "base_sha": "446b1312fa1b5f55e07d5f5f6f0a5f74c369c089",
+    "base_sha": "ce3b07005028a8cee37dee159f386e8010b12f47",
     "build_id": "sse-steam-1-7-104",
     "compiler_pins_sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf",
     "conclusion": "success",
@@ -48,7 +50,7 @@
       "machine": "homelab-podman",
       "os": "linux"
     },
-    "head_sha": "426aad991a23ab115578617bf3dec9c3d8edcc5d",
+    "head_sha": "455bf0fc6e28f8317d0ea070f04892d892bca0a4",
     "host_id": "github-windows-native",
     "job": "hash",
     "kind": "pr-check-hash",
@@ -61,10 +63,10 @@
     "recipe_sha256": "923a7ef7ea6d9792a66669014f059f40af29e111b065f2ae6b0a6835d7f4e838",
     "result": "hash-match",
     "run_attempt": 1,
-    "run_id": 52742178145,
+    "run_id": 52876103914,
     "rva": "0x5ed180",
     "schema": 2,
-    "source_sha256": "764b1cedc1fdee71c68bd3a5cef9ab8d55a416484892986032d430bf23da0a5f",
+    "source_sha256": "6c616eb45f65c2fb15f36c39c946ef5ebc2e811a7a09bdd26d525b5f0bc264cf",
     "status": "pass",
     "symbols": [
       "?Function5ed180@DialogueResponse@@QEAAXPEAVBGSSaveGameBuffer@@@Z"
@@ -107,7 +109,7 @@
         "candidate": {
           "code_section_sha256": "a6ebae65587f12537cf9b1a1d5493024ab1292e93e8b6a58db96510ede66dbdc",
           "code_sections": 1,
-          "object_sha256": "9dfaf2ddc5ef2243a8e3f9f202ca11cc1f45ffac389e36100c6223dfa2f15031"
+          "object_sha256": "cb25689e42f2c66fbf5cb85bc1e2ab70c2e7c060ea20b471f714053b2533289b"
         },
         "comparator": {
           "source_sha256": "6bf71d89b21ea1da2659302269501becec45984942f017f52a1b71d339d08e46",
@@ -170,7 +172,7 @@
         "result": "pass",
         "source": {
           "path": "reconstruction/skyrim_shared/dialogue/DialogueResponse_5ed180.cpp",
-          "source_revision": "764b1cedc1fdee71c68bd3a5cef9ab8d55a416484892986032d430bf23da0a5f"
+          "source_revision": "6c616eb45f65c2fb15f36c39c946ef5ebc2e811a7a09bdd26d525b5f0bc264cf"
         },
         "symbol_map_sha256": "1751385b44e5685d69407c99eace877a15c9edc651e9bf1f453fa0878686da07",
         "target": {
@@ -183,12 +185,14 @@
   ],
   "source": {
     "compiled": "reconstruction/skyrim_shared/dialogue/DialogueResponse_5ed180.cpp",
-    "digest": "764b1cedc1fdee71c68bd3a5cef9ab8d55a416484892986032d430bf23da0a5f",
+    "digest": "6c616eb45f65c2fb15f36c39c946ef5ebc2e811a7a09bdd26d525b5f0bc264cf",
     "digest_method": "tu-sha256-v2",
     "translation_unit": [
       "reconstruction/bscore/BSFixedString.h",
       "reconstruction/skyrim_shared/dialogue/DialogueResponse_5ed180.cpp",
-      "reconstruction/skyrim_shared/dialogue/DialogueResponse_5ed180.h"
+      "reconstruction/skyrim_shared/dialogue/DialogueResponse_5ed180.h",
+      "reconstruction/skyrim_shared/forms/BaseFormComponent.h",
+      "reconstruction/skyrim_shared/forms/TESForm.h"
     ]
   },
   "submitter": "awarebayes",

@@ -28,11 +28,11 @@
           "reconstruction",
           "/showIncludes"
         ],
-        "object_sha256": "f753f3ecb9a1411e0382877e7638ab468ff9bf6edb9b0ee79a32c1faf9ff1874",
+        "object_sha256": "045bf12efbe58a171ce2c6c1e82358a4300facb17d38bfc055fb08eacf4ecacb",
         "opened_equals_closure": true,
         "repository_files_opened": [
-          "reconstruction/bscore/BSReadWriteLock.h",
           "reconstruction/bscore/BSTArray_3aa130.h",
+          "reconstruction/gamebryo/nimain/NiPoint3_f23b90.h",
           "reconstruction/skyrim/magic/ChainExplosion_64bc70.cpp",
           "reconstruction/skyrim/magic/ChainExplosion_64bc70.h",
           "reconstruction/skyrim_shared/forms/BaseFormComponent.h",
@@ -44,7 +44,7 @@
     }
   },
   "ci_confirmation": {
-    "base_sha": "e250996d84d361e7de7016a46e83f05b4f098891",
+    "base_sha": "b149019da843f28ae3be863ade4f5bec2cb62fac",
     "build_id": "sse-steam-1-7-104",
     "compiler_pins_sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf",
     "conclusion": "success",
@@ -55,7 +55,7 @@
       "machine": "homelab-podman",
       "os": "linux"
     },
-    "head_sha": "d9c399fde34f86fd5e0e15ee60d8762a80468c57",
+    "head_sha": "2feaaa2994fdce5fe158c79a17fac578e2b0716f",
     "host_id": "github-windows-native",
     "job": "hash",
     "kind": "pr-check-hash",
@@ -68,10 +68,10 @@
     "recipe_sha256": "1698d9007b615136ca0b49cc9429352698c68e3ff6b29a322f01b867d3d843d2",
     "result": "hash-match",
     "run_attempt": 1,
-    "run_id": 52692447181,
+    "run_id": 52894241581,
     "rva": "0x64bc70",
     "schema": 2,
-    "source_sha256": "dc7103ed0b88024cf9224b1e98a8b985e9476d456521d74b407a7762d9fa7942",
+    "source_sha256": "026f1170fddf4946d5580243be63a4f75f1be9d5915907506c4eb76af18f739c",
     "status": "pass",
     "symbols": [
       "?ProcessEvent@ChainExplosion@@UEAA?AW4BSEventNotifyControl@@AEBUBeamProjectileImpactEvent@@PEAV?$BSTEventSource@UBeamProjectileImpactEvent@@@@@Z"
@@ -107,7 +107,7 @@
         "candidate": {
           "code_section_sha256": "26374113bc1018bc2d785c7b5430cb84477627281be61648c0e25e01ac45b241",
           "code_sections": 4,
-          "object_sha256": "f753f3ecb9a1411e0382877e7638ab468ff9bf6edb9b0ee79a32c1faf9ff1874"
+          "object_sha256": "045bf12efbe58a171ce2c6c1e82358a4300facb17d38bfc055fb08eacf4ecacb"
         },
         "comparator": {
           "source_sha256": "6bf71d89b21ea1da2659302269501becec45984942f017f52a1b71d339d08e46",
@@ -204,7 +204,7 @@
         "result": "pass",
         "source": {
           "path": "reconstruction/skyrim/magic/ChainExplosion_64bc70.cpp",
-          "source_revision": "dc7103ed0b88024cf9224b1e98a8b985e9476d456521d74b407a7762d9fa7942"
+          "source_revision": "026f1170fddf4946d5580243be63a4f75f1be9d5915907506c4eb76af18f739c"
         },
         "symbol_map_sha256": "648680a64a1a987abe2c4cad52b1845b941656b1b3c799e64dd01f63b75a73d1",
         "target": {
@@ -217,11 +217,11 @@
   ],
   "source": {
     "compiled": "reconstruction/skyrim/magic/ChainExplosion_64bc70.cpp",
-    "digest": "dc7103ed0b88024cf9224b1e98a8b985e9476d456521d74b407a7762d9fa7942",
+    "digest": "026f1170fddf4946d5580243be63a4f75f1be9d5915907506c4eb76af18f739c",
     "digest_method": "tu-sha256-v2",
     "translation_unit": [
-      "reconstruction/bscore/BSReadWriteLock.h",
       "reconstruction/bscore/BSTArray_3aa130.h",
+      "reconstruction/gamebryo/nimain/NiPoint3_f23b90.h",
       "reconstruction/skyrim/magic/ChainExplosion_64bc70.cpp",
       "reconstruction/skyrim/magic/ChainExplosion_64bc70.h",
       "reconstruction/skyrim_shared/forms/BaseFormComponent.h",

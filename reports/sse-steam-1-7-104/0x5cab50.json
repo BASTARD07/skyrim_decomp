@@ -27,20 +27,22 @@
           "/Ireconstruction",
           "/showIncludes"
         ],
-        "object_sha256": "826a33880ad0893981dc8f5842b9199142af30573176f50344de0ba82dc32f50",
+        "object_sha256": "35f2fc1f1b7a98e4f13dd4a50a016b51ce5dbc03814b20a9db60b926c04fbfd7",
         "opened_equals_closure": true,
         "repository_files_opened": [
           "reconstruction/gamebryo/nimain/NiObject_150ed00.h",
           "reconstruction/gamebryo/nimain/NiPointer_194880.h",
           "reconstruction/skyrim/magic/MagicCaster_5cab50.cpp",
           "reconstruction/skyrim/magic/MagicCaster_5cab50.h",
+          "reconstruction/skyrim_shared/forms/BaseFormComponent.h",
+          "reconstruction/skyrim_shared/forms/TESForm.h",
           "reconstruction/skyrim_shared/refs/BSPointerHandle_194880.h"
         ]
       }
     }
   },
   "ci_confirmation": {
-    "base_sha": "71cf9d04cb7ab102fac65ae02e270bc60a4ef1ba",
+    "base_sha": "ce3b07005028a8cee37dee159f386e8010b12f47",
     "build_id": "sse-steam-1-7-104",
     "compiler_pins_sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf",
     "conclusion": "success",
@@ -51,7 +53,7 @@
       "machine": "homelab-podman",
       "os": "linux"
     },
-    "head_sha": "b9533fedc08acd521384247dbcf3988a712ef196",
+    "head_sha": "455bf0fc6e28f8317d0ea070f04892d892bca0a4",
     "host_id": "github-windows-native",
     "job": "hash",
     "kind": "pr-check-hash",
@@ -64,10 +66,10 @@
     "recipe_sha256": "b1119bb6d7e96bcd776dd4e4ac598fb74441d25e055ecd1c733a71482655bcfc",
     "result": "hash-match",
     "run_attempt": 1,
-    "run_id": 52630491117,
+    "run_id": 52876103914,
     "rva": "0x5cab50",
     "schema": 2,
-    "source_sha256": "dc5acc766b00e77e87d8afc9d5d8a800c411bdd1b5e55d03f00f0cef595464cb",
+    "source_sha256": "9c8b17f3e36b9b4f799e1d385c5787c59d02ee6c4233051bbf5555a066bdc246",
     "status": "pass",
     "symbols": [
       "?Function5cab50@MagicCaster@@QEAA_NPEAVMagicItem@@PEAVTESObjectREFR@@PEAX_N@Z"
@@ -103,7 +105,7 @@
         "candidate": {
           "code_section_sha256": "372a866d578f0fd0889305c1c30ad25caa5fc25285eebc27243b5bfdf3bde6cb",
           "code_sections": 1,
-          "object_sha256": "826a33880ad0893981dc8f5842b9199142af30573176f50344de0ba82dc32f50"
+          "object_sha256": "35f2fc1f1b7a98e4f13dd4a50a016b51ce5dbc03814b20a9db60b926c04fbfd7"
         },
         "comparator": {
           "source_sha256": "6bf71d89b21ea1da2659302269501becec45984942f017f52a1b71d339d08e46",
@@ -167,7 +169,7 @@
         "result": "pass",
         "source": {
           "path": "reconstruction/skyrim/magic/MagicCaster_5cab50.cpp",
-          "source_revision": "dc5acc766b00e77e87d8afc9d5d8a800c411bdd1b5e55d03f00f0cef595464cb"
+          "source_revision": "9c8b17f3e36b9b4f799e1d385c5787c59d02ee6c4233051bbf5555a066bdc246"
         },
         "symbol_map_sha256": "a36597fd160579f16c86f979bf179027b3dbdf501afaf0f0dc933c23d4ce6663",
         "target": {
@@ -180,13 +182,15 @@
   ],
   "source": {
     "compiled": "reconstruction/skyrim/magic/MagicCaster_5cab50.cpp",
-    "digest": "dc5acc766b00e77e87d8afc9d5d8a800c411bdd1b5e55d03f00f0cef595464cb",
+    "digest": "9c8b17f3e36b9b4f799e1d385c5787c59d02ee6c4233051bbf5555a066bdc246",
     "digest_method": "tu-sha256-v2",
     "translation_unit": [
       "reconstruction/gamebryo/nimain/NiObject_150ed00.h",
       "reconstruction/gamebryo/nimain/NiPointer_194880.h",
       "reconstruction/skyrim/magic/MagicCaster_5cab50.cpp",
       "reconstruction/skyrim/magic/MagicCaster_5cab50.h",
+      "reconstruction/skyrim_shared/forms/BaseFormComponent.h",
+      "reconstruction/skyrim_shared/forms/TESForm.h",
       "reconstruction/skyrim_shared/refs/BSPointerHandle_194880.h"
     ]
   },

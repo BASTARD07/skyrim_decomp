@@ -27,7 +27,7 @@
           "/Ireconstruction",
           "/showIncludes"
         ],
-        "object_sha256": "80bec3c816b43d63039c0103879eee4578db8d7d0ebcbad2bce404776fa4e688",
+        "object_sha256": "443ceaa1f967cedec856cde1c7d408aa1690936facb5249779e8e7abc01c9feb",
         "opened_equals_closure": true,
         "repository_files_opened": [
           "reconstruction/declarations/NiAVObject.h",
@@ -42,7 +42,7 @@
     }
   },
   "ci_confirmation": {
-    "base_sha": "bcbb28b5cd04f999444dc1418da99db53cf073b4",
+    "base_sha": "b149019da843f28ae3be863ade4f5bec2cb62fac",
     "build_id": "sse-steam-1-7-104",
     "compiler_pins_sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf",
     "conclusion": "success",
@@ -53,7 +53,7 @@
       "machine": "homelab-podman",
       "os": "linux"
     },
-    "head_sha": "a03ce76473cd1da025a5e78cd16321927c493edd",
+    "head_sha": "6ce3afd16f3fcfe448e214bcf81700c04861be1c",
     "host_id": "github-windows-native",
     "job": "hash",
     "kind": "pr-check-hash",
@@ -66,10 +66,10 @@
     "recipe_sha256": "b1119bb6d7e96bcd776dd4e4ac598fb74441d25e055ecd1c733a71482655bcfc",
     "result": "hash-match",
     "run_attempt": 1,
-    "run_id": 52792573659,
+    "run_id": 52894404806,
     "rva": "0x10012c0",
     "schema": 2,
-    "source_sha256": "4fb6d9ce7faf5a154b9dff47e837d2e67abad0fc4cf54c1c85fdfcea4a2790fc",
+    "source_sha256": "ccd1da3b61723f19304b21d68b0d88d64413291830123a2ef5a64d795ed79092",
     "status": "pass",
     "symbols": [
       "?ParseDecalPlacementVectorGroup_10012c0@@YAIPEAVNiAVObject@@PEAUDecalGroupArgs1001190@@@Z"
@@ -105,7 +105,7 @@
         "candidate": {
           "code_section_sha256": "147117b9fd34cec1017d4b3fca8e966dd207955a6e6ec69fb044d22d0d0ddf19",
           "code_sections": 1,
-          "object_sha256": "80bec3c816b43d63039c0103879eee4578db8d7d0ebcbad2bce404776fa4e688"
+          "object_sha256": "443ceaa1f967cedec856cde1c7d408aa1690936facb5249779e8e7abc01c9feb"
         },
         "comparator": {
           "source_sha256": "6bf71d89b21ea1da2659302269501becec45984942f017f52a1b71d339d08e46",
@@ -169,7 +169,7 @@
         "result": "pass",
         "source": {
           "path": "reconstruction/unmapped/support/FreeFunction_10012c0.cpp",
-          "source_revision": "4fb6d9ce7faf5a154b9dff47e837d2e67abad0fc4cf54c1c85fdfcea4a2790fc"
+          "source_revision": "ccd1da3b61723f19304b21d68b0d88d64413291830123a2ef5a64d795ed79092"
         },
         "symbol_map_sha256": "2b672df7f5456d839f7ea0e6bd9ebb7198e9ea4d4feb004ca89f098ecdb9f38b",
         "target": {
@@ -182,7 +182,7 @@
   ],
   "source": {
     "compiled": "reconstruction/unmapped/support/FreeFunction_10012c0.cpp",
-    "digest": "4fb6d9ce7faf5a154b9dff47e837d2e67abad0fc4cf54c1c85fdfcea4a2790fc",
+    "digest": "ccd1da3b61723f19304b21d68b0d88d64413291830123a2ef5a64d795ed79092",
     "digest_method": "tu-sha256-v2",
     "translation_unit": [
       "reconstruction/declarations/NiAVObject.h",

@@ -26,10 +26,10 @@
           "/Gy",
           "/showIncludes"
         ],
-        "object_sha256": "481d4544cd1919b999257a4ec37e0bb5f95d5440255efcb310a5d99c56f6158c",
+        "object_sha256": "26daa0061673a7c0ffdb50e3e621cb5e838c3566f852ac82a16c4ba3bb8b04ed",
         "opened_equals_closure": true,
         "repository_files_opened": [
-          "reconstruction/bscore/BSReadWriteLock.h",
+          "reconstruction/gamebryo/nimain/NiPoint3_331c458.h",
           "reconstruction/skyrim/camera/PlayerCamera_8f8680.cpp",
           "reconstruction/skyrim/camera/PlayerCamera_8f8680.h",
           "reconstruction/skyrim_shared/forms/BaseFormComponent.h",
@@ -39,7 +39,7 @@
     }
   },
   "ci_confirmation": {
-    "base_sha": "e250996d84d361e7de7016a46e83f05b4f098891",
+    "base_sha": "ce3b07005028a8cee37dee159f386e8010b12f47",
     "build_id": "sse-steam-1-7-104",
     "compiler_pins_sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf",
     "conclusion": "success",
@@ -50,7 +50,7 @@
       "machine": "homelab-podman",
       "os": "linux"
     },
-    "head_sha": "d9c399fde34f86fd5e0e15ee60d8762a80468c57",
+    "head_sha": "455bf0fc6e28f8317d0ea070f04892d892bca0a4",
     "host_id": "github-windows-native",
     "job": "hash",
     "kind": "pr-check-hash",
@@ -63,10 +63,10 @@
     "recipe_sha256": "923a7ef7ea6d9792a66669014f059f40af29e111b065f2ae6b0a6835d7f4e838",
     "result": "hash-match",
     "run_attempt": 1,
-    "run_id": 52692447181,
+    "run_id": 52876103914,
     "rva": "0x8f8680",
     "schema": 2,
-    "source_sha256": "afabc9f82b24ac039900e814507351ae7cea542fe3fa1cfd7ce3c43ae274404f",
+    "source_sha256": "5526683977bfa82deb15cdc8d65dd64443eba983427176a1cdc6b1b6e2b73c23",
     "status": "pass",
     "symbols": [
       "?Update@PlayerCamera@@UEAAXXZ"
@@ -102,7 +102,7 @@
         "candidate": {
           "code_section_sha256": "9a3b42dd03a1ec4b8178222b41ac74117e9720385647c644def1b70b02cf3b05",
           "code_sections": 4,
-          "object_sha256": "481d4544cd1919b999257a4ec37e0bb5f95d5440255efcb310a5d99c56f6158c"
+          "object_sha256": "26daa0061673a7c0ffdb50e3e621cb5e838c3566f852ac82a16c4ba3bb8b04ed"
         },
         "comparator": {
           "source_sha256": "6bf71d89b21ea1da2659302269501becec45984942f017f52a1b71d339d08e46",
@@ -197,7 +197,7 @@
         "result": "pass",
         "source": {
           "path": "reconstruction/skyrim/camera/PlayerCamera_8f8680.cpp",
-          "source_revision": "afabc9f82b24ac039900e814507351ae7cea542fe3fa1cfd7ce3c43ae274404f"
+          "source_revision": "5526683977bfa82deb15cdc8d65dd64443eba983427176a1cdc6b1b6e2b73c23"
         },
         "symbol_map_sha256": "c6e5c39657c9323319f365f13c0124c89149f6565434aae7a755a939463787b6",
         "target": {
@@ -210,10 +210,10 @@
   ],
   "source": {
     "compiled": "reconstruction/skyrim/camera/PlayerCamera_8f8680.cpp",
-    "digest": "afabc9f82b24ac039900e814507351ae7cea542fe3fa1cfd7ce3c43ae274404f",
+    "digest": "5526683977bfa82deb15cdc8d65dd64443eba983427176a1cdc6b1b6e2b73c23",
     "digest_method": "tu-sha256-v2",
     "translation_unit": [
-      "reconstruction/bscore/BSReadWriteLock.h",
+      "reconstruction/gamebryo/nimain/NiPoint3_331c458.h",
       "reconstruction/skyrim/camera/PlayerCamera_8f8680.cpp",
       "reconstruction/skyrim/camera/PlayerCamera_8f8680.h",
       "reconstruction/skyrim_shared/forms/BaseFormComponent.h",

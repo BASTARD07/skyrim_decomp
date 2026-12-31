@@ -26,7 +26,7 @@
           "/Gy",
           "/showIncludes"
         ],
-        "object_sha256": "71ad6a01175000ca8660d51e599a83d629abbb9c3d76a1dd2fecc2dcc112b4eb",
+        "object_sha256": "12f26e90b5fd01258a992abb4e3cd9273c37128b4151698e7ee5dbb394a5c028",
         "opened_equals_closure": true,
         "repository_files_opened": [
           "reconstruction/bscore/BSThread_ce3fe0.h",
@@ -82,7 +82,7 @@
     }
   },
   "ci_confirmation": {
-    "base_sha": "eb41166450344c491ec1e7266546a8931fe672fe",
+    "base_sha": "790f6d79a3ba8e905fffe614a603d164ddf44b93",
     "build_id": "sse-steam-1-7-104",
     "compiler_pins_sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf",
     "conclusion": "success",
@@ -93,7 +93,7 @@
       "machine": "maintainer-mac",
       "os": "macos"
     },
-    "head_sha": "434a3f263f1e82ac74cfc4181638e78f6b4a5597",
+    "head_sha": "377440030cb6143e5ce610c29c8d460fa12d6ebe",
     "host_id": "github-windows-native",
     "job": "hash",
     "kind": "pr-check-hash",
@@ -106,10 +106,10 @@
     "recipe_sha256": "923a7ef7ea6d9792a66669014f059f40af29e111b065f2ae6b0a6835d7f4e838",
     "result": "hash-match",
     "run_attempt": 1,
-    "run_id": 52672374517,
+    "run_id": 52893972302,
     "rva": "0x1480730",
     "schema": 2,
-    "source_sha256": "13f65ffbbf886bffb47606f3ee55ef3230f9f59950244ca7010ef871f888b75a",
+    "source_sha256": "ce2aca7bfbbeaffedb31bd4c80fe9b314b1418219027b897d3ee73ad34e6fb2e",
     "status": "pass",
     "symbols": [
       "?Send1480730@SecureSocketSender1480730@@QEAA?AVAsyncOperationProxy@bnet@@UBufferSpan_146d810@@AEAVCallbackQueue1435cf0@@AEBV?$Callback@Uvoid_t@bnet_std@@V?$InlineReplyText@$0CAA@@bnet@@@3@@Z"
@@ -145,7 +145,7 @@
         "candidate": {
           "code_section_sha256": "dbe98d0d3e7fd2b714c5ec3851447059a976d015ef1b34315805e77b597c55d5",
           "code_sections": 10,
-          "object_sha256": "71ad6a01175000ca8660d51e599a83d629abbb9c3d76a1dd2fecc2dcc112b4eb"
+          "object_sha256": "12f26e90b5fd01258a992abb4e3cd9273c37128b4151698e7ee5dbb394a5c028"
         },
         "comparator": {
           "source_sha256": "6bf71d89b21ea1da2659302269501becec45984942f017f52a1b71d339d08e46",
@@ -265,7 +265,7 @@
         "result": "pass",
         "source": {
           "path": "reconstruction/unmapped/support/SecureSocketSender1480730.cpp",
-          "source_revision": "13f65ffbbf886bffb47606f3ee55ef3230f9f59950244ca7010ef871f888b75a"
+          "source_revision": "ce2aca7bfbbeaffedb31bd4c80fe9b314b1418219027b897d3ee73ad34e6fb2e"
         },
         "symbol_map_sha256": "1f84393b32d88656ba819eacdeaa0b762ac7089142d659d08200922c6c22fa33",
         "target": {
@@ -278,7 +278,7 @@
   ],
   "source": {
     "compiled": "reconstruction/unmapped/support/SecureSocketSender1480730.cpp",
-    "digest": "13f65ffbbf886bffb47606f3ee55ef3230f9f59950244ca7010ef871f888b75a",
+    "digest": "ce2aca7bfbbeaffedb31bd4c80fe9b314b1418219027b897d3ee73ad34e6fb2e",
     "digest_method": "tu-sha256-v2",
     "translation_unit": [
       "reconstruction/bscore/BSThread_ce3fe0.h",

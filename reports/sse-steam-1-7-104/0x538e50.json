@@ -13,7 +13,7 @@
       "_CL_"
     ],
     "hosts": {
-      "mac-wine": {
+      "homelab-wine": {
         "command_flags": [
           "/nologo",
           "/c",
@@ -27,10 +27,9 @@
           "/Ireconstruction",
           "/showIncludes"
         ],
-        "object_sha256": "3af4ec3ce49fa64d2ed98046d82bcdf37eddb3db0eb8a56e2ee18d32c5e1792f",
+        "object_sha256": "15dcff88dcc5a400f031604cace7495827b258e65c97e44df736232665ef864b",
         "opened_equals_closure": true,
         "repository_files_opened": [
-          "reconstruction/bscore/BSReadWriteLock.h",
           "reconstruction/skyrim_shared/forms/BaseFormComponent.h",
           "reconstruction/skyrim_shared/forms/TESForm.h",
           "reconstruction/skyrim_shared/quest/BGSStoryManagerBranchNode.h",
@@ -43,18 +42,18 @@
     }
   },
   "ci_confirmation": {
-    "base_sha": "d7bcd980cf1c07a75d5f0092b6974e1614b4458d",
+    "base_sha": "ce3b07005028a8cee37dee159f386e8010b12f47",
     "build_id": "sse-steam-1-7-104",
     "compiler_pins_sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf",
     "conclusion": "success",
     "event": "pull_request",
     "first_host": {
-      "host_id": "mac-wine",
+      "host_id": "homelab-wine",
       "loader": "wine",
-      "machine": "maintainer-mac",
-      "os": "macos"
+      "machine": "homelab-podman",
+      "os": "linux"
     },
-    "head_sha": "1048b268d9341b79bc8a6687f40b7cdf73d8db43",
+    "head_sha": "455bf0fc6e28f8317d0ea070f04892d892bca0a4",
     "host_id": "github-windows-native",
     "job": "hash",
     "kind": "pr-check-hash",
@@ -67,10 +66,10 @@
     "recipe_sha256": "a6df3f3f1af44ec7ba9c6e181357718ee3fa4577d33abb58c3176ae33fd52d2c",
     "result": "hash-match",
     "run_attempt": 1,
-    "run_id": 52666117436,
+    "run_id": 52876103914,
     "rva": "0x538e50",
     "schema": 2,
-    "source_sha256": "fe19366deebdeffeefbf7626d454ead97706f8244692a6adba192932e58a5a77",
+    "source_sha256": "db3a133898a4f95388c878ad2f9eb89a0258c641e9c453f4752b6be48748577f",
     "status": "pass",
     "symbols": [
       "?Function538e50@BGSStoryManagerQuestNode@@QEAA_NII@Z"
@@ -99,14 +98,14 @@
   "reproduction": "Compile with the pinned recipe and compare with tools/verifier/attempt on a registered first host; the second host is the pr-check.yml hash job of the recorded run, which compiles the same source and checks the published target hashes.",
   "runs": [
     {
-      "compared_on": "mac-wine",
-      "compiled_on": "mac-wine",
+      "compared_on": "homelab-wine",
+      "compiled_on": "homelab-wine",
       "report": {
         "acceptance": "not-evaluated",
         "candidate": {
           "code_section_sha256": "2aed51d7ccb8b8606f1804ff7a36d9979a1a2c722c6e479546e03d8c2361a7de",
           "code_sections": 1,
-          "object_sha256": "3af4ec3ce49fa64d2ed98046d82bcdf37eddb3db0eb8a56e2ee18d32c5e1792f"
+          "object_sha256": "15dcff88dcc5a400f031604cace7495827b258e65c97e44df736232665ef864b"
         },
         "comparator": {
           "source_sha256": "6bf71d89b21ea1da2659302269501becec45984942f017f52a1b71d339d08e46",
@@ -170,7 +169,7 @@
         "result": "pass",
         "source": {
           "path": "reconstruction/skyrim_shared/quest/BGSStoryManagerQuestNode_538e50.cpp",
-          "source_revision": "fe19366deebdeffeefbf7626d454ead97706f8244692a6adba192932e58a5a77"
+          "source_revision": "db3a133898a4f95388c878ad2f9eb89a0258c641e9c453f4752b6be48748577f"
         },
         "symbol_map_sha256": "faac5beb40d916f55096a9b0d4fa3f5c66201bc510d7be6b43750272bd20b796",
         "target": {
@@ -183,10 +182,9 @@
   ],
   "source": {
     "compiled": "reconstruction/skyrim_shared/quest/BGSStoryManagerQuestNode_538e50.cpp",
-    "digest": "fe19366deebdeffeefbf7626d454ead97706f8244692a6adba192932e58a5a77",
+    "digest": "db3a133898a4f95388c878ad2f9eb89a0258c641e9c453f4752b6be48748577f",
     "digest_method": "tu-sha256-v2",
     "translation_unit": [
-      "reconstruction/bscore/BSReadWriteLock.h",
       "reconstruction/skyrim_shared/forms/BaseFormComponent.h",
       "reconstruction/skyrim_shared/forms/TESForm.h",
       "reconstruction/skyrim_shared/quest/BGSStoryManagerBranchNode.h",

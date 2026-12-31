@@ -27,22 +27,27 @@
           "/Ireconstruction",
           "/showIncludes"
         ],
-        "object_sha256": "fa6bb5865832e876e2ec8aeab05ba85da2011b6c4934be74404a0c9657e4410a",
+        "object_sha256": "8ddbc822929daf6b41cd095ed1591bc24bab0d534e40a3bfba79646f40b3ef47",
         "opened_equals_closure": true,
         "repository_files_opened": [
           "reconstruction/bscore/BSReadWriteLock.h",
+          "reconstruction/bscore/BSTEventSink.h",
+          "reconstruction/gamebryo/nianimation/IAnimationGraphManagerHolder_194880.h",
+          "reconstruction/gamebryo/nimain/NiPoint3_f23b90.h",
           "reconstruction/skyrim_shared/audio/BGSAcousticSpaceListener_3f60f0.cpp",
           "reconstruction/skyrim_shared/audio/BGSAcousticSpaceListener_3f60f0.h",
           "reconstruction/skyrim_shared/forms/BaseFormComponent.h",
+          "reconstruction/skyrim_shared/forms/ExtraDataList_1e1fd0.h",
           "reconstruction/skyrim_shared/forms/TESForm.h",
           "reconstruction/skyrim_shared/refs/BSHandleRefObject.h",
-          "reconstruction/skyrim_shared/refs/BSPointerHandleLookup.h"
+          "reconstruction/skyrim_shared/refs/BSPointerHandleLookup.h",
+          "reconstruction/skyrim_shared/refs/TESObjectREFR_2e6f30.h"
         ]
       }
     }
   },
   "ci_confirmation": {
-    "base_sha": "e250996d84d361e7de7016a46e83f05b4f098891",
+    "base_sha": "5d307461573c7908ea5bbf95d146e558a07621a0",
     "build_id": "sse-steam-1-7-104",
     "compiler_pins_sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf",
     "conclusion": "success",
@@ -53,7 +58,7 @@
       "machine": "homelab-podman",
       "os": "linux"
     },
-    "head_sha": "d9c399fde34f86fd5e0e15ee60d8762a80468c57",
+    "head_sha": "21da7de2eef41d440b150a78c11ac76da860cd86",
     "host_id": "github-windows-native",
     "job": "hash",
     "kind": "pr-check-hash",
@@ -66,10 +71,10 @@
     "recipe_sha256": "b1119bb6d7e96bcd776dd4e4ac598fb74441d25e055ecd1c733a71482655bcfc",
     "result": "hash-match",
     "run_attempt": 1,
-    "run_id": 52692447181,
+    "run_id": 52897243518,
     "rva": "0x3f60f0",
     "schema": 2,
-    "source_sha256": "7e5bd7d6796714cd51b3c9df559978b02c9462a8f3b7b170e46fd0e5c6c4b114",
+    "source_sha256": "2274b5a4e9ed36f9de4aa0a7ea03ccaf14d6ff0f3ed6bdf63d8ead407f6beb21",
     "status": "pass",
     "symbols": [
       "?Update@BGSAcousticSpaceListener@@UEAAXM@Z"
@@ -85,9 +90,16 @@
     "unit": "reconstruction/skyrim_shared/audio/BGSAcousticSpaceListener_3f60f0.cpp",
     "workflow": ".github/workflows/pr-check.yml"
   },
-  "drafter_model": "claude-opus-5-6, claude-sonnet-5-6 and claude-haiku-5-5",
   "function_id": "sse-steam-1-7-104-0x3f60f0",
   "match_record_schema": 2,
+  "matchers": [
+    {
+      "handle": "awarebayes"
+    },
+    {
+      "handle": "unwit1"
+    }
+  ],
   "notes": [
     "Second host: the pr-check hash job (target-hash commitments, no game bytes in CI); the first host's comparator report is verbatim."
   ],
@@ -105,7 +117,7 @@
         "candidate": {
           "code_section_sha256": "703f15e189dd4374b024c1f1fdc2429f1cb1795a90537248b3dca3263f1643f0",
           "code_sections": 3,
-          "object_sha256": "fa6bb5865832e876e2ec8aeab05ba85da2011b6c4934be74404a0c9657e4410a"
+          "object_sha256": "8ddbc822929daf6b41cd095ed1591bc24bab0d534e40a3bfba79646f40b3ef47"
         },
         "comparator": {
           "source_sha256": "6bf71d89b21ea1da2659302269501becec45984942f017f52a1b71d339d08e46",
@@ -197,7 +209,7 @@
         "result": "pass",
         "source": {
           "path": "reconstruction/skyrim_shared/audio/BGSAcousticSpaceListener_3f60f0.cpp",
-          "source_revision": "7e5bd7d6796714cd51b3c9df559978b02c9462a8f3b7b170e46fd0e5c6c4b114"
+          "source_revision": "2274b5a4e9ed36f9de4aa0a7ea03ccaf14d6ff0f3ed6bdf63d8ead407f6beb21"
         },
         "symbol_map_sha256": "dfd93086f54a1705089d3d807bf93d306852ee3479d982b9aa0813181840c585",
         "target": {
@@ -210,19 +222,24 @@
   ],
   "source": {
     "compiled": "reconstruction/skyrim_shared/audio/BGSAcousticSpaceListener_3f60f0.cpp",
-    "digest": "7e5bd7d6796714cd51b3c9df559978b02c9462a8f3b7b170e46fd0e5c6c4b114",
+    "digest": "2274b5a4e9ed36f9de4aa0a7ea03ccaf14d6ff0f3ed6bdf63d8ead407f6beb21",
     "digest_method": "tu-sha256-v2",
     "translation_unit": [
       "reconstruction/bscore/BSReadWriteLock.h",
+      "reconstruction/bscore/BSTEventSink.h",
+      "reconstruction/gamebryo/nianimation/IAnimationGraphManagerHolder_194880.h",
+      "reconstruction/gamebryo/nimain/NiPoint3_f23b90.h",
       "reconstruction/skyrim_shared/audio/BGSAcousticSpaceListener_3f60f0.cpp",
       "reconstruction/skyrim_shared/audio/BGSAcousticSpaceListener_3f60f0.h",
       "reconstruction/skyrim_shared/forms/BaseFormComponent.h",
+      "reconstruction/skyrim_shared/forms/ExtraDataList_1e1fd0.h",
       "reconstruction/skyrim_shared/forms/TESForm.h",
       "reconstruction/skyrim_shared/refs/BSHandleRefObject.h",
-      "reconstruction/skyrim_shared/refs/BSPointerHandleLookup.h"
+      "reconstruction/skyrim_shared/refs/BSPointerHandleLookup.h",
+      "reconstruction/skyrim_shared/refs/TESObjectREFR_2e6f30.h"
     ]
   },
-  "submitter": "unwit1",
+  "submitter": "awarebayes",
   "symbol_map": {
     "path": "reports/sse-steam-1-7-104/unit-symbols/dfd93086f54a1705089d3d807bf93d306852ee3479d982b9aa0813181840c585.json",
     "sha256": "dfd93086f54a1705089d3d807bf93d306852ee3479d982b9aa0813181840c585"

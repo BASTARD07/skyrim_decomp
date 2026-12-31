@@ -1,5 +1,5 @@
 // Source exposure: mixed (pinned image listing and labelled declarations).
-// Code origin: original declaration view.
+// Code origin: original declaration view; BSSpinLock and its bodies are in the included bscore/BSSpinLock.h.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // SkyrimVM: EXE_RTTI
 // SkyrimVM::frozenLock, SkyrimVM::isFrozen: CRASHLOGGER_PDB(59818@2026.10.24)

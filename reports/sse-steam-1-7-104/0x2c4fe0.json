@@ -28,11 +28,10 @@
           "reconstruction",
           "/showIncludes"
         ],
-        "object_sha256": "fd7e94d0f2d864d5285e5d871592ee000b4063fc1dbe8723c2c9bdd4f538595d",
+        "object_sha256": "d76bf4227e216d99979a2cf7d0946267fa8dbb0c88266025cc53796257eb6a70",
         "opened_equals_closure": true,
         "repository_files_opened": [
           "reconstruction/bscore/AutoMemContext.h",
-          "reconstruction/bscore/BSReadWriteLock.h",
           "reconstruction/bscore/BSSpinLock.h",
           "reconstruction/bscore/MemoryManager.h",
           "reconstruction/skyrim_shared/forms/BaseFormComponent.h",
@@ -47,7 +46,7 @@
     }
   },
   "ci_confirmation": {
-    "base_sha": "20264a2da2bafde0d44498ebeb2b21b93f5dfd6a",
+    "base_sha": "ce3b07005028a8cee37dee159f386e8010b12f47",
     "build_id": "sse-steam-1-7-104",
     "compiler_pins_sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf",
     "conclusion": "success",
@@ -58,7 +57,7 @@
       "machine": "homelab-podman",
       "os": "linux"
     },
-    "head_sha": "3a35f3d8da4bc36f8f1a307b0a0196a5cef4d48c",
+    "head_sha": "455bf0fc6e28f8317d0ea070f04892d892bca0a4",
     "host_id": "github-windows-native",
     "job": "hash",
     "kind": "pr-check-hash",
@@ -71,10 +70,10 @@
     "recipe_sha256": "1698d9007b615136ca0b49cc9429352698c68e3ff6b29a322f01b867d3d843d2",
     "result": "hash-match",
     "run_attempt": 1,
-    "run_id": 52750139714,
+    "run_id": 52876103914,
     "rva": "0x2c4fe0",
     "schema": 2,
-    "source_sha256": "f9b1de3650dcd2ad954b0d89837499ed49c7373500a22df7604278eb7e7d93e4",
+    "source_sha256": "bab67de11d57f55269f69a2ab5f511d2f55d708d6f3a82c9b76cfe6b9eb37189",
     "status": "pass",
     "symbols": [
       "?CreateLootBagAtRef@TESObjectCELL@@QEAAPEAVTESObjectREFR@@PEAV2@@Z"
@@ -110,7 +109,7 @@
         "candidate": {
           "code_section_sha256": "5fc004867b269a7f6ef88f65dad39839df0094bd18e8006e6908d63307dcf226",
           "code_sections": 3,
-          "object_sha256": "fd7e94d0f2d864d5285e5d871592ee000b4063fc1dbe8723c2c9bdd4f538595d"
+          "object_sha256": "d76bf4227e216d99979a2cf7d0946267fa8dbb0c88266025cc53796257eb6a70"
         },
         "comparator": {
           "source_sha256": "6bf71d89b21ea1da2659302269501becec45984942f017f52a1b71d339d08e46",
@@ -195,7 +194,7 @@
         "result": "pass",
         "source": {
           "path": "reconstruction/skyrim_shared/world/TESObjectCELL_2c4fe0.cpp",
-          "source_revision": "f9b1de3650dcd2ad954b0d89837499ed49c7373500a22df7604278eb7e7d93e4"
+          "source_revision": "bab67de11d57f55269f69a2ab5f511d2f55d708d6f3a82c9b76cfe6b9eb37189"
         },
         "symbol_map_sha256": "39027bb4966549d4168dcbdff7b3f6121fd14995c4f64d21fe4fc7cf9d89b026",
         "target": {
@@ -208,11 +207,10 @@
   ],
   "source": {
     "compiled": "reconstruction/skyrim_shared/world/TESObjectCELL_2c4fe0.cpp",
-    "digest": "f9b1de3650dcd2ad954b0d89837499ed49c7373500a22df7604278eb7e7d93e4",
+    "digest": "bab67de11d57f55269f69a2ab5f511d2f55d708d6f3a82c9b76cfe6b9eb37189",
     "digest_method": "tu-sha256-v2",
     "translation_unit": [
       "reconstruction/bscore/AutoMemContext.h",
-      "reconstruction/bscore/BSReadWriteLock.h",
       "reconstruction/bscore/BSSpinLock.h",
       "reconstruction/bscore/MemoryManager.h",
       "reconstruction/skyrim_shared/forms/BaseFormComponent.h",

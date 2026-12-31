@@ -4,7 +4,7 @@
 // NiExtraDataController, NiSingleInterpController: EXE_RTTI
 // NiSingleInterpController::NiSingleInterpController, NiExtraDataPointer, NiExtraDataPointer::~NiExtraDataPointer, _ptr, extraDataName, extraData, unk08: GUESS(low)
 // NiExtraData: GUESS(low); names not taken from a source
-// BSFixedString: CRASHLOGGER_PDB(59818@2026.10.24); declared in the included bscore/BSFixedString.h
+// BSFixedString::Copy: CRASHLOGGER_PDB(59818@2026.10.24); declared in the included bscore/BSFixedString.h, which names another source for it
 // BSFixedString: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); declared and labelled in the included bscore/BSFixedString.h
 #pragma once
 

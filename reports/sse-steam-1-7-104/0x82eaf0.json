@@ -26,20 +26,27 @@
           "/Gy",
           "/showIncludes"
         ],
-        "object_sha256": "917d97e45b9bbd0ca3f7eca76d7d7f2515479753a260b329364290776ced966e",
+        "object_sha256": "f4a2cff9a844ee66d1eaccf5c78df6fb15804b1f887ebb178bc853188a27ed84",
         "opened_equals_closure": true,
         "repository_files_opened": [
+          "reconstruction/bscore/BSReadWriteLock.h",
+          "reconstruction/bscore/BSTEventSink.h",
+          "reconstruction/gamebryo/nianimation/IAnimationGraphManagerHolder_194880.h",
+          "reconstruction/gamebryo/nimain/NiPoint3_f23b90.h",
           "reconstruction/skyrim/ai/combat/CombatInventoryItemMagic_82eaf0.cpp",
           "reconstruction/skyrim/ai/combat/CombatInventoryItemMagic_82eaf0.h",
-          "reconstruction/skyrim_shared/actors/TESForm_2b67f0.h",
+          "reconstruction/skyrim_shared/forms/BaseFormComponent.h",
+          "reconstruction/skyrim_shared/forms/ExtraDataList_1e1fd0.h",
+          "reconstruction/skyrim_shared/forms/TESForm.h",
           "reconstruction/skyrim_shared/refs/BSHandleRefObject.h",
-          "reconstruction/skyrim_shared/refs/BSPointerHandleLookup.h"
+          "reconstruction/skyrim_shared/refs/BSPointerHandleLookup.h",
+          "reconstruction/skyrim_shared/refs/TESObjectREFR_2e6f30.h"
         ]
       }
     }
   },
   "ci_confirmation": {
-    "base_sha": "eb41166450344c491ec1e7266546a8931fe672fe",
+    "base_sha": "5d307461573c7908ea5bbf95d146e558a07621a0",
     "build_id": "sse-steam-1-7-104",
     "compiler_pins_sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf",
     "conclusion": "success",
@@ -50,7 +57,7 @@
       "machine": "homelab-podman",
       "os": "linux"
     },
-    "head_sha": "1524cd5bc2cf7759af3b7f28f8b771715e3aa0c5",
+    "head_sha": "21da7de2eef41d440b150a78c11ac76da860cd86",
     "host_id": "github-windows-native",
     "job": "hash",
     "kind": "pr-check-hash",
@@ -63,10 +70,10 @@
     "recipe_sha256": "923a7ef7ea6d9792a66669014f059f40af29e111b065f2ae6b0a6835d7f4e838",
     "result": "hash-match",
     "run_attempt": 1,
-    "run_id": 52673614991,
+    "run_id": 52897243518,
     "rva": "0x82eaf0",
     "schema": 2,
-    "source_sha256": "0420f0618bfde164eb498b6e99c738e43665973000de0d85ddc7ad310cdb3806",
+    "source_sha256": "c6a2c358d61434a51900c983726fca5e7129acdf85aa0d370797b1bd6da6290a",
     "status": "pass",
     "symbols": [
       "?CalculateScore@CombatInventoryItemMagic@@SAMPEAUCombatController_82eaf0@@PEAVMagicItem@@W4TYPE@CombatInventoryItem@@M@Z"
@@ -102,7 +109,7 @@
         "candidate": {
           "code_section_sha256": "07cab332f1baff07e8c4f3dd0e883bca5e1566532a04811135dbfd316e0ec71c",
           "code_sections": 2,
-          "object_sha256": "917d97e45b9bbd0ca3f7eca76d7d7f2515479753a260b329364290776ced966e"
+          "object_sha256": "f4a2cff9a844ee66d1eaccf5c78df6fb15804b1f887ebb178bc853188a27ed84"
         },
         "comparator": {
           "source_sha256": "6bf71d89b21ea1da2659302269501becec45984942f017f52a1b71d339d08e46",
@@ -188,7 +195,7 @@
         "result": "pass",
         "source": {
           "path": "reconstruction/skyrim/ai/combat/CombatInventoryItemMagic_82eaf0.cpp",
-          "source_revision": "0420f0618bfde164eb498b6e99c738e43665973000de0d85ddc7ad310cdb3806"
+          "source_revision": "c6a2c358d61434a51900c983726fca5e7129acdf85aa0d370797b1bd6da6290a"
         },
         "symbol_map_sha256": "d4563664ed17b0b6011eec5acdb70049dd1883522c7e8c35f18b6c7cb7a47d90",
         "target": {
@@ -201,14 +208,21 @@
   ],
   "source": {
     "compiled": "reconstruction/skyrim/ai/combat/CombatInventoryItemMagic_82eaf0.cpp",
-    "digest": "0420f0618bfde164eb498b6e99c738e43665973000de0d85ddc7ad310cdb3806",
+    "digest": "c6a2c358d61434a51900c983726fca5e7129acdf85aa0d370797b1bd6da6290a",
     "digest_method": "tu-sha256-v2",
     "translation_unit": [
+      "reconstruction/bscore/BSReadWriteLock.h",
+      "reconstruction/bscore/BSTEventSink.h",
+      "reconstruction/gamebryo/nianimation/IAnimationGraphManagerHolder_194880.h",
+      "reconstruction/gamebryo/nimain/NiPoint3_f23b90.h",
       "reconstruction/skyrim/ai/combat/CombatInventoryItemMagic_82eaf0.cpp",
       "reconstruction/skyrim/ai/combat/CombatInventoryItemMagic_82eaf0.h",
-      "reconstruction/skyrim_shared/actors/TESForm_2b67f0.h",
+      "reconstruction/skyrim_shared/forms/BaseFormComponent.h",
+      "reconstruction/skyrim_shared/forms/ExtraDataList_1e1fd0.h",
+      "reconstruction/skyrim_shared/forms/TESForm.h",
       "reconstruction/skyrim_shared/refs/BSHandleRefObject.h",
-      "reconstruction/skyrim_shared/refs/BSPointerHandleLookup.h"
+      "reconstruction/skyrim_shared/refs/BSPointerHandleLookup.h",
+      "reconstruction/skyrim_shared/refs/TESObjectREFR_2e6f30.h"
     ]
   },
   "submitter": "unwit1",

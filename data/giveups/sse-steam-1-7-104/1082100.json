@@ -18,6 +18,20 @@
       "best_code": {
         "kind": "none"
       }
+    },
+    {
+      "category": "control-flow",
+      "tried": [
+        "forms of the absolute value and the sign"
+      ],
+      "still_differs": "the absolute value, the choice of the sign, the loop shape",
+      "suspected_cause": "other inline float helpers",
+      "model": "claude-code",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
     }
   ]
 }

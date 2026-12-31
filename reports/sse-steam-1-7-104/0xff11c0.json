@@ -26,7 +26,7 @@
           "/Gy",
           "/showIncludes"
         ],
-        "object_sha256": "946f2b928dd47b17d8d821cd14551fe18e2e0ee4ca8b94ac1a0d089cbc7179d9",
+        "object_sha256": "d919cda800b45b0d65c204f978584da4b04275f20fa112c212b13939532bcfe4",
         "opened_equals_closure": true,
         "repository_files_opened": [
           "reconstruction/gamebryo/nimain/BSFurnitureMarkerNode_ff11c0.cpp",
@@ -37,7 +37,7 @@
     }
   },
   "ci_confirmation": {
-    "base_sha": "6767564fc67bb692d6e73acf6170b35be78eee99",
+    "base_sha": "b149019da843f28ae3be863ade4f5bec2cb62fac",
     "build_id": "sse-steam-1-7-104",
     "compiler_pins_sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf",
     "conclusion": "success",
@@ -48,7 +48,7 @@
       "machine": "homelab-podman",
       "os": "linux"
     },
-    "head_sha": "afa110ffdcf017b44d36022f4ef24a2366a4f7dc",
+    "head_sha": "6ce3afd16f3fcfe448e214bcf81700c04861be1c",
     "host_id": "github-windows-native",
     "job": "hash",
     "kind": "pr-check-hash",
@@ -61,10 +61,10 @@
     "recipe_sha256": "923a7ef7ea6d9792a66669014f059f40af29e111b065f2ae6b0a6835d7f4e838",
     "result": "hash-match",
     "run_attempt": 1,
-    "run_id": 52793033290,
+    "run_id": 52894404806,
     "rva": "0xff11c0",
     "schema": 2,
-    "source_sha256": "8130c5fb713666a814973d77f9b32fb7c06597e173be6922f3fe3c16f0688529",
+    "source_sha256": "a2fc64e40264b2d7a534bd917f31fb74a633e764c3cdb0c6fdd6a21670dc791d",
     "status": "pass",
     "symbols": [
       "?SaveBinary@BSFurnitureMarkerNode@@UEAAXAEAVNiStream@@@Z"
@@ -99,7 +99,7 @@
         "candidate": {
           "code_section_sha256": "94e200ea8be16cda172560a9af182a6e761c648f9ed43dacfa99b0f1a2279df6",
           "code_sections": 1,
-          "object_sha256": "946f2b928dd47b17d8d821cd14551fe18e2e0ee4ca8b94ac1a0d089cbc7179d9"
+          "object_sha256": "d919cda800b45b0d65c204f978584da4b04275f20fa112c212b13939532bcfe4"
         },
         "comparator": {
           "source_sha256": "6bf71d89b21ea1da2659302269501becec45984942f017f52a1b71d339d08e46",
@@ -162,7 +162,7 @@
         "result": "pass",
         "source": {
           "path": "reconstruction/gamebryo/nimain/BSFurnitureMarkerNode_ff11c0.cpp",
-          "source_revision": "8130c5fb713666a814973d77f9b32fb7c06597e173be6922f3fe3c16f0688529"
+          "source_revision": "a2fc64e40264b2d7a534bd917f31fb74a633e764c3cdb0c6fdd6a21670dc791d"
         },
         "symbol_map_sha256": "df29d58e292393eb2a8b8429043bea85fa90fbcebb3cf2bffa5b91c751ba67b9",
         "target": {
@@ -175,7 +175,7 @@
   ],
   "source": {
     "compiled": "reconstruction/gamebryo/nimain/BSFurnitureMarkerNode_ff11c0.cpp",
-    "digest": "8130c5fb713666a814973d77f9b32fb7c06597e173be6922f3fe3c16f0688529",
+    "digest": "a2fc64e40264b2d7a534bd917f31fb74a633e764c3cdb0c6fdd6a21670dc791d",
     "digest_method": "tu-sha256-v2",
     "translation_unit": [
       "reconstruction/gamebryo/nimain/BSFurnitureMarkerNode_ff11c0.cpp",

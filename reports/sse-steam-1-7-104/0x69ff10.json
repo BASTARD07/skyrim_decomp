@@ -27,20 +27,26 @@
           "/Ireconstruction",
           "/showIncludes"
         ],
-        "object_sha256": "95495ff86a8adedd67a7b835f3393b7a9cf13648afd15a16d4ee1874fcf9242e",
+        "object_sha256": "04fb03cd39de24e6e1e28c776739f4179ff5657c13895538c758a1d6c6a378e0",
         "opened_equals_closure": true,
         "repository_files_opened": [
           "reconstruction/bscore/BSReadWriteLock.h",
-          "reconstruction/bscore/MemoryManager.h",
+          "reconstruction/bscore/BSTEventSink.h",
+          "reconstruction/gamebryo/nianimation/IAnimationGraphManagerHolder_194880.h",
+          "reconstruction/gamebryo/nimain/NiPoint3_f23b90.h",
           "reconstruction/skyrim_shared/actors/Character_69ff10.cpp",
           "reconstruction/skyrim_shared/actors/Character_69ff10.h",
-          "reconstruction/skyrim_shared/extradata/ExtraDataList_2ff700.h"
+          "reconstruction/skyrim_shared/forms/BaseFormComponent.h",
+          "reconstruction/skyrim_shared/forms/ExtraDataList_1e1fd0.h",
+          "reconstruction/skyrim_shared/forms/TESForm.h",
+          "reconstruction/skyrim_shared/refs/BSHandleRefObject.h",
+          "reconstruction/skyrim_shared/refs/TESObjectREFR_2e6f30.h"
         ]
       }
     }
   },
   "ci_confirmation": {
-    "base_sha": "6767564fc67bb692d6e73acf6170b35be78eee99",
+    "base_sha": "5d307461573c7908ea5bbf95d146e558a07621a0",
     "build_id": "sse-steam-1-7-104",
     "compiler_pins_sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf",
     "conclusion": "success",
@@ -51,7 +57,7 @@
       "machine": "homelab-podman",
       "os": "linux"
     },
-    "head_sha": "afa110ffdcf017b44d36022f4ef24a2366a4f7dc",
+    "head_sha": "21da7de2eef41d440b150a78c11ac76da860cd86",
     "host_id": "github-windows-native",
     "job": "hash",
     "kind": "pr-check-hash",
@@ -64,10 +70,10 @@
     "recipe_sha256": "b1119bb6d7e96bcd776dd4e4ac598fb74441d25e055ecd1c733a71482655bcfc",
     "result": "hash-match",
     "run_attempt": 1,
-    "run_id": 52793033290,
+    "run_id": 52897243518,
     "rva": "0x69ff10",
     "schema": 2,
-    "source_sha256": "cf6aa355afefd71c812ffe4a5e3099175e2b02200bedabbd96294cf46db8bb41",
+    "source_sha256": "e81ca4600ba84e7fa8405df56336a3e71afc3064ed54d4bda4389845763ff377",
     "status": "pass",
     "symbols": [
       "?Function69ff10@Character@@QEAA_NPEAVTESObjectREFR@@@Z"
@@ -103,7 +109,7 @@
         "candidate": {
           "code_section_sha256": "fe0cba597841157fe4963934491fed46f99eb64e5478560e52f0e83acf19c8c2",
           "code_sections": 1,
-          "object_sha256": "95495ff86a8adedd67a7b835f3393b7a9cf13648afd15a16d4ee1874fcf9242e"
+          "object_sha256": "04fb03cd39de24e6e1e28c776739f4179ff5657c13895538c758a1d6c6a378e0"
         },
         "comparator": {
           "source_sha256": "6bf71d89b21ea1da2659302269501becec45984942f017f52a1b71d339d08e46",
@@ -167,7 +173,7 @@
         "result": "pass",
         "source": {
           "path": "reconstruction/skyrim_shared/actors/Character_69ff10.cpp",
-          "source_revision": "cf6aa355afefd71c812ffe4a5e3099175e2b02200bedabbd96294cf46db8bb41"
+          "source_revision": "e81ca4600ba84e7fa8405df56336a3e71afc3064ed54d4bda4389845763ff377"
         },
         "symbol_map_sha256": "f5c76d7a358396e87c7e4921f9e37c8d018be3f519c4d671e681e2ed9d97bd3b",
         "target": {
@@ -180,14 +186,20 @@
   ],
   "source": {
     "compiled": "reconstruction/skyrim_shared/actors/Character_69ff10.cpp",
-    "digest": "cf6aa355afefd71c812ffe4a5e3099175e2b02200bedabbd96294cf46db8bb41",
+    "digest": "e81ca4600ba84e7fa8405df56336a3e71afc3064ed54d4bda4389845763ff377",
     "digest_method": "tu-sha256-v2",
     "translation_unit": [
       "reconstruction/bscore/BSReadWriteLock.h",
-      "reconstruction/bscore/MemoryManager.h",
+      "reconstruction/bscore/BSTEventSink.h",
+      "reconstruction/gamebryo/nianimation/IAnimationGraphManagerHolder_194880.h",
+      "reconstruction/gamebryo/nimain/NiPoint3_f23b90.h",
       "reconstruction/skyrim_shared/actors/Character_69ff10.cpp",
       "reconstruction/skyrim_shared/actors/Character_69ff10.h",
-      "reconstruction/skyrim_shared/extradata/ExtraDataList_2ff700.h"
+      "reconstruction/skyrim_shared/forms/BaseFormComponent.h",
+      "reconstruction/skyrim_shared/forms/ExtraDataList_1e1fd0.h",
+      "reconstruction/skyrim_shared/forms/TESForm.h",
+      "reconstruction/skyrim_shared/refs/BSHandleRefObject.h",
+      "reconstruction/skyrim_shared/refs/TESObjectREFR_2e6f30.h"
     ]
   },
   "submitter": "durakstoneeater",

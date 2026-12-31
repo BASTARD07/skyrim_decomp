@@ -27,12 +27,11 @@
           "/Ireconstruction",
           "/showIncludes"
         ],
-        "object_sha256": "4e652a87ec9fa1cdc28a5118dc7cefc485be2556eeb44a82de759f2bb92e864e",
+        "object_sha256": "ac9b688609bdf5b44d2160fbf33ea1794053f928d99aee4a9f7c4a1173e3b8b0",
         "opened_equals_closure": true,
         "repository_files_opened": [
           "reconstruction/bscore/AutoMemContext.h",
           "reconstruction/bscore/BSFixedString.h",
-          "reconstruction/bscore/BSReadWriteLock.h",
           "reconstruction/bscore/MemoryManager.h",
           "reconstruction/skyrim/ai/combat/Setting.h",
           "reconstruction/skyrim/ai/movement/ActorMover_790ef0.cpp",
@@ -45,7 +44,7 @@
     }
   },
   "ci_confirmation": {
-    "base_sha": "ad0f6399fca37aad58d2a04e4c3c776213f80010",
+    "base_sha": "ce3b07005028a8cee37dee159f386e8010b12f47",
     "build_id": "sse-steam-1-7-104",
     "compiler_pins_sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf",
     "conclusion": "success",
@@ -56,7 +55,7 @@
       "machine": "homelab-podman",
       "os": "linux"
     },
-    "head_sha": "38ec057f5905657165767a5c56b9389fdc3789d5",
+    "head_sha": "455bf0fc6e28f8317d0ea070f04892d892bca0a4",
     "host_id": "github-windows-native",
     "job": "hash",
     "kind": "pr-check-hash",
@@ -69,10 +68,10 @@
     "recipe_sha256": "a6df3f3f1af44ec7ba9c6e181357718ee3fa4577d33abb58c3176ae33fd52d2c",
     "result": "hash-match",
     "run_attempt": 1,
-    "run_id": 52777302655,
+    "run_id": 52876103914,
     "rva": "0x790ef0",
     "schema": 2,
-    "source_sha256": "135d54b7c89c2df44a0ac2cdddfc46b2a400a7f7515d1c700a165b2e5fd90413",
+    "source_sha256": "ab8abb3d6c16679998650779f2b9f4e9578da3df9242c6dd54a8cee40faedf39",
     "status": "pass",
     "symbols": [
       "?RequestRotateActorToPoint@ActorMover@@QEAA_NAEBVNiPoint3@@M@Z"
@@ -108,7 +107,7 @@
         "candidate": {
           "code_section_sha256": "81d7f27a652336b05ee632f09ec910fd000cca00c7e304fbad3b72b0d281f1d3",
           "code_sections": 8,
-          "object_sha256": "4e652a87ec9fa1cdc28a5118dc7cefc485be2556eeb44a82de759f2bb92e864e"
+          "object_sha256": "ac9b688609bdf5b44d2160fbf33ea1794053f928d99aee4a9f7c4a1173e3b8b0"
         },
         "comparator": {
           "source_sha256": "6bf71d89b21ea1da2659302269501becec45984942f017f52a1b71d339d08e46",
@@ -214,7 +213,7 @@
         "result": "pass",
         "source": {
           "path": "reconstruction/skyrim/ai/movement/ActorMover_790ef0.cpp",
-          "source_revision": "135d54b7c89c2df44a0ac2cdddfc46b2a400a7f7515d1c700a165b2e5fd90413"
+          "source_revision": "ab8abb3d6c16679998650779f2b9f4e9578da3df9242c6dd54a8cee40faedf39"
         },
         "symbol_map_sha256": "55b612fd22936b3a259d196d8b4e57b61ce3419db408886eca1f51c9c75cabe9",
         "target": {
@@ -227,12 +226,11 @@
   ],
   "source": {
     "compiled": "reconstruction/skyrim/ai/movement/ActorMover_790ef0.cpp",
-    "digest": "135d54b7c89c2df44a0ac2cdddfc46b2a400a7f7515d1c700a165b2e5fd90413",
+    "digest": "ab8abb3d6c16679998650779f2b9f4e9578da3df9242c6dd54a8cee40faedf39",
     "digest_method": "tu-sha256-v2",
     "translation_unit": [
       "reconstruction/bscore/AutoMemContext.h",
       "reconstruction/bscore/BSFixedString.h",
-      "reconstruction/bscore/BSReadWriteLock.h",
       "reconstruction/bscore/MemoryManager.h",
       "reconstruction/skyrim/ai/combat/Setting.h",
       "reconstruction/skyrim/ai/movement/ActorMover_790ef0.cpp",

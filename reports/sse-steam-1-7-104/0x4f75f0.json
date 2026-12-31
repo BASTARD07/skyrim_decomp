@@ -26,24 +26,28 @@
           "/Gy",
           "/showIncludes"
         ],
-        "object_sha256": "550f78bab3da98aa1702a2fbc3f4a9b76b4e655188825a2a6c2ea70c6de0864f",
+        "object_sha256": "82d56c0ad50be96384675e4bee377a462bd2afa926acc85f29ab5b5ef2b3b076",
         "opened_equals_closure": true,
         "repository_files_opened": [
           "reconstruction/bscore/BSReadWriteLock.h",
-          "reconstruction/gamebryo/nimain/NiPoint3_2dfa60.h",
+          "reconstruction/bscore/BSTEventSink.h",
+          "reconstruction/gamebryo/nianimation/IAnimationGraphManagerHolder_194880.h",
+          "reconstruction/gamebryo/nimain/NiPoint3_f23b90.h",
           "reconstruction/skyrim_shared/forms/BaseFormComponent.h",
+          "reconstruction/skyrim_shared/forms/ExtraDataList_1e1fd0.h",
           "reconstruction/skyrim_shared/forms/TESForm.h",
           "reconstruction/skyrim_shared/pathfinding/PathingRequestFlyLand_4f7010.h",
           "reconstruction/skyrim_shared/pathfinding/PathingRequestFlyOrbit_4f75f0.cpp",
           "reconstruction/skyrim_shared/pathfinding/PathingRequestFlyOrbit_4f75f0.h",
           "reconstruction/skyrim_shared/refs/BSHandleRefObject.h",
-          "reconstruction/skyrim_shared/refs/BSPointerHandleLookup.h"
+          "reconstruction/skyrim_shared/refs/BSPointerHandleLookup.h",
+          "reconstruction/skyrim_shared/refs/TESObjectREFR_2e6f30.h"
         ]
       }
     }
   },
   "ci_confirmation": {
-    "base_sha": "2d0bb9b8be83ac03bd494b928ea8ba93c81e2803",
+    "base_sha": "5d307461573c7908ea5bbf95d146e558a07621a0",
     "build_id": "sse-steam-1-7-104",
     "compiler_pins_sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf",
     "conclusion": "success",
@@ -54,7 +58,7 @@
       "machine": "homelab-podman",
       "os": "linux"
     },
-    "head_sha": "a460dbad5d2873ebd91cf644880cf0727b6ce893",
+    "head_sha": "21da7de2eef41d440b150a78c11ac76da860cd86",
     "host_id": "github-windows-native",
     "job": "hash",
     "kind": "pr-check-hash",
@@ -67,10 +71,10 @@
     "recipe_sha256": "923a7ef7ea6d9792a66669014f059f40af29e111b065f2ae6b0a6835d7f4e838",
     "result": "hash-match",
     "run_attempt": 1,
-    "run_id": 52768857652,
+    "run_id": 52897243518,
     "rva": "0x4f75f0",
     "schema": 2,
-    "source_sha256": "6b604bf84b0d1b241d23f1d678cabbece6eed2e0b9f1e9dd1516b4aac3a0aac5",
+    "source_sha256": "dc5bf27e63ea085e7c707104a2aa0bdc3998bcbbd63ff5408a507dbc68650908",
     "status": "pass",
     "symbols": [
       "?Read@PathingRequestFlyOrbit_4f75f0@@UEAAXAEAVBSPathingStreamRead@@@Z"
@@ -106,7 +110,7 @@
         "candidate": {
           "code_section_sha256": "4323cc9e99bfdaf617eff4d1e3fc935c573c453431a6c957b182394b6593da38",
           "code_sections": 1,
-          "object_sha256": "550f78bab3da98aa1702a2fbc3f4a9b76b4e655188825a2a6c2ea70c6de0864f"
+          "object_sha256": "82d56c0ad50be96384675e4bee377a462bd2afa926acc85f29ab5b5ef2b3b076"
         },
         "comparator": {
           "source_sha256": "6bf71d89b21ea1da2659302269501becec45984942f017f52a1b71d339d08e46",
@@ -169,7 +173,7 @@
         "result": "pass",
         "source": {
           "path": "reconstruction/skyrim_shared/pathfinding/PathingRequestFlyOrbit_4f75f0.cpp",
-          "source_revision": "6b604bf84b0d1b241d23f1d678cabbece6eed2e0b9f1e9dd1516b4aac3a0aac5"
+          "source_revision": "dc5bf27e63ea085e7c707104a2aa0bdc3998bcbbd63ff5408a507dbc68650908"
         },
         "symbol_map_sha256": "79ea22987dade1aaf37ea2da584a2fe2ea0665327bc5f29d11075ef91911c0c1",
         "target": {
@@ -182,18 +186,22 @@
   ],
   "source": {
     "compiled": "reconstruction/skyrim_shared/pathfinding/PathingRequestFlyOrbit_4f75f0.cpp",
-    "digest": "6b604bf84b0d1b241d23f1d678cabbece6eed2e0b9f1e9dd1516b4aac3a0aac5",
+    "digest": "dc5bf27e63ea085e7c707104a2aa0bdc3998bcbbd63ff5408a507dbc68650908",
     "digest_method": "tu-sha256-v2",
     "translation_unit": [
       "reconstruction/bscore/BSReadWriteLock.h",
-      "reconstruction/gamebryo/nimain/NiPoint3_2dfa60.h",
+      "reconstruction/bscore/BSTEventSink.h",
+      "reconstruction/gamebryo/nianimation/IAnimationGraphManagerHolder_194880.h",
+      "reconstruction/gamebryo/nimain/NiPoint3_f23b90.h",
       "reconstruction/skyrim_shared/forms/BaseFormComponent.h",
+      "reconstruction/skyrim_shared/forms/ExtraDataList_1e1fd0.h",
       "reconstruction/skyrim_shared/forms/TESForm.h",
       "reconstruction/skyrim_shared/pathfinding/PathingRequestFlyLand_4f7010.h",
       "reconstruction/skyrim_shared/pathfinding/PathingRequestFlyOrbit_4f75f0.cpp",
       "reconstruction/skyrim_shared/pathfinding/PathingRequestFlyOrbit_4f75f0.h",
       "reconstruction/skyrim_shared/refs/BSHandleRefObject.h",
-      "reconstruction/skyrim_shared/refs/BSPointerHandleLookup.h"
+      "reconstruction/skyrim_shared/refs/BSPointerHandleLookup.h",
+      "reconstruction/skyrim_shared/refs/TESObjectREFR_2e6f30.h"
     ]
   },
   "submitter": "david581",

@@ -1,16 +1,18 @@
 // Source exposure: mixed (community declarations; CrashLogger PDB names; sibling-build symbol names; Fallout 4 PDB names and sibling sources through the included shared headers; the pinned image listing and its run-time type information).
 // Code origin: reconstructed from the pinned image listing with adapted bodies as listed under Adapted bodies; the class views follow the community headers and the merged headers named below.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// Adapted bodies: NiPointer, after unmapped/support/CellReferenceTable_2cdd80.h; GetWrapper, after bshavok/bhkUnaryAction_1090df0.h; IsKindOf and CastToConstraint, after IsKindOf and CastToRigidBody of bshavok/NiAVObject_1054aa0.h; AddPointer, after BSScrapArray::Add of bscore/BSScrapArray.h; Broadcast, after TransformData::Broadcast of leaves/VectorTransforms.h; GetLength3, after Length3 of bshavok/hkSimpleLocalFrame_ab5410.h; the hkConstraintCinfo constructor, after bshavok/hkConstraintCinfo.h
-// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1411d0000_a_f4.cpp:377 resembles NiPointer::NiPointer (found by the origin check after drafting; the body was not opened; nothing was adapted from it; CC0-1.0)
-// Sibling source: momusdigital/fnv_decomp@2b07cb3e src/bsmenu/debugtext_ob1_variant.cpp:1535 resembles NiPointer::~NiPointer (found by the origin check after drafting; the body was not opened; nothing was adapted from it; CC0-1.0)
-// Sibling source: momusdigital/f3_decomp@f5bac1b5 src/bssystem/archive.cpp:2513 resembles NiPointer::~NiPointer (found by the origin check after drafting; the body was not opened; nothing was adapted from it; CC0-1.0)
-// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140300000_4_o2.cpp:963 resembles NiPointer::~NiPointer (found by the origin check after drafting; the body was not opened; nothing was adapted from it; CC0-1.0)
+// Adapted bodies: NiPointer, after unmapped/support/CellReferenceTable_2cdd80.h; GetWrapper, after bshavok/bhkUnaryAction_1090df0.h; IsKindOf and CastToConstraint, after IsKindOf and CastToRigidBody of bshavok/NiAVObject_1054aa0.h; AddPointer, after BSScrapArray::Add of bscore/BSScrapArray.h; Broadcast, after TransformData::Broadcast of leaves/VectorTransforms.h; GetLength3, after Length3 of bshavok/hkSimpleLocalFrame_ab5410.h; the hkConstraintCinfo constructor, after bshavok/hkConstraintCinfo.h; NiPointer is in the included gamebryo/nimain/NiPointer_194880.h
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1411d0000_a_f4.cpp:377 resembles NiPointer::NiPointer (found by the origin check after drafting; the body was not opened; nothing was adapted from it; CC0-1.0); NiPointer is in the included gamebryo/nimain/NiPointer_194880.h
+// Sibling source: momusdigital/fnv_decomp@2b07cb3e src/bsmenu/debugtext_ob1_variant.cpp:1535 resembles NiPointer::~NiPointer (found by the origin check after drafting; the body was not opened; nothing was adapted from it; CC0-1.0); NiPointer is in the included gamebryo/nimain/NiPointer_194880.h
+// Sibling source: momusdigital/f3_decomp@f5bac1b5 src/bssystem/archive.cpp:2513 resembles NiPointer::~NiPointer (found by the origin check after drafting; the body was not opened; nothing was adapted from it; CC0-1.0); NiPointer is in the included gamebryo/nimain/NiPointer_194880.h
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140300000_4_o2.cpp:963 resembles NiPointer::~NiPointer (found by the origin check after drafting; the body was not opened; nothing was adapted from it; CC0-1.0); NiPointer is in the included gamebryo/nimain/NiPointer_194880.h
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_00560000_o2.cpp:19104 resembles IsKindOf (found by the origin check after drafting; the body was not opened; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141db0000_6_o2.cpp:351 resembles IsKindOf (found by the origin check after drafting; the body was not opened; nothing was adapted from it; CC0-1.0)
 // NiObjectNET, NiAVObject, NiNode, bhkRefObject, bhkSerializable, bhkConstraint, bhkStiffSpringConstraint, bhkWorldObject, bhkEntity, bhkRigidBody, hkpWorld, hkpWorldObject, hkpConstraintInstance, hkpConstraintData, hkpLimitedHingeConstraintData, hkpRagdollConstraintData, hkpMalleableConstraintData, hkpStiffSpringConstraintData, hkConstraintCinfo, hkStiffSpringConstraintCinfo: STANDIN EXE_RTTI; partial views, only what this function uses; the merged headers that have these classes bring other views of the scene objects
-// NiPointer, NiTObjectArray, NiBound, bhkCollisionObject, hkpConstraintOwner, hkTransform: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// NiPointer::get, NiPointer::operator->, NiPointer::_ptr, NiNode::children, NiTObjectArray::_data, _capacity, _freeIdx, _size, _growthSize, hkTransform::rotation, hkTransform::translation: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// NiPointer: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through gamebryo/nimain/NiPointer_194880.h
+// NiPointer::operator->: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); accessor name through gamebryo/nimain/NiPointer_194880.h
+// NiTObjectArray, NiBound, bhkCollisionObject, hkpConstraintOwner, hkTransform: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// NiPointer::get, NiNode::children, NiTObjectArray::_data, _capacity, _freeIdx, _size, _growthSize, hkTransform::rotation, hkTransform::translation: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // hkpConstraintInstance::owner, hkpConstraintInstance::data, SetMaxLinearImpulse, GetMaxLinearImpulse, SetSolvingMethod, GetInertiaStabilizationFactor, SetInertiaStabilizationFactor, SetBodyToNotify, GetNotifiedBodyIndex, IsValid, GetType, hkpConstraintData::userData: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // ConstraintType, kLimitedHinge, kRagdoll, kStiffSpring, kMalleable: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the numbers are what the constraint data classes of the pinned image return; GetType gives the enumeration here where the community header has a plain integer
 // hkpSetLocalTransformsConstraintAtom, hkpSetLocalTransformsConstraintAtom::type, transformA, transformB: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); as in the merged bshavok/hkConstraintCinfo.h
@@ -57,6 +59,7 @@
 #include "../gamebryo/nimain/NiTransform_3508d0.h"
 #include "hkReferencedObject.h"
 #include "hkVector4.h"
+#include "../gamebryo/nimain/NiPointer_194880.h"
 
 class NiCollisionObject;
 class NiExtraData;
@@ -79,37 +82,6 @@ constexpr std::uint32_t kConstraintMemoryContext = 0x32;
 
 // The rest length of a spring whose pivots lie on the same spot.
 constexpr float kMinimumSpringLength = 0.001f;
-
-// Holds one reference to an engine object.
-template <class T>
-class NiPointer
-{
-public:
-    // Takes a reference to an object.
-    explicit NiPointer(T* a_object) : _ptr(a_object)
-    {
-        if (_ptr) {
-            _ptr->IncRefCount();
-        }
-    }
-
-    // Nothing here copies one.
-    NiPointer(const NiPointer&) = delete;
-
-    // Gives the reference back; the last holder deletes the object.
-    ~NiPointer()
-    {
-        if (_ptr) {
-            _ptr->DecRefCount();
-        }
-    }
-
-    T* get() const { return _ptr; }
-    T* operator->() const { return _ptr; }
-
-private:
-    T* _ptr;  // 00
-};
 
 // An engine array of objects; _freeIdx is one past the last place in use.
 template <class T>

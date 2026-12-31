@@ -26,7 +26,7 @@
           "/Gy",
           "/showIncludes"
         ],
-        "object_sha256": "e5d384421040ab75469a849eaf481b35593be257453cdda8c080cf2f70d02a4d",
+        "object_sha256": "833e057aa31c52181a7a5fbd0a3c7c2cfcc61e4da83d9cb6620c8f84a1f9ec65",
         "opened_equals_closure": true,
         "repository_files_opened": [
           "reconstruction/gamebryo/nimain/NiPoint3_2dfa60.h",
@@ -38,7 +38,7 @@
     }
   },
   "ci_confirmation": {
-    "base_sha": "2d0bb9b8be83ac03bd494b928ea8ba93c81e2803",
+    "base_sha": "b149019da843f28ae3be863ade4f5bec2cb62fac",
     "build_id": "sse-steam-1-7-104",
     "compiler_pins_sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf",
     "conclusion": "success",
@@ -49,7 +49,7 @@
       "machine": "homelab-podman",
       "os": "linux"
     },
-    "head_sha": "a460dbad5d2873ebd91cf644880cf0727b6ce893",
+    "head_sha": "6ce3afd16f3fcfe448e214bcf81700c04861be1c",
     "host_id": "github-windows-native",
     "job": "hash",
     "kind": "pr-check-hash",
@@ -62,10 +62,10 @@
     "recipe_sha256": "923a7ef7ea6d9792a66669014f059f40af29e111b065f2ae6b0a6835d7f4e838",
     "result": "hash-match",
     "run_attempt": 1,
-    "run_id": 52768857652,
+    "run_id": 52894404806,
     "rva": "0x7f08a0",
     "schema": 2,
-    "source_sha256": "efcff7a365924fea605cbd66762de05bf1b9854eac5b5701a60b38cc09a670cc",
+    "source_sha256": "40d297700426b4d6b61e501f7f77321f86ee28737717e46bfc4c24e28ecc3745",
     "status": "pass",
     "symbols": [
       "?Function7f08a0@HitData@@QEAAXAEBV1@@Z"
@@ -101,7 +101,7 @@
         "candidate": {
           "code_section_sha256": "65e35e127101131d71bc020557cc54e3fe56eb3373fe3aa5b2be18af28591c68",
           "code_sections": 1,
-          "object_sha256": "e5d384421040ab75469a849eaf481b35593be257453cdda8c080cf2f70d02a4d"
+          "object_sha256": "833e057aa31c52181a7a5fbd0a3c7c2cfcc61e4da83d9cb6620c8f84a1f9ec65"
         },
         "comparator": {
           "source_sha256": "6bf71d89b21ea1da2659302269501becec45984942f017f52a1b71d339d08e46",
@@ -162,7 +162,7 @@
         "result": "pass",
         "source": {
           "path": "reconstruction/skyrim/ai/combat/HitData_7f08a0.cpp",
-          "source_revision": "efcff7a365924fea605cbd66762de05bf1b9854eac5b5701a60b38cc09a670cc"
+          "source_revision": "40d297700426b4d6b61e501f7f77321f86ee28737717e46bfc4c24e28ecc3745"
         },
         "symbol_map_sha256": "065c9dc9b793a52c492120da6e3d93ea73848d92c4d98c8e18b887d767be57cf",
         "target": {
@@ -175,7 +175,7 @@
   ],
   "source": {
     "compiled": "reconstruction/skyrim/ai/combat/HitData_7f08a0.cpp",
-    "digest": "efcff7a365924fea605cbd66762de05bf1b9854eac5b5701a60b38cc09a670cc",
+    "digest": "40d297700426b4d6b61e501f7f77321f86ee28737717e46bfc4c24e28ecc3745",
     "digest_method": "tu-sha256-v2",
     "translation_unit": [
       "reconstruction/gamebryo/nimain/NiPoint3_2dfa60.h",

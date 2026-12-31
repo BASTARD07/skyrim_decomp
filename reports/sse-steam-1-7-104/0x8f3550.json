@@ -13,7 +13,7 @@
       "_CL_"
     ],
     "hosts": {
-      "mac-wine": {
+      "homelab-wine": {
         "command_flags": [
           "/nologo",
           "/c",
@@ -26,31 +26,45 @@
           "/Gy",
           "/showIncludes"
         ],
-        "object_sha256": "7aa6754718a0702af2680874237851de1b9e21c397f641bf9ecf8db3f894cb6a",
+        "object_sha256": "34f1bf5ca12d8fcaaaed08a3a4f4512fe94d37c7ce0eb8e924573f6476832032",
         "opened_equals_closure": true,
         "repository_files_opened": [
+          "reconstruction/bscore/BSReadWriteLock.h",
+          "reconstruction/bscore/BSTEventSink.h",
           "reconstruction/bscore/Unlockce4400.h",
+          "reconstruction/gamebryo/nianimation/IAnimationGraphManagerHolder_194880.h",
+          "reconstruction/gamebryo/nimain/NiPoint3_f23b90.h",
           "reconstruction/skyrim/ai/combat/FreeFunction_8f3550.cpp",
           "reconstruction/skyrim/ai/combat/FreeFunction_8f3550.h",
           "reconstruction/skyrim/ai/combat/Setting.h",
-          "reconstruction/unmapped/support/FreeFunction_1b53a0.h"
+          "reconstruction/skyrim/ai/movement/IMovementState_122cb80.h",
+          "reconstruction/skyrim_shared/actors/Actor_6d32c0.h",
+          "reconstruction/skyrim_shared/forms/BaseFormComponent.h",
+          "reconstruction/skyrim_shared/forms/ExtraDataList_1e1fd0.h",
+          "reconstruction/skyrim_shared/forms/TESForm.h",
+          "reconstruction/skyrim_shared/magic/MagicTarget.h",
+          "reconstruction/skyrim_shared/refs/BSHandleRefObject.h",
+          "reconstruction/skyrim_shared/refs/BSPointerHandleLookup.h",
+          "reconstruction/skyrim_shared/refs/TESObjectREFR_2e6f30.h",
+          "reconstruction/unmapped/support/FreeFunction_1b53a0.h",
+          "reconstruction/unmapped/support/Modifiers_6e2a10.h"
         ]
       }
     }
   },
   "ci_confirmation": {
-    "base_sha": "5157e92861bd0125d99edd8cbf5782ceb0051ae6",
+    "base_sha": "9e615f69f5f9ec1cb01dd8ea65022a48418226de",
     "build_id": "sse-steam-1-7-104",
     "compiler_pins_sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf",
     "conclusion": "success",
     "event": "pull_request",
     "first_host": {
-      "host_id": "mac-wine",
+      "host_id": "homelab-wine",
       "loader": "wine",
-      "machine": "maintainer-mac",
-      "os": "macos"
+      "machine": "homelab-podman",
+      "os": "linux"
     },
-    "head_sha": "0784275b24f1ae0d3e2e50ec00b4cc09803aacf6",
+    "head_sha": "26766b416298b2da8c32628b4dfff47109dbc8f4",
     "host_id": "github-windows-native",
     "job": "hash",
     "kind": "pr-check-hash",
@@ -63,10 +77,10 @@
     "recipe_sha256": "923a7ef7ea6d9792a66669014f059f40af29e111b065f2ae6b0a6835d7f4e838",
     "result": "hash-match",
     "run_attempt": 1,
-    "run_id": 52593062285,
+    "run_id": 52909523950,
     "rva": "0x8f3550",
     "schema": 2,
-    "source_sha256": "f0057b4cf1f30aa2e39411972bb3abd343db002df816e07fa0ec01ec0bafa471",
+    "source_sha256": "ada39cfd268858354dabd370c03e284510a049070a09187620c054b3abe72f4b",
     "status": "pass",
     "symbols": [
       "?GetStrafeDistance_8f3550@@YAMPEBVActor@@@Z"
@@ -95,14 +109,14 @@
   "reproduction": "Compile with the pinned recipe and compare with tools/verifier/attempt on a registered first host; the second host is the pr-check.yml hash job of the recorded run, which compiles the same source and checks the published target hashes.",
   "runs": [
     {
-      "compared_on": "mac-wine",
-      "compiled_on": "mac-wine",
+      "compared_on": "homelab-wine",
+      "compiled_on": "homelab-wine",
       "report": {
         "acceptance": "not-evaluated",
         "candidate": {
-          "code_section_sha256": "5582e506c89d54f035de5cbe15c8ff137c3b1aa6c7aafb7d9b2b0f56c21fd8fc",
+          "code_section_sha256": "0a40e906d84641871ea2bc7298a4235bc2b472cfbd6dbf7da7b234532df35862",
           "code_sections": 2,
-          "object_sha256": "7aa6754718a0702af2680874237851de1b9e21c397f641bf9ecf8db3f894cb6a"
+          "object_sha256": "34f1bf5ca12d8fcaaaed08a3a4f4512fe94d37c7ce0eb8e924573f6476832032"
         },
         "comparator": {
           "source_sha256": "6bf71d89b21ea1da2659302269501becec45984942f017f52a1b71d339d08e46",
@@ -180,9 +194,9 @@
         "result": "pass",
         "source": {
           "path": "reconstruction/skyrim/ai/combat/FreeFunction_8f3550.cpp",
-          "source_revision": "f0057b4cf1f30aa2e39411972bb3abd343db002df816e07fa0ec01ec0bafa471"
+          "source_revision": "ada39cfd268858354dabd370c03e284510a049070a09187620c054b3abe72f4b"
         },
-        "symbol_map_sha256": "11334337c92a36968c4d49b91e073798c4a14cf43f2a2fdf603b9463aed8b4dd",
+        "symbol_map_sha256": "8afacc44b5fccdc305e93a36dd2f5a4755706bd108fd26d4de183848b84cd8cb",
         "target": {
           "expected_image_sha256": "846efccf0c1374d71f892907f46549560f2fcb0a75cb87a3eed438baa0f1402f",
           "image_sha256": "846efccf0c1374d71f892907f46549560f2fcb0a75cb87a3eed438baa0f1402f"
@@ -193,20 +207,34 @@
   ],
   "source": {
     "compiled": "reconstruction/skyrim/ai/combat/FreeFunction_8f3550.cpp",
-    "digest": "f0057b4cf1f30aa2e39411972bb3abd343db002df816e07fa0ec01ec0bafa471",
+    "digest": "ada39cfd268858354dabd370c03e284510a049070a09187620c054b3abe72f4b",
     "digest_method": "tu-sha256-v2",
     "translation_unit": [
+      "reconstruction/bscore/BSReadWriteLock.h",
+      "reconstruction/bscore/BSTEventSink.h",
       "reconstruction/bscore/Unlockce4400.h",
+      "reconstruction/gamebryo/nianimation/IAnimationGraphManagerHolder_194880.h",
+      "reconstruction/gamebryo/nimain/NiPoint3_f23b90.h",
       "reconstruction/skyrim/ai/combat/FreeFunction_8f3550.cpp",
       "reconstruction/skyrim/ai/combat/FreeFunction_8f3550.h",
       "reconstruction/skyrim/ai/combat/Setting.h",
-      "reconstruction/unmapped/support/FreeFunction_1b53a0.h"
+      "reconstruction/skyrim/ai/movement/IMovementState_122cb80.h",
+      "reconstruction/skyrim_shared/actors/Actor_6d32c0.h",
+      "reconstruction/skyrim_shared/forms/BaseFormComponent.h",
+      "reconstruction/skyrim_shared/forms/ExtraDataList_1e1fd0.h",
+      "reconstruction/skyrim_shared/forms/TESForm.h",
+      "reconstruction/skyrim_shared/magic/MagicTarget.h",
+      "reconstruction/skyrim_shared/refs/BSHandleRefObject.h",
+      "reconstruction/skyrim_shared/refs/BSPointerHandleLookup.h",
+      "reconstruction/skyrim_shared/refs/TESObjectREFR_2e6f30.h",
+      "reconstruction/unmapped/support/FreeFunction_1b53a0.h",
+      "reconstruction/unmapped/support/Modifiers_6e2a10.h"
     ]
   },
   "submitter": "computergiraffics",
   "symbol_map": {
-    "path": "reports/sse-steam-1-7-104/unit-symbols/11334337c92a36968c4d49b91e073798c4a14cf43f2a2fdf603b9463aed8b4dd.json",
-    "sha256": "11334337c92a36968c4d49b91e073798c4a14cf43f2a2fdf603b9463aed8b4dd"
+    "path": "reports/sse-steam-1-7-104/unit-symbols/8afacc44b5fccdc305e93a36dd2f5a4755706bd108fd26d4de183848b84cd8cb.json",
+    "sha256": "8afacc44b5fccdc305e93a36dd2f5a4755706bd108fd26d4de183848b84cd8cb"
   },
   "toolchain_pin": {
     "path": "tools/verifier/pinned.sha256",

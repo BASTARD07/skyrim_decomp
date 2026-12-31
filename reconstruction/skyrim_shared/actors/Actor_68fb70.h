@@ -5,7 +5,7 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140d80000_7_f4.cpp:484 resembles Actor::GetCurrentPackage (CC0-1.0; reported by the origin check; the body here follows the merged unit named above)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_140d95240.cpp:1117 resembles TestBit (CC0-1.0; reported by the origin check; the body here follows the merged unit named above)
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_004e0000_o2.cpp:49422 resembles TestBit (CC0-1.0; reported by the origin check; the body here follows the merged unit named above)
-// TESForm, TESObjectREFR, Actor, PlayerCharacter, TESPackage, AlarmPackage, FleePackage, BGSScene, Setting: STANDIN EXE_RTTI COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views, only what this function uses is declared
+// TESObjectREFR, Actor, PlayerCharacter, TESPackage, AlarmPackage, FleePackage, BGSScene, Setting: STANDIN EXE_RTTI COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views, only what this function uses is declared
 // ActorProcess: STANDIN CRASHLOGGER_PDB(59818@2026.10.24); partial view
 // ExtraDataList, Crime, PACKAGE_DATA, PackageLocation, ActorState1, TESFaction, TESObjectCELL: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views
 // PackageTarget: STANDIN CRASHLOGGER_PDB(59818@2026.10.24); partial view
@@ -15,9 +15,8 @@
 // Setting::Data, Setting::data, Setting::Unk_01, Setting::name: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // ACTOR_LIFE_STATE, kUnconcious, kRestrained, SIT_SLEEP_STATE, kIsSleeping, lifeState, sitSleepState, actorState1, boolBits, boolFlags, currentProcess, extraList, IsGuard, BGSScene::flags: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // kMustComplete, packData, packFlags, packType, packTarg, procedureType, Crime::crimeFaction: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// TESForm::sourceFiles, TESForm::formFlags, TESForm::formID, TESForm::inGameFormFlags, TESForm::formType: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // PACKAGE_PROCEDURE_TYPE_ba5a54aa: from generated/crashlogger_pdb/types, labelled there
-// TESForm::IsPersistent, TESPackage::IsInterruptPackage, ExtraDataList::GetPackage, PackageLocation::~PackageLocation, PackageLocation::SetLocReference, PackageLocation::locType, PackageLocation::rad, PackageLocation::data, PackageTarget::PackageTarget, PackageTarget::SetTargReference, PackageTarget::targType, PackageTarget::target, PackageTarget::value: CRASHLOGGER_PDB(59818@2026.10.24)
+// TESPackage::IsInterruptPackage, ExtraDataList::GetPackage, PackageLocation::~PackageLocation, PackageLocation::SetLocReference, PackageLocation::locType, PackageLocation::rad, PackageLocation::data, PackageTarget::PackageTarget, PackageTarget::SetTargReference, PackageTarget::targType, PackageTarget::target, PackageTarget::value: CRASHLOGGER_PDB(59818@2026.10.24)
 // TESObjectREFR::GetHandle: CRASHLOGGER_PDB(59818@2026.10.24); the owner there is BSPointerHandleManagerInterface
 // Actor::GetCrimeFaction, ActorProcess::SetIsAlerted, ActorProcess::ClearRunOncePackage, ActorProcess::ComputeLastTimeProcessed, ActorProcess::SetTarget, ActorProcess::SetProcedureIndexRunning, ActorProcess::processLevel: CRASHLOGGER_PDB(59818@2026.10.24); without the old-build address suffixes, and with AIProcess and Character as second names of the owners
 // TESPackage::SetPackageTarget, PackageTarget::SetTargType, PackageLocation::PackageLocation: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); names through the merged units skyrim/ai/Actor_683c70.h and skyrim/ai/ActorProcess_6f3370.h
@@ -27,8 +26,10 @@
 // Actor::InitiateAlarmPackage68fb70, a_procedureIndex, a_callForHelp, a_criminal, g_maxGuardsCrimeResponseSetting: GUESS(low); after what the function does with them
 // Crime::guardReacted, Crime::GetAmount, Crime::IsViolent7b7810, AlarmPackage::AddCrime, AlarmPackage::HasCrime, AlarmPackage::crimes, Actor::GetActorHandle, Actor::GetSavedPackage, Actor::HasSceneExtra, Actor::IsAttackOnSight, BGSScene::IsInterruptible, TESPackage::IsUnk22, ExtraDataList::presence, ExtraDataList::lockOwner, ExtraDataList::lockCount, PackageType, kAlarm, kHasSceneExtraBit, kGuardBit, kAttackOnSightBit, kInterruptibleBit, kWeaponsUnequippedBit, kWeaponDrawnBit, kUnk1, kUnk22Bit: GUESS(low)
 // Actor::Function684450, Actor::Function691aa0, Actor::Function6a6050, Actor::Function6c98c0, ActorProcess::Function6eb4e0, ActorProcess::Function6fd9a0, ActorProcess::Function6fd9c0, ActorProcess::Function6f5520, ActorProcess::Function6eab20, BGSScene::Function3a8060, FleePackage::Function7baad0, PackageTarget::Function4a5c90: GUESS(low); purposes in the comments are inferred
-// ActorRefPtr, ObjectRefPtr, kPackageContext, TestBit, g_player3230778, Slot01 to SlotE2, unk*, a_flags, a_bit, a_actor, a_target, a_arg3, a_reference, a_handle, a_location, a_size, a_drawn, a_unequipped, a_alerted, a_index, a_start, current, saved: GUESS(low)
+// ActorRefPtr, ObjectRefPtr, kPackageContext, TestBit, g_player3230778, Slot3B to SlotE2, unk*, a_flags, a_bit, a_actor, a_target, a_arg3, a_reference, a_handle, a_location, a_size, a_drawn, a_unequipped, a_alerted, a_index, a_start, current, saved: GUESS(low)
 // AutoMemContext: from bscore/AutoMemContext.h; BSPointerHandle, BSPointerHandleManagerInterface, BSPointerHandleSmartPointer, BSHandleRefObject, NiPointer: from skyrim_shared/refs/BSPointerHandle_5e4540.h; labelled there
+// TESForm::IsPersistent: COMMUNITY(meh321/AddressLibraryDatabase@0379cb6, permission) CRASHLOGGER_PDB(59818@2026.10.24); through skyrim_shared/forms/TESForm.h
+// TESForm: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); this class and the types declared with it are labelled in the included skyrim_shared/forms/TESForm.h
 #pragma once
 
 #include <cstddef>
@@ -37,6 +38,7 @@
 #include "bscore/AutoMemContext.h"
 #include "generated/crashlogger_pdb/types/PACKAGE_PROCEDURE_TYPE_ba5a54aa.h"
 #include "skyrim_shared/refs/BSPointerHandle_5e4540.h"
+#include "../forms/TESForm.h"
 
 class Actor;
 class TESFaction;
@@ -289,34 +291,6 @@ public:
     std::int32_t  lockCount;  // 14
 };
 static_assert(sizeof(ExtraDataList) == 0x18, "ExtraDataList size");
-
-// The virtual functions called SlotNN are not needed here.
-class TESForm
-{
-public:
-    virtual ~TESForm();  // 00
-    virtual void Slot01(); virtual void Slot02(); virtual void Slot03(); virtual void Slot04(); virtual void Slot05(); virtual void Slot06();
-    virtual void Slot07(); virtual void Slot08(); virtual void Slot09(); virtual void Slot0A(); virtual void Slot0B(); virtual void Slot0C();
-    virtual void Slot0D(); virtual void Slot0E(); virtual void Slot0F(); virtual void Slot10(); virtual void Slot11(); virtual void Slot12();
-    virtual void Slot13(); virtual void Slot14(); virtual void Slot15(); virtual void Slot16(); virtual void Slot17(); virtual void Slot18();
-    virtual void Slot19(); virtual void Slot1A(); virtual void Slot1B(); virtual void Slot1C(); virtual void Slot1D(); virtual void Slot1E();
-    virtual void Slot1F(); virtual void Slot20(); virtual void Slot21(); virtual void Slot22(); virtual void Slot23(); virtual void Slot24();
-    virtual void Slot25(); virtual void Slot26(); virtual void Slot27(); virtual void Slot28(); virtual void Slot29(); virtual void Slot2A();
-    virtual void Slot2B(); virtual void Slot2C(); virtual void Slot2D(); virtual void Slot2E(); virtual void Slot2F(); virtual void Slot30();
-    virtual void Slot31(); virtual void Slot32(); virtual void Slot33(); virtual void Slot34(); virtual void Slot35(); virtual void Slot36();
-    virtual void Slot37(); virtual void Slot38(); virtual void Slot39(); virtual void Slot3A();
-
-    bool IsPersistent() const;  // callee at 0x2e4ac0
-
-    void*         sourceFiles;      // 08
-    std::uint32_t formFlags;        // 10
-    std::uint32_t formID;           // 14
-    std::uint16_t inGameFormFlags;  // 18
-    std::uint8_t  formType;         // 1A
-    std::uint8_t  unk1B;            // 1B
-    std::uint32_t unk1C;            // 1C
-};
-static_assert(sizeof(TESForm) == 0x20, "TESForm size");
 
 // An object placed in the world.
 class TESObjectREFR : public TESForm, public BSHandleRefObject

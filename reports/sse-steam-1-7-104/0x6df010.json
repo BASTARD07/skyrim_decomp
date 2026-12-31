@@ -27,10 +27,9 @@
           "/Ireconstruction",
           "/showIncludes"
         ],
-        "object_sha256": "450d31e688ec01626924677877292df29f69fb0369dbf638683c32b2da147fe7",
+        "object_sha256": "e3f1228b761c354c7a9b795c71d75be56abd0ba766a8e6a7f6bf54e66304fbf6",
         "opened_equals_closure": true,
         "repository_files_opened": [
-          "reconstruction/bscore/BSReadWriteLock.h",
           "reconstruction/skyrim_shared/forms/BGSEquipSlot.h",
           "reconstruction/skyrim_shared/forms/BaseFormComponent.h",
           "reconstruction/skyrim_shared/forms/TESForm.h",
@@ -42,7 +41,7 @@
     }
   },
   "ci_confirmation": {
-    "base_sha": "f37e56d7220bcf3882997cb94fce9518aa369416",
+    "base_sha": "ce3b07005028a8cee37dee159f386e8010b12f47",
     "build_id": "sse-steam-1-7-104",
     "compiler_pins_sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf",
     "conclusion": "success",
@@ -53,7 +52,7 @@
       "machine": "homelab-podman",
       "os": "linux"
     },
-    "head_sha": "3c4caa3b48a046ff30a5226c769b182037fce985",
+    "head_sha": "455bf0fc6e28f8317d0ea070f04892d892bca0a4",
     "host_id": "github-windows-native",
     "job": "hash",
     "kind": "pr-check-hash",
@@ -66,10 +65,10 @@
     "recipe_sha256": "b1119bb6d7e96bcd776dd4e4ac598fb74441d25e055ecd1c733a71482655bcfc",
     "result": "hash-match",
     "run_attempt": 1,
-    "run_id": 52679816231,
+    "run_id": 52876103914,
     "rva": "0x6df010",
     "schema": 2,
-    "source_sha256": "70d631ed048c28b1fc597615a75ef87cabaa3eb248618d85b72005497ac24952",
+    "source_sha256": "6a5f09333270a6ee3faeb41a2e6ed1032ecf37cb4c5ad87db2cde57d72bc764f",
     "status": "pass",
     "symbols": [
       "?RemoveSpell@EquipManager6df300@@QEAAXPEAUActor6df300@@PEAVTESForm@@AEAPEAVBGSEquipSlot@@@Z"
@@ -105,7 +104,7 @@
         "candidate": {
           "code_section_sha256": "3514eddda75f22a3cf0cbbb372bcdd84f77d25ff1e040489f2597cbbf562a350",
           "code_sections": 1,
-          "object_sha256": "450d31e688ec01626924677877292df29f69fb0369dbf638683c32b2da147fe7"
+          "object_sha256": "e3f1228b761c354c7a9b795c71d75be56abd0ba766a8e6a7f6bf54e66304fbf6"
         },
         "comparator": {
           "source_sha256": "6bf71d89b21ea1da2659302269501becec45984942f017f52a1b71d339d08e46",
@@ -170,7 +169,7 @@
         "result": "pass",
         "source": {
           "path": "reconstruction/unmapped/support/EquipManager6df300_6df010.cpp",
-          "source_revision": "70d631ed048c28b1fc597615a75ef87cabaa3eb248618d85b72005497ac24952"
+          "source_revision": "6a5f09333270a6ee3faeb41a2e6ed1032ecf37cb4c5ad87db2cde57d72bc764f"
         },
         "symbol_map_sha256": "3e2b0d40c3fd7d7b3d42d00f5c3a32e44ae84a63b4541d172fcfda9bf38c2c98",
         "target": {
@@ -183,10 +182,9 @@
   ],
   "source": {
     "compiled": "reconstruction/unmapped/support/EquipManager6df300_6df010.cpp",
-    "digest": "70d631ed048c28b1fc597615a75ef87cabaa3eb248618d85b72005497ac24952",
+    "digest": "6a5f09333270a6ee3faeb41a2e6ed1032ecf37cb4c5ad87db2cde57d72bc764f",
     "digest_method": "tu-sha256-v2",
     "translation_unit": [
-      "reconstruction/bscore/BSReadWriteLock.h",
       "reconstruction/skyrim_shared/forms/BGSEquipSlot.h",
       "reconstruction/skyrim_shared/forms/BaseFormComponent.h",
       "reconstruction/skyrim_shared/forms/TESForm.h",

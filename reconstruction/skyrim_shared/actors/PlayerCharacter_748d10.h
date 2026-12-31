@@ -1,39 +1,27 @@
-// Source exposure: mixed (the pinned image listing; community declarations; CrashLogger PDB names and layouts; merged units of this project; Fallout 3 and Fallout 4 sibling decompilations, cited for resemblance only and not opened).
+// Source exposure: mixed (the pinned image listing; community declarations; CrashLogger PDB names and layouts; merged units of this project; Fallout 3 and Fallout 4 sibling decompilations, cited for resemblance only and not opened, executable RTTI).
 // Code origin: original reconstruction from the pinned image listing; names as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// Adapted bodies: SetZRotation follows the merged unit skyrim_shared/actors/Actor_6b1ab0.cpp; otherwise none known. The origin check reports NiPoint3::operator= as similar to momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_008e0000_o2.cpp:22380 (CC0-1.0) and to momusdigital/f4_decomp@ac7151ed include/NiPoint3.h:54 (CC0-1.0), and NiAVObject::IsAppCulled as similar to momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_00760000_o2.cpp:71417 (CC0-1.0); those files were not opened while drafting; nothing was adapted from them.
-// Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_008e0000_o2.cpp:22380 (NiPoint3::operator= resembles it, found by the author's similarity scan after drafting; the body was not opened while drafting; nothing was adapted from it; CC0-1.0)
-// Sibling source: momusdigital/f4_decomp@ac7151ed include/NiPoint3.h:54 (NiPoint3::operator= resembles it, found by the author's similarity scan after drafting; the body was not opened while drafting; nothing was adapted from it; CC0-1.0)
+// Adapted bodies: SetZRotation follows the merged unit skyrim_shared/actors/Actor_6b1ab0.cpp. The NiPoint3 helpers come from gamebryo/nimain/NiPoint3_2dfa60.h, which adapts them from CommonLibSSE-NG.
+// Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_008e0000_o2.cpp:22380 (the former NiPoint3::operator= resembles it, found by the author's similarity scan after drafting; the body was not opened while drafting; nothing was adapted from it; CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed include/NiPoint3.h:54 (the former NiPoint3::operator= resembles it, found by the author's similarity scan after drafting; the body was not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_00760000_o2.cpp:71417 (NiAVObject::IsAppCulled resembles it, found by the author's similarity scan after drafting; the body was not opened while drafting; nothing was adapted from it; CC0-1.0)
 // PlayerCharacter, Actor, Character, TESObjectREFR, TESForm, NiAVObject, NiNode, ActorMagicCaster, BSAudioManager, TaskQueueInterface: EXE_RTTI STANDIN; only what the compared code uses is declared
-// TESObjectREFR::data, OBJ_REFR, OBJ_REFR::objectReference, OBJ_REFR::angle, OBJ_REFR::location, TESObjectREFR::Get3D2, TESObjectREFR::IsDead, Actor::SetFireNode, Actor::GetHeading, PlayerCharacter::PlayerFlags, PlayerCharacter::playerFlags, PlayerFlags::isInThirdPersonMode, NiAVObject::local, NiAVObject::flags, NiAVObject::AsNode, NiTransform, NiTransform::rotate, NiTransform::translate, NiTransform::scale, NiPoint3, NiMatrix3: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); IsDead is slot 0x99 as in the merged skyrim_shared/actors/Actor.h
+// TESObjectREFR::data, OBJ_REFR, OBJ_REFR::objectReference, OBJ_REFR::angle, OBJ_REFR::location, TESObjectREFR::Get3D2, TESObjectREFR::IsDead, Actor::SetFireNode, Actor::GetHeading, PlayerCharacter::PlayerFlags, PlayerCharacter::playerFlags, PlayerFlags::isInThirdPersonMode, NiAVObject::local, NiAVObject::flags, NiAVObject::AsNode, NiTransform, NiTransform::rotate, NiTransform::translate, NiTransform::scale, NiMatrix3: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); IsDead is slot 0x99 as in the merged skyrim_shared/actors/Actor.h
 // ActorMagicCaster::ResetNodes, NiNode::UpdateAddonNodeVisibility: CRASHLOGGER_PDB(59818@2026.10.24)
 // IsTaskPoolRequired: CRASHLOGGER_PDB(59818@2026.10.24); a free function there
 // BSAudioManager::GetSingleton: as the merged unit bsaudio/BSXAudio2GameSound_cd9220.h names it
 // a_firstPerson, TESObjectREFR::Get3D1, Actor::magicCasters, NiAVObject::SetAppCulled: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); Get3D1 is slot 0x6F, magicCasters at 0x1A8 here
 // PlayerCharacter::Function748d10, NiAVObject::IsAppCulled, NiNode::Function2e5e10, BSAudioManager::Functionccc880, TaskQueueInterface::Function669310, Actor::Function672750, PlayerCharacter::Function754bb0, PlayerCharacter::Function75e770, SetZRotation, g_taskQueue3242650, a_from, a_to, a_root, a_node, a_hide, a_matrix, a_angle, kAppCulled: GUESS(low)
 // TESForm::unk08, PlayerFlags::unk4, TESObjectREFR::unk20, TESObjectREFR::unk60, Actor::unkA0, Actor::unk1C8, PlayerCharacter::unk2B8, PlayerFlags::unk0, NiAVObject::unk08, NiAVObject::unk7C, NiAVObject::unkF8, SlotNN: GUESS(low); placeholders for members and slots the function does not use
+// NiPoint3: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through gamebryo/nimain/NiPoint3_2dfa60.h
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
+#include "../../gamebryo/nimain/NiPoint3_2dfa60.h"
 
 class NiNode;
 
-struct NiPoint3
-{
-    NiPoint3& operator=(const NiPoint3& a_other)
-    {
-        x = a_other.x;
-        y = a_other.y;
-        z = a_other.z;
-        return *this;
-    }
-
-    float x;  // 00
-    float y;  // 04
-    float z;  // 08
-};
 static_assert(sizeof(NiPoint3) == 0xC, "point of three floats");
 
 struct NiMatrix3

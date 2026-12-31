@@ -27,12 +27,11 @@
           "/Ireconstruction",
           "/showIncludes"
         ],
-        "object_sha256": "2c53222b7b1d7d8dc2ec56bcaaa5f9e025b4e621efc4cfa948d5f786a7873be7",
+        "object_sha256": "1e75dd6b316bd640da0098d601706f2f56024da3917d1171ad4a1866792c077f",
         "opened_equals_closure": true,
         "repository_files_opened": [
           "reconstruction/bscore/AutoMemContext.h",
           "reconstruction/bscore/BSFixedString.h",
-          "reconstruction/bscore/BSReadWriteLock.h",
           "reconstruction/bscore/BSSpinLock.h",
           "reconstruction/bscore/BSStringT_10d660.h",
           "reconstruction/bscore/BSStringT_630bb0.h",
@@ -41,6 +40,7 @@
           "reconstruction/bscore/MemoryManager.h",
           "reconstruction/skyrim_shared/dialogue/TESTopicInfo.cpp",
           "reconstruction/skyrim_shared/dialogue/TESTopicInfo.h",
+          "reconstruction/skyrim_shared/forms/BGSLoadFormBuffer_1e5770.h",
           "reconstruction/skyrim_shared/forms/BaseFormComponent.h",
           "reconstruction/skyrim_shared/forms/TESForm.h",
           "reconstruction/skyrim_shared/quest/ResponseListWrapper_3f1080.h",
@@ -55,7 +55,7 @@
     }
   },
   "ci_confirmation": {
-    "base_sha": "20264a2da2bafde0d44498ebeb2b21b93f5dfd6a",
+    "base_sha": "ce3b07005028a8cee37dee159f386e8010b12f47",
     "build_id": "sse-steam-1-7-104",
     "compiler_pins_sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf",
     "conclusion": "success",
@@ -66,7 +66,7 @@
       "machine": "homelab-podman",
       "os": "linux"
     },
-    "head_sha": "3a35f3d8da4bc36f8f1a307b0a0196a5cef4d48c",
+    "head_sha": "455bf0fc6e28f8317d0ea070f04892d892bca0a4",
     "host_id": "github-windows-native",
     "job": "hash",
     "kind": "pr-check-hash",
@@ -79,10 +79,10 @@
     "recipe_sha256": "a6df3f3f1af44ec7ba9c6e181357718ee3fa4577d33abb58c3176ae33fd52d2c",
     "result": "hash-match",
     "run_attempt": 1,
-    "run_id": 52750139714,
+    "run_id": 52876103914,
     "rva": "0x3f2630",
     "schema": 2,
-    "source_sha256": "378220c3ed977c24e60ad0a931873837af3dee7b57803a4849871b7149cc19cf",
+    "source_sha256": "fefd147868165f4417203e724b27943780dc5e445485e8ba1aa12b75e9abf7a0",
     "status": "pass",
     "symbols": [
       "?Function3f2630@TESTopicInfo@@QEAAXPEAV?$BSStringT@D$0?0VDynamicMemoryManagementPol@@@@_N@Z"
@@ -118,7 +118,7 @@
         "candidate": {
           "code_section_sha256": "6c8751ef867ae4c0b49c0c9318510dc1ed3c5d71392c46ea5dad742d9faad825",
           "code_sections": 1,
-          "object_sha256": "2c53222b7b1d7d8dc2ec56bcaaa5f9e025b4e621efc4cfa948d5f786a7873be7"
+          "object_sha256": "1e75dd6b316bd640da0098d601706f2f56024da3917d1171ad4a1866792c077f"
         },
         "comparator": {
           "source_sha256": "6bf71d89b21ea1da2659302269501becec45984942f017f52a1b71d339d08e46",
@@ -182,7 +182,7 @@
         "result": "pass",
         "source": {
           "path": "reconstruction/skyrim_shared/dialogue/TESTopicInfo.cpp",
-          "source_revision": "378220c3ed977c24e60ad0a931873837af3dee7b57803a4849871b7149cc19cf"
+          "source_revision": "fefd147868165f4417203e724b27943780dc5e445485e8ba1aa12b75e9abf7a0"
         },
         "symbol_map_sha256": "9c27d359413896d95d317b1317cb87189a45f8eeb69381462a8ba66f45c505df",
         "target": {
@@ -195,12 +195,11 @@
   ],
   "source": {
     "compiled": "reconstruction/skyrim_shared/dialogue/TESTopicInfo.cpp",
-    "digest": "378220c3ed977c24e60ad0a931873837af3dee7b57803a4849871b7149cc19cf",
+    "digest": "fefd147868165f4417203e724b27943780dc5e445485e8ba1aa12b75e9abf7a0",
     "digest_method": "tu-sha256-v2",
     "translation_unit": [
       "reconstruction/bscore/AutoMemContext.h",
       "reconstruction/bscore/BSFixedString.h",
-      "reconstruction/bscore/BSReadWriteLock.h",
       "reconstruction/bscore/BSSpinLock.h",
       "reconstruction/bscore/BSStringT_10d660.h",
       "reconstruction/bscore/BSStringT_630bb0.h",
@@ -209,6 +208,7 @@
       "reconstruction/bscore/MemoryManager.h",
       "reconstruction/skyrim_shared/dialogue/TESTopicInfo.cpp",
       "reconstruction/skyrim_shared/dialogue/TESTopicInfo.h",
+      "reconstruction/skyrim_shared/forms/BGSLoadFormBuffer_1e5770.h",
       "reconstruction/skyrim_shared/forms/BaseFormComponent.h",
       "reconstruction/skyrim_shared/forms/TESForm.h",
       "reconstruction/skyrim_shared/quest/ResponseListWrapper_3f1080.h",

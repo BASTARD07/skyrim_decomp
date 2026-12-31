@@ -28,10 +28,9 @@
           "reconstruction",
           "/showIncludes"
         ],
-        "object_sha256": "0edb025509b387ac821470265ba33535f1c3e68e12724ab19cb03f2af9396bdc",
+        "object_sha256": "fc87a2e85df140f2eb5e7c84d66f7c3d2fe064c4658d2ed37bfb02d5788f6112",
         "opened_equals_closure": true,
         "repository_files_opened": [
-          "reconstruction/bscore/BSReadWriteLock.h",
           "reconstruction/bscore/BSScrapArray.h",
           "reconstruction/bscore/MemoryManager.h",
           "reconstruction/skyrim/ai/ProcessLists_7ef290.cpp",
@@ -47,7 +46,7 @@
     }
   },
   "ci_confirmation": {
-    "base_sha": "e250996d84d361e7de7016a46e83f05b4f098891",
+    "base_sha": "ce3b07005028a8cee37dee159f386e8010b12f47",
     "build_id": "sse-steam-1-7-104",
     "compiler_pins_sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf",
     "conclusion": "success",
@@ -58,7 +57,7 @@
       "machine": "homelab-podman",
       "os": "linux"
     },
-    "head_sha": "d9c399fde34f86fd5e0e15ee60d8762a80468c57",
+    "head_sha": "455bf0fc6e28f8317d0ea070f04892d892bca0a4",
     "host_id": "github-windows-native",
     "job": "hash",
     "kind": "pr-check-hash",
@@ -71,10 +70,10 @@
     "recipe_sha256": "1698d9007b615136ca0b49cc9429352698c68e3ff6b29a322f01b867d3d843d2",
     "result": "hash-match",
     "run_attempt": 1,
-    "run_id": 52692447181,
+    "run_id": 52876103914,
     "rva": "0x7ef290",
     "schema": 2,
-    "source_sha256": "0435703cf8858d9bc04cf92fe39b68e01dc331ef76aa220a235dc411e8a21ab2",
+    "source_sha256": "e81d7af25d01296434f6889cbec05f7a95eb8701546d30cf764d966efa3585d4",
     "status": "pass",
     "symbols": [
       "?Function7ef290@ProcessLists@@QEAAXAEAVFindTargetsHighProcessVisitor@@@Z"
@@ -110,7 +109,7 @@
         "candidate": {
           "code_section_sha256": "de6a9edfc6e9494940ee8dfa55a1a1a2869b8046129c1edb40a33cabf41f6eba",
           "code_sections": 4,
-          "object_sha256": "0edb025509b387ac821470265ba33535f1c3e68e12724ab19cb03f2af9396bdc"
+          "object_sha256": "fc87a2e85df140f2eb5e7c84d66f7c3d2fe064c4658d2ed37bfb02d5788f6112"
         },
         "comparator": {
           "source_sha256": "6bf71d89b21ea1da2659302269501becec45984942f017f52a1b71d339d08e46",
@@ -206,7 +205,7 @@
         "result": "pass",
         "source": {
           "path": "reconstruction/skyrim/ai/ProcessLists_7ef290.cpp",
-          "source_revision": "0435703cf8858d9bc04cf92fe39b68e01dc331ef76aa220a235dc411e8a21ab2"
+          "source_revision": "e81d7af25d01296434f6889cbec05f7a95eb8701546d30cf764d966efa3585d4"
         },
         "symbol_map_sha256": "c9a309113b79249ce133cbffa372b97c9199ede1a23a5681dc4d285db8089536",
         "target": {
@@ -219,10 +218,9 @@
   ],
   "source": {
     "compiled": "reconstruction/skyrim/ai/ProcessLists_7ef290.cpp",
-    "digest": "0435703cf8858d9bc04cf92fe39b68e01dc331ef76aa220a235dc411e8a21ab2",
+    "digest": "e81d7af25d01296434f6889cbec05f7a95eb8701546d30cf764d966efa3585d4",
     "digest_method": "tu-sha256-v2",
     "translation_unit": [
-      "reconstruction/bscore/BSReadWriteLock.h",
       "reconstruction/bscore/BSScrapArray.h",
       "reconstruction/bscore/MemoryManager.h",
       "reconstruction/skyrim/ai/ProcessLists_7ef290.cpp",

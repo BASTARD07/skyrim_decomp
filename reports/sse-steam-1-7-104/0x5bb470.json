@@ -27,10 +27,9 @@
           "/Ireconstruction",
           "/showIncludes"
         ],
-        "object_sha256": "74a74485266b143bed3a8b7411e02bf133f12fb23ee1aedbd478761a0d6e0c77",
+        "object_sha256": "28098ace90a457c9ddd28d60435802db5aa87cd26423e27d1d80b2a6ba25914c",
         "opened_equals_closure": true,
         "repository_files_opened": [
-          "reconstruction/bscore/BSReadWriteLock.h",
           "reconstruction/skyrim/ai/combat/Setting.h",
           "reconstruction/skyrim_shared/conditions/TESCondition.h",
           "reconstruction/skyrim_shared/forms/BaseFormComponent.h",
@@ -44,7 +43,7 @@
     }
   },
   "ci_confirmation": {
-    "base_sha": "ad0f6399fca37aad58d2a04e4c3c776213f80010",
+    "base_sha": "ce3b07005028a8cee37dee159f386e8010b12f47",
     "build_id": "sse-steam-1-7-104",
     "compiler_pins_sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf",
     "conclusion": "success",
@@ -55,7 +54,7 @@
       "machine": "homelab-podman",
       "os": "linux"
     },
-    "head_sha": "38ec057f5905657165767a5c56b9389fdc3789d5",
+    "head_sha": "455bf0fc6e28f8317d0ea070f04892d892bca0a4",
     "host_id": "github-windows-native",
     "job": "hash",
     "kind": "pr-check-hash",
@@ -68,10 +67,10 @@
     "recipe_sha256": "a6df3f3f1af44ec7ba9c6e181357718ee3fa4577d33abb58c3176ae33fd52d2c",
     "result": "hash-match",
     "run_attempt": 1,
-    "run_id": 52777302655,
+    "run_id": 52876103914,
     "rva": "0x5bb470",
     "schema": 2,
-    "source_sha256": "3aa0075005cb6cd04bdc6f66fb07859f4df21e7139547d212d9a5e0b9843b92d",
+    "source_sha256": "68eb99b77a96fa2b3db9c02563c7dfe0fc216fde4728f9d1350ee0fab70379a1",
     "status": "pass",
     "symbols": [
       "?RefreshConditionState@ActiveEffect@@QEAAXM_N@Z"
@@ -105,9 +104,9 @@
       "report": {
         "acceptance": "not-evaluated",
         "candidate": {
-          "code_section_sha256": "0d8046e0f2110b6127643b7ab77d543366d115088b2c150f25e9e10af57a9664",
+          "code_section_sha256": "b4e62baf3a8692bcdc101684835ee78eeb25a27f2156136eb8c78e30bef04727",
           "code_sections": 4,
-          "object_sha256": "74a74485266b143bed3a8b7411e02bf133f12fb23ee1aedbd478761a0d6e0c77"
+          "object_sha256": "28098ace90a457c9ddd28d60435802db5aa87cd26423e27d1d80b2a6ba25914c"
         },
         "comparator": {
           "source_sha256": "6bf71d89b21ea1da2659302269501becec45984942f017f52a1b71d339d08e46",
@@ -205,9 +204,9 @@
         "result": "pass",
         "source": {
           "path": "reconstruction/skyrim_shared/magic/ActiveEffect_5bb470.cpp",
-          "source_revision": "3aa0075005cb6cd04bdc6f66fb07859f4df21e7139547d212d9a5e0b9843b92d"
+          "source_revision": "68eb99b77a96fa2b3db9c02563c7dfe0fc216fde4728f9d1350ee0fab70379a1"
         },
-        "symbol_map_sha256": "da7c9e13536acf1439fdcc771bc64138803ef8ab8e79a6c318d13ebbae0ae241",
+        "symbol_map_sha256": "6718f34a07df2271477f4fd66c6ac4452184617ce473e81df52f84c79353adc4",
         "target": {
           "expected_image_sha256": "846efccf0c1374d71f892907f46549560f2fcb0a75cb87a3eed438baa0f1402f",
           "image_sha256": "846efccf0c1374d71f892907f46549560f2fcb0a75cb87a3eed438baa0f1402f"
@@ -218,10 +217,9 @@
   ],
   "source": {
     "compiled": "reconstruction/skyrim_shared/magic/ActiveEffect_5bb470.cpp",
-    "digest": "3aa0075005cb6cd04bdc6f66fb07859f4df21e7139547d212d9a5e0b9843b92d",
+    "digest": "68eb99b77a96fa2b3db9c02563c7dfe0fc216fde4728f9d1350ee0fab70379a1",
     "digest_method": "tu-sha256-v2",
     "translation_unit": [
-      "reconstruction/bscore/BSReadWriteLock.h",
       "reconstruction/skyrim/ai/combat/Setting.h",
       "reconstruction/skyrim_shared/conditions/TESCondition.h",
       "reconstruction/skyrim_shared/forms/BaseFormComponent.h",
@@ -234,8 +232,8 @@
   },
   "submitter": "redwatchwanderer",
   "symbol_map": {
-    "path": "reports/sse-steam-1-7-104/unit-symbols/da7c9e13536acf1439fdcc771bc64138803ef8ab8e79a6c318d13ebbae0ae241.json",
-    "sha256": "da7c9e13536acf1439fdcc771bc64138803ef8ab8e79a6c318d13ebbae0ae241"
+    "path": "reports/sse-steam-1-7-104/unit-symbols/6718f34a07df2271477f4fd66c6ac4452184617ce473e81df52f84c79353adc4.json",
+    "sha256": "6718f34a07df2271477f4fd66c6ac4452184617ce473e81df52f84c79353adc4"
   },
   "toolchain_pin": {
     "path": "tools/verifier/pinned.sha256",

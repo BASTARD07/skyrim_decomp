@@ -13,7 +13,7 @@
       "_CL_"
     ],
     "hosts": {
-      "mac-wine": {
+      "homelab-wine": {
         "command_flags": [
           "/nologo",
           "/c",
@@ -26,10 +26,11 @@
           "/Gy",
           "/showIncludes"
         ],
-        "object_sha256": "0a145cf78d226d8b627e7033bebe49655cb3318578a3eab588782ab4b8352139",
+        "object_sha256": "f74fc871830f88bdcbb03c52d094ec379d384b2b2e74d38144b5ecfdf222747f",
         "opened_equals_closure": true,
         "repository_files_opened": [
           "reconstruction/declarations/NiRefObject.h",
+          "reconstruction/gamebryo/nimain/NiPoint3_2dfa60.h",
           "reconstruction/skyrim/ai/combat/CombatObject.h",
           "reconstruction/skyrim/ai/combat/CombatPathT_8ea590.h",
           "reconstruction/skyrim/ai/combat/CombatPathingRequest.h",
@@ -42,18 +43,18 @@
     }
   },
   "ci_confirmation": {
-    "base_sha": "2fafac60deb08d1173266befd307e90a613288a7",
+    "base_sha": "b149019da843f28ae3be863ade4f5bec2cb62fac",
     "build_id": "sse-steam-1-7-104",
     "compiler_pins_sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf",
     "conclusion": "success",
     "event": "pull_request",
     "first_host": {
-      "host_id": "mac-wine",
+      "host_id": "homelab-wine",
       "loader": "wine",
-      "machine": "maintainer-mac",
-      "os": "macos"
+      "machine": "homelab-podman",
+      "os": "linux"
     },
-    "head_sha": "f6a77532e4f9ea5ef88ae82da7727a8dddca70d3",
+    "head_sha": "2feaaa2994fdce5fe158c79a17fac578e2b0716f",
     "host_id": "github-windows-native",
     "job": "hash",
     "kind": "pr-check-hash",
@@ -66,10 +67,10 @@
     "recipe_sha256": "923a7ef7ea6d9792a66669014f059f40af29e111b065f2ae6b0a6835d7f4e838",
     "result": "hash-match",
     "run_attempt": 1,
-    "run_id": 52655480752,
+    "run_id": 52894241581,
     "rva": "0x88bda0",
     "schema": 2,
-    "source_sha256": "c6c05722074c6725da1baa4868de98985f49708feed9e38722fdb597a3a7e9fe",
+    "source_sha256": "da38a20d87d29293ebfe1e61b63e71d6ae462143c83354e99a3f842f77c2de23",
     "status": "pass",
     "symbols": [
       "?LoadGame@?$CombatPathT_88bda0@V?$CombatPathRequestGeneric_88bda0@VCombatPathingGoalPolicyRetreat@@VCombatPathingSearchPolicyStandard@@@@VCombatPathDestinationNone@@@@UEAAXPEAVBGSLoadGameBuffer@@@Z"
@@ -98,14 +99,14 @@
   "reproduction": "Compile with the pinned recipe and compare with tools/verifier/attempt on a registered first host; the second host is the pr-check.yml hash job of the recorded run, which compiles the same source and checks the published target hashes.",
   "runs": [
     {
-      "compared_on": "mac-wine",
-      "compiled_on": "mac-wine",
+      "compared_on": "homelab-wine",
+      "compiled_on": "homelab-wine",
       "report": {
         "acceptance": "not-evaluated",
         "candidate": {
           "code_section_sha256": "70a6f9ee71577b7d477ff03af43540870fc4fe200a8fa43af6eaf5292e982c2f",
           "code_sections": 3,
-          "object_sha256": "0a145cf78d226d8b627e7033bebe49655cb3318578a3eab588782ab4b8352139"
+          "object_sha256": "f74fc871830f88bdcbb03c52d094ec379d384b2b2e74d38144b5ecfdf222747f"
         },
         "comparator": {
           "source_sha256": "6bf71d89b21ea1da2659302269501becec45984942f017f52a1b71d339d08e46",
@@ -185,7 +186,7 @@
         "result": "pass",
         "source": {
           "path": "reconstruction/unmapped/support/CombatPathT_88bda0.cpp",
-          "source_revision": "c6c05722074c6725da1baa4868de98985f49708feed9e38722fdb597a3a7e9fe"
+          "source_revision": "da38a20d87d29293ebfe1e61b63e71d6ae462143c83354e99a3f842f77c2de23"
         },
         "symbol_map_sha256": "4b249d49a29f2434497e6c7632d793fd5e79c09e3bfac751041b0a81a058cc69",
         "target": {
@@ -198,10 +199,11 @@
   ],
   "source": {
     "compiled": "reconstruction/unmapped/support/CombatPathT_88bda0.cpp",
-    "digest": "c6c05722074c6725da1baa4868de98985f49708feed9e38722fdb597a3a7e9fe",
+    "digest": "da38a20d87d29293ebfe1e61b63e71d6ae462143c83354e99a3f842f77c2de23",
     "digest_method": "tu-sha256-v2",
     "translation_unit": [
       "reconstruction/declarations/NiRefObject.h",
+      "reconstruction/gamebryo/nimain/NiPoint3_2dfa60.h",
       "reconstruction/skyrim/ai/combat/CombatObject.h",
       "reconstruction/skyrim/ai/combat/CombatPathT_8ea590.h",
       "reconstruction/skyrim/ai/combat/CombatPathingRequest.h",

@@ -26,7 +26,7 @@
           "/Gy",
           "/showIncludes"
         ],
-        "object_sha256": "2d329f4c96dca0bc9324b044fada05c9d0e3d471d051ac1af47705a75685be11",
+        "object_sha256": "02c4b2129e222ddc6921d214f3bdd049c652c8f5685b34ce2c0016a967c49956",
         "opened_equals_closure": true,
         "repository_files_opened": [
           "reconstruction/gamebryo/nimain/BSLODTriShape_f1b3b0.cpp",
@@ -37,7 +37,7 @@
     }
   },
   "ci_confirmation": {
-    "base_sha": "6767564fc67bb692d6e73acf6170b35be78eee99",
+    "base_sha": "b149019da843f28ae3be863ade4f5bec2cb62fac",
     "build_id": "sse-steam-1-7-104",
     "compiler_pins_sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf",
     "conclusion": "success",
@@ -48,7 +48,7 @@
       "machine": "homelab-podman",
       "os": "linux"
     },
-    "head_sha": "afa110ffdcf017b44d36022f4ef24a2366a4f7dc",
+    "head_sha": "6ce3afd16f3fcfe448e214bcf81700c04861be1c",
     "host_id": "github-windows-native",
     "job": "hash",
     "kind": "pr-check-hash",
@@ -61,10 +61,10 @@
     "recipe_sha256": "923a7ef7ea6d9792a66669014f059f40af29e111b065f2ae6b0a6835d7f4e838",
     "result": "hash-match",
     "run_attempt": 1,
-    "run_id": 52793033290,
+    "run_id": 52894404806,
     "rva": "0xf1b3b0",
     "schema": 2,
-    "source_sha256": "12e26ae78adced930e1af8fae35adbf490cb85d8d8c564a8e9dd2618bcf17f2c",
+    "source_sha256": "4a03c46fe919e1c1fcb2dca00982452bf73aa92e834f47d741f75a0ba7ec3f1b",
     "status": "pass",
     "symbols": [
       "?SaveBinary@BSLODTriShape@@UEAAXAEAVNiStream@@@Z"
@@ -100,7 +100,7 @@
         "candidate": {
           "code_section_sha256": "399512f63d2292800b9116bcd211f55838315645f9239e2a8d9dabd992ddb079",
           "code_sections": 1,
-          "object_sha256": "2d329f4c96dca0bc9324b044fada05c9d0e3d471d051ac1af47705a75685be11"
+          "object_sha256": "02c4b2129e222ddc6921d214f3bdd049c652c8f5685b34ce2c0016a967c49956"
         },
         "comparator": {
           "source_sha256": "6bf71d89b21ea1da2659302269501becec45984942f017f52a1b71d339d08e46",
@@ -163,7 +163,7 @@
         "result": "pass",
         "source": {
           "path": "reconstruction/gamebryo/nimain/BSLODTriShape_f1b3b0.cpp",
-          "source_revision": "12e26ae78adced930e1af8fae35adbf490cb85d8d8c564a8e9dd2618bcf17f2c"
+          "source_revision": "4a03c46fe919e1c1fcb2dca00982452bf73aa92e834f47d741f75a0ba7ec3f1b"
         },
         "symbol_map_sha256": "a6298a33bf6a75c20560069e38c022d7b689e5a87dc36acb6dad8c5f837313fe",
         "target": {
@@ -176,7 +176,7 @@
   ],
   "source": {
     "compiled": "reconstruction/gamebryo/nimain/BSLODTriShape_f1b3b0.cpp",
-    "digest": "12e26ae78adced930e1af8fae35adbf490cb85d8d8c564a8e9dd2618bcf17f2c",
+    "digest": "4a03c46fe919e1c1fcb2dca00982452bf73aa92e834f47d741f75a0ba7ec3f1b",
     "digest_method": "tu-sha256-v2",
     "translation_unit": [
       "reconstruction/gamebryo/nimain/BSLODTriShape_f1b3b0.cpp",

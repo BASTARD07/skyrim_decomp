@@ -60,6 +60,20 @@
       "best_code": {
         "kind": "none"
       }
+    },
+    {
+      "category": "eh-frame",
+      "tried": [
+        "about 10 forms of the removal"
+      ],
+      "still_differs": "exception states and registers",
+      "suspected_cause": "a node removal helper with more branches",
+      "model": "claude-code",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
     }
   ]
 }

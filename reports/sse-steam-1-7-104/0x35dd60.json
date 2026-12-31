@@ -26,7 +26,7 @@
           "/Gy",
           "/showIncludes"
         ],
-        "object_sha256": "37effe61eda5f0bd85fddd98e53e6fad096137457f5d4bc3b2435882020020db",
+        "object_sha256": "f6eb369decce1729e2b81d00e9583ca2df8264649784ab00a9ed96a3583e5821",
         "opened_equals_closure": true,
         "repository_files_opened": [
           "reconstruction/bscore/BSFixedString.h",
@@ -46,7 +46,7 @@
     }
   },
   "ci_confirmation": {
-    "base_sha": "6767564fc67bb692d6e73acf6170b35be78eee99",
+    "base_sha": "236e019c19d4646c359f1346e16616a1f1e1b700",
     "build_id": "sse-steam-1-7-104",
     "compiler_pins_sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf",
     "conclusion": "success",
@@ -57,7 +57,7 @@
       "machine": "homelab-podman",
       "os": "linux"
     },
-    "head_sha": "afa110ffdcf017b44d36022f4ef24a2366a4f7dc",
+    "head_sha": "0d61eb630aaac59bee1ad5e917446e3391ad9b19",
     "host_id": "github-windows-native",
     "job": "hash",
     "kind": "pr-check-hash",
@@ -70,10 +70,10 @@
     "recipe_sha256": "923a7ef7ea6d9792a66669014f059f40af29e111b065f2ae6b0a6835d7f4e838",
     "result": "hash-match",
     "run_attempt": 1,
-    "run_id": 52793033290,
+    "run_id": 52885960046,
     "rva": "0x35dd60",
     "schema": 2,
-    "source_sha256": "b752fd85a27f5f0c4f4e49578a5ff01f74238da3b83c5e1fbe6b5a28f00622b1",
+    "source_sha256": "a37f28ea3a4d56f16fdf4ef12e012453c503e17ba10f1d4eaefb11fb29a7ef22",
     "status": "pass",
     "symbols": [
       "?StopMagicShaderVisuals@GameFunctions@@SA_NPEBUSCRIPT_PARAMETER@@PEAVScriptData@@PEAVTESObjectREFR@@2PEAVScript@@PEAVScriptLocals@@AEANAEAI@Z"
@@ -109,7 +109,7 @@
         "candidate": {
           "code_section_sha256": "84ba0ef243c8090aa1df6470091acdd13c387118f8fd17b6f6089227dd8e74d7",
           "code_sections": 1,
-          "object_sha256": "37effe61eda5f0bd85fddd98e53e6fad096137457f5d4bc3b2435882020020db"
+          "object_sha256": "f6eb369decce1729e2b81d00e9583ca2df8264649784ab00a9ed96a3583e5821"
         },
         "comparator": {
           "source_sha256": "6bf71d89b21ea1da2659302269501becec45984942f017f52a1b71d339d08e46",
@@ -172,7 +172,7 @@
         "result": "pass",
         "source": {
           "path": "reconstruction/bsscript/GameFunctions_35dd60.cpp",
-          "source_revision": "b752fd85a27f5f0c4f4e49578a5ff01f74238da3b83c5e1fbe6b5a28f00622b1"
+          "source_revision": "a37f28ea3a4d56f16fdf4ef12e012453c503e17ba10f1d4eaefb11fb29a7ef22"
         },
         "symbol_map_sha256": "601e8903f9100207ceb09150c99bf48978fa33937f862133ae60ae5a4febf5a9",
         "target": {
@@ -185,7 +185,7 @@
   ],
   "source": {
     "compiled": "reconstruction/bsscript/GameFunctions_35dd60.cpp",
-    "digest": "b752fd85a27f5f0c4f4e49578a5ff01f74238da3b83c5e1fbe6b5a28f00622b1",
+    "digest": "a37f28ea3a4d56f16fdf4ef12e012453c503e17ba10f1d4eaefb11fb29a7ef22",
     "digest_method": "tu-sha256-v2",
     "translation_unit": [
       "reconstruction/bscore/BSFixedString.h",

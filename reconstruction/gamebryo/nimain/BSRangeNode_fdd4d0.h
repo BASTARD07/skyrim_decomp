@@ -4,7 +4,9 @@
 // BSRangeNode, BSRangeNode::LoadBinary: CRASHLOGGER_PDB(59818@2026.10.24)
 // NiNode: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // NiNode::LoadBinary, NiStream, a_stream: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// name, controllers, extra, extraDataSize, parent, parentIndex, collisionObject, local, world, previousWorld, worldBound, flags, userData, fadeAmount, lastUpdatedFrameCounter, children, NiTransform, rotate, translate, scale, NiBound, center, radius: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the members of NiObjectNET, NiAVObject and NiNode in the merged NiAVObject.h, kept in one class here
+// name, controllers, extra, extraDataSize, parent, parentIndex, collisionObject, local, world, previousWorld, worldBound, flags, userData, fadeAmount, lastUpdatedFrameCounter, children: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the members of NiObjectNET, NiAVObject and NiNode in the merged NiAVObject.h, kept in one class here
+// NiBound: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through gamebryo/nimain/NiPoint3_331c458.h
+// NiTransform: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through gamebryo/nimain/NiPoint3_331c458.h
 // lodMode, flags02, unk10A: CRASHLOGGER_PDB(59818@2026.10.24); as in the merged NiAVObject.h
 // maxExtraData, unk2C, unk3C, unk110, unk120, childrenSize: GUESS(low); as in the merged NiAVObject.h
 // Functionfdd820, unk128, unk129, first, last, a_index: GUESS(low); as in the merged BSRangeNode_fdd820.h
@@ -14,20 +16,9 @@
 #include "gamebryo/nimain/NiStreamValue.h"
 
 #include <cstddef>
+#include "NiPoint3_331c458.h"
 
-struct NiTransform
-{
-    float rotate[3][3];  // 00
-    float translate[3];  // 24
-    float scale;         // 30
-};
 static_assert(sizeof(NiTransform) == 0x34, "NiTransform size");
-
-struct NiBound
-{
-    float center[3];  // 00
-    float radius;     // 0C
-};
 
 class NiNode : public NiObject
 {

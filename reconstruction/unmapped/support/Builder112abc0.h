@@ -2,7 +2,7 @@
 // Code origin: original reconstruction from the pinned image.
 // SPDX-License-Identifier: CC0-1.0
 // Builder112abc0, Primitive112abc0, Source112abc0, Batch112abc0, Summary112abc0, Properties, Summarize: STANDIN GUESS(low); batches of equal-size records with an id and separate properties
-// id, unk04, items, count, unk00, unk10, minId, maxId, propertyCount, limits, source, a_item, a_values, a_batch, a_summary, item, remaining, low, high, values, n, i, Slot00, Slot01, Slot02, Slot03, Slot04, Slot05, Slot06, Slot07, Slot08: GUESS(low); bounds follow the unsigned comparisons
+// id, unk04, items, count, unk00, unk10, minId, maxId, propertyCount, lowest, highest, kMaxProperties, source, a_item, a_values, a_batch, a_summary, item, remaining, low, high, values, n, i, Slot00, Slot01, Slot02, Slot03, Slot04, Slot05, Slot06, Slot07, Slot08: GUESS(low); bounds follow the unsigned comparisons
 #pragma once
 
 #include <cstddef>
@@ -35,6 +35,9 @@ public:
     virtual int Properties(const Primitive112abc0& a_item, std::uint32_t* a_values);  // 09
 };
 
+// How many properties an item can have.
+constexpr int kMaxProperties = 1;
+
 struct Summary112abc0
 {
     std::uint32_t unk00[3];  // 00
@@ -43,7 +46,8 @@ struct Summary112abc0
     std::uint32_t minId;     // 28
     std::uint32_t maxId;     // 2C
     int propertyCount;       // 30
-    std::uint32_t limits[2]; // 34, consecutive lower and upper bounds
+    std::uint32_t lowest[kMaxProperties];   // 34
+    std::uint32_t highest[kMaxProperties];  // 38
 };
 
 class Builder112abc0
@@ -55,5 +59,5 @@ public:
     Source112abc0* source;    // 50
 };
 static_assert(sizeof(Primitive112abc0) == 0x14, "record size");
-static_assert(offsetof(Summary112abc0, limits) == 0x34, "property bounds");
+static_assert(offsetof(Summary112abc0, lowest) == 0x34, "lower property bounds");
 static_assert(offsetof(Builder112abc0, source) == 0x50, "property source");

@@ -26,11 +26,12 @@
           "/Gy",
           "/showIncludes"
         ],
-        "object_sha256": "0e43c027552110c502f8aed8f3c34622831245acc46ea6ddd66dbb42846357fb",
+        "object_sha256": "476c474eaf7766347119d26750ff9e3531d1b4edc8b05db986e0be3fe8fc3380",
         "opened_equals_closure": true,
         "repository_files_opened": [
           "reconstruction/bscore/BSReadWriteLock.h",
           "reconstruction/skyrim_shared/forms/BaseFormComponent.h",
+          "reconstruction/skyrim_shared/forms/ExtraDataList_1e1fd0.h",
           "reconstruction/skyrim_shared/forms/TESForm.h",
           "reconstruction/skyrim_shared/refs/GrenadeProjectile_7ebb30.cpp",
           "reconstruction/skyrim_shared/refs/GrenadeProjectile_7ebb30.h"
@@ -39,7 +40,7 @@
     }
   },
   "ci_confirmation": {
-    "base_sha": "e250996d84d361e7de7016a46e83f05b4f098891",
+    "base_sha": "ce3b07005028a8cee37dee159f386e8010b12f47",
     "build_id": "sse-steam-1-7-104",
     "compiler_pins_sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf",
     "conclusion": "success",
@@ -50,7 +51,7 @@
       "machine": "homelab-podman",
       "os": "linux"
     },
-    "head_sha": "d9c399fde34f86fd5e0e15ee60d8762a80468c57",
+    "head_sha": "455bf0fc6e28f8317d0ea070f04892d892bca0a4",
     "host_id": "github-windows-native",
     "job": "hash",
     "kind": "pr-check-hash",
@@ -63,10 +64,10 @@
     "recipe_sha256": "923a7ef7ea6d9792a66669014f059f40af29e111b065f2ae6b0a6835d7f4e838",
     "result": "hash-match",
     "run_attempt": 1,
-    "run_id": 52692447181,
+    "run_id": 52876103914,
     "rva": "0x7ebb30",
     "schema": 2,
-    "source_sha256": "f21320648f10d61843bb628aa4e8505a0a2fefb1088bc24e111cb48d08ea3c11",
+    "source_sha256": "542f14c99987c313a69c3d41ca10c39d0fd0f244c1f0a15c349617e9bc53936a",
     "status": "pass",
     "symbols": [
       "?Process3D@GrenadeProjectile@@QEAAXXZ"
@@ -101,7 +102,7 @@
         "candidate": {
           "code_section_sha256": "8087797631d7cfdc498bb058cd4b598ef0cf8969158a8280fc11a1b16878a6bc",
           "code_sections": 1,
-          "object_sha256": "0e43c027552110c502f8aed8f3c34622831245acc46ea6ddd66dbb42846357fb"
+          "object_sha256": "476c474eaf7766347119d26750ff9e3531d1b4edc8b05db986e0be3fe8fc3380"
         },
         "comparator": {
           "source_sha256": "6bf71d89b21ea1da2659302269501becec45984942f017f52a1b71d339d08e46",
@@ -164,7 +165,7 @@
         "result": "pass",
         "source": {
           "path": "reconstruction/skyrim_shared/refs/GrenadeProjectile_7ebb30.cpp",
-          "source_revision": "f21320648f10d61843bb628aa4e8505a0a2fefb1088bc24e111cb48d08ea3c11"
+          "source_revision": "542f14c99987c313a69c3d41ca10c39d0fd0f244c1f0a15c349617e9bc53936a"
         },
         "symbol_map_sha256": "10f7418f976a8f38d524b794b7e1e5e69f03e08c8a8a2ba222446f9c6f2b4f72",
         "target": {
@@ -177,11 +178,12 @@
   ],
   "source": {
     "compiled": "reconstruction/skyrim_shared/refs/GrenadeProjectile_7ebb30.cpp",
-    "digest": "f21320648f10d61843bb628aa4e8505a0a2fefb1088bc24e111cb48d08ea3c11",
+    "digest": "542f14c99987c313a69c3d41ca10c39d0fd0f244c1f0a15c349617e9bc53936a",
     "digest_method": "tu-sha256-v2",
     "translation_unit": [
       "reconstruction/bscore/BSReadWriteLock.h",
       "reconstruction/skyrim_shared/forms/BaseFormComponent.h",
+      "reconstruction/skyrim_shared/forms/ExtraDataList_1e1fd0.h",
       "reconstruction/skyrim_shared/forms/TESForm.h",
       "reconstruction/skyrim_shared/refs/GrenadeProjectile_7ebb30.cpp",
       "reconstruction/skyrim_shared/refs/GrenadeProjectile_7ebb30.h"

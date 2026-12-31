@@ -26,7 +26,7 @@
           "/Gy",
           "/showIncludes"
         ],
-        "object_sha256": "520db204ead53b3bd03e9fd543d4123018548dacaf329b9cafd5f9d3f98a9ca9",
+        "object_sha256": "0193a10b403cd85e6a9a88fd1055c26d4826d2cbcf4510223689848df96c2fd2",
         "opened_equals_closure": true,
         "repository_files_opened": [
           "reconstruction/gamebryo/niparticle/BSPSysRecycleBoundModifier_fbf140.cpp",
@@ -37,7 +37,7 @@
     }
   },
   "ci_confirmation": {
-    "base_sha": "bcbb28b5cd04f999444dc1418da99db53cf073b4",
+    "base_sha": "b149019da843f28ae3be863ade4f5bec2cb62fac",
     "build_id": "sse-steam-1-7-104",
     "compiler_pins_sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf",
     "conclusion": "success",
@@ -48,7 +48,7 @@
       "machine": "homelab-podman",
       "os": "linux"
     },
-    "head_sha": "a03ce76473cd1da025a5e78cd16321927c493edd",
+    "head_sha": "6ce3afd16f3fcfe448e214bcf81700c04861be1c",
     "host_id": "github-windows-native",
     "job": "hash",
     "kind": "pr-check-hash",
@@ -61,10 +61,10 @@
     "recipe_sha256": "82cadfcb4415b21c1f923d1c9f2f49e7a72cf49fbb5c4765d3fe6f78ad23c4a3",
     "result": "hash-match",
     "run_attempt": 1,
-    "run_id": 52792573659,
+    "run_id": 52894404806,
     "rva": "0xfbf140",
     "schema": 2,
-    "source_sha256": "3e033ddf166245a2d6194dcc192cf9be140fb601a420b1d645bcb944a2e9ce6c",
+    "source_sha256": "064769f224dec0c9ee7b15e7fcbf8b29220bc4463861d70698c1d0326b183f53",
     "status": "pass",
     "symbols": [
       "?IsEqual@BSPSysRecycleBoundModifier@@UEAA_NPEAVNiObject@@@Z"
@@ -99,7 +99,7 @@
         "candidate": {
           "code_section_sha256": "282eaa6e6cfb0f8fad9634e5c94ac5446a020f7e836de8c590d142aa5a6a7c17",
           "code_sections": 1,
-          "object_sha256": "520db204ead53b3bd03e9fd543d4123018548dacaf329b9cafd5f9d3f98a9ca9"
+          "object_sha256": "0193a10b403cd85e6a9a88fd1055c26d4826d2cbcf4510223689848df96c2fd2"
         },
         "comparator": {
           "source_sha256": "6bf71d89b21ea1da2659302269501becec45984942f017f52a1b71d339d08e46",
@@ -162,7 +162,7 @@
         "result": "pass",
         "source": {
           "path": "reconstruction/gamebryo/niparticle/BSPSysRecycleBoundModifier_fbf140.cpp",
-          "source_revision": "3e033ddf166245a2d6194dcc192cf9be140fb601a420b1d645bcb944a2e9ce6c"
+          "source_revision": "064769f224dec0c9ee7b15e7fcbf8b29220bc4463861d70698c1d0326b183f53"
         },
         "symbol_map_sha256": "c4099fe6fdb302ba5680510ccc67c86674d976cb47ea427580d9bdfc1a691f41",
         "target": {
@@ -175,7 +175,7 @@
   ],
   "source": {
     "compiled": "reconstruction/gamebryo/niparticle/BSPSysRecycleBoundModifier_fbf140.cpp",
-    "digest": "3e033ddf166245a2d6194dcc192cf9be140fb601a420b1d645bcb944a2e9ce6c",
+    "digest": "064769f224dec0c9ee7b15e7fcbf8b29220bc4463861d70698c1d0326b183f53",
     "digest_method": "tu-sha256-v2",
     "translation_unit": [
       "reconstruction/gamebryo/niparticle/BSPSysRecycleBoundModifier_fbf140.cpp",

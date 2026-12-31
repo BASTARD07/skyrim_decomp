@@ -13,7 +13,7 @@
       "_CL_"
     ],
     "hosts": {
-      "mac-wine": {
+      "homelab-wine": {
         "command_flags": [
           "/nologo",
           "/c",
@@ -27,11 +27,10 @@
           "/Ireconstruction",
           "/showIncludes"
         ],
-        "object_sha256": "6ad1e8f63833e5c47cef3efc6ede67b4a8ec21c1694241e242978f8ea08f5a11",
+        "object_sha256": "48637fc5422d93766b325d24f2e27ae8a6bb52d1de46696f13577f8959cad5d7",
         "opened_equals_closure": true,
         "repository_files_opened": [
           "reconstruction/bscore/BSFixedString.h",
-          "reconstruction/bscore/BSReadWriteLock.h",
           "reconstruction/bscore/BSTArray_ce0a20.h",
           "reconstruction/bscore/BSTHashMap_3d5c70.h",
           "reconstruction/bscore/BSTScatterTable.h",
@@ -48,18 +47,18 @@
     }
   },
   "ci_confirmation": {
-    "base_sha": "69bc63a41eadaaba0e47228c88dd039d4376e9ca",
+    "base_sha": "ce3b07005028a8cee37dee159f386e8010b12f47",
     "build_id": "sse-steam-1-7-104",
     "compiler_pins_sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf",
     "conclusion": "success",
     "event": "pull_request",
     "first_host": {
-      "host_id": "mac-wine",
+      "host_id": "homelab-wine",
       "loader": "wine",
-      "machine": "maintainer-mac",
-      "os": "macos"
+      "machine": "homelab-podman",
+      "os": "linux"
     },
-    "head_sha": "2163cbcd431e8d27f19a630a11a57d41c0b2469f",
+    "head_sha": "455bf0fc6e28f8317d0ea070f04892d892bca0a4",
     "host_id": "github-windows-native",
     "job": "hash",
     "kind": "pr-check-hash",
@@ -72,10 +71,10 @@
     "recipe_sha256": "b1119bb6d7e96bcd776dd4e4ac598fb74441d25e055ecd1c733a71482655bcfc",
     "result": "hash-match",
     "run_attempt": 1,
-    "run_id": 52825180293,
+    "run_id": 52876103914,
     "rva": "0x3da250",
     "schema": 2,
-    "source_sha256": "83f102d8e7434bb4c15a140f0abda7f988cbd410808c529bbea35419b6e83d42",
+    "source_sha256": "9f588e8fc17fce47fec92f5678d03e548484e2bd5e79e191b945d82c0ca5cb92",
     "status": "pass",
     "symbols": [
       "?CollectTopicsWithoutInfos@TESQuest@@QEAAXPEAV?$BSTArray@PEAVTESTopic@@VBSScrapArrayAllocator@@@@@Z"
@@ -104,14 +103,14 @@
   "reproduction": "Compile with the pinned recipe and compare with tools/verifier/attempt on a registered first host; the second host is the pr-check.yml hash job of the recorded run, which compiles the same source and checks the published target hashes.",
   "runs": [
     {
-      "compared_on": "mac-wine",
-      "compiled_on": "mac-wine",
+      "compared_on": "homelab-wine",
+      "compiled_on": "homelab-wine",
       "report": {
         "acceptance": "not-evaluated",
         "candidate": {
           "code_section_sha256": "58ff12959cf962f72f84d8feb826df8f4b9b4a1f0b608c29235d068ed9edea85",
           "code_sections": 2,
-          "object_sha256": "6ad1e8f63833e5c47cef3efc6ede67b4a8ec21c1694241e242978f8ea08f5a11"
+          "object_sha256": "48637fc5422d93766b325d24f2e27ae8a6bb52d1de46696f13577f8959cad5d7"
         },
         "comparator": {
           "source_sha256": "9d3c835aa1492d8cb67a8ae3cd953413c1063b91b2b3f4a3d457e94e41afc413",
@@ -189,7 +188,7 @@
         "result": "pass",
         "source": {
           "path": "reconstruction/skyrim_shared/quest/TESQuest_3da250.cpp",
-          "source_revision": "83f102d8e7434bb4c15a140f0abda7f988cbd410808c529bbea35419b6e83d42"
+          "source_revision": "9f588e8fc17fce47fec92f5678d03e548484e2bd5e79e191b945d82c0ca5cb92"
         },
         "symbol_map_sha256": "83babb37da47c7cbf2c05a9bc3d3f05aa1568f58c6fde47375bc7d26d7d21e30",
         "target": {
@@ -202,11 +201,10 @@
   ],
   "source": {
     "compiled": "reconstruction/skyrim_shared/quest/TESQuest_3da250.cpp",
-    "digest": "83f102d8e7434bb4c15a140f0abda7f988cbd410808c529bbea35419b6e83d42",
+    "digest": "9f588e8fc17fce47fec92f5678d03e548484e2bd5e79e191b945d82c0ca5cb92",
     "digest_method": "tu-sha256-v2",
     "translation_unit": [
       "reconstruction/bscore/BSFixedString.h",
-      "reconstruction/bscore/BSReadWriteLock.h",
       "reconstruction/bscore/BSTArray_ce0a20.h",
       "reconstruction/bscore/BSTHashMap_3d5c70.h",
       "reconstruction/bscore/BSTScatterTable.h",

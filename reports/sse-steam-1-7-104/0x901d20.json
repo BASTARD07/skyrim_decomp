@@ -13,7 +13,7 @@
       "_CL_"
     ],
     "hosts": {
-      "mac-wine": {
+      "homelab-wine": {
         "command_flags": [
           "/nologo",
           "/c",
@@ -27,7 +27,7 @@
           "/Ireconstruction",
           "/showIncludes"
         ],
-        "object_sha256": "06d9a96a80d97d5cd40a2636a6310e4eb30c906f4f25c6cf13da4a27a8399a27",
+        "object_sha256": "fc93f5dcaca6f2603b5866c2ed473529c7ce4efd9429d5e3987b7035e1684836",
         "opened_equals_closure": true,
         "repository_files_opened": [
           "reconstruction/bsscaleform/GMemoryHeap.h",
@@ -35,7 +35,9 @@
           "reconstruction/skyrim/interface/BarterMenu_901d20.h",
           "reconstruction/skyrim/interface/FreeFunction_9404e0.h",
           "reconstruction/skyrim/interface/IMenu_945050.h",
+          "reconstruction/skyrim_shared/forms/BaseFormComponent.h",
           "reconstruction/skyrim_shared/forms/Setting_692eb0.h",
+          "reconstruction/skyrim_shared/forms/TESForm.h",
           "reconstruction/skyrim_shared/refs/BSHandleRefObject.h",
           "reconstruction/skyrim_shared/refs/BSPointerHandleLookup.h"
         ]
@@ -43,18 +45,18 @@
     }
   },
   "ci_confirmation": {
-    "base_sha": "2e00e367d974cc0d6d9ca34496762344ce7d1f31",
+    "base_sha": "ce3b07005028a8cee37dee159f386e8010b12f47",
     "build_id": "sse-steam-1-7-104",
     "compiler_pins_sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf",
     "conclusion": "success",
     "event": "pull_request",
     "first_host": {
-      "host_id": "mac-wine",
+      "host_id": "homelab-wine",
       "loader": "wine",
-      "machine": "maintainer-mac",
-      "os": "macos"
+      "machine": "homelab-podman",
+      "os": "linux"
     },
-    "head_sha": "8e4382d86282c7752f444ae3622b0ed8eb8a8f42",
+    "head_sha": "455bf0fc6e28f8317d0ea070f04892d892bca0a4",
     "host_id": "github-windows-native",
     "job": "hash",
     "kind": "pr-check-hash",
@@ -67,10 +69,10 @@
     "recipe_sha256": "b1119bb6d7e96bcd776dd4e4ac598fb74441d25e055ecd1c733a71482655bcfc",
     "result": "hash-match",
     "run_attempt": 1,
-    "run_id": 52695935367,
+    "run_id": 52876103914,
     "rva": "0x901d20",
     "schema": 2,
-    "source_sha256": "3c257ae64cc00d0e842b2396bc66bcb3bef56ba67c1529531c580f1e8f9c6abd",
+    "source_sha256": "9c7863e5c786e2f257db1995e513f36795bcd18d2f0c6b1ac7ebd45ebb03462b",
     "status": "pass",
     "symbols": [
       "?Function901d20@BarterMenu@@QEAAXXZ"
@@ -99,14 +101,14 @@
   "reproduction": "Compile with the pinned recipe and compare with tools/verifier/attempt on a registered first host; the second host is the pr-check.yml hash job of the recorded run, which compiles the same source and checks the published target hashes.",
   "runs": [
     {
-      "compared_on": "mac-wine",
-      "compiled_on": "mac-wine",
+      "compared_on": "homelab-wine",
+      "compiled_on": "homelab-wine",
       "report": {
         "acceptance": "not-evaluated",
         "candidate": {
           "code_section_sha256": "1518219c4822fb5654f357941bdb0b02fa0a6dc1f63a445c2e75df9cbaf8fd19",
           "code_sections": 10,
-          "object_sha256": "06d9a96a80d97d5cd40a2636a6310e4eb30c906f4f25c6cf13da4a27a8399a27"
+          "object_sha256": "fc93f5dcaca6f2603b5866c2ed473529c7ce4efd9429d5e3987b7035e1684836"
         },
         "comparator": {
           "source_sha256": "6bf71d89b21ea1da2659302269501becec45984942f017f52a1b71d339d08e46",
@@ -226,7 +228,7 @@
         "result": "pass",
         "source": {
           "path": "reconstruction/skyrim/interface/BarterMenu_901d20.cpp",
-          "source_revision": "3c257ae64cc00d0e842b2396bc66bcb3bef56ba67c1529531c580f1e8f9c6abd"
+          "source_revision": "9c7863e5c786e2f257db1995e513f36795bcd18d2f0c6b1ac7ebd45ebb03462b"
         },
         "symbol_map_sha256": "197d7e77a1fb6a927fb0f68bacebfd89d867a3e5e9ca1180e109a833e31c5526",
         "target": {
@@ -239,7 +241,7 @@
   ],
   "source": {
     "compiled": "reconstruction/skyrim/interface/BarterMenu_901d20.cpp",
-    "digest": "3c257ae64cc00d0e842b2396bc66bcb3bef56ba67c1529531c580f1e8f9c6abd",
+    "digest": "9c7863e5c786e2f257db1995e513f36795bcd18d2f0c6b1ac7ebd45ebb03462b",
     "digest_method": "tu-sha256-v2",
     "translation_unit": [
       "reconstruction/bsscaleform/GMemoryHeap.h",
@@ -247,7 +249,9 @@
       "reconstruction/skyrim/interface/BarterMenu_901d20.h",
       "reconstruction/skyrim/interface/FreeFunction_9404e0.h",
       "reconstruction/skyrim/interface/IMenu_945050.h",
+      "reconstruction/skyrim_shared/forms/BaseFormComponent.h",
       "reconstruction/skyrim_shared/forms/Setting_692eb0.h",
+      "reconstruction/skyrim_shared/forms/TESForm.h",
       "reconstruction/skyrim_shared/refs/BSHandleRefObject.h",
       "reconstruction/skyrim_shared/refs/BSPointerHandleLookup.h"
     ]

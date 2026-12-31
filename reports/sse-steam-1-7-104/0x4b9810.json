@@ -13,7 +13,7 @@
       "_CL_"
     ],
     "hosts": {
-      "mac-wine": {
+      "homelab-wine": {
         "command_flags": [
           "/nologo",
           "/c",
@@ -26,10 +26,12 @@
           "/Gy",
           "/showIncludes"
         ],
-        "object_sha256": "9810859921b0baec288cab5fa8cbc011233b7d9924b648c9209510adb3e51b8c",
+        "object_sha256": "ff0a37fbd424ec232ddba21df7c45fddc0e90e74f38cf648f697e9eda1cc28f1",
         "opened_equals_closure": true,
         "repository_files_opened": [
           "reconstruction/bscore/BSTArray_ce0a20.h",
+          "reconstruction/skyrim_shared/forms/BaseFormComponent.h",
+          "reconstruction/skyrim_shared/forms/TESForm.h",
           "reconstruction/skyrim_shared/pathfinding/NavMesh_4b9810.cpp",
           "reconstruction/skyrim_shared/pathfinding/NavMesh_4b9810.h",
           "reconstruction/skyrim_shared/refs/BSHandleRefObject.h",
@@ -39,18 +41,18 @@
     }
   },
   "ci_confirmation": {
-    "base_sha": "69bc63a41eadaaba0e47228c88dd039d4376e9ca",
+    "base_sha": "ce3b07005028a8cee37dee159f386e8010b12f47",
     "build_id": "sse-steam-1-7-104",
     "compiler_pins_sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf",
     "conclusion": "success",
     "event": "pull_request",
     "first_host": {
-      "host_id": "mac-wine",
+      "host_id": "homelab-wine",
       "loader": "wine",
-      "machine": "maintainer-mac",
-      "os": "macos"
+      "machine": "homelab-podman",
+      "os": "linux"
     },
-    "head_sha": "2163cbcd431e8d27f19a630a11a57d41c0b2469f",
+    "head_sha": "455bf0fc6e28f8317d0ea070f04892d892bca0a4",
     "host_id": "github-windows-native",
     "job": "hash",
     "kind": "pr-check-hash",
@@ -63,10 +65,10 @@
     "recipe_sha256": "923a7ef7ea6d9792a66669014f059f40af29e111b065f2ae6b0a6835d7f4e838",
     "result": "hash-match",
     "run_attempt": 1,
-    "run_id": 52825180293,
+    "run_id": 52876103914,
     "rva": "0x4b9810",
     "schema": 2,
-    "source_sha256": "c1be7f6b2540962885efa565f9da193311a8431499c67806ebe2b914c8b7d569",
+    "source_sha256": "82e0c8db20e0b45812a8f91e1e7a98f191150b740dea760288c24c33aef86389",
     "status": "pass",
     "symbols": [
       "?DeleteDoorPortalFromArray@NavMesh@@QEAAXI@Z"
@@ -95,14 +97,14 @@
   "reproduction": "Compile with the pinned recipe and compare with tools/verifier/attempt on a registered first host; the second host is the pr-check.yml hash job of the recorded run, which compiles the same source and checks the published target hashes.",
   "runs": [
     {
-      "compared_on": "mac-wine",
-      "compiled_on": "mac-wine",
+      "compared_on": "homelab-wine",
+      "compiled_on": "homelab-wine",
       "report": {
         "acceptance": "not-evaluated",
         "candidate": {
           "code_section_sha256": "2afe438df24323a2ba643a0cfec83895a704b421a6903d70fcd74bd205d9e868",
           "code_sections": 5,
-          "object_sha256": "9810859921b0baec288cab5fa8cbc011233b7d9924b648c9209510adb3e51b8c"
+          "object_sha256": "ff0a37fbd424ec232ddba21df7c45fddc0e90e74f38cf648f697e9eda1cc28f1"
         },
         "comparator": {
           "source_sha256": "6bf71d89b21ea1da2659302269501becec45984942f017f52a1b71d339d08e46",
@@ -201,7 +203,7 @@
         "result": "pass",
         "source": {
           "path": "reconstruction/skyrim_shared/pathfinding/NavMesh_4b9810.cpp",
-          "source_revision": "c1be7f6b2540962885efa565f9da193311a8431499c67806ebe2b914c8b7d569"
+          "source_revision": "82e0c8db20e0b45812a8f91e1e7a98f191150b740dea760288c24c33aef86389"
         },
         "symbol_map_sha256": "9eee4354fc7c76f86d2ec111c4860b9efea5a6fb50010935ebcd05d83689e08b",
         "target": {
@@ -214,10 +216,12 @@
   ],
   "source": {
     "compiled": "reconstruction/skyrim_shared/pathfinding/NavMesh_4b9810.cpp",
-    "digest": "c1be7f6b2540962885efa565f9da193311a8431499c67806ebe2b914c8b7d569",
+    "digest": "82e0c8db20e0b45812a8f91e1e7a98f191150b740dea760288c24c33aef86389",
     "digest_method": "tu-sha256-v2",
     "translation_unit": [
       "reconstruction/bscore/BSTArray_ce0a20.h",
+      "reconstruction/skyrim_shared/forms/BaseFormComponent.h",
+      "reconstruction/skyrim_shared/forms/TESForm.h",
       "reconstruction/skyrim_shared/pathfinding/NavMesh_4b9810.cpp",
       "reconstruction/skyrim_shared/pathfinding/NavMesh_4b9810.h",
       "reconstruction/skyrim_shared/refs/BSHandleRefObject.h",

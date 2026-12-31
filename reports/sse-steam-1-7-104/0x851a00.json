@@ -13,7 +13,7 @@
       "_CL_"
     ],
     "hosts": {
-      "mac-wine": {
+      "homelab-wine": {
         "command_flags": [
           "/nologo",
           "/c",
@@ -27,11 +27,10 @@
           "/Ireconstruction",
           "/showIncludes"
         ],
-        "object_sha256": "1d566d237add8199b36e188104a4c41445647bda60c5c0953b9599a13d214c0e",
+        "object_sha256": "6f6a675818281ba135fad60669a50be5d6ca985276f2389eb14bbf9882998ea4",
         "opened_equals_closure": true,
         "repository_files_opened": [
           "reconstruction/bsaudio/ScriptedMusicState_5ea2e0.h",
-          "reconstruction/bscore/BSReadWriteLock.h",
           "reconstruction/declarations/BSTEventSink.h",
           "reconstruction/skyrim/ai/combat/CombatGroup_818ea0.h",
           "reconstruction/skyrim/ai/combat/Setting.h",
@@ -46,18 +45,18 @@
     }
   },
   "ci_confirmation": {
-    "base_sha": "a39ada285a8ef1de60891a8cb72bae4fa1aeb01a",
+    "base_sha": "ce3b07005028a8cee37dee159f386e8010b12f47",
     "build_id": "sse-steam-1-7-104",
     "compiler_pins_sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf",
     "conclusion": "success",
     "event": "pull_request",
     "first_host": {
-      "host_id": "mac-wine",
+      "host_id": "homelab-wine",
       "loader": "wine",
-      "machine": "maintainer-mac",
-      "os": "macos"
+      "machine": "homelab-podman",
+      "os": "linux"
     },
-    "head_sha": "4d9e87d843272f522c36670a4923518390653c04",
+    "head_sha": "455bf0fc6e28f8317d0ea070f04892d892bca0a4",
     "host_id": "github-windows-native",
     "job": "hash",
     "kind": "pr-check-hash",
@@ -70,10 +69,10 @@
     "recipe_sha256": "a6df3f3f1af44ec7ba9c6e181357718ee3fa4577d33abb58c3176ae33fd52d2c",
     "result": "hash-match",
     "run_attempt": 1,
-    "run_id": 52744438289,
+    "run_id": 52876103914,
     "rva": "0x851a00",
     "schema": 2,
-    "source_sha256": "06b741e1a5d21e66733b75028c292b42cbdf66e5c8c4529db5a9fcf154b33348",
+    "source_sha256": "02b0ae517ad8601f7c87e3f20909b1298c08c48ecd343cc1b02a9980ecbc4671",
     "status": "pass",
     "symbols": [
       "?Function851a00@@YAXPEAVCombatManager851a00@@_N@Z"
@@ -101,14 +100,14 @@
   "reproduction": "Compile with the pinned recipe and compare with tools/verifier/attempt on a registered first host; the second host is the pr-check.yml hash job of the recorded run, which compiles the same source and checks the published target hashes.",
   "runs": [
     {
-      "compared_on": "mac-wine",
-      "compiled_on": "mac-wine",
+      "compared_on": "homelab-wine",
+      "compiled_on": "homelab-wine",
       "report": {
         "acceptance": "not-evaluated",
         "candidate": {
           "code_section_sha256": "0e799245f913451f2d07397f2f134382129658b7f13c5b65f97adc5f46defbce",
           "code_sections": 1,
-          "object_sha256": "1d566d237add8199b36e188104a4c41445647bda60c5c0953b9599a13d214c0e"
+          "object_sha256": "6f6a675818281ba135fad60669a50be5d6ca985276f2389eb14bbf9882998ea4"
         },
         "comparator": {
           "source_sha256": "6bf71d89b21ea1da2659302269501becec45984942f017f52a1b71d339d08e46",
@@ -172,7 +171,7 @@
         "result": "pass",
         "source": {
           "path": "reconstruction/unmapped/support/FreeFunction_851a00.cpp",
-          "source_revision": "06b741e1a5d21e66733b75028c292b42cbdf66e5c8c4529db5a9fcf154b33348"
+          "source_revision": "02b0ae517ad8601f7c87e3f20909b1298c08c48ecd343cc1b02a9980ecbc4671"
         },
         "symbol_map_sha256": "fb7a9fc9d2edf7fc75a3c241e986b47f8cdc151ab7390cb1df738fd9181788d4",
         "target": {
@@ -185,11 +184,10 @@
   ],
   "source": {
     "compiled": "reconstruction/unmapped/support/FreeFunction_851a00.cpp",
-    "digest": "06b741e1a5d21e66733b75028c292b42cbdf66e5c8c4529db5a9fcf154b33348",
+    "digest": "02b0ae517ad8601f7c87e3f20909b1298c08c48ecd343cc1b02a9980ecbc4671",
     "digest_method": "tu-sha256-v2",
     "translation_unit": [
       "reconstruction/bsaudio/ScriptedMusicState_5ea2e0.h",
-      "reconstruction/bscore/BSReadWriteLock.h",
       "reconstruction/declarations/BSTEventSink.h",
       "reconstruction/skyrim/ai/combat/CombatGroup_818ea0.h",
       "reconstruction/skyrim/ai/combat/Setting.h",

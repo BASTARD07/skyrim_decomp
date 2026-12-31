@@ -26,23 +26,27 @@
           "/Gy",
           "/showIncludes"
         ],
-        "object_sha256": "65228cf3ceb9b5f3e28c0fb88004acb5b3baad73059436871c730a19022737c2",
+        "object_sha256": "c331fc08e42031ee1bde0303baf47feb4d8c0a3610d3129388e889d6f33756f7",
         "opened_equals_closure": true,
         "repository_files_opened": [
           "reconstruction/bscore/BSReadWriteLock.h",
-          "reconstruction/gamebryo/nimain/NiPoint3_2dfa60.h",
+          "reconstruction/bscore/BSTEventSink.h",
+          "reconstruction/gamebryo/nianimation/IAnimationGraphManagerHolder_194880.h",
+          "reconstruction/gamebryo/nimain/NiPoint3_f23b90.h",
           "reconstruction/skyrim_shared/forms/BaseFormComponent.h",
+          "reconstruction/skyrim_shared/forms/ExtraDataList_1e1fd0.h",
           "reconstruction/skyrim_shared/forms/TESForm.h",
           "reconstruction/skyrim_shared/pathfinding/PathingRequestFlyLand_4f7010.cpp",
           "reconstruction/skyrim_shared/pathfinding/PathingRequestFlyLand_4f7010.h",
           "reconstruction/skyrim_shared/refs/BSHandleRefObject.h",
-          "reconstruction/skyrim_shared/refs/BSPointerHandleLookup.h"
+          "reconstruction/skyrim_shared/refs/BSPointerHandleLookup.h",
+          "reconstruction/skyrim_shared/refs/TESObjectREFR_2e6f30.h"
         ]
       }
     }
   },
   "ci_confirmation": {
-    "base_sha": "2d0bb9b8be83ac03bd494b928ea8ba93c81e2803",
+    "base_sha": "5d307461573c7908ea5bbf95d146e558a07621a0",
     "build_id": "sse-steam-1-7-104",
     "compiler_pins_sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf",
     "conclusion": "success",
@@ -53,7 +57,7 @@
       "machine": "homelab-podman",
       "os": "linux"
     },
-    "head_sha": "a460dbad5d2873ebd91cf644880cf0727b6ce893",
+    "head_sha": "21da7de2eef41d440b150a78c11ac76da860cd86",
     "host_id": "github-windows-native",
     "job": "hash",
     "kind": "pr-check-hash",
@@ -66,10 +70,10 @@
     "recipe_sha256": "923a7ef7ea6d9792a66669014f059f40af29e111b065f2ae6b0a6835d7f4e838",
     "result": "hash-match",
     "run_attempt": 1,
-    "run_id": 52768857652,
+    "run_id": 52897243518,
     "rva": "0x4f7010",
     "schema": 2,
-    "source_sha256": "7a1f312af2ba47c589bc167d638fcdb51183c4b9263443cef36c392cafa83719",
+    "source_sha256": "686a7658df93c556c4f7f450d7087d45c18f966835ce2e9d545d8ce4b003a079",
     "status": "pass",
     "symbols": [
       "?Read@PathingRequestFlyLand@@UEAAXAEAVBSPathingStreamRead@@@Z"
@@ -105,7 +109,7 @@
         "candidate": {
           "code_section_sha256": "0dc35d15538bd45cae3d94ecda1047bb966273f8b0744328bca4de0d6f2c03c4",
           "code_sections": 1,
-          "object_sha256": "65228cf3ceb9b5f3e28c0fb88004acb5b3baad73059436871c730a19022737c2"
+          "object_sha256": "c331fc08e42031ee1bde0303baf47feb4d8c0a3610d3129388e889d6f33756f7"
         },
         "comparator": {
           "source_sha256": "6bf71d89b21ea1da2659302269501becec45984942f017f52a1b71d339d08e46",
@@ -168,7 +172,7 @@
         "result": "pass",
         "source": {
           "path": "reconstruction/skyrim_shared/pathfinding/PathingRequestFlyLand_4f7010.cpp",
-          "source_revision": "7a1f312af2ba47c589bc167d638fcdb51183c4b9263443cef36c392cafa83719"
+          "source_revision": "686a7658df93c556c4f7f450d7087d45c18f966835ce2e9d545d8ce4b003a079"
         },
         "symbol_map_sha256": "7d6e5b6772ba62d4073cf88cd565a28ecb46b47e108dc934da44cdf9d43cb15d",
         "target": {
@@ -181,17 +185,21 @@
   ],
   "source": {
     "compiled": "reconstruction/skyrim_shared/pathfinding/PathingRequestFlyLand_4f7010.cpp",
-    "digest": "7a1f312af2ba47c589bc167d638fcdb51183c4b9263443cef36c392cafa83719",
+    "digest": "686a7658df93c556c4f7f450d7087d45c18f966835ce2e9d545d8ce4b003a079",
     "digest_method": "tu-sha256-v2",
     "translation_unit": [
       "reconstruction/bscore/BSReadWriteLock.h",
-      "reconstruction/gamebryo/nimain/NiPoint3_2dfa60.h",
+      "reconstruction/bscore/BSTEventSink.h",
+      "reconstruction/gamebryo/nianimation/IAnimationGraphManagerHolder_194880.h",
+      "reconstruction/gamebryo/nimain/NiPoint3_f23b90.h",
       "reconstruction/skyrim_shared/forms/BaseFormComponent.h",
+      "reconstruction/skyrim_shared/forms/ExtraDataList_1e1fd0.h",
       "reconstruction/skyrim_shared/forms/TESForm.h",
       "reconstruction/skyrim_shared/pathfinding/PathingRequestFlyLand_4f7010.cpp",
       "reconstruction/skyrim_shared/pathfinding/PathingRequestFlyLand_4f7010.h",
       "reconstruction/skyrim_shared/refs/BSHandleRefObject.h",
-      "reconstruction/skyrim_shared/refs/BSPointerHandleLookup.h"
+      "reconstruction/skyrim_shared/refs/BSPointerHandleLookup.h",
+      "reconstruction/skyrim_shared/refs/TESObjectREFR_2e6f30.h"
     ]
   },
   "submitter": "unwit1",

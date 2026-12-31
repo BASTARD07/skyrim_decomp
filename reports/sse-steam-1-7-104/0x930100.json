@@ -26,10 +26,9 @@
           "/Gy",
           "/showIncludes"
         ],
-        "object_sha256": "79bec0787aa9932c583bbaf9c099d3617e44fe22b8a43aa1a58c4670fa875e3f",
+        "object_sha256": "563829c8ec529408e5cf53dc250c2d4baa71e43bc976300daf8b5107516e5e60",
         "opened_equals_closure": true,
         "repository_files_opened": [
-          "reconstruction/bscore/BSReadWriteLock.h",
           "reconstruction/bsscaleform/GMemoryHeap.h",
           "reconstruction/skyrim/interface/GiftMenu_930100.cpp",
           "reconstruction/skyrim/interface/GiftMenu_930100.h",
@@ -42,7 +41,7 @@
     }
   },
   "ci_confirmation": {
-    "base_sha": "e250996d84d361e7de7016a46e83f05b4f098891",
+    "base_sha": "ce3b07005028a8cee37dee159f386e8010b12f47",
     "build_id": "sse-steam-1-7-104",
     "compiler_pins_sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf",
     "conclusion": "success",
@@ -53,7 +52,7 @@
       "machine": "homelab-podman",
       "os": "linux"
     },
-    "head_sha": "d9c399fde34f86fd5e0e15ee60d8762a80468c57",
+    "head_sha": "455bf0fc6e28f8317d0ea070f04892d892bca0a4",
     "host_id": "github-windows-native",
     "job": "hash",
     "kind": "pr-check-hash",
@@ -66,10 +65,10 @@
     "recipe_sha256": "923a7ef7ea6d9792a66669014f059f40af29e111b065f2ae6b0a6835d7f4e838",
     "result": "hash-match",
     "run_attempt": 1,
-    "run_id": 52692447181,
+    "run_id": 52876103914,
     "rva": "0x930100",
     "schema": 2,
-    "source_sha256": "a1191f02fc603a4622e3003ae7a60b07c3e07a730e1b19cee1a4c9ca9c47c2d7",
+    "source_sha256": "c95f18c7c91f78acd1b4d5bcddf7f0d3e0cd78a6d868a2ece5f797889d64e7ff",
     "status": "pass",
     "symbols": [
       "?Function930100@GiftMenu@@QEAAXXZ"
@@ -105,7 +104,7 @@
         "candidate": {
           "code_section_sha256": "303448f9e506f9d13212536ec81c17f8e4ff21676f3bb276344913aeae30ed42",
           "code_sections": 7,
-          "object_sha256": "79bec0787aa9932c583bbaf9c099d3617e44fe22b8a43aa1a58c4670fa875e3f"
+          "object_sha256": "563829c8ec529408e5cf53dc250c2d4baa71e43bc976300daf8b5107516e5e60"
         },
         "comparator": {
           "source_sha256": "6bf71d89b21ea1da2659302269501becec45984942f017f52a1b71d339d08e46",
@@ -212,7 +211,7 @@
         "result": "pass",
         "source": {
           "path": "reconstruction/skyrim/interface/GiftMenu_930100.cpp",
-          "source_revision": "a1191f02fc603a4622e3003ae7a60b07c3e07a730e1b19cee1a4c9ca9c47c2d7"
+          "source_revision": "c95f18c7c91f78acd1b4d5bcddf7f0d3e0cd78a6d868a2ece5f797889d64e7ff"
         },
         "symbol_map_sha256": "97ed85e771fa802df43bb5fc3ee35563aba8d0d8560e1e7f341b2a5d18ee8886",
         "target": {
@@ -225,10 +224,9 @@
   ],
   "source": {
     "compiled": "reconstruction/skyrim/interface/GiftMenu_930100.cpp",
-    "digest": "a1191f02fc603a4622e3003ae7a60b07c3e07a730e1b19cee1a4c9ca9c47c2d7",
+    "digest": "c95f18c7c91f78acd1b4d5bcddf7f0d3e0cd78a6d868a2ece5f797889d64e7ff",
     "digest_method": "tu-sha256-v2",
     "translation_unit": [
-      "reconstruction/bscore/BSReadWriteLock.h",
       "reconstruction/bsscaleform/GMemoryHeap.h",
       "reconstruction/skyrim/interface/GiftMenu_930100.cpp",
       "reconstruction/skyrim/interface/GiftMenu_930100.h",

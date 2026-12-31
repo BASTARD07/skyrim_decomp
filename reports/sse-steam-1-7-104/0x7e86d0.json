@@ -13,7 +13,7 @@
       "_CL_"
     ],
     "hosts": {
-      "mac-wine": {
+      "homelab-wine": {
         "command_flags": [
           "/nologo",
           "/c",
@@ -26,11 +26,10 @@
           "/Gy",
           "/showIncludes"
         ],
-        "object_sha256": "b75537cf0c175c561cef79255c340dc3eb2f99623b0c88eb86edbc23dfb95dd3",
+        "object_sha256": "f5534c68f0c76c989c4463be062e36124eb9fa526422848d3e6cf0bc5ce4c69b",
         "opened_equals_closure": true,
         "repository_files_opened": [
           "reconstruction/bscore/AutoMemContext.h",
-          "reconstruction/bscore/BSReadWriteLock.h",
           "reconstruction/bscore/BSTArray_ce0a20.h",
           "reconstruction/bscore/MemoryManager.h",
           "reconstruction/contrib_explosion/Explosion_7e86d0.cpp",
@@ -44,18 +43,18 @@
     }
   },
   "ci_confirmation": {
-    "base_sha": "69bc63a41eadaaba0e47228c88dd039d4376e9ca",
+    "base_sha": "ce3b07005028a8cee37dee159f386e8010b12f47",
     "build_id": "sse-steam-1-7-104",
     "compiler_pins_sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf",
     "conclusion": "success",
     "event": "pull_request",
     "first_host": {
-      "host_id": "mac-wine",
+      "host_id": "homelab-wine",
       "loader": "wine",
-      "machine": "maintainer-mac",
-      "os": "macos"
+      "machine": "homelab-podman",
+      "os": "linux"
     },
-    "head_sha": "2163cbcd431e8d27f19a630a11a57d41c0b2469f",
+    "head_sha": "455bf0fc6e28f8317d0ea070f04892d892bca0a4",
     "host_id": "github-windows-native",
     "job": "hash",
     "kind": "pr-check-hash",
@@ -68,10 +67,10 @@
     "recipe_sha256": "82cadfcb4415b21c1f923d1c9f2f49e7a72cf49fbb5c4765d3fe6f78ad23c4a3",
     "result": "hash-match",
     "run_attempt": 1,
-    "run_id": 52825180293,
+    "run_id": 52876103914,
     "rva": "0x7e86d0",
     "schema": 2,
-    "source_sha256": "379a3efc9a25af7858aabaa571d49af1ecc1811e2923bb24306046e48456754f",
+    "source_sha256": "eb4629df433e306192610d723d7bcac8da6427089f5c5d02c05c03ee28749b76",
     "status": "pass",
     "symbols": [
       "?Function7e86d0@Explosion@@QEAAXPEAUDamageNodeData@@PEAVNiAVObject@@M@Z"
@@ -108,14 +107,14 @@
   "reproduction": "Compile with the pinned recipe and compare with tools/verifier/attempt on a registered first host; the second host is the pr-check.yml hash job of the recorded run, which compiles the same source and checks the published target hashes.",
   "runs": [
     {
-      "compared_on": "mac-wine",
-      "compiled_on": "mac-wine",
+      "compared_on": "homelab-wine",
+      "compiled_on": "homelab-wine",
       "report": {
         "acceptance": "not-evaluated",
         "candidate": {
           "code_section_sha256": "34e644482dc6fc8ea6bab24c734e7062563b09fabe1a6f4abf20cd5802a66598",
           "code_sections": 4,
-          "object_sha256": "b75537cf0c175c561cef79255c340dc3eb2f99623b0c88eb86edbc23dfb95dd3"
+          "object_sha256": "f5534c68f0c76c989c4463be062e36124eb9fa526422848d3e6cf0bc5ce4c69b"
         },
         "comparator": {
           "source_sha256": "6bf71d89b21ea1da2659302269501becec45984942f017f52a1b71d339d08e46",
@@ -212,7 +211,7 @@
         "result": "pass",
         "source": {
           "path": "reconstruction/contrib_explosion/Explosion_7e86d0.cpp",
-          "source_revision": "379a3efc9a25af7858aabaa571d49af1ecc1811e2923bb24306046e48456754f"
+          "source_revision": "eb4629df433e306192610d723d7bcac8da6427089f5c5d02c05c03ee28749b76"
         },
         "symbol_map_sha256": "1ddf11ec901121eac2fd7a7b76b7ddeb1f838b9373a6a93a56213d2e8ff72d77",
         "target": {
@@ -225,11 +224,10 @@
   ],
   "source": {
     "compiled": "reconstruction/contrib_explosion/Explosion_7e86d0.cpp",
-    "digest": "379a3efc9a25af7858aabaa571d49af1ecc1811e2923bb24306046e48456754f",
+    "digest": "eb4629df433e306192610d723d7bcac8da6427089f5c5d02c05c03ee28749b76",
     "digest_method": "tu-sha256-v2",
     "translation_unit": [
       "reconstruction/bscore/AutoMemContext.h",
-      "reconstruction/bscore/BSReadWriteLock.h",
       "reconstruction/bscore/BSTArray_ce0a20.h",
       "reconstruction/bscore/MemoryManager.h",
       "reconstruction/contrib_explosion/Explosion_7e86d0.cpp",

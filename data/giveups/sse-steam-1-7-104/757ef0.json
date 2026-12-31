@@ -36,6 +36,20 @@
       "best_code": {
         "kind": "none"
       }
+    },
+    {
+      "category": "control-flow",
+      "tried": [
+        "bit field, accessor, helpers and switch with both compilers"
+      ],
+      "still_differs": "the original keeps four compares of the posture, the draft folds them into one",
+      "suspected_cause": "unknown",
+      "model": "claude-sonnet-5-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
     }
   ]
 }

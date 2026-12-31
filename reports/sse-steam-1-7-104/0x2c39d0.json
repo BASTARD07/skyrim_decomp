@@ -26,15 +26,20 @@
           "/Gy",
           "/showIncludes"
         ],
-        "object_sha256": "5a494dbab18e729ade98cef5eaba3b3f8a3526147bea748a7be96b2ccb1cc9f8",
+        "object_sha256": "dd933acfb7114df522bb6c9c19978b1ad8ebccf04643685954b02460e174402e",
         "opened_equals_closure": true,
         "repository_files_opened": [
           "reconstruction/bscore/BSReadWriteLock.h",
           "reconstruction/bscore/BSScrapArray.h",
+          "reconstruction/bscore/BSTEventSink.h",
+          "reconstruction/gamebryo/nianimation/IAnimationGraphManagerHolder_194880.h",
+          "reconstruction/gamebryo/nimain/NiPoint3_f23b90.h",
           "reconstruction/gamebryo/nimain/NiPointer.h",
           "reconstruction/skyrim_shared/forms/BaseFormComponent.h",
+          "reconstruction/skyrim_shared/forms/ExtraDataList_1e1fd0.h",
           "reconstruction/skyrim_shared/forms/TESForm.h",
           "reconstruction/skyrim_shared/refs/BSHandleRefObject.h",
+          "reconstruction/skyrim_shared/refs/TESObjectREFR_2e6f30.h",
           "reconstruction/skyrim_shared/world/TESObjectCELL_2c39d0.cpp",
           "reconstruction/skyrim_shared/world/TESObjectCELL_2c39d0.h"
         ]
@@ -42,7 +47,7 @@
     }
   },
   "ci_confirmation": {
-    "base_sha": "e250996d84d361e7de7016a46e83f05b4f098891",
+    "base_sha": "5d307461573c7908ea5bbf95d146e558a07621a0",
     "build_id": "sse-steam-1-7-104",
     "compiler_pins_sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf",
     "conclusion": "success",
@@ -53,7 +58,7 @@
       "machine": "homelab-podman",
       "os": "linux"
     },
-    "head_sha": "d9c399fde34f86fd5e0e15ee60d8762a80468c57",
+    "head_sha": "21da7de2eef41d440b150a78c11ac76da860cd86",
     "host_id": "github-windows-native",
     "job": "hash",
     "kind": "pr-check-hash",
@@ -66,10 +71,10 @@
     "recipe_sha256": "923a7ef7ea6d9792a66669014f059f40af29e111b065f2ae6b0a6835d7f4e838",
     "result": "hash-match",
     "run_attempt": 1,
-    "run_id": 52692447181,
+    "run_id": 52897243518,
     "rva": "0x2c39d0",
     "schema": 2,
-    "source_sha256": "7659ffdb366cd56f95ceb5b2197ba87d8779d2dce85eae47c32c9f31d715aa51",
+    "source_sha256": "3e6c6b8f30eb2b58f8872cec287759cb330cc6f8a30dfbb80c805da78ff08c6e",
     "status": "pass",
     "symbols": [
       "?SetWorldSpace@TESObjectCELL@@QEAAXPEAVTESWorldSpace@@@Z"
@@ -105,7 +110,7 @@
         "candidate": {
           "code_section_sha256": "b2ca66b212407074ab6e68a86535ce93a748fb0b3ba0b0eafe5feaa89b291448",
           "code_sections": 4,
-          "object_sha256": "5a494dbab18e729ade98cef5eaba3b3f8a3526147bea748a7be96b2ccb1cc9f8"
+          "object_sha256": "dd933acfb7114df522bb6c9c19978b1ad8ebccf04643685954b02460e174402e"
         },
         "comparator": {
           "source_sha256": "6bf71d89b21ea1da2659302269501becec45984942f017f52a1b71d339d08e46",
@@ -200,7 +205,7 @@
         "result": "pass",
         "source": {
           "path": "reconstruction/skyrim_shared/world/TESObjectCELL_2c39d0.cpp",
-          "source_revision": "7659ffdb366cd56f95ceb5b2197ba87d8779d2dce85eae47c32c9f31d715aa51"
+          "source_revision": "3e6c6b8f30eb2b58f8872cec287759cb330cc6f8a30dfbb80c805da78ff08c6e"
         },
         "symbol_map_sha256": "1c7559be4d96115134ebb508b3ef959fa71ff6976e30f6aaacc37320fd8063be",
         "target": {
@@ -213,15 +218,20 @@
   ],
   "source": {
     "compiled": "reconstruction/skyrim_shared/world/TESObjectCELL_2c39d0.cpp",
-    "digest": "7659ffdb366cd56f95ceb5b2197ba87d8779d2dce85eae47c32c9f31d715aa51",
+    "digest": "3e6c6b8f30eb2b58f8872cec287759cb330cc6f8a30dfbb80c805da78ff08c6e",
     "digest_method": "tu-sha256-v2",
     "translation_unit": [
       "reconstruction/bscore/BSReadWriteLock.h",
       "reconstruction/bscore/BSScrapArray.h",
+      "reconstruction/bscore/BSTEventSink.h",
+      "reconstruction/gamebryo/nianimation/IAnimationGraphManagerHolder_194880.h",
+      "reconstruction/gamebryo/nimain/NiPoint3_f23b90.h",
       "reconstruction/gamebryo/nimain/NiPointer.h",
       "reconstruction/skyrim_shared/forms/BaseFormComponent.h",
+      "reconstruction/skyrim_shared/forms/ExtraDataList_1e1fd0.h",
       "reconstruction/skyrim_shared/forms/TESForm.h",
       "reconstruction/skyrim_shared/refs/BSHandleRefObject.h",
+      "reconstruction/skyrim_shared/refs/TESObjectREFR_2e6f30.h",
       "reconstruction/skyrim_shared/world/TESObjectCELL_2c39d0.cpp",
       "reconstruction/skyrim_shared/world/TESObjectCELL_2c39d0.h"
     ]

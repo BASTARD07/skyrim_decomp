@@ -27,25 +27,30 @@
           "/Ireconstruction",
           "/showIncludes"
         ],
-        "object_sha256": "95f2a541c87558c472528c8a8c48e2aa05d3e52559cf6346a6280ce7743927e1",
+        "object_sha256": "87e95fd8ff2c75b76e6c31bbd568393812ea38870961993f25a655272fb2451c",
         "opened_equals_closure": true,
         "repository_files_opened": [
           "reconstruction/bscore/AutoMemContext.h",
           "reconstruction/bscore/BSReadWriteLock.h",
-          "reconstruction/gamebryo/nimain/NiPoint3_2dfa60.h",
+          "reconstruction/bscore/BSTEventSink.h",
+          "reconstruction/gamebryo/nianimation/IAnimationGraphManagerHolder_194880.h",
+          "reconstruction/gamebryo/nimain/NiPoint3_f23b90.h",
           "reconstruction/generated/crashlogger_pdb/types/BSIntrusiveRefCounted.h",
           "reconstruction/generated/crashlogger_pdb/types/BSPathingCell.h",
           "reconstruction/skyrim_shared/forms/BaseFormComponent.h",
+          "reconstruction/skyrim_shared/forms/ExtraDataList_1e1fd0.h",
           "reconstruction/skyrim_shared/forms/TESForm.h",
           "reconstruction/skyrim_shared/pathfinding/PathingCell.h",
           "reconstruction/skyrim_shared/pathfinding/Pathing_4dae30.cpp",
-          "reconstruction/skyrim_shared/pathfinding/Pathing_4dae30.h"
+          "reconstruction/skyrim_shared/pathfinding/Pathing_4dae30.h",
+          "reconstruction/skyrim_shared/refs/BSHandleRefObject.h",
+          "reconstruction/skyrim_shared/refs/TESObjectREFR_2e6f30.h"
         ]
       }
     }
   },
   "ci_confirmation": {
-    "base_sha": "2d0bb9b8be83ac03bd494b928ea8ba93c81e2803",
+    "base_sha": "5d307461573c7908ea5bbf95d146e558a07621a0",
     "build_id": "sse-steam-1-7-104",
     "compiler_pins_sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf",
     "conclusion": "success",
@@ -56,7 +61,7 @@
       "machine": "homelab-podman",
       "os": "linux"
     },
-    "head_sha": "a460dbad5d2873ebd91cf644880cf0727b6ce893",
+    "head_sha": "21da7de2eef41d440b150a78c11ac76da860cd86",
     "host_id": "github-windows-native",
     "job": "hash",
     "kind": "pr-check-hash",
@@ -69,10 +74,10 @@
     "recipe_sha256": "b1119bb6d7e96bcd776dd4e4ac598fb74441d25e055ecd1c733a71482655bcfc",
     "result": "hash-match",
     "run_attempt": 1,
-    "run_id": 52768857652,
+    "run_id": 52897243518,
     "rva": "0x4dae30",
     "schema": 2,
-    "source_sha256": "583d24b8cc37182808ecc46c02f2da2216e6e02954c299f49080f58759f9d27f",
+    "source_sha256": "82bd51629bef91c1dd0fd3a0b69e7b1024a62e2af150f870d56792d364b50186",
     "status": "pass",
     "symbols": [
       "?Function4dae30@Pathing@@QEAA_NPEBVTESObjectREFR@@AEAV?$BSTSmartPointer@UBSPathingCell@@@@@Z"
@@ -88,9 +93,16 @@
     "unit": "reconstruction/skyrim_shared/pathfinding/Pathing_4dae30.cpp",
     "workflow": ".github/workflows/pr-check.yml"
   },
-  "drafter_model": "claude-opus-5-6",
   "function_id": "sse-steam-1-7-104-0x4dae30",
   "match_record_schema": 2,
+  "matchers": [
+    {
+      "handle": "awarebayes"
+    },
+    {
+      "handle": "bastard07"
+    }
+  ],
   "notes": [
     "Second host: the pr-check hash job (target-hash commitments, no game bytes in CI); the first host's comparator report is verbatim."
   ],
@@ -106,9 +118,9 @@
       "report": {
         "acceptance": "not-evaluated",
         "candidate": {
-          "code_section_sha256": "293e6437ff6b754e906ac61a3a2b56a51f99c6ffefbd1c7533e0c43289d266a2",
+          "code_section_sha256": "afa2342d9702c980048a7fa3d90cd6b53502bbea3e598fdc7a4689e2400ccc4a",
           "code_sections": 2,
-          "object_sha256": "95f2a541c87558c472528c8a8c48e2aa05d3e52559cf6346a6280ce7743927e1"
+          "object_sha256": "87e95fd8ff2c75b76e6c31bbd568393812ea38870961993f25a655272fb2451c"
         },
         "comparator": {
           "source_sha256": "6bf71d89b21ea1da2659302269501becec45984942f017f52a1b71d339d08e46",
@@ -186,9 +198,9 @@
         "result": "pass",
         "source": {
           "path": "reconstruction/skyrim_shared/pathfinding/Pathing_4dae30.cpp",
-          "source_revision": "583d24b8cc37182808ecc46c02f2da2216e6e02954c299f49080f58759f9d27f"
+          "source_revision": "82bd51629bef91c1dd0fd3a0b69e7b1024a62e2af150f870d56792d364b50186"
         },
-        "symbol_map_sha256": "75b51a5eee20fc4ab36f0fab85dd8cb5c9f131accac3303b593e72695c6be6dc",
+        "symbol_map_sha256": "b2310f1ea6adc33f2ae9466fe719bbd5c2938a33a62f29dafdab0b53d7f6c9d2",
         "target": {
           "expected_image_sha256": "846efccf0c1374d71f892907f46549560f2fcb0a75cb87a3eed438baa0f1402f",
           "image_sha256": "846efccf0c1374d71f892907f46549560f2fcb0a75cb87a3eed438baa0f1402f"
@@ -199,25 +211,30 @@
   ],
   "source": {
     "compiled": "reconstruction/skyrim_shared/pathfinding/Pathing_4dae30.cpp",
-    "digest": "583d24b8cc37182808ecc46c02f2da2216e6e02954c299f49080f58759f9d27f",
+    "digest": "82bd51629bef91c1dd0fd3a0b69e7b1024a62e2af150f870d56792d364b50186",
     "digest_method": "tu-sha256-v2",
     "translation_unit": [
       "reconstruction/bscore/AutoMemContext.h",
       "reconstruction/bscore/BSReadWriteLock.h",
-      "reconstruction/gamebryo/nimain/NiPoint3_2dfa60.h",
+      "reconstruction/bscore/BSTEventSink.h",
+      "reconstruction/gamebryo/nianimation/IAnimationGraphManagerHolder_194880.h",
+      "reconstruction/gamebryo/nimain/NiPoint3_f23b90.h",
       "reconstruction/generated/crashlogger_pdb/types/BSIntrusiveRefCounted.h",
       "reconstruction/generated/crashlogger_pdb/types/BSPathingCell.h",
       "reconstruction/skyrim_shared/forms/BaseFormComponent.h",
+      "reconstruction/skyrim_shared/forms/ExtraDataList_1e1fd0.h",
       "reconstruction/skyrim_shared/forms/TESForm.h",
       "reconstruction/skyrim_shared/pathfinding/PathingCell.h",
       "reconstruction/skyrim_shared/pathfinding/Pathing_4dae30.cpp",
-      "reconstruction/skyrim_shared/pathfinding/Pathing_4dae30.h"
+      "reconstruction/skyrim_shared/pathfinding/Pathing_4dae30.h",
+      "reconstruction/skyrim_shared/refs/BSHandleRefObject.h",
+      "reconstruction/skyrim_shared/refs/TESObjectREFR_2e6f30.h"
     ]
   },
-  "submitter": "bastard07",
+  "submitter": "awarebayes",
   "symbol_map": {
-    "path": "reports/sse-steam-1-7-104/unit-symbols/75b51a5eee20fc4ab36f0fab85dd8cb5c9f131accac3303b593e72695c6be6dc.json",
-    "sha256": "75b51a5eee20fc4ab36f0fab85dd8cb5c9f131accac3303b593e72695c6be6dc"
+    "path": "reports/sse-steam-1-7-104/unit-symbols/b2310f1ea6adc33f2ae9466fe719bbd5c2938a33a62f29dafdab0b53d7f6c9d2.json",
+    "sha256": "b2310f1ea6adc33f2ae9466fe719bbd5c2938a33a62f29dafdab0b53d7f6c9d2"
   },
   "toolchain_pin": {
     "path": "tools/verifier/pinned.sha256",

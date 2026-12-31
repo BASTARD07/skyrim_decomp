@@ -13,7 +13,7 @@
       "_CL_"
     ],
     "hosts": {
-      "mac-wine": {
+      "homelab-wine": {
         "command_flags": [
           "/nologo",
           "/c",
@@ -28,10 +28,11 @@
           "reconstruction",
           "/showIncludes"
         ],
-        "object_sha256": "3e1e495b4536e94c6352a4f8a73ed4a5b00e87a7dcf3467b31b1828bd07d69a1",
+        "object_sha256": "e100d4513f212bce91a88ef8c4a4466211b1a0c69ef5d1988ef53dbe8284015e",
         "opened_equals_closure": true,
         "repository_files_opened": [
           "reconstruction/bscore/MemoryManager.h",
+          "reconstruction/gamebryo/nimain/NiPoint3_2dfa60.h",
           "reconstruction/generated/crashlogger_pdb/types/BSTArray_RE__CombatBehaviorThread_9313f61b.h",
           "reconstruction/generated/crashlogger_pdb/types/BSTScatterTableHeapAllocator_24_8_48f7e594.h",
           "reconstruction/generated/crashlogger_pdb/types/BSTScatterTableStandardParent.h",
@@ -48,18 +49,18 @@
     }
   },
   "ci_confirmation": {
-    "base_sha": "2fafac60deb08d1173266befd307e90a613288a7",
+    "base_sha": "b149019da843f28ae3be863ade4f5bec2cb62fac",
     "build_id": "sse-steam-1-7-104",
     "compiler_pins_sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf",
     "conclusion": "success",
     "event": "pull_request",
     "first_host": {
-      "host_id": "mac-wine",
+      "host_id": "homelab-wine",
       "loader": "wine",
-      "machine": "maintainer-mac",
-      "os": "macos"
+      "machine": "homelab-podman",
+      "os": "linux"
     },
-    "head_sha": "f6a77532e4f9ea5ef88ae82da7727a8dddca70d3",
+    "head_sha": "2feaaa2994fdce5fe158c79a17fac578e2b0716f",
     "host_id": "github-windows-native",
     "job": "hash",
     "kind": "pr-check-hash",
@@ -72,10 +73,10 @@
     "recipe_sha256": "1698d9007b615136ca0b49cc9429352698c68e3ff6b29a322f01b867d3d843d2",
     "result": "hash-match",
     "run_attempt": 1,
-    "run_id": 52655480752,
+    "run_id": 52894241581,
     "rva": "0x55dfa0",
     "schema": 2,
-    "source_sha256": "2fb1069d56e3a8533e87c81cd0eee645ba49326c2ed5bcb4beca119fa75ceab8",
+    "source_sha256": "ea0d83f13f2acd256cddd005b55720805bc2ad50808dbb019fbb70e3c80a3244",
     "status": "pass",
     "symbols": [
       "?Enter@CombatBehaviorRangedAttack@@QEAAXXZ"
@@ -104,14 +105,14 @@
   "reproduction": "Compile with the pinned recipe and compare with tools/verifier/attempt on a registered first host; the second host is the pr-check.yml hash job of the recorded run, which compiles the same source and checks the published target hashes.",
   "runs": [
     {
-      "compared_on": "mac-wine",
-      "compiled_on": "mac-wine",
+      "compared_on": "homelab-wine",
+      "compiled_on": "homelab-wine",
       "report": {
         "acceptance": "not-evaluated",
         "candidate": {
           "code_section_sha256": "dbf206afa86818b97c2004c9c53e74ffbfbe9c83978e071b249e0af744a28361",
           "code_sections": 7,
-          "object_sha256": "3e1e495b4536e94c6352a4f8a73ed4a5b00e87a7dcf3467b31b1828bd07d69a1"
+          "object_sha256": "e100d4513f212bce91a88ef8c4a4466211b1a0c69ef5d1988ef53dbe8284015e"
         },
         "comparator": {
           "source_sha256": "6bf71d89b21ea1da2659302269501becec45984942f017f52a1b71d339d08e46",
@@ -221,7 +222,7 @@
         "result": "pass",
         "source": {
           "path": "reconstruction/skyrim/ai/combat/CombatBehaviorRangedAttack_55dfa0.cpp",
-          "source_revision": "2fb1069d56e3a8533e87c81cd0eee645ba49326c2ed5bcb4beca119fa75ceab8"
+          "source_revision": "ea0d83f13f2acd256cddd005b55720805bc2ad50808dbb019fbb70e3c80a3244"
         },
         "symbol_map_sha256": "a213f496b4fd75da45e54f5eac5d835616b274c588f59c1432f6b6c1ee551f63",
         "target": {
@@ -234,10 +235,11 @@
   ],
   "source": {
     "compiled": "reconstruction/skyrim/ai/combat/CombatBehaviorRangedAttack_55dfa0.cpp",
-    "digest": "2fb1069d56e3a8533e87c81cd0eee645ba49326c2ed5bcb4beca119fa75ceab8",
+    "digest": "ea0d83f13f2acd256cddd005b55720805bc2ad50808dbb019fbb70e3c80a3244",
     "digest_method": "tu-sha256-v2",
     "translation_unit": [
       "reconstruction/bscore/MemoryManager.h",
+      "reconstruction/gamebryo/nimain/NiPoint3_2dfa60.h",
       "reconstruction/generated/crashlogger_pdb/types/BSTArray_RE__CombatBehaviorThread_9313f61b.h",
       "reconstruction/generated/crashlogger_pdb/types/BSTScatterTableHeapAllocator_24_8_48f7e594.h",
       "reconstruction/generated/crashlogger_pdb/types/BSTScatterTableStandardParent.h",

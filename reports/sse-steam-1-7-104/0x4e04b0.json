@@ -26,10 +26,12 @@
           "/Gy",
           "/showIncludes"
         ],
-        "object_sha256": "7b655d2b7512fdcf09a6dfe251c37ee8ddef290e7522cff6b52d2440ec54729f",
+        "object_sha256": "b4779c227843c2efb0a712b644f9281d81c941a80e1c829d5a5fb6a17d1d6d77",
         "opened_equals_closure": true,
         "repository_files_opened": [
           "reconstruction/bscore/BSSpinLock.h",
+          "reconstruction/skyrim_shared/forms/BaseFormComponent.h",
+          "reconstruction/skyrim_shared/forms/TESForm.h",
           "reconstruction/skyrim_shared/pathfinding/PathingCell_4e04b0.cpp",
           "reconstruction/skyrim_shared/pathfinding/PathingCell_4e04b0.h"
         ]
@@ -37,7 +39,7 @@
     }
   },
   "ci_confirmation": {
-    "base_sha": "20264a2da2bafde0d44498ebeb2b21b93f5dfd6a",
+    "base_sha": "ce3b07005028a8cee37dee159f386e8010b12f47",
     "build_id": "sse-steam-1-7-104",
     "compiler_pins_sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf",
     "conclusion": "success",
@@ -48,7 +50,7 @@
       "machine": "homelab-podman",
       "os": "linux"
     },
-    "head_sha": "3a35f3d8da4bc36f8f1a307b0a0196a5cef4d48c",
+    "head_sha": "455bf0fc6e28f8317d0ea070f04892d892bca0a4",
     "host_id": "github-windows-native",
     "job": "hash",
     "kind": "pr-check-hash",
@@ -61,10 +63,10 @@
     "recipe_sha256": "923a7ef7ea6d9792a66669014f059f40af29e111b065f2ae6b0a6835d7f4e838",
     "result": "hash-match",
     "run_attempt": 1,
-    "run_id": 52750139714,
+    "run_id": 52876103914,
     "rva": "0x4e04b0",
     "schema": 2,
-    "source_sha256": "4088a61e006e2d0b22f9ad9d9a2256c7919fec6f4adba6b0b686c0c7db42e632",
+    "source_sha256": "6689d8ddd931a2b19f7bbe22d669cf6a0d653dca54ebef7b2603a2247ee7a719",
     "status": "pass",
     "symbols": [
       "?IsAttached@PathingCell@@QEAA_NXZ"
@@ -99,7 +101,7 @@
         "candidate": {
           "code_section_sha256": "249521a215f60d2f5e5299e5b8c328097e25976bb9a33f59856ffaa4133e82e2",
           "code_sections": 1,
-          "object_sha256": "7b655d2b7512fdcf09a6dfe251c37ee8ddef290e7522cff6b52d2440ec54729f"
+          "object_sha256": "b4779c227843c2efb0a712b644f9281d81c941a80e1c829d5a5fb6a17d1d6d77"
         },
         "comparator": {
           "source_sha256": "6bf71d89b21ea1da2659302269501becec45984942f017f52a1b71d339d08e46",
@@ -162,7 +164,7 @@
         "result": "pass",
         "source": {
           "path": "reconstruction/skyrim_shared/pathfinding/PathingCell_4e04b0.cpp",
-          "source_revision": "4088a61e006e2d0b22f9ad9d9a2256c7919fec6f4adba6b0b686c0c7db42e632"
+          "source_revision": "6689d8ddd931a2b19f7bbe22d669cf6a0d653dca54ebef7b2603a2247ee7a719"
         },
         "symbol_map_sha256": "8dd6c9171f6d4d4081e6e243b3a9d4026538aa8d66972288b5ee8a1e6f7baae5",
         "target": {
@@ -175,10 +177,12 @@
   ],
   "source": {
     "compiled": "reconstruction/skyrim_shared/pathfinding/PathingCell_4e04b0.cpp",
-    "digest": "4088a61e006e2d0b22f9ad9d9a2256c7919fec6f4adba6b0b686c0c7db42e632",
+    "digest": "6689d8ddd931a2b19f7bbe22d669cf6a0d653dca54ebef7b2603a2247ee7a719",
     "digest_method": "tu-sha256-v2",
     "translation_unit": [
       "reconstruction/bscore/BSSpinLock.h",
+      "reconstruction/skyrim_shared/forms/BaseFormComponent.h",
+      "reconstruction/skyrim_shared/forms/TESForm.h",
       "reconstruction/skyrim_shared/pathfinding/PathingCell_4e04b0.cpp",
       "reconstruction/skyrim_shared/pathfinding/PathingCell_4e04b0.h"
     ]

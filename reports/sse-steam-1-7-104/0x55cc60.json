@@ -13,7 +13,7 @@
       "_CL_"
     ],
     "hosts": {
-      "mac-wine": {
+      "homelab-wine": {
         "command_flags": [
           "/nologo",
           "/c",
@@ -26,32 +26,43 @@
           "/Gy",
           "/showIncludes"
         ],
-        "object_sha256": "8c9ddfa3d503c20d56b79ecfeb622ec50bc9c91c6c206bcda371baa61b520dde",
+        "object_sha256": "87bb43e737d0ed95531eb8342b6b2f20b62b6ae23923029be8182f33a3af3db3",
         "opened_equals_closure": true,
         "repository_files_opened": [
+          "reconstruction/bscore/BSReadWriteLock.h",
+          "reconstruction/bscore/BSTEventSink.h",
+          "reconstruction/gamebryo/nianimation/IAnimationGraphManagerHolder_194880.h",
+          "reconstruction/gamebryo/nimain/NiPoint3_f23b90.h",
+          "reconstruction/skyrim/ai/movement/IMovementState_122cb80.h",
           "reconstruction/skyrim/camera/DragonCameraState_55cc60.cpp",
           "reconstruction/skyrim/camera/DragonCameraState_55cc60.h",
           "reconstruction/skyrim/camera/HorseCameraState_8f71e0.h",
-          "reconstruction/skyrim_shared/actors/TESForm_2b67f0.h",
+          "reconstruction/skyrim_shared/actors/Actor_6d32c0.h",
+          "reconstruction/skyrim_shared/forms/BaseFormComponent.h",
+          "reconstruction/skyrim_shared/forms/ExtraDataList_1e1fd0.h",
+          "reconstruction/skyrim_shared/forms/TESForm.h",
+          "reconstruction/skyrim_shared/magic/MagicTarget.h",
           "reconstruction/skyrim_shared/refs/BSHandleRefObject.h",
-          "reconstruction/skyrim_shared/refs/BSPointerHandleLookup.h"
+          "reconstruction/skyrim_shared/refs/BSPointerHandleLookup.h",
+          "reconstruction/skyrim_shared/refs/TESObjectREFR_2e6f30.h",
+          "reconstruction/unmapped/support/Modifiers_6e2a10.h"
         ]
       }
     }
   },
   "ci_confirmation": {
-    "base_sha": "cf89fa7c0ecbdf122baa6126479b01746e899b53",
+    "base_sha": "9e615f69f5f9ec1cb01dd8ea65022a48418226de",
     "build_id": "sse-steam-1-7-104",
     "compiler_pins_sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf",
     "conclusion": "success",
     "event": "pull_request",
     "first_host": {
-      "host_id": "mac-wine",
+      "host_id": "homelab-wine",
       "loader": "wine",
-      "machine": "maintainer-mac",
-      "os": "macos"
+      "machine": "homelab-podman",
+      "os": "linux"
     },
-    "head_sha": "89350aa9ee9134d3e9a760f0976b216e75b68e8f",
+    "head_sha": "26766b416298b2da8c32628b4dfff47109dbc8f4",
     "host_id": "github-windows-native",
     "job": "hash",
     "kind": "pr-check-hash",
@@ -64,10 +75,10 @@
     "recipe_sha256": "82cadfcb4415b21c1f923d1c9f2f49e7a72cf49fbb5c4765d3fe6f78ad23c4a3",
     "result": "hash-match",
     "run_attempt": 1,
-    "run_id": 52827690868,
+    "run_id": 52909523950,
     "rva": "0x55cc60",
     "schema": 2,
-    "source_sha256": "cbfa7ba8738f8f65173ff244e71adbed0a63f913e21379b960d36992f5d5a2ca",
+    "source_sha256": "2cfdf5c93526d1a77e121ed15e58868017bc2b5c34f289cee54560dfd6a0a78a",
     "status": "pass",
     "symbols": [
       "?HandleLookInput@DragonCameraState@@QEAAXAEBUNiPoint2@@@Z"
@@ -96,14 +107,14 @@
   "reproduction": "Compile with the pinned recipe and compare with tools/verifier/attempt on a registered first host; the second host is the pr-check.yml hash job of the recorded run, which compiles the same source and checks the published target hashes.",
   "runs": [
     {
-      "compared_on": "mac-wine",
-      "compiled_on": "mac-wine",
+      "compared_on": "homelab-wine",
+      "compiled_on": "homelab-wine",
       "report": {
         "acceptance": "not-evaluated",
         "candidate": {
           "code_section_sha256": "db701227e925287a8495c96c3db9c8a66a7f330f481cf8c70a06a9a6b77c2559",
           "code_sections": 2,
-          "object_sha256": "8c9ddfa3d503c20d56b79ecfeb622ec50bc9c91c6c206bcda371baa61b520dde"
+          "object_sha256": "87bb43e737d0ed95531eb8342b6b2f20b62b6ae23923029be8182f33a3af3db3"
         },
         "comparator": {
           "source_sha256": "6bf71d89b21ea1da2659302269501becec45984942f017f52a1b71d339d08e46",
@@ -189,7 +200,7 @@
         "result": "pass",
         "source": {
           "path": "reconstruction/skyrim/camera/DragonCameraState_55cc60.cpp",
-          "source_revision": "cbfa7ba8738f8f65173ff244e71adbed0a63f913e21379b960d36992f5d5a2ca"
+          "source_revision": "2cfdf5c93526d1a77e121ed15e58868017bc2b5c34f289cee54560dfd6a0a78a"
         },
         "symbol_map_sha256": "abdaac4ffd702014441507226f079b49860c246f48e2ce0b863f7f47ead92f2b",
         "target": {
@@ -202,15 +213,26 @@
   ],
   "source": {
     "compiled": "reconstruction/skyrim/camera/DragonCameraState_55cc60.cpp",
-    "digest": "cbfa7ba8738f8f65173ff244e71adbed0a63f913e21379b960d36992f5d5a2ca",
+    "digest": "2cfdf5c93526d1a77e121ed15e58868017bc2b5c34f289cee54560dfd6a0a78a",
     "digest_method": "tu-sha256-v2",
     "translation_unit": [
+      "reconstruction/bscore/BSReadWriteLock.h",
+      "reconstruction/bscore/BSTEventSink.h",
+      "reconstruction/gamebryo/nianimation/IAnimationGraphManagerHolder_194880.h",
+      "reconstruction/gamebryo/nimain/NiPoint3_f23b90.h",
+      "reconstruction/skyrim/ai/movement/IMovementState_122cb80.h",
       "reconstruction/skyrim/camera/DragonCameraState_55cc60.cpp",
       "reconstruction/skyrim/camera/DragonCameraState_55cc60.h",
       "reconstruction/skyrim/camera/HorseCameraState_8f71e0.h",
-      "reconstruction/skyrim_shared/actors/TESForm_2b67f0.h",
+      "reconstruction/skyrim_shared/actors/Actor_6d32c0.h",
+      "reconstruction/skyrim_shared/forms/BaseFormComponent.h",
+      "reconstruction/skyrim_shared/forms/ExtraDataList_1e1fd0.h",
+      "reconstruction/skyrim_shared/forms/TESForm.h",
+      "reconstruction/skyrim_shared/magic/MagicTarget.h",
       "reconstruction/skyrim_shared/refs/BSHandleRefObject.h",
-      "reconstruction/skyrim_shared/refs/BSPointerHandleLookup.h"
+      "reconstruction/skyrim_shared/refs/BSPointerHandleLookup.h",
+      "reconstruction/skyrim_shared/refs/TESObjectREFR_2e6f30.h",
+      "reconstruction/unmapped/support/Modifiers_6e2a10.h"
     ]
   },
   "submitter": "dunwich",

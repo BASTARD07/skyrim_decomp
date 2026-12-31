@@ -15,7 +15,8 @@
 // Resemblance: the origin check reports the short helpers named in the lines above as similar to those files, and NiPoint3::operator+, NiPoint3::operator-, NiPoint3::operator* and NiPoint3::Dot as similar to src/RE/N/NiPoint3.cpp of CharmedBaryon/CommonLibSSE-NG@b93280e (MIT) and powerof3/CommonLibSSE@654e55f (GPL-3.0); none is known to be adapted from them.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // BSOcclusionBox, BuildFrustumPlanes, UpdateCorners, PruneFrustumPlanes, BSOcclusionShape, BSMultiBoundShape, translation, rotation, visibilityState, updateFacesOrVertices, size, frustumPlanes, corners, unused194, boundShape, unused1A0, unused1A8, facePlaneSlots, silhouetteIndices, silhouetteCount: CRASHLOGGER_PDB(59818@2026.10.24)
-// NiObject, NiRefObject: STANDIN CRASHLOGGER_PDB(59818@2026.10.24)
+// NiObject: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) EXE_RTTI; through gamebryo/nimain/NiObject.h
+// NiRefObject: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) EXE_RTTI; through gamebryo/nimain/NiObject.h
 // NiCamera, NiTransform, NiFrustum, NiMatrix3, NiPoint3, x, y, z, world, viewFrustum, rotate, translate, scale, WorldPtToScreenPt3: CRASHLOGGER_PDB(59818@2026.10.24)
 // NiFrustumPlanes, NiPlane, cullingPlanes, activePlanes, basePlaneStates, unk68, unk6C: CRASHLOGGER_PDB(59818@2026.10.24)
 // normal, constant, entry, worldToCam, fLeft, fRight, fTop, fBottom, fNear, fFar, bOrtho: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
@@ -24,14 +25,14 @@
 // NiPlane::NiPlane: GUESS(low); callee at 0xef74f0, as in the solved unit BSOcclusionPlane_fe8a60.h
 // Instance, g_memoryManager, g_memoryManagerState, g_zeroPoint331c458: GUESS(low); as in the solved units bscore/MemoryManager.h and NiPoint3_331c458.h
 // Side, kNoSide, kPositiveSide, kNegativeSide, WhichSide, IsBehindOrOn, distance: GUESS(low); the side test is as in the solved unit BSOcclusionBox_fe6d90.h
-// ScreenPoint, kPlaneCount, kFaceCount, kCornerCount, kUndecided, kAlwaysVisible, kNoPlane, GetColumn, Distance, unrecovered0C, unrecovered00, unrecoveredB0: GUESS(low)
+// ScreenPoint, kPlaneCount, kFaceCount, kCornerCount, kUndecided, kAlwaysVisible, kNoPlane, GetColumn, Distance, unrecovered00, unrecoveredB0: GUESS(low)
 // a_camera, a_eye, a_point, a_other, a_scale, a_column, a_first, a_second, a_third, a_state, a_reserved, a_memory, a_heap, a_count, a_points, a_hullCount, a_hull, a_xOut, a_yOut, a_zOut, a_zeroTolerance: GUESS(low)
 // Dot, a_alignment, a_size, a_x, a_y, a_z: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// refCount: GUESS(low)
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
+#include "NiObject.h"
 
 struct BSMultiBoundShape;
 
@@ -197,21 +198,7 @@ static_assert(sizeof(ScreenPoint) == 0x08, "ScreenPoint size");
 // Writes the indices of the points on the convex outline, in order.
 void ConvexHull2D(ScrapHeap* a_heap, std::uint32_t a_count, const ScreenPoint* a_points, std::uint32_t& a_hullCount, std::uint32_t* a_hull);  // callee at 0xfde930
 
-class NiRefObject
-{
-public:
-    virtual ~NiRefObject();  // 00
-
-    std::uint32_t refCount;       // 08
-    std::uint32_t unrecovered0C;  // 0C
-};
 static_assert(sizeof(NiRefObject) == 0x10, "NiRefObject size");
-
-class NiObject : public NiRefObject
-{
-public:
-    ~NiObject() override;  // 00
-};
 
 class BSOcclusionShape : public NiObject
 {

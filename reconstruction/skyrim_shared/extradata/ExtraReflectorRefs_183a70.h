@@ -2,7 +2,8 @@
 // Code origin: original reconstruction from the pinned image listing; names as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // ExtraReflectorRefs: EXE_RTTI
-// ExtraReflectorRefs::refs, BSExtraData, BSExtraData::next: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// ExtraReflectorRefs::refs: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// BSExtraData: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) EXE_RTTI; through skyrim_shared/extradata/BSExtraData.h
 // TESObjectREFR: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN; partial view, only what this function reads
 // ExtraReflectorRefs::Function183a70, FindHandle, TESObjectREFR::CreateRefHandle, kNoIndex, a_ref, a_array, a_handle, size, index: GUESS(low)
 // Element18fc50, Function18fc50, BSTArray: from FreeFunction_18fc50.h, labelled there
@@ -13,14 +14,7 @@
 
 #include "../../bscore/AutoMemContext.h"
 #include "../../unmapped/support/FreeFunction_18fc50.h"
-
-class BSExtraData
-{
-public:
-    virtual ~BSExtraData();  // 00
-
-    BSExtraData* next;  // 08
-};
+#include "BSExtraData.h"
 
 class TESObjectREFR
 {

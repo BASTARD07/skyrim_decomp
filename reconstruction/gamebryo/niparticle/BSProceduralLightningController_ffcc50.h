@@ -7,16 +7,19 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141cf0000_5_f4.cpp:111
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141cf0000_5_f4.cpp:118
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// NiTimeController, NiInterpController, BSTEventSource, NiPointer, NiInterpolator, BSTArrayBase, BSTArrayHeapAllocator, _ptr, _data, _capacity, _size, sinks, pendingRegisters, pendingUnregisters, lock, notifying: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// NiTimeController, NiInterpController, BSTEventSource, NiPointer, NiInterpolator, _ptr, sinks, pendingRegisters, pendingUnregisters, lock, notifying: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// BSTArrayBase: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through bscore/BSScrapArray.h
+// BSTArrayHeapAllocator: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through bscore/BSScrapArray.h
 // BSProceduralLightningController, BSProceduralGeomEvent, Instance: EXE_RTTI
 // BSDynamicTriShape, NiShadeProperty, GenerationParams, ProcessParams, spShape, LightningInstance, spShaderProperty, InterpolatorA, GenParams, ProcParams, bPreviousGenerationVal, bPreviousMutationVal, uiSeed, usBranches, pData, uiFlags, fScaleX, fOffset, fScaleY, bAnimate, bMutate, bFade, bVisible: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
-// EventSinkArray, EventSourceLock, pTask, pTasklet, BSProceduralLightningTask, BSProceduralLightningTasklet, Free, owningThread, lockCount, unk08, unk0C, unk00: GUESS(low)
+// EventSinkArray, EventSourceLock, pTask, pTasklet, BSProceduralLightningTask, BSProceduralLightningTasklet, owningThread, lockCount, unk08, unk0C, unk00: GUESS(low)
 // NiTimeController::_refCount, NiTimeController::flags, NiTimeController::frequency, NiTimeController::phase, NiTimeController::loKeyTime, NiTimeController::hiKeyTime, NiTimeController::startTime, NiTimeController::lastTime, NiTimeController::weightedLastTime, NiTimeController::scaledTime, NiTimeController::target, NiTimeController::next: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the first is a member of NiRefObject there
 // NiTimeController::unk0C, BSProceduralGeometry::Lightning::Instance::unk00, BSProceduralGeometry::Lightning::Instance::unk08, BSProceduralGeometry::Lightning::Instance::unk10, BSProceduralGeometry::Lightning::Instance::unk18, BSProceduralGeometry::Lightning::Instance::unk20, BSProceduralGeometry::Lightning::Instance::unk28, BSProceduralGeometry::Lightning::Instance::unk2C, BSProceduralGeometry::Lightning::Instance::unk30, BSProceduralGeometry::Lightning::Instance::unk34, BSProceduralGeometry::Lightning::Instance::unk38, BSProceduralGeometry::Lightning::Instance::unk40, BSProceduralGeometry::Lightning::Instance::unk48, BSProceduralGeometry::Lightning::Instance::unk4C, BSProceduralGeometry::Lightning::Instance::unk50, BSProceduralGeometry::Lightning::Instance::unk54: GUESS(low)
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
+#include "../../bscore/BSScrapArray.h"
 
 class BSDynamicTriShape;
 class NiInterpolator;
@@ -64,27 +67,7 @@ public:
     ~NiInterpController() override;
 };
 
-class BSTArrayHeapAllocator
-{
-public:
-    BSTArrayHeapAllocator();   // callee at 0xce0cb0
-    ~BSTArrayHeapAllocator();  // callee at 0xce0f30
-    void Free();               // callee at 0xce0ed0
-
-    void*         _data;      // 00
-    std::uint32_t _capacity;  // 08
-    std::uint32_t unk0C;      // 0C
-};
 static_assert(sizeof(BSTArrayHeapAllocator) == 0x10, "BSTArrayHeapAllocator size");
-
-class BSTArrayBase
-{
-public:
-    BSTArrayBase();   // callee at 0xce0970
-    ~BSTArrayBase();  // callee at 0xce0ca0
-
-    std::uint32_t _size;  // 00
-};
 
 // The receivers of an event.
 class EventSinkArray : public BSTArrayHeapAllocator, public BSTArrayBase

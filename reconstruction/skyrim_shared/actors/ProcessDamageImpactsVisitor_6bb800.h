@@ -446,6 +446,7 @@ class Actor
 {
 public:
     void ProcessHitEvent(const HitData& a_hit);  // callee at 0x6ca640, declared only
+    void ProcessDamageImpacts();                 // compared: 0x69f7b0 (Actor_69f7b0.cpp)
     bhkCharacterController* GetCharacterController() const { return currentProcess ? currentProcess->GetCharacterController() : nullptr; }
 
     std::uint8_t unk00[0xF8];      // 00

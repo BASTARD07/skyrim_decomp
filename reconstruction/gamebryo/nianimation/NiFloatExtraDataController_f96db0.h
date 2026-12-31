@@ -1,7 +1,8 @@
-// Source exposure: mixed (the pinned image listing; community declarations through bscore/BSFixedString.h).
+// Source exposure: mixed (the pinned image listing; CrashLogger PDB names; community declarations through bscore/BSFixedString.h).
 // Code origin: original reconstruction from the pinned image listing.
 // NiFloatExtraDataController, NiSingleInterpController, NiCloningProcess, CopyMembers, extraDataName, unk00, unk08, unk10, unk18, unk20, unk28, unk30, unk38, unk40, unk48: GUESS(low)
-// BSFixedString: CRASHLOGGER_PDB(59818@2026.10.24); declared in the included bscore/BSFixedString.h
+// BSFixedString, BSFixedString::Copy: CRASHLOGGER_PDB(59818@2026.10.24); declared in the included bscore/BSFixedString.h, which names other sources for them
+// BSFixedString: from bscore/BSFixedString.h, labelled there
 #pragma once
 
 #include <cstddef>

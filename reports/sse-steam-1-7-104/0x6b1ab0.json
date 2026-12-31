@@ -13,7 +13,7 @@
       "_CL_"
     ],
     "hosts": {
-      "mac-wine": {
+      "homelab-wine": {
         "command_flags": [
           "/nologo",
           "/c",
@@ -27,12 +27,11 @@
           "/Ireconstruction",
           "/showIncludes"
         ],
-        "object_sha256": "bef3856fa64a0a3c485531f1599a307527a786d7d43360c9cd3eab1d9f0341ca",
+        "object_sha256": "26a9cca79cfcc497a11da120b96c8147d04d4f464ce988adf53acaf4ddb5f5a8",
         "opened_equals_closure": true,
         "repository_files_opened": [
           "reconstruction/bscore/AutoMemContext.h",
           "reconstruction/bscore/BSIntrusiveRefCounted.h",
-          "reconstruction/bscore/BSReadWriteLock.h",
           "reconstruction/bscore/BSSpinLock.h",
           "reconstruction/bscore/BSSpinLockGuard_199fa0.h",
           "reconstruction/bscore/BSTArray_301750.h",
@@ -53,18 +52,18 @@
     }
   },
   "ci_confirmation": {
-    "base_sha": "37eb988b1de09c426fc2919fac03ba799993ced7",
+    "base_sha": "ce3b07005028a8cee37dee159f386e8010b12f47",
     "build_id": "sse-steam-1-7-104",
     "compiler_pins_sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf",
     "conclusion": "success",
     "event": "pull_request",
     "first_host": {
-      "host_id": "mac-wine",
+      "host_id": "homelab-wine",
       "loader": "wine",
-      "machine": "maintainer-mac",
-      "os": "macos"
+      "machine": "homelab-podman",
+      "os": "linux"
     },
-    "head_sha": "e6338a04df68463b94602896f2e963f0fe243b0b",
+    "head_sha": "455bf0fc6e28f8317d0ea070f04892d892bca0a4",
     "host_id": "github-windows-native",
     "job": "hash",
     "kind": "pr-check-hash",
@@ -77,10 +76,10 @@
     "recipe_sha256": "a6df3f3f1af44ec7ba9c6e181357718ee3fa4577d33abb58c3176ae33fd52d2c",
     "result": "hash-match",
     "run_attempt": 1,
-    "run_id": 52812527111,
+    "run_id": 52876103914,
     "rva": "0x6b1ab0",
     "schema": 2,
-    "source_sha256": "f92ea23c944a500db5e30c0c14d7fe61bb053aafca434717d8fb761b9f1247b6",
+    "source_sha256": "0be4302cd1b292910f7e6e42403e74f327f5898e8bbb1def5b5fa4fffb597906",
     "status": "pass",
     "symbols": [
       "?ProcessEvent@Actor@@UEAA?AW4BSEventNotifyControl@@PEBUBSTransformDeltaEvent@@PEAV?$BSTEventSource@UBSTransformDeltaEvent@@@@@Z"
@@ -109,14 +108,14 @@
   "reproduction": "Compile with the pinned recipe and compare with tools/verifier/attempt on a registered first host; the second host is the pr-check.yml hash job of the recorded run, which compiles the same source and checks the published target hashes.",
   "runs": [
     {
-      "compared_on": "mac-wine",
-      "compiled_on": "mac-wine",
+      "compared_on": "homelab-wine",
+      "compiled_on": "homelab-wine",
       "report": {
         "acceptance": "not-evaluated",
         "candidate": {
           "code_section_sha256": "e3b6a587e69f624dc46956aee4c5bf22c0d6347dcb7f3082c4fc43792b43ea8f",
           "code_sections": 5,
-          "object_sha256": "bef3856fa64a0a3c485531f1599a307527a786d7d43360c9cd3eab1d9f0341ca"
+          "object_sha256": "26a9cca79cfcc497a11da120b96c8147d04d4f464ce988adf53acaf4ddb5f5a8"
         },
         "comparator": {
           "source_sha256": "6bf71d89b21ea1da2659302269501becec45984942f017f52a1b71d339d08e46",
@@ -207,7 +206,7 @@
         "result": "pass",
         "source": {
           "path": "reconstruction/skyrim_shared/actors/Actor_6b1ab0.cpp",
-          "source_revision": "f92ea23c944a500db5e30c0c14d7fe61bb053aafca434717d8fb761b9f1247b6"
+          "source_revision": "0be4302cd1b292910f7e6e42403e74f327f5898e8bbb1def5b5fa4fffb597906"
         },
         "symbol_map_sha256": "95b44f37ec1d50e0acb98090954e1272eb54caa916795775eab4384adb95ea1e",
         "target": {
@@ -220,12 +219,11 @@
   ],
   "source": {
     "compiled": "reconstruction/skyrim_shared/actors/Actor_6b1ab0.cpp",
-    "digest": "f92ea23c944a500db5e30c0c14d7fe61bb053aafca434717d8fb761b9f1247b6",
+    "digest": "0be4302cd1b292910f7e6e42403e74f327f5898e8bbb1def5b5fa4fffb597906",
     "digest_method": "tu-sha256-v2",
     "translation_unit": [
       "reconstruction/bscore/AutoMemContext.h",
       "reconstruction/bscore/BSIntrusiveRefCounted.h",
-      "reconstruction/bscore/BSReadWriteLock.h",
       "reconstruction/bscore/BSSpinLock.h",
       "reconstruction/bscore/BSSpinLockGuard_199fa0.h",
       "reconstruction/bscore/BSTArray_301750.h",

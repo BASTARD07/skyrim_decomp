@@ -13,7 +13,7 @@
       "_CL_"
     ],
     "hosts": {
-      "mac-wine": {
+      "homelab-wine": {
         "command_flags": [
           "/nologo",
           "/c",
@@ -27,13 +27,14 @@
           "/Ireconstruction",
           "/showIncludes"
         ],
-        "object_sha256": "1f697075456fd953cb406777164825d6989c57112de43fc1ef4361335ecca323",
+        "object_sha256": "67e8c1c09219baf80e40c32b3a34f0e79e248797ead8e5c80f53b2c68243cebb",
         "opened_equals_closure": true,
         "repository_files_opened": [
           "reconstruction/bscore/BSReadWriteLock.h",
           "reconstruction/bscore/BSTArray_6efce0.h",
           "reconstruction/bscore/BSTArray_ce0a20.h",
           "reconstruction/skyrim_shared/forms/BaseFormComponent.h",
+          "reconstruction/skyrim_shared/forms/ExtraDataList_1e1fd0.h",
           "reconstruction/skyrim_shared/forms/TESContainer.h",
           "reconstruction/skyrim_shared/forms/TESForm.h",
           "reconstruction/skyrim_shared/inventory/InventoryChanges.h",
@@ -48,18 +49,18 @@
     }
   },
   "ci_confirmation": {
-    "base_sha": "69bc63a41eadaaba0e47228c88dd039d4376e9ca",
+    "base_sha": "ce3b07005028a8cee37dee159f386e8010b12f47",
     "build_id": "sse-steam-1-7-104",
     "compiler_pins_sha256": "084cfde04a6f5e00b99382c90d8121d5c3f6a5be4cb11a2cae6252c3b356db84",
     "conclusion": "success",
     "event": "pull_request",
     "first_host": {
-      "host_id": "mac-wine",
+      "host_id": "homelab-wine",
       "loader": "wine",
-      "machine": "maintainer-mac",
-      "os": "macos"
+      "machine": "homelab-podman",
+      "os": "linux"
     },
-    "head_sha": "2163cbcd431e8d27f19a630a11a57d41c0b2469f",
+    "head_sha": "455bf0fc6e28f8317d0ea070f04892d892bca0a4",
     "host_id": "github-windows-native",
     "job": "hash",
     "kind": "pr-check-hash",
@@ -72,10 +73,10 @@
     "recipe_sha256": "e2f14ad5fe841c878971811f423c8c6d4544043335361031eff0ff8b04954d5c",
     "result": "hash-match",
     "run_attempt": 1,
-    "run_id": 52825180293,
+    "run_id": 52876103914,
     "rva": "0x6efd80",
     "schema": 2,
-    "source_sha256": "da91760459a03d25578eac8a606d6c084d0aa6ef5228e287e681b8cafcf2fbcf",
+    "source_sha256": "4beb43b518b4a95e3ed9686920d26fca3179a3d39141fead877606856b1e68ed",
     "status": "pass",
     "symbols": [
       "?Function6efd80@FreeFunction_6efd80@@QEAAXPEAVTESBoundObject@@PEAVTESObjectREFR@@_K@Z"
@@ -104,14 +105,14 @@
   "reproduction": "Compile with the pinned recipe and compare with tools/verifier/attempt on a registered first host; the second host is the pr-check.yml hash job of the recorded run, which compiles the same source and checks the published target hashes.",
   "runs": [
     {
-      "compared_on": "mac-wine",
-      "compiled_on": "mac-wine",
+      "compared_on": "homelab-wine",
+      "compiled_on": "homelab-wine",
       "report": {
         "acceptance": "not-evaluated",
         "candidate": {
           "code_section_sha256": "10697a156673071b0a75bb9b189184995537e184ad9fa0a5593b70527b74a786",
           "code_sections": 1,
-          "object_sha256": "1f697075456fd953cb406777164825d6989c57112de43fc1ef4361335ecca323"
+          "object_sha256": "67e8c1c09219baf80e40c32b3a34f0e79e248797ead8e5c80f53b2c68243cebb"
         },
         "comparator": {
           "source_sha256": "6bf71d89b21ea1da2659302269501becec45984942f017f52a1b71d339d08e46",
@@ -175,7 +176,7 @@
         "result": "pass",
         "source": {
           "path": "reconstruction/unmapped/support/FreeFunction_6efd80.cpp",
-          "source_revision": "da91760459a03d25578eac8a606d6c084d0aa6ef5228e287e681b8cafcf2fbcf"
+          "source_revision": "4beb43b518b4a95e3ed9686920d26fca3179a3d39141fead877606856b1e68ed"
         },
         "symbol_map_sha256": "7bb1108388292b0b2ab493d7391e4ba2d3944ddc1a46aa0a5aec44b62d41c697",
         "target": {
@@ -188,13 +189,14 @@
   ],
   "source": {
     "compiled": "reconstruction/unmapped/support/FreeFunction_6efd80.cpp",
-    "digest": "da91760459a03d25578eac8a606d6c084d0aa6ef5228e287e681b8cafcf2fbcf",
+    "digest": "4beb43b518b4a95e3ed9686920d26fca3179a3d39141fead877606856b1e68ed",
     "digest_method": "tu-sha256-v2",
     "translation_unit": [
       "reconstruction/bscore/BSReadWriteLock.h",
       "reconstruction/bscore/BSTArray_6efce0.h",
       "reconstruction/bscore/BSTArray_ce0a20.h",
       "reconstruction/skyrim_shared/forms/BaseFormComponent.h",
+      "reconstruction/skyrim_shared/forms/ExtraDataList_1e1fd0.h",
       "reconstruction/skyrim_shared/forms/TESContainer.h",
       "reconstruction/skyrim_shared/forms/TESForm.h",
       "reconstruction/skyrim_shared/inventory/InventoryChanges.h",

@@ -14,12 +14,12 @@ bool PlaceTracker863730::Update()
     }
     const RefPtr17ebe0 reference(handle);
     if (reference) {
-        position.x = reference->position.x;
-        position.y = reference->position.y;
-        position.z = reference->position.z;
-        angle.x = reference->angle.x;
-        angle.y = reference->angle.y;
-        angle.z = reference->angle.z;
+        position.x = reference->data.location.x;
+        position.y = reference->data.location.y;
+        position.z = reference->data.location.z;
+        angle.x = reference->data.angle.x;
+        angle.y = reference->data.angle.y;
+        angle.z = reference->data.angle.z;
         Update863f50(reference.get());
     } else {
         finished = true;

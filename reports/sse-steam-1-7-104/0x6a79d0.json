@@ -26,18 +26,31 @@
           "/Gy",
           "/showIncludes"
         ],
-        "object_sha256": "9f1d31288eede12c4ce2ace3228651192fb37e1a8df5330e60a52282cf5fd02f",
+        "object_sha256": "2e489a919612a92a25443064e99e8f0c4f672e2aee083b1b9f2d2a9dfcc8862e",
         "opened_equals_closure": true,
         "repository_files_opened": [
-          "reconstruction/gamebryo/nimain/NiPoint3_2dfa60.h",
+          "reconstruction/bscore/BSReadWriteLock.h",
+          "reconstruction/bscore/BSTEventSink.h",
+          "reconstruction/gamebryo/nianimation/IAnimationGraphManagerHolder_194880.h",
+          "reconstruction/gamebryo/nimain/NiPoint3_f23b90.h",
+          "reconstruction/skyrim/ai/movement/IMovementState_122cb80.h",
+          "reconstruction/skyrim_shared/actors/Actor_6d32c0.h",
+          "reconstruction/skyrim_shared/forms/BaseFormComponent.h",
+          "reconstruction/skyrim_shared/forms/ExtraDataList_1e1fd0.h",
+          "reconstruction/skyrim_shared/forms/TESForm.h",
+          "reconstruction/skyrim_shared/magic/MagicTarget.h",
+          "reconstruction/skyrim_shared/refs/BSHandleRefObject.h",
+          "reconstruction/skyrim_shared/refs/BSPointerHandleLookup.h",
+          "reconstruction/skyrim_shared/refs/TESObjectREFR_2e6f30.h",
           "reconstruction/skyrim_shared/refs/TESObjectREFR_6a79d0.cpp",
-          "reconstruction/skyrim_shared/refs/TESObjectREFR_6a79d0.h"
+          "reconstruction/skyrim_shared/refs/TESObjectREFR_6a79d0.h",
+          "reconstruction/unmapped/support/Modifiers_6e2a10.h"
         ]
       }
     }
   },
   "ci_confirmation": {
-    "base_sha": "2d0bb9b8be83ac03bd494b928ea8ba93c81e2803",
+    "base_sha": "9e615f69f5f9ec1cb01dd8ea65022a48418226de",
     "build_id": "sse-steam-1-7-104",
     "compiler_pins_sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf",
     "conclusion": "success",
@@ -48,7 +61,7 @@
       "machine": "homelab-podman",
       "os": "linux"
     },
-    "head_sha": "a460dbad5d2873ebd91cf644880cf0727b6ce893",
+    "head_sha": "26766b416298b2da8c32628b4dfff47109dbc8f4",
     "host_id": "github-windows-native",
     "job": "hash",
     "kind": "pr-check-hash",
@@ -61,10 +74,10 @@
     "recipe_sha256": "923a7ef7ea6d9792a66669014f059f40af29e111b065f2ae6b0a6835d7f4e838",
     "result": "hash-match",
     "run_attempt": 1,
-    "run_id": 52768857652,
+    "run_id": 52909523950,
     "rva": "0x6a79d0",
     "schema": 2,
-    "source_sha256": "f48ca696f7d5c8d198b858bf42d29305f03d6946f2b6a5f4fe927ded1fb34670",
+    "source_sha256": "e9a20d42873afd598d4e608cdfe4f1e4e6c26cfabe2d9f0c473fbc669339e888",
     "status": "pass",
     "symbols": [
       "?ComputeWidth@Actor@@QEAAMXZ"
@@ -98,9 +111,9 @@
       "report": {
         "acceptance": "not-evaluated",
         "candidate": {
-          "code_section_sha256": "2bff875891367a512d2eff86be35b6c44b43a107b1a27acca7c28d22f3c77cbd",
+          "code_section_sha256": "2f423630deebcbdcfc75ebac95da4aa4596a743ea979cac4d9c55399356139f9",
           "code_sections": 1,
-          "object_sha256": "9f1d31288eede12c4ce2ace3228651192fb37e1a8df5330e60a52282cf5fd02f"
+          "object_sha256": "2e489a919612a92a25443064e99e8f0c4f672e2aee083b1b9f2d2a9dfcc8862e"
         },
         "comparator": {
           "source_sha256": "6bf71d89b21ea1da2659302269501becec45984942f017f52a1b71d339d08e46",
@@ -163,9 +176,9 @@
         "result": "pass",
         "source": {
           "path": "reconstruction/skyrim_shared/refs/TESObjectREFR_6a79d0.cpp",
-          "source_revision": "f48ca696f7d5c8d198b858bf42d29305f03d6946f2b6a5f4fe927ded1fb34670"
+          "source_revision": "e9a20d42873afd598d4e608cdfe4f1e4e6c26cfabe2d9f0c473fbc669339e888"
         },
-        "symbol_map_sha256": "609f42b77aa1802222dc2c8db318e87440135634225d0788e1f3b1aace8dd894",
+        "symbol_map_sha256": "b167f624969b7e3f73c7c10504a2b7c71b0f25b6130077fb8dadb9c9ee43f572",
         "target": {
           "expected_image_sha256": "846efccf0c1374d71f892907f46549560f2fcb0a75cb87a3eed438baa0f1402f",
           "image_sha256": "846efccf0c1374d71f892907f46549560f2fcb0a75cb87a3eed438baa0f1402f"
@@ -176,18 +189,31 @@
   ],
   "source": {
     "compiled": "reconstruction/skyrim_shared/refs/TESObjectREFR_6a79d0.cpp",
-    "digest": "f48ca696f7d5c8d198b858bf42d29305f03d6946f2b6a5f4fe927ded1fb34670",
+    "digest": "e9a20d42873afd598d4e608cdfe4f1e4e6c26cfabe2d9f0c473fbc669339e888",
     "digest_method": "tu-sha256-v2",
     "translation_unit": [
-      "reconstruction/gamebryo/nimain/NiPoint3_2dfa60.h",
+      "reconstruction/bscore/BSReadWriteLock.h",
+      "reconstruction/bscore/BSTEventSink.h",
+      "reconstruction/gamebryo/nianimation/IAnimationGraphManagerHolder_194880.h",
+      "reconstruction/gamebryo/nimain/NiPoint3_f23b90.h",
+      "reconstruction/skyrim/ai/movement/IMovementState_122cb80.h",
+      "reconstruction/skyrim_shared/actors/Actor_6d32c0.h",
+      "reconstruction/skyrim_shared/forms/BaseFormComponent.h",
+      "reconstruction/skyrim_shared/forms/ExtraDataList_1e1fd0.h",
+      "reconstruction/skyrim_shared/forms/TESForm.h",
+      "reconstruction/skyrim_shared/magic/MagicTarget.h",
+      "reconstruction/skyrim_shared/refs/BSHandleRefObject.h",
+      "reconstruction/skyrim_shared/refs/BSPointerHandleLookup.h",
+      "reconstruction/skyrim_shared/refs/TESObjectREFR_2e6f30.h",
       "reconstruction/skyrim_shared/refs/TESObjectREFR_6a79d0.cpp",
-      "reconstruction/skyrim_shared/refs/TESObjectREFR_6a79d0.h"
+      "reconstruction/skyrim_shared/refs/TESObjectREFR_6a79d0.h",
+      "reconstruction/unmapped/support/Modifiers_6e2a10.h"
     ]
   },
   "submitter": "alphatech-development",
   "symbol_map": {
-    "path": "reports/sse-steam-1-7-104/unit-symbols/609f42b77aa1802222dc2c8db318e87440135634225d0788e1f3b1aace8dd894.json",
-    "sha256": "609f42b77aa1802222dc2c8db318e87440135634225d0788e1f3b1aace8dd894"
+    "path": "reports/sse-steam-1-7-104/unit-symbols/b167f624969b7e3f73c7c10504a2b7c71b0f25b6130077fb8dadb9c9ee43f572.json",
+    "sha256": "b167f624969b7e3f73c7c10504a2b7c71b0f25b6130077fb8dadb9c9ee43f572"
   },
   "toolchain_pin": {
     "path": "tools/verifier/pinned.sha256",

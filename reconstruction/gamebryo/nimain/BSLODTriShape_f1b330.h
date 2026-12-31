@@ -2,7 +2,8 @@
 // Code origin: original reconstruction from the pinned image listing; names as labelled below
 // SPDX-License-Identifier: CC0-1.0
 // BSLODTriShape, NiTriShape: EXE_RTTI
-// LoadBinary, SaveBinary, lodTriangleCounts, iStr, _absoluteCurrentPos, _readFn: CRASHLOGGER_PDB(59818@2026.10.24)
+// LoadBinary, SaveBinary, lodTriangleCounts: CRASHLOGGER_PDB(59818@2026.10.24)
+// iStr, _absoluteCurrentPos, _readFn: from gamebryo/nimain/NiStream_f06bd0.h, labelled there
 // unk008: GUESS(low)
 #pragma once
 

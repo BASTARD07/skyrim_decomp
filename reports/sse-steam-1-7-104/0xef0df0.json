@@ -26,7 +26,7 @@
           "/Gy",
           "/showIncludes"
         ],
-        "object_sha256": "9097876ffd2d66e15aaf33b2a7f432e8b5d8e2b16eca733e85ee920d36cd69cf",
+        "object_sha256": "c873394e8c374e16ec8988b495b917044d8532b9d0dec6ecf516a75d9cbd4adb",
         "opened_equals_closure": true,
         "repository_files_opened": [
           "reconstruction/gamebryo/nimain/NiCamera_ef0df0.cpp",
@@ -38,7 +38,7 @@
     }
   },
   "ci_confirmation": {
-    "base_sha": "2d0bb9b8be83ac03bd494b928ea8ba93c81e2803",
+    "base_sha": "b149019da843f28ae3be863ade4f5bec2cb62fac",
     "build_id": "sse-steam-1-7-104",
     "compiler_pins_sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf",
     "conclusion": "success",
@@ -49,7 +49,7 @@
       "machine": "homelab-podman",
       "os": "linux"
     },
-    "head_sha": "a460dbad5d2873ebd91cf644880cf0727b6ce893",
+    "head_sha": "6ce3afd16f3fcfe448e214bcf81700c04861be1c",
     "host_id": "github-windows-native",
     "job": "hash",
     "kind": "pr-check-hash",
@@ -62,10 +62,10 @@
     "recipe_sha256": "82cadfcb4415b21c1f923d1c9f2f49e7a72cf49fbb5c4765d3fe6f78ad23c4a3",
     "result": "hash-match",
     "run_attempt": 1,
-    "run_id": 52768857652,
+    "run_id": 52894404806,
     "rva": "0xef0df0",
     "schema": 2,
-    "source_sha256": "553ba6ff484d74dcb36dc943aeb73cd04795f12594fdeb4a4dad4010cd3f40d1",
+    "source_sha256": "aed6e2497f4b23705bbfa6fc1c75256a623b0c3737248ba237a12387a64dc0ef",
     "status": "pass",
     "symbols": [
       "?WorldPtToScrPt@NiCamera@@QEBA_NAEBUNiPoint3@@AEAM1M@Z"
@@ -108,7 +108,7 @@
         "candidate": {
           "code_section_sha256": "66a5608179f74c3a3bb7a697909673ab7b571cc031e990a3f0e08784e46a1e8f",
           "code_sections": 1,
-          "object_sha256": "9097876ffd2d66e15aaf33b2a7f432e8b5d8e2b16eca733e85ee920d36cd69cf"
+          "object_sha256": "c873394e8c374e16ec8988b495b917044d8532b9d0dec6ecf516a75d9cbd4adb"
         },
         "comparator": {
           "source_sha256": "6bf71d89b21ea1da2659302269501becec45984942f017f52a1b71d339d08e46",
@@ -171,7 +171,7 @@
         "result": "pass",
         "source": {
           "path": "reconstruction/gamebryo/nimain/NiCamera_ef0df0.cpp",
-          "source_revision": "553ba6ff484d74dcb36dc943aeb73cd04795f12594fdeb4a4dad4010cd3f40d1"
+          "source_revision": "aed6e2497f4b23705bbfa6fc1c75256a623b0c3737248ba237a12387a64dc0ef"
         },
         "symbol_map_sha256": "bb87539a08e332dfd54b219dbb58255c8b59dac84306dd79ce58a14fd49121df",
         "target": {
@@ -184,7 +184,7 @@
   ],
   "source": {
     "compiled": "reconstruction/gamebryo/nimain/NiCamera_ef0df0.cpp",
-    "digest": "553ba6ff484d74dcb36dc943aeb73cd04795f12594fdeb4a4dad4010cd3f40d1",
+    "digest": "aed6e2497f4b23705bbfa6fc1c75256a623b0c3737248ba237a12387a64dc0ef",
     "digest_method": "tu-sha256-v2",
     "translation_unit": [
       "reconstruction/gamebryo/nimain/NiCamera_ef0df0.cpp",

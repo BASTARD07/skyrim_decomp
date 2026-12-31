@@ -26,7 +26,7 @@
           "/Gy",
           "/showIncludes"
         ],
-        "object_sha256": "cdfbc348adb31aa952d1edbb852cb0aa10cf86ff007217e6257c28a4eef1bb46",
+        "object_sha256": "c47ca18ca6d3d3b3091d5db6e1946f3c575857bf94365325f900184de310f195",
         "opened_equals_closure": true,
         "repository_files_opened": [
           "reconstruction/bscore/BSFixedString.h",
@@ -37,7 +37,7 @@
     }
   },
   "ci_confirmation": {
-    "base_sha": "446b1312fa1b5f55e07d5f5f6f0a5f74c369c089",
+    "base_sha": "b149019da843f28ae3be863ade4f5bec2cb62fac",
     "build_id": "sse-steam-1-7-104",
     "compiler_pins_sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf",
     "conclusion": "success",
@@ -48,7 +48,7 @@
       "machine": "homelab-podman",
       "os": "linux"
     },
-    "head_sha": "426aad991a23ab115578617bf3dec9c3d8edcc5d",
+    "head_sha": "6ce3afd16f3fcfe448e214bcf81700c04861be1c",
     "host_id": "github-windows-native",
     "job": "hash",
     "kind": "pr-check-hash",
@@ -61,10 +61,10 @@
     "recipe_sha256": "923a7ef7ea6d9792a66669014f059f40af29e111b065f2ae6b0a6835d7f4e838",
     "result": "hash-match",
     "run_attempt": 1,
-    "run_id": 52742178145,
+    "run_id": 52894404806,
     "rva": "0x27b6e0",
     "schema": 2,
-    "source_sha256": "110d5ad9896c876615172819979c2cecdd57f12d204f9f3019d6399b12013b5d",
+    "source_sha256": "d976ed980d466d333b7b7f58bafb18c8c03c6f8e84618a96c7d5956fc9d6fc89",
     "status": "pass",
     "symbols": [
       "??1TESObjectANIO@@UEAA@XZ"
@@ -100,7 +100,7 @@
         "candidate": {
           "code_section_sha256": "c707b832ffb445d64591de44a7d62619bfcccd325e4e958a6664ee37f94789d7",
           "code_sections": 1,
-          "object_sha256": "cdfbc348adb31aa952d1edbb852cb0aa10cf86ff007217e6257c28a4eef1bb46"
+          "object_sha256": "c47ca18ca6d3d3b3091d5db6e1946f3c575857bf94365325f900184de310f195"
         },
         "comparator": {
           "source_sha256": "6bf71d89b21ea1da2659302269501becec45984942f017f52a1b71d339d08e46",
@@ -168,7 +168,7 @@
         "result": "pass",
         "source": {
           "path": "reconstruction/skyrim_shared/forms/TESObjectANIO_27b6e0.cpp",
-          "source_revision": "110d5ad9896c876615172819979c2cecdd57f12d204f9f3019d6399b12013b5d"
+          "source_revision": "d976ed980d466d333b7b7f58bafb18c8c03c6f8e84618a96c7d5956fc9d6fc89"
         },
         "symbol_map_sha256": "7e4e96a5a339a6b56fe8fa7b9dc93e7047cf6fd292c0a0614b302d4ef064a771",
         "target": {
@@ -181,7 +181,7 @@
   ],
   "source": {
     "compiled": "reconstruction/skyrim_shared/forms/TESObjectANIO_27b6e0.cpp",
-    "digest": "110d5ad9896c876615172819979c2cecdd57f12d204f9f3019d6399b12013b5d",
+    "digest": "d976ed980d466d333b7b7f58bafb18c8c03c6f8e84618a96c7d5956fc9d6fc89",
     "digest_method": "tu-sha256-v2",
     "translation_unit": [
       "reconstruction/bscore/BSFixedString.h",

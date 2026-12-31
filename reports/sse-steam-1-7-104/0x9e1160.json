@@ -26,10 +26,9 @@
           "/Gy",
           "/showIncludes"
         ],
-        "object_sha256": "eb34be3ac0ed392351c41146dc8af46de29e37a294e52e4e1bca67b39bd17f30",
+        "object_sha256": "ae41b34b991bdcba27ef548102a8f01352bdcecc84e33e85c749a968d87a1ee0",
         "opened_equals_closure": true,
         "repository_files_opened": [
-          "reconstruction/bscore/BSReadWriteLock.h",
           "reconstruction/bsscript/SkyrimVM_9e1160.cpp",
           "reconstruction/bsscript/SkyrimVM_9e1160.h",
           "reconstruction/skyrim_shared/forms/BaseFormComponent.h",
@@ -39,7 +38,7 @@
     }
   },
   "ci_confirmation": {
-    "base_sha": "e250996d84d361e7de7016a46e83f05b4f098891",
+    "base_sha": "ce3b07005028a8cee37dee159f386e8010b12f47",
     "build_id": "sse-steam-1-7-104",
     "compiler_pins_sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf",
     "conclusion": "success",
@@ -50,7 +49,7 @@
       "machine": "homelab-podman",
       "os": "linux"
     },
-    "head_sha": "d9c399fde34f86fd5e0e15ee60d8762a80468c57",
+    "head_sha": "455bf0fc6e28f8317d0ea070f04892d892bca0a4",
     "host_id": "github-windows-native",
     "job": "hash",
     "kind": "pr-check-hash",
@@ -63,10 +62,10 @@
     "recipe_sha256": "923a7ef7ea6d9792a66669014f059f40af29e111b065f2ae6b0a6835d7f4e838",
     "result": "hash-match",
     "run_attempt": 1,
-    "run_id": 52692447181,
+    "run_id": 52876103914,
     "rva": "0x9e1160",
     "schema": 2,
-    "source_sha256": "37c4a353d13c9f5f994b2121a3496da23b3879caa1c7738152d912279fc4b0b9",
+    "source_sha256": "2910bd8850609b37f8c82e3c3d2101a07433dcd549372813e7603cf1402d9ced",
     "status": "pass",
     "symbols": [
       "?SendAnimationEvent@SkyrimVM@@QEAAX_KIAEBVBSFixedString@@@Z"
@@ -100,9 +99,9 @@
       "report": {
         "acceptance": "not-evaluated",
         "candidate": {
-          "code_section_sha256": "935b2325b7c33ebab08dc1b83e484d7873e225838ab1b4499035a73d896f585e",
+          "code_section_sha256": "adb38b5d4d49be69f8f17ad42f5690398c462905ecdcc63dad85d19b5ab0b8bb",
           "code_sections": 6,
-          "object_sha256": "eb34be3ac0ed392351c41146dc8af46de29e37a294e52e4e1bca67b39bd17f30"
+          "object_sha256": "ae41b34b991bdcba27ef548102a8f01352bdcecc84e33e85c749a968d87a1ee0"
         },
         "comparator": {
           "source_sha256": "6bf71d89b21ea1da2659302269501becec45984942f017f52a1b71d339d08e46",
@@ -197,9 +196,9 @@
         "result": "pass",
         "source": {
           "path": "reconstruction/bsscript/SkyrimVM_9e1160.cpp",
-          "source_revision": "37c4a353d13c9f5f994b2121a3496da23b3879caa1c7738152d912279fc4b0b9"
+          "source_revision": "2910bd8850609b37f8c82e3c3d2101a07433dcd549372813e7603cf1402d9ced"
         },
-        "symbol_map_sha256": "27ec5e27b06bfd3212d0999a61b81009f311ec5f6f04ab5043594fd28b8e59ed",
+        "symbol_map_sha256": "4b74eeaaed56c4b33c735aa73606de2005dd4ec609aadd608c159b1ee7a03543",
         "target": {
           "expected_image_sha256": "846efccf0c1374d71f892907f46549560f2fcb0a75cb87a3eed438baa0f1402f",
           "image_sha256": "846efccf0c1374d71f892907f46549560f2fcb0a75cb87a3eed438baa0f1402f"
@@ -210,10 +209,9 @@
   ],
   "source": {
     "compiled": "reconstruction/bsscript/SkyrimVM_9e1160.cpp",
-    "digest": "37c4a353d13c9f5f994b2121a3496da23b3879caa1c7738152d912279fc4b0b9",
+    "digest": "2910bd8850609b37f8c82e3c3d2101a07433dcd549372813e7603cf1402d9ced",
     "digest_method": "tu-sha256-v2",
     "translation_unit": [
-      "reconstruction/bscore/BSReadWriteLock.h",
       "reconstruction/bsscript/SkyrimVM_9e1160.cpp",
       "reconstruction/bsscript/SkyrimVM_9e1160.h",
       "reconstruction/skyrim_shared/forms/BaseFormComponent.h",
@@ -222,8 +220,8 @@
   },
   "submitter": "computergiraffics",
   "symbol_map": {
-    "path": "reports/sse-steam-1-7-104/unit-symbols/27ec5e27b06bfd3212d0999a61b81009f311ec5f6f04ab5043594fd28b8e59ed.json",
-    "sha256": "27ec5e27b06bfd3212d0999a61b81009f311ec5f6f04ab5043594fd28b8e59ed"
+    "path": "reports/sse-steam-1-7-104/unit-symbols/4b74eeaaed56c4b33c735aa73606de2005dd4ec609aadd608c159b1ee7a03543.json",
+    "sha256": "4b74eeaaed56c4b33c735aa73606de2005dd4ec609aadd608c159b1ee7a03543"
   },
   "toolchain_pin": {
     "path": "tools/verifier/pinned.sha256",

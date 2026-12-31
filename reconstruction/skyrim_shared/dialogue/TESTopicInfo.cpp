@@ -31,6 +31,7 @@
 // 0x3f2bb0 TESTopicInfo::Function3f2bb0
 // CI hash: 0x3f2bb0 ?Function3f2bb0@TESTopicInfo@@QEAAXW4TOPIC_INFO_RESULT_SCRIPT@@AEBV?$BSPointerHandle@VTESObjectREFR@@@@_N@Z
 #include "TESTopicInfo.h"
+#include "../forms/BGSLoadFormBuffer_1e5770.h"
 
 #include <cstddef>
 #include <cstdint>

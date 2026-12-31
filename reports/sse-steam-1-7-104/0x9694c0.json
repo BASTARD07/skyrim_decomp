@@ -13,7 +13,7 @@
       "_CL_"
     ],
     "hosts": {
-      "mac-wine": {
+      "homelab-wine": {
         "command_flags": [
           "/nologo",
           "/c",
@@ -27,10 +27,9 @@
           "/Ireconstruction",
           "/showIncludes"
         ],
-        "object_sha256": "d7db6b096d98510e8de6c722c9a76206a0d0a1ef174e3d916dfde42d819c5f23",
+        "object_sha256": "d7cb03093a6eaf58df7fe9169619d88873a04182e35a6c65dae6d45a4b1aee54",
         "opened_equals_closure": true,
         "repository_files_opened": [
-          "reconstruction/bscore/BSReadWriteLock.h",
           "reconstruction/bscore/BSTArray_3c39c0.h",
           "reconstruction/bsscaleform/GMemoryHeap.h",
           "reconstruction/skyrim/interface/IMenu_945050.h",
@@ -43,18 +42,18 @@
     }
   },
   "ci_confirmation": {
-    "base_sha": "2e00e367d974cc0d6d9ca34496762344ce7d1f31",
+    "base_sha": "ce3b07005028a8cee37dee159f386e8010b12f47",
     "build_id": "sse-steam-1-7-104",
     "compiler_pins_sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf",
     "conclusion": "success",
     "event": "pull_request",
     "first_host": {
-      "host_id": "mac-wine",
+      "host_id": "homelab-wine",
       "loader": "wine",
-      "machine": "maintainer-mac",
-      "os": "macos"
+      "machine": "homelab-podman",
+      "os": "linux"
     },
-    "head_sha": "8e4382d86282c7752f444ae3622b0ed8eb8a8f42",
+    "head_sha": "455bf0fc6e28f8317d0ea070f04892d892bca0a4",
     "host_id": "github-windows-native",
     "job": "hash",
     "kind": "pr-check-hash",
@@ -67,10 +66,10 @@
     "recipe_sha256": "b1119bb6d7e96bcd776dd4e4ac598fb74441d25e055ecd1c733a71482655bcfc",
     "result": "hash-match",
     "run_attempt": 1,
-    "run_id": 52695935367,
+    "run_id": 52876103914,
     "rva": "0x9694c0",
     "schema": 2,
-    "source_sha256": "52af68114ae54cebf01ac88f65166edad27f1ec143524588b5e0ecdb741545cc",
+    "source_sha256": "cd1fd57b14ae08da1c398f394d0e086395551d9aa493840f71cfad18d982b0e3",
     "status": "pass",
     "symbols": [
       "?Function9694c0@RaceSexMenu@@SAXAEBVFxDelegateArgs@@@Z"
@@ -99,14 +98,14 @@
   "reproduction": "Compile with the pinned recipe and compare with tools/verifier/attempt on a registered first host; the second host is the pr-check.yml hash job of the recorded run, which compiles the same source and checks the published target hashes.",
   "runs": [
     {
-      "compared_on": "mac-wine",
-      "compiled_on": "mac-wine",
+      "compared_on": "homelab-wine",
+      "compiled_on": "homelab-wine",
       "report": {
         "acceptance": "not-evaluated",
         "candidate": {
           "code_section_sha256": "d060d6ecbcc97cd0e554a4dd816ffacd708b7e88b5db36178b3a832a96c44b48",
           "code_sections": 7,
-          "object_sha256": "d7db6b096d98510e8de6c722c9a76206a0d0a1ef174e3d916dfde42d819c5f23"
+          "object_sha256": "d7cb03093a6eaf58df7fe9169619d88873a04182e35a6c65dae6d45a4b1aee54"
         },
         "comparator": {
           "source_sha256": "6bf71d89b21ea1da2659302269501becec45984942f017f52a1b71d339d08e46",
@@ -214,7 +213,7 @@
         "result": "pass",
         "source": {
           "path": "reconstruction/skyrim/interface/RaceSexMenu_9694c0.cpp",
-          "source_revision": "52af68114ae54cebf01ac88f65166edad27f1ec143524588b5e0ecdb741545cc"
+          "source_revision": "cd1fd57b14ae08da1c398f394d0e086395551d9aa493840f71cfad18d982b0e3"
         },
         "symbol_map_sha256": "12e81e49e06302c923420d1014f5e1ce8a9adb85e756fe8bd81aa4d45f805863",
         "target": {
@@ -227,10 +226,9 @@
   ],
   "source": {
     "compiled": "reconstruction/skyrim/interface/RaceSexMenu_9694c0.cpp",
-    "digest": "52af68114ae54cebf01ac88f65166edad27f1ec143524588b5e0ecdb741545cc",
+    "digest": "cd1fd57b14ae08da1c398f394d0e086395551d9aa493840f71cfad18d982b0e3",
     "digest_method": "tu-sha256-v2",
     "translation_unit": [
-      "reconstruction/bscore/BSReadWriteLock.h",
       "reconstruction/bscore/BSTArray_3c39c0.h",
       "reconstruction/bsscaleform/GMemoryHeap.h",
       "reconstruction/skyrim/interface/IMenu_945050.h",

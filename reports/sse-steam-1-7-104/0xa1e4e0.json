@@ -26,18 +26,20 @@
           "/Gy",
           "/showIncludes"
         ],
-        "object_sha256": "f76d2947b8bcaa0e72f3496f2e343aaa217f2e09c204f290cbfa5ef38bfbda56",
+        "object_sha256": "fee5958728ff9543d4aa1768d1ebbae0045d0ae7260ff461ff3dc6ecf40b0f3a",
         "opened_equals_closure": true,
         "repository_files_opened": [
           "reconstruction/skyrim/papyrus/SoundCategory_a1e4e0.cpp",
           "reconstruction/skyrim/papyrus/SoundCategory_a1e4e0.h",
+          "reconstruction/skyrim_shared/forms/BaseFormComponent.h",
+          "reconstruction/skyrim_shared/forms/TESForm.h",
           "reconstruction/skyrim_shared/quest/BGSMoviePlayer_644830.h"
         ]
       }
     }
   },
   "ci_confirmation": {
-    "base_sha": "99a69fc1c3a1557253e3f584c004390b776c945e",
+    "base_sha": "ce3b07005028a8cee37dee159f386e8010b12f47",
     "build_id": "sse-steam-1-7-104",
     "compiler_pins_sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf",
     "conclusion": "success",
@@ -48,7 +50,7 @@
       "machine": "homelab-podman",
       "os": "linux"
     },
-    "head_sha": "22cc5a81cab60349edf9f627611d436f253dcf6b",
+    "head_sha": "455bf0fc6e28f8317d0ea070f04892d892bca0a4",
     "host_id": "github-windows-native",
     "job": "hash",
     "kind": "pr-check-hash",
@@ -61,10 +63,10 @@
     "recipe_sha256": "923a7ef7ea6d9792a66669014f059f40af29e111b065f2ae6b0a6835d7f4e838",
     "result": "hash-match",
     "run_attempt": 1,
-    "run_id": 52733565976,
+    "run_id": 52876103914,
     "rva": "0xa1e4e0",
     "schema": 2,
-    "source_sha256": "0ce8e643b21c3b28d1c9a5dc570d0fdf4a5292b16912e989ebbc8c72e8b5c2a2",
+    "source_sha256": "077950220e2c758180326c19e95e9b3e8563b5f8a5c1ca9b4b832234576870b2",
     "status": "pass",
     "symbols": [
       "?UnPause@SoundCategory@papyrus@@SAXPEAVVM@@IPEAVBGSSoundCategory@@@Z"
@@ -100,7 +102,7 @@
         "candidate": {
           "code_section_sha256": "e87cd4be67733c1b704447a43076708bd205b1f42451146853dba033ca828a43",
           "code_sections": 1,
-          "object_sha256": "f76d2947b8bcaa0e72f3496f2e343aaa217f2e09c204f290cbfa5ef38bfbda56"
+          "object_sha256": "fee5958728ff9543d4aa1768d1ebbae0045d0ae7260ff461ff3dc6ecf40b0f3a"
         },
         "comparator": {
           "source_sha256": "6bf71d89b21ea1da2659302269501becec45984942f017f52a1b71d339d08e46",
@@ -163,7 +165,7 @@
         "result": "pass",
         "source": {
           "path": "reconstruction/skyrim/papyrus/SoundCategory_a1e4e0.cpp",
-          "source_revision": "0ce8e643b21c3b28d1c9a5dc570d0fdf4a5292b16912e989ebbc8c72e8b5c2a2"
+          "source_revision": "077950220e2c758180326c19e95e9b3e8563b5f8a5c1ca9b4b832234576870b2"
         },
         "symbol_map_sha256": "6fa98b7538dafaf36af29aff099a9f92a2d12a08bcad3b929e159f163f7d2d99",
         "target": {
@@ -176,11 +178,13 @@
   ],
   "source": {
     "compiled": "reconstruction/skyrim/papyrus/SoundCategory_a1e4e0.cpp",
-    "digest": "0ce8e643b21c3b28d1c9a5dc570d0fdf4a5292b16912e989ebbc8c72e8b5c2a2",
+    "digest": "077950220e2c758180326c19e95e9b3e8563b5f8a5c1ca9b4b832234576870b2",
     "digest_method": "tu-sha256-v2",
     "translation_unit": [
       "reconstruction/skyrim/papyrus/SoundCategory_a1e4e0.cpp",
       "reconstruction/skyrim/papyrus/SoundCategory_a1e4e0.h",
+      "reconstruction/skyrim_shared/forms/BaseFormComponent.h",
+      "reconstruction/skyrim_shared/forms/TESForm.h",
       "reconstruction/skyrim_shared/quest/BGSMoviePlayer_644830.h"
     ]
   },

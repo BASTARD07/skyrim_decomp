@@ -27,7 +27,7 @@
           "/Ireconstruction",
           "/showIncludes"
         ],
-        "object_sha256": "c1fa1acc62ca0f38d308ee5d6283ab6def3ad832a37f5fe2f8df92fca98ceedf",
+        "object_sha256": "6c3b5c698460745c80190498acce867cee8a16218bb48e284bf5700ba76b27fb",
         "opened_equals_closure": true,
         "repository_files_opened": [
           "reconstruction/bscore/BSFixedString.h",
@@ -47,7 +47,7 @@
     }
   },
   "ci_confirmation": {
-    "base_sha": "3e06c84ad638b9af0f4eaba09a7d8abc79ac2df7",
+    "base_sha": "236e019c19d4646c359f1346e16616a1f1e1b700",
     "build_id": "sse-steam-1-7-104",
     "compiler_pins_sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf",
     "conclusion": "success",
@@ -58,7 +58,7 @@
       "machine": "homelab-podman",
       "os": "linux"
     },
-    "head_sha": "1b63368087b3616cf104f34281478996c3f6070e",
+    "head_sha": "0d61eb630aaac59bee1ad5e917446e3391ad9b19",
     "host_id": "github-windows-native",
     "job": "hash",
     "kind": "pr-check-hash",
@@ -71,10 +71,10 @@
     "recipe_sha256": "a6df3f3f1af44ec7ba9c6e181357718ee3fa4577d33abb58c3176ae33fd52d2c",
     "result": "hash-match",
     "run_attempt": 1,
-    "run_id": 52658508934,
+    "run_id": 52885960046,
     "rva": "0x414cf0",
     "schema": 2,
-    "source_sha256": "fdc06c8c97796854047c261f4155bf523572eb45484805e575170fb8c85aa0cb",
+    "source_sha256": "5b3f7075460704795577867925e29e77e0a3931519e4cc2bebba96301dd0ebfd",
     "status": "pass",
     "symbols": [
       "?SetColor@Sky@@QEBAXAEAUNiColor@@PEAUCOLOR_BLEND@1@M@Z"
@@ -110,7 +110,7 @@
         "candidate": {
           "code_section_sha256": "e16a057567e7851219c9f0089c5f3303b3f98cb8d4129f752ce5d4baea6e93d7",
           "code_sections": 1,
-          "object_sha256": "c1fa1acc62ca0f38d308ee5d6283ab6def3ad832a37f5fe2f8df92fca98ceedf"
+          "object_sha256": "6c3b5c698460745c80190498acce867cee8a16218bb48e284bf5700ba76b27fb"
         },
         "comparator": {
           "source_sha256": "6bf71d89b21ea1da2659302269501becec45984942f017f52a1b71d339d08e46",
@@ -174,7 +174,7 @@
         "result": "pass",
         "source": {
           "path": "reconstruction/skyrim_shared/sky/Sky_414cf0.cpp",
-          "source_revision": "fdc06c8c97796854047c261f4155bf523572eb45484805e575170fb8c85aa0cb"
+          "source_revision": "5b3f7075460704795577867925e29e77e0a3931519e4cc2bebba96301dd0ebfd"
         },
         "symbol_map_sha256": "9e9f0726b8b50e4c06bce0c440dc235a53a01b40f0d8e04ad94756b29b05633b",
         "target": {
@@ -187,7 +187,7 @@
   ],
   "source": {
     "compiled": "reconstruction/skyrim_shared/sky/Sky_414cf0.cpp",
-    "digest": "fdc06c8c97796854047c261f4155bf523572eb45484805e575170fb8c85aa0cb",
+    "digest": "5b3f7075460704795577867925e29e77e0a3931519e4cc2bebba96301dd0ebfd",
     "digest_method": "tu-sha256-v2",
     "translation_unit": [
       "reconstruction/bscore/BSFixedString.h",

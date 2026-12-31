@@ -28,7 +28,7 @@
           "reconstruction",
           "/showIncludes"
         ],
-        "object_sha256": "9c8b7001e6889963b239954ec7c1f234e4689958fc40d8e1d331860fcef83b15",
+        "object_sha256": "e54a133f138f4e408ff260c67c62ae95e565f4f87e4ad5b98d55f90edfdb44da",
         "opened_equals_closure": true,
         "repository_files_opened": [
           "reconstruction/bscore/AutoMemContext.h",
@@ -39,6 +39,8 @@
           "reconstruction/skyrim/interface/DialogueMenu_92b7f0.h",
           "reconstruction/skyrim/interface/FxResponseArgs.h",
           "reconstruction/skyrim/interface/UIMessage.h",
+          "reconstruction/skyrim_shared/forms/BaseFormComponent.h",
+          "reconstruction/skyrim_shared/forms/TESForm.h",
           "reconstruction/skyrim_shared/quest/BGSMoviePlayer_644830.h",
           "reconstruction/unmapped/support/FreeFunction_cd48c0.h"
         ]
@@ -46,7 +48,7 @@
     }
   },
   "ci_confirmation": {
-    "base_sha": "99a69fc1c3a1557253e3f584c004390b776c945e",
+    "base_sha": "ce3b07005028a8cee37dee159f386e8010b12f47",
     "build_id": "sse-steam-1-7-104",
     "compiler_pins_sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf",
     "conclusion": "success",
@@ -57,7 +59,7 @@
       "machine": "homelab-podman",
       "os": "linux"
     },
-    "head_sha": "22cc5a81cab60349edf9f627611d436f253dcf6b",
+    "head_sha": "455bf0fc6e28f8317d0ea070f04892d892bca0a4",
     "host_id": "github-windows-native",
     "job": "hash",
     "kind": "pr-check-hash",
@@ -70,10 +72,10 @@
     "recipe_sha256": "1698d9007b615136ca0b49cc9429352698c68e3ff6b29a322f01b867d3d843d2",
     "result": "hash-match",
     "run_attempt": 1,
-    "run_id": 52733565976,
+    "run_id": 52876103914,
     "rva": "0x92b7f0",
     "schema": 2,
-    "source_sha256": "948cebdc7dac8d7bc87053d450cd2ea0924febb5be9620e23fd4f7bbae453899",
+    "source_sha256": "3bec5e8acd7735bfc614a19f6073bba4516773edf568bf5eb4e392d78f0b886c",
     "status": "pass",
     "symbols": [
       "?SetSpeakerName@DialogueMenu@@QEAAXPEBVBSUIMessageData@@@Z"
@@ -109,7 +111,7 @@
         "candidate": {
           "code_section_sha256": "855fb547f98a051f659f6f724b9fda358ba4bc0ad0107eeb99fa47a3b8986a61",
           "code_sections": 7,
-          "object_sha256": "9c8b7001e6889963b239954ec7c1f234e4689958fc40d8e1d331860fcef83b15"
+          "object_sha256": "e54a133f138f4e408ff260c67c62ae95e565f4f87e4ad5b98d55f90edfdb44da"
         },
         "comparator": {
           "source_sha256": "6bf71d89b21ea1da2659302269501becec45984942f017f52a1b71d339d08e46",
@@ -220,7 +222,7 @@
         "result": "pass",
         "source": {
           "path": "reconstruction/skyrim/interface/DialogueMenu_92b7f0.cpp",
-          "source_revision": "948cebdc7dac8d7bc87053d450cd2ea0924febb5be9620e23fd4f7bbae453899"
+          "source_revision": "3bec5e8acd7735bfc614a19f6073bba4516773edf568bf5eb4e392d78f0b886c"
         },
         "symbol_map_sha256": "e42b6052a5cc0e16fb6519ae077c0be51aac28038c44bc92920fd0ef258b6199",
         "target": {
@@ -233,7 +235,7 @@
   ],
   "source": {
     "compiled": "reconstruction/skyrim/interface/DialogueMenu_92b7f0.cpp",
-    "digest": "948cebdc7dac8d7bc87053d450cd2ea0924febb5be9620e23fd4f7bbae453899",
+    "digest": "3bec5e8acd7735bfc614a19f6073bba4516773edf568bf5eb4e392d78f0b886c",
     "digest_method": "tu-sha256-v2",
     "translation_unit": [
       "reconstruction/bscore/AutoMemContext.h",
@@ -244,6 +246,8 @@
       "reconstruction/skyrim/interface/DialogueMenu_92b7f0.h",
       "reconstruction/skyrim/interface/FxResponseArgs.h",
       "reconstruction/skyrim/interface/UIMessage.h",
+      "reconstruction/skyrim_shared/forms/BaseFormComponent.h",
+      "reconstruction/skyrim_shared/forms/TESForm.h",
       "reconstruction/skyrim_shared/quest/BGSMoviePlayer_644830.h",
       "reconstruction/unmapped/support/FreeFunction_cd48c0.h"
     ]

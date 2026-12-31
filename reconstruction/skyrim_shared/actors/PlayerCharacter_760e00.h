@@ -1,22 +1,23 @@
 // Source exposure: mixed (community headers; CrashLogger PDB names; 2013 map names; the executable's RTTI; the pinned image listing; a resemblance to sibling decompilation code, see the Sibling source lines).
 // Code origin: original reconstruction from the pinned image listing; names as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// Adapted bodies: Actor::IsTrespassing adapted from CharmedBaryon/CommonLibSSE-NG@b93280e src/RE/A/Actor.cpp:935 (MIT). Otherwise none known. The origin check reports BSPointerHandle::BSPointerHandle as similar to CharmedBaryon/CommonLibSSE-NG@b93280e include/RE/B/BSPointerHandle.h:120 (MIT); the header's operator== follows, same shape, include/RE/B/BSPointerHandle.h:166 (BSPointerHandle::operator==) (MIT); those files were not opened while drafting; nothing was adapted from them. The origin check reports ActorState::GetWeaponState as similar to momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140e70000_4_f4.cpp:259 (CC0-1.0); that file was not opened and nothing was adapted from it.
+// Adapted bodies: Actor::IsTrespassing follows CharmedBaryon/CommonLibSSE-NG@b93280e src/RE/A/Actor.cpp:935 (MIT). The handle constructor and equality test come from skyrim/ai/BSPointerHandleManagerInterface.h.
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140e70000_4_f4.cpp:259 resembles ActorState::GetWeaponState (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1401f0000_b_f4.cpp:275 resembles TESObjectREFR::AsActor (named by the origin check; not opened for this change; nothing was adapted from it; CC0-1.0)
 // PlayerCharacter, Character, Actor, TESObjectREFR, ActorState, PlayerCamera: STANDIN EXE_RTTI; partial views: TESObjectREFR leaves out its base TESForm, Actor its ActorValueOwner; the function sits in the vtable for the subobject at 0xC0, where RTTI places ActorState
 // Actor::IsOnMount: CRASHLOGGER_PDB(59818@2026.10.24)
 // Actor::IsTrespassing: SYMBOLS(tesv-2013-map) COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // Actor::BOOL_FLAGS, Actor::BOOL_FLAGS::kIsTrespassing: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); IsTrespassing adapted from NG src/RE/A/Actor.cpp:935 (MIT), the all-bits test on boolFlags
-// ActorState::Unk_15, Actor::GetHandle, ActorHandle, BSPointerHandle, _handle, cameraTarget, isWeapSheathed: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// ActorState::Unk_15, Actor::GetHandle, ActorHandle, cameraTarget, isWeapSheathed: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // WEAPON_STATE, kSheathed, kWantToDraw, kDrawing, kDrawn, kWantToSheathe, kSheathing, ActorState::GetWeaponState, ActorState::IsWeaponDrawn: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // ActorState::IsWeaponDrawing: GUESS(low); the state between wanting to draw and drawn
 // TESObjectREFR::AsActor: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); a form-type checked cast to Actor; the sibling has this name, as the origin check reports; its file was not opened
 // TESForm, kFormTypeActor: from skyrim_shared/forms/TESForm_2e3c90.h, labelled there
-// ActorState::Slot01 to ActorState::Slot14, stateWord, weaponStateWord, drawn, other: STANDIN GUESS(low)
+// ActorState::Slot01 to ActorState::Slot14, stateWord, weaponStateWord, drawn: STANDIN GUESS(low)
 // The bool parameter and result of Unk_15 are a guess that follows the merged ActorState_6c2cc0 unit
 // g_playerCamera31a5478, PlayerCharacter::sheathAimValue, PlayerCamera::unk000, PlayerCamera::unk40, PlayerCamera::unk163, TESObjectREFR::unk1B, ::unk1C, ::unk20, ::unk70, Actor::unkD0, ::unkEC, ::unk100, ::unk200, ::unk208, PlayerCharacter::unk2B0: GUESS(low)
 // TESObjectREFR::sourceFiles, ::formFlags, ::formID, ::inGameFormFlags, ::formType, ::parentCell, ::loadedData, TESObjectCELL, LOADED_REF_DATA, Actor::boolBits, ::currentProcess, ::race, ::boolFlags, AIProcess, TESRace: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); NG declares the first five on TESForm, a base of TESObjectREFR, and sourceFiles there is a TESFileContainer holding one pointer; the Actor offsets follow the merged reconstruction/skyrim_shared/actors/Actor.h
+// BSPointerHandle: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through skyrim/ai/BSPointerHandleManagerInterface.h
 #pragma once
 
 #include <cfloat>
@@ -24,23 +25,9 @@
 #include <cstdint>
 
 #include "../forms/TESForm_2e3c90.h"
+#include "../../skyrim/ai/BSPointerHandleManagerInterface.h"
 
 class Actor;
-
-template <class T>
-class BSPointerHandle
-{
-public:
-    BSPointerHandle() :
-        _handle(0)
-    {
-    }
-
-    bool operator==(const BSPointerHandle& other) const { return _handle == other._handle; }
-
-    // 00
-    std::uint32_t _handle;
-};
 
 using ActorHandle = BSPointerHandle<Actor>;
 

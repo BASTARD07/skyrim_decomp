@@ -1,28 +1,29 @@
-// Source exposure: mixed (community declarations; CrashLogger PDB names; sibling sources; the pinned image listing).
+// Source exposure: mixed (community declarations; CrashLogger PDB names; sibling sources; the pinned image listing, RTTI).
 // Code origin: original reconstruction from the pinned image listing; the member names follow the cited sibling
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1406c0000_8_f4.cpp:141
 // BGSProcedureDialogueExecState: CRASHLOGGER_PDB(59818@2026.10.24)
 // ProcessHigh, fEventWaitTimer, hInitiatingActor, hTargetActor, bCompleted, BGSProcessContext, BGSProcessParams, rParams, rProcessingActor, arContext: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
-// Actor, TESObjectREFR, AIProcess, NiAVObject, BSFadeNode, PlayerCharacter, BGSScene, TESTopic, TESTopicInfo: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views
-// SetDialogueWithPlayer, GetCurrentScene, Get3D2, EndDialogue, AsFadeNode, NiAVObject::AsNode, NiAVObject::AsSwitchNode, NiAVObject::DeleteThis, NiAVObject::flags, TESObjectREFR::LOADED_REF_DATA, TopicData::topic, IsGhost, currentFade, loadedData, boolBits, currentProcess: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// Actor, AIProcess, NiAVObject, BSFadeNode, PlayerCharacter, TESTopic, TESTopicInfo: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views
+// EndDialogue, AsFadeNode, NiAVObject::AsNode, NiAVObject::AsSwitchNode, NiAVObject::DeleteThis, NiAVObject::flags, TopicData::topic, IsGhost, currentFade, boolBits, currentProcess: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // GetEssentialDownTimer, SetTalkingToPlayer, GetTopicInfo, TopicData, topicType: GUESS(low); as in merged units
 // SetNodeSucceeded: GUESS(low); the name merged units give 0x4965e0
 // GetActor, GreetPlayer, IsForcedToGreetPlayer, fDeltaTime, topicData, subtype, IsSubtype, Function74c380: GUESS(low)
 // kForceGreetingBit, IsFadeForced, kFadeForcedBit, kPlayerGreetingSubtype, DialogueActorPointer, IsFadingIn, g_playerHandle3230774, g_player3230778, g_fadeEnabled20d663c: GUESS(low)
-// a_actor, a_context, a_flag, a_forceGreet, a_topic, a_speaker, a_target, a_found, a_talking, a_subtype, a_node: GUESS(low)
-// Slot3B to SlotD9, unk*, a_unk*: GUESS(low); undeclared virtual functions and unused ranges
-// TESForm: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); this class and the types declared with it are labelled in the included skyrim_shared/forms/TESForm.h
+// a_actor, a_context, a_speaker, a_target, a_found, a_talking, a_subtype, a_node: GUESS(low)
+// Slot*, unk*, a_unk*: GUESS(low); undeclared virtual functions and unused ranges
+// SetDialogueWithPlayer, GetCurrentScene, Get3D2, loadedData: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through skyrim_shared/refs/TESObjectREFR_2e6f30.h
+// TESObjectREFR: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) EXE_RTTI; through skyrim_shared/refs/TESObjectREFR_2e6f30.h
 #pragma once
+
+#include "../../skyrim_shared/refs/TESObjectREFR_2e6f30.h"
 
 #include <cstddef>
 #include <cstdint>
 
 #include "../../skyrim_shared/refs/HandleManager18ff80.h"
 #include "IProcedureTreeExecState.h"
-#include "../../skyrim_shared/forms/TESForm.h"
 
-class BGSScene;
 class TESTopic;
 class TESTopicInfo;
 class Actor;
@@ -55,39 +56,6 @@ public:
     float        currentFade;  // 130
 };
 static_assert(offsetof(BSFadeNode, currentFade) == 0x130, "BSFadeNode::currentFade offset");
-
-class LOADED_REF_DATA;
-
-class TESObjectREFR : public TESForm, public BSHandleRefObject
-{
-public:
-    virtual void Slot3B(); virtual void Slot3C(); virtual void Slot3D(); virtual void Slot3E(); virtual void Slot3F(); virtual void Slot40();
-    virtual bool        SetDialogueWithPlayer(bool a_flag, bool a_forceGreet, TESTopicInfo* a_topic);  // 41
-    virtual void Slot42(); virtual void Slot43(); virtual void Slot44(); virtual void Slot45(); virtual void Slot46(); virtual void Slot47();
-    virtual void Slot48(); virtual void Slot49();
-    virtual BGSScene*   GetCurrentScene() const;                                                    // 4A
-    virtual void Slot4B(); virtual void Slot4C(); virtual void Slot4D(); virtual void Slot4E(); virtual void Slot4F(); virtual void Slot50();
-    virtual void Slot51(); virtual void Slot52(); virtual void Slot53(); virtual void Slot54(); virtual void Slot55(); virtual void Slot56();
-    virtual void Slot57(); virtual void Slot58(); virtual void Slot59(); virtual void Slot5A(); virtual void Slot5B(); virtual void Slot5C();
-    virtual void Slot5D(); virtual void Slot5E(); virtual void Slot5F(); virtual void Slot60(); virtual void Slot61(); virtual void Slot62();
-    virtual void Slot63(); virtual void Slot64(); virtual void Slot65(); virtual void Slot66(); virtual void Slot67(); virtual void Slot68();
-    virtual void Slot69(); virtual void Slot6A(); virtual void Slot6B(); virtual void Slot6C(); virtual void Slot6D(); virtual void Slot6E();
-    virtual void Slot6F();
-    virtual NiAVObject* Get3D2() const;                                                             // 70
-    virtual void Slot71(); virtual void Slot72(); virtual void Slot73(); virtual void Slot74(); virtual void Slot75(); virtual void Slot76();
-    virtual void Slot77(); virtual void Slot78(); virtual void Slot79(); virtual void Slot7A(); virtual void Slot7B(); virtual void Slot7C();
-    virtual void Slot7D(); virtual void Slot7E(); virtual void Slot7F(); virtual void Slot80(); virtual void Slot81(); virtual void Slot82();
-    virtual void Slot83(); virtual void Slot84(); virtual void Slot85(); virtual void Slot86(); virtual void Slot87(); virtual void Slot88();
-    virtual void Slot89(); virtual void Slot8A(); virtual void Slot8B(); virtual void Slot8C(); virtual void Slot8D(); virtual void Slot8E();
-    virtual void Slot8F(); virtual void Slot90(); virtual void Slot91(); virtual void Slot92(); virtual void Slot93(); virtual void Slot94();
-    virtual void Slot95(); virtual void Slot96(); virtual void Slot97(); virtual void Slot98(); virtual void Slot99(); virtual void Slot9A();
-    virtual void Slot9B(); virtual void Slot9C(); virtual void Slot9D(); virtual void Slot9E(); virtual void Slot9F(); virtual void SlotA0();
-    virtual void SlotA1();
-
-    std::uint8_t     unk30[0x38];  // 30
-    LOADED_REF_DATA* loadedData;   // 68
-    std::uint8_t     unk70[0x30];  // 70
-};
 
 // The part of an actor that the processing of its packages keeps.
 class AIProcess

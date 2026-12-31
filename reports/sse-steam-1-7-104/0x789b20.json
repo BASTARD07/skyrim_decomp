@@ -13,7 +13,7 @@
       "_CL_"
     ],
     "hosts": {
-      "mac-wine": {
+      "homelab-wine": {
         "command_flags": [
           "/nologo",
           "/c",
@@ -27,11 +27,12 @@
           "/Ireconstruction",
           "/showIncludes"
         ],
-        "object_sha256": "d2b86f37fc7f2b4000d6e948f849c90d91af9885564129048b6ccb42b6748449",
+        "object_sha256": "4e16493c8a19575eafd449c9ab69828b276c40785d5da13492d476fdbe581add",
         "opened_equals_closure": true,
         "repository_files_opened": [
           "reconstruction/bscore/BSReadWriteLock.h",
           "reconstruction/bscore/BSTArray_ce0a20.h",
+          "reconstruction/gamebryo/nimain/NiPoint3_2dfa60.h",
           "reconstruction/gamebryo/nimain/NiPointer.h",
           "reconstruction/skyrim/ai/Actor.h",
           "reconstruction/skyrim/ai/BSPointerHandleManagerInterface.h",
@@ -42,18 +43,18 @@
     }
   },
   "ci_confirmation": {
-    "base_sha": "69bc63a41eadaaba0e47228c88dd039d4376e9ca",
+    "base_sha": "b149019da843f28ae3be863ade4f5bec2cb62fac",
     "build_id": "sse-steam-1-7-104",
     "compiler_pins_sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf",
     "conclusion": "success",
     "event": "pull_request",
     "first_host": {
-      "host_id": "mac-wine",
+      "host_id": "homelab-wine",
       "loader": "wine",
-      "machine": "maintainer-mac",
-      "os": "macos"
+      "machine": "homelab-podman",
+      "os": "linux"
     },
-    "head_sha": "2163cbcd431e8d27f19a630a11a57d41c0b2469f",
+    "head_sha": "2feaaa2994fdce5fe158c79a17fac578e2b0716f",
     "host_id": "github-windows-native",
     "job": "hash",
     "kind": "pr-check-hash",
@@ -66,10 +67,10 @@
     "recipe_sha256": "b1119bb6d7e96bcd776dd4e4ac598fb74441d25e055ecd1c733a71482655bcfc",
     "result": "hash-match",
     "run_attempt": 1,
-    "run_id": 52825180293,
+    "run_id": 52894241581,
     "rva": "0x789b20",
     "schema": 2,
-    "source_sha256": "3d4256684728ce1b8f93abad3791cae269e0135903988a9a4a63b38a4520fa31",
+    "source_sha256": "ca25f34adfb15a57ba0b4bac70c3a2ff0637b832312850c8879b34f2048dc819",
     "status": "pass",
     "symbols": [
       "?CanGreet@FreeFunction_789b20@@YA_NAEAV?$BSPointerHandle@VActor@@@@@Z"
@@ -98,14 +99,14 @@
   "reproduction": "Compile with the pinned recipe and compare with tools/verifier/attempt on a registered first host; the second host is the pr-check.yml hash job of the recorded run, which compiles the same source and checks the published target hashes.",
   "runs": [
     {
-      "compared_on": "mac-wine",
-      "compiled_on": "mac-wine",
+      "compared_on": "homelab-wine",
+      "compiled_on": "homelab-wine",
       "report": {
         "acceptance": "not-evaluated",
         "candidate": {
           "code_section_sha256": "ac1841860b8e01f2955177907c54d1527540c71512cddd53b983a925d16a6bc9",
           "code_sections": 3,
-          "object_sha256": "d2b86f37fc7f2b4000d6e948f849c90d91af9885564129048b6ccb42b6748449"
+          "object_sha256": "4e16493c8a19575eafd449c9ab69828b276c40785d5da13492d476fdbe581add"
         },
         "comparator": {
           "source_sha256": "6bf71d89b21ea1da2659302269501becec45984942f017f52a1b71d339d08e46",
@@ -197,7 +198,7 @@
         "result": "pass",
         "source": {
           "path": "reconstruction/skyrim/ai/FreeFunction_789b20.cpp",
-          "source_revision": "3d4256684728ce1b8f93abad3791cae269e0135903988a9a4a63b38a4520fa31"
+          "source_revision": "ca25f34adfb15a57ba0b4bac70c3a2ff0637b832312850c8879b34f2048dc819"
         },
         "symbol_map_sha256": "2825426403776fa29a1245dbde573617ab64b6d4ea59ff9fef6e6d259f4e85a9",
         "target": {
@@ -210,11 +211,12 @@
   ],
   "source": {
     "compiled": "reconstruction/skyrim/ai/FreeFunction_789b20.cpp",
-    "digest": "3d4256684728ce1b8f93abad3791cae269e0135903988a9a4a63b38a4520fa31",
+    "digest": "ca25f34adfb15a57ba0b4bac70c3a2ff0637b832312850c8879b34f2048dc819",
     "digest_method": "tu-sha256-v2",
     "translation_unit": [
       "reconstruction/bscore/BSReadWriteLock.h",
       "reconstruction/bscore/BSTArray_ce0a20.h",
+      "reconstruction/gamebryo/nimain/NiPoint3_2dfa60.h",
       "reconstruction/gamebryo/nimain/NiPointer.h",
       "reconstruction/skyrim/ai/Actor.h",
       "reconstruction/skyrim/ai/BSPointerHandleManagerInterface.h",

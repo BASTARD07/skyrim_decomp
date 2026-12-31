@@ -6,6 +6,7 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140ce0000_0_o2.cpp:243
 // Adapted bodies: the steps of HandleUnrevertibleChanges, from momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140ce0000_0_o2.cpp:243 (CC0-1.0)
 #include "BGSSaveLoadGame_61a250.h"
+#include "../forms/TESDataHandler_1e6010.h"
 
 #include <cstring>
 

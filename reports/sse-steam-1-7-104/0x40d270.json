@@ -27,9 +27,11 @@
           "/Ireconstruction",
           "/showIncludes"
         ],
-        "object_sha256": "000b385494107b25a65ad86067daa1494d3b524275b3814ef0d5b04a1696419c",
+        "object_sha256": "5a16e40931be48d5c11599affc6a3c995040fb3c372e03e5b121eeda95f2bb9a",
         "opened_equals_closure": true,
         "repository_files_opened": [
+          "reconstruction/gamebryo/nimain/NiObject_eeae90.h",
+          "reconstruction/gamebryo/nimain/NiPoint3_331c458.h",
           "reconstruction/skyrim_shared/sky/Clouds_40d270.cpp",
           "reconstruction/skyrim_shared/sky/Clouds_40d270.h",
           "reconstruction/skyrim_shared/sky/NiPointer_2a52d0.h"
@@ -38,7 +40,7 @@
     }
   },
   "ci_confirmation": {
-    "base_sha": "cfc007a7cc69aa8c9776b65c86c343764413aef8",
+    "base_sha": "b149019da843f28ae3be863ade4f5bec2cb62fac",
     "build_id": "sse-steam-1-7-104",
     "compiler_pins_sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf",
     "conclusion": "success",
@@ -49,7 +51,7 @@
       "machine": "homelab-podman",
       "os": "linux"
     },
-    "head_sha": "cd0bac25cf55842131582aadc73ba2902c04db29",
+    "head_sha": "2feaaa2994fdce5fe158c79a17fac578e2b0716f",
     "host_id": "github-windows-native",
     "job": "hash",
     "kind": "pr-check-hash",
@@ -62,10 +64,10 @@
     "recipe_sha256": "b1119bb6d7e96bcd776dd4e4ac598fb74441d25e055ecd1c733a71482655bcfc",
     "result": "hash-match",
     "run_attempt": 1,
-    "run_id": 52699007736,
+    "run_id": 52894241581,
     "rva": "0x40d270",
     "schema": 2,
-    "source_sha256": "f32c5775bfd5cc05bc4888ee41492ccd6e0eb1f102e6044519c5533b6043b391",
+    "source_sha256": "276e53415ed262aa90e9644b0393a55f40f2853707fb15b462cfad379b0dfe4c",
     "status": "pass",
     "symbols": [
       "??_GClouds@@UEAAPEAXI@Z"
@@ -108,7 +110,7 @@
         "candidate": {
           "code_section_sha256": "e8899b7eca5a757a89610433bb286c6714d05a5b9c3e7aaf18f7bfd7e8ac5b68",
           "code_sections": 1,
-          "object_sha256": "000b385494107b25a65ad86067daa1494d3b524275b3814ef0d5b04a1696419c"
+          "object_sha256": "5a16e40931be48d5c11599affc6a3c995040fb3c372e03e5b121eeda95f2bb9a"
         },
         "comparator": {
           "source_sha256": "6bf71d89b21ea1da2659302269501becec45984942f017f52a1b71d339d08e46",
@@ -188,7 +190,7 @@
         "result": "pass",
         "source": {
           "path": "reconstruction/skyrim_shared/sky/Clouds_40d270.cpp",
-          "source_revision": "f32c5775bfd5cc05bc4888ee41492ccd6e0eb1f102e6044519c5533b6043b391"
+          "source_revision": "276e53415ed262aa90e9644b0393a55f40f2853707fb15b462cfad379b0dfe4c"
         },
         "symbol_map_sha256": "220bb464a45558920b37be5f0acc28ef5474813d77ad8b824851ed816bc6cd77",
         "target": {
@@ -201,9 +203,11 @@
   ],
   "source": {
     "compiled": "reconstruction/skyrim_shared/sky/Clouds_40d270.cpp",
-    "digest": "f32c5775bfd5cc05bc4888ee41492ccd6e0eb1f102e6044519c5533b6043b391",
+    "digest": "276e53415ed262aa90e9644b0393a55f40f2853707fb15b462cfad379b0dfe4c",
     "digest_method": "tu-sha256-v2",
     "translation_unit": [
+      "reconstruction/gamebryo/nimain/NiObject_eeae90.h",
+      "reconstruction/gamebryo/nimain/NiPoint3_331c458.h",
       "reconstruction/skyrim_shared/sky/Clouds_40d270.cpp",
       "reconstruction/skyrim_shared/sky/Clouds_40d270.h",
       "reconstruction/skyrim_shared/sky/NiPointer_2a52d0.h"

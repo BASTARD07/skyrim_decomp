@@ -26,18 +26,32 @@
           "/Gy",
           "/showIncludes"
         ],
-        "object_sha256": "fa2222f33f86dbd3aa715f452c432d71ce46dc823c7f485c77ed6b165ff0aa09",
+        "object_sha256": "d81981302d0ee0a445dec526fd1d06e47096923b719e9502643ec9a749b5c51e",
         "opened_equals_closure": true,
         "repository_files_opened": [
+          "reconstruction/bscore/BSReadWriteLock.h",
+          "reconstruction/bscore/BSTEventSink.h",
           "reconstruction/declarations/NiRefObject.h",
+          "reconstruction/gamebryo/nianimation/IAnimationGraphManagerHolder_194880.h",
+          "reconstruction/gamebryo/nimain/NiPoint3_f23b90.h",
           "reconstruction/skyrim/ai/combat/CombatTargetSelectorStandard_862200.cpp",
-          "reconstruction/skyrim/ai/combat/CombatTargetSelectorStandard_862200.h"
+          "reconstruction/skyrim/ai/combat/CombatTargetSelectorStandard_862200.h",
+          "reconstruction/skyrim/ai/movement/IMovementState_122cb80.h",
+          "reconstruction/skyrim_shared/actors/Actor_6d32c0.h",
+          "reconstruction/skyrim_shared/forms/BaseFormComponent.h",
+          "reconstruction/skyrim_shared/forms/ExtraDataList_1e1fd0.h",
+          "reconstruction/skyrim_shared/forms/TESForm.h",
+          "reconstruction/skyrim_shared/magic/MagicTarget.h",
+          "reconstruction/skyrim_shared/refs/BSHandleRefObject.h",
+          "reconstruction/skyrim_shared/refs/BSPointerHandleLookup.h",
+          "reconstruction/skyrim_shared/refs/TESObjectREFR_2e6f30.h",
+          "reconstruction/unmapped/support/Modifiers_6e2a10.h"
         ]
       }
     }
   },
   "ci_confirmation": {
-    "base_sha": "ad0f6399fca37aad58d2a04e4c3c776213f80010",
+    "base_sha": "9e615f69f5f9ec1cb01dd8ea65022a48418226de",
     "build_id": "sse-steam-1-7-104",
     "compiler_pins_sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf",
     "conclusion": "success",
@@ -48,7 +62,7 @@
       "machine": "homelab-podman",
       "os": "linux"
     },
-    "head_sha": "38ec057f5905657165767a5c56b9389fdc3789d5",
+    "head_sha": "26766b416298b2da8c32628b4dfff47109dbc8f4",
     "host_id": "github-windows-native",
     "job": "hash",
     "kind": "pr-check-hash",
@@ -61,10 +75,10 @@
     "recipe_sha256": "923a7ef7ea6d9792a66669014f059f40af29e111b065f2ae6b0a6835d7f4e838",
     "result": "hash-match",
     "run_attempt": 1,
-    "run_id": 52777302655,
+    "run_id": 52909523950,
     "rva": "0x862200",
     "schema": 2,
-    "source_sha256": "58e5aa07bd324f8b1b4a48350891fffd302ff46e3048e3d411788a6e94d65b0a",
+    "source_sha256": "2a6581700df8c7207b5c8b7a5f9994d731657de59a16a931146210a9804fa6a6",
     "status": "pass",
     "symbols": [
       "?LoadGame@CombatTargetSelectorStandard@@UEAAXPEAVBGSLoadGameBuffer@@@Z"
@@ -98,9 +112,9 @@
       "report": {
         "acceptance": "not-evaluated",
         "candidate": {
-          "code_section_sha256": "b0ae1fd5ab214be3a0e5aaf1d533ce12f2c16c5701884309573a7397f56dcc49",
+          "code_section_sha256": "7cce83ab3df956cd6be328175272606dee3c4a7de25265362787642ebf652779",
           "code_sections": 1,
-          "object_sha256": "fa2222f33f86dbd3aa715f452c432d71ce46dc823c7f485c77ed6b165ff0aa09"
+          "object_sha256": "d81981302d0ee0a445dec526fd1d06e47096923b719e9502643ec9a749b5c51e"
         },
         "comparator": {
           "source_sha256": "6bf71d89b21ea1da2659302269501becec45984942f017f52a1b71d339d08e46",
@@ -163,9 +177,9 @@
         "result": "pass",
         "source": {
           "path": "reconstruction/skyrim/ai/combat/CombatTargetSelectorStandard_862200.cpp",
-          "source_revision": "58e5aa07bd324f8b1b4a48350891fffd302ff46e3048e3d411788a6e94d65b0a"
+          "source_revision": "2a6581700df8c7207b5c8b7a5f9994d731657de59a16a931146210a9804fa6a6"
         },
-        "symbol_map_sha256": "8c15228ae19382c20ef9fe729fe9e95e869de43eb85996218529dda67aebf71f",
+        "symbol_map_sha256": "06221f5976348eb0c1cc38c18fccd1021c38f54ab8d357fd09051c20f4982d3e",
         "target": {
           "expected_image_sha256": "846efccf0c1374d71f892907f46549560f2fcb0a75cb87a3eed438baa0f1402f",
           "image_sha256": "846efccf0c1374d71f892907f46549560f2fcb0a75cb87a3eed438baa0f1402f"
@@ -176,18 +190,32 @@
   ],
   "source": {
     "compiled": "reconstruction/skyrim/ai/combat/CombatTargetSelectorStandard_862200.cpp",
-    "digest": "58e5aa07bd324f8b1b4a48350891fffd302ff46e3048e3d411788a6e94d65b0a",
+    "digest": "2a6581700df8c7207b5c8b7a5f9994d731657de59a16a931146210a9804fa6a6",
     "digest_method": "tu-sha256-v2",
     "translation_unit": [
+      "reconstruction/bscore/BSReadWriteLock.h",
+      "reconstruction/bscore/BSTEventSink.h",
       "reconstruction/declarations/NiRefObject.h",
+      "reconstruction/gamebryo/nianimation/IAnimationGraphManagerHolder_194880.h",
+      "reconstruction/gamebryo/nimain/NiPoint3_f23b90.h",
       "reconstruction/skyrim/ai/combat/CombatTargetSelectorStandard_862200.cpp",
-      "reconstruction/skyrim/ai/combat/CombatTargetSelectorStandard_862200.h"
+      "reconstruction/skyrim/ai/combat/CombatTargetSelectorStandard_862200.h",
+      "reconstruction/skyrim/ai/movement/IMovementState_122cb80.h",
+      "reconstruction/skyrim_shared/actors/Actor_6d32c0.h",
+      "reconstruction/skyrim_shared/forms/BaseFormComponent.h",
+      "reconstruction/skyrim_shared/forms/ExtraDataList_1e1fd0.h",
+      "reconstruction/skyrim_shared/forms/TESForm.h",
+      "reconstruction/skyrim_shared/magic/MagicTarget.h",
+      "reconstruction/skyrim_shared/refs/BSHandleRefObject.h",
+      "reconstruction/skyrim_shared/refs/BSPointerHandleLookup.h",
+      "reconstruction/skyrim_shared/refs/TESObjectREFR_2e6f30.h",
+      "reconstruction/unmapped/support/Modifiers_6e2a10.h"
     ]
   },
   "submitter": "unwit1",
   "symbol_map": {
-    "path": "reports/sse-steam-1-7-104/unit-symbols/8c15228ae19382c20ef9fe729fe9e95e869de43eb85996218529dda67aebf71f.json",
-    "sha256": "8c15228ae19382c20ef9fe729fe9e95e869de43eb85996218529dda67aebf71f"
+    "path": "reports/sse-steam-1-7-104/unit-symbols/06221f5976348eb0c1cc38c18fccd1021c38f54ab8d357fd09051c20f4982d3e.json",
+    "sha256": "06221f5976348eb0c1cc38c18fccd1021c38f54ab8d357fd09051c20f4982d3e"
   },
   "toolchain_pin": {
     "path": "tools/verifier/pinned.sha256",

@@ -2,7 +2,7 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // CombatPathingGoalPolicyFindAttackLocation: EXE_RTTI
 // CombatPathT::CombatPathT, Request, Destination, request, destination: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); through the included headers
-// CreateGenericPath, GoalObjectPtr, GoalTable, GoalHashTable, GoalEntries, object, held, Assign, unk00, unk08, unk0C, unk10, unk14, unk18, unk20, a_rhs, a_object: GUESS(low)
+// CreateGenericPath, GoalObjectPtr, GoalTable, GoalHashTable, GoalEntries, object, held, Assign, unk00, unk04, unk08, unk0C, unk10, unk14, unk18, a_rhs, a_object: GUESS(low)
 #pragma once
 
 #include <cstddef>
@@ -42,11 +42,11 @@ struct GoalEntries_891370
     ~GoalEntries_891370();  // callee at 0x891cd0
 
     std::uint32_t unk00;     // 00
-    std::uint32_t unk08;     // 04
-    std::uint32_t unk0C;     // 08
-    std::uint32_t unk10;     // 0C
-    const void*   unk18;     // 10
-    std::uint64_t unk20[2];  // 18
+    std::uint32_t unk04;     // 04
+    std::uint32_t unk08;     // 08
+    std::uint32_t unk0C;     // 0C
+    const void*   unk10;     // 10
+    std::uint64_t unk18[2];  // 18
 };
 
 // The policy's hash table.

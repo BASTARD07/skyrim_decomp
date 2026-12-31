@@ -18,6 +18,20 @@
       "best_code": {
         "kind": "none"
       }
+    },
+    {
+      "category": "layout-unknown",
+      "tried": [
+        "iterator and assignment helper forms"
+      ],
+      "still_differs": "the copy of the iterator and the address of the table",
+      "suspected_cause": "three merged views of the table that do not fit together",
+      "model": "claude-sonnet-5-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
     }
   ]
 }

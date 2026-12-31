@@ -26,25 +26,30 @@
           "/Gy",
           "/showIncludes"
         ],
-        "object_sha256": "61686c33c89b1ef4fc19e7a6aade84cd9c5b933f5a4037a237b8d22490cababe",
+        "object_sha256": "f5478f0d3b97b3dc32ef3e5bb0bbac7b041a76efdf89dc20e907642d1d1dc6d5",
         "opened_equals_closure": true,
         "repository_files_opened": [
           "reconstruction/bscore/BSReadWriteLock.h",
+          "reconstruction/bscore/BSTEventSink.h",
           "reconstruction/bscore/MemoryManager.h",
+          "reconstruction/gamebryo/nianimation/IAnimationGraphManagerHolder_194880.h",
+          "reconstruction/gamebryo/nimain/NiPoint3_f23b90.h",
           "reconstruction/skyrim/ai/BGSProcedureDialogueExecState_4620b0.cpp",
           "reconstruction/skyrim/ai/BGSProcedureDialogueExecState_4620b0.h",
           "reconstruction/skyrim/ai/IProcedureTreeExecState.h",
           "reconstruction/skyrim_shared/forms/BaseFormComponent.h",
+          "reconstruction/skyrim_shared/forms/ExtraDataList_1e1fd0.h",
           "reconstruction/skyrim_shared/forms/TESForm.h",
           "reconstruction/skyrim_shared/refs/BSHandleRefObject.h",
           "reconstruction/skyrim_shared/refs/BSPointerHandleLookup.h",
-          "reconstruction/skyrim_shared/refs/HandleManager18ff80.h"
+          "reconstruction/skyrim_shared/refs/HandleManager18ff80.h",
+          "reconstruction/skyrim_shared/refs/TESObjectREFR_2e6f30.h"
         ]
       }
     }
   },
   "ci_confirmation": {
-    "base_sha": "e250996d84d361e7de7016a46e83f05b4f098891",
+    "base_sha": "5d307461573c7908ea5bbf95d146e558a07621a0",
     "build_id": "sse-steam-1-7-104",
     "compiler_pins_sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf",
     "conclusion": "success",
@@ -55,7 +60,7 @@
       "machine": "homelab-podman",
       "os": "linux"
     },
-    "head_sha": "d9c399fde34f86fd5e0e15ee60d8762a80468c57",
+    "head_sha": "21da7de2eef41d440b150a78c11ac76da860cd86",
     "host_id": "github-windows-native",
     "job": "hash",
     "kind": "pr-check-hash",
@@ -68,10 +73,10 @@
     "recipe_sha256": "923a7ef7ea6d9792a66669014f059f40af29e111b065f2ae6b0a6835d7f4e838",
     "result": "hash-match",
     "run_attempt": 1,
-    "run_id": 52692447181,
+    "run_id": 52897243518,
     "rva": "0x4620b0",
     "schema": 2,
-    "source_sha256": "a034bff669bd85cd27be9142a781f3ae0b3bd4a0347ba5568ab3796fb0dd16a0",
+    "source_sha256": "474c0e7f98f25c8f2a12cfd2cad5bf689bb1ded81873776025edc87f53f4be9c",
     "status": "pass",
     "symbols": [
       "?ProcessHigh@BGSProcedureDialogueExecState@@QEAAXAEAVBGSProcessContext@@@Z"
@@ -107,7 +112,7 @@
         "candidate": {
           "code_section_sha256": "9d9aa9ccf00d51b24272182326fec1fde9993af7b277f7ebbfd8faf15c3f88da",
           "code_sections": 5,
-          "object_sha256": "61686c33c89b1ef4fc19e7a6aade84cd9c5b933f5a4037a237b8d22490cababe"
+          "object_sha256": "f5478f0d3b97b3dc32ef3e5bb0bbac7b041a76efdf89dc20e907642d1d1dc6d5"
         },
         "comparator": {
           "source_sha256": "6bf71d89b21ea1da2659302269501becec45984942f017f52a1b71d339d08e46",
@@ -207,7 +212,7 @@
         "result": "pass",
         "source": {
           "path": "reconstruction/skyrim/ai/BGSProcedureDialogueExecState_4620b0.cpp",
-          "source_revision": "a034bff669bd85cd27be9142a781f3ae0b3bd4a0347ba5568ab3796fb0dd16a0"
+          "source_revision": "474c0e7f98f25c8f2a12cfd2cad5bf689bb1ded81873776025edc87f53f4be9c"
         },
         "symbol_map_sha256": "87f864a3d2c6c62cff55d0431cf7cfc567c07bbaac701f8a3b77f1984ebfb81a",
         "target": {
@@ -220,19 +225,24 @@
   ],
   "source": {
     "compiled": "reconstruction/skyrim/ai/BGSProcedureDialogueExecState_4620b0.cpp",
-    "digest": "a034bff669bd85cd27be9142a781f3ae0b3bd4a0347ba5568ab3796fb0dd16a0",
+    "digest": "474c0e7f98f25c8f2a12cfd2cad5bf689bb1ded81873776025edc87f53f4be9c",
     "digest_method": "tu-sha256-v2",
     "translation_unit": [
       "reconstruction/bscore/BSReadWriteLock.h",
+      "reconstruction/bscore/BSTEventSink.h",
       "reconstruction/bscore/MemoryManager.h",
+      "reconstruction/gamebryo/nianimation/IAnimationGraphManagerHolder_194880.h",
+      "reconstruction/gamebryo/nimain/NiPoint3_f23b90.h",
       "reconstruction/skyrim/ai/BGSProcedureDialogueExecState_4620b0.cpp",
       "reconstruction/skyrim/ai/BGSProcedureDialogueExecState_4620b0.h",
       "reconstruction/skyrim/ai/IProcedureTreeExecState.h",
       "reconstruction/skyrim_shared/forms/BaseFormComponent.h",
+      "reconstruction/skyrim_shared/forms/ExtraDataList_1e1fd0.h",
       "reconstruction/skyrim_shared/forms/TESForm.h",
       "reconstruction/skyrim_shared/refs/BSHandleRefObject.h",
       "reconstruction/skyrim_shared/refs/BSPointerHandleLookup.h",
-      "reconstruction/skyrim_shared/refs/HandleManager18ff80.h"
+      "reconstruction/skyrim_shared/refs/HandleManager18ff80.h",
+      "reconstruction/skyrim_shared/refs/TESObjectREFR_2e6f30.h"
     ]
   },
   "submitter": "fullclogdestroyer",

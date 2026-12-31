@@ -26,18 +26,26 @@
           "/Gy",
           "/showIncludes"
         ],
-        "object_sha256": "688af1abf87e82907c1b148c5c74d00c567638f280e2e026614b64e94a95656f",
+        "object_sha256": "32438662f9cc2c5780ca9ee9a35f621a406715d58f7d068cf5f7a4b6ee86a481",
         "opened_equals_closure": true,
         "repository_files_opened": [
+          "reconstruction/bscore/BSReadWriteLock.h",
+          "reconstruction/bscore/BSTEventSink.h",
           "reconstruction/gamebryo/nianimation/IAnimationGraphManagerHolder_194880.h",
+          "reconstruction/gamebryo/nimain/NiPoint3_f23b90.h",
+          "reconstruction/skyrim_shared/forms/BaseFormComponent.h",
+          "reconstruction/skyrim_shared/forms/ExtraDataList_1e1fd0.h",
+          "reconstruction/skyrim_shared/forms/TESForm.h",
+          "reconstruction/skyrim_shared/refs/BSHandleRefObject.h",
           "reconstruction/skyrim_shared/refs/TESObjectREFR_2e3f00.cpp",
-          "reconstruction/skyrim_shared/refs/TESObjectREFR_2e3f00.h"
+          "reconstruction/skyrim_shared/refs/TESObjectREFR_2e3f00.h",
+          "reconstruction/skyrim_shared/refs/TESObjectREFR_2e6f30.h"
         ]
       }
     }
   },
   "ci_confirmation": {
-    "base_sha": "ad0f6399fca37aad58d2a04e4c3c776213f80010",
+    "base_sha": "5d307461573c7908ea5bbf95d146e558a07621a0",
     "build_id": "sse-steam-1-7-104",
     "compiler_pins_sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf",
     "conclusion": "success",
@@ -48,7 +56,7 @@
       "machine": "homelab-podman",
       "os": "linux"
     },
-    "head_sha": "38ec057f5905657165767a5c56b9389fdc3789d5",
+    "head_sha": "21da7de2eef41d440b150a78c11ac76da860cd86",
     "host_id": "github-windows-native",
     "job": "hash",
     "kind": "pr-check-hash",
@@ -61,10 +69,10 @@
     "recipe_sha256": "923a7ef7ea6d9792a66669014f059f40af29e111b065f2ae6b0a6835d7f4e838",
     "result": "hash-match",
     "run_attempt": 1,
-    "run_id": 52777302655,
+    "run_id": 52897243518,
     "rva": "0x2e3f00",
     "schema": 2,
-    "source_sha256": "dbfaaadf956ca67b55da45d3fe3f534edf4b0eb106dfd5020115966b9dcb182f",
+    "source_sha256": "d873398bb191196016220d16e9278539e9fc2c6d06b5a037c75a5645b68edd21",
     "status": "pass",
     "symbols": [
       "?Function2e3f00@TESObjectREFR@@QEBA_NXZ"
@@ -99,7 +107,7 @@
         "candidate": {
           "code_section_sha256": "483b233c10764035e2f9baf2c55193aba65b35965b549096730dda44a05779ea",
           "code_sections": 1,
-          "object_sha256": "688af1abf87e82907c1b148c5c74d00c567638f280e2e026614b64e94a95656f"
+          "object_sha256": "32438662f9cc2c5780ca9ee9a35f621a406715d58f7d068cf5f7a4b6ee86a481"
         },
         "comparator": {
           "source_sha256": "6bf71d89b21ea1da2659302269501becec45984942f017f52a1b71d339d08e46",
@@ -160,7 +168,7 @@
         "result": "pass",
         "source": {
           "path": "reconstruction/skyrim_shared/refs/TESObjectREFR_2e3f00.cpp",
-          "source_revision": "dbfaaadf956ca67b55da45d3fe3f534edf4b0eb106dfd5020115966b9dcb182f"
+          "source_revision": "d873398bb191196016220d16e9278539e9fc2c6d06b5a037c75a5645b68edd21"
         },
         "symbol_map_sha256": "2401b113958c938d8409fdddf81754d54515c73129431465632c49d16dc2d0da",
         "target": {
@@ -173,12 +181,20 @@
   ],
   "source": {
     "compiled": "reconstruction/skyrim_shared/refs/TESObjectREFR_2e3f00.cpp",
-    "digest": "dbfaaadf956ca67b55da45d3fe3f534edf4b0eb106dfd5020115966b9dcb182f",
+    "digest": "d873398bb191196016220d16e9278539e9fc2c6d06b5a037c75a5645b68edd21",
     "digest_method": "tu-sha256-v2",
     "translation_unit": [
+      "reconstruction/bscore/BSReadWriteLock.h",
+      "reconstruction/bscore/BSTEventSink.h",
       "reconstruction/gamebryo/nianimation/IAnimationGraphManagerHolder_194880.h",
+      "reconstruction/gamebryo/nimain/NiPoint3_f23b90.h",
+      "reconstruction/skyrim_shared/forms/BaseFormComponent.h",
+      "reconstruction/skyrim_shared/forms/ExtraDataList_1e1fd0.h",
+      "reconstruction/skyrim_shared/forms/TESForm.h",
+      "reconstruction/skyrim_shared/refs/BSHandleRefObject.h",
       "reconstruction/skyrim_shared/refs/TESObjectREFR_2e3f00.cpp",
-      "reconstruction/skyrim_shared/refs/TESObjectREFR_2e3f00.h"
+      "reconstruction/skyrim_shared/refs/TESObjectREFR_2e3f00.h",
+      "reconstruction/skyrim_shared/refs/TESObjectREFR_2e6f30.h"
     ]
   },
   "submitter": "awarebayes",

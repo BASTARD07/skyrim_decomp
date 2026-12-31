@@ -6,22 +6,25 @@
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e include/NiRefObject_inline.h:32 resembles NiRefObject::DecRefCount (found by the origin check after drafting; not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/bssystem/archive.cpp:7827 resembles NiRefObject::DecRefCount (found by the origin check after drafting; not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140880000_5_o2.cpp:1367 resembles NiRefObject::DecRefCount (found by the origin check after drafting; not opened while drafting; nothing was adapted from it; CC0-1.0)
-// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1410f0000_2_f4.cpp:765 resembles NiPointer::operator= (found by the origin check after drafting; not opened while drafting; nothing was adapted from it; CC0-1.0)
-// BSFixedString, BSFixedString::data, NiRefObject, NiRefObject::DeleteThis, NiRefObject::IncRefCount, NiRefObject::DecRefCount, NiPointer, NiPointer::operator=, NiSourceTexture::rendererTexture: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// NiRefObject::refCount, NiPointer::pObject, CreateSourceTexture, LoadScreenshotRGBA, LoadScreenshotRGB, g_renderer, kFormatRGBA, kBytesRGBA, kBytesRGB, kOpaque, Renderer::CreateTextureFromData, Win32FileType::Seek, Win32FileType::Read, Win32FileType::ReadCallback, Win32FileType::position, Win32FileType::readCallback, AutoScrapBuffer::data: GUESS(low)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1410f0000_2_f4.cpp:765 resembles NiPointer::operator= (found by the origin check after drafting; not opened while drafting; nothing was adapted from it; CC0-1.0); NiPointer is in the included gamebryo/nimain/NiPointer_194880.h
+// NiPointer: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through gamebryo/nimain/NiPointer_194880.h
+// NiPointer::operator=: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); operator name only. The included gamebryo/nimain/NiPointer_194880.h credits the assignment body to the Fallout 4 sibling.
+// BSFixedString, BSFixedString::data, NiRefObject, NiRefObject::DeleteThis, NiRefObject::IncRefCount, NiRefObject::DecRefCount, NiSourceTexture::rendererTexture: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// NiRefObject::refCount, CreateSourceTexture, LoadScreenshotRGBA, LoadScreenshotRGB, g_renderer, kFormatRGBA, kBytesRGBA, kBytesRGB, kOpaque, Renderer::CreateTextureFromData, Win32FileType::Seek, Win32FileType::Read, Win32FileType::ReadCallback, Win32FileType::position, Win32FileType::readCallback, AutoScrapBuffer::data: GUESS(low)
 // NiSourceTexture, Renderer: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN; only what the compared code uses is declared
 // NiSourceTexture::unk10, Win32FileType::Slot01 to Win32FileType::Slot05, Win32FileType::unk0C: GUESS(low); placeholders, purpose unknown
 // Win32FileType: CRASHLOGGER_PDB(59818@2026.10.24) STANDIN; only what the compared code uses is declared
 // AutoScrapBuffer: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0) STANDIN; only what the compared code uses is declared
 // g_seekOrigin1a41400, g_screenshotName20b53f8: GUESS(low); data named after its use, with its address
 // a_width, a_height, a_data, a_unk2: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// a_text, a_object, a_name, a_unk, a_format, a_offset, a_origin, a_buffer, a_size, a_alignment, a_texture, a_file: GUESS(low)
+// a_text, a_name, a_unk, a_format, a_offset, a_origin, a_buffer, a_size, a_alignment, a_texture, a_file: GUESS(low)
 // Adapted bodies: none
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
 #include <intrin.h>
+#include "../../gamebryo/nimain/NiPointer_194880.h"
 
 // Declared here, because the members this unit uses are spread over several merged headers.
 class BSFixedString
@@ -50,28 +53,6 @@ public:
 
     // volatile: shared between threads and only changed by the interlocked intrinsics, which take a volatile long
     volatile long refCount;  // 08
-};
-
-template <class T>
-class NiPointer
-{
-public:
-    NiPointer& operator=(T* a_object)
-    {
-        T* const old = pObject;
-        if (old != a_object) {
-            if (a_object) {
-                a_object->IncRefCount();
-            }
-            pObject = a_object;
-            if (old) {
-                old->DecRefCount();
-            }
-        }
-        return *this;
-    }
-
-    T* pObject;  // 00
 };
 
 // The texture as the graphics card has it.

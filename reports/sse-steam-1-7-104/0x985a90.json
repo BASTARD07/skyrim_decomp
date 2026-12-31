@@ -13,7 +13,7 @@
       "_CL_"
     ],
     "hosts": {
-      "mac-wine": {
+      "homelab-wine": {
         "command_flags": [
           "/nologo",
           "/c",
@@ -27,10 +27,9 @@
           "/Ireconstruction",
           "/showIncludes"
         ],
-        "object_sha256": "98f478f1b1a75f028ae1b34ab7c41023f091266869cd9e123f8f11c1caa08883",
+        "object_sha256": "7bf419647223257b192ea75b9efb32aa5e58397453c142b5384acaf8087069ae",
         "opened_equals_closure": true,
         "repository_files_opened": [
-          "reconstruction/bscore/BSReadWriteLock.h",
           "reconstruction/bsscaleform/GMemoryHeap.h",
           "reconstruction/skyrim/interface/IMenu_945050.h",
           "reconstruction/skyrim/interface/TrainingMenu_985a90.cpp",
@@ -43,18 +42,18 @@
     }
   },
   "ci_confirmation": {
-    "base_sha": "2e00e367d974cc0d6d9ca34496762344ce7d1f31",
+    "base_sha": "ce3b07005028a8cee37dee159f386e8010b12f47",
     "build_id": "sse-steam-1-7-104",
     "compiler_pins_sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf",
     "conclusion": "success",
     "event": "pull_request",
     "first_host": {
-      "host_id": "mac-wine",
+      "host_id": "homelab-wine",
       "loader": "wine",
-      "machine": "maintainer-mac",
-      "os": "macos"
+      "machine": "homelab-podman",
+      "os": "linux"
     },
-    "head_sha": "8e4382d86282c7752f444ae3622b0ed8eb8a8f42",
+    "head_sha": "455bf0fc6e28f8317d0ea070f04892d892bca0a4",
     "host_id": "github-windows-native",
     "job": "hash",
     "kind": "pr-check-hash",
@@ -67,10 +66,10 @@
     "recipe_sha256": "a6df3f3f1af44ec7ba9c6e181357718ee3fa4577d33abb58c3176ae33fd52d2c",
     "result": "hash-match",
     "run_attempt": 1,
-    "run_id": 52695935367,
+    "run_id": 52876103914,
     "rva": "0x985a90",
     "schema": 2,
-    "source_sha256": "a2c9dd42c82e0693a9dfe929f2da5ad5852f11344d4430ceff180cc27bd8e3d7",
+    "source_sha256": "bae454c87eee8498f52057f714a82f14a0e40e401c5fa991e8c2aba5e741b136",
     "status": "pass",
     "symbols": [
       "?Function985a90@TrainingMenu@@QEAAXXZ"
@@ -99,14 +98,14 @@
   "reproduction": "Compile with the pinned recipe and compare with tools/verifier/attempt on a registered first host; the second host is the pr-check.yml hash job of the recorded run, which compiles the same source and checks the published target hashes.",
   "runs": [
     {
-      "compared_on": "mac-wine",
-      "compiled_on": "mac-wine",
+      "compared_on": "homelab-wine",
+      "compiled_on": "homelab-wine",
       "report": {
         "acceptance": "not-evaluated",
         "candidate": {
           "code_section_sha256": "3f531c32938c2af14edba4ae3baebeba4ef0e213c230ebb27cc69103adec59ce",
           "code_sections": 2,
-          "object_sha256": "98f478f1b1a75f028ae1b34ab7c41023f091266869cd9e123f8f11c1caa08883"
+          "object_sha256": "7bf419647223257b192ea75b9efb32aa5e58397453c142b5384acaf8087069ae"
         },
         "comparator": {
           "source_sha256": "6bf71d89b21ea1da2659302269501becec45984942f017f52a1b71d339d08e46",
@@ -193,7 +192,7 @@
         "result": "pass",
         "source": {
           "path": "reconstruction/skyrim/interface/TrainingMenu_985a90.cpp",
-          "source_revision": "a2c9dd42c82e0693a9dfe929f2da5ad5852f11344d4430ceff180cc27bd8e3d7"
+          "source_revision": "bae454c87eee8498f52057f714a82f14a0e40e401c5fa991e8c2aba5e741b136"
         },
         "symbol_map_sha256": "f5225d2757ff27f66720e795c8270718b98c9e5c980cea1ccdbd85df055f98c8",
         "target": {
@@ -206,10 +205,9 @@
   ],
   "source": {
     "compiled": "reconstruction/skyrim/interface/TrainingMenu_985a90.cpp",
-    "digest": "a2c9dd42c82e0693a9dfe929f2da5ad5852f11344d4430ceff180cc27bd8e3d7",
+    "digest": "bae454c87eee8498f52057f714a82f14a0e40e401c5fa991e8c2aba5e741b136",
     "digest_method": "tu-sha256-v2",
     "translation_unit": [
-      "reconstruction/bscore/BSReadWriteLock.h",
       "reconstruction/bsscaleform/GMemoryHeap.h",
       "reconstruction/skyrim/interface/IMenu_945050.h",
       "reconstruction/skyrim/interface/TrainingMenu_985a90.cpp",

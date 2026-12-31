@@ -4,10 +4,11 @@
 // MagicItem, SpellItem, MagicTarget, TESObjectREFR, Actor, Character, DispelAliasSpellVisitor: EXE_RTTI; partial views
 // The unit carries the task's Character name; the function is an Actor member, as the merged bsscript/Actor_6ad970.cpp calls it on an actor
 // MagicTarget::Dispel, Actor::DispelWornItemEnchantments: CRASHLOGGER_PDB(59818@2026.10.24)
-// MagicItem::GetSpellType, MagicItem::GetData1, MagicItem::IsPermanent, MagicItem::Data, SpellItem::Data, SpellItem::Data::costOverride, SpellItem::Data::flags, SpellItem::kPCStartSpell, MagicSystem::SpellType, kDisease, kAbility, kAddiction, ActiveEffect, ExtraAliasInstanceArray, SpellItem::Data::unk08, BaseExtraList, BaseExtraList::data, BaseExtraList::presence, PresenceBitfield, ExtraDataList::_extraData, ExtraDataList::_lock, BSExtraData, MagicTarget::postUpdateDispelList, MagicTarget::flags, SpellDispelData, BGSBaseAlias, BSContainer::ForEachResult, kStop, kContinue, OBJ_REFR, OBJ_REFR::objectReference, TESObjectREFR::data, TESObjectREFR::extraList, Actor::race: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// OBJ_REFR: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through skyrim_shared/refs/OBJ_REFR_2e1810.h
+// MagicItem::GetSpellType, MagicItem::GetData1, MagicItem::IsPermanent, MagicItem::Data, SpellItem::Data, SpellItem::Data::costOverride, SpellItem::Data::flags, SpellItem::kPCStartSpell, MagicSystem::SpellType, kDisease, kAbility, kAddiction, ActiveEffect, ExtraAliasInstanceArray, SpellItem::Data::unk08, BaseExtraList, BaseExtraList::data, BaseExtraList::presence, PresenceBitfield, ExtraDataList::_extraData, ExtraDataList::_lock, BSExtraData, MagicTarget::postUpdateDispelList, MagicTarget::flags, SpellDispelData, BGSBaseAlias, BSContainer::ForEachResult, kStop, kContinue, OBJ_REFR::objectReference, TESObjectREFR::data, TESObjectREFR::extraList, Actor::race: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // ExtraAliasInstanceArray::ForEachAlias: SYMBOLS(tesv-2013-map); the name the merged unit skyrim_shared/extradata/ExtraAliasInstanceArray_187920.h gives the callee
 // ExtraDataList::GetAliasInstanceArray: GUESS(low); the name the merged bsscript/Actor_6c5220.h gives the callee
-// ActorHandle, AliasFunctor, AliasFunctor::Visit, DispelAliasSpellVisitor::actor, ActorHandle::native, g_invalidHandle219e55c, Actor::DispelPermanentMagic6d61e0, abActorBase, abRace, abEvery, abWornEnchantments, MagicItem::SlotNN, MagicTarget::SlotNN, TESObjectREFR::unk*, OBJ_REFR::unk*, Actor::unk*: GUESS(low)
+// ActorHandle, AliasFunctor, AliasFunctor::Visit, DispelAliasSpellVisitor::actor, ActorHandle::native, g_invalidHandle219e55c, Actor::DispelPermanentMagic6d61e0, abActorBase, abRace, abEvery, abWornEnchantments, MagicItem::SlotNN, MagicTarget::SlotNN, TESObjectREFR::unk*, Actor::unk*: GUESS(low)
 #pragma once
 
 #include <cstddef>
@@ -18,6 +19,7 @@
 #include "../forms/TESForm_6b3a20.h"
 #include "TESNPC_675e50.h"
 #include "TESRace_3c5690.h"
+#include "../refs/OBJ_REFR_2e1810.h"
 
 class ActiveEffect;
 class BGSBaseAlias;
@@ -199,12 +201,6 @@ public:
 };
 static_assert(0x20 == sizeof(ExtraDataList), "the extra data list takes 0x20 bytes");
 
-// The base object, position and angle of a reference.
-struct OBJ_REFR
-{
-    TESBoundObject* objectReference;  // 00
-    std::uint8_t    unk08[0x18];      // 08
-};
 static_assert(sizeof(OBJ_REFR) == 0x20, "OBJ_REFR size");
 
 // A placed reference. Partial view: the bases after the form are modelled by the bytes they take.

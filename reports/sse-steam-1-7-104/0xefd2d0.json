@@ -26,7 +26,7 @@
           "/Gy",
           "/showIncludes"
         ],
-        "object_sha256": "f43dc57b9d57786872cf46649d3d82bf3874a9ceb6a11bfd1edbb231483722f1",
+        "object_sha256": "4251a1d57ac1b64b9394314d50a677db6781654925c7b7b830ab2003e1fb43da",
         "opened_equals_closure": true,
         "repository_files_opened": [
           "reconstruction/gamebryo/nimain/BSDynamicTriShape_efd2d0.cpp",
@@ -37,7 +37,7 @@
     }
   },
   "ci_confirmation": {
-    "base_sha": "6767564fc67bb692d6e73acf6170b35be78eee99",
+    "base_sha": "b149019da843f28ae3be863ade4f5bec2cb62fac",
     "build_id": "sse-steam-1-7-104",
     "compiler_pins_sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf",
     "conclusion": "success",
@@ -48,7 +48,7 @@
       "machine": "homelab-podman",
       "os": "linux"
     },
-    "head_sha": "afa110ffdcf017b44d36022f4ef24a2366a4f7dc",
+    "head_sha": "6ce3afd16f3fcfe448e214bcf81700c04861be1c",
     "host_id": "github-windows-native",
     "job": "hash",
     "kind": "pr-check-hash",
@@ -61,10 +61,10 @@
     "recipe_sha256": "923a7ef7ea6d9792a66669014f059f40af29e111b065f2ae6b0a6835d7f4e838",
     "result": "hash-match",
     "run_attempt": 1,
-    "run_id": 52793033290,
+    "run_id": 52894404806,
     "rva": "0xefd2d0",
     "schema": 2,
-    "source_sha256": "735c1da4f7b108b37e2d992e8ea3da6ad31772d560d06ebe4be84ceed972db56",
+    "source_sha256": "083409d5d888358feab0f2999fb61b0a46eaac3b78cde0f9c3ec0a00cb327586",
     "status": "pass",
     "symbols": [
       "?LoadBinary@BSDynamicTriShape@@UEAAXAEAVNiStream@@@Z"
@@ -100,7 +100,7 @@
         "candidate": {
           "code_section_sha256": "5ed88670c5382213256f7b78f14fde6ab213eb3138b48525453b47077f6784c1",
           "code_sections": 1,
-          "object_sha256": "f43dc57b9d57786872cf46649d3d82bf3874a9ceb6a11bfd1edbb231483722f1"
+          "object_sha256": "4251a1d57ac1b64b9394314d50a677db6781654925c7b7b830ab2003e1fb43da"
         },
         "comparator": {
           "source_sha256": "6bf71d89b21ea1da2659302269501becec45984942f017f52a1b71d339d08e46",
@@ -163,7 +163,7 @@
         "result": "pass",
         "source": {
           "path": "reconstruction/gamebryo/nimain/BSDynamicTriShape_efd2d0.cpp",
-          "source_revision": "735c1da4f7b108b37e2d992e8ea3da6ad31772d560d06ebe4be84ceed972db56"
+          "source_revision": "083409d5d888358feab0f2999fb61b0a46eaac3b78cde0f9c3ec0a00cb327586"
         },
         "symbol_map_sha256": "bf43bab180a41971731faf6f2502e5b6aa35d75b5743271dddde639130abc2df",
         "target": {
@@ -176,7 +176,7 @@
   ],
   "source": {
     "compiled": "reconstruction/gamebryo/nimain/BSDynamicTriShape_efd2d0.cpp",
-    "digest": "735c1da4f7b108b37e2d992e8ea3da6ad31772d560d06ebe4be84ceed972db56",
+    "digest": "083409d5d888358feab0f2999fb61b0a46eaac3b78cde0f9c3ec0a00cb327586",
     "digest_method": "tu-sha256-v2",
     "translation_unit": [
       "reconstruction/gamebryo/nimain/BSDynamicTriShape_efd2d0.cpp",

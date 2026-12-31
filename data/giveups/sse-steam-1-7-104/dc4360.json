@@ -18,6 +18,20 @@
       "best_code": {
         "kind": "none"
       }
+    },
+    {
+      "category": "other",
+      "tried": [
+        "the counted pointer by value, by reference and through a helper"
+      ],
+      "still_differs": "without a copy that only steers the code 5 instructions differ",
+      "suspected_cause": "the accessor of the weak pointer",
+      "model": "claude-sonnet-5-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
     }
   ]
 }

@@ -1,4 +1,4 @@
-// Source exposure: mixed (the pinned image listing; community declarations; address library names; CrashLogger PDB names and layouts; Fallout 4 sibling names and code; New Vegas sibling code; Fallout 3 sibling code; names from the symbol files of sibling builds; merged units).
+// Source exposure: mixed (the pinned image listing; community declarations; address library names; CrashLogger PDB names and layouts; Fallout 4 sibling names and code; New Vegas sibling code; Fallout 3 sibling code; names from the symbol files of sibling builds; merged units, executable RTTI).
 // Code origin: original reconstruction from the pinned image listing; names as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_14074c1f0.cpp:27 resembles BSIntrusiveRefCounted::IncRef (found by the similarity check after the draft; nothing was adapted from it; CC0-1.0)
@@ -7,9 +7,9 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140e50000_8_f4.cpp:241 resembles BSTSmartPointer::~BSTSmartPointer (found by the similarity check after the draft; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_140c90990.cpp:130 resembles BSSpinLock::TryLock (found by the similarity check after the draft; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140400000_6_f4.cpp:246 resembles ScopedMemoryContext::~ScopedMemoryContext (found by the similarity check after the draft; nothing was adapted from it; CC0-1.0)
-// Sibling source: momusdigital/fnv_decomp@2b07cb3e src/bsmenu/tile_ob1_variant.cpp:1386 resembles NiPoint3::operator- (found by the similarity check after the draft; nothing was adapted from it; CC0-1.0)
-// Sibling source: momusdigital/f3_decomp@f5bac1b5 src/bsshader/bsshaderbloodsplatter.cpp:258 resembles NiPoint3::operator- (found by the similarity check after the draft; nothing was adapted from it; CC0-1.0)
-// Sibling source: momusdigital/f4_decomp@ac7151ed include/NiPoint3.h:104 resembles NiPoint3::operator- (found by the similarity check after the draft; nothing was adapted from it; CC0-1.0)
+// Sibling source: momusdigital/fnv_decomp@2b07cb3e src/bsmenu/tile_ob1_variant.cpp:1386 resembles the former NiPoint3::operator- (found by the similarity check after the draft; nothing was adapted from it; CC0-1.0)
+// Sibling source: momusdigital/f3_decomp@f5bac1b5 src/bsshader/bsshaderbloodsplatter.cpp:258 resembles the former NiPoint3::operator- (found by the similarity check after the draft; nothing was adapted from it; CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed include/NiPoint3.h:104 resembles the former NiPoint3::operator- (found by the similarity check after the draft; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_00440000_o2.cpp:49032 resembles TESForm::IsDeleted (found by the similarity check after the draft; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1403f0000_e_f4.cpp:659 resembles TESForm::IsDeleted (found by the similarity check after the draft; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1407a0000_7_f4.cpp:804 resembles TESForm::IsDisabled (found by the similarity check after the draft; nothing was adapted from it; CC0-1.0)
@@ -19,7 +19,7 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140590000_8_f4.cpp:354 resembles Actor::GetHandle (found by the similarity check after the draft; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141020000_b_f4.cpp:188 resembles Actor::IsGuard (found by the similarity check after the draft; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140730000_b_f4.cpp:98 resembles TESForm::As (found by the similarity check after the draft; nothing was adapted from it; CC0-1.0)
-// Adapted bodies: none. The origin check reports BSTSmartPointer::BSTSmartPointer as similar to include/RE/B/BSTSmartPointer.h:61; NiPoint3::operator- as similar to src/RE/N/NiPoint3.cpp:33 of CharmedBaryon/CommonLibSSE-NG@b93280e (MIT); nothing was adapted from it.
+// Adapted bodies: The BSTSmartPointer constructor resembles CharmedBaryon/CommonLibSSE-NG@b93280e include/RE/B/BSTSmartPointer.h:61 (MIT). The NiPoint3 helpers come from gamebryo/nimain/NiPoint3_2dfa60.h, which adapts them from CommonLibSSE-NG.
 // ForEachResult, ForEachResult::kStop, ForEachResult::kContinue: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // BSIntrusiveRefCounted, BSIntrusiveRefCounted::IncRef, BSIntrusiveRefCounted::DecRef: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // BSIntrusiveRefCounted::refCount: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); declared there in src/f4global/f4g_1424b68f0.cpp:407
@@ -43,7 +43,6 @@
 // Setting, Setting::Data, Setting::Data::b, Setting::Data::i, Setting::Data::u, Setting::Data::f, Setting::Data::s, Setting::GetFloat, Setting::GetString, Setting::data, Setting::name: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN; only what the compared code uses is declared
 // ScopedMemoryContext: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // ScopedMemoryContext::savedContext: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); declared there in src/f4staging/f4blk_140d80000_9_f4.cpp:417
-// NiPoint3, NiPoint3::x, NiPoint3::y, NiPoint3::z, NiPoint3::operator-: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // FormType, FormType::ActorCharacter: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // TESForm, TESForm::LookupByID, TESForm::As, TESForm::IsDeleted, TESForm::kDeleted, TESForm::kDisabled, TESForm::AddChange, TESForm::sourceFiles, TESForm::formFlags, TESForm::formID, TESForm::inGameFormFlags, TESForm::formType: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN; only what the compared code uses is declared
 // TESForm::IsActor: SYMBOLS(tesv-2013-map)
@@ -163,13 +162,15 @@
 // g_playerHandle3230774: GUESS(low); the handle of the player
 // TES: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN; only what the compared code uses is declared
 // TES::Function1a2200: GUESS(low); named by address or slot, purpose unknown
-// a_object, a_lock, a_pauseAttempts, a_x, a_y, a_z, a_formID, a_changeFlags, a_faction, a_type, a_queue3DTasks, a_notEssential, a_akValue, a_value, a_delta, a_violent, a_amount, a_outMount: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// a_object, a_lock, a_pauseAttempts, a_formID, a_changeFlags, a_faction, a_type, a_queue3DTasks, a_notEssential, a_akValue, a_value, a_delta, a_violent, a_amount, a_outMount: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // a_rhs, a_context, a_other, a_actor, a_secondTarget, a_set, a_isPlayer, a_package, a_arg2, a_handle, a_arg4, a_arg5, a_arg6, a_interaction, a_list, a_arg, a_ignoreDisabled, a_ignoreWorldspace, a_arg3, a_target, a_point, a_state, a_furniture, a_door, a_activated, a_flag, a_form, a_force, a_crime, a_skipped, a_hour, a_function, a_ref, a_radius, a_priority, a_distance, a_out, a_changed, a_pursuer, a_reason, a_cell: GUESS(low)
+// NiPoint3: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through gamebryo/nimain/NiPoint3_2dfa60.h
 #pragma once
 
 #include "../../bscore/BSReadWriteLock.h"
 #include "BSPointerHandleManagerInterface.h"
 #include <cmath>
+#include "../../gamebryo/nimain/NiPoint3_2dfa60.h"
 
 class ActorMover;
 class RefrInteraction;
@@ -408,18 +409,6 @@ struct ScopedMemoryContext
     ~ScopedMemoryContext() { g_tlsMemoryContext = savedContext; }
 
     std::uint32_t savedContext;  // 00
-};
-
-struct NiPoint3
-{
-    float x;  // 0
-    float y;  // 4
-    float z;  // 8
-
-    NiPoint3() {}
-    NiPoint3(float a_x, float a_y, float a_z) : x(a_x), y(a_y), z(a_z) {}
-
-    NiPoint3 operator-(const NiPoint3& a_other) const { return NiPoint3(x - a_other.x, y - a_other.y, z - a_other.z); }
 };
 
 enum class FormType : std::uint8_t

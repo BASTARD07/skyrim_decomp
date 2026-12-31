@@ -1,25 +1,27 @@
-// Source exposure: mixed (the pinned image listing; community declarations; names in merged units of this repository; CrashLogger PDB names; the Fallout 3, Fallout 4 and New Vegas sibling decompilations only as resemblances the origin check reports, not opened).
+// Source exposure: mixed (the pinned image, community declarations, Fallout 3 and New Vegas sibling resemblances, public Fallout 4 sibling helpers, CrashLogger PDB names).
 // Code origin: original reconstruction from the pinned image listing; isolated partial type declarations; names as labelled below.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// Character, Actor, PlayerCharacter, TESObjectREFR, TESForm, TESObjectCELL, TESWorldSpace, NiRefObject, BSHandleRefObject, NiPointer, NiPoint3, ActorState, AIProcess, bhkCharacterController, hkpCharacterContext, MovementControllerNPC: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views, only what this function uses is declared
+// Character, Actor, PlayerCharacter, TESObjectREFR, TESForm, TESObjectCELL, TESWorldSpace, NiRefObject, BSHandleRefObject, NiPoint3, ActorState, AIProcess, bhkCharacterController, hkpCharacterContext, MovementControllerNPC: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views, only what this function uses is declared
 // ActorState::ActorState1, ActorState::actorState1, ActorState::actorState2, ActorState1::flyState, ActorState1::sitSleepState, ActorState1::lifeState, ActorState1::knockState, ActorState1::meleeAttackState, ActorState1::movingBack, ActorState1::movingForward, ActorState1::movingRight, ActorState1::movingLeft, ActorState1::unk04, ActorState1::walking, ActorState1::running, ActorState1::sprinting, ActorState1::sneaking, ActorState1::swimming, ActorState1::unk11, FLY_STATE, kNone, kTakeOff, kLanding, kPerching, hkpCharacterStateType, kOnGround, kFlying, bhkCharacterController::context, bhkCharacterController::wantState, bhkCharacterController::pitchAngle, hkpCharacterContext::currentState, hkpCharacterContext::previousState, hkpCharacterContext::stateManager, TESObjectREFR::GetWorldspace, TESObjectREFR::data, TESObjectREFR::parentCell, OBJ_REFR, OBJ_REFR::angle, OBJ_REFR::location, NiPoint3::x, NiPoint3::y, NiPoint3::z, MovementControllerNPC::Unk_11, NiRefObject::DeleteThis, BSHandleRefObject::DecRefCount, NiPointer::get, Actor::movementController, Actor::currentProcess, TESForm::sourceFiles, TESForm::formFlags, TESForm::formID: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // Actor::GetMountedBy: CRASHLOGGER_PDB(59818@2026.10.24)
 // AIProcess::GetCharacterController: CRASHLOGGER_PDB(59818@2026.10.24); the CrashLogger name carries an address suffix, left out here
 // Character::StartDeferredKill: COMMUNITY(meh321/AddressLibraryDatabase@0379cb6, permission); as the merged unit skyrim_shared/actors/Actor_3316b0.h names it
 // Actor::EndDeferredKill, TESObjectREFR::SetRotation: COMMUNITY(meh321/AddressLibraryDatabase@0379cb6, permission); as merged units name them
 // TESWorldSpace::MoveToSkyCell: GUESS(low); as the merged unit unmapped/support/TESWorldSpace_311510 names it
-// Character::Function6ae9c0, TESWorldSpace::Function311270, TESForm::kRecordFlag13, TESForm::IsRecordFlag13Set, NiRefObject::refWord, NiPointer::pointee, g_player3230778: GUESS(low)
-// TESForm::unk18, TESObjectREFR::unk30, TESObjectREFR::unk68, Actor::unkA0, Actor::unk100, Actor::unk158, ActorState::unk00, bhkCharacterController::unk00, bhkCharacterController::unk208, bhkCharacterController::unk218, bhkCharacterController::unk220, hkpCharacterContext::unk00, hkpCharacterContext::unk28, NiRefObject::unk0C, Slot<number>, a_*: GUESS(low); unknown ranges, undeclared slots and parameter names
-// Adapted bodies: none known. The origin check reports BSHandleRefObject::DecRefCount as similar to momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140020000_3_o2.cpp:828 and NiPointer::~NiPointer as similar to momusdigital/fnv_decomp@2b07cb3e src/bsmenu/debugtext_ob1_variant.cpp:1535, momusdigital/f3_decomp@f5bac1b5 src/bssystem/archive.cpp:2513 and momusdigital/f4_decomp@ac7151ed src/f4global/f4g_140343840.cpp:48 (CC0-1.0); those files were not opened while drafting; nothing was adapted from them.
+// Character::Function6ae9c0, TESWorldSpace::Function311270, TESForm::kRecordFlag13, TESForm::IsRecordFlag13Set, NiRefObject::refWord, g_player3230778: GUESS(low)
+// TESForm::unk18, TESObjectREFR::unk30, TESObjectREFR::unk68, Actor::unkA0, Actor::unk100, Actor::unk158, ActorState::unk00, bhkCharacterController::unk00, bhkCharacterController::unk218, bhkCharacterController::unk220, hkpCharacterContext::unk00, hkpCharacterContext::unk28, NiRefObject::unk0C, Slot<number>, a_*: GUESS(low); unknown ranges, undeclared slots and parameter names
+// Adapted bodies: The local BSHandleRefObject::DecRefCount resembles the cited Fallout 4 sibling body. gamebryo/nimain/NiPointer_194880.h supplies the NiPointer constructors, assignments and destructor adapted from the public Fallout 4 sibling.
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140020000_3_o2.cpp:828 resembles BSHandleRefObject::DecRefCount (found by the origin check after drafting; not opened while drafting; nothing was adapted from it; CC0-1.0)
-// Sibling source: momusdigital/fnv_decomp@2b07cb3e src/bsmenu/debugtext_ob1_variant.cpp:1535 resembles NiPointer::~NiPointer (found by the origin check after drafting; not opened while drafting; nothing was adapted from it; CC0-1.0)
-// Sibling source: momusdigital/f3_decomp@f5bac1b5 src/bssystem/archive.cpp:2513 resembles NiPointer::~NiPointer (found by the origin check after drafting; not opened while drafting; nothing was adapted from it; CC0-1.0)
-// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_140343840.cpp:48 resembles NiPointer::~NiPointer (found by the origin check after drafting; not opened while drafting; nothing was adapted from it; CC0-1.0)
+// Sibling source: momusdigital/fnv_decomp@2b07cb3e src/bsmenu/debugtext_ob1_variant.cpp:1535 resembles the former NiPointer::~NiPointer (not opened while drafting, CC0-1.0)
+// Sibling source: momusdigital/f3_decomp@f5bac1b5 src/bssystem/archive.cpp:2513 resembles the former NiPointer::~NiPointer (not opened while drafting, CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_140343840.cpp:48 resembles the former NiPointer::~NiPointer (not opened while drafting, CC0-1.0)
+// NiPointer: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through gamebryo/nimain/NiPointer_194880.h
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
 #include <intrin.h>
+#include "../../gamebryo/nimain/NiPointer_194880.h"
 
 enum class FLY_STATE : std::uint32_t
 {
@@ -104,25 +106,6 @@ public:
             DeleteThis();
         }
     }
-};
-
-template <class T>
-class NiPointer
-{
-public:
-    NiPointer() : pointee(nullptr) {}
-
-    ~NiPointer()
-    {
-        if (pointee) {
-            pointee->DecRefCount();
-        }
-    }
-
-    T* get() const { return pointee; }
-
-    // 0
-    T* pointee;
 };
 
 struct hkpCharacterContext

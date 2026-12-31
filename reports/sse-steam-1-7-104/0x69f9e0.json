@@ -26,7 +26,7 @@
           "/Gy",
           "/showIncludes"
         ],
-        "object_sha256": "e7e12b03f3f4b30622c507a38592493cacd4506333fb038212000326070f2b15",
+        "object_sha256": "d1d440961ac50a7a1adc8d8865331462295e50f99e12f9c19b26725131011398",
         "opened_equals_closure": true,
         "repository_files_opened": [
           "reconstruction/gamebryo/nianimation/IAnimationGraphManagerHolder_194880.h",
@@ -38,7 +38,7 @@
     }
   },
   "ci_confirmation": {
-    "base_sha": "ad0f6399fca37aad58d2a04e4c3c776213f80010",
+    "base_sha": "b149019da843f28ae3be863ade4f5bec2cb62fac",
     "build_id": "sse-steam-1-7-104",
     "compiler_pins_sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf",
     "conclusion": "success",
@@ -49,7 +49,7 @@
       "machine": "homelab-podman",
       "os": "linux"
     },
-    "head_sha": "38ec057f5905657165767a5c56b9389fdc3789d5",
+    "head_sha": "6ce3afd16f3fcfe448e214bcf81700c04861be1c",
     "host_id": "github-windows-native",
     "job": "hash",
     "kind": "pr-check-hash",
@@ -62,10 +62,10 @@
     "recipe_sha256": "923a7ef7ea6d9792a66669014f059f40af29e111b065f2ae6b0a6835d7f4e838",
     "result": "hash-match",
     "run_attempt": 1,
-    "run_id": 52777302655,
+    "run_id": 52894404806,
     "rva": "0x69f9e0",
     "schema": 2,
-    "source_sha256": "498e68102fd4f9cfb567e0e8f22644176a1ffca8c1d5a5b182f432c3b5da4352",
+    "source_sha256": "559f51765aa64958a0ae3f3573c882140de3f7bdf40e00ab0c25fe573a422e9b",
     "status": "pass",
     "symbols": [
       "?ApplyPerksFromBase@Actor@@QEAAXXZ"
@@ -100,7 +100,7 @@
         "candidate": {
           "code_section_sha256": "52d8cd2a3fb0a9b49fe995825939fede2ae5100d033f472ec425e04b876e7bd2",
           "code_sections": 1,
-          "object_sha256": "e7e12b03f3f4b30622c507a38592493cacd4506333fb038212000326070f2b15"
+          "object_sha256": "d1d440961ac50a7a1adc8d8865331462295e50f99e12f9c19b26725131011398"
         },
         "comparator": {
           "source_sha256": "6bf71d89b21ea1da2659302269501becec45984942f017f52a1b71d339d08e46",
@@ -163,7 +163,7 @@
         "result": "pass",
         "source": {
           "path": "reconstruction/skyrim_shared/actors/Actor_69f9e0.cpp",
-          "source_revision": "498e68102fd4f9cfb567e0e8f22644176a1ffca8c1d5a5b182f432c3b5da4352"
+          "source_revision": "559f51765aa64958a0ae3f3573c882140de3f7bdf40e00ab0c25fe573a422e9b"
         },
         "symbol_map_sha256": "a1dedf4eb190e6b46cc55da7c7fdfbb092326065807fdb79e6a16fbb2f61cc8f",
         "target": {
@@ -176,7 +176,7 @@
   ],
   "source": {
     "compiled": "reconstruction/skyrim_shared/actors/Actor_69f9e0.cpp",
-    "digest": "498e68102fd4f9cfb567e0e8f22644176a1ffca8c1d5a5b182f432c3b5da4352",
+    "digest": "559f51765aa64958a0ae3f3573c882140de3f7bdf40e00ab0c25fe573a422e9b",
     "digest_method": "tu-sha256-v2",
     "translation_unit": [
       "reconstruction/gamebryo/nianimation/IAnimationGraphManagerHolder_194880.h",

@@ -26,18 +26,27 @@
           "/Gy",
           "/showIncludes"
         ],
-        "object_sha256": "cee28c73c569e569da653ae79f2b439f6792ec2070f288e4c3f3672586821692",
+        "object_sha256": "4103a5aea4a4c384fffcb9dec998f2daa427453ef8f87c545d93efc30bf870c9",
         "opened_equals_closure": true,
         "repository_files_opened": [
           "reconstruction/bscore/BSFixedString.h",
+          "reconstruction/bscore/BSReadWriteLock.h",
+          "reconstruction/bscore/BSTEventSink.h",
+          "reconstruction/gamebryo/nianimation/IAnimationGraphManagerHolder_194880.h",
+          "reconstruction/gamebryo/nimain/NiPoint3_f23b90.h",
           "reconstruction/skyrim/ai/BGSProcedureAcquireExecState_45e820.cpp",
-          "reconstruction/skyrim/ai/BGSProcedureAcquireExecState_45e820.h"
+          "reconstruction/skyrim/ai/BGSProcedureAcquireExecState_45e820.h",
+          "reconstruction/skyrim_shared/forms/BaseFormComponent.h",
+          "reconstruction/skyrim_shared/forms/ExtraDataList_1e1fd0.h",
+          "reconstruction/skyrim_shared/forms/TESForm.h",
+          "reconstruction/skyrim_shared/refs/BSHandleRefObject.h",
+          "reconstruction/skyrim_shared/refs/TESObjectREFR_2e6f30.h"
         ]
       }
     }
   },
   "ci_confirmation": {
-    "base_sha": "446b1312fa1b5f55e07d5f5f6f0a5f74c369c089",
+    "base_sha": "5d307461573c7908ea5bbf95d146e558a07621a0",
     "build_id": "sse-steam-1-7-104",
     "compiler_pins_sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf",
     "conclusion": "success",
@@ -48,7 +57,7 @@
       "machine": "homelab-podman",
       "os": "linux"
     },
-    "head_sha": "426aad991a23ab115578617bf3dec9c3d8edcc5d",
+    "head_sha": "21da7de2eef41d440b150a78c11ac76da860cd86",
     "host_id": "github-windows-native",
     "job": "hash",
     "kind": "pr-check-hash",
@@ -61,10 +70,10 @@
     "recipe_sha256": "923a7ef7ea6d9792a66669014f059f40af29e111b065f2ae6b0a6835d7f4e838",
     "result": "hash-match",
     "run_attempt": 1,
-    "run_id": 52742178145,
+    "run_id": 52897243518,
     "rva": "0x45e820",
     "schema": 2,
-    "source_sha256": "a05443ad1ea623293b3742cc4f47ccc8e219f96cfd3494ca6c2d0cc402b9f6f7",
+    "source_sha256": "b000777848eebf8135b1a76403298361ae885e8eb2ac5ae6ff0763e631e7c20f",
     "status": "pass",
     "symbols": [
       "?LoadGame@BGSProcedureAcquireExecState@@UEAAXPEAVBGSLoadGameBuffer@@PEAX@Z"
@@ -98,9 +107,9 @@
       "report": {
         "acceptance": "not-evaluated",
         "candidate": {
-          "code_section_sha256": "3a2882d7070e1b4b2dd9076056afc2f0edc17a5576489332dd5ce8383f769f0a",
+          "code_section_sha256": "e9bc72c1e2702fb81a1e500b4123471541520278d72cc219935c27a58bc3ee20",
           "code_sections": 1,
-          "object_sha256": "cee28c73c569e569da653ae79f2b439f6792ec2070f288e4c3f3672586821692"
+          "object_sha256": "4103a5aea4a4c384fffcb9dec998f2daa427453ef8f87c545d93efc30bf870c9"
         },
         "comparator": {
           "source_sha256": "6bf71d89b21ea1da2659302269501becec45984942f017f52a1b71d339d08e46",
@@ -163,9 +172,9 @@
         "result": "pass",
         "source": {
           "path": "reconstruction/skyrim/ai/BGSProcedureAcquireExecState_45e820.cpp",
-          "source_revision": "a05443ad1ea623293b3742cc4f47ccc8e219f96cfd3494ca6c2d0cc402b9f6f7"
+          "source_revision": "b000777848eebf8135b1a76403298361ae885e8eb2ac5ae6ff0763e631e7c20f"
         },
-        "symbol_map_sha256": "0eb30c9b4f119e8cca238bd75b66f2a5da2bdcd8381ce0a5504b8ac5a4a7a35c",
+        "symbol_map_sha256": "8b229e71b540b166669abaedfed9c30af39dcaaca9a5eea832a987c2069f8105",
         "target": {
           "expected_image_sha256": "846efccf0c1374d71f892907f46549560f2fcb0a75cb87a3eed438baa0f1402f",
           "image_sha256": "846efccf0c1374d71f892907f46549560f2fcb0a75cb87a3eed438baa0f1402f"
@@ -176,18 +185,27 @@
   ],
   "source": {
     "compiled": "reconstruction/skyrim/ai/BGSProcedureAcquireExecState_45e820.cpp",
-    "digest": "a05443ad1ea623293b3742cc4f47ccc8e219f96cfd3494ca6c2d0cc402b9f6f7",
+    "digest": "b000777848eebf8135b1a76403298361ae885e8eb2ac5ae6ff0763e631e7c20f",
     "digest_method": "tu-sha256-v2",
     "translation_unit": [
       "reconstruction/bscore/BSFixedString.h",
+      "reconstruction/bscore/BSReadWriteLock.h",
+      "reconstruction/bscore/BSTEventSink.h",
+      "reconstruction/gamebryo/nianimation/IAnimationGraphManagerHolder_194880.h",
+      "reconstruction/gamebryo/nimain/NiPoint3_f23b90.h",
       "reconstruction/skyrim/ai/BGSProcedureAcquireExecState_45e820.cpp",
-      "reconstruction/skyrim/ai/BGSProcedureAcquireExecState_45e820.h"
+      "reconstruction/skyrim/ai/BGSProcedureAcquireExecState_45e820.h",
+      "reconstruction/skyrim_shared/forms/BaseFormComponent.h",
+      "reconstruction/skyrim_shared/forms/ExtraDataList_1e1fd0.h",
+      "reconstruction/skyrim_shared/forms/TESForm.h",
+      "reconstruction/skyrim_shared/refs/BSHandleRefObject.h",
+      "reconstruction/skyrim_shared/refs/TESObjectREFR_2e6f30.h"
     ]
   },
   "submitter": "unwit1",
   "symbol_map": {
-    "path": "reports/sse-steam-1-7-104/unit-symbols/0eb30c9b4f119e8cca238bd75b66f2a5da2bdcd8381ce0a5504b8ac5a4a7a35c.json",
-    "sha256": "0eb30c9b4f119e8cca238bd75b66f2a5da2bdcd8381ce0a5504b8ac5a4a7a35c"
+    "path": "reports/sse-steam-1-7-104/unit-symbols/8b229e71b540b166669abaedfed9c30af39dcaaca9a5eea832a987c2069f8105.json",
+    "sha256": "8b229e71b540b166669abaedfed9c30af39dcaaca9a5eea832a987c2069f8105"
   },
   "toolchain_pin": {
     "path": "tools/verifier/pinned.sha256",

@@ -26,7 +26,7 @@
           "/Gy",
           "/showIncludes"
         ],
-        "object_sha256": "dd6ea4814f5930e69de58177167ddf8c1afadf52411746f72e8b5f0ede363f12",
+        "object_sha256": "ded2379620325becdc8a59c8c7d73eb0321373214a9e60fe2a527ba0f7695728",
         "opened_equals_closure": true,
         "repository_files_opened": [
           "reconstruction/bscore/BSFixedString.h",
@@ -46,7 +46,7 @@
     }
   },
   "ci_confirmation": {
-    "base_sha": "6767564fc67bb692d6e73acf6170b35be78eee99",
+    "base_sha": "236e019c19d4646c359f1346e16616a1f1e1b700",
     "build_id": "sse-steam-1-7-104",
     "compiler_pins_sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf",
     "conclusion": "success",
@@ -57,7 +57,7 @@
       "machine": "homelab-podman",
       "os": "linux"
     },
-    "head_sha": "afa110ffdcf017b44d36022f4ef24a2366a4f7dc",
+    "head_sha": "0d61eb630aaac59bee1ad5e917446e3391ad9b19",
     "host_id": "github-windows-native",
     "job": "hash",
     "kind": "pr-check-hash",
@@ -70,10 +70,10 @@
     "recipe_sha256": "923a7ef7ea6d9792a66669014f059f40af29e111b065f2ae6b0a6835d7f4e838",
     "result": "hash-match",
     "run_attempt": 1,
-    "run_id": 52793033290,
+    "run_id": 52885960046,
     "rva": "0x524ee0",
     "schema": 2,
-    "source_sha256": "2fc04fc3a2d65f0b15a6e116278412bfec4a18bf31b3b4d27afee8cfb9922a1d",
+    "source_sha256": "2b53b20230da53061a14272cb29b9ad3cd36f142570bf0ffe322ecee6908bcba",
     "status": "pass",
     "symbols": [
       "??1BGSWaterUpdateI@BGSWaterCollisionManager@@UEAA@XZ"
@@ -109,7 +109,7 @@
         "candidate": {
           "code_section_sha256": "641083f3c3b2767c4e2a83ccef545ab17e2352f2de8c0089e02b60e2ef5643af",
           "code_sections": 1,
-          "object_sha256": "dd6ea4814f5930e69de58177167ddf8c1afadf52411746f72e8b5f0ede363f12"
+          "object_sha256": "ded2379620325becdc8a59c8c7d73eb0321373214a9e60fe2a527ba0f7695728"
         },
         "comparator": {
           "source_sha256": "6bf71d89b21ea1da2659302269501becec45984942f017f52a1b71d339d08e46",
@@ -188,7 +188,7 @@
         "result": "pass",
         "source": {
           "path": "reconstruction/skyrim_shared/world/BGSWaterCollisionManager_524ee0.cpp",
-          "source_revision": "2fc04fc3a2d65f0b15a6e116278412bfec4a18bf31b3b4d27afee8cfb9922a1d"
+          "source_revision": "2b53b20230da53061a14272cb29b9ad3cd36f142570bf0ffe322ecee6908bcba"
         },
         "symbol_map_sha256": "4139b64afe32a0824a6d83866b6c18c226955de0e3a01639f653fabbd005e4c7",
         "target": {
@@ -201,7 +201,7 @@
   ],
   "source": {
     "compiled": "reconstruction/skyrim_shared/world/BGSWaterCollisionManager_524ee0.cpp",
-    "digest": "2fc04fc3a2d65f0b15a6e116278412bfec4a18bf31b3b4d27afee8cfb9922a1d",
+    "digest": "2b53b20230da53061a14272cb29b9ad3cd36f142570bf0ffe322ecee6908bcba",
     "digest_method": "tu-sha256-v2",
     "translation_unit": [
       "reconstruction/bscore/BSFixedString.h",

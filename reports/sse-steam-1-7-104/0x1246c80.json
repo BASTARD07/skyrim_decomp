@@ -26,7 +26,7 @@
           "/Gy",
           "/showIncludes"
         ],
-        "object_sha256": "3408665f6e74711490f7f865baac8ad6e716282d8b4ef75660ea493159c66a12",
+        "object_sha256": "0cc5205d6ff7379eb0d9bb168c5ffb0e582931fafa83e7bb70fcaad80e1e2daa",
         "opened_equals_closure": true,
         "repository_files_opened": [
           "reconstruction/gamebryo/nimain/NiPoint3_2dfa60.h",
@@ -37,7 +37,7 @@
     }
   },
   "ci_confirmation": {
-    "base_sha": "2d0bb9b8be83ac03bd494b928ea8ba93c81e2803",
+    "base_sha": "b149019da843f28ae3be863ade4f5bec2cb62fac",
     "build_id": "sse-steam-1-7-104",
     "compiler_pins_sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf",
     "conclusion": "success",
@@ -48,7 +48,7 @@
       "machine": "homelab-podman",
       "os": "linux"
     },
-    "head_sha": "a460dbad5d2873ebd91cf644880cf0727b6ce893",
+    "head_sha": "6ce3afd16f3fcfe448e214bcf81700c04861be1c",
     "host_id": "github-windows-native",
     "job": "hash",
     "kind": "pr-check-hash",
@@ -61,10 +61,10 @@
     "recipe_sha256": "923a7ef7ea6d9792a66669014f059f40af29e111b065f2ae6b0a6835d7f4e838",
     "result": "hash-match",
     "run_attempt": 1,
-    "run_id": 52768857652,
+    "run_id": 52894404806,
     "rva": "0x1246c80",
     "schema": 2,
-    "source_sha256": "6dacec26168fa327f9d6b5e2d70cc980e118b8a8f5fec7a027c752b79a110e87",
+    "source_sha256": "9f5ae8b346a38d00a2c5336059c5e27adc78d67ca9d82ab84c27ba337852d9b1",
     "status": "pass",
     "symbols": [
       "?SaveGame@PathFollowerStateKeepLastDirection@@QEAAXPEAVBSPathingStreamWrite@@PEAVIPathingRefSaver@@@Z"
@@ -100,7 +100,7 @@
         "candidate": {
           "code_section_sha256": "4f5dd45f948bd81fa3ba0f3eec0108e19341cfa0b7b5204a143dcf62a664c1ea",
           "code_sections": 1,
-          "object_sha256": "3408665f6e74711490f7f865baac8ad6e716282d8b4ef75660ea493159c66a12"
+          "object_sha256": "0cc5205d6ff7379eb0d9bb168c5ffb0e582931fafa83e7bb70fcaad80e1e2daa"
         },
         "comparator": {
           "source_sha256": "6bf71d89b21ea1da2659302269501becec45984942f017f52a1b71d339d08e46",
@@ -161,7 +161,7 @@
         "result": "pass",
         "source": {
           "path": "reconstruction/skyrim_shared/pathfinding/PathFollowerStateKeepLastDirection_1246c80.cpp",
-          "source_revision": "6dacec26168fa327f9d6b5e2d70cc980e118b8a8f5fec7a027c752b79a110e87"
+          "source_revision": "9f5ae8b346a38d00a2c5336059c5e27adc78d67ca9d82ab84c27ba337852d9b1"
         },
         "symbol_map_sha256": "ead9bddb146b68065a637b471b60e2d31e935a5dbc798576745e74b97754e0f7",
         "target": {
@@ -174,7 +174,7 @@
   ],
   "source": {
     "compiled": "reconstruction/skyrim_shared/pathfinding/PathFollowerStateKeepLastDirection_1246c80.cpp",
-    "digest": "6dacec26168fa327f9d6b5e2d70cc980e118b8a8f5fec7a027c752b79a110e87",
+    "digest": "9f5ae8b346a38d00a2c5336059c5e27adc78d67ca9d82ab84c27ba337852d9b1",
     "digest_method": "tu-sha256-v2",
     "translation_unit": [
       "reconstruction/gamebryo/nimain/NiPoint3_2dfa60.h",

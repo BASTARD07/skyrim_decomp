@@ -2,11 +2,11 @@
 // Code origin: original, from the pinned image listing; names as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // BSTempEffectSimpleDecal, BSTempEffect, BGSSaveGameBuffer, BSHandleRefObject, NiAVObject, BSTriShape, NiPointer: from the included headers, labelled there
-// TESForm, TESObjectCELL, TESObjectREFR, BGSTextureSet: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN; partial views, only what the compared code uses is declared
+// TESObjectCELL, TESObjectREFR, BGSTextureSet: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN; partial views, only what the compared code uses is declared
 // cellFlags: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // TESObjectCELL::GetLand, TESObjectREFR::FindReferenceFor3D: CRASHLOGGER_PDB(59818@2026.10.24)
 // NiPointer<TESObjectREFR>: GUESS(low); the shared NiPointer has no destructor body
-// kInterior, unk00, unk20, a_object, a_ptr: GUESS(low)
+// kInterior, unk20, a_object, a_ptr: GUESS(low)
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e src/bsshader/bsshadermanager.cpp:2760 resembles NiPointer::NiPointer (found by the similarity check after the draft; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/bsshader/bsshadermanager.cpp:2805 resembles NiPointer::NiPointer (found by the similarity check after the draft; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140710000_5_f4.cpp:31 resembles NiPointer::NiPointer (found by the similarity check after the draft; nothing was adapted from it; CC0-1.0)
@@ -15,6 +15,7 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140bf0000_5_f4.cpp:163 resembles NiPointer::~NiPointer (found by the similarity check after the draft; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1411d0000_a_f4.cpp:377 resembles NiPointer::NiPointer (found by the similarity check after the draft; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140300000_4_o2.cpp:963 resembles NiPointer::~NiPointer (found by the similarity check after the draft; nothing was adapted from it; CC0-1.0)
+// TESForm: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); this class and the types declared with it are labelled in the included skyrim_shared/forms/TESForm.h
 #pragma once
 
 #include <cstddef>
@@ -24,16 +25,7 @@
 #include "skyrim_shared/saveload/BGSSaveGameBuffer.h"
 #include "skyrim_shared/tempeffects/BSTempEffectSimpleDecal_4b0900.h"
 #include "skyrim_shared/world/TESObjectLAND_2b0fc0.h"
-
-// The form part shared by the saved objects.
-class TESForm
-{
-public:
-    virtual ~TESForm();  // 00
-
-    std::uint8_t unk00[0x18];  // 08
-};
-static_assert(sizeof(TESForm) == 0x20, "TESForm size");
+#include "../forms/TESForm.h"
 
 class TESObjectCELL : public TESForm
 {

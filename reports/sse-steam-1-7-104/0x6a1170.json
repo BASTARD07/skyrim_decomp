@@ -26,18 +26,20 @@
           "/Gy",
           "/showIncludes"
         ],
-        "object_sha256": "bbe15c64fc0f3d735e3af77dda61361852cb80607d35327c6eda56d3f4581dca",
+        "object_sha256": "77986e1af50471a08861818ee44b85c4ada2ad2966707fc2d06a89c1563859be",
         "opened_equals_closure": true,
         "repository_files_opened": [
           "reconstruction/bscore/BSSpinLock.h",
           "reconstruction/skyrim_shared/actors/Actor_6a1170.cpp",
-          "reconstruction/skyrim_shared/actors/Actor_6a1170.h"
+          "reconstruction/skyrim_shared/actors/Actor_6a1170.h",
+          "reconstruction/skyrim_shared/forms/BaseFormComponent.h",
+          "reconstruction/skyrim_shared/forms/TESForm.h"
         ]
       }
     }
   },
   "ci_confirmation": {
-    "base_sha": "20264a2da2bafde0d44498ebeb2b21b93f5dfd6a",
+    "base_sha": "b149019da843f28ae3be863ade4f5bec2cb62fac",
     "build_id": "sse-steam-1-7-104",
     "compiler_pins_sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf",
     "conclusion": "success",
@@ -48,7 +50,7 @@
       "machine": "homelab-podman",
       "os": "linux"
     },
-    "head_sha": "3a35f3d8da4bc36f8f1a307b0a0196a5cef4d48c",
+    "head_sha": "6ce3afd16f3fcfe448e214bcf81700c04861be1c",
     "host_id": "github-windows-native",
     "job": "hash",
     "kind": "pr-check-hash",
@@ -61,10 +63,10 @@
     "recipe_sha256": "923a7ef7ea6d9792a66669014f059f40af29e111b065f2ae6b0a6835d7f4e838",
     "result": "hash-match",
     "run_attempt": 1,
-    "run_id": 52750139714,
+    "run_id": 52894404806,
     "rva": "0x6a1170",
     "schema": 2,
-    "source_sha256": "8e8c77fe876cfba97bcd3d249ee81ee5b0734a7760aba01b954ab507c05bec47",
+    "source_sha256": "4dee7525ba29226989602f4f0dcc6758bdda022a822893ec59b426af87078965",
     "status": "pass",
     "symbols": [
       "?ProcessDeath@Actor@@QEAAXXZ"
@@ -100,7 +102,7 @@
         "candidate": {
           "code_section_sha256": "d498ac4abb98b5b455c3769ef49159a3e02a5536c8af9bfb5205148538420d60",
           "code_sections": 8,
-          "object_sha256": "bbe15c64fc0f3d735e3af77dda61361852cb80607d35327c6eda56d3f4581dca"
+          "object_sha256": "77986e1af50471a08861818ee44b85c4ada2ad2966707fc2d06a89c1563859be"
         },
         "comparator": {
           "source_sha256": "6bf71d89b21ea1da2659302269501becec45984942f017f52a1b71d339d08e46",
@@ -212,7 +214,7 @@
         "result": "pass",
         "source": {
           "path": "reconstruction/skyrim_shared/actors/Actor_6a1170.cpp",
-          "source_revision": "8e8c77fe876cfba97bcd3d249ee81ee5b0734a7760aba01b954ab507c05bec47"
+          "source_revision": "4dee7525ba29226989602f4f0dcc6758bdda022a822893ec59b426af87078965"
         },
         "symbol_map_sha256": "2aefd153e2fb16b6836fc78781f81c6abd996230beb8dcb4447b2554f09edf53",
         "target": {
@@ -225,12 +227,14 @@
   ],
   "source": {
     "compiled": "reconstruction/skyrim_shared/actors/Actor_6a1170.cpp",
-    "digest": "8e8c77fe876cfba97bcd3d249ee81ee5b0734a7760aba01b954ab507c05bec47",
+    "digest": "4dee7525ba29226989602f4f0dcc6758bdda022a822893ec59b426af87078965",
     "digest_method": "tu-sha256-v2",
     "translation_unit": [
       "reconstruction/bscore/BSSpinLock.h",
       "reconstruction/skyrim_shared/actors/Actor_6a1170.cpp",
-      "reconstruction/skyrim_shared/actors/Actor_6a1170.h"
+      "reconstruction/skyrim_shared/actors/Actor_6a1170.h",
+      "reconstruction/skyrim_shared/forms/BaseFormComponent.h",
+      "reconstruction/skyrim_shared/forms/TESForm.h"
     ]
   },
   "submitter": "tooandrew",

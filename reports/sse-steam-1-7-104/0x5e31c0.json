@@ -27,12 +27,11 @@
           "/Ireconstruction",
           "/showIncludes"
         ],
-        "object_sha256": "98f506932a25952016bc1b754ffc5da8f5ca6457e7df1a7ecf9d8b86e1ab9ecc",
+        "object_sha256": "029dd6721ccc458daae66e262d069a95275e86df47b5231c05cde8a6ce8f0bc2",
         "opened_equals_closure": true,
         "repository_files_opened": [
           "reconstruction/bscore/AutoMemContext.h",
           "reconstruction/bscore/BSEventNotifyControl.h",
-          "reconstruction/bscore/BSReadWriteLock.h",
           "reconstruction/bscore/MemoryHeap_ce8a10.h",
           "reconstruction/bscore/MemoryManager_63b950.h",
           "reconstruction/bsmain/INIPrefSettingCollection_cede70.h",
@@ -51,7 +50,7 @@
     }
   },
   "ci_confirmation": {
-    "base_sha": "e250996d84d361e7de7016a46e83f05b4f098891",
+    "base_sha": "ce3b07005028a8cee37dee159f386e8010b12f47",
     "build_id": "sse-steam-1-7-104",
     "compiler_pins_sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf",
     "conclusion": "success",
@@ -62,7 +61,7 @@
       "machine": "homelab-podman",
       "os": "linux"
     },
-    "head_sha": "d9c399fde34f86fd5e0e15ee60d8762a80468c57",
+    "head_sha": "455bf0fc6e28f8317d0ea070f04892d892bca0a4",
     "host_id": "github-windows-native",
     "job": "hash",
     "kind": "pr-check-hash",
@@ -75,10 +74,10 @@
     "recipe_sha256": "a6df3f3f1af44ec7ba9c6e181357718ee3fa4577d33abb58c3176ae33fd52d2c",
     "result": "hash-match",
     "run_attempt": 1,
-    "run_id": 52692447181,
+    "run_id": 52876103914,
     "rva": "0x5e31c0",
     "schema": 2,
-    "source_sha256": "11a840d4f42ad90e99f866f4c7787387def4f1b469f320e7080ff0c29496908c",
+    "source_sha256": "85bb7b8e2836f2404b9002a9f7ca048daff75150e59926efcc32b1fd299fcff4",
     "status": "pass",
     "symbols": [
       "?Start@SummonCreatureEffect@@UEAAXXZ"
@@ -114,7 +113,7 @@
         "candidate": {
           "code_section_sha256": "829a5bb5e50be8eea3f352b223f32e011f5f40b4ff646663eb1b8d27e6d84897",
           "code_sections": 10,
-          "object_sha256": "98f506932a25952016bc1b754ffc5da8f5ca6457e7df1a7ecf9d8b86e1ab9ecc"
+          "object_sha256": "029dd6721ccc458daae66e262d069a95275e86df47b5231c05cde8a6ce8f0bc2"
         },
         "comparator": {
           "source_sha256": "6bf71d89b21ea1da2659302269501becec45984942f017f52a1b71d339d08e46",
@@ -238,7 +237,7 @@
         "result": "pass",
         "source": {
           "path": "reconstruction/skyrim/magic/SummonCreatureEffect_5e31c0.cpp",
-          "source_revision": "11a840d4f42ad90e99f866f4c7787387def4f1b469f320e7080ff0c29496908c"
+          "source_revision": "85bb7b8e2836f2404b9002a9f7ca048daff75150e59926efcc32b1fd299fcff4"
         },
         "symbol_map_sha256": "434f1d5fbcd09588423823577e3dc1008b7617258f385fc528a207d7890da47a",
         "target": {
@@ -251,12 +250,11 @@
   ],
   "source": {
     "compiled": "reconstruction/skyrim/magic/SummonCreatureEffect_5e31c0.cpp",
-    "digest": "11a840d4f42ad90e99f866f4c7787387def4f1b469f320e7080ff0c29496908c",
+    "digest": "85bb7b8e2836f2404b9002a9f7ca048daff75150e59926efcc32b1fd299fcff4",
     "digest_method": "tu-sha256-v2",
     "translation_unit": [
       "reconstruction/bscore/AutoMemContext.h",
       "reconstruction/bscore/BSEventNotifyControl.h",
-      "reconstruction/bscore/BSReadWriteLock.h",
       "reconstruction/bscore/MemoryHeap_ce8a10.h",
       "reconstruction/bscore/MemoryManager_63b950.h",
       "reconstruction/bsmain/INIPrefSettingCollection_cede70.h",

@@ -6,9 +6,10 @@
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e src/gamebryo2.2/corelibs/nimain/niavobject.cpp:1250 (set or clear one flag mask; CC0-1.0)
 // CrashLogger name for 0xee2e30 is not followed: it names an Explosion member, while the receiver is a node walking its child array.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// NiAVObject, NiNode, NiTObjectArray, NiPointer: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// NiPointer: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through gamebryo/nimain/NiPointer.h
+// NiAVObject, NiNode, NiTObjectArray: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // SetSelectiveUpdateFlags, controllers, flags, children, NiTimeController, kSelectiveUpdate, kSelectiveUpdateTransforms, kSelectiveUpdateRigid, kSelectiveUpdateTransformsOverride: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// _data, _capacity, _freeIdx, _size, _growthSize, _ptr, NiPointer::get: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// _data, _capacity, _freeIdx, _size, _growthSize, NiPointer::get: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // NiAVObject::HasTransformController: CRASHLOGGER_PDB(59818@2026.10.24); 0xee11e0
 // Slot00 through Slot2A, unk08, unk20, unkF8, ApplyFlag, HasTransformsOverride: GUESS(low)
 // SetSelectiveUpdateFlags: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0) SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0); body adapted from the cited siblings
@@ -16,18 +17,9 @@
 
 #include <cstddef>
 #include <cstdint>
+#include "NiPointer.h"
 
 class NiTimeController;
-
-// Holds a counted reference to an object; the function only reads the pointer.
-template <class T>
-class NiPointer
-{
-public:
-    T* get() const { return _ptr; }
-
-    T* _ptr;  // 00
-};
 
 template <class T>
 class NiTObjectArray

@@ -27,18 +27,20 @@
           "/Ireconstruction",
           "/showIncludes"
         ],
-        "object_sha256": "c3de0dc4c9e3bc188749e2fcc142af789756607cea0578a35d6c9aef59470a8f",
+        "object_sha256": "ce4e3c09dad0daa8b34e4fd24c72774866cb40e3ae6136ede980f7fbba1532dd",
         "opened_equals_closure": true,
         "repository_files_opened": [
           "reconstruction/skyrim/camera/AutoVanityState_8f3770.cpp",
           "reconstruction/skyrim/camera/AutoVanityState_8f3770.h",
-          "reconstruction/skyrim/camera/TESObjectREFR_8f3770.h"
+          "reconstruction/skyrim/camera/TESObjectREFR_8f3770.h",
+          "reconstruction/skyrim_shared/forms/BaseFormComponent.h",
+          "reconstruction/skyrim_shared/forms/TESForm.h"
         ]
       }
     }
   },
   "ci_confirmation": {
-    "base_sha": "16fc952a519f00630c977992fb9275f5278d4524",
+    "base_sha": "b149019da843f28ae3be863ade4f5bec2cb62fac",
     "build_id": "sse-steam-1-7-104",
     "compiler_pins_sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf",
     "conclusion": "success",
@@ -49,7 +51,7 @@
       "machine": "homelab-podman",
       "os": "linux"
     },
-    "head_sha": "bd3f0b62f3cb5a29dd73b431a26f5801b3bb7b64",
+    "head_sha": "6ce3afd16f3fcfe448e214bcf81700c04861be1c",
     "host_id": "github-windows-native",
     "job": "hash",
     "kind": "pr-check-hash",
@@ -62,10 +64,10 @@
     "recipe_sha256": "b1119bb6d7e96bcd776dd4e4ac598fb74441d25e055ecd1c733a71482655bcfc",
     "result": "hash-match",
     "run_attempt": 1,
-    "run_id": 52654491410,
+    "run_id": 52894404806,
     "rva": "0x8f3770",
     "schema": 2,
-    "source_sha256": "a48f47fce486eae9a6c1d8bd1982dc56536696903e316109f96485def491de5b",
+    "source_sha256": "fd48d583ebf93840fabff84f7a346397cc94ef347d25120e3f2bcec306267b90",
     "status": "pass",
     "symbols": [
       "?Begin@AutoVanityState@@UEAAXXZ"
@@ -100,7 +102,7 @@
         "candidate": {
           "code_section_sha256": "9a658478c3921196cb9ccb538a3f42ec8a993d7c2872a022822bd63f010e6d3c",
           "code_sections": 2,
-          "object_sha256": "c3de0dc4c9e3bc188749e2fcc142af789756607cea0578a35d6c9aef59470a8f"
+          "object_sha256": "ce4e3c09dad0daa8b34e4fd24c72774866cb40e3ae6136ede980f7fbba1532dd"
         },
         "comparator": {
           "source_sha256": "6bf71d89b21ea1da2659302269501becec45984942f017f52a1b71d339d08e46",
@@ -187,7 +189,7 @@
         "result": "pass",
         "source": {
           "path": "reconstruction/skyrim/camera/AutoVanityState_8f3770.cpp",
-          "source_revision": "a48f47fce486eae9a6c1d8bd1982dc56536696903e316109f96485def491de5b"
+          "source_revision": "fd48d583ebf93840fabff84f7a346397cc94ef347d25120e3f2bcec306267b90"
         },
         "symbol_map_sha256": "ef376216a3065c1efdff9a6d58d1224fb24f1590ffd16b6fde6d6acecbb070ed",
         "target": {
@@ -200,12 +202,14 @@
   ],
   "source": {
     "compiled": "reconstruction/skyrim/camera/AutoVanityState_8f3770.cpp",
-    "digest": "a48f47fce486eae9a6c1d8bd1982dc56536696903e316109f96485def491de5b",
+    "digest": "fd48d583ebf93840fabff84f7a346397cc94ef347d25120e3f2bcec306267b90",
     "digest_method": "tu-sha256-v2",
     "translation_unit": [
       "reconstruction/skyrim/camera/AutoVanityState_8f3770.cpp",
       "reconstruction/skyrim/camera/AutoVanityState_8f3770.h",
-      "reconstruction/skyrim/camera/TESObjectREFR_8f3770.h"
+      "reconstruction/skyrim/camera/TESObjectREFR_8f3770.h",
+      "reconstruction/skyrim_shared/forms/BaseFormComponent.h",
+      "reconstruction/skyrim_shared/forms/TESForm.h"
     ]
   },
   "submitter": "staff-member",

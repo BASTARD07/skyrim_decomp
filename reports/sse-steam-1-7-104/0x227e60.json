@@ -13,7 +13,7 @@
       "_CL_"
     ],
     "hosts": {
-      "mac-wine": {
+      "homelab-wine": {
         "command_flags": [
           "/nologo",
           "/c",
@@ -26,10 +26,9 @@
           "/Gy",
           "/showIncludes"
         ],
-        "object_sha256": "ef32f5c5fa8cbc031ba9f2c49767a62f2c054444f80fb6f5b2e333c7f74b1bf1",
+        "object_sha256": "d147f1795c10a5c7b5350386d1c2e72a82e3645c7581934fb7661538381e0efb",
         "opened_equals_closure": true,
         "repository_files_opened": [
-          "reconstruction/bscore/BSReadWriteLock.h",
           "reconstruction/bscore/BSTArray_ce0a20.h",
           "reconstruction/skyrim_shared/forms/BaseFormComponent.h",
           "reconstruction/skyrim_shared/forms/TESContainer.h",
@@ -44,18 +43,18 @@
     }
   },
   "ci_confirmation": {
-    "base_sha": "69bc63a41eadaaba0e47228c88dd039d4376e9ca",
+    "base_sha": "ce3b07005028a8cee37dee159f386e8010b12f47",
     "build_id": "sse-steam-1-7-104",
     "compiler_pins_sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf",
     "conclusion": "success",
     "event": "pull_request",
     "first_host": {
-      "host_id": "mac-wine",
+      "host_id": "homelab-wine",
       "loader": "wine",
-      "machine": "maintainer-mac",
-      "os": "macos"
+      "machine": "homelab-podman",
+      "os": "linux"
     },
-    "head_sha": "2163cbcd431e8d27f19a630a11a57d41c0b2469f",
+    "head_sha": "455bf0fc6e28f8317d0ea070f04892d892bca0a4",
     "host_id": "github-windows-native",
     "job": "hash",
     "kind": "pr-check-hash",
@@ -68,10 +67,10 @@
     "recipe_sha256": "923a7ef7ea6d9792a66669014f059f40af29e111b065f2ae6b0a6835d7f4e838",
     "result": "hash-match",
     "run_attempt": 1,
-    "run_id": 52825180293,
+    "run_id": 52876103914,
     "rva": "0x227e60",
     "schema": 2,
-    "source_sha256": "8b53ef85eab4b07c797b87832bcd2ccc316d579feb740e51eb3af94c78ac15c8",
+    "source_sha256": "cb37fcecc86c06e244b31ba0f51882e88ddb6e463ab8157b0f52a2c4712891cc",
     "status": "pass",
     "symbols": [
       "?Function227e60@@YAXXZ"
@@ -100,14 +99,14 @@
   "reproduction": "Compile with the pinned recipe and compare with tools/verifier/attempt on a registered first host; the second host is the pr-check.yml hash job of the recorded run, which compiles the same source and checks the published target hashes.",
   "runs": [
     {
-      "compared_on": "mac-wine",
-      "compiled_on": "mac-wine",
+      "compared_on": "homelab-wine",
+      "compiled_on": "homelab-wine",
       "report": {
         "acceptance": "not-evaluated",
         "candidate": {
           "code_section_sha256": "fe8fc999144265fb0d451e2f5ae48d2c6ae6cc2995e785fbf1a8e3d2f9707a85",
           "code_sections": 2,
-          "object_sha256": "ef32f5c5fa8cbc031ba9f2c49767a62f2c054444f80fb6f5b2e333c7f74b1bf1"
+          "object_sha256": "d147f1795c10a5c7b5350386d1c2e72a82e3645c7581934fb7661538381e0efb"
         },
         "comparator": {
           "source_sha256": "6bf71d89b21ea1da2659302269501becec45984942f017f52a1b71d339d08e46",
@@ -183,7 +182,7 @@
         "result": "pass",
         "source": {
           "path": "reconstruction/unmapped/support/FreeFunction_227e60.cpp",
-          "source_revision": "8b53ef85eab4b07c797b87832bcd2ccc316d579feb740e51eb3af94c78ac15c8"
+          "source_revision": "cb37fcecc86c06e244b31ba0f51882e88ddb6e463ab8157b0f52a2c4712891cc"
         },
         "symbol_map_sha256": "fca7bf01615794832e8c8192d3f335fe5023b14d55b3c7367ac57c0f8162e937",
         "target": {
@@ -196,10 +195,9 @@
   ],
   "source": {
     "compiled": "reconstruction/unmapped/support/FreeFunction_227e60.cpp",
-    "digest": "8b53ef85eab4b07c797b87832bcd2ccc316d579feb740e51eb3af94c78ac15c8",
+    "digest": "cb37fcecc86c06e244b31ba0f51882e88ddb6e463ab8157b0f52a2c4712891cc",
     "digest_method": "tu-sha256-v2",
     "translation_unit": [
-      "reconstruction/bscore/BSReadWriteLock.h",
       "reconstruction/bscore/BSTArray_ce0a20.h",
       "reconstruction/skyrim_shared/forms/BaseFormComponent.h",
       "reconstruction/skyrim_shared/forms/TESContainer.h",

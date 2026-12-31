@@ -33,6 +33,21 @@
       "best_code": {
         "kind": "none"
       }
+    },
+    {
+      "category": "inline-set",
+      "tried": [
+        "every pair of push_back, emplace and insert",
+        "value structs, pointers, initializer list, reserve"
+      ],
+      "still_differs": "how the end of the list is advanced after the second element",
+      "suspected_cause": "another way to fill the list",
+      "model": "claude-sonnet-5-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
     }
   ]
 }

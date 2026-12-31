@@ -3,6 +3,7 @@
 // SPDX-License-Identifier: CC0-1.0
 // NiBSplineData_f77110::EvaluateCubic, CubicSplineBasis_f77110, ComputeBasisWeights, minIndex, maxIndex, quantity, values, controlPoints, basisData, dimension, handle, basis, src, weight: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); body and declarations adapted from the file named in the .cpp; where the sibling only has an address, the name is chosen here
 // NiBSplineData_f77110, NiBSplineBasisData_f77110, EvaluateCubic, GetCubicBasis, t, out, i, j, k, lastTimeBits, lastMinIndex, lastMaxIndex: GUESS(low); names chosen for what the code does
+// EvaluateCompactCubic, compactControlPoints, offset, halfRange: GUESS(low); the member and the method are read from the pinned image listing
 // NiObject: from gamebryo/nimain/NiObject.h, labelled there
 #pragma once
 
@@ -31,8 +32,11 @@ class NiBSplineData_f77110 : public NiObject
 {
 public:
     void EvaluateCubic(float t, float* out, std::uint32_t dimension, NiBSplineBasisData_f77110* basisData, std::uint32_t handle);  // compared: 0xf77110
+    void EvaluateCompactCubic(float t, float* out, std::uint32_t dimension, NiBSplineBasisData_f77110* basisData, std::uint32_t handle,
+        float offset, float halfRange);  // compared: 0xf77460
 
     float* controlPoints;  // 10
+    std::int16_t* compactControlPoints;  // 18
 };
 static_assert(offsetof(NiBSplineData_f77110, controlPoints) == 0x10, "NiBSplineData::controlPoints offset");
 

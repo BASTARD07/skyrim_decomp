@@ -26,9 +26,11 @@
           "/Gy",
           "/showIncludes"
         ],
-        "object_sha256": "1ad09ea6be1c81194b758d33c0a9bf620d297bab6c37fc4ef527ec1b7f2a3c0b",
+        "object_sha256": "39b04c432cde475ca12a6340ccb2a3095385a2ef002bfda67e7851bf9942e78f",
         "opened_equals_closure": true,
         "repository_files_opened": [
+          "reconstruction/skyrim_shared/forms/BaseFormComponent.h",
+          "reconstruction/skyrim_shared/forms/TESForm.h",
           "reconstruction/skyrim_shared/quest/BGSMoviePlayer_644830.cpp",
           "reconstruction/skyrim_shared/quest/BGSMoviePlayer_644830.h"
         ]
@@ -36,7 +38,7 @@
     }
   },
   "ci_confirmation": {
-    "base_sha": "99a69fc1c3a1557253e3f584c004390b776c945e",
+    "base_sha": "ce3b07005028a8cee37dee159f386e8010b12f47",
     "build_id": "sse-steam-1-7-104",
     "compiler_pins_sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf",
     "conclusion": "success",
@@ -47,7 +49,7 @@
       "machine": "homelab-podman",
       "os": "linux"
     },
-    "head_sha": "22cc5a81cab60349edf9f627611d436f253dcf6b",
+    "head_sha": "455bf0fc6e28f8317d0ea070f04892d892bca0a4",
     "host_id": "github-windows-native",
     "job": "hash",
     "kind": "pr-check-hash",
@@ -60,10 +62,10 @@
     "recipe_sha256": "923a7ef7ea6d9792a66669014f059f40af29e111b065f2ae6b0a6835d7f4e838",
     "result": "hash-match",
     "run_attempt": 1,
-    "run_id": 52733565976,
+    "run_id": 52876103914,
     "rva": "0x644830",
     "schema": 2,
-    "source_sha256": "eccf61193ef7cfe223c9c331ddac7c1ad64e8a87350098fc9a740ba26f1d2a8d",
+    "source_sha256": "c10428c5f1a9b15f9c26487745666a29b3af4f54724f0b843ee42235a34ae751",
     "status": "pass",
     "symbols": [
       "?Function644830@BGSMoviePlayer@@QEAAXXZ"
@@ -99,7 +101,7 @@
         "candidate": {
           "code_section_sha256": "130a77cec5a83971b41c79ce8f356627f4aba744c3f1f5ff3fe05acba3eb94ba",
           "code_sections": 1,
-          "object_sha256": "1ad09ea6be1c81194b758d33c0a9bf620d297bab6c37fc4ef527ec1b7f2a3c0b"
+          "object_sha256": "39b04c432cde475ca12a6340ccb2a3095385a2ef002bfda67e7851bf9942e78f"
         },
         "comparator": {
           "source_sha256": "6bf71d89b21ea1da2659302269501becec45984942f017f52a1b71d339d08e46",
@@ -162,7 +164,7 @@
         "result": "pass",
         "source": {
           "path": "reconstruction/skyrim_shared/quest/BGSMoviePlayer_644830.cpp",
-          "source_revision": "eccf61193ef7cfe223c9c331ddac7c1ad64e8a87350098fc9a740ba26f1d2a8d"
+          "source_revision": "c10428c5f1a9b15f9c26487745666a29b3af4f54724f0b843ee42235a34ae751"
         },
         "symbol_map_sha256": "cca166c813b14c3326b44e04d85fa7c8dd337799d491b55f15e771c3d6e5df0d",
         "target": {
@@ -175,9 +177,11 @@
   ],
   "source": {
     "compiled": "reconstruction/skyrim_shared/quest/BGSMoviePlayer_644830.cpp",
-    "digest": "eccf61193ef7cfe223c9c331ddac7c1ad64e8a87350098fc9a740ba26f1d2a8d",
+    "digest": "c10428c5f1a9b15f9c26487745666a29b3af4f54724f0b843ee42235a34ae751",
     "digest_method": "tu-sha256-v2",
     "translation_unit": [
+      "reconstruction/skyrim_shared/forms/BaseFormComponent.h",
+      "reconstruction/skyrim_shared/forms/TESForm.h",
       "reconstruction/skyrim_shared/quest/BGSMoviePlayer_644830.cpp",
       "reconstruction/skyrim_shared/quest/BGSMoviePlayer_644830.h"
     ]

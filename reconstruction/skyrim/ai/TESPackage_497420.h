@@ -1,31 +1,34 @@
-// Source exposure: mixed (Fallout 4 sibling decompilation; community declarations; CrashLogger PDB names; the pinned image listing).
+// Source exposure: mixed (Fallout 4 sibling decompilation; community declarations; CrashLogger PDB names; the pinned image listing, RTTI).
 // Code origin: the body is adapted from the Fallout 4 decompilation; layout, offsets and callees come from the pinned image listing.
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140710000_7_f4.cpp:125
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // TESPackage::SetNeverRun: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
-// TESPackage, TESObjectREFR: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); a partial view with the slots and members this function uses
+// TESPackage: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // PackageTarget, TESPackage::packTarg: CRASHLOGGER_PDB(59818@2026.10.24)
 // PackageTarget::Function4a6610, g_dataHandler219ded8: GUESS(low); the names the merged units 0x1c3680 and skyrim/ai/TESPackage_499c30 use
-// TESDataHandler::IsTemporaryFormID: COMMUNITY(meh321/AddressLibraryDatabase@0379cb6, permission); the callee at RVA 0x1c3680 (id 13783); declared in the included skyrim_shared/forms/TESForm.h
+// TESDataHandler::IsTemporaryFormID: COMMUNITY(meh321/AddressLibraryDatabase@0379cb6, permission); the callee at RVA 0x1c3680 (id 13783); declared in the included skyrim_shared/forms/TESDataHandler_1e6010.h
 // TESPackage::packFlags, TESPackage::unk24, kNeverRun, kChangeNeverRun: GUESS(low)
 // a_ref, a_value: GUESS(low); our own names; where the Fallout 4 source has a counterpart it is spelled differently
-// TESForm: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); this class and the types declared with it are labelled in the included skyrim_shared/forms/TESForm.h
+// TESObjectREFR: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) EXE_RTTI; through skyrim_shared/refs/TESObjectREFR_2e6f30.h
+// TESForm: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through skyrim_shared/forms/TESForm.h
+// BSPointerHandle, BSPointerHandleManagerInterface, BSPointerHandleSmartPointer: from skyrim_shared/refs/BSPointerHandleLookup.h, labelled there
 #pragma once
+
+#include "../../skyrim_shared/refs/TESObjectREFR_2e6f30.h"
 
 #include <cstddef>
 #include <cstdint>
 
-#include "skyrim_shared/refs/BSPointerHandleSmartPointer.h"
-#include "../../skyrim_shared/forms/TESForm.h"
+#include "../../skyrim_shared/refs/BSPointerHandleLookup.h"
+
+using ObjectRefHandle = BSPointerHandle<TESObjectREFR>;
+using ObjectRefHandlePtr = BSPointerHandleSmartPointer<BSPointerHandleManagerInterface<TESObjectREFR>>;
+#include "../../skyrim_shared/forms/TESDataHandler_1e6010.h"
 
 extern TESDataHandler* g_dataHandler219ded8;
 
 static_assert(offsetof(TESForm, formID) == 0x14, "TESForm::formID offset");
 static_assert(sizeof(TESForm) == 0x20, "TESForm size");
-
-class TESObjectREFR : public TESForm, public BSHandleRefObject
-{
-};
 
 // What a package acts on.
 class PackageTarget

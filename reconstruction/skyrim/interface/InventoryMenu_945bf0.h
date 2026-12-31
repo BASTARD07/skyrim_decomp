@@ -27,6 +27,7 @@
 #include "gamebryo/nimain/NiPoint3_f23b90.h"
 #include "skyrim/interface/IMenu.h"
 #include "skyrim_shared/forms/TESForm.h"
+#include "../../skyrim_shared/forms/MagicItem_1f3560.h"
 
 class BGSEquipSlot;
 class BGSKeyword;

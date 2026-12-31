@@ -13,7 +13,7 @@
       "_CL_"
     ],
     "hosts": {
-      "mac-wine": {
+      "homelab-wine": {
         "command_flags": [
           "/nologo",
           "/c",
@@ -27,11 +27,10 @@
           "/Ireconstruction",
           "/showIncludes"
         ],
-        "object_sha256": "7e5e09ba65b06da98346307c54da2987aa449cb6cb64f280051f8e00465a1fb1",
+        "object_sha256": "1d54e5686dc292fda497cff10da761173f3f439877fbfe2a38acee4f8b073751",
         "opened_equals_closure": true,
         "repository_files_opened": [
           "reconstruction/bscore/AutoMemContext.h",
-          "reconstruction/bscore/BSReadWriteLock.h",
           "reconstruction/bscore/BSTArray_ce0a20.h",
           "reconstruction/bsmain/INIPrefSettingCollection_cede70.h",
           "reconstruction/bsmain/SettingT.h",
@@ -48,18 +47,18 @@
     }
   },
   "ci_confirmation": {
-    "base_sha": "69bc63a41eadaaba0e47228c88dd039d4376e9ca",
+    "base_sha": "ce3b07005028a8cee37dee159f386e8010b12f47",
     "build_id": "sse-steam-1-7-104",
     "compiler_pins_sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf",
     "conclusion": "success",
     "event": "pull_request",
     "first_host": {
-      "host_id": "mac-wine",
+      "host_id": "homelab-wine",
       "loader": "wine",
-      "machine": "maintainer-mac",
-      "os": "macos"
+      "machine": "homelab-podman",
+      "os": "linux"
     },
-    "head_sha": "2163cbcd431e8d27f19a630a11a57d41c0b2469f",
+    "head_sha": "455bf0fc6e28f8317d0ea070f04892d892bca0a4",
     "host_id": "github-windows-native",
     "job": "hash",
     "kind": "pr-check-hash",
@@ -72,10 +71,10 @@
     "recipe_sha256": "a6df3f3f1af44ec7ba9c6e181357718ee3fa4577d33abb58c3176ae33fd52d2c",
     "result": "hash-match",
     "run_attempt": 1,
-    "run_id": 52825180293,
+    "run_id": 52876103914,
     "rva": "0x8fb2e0",
     "schema": 2,
-    "source_sha256": "c532fdf73acedb0b9e316f377ef36dd39e1e01cdb8aa71dd444ee6e749b49ab9",
+    "source_sha256": "954ed0ea45cbe0eae50600fdd7a3640caf12bfd53fe52322960b51e167f63e29",
     "status": "pass",
     "symbols": [
       "?Function8fb2e0@PlayerCamera@@QEAAXXZ"
@@ -104,14 +103,14 @@
   "reproduction": "Compile with the pinned recipe and compare with tools/verifier/attempt on a registered first host; the second host is the pr-check.yml hash job of the recorded run, which compiles the same source and checks the published target hashes.",
   "runs": [
     {
-      "compared_on": "mac-wine",
-      "compiled_on": "mac-wine",
+      "compared_on": "homelab-wine",
+      "compiled_on": "homelab-wine",
       "report": {
         "acceptance": "not-evaluated",
         "candidate": {
           "code_section_sha256": "e2bdd69045779f213e64d1c9a2f6a312dc110fdc50bd25919b631889eaec9b70",
           "code_sections": 2,
-          "object_sha256": "7e5e09ba65b06da98346307c54da2987aa449cb6cb64f280051f8e00465a1fb1"
+          "object_sha256": "1d54e5686dc292fda497cff10da761173f3f439877fbfe2a38acee4f8b073751"
         },
         "comparator": {
           "source_sha256": "6bf71d89b21ea1da2659302269501becec45984942f017f52a1b71d339d08e46",
@@ -198,7 +197,7 @@
         "result": "pass",
         "source": {
           "path": "reconstruction/skyrim/camera/PlayerCamera_8fb2e0.cpp",
-          "source_revision": "c532fdf73acedb0b9e316f377ef36dd39e1e01cdb8aa71dd444ee6e749b49ab9"
+          "source_revision": "954ed0ea45cbe0eae50600fdd7a3640caf12bfd53fe52322960b51e167f63e29"
         },
         "symbol_map_sha256": "b39f12fbe473b0ae43d8078bcec83e741d487d143be29204cf2393277f4f07a3",
         "target": {
@@ -211,11 +210,10 @@
   ],
   "source": {
     "compiled": "reconstruction/skyrim/camera/PlayerCamera_8fb2e0.cpp",
-    "digest": "c532fdf73acedb0b9e316f377ef36dd39e1e01cdb8aa71dd444ee6e749b49ab9",
+    "digest": "954ed0ea45cbe0eae50600fdd7a3640caf12bfd53fe52322960b51e167f63e29",
     "digest_method": "tu-sha256-v2",
     "translation_unit": [
       "reconstruction/bscore/AutoMemContext.h",
-      "reconstruction/bscore/BSReadWriteLock.h",
       "reconstruction/bscore/BSTArray_ce0a20.h",
       "reconstruction/bsmain/INIPrefSettingCollection_cede70.h",
       "reconstruction/bsmain/SettingT.h",

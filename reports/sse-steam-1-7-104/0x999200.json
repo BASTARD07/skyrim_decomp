@@ -13,7 +13,7 @@
       "_CL_"
     ],
     "hosts": {
-      "mac-wine": {
+      "homelab-wine": {
         "command_flags": [
           "/nologo",
           "/c",
@@ -27,7 +27,7 @@
           "/Ireconstruction",
           "/showIncludes"
         ],
-        "object_sha256": "af77b41b7136669eafb031a2ebe21deb36fdd527aba26498502694e541b012f5",
+        "object_sha256": "b10d5aa178799a9fe85a39c274cdfc09bf062a9ebae13fe2dc556fe87f462caa",
         "opened_equals_closure": true,
         "repository_files_opened": [
           "reconstruction/bscore/AutoMemContext.h",
@@ -35,6 +35,7 @@
           "reconstruction/bscore/BSReadWriteLock.h",
           "reconstruction/bscore/BSTArray_ce0a20.h",
           "reconstruction/bscore/MemoryManager.h",
+          "reconstruction/gamebryo/nimain/NiPoint3_2dfa60.h",
           "reconstruction/gamebryo/nimain/NiPointer.h",
           "reconstruction/skyrim/ai/Actor.h",
           "reconstruction/skyrim/ai/BSPointerHandleManagerInterface.h",
@@ -46,18 +47,18 @@
     }
   },
   "ci_confirmation": {
-    "base_sha": "69bc63a41eadaaba0e47228c88dd039d4376e9ca",
+    "base_sha": "b149019da843f28ae3be863ade4f5bec2cb62fac",
     "build_id": "sse-steam-1-7-104",
     "compiler_pins_sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf",
     "conclusion": "success",
     "event": "pull_request",
     "first_host": {
-      "host_id": "mac-wine",
+      "host_id": "homelab-wine",
       "loader": "wine",
-      "machine": "maintainer-mac",
-      "os": "macos"
+      "machine": "homelab-podman",
+      "os": "linux"
     },
-    "head_sha": "2163cbcd431e8d27f19a630a11a57d41c0b2469f",
+    "head_sha": "2feaaa2994fdce5fe158c79a17fac578e2b0716f",
     "host_id": "github-windows-native",
     "job": "hash",
     "kind": "pr-check-hash",
@@ -70,10 +71,10 @@
     "recipe_sha256": "b1119bb6d7e96bcd776dd4e4ac598fb74441d25e055ecd1c733a71482655bcfc",
     "result": "hash-match",
     "run_attempt": 1,
-    "run_id": 52825180293,
+    "run_id": 52894241581,
     "rva": "0x999200",
     "schema": 2,
-    "source_sha256": "5f834c6a5837887089390250cdfaf665eda632463aa197744aed7dd2a20cf66e",
+    "source_sha256": "7636058987ade23d81fb0e4193596353ea1ceec9bf2f5f8ec8802cd4c208afe8",
     "status": "pass",
     "symbols": [
       "??0JobRunner999120@@QEAA@AEBIIIPEBD@Z"
@@ -102,14 +103,14 @@
   "reproduction": "Compile with the pinned recipe and compare with tools/verifier/attempt on a registered first host; the second host is the pr-check.yml hash job of the recorded run, which compiles the same source and checks the published target hashes.",
   "runs": [
     {
-      "compared_on": "mac-wine",
-      "compiled_on": "mac-wine",
+      "compared_on": "homelab-wine",
+      "compiled_on": "homelab-wine",
       "report": {
         "acceptance": "not-evaluated",
         "candidate": {
           "code_section_sha256": "a7c2233b0517ef90a7e951ccefe5cacf555a00aaacca5c59d062952d44bca111",
           "code_sections": 4,
-          "object_sha256": "af77b41b7136669eafb031a2ebe21deb36fdd527aba26498502694e541b012f5"
+          "object_sha256": "b10d5aa178799a9fe85a39c274cdfc09bf062a9ebae13fe2dc556fe87f462caa"
         },
         "comparator": {
           "source_sha256": "6bf71d89b21ea1da2659302269501becec45984942f017f52a1b71d339d08e46",
@@ -205,7 +206,7 @@
         "result": "pass",
         "source": {
           "path": "reconstruction/unmapped/support/JobRunner999120_999200.cpp",
-          "source_revision": "5f834c6a5837887089390250cdfaf665eda632463aa197744aed7dd2a20cf66e"
+          "source_revision": "7636058987ade23d81fb0e4193596353ea1ceec9bf2f5f8ec8802cd4c208afe8"
         },
         "symbol_map_sha256": "76c86aac6192399ada9e340ddf5bb5907587b3109d2a0ec65e097b2c85dc9198",
         "target": {
@@ -218,7 +219,7 @@
   ],
   "source": {
     "compiled": "reconstruction/unmapped/support/JobRunner999120_999200.cpp",
-    "digest": "5f834c6a5837887089390250cdfaf665eda632463aa197744aed7dd2a20cf66e",
+    "digest": "7636058987ade23d81fb0e4193596353ea1ceec9bf2f5f8ec8802cd4c208afe8",
     "digest_method": "tu-sha256-v2",
     "translation_unit": [
       "reconstruction/bscore/AutoMemContext.h",
@@ -226,6 +227,7 @@
       "reconstruction/bscore/BSReadWriteLock.h",
       "reconstruction/bscore/BSTArray_ce0a20.h",
       "reconstruction/bscore/MemoryManager.h",
+      "reconstruction/gamebryo/nimain/NiPoint3_2dfa60.h",
       "reconstruction/gamebryo/nimain/NiPointer.h",
       "reconstruction/skyrim/ai/Actor.h",
       "reconstruction/skyrim/ai/BSPointerHandleManagerInterface.h",

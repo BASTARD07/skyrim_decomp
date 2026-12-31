@@ -5,7 +5,6 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1407f0000_9_o2.cpp:129 resembles Iterator::operator++ (found by the origin check after drafting; not opened while drafting; nothing was adapted from it; CC0-1.0)
 // NavMeshInfoMap, BSNavmeshInfoMap: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) EXE_RTTI; partial views
 // GetNavMeshInfoFixID, GetNavmeshInfo, GetAllNavMeshInfo, BuildListOfConnectedInfos, ForEach, IVisitor, a_id, a_results, a_info, a_visitor: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// TESForm, sourceFiles, formFlags, formID, inGameFormFlags, formType: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) EXE_RTTI; partial view, only the first virtual slot is declared
 // BSReadWriteLock, _writerThread, _lock: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial view, never accessed here
 // BSNavmeshInfo: STANDIN CRASHLOGGER_PDB(59818@2026.10.24); partial view, no members
 // precomputedNavmeshInfoPathMap, updateAll, infoMap, ckNavMeshInfoMap, mapLock, init: CRASHLOGGER_PDB(59818@2026.10.24)
@@ -18,6 +17,7 @@
 // unk00, unk28: GUESS(low); placeholders, purpose unknown
 // AutoMemContext, BSScrapArrayAllocator, BSTArrayBase, BSTArrayAllocatorFunctor, BSTScatterTable: from the included headers, labelled there
 // NavmeshInfoArray: GUESS(low)
+// TESForm: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); this class and the types declared with it are labelled in the included skyrim_shared/forms/TESForm.h
 #pragma once
 
 #include <algorithm>
@@ -27,6 +27,7 @@
 #include "bscore/AutoMemContext.h"
 #include "bscore/BSScrapArray.h"
 #include "bscore/BSTScatterTable.h"
+#include "../forms/TESForm.h"
 
 class NavmeshInfoArray;
 
@@ -241,20 +242,6 @@ class NavMeshHashMap_4c45c0 : public NavMeshHashMapHeader_4c45c0, public NavMesh
 };
 static_assert(sizeof(NavMeshHashMap_4c45c0<NavMeshInfoTraits_4c45c0>) == 0x30, "NavMeshHashMap_4c45c0 size");
 static_assert(sizeof(NavMeshHashMap_4c45c0<NavMeshCellTraits_4c45c0>) == 0x30, "NavMeshHashMap_4c45c0 size");
-
-// A record of the game data. Partial view: the virtual functions after the destructor are not declared.
-class TESForm
-{
-public:
-    virtual ~TESForm();  // 00
-
-    void*         sourceFiles;      // 08
-    std::uint32_t formFlags;        // 10
-    std::uint32_t formID;           // 14
-    std::uint16_t inGameFormFlags;  // 18
-    std::uint8_t  formType;         // 1A
-};
-static_assert(sizeof(TESForm) == 0x20, "TESForm size");
 
 // A lock for many readers or one writer. Partial view: no functions.
 class BSReadWriteLock
