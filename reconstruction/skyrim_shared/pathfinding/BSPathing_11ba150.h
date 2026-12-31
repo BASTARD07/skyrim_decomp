@@ -177,8 +177,7 @@ private:
         }
     }
 
-    // The last holder deletes the array.
-    // Declared only: the image calls it out of line, here and in the units that expand the destructor of the filters.
+    // The last holder deletes the array. The body stands in BSPathing_11ba150.cpp, the one unit that expands it.
     void Release(BSPathingAvoidNodeArray* a_nodes);  // callee at 0x4ee980
 
     BSPathingAvoidNodeArray* nodes;  // 00

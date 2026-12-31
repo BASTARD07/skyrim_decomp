@@ -12,6 +12,13 @@
 
 #include <cmath>
 
+inline void AvoidNodesPointer::Release(BSPathingAvoidNodeArray* a_nodes)
+{
+    if (a_nodes && a_nodes->DecRef() == 0) {
+        delete a_nodes;
+    }
+}
+
 // How many nodes and edges to make room for at first.
 constexpr std::uint32_t kPathRoom = 32;
 
