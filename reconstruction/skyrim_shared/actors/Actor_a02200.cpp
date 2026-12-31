@@ -21,7 +21,7 @@ void papyrus::Actor::SetAlpha(VM* a_vm, std::uint32_t a_stackId, ::Actor* a_self
             alpha += g_noFadeAlphaOffseta02200;
         }
         process->Function7260d0(alpha);
-        a_self->Unk_E0();
+        a_self->UpdateAlpha();
     } else {
         WritePapyrusLog(a_self, g_msga02200, a_vm, a_stackId, 2);
     }

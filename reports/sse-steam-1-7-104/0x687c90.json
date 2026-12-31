@@ -26,19 +26,23 @@
           "/Gy",
           "/showIncludes"
         ],
-        "object_sha256": "38ae0ed021a9b91f4eb123412bb4158c449c4600142709cfe1562a8a03337c69",
+        "object_sha256": "3c0f5fa8d40720402501ad4d84d938fdbe1224d0e1161312b6e5fd28e027c334",
         "opened_equals_closure": true,
         "repository_files_opened": [
           "reconstruction/gamebryo/nianimation/IAnimationGraphManagerHolder_194880.h",
           "reconstruction/gamebryo/nimain/NiPoint3_2dfa60.h",
+          "reconstruction/skyrim_shared/actors/ActorValueOwner_675110.h",
+          "reconstruction/skyrim_shared/actors/Actor_6754e0.h",
           "reconstruction/skyrim_shared/actors/Actor_687c90.cpp",
-          "reconstruction/skyrim_shared/actors/Actor_687c90.h"
+          "reconstruction/skyrim_shared/actors/Actor_687c90.h",
+          "reconstruction/skyrim_shared/actors/IPostAnimationChannelUpdateFunctor_73c5c0.h",
+          "reconstruction/skyrim_shared/actors/MagicTarget_73c5c0.h"
         ]
       }
     }
   },
   "ci_confirmation": {
-    "base_sha": "b149019da843f28ae3be863ade4f5bec2cb62fac",
+    "base_sha": "7d4ddaa1cd46e0db266c2dae0b7ae2e5001247b2",
     "build_id": "sse-steam-1-7-104",
     "compiler_pins_sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf",
     "conclusion": "success",
@@ -49,7 +53,7 @@
       "machine": "homelab-podman",
       "os": "linux"
     },
-    "head_sha": "6ce3afd16f3fcfe448e214bcf81700c04861be1c",
+    "head_sha": "8c5b281dd365b714d5006dd06ec5a287201f62f0",
     "host_id": "github-windows-native",
     "job": "hash",
     "kind": "pr-check-hash",
@@ -62,10 +66,10 @@
     "recipe_sha256": "923a7ef7ea6d9792a66669014f059f40af29e111b065f2ae6b0a6835d7f4e838",
     "result": "hash-match",
     "run_attempt": 1,
-    "run_id": 52894404806,
+    "run_id": 53032532249,
     "rva": "0x687c90",
     "schema": 2,
-    "source_sha256": "df0bf0b0783a986161f2d8f4ba60db05df95f520e0cbc6ef4fdb5e0192e89b67",
+    "source_sha256": "3cd8ffa7f52c5fea18e6630b731cb397080578380b4b0339794225b06caaa90c",
     "status": "pass",
     "symbols": [
       "?SetActionComplete@Actor@@QEAAX_N@Z"
@@ -100,7 +104,7 @@
         "candidate": {
           "code_section_sha256": "0fc8ef1e0ae2a9cdd1b258f35eb00dbff5454de31c34c643d37d07af68df1e05",
           "code_sections": 1,
-          "object_sha256": "38ae0ed021a9b91f4eb123412bb4158c449c4600142709cfe1562a8a03337c69"
+          "object_sha256": "3c0f5fa8d40720402501ad4d84d938fdbe1224d0e1161312b6e5fd28e027c334"
         },
         "comparator": {
           "source_sha256": "6bf71d89b21ea1da2659302269501becec45984942f017f52a1b71d339d08e46",
@@ -163,7 +167,7 @@
         "result": "pass",
         "source": {
           "path": "reconstruction/skyrim_shared/actors/Actor_687c90.cpp",
-          "source_revision": "df0bf0b0783a986161f2d8f4ba60db05df95f520e0cbc6ef4fdb5e0192e89b67"
+          "source_revision": "3cd8ffa7f52c5fea18e6630b731cb397080578380b4b0339794225b06caaa90c"
         },
         "symbol_map_sha256": "93887427a919de97ef5c50c193e33238f2509cfff6347124ceefd44550233d12",
         "target": {
@@ -176,13 +180,17 @@
   ],
   "source": {
     "compiled": "reconstruction/skyrim_shared/actors/Actor_687c90.cpp",
-    "digest": "df0bf0b0783a986161f2d8f4ba60db05df95f520e0cbc6ef4fdb5e0192e89b67",
+    "digest": "3cd8ffa7f52c5fea18e6630b731cb397080578380b4b0339794225b06caaa90c",
     "digest_method": "tu-sha256-v2",
     "translation_unit": [
       "reconstruction/gamebryo/nianimation/IAnimationGraphManagerHolder_194880.h",
       "reconstruction/gamebryo/nimain/NiPoint3_2dfa60.h",
+      "reconstruction/skyrim_shared/actors/ActorValueOwner_675110.h",
+      "reconstruction/skyrim_shared/actors/Actor_6754e0.h",
       "reconstruction/skyrim_shared/actors/Actor_687c90.cpp",
-      "reconstruction/skyrim_shared/actors/Actor_687c90.h"
+      "reconstruction/skyrim_shared/actors/Actor_687c90.h",
+      "reconstruction/skyrim_shared/actors/IPostAnimationChannelUpdateFunctor_73c5c0.h",
+      "reconstruction/skyrim_shared/actors/MagicTarget_73c5c0.h"
     ]
   },
   "symbol_map": {

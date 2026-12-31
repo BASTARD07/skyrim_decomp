@@ -1,5 +1,5 @@
 // Source exposure: mixed (the pinned image listing; the executable's run-time type information; community declarations; CrashLogger PDB names and layout; sibling symbol map; Fallout 4 and New Vegas sibling decompilations; merged units named below).
-// Code origin: original reconstruction from the pinned image listing; class shapes and small inline bodies follow merged units and the cited sibling handle shape as labelled below
+// Code origin: reconstruction from the pinned image listing; class shapes and small inline bodies follow merged units and the cited sibling handle shape as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // SPDX-License-Identifier: GPL-3.0-or-later (powerof3/CommonLibSSE declarations; full text: licenses/CommonLibSSE-GPL-3.0.txt)
 // Adapted bodies: BSPathfindingTemporary follows the merged skyrim/ai/AIProcess_7197d0.h; the BSTArray destructor follows skyrim/ai/movement/MovementPlannerArbiter_12247c0.h; the BSPathingAvoidNode constructor follows skyrim_shared/pathfinding/Pathing_4db970.h; the BSPathingAvoidNodeArray constructor follows skyrim/ai/combat/CombatPath_8d9320.h; IsImmobile follows skyrim_shared/actors/TESRace_6f6240.h (Walks, OnlySwims, and Flies follow the same flag-bit pattern); the by-value copy-constructor shape of BSUntypedPointerHandle follows momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140760000_c_f2.cpp:46-61 (CC0-1.0)
@@ -34,13 +34,15 @@
 // BGSVisitProceduresInitActorLocation::location, hasPosition, searchNearby, canPlace, GetPosition, GetCell, BGSAIWorldLocation::GetWorldSpace, BGSAIWorldLocation::GetRadius, HasHeading, the slots of BGSAIWorldLocation: GUESS(low)
 // Slot<index>, unk<offset>, and parameter names not listed above: GUESS(low)
 // TESForm: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); this class and the types declared with it are labelled in the included skyrim_shared/forms/TESForm.h
-// ActorProcess::AddToProcedureIndexRunning: CRASHLOGGER_PDB(59818@2026.10.24); as in skyrim/ai/AIProcess_6ee410.h
-// ActorProcess::GetRunOncePackage: SYMBOLS(tesv-2013-map); as in skyrim/ai/AIProcess_6ee410.h
+// ActorProcess::AddToProcedureIndexRunning: CRASHLOGGER_PDB(59818@2026.10.24); the method name on AIProcess in skyrim/ai/AIProcess_6ee410.h
+// ActorProcess::GetRunOncePackage: SYMBOLS(tesv-2013-map); the method name on AIProcess in skyrim/ai/AIProcess_6ee410.h
 // Actor::IsPathingComplete: GUESS(low); as in skyrim/ai/AIProcess_709000.h, where the sibling name comes from comments
-// Actor::PathToReference: CRASHLOGGER_PDB(59818@2026.10.24); as in Actor_6a58b0.h
+// Actor::PathToReference: CRASHLOGGER_PDB(59818@2026.10.24); the method name on Actor_6a58b0 in Actor_6a58b0.h
 // ActorProcess::ProcessSandbox6ee150, Actor::Function677370, TES::Function1a2200, targetRef, pathRadius, delta, angleZ, angleX, stop: GUESS(low)
 #pragma once
 
+#include "ActorValueOwner_675110.h"
+#include "MagicTarget_73c5c0.h"
 #include <cstddef>
 #include <cstdint>
 
@@ -349,20 +351,6 @@ public:
     std::uint32_t actorState2;  // 0C
 };
 static_assert(sizeof(ActorState) == 0x10, "ActorState size");
-
-class MagicTarget
-{
-public:
-    virtual ~MagicTarget();  // 00
-
-    std::uint64_t unk08[2];  // 08
-};
-
-class ActorValueOwner
-{
-public:
-    virtual ~ActorValueOwner();  // 00
-};
 
 // Somebody who acts on their own.
 class Actor : public TESObjectREFR, public MagicTarget, public ActorValueOwner, public ActorState

@@ -5,15 +5,9 @@
 // Character::Function676030, Character::unk08, Character::unk48, Character::unk68, ObjectRefHandle::native_handle, ItemSource676030, ItemSource676030::unk00, ItemSource676030::item, AIProcess::Function701e40, AIProcess::Function701e20, TES, TES::Function1a3b50, Manager676030, Manager676030::Function195c90, g_32303b8, g_219e5e8, TESObjectCELL, AIProcess::Function724600: STANDIN GUESS(low)
 #pragma once
 
+#include "../../gamebryo/nimain/NiPoint3_fe54f0.h"
 #include <cstddef>
 #include <cstdint>
-
-struct NiPoint3
-{
-    float x;  // 00
-    float y;  // 04
-    float z;  // 08
-};
 
 class NiAVObject;
 class TESBoundObject;

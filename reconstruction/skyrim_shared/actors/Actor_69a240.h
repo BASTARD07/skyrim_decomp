@@ -14,7 +14,7 @@
 // BGSLoadGameBuffer, BGSLoadFormData, BGSLoadFormBuffer, buffer, unk10, unk18, unk1C, unk20, bufferPosition, formID, size, uncompressedSize, unk0C, form, changeFlags, oldChangeFlags, flags, version: CRASHLOGGER_PDB(59818@2026.10.24); flags is one 32-bit number there, the code reads it as a shorter one
 // ActorProcess, ActorProcess::processLevel: CRASHLOGGER_PDB(59818@2026.10.24)
 // ActorProcess::ActorProcess, ActorProcess::GetCharacterController_14067BDF0, ActorProcess::Update3DModel_Impl: CRASHLOGGER_PDB(59818@2026.10.24)
-// ActorProcess::Clear3DUpdateFlags: GUESS(low); as in the merged unit skyrim/ai/AIProcess_720400.h
+// ActorProcess::Clear3DUpdateFlags: GUESS(low); the method name on AIProcess in skyrim/ai/AIProcess_720400.h
 // ActorProcess::GetRagdollPenetrationUtil: SYMBOLS(fo4-pdb); as in the merged unit skyrim/ai/ActorProcess_722210.h
 // bhkRagdollPenetrationUtil, bhkRagdollPenetrationUtil::ResetSystems: CRASHLOGGER_PDB(59818@2026.10.24) STANDIN
 // NiAVObject, BipedAnim, CombatController, bhkCharacterController: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); declared only
@@ -31,6 +31,8 @@
 // TESObjectREFR::objectReference, TESAmmo::data, ActorProcess::GetEquippedLeftHand, ActorProcess::GetEquippedRightHand: GUESS(low)
 #pragma once
 
+#include "ActorValueOwner_675110.h"
+#include "MagicTarget_73c5c0.h"
 #include <cstddef>
 #include <cstdint>
 
@@ -287,20 +289,8 @@ static_assert(sizeof(TESObjectREFR) == 0xA0, "TESObjectREFR size");
 // Gives a reference another 3D object, or takes the one it has away.
 void Set3D17fcd0(TESObjectREFR* a_ref, NiAVObject* a_object, bool a_queued);  // callee at 0x17fcd0
 
-class MagicTarget
-{
-public:
-    virtual ~MagicTarget();
-
-    std::uint64_t unk08[2];  // 08
-};
 static_assert(sizeof(MagicTarget) == 0x18, "MagicTarget size");
 
-class ActorValueOwner
-{
-public:
-    virtual ~ActorValueOwner();
-};
 static_assert(sizeof(ActorValueOwner) == 0x8, "ActorValueOwner size");
 
 enum class WEAPON_STATE : std::uint32_t
