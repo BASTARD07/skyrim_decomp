@@ -23,6 +23,7 @@
 // session, firstSession, secondSession, thirdSession, a_firstService, a_secondService, a_thirdService, a_params, a_update, a_text: GUESS(low)
 // a_service, a_callback, a_result, a_session, a_firstSession, a_secondSession, a_thirdSession, a_client, a_queues, a_operation, a_request, a_release, a_args: GUESS(low)
 // ServiceRequest, Response134aa20, Response1351880, Function1305bc0, Function128c1a0, Owner128c340, Function128c360, Function128c380, Obj12d7c70, Obj12d7cb0, gLogChannel_20d5040: from the included headers, labelled there
+// GuardB_12f0880: from FreeFunction_12f0880.h, labelled there; ScopedValB_12ef440: from FreeFunction_12ef440.h, labelled there; Proxy_12e0d30: from FreeFunction_12e0d30.h, labelled there
 #pragma once
 
 #include <cstddef>
@@ -49,6 +50,9 @@
 #include "ServiceRequest_1351880.h"
 
 class Session;
+struct GuardB_12f0880;
+struct ScopedValB_12ef440;
+struct Proxy_12e0d30;
 
 namespace bnet
 {
@@ -161,6 +165,10 @@ public:
     {
         return operations.Start(std::move(a_operation));
     }
+
+    // Each file operation reaches the queue with its own release function.
+    bnet::AsyncOperationProxy Start(GuardB_12f0880&& a_operation);  // external: 0x12ee740
+    Proxy_12e0d30 Start(ScopedValB_12ef440&& a_operation);         // external: 0x12ee6b0
 
     bnet::AsyncOperationProxy Submit_13485b0(bnet::UniquePtr<ServiceRequestBase>&& a_request);  // callee at 0x13485b0
 
