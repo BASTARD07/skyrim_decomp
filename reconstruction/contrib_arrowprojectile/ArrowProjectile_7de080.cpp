@@ -5,15 +5,15 @@
 // Adapted bodies: none
 #include "ArrowProjectile_7de080.h"
 
-// Runs the missile update, then clears flag bit 18 and resets the fade node once the distance passes the threshold.
+// Runs the missile update, then clears flag bit 18 and resets the fade node once the age passes the threshold.
 void ArrowProjectile::UpdateImpl(float a_delta)
 {
     MissileProjectile::UpdateImpl(a_delta);
-    if (TestBit(flags, 18) && !(g_ageThreshold20a74a8 > distanceMoved)) {
+    if (TestBit(flags1D4, 18) && !(g_ageThreshold20a74a8 > age1C8)) {
         NiAVObject* node = Get3D2();
         if (node) {
             node->AsFadeNode03()->Function2e6480(0);
         }
-        flags &= ~(1u << 18);
+        flags1D4 &= ~(1u << 18);
     }
 }
