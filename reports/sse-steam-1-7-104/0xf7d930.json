@@ -28,11 +28,12 @@
           "reconstruction",
           "/showIncludes"
         ],
-        "object_sha256": "08369f8e51c231962a864afc8f4042f3f80a53a3760dfbb3a803f8acd98476b2",
+        "object_sha256": "7d2abac3a0c8e8fe5b377d17cab20a20cb3623b8d961bb32d886c3b5f43ea120",
         "opened_equals_closure": true,
         "repository_files_opened": [
           "reconstruction/bscore/AutoMemContext.h",
           "reconstruction/bscore/MemoryManager.h",
+          "reconstruction/gamebryo/nianimation/NiTimeController_ef7cf0.h",
           "reconstruction/gamebryo/nimain/NiKeyframeManager_f7d930.cpp",
           "reconstruction/gamebryo/nimain/NiKeyframeManager_f7d930.h",
           "reconstruction/gamebryo/nimain/NiObject.h",
@@ -42,7 +43,7 @@
     }
   },
   "ci_confirmation": {
-    "base_sha": "3aac4d9ee9c24f84df6fd2162c5200e2a84b2b9a",
+    "base_sha": "2bcdbc8d248641ad63d7425bfc33ddc319767a0d",
     "build_id": "sse-steam-1-7-104",
     "compiler_pins_sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf",
     "conclusion": "success",
@@ -53,7 +54,7 @@
       "machine": "homelab-podman",
       "os": "linux"
     },
-    "head_sha": "f7c185347608cfd6c4c4dcfcd70d62cd82c5c65c",
+    "head_sha": "6924344de6903b1a1aa295c6e1f57a40310d025b",
     "host_id": "github-windows-native",
     "job": "hash",
     "kind": "pr-check-hash",
@@ -66,10 +67,10 @@
     "recipe_sha256": "1698d9007b615136ca0b49cc9429352698c68e3ff6b29a322f01b867d3d843d2",
     "result": "hash-match",
     "run_attempt": 1,
-    "run_id": 52974725336,
+    "run_id": 53011727350,
     "rva": "0xf7d930",
     "schema": 2,
-    "source_sha256": "5f5910c1a02c863f9ffbb94b3d1691da257c1ba207d123ec60d70ada0a2ab3db",
+    "source_sha256": "daf011e5942dea940182fbfcb6d33c5927d85585adc837022d49de98cc3fd22e",
     "status": "pass",
     "symbols": [
       "?CreateObject@NiKeyframeManager@@SAPEAVNiObject@@XZ"
@@ -105,7 +106,7 @@
         "candidate": {
           "code_section_sha256": "956414c1acf0c520ebcdba6ed2eaf3caef92f8b2c050a6f0ef66a2d608b3bb85",
           "code_sections": 4,
-          "object_sha256": "08369f8e51c231962a864afc8f4042f3f80a53a3760dfbb3a803f8acd98476b2"
+          "object_sha256": "7d2abac3a0c8e8fe5b377d17cab20a20cb3623b8d961bb32d886c3b5f43ea120"
         },
         "comparator": {
           "source_sha256": "6bf71d89b21ea1da2659302269501becec45984942f017f52a1b71d339d08e46",
@@ -195,7 +196,7 @@
         "result": "pass",
         "source": {
           "path": "reconstruction/gamebryo/nimain/NiKeyframeManager_f7d930.cpp",
-          "source_revision": "5f5910c1a02c863f9ffbb94b3d1691da257c1ba207d123ec60d70ada0a2ab3db"
+          "source_revision": "daf011e5942dea940182fbfcb6d33c5927d85585adc837022d49de98cc3fd22e"
         },
         "symbol_map_sha256": "fad83068866cf85ba0a0edf3ce27587859fc580dae3563263e9caf75fa6acd04",
         "target": {
@@ -208,11 +209,12 @@
   ],
   "source": {
     "compiled": "reconstruction/gamebryo/nimain/NiKeyframeManager_f7d930.cpp",
-    "digest": "5f5910c1a02c863f9ffbb94b3d1691da257c1ba207d123ec60d70ada0a2ab3db",
+    "digest": "daf011e5942dea940182fbfcb6d33c5927d85585adc837022d49de98cc3fd22e",
     "digest_method": "tu-sha256-v2",
     "translation_unit": [
       "reconstruction/bscore/AutoMemContext.h",
       "reconstruction/bscore/MemoryManager.h",
+      "reconstruction/gamebryo/nianimation/NiTimeController_ef7cf0.h",
       "reconstruction/gamebryo/nimain/NiKeyframeManager_f7d930.cpp",
       "reconstruction/gamebryo/nimain/NiKeyframeManager_f7d930.h",
       "reconstruction/gamebryo/nimain/NiObject.h",

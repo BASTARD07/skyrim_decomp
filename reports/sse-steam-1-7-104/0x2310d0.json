@@ -13,7 +13,7 @@
       "_CL_"
     ],
     "hosts": {
-      "homelab-wine": {
+      "mac-wine": {
         "command_flags": [
           "/nologo",
           "/c",
@@ -27,13 +27,19 @@
           "/Ireconstruction",
           "/showIncludes"
         ],
-        "object_sha256": "f731a9e96be30127b6b0590cebe59debe8774102176248e26109bbd5b8155729",
+        "object_sha256": "3029131c9a8108f2584ec8543fa08459f587ac6d9b0afb465e3610e2e66a7085",
         "opened_equals_closure": true,
         "repository_files_opened": [
           "reconstruction/bscore/BSFixedString.h",
+          "reconstruction/bscore/BSTHashMap_3d90a0.h",
+          "reconstruction/bscore/BSTScatterTable.h",
+          "reconstruction/bscore/BSTScatterTableKernel_12b7770.h",
+          "reconstruction/bscore/MemoryManager.h",
           "reconstruction/gamebryo/nimain/NiAVObject.h",
           "reconstruction/gamebryo/nimain/NiObject.h",
+          "reconstruction/gamebryo/nimain/NiPointer_2fbd10.h",
           "reconstruction/gamebryo/nimain/NiRefObject.h",
+          "reconstruction/gamebryo/nimain/SceneObjectRef.h",
           "reconstruction/skyrim_shared/world/BGSTerrainManager.h",
           "reconstruction/skyrim_shared/world/Owner2310d0.cpp",
           "reconstruction/skyrim_shared/world/Owner2310d0.h"
@@ -42,18 +48,18 @@
     }
   },
   "ci_confirmation": {
-    "base_sha": "3aac4d9ee9c24f84df6fd2162c5200e2a84b2b9a",
+    "base_sha": "8fcf844a9df5043f6be8b9d0a74677593f17ed1e",
     "build_id": "sse-steam-1-7-104",
     "compiler_pins_sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf",
     "conclusion": "success",
     "event": "pull_request",
     "first_host": {
-      "host_id": "homelab-wine",
+      "host_id": "mac-wine",
       "loader": "wine",
-      "machine": "homelab-podman",
-      "os": "linux"
+      "machine": "maintainer-mac",
+      "os": "macos"
     },
-    "head_sha": "f7c185347608cfd6c4c4dcfcd70d62cd82c5c65c",
+    "head_sha": "47fa5fd838e20e9b8b4544155c920261318d9c36",
     "host_id": "github-windows-native",
     "job": "hash",
     "kind": "pr-check-hash",
@@ -66,10 +72,10 @@
     "recipe_sha256": "b1119bb6d7e96bcd776dd4e4ac598fb74441d25e055ecd1c733a71482655bcfc",
     "result": "hash-match",
     "run_attempt": 1,
-    "run_id": 52974725336,
+    "run_id": 53010932373,
     "rva": "0x2310d0",
     "schema": 2,
-    "source_sha256": "bdc42d97662982109b12b0beef2578d66cc0399f1d24c4da108727e146052f2b",
+    "source_sha256": "ee36edad8fcc05754f2228893b43f9d5051d57149d239354943fe135ba2c6eee",
     "status": "pass",
     "symbols": [
       "?Function2310d0@Owner2310d0@@QEAAPEAXPEBX_N@Z"
@@ -97,14 +103,14 @@
   "reproduction": "Compile with the pinned recipe and compare with tools/verifier/attempt on a registered first host; the second host is the pr-check.yml hash job of the recorded run, which compiles the same source and checks the published target hashes.",
   "runs": [
     {
-      "compared_on": "homelab-wine",
-      "compiled_on": "homelab-wine",
+      "compared_on": "mac-wine",
+      "compiled_on": "mac-wine",
       "report": {
         "acceptance": "not-evaluated",
         "candidate": {
           "code_section_sha256": "2fc2e3fb9c0642d466b1d7c2c36b0dcb711d02c73be688ce1cc4635b80fe1e96",
           "code_sections": 1,
-          "object_sha256": "f731a9e96be30127b6b0590cebe59debe8774102176248e26109bbd5b8155729"
+          "object_sha256": "3029131c9a8108f2584ec8543fa08459f587ac6d9b0afb465e3610e2e66a7085"
         },
         "comparator": {
           "source_sha256": "6bf71d89b21ea1da2659302269501becec45984942f017f52a1b71d339d08e46",
@@ -168,7 +174,7 @@
         "result": "pass",
         "source": {
           "path": "reconstruction/skyrim_shared/world/Owner2310d0.cpp",
-          "source_revision": "bdc42d97662982109b12b0beef2578d66cc0399f1d24c4da108727e146052f2b"
+          "source_revision": "ee36edad8fcc05754f2228893b43f9d5051d57149d239354943fe135ba2c6eee"
         },
         "symbol_map_sha256": "f697cb2e915ea490a039b8e68f452cf6a4152f365191893ad391b363d20863e8",
         "target": {
@@ -181,13 +187,19 @@
   ],
   "source": {
     "compiled": "reconstruction/skyrim_shared/world/Owner2310d0.cpp",
-    "digest": "bdc42d97662982109b12b0beef2578d66cc0399f1d24c4da108727e146052f2b",
+    "digest": "ee36edad8fcc05754f2228893b43f9d5051d57149d239354943fe135ba2c6eee",
     "digest_method": "tu-sha256-v2",
     "translation_unit": [
       "reconstruction/bscore/BSFixedString.h",
+      "reconstruction/bscore/BSTHashMap_3d90a0.h",
+      "reconstruction/bscore/BSTScatterTable.h",
+      "reconstruction/bscore/BSTScatterTableKernel_12b7770.h",
+      "reconstruction/bscore/MemoryManager.h",
       "reconstruction/gamebryo/nimain/NiAVObject.h",
       "reconstruction/gamebryo/nimain/NiObject.h",
+      "reconstruction/gamebryo/nimain/NiPointer_2fbd10.h",
       "reconstruction/gamebryo/nimain/NiRefObject.h",
+      "reconstruction/gamebryo/nimain/SceneObjectRef.h",
       "reconstruction/skyrim_shared/world/BGSTerrainManager.h",
       "reconstruction/skyrim_shared/world/Owner2310d0.cpp",
       "reconstruction/skyrim_shared/world/Owner2310d0.h"

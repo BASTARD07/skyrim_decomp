@@ -28,7 +28,7 @@
           "reconstruction",
           "/showIncludes"
         ],
-        "object_sha256": "06333e7516450759d723819303ccb63955064e33888eae2314c419f2e0701581",
+        "object_sha256": "6d74c9e85dad08a9180c110654515177b92225cfa679acc0eb9a8634bc290d5c",
         "opened_equals_closure": true,
         "repository_files_opened": [
           "reconstruction/bscore/MemoryManager.h",
@@ -42,7 +42,7 @@
     }
   },
   "ci_confirmation": {
-    "base_sha": "3aac4d9ee9c24f84df6fd2162c5200e2a84b2b9a",
+    "base_sha": "2bcdbc8d248641ad63d7425bfc33ddc319767a0d",
     "build_id": "sse-steam-1-7-104",
     "compiler_pins_sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf",
     "conclusion": "success",
@@ -53,7 +53,7 @@
       "machine": "homelab-podman",
       "os": "linux"
     },
-    "head_sha": "f7c185347608cfd6c4c4dcfcd70d62cd82c5c65c",
+    "head_sha": "6924344de6903b1a1aa295c6e1f57a40310d025b",
     "host_id": "github-windows-native",
     "job": "hash",
     "kind": "pr-check-hash",
@@ -66,10 +66,10 @@
     "recipe_sha256": "1698d9007b615136ca0b49cc9429352698c68e3ff6b29a322f01b867d3d843d2",
     "result": "hash-match",
     "run_attempt": 1,
-    "run_id": 52974725336,
+    "run_id": 53011727350,
     "rva": "0x737940",
     "schema": 2,
-    "source_sha256": "fddd0253edd0524d1004d4466257ae9761f289f5da981edb2bf0b70d2b3ca8de",
+    "source_sha256": "6e248224a1e60a3c68ecbde518e3218e4d1a839fe43e35906371c635269cfa70",
     "status": "pass",
     "symbols": [
       "?CreateClone@BSDoorHavokController@@UEAAPEAVNiObject@@AEAVNiCloningProcess@@@Z"
@@ -105,7 +105,7 @@
         "candidate": {
           "code_section_sha256": "04d030ebaf75517c417b5bef767e0e642498b5d2114af730406b3aaf2b529f80",
           "code_sections": 2,
-          "object_sha256": "06333e7516450759d723819303ccb63955064e33888eae2314c419f2e0701581"
+          "object_sha256": "6d74c9e85dad08a9180c110654515177b92225cfa679acc0eb9a8634bc290d5c"
         },
         "comparator": {
           "source_sha256": "6bf71d89b21ea1da2659302269501becec45984942f017f52a1b71d339d08e46",
@@ -184,7 +184,7 @@
         "result": "pass",
         "source": {
           "path": "reconstruction/gamebryo/nianimation/BSDoorHavokController_737940.cpp",
-          "source_revision": "fddd0253edd0524d1004d4466257ae9761f289f5da981edb2bf0b70d2b3ca8de"
+          "source_revision": "6e248224a1e60a3c68ecbde518e3218e4d1a839fe43e35906371c635269cfa70"
         },
         "symbol_map_sha256": "876349e5ce58e46faf617c8acc42fb8c033e1259cd425915f3a5bbc243afe0c8",
         "target": {
@@ -197,7 +197,7 @@
   ],
   "source": {
     "compiled": "reconstruction/gamebryo/nianimation/BSDoorHavokController_737940.cpp",
-    "digest": "fddd0253edd0524d1004d4466257ae9761f289f5da981edb2bf0b70d2b3ca8de",
+    "digest": "6e248224a1e60a3c68ecbde518e3218e4d1a839fe43e35906371c635269cfa70",
     "digest_method": "tu-sha256-v2",
     "translation_unit": [
       "reconstruction/bscore/MemoryManager.h",
