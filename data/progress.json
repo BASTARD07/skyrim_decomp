@@ -126387,7 +126387,8 @@
 {"id":"sse-steam-1-7-104-0x1191dd0","build_id":"sse-steam-1-7-104","rva":18423248,"size":494,"status":"matched","name":"Function1191dd0","name_origin":"GUESS","name_source":"@b8ef8e45","owner":"claim-time","evidence":"reports/sse-steam-1-7-104/0x1191dd0.json","report":"reports/sse-steam-1-7-104/0x1191dd0.json"},
 {"id":"sse-steam-1-7-104-0x1376c50","build_id":"sse-steam-1-7-104","rva":20409424,"size":515,"status":"matched","name":"Function1376c50","name_origin":"GUESS","name_source":"@b8ef8e45","owner":"claim-time","evidence":"reports/sse-steam-1-7-104/0x1376c50.json","report":"reports/sse-steam-1-7-104/0x1376c50.json"},
 {"id":"sse-steam-1-7-104-0x1377020","build_id":"sse-steam-1-7-104","rva":20410400,"size":515,"status":"matched","name":"Function1377020","name_origin":"GUESS","name_source":"@b8ef8e45","owner":"claim-time","evidence":"reports/sse-steam-1-7-104/0x1377020.json","report":"reports/sse-steam-1-7-104/0x1377020.json"},
-{"id":"sse-steam-1-7-104-0x160fd60","build_id":"sse-steam-1-7-104","rva":23133536,"size":215,"status":"matched","name":"Function160fd60","name_origin":"GUESS","name_source":"@b8ef8e45","owner":"claim-time","evidence":"reports/sse-steam-1-7-104/0x160fd60.json","report":"reports/sse-steam-1-7-104/0x160fd60.json"}
+{"id":"sse-steam-1-7-104-0x160fd60","build_id":"sse-steam-1-7-104","rva":23133536,"size":215,"status":"matched","name":"Function160fd60","name_origin":"GUESS","name_source":"@b8ef8e45","owner":"claim-time","evidence":"reports/sse-steam-1-7-104/0x160fd60.json","report":"reports/sse-steam-1-7-104/0x160fd60.json"},
+{"id":"sse-steam-1-7-104-0x141f4e0","build_id":"sse-steam-1-7-104","rva":21099744,"size":681,"status":"matched","name":"Function141f4e0","name_origin":"GUESS","name_source":"@b8ef8e45","owner":"claim-time","evidence":"reports/sse-steam-1-7-104/0x141f4e0.json","report":"reports/sse-steam-1-7-104/0x141f4e0.json"}
   ],
   "milestones": [
     {
@@ -126429,7 +126430,7 @@
     "notes": "Inventory and exclusions have not been established. No completion percentage is meaningful yet."
   },
   "target_build_id": "sse-steam-1-7-104",
-  "updated_at": "2026-12-31T21:33:31Z",
+  "updated_at": "2026-12-31T21:55:31Z",
   "work_items": [
     {
       "id": "pin-target",
