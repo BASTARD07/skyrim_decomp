@@ -13,7 +13,7 @@
 // TESForm: from skyrim_shared/forms/TESForm_262b20.h, labelled there
 // kScratchAlignment, Function26d190, Obj26d2a0, Function26d2a0, SwapEndian, GetChunkSize, formVersion, kEditorIDReadLimit, kFormTextContext: GUESS(low); as in the included headers
 // TESEffectShader::unk210, unk218, a_file: GUESS(low)
-// kDATA, kEDID, kICO2, kICON, kNAM7, kNAM8, kNAM9, kOBND, kVMAD, kEffectShaderForm, kFlagsVersion, WithBits, a_flags, a_set, a_bits, chunk, before, flags, old, withFirst, withSecond, context, buffer, editorID: GUESS(low)
+// kDATA, kEDID, kICO2, kICON, kNAM7, kNAM8, kNAM9, kOBND, kVMAD, kEffectShaderForm, kFlagsVersion, WithBits, a_flags, a_set, a_bits, chunk, before, firstBits, flags, old, withFirst, withSecond, context, buffer, editorID: GUESS(low)
 #pragma once
 
 #include <cstddef>
