@@ -1,9 +1,9 @@
-// Source exposure: mixed (the pinned image listing and its run-time type information; declarations of other repo units; through BSScrapArray.h: community declarations, CrashLogger PDB names, names and one body from the sibling fo4-private; the public Fallout 4 sibling, named by the origin check only).
+// Source exposure: mixed (the pinned image listing and its run-time type information; declarations of other repo units; through BSScrapArray.h: community declarations, CrashLogger PDB names, names and one body from the sibling fo4-private; through BSTScatterTable.h: sibling symbol data and 2013 map names; the public Fallout 4 sibling, named by the origin check only).
 // Code origin: original reconstruction from the pinned image listing; names as labelled below
 // SPDX-License-Identifier: CC0-1.0
 // NavMesh, BSNavmesh: CRASHLOGGER_PDB(59818@2026.10.24) STANDIN; guess: these two fit the second base at 0x28 with its count
 // NavMeshForm: GUESS(low) STANDIN
-// BSNavmesh::GetID, NavMeshForm::formFlags, NavMeshForm::IsDeleted, NavMeshForm::unk08, NavMeshForm::unk14: GUESS(low); the names follow the community BSNavmesh and TESForm
+// BSNavmesh::GetID, NavMeshForm::formFlags, NavMeshForm::IsDeleted, NavMeshForm::kDeleted, NavMeshForm::unk08, NavMeshForm::unk14: GUESS(low); the names follow the community BSNavmesh and TESForm
 // NavMeshTable, NavMeshTable::KeyType, NavMeshTable::ValueType, NavMeshTable::EntryType, NavMeshTable::HashPolicy, NavMeshTable::StorageType: GUESS(low)
 // BSIntrusiveRefCounted: from reconstruction/bscore/BSScrapArray.h, labelled there
 // g_lock31ecc68: from reconstruction/bscore/BSReadWriteLock_ef20.h, labelled there
@@ -31,10 +31,12 @@ public:
 class NavMeshForm
 {
 public:
-    virtual ~NavMeshForm();
+    static constexpr std::uint32_t kDeleted = 1 << 5;
+
+    virtual ~NavMeshForm();  // 00; the table goes on, the rest is not declared
 
     // Tells whether the form is marked as deleted.
-    bool IsDeleted() const { return ((formFlags >> 5) & 1) != 0; }
+    bool IsDeleted() const { return (formFlags & kDeleted) != 0; }
 
     std::uint64_t unk08;      // 08
     std::uint32_t formFlags;  // 10

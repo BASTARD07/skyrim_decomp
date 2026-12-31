@@ -1,7 +1,7 @@
 // Source exposure: mixed (community declarations through FreeFunction_11c7210.h; the project unit FreeFunction_11c7210; the pinned image listing).
 // Code origin: the function follows the merged reconstruction/unmapped/support/FreeFunction_11c7210 of this project; the types come from its header.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// Function11c74c0, Context_11c74c0: GUESS(low)
+// Function11c74c0, Context_11c74c0, BuildItems, MergePair, SortTopLevel_11c74c0: GUESS(low)
 // unk00, owner08, count10, count14: GUESS(low); the members follow Context_11c7210
 #pragma once
 

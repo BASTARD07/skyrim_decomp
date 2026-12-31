@@ -14,7 +14,7 @@
 #include <cstddef>
 #include <cstdint>
 
-// What the pathing functions are told about; it is only handed on.
+// What the pathing functions are told about; here it is only handed on. CellNavigation_4de010.h has its members.
 class PathingEvent;
 
 class NavMesh;

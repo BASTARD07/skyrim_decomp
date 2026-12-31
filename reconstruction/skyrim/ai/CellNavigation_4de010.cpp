@@ -1,4 +1,4 @@
-// Source exposure: mixed (the pinned image listing and its run-time type information; declarations of other repo units; through BSScrapArray.h: community declarations, CrashLogger PDB names, names and one body from the sibling fo4-private; the public Fallout 4 sibling, named by the origin check only).
+// Source exposure: mixed (the pinned image listing and its run-time type information; declarations of other repo units; through BSScrapArray.h: community declarations, CrashLogger PDB names, names and one body from the sibling fo4-private; through BSTScatterTable.h: sibling symbol data and 2013 map names; the public Fallout 4 sibling, named by the origin check only).
 // Code origin: original reconstruction from the pinned image listing; names as labelled below
 // SPDX-License-Identifier: CC0-1.0
 // 0x4de010 CellNavigation::Update02
