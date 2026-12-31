@@ -1,5 +1,5 @@
 // Source exposure: mixed (community headers, CrashLogger PDB names, the public Fallout 4 sibling through the movement units and the pinned image listing).
-// Code origin: the selection is written from the pinned image listing; the path update is adapted from the cited sibling body.
+// Code origin: the selection is written from the pinned image listing; the .cpp names the adapted steps of the path update.
 // SPDX-License-Identifier: CC0-1.0
 // Chooser_11d4880, Function11d4c30, Candidate_11d4880, kNone, kApply, kNotifyPlanner, kRepath, kDone, movementState, pathingState, request, path, messageQueue, registerInterface, sources, ClearPath, AddRestrictionsForRepath, a_kind, a_mark: from unmapped/support/FreeFunction_11d4880.h, labelled there
 // BSPathingRequest, BSPathingLocation, BSPathingStart, start, location, tangent, clientData, actorAttributes, data: from skyrim_shared/pathfinding/BSPathingLocation.h, labelled there

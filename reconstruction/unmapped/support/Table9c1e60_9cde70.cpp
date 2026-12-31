@@ -1,10 +1,9 @@
 // Source exposure: mixed (community headers and Fallout 4 sibling names through the included headers; the pinned image listing).
-// Code origin: the saving of one entry is written from the pinned image listing; the walk over the table is adapted from the cited sibling bodies.
+// Code origin: the saving of one entry is written from the pinned image listing; the walk over the table is adapted from the cited sibling body.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-reconstruction.json
 // 0x9cde70 Table9c1e60<KindB9c1e60>::Visit
-// Adapted bodies: the walk in Visit follows the two files below (CC0-1.0), in the form it has in SavedTable::ForEach in skyrim/papyrus/SaveEntriesFunctor_9c9710.h
-// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141620000_1_f4.cpp:140
+// Adapted bodies: the walk over the used entries in Visit follows the file below (CC0-1.0); that it ends when a visit says stop follows the merged SavedTable::ForEach in skyrim/papyrus/SaveEntriesFunctor_9c9710.h
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1405e0000_9_o2.cpp:1162
 #include "Table9c1e60_9cde70.h"
 

@@ -1,8 +1,10 @@
-// Source exposure: mixed (the pinned image listing; the sources that the included headers name).
+// Source exposure: mixed (the pinned image listing; the public Fallout 4 sibling decompilation; the sources that the included headers name).
 // Code origin: the walk follows ForEachImpl in bscore/BSTHashMap_3d5c70.h; the result comes from the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// Adapted bodies: HashMapTable::ForEach, after BSTHashMap::ForEachImpl in the merged bscore/BSTHashMap_3d5c70.h
-// HashMapTable, ForEach, a_functor, BSTHashMap, ConstIterator, BeginImpl, EndImpl, pCurr: from bscore/BSTHashMap_3d5c70.h; BSContainer, ForEachResult, kContinue: from bscore/ForEachResult.h; labelled there
+// Adapted bodies: the walk in HashMapTable::ForEach follows the file below (CC0-1.0), in the form it has in BSTHashMap::ForEachImpl in the merged bscore/BSTHashMap_3d5c70.h
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1405e0000_9_o2.cpp:1162
+// HashMapTable::ForEach: GUESS(low) SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); the name is our own, the walk is adapted from the sibling
+// HashMapTable, a_functor, BSTHashMap, ConstIterator, BeginImpl, EndImpl, pCurr: from bscore/BSTHashMap_3d5c70.h; BSContainer, ForEachResult, kContinue: from bscore/ForEachResult.h; labelled there
 // K, V, F, Map, it, last: GUESS(low)
 #pragma once
 

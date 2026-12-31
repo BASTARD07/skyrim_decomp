@@ -3,10 +3,10 @@
 // SPDX-License-Identifier: CC0-1.0
 // 0x6fdae0 AIProcess::GetLeveledSpells
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
-// Adapted bodies: the spell checks follow the first file below, as in Actor_6d4650.cpp, and the list cleanup follows the other two, as in TESLevSpell_272cb0.cpp (CC0-1.0)
-// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_140e110f0.cpp:200
-// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140310000_e_o2.cpp:247
-// Sibling source: momusdigital/fnv_decomp@2b07cb3e src/fallout_shared/teslevspell.cpp:281
+// Adapted bodies: the checks of a spell's type follow the first file below, as in Actor_6d4650.cpp; the cleanup of the collected list follows the second, as in skyrim_shared/magic/TESLevSpell_272cb0.cpp (CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_140e110f0.cpp:226
+// Sibling source: momusdigital/fnv_decomp@2b07cb3e src/fallout_shared/teslevspell.cpp:303
+// AIProcess::GetLeveledSpells: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0) SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0); the name and the checks from the first, the cleanup from the second
 #include "AIProcess_6fdae0.h"
 
 // Cache the actor's leveled spells, skipping abilities and optionally diseases.
@@ -26,6 +26,7 @@ BSSimpleList<SpellItem*>* AIProcess::GetLeveledSpells(Actor* a_actor, bool a_inc
 
             auto* selected = source->Function272cb0(a_actor);
             if (selected) {
+                // The type of the list allows a first node without an item, for a list that is empty.
                 auto* node = selected;
                 while (node && !node->IsEmpty()) {
                     SpellItem* spell = node->m_item;

@@ -1,10 +1,11 @@
 // Source exposure: mixed (community headers, CrashLogger PDB names, the public Fallout 4 sibling through the movement units and the pinned image listing).
-// Code origin: the selection is written from the pinned image listing; the path update is adapted from the cited sibling body.
+// Code origin: the selection is written from the pinned image listing; the path update is adapted as named below.
 // SPDX-License-Identifier: CC0-1.0
 // 0x11d4c30 Chooser_11d4880::Function11d4c30
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
-// Adapted bodies: the path update follows the file below (CC0-1.0), in the form it has in MovementPathManagerArbiter::RestartPath in MovementPathManagerArbiter_11d3c00.cpp
+// Adapted bodies: for kRepath, the release of the path and the build with its two outcomes follow the file below (CC0-1.0); the location, the heading and the loop over the restrictions follow the merged MovementPathManagerArbiter::RestartPath in skyrim/ai/movement/MovementPathManagerArbiter_11d3c00.cpp
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1424f0000_f_f4.cpp:416
+// Chooser_11d4880::Function11d4c30: GUESS(low) SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); the name is our own, the release and the build of the path are adapted from the sibling
 #include "Chooser_11d4880_11d4c30.h"
 
 // Acts on the selected path proposal and tells the caller when to mark completed proposals.
@@ -37,6 +38,7 @@ void Chooser_11d4880::Function11d4c30(std::int32_t a_kind, bool& a_mark)
             path = nullptr;
             BSPathingLocation location;
             movementState->GetPathingLocation(location);
+            // guess: this kind is only chosen while there is a request; it is not tested here.
             request->start.location = location;
             BSPathingStart& start = request->start;
             start.tangent = movementState->GetMovementHeading();
