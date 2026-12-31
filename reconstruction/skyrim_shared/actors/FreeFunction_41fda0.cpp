@@ -10,7 +10,7 @@
 
 #include <cmath>
 
-// One term of the spread: a value scaled by a setting and added to another. The terms of the arms and the head have the full value 1.
+// One term of the spread: a value scaled by a setting and added to another.
 static inline float GetSpreadTerm(float a_value, float a_mult, float a_base)
 {
     return a_value * a_mult + a_base;

@@ -1,4 +1,4 @@
-// Source exposure: mixed (the pinned image listing and its run-time type information; the Fallout 4 sibling momusdigital/f4_decomp@ac7151ed; CrashLogger PDB names; community declarations through the included headers).
+// Source exposure: mixed (the pinned image listing and its run-time type information; the Fallout 4 sibling momusdigital/f4_decomp@ac7151ed; CrashLogger PDB names; community declarations and names and one body of the sibling fo4-private, through the included bscore/BSScrapArray.h).
 // Code origin: declarations after the merged BSNavmeshSearchMaxCostFilters_4f0960.h, Pathing_4d7ac0.h and BSNavmeshRaycast.h; the body is original reconstruction from the pinned image listing
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140780000_a_f5_mbstarrayheap-bstarray-nipoint3copy-nipoint3math-nipoint3ops-nipoint3.cpp:512 (the filters, by way of the merged header; only declarations were used; CC0-1.0)
@@ -12,7 +12,8 @@
 // BSNavmeshFlagCosts, uiFlag, fHasFlagCost, fDoesntHaveFlagCost, fChangedFlagCost, BSNavmeshFlagFilters, FlagCostsA, uiMustHaveFlags, uiCantHaveFlags, NavmeshSearchTriangleFlagFilter, FlagFilters, NavmeshSearchAvoidNodeFilter, spAvoidNodes, NavmeshSearchEdgeLengthFilter, fMaxEdgeLength: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // HighLevelSolutionFilter, LedgeFilter, DistFromCenterFilter, DoorFilter, BadNodeFilter, TriangleFlagsFilter, AvoidNodeFilter, EdgeLengthFilter: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // FromNodeCenter, ToNodeCenter, hFromTriAndEdge, hToTri, pFromTriangle, pToTriangle, fCostUpToFromNode, pNavMesh, usTriangle, iEdge: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); as in the merged BSNavmeshSearch_11ffbc0.h
-// BSNavmesh, BSNavmeshVertex, BSNavmeshTriangle, BSNavmeshEdgeExtraInfo, BSNavmeshTriangleEdgePortal, EDGE_EXTRA_INFO_TYPE, location, vertices, triangles, extraEdgeInfo, type, portal, otherMeshID, edgeIndex, flags: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// BSNavmesh, BSNavmeshVertex, BSNavmeshTriangle, BSNavmeshEdgeExtraInfo, BSNavmeshTriangleEdgePortal, EDGE_EXTRA_INFO_TYPE, location, vertices, triangles, extraEdgeInfo, type, portal, otherMeshID, edgeIndex: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// BSNavmeshTriangle::flags: GUESS(low)
 // kPortal, NiPoint3, x, y, z: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // BSPathingLockData: STANDIN SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); partial view
 // GetEdgeExtraInfo, Function11deea0, IsSameEdge, FindMesh, kNotFound, Allows, HasDoor, a_data, a_inOutCost: GUESS(low)

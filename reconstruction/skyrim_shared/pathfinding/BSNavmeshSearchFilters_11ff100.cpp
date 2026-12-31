@@ -1,4 +1,4 @@
-// Source exposure: mixed (the pinned image listing and its run-time type information; the Fallout 4 sibling momusdigital/f4_decomp@ac7151ed; CrashLogger PDB names; community declarations through the included headers).
+// Source exposure: mixed (the pinned image listing and its run-time type information; the Fallout 4 sibling momusdigital/f4_decomp@ac7151ed; CrashLogger PDB names; community declarations and names and one body of the sibling fo4-private, through the included bscore/BSScrapArray.h).
 // Code origin: declarations after the merged BSNavmeshSearchMaxCostFilters_4f0960.h, Pathing_4d7ac0.h and BSNavmeshRaycast.h; the body is original reconstruction from the pinned image listing
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Recipe: reconstruction/recipes/o2-fpfast.json

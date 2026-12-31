@@ -246,7 +246,7 @@ struct hkpShapeRayCastOutput : public hkpShapeRayCastCollectorOutput
 
     hkpShapeRayCastOutput() { Reset(); }
 
-// Forgets the hit: the whole length of the ray is left.
+    // Forgets the hit: the whole length of the ray is left.
     void Reset()
     {
         hitFraction = 1.0f;

@@ -63,6 +63,7 @@ bool GameFunctions::UnequipItem(const SCRIPT_PARAMETER* a_paramInfo, ScriptData*
         } else {
             InventoryChanges* const changes = a_thisObj->GetInventoryChanges();
             if (changes) {
+                // NOTE: The item is null on this path.
                 InventoryEntryData* const entry = changes->Function23cb30(item, 0);
                 if (entry) {
                     if (entry->extraLists) {

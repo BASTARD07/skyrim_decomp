@@ -2,7 +2,7 @@
 // Code origin: original reconstruction from the pinned image listing, after the merged 0x136fd30 (UpdateReleaseNotesRequest136f7b0_136fd30).
 // SPDX-License-Identifier: CC0-1.0
 // CollectionParams136cc40, FixedText136d180, CategoryList136d180, ContentVersion136d180, ContentVersionList136d180: GUESS(low) STANDIN; by the keys of the JSON
-// title, description, product, overview, customData, platforms, categories, contentVersions, contentId, loadOrder, noteId, beta, maintenance: GUESS(low); named after the key that writes each
+// title, description, product, overview, customData, platforms, categories, contentVersions, contentId, loadOrder, beta, maintenance: GUESS(low); named after the key that writes each
 // unk00, unk10, unk4F8, length, text, data, end, heap, count, inlineValues: GUESS(low)
 // g_name18eecdc, g_name18f48f0, g_name1aed590, g_name1af2cf8, g_name1af2ce8, g_name1ae0c78, g_name1af2d20, g_name1aed5f8, g_name1af2d38, g_name1af2d48, g_name1af2d50, g_name1af2d58, g_name1af9298, g_name1af92a0, g_quoteMark_1b588fc: GUESS(low); texts of the image, named by address
 // Function136cb90, AddQuoted: GUESS(low) STANDIN

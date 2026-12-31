@@ -62,6 +62,7 @@ void Function607700(bool a_show, bool a_listMissing)
             }
             text += g_text1b58564;
             text += g_messageUnownedContinue.c_str();
+            // The counted pointer to the derived class gives its object to the one to the base class.
             const BSTSmartPointer<IMessageBoxCallback> callback(BSTSmartPointer<noCreationsDownloadedCallback>(new noCreationsDownloadedCallback).get());
             MessageBoxMenu_Create(text, callback, true, kMessageBoxType, kMessageBoxUnk48, &buttons);
         }
