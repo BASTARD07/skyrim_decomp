@@ -24,8 +24,6 @@
 struct SCRIPT_PARAMETER;
 class ScriptData;
 class ScriptLocals;
-class Script;
-
 class Script
 {
 public:

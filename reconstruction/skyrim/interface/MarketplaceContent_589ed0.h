@@ -6,6 +6,7 @@
 // Content_58a580, NumberedText_58a580, Task_58a580, Item_58a580, AppendMoved_58a580: from unmapped/support/FreeFunction_58a580.h, labelled there
 // BSPlatform::BSContentId, BSString, BSTArray, BSTArrayHeapAllocator: from the included headers, labelled there
 // Adapted bodies: BSString::BSString(const BSString&), BSString::operator= and BSString::c_str of the included bscore/BSString_10d710.h, after CharmedBaryon/CommonLibSSE-NG@b93280e include/RE/B/BSString.h:102 (MIT)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_142560000_e_o2.cpp:175 resembles BSString::operator= (as the included bscore/BSString_10d710.h says; not opened; nothing was adapted from it; CC0-1.0)
 #pragma once
 
 #include "../../unmapped/support/FreeFunction_58a580.h"

@@ -7,8 +7,12 @@
 // Adapted bodies: PopTwo from unmapped/support/FreeFunction_d2b000.cpp (MIT), which took it from thirdparty/scaleform/MovieClipLoaderd85f20.cpp
 #include "FreeFunction_d28a60.h"
 
+// The two kinds of value that ToFunction_d0df40 turns into a function. guess: only the numbers are known.
+constexpr std::uint8_t kFunctionValue = 8;
+constexpr std::uint8_t kFunctionValue2 = 11;
+
 // Whether a value holds a function.
-static inline bool IsFunction(const GASValue& a_value) { return a_value.type == 8 || a_value.type == 11; }
+static inline bool IsFunction(const GASValue& a_value) { return a_value.type == kFunctionValue || a_value.type == kFunctionValue2; }
 
 // The value that stands a number of places below the top; none below the bottom.
 static inline GASValue* ValueBelowTop(PagedStackcf69d0<GASValue>& a_stack, std::uint32_t a_offset)
@@ -50,10 +54,12 @@ void Functiond28a60(ScriptExecution_d2b000* a_state)
         if (function.function) {
             GASValue prototype;
             GASStringContext* const context = &a_state->env->stringContext;
+            // guess: the place of the name "prototype" in the table of names.
             constexpr auto kPrototype = static_cast<GASGlobalContext::BuiltinIndex>(77);
             if (function.function->GetMember(context, context->GetBuiltin(kPrototype), &prototype)) {
                 GASObject* const object = prototype.ToObject_d0e3b0(a_state->env);
                 if (object) {
+                    // Without a constructor the number is how many interfaces will follow.
                     object->AddInterface(&a_state->env->stringContext, count, nullptr);
                     for (std::int32_t i = 0; i < count; ++i) {
                         GASValue* const item = ValueBelowTop(a_state->env->stack, i);

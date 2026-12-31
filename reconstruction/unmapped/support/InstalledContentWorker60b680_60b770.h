@@ -13,6 +13,7 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140750000_a_f4_mbsscraparray-bstarray.cpp:109 resembles BSTArray::DestroyItems (as the included bscore/BSTArray_ce0980.h says; not opened; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_1403cae20.cpp:125 resembles BSTArray::~BSTArray (as the included bscore/BSTArray_ce0980.h says; not opened; nothing was adapted from it; CC0-1.0)
 // Community source: BSTArray::~BSTArray resembles CharmedBaryon/CommonLibSSE-NG@b93280e include/RE/B/BSTArray.h:427 (as the included bscore/BSTArray_ce0980.h says; MIT)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1424f0000_c_o2.cpp:417 resembles BSTArray::data (as the included bscore/BSTArray_ce0980.h says; not opened; nothing was adapted from it; CC0-1.0)
 #pragma once
 
 #include <cstddef>
@@ -151,3 +152,7 @@ public:
     BSTArray<void*>    array40;    // 40
     std::uint64_t      unk58;      // 58
 };
+static_assert(offsetof(InstalledContentWorker60b680, array20) == 0x20, "array20 offset");
+static_assert(offsetof(InstalledContentWorker60b680, current38) == 0x38, "current38 offset");
+static_assert(offsetof(InstalledContentWorker60b680, array40) == 0x40, "array40 offset");
+static_assert(sizeof(InstalledContentWorker60b680) == 0x60, "InstalledContentWorker60b680 size");
