@@ -7,7 +7,7 @@
 // TESObjectREFR::GetTeleportData: COMMUNITY(meh321/AddressLibraryDatabase@0379cb6, permission); declared as the merged TESObjectREFR unit declares it
 // BSTArrayBase, BSTArrayBase::IAllocatorFunctor, BSScrapArrayAllocator, BSScrapArray: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // IAllocatorFunctor::Allocate, IAllocatorFunctor::Reallocate, IAllocatorFunctor::Deallocate: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// TESForm::unk00, TESForm::unk14, TESForm::unk1B, OBJ_REFR::unk08, TESObjectREFR::unk20, TESObjectREFR::kSkippedFlags, TESObjectREFR::kDoorFormType: GUESS(low)
+// TESForm::unk00, TESForm::unk14, TESForm::unk1B, TESObjectREFR::unk20, TESObjectREFR::kSkippedFlags, TESObjectREFR::kDoorFormType: GUESS(low)
 // TESObjectREFR::CollectTeleportDoor71a570, BSTArrayBase::Functionce0a20, BSTArrayBase::count, BSScrapArrayAllocator::heap, BSScrapArrayAllocator::buffer, BSScrapArrayAllocator::bufferCapacity: GUESS(low)
 // BSTArrayAllocatorFunctor::owner, BSScrapArray::Append, placed, doors, itemCount, itemSize, wanted, front, shift, back, target: GUESS(low)
 #pragma once

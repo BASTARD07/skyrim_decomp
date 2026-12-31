@@ -3,7 +3,6 @@
 // NiStringExtraData: EXE_RTTI
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 #pragma once
-#include <cstdint>
 #include "NiObject_eeae90.h"
 // NiStringExtraData, BSFixedString, value: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e832f263dbef44e44cbe2936622a02f91a, MIT)
 // NiExtraData: EXE_RTTI; through gamebryo/nimain/NiObject_eeae90.h

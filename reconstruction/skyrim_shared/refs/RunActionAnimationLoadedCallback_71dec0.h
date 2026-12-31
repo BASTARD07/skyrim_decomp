@@ -16,8 +16,6 @@
 
 class TESPackage;
 
-// A pooled text.
-
 class TESForm
 {
 public:

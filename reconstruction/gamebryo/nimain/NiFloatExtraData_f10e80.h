@@ -5,7 +5,6 @@
 // NiExtraData: EXE_RTTI; through gamebryo/nimain/NiObject_eeae90.h
 // CopyMembers, CopyBase: GUESS(low)
 #pragma once
-#include <cstdint>
 #include "NiObject_eeae90.h"
 // CopyBase: GUESS(low)
 class NiFloatExtraData : public NiExtraData {

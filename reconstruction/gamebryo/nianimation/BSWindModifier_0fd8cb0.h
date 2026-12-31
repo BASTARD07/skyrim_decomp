@@ -8,7 +8,6 @@
 // BSWindModifier::IsEqual: SYMBOLS(tesv-2013-map)
 #pragma once
 
-#include <cstdint>
 #include "../niparticle/NiPSysModifier.h"
 
 class BSWindModifier : public NiPSysModifier

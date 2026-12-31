@@ -2,7 +2,8 @@
 // Code origin: original reconstruction from the pinned image listing; names as labelled below
 // SPDX-License-Identifier: CC0-1.0
 // NiPSysTurbulenceFieldModifier, NiPSysFieldModifier: EXE_RTTI
-// NiPSysFieldModifier::SaveBinary_140D27840, _absoluteCurrentPos, _writeFn: CRASHLOGGER_PDB(59818@2026.10.24)
+// NiPSysFieldModifier::SaveBinary_140D27840: CRASHLOGGER_PDB(59818@2026.10.24)
+// _absoluteCurrentPos, _writeFn: from gamebryo/nimain/NiStream_f06bd0.h, labelled there
 // NiPSysTurbulenceFieldModifier::SaveBinary, frequency, pad00: GUESS(low)
 #pragma once
 

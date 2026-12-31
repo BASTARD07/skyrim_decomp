@@ -6,7 +6,8 @@
 // PlayerCharacter, TESBoundObject, TESObjectWEAP, AlchemyItem, InventoryEntryData, RE::ObjectRefHandle, PlayerCharacter::pendingPoison, currentProcess, WEAPON_TYPE, WEAPON_TYPE::kStaff, ITEM_REMOVE_REASON, ExtraDataList, TESObjectREFR, NiPoint3, RemoveItem: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) EXE_RTTI; RemoveItem is slot 56, ObjectRefHandle is an alias in BSPointerHandle.h there
 // weaponType: GUESS(low); NG calls the member animationType
 // AIProcess: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) EXE_RTTI; partial view, only what this function uses
-// AIProcess::GetCurrentlyEquippedWeapon, InventoryEntryData::PoisonObject, SendInventoryUpdateMessage, PlaySound: CRASHLOGGER_PDB(59818@2026.10.24)
+// GetCurrentlyEquippedWeapon: CRASHLOGGER_PDB(59818@2026.10.24); the name list uses ActorProcess and a numeric suffix. AIProcess is the local owner.
+// InventoryEntryData::PoisonObject, SendInventoryUpdateMessage, PlaySound: CRASHLOGGER_PDB(59818@2026.10.24)
 // PlayerCharacter::PoisonWeapon, PoisonedWeapon, PoisonedWeapon::Event, PoisonedWeapon::QEventSource, BGSCreatedObjectManager::DecrementRef, HandleEntryPoint: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // PoisonedWeapon::Notify, a_buttonPressed, poisonCount: GUESS(low); the Fallout source has Notify in BSTEventSource, acButtonPressed and fPoisonCount
 // BGSEntryPoint: STANDIN SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); partial view, only what this function uses

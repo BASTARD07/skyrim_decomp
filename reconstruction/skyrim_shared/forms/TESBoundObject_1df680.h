@@ -5,7 +5,7 @@
 // TESObjectREFR, GetOwner, TESNPC, IsFemale: CRASHLOGGER_PDB(59818@2026.10.24)
 // TESMessageIcon, messageIcons: GUESS(low); the compared body reads messageIcons[i].textureName at 0xA8 (array at 0x98, textureName at +0x10) with a 0x18 stride
 // TESBoundObject: GUESS(low)
-// BSFixedString: CRASHLOGGER_PDB(59818@2026.10.24); declared in the included bscore/BSFixedString.h
+// BSFixedString::HasValue: CRASHLOGGER_PDB(59818@2026.10.24); declared in the included bscore/BSFixedString.h, which names another source for it
 // BSFixedString: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); declared and labelled in the included bscore/BSFixedString.h
 #pragma once
 

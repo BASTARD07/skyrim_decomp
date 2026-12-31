@@ -9,7 +9,8 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // TESObjectCELL, TESFullName, TESObjectREFR, NiRefObject, BSHandleRefObject, NiPointer, BSTArray, BSTArrayHeapAllocator, BSTArrayBase: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // NiRefObject::_refCount, NiRefObject::DeleteThis, MemoryManager::Deallocate, Entry::next, BSHandleRefObject::kRefCountMask, BSHandleRefObject::DecRefCount, NiPointer::~NiPointer, BSTArrayHeapAllocator::data, BSTArrayHeapAllocator::capacity, BSTArrayBase::size: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// TESObjectCELL::ClearReferences, TESObjectCELL::references, TESObjectCELL::EnterReferenceListLock, TESObjectCELL::ExitReferenceListLock: CRASHLOGGER_PDB(59818@2026.10.24)
+// TESObjectCELL::ClearReferences, TESObjectCELL::references, TESObjectCELL::ExitReferenceListLock: CRASHLOGGER_PDB(59818@2026.10.24)
+// TESObjectCELL::EnterReferenceListLock: COMMUNITY(meh321/AddressLibraryDatabase@0379cb6, permission); as declared in skyrim_shared/world/TESObjectCELL.h
 // TESObjectCELL::ClearReferenceParentCells, TESObjectCELL::Function2c04e0, MemoryManager, MemoryManager::Instance, AutoMemContext: GUESS(low); the names merged units already use
 // ReferenceSet, ReferenceSet::Entry, ReferenceSet::Clear, ReferenceSet::OnEntryCleared, ReferenceSet::capacity, ReferenceSet::freeCount, ReferenceSet::lastFree, ReferenceSet::sentinel, ReferenceSet::entries, Entry::value: GUESS(low)
 // BSTArray::Clear, BSTArrayHeapAllocator::Free, ReferenceListLock2057e0, TESObjectCELL::loadedReferences, TESObjectCELL::kReferenceMemoryContext, entry, left, element, storage, cell: GUESS(low)

@@ -8,7 +8,8 @@
 // MiddleHighProcessData: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN; only the members used here are declared
 // furniturePathPoint, occupiedFurniture, furnitureIdle: CRASHLOGGER_PDB(59818@2026.10.24)
 // currentFurnitureMarkerID: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// ActorProcess::GetPackageThatIsRunning, ActorProcess::GetProcedureIndexRunning, ActorProcess::AddToProcedureIndexRunning: CRASHLOGGER_PDB(59818@2026.10.24)
+// ActorProcess::GetPackageThatIsRunning: GUESS(low); as declared in skyrim/ai/ActorProcess_6e9a50.h for the same callee
+// GetProcedureIndexRunning, AddToProcedureIndexRunning: CRASHLOGGER_PDB(59818@2026.10.24); listed on AIProcess and declared here on ActorProcess
 // ActorProcess::HasStartedAggroRadius, ActorProcess::IsAlert: the names of the merged units skyrim/ai/ActorProcess_6f5120.cpp and skyrim/ai/ActorProcess_6e9330.cpp, labelled there
 // ActorProcess::TryKeepFurnitureUse722310, ActorProcess::Function7246a0: GUESS(low); the names the merged units skyrim/ai/ActorProcess_722b70.h and skyrim/ai/Actor.h use
 // ActorProcess::Function7366d0, IsFurnitureUseReady, SetFurnitureUseReady, furnitureUseReady, furnitureUseTimer, furnitureHeading: GUESS(low)

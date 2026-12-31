@@ -27,7 +27,7 @@
           "/Ireconstruction",
           "/showIncludes"
         ],
-        "object_sha256": "57b2d7e9ec50242500528c6c5fa4ea9ac8042228f8bb72c4260cbfa92a2f0ab6",
+        "object_sha256": "5960ff5e896b0aa0e8a6720a61b606170473398f8dea34ea4a8de693c3ce355f",
         "opened_equals_closure": true,
         "repository_files_opened": [
           "reconstruction/bscore/BSFixedString.h",
@@ -40,7 +40,7 @@
     }
   },
   "ci_confirmation": {
-    "base_sha": "ce3b07005028a8cee37dee159f386e8010b12f47",
+    "base_sha": "b149019da843f28ae3be863ade4f5bec2cb62fac",
     "build_id": "sse-steam-1-7-104",
     "compiler_pins_sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf",
     "conclusion": "success",
@@ -51,7 +51,7 @@
       "machine": "homelab-podman",
       "os": "linux"
     },
-    "head_sha": "455bf0fc6e28f8317d0ea070f04892d892bca0a4",
+    "head_sha": "6ce3afd16f3fcfe448e214bcf81700c04861be1c",
     "host_id": "github-windows-native",
     "job": "hash",
     "kind": "pr-check-hash",
@@ -64,10 +64,10 @@
     "recipe_sha256": "b1119bb6d7e96bcd776dd4e4ac598fb74441d25e055ecd1c733a71482655bcfc",
     "result": "hash-match",
     "run_attempt": 1,
-    "run_id": 52876103914,
+    "run_id": 52894404806,
     "rva": "0x150e80",
     "schema": 2,
-    "source_sha256": "46acb83e3415a466dd2c53feac7a80fc6fcf4ab40d2d79c1f3ae5283af83d5af",
+    "source_sha256": "bc1cfe7c3a52ed8cc8151529a58e4feb1f30306ff3a4e10efe25b398b7c216af",
     "status": "pass",
     "symbols": [
       "?Function150e80@MagicItem@@QEAAXPEAVPreloadableVisitor@1@@Z"
@@ -103,7 +103,7 @@
         "candidate": {
           "code_section_sha256": "aaf70cc87637d6c4ef208bbf4bc8adae01764588d568ca39badac563a86090a9",
           "code_sections": 1,
-          "object_sha256": "57b2d7e9ec50242500528c6c5fa4ea9ac8042228f8bb72c4260cbfa92a2f0ab6"
+          "object_sha256": "5960ff5e896b0aa0e8a6720a61b606170473398f8dea34ea4a8de693c3ce355f"
         },
         "comparator": {
           "source_sha256": "6bf71d89b21ea1da2659302269501becec45984942f017f52a1b71d339d08e46",
@@ -167,7 +167,7 @@
         "result": "pass",
         "source": {
           "path": "reconstruction/skyrim_shared/magic/MagicItem_150e80.cpp",
-          "source_revision": "46acb83e3415a466dd2c53feac7a80fc6fcf4ab40d2d79c1f3ae5283af83d5af"
+          "source_revision": "bc1cfe7c3a52ed8cc8151529a58e4feb1f30306ff3a4e10efe25b398b7c216af"
         },
         "symbol_map_sha256": "71a8c71bcaf6b26e5f9f151026c6163bc2c1e1c6937111017d132c30066db038",
         "target": {
@@ -180,7 +180,7 @@
   ],
   "source": {
     "compiled": "reconstruction/skyrim_shared/magic/MagicItem_150e80.cpp",
-    "digest": "46acb83e3415a466dd2c53feac7a80fc6fcf4ab40d2d79c1f3ae5283af83d5af",
+    "digest": "bc1cfe7c3a52ed8cc8151529a58e4feb1f30306ff3a4e10efe25b398b7c216af",
     "digest_method": "tu-sha256-v2",
     "translation_unit": [
       "reconstruction/bscore/BSFixedString.h",

@@ -14,7 +14,7 @@
 // IPostCreationModification, ResultsCollector, pCaster, pSpell, pEffect, pSource, pCallback, pResultsCollector, kExplosionLocation, fMagnitude, eCastingSource, bAreaTarget, bDualCast: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); as in the merged header skyrim/magic/MagicCaster_5cf950.h
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_140c63ac0.cpp:1
 // MagicItem::IsPermanent, GetScriptEventSourceHolder, TaskQueueInterface: CRASHLOGGER_PDB(59818@2026.10.24)
-// Actor::IsWithinHeadingAngle: CRASHLOGGER_PDB(59818@2026.10.24); without the address suffix it has there, as in the merged header skyrim/ai/combat/CombatController.h
+// IsWithinHeadingAngle: CRASHLOGGER_PDB(59818@2026.10.24); listed as Character::isWithinHeadingAngle with a numeric suffix. The local Actor declaration capitalizes the first letter as in skyrim/ai/combat/CombatController.h.
 // Setting: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN; only the float value is declared
 // Actor::GetAggression: GUESS(low); the callee reads actor value 0, which is aggression
 // Actor::AbsorbWithWard: GUESS(low); asked only for explosions in the ward angle, changes a factor and can stop the effect

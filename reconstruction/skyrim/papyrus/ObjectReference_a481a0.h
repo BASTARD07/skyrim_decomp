@@ -11,7 +11,7 @@
 // TESObjectREFR::ChangeFlags::kGameOnlyExtra: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // BSAnimationGraphManager::Functionbc0fb0: GUESS(low); the name the merged unit gamebryo/nianimation/BSAnimationGraphManager.h gives the call
 // ExtraDataList::ReleaseAnimDependent: GUESS(low); the name the merged unit skyrim_shared/extradata/ExtraDataList_16e710.h gives the call
-// VM::Slot01, TESForm::Slot01 to TESForm::Slot09, IAnimationGraphManagerHolder::Slot01, TESForm::unk08, BSHandleRefObject::unk08, TESObjectREFR::unk40, ExtraDataList::unk00, BSAnimationGraphManager::refCount, BSTSmartPointer::ptr, kText19ab968, kText19ab900, kText19ab938, a_str, a_stackID, a_severity, a_form, a_message, a_vm, a_stackId, a_self, a_dependent, result, selfManager, dependentManager: GUESS(low)
+// VM::Slot01, TESForm::Slot01 to TESForm::Slot09, TESForm::unk08, TESObjectREFR::unk40, ExtraDataList::unk00, BSAnimationGraphManager::refCount, BSTSmartPointer::ptr, kText19ab968, kText19ab900, kText19ab938, a_str, a_stackID, a_severity, a_form, a_message, a_vm, a_stackId, a_self, a_dependent, result, selfManager, dependentManager: GUESS(low)
 #pragma once
 
 #include <cstddef>
