@@ -1048,14 +1048,6 @@
     "size": 483
    }
   },
-  "0x164630": {
-   "crashlogger": {
-    "class": "ExtraDataList",
-    "label": "CRASHLOGGER_PDB(59818@2026.10.24)",
-    "name": "ExtraDataList::IsWorn",
-    "size": 265
-   }
-  },
   "0x1675c0": {
    "crashlogger": {
     "class": "ExtraDataList",
@@ -1173,12 +1165,6 @@
    "crashlogger": {
     "label": "CRASHLOGGER_PDB(59818@2026.10.24)",
     "size": 227
-   }
-  },
-  "0x17bba0": {
-   "crashlogger": {
-    "label": "CRASHLOGGER_PDB(59818@2026.10.24)",
-    "size": 139
    }
   },
   "0x17e840": {
@@ -3478,12 +3464,6 @@
     "size": 803
    }
   },
-  "0x23ce60": {
-   "crashlogger": {
-    "label": "CRASHLOGGER_PDB(59818@2026.10.24)",
-    "size": 534
-   }
-  },
   "0x23d080": {
    "crashlogger": {
     "label": "CRASHLOGGER_PDB(59818@2026.10.24)",
@@ -4275,12 +4255,6 @@
     "size": 953
    }
   },
-  "0x293de0": {
-   "crashlogger": {
-    "label": "CRASHLOGGER_PDB(59818@2026.10.24)",
-    "size": 216
-   }
-  },
   "0x293f50": {
    "crashlogger": {
     "label": "CRASHLOGGER_PDB(59818@2026.10.24)",
@@ -4474,12 +4448,6 @@
    "crashlogger": {
     "label": "CRASHLOGGER_PDB(59818@2026.10.24)",
     "size": 467
-   }
-  },
-  "0x2a2c10": {
-   "crashlogger": {
-    "label": "CRASHLOGGER_PDB(59818@2026.10.24)",
-    "size": 216
    }
   },
   "0x2a3140": {
@@ -9588,6 +9556,39 @@
    "crashlogger": {
     "label": "CRASHLOGGER_PDB(59818@2026.10.24)",
     "size": 1096
+   }
+  },
+  "0x473620": {
+   "crashlogger": {
+    "label": "CRASHLOGGER_PDB(59818@2026.10.24)",
+    "size": 1182
+   }
+  },
+  "0x475950": {
+   "crashlogger": {
+    "convention": "thiscall",
+    "label": "CRASHLOGGER_PDB(59818@2026.10.24)",
+    "name": "CombatMagicCasterArmor::Func1",
+    "prototype": "void (hkpWorldExtension*)",
+    "size": 127
+   }
+  },
+  "0x476100": {
+   "crashlogger": {
+    "label": "CRASHLOGGER_PDB(59818@2026.10.24)",
+    "size": 360
+   }
+  },
+  "0x476fd0": {
+   "crashlogger": {
+    "label": "CRASHLOGGER_PDB(59818@2026.10.24)",
+    "size": 738
+   }
+  },
+  "0x477590": {
+   "crashlogger": {
+    "label": "CRASHLOGGER_PDB(59818@2026.10.24)",
+    "size": 401
    }
   },
   "0x4b70": {
