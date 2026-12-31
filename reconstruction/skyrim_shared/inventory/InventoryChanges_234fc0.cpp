@@ -34,6 +34,7 @@ InventoryEntryData* InventoryChanges::FindEntryWithEffect(EffectSetting* a_effec
         }
     }
 
+    // Only the last node may be without an entry. The entry of any other node is read without a test.
     for (auto* node = entryList; node && (node->next || node->item) && !found; node = node->next) {
         auto* item = dynamic_cast<AlchemyItem*>(node->item->object);
         InventoryEntryData* entry = node->item;

@@ -4,7 +4,7 @@
 // BGSLoadGameBuffer_637b30: STANDIN GUESS(low); a view of BGSLoadGameBuffer
 // BGSLoadGameBuffer_637b30::Function637b30, BGSLoadGameBuffer_637b30::Read, BGSLoadGameBuffer_637b30::NewText, kMemoryContext, kTextSize, a_string: GUESS(low)
 // BGSLoadGameBuffer_637b30::ReadBSFixedString: CRASHLOGGER_PDB(59818@2026.10.24)
-// BSFixedString129b610: from bscore/BSFixedString129b610.h; labelled there
+// BSFixedString129b610: from bscore/BSFixedString129b610.h; BSFixedString: from bscore/BSFixedString.h; LoadString: from unmapped/support/AIProcess_6f9370.h; labelled there
 // Adapted bodies: none
 #pragma once
 
@@ -15,6 +15,7 @@
 #include "../../bscore/MemoryManager.h"
 #include "../../skyrim_shared/saveload/BGSLoadGameBuffer.h"
 
+class BSFixedString;
 class BSFixedString129b610;
 
 // The merged class does not declare this function.
@@ -31,6 +32,9 @@ public:
 
     // Reads a text into a string of the shared pool.
     void ReadBSFixedString(BSFixedString129b610& a_string);  // compared: 0x637c30
+
+    // Reads a text and gives it to the string.
+    void LoadString(BSFixedString& a_string);  // compared: 0x637d20
 
 private:
     // Copies the next a_size bytes out of the buffer and moves on.

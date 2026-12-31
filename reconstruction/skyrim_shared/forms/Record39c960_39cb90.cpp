@@ -9,6 +9,7 @@
 #include <cstring>
 
 // Replace the settings, copying the entries and giving each name its own storage.
+// NOTE: original does not test for a copy onto itself, which would leave both arrays empty.
 void Record39c960::CopyFrom(const Record39c960& a_other)
 {
     entries.Clear(true);

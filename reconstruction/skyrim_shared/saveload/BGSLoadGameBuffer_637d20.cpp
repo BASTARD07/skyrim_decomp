@@ -2,7 +2,7 @@
 // Code origin: original reconstruction from the pinned image listing; the inlined Function637b30 is the merged one.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
-// 0x637d20 BGSLoadGameBuffer::LoadString
+// 0x637d20 BGSLoadGameBuffer_637b30::LoadString
 // Adapted bodies: BGSLoadGameBuffer_637b30::Function637b30, from the merged BGSLoadGameBuffer_637b30.cpp; BSFixedStringCS::QClassType, after the merged unmapped/leaves/ClassTypeLeaf17eed0.cpp
 #include "BGSLoadGameBuffer_637d20.h"
 
@@ -34,11 +34,10 @@ inline char* BGSLoadGameBuffer_637b30::Function637b30(char* a_text)
     return a_text;
 }
 
-// Reads a text and gives it to the string. The merged view BGSLoadGameBuffer_637b30 is this same class; it has the text
-// reader.
+// Reads a text and gives it to the string.
 // BUG: the stored length is not checked, so a text of kTextSize characters or more overruns the buffer.
-void BGSLoadGameBuffer::LoadString(BSFixedString& text)
+void BGSLoadGameBuffer_637b30::LoadString(BSFixedString& a_string)
 {
-    char characters[BGSLoadGameBuffer_637b30::kTextSize];
-    text = BSFixedStringCS(static_cast<BGSLoadGameBuffer_637b30*>(this)->Function637b30(characters));
+    char characters[kTextSize];
+    a_string = BSFixedStringCS(Function637b30(characters));
 }

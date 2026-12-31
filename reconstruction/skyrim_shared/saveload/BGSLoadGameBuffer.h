@@ -5,9 +5,6 @@
 
 #include <cstdint>
 
-// BSFixedString: from bscore/BSFixedString.h, labelled there
-class BSFixedString;
-
 // BGSNumericIDIndex: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 struct BGSNumericIDIndex
 {
@@ -44,8 +41,6 @@ public:
 	void LoadDataEndian(void* a_data, std::uint32_t a_size);
 	// ReadFormID: COMMUNITY(meh321/AddressLibraryDatabase@0379cb6, permission) OBSERVED; reads a 3-byte index, writes the id, returns bool
 	bool ReadFormID(std::uint32_t& a_formID);
-	// LoadString, text: from unmapped/support/AIProcess_6f9370.h, labelled there
-	void LoadString(BSFixedString& text);  // compared: 0x637d20
 
 	// buffer, bufferPosition: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 	void*         buffer;          // 08
