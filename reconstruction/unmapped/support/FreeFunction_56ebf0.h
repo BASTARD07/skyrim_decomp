@@ -1,5 +1,5 @@
 // Source exposure: binary-analysis (the pinned image listing).
-// Code origin: written from the pinned image listing; five of the functions stood in unmapped/support/FreeFunction_56e880 of the merged pull request 4108 (commit 37670cbba4, CC0-1.0)
+// Code origin: written from the pinned image listing; five of the functions stood in unmapped/support/FreeFunction_56e880 of the merged pull request 4108 (commit d88f25e5ab, CC0-1.0)
 // SPDX-License-Identifier: CC0-1.0
 // Function56e880, Function56e930, Function56e9e0, Function56ea90, Function56eb40, Function56ebf0, Function566ec0, g_unk3204998: GUESS(low); the original names are unknown
 // g_kind32049a0, g_kind32049a4, g_kind32049a8, g_kind32049ac, g_kind32049b0, g_kind32049b4: GUESS(low); that they are kind numbers is a guess from how the handler table is indexed

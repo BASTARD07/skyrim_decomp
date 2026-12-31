@@ -2,9 +2,9 @@
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // hkbRagdollDriver, hkaRagdollInstance, hkpRigidBody: EXE_RTTI STANDIN; only what this function needs is declared
-// ragdoll: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); as in bshavok/hkbRagdollDriver_ac6930.h
+// character, ragdoll: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); as in bshavok/hkbRagdollDriver_ac6930.h
 // getBoneIndexOfRigidBody: GUESS(low); as in bshavok/BShkbAnimationGraph_bd4f20.h
-// addRagdollBody, kNoBone, unk10, unk70, unk80, a_body: GUESS(low); parts that are not known are named by offset
+// addRagdollBody, kNoBone, unk10, unk70, a_body: GUESS(low); parts that are not known are named by offset
 // hkReferencedObject: from bshavok/hkReferencedObject_af3a50.h, labelled there
 // AddressAddressMap, insert: from bshavok/hkMapBase_aa6700.h, labelled there
 #pragma once
@@ -36,7 +36,7 @@ public:
 
     std::uint8_t        unk10[0x60];  // 10
     AddressAddressMap   unk70;        // 70; the remembered bodies, each with the value 1
-    std::uint8_t        unk80[8];     // 80
+    void*               character;    // 80
     hkaRagdollInstance* ragdoll;      // 88
 };
 static_assert(offsetof(hkbRagdollDriver, unk70) == 0x70, "hkbRagdollDriver::unk70 offset");
