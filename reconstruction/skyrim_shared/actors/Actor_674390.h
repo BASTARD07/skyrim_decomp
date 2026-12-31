@@ -1,9 +1,10 @@
-// Source exposure: mixed (the pinned image listing; community declarations; CommonLibSSE-NG declarations).
+// Source exposure: mixed (the pinned image listing; community declarations; CommonLibSSE-NG declarations and an Address Library name).
 // Code origin: original reconstruction from the pinned image listing; names as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Actor, ActorValueOwner, ActorValueOwner::GetActorValue, Actor::IsOnMount: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // PlayerCharacter, PlayerCharacter::singleton: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// Actor::CanRun: GUESS(low); the name is the Address Library list's unverified entry for this RVA
+// Actor::CanRun: GUESS(low); for the draft of this unit
+// Actor::CanRun: COMMUNITY(meh321/AddressLibraryDatabase@0379cb6, permission); as in skyrim_shared/refs/TESObjectREFR_2f60c0.h
 // PlayerCharacter::Function74a4d0: GUESS(low); provisional name from the RVA, the callee has no community name
 // ActorProcess, ActorProcess::Function6f6470: GUESS(low); only the pointer and the one member this unit calls
 // g_unk1431DF300: GUESS(low); the global this is compared against twice, no community name
@@ -11,6 +12,8 @@
 // HandleEntryPoint: GUESS(low); the callee at 0x38cff0, an entry-point dispatcher template
 // unk00, unkC0, actorValueOwner, process, unk100, unk8D0, unk8D4, unk8DC: GUESS(low); members and padding at the offsets the listing reads
 #pragma once
+
+#include "ActorValueOwner_420980.h"
 
 #include <cstddef>
 #include <cstdint>
@@ -21,13 +24,6 @@ class ActorProcess
 {
 public:
     std::int32_t Function6f6470() const;
-};
-
-class ActorValueOwner
-{
-public:
-    virtual ~ActorValueOwner();
-    virtual float GetActorValue(std::int32_t a_value);  // 01
 };
 
 extern Actor*      g_unk1431DF300;

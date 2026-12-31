@@ -7,7 +7,7 @@
 // PlayerCharacter::HasShownObjective74ac80, ObjectiveList74ac80, entries, capacity, count, empty, begin, end, objective, state, OwningQuest, kMiscQuestType, questType, kDisplayedState, g_flag3258d90, gap00, gap000, gap2B8, gap0C, result, instance: GUESS(low)
 #pragma once
 
-#include "Actor_6d32c0.h"
+#include "Character_674d70.h"
 #include <cstddef>
 #include <cstdint>
 
@@ -58,10 +58,6 @@ struct ObjectiveList74ac80
 };
 
 extern bool g_flag3258d90;
-
-class Character : public Actor
-{
-};
 
 class PlayerCharacter : public Character
 {

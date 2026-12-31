@@ -1,19 +1,17 @@
-// Source exposure: mixed (CrashLogger layouts; pinned-image observations).
+// Source exposure: mixed (community declarations, CrashLogger layouts and pinned-image observations).
 // Code origin: original reconstruction from pinned-image observations.
-// SPDX-License-Identifier: CC0-1.0
+// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
+// The original contributions to this file are CC0-1.0.
 // ActorValueMeter, ActorValueMeter::GetFillPercent, actorValue, PlayerCharacter: CRASHLOGGER_PDB(59818@2026.10.24)
-// ActorValueOwner, GetActorValue, GetActorValueModifier, gPlayerCharacter: GUESS(low) STANDIN
+// GetActorValueModifier, gPlayerCharacter: GUESS(low) STANDIN
+// ActorValueOwner, GetActorValue: GUESS(low) STANDIN; for the draft of this unit
+// ActorValueOwner, GetActorValue: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through skyrim_shared/actors/ActorValueOwner_420980.h
 #pragma once
+
+#include "ActorValueOwner_420980.h"
 
 #include <cstddef>
 #include <cstdint>
-
-class ActorValueOwner
-{
-public:
-    virtual ~ActorValueOwner();
-    virtual float GetActorValue(std::int32_t a_av);
-};
 
 class PlayerCharacter
 {
