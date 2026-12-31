@@ -8,7 +8,7 @@
 // Sibling source: fo4-private@1b765c70 src/BSCore/BSTArray.h:332
 #include "BSNavmesh_11e0c50.h"
 
-// Adds the neighbour triangle of every edge of the listed triangles that has its flag set.
+// Adds the extra edge index of every linked edge of the listed triangles.
 void BSNavmesh::Function11e0c50(BSTArray<std::uint16_t, BSScrapArrayAllocator>& a_list,
                                 BSTArray<std::uint16_t, BSScrapArrayAllocator>& a_out)
 {
@@ -16,8 +16,8 @@ void BSNavmesh::Function11e0c50(BSTArray<std::uint16_t, BSScrapArrayAllocator>& 
         BSNavmeshTriangle& triangle = triangles[a_list[i]];
         for (std::uint32_t edge = 0; edge < 3; ++edge) {
             if (triangle.flags & (1u << edge)) {
-                const std::uint16_t neighbour = triangle.triangles[edge];
-                a_out.AddUnchecked(neighbour);
+                const std::uint16_t extraEdge = triangle.triangles[edge];
+                a_out.AddUnchecked(extraEdge);
             }
         }
     }

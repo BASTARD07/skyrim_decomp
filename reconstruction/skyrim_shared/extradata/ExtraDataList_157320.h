@@ -1,4 +1,4 @@
-// Source exposure: mixed (CrashLogger names; community declarations; pinned-image observations).
+// Source exposure: mixed (community declarations; pinned-image observations).
 // Code origin: original reconstruction from the pinned-image listing and CrashLogger PDB layout
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // ExtraDataList, BaseExtraList, BSExtraData, PresenceBitfield, bits, data, presence, next, GetType, _extraData: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
@@ -9,8 +9,14 @@
 #include <cstddef>
 #include <cstdint>
 
-#include "BSExtraData_185420.h"
+class BSExtraData
+{
+public:
+    virtual ~BSExtraData();
+    virtual std::uint32_t GetType() const;
 
+    BSExtraData* next;  // 08
+};
 static_assert(offsetof(BSExtraData, next) == 0x08, "next offset");
 
 class BaseExtraList

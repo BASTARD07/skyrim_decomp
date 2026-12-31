@@ -6,7 +6,7 @@
 // BSIntrusiveRefCounted: CRASHLOGGER_PDB(59818@2026.10.24)
 // BSTArray, BSTArrayHeapAllocator, BSScrapArrayAllocator: EXE_RTTI; declared in bscore/BSTArray_ce0a20.h
 // QSize, AddUnchecked: from bscore/BSTArray_ce0a20.h, labelled there
-// BSNavmesh::Function11e0c50, unk10, unk40, a_list, a_out, i, edge: GUESS(low)
+// BSNavmesh::Function11e0c50, unk10, unk40, a_list, a_out, i, edge, extraEdge: GUESS(low)
 // BSNavmeshTriangle::flags: GUESS(low); the triangle and traversal flags read as one word
 #pragma once
 
@@ -18,7 +18,7 @@
 #include "bscore/BSTArray_ce0a20.h"
 #include "generated/crashlogger_pdb/types/BSIntrusiveRefCounted.h"
 
-// A navigation mesh. Adds the neighbours of the edges that lead through an edge portal.
+// A navigation mesh. Its triangles store an extra edge index in place of a neighbour for an edge whose link bit is set.
 class BSNavmesh : public BSIntrusiveRefCounted
 {
 public:
