@@ -3,10 +3,11 @@
 // Adapted bodies: Length3 is that of the merged bshavok/hkSimpleLocalFrame_ab5410.h (this project)
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // hkpShape, hkpCollisionDispatcher, hkpSimpleShapePhantom: EXE_RTTI STANDIN; only what the cast needs is declared
-// hkpCdPointCollector, hkpCollisionInput, hkpProcessCollisionInput, hkpLinearCastCollisionInput, hkpLinearCastInput: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN; declared again because the merged views cannot be included beside hkpWorld_b5e5d0.h
-// dispatcher, weldClosestPoints, forceAcceptContactPoints, tolerance, filter, convexListFilter, createPredictiveAgents, aabb32Info, path, maxExtraPenetration, cachedPathLength, config, to, startPointTolerance: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// hkpCdPointCollector, hkpCollisionInput, hkpLinearCastCollisionInput, hkpLinearCastInput: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN; declared again because the merged views cannot be included beside hkpWorld_b5e5d0.h
+// dispatcher, weldClosestPoints, forceAcceptContactPoints, tolerance, filter, convexListFilter, createPredictiveAgents, aabb32Info, path, maxExtraPenetration, cachedPathLength, hkpLinearCastCollisionInput::config, to, startPointTolerance: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // hkpCollisionAgentConfig, Aabb32Info, bitOffsetLow, bitOffsetHigh, bitScale: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// AgentFuncs, agent2Types, agent2Func, linearCastFunc: CRASHLOGGER_PDB(59818@2026.10.24)
+// hkpProcessCollisionInput: STANDIN CRASHLOGGER_PDB(59818@2026.10.24); as in the merged hkpWorld_b59d80.h
+// hkpProcessCollisionInput::config, AgentFuncs, agent2Types, agent2Func, linearCastFunc: CRASHLOGGER_PDB(59818@2026.10.24)
 // hkpSimpleShapePhantom::CollisionDetail: SYMBOLS(tesv-2013-map); as the merged hkpSimpleShapePhantom_b62b90.h labels it
 // LinearCastFunc, kNumShapeTypes: GUESS(low)
 // hkpShapePhantom::SetPositionAndLinearCast: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); declared there at slot 0F

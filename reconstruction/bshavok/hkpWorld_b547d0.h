@@ -8,8 +8,8 @@
 // simulation, gravity, memoryWatchDog, kdTreeManager, autoUpdateTree, collisionInput, collisionFilter, collisionDispatcher, convexListFilter, processActionsInSingleThread, allowIntegrationOfIslandsWithoutConstraintsInASeparateJob, minDesiredIslandSize, wantSimulationIslands, snapCollisionToConvexEdgeThreshold, snapCollisionToConcaveEdgeThreshold, enableToiWeldRejection, wantDeactivation, shouldActivateOnRigidBodyTransformChange, deactivationReferenceDistance, toiCollisionResponseRotateNormal, maxSectorsPerMidphaseCollideTask, maxSectorsPerNarrowphaseCollideTask, processToisMultithreaded, maxEntriesPerToiMidphaseCollideTask, maxEntriesPerToiNarrowphaseCollideTask, maxNumToiCollisionPairsSinglethreaded: OBSERVED; names and offsets from the image's reflection data of hkpWorld
 // simulationType, numToisTillAllowedPenetrationSimplifiedToi, numToisTillAllowedPenetrationToi, numToisTillAllowedPenetrationToiHigher, numToisTillAllowedPenetrationToiForced, broadPhaseBorder, broadPhaseExtents, broadPhaseNumMarkers, sizeOfToiEventQueue, broadPhaseQuerySize, contactPointGeneration: OBSERVED; names and offsets from the image's reflection data of hkpWorld
 // frameMarkerPsiSnap: OBSERVED; name and offset from the image's reflection data of hkpSimulation
-// tolerance, config: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// solverInfo, hkpTreeWorldManager_b547d0::type: CRASHLOGGER_PDB(59818@2026.10.24)
+// tolerance: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); there a member of the base hkpCollisionInput
+// solverInfo, hkpTreeWorldManager_b547d0::type, hkpProcessCollisionInput_b547d0::config: CRASHLOGGER_PDB(59818@2026.10.24)
 // enableDeprecatedWelding, allowToSkipConfirmedCallbacks, iterativeLinearCastEarlyOutDistance, iterativeLinearCastMaxIterations, expectedMaxLinearVelocity, expectedMinPsiDeltaTime, broadPhaseBorderBehaviour, mtPostponeAndSortBroadPhaseBorderCallbacks: GUESS(medium); each is named after the hkpWorldCinfo member that getCinfo stores it in
 // unk00, unk018, unk030, unk080, unk0A0, unk0E8, unk128, unk18C, unk298, unk41C, unk10, unk14, a_cinfo, a_id, kKdTree, kMultipleTree, kNoBorderAction: GUESS(low)
 #pragma once
