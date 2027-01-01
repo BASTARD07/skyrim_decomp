@@ -70,4 +70,4 @@ using CallbackSet_d1b110 = GHashSetBase<Callback_d1b110, CallbackHash_d1b110, Au
     GHashsetEntry<Callback_d1b110, CallbackHash_d1b110>>;
 
 // Adds a callback whose hash is known.
-void Functiond1b110(CallbackSet_d1b110* a_set, void* a_memAddr, const Callback_d1b110& a_callback, UPInt a_hashValue);  // compared: 0xd1b110
+void Functiond1b110(CallbackSet_d1b110* a_set, void* a_memAddr, const Callback_d1b110& a_callback, UPInt a_hashValue);

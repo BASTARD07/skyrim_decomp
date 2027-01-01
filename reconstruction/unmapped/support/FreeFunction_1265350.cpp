@@ -4,7 +4,9 @@
 // 0x1265350 std::vector<std::shared_ptr<SharedItem_1265350>>::_Emplace_reallocate
 // CI hash: 0x1265350 ??$_Emplace_reallocate@AEBV?$shared_ptr@USharedItem_1265350@@@std@@@?$vector@V?$shared_ptr@USharedItem_1265350@@@std@@V?$allocator@V?$shared_ptr@USharedItem_1265350@@@std@@@2@@std@@QEAAPEAV?$shared_ptr@USharedItem_1265350@@@1@PEAV21@AEBV21@@Z
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-reconstruction.json
-// Adapted bodies: none.
+// Adapted bodies: none known. The origin check reports operator new in the paired header as similar to
+// CharmedBaryon/CommonLibSSE-NG@b93280e include/RE/G/GMemory.h:46 (MIT), not opened for this revision.
+// The allocation helper is unchanged from the existing project draft.
 #include "FreeFunction_1265350.h"
 
 // Reallocates and emplaces a copied shared_ptr into a std::vector backed by MemoryManager.
