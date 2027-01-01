@@ -4,7 +4,7 @@
 // Adapted bodies: none
 // Calendar, Calendar::GetYear, Calendar::GetMonth, Calendar::GetDay, Calendar::GetDaysPassed, Calendar::GetTimeDateString, a_dest, a_max, a_showYear, Calendar::gameYear, Calendar::gameMonth, Calendar::gameDay, Calendar::gameHour, Calendar::gameDaysPassed, Calendar::timeScale, Calendar::midnightsPassed, Calendar::rawDaysPassed: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // TESGlobal, TESGlobal::value: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// Calendar::~Calendar, Calendar::GetDayOfTheWeek, Calendar::GetHourFromDaysPassed, Calendar::SetRawDaysPassed: CRASHLOGGER_PDB(59818@2026.10.24)
+// Calendar::~Calendar, Calendar::GetDayOfTheWeek, Calendar::GetHour, Calendar::GetHourFromDaysPassed, Calendar::SetRawDaysPassed: CRASHLOGGER_PDB(59818@2026.10.24)
 // a_elapsedDays, TESGlobal::unk00, Calendar::unk00, g_calendar21a05d0: GUESS(low)
 #pragma once
 
@@ -30,6 +30,7 @@ public:
     std::uint32_t GetYear() const;                            // compared: 0x645ef0
     std::int32_t  GetMonth() const;                           // compared: 0x645fa0
     std::int32_t  GetDay() const;                             // compared: 0x645fc0
+    float         GetHour() const;                            // callee at 0x645fe0
     std::uint32_t GetDaysPassed() const;                      // compared: 0x646000
     std::uint32_t GetDayOfTheWeek() const;                    // compared: 0x6460b0
     // Writes the weekday, time and date as text; compared in Calendar_646170.cpp.
