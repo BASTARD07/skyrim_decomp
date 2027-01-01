@@ -346,7 +346,7 @@ public:
     std::uint8_t          unk260;              // 260
     bool                  unk261;              // 261
     std::uint8_t          unk262[0x156];       // 262
-    RequestQueue          unk370;              // 3B8
+    RequestQueue          unk370;              // 3B8; the community headers' name, its number is not the offset here
 };
 static_assert(offsetof(BGSSaveLoadManager, currentPlayerID) == 0xD0, "BGSSaveLoadManager::currentPlayerID offset");
 static_assert(offsetof(BGSSaveLoadManager, lastFileName) == 0x240, "BGSSaveLoadManager::lastFileName offset");

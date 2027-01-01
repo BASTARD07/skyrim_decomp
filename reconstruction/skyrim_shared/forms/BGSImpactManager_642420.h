@@ -58,7 +58,7 @@ public:
     T            Item;   // 10
 };
 
-// Takes the nodes from the process heap.
+// Takes the nodes from the engine's allocator.
 template <class T>
 class BSTListHeapAllocator
 {

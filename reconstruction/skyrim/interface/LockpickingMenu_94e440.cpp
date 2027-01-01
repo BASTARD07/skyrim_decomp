@@ -1,5 +1,5 @@
 // Source exposure: mixed (community declarations; the public Fallout 4 sibling decompilation; the pinned image listing; the executable's run-time type information; the sources the included headers name).
-// Code origin: drafted from the pinned image listing; the name and the order of the last two values follow the cited sibling
+// Code origin: drafted from the pinned image listing; the name is the sibling's, whose body sends the last two values in the same order
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Adapted bodies: none
 // 0x94e440 LockpickingMenu::SendLockInfoToMenu

@@ -23,7 +23,8 @@
 // AssaultStoryEvent52fd80, AssaultStoryEvent52fd80::AssaultStoryEvent52fd80, uiIndex, attacker, location, reported: GUESS(low) STANDIN; the constructor has the merged body 0x52fd80 in leaves/BSPointerHandleCtor_01.cpp
 // TestBit, TESFaction::crimeValues, PlayerCharacter::assaultCount, PlayerCharacter::lastCrime, Crime::refCount, Crime::type, Crime::GetVictim, Crime::GetCriminal: GUESS(low); named after their use
 // Clear, a_freeMemory: GUESS(low); as in the merged bscore/BSTArray_3c39c0.h
-// ScrapStorage682ed0, ScrapStorage682ed0::Deallocate, ScrapStorage682ed0::QBuffer, pHeap, pBuffer, iAllocSize, ResponderArray682ed0: STANDIN GUESS(low); the scrap heap array of BSTArray_ce0a20.h with its release visible
+// ScrapStorage682ed0, ScrapStorage682ed0::Deallocate, ScrapStorage682ed0::QBuffer, pHeap, pBuffer, iAllocSize, ResponderArray682ed0: STANDIN GUESS(low); the scrap heap array of bscore/BSTArray_ce0a20.h, whose storage class declares no Deallocate
+// BSTArray: from the included bscore/BSTArray_ce0a20.h, labelled there
 // g_player3230778, g_processLists219e570, g_calendar21a05d0: GUESS(low); the first is a counted pointer, as in the merged unit skyrim_shared/saveload/BGSSaveLoadManager_623310.h
 // a_attacker, a_target, a_priority, a_crime: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // a_flags, a_bit, a_enemy, a_time, a_ref, a_actor, a_end, a_set, a_option, a_crimeType, a_criminal, a_crimeTarget, a_crimeCost, a_subtype, a_angry, a_arg, a_crimeFaction, a_type, a_victim, a_object, a_count, a_ownership, a_size, a_responders, a_visitor, a_location, a_reported, sharedFaction, i, handle, responder, ownFaction, enemyFaction, event, Slot<index>, unk<offset>: GUESS(low)
@@ -40,6 +41,7 @@
 
 #include "BSPointerHandleManagerInterface.h"
 #include "../../bscore/BSReadWriteLock.h"
+#include "../../bscore/BSTArray_ce0a20.h"
 #include "../../bscore/BSTEventSink.h"
 #include "../../gamebryo/nianimation/IAnimationGraphManagerHolder_194880.h"
 #include "../../skyrim_shared/actors/IPostAnimationChannelUpdateFunctor_73c5c0.h"

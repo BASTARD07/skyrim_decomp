@@ -23,7 +23,7 @@
 // forcedLocation, forcedFromAlias, forcedAliasFilter, forcedFromEvent, forcedEventData, externalQuest, externalAlias, aliasedLocMap: GUESS(low); as in the merged quest/BGSLocAlias_392280.h and quest/TESQuest_3cdf70.h
 // SetTemporary, FindLocationWithKeyword, RandomGenerator, GetSingleton, GetRandomNumber, g_invalidHandle219e55c, g_dataHandler219ded8, g_testCharacterBase31df268, RefPtr17ebe0, ObjectRefHandlePtr: GUESS(low); names of merged units
 // FILL_TYPE, kConditions, kForced, kFromAlias, kFromEvent, kFromExternal: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the last value is that of a location alias
-// a_size, a_location, a_filter, a_params, a_index, a_count, a_array, a_type, a_functor, QIndex, Function3dc4e0, a_refHandle, a_limit, testRef, clearedLocs, unclearedLocs, LocationMap, kNoAlias, kDeletedBit, kAllowReuseBit, kAllowReservedBit, kAllowClearedBit, unk*, Slot*: GUESS(low)
+// a_size, a_location, a_filter, a_params, a_index, a_count, a_array, a_type, a_functor, QIndex, Function3dc4e0, a_refHandle, a_limit, testRef, clearedLocs, unclearedLocs, GetAllGoodLocationsFunctor::alias, GetAllGoodLocationsFunctor::quest, tail, moved, source, LocationMap, kNoAlias, kDeletedBit, kAllowReuseBit, kAllowReservedBit, kAllowClearedBit, unk*, Slot*: GUESS(low)
 #pragma once
 
 #include <cstddef>

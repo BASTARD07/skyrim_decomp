@@ -1,5 +1,5 @@
 // Source exposure: mixed (the sibling source of the adapted body; community declarations; CrashLogger PDB names; the executable's run-time type information; merged units of this project; setting names stored in the executable; the pinned image listing).
-// Code origin: Explosion::CheckInit3D and its inlined parts are adapted from the Fallout 4 sibling named below; layouts, offsets, callees and constants come from the pinned image listing
+// Code origin: Explosion::CheckInit3D and Explosion::GetExplosionArtReady are adapted from the Fallout 4 sibling named below, the other inlined parts as the .cpp says; layouts, offsets, callees and constants come from the pinned image listing
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140fb0000_0_f4.cpp:570
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // The explosion, its sounds and its base form are declared in Explosion_7e5ee0.h and labelled there.

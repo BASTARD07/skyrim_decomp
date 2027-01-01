@@ -62,7 +62,7 @@ void Actor::AttackAlarm(Actor* a_attacker, bool a_minor, std::int32_t a_aggressi
                 if (!responder->GetShouldAttackActor(this, -1) && responder->IsInSharedCrimeFaction(victimFaction) &&
                     responder->GetDetectionCalculatedValue(g_player3230778.get(), DETECTION_PRIORITY::kNormal) > 0) {
                     alarm = true;
-                    // The crime is charged by the faction of a guard who sees the player, else by that of the first other witness.
+                    // Charged is the faction of a guard who comes before any other such witness, of several guards the last; without one, the faction of the first other witness.
                     TESFaction* const ownFaction = responder->GetCrimeFaction();
                     if (!sharedFaction && ownFaction && victimFaction != ownFaction && ownFaction->crimeValues.assaultCrimeGold > 0) {
                         if (responder->IsGuard()) {

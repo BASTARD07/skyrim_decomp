@@ -1,7 +1,6 @@
 // Source exposure: mixed (the pinned image listing; the image's run-time type information; sibling sources; CrashLogger PDB names; community declarations; merged neighbour units).
 // Code origin: MovementPathManagerAgentAvoidBox::Update is adapted from the cited sibling body, corrected to the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// SPDX-License-Identifier: GPL-3.0-or-later (powerof3/CommonLibSSE declarations; full text: licenses/CommonLibSSE-GPL-3.0.txt)
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_008e0000_o2.cpp:22380 resembles NiPoint3::operator= (found by the origin check after drafting; not opened; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed include/NiPoint3.h:54 resembles NiPoint3::operator= (found by the origin check after drafting; not opened; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_142540000_b_f4.cpp:254 resembles MovementAvoidBoxResultSignal::GetResult (read before drafting; the body follows the other cited file; CC0-1.0)
@@ -16,13 +15,13 @@
 // NiPoint3::GetPolarAngle: GUESS(low); as in the merged NiPoint3_edbdc0.h
 // BSPathingLocation, BSPathingLocation::location, BSPathingLocation::navMeshInfo, BSPathingLocation::navMeshInfoArray, BSPathingLocation::pathingCell, BSPathingLocation::triangle, BSPathingLocation::flags, BSPathingLocation::clientData, BSPathingLocation::GetPathingCell, BSNavmeshInfo, BSPathingNode, BSPathingCell::QAttached: CRASHLOGGER_PDB(59818@2026.10.24); as in the merged BSPathingLocation.h
 // IMovementQueryPathFollowing::FindPointOnPath: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
-// a_location: COMMUNITY(powerof3/CommonLibSSE@654e55f, GPL-3.0)
+// MovementAvoidBoxQuery::heightOffset: GUESS(low); the Fallout 4 sibling declares fHeightOffset at this place in src/f4staging/f4blk_142530000_1_f4_mbstarrayheap-bstarray.cpp
 // BSPathingLocation::Function11b6bf0, Pathing::Function11bcfb0, Function_120ff20, a_heightOut, a_speed, a_deceleration, a_time, a_distance, a_point, a_other: GUESS(low); the function names as in merged units
 // IMovementMessageInterface::SendMessage, IMovementControllerRegisterInterface::GetInterface, a_message, a_name, MovementMessageDoor::door, MovementMessage::operator new, a_size: GUESS(low); as in the merged MovementAgentPathFollowerStandard_11d1e20.h
 // MovementAgent::movementState: CRASHLOGGER_PDB(59818@2026.10.24); as in the merged MovementAgentPathFollowerStandard_11d0ee0.h
 // MovementPathManagerAgentAvoidBox::id, MovementPathManagerAgentAvoidBox::registerInterface, MovementPathManagerAgentAvoidBox::state, MovementPathManagerAgentAvoidBox::normalizedDeceleration, MovementPathManagerAgentAvoidBox::query, MovementPathManagerAgentAvoidBox::resultSignal, MovementPathManagerAgentAvoidBox::lock, MovementPathManagerAgentAvoidBox::lastDoor, MovementPathManagerAgentAvoidBox::lockData, MovementPathManagerAgentAvoidBox::canOpenDoors: GUESS(low)
-// MovementAvoidBoxQuery::location, MovementAvoidBoxQuery::width, MovementAvoidBoxQuery::length, MovementAvoidBoxQuery::heading, MovementAvoidBoxResult::kNone, MovementAvoidBoxResult::kClear, MovementAvoidBoxResult::result, MovementAvoidBoxResult::door, MovementAvoidBoxResultSignal::kTaken, MovementAvoidBoxResultSignal::kEmpty, MovementAvoidBoxResultSignal::kReady, MovementAvoidBoxResultSignal::result, MovementAvoidBoxResultSignal::state, SkipJumpNode::distance, SkipJumpNode::location, SkipJumpNode::tangent, SkipJumpNode::done, IsTeleportDoorOnPath::door, IsTeleportDoorOnPath::found: GUESS(low)
-// a_door, a_node, a_visitor, a_retPoint, a_retTangent, a_retStoppingPoint, a_retDistance, a_angles, a_acceleration, a_out, a_id, a_query, a_signal, a_tangent, a_updateData, ready: GUESS(low)
+// MovementAvoidBoxQuery::location, MovementAvoidBoxQuery::width, MovementAvoidBoxQuery::heading, MovementAvoidBoxResult::kNone, MovementAvoidBoxResult::kClear, MovementAvoidBoxResult::result, MovementAvoidBoxResult::door, MovementAvoidBoxResultSignal::kTaken, MovementAvoidBoxResultSignal::kEmpty, MovementAvoidBoxResultSignal::kReady, MovementAvoidBoxResultSignal::result, MovementAvoidBoxResultSignal::state, SkipJumpNode::distance, SkipJumpNode::location, SkipJumpNode::tangent, SkipJumpNode::done, IsTeleportDoorOnPath::door, IsTeleportDoorOnPath::found: GUESS(low)
+// a_location, a_door, a_node, a_visitor, a_retPoint, a_retTangent, a_retStoppingPoint, a_retDistance, a_angles, a_acceleration, a_out, a_id, a_query, a_signal, a_tangent, a_updateData, ready: GUESS(low)
 // BSPathingCell::Slot01, BSPathingCell::Slot02, BSPathingCell::Slot03, BSPathingCell::Slot04, BSPathingCell::Slot05, BSPathingCell::Slot06, BSPathingCell::Slot07, BSPathingDoor::Slot01, BSPathingDoor::Slot02, BSPathingDoor::Slot03, BSPathingDoor::Slot04, BSPathingDoor::Slot05, BSPathingDoor::Slot0A, BSPathingDoor::Slot0B, BSPathingDoor::Slot0C, BSPathingDoor::Slot0D, BSPathingDoor::Slot0E, BSPathingLockData::Slot01, BSPathingLockData::Slot02, IMovementMessageInterface::Slot01, IMovementControllerRegisterInterface::Slot01, IMovementControllerRegisterInterface::Slot02, IMovementQueryPathFollowing::Slot01, IMovementQueryPathFollowing::Slot02, IMovementQueryPathFollowing::Slot03, IMovementQueryPathFollowing::Slot04, IMovementQueryPathFollowing::Slot06, IMovementQueryPathFollowing::Slot07, IMovementQueryPathFollowing::Slot08, IMovementQueryPathFollowing::Slot09, IMovementQueryPathFollowing::Slot0A, IMovementQueryPathFollowing::Slot0B, IMovementQueryPathFollowing::Slot0D, IMovementQueryPathFollowing::Slot0E, IMovementQueryPathFollowing::Slot0F, IMovementQueryPathFollowing::Slot10, IMovementQueryPathFollowing::Slot12, IMovementState::Slot01, IMovementState::Slot06, IMovementState::Slot07, IMovementState::Slot08: GUESS(low); virtual functions not used here
 // g_zeroPoint331c458, g_pathing31ec8d8, g_avoidBoxManager3230010, g_bAvoidBoxTriggersFailure20d49f0, g_messageInterfaceName3350a40, g_pathFollowingName3350950: GUESS(low); the setting has its name from the image
 // kSmallestDeceleration, speed, deceleration, timeToStop, distanceToStop, nextStep, path, currentLocation, cell, angles, endOfPath, distanceToEnd, stoppingPoint, tangent, skipJumps, center, height, found, clear, otherSide, messages, message, doorOnPath: GUESS(low); in the .cpp
@@ -261,10 +260,10 @@ extern Pathing* g_pathing31ec8d8;  // rva: 0x31ec8d8
 class MovementAvoidBoxQuery
 {
 public:
-    BSPathingLocation location;  // 00
-    float             width;     // 30
-    float             length;    // 34
-    float             heading;   // 38
+    BSPathingLocation location;      // 00
+    float             width;         // 30
+    float             heightOffset;  // 34
+    float             heading;       // 38
 };
 static_assert(sizeof(MovementAvoidBoxQuery) == 0x40, "MovementAvoidBoxQuery size");
 

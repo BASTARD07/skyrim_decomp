@@ -15,7 +15,7 @@ bool CombatMagicCasterDisarm::CheckShouldEquip(CombatController* a_controller, C
     if (!a_controller->IsFleeing() && a_controller->blackboard->GetValue(g_disarmTimerKey3254a30).IsElapsed()) {
         const CombatActorLock target(GetDeliveryTarget(a_controller, a_item));
         if (target.actor && Function68b6b0(target.actor)) {
-            // Only keeps the attacker alive while the two checks below work with it.
+            // Keeps the attacker alive for the checks below; CheckTargetValid (merged CombatMagicCaster_833780.cpp) asks the controller for it again.
             const CombatActorLock attacker(a_controller->GetAttacker());
             if (CheckCost(a_controller, a_item) && CheckTargetValid(a_controller, target.actor, a_item)) {
                 const float range = CombatUtilities::CalculateItemMaxRange(target.actor, target.actor->GetWeapon(false), nullptr);

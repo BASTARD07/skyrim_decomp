@@ -34,6 +34,7 @@ void BGSSaveLoadManager::GenerateSaveFileName(char* a_saveFileName, SaveCategory
 {
     UpdateCurrentPlayerID();
 
+    // NOTE: original has no check that an entry was found.
     const SaveEntry* entry = Function629e70(currentPlayerID);
     const char* playerName = g_player3230778->GetReferenceName();
 

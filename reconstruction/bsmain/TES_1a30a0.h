@@ -340,7 +340,7 @@ inline std::int32_t FloatToIntFloor(float a_value)
     return static_cast<std::int32_t>(a_value - whole >= 0.0f ? whole : whole - 1.0f);
 }
 
-// The whole coordinates of a position. On the border of a cell a number above the position counts to the cell before.
+// The whole coordinates of a position. On the border of a cell a number above the position counts to the cell before, as in the recorded body 0x1a5760 (merged bsmain/TES_1a4170.cpp).
 inline void FloorPosition(const NiPoint3& a_position, std::int32_t& a_x, std::int32_t& a_y)
 {
     a_x = FloatToIntFloor(a_position.x);

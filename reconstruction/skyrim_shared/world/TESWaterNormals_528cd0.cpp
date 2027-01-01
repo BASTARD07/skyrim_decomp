@@ -44,7 +44,7 @@ void TESWaterNormals::Update()
         if (water->Function307010() && water->Function3070b0(3)) {
             RequestTexture(water->GetNoisePathBySlot(3), noiseLayer3, false, false, 3, 0, false);
         }
-        // NOTE: original: the first texture is set for every kind of water, and once more with the second and the third; it may have been loaded in between.
+        // NOTE: original: the first texture is set for every kind of water, and once more with the second and the third; it may have been loaded in between. The cited sibling body sets each texture once.
         if (noiseLayer0.IsLoaded() && noiseLayer0.GetTexture()) {
             waterMaterial->normalTexture1 = noiseLayer0.GetTexture();
         } else {

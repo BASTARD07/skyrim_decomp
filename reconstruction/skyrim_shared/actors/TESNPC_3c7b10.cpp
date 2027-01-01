@@ -85,6 +85,7 @@ void TESNPC::LoadGame(BGSLoadFormBuffer* a_buf)
             }
         }
         if (newHeadParts._size != 0) {
+            // NOTE: original: the array is sized by a count of one byte but filled by the full count; more than 255 parts do not fit.
             numHeadParts = static_cast<std::uint8_t>(newHeadParts._size);
             headParts = new BGSHeadPart*[numHeadParts];
             for (std::uint32_t i = 0; i < newHeadParts._size; ++i) {

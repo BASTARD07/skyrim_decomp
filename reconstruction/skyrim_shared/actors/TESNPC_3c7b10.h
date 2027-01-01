@@ -12,7 +12,6 @@
 // BGSLoadGameBuffer, BGSLoadFormData, BGSLoadFormBuffer, MenuOpenCloseEvent: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); bases, order and sizes only
 // buffer, bufferPosition, formID, size, uncompressedSize, form, changeFlags, oldChangeFlags, flags, LoadDataEndian, ACTOR_BASE_DATA, ACTOR_BASE_DATA::Flag, actorBaseFlags, kFemale, actorData, IsFemale, BGSListForm, PerkRankData, perks, perkCount, aiData, aiPackages, spectatorOverRidePackList, observeCorpseOverRidePackList, guardWarnOverRidePackList, enterCombatOverRidePackList, BGSLoadGameBuffer::unk1C, ::unk20: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // heap, bufferSize: GUESS(low)
-// DecalData, decalData: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // BGSColorForm, BGSTextureSet, BGSHeadPart, BGSOutfit, TESClass: STANDIN EXE_RTTI; empty views, only the class is needed for the cast; the bases after the first are left out
 // TESNPC, TESActorBase, TESActorBaseData, TESSpellList, TESAIForm, BGSSkinForm, BGSAttackDataForm, BGSPerkRankArray, TESRaceForm, BGSOverridePackCollection, TESRace, BGSBipedObjectForm: STANDIN EXE_RTTI; partial views with their full base lists
 // attackDataMap, BGSAttackDataMap, TESActorBaseData::SetActorBaseFlag: CRASHLOGGER_PDB(59818@2026.10.24)
@@ -42,21 +41,15 @@
 class BGSAttackDataMap;
 class BGSListForm;
 class MenuOpenCloseEvent;
-struct DecalData;
 struct PerkRankData;
 
 class BGSColorForm : public TESForm
 {
 };
 
-// Partial view: the bases after the first one and the textures are left out.
 class BGSTextureSet : public TESBoundObject
 {
-public:
-    std::uint64_t unk30[18];  // 30
-    DecalData*    decalData;  // C0
 };
-static_assert(offsetof(BGSTextureSet, decalData) == 0xC0, "BGSTextureSet::decalData offset");
 
 class BGSHeadPart : public TESForm
 {
@@ -455,7 +448,7 @@ bool Reserve(BSTArray<T, BSScrapArrayAllocator>& a_array, std::uint32_t a_count)
     return a_array.QAllocSize() == 0 ? Allocate_ce1010(&a_array, a_count, sizeof(T)) : Reallocate_ce10a0(&a_array, a_count, a_array._size, 0, 0, sizeof(T));
 }
 
-// Changes the number of head parts, new ones are left as they are; false when there is no memory.
+// Changes the number of head parts, new ones are left as they are; false when there is no memory. The shared array leaves this body to its users, one per element type.
 template <>
 inline bool BSTArray<BGSHeadPart*, BSScrapArrayAllocator>::SetSize(std::uint32_t a_newSize)
 {

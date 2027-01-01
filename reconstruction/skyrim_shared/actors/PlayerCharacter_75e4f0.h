@@ -22,6 +22,7 @@
 #include <intrin.h>
 
 #include "bscore/BSSpinLock.h"
+#include "bscore/BSTArray_ce0a20.h"
 #include "bscore/BSTEventSink.h"
 #include "bsmain/Setting_116fda0.h"
 #include "gamebryo/nianimation/IAnimationGraphManagerHolder_194880.h"

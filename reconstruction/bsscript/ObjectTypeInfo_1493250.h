@@ -38,7 +38,8 @@ namespace BSScript
     class ObjectTypeInfo;
 }
 
-// The last holder deletes the class description; the image has this one as a function of its own.
+// The last holder deletes the class description.
+// noinline: own body at 0xa13500, compared by the merged unit unmapped/support/Obja13500.cpp; the image calls it out of line
 template <>
 void BSTSmartPointer<BSScript::ObjectTypeInfo>::TryRelease(BSScript::ObjectTypeInfo* a_object);  // callee at 0xa13500
 
@@ -120,6 +121,7 @@ namespace BSScript
             {
             }
 
+            // No operator delete of its own: the global one gives the memory back to the same allocator (merged bscore/MemoryManager_10ba70.cpp).
             static void* operator new(std::size_t a_size) { return MemoryManager::Instance().Allocate(a_size, 0, false); }
 
             UnlinkedNativeFunction*    next;  // 00

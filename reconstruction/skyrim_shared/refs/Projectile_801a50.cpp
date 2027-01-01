@@ -1,6 +1,7 @@
 // Source exposure: mixed (the public Fallout 4 sibling decompilation; community declarations; merged units; the pinned image listing).
 // Code origin: adapted from the cited sibling body and checked against the pinned image listing.
-// SPDX-License-Identifier: CC0-1.0
+// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
+// SPDX-License-Identifier: GPL-3.0-or-later (powerof3/CommonLibSSE declarations; full text: licenses/CommonLibSSE-GPL-3.0.txt)
 // Recipe: reconstruction/recipes/o2-fpfast-root-includes.json
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140fd0000_5_f2.cpp:474
 // 0x801a50 Projectile::SpawnCollisionEffects
@@ -9,7 +10,7 @@
 // impactSet, sourceID, cameraDiff, surfaceType, actorCause, causeHandle, causeActor, causeRefHandle, cause, hitRef, process, skip, frameTime, projectileID, model, effectVector, particleRotation, soundData, debugData, spawnData, kSkipSounds, kSkipDecals, kSlow, kVerySlow, kSlowLevelShift: GUESS(low)
 #include "Projectile_801a50.h"
 
-// Tells an actor nearby of the impact, then shows and plays what the surface gives for it, once for each projectile.
+// Gives the actor who caused the shot a detection event at the impact, then shows and plays what the surface gives for it, once for each projectile.
 void Projectile::SpawnCollisionEffects(TESObjectREFR* apCollidee, const NiPoint3& arContactPoint, const NiPoint3& arContactNormal, std::uint32_t aeMaterial, bool abRotateToProjectileDirection)
 {
     // What is left out because the impact is far away.

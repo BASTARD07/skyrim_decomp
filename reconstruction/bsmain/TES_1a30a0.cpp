@@ -12,6 +12,7 @@
 void TES::LeaveInterior(const NiPoint3& a_position)
 {
     Function14ebf00(false);
+    // NOTE: original: the physics world is not tested here, further down it is.
     (*g_exteriorHavokWorld21a0598)->unkC701 = true;
 
     TESObjectCELL* cell = interiorCell;

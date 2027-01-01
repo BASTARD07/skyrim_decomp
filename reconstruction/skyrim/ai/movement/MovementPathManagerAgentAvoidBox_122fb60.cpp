@@ -31,8 +31,9 @@ MovementPathManagerAgentAvoidBox::AGENT_RESULT MovementPathManagerAgentAvoidBox:
                     Function_120ff20(speed, deceleration, timeToStop, distanceToStop);
                 }
 
+                // Four fifths of half the mover's width, and a quarter of its height.
                 query.width = movementState->DoGetMovementWidth() * 0.5f * 0.8f;
-                query.length = movementState->DoGetMovementHeight() * 0.25f;
+                query.heightOffset = movementState->DoGetMovementHeight() * 0.25f;
                 query.location = currentLocation;
                 NiPoint3 angles;
                 movementState->DoGetEulerAngles(angles);

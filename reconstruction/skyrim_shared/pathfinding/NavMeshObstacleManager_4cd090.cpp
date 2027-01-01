@@ -6,7 +6,7 @@
 // Adapted bodies: none
 #include "NavMeshObstacleManager_4cd090.h"
 
-// Drops the unused extra edge information of every navmesh that background work was done for.
+// Drops the unused extra edge information of the navmesh of each background task.
 void NavMeshObstacleManager_4cd090::Function4cd090()
 {
     const std::uint32_t count = BackgroundTasks.size;

@@ -262,7 +262,7 @@ public:
                 arOrientationVec = normal * (Dot(normal, back) * 2.0f) - back;
                 break;
             }
-        default:
+        default:  // NOTE: original: the same as the first case; the cited sibling body writes both out too
             arOrientationVec = arSurfaceNormal;
             UnitizeVector2b6540(arOrientationVec);
             break;

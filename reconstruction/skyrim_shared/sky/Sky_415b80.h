@@ -7,7 +7,8 @@
 // BSVolumetricLightingRenderData::BSVolumetricLightingRenderData: GUESS(low); the merged bsshader/FreeFunction_15308a0.h has it as a free function, bsshader/VolumetricLightingRenderData_ffb30.h as a constructor
 // Clear, AddWeighted, a_other, a_weight, Function14ebf80: GUESS(low); the last is a member of Obj14ebf80 in the merged unmapped/support/Obj14ebf80.h
 // Data, windDirection, windDirectionRange, volumetricLighting: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// NiColor, operator==, a_rhs, BSStringT, EMPTY, c_str, _data, _size, _capacity, ObjectRefHandle, BSSimpleList: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// BSStringT: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); a template there, here only its form for plain characters
+// NiColor, operator==, a_rhs, EMPTY, c_str, _data, _size, _capacity, ObjectRefHandle, BSSimpleList: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // GetRoot, Init, Update, a_root, a_sky, root, stars, alpha: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // moonNode, shadowNode, moonMesh, shadowMesh, stateTextures, angleFadeStart, angleFadeEnd, angleShadowEarlyFade, speed, zOffset, updateMoonTexture, UpdateStatus, kNotRequired, kWhenCulled, kInitialize: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // GetMoonVisibility, GetMoonShadowVisibility: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0)

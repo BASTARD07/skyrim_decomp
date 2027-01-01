@@ -7,7 +7,7 @@
 // options, dialogueList, texts, index, dialogue, isSameList, it: GUESS(low); local names
 #include "DialogueMenu_92b0d0.h"
 
-// Gives the movie the lines the player can choose from. NOTE: the last argument is only passed on to the movie.
+// Gives the movie the lines the player can choose from. NOTE: a_flag is only passed on to the movie.
 void DialogueMenu::Function92b0d0(bool a_flag)
 {
     g_menuTopicManager31df408->criticalSection.Lock();

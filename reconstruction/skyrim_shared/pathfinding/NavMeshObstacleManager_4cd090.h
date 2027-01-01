@@ -19,11 +19,11 @@ public:
     void CompactExtraEdgeInfo();  // callee at 0x11e75a0
 };
 
-// The work queued for one navmesh. Partial view without members.
+// The background task for one navmesh. Partial view without members.
 class ObstacleTaskData
 {
 public:
-    // Shares the navmesh the work is for; false without one.
+    // Shares the navmesh the task is for; false without one.
     bool GetNavmesh4d6320(BSTSmartPointer<BSNavmesh>& a_navmesh) const;  // callee at 0x4d6320
 };
 

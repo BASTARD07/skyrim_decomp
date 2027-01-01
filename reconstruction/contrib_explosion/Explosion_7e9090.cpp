@@ -1,10 +1,10 @@
 // Source exposure: mixed (the sibling source of the adapted body; community declarations; CrashLogger PDB names; merged units of this project; setting names stored in the executable; the pinned image listing).
-// Code origin: Explosion::CheckInit3D and its inlined parts are adapted from the Fallout 4 sibling named below; layouts, offsets, callees and constants come from the pinned image listing
+// Code origin: Explosion::CheckInit3D and Explosion::GetExplosionArtReady are adapted from the Fallout 4 sibling named below, two helpers from merged units; layouts, offsets, callees and constants come from the pinned image listing
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140fb0000_0_f4.cpp:570
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140fb0000_0_f4.cpp:202 (Explosion::GetExplosionArtReady, with its second test of the model)
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Recipe: reconstruction/recipes/o2-fpfast-root-includes.json
-// Adapted bodies: Explosion::CheckInit3D, Explosion::GetExplosionArtReady, from momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140fb0000_0_f4.cpp (CC0-1.0)
+// Adapted bodies: Explosion::CheckInit3D, Explosion::GetExplosionArtReady, from momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140fb0000_0_f4.cpp (CC0-1.0); Explosion::StartSounds, from the merged unmapped/support/Explosion_7e8440.cpp; SetRandomZRotation, from the merged skyrim_shared/actors/Actor_67a7e0.cpp. GetExplosionInFace and Explosion::AttachLight are drafted from the listing, the sibling gives only their names
 // 0x7e9090 Explosion::CheckInit3D
 // GetExplosionInFace: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // SetRandomZRotation, kExplosionInFaceID, angle, sine, cosine, isInit, root, distance, cameraPosition, power, object, node, fadeNode, cause, causeActor, handle, exploded, process, splashLocation, scale, rotation, playerCell, splashSound, lightForm, base, descriptors, handles, descriptor: GUESS(low)
