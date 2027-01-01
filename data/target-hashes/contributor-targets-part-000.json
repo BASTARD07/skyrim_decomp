@@ -16764,13 +16764,6 @@
       "window": true
     },
     {
-      "rva": 7687088,
-      "size": 548,
-      "extent_source": "local-function-table",
-      "class": "PlayerCharacter",
-      "window": true
-    },
-    {
       "rva": 7691072,
       "size": 207,
       "extent_source": "local-function-table",
@@ -16836,13 +16829,6 @@
     {
       "rva": 7709584,
       "size": 670,
-      "extent_source": "local-function-table",
-      "class": "PlayerCharacter",
-      "window": true
-    },
-    {
-      "rva": 7710304,
-      "size": 546,
       "extent_source": "local-function-table",
       "class": "PlayerCharacter",
       "window": true
@@ -19023,6 +19009,18 @@
     {
       "rva": 8532848,
       "size": 238,
+      "extent_source": "local-function-table",
+      "window": true
+    },
+    {
+      "rva": 8533424,
+      "size": 149,
+      "extent_source": "local-function-table",
+      "window": true
+    },
+    {
+      "rva": 8534944,
+      "size": 327,
       "extent_source": "local-function-table",
       "window": true
     }
