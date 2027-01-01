@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x50fc30",
+  "records": [
+    {
+      "category": "control-flow",
+      "tried": [
+        "Tried a shared spin lock, a point and fixed string pool entry, two queue cursor types and an enclosing success branch."
+      ],
+      "still_differs": "The queue loop keeps different arguments live, yielding distinct nonvolatile saves and an altered return sequence.",
+      "suspected_cause": "The inlined pool claim and linked queue drain may have different local scopes or argument lifetimes in the original.",
+      "best_similarity": 19.93,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

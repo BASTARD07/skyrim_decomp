@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x560370",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "Tried a real destructor, two ways of returning actor references, shared array destructors and typed observer loops."
+      ],
+      "still_differs": "The second version inlines the reference lookup but uses a frame pointer and changes the register assignments for actor cleanup.",
+      "suspected_cause": "Keeping the resolved actor and its retained handle in the same local may change the saved registers across the sized deletes.",
+      "best_similarity": 54.88,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0xe271e0",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "Tried a mesh cache with compact exponent keys and transform keys. Used explicit component copies and a helper to pack the matrix and bounds."
+      ],
+      "still_differs": "The transform key is smaller in code. The compiler grouped adjacent component stores in both versions. Cleanup uses a different set of saved locals.",
+      "suspected_cause": "The original key builder may read separate transform objects. Packing contiguous arrays let the compiler combine accesses even in the helper.",
+      "best_similarity": 53.63,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

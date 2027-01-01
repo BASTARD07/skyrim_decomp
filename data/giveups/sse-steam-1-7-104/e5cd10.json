@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0xe5cd10",
+  "records": [
+    {
+      "category": "control-flow",
+      "tried": [
+        "Used GHash and the shared stream. Initialized the child list explicitly and transferred each entry to GPtr after reading it."
+      ],
+      "still_differs": "The size and all but two terms in the table key calculation agreed. Taking ownership before the read also changed the first loop.",
+      "suspected_cause": "The order of the terms is also reversed in the versioned table reader. A shared key or compiler difference is more likely than a tree layout issue.",
+      "best_similarity": 97.43,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}
