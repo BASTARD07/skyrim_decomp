@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x113af50",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "Tried bundled bounds, vector arrays, explicit corner iteration and a range loop with a derived axis."
+      ],
+      "still_differs": "Iterating lower corners recovered the frame pointer but still kept the bundle and limit in different places.",
+      "suspected_cause": "The original coordinate loop likely derived its addressing from a different stack array.",
+      "best_similarity": 57.55,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

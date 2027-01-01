@@ -4,10 +4,13 @@
 // hkAabbTree, hkAabbTreeData::hkAabbTreeAabb, hkAabbTreeData::hkAabbTreeAabb16: EXE_RTTI; class names as the image's type descriptors give them
 // hkAabbTree::Node, NodeManager, m_max, m_min, m_volume, m_rootNode, m_rootIdx, m_numLeaves, m_nodeManager, m_nodes, m_freeList: CRASHLOGGER_PDB(59818@2026.10.24)
 // RemoveLeaf, UnlinkLeaf, Release, kLeafFlag, kNoNode, value, children, parentAndFlag, next, a_leaf, a_freedNode, a_node, unk08: GUESS(low) STANDIN
+// LookupIndex, GetLeaf, GetNode, GetParent, SetNext, SameBounds, a_index, a_next, a_current, a_merged: GUESS(low) STANDIN; node lookups, successor walk and bounds comparison.
+// nodes, leaf, parentId, parent, grandId, grand, first, second, left, right, both, sibling, siblingId, result, side, merged, ancestor, i: GUESS(low); names for the unlink operation.
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
+#include <type_traits>
 
 #include "hkArray.h"
 #include "hkVector4.h"
@@ -54,6 +57,31 @@ public:
     class NodeManager
     {
     public:
+        using LookupIndex = typename std::conditional<sizeof(Index) == 2, std::uint16_t, std::int32_t>::type;
+
+        // noinline: separate initial lookup at 0x1135e20 and 0x1135e40.
+        __declspec(noinline) Node* GetLeaf(Index a_index) { return &m_nodes._data[a_index]; }
+
+        // noinline: the link walks call the separate lookups at 0x1135e30 and 0x1135e50.
+        __declspec(noinline) Node* GetNode(LookupIndex a_index) { return &m_nodes._data[a_index]; }
+
+        // The root has no parent.
+        Node* GetParent(Index a_index) { return a_index != kNoNode ? GetNode(a_index) : nullptr; }
+
+        // The rightmost path in a subtree shares its successor.
+        // __forceinline: both UnlinkLeaf specializations walk the right spine in place
+        // for the preceding subtree and again for the promoted sibling.
+        __forceinline void SetNext(Node* a_node, Index a_next)
+        {
+            for (;;) {
+                a_node->next = a_next;
+                if (a_node->parentAndFlag & kLeafFlag) {
+                    break;
+                }
+                a_node = GetNode(a_node->children[1]);
+            }
+        }
+
         void Release(Index a_node);  // callees at 0x1135940, 0x1135950, 0x1135960 and 0x1135970
 
         hkArray<Node>  m_nodes;     // 00
@@ -65,8 +93,19 @@ public:
     // Takes a leaf out of the tree and frees its node.
     void RemoveLeaf(Index a_leaf);
 
+    // Test whether refitting this box can affect its parent.
+    static bool SameBounds(const Aabb& a_current, const Aabb& a_merged)
+    {
+        for (int i = 0; i < 3; ++i) {
+            if (a_current.m_min[i] != a_merged.m_min[i] || a_current.m_max[i] != a_merged.m_max[i]) {
+                return false;
+            }
+        }
+        return true;
+    }
+
     // Joins the leaf's sibling to its grandparent; reports the parent, which is no longer needed.
-    void UnlinkLeaf(Index a_leaf, Index* a_freedNode);  // callees at 0x1137390, 0x1137660, 0x1137920 and 0x1137b60
+    Node* UnlinkLeaf(Index a_leaf, Index* a_freedNode);  // callees at 0x1137390, 0x1137660, 0x1137920 and 0x1137b60
 
     std::uint64_t unk08;          // 08
     Node*         m_rootNode;     // 10

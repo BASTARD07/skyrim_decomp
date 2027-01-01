@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x13e6db0",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "Tried a typed path vector, shared text ordering, indexed and predicate searches, and the stack cookie recipe."
+      ],
+      "still_differs": "The inner name search and cleanup align, but the outer traversal loads the child count again and combines the storage paths.",
+      "suspected_cause": "The child range and index accessor likely preserve separate heap and inline expressions in the original loop.",
+      "best_similarity": 66.43,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x1396e50",
+  "records": [
+    {
+      "category": "control-flow",
+      "tried": [
+        "Tried direct dispatch, a by-value submission helper, a standard loop and a range over all but the last listener."
+      ],
+      "still_differs": "The range loop reproduces callback cleanup but computes its limit differently and uses a different last-clone slot.",
+      "suspected_cause": "An inline listener range may derive its length from a pointer pair and share the clone lifetime across both paths.",
+      "best_similarity": 61.84,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x12ccd50",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "Tried implicit JSON reader input, a counted temporary string, an explicit allocator and an iterator range."
+      ],
+      "still_differs": "The reader and item lookups have the expected shape, but the input string assignment remains an external call.",
+      "suspected_cause": "The standard string assignment appears to have inlined under a different instantiation or optimization context.",
+      "best_similarity": 42.81,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

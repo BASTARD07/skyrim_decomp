@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x1139c30",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "Tried upper corner first, earlier fraction initialization, a world-space corner helper and reversed slab distance order."
+      ],
+      "still_differs": "The vector saves and fraction load have different order even at the same function size.",
+      "suspected_cause": "The lifetime of the lower corner may interact with the live fraction during traversal.",
+      "best_similarity": 86.05,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}
