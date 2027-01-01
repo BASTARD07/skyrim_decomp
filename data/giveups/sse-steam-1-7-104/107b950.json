@@ -18,6 +18,22 @@
       "best_code": {
         "kind": "none"
       }
+    },
+    {
+      "category": "register-schedule",
+      "tried": [
+        "Tried a shared matrix converter with explicit lanes, an aligned position array, and a vector factory."
+      ],
+      "still_differs": "Best 260/285. Clearing the last lane first removed the scratch store. The quaternion components also load in a different order.",
+      "suspected_cause": "The compiler promotes the position temporary and forwards the zero lane directly.",
+      "best_similarity": 91.23,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
     }
   ]
 }

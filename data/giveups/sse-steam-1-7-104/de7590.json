@@ -18,6 +18,22 @@
       "best_code": {
         "kind": "none"
       }
+    },
+    {
+      "category": "control-flow",
+      "tried": [
+        "Matched the real virtual destructor to shared hash and string members. Tried indexed and pointer-based reverse list cleanup."
+      ],
+      "still_differs": "Reverse list cleanup sets up its iterator differently and the table clearing loop exchanges address registers.",
+      "suspected_cause": "The original probably has a shared array destruction routine with its own cursor type.",
+      "best_similarity": 77.92,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
     }
   ]
 }

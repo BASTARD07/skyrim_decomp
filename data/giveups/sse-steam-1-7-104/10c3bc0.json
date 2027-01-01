@@ -18,6 +18,22 @@
       "best_code": {
         "kind": "none"
       }
+    },
+    {
+      "category": "register-schedule",
+      "tried": [
+        "Used the merged box setter, a median axis over widths and two bounds on the amount transferred to the radius."
+      ],
+      "still_differs": "Best 217/231. Scalar and vector minima left the first two shuffles in opposite registers or in the opposite order.",
+      "suspected_cause": "Computing the smallest extent before halving it fixes the frame. Operand evaluation still changes which lane the minimum consumes first.",
+      "best_similarity": 93.94,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
     }
   ]
 }

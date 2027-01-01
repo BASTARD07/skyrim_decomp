@@ -18,6 +18,22 @@
       "best_code": {
         "kind": "none"
       }
+    },
+    {
+      "category": "register-schedule",
+      "tried": [
+        "Tried a shared basis rotation with explicit triangle edges, three-lane sums and a separate reciprocal length estimate."
+      ],
+      "still_differs": "The cross product does not stay in a saved vector register and the Newton step starts later. The frame is smaller by one vector.",
+      "suspected_cause": "The inlined math helpers shorten the live range of the scale factor and change register pressure.",
+      "best_similarity": 37.0,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
     }
   ]
 }

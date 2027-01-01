@@ -18,6 +18,22 @@
       "best_code": {
         "kind": "none"
       }
+    },
+    {
+      "category": "control-flow",
+      "tried": [
+        "Compared a guarded particle request with an inline model release, an explicit success flag and a separate queue selector."
+      ],
+      "still_differs": "The release loop branches directly on the compare result and schedules the queue index differently.",
+      "suspected_cause": "The state exchange and queue selection may belong to separate manager methods with different argument widths.",
+      "best_similarity": 90.23,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
     }
   ]
 }

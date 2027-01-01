@@ -18,6 +18,22 @@
       "best_code": {
         "kind": "none"
       }
+    },
+    {
+      "category": "register-schedule",
+      "tried": [
+        "Tested a typed rectangle with the shared script result wrapper, direct document access and two widths for the index."
+      ],
+      "still_differs": "Only the order of the argument setup and rectangle zeroing before the text query differs.",
+      "suspected_cause": "A small inline wrapper around the document query might change how the compiler schedules the zero store.",
+      "best_similarity": 95.86,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
     }
   ]
 }
