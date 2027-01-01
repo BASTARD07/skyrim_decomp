@@ -8,8 +8,8 @@
 
 // Enters the critical section at the start of the queue and gives its data. The room for a local copy is not
 // used. Also compared as hkJobQueue::lockQueue in hkJobQueue_bf9f60.cpp.
-// noinline: own body at 0xbf9f60; the image calls it from ReserveForType. The body stands here because the caller's last call is compiled
-// differently when the function is only declared.
+// The body stands here because the caller's last call is compiled differently when the function is only declared.
+// noinline: own body at 0xbf9f60; the image calls it from ReserveForType.
 __declspec(noinline) inline QueueData_bf9b90* JobQueue_bf9120::LockData(QueueData_bf9b90*)
 {
     EnterCriticalSection(this);
