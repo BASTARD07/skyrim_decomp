@@ -13,7 +13,7 @@
 // NiPoint3::GetPolarAngle: GUESS(low); as in the merged NiPoint3_edbdc0.h
 // BSPathingLocation, BSPathingLocation::location, BSPathingLocation::navMeshInfo, BSPathingLocation::navMeshInfoArray, BSPathingLocation::pathingCell, BSPathingLocation::triangle, BSPathingLocation::flags, BSPathingLocation::clientData, BSPathingLocation::GetPathingCell, BSNavmeshInfo, BSPathingNode, BSPathingCell::QAttached: CRASHLOGGER_PDB(59818@2026.10.24); as in the merged BSPathingLocation.h
 // IMovementQueryPathFollowing::FindPointOnPath: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
-// MovementAvoidBoxQuery::heightOffset: GUESS(low); the Fallout 4 sibling declares fHeightOffset at this place in src/f4staging/f4blk_142530000_1_f4_mbstarrayheap-bstarray.cpp
+// MovementAvoidBoxQuery::heightOffset: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); the sibling declares fHeightOffset at this place in src/f4staging/f4blk_142530000_1_f4_mbstarrayheap-bstarray.cpp
 // BSPathingLocation::Function11b6bf0, Pathing::Function11bcfb0, Function_120ff20, a_heightOut, a_speed, a_deceleration, a_time, a_distance, a_point, a_other: GUESS(low); the function names as in merged units
 // IMovementMessageInterface::SendMessage, IMovementControllerRegisterInterface::GetInterface, a_message, a_name, MovementMessageDoor::door, MovementMessage::operator new, a_size: GUESS(low); as in the merged MovementAgentPathFollowerStandard_11d1e20.h
 // MovementAgent::movementState: CRASHLOGGER_PDB(59818@2026.10.24); as in the merged MovementAgentPathFollowerStandard_11d0ee0.h

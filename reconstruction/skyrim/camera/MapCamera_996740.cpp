@@ -7,11 +7,14 @@
 // context, model, rotation, data, state, transition: GUESS(low); local names
 #include "MapCamera_996740.h"
 
+// The memory context for the changes of the map camera.
+constexpr std::uint32_t kMapMemoryContext = 0x46;
+
 // Puts the camera on its node, hides the player's first-person model, tilts the node by the pitch of the world's map and
 // starts the blend to the current map state. The blend is instant when the player is indoors.
 void MapCamera::Unk_03(NiNode* a_root, const NiPoint3& a_position)
 {
-    AutoMemContext context(0x46);
+    AutoMemContext context(kMapMemoryContext);
     cameraRoot = a_root;
     if (cameraRoot && worldSpace) {
         if (g_player3230778) {

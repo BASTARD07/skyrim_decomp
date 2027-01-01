@@ -12,7 +12,7 @@
 // ImpactData: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); nested in Projectile there
 // CrashLogger names 0x7fb3b0 Projectile::ReadFromSaveGame; it is slot 0F of the virtual table, which NG names LoadGame.
 // sTargetWorldObjectCount, sTargetWorldObjectIndex: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
-// blinkTimer, processed: GUESS(low); fBlinkTimer and bProcessed in the cited Fallout 4 bodies
+// blinkTimer, processed: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); fBlinkTimer and bProcessed there
 // followOffset, inventoryEntry: GUESS(low); as in the merged skyrim_shared/refs/Projectile_7f8a50.h
 // desiredTargetLoc, negativeVelocity, collidee, colObj, material, damageRootNodeType, collidedLayer, damageRootNode, impactResult, objectReference, angle, location, data, parentCell, loadedData, extraList, refScale, modelState, preDestroyed, object, extraLists, countDelta, refCount, IncRefCount, DecRefCount, NiAVObject, NiNode, TESObjectCELL, bhkCollisionObject, bhkSimpleShapePhantom, BSLight, EffectSetting, QueuedFile, BSAnimationGraphEvent, LOADED_REF_DATA, ObjectRefHandle: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // InventoryEntryData::LoadGame, a_owner, a_buffer: GUESS(low); as in the merged skyrim_shared/inventory/InventoryEntryData_22a610.h

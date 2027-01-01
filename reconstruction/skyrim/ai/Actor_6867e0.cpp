@@ -1,4 +1,4 @@
-// Source exposure: mixed (the pinned image listing; the New Vegas sibling decompilation; names from CommonLibSSE-NG, labelled in the header; the sources of the included header).
+// Source exposure: mixed (the pinned image listing; the New Vegas and Fallout 4 sibling decompilations; CommonLibSSE-NG names; CrashLogger PDB names; the executable's run-time type information, labelled in the header; the sources of the included header).
 // Code origin: reconstruction from the pinned image listing; the outline follows the New Vegas decompilation, its first tests and last branch are adapted from there
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e src/fallout/ai/actor.cpp:21393
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)

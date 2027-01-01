@@ -18,7 +18,7 @@
 // Actor, Character, TESObjectREFR: EXE_RTTI STANDIN; partial views, with the bases that the run-time type information gives
 // OBJ_REFR: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // BSAnimationGraphEvent, BSTransformDeltaEvent, LOADED_REF_DATA, TESObjectCELL, bhkCharacterMoveFinishEvent, angle, data, loadedData, location, objectReference, parentCell: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// unk70: GUESS(low)
+// unk70, kMapMemoryContext: GUESS(low)
 // ActorState, ActorValueOwner, BSHandleRefObject, BSTEventSink, IAnimationGraphManagerHolder, IPostAnimationChannelUpdateFunctor, MagicTarget, TESBoundObject, TESForm: from the included headers, labelled there
 #pragma once
 

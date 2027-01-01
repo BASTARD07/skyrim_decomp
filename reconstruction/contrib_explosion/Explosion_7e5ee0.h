@@ -20,7 +20,7 @@
 // Actor::Function6cb8b0, HitData::Init, kActionDestroyObject, hitSource, powerAttack, sneakAttack, bashAttack, hitBlocked: GUESS(low); spelled as merged units declare them
 // Length, KnockDown, GetKnockDown, kKnockDownNever, kKnockDownAlways, kKnockDownByFormula, kKnockDownOthers, dataFlags, TestFormFlag, TestFlag, ObjectRefPtr, ActorPtr, holder, event: GUESS(low)
 // Explosion::CheckInit3D, Explosion::Init3D, Explosion::GetExplosionArtReady: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
-// Explosion::StartSounds, Explosion::AttachLight, Explosion::GetFlag: GUESS(low); spelled as the sibling body of Explosion_7e9090.cpp calls them, the first is also the name of the merged unmapped/support/Explosion_7e8440.h
+// Explosion::StartSounds, Explosion::AttachLight, Explosion::GetFlag: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); spelled as the sibling body of Explosion_7e9090.cpp calls them, the first is also the name of the merged unmapped/support/Explosion_7e8440.h
 // AIProcess::SetActorsDetectionEvent: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // Explosion::GetBaseExplosion, ExplosionModel::IsLoaded: GUESS(low)
 // TESObjectREFR::parentCell, TESObjectREFR::InitHavok, TESObjectREFR::Load3D, BGSSoundDescriptorForm, TESObjectCELL, TESObjectLIGH, a_backgroundLoading: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)

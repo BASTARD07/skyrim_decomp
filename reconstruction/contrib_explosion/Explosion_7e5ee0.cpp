@@ -6,7 +6,8 @@
 // Adapted bodies: Explosion::ProcessTargets and TESObjectREFR_Events::SendHit, from momusdigital/f4_decomp@ac7151ed src/f4global/f4g_140fad9b0.cpp (CC0-1.0)
 // 0x7e5ee0 Explosion::ProcessTargets
 // distance, target, node, cause, update, holder, event, object, push, process: GUESS(low)
-// targetRef, power, strength, actor, isPlayer, imageSpace, causeActor, causeRef, sourceID, damage, hitData, owner, enchantment, caster: GUESS(low); after the locals of the sibling body, which have type prefixes
+// targetRef, power, strength, actor, isPlayer, imageSpace, sourceID, damage, caster: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); the locals of the sibling body, which have type prefixes there
+// causeActor, causeRef, hitData, owner, enchantment: GUESS(low)
 #include "Explosion_7e5ee0.h"
 
 // Lets the explosion act on every reference it reaches: the screen effect, the hit, the enchantment and the push.

@@ -55,8 +55,8 @@ namespace
     }
 }
 
-// Writes the waiting messages, the state and the parts of the controller. An actor whose animation data is not saved
-// leaves out its idle messages.
+// Writes the waiting messages, the state and the parts of the controller. Without an actor, or when the
+// animation data of the actor is not saved, the idle messages are left out.
 void MovementControllerNPC::SaveGame(BGSSaveFormBuffer* a_buffer)
 {
     PathingStreamSaveGame stream(a_buffer);

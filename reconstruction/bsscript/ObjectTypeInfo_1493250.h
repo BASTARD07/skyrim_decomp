@@ -16,7 +16,8 @@
 // NamedStateInfo, NamedStateInfo::Func, GetFuncIter, memberFunctionCount, memberFunctionOffset, GetUserFlagIter, GetVariableIter, GetInitialValueIter, GetPropertyIter, GetGlobalFuncIter, GetMemberFuncIter, GetNamedStateIter: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // parentTypeInfo, linkedValid, userFlagCount, variableCount, variableUserFlagCount, initialValueCount, propertyCount, staticFunctionCount, emptyStateMemberFunctionCount, namedStateCount: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // ~UserFlagInfo: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
-// initialState, a_forReload, a_next, a_func: GUESS(low); after the sibling, which writes them with other prefixes
+// initialState, a_forReload, a_next: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); written with other prefixes there
+// a_func: GUESS(low)
 // unk04, unk20, unk24, unk28, address, kScriptTypeContext, a_size, a_object, unlinked, flag, variable, property, global, member, memberEnd, state, end, tables, function: GUESS(low)
 // ClassTypeLeaf545380, QClassType: as in the merged unmapped/leaves/ClassTypeLeaf545380.h, labelled there
 // ObjectTypeInfo::name is a NonNullString here: it is emptied through another empty string than docString. The merged ObjectTypeInfo_1492e00.h has it as a plain string and does not declare ReleaseData, so the class and its parts are declared here.

@@ -9,7 +9,8 @@
 // TESBoundAnimObject: EXE_RTTI STANDIN
 // TES::GetWorldSpace, TESObjectCELL::GetFifthItem, TESObjectLIGH::GenDynamic, Function224830, PlayerCamera::Function8f89b0, Function6c1190, SpawnParticle_4aeaf0: GUESS(low); spelled as merged units declare them
 // TESWorldSpace::GetWorldTerrainManager, BGSTerrainManager: GUESS(low); as in the merged bsscript/ConsoleFunctions_36ee80.h
-// BGSSaveLoadGame::GetFlag, a_position: GUESS(low); the first is spelled as in the sibling body
+// Explosion::GetFlag, BGSSaveLoadGame::GetFlag: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); spelled as in the sibling body
+// a_position: GUESS(low)
 // kFadedIn, loadState, unk00, unk000, every other a_ name: GUESS(low)
 // NiMatrix3, NiNode, NiNode::AttachChild, BSFadeNode, BSFadeNode::currentFade, TESForm::LookupByID: from the included headers, labelled there
 // g_areaEffectSequence1803970, g_hitKey182d098, g_splashSound193f260, g_explosionInFace31a5828, g_reflectedExplosions3204058: GUESS(low); after their use here

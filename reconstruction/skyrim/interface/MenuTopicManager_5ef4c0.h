@@ -12,7 +12,8 @@
 // MenuTopicManager, MenuTopicManager::BeginDialogueWithPlayer, Reset, EndDialogue, SetRootTopicInfo, AdvanceToNextLine: CRASHLOGGER_PDB(59818@2026.10.24); the community class has the same name
 // selectedResponseNode, rootTopicInfo, lastSelectedDialogue, criticalSection, speaker, lastSpeaker, currentTopicInfo, lastTopicInfo, blockingBranches, topLevelBranches, isGreetingPlayer, unkC0, BGSDialogueBranch: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // menuOpen, forceGoodbye, shutMenu, rumorTopicAdded, waitingToAdvance, advanceRequested, skipHeadResponse, advanceInProgress, canSkip: CRASHLOGGER_PDB(59818@2026.10.24)
-// topicListStack, kGoodbye: GUESS(low); the first after m_kTopicListStack of the fnv sibling
+// topicListStack: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0); m_kTopicListStack there
+// kGoodbye: GUESS(low)
 // TESTopicInfo::IsGoodbye: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0)
 // MenuTopicManager::Dialogue, topicText, unk10, unk11, unk12, unk13, unk14, responses, parentQuest, parentTopicInfo, currentResponse, unk48, neverSaid, unk4A, unk4C: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // DialogueResponse, DialogueResponse::text, animFaceArchType, percent, voice, speakerIdle, listenIdle, voiceSound, useEmotion, soundLip: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
