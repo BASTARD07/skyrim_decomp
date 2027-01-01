@@ -2,7 +2,7 @@
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
 // hkpShapeCollection, hkPackedNiTriStripsShape, hkPackedNiTriStripsData, hkNormalTriangleShape: EXE_RTTI STANDIN; only what this function needs is declared
-// GetChildShape: CRASHLOGGER_PDB(59818@2026.10.24), listed there under hkpShapeContainer; the run-time type information shows it in the table of hkPackedNiTriStripsShape
+// hkPackedNiTriStripsShape::GetChildShape: CRASHLOGGER_PDB(59818@2026.10.24); listed there under hkpShapeContainer
 // Base left out: hkPackedNiTriStripsData (NiObject)
 // unk28, unk30, unkB4, data, scale, radius, unk00, triangleCount, vertexCount, unk18, triangles, vertices, PackedTriangle, x, y, z, a, b, c, unk06, normal, GetVertex, a_index, SetVector, MulVector, GetFirstLane, a_out, a_x, a_y, a_z, a_point, a_factor, a_vector, lane, a_radius, a_key, a_buffer: GUESS(low); offsets and sizes are from the listing
 #pragma once
