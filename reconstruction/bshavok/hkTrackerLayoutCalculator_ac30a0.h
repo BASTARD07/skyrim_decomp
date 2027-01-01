@@ -83,7 +83,7 @@ public:
 
     const hkTrackerTypeTreeNode* type;       // 10
     hkArray<hkTrackerMember>     members;    // 18
-    hkArray<char>                names;      // 28, the texts that the names of the members point into
+    hkArray<char>                names;      // 28, the texts that the names of the members point into; hkTrackerTypeLayout.h has an array of types here
     std::uint8_t                 alignment;  // 38
     std::uint16_t                size;       // 3A
     hkBool                       unk3C;      // 3C

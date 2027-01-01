@@ -119,7 +119,7 @@ struct CollisionJob110c490
     ResultSet110c490*    results;   // 30
 };
 
-// The world that the job belongs to.
+// The world that the job belongs to. The merged units of 0xb58bc0 and 0xb58c00 show no argument; the call here passes one.
 class World110c490
 {
 public:

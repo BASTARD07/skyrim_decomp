@@ -39,6 +39,7 @@ hkBool CheckForcedConstraints(const SolverSetup& a_setup, const hkArray<Constrai
         ConstraintViolation& violation = AppendDefault(*a_violations, 1);
         violation.constraint = checked.constraint;
         if (checked.constraint->data->GetType() == hkpConstraintData::kContact) {
+            // The shared contact data derives from the base here, not from the partial constraint data of this unit.
             const hkReferencedObject* const data = checked.constraint->data;
             const auto* const contact = static_cast<const hkpSimpleContactConstraintData*>(data);
             violation.contactPoint = GetContactPoint(contact->atom, worst);

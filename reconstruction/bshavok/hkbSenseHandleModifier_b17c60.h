@@ -1,4 +1,4 @@
-// Source exposure: mixed (the pinned image listing, its run-time type information and its class descriptions; CommonLibSSE-NG declarations; through the included headers, the sources named there).
+// Source exposure: mixed (the pinned image listing, its run-time type information and its class descriptions; CommonLibSSE-NG declarations; CrashLogger PDB names; through the included headers, the sources named there).
 // Code origin: original reconstruction from the pinned image listing; declarations after CommonLibSSE-NG.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // hkbSenseHandleModifier, hkbCharacter, hkbCharacterSetup, hkbRagdollDriver, hkLocalFrame, hkpRigidBody: EXE_RTTI STANDIN; only what this function needs is declared

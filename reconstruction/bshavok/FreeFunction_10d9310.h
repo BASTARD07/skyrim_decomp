@@ -88,7 +88,7 @@ inline const hkContactPoint* GetContactPoint(const ContactAtom* a_atom, std::int
     return GetContactPoints(a_atom) + a_index;
 }
 
-// The size of the properties of one point is known only at run time.
+// The size of the properties of one point is known only at run time. The index is a contact point id, a short number.
 inline const void* GetContactPointProperties(const ContactAtom* a_atom, std::int16_t a_index)
 {
     return reinterpret_cast<const std::uint8_t*>(GetContactPoints(a_atom) + a_atom->numReservedContactPoints) + a_atom->contactPointPropertiesStriding * a_index;
