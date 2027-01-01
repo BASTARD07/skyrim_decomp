@@ -143,7 +143,7 @@ namespace bgs
         {
         public:
             static constexpr std::uint32_t kKindMask = 0x00FFFFFF;
-            // guess: at most one request with this kind is done at a time.
+            // guess: one run does at most one request of this kind and drops the later ones.
             static constexpr std::uint32_t kOncePerRun = 0x10000000;
             // guess: waits until the game can show that it is saving or loading.
             static constexpr std::uint32_t kWaitsForScreen = 0x20000000;

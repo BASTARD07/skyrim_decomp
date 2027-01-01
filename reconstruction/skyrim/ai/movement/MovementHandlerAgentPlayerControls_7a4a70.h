@@ -17,6 +17,7 @@
 // IMovementSelectIdle::SelectIdle, a_data, a_filter, a_result: GUESS(low); as in the merged PathStartIdleSelector_1234c40.h, not used here
 // IdleSelectionMovementData, IdleResultMovementData: GUESS(low); as in the merged PathStartIdleSelector_1234c40.h, only named
 // BSPathingLocation, ISelectIdleFilter: EXE_RTTI; only named
+// BSFixedString: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); declared only
 #pragma once
 
 #include <cstddef>

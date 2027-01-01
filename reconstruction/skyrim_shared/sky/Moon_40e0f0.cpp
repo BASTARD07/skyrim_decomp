@@ -2,6 +2,9 @@
 // Code origin: adapted from the cited sibling bodies, corrected to the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Recipe: reconstruction/recipes/o2-fpfast-root-includes.json
+// texture: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0)
+// a_sky, context: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0); written with other prefixes there
+// a_delta, color, hours, loadedTexture, moonVisibility, picture, property, shadowVisibility, tilt, turn: GUESS(low)
 // 0x40e0f0 Moon::Update
 // Adapted bodies: Moon::Update, from the cited siblings (CC0-1.0)
 // kSkyMemoryContext: GUESS(low); as in the merged bsmain/Main_65c0f0.h

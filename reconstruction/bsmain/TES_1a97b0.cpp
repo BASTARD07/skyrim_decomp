@@ -5,6 +5,9 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_142814ee0.cpp:610
 // Adapted bodies: the room search, from the file above (CC0-1.0)
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
+// node, room, worldID: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); written with other prefixes there
+// cell, graph: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0)
+// boundNodes, cameraPosition, candidate, fade, first, land, landNodes, nearPoint, newFade, position, raised, sceneNode, step, terrainManager, viewDirection: GUESS(low)
 // 0x1a97b0 TES::UpdatePortalVisibility
 #include "TES_1a97b0.h"
 

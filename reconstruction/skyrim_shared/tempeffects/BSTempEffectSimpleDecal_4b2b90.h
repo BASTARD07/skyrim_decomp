@@ -22,6 +22,7 @@
 // NiObject, BSTArray, BSTArrayHeapAllocator, ScrapHeap, MemoryManager, GetThreadScrapHeap: from the included headers, labelled there
 // XMVECTOR, XMFLOAT3 and the XM functions: Windows API names; they come with DirectXMath, a part of the Windows SDK
 // BSGeometry, NiAVObject, NiObjectNET: EXE_RTTI STANDIN; partial views, with the bases that the run-time type information gives
+// a_count, a_indices, a_normals, a_points: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0); written with other prefixes there
 #pragma once
 
 #include <cmath>

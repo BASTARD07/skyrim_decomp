@@ -19,6 +19,7 @@ void RaceSexMenu::Function96ba60()
         const std::uint32_t slider = finder.result;
 
         const std::uint32_t count = headParts[type].QSize();
+        // NOTE: original: the value is read before the slider is known to exist.
         const float         value = current.sliders[slider].currentValue;
         if (count > value && current.sliders.QSize() > slider) {
             BGSHeadPart3cb8b0* const& part = headParts[type][static_cast<std::uint32_t>(value)];

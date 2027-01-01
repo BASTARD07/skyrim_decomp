@@ -3,6 +3,9 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // SPDX-License-Identifier: GPL-3.0-or-later (powerof3/CommonLibSSE declarations; full text: licenses/CommonLibSSE-GPL-3.0.txt)
 // Recipe: reconstruction/recipes/o2-fpfast-root-includes.json
+// controller, direction, follower, followers: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
+// followerCount, followerRadius, ignoreVisibility, pathingState, request, spacing: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); written with other prefixes there
+// closest, followPath, followRequest, forward, lastPosition, path, pathBack, place, placePosition, position, startingPosition, target: GUESS(low)
 // 0x684740 Actor::WarpFollowers
 // Adapted bodies: Actor::WarpFollowers (momusdigital/f4_decomp@ac7151ed src/f4global/f4g_140d852d0.cpp:590, CC0-1.0)
 // kFollowerRoom: GUESS(low)

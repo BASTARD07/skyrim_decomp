@@ -13,6 +13,7 @@
 // BSString, BSFixedString, BSTArray, BSTArrayIterator, RemoveAll, MoveItems, SettingT, GFxValue, TESForm, BaseFormComponent, ActorState, ActorValueOwner, BSTEventSink, IPostAnimationChannelUpdateFunctor, MagicTarget, TESObjectREFR: from the included headers, labelled there
 // Actor, Character: EXE_RTTI STANDIN; partial views, with the bases that the run-time type information gives
 // BSTransformDeltaEvent, bhkCharacterMoveFinishEvent: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// GameSettingCollection: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); declared only
 #pragma once
 
 #include <cstddef>

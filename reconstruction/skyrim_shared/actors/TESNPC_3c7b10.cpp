@@ -4,6 +4,8 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_1405bb9c0.cpp:433
 // Adapted bodies: TESNPC::LoadGame, from the file above (CC0-1.0)
 // Recipe: reconstruction/recipes/o2-fpfast-root-includes.json
+// it, oldHeadParts: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
+// bodyTint, changed, count, female, hasFaceData, hasHeadData, index, newHeadParts, newRace, numMorphs, numParts, oldHairColor, part, resetFlags, skills: GUESS(low)
 // 0x3c7b10 TESNPC::LoadGame
 #include "TESNPC_3c7b10.h"
 

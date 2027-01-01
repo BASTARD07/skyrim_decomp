@@ -2,6 +2,7 @@
 // Code origin: drafted from the pinned image listing, except the bodies named under Adapted bodies
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Recipe: reconstruction/recipes/o2-fpfast.json
+// first, index: GUESS(low)
 // 0x18a070 ExtraAttachedArrows3D::Update
 // Adapted bodies: none in this file; the header names those of DataItem
 #include "ExtraAttachedArrows3D_18a070.h"

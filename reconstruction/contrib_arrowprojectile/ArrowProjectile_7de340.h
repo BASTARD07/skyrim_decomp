@@ -20,6 +20,8 @@
 // bhkRigidBody and its bases, GetCollidable, GetCollisionFilter, CFilter, hkpShape, hkpLinkedCollidable, bhkShape, NiObject, NiPointer, BSHandleRefObject, TESForm, FormType, ActorCharacter, BSTEventSink, IAnimationGraphManagerHolder, BSAnimationGraphEvent, ExtraDataList: from the included headers, labelled there
 // BSTransformDeltaEvent, bhkCharacterMoveFinishEvent: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // ActorState, ActorValueOwner, IPostAnimationChannelUpdateFunctor, MagicTarget: from the included headers, labelled there
+// FLAG: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// EnchantmentItem, MagicItem, NiNode, SpellItem, TESBoundObject, TESObjectCELL, TESObjectWEAP: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); declared only
 #pragma once
 
 #include <cstddef>

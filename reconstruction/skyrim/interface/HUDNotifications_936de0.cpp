@@ -2,6 +2,7 @@
 // Code origin: drafted from the pinned image listing
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Recipe: reconstruction/recipes/o2-fpfast-root-includes.json
+// index, it: GUESS(low)
 // 0x936de0 HUDNotifications::Update
 // Adapted bodies: none
 // kMaxObjectives, canShow, notification, objectiveCount, arguments, experience, nextExperience, title: GUESS(low); local names

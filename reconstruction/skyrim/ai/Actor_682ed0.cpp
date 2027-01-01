@@ -4,6 +4,7 @@
 // Adapted bodies: Actor::AttackAlarm, from momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140d80000_3_f4.cpp:550 (CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140d80000_3_f4.cpp:550
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
+// visitor: GUESS(low)
 // 0x682ed0 Actor::AttackAlarm
 // CI hash: 0x682ed0 ?AttackAlarm@Actor@@QEAAXPEAV1@_NH@Z
 #include "Actor_682ed0.h"

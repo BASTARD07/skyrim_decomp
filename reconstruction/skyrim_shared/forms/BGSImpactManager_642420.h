@@ -45,7 +45,7 @@ public:
 // Plays the sound that one material makes on another; false when it has none.
 bool PlayCollisionSound(const BGSMaterialType& a_material, BGSMaterialType& a_otherMaterial, const BGSCollisionSoundEvent& a_event);  // callee at 0x6441d0
 
-extern std::uint32_t g_counterValue3275610;                  // data at 0x3275610, the clock of the game in milliseconds
+extern std::uint32_t g_counterValue3275610;                  // data at 0x3275610, guess: the clock of the game in milliseconds
 extern Setting       g_iCollisionSoundTimeDelta20b56f0;      // data at 0x20b56f0
 
 // One node of the ring; the head node is a node like the others, with an unused item.
@@ -191,7 +191,7 @@ public:
     std::uint8_t                                             unk28[0x30];            // 28
 
 private:
-    // Whether the same two materials sounded less than the set time ago.
+    // Whether the same two materials sounded at most the set time ago.
     bool CollisionSoundPlayedRecently(const CollisionSoundHistoryItem& a_searchItem, std::uint32_t a_currentTime)
     {
         BSTList<CollisionSoundHistoryItem, BSTListHeapAllocator>::iterator found = CollisionSoundHistory.Find(a_searchItem);

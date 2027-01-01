@@ -3,6 +3,9 @@
 // SPDX-License-Identifier: GPL-3.0-or-later (powerof3/CommonLibSSE declarations; full text: licenses/CommonLibSSE-GPL-3.0.txt)
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
+// context: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
+// location: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); written with other prefixes there
+// movementContext, targetActor: GUESS(low)
 // 0x681af0 Actor::InitiateFavorPackage
 // Adapted bodies: TESPackage::SetPackFlag, in the header (momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140d80000_1_f4.cpp, CC0-1.0)
 // kMemContextActor, kMemContextMovement, kActorRadius, kStaticRadius, kOtherRadius: GUESS(low)

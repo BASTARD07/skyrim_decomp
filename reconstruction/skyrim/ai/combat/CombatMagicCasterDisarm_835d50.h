@@ -7,7 +7,8 @@
 // CombatMagicCasterDisarm: EXE_RTTI STANDIN; partial view, the bases between are left out
 // CombatMagicCasterDisarm::CheckShouldEquip: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // fCombatMagicDisarmDistance: OBSERVED; the name the setting has in the image
-// g_disarmTimerKey3254a30, Function68b6b0, a_actor, a_controller, a_item: GUESS(low); Function68b6b0 is a member of Actor in the merged skyrim_shared/actors/Actor_68b6b0.h, the shared Actor used here lacks it
+// Function68b6b0: STANDIN GUESS(low)
+// g_disarmTimerKey3254a30, a_actor, a_controller, a_item: GUESS(low); Function68b6b0 is a member of Actor in the merged skyrim_shared/actors/Actor_68b6b0.h, the shared Actor used here lacks it
 // InventoryEntryData: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 #pragma once
 

@@ -22,6 +22,7 @@
 // operator==, kPackageFlag1, kFavorAccepted, Unk<slot>, unk<offset>, a_<name>: GUESS(low)
 // TESObject, TESBoundObject, LOADED_REF_DATA, loadedData, refScale, modelState, preDestroyed, BSTransformDeltaEvent, bhkCharacterMoveFinishEvent, IMovementState, ActorState, ActorState::actorState2, ActorState::actorState1, TESObjectCELL, parentCell, TESObjectREFR::extraList, ExtraDataList, ActorValueOwner, BaseExtraList, BaseExtraList::data, BaseExtraList::presence, PresenceBitfield, BSExtraData: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // BSHandleRefObject, MagicTarget, OBJ_REFR, IAnimationGraphManagerHolder, IPostAnimationChannelUpdateFunctor, BSTEventSink, BSReadWriteLock, IMovementInterface: from the other included headers, labelled there
+// a_target: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); written with other prefixes there
 #pragma once
 
 #include <cstddef>

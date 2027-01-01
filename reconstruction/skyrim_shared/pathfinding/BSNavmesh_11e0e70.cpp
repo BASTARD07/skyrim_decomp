@@ -3,6 +3,7 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Recipe: reconstruction/recipes/o2-fpfast-root-includes.json
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1424b0000_0_f2.cpp:43
+// a_boundsMax, a_boundsMin: GUESS(low)
 // 0x11e0e70 BSNavmesh::ComputeLogicalBounds
 // Adapted bodies: BSNavmesh::ComputeLogicalBounds, from the cited file (CC0-1.0); this build has no height of a triangle and returns nothing.
 #include "BSNavmesh_11e0e70.h"

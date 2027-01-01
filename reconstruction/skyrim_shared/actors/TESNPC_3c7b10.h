@@ -3,7 +3,7 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_1405bb9c0.cpp:433
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1403a0000_e_f4.cpp:25 resembles RedOf, GreenOf (:26) and BlueOf (:27) (found by the origin check after drafting; not opened; nothing was adapted from it; CC0-1.0)
-// Adapted bodies: BGSLoadGameBuffer::LoadData and ::LoadForm, BGSLoadFormBuffer::QChangeFlag and ::QFlag, TESRace::QFlag, TESNPC::GetHairColor, TESNPC::HeadRelatedData::operator new, Reserve, BSTArray::SetSize, Find and RemoveFast, from the file above (CC0-1.0); the constructor of FaceData from the merged TESNPC_3bf230.h
+// Adapted bodies: BGSLoadGameBuffer::LoadData and ::LoadForm, BGSLoadFormBuffer::QChangeFlag and ::QFlag, TESRace::QFlag, TESNPC::GetHairColor, TESNPC::HeadRelatedData::operator new, Reserve, BSTArray::SetSize, Find and RemoveFast, from f4g_1405bb9c0.cpp (CC0-1.0); the constructor of FaceData from the merged TESNPC_3bf230.h
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1409e0000_8_o2.cpp:296 resembles Find (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1400b0000_e_f4_mbstarrayheap.cpp:180 resembles RemoveFast (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_1405d57f0.cpp:122 resembles RemoveFast (not opened while drafting; nothing was adapted from it; CC0-1.0)

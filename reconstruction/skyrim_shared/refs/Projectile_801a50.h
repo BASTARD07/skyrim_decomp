@@ -39,6 +39,8 @@
 // BSTransformDeltaEvent, bhkCharacterMoveFinishEvent: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // BGSCollisionSoundEvent, BGSCombatImpactEvent, BGSFootstepEvent: EXE_RTTI; only named
 // ActorState, ActorValueOwner, BSTSingletonSDM, BSTSingletonSDMOpStaticBuffer, IPostAnimationChannelUpdateFunctor, MagicTarget: EXE_RTTI; from the included headers
+// BGSDecalGroup, BGSExplosion, BGSHazard, BGSSoundDescriptorForm, BGSTextureSet, ImpactData, LOADED_REF_DATA, TESAmmo, TESObjectCELL: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); declared only
+// HazardSpawnData: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 #pragma once
 
 #include <cmath>

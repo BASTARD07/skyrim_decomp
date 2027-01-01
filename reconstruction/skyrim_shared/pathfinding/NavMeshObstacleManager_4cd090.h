@@ -3,7 +3,8 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // BSNavmesh: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) EXE_RTTI
 // ObstacleTaskData: STANDIN SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0) EXE_RTTI
-// NavMeshObstacleManager_4cd090, NavMeshObstacleManager_4cd090::Function4cd090, BSNavmesh::CompactExtraEdgeInfo, ObstacleTaskData::GetNavmesh4d6320, a_navmesh, count, i, task, navmesh: GUESS(low); CompactExtraEdgeInfo as in the merged BSNavmesh_11e75a0.h
+// NavMeshObstacleManager_4cd090: STANDIN GUESS(low)
+// NavMeshObstacleManager_4cd090::Function4cd090, BSNavmesh::CompactExtraEdgeInfo, ObstacleTaskData::GetNavmesh4d6320, a_navmesh, count, i, task, navmesh: GUESS(low); CompactExtraEdgeInfo as in the merged BSNavmesh_11e75a0.h
 #pragma once
 
 #include "bscore/BSTArrayIterator_1daec0.h"

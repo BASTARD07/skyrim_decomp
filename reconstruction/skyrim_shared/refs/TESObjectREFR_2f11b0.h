@@ -24,6 +24,7 @@
 // BSTransformDeltaEvent, bhkCharacterMoveFinishEvent, alternateTextures, boundData, fullName, model, numAlternateTextures: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // _mm_lfence, _mm_pause, _mm_sfence: OBSERVED; compiler intrinsics
 // Function170940, Function1719a0, Function1689b0, Function2f1b80, Function681af0, Function6a03d0, Function74ad20: GUESS(low); neutral names of callees
+// Flag, RecordFlag: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 #pragma once
 
 #include <cstddef>

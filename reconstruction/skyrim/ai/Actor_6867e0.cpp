@@ -2,6 +2,7 @@
 // Code origin: reconstruction from the pinned image listing; the outline follows the New Vegas decompilation, its first tests and last branch are adapted from there
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e src/fallout/ai/actor.cpp:21393
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
+// cell, context, heading, instance, leftToCaller, locationHandle, made, ownRadius, ownRequest, place, position, request, type, visitor, worldSpace: GUESS(low)
 // 0x6867e0 Actor::InitPackageLocations
 // Adapted bodies: Actor::InitPackageLocations (momusdigital/fnv_decomp@2b07cb3e src/fallout/ai/actor.cpp:21393, CC0-1.0), its first tests and its last branch
 // kMaxSearchRadius: GUESS(low)

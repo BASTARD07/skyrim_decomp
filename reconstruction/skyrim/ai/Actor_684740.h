@@ -36,6 +36,8 @@
 // OBJ_REFR, OBJ_REFR::objectReference, OBJ_REFR::angle, OBJ_REFR::location, TESObjectREFR::data, TESBoundObject, LOADED_REF_DATA, loadedData, refScale, modelState, preDestroyed, BSTransformDeltaEvent, bhkCharacterMoveFinishEvent, IMovementState, ActorState, ActorState::actorState2, ActorState::actorState1, TESObjectCELL, parentCell, extraList, ExtraDataList, ActorValueOwner, BaseExtraList, BaseExtraList::data, BaseExtraList::presence, PresenceBitfield, BSExtraData: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // IAnimationSetCallbackFunctor, IMovementDirectControl, IMovementMessageInterface, IMovementMotionDrivenControl, IMovementPlannerDirectControl, IMovementSelectIdle: EXE_RTTI STANDIN; partial views, with the bases that the run-time type information gives
 // MovementControllerAI::arbiters, MovementControllerAI::agents, ActiveSmartPtr_1214580, pointerAndActive: GUESS(low); as in the merged MovementControllerAI_1214580.h
+// NiAVObject, TESWorldSpace: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); declared only
+// a_angle, a_cell, a_location, a_moveFollowersEvenIfVisible, a_pitch, a_useFollowerSpacing, a_worldSpace: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); written with other prefixes there
 #pragma once
 
 #include <cstddef>

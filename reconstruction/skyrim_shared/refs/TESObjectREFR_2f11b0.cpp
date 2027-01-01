@@ -4,6 +4,8 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
 // Adapted bodies: TESObjectREFR::Activate in part, from momusdigital/fnv_decomp@2b07cb3e src/fallout_shared/tesobjectrefr.cpp:30986 (CC0-1.0)
+// activated: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0)
+// activator, ashPile, event, follower, guard, handle, isHiddenDoor, isTeleportingOut, result, self: GUESS(low)
 // 0x2f11b0 TESObjectREFR::Activate
 #include "TESObjectREFR_2f11b0.h"
 

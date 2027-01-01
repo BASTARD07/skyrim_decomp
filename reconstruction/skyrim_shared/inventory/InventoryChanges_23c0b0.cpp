@@ -1,6 +1,7 @@
 // Source exposure: mixed (the pinned image listing; community declarations; CrashLogger PDB names; the Fallout 4 sibling decompilation).
 // Code origin: adapted from the Fallout 4 decompilation, with types, offsets and calls from the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
+// context: GUESS(low)
 // 0x23c0b0 InventoryChanges::AddObjectsAsLeveledItem
 // Adapted bodies: InventoryChanges::AddObjectsAsLeveledItem, from momusdigital/f4_decomp@ac7151ed src/f4global/f4g_1403fcc20.cpp (CC0-1.0).
 #include "InventoryChanges_23c0b0.h"
@@ -16,7 +17,7 @@ void InventoryChanges::AddObjectsAsLeveledItem(const BSScrapArray<CALCED_OBJECT>
                 InventoryEntryData* const entry = GetEntry(GetItem(a_objects, i).form, 0);
                 if (!entry || !entry->extraLists || !entry->HasExtra(kOutfitItem) || !entry->IsFromOutfit(a_outfit->formID)) {
                     if (!GetItem(a_objects, i).containerItem.IsDefault()) {
-                        // the game hands over no list here; the new one is made below
+                        // NOTE: original: no list is handed over here; the new one is made below
                         GetItem(a_objects, i).containerItem.AddToExtraDataList(nullptr, GetItem(a_objects, i).form);
                     }
                     ExtraDataList* const extraList = new ExtraDataList;

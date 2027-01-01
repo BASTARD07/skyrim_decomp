@@ -3,7 +3,7 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1407a0000_f_f4.cpp:191
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1400e0000_5_f4.cpp:199 resembles BSTHashMap::Clear (not opened while drafting; nothing was adapted from it; CC0-1.0)
-// Adapted bodies: BGSDistantTreeBlock::ClearTrees and BSTHashMap::Clear, from BGSDistantTreeBlock::ClearTrees and BSTHashMap::Clear there (CC0-1.0)
+// Adapted bodies: BGSDistantTreeBlock::ClearTrees and BSTHashMap::Clear, from BGSDistantTreeBlock::ClearTrees and BSTHashMap::Clear in f4blk_1407a0000_f_f4.cpp (CC0-1.0)
 // NiAVObject, NiNode, NiPointer, BSTArray, AutoMemContext: from the included headers, labelled there
 // BGSDistantTreeBlock, TreeGroup, InstanceData, BGSTerrainNode, treeGroups, instanceMap, nextGroup, node, doneLoading, attached, allVisible: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // geometry, instances, num, shaderPropertyUpToDate, treeType, id, x, y, z, rotZ, scale, alpha, hidden: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)

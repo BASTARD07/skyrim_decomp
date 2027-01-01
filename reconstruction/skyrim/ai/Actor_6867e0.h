@@ -38,6 +38,9 @@
 // BSHandleRefObject, MagicTarget, IAnimationGraphManagerHolder, IPostAnimationChannelUpdateFunctor, BSTEventSink, BSReadWriteLock, IMovementInterface: from the other included headers, labelled there
 // unk098: GUESS(low)
 // BGSAttackDataForm, BGSBipedObjectForm, BGSKeywordForm, BGSSkinForm, TESDescription, TESFullName, TESSpellList: from the included headers, labelled there
+// TESQuest, TESWorldSpace: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); declared only
+// a_useInitialPackage: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0); written with other prefixes there
+// a_request: GUESS(low)
 #pragma once
 
 #include <cstddef>

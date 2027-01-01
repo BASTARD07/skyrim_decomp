@@ -14,6 +14,7 @@
 // FxResponseArgsList::GetCount, kNullValue, response, Function92b0d0, a_flag, GetLength, a_texts, a_text, a_left, a_right, MenuTopicManager::unk10, unk68, Dialogue::unk38, every global named after its address: GUESS(low)
 // Adapted bodies: none
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1400c0000_4_o2.cpp:968 resembles operator== (found by the origin check, not opened; nothing was adapted from it; CC0-1.0)
+// GameSettingCollection: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); declared only
 #pragma once
 
 #include <cstddef>

@@ -77,6 +77,7 @@ void TES::LeaveInterior(const NiPoint3& a_position)
     }
 
     const bool loading = g_saveLoadGame3223e18->GetLoading();
+    // NOTE: original: the references of the cell are counted although the cell may have been unloaded above.
     if (g_bPreemptivelyUnloadCells2077730.data.b && cell && static_cast<std::int32_t>(cell->GetReferenceCount()) > g_iLargeIntRefCount2077c58.data.i) {
         TESWorldSpace* world = worldSpace;
         PurgeBufferedCells();

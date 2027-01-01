@@ -2,6 +2,7 @@
 // Code origin: adapted from the cited sibling body, corrected to the pinned image listing; the table accessors follow CommonLibSSE-NG.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
+// context: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); written with other prefixes there
 // 0x1493250 BSScript::ObjectTypeInfo::ReleaseData
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_1426f4a20.cpp:494
 // Adapted bodies: ObjectTypeInfo::ReleaseData from ObjectTypeInfo::Clear in the sibling file above (CC0-1.0); the inline bodies are credited in the header.

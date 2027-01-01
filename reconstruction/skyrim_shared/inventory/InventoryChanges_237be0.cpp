@@ -3,6 +3,8 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e src/fallout_shared/inventorychanges.cpp:2565
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
+// entry: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0)
+// actor, node: GUESS(low)
 // 0x237be0 InventoryChanges::RemoveWornItems
 // Adapted bodies: InventoryChanges::RemoveWornItems, after the cited sibling file; the header names the others
 #include "InventoryChanges_237be0.h"

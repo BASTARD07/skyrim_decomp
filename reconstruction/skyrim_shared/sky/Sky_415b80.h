@@ -15,6 +15,7 @@
 // Mode, kNone, kInterior, kSkyDomeOnly, kFull, moonsRoot, auroraRoot, auroraDBHandle, extLightingOverride, currentRoom, previousRoom, lightingTransition, lightingTransitionTimer, currentClimate, currentWeather, lastWeather, defaultWeather, overrideWeather, region, atmosphere, sun, clouds, masser, secunda, precip, skyColor, unk174, windAngle, currentGameHour, lastWeatherUpdate, currentWeatherPct, mode, skySoundList, flash, flashTime, lastMoonPhaseUpdate, flags: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the listing puts flashTime at 1CC and lastMoonPhaseUpdate at 1D0
 // Function415b80, a_startTime, a_endTime, a_blendTimes, a_startShare, a_delta, Flag, kKeepLightingTransition, kMoonColor, kPhaseCount, angle, lastUpdateHour, lighting, endShare, defaults, blended, GetVolumetricLighting, a_weather, a_time, unkNN: GUESS(low)
 // TESForm, NiPointer, BSPointerHandle: from the included headers, labelled there
+// Atmosphere, BGSLightingTemplate, BSTriShape, Clouds, NiNode, Precipitation, SkySound, Sun, TESClimate, TESRegion: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); declared only
 #pragma once
 
 #include <cstddef>
