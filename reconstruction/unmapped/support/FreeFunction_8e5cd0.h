@@ -1,13 +1,18 @@
-// Source exposure: binary-analysis (the pinned image listing).
+// Source exposure: mixed (the pinned image listing and its run-time type information; the included header).
 // Code origin: original reconstruction from the pinned image listing; names as labelled below.
 // SPDX-License-Identifier: CC0-1.0
 // GetCurrentThreadId: OBSERVED; Windows thread API import
 // Solution_8e5cd0, SolutionPtr_8e5cd0, Result_8e5cd0, BaseRequest_8e5cd0, Request_8e5cd0, SmartPtr_8e5cd0, TaskletMgr_8e5cd0, TaskTable_8e5cd0, GetTaskletMgr_ec3870, GetTaskTable_4d45c0, Function8e5cd0: STANDIN GUESS(low)
+// CombatPathingRequestStandard, CombatPathingRequestMultiGoal: EXE_RTTI STANDIN
+// TypeId, Build: GUESS(low); the names of the included header
+// AutoRegisterPathBuilderFactory, CombatPathingRequestBuilder, PathingRequest, PathingSolutionPtr, RequestPtr: from AutoRegisterPathBuilderFactory_85e2d0.h, labelled there
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
 #include <intrin.h>
+
+#include "../../skyrim/ai/combat/AutoRegisterPathBuilderFactory_85e2d0.h"
 
 extern "C" __declspec(dllimport) unsigned long __stdcall GetCurrentThreadId();
 
@@ -112,3 +117,25 @@ TaskletMgr_8e5cd0* GetTaskletMgr_ec3870();
 TaskTable_8e5cd0*  GetTaskTable_4d45c0();
 
 bool Function8e5cd0(void*, const SmartPtr_8e5cd0<Request_8e5cd0>& a_request, SolutionPtr_8e5cd0& a_solution);  // compared: 0x8e5cd0
+
+// The same function as a member of the merged builder class, whose header has the request and the solution as types of its own.
+inline bool CombatPathingRequestBuilder::Build(const RequestPtr<PathingRequest>& a_request, PathingSolutionPtr& a_solution)
+{
+    return Function8e5cd0(this, reinterpret_cast<const SmartPtr_8e5cd0<Request_8e5cd0>&>(a_request), reinterpret_cast<SolutionPtr_8e5cd0&>(a_solution));
+}
+
+// The requests of the two kinds of combat path that are not made from a goal and a search policy. Merged headers have both with a middle class
+// CombatPathingRequest and their members, for example skyrim/ai/combat/CombatPathingRequestStandard_8e66c0.h and CombatPathingRequestMultiGoal_8e69d0.h
+// there; they bring a PathingRequest of their own, while the factory of the included header needs the one it declares. Here only the type numbers are
+// used. Their functions are merged as Owner8e7cf0::Function8e7cf0 and Owner8e7c60::Function8e7c60.
+class CombatPathingRequestStandard : public PathingRequest
+{
+public:
+    static std::uint32_t TypeId();  // callee at 0x8e7cf0
+};
+
+class CombatPathingRequestMultiGoal : public PathingRequest
+{
+public:
+    static std::uint32_t TypeId();  // callee at 0x8e7c60
+};

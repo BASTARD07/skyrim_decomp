@@ -3,9 +3,9 @@
 // SPDX-License-Identifier: CC0-1.0
 // DocumentRequest, VoidDocumentRequest, SinkDocumentRequest, DocumentRequestBase, DataRequestBase, SinkDataRequest, BufferDataRequest: GUESS(low) STANDIN; the image has no type names for these tables
 // RequestSettings, RequestUrl, FullSettings, PathSettings, RequestContent, RequestDocument, ResponseSink, SinkPointer, ByteBuffer, ReplyCallback, Url, Reply: GUESS(low) STANDIN
-// MakeContent_1407e40, HasMembers, Clone, kKindWithMembers: GUESS(low)
+// MakeContent_1407e40, HasMembers, Clone, kKindWithMembers, RequestUrl::Get: GUESS(low)
 // a_settings, a_document, a_callback, a_sink, a_data, a_size, a_flag, a_other, a_text, a_value: GUESS(low)
-// url, headers, lists, body, callback, sink, content, kind, memberCount, begin, end, capacityEnd, length, text: GUESS(low)
+// url, headers, hiddenRequestValues, hiddenRequestLists, hiddenResponseValues, hiddenResponseLists, heapSize, body, callback, sink, content, kind, memberCount, begin, end, capacityEnd, length, text: GUESS(low)
 // unk00, unk08, unk10, unkFC0, unkFC1, unk1040, unk23038, Slot01: GUESS(low); members and a virtual slot whose use is unknown
 // ServiceRequestBase, Unk_03, Unk_04, SetResponseText, SetResponseUnk78, GetBody, GetBodyLength, Buffer128b600: GUESS(low) STANDIN; declared in the included headers
 // bnet::Callback, bnet::HttpResponseInfo, bnet::UniquePtr, bnet_std::void_t: EXE_RTTI; declared in the included headers. Which of the callbacks these requests take is a guess
@@ -19,7 +19,9 @@
 #include <cstddef>
 #include <cstdint>
 #include <utility>
+#include <vector>
 
+#include "AcquiringAllocator1302e30.h"
 #include "Buffer128b600.h"
 #include "Callback.h"
 #include "ServiceRequestBase_13d41d0.h"
@@ -34,6 +36,13 @@ struct RequestUrl
     char         text[0xFA0];  // 020
     std::uint8_t unkFC0;       // FC0
     std::uint8_t unkFC1;       // FC1
+
+    // Returns the text: from the heap block when there is one, from inside the object otherwise.
+    const char* Get() const
+    {
+        const std::size_t heapSize = capacityEnd - begin;
+        return heapSize > 0 ? begin : text;
+    }
 };
 static_assert(offsetof(RequestUrl, text) == 0x20, "RequestUrl::text");
 static_assert(offsetof(RequestUrl, unkFC0) == 0xFC0, "RequestUrl::unkFC0");
@@ -53,13 +62,16 @@ struct RequestSettings
     std::uint16_t      port;    // 10
     Url                url;     // 18
     HeaderList13772d0  headers;
-    FieldNameList<10>  lists[4];
+    FieldNameList<10>  hiddenRequestValues;
+    FieldNameList<10>  hiddenRequestLists;
+    FieldNameList<10>  hiddenResponseValues;
+    FieldNameList<10>  hiddenResponseLists;
 };
 
 using FullSettings = RequestSettings<RequestUrl>;
 static_assert(offsetof(FullSettings, url) == 0x18, "FullSettings::url");
 static_assert(offsetof(FullSettings, headers) == 0xFE0, "FullSettings::headers");
-static_assert(offsetof(FullSettings, lists) == 0x21400, "FullSettings::lists");
+static_assert(offsetof(FullSettings, hiddenRequestValues) == 0x21400, "FullSettings::hiddenRequestValues");
 static_assert(sizeof(FullSettings) == 0x21BA0, "FullSettings size");
 
 using PathSettings = RequestSettings<const char*>;
@@ -67,7 +79,7 @@ static_assert(offsetof(PathSettings, host) == 0x08, "PathSettings::host");
 static_assert(offsetof(PathSettings, port) == 0x10, "PathSettings::port");
 static_assert(offsetof(PathSettings, url) == 0x18, "PathSettings::url");
 static_assert(offsetof(PathSettings, headers) == 0x20, "PathSettings::headers");
-static_assert(offsetof(PathSettings, lists) == 0x20440, "PathSettings::lists");
+static_assert(offsetof(PathSettings, hiddenRequestValues) == 0x20440, "PathSettings::hiddenRequestValues");
 static_assert(sizeof(PathSettings) == 0x20BE0, "PathSettings size");
 
 // guess: a value that is written out as text, such as an object with named members.
@@ -172,7 +184,7 @@ template <class Reply>
 class DocumentRequestBase : public ServiceRequest<ReplyCallback<Reply>>
 {
 public:
-    // RequestUrl overloads at 0x1376a90 (void_t) and 0x1376e60 (SinkPointer).
+    // RequestUrl overloads compared: 0x1376a90 (void_t) and 0x1376e60 (SinkPointer).
     // PathSettings overloads compared: 0x1376c50 (void_t), 0x1377020 (SinkPointer).
     template <class Url>
     DocumentRequestBase(const RequestSettings<Url>& a_settings, bnet::UniquePtr<ReplyCallback<Reply>>&& a_callback);
@@ -244,11 +256,11 @@ static_assert(sizeof(SinkDocumentRequest) == 0x23050, "SinkDocumentRequest size"
 
 // A request that sends a run of bytes and tells a callback about the reply.
 template <class Reply>
-class DataRequestBase : public ServiceRequestBase
+class DataRequestBase : public ServiceRequestBase_13d3800
 {
 public:
     // Takes a copy of the settings of its own. guess: a_data and a_size are the bytes to send, and a_flag is a setting of the request.
-    // Callees at 0x1377500 and 0x1377730 (SinkPointer), 0x1377990 and 0x1377bc0 (ByteBuffer).
+    // Compared: 0x1377500 (SinkPointer) and 0x1377990 (ByteBuffer), with a RequestUrl; callees at 0x1377730 and 0x1377bc0 with a path. The body is in DataRequestBase_1377500.h.
     template <class Url>
     DataRequestBase(RequestSettings<Url> a_settings, const std::uint8_t* a_data, std::size_t a_size, bnet::UniquePtr<ReplyCallback<Reply>>&& a_callback, bool a_flag);
     // The callee of the one with a SinkPointer is at 0x1378a40.
@@ -259,8 +271,8 @@ public:
     const char* GetBody() const override;                         // 09
     std::size_t GetBodyLength() const override;                   // 0A
 
-    ByteBuffer                            body;      // 21FB8
-    bnet::UniquePtr<ReplyCallback<Reply>> callback;  // 21FD0
+    std::vector<std::uint8_t, AcquiringAllocator1302e30<std::uint8_t>> body;      // 21FB8
+    bnet::UniquePtr<ReplyCallback<Reply>>                              callback;  // 21FD0
 };
 
 // Sends bytes and passes the reply to a sink.
