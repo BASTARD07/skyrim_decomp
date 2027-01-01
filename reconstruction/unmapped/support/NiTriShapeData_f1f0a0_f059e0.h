@@ -13,4 +13,4 @@
 constexpr std::uint32_t kFractionBits = 23;         // the bits below the exponent
 constexpr std::uint32_t kFractionMask = 0x7FFFFF;   // the fraction
 constexpr std::uint32_t kImplicitBit = 0x800000;    // the lowest bit of the exponent
-constexpr int           kExponentBias = 127;        // what is added to the stored exponent
+constexpr int           kExponentBias = 127;        // the stored exponent is this much above the true one
