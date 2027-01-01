@@ -1,0 +1,24 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0xafbeb0",
+  "records": [
+    {
+      "category": "other",
+      "tried": [
+        "the unit on main (reconstruction/bshavok/FreeFunction_afbeb0): all bytes agree",
+        "the step times as four floats and as a union of a vector and floats: the copy comes out differently"
+      ],
+      "still_differs": "Nothing in the compiled result. The unit on main copies the base of the process collision input twice, and the review does not accept the first copy.",
+      "suspected_cause": "The original copies the base members, clears the spare sector pointer and then copies the base again with the other members. Only a copy constructor that builds its base from the source and then assigns everything was found to give that.",
+      "best_similarity": 100.0,
+      "similarity_basis": "aligned matching bytes of the last compare",
+      "model": "claude-opus-5-6",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}
