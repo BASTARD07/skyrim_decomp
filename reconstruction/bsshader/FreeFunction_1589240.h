@@ -3,7 +3,7 @@
 // SPDX-License-Identifier: CC0-1.0
 // Adapted bodies: none
 // GetLightingShaderDefines: CRASHLOGGER_PDB(59818@2026.10.24)
-// flags, macros, kEmptyString: GUESS(low)
+// flags, macros, technique, count, kEmptyString: GUESS(low)
 // kVertexColorMacroName, kSkinnedMacroName, kModelSpaceNormalsMacroName, kSpecularMacroName, kSoftLightingMacroName, kShadowDirMacroName, kDefShadowMacroName, kRimLightingMacroName, kBackLightingMacroName, kProjectedUVMacroName, kAnisoLightingMacroName, kAmbientSpecularMacroName, kWorldMapMacroName, kDoAlphaTestMacroName, kSnowMacroName, kBaseObjectIsSnowMacroName, kCharacterLightMacroName, kDepthWriteDecalsMacroName, kAdditionalAlphaMaskMacroName, kEnvmapMacroName, kGlowmapMacroName, kParallaxMacroName, kFacegenMacroName, kFacegenRGBTintMacroName, kHairMacroName, kParallaxOccMacroName, kMultiTextureMacroName, kLandscapeMacroName, kLODLandBlendMacroName, kMultiIndexMacroName, kSparkleMacroName, kLODLandscapeMacroName, kLODLandNoiseMacroName, kLODObjectsMacroName, kLODObjectsHDMacroName, kMultiLayerParallaxMacroName, kTreeAnimMacroName, kEyeMacroName, kCloudMacroName, kInstancedMacroName: GUESS(low); each is named after the macro text at its address
 // kLightingVertexColor, kLightingSkinned, kLightingModelSpaceNormals, kLightingSpecular, kLightingSoftLighting, kLightingRimLighting, kLightingBackLighting, kLightingShadowDir, kLightingDefShadow, kLightingProjectedUV, kLightingAnisoLighting, kLightingAmbientSpecular, kLightingWorldMap, kLightingBaseObjectIsSnow, kLightingAlphaTest, kLightingSnow, kLightingCharacterLight, kLightingAdditionalAlphaMask, kLightingTechniqueEnvmap, kLightingTechniqueGlowmap, kLightingTechniqueParallax, kLightingTechniqueFacegen, kLightingTechniqueFacegenRGBTint, kLightingTechniqueHair, kLightingTechniqueParallaxOcc, kLightingTechniqueMultiTextureLandscape, kLightingTechniqueLODLandscape, kLightingTechniqueMultiLayerParallax, kLightingTechniqueTreeAnim, kLightingTechniqueLODObjects, kLightingTechniqueMultiIndexSparkle, kLightingTechniqueLODObjectsHD, kLightingTechniqueEye, kLightingTechniqueCloud, kLightingTechniqueLODLandscapeNoise, kLightingTechniqueMultiTextureLandscapeLODBlend, LightingShaderFlag, LightingTechnique: GUESS(low); named after the macro each one selects
 #pragma once
@@ -100,5 +100,5 @@ extern const char kEyeMacroName[];
 extern const char kCloudMacroName[];
 extern const char kInstancedMacroName[];
 
-// Writes one macro for each set flag, then those of the lighting technique in the top bits, then an empty entry; returns macros.
+// Writes one macro for each set flag, then those of the lighting technique in bits 24 to 29, then an empty entry; returns macros.
 ShaderMacro* GetLightingShaderDefines(std::uint32_t flags, ShaderMacro* macros);

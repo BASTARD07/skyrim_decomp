@@ -15,7 +15,7 @@
 #include "SystemMonitorMessage1598a50.h"
 
 // Reverses the byte order of a received system monitor message in place, unless its version already reads as 1.
-// The id, read in our byte order, says which words follow the header.
+// The id, read in our byte order, says which words follow the header; messages with other ids than these stay as they are.
 void SwapMessageEndian15970d0(SystemMonitorHeader1597b50* message)
 {
     if (message->version == 1) {

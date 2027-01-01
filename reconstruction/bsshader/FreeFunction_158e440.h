@@ -3,17 +3,19 @@
 // SPDX-License-Identifier: CC0-1.0
 // Adapted bodies: none
 // GetUtilityShaderDefines: GUESS(low); named like GetLightingShaderDefines, for the utility shader that has these passes
-// flags, macros, kEmptyString: GUESS(low)
-// kVertexColorMacroName, kTextureMacroName, kSkinnedMacroName, kNormalsMacroName, kBinormalTangentMacroName, kAlphaTestMacroName, kFocusShadowMacroName, kLODTerrainMacroName, kRenderNormalMacroName, kRenderNormalFalloffMacroName, kRenderNormalClampMacroName, kRenderNormalClearMacroName, kRenderDepthMacroName, kRenderShadowmapMacroName, kRenderShadowmapPBMacroName, kAdditionalAlphaMaskMacroName, kGrayscaleMaskMacroName, kRenderShadowmaskMacroName, kRenderShadowmaskspotMacroName, kRenderShadowmaskpbMacroName, kRenderShadowmaskdpbMacroName, kRenderBaseTextureMacroName, kTreeAnimMacroName, kLODObjectMacroName, kLocalmapFogofwarMacroName, kStencilAboveWaterMacroName, kOpaqueEffectMacroName, kGrayscaleToAlphaMacroName, kRenderShadowmapClampedMacroName, kDepthWriteDecalsMacroName, kDebugColorMacroName, kDebugShadowsplitMacroName, kShadowFilterMacroName, kShadowSplitCountMacroName, kNoPixelShaderMacroName: GUESS(low); each is named after the macro text at its address
-// kUtilityVertexColor, kUtilityTexture, kUtilitySkinned, kUtilityNormals, kUtilityBinormalTangent, kUtilityAlphaTest, kUtilityLODLandscape, kUtilityRenderNormal, kUtilityRenderNormalFalloff, kUtilityRenderNormalClamp, kUtilityRenderNormalClear, kUtilityRenderDepth, kUtilityRenderShadowmap, kUtilityClampOrGrayscaleToAlpha, kUtilityPbOrAdditionalAlphaMask, kUtilityDecalsOrDebugColorOrFilter1, kUtilityDebugSplitOrFilter2, kUtilityDebugColorOrFilter3, kUtilityGrayscaleMaskOrFilter4, kUtilityRenderShadowmask, kUtilityRenderShadowmaskSpot, kUtilityRenderShadowmaskPb, kUtilityRenderShadowmaskDpb, kUtilityRenderBaseTexture, kUtilityTreeAnim, kUtilityLODObject, kUtilityLocalmapFogOfWar, kUtilityOpaqueEffect, kUtilityAnyShadowmask, UtilityShaderFlag: GUESS(low); named after the macro each one selects
-// g_shadowFilterTexts, g_shadowSplitCountText, GetShadowFilter: GUESS(low)
+// flags, macros, count, shadowmap, depthPass, decals, filter, pbOrMask: GUESS(low)
+// kTextureMacroName, kNormalsMacroName, kBinormalTangentMacroName, kAlphaTestMacroName, kFocusShadowMacroName, kLODTerrainMacroName, kRenderNormalMacroName, kRenderNormalFalloffMacroName, kRenderNormalClampMacroName, kRenderNormalClearMacroName, kRenderDepthMacroName, kRenderShadowmapMacroName, kRenderShadowmapPBMacroName, kGrayscaleMaskMacroName, kRenderShadowmaskMacroName, kRenderShadowmaskspotMacroName, kRenderShadowmaskpbMacroName, kRenderShadowmaskdpbMacroName, kRenderBaseTextureMacroName, kLODObjectMacroName, kLocalmapFogofwarMacroName, kStencilAboveWaterMacroName, kOpaqueEffectMacroName, kGrayscaleToAlphaMacroName, kRenderShadowmapClampedMacroName, kDebugColorMacroName, kDebugShadowsplitMacroName, kShadowFilterMacroName, kShadowSplitCountMacroName, kNoPixelShaderMacroName: GUESS(low); each is named after the macro text at its address
+// kUtilityVertexColor, kUtilityTexture, kUtilitySkinned, kUtilityNormals, kUtilityBinormalTangent, kUtilityAlphaTest, kUtilityLODLandscape, kUtilityRenderNormal, kUtilityRenderNormalFalloff, kUtilityRenderNormalClamp, kUtilityRenderNormalClear, kUtilityRenderDepth, kUtilityRenderShadowmap, kUtilityClampOrGrayscaleToAlpha, kUtilityPbOrAdditionalAlphaMask, kUtilityDecalsOrDebugColorOrFilter1, kUtilityDebugSplitOrFilter2, kUtilityDebugColorOrFilter3, kUtilityGrayscaleMaskOrFilter4, kUtilityRenderShadowmask, kUtilityRenderShadowmaskSpot, kUtilityRenderShadowmaskPb, kUtilityRenderShadowmaskDpb, kUtilityRenderBaseTexture, kUtilityTreeAnim, kUtilityLODObject, kUtilityLocalmapFogOfWar, kUtilityOpaqueEffect, kUtilityAnyShadowmask, UtilityShaderFlag: GUESS(low); named after the macro each one selects, kUtilityLODLandscape after its use without a shadow mask
+// g_shadowFilterTexts, g_shadowSplitCountText: GUESS(low)
+// kEmptyString, kVertexColorMacroName, kSkinnedMacroName, kAdditionalAlphaMaskMacroName, kTreeAnimMacroName, kDepthWriteDecalsMacroName: from FreeFunction_1589240.h, labelled there
 #pragma once
 
 #include <cstdint>
 
+#include "FreeFunction_1589240.h"
 #include "ShaderMacro.h"
 
-// Bits of the utility shader flags; the meaning of bits 15 to 20 depends on the pass.
+// Bits of the utility shader flags; the meaning of bits 8 and 15 to 20 depends on the pass.
 enum UtilityShaderFlag : std::uint32_t
 {
     kUtilityVertexColor = 1u << 0,
@@ -47,10 +49,7 @@ enum UtilityShaderFlag : std::uint32_t
     kUtilityAnyShadowmask = kUtilityRenderShadowmask | kUtilityRenderShadowmaskSpot | kUtilityRenderShadowmaskPb | kUtilityRenderShadowmaskDpb,
 };
 
-extern const char kEmptyString[];
-extern const char kVertexColorMacroName[];
 extern const char kTextureMacroName[];
-extern const char kSkinnedMacroName[];
 extern const char kNormalsMacroName[];
 extern const char kBinormalTangentMacroName[];
 extern const char kAlphaTestMacroName[];
@@ -63,21 +62,18 @@ extern const char kRenderNormalClearMacroName[];
 extern const char kRenderDepthMacroName[];
 extern const char kRenderShadowmapMacroName[];
 extern const char kRenderShadowmapPBMacroName[];
-extern const char kAdditionalAlphaMaskMacroName[];
 extern const char kGrayscaleMaskMacroName[];
 extern const char kRenderShadowmaskMacroName[];
 extern const char kRenderShadowmaskspotMacroName[];
 extern const char kRenderShadowmaskpbMacroName[];
 extern const char kRenderShadowmaskdpbMacroName[];
 extern const char kRenderBaseTextureMacroName[];
-extern const char kTreeAnimMacroName[];
 extern const char kLODObjectMacroName[];
 extern const char kLocalmapFogofwarMacroName[];
 extern const char kStencilAboveWaterMacroName[];
 extern const char kOpaqueEffectMacroName[];
 extern const char kGrayscaleToAlphaMacroName[];
 extern const char kRenderShadowmapClampedMacroName[];
-extern const char kDepthWriteDecalsMacroName[];
 extern const char kDebugColorMacroName[];
 extern const char kDebugShadowsplitMacroName[];
 extern const char kShadowFilterMacroName[];
@@ -86,5 +82,5 @@ extern const char kNoPixelShaderMacroName[];
 extern const char* g_shadowFilterTexts[];
 extern const char* g_shadowSplitCountText;
 
-// Writes one macro for each feature the utility shader flags select, then an empty entry; returns macros.
+// Writes one macro for each feature the utility shader flags select, always one for the shadow split count, then an empty entry; returns macros.
 ShaderMacro* GetUtilityShaderDefines(std::uint32_t flags, ShaderMacro* macros);

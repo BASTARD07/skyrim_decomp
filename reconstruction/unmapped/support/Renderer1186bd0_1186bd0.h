@@ -120,7 +120,7 @@ struct Counters1186bd0
 // The state that 0x11875d0 destroys.
 struct TargetState1186bd0
 {
-    // Clears the state.
+    // Clears most members; unk30 starts at 0x39, whose meaning is unknown, and unk2C, unk50, unk70 and unk88 stay unset.
     TargetState1186bd0()
     {
         unk00 = 0;

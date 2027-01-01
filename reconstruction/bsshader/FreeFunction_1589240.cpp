@@ -6,7 +6,7 @@
 // Adapted bodies: none
 #include "FreeFunction_1589240.h"
 
-// Writes one macro for each set flag, then those of the lighting technique in the top bits, then an empty entry; returns macros.
+// Writes one macro for each set flag, then those of the lighting technique in bits 24 to 29, then an empty entry; returns macros.
 ShaderMacro* GetLightingShaderDefines(std::uint32_t flags, ShaderMacro* macros)
 {
     const std::uint32_t technique = (flags >> 24) & 0x3F;

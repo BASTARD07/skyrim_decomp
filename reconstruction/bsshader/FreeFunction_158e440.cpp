@@ -6,7 +6,7 @@
 // Adapted bodies: none
 #include "FreeFunction_158e440.h"
 
-// Writes one macro for each feature the utility shader flags select, then an empty entry; returns macros.
+// Writes one macro for each feature the utility shader flags select, always one for the shadow split count, then an empty entry; returns macros.
 ShaderMacro* GetUtilityShaderDefines(std::uint32_t flags, ShaderMacro* macros)
 {
     std::uint32_t count = 0;
@@ -122,12 +122,11 @@ ShaderMacro* GetUtilityShaderDefines(std::uint32_t flags, ShaderMacro* macros)
         macros[count++].Set(kShadowFilterMacroName, g_shadowFilterTexts[filter]);
     }
     macros[count++].Set(kShadowSplitCountMacroName, g_shadowSplitCountText);
-    if ((flags & (kUtilityRenderShadowmap | kUtilityPbOrAdditionalAlphaMask)) !=
-            (kUtilityRenderShadowmap | kUtilityPbOrAdditionalAlphaMask) &&
+    // Bit 16 means another macro with and without a shadow map; neither of the two goes without a pixel shader.
+    const std::uint32_t pbOrMask = flags & (kUtilityRenderShadowmap | kUtilityPbOrAdditionalAlphaMask);
+    if (pbOrMask != (kUtilityRenderShadowmap | kUtilityPbOrAdditionalAlphaMask) &&
         (shadowmap || (flags & (kUtilityRenderDepth | kUtilityAnyShadowmask)) == kUtilityRenderDepth) &&
-        !(flags & kUtilityAlphaTest) &&
-        (flags & (kUtilityRenderShadowmap | kUtilityPbOrAdditionalAlphaMask)) !=
-            kUtilityPbOrAdditionalAlphaMask) {
+        !(flags & kUtilityAlphaTest) && pbOrMask != kUtilityPbOrAdditionalAlphaMask) {
         macros[count++].Set(kNoPixelShaderMacroName, kEmptyString);
     }
     macros[count].Set(nullptr, nullptr);
