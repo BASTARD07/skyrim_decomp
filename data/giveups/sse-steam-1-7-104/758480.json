@@ -41,6 +41,23 @@
       "best_code": {
         "kind": "none"
       }
+    },
+    {
+      "category": "control-flow",
+      "tried": [
+        "Tested signed spell cases, explicit ranges, a separate entry point helper and a wider loop counter.",
+        "Replaced the word flags with a byte field and used direct array indexing."
+      ],
+      "still_differs": "The word check and variation stride agree, but the spell cases become one membership test. The float temporary and saved locals also use different slots.",
+      "suspected_cause": "Combining the spell cases keeps a mask live through the loop and may account for the extra saved register.",
+      "best_similarity": 59.69,
+      "similarity_basis": "231 of 387 aligned matching bytes",
+      "model": "openai/gpt-6.3-astra",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
     }
   ]
 }

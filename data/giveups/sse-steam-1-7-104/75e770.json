@@ -21,6 +21,22 @@
       "best_code": {
         "kind": "none"
       }
+    },
+    {
+      "category": "control-flow",
+      "tried": [
+        "Secondary event sink base, explicit nullable member, static callback signature and a saved pointer for release."
+      ],
+      "still_differs": "The two listener conversions lose their null checks and the saved graph release gains one.",
+      "suspected_cause": "The compiler sees a non-null player after graph access and a potentially changed saved pointer after the count update.",
+      "best_similarity": 85.17,
+      "similarity_basis": "563 of 661 aligned matching bytes on the best compare",
+      "model": "openai/gpt-6.3-astra",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
     }
   ]
 }

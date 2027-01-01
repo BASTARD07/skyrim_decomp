@@ -36,6 +36,23 @@
       "best_code": {
         "kind": "none"
       }
+    },
+    {
+      "category": "register-schedule",
+      "tried": [
+        "Switched the counted and uncounted paths, replaced iterator removal with indexed tail replacement and used the shared array search.",
+        "Compared signed and unsigned missing indices, a conditional update of the found index, and an explicit early exit."
+      ],
+      "still_differs": "Indexed removal reduced the excess size substantially. The search still advances an extra pointer offset, and the live missing index and saved registers differ.",
+      "suspected_cause": "The item comparison may be wrapped in a search predicate with its own saved state.",
+      "best_similarity": 57.85,
+      "similarity_basis": "291 of 503 aligned matching bytes",
+      "model": "openai/gpt-6.3-astra",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
     }
   ]
 }

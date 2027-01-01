@@ -36,6 +36,23 @@
       "best_code": {
         "kind": "none"
       }
+    },
+    {
+      "category": "register-schedule",
+      "tried": [
+        "Compared a bound snapshot, a separate radius, copying the radius through its representation, and a stored integer with a float accessor.",
+        "Used a node constructor and matching allocation and deallocation functions."
+      ],
+      "still_differs": "The constructor fixed the saved allocation slot. A regular float stays in a register across the second node query, while a representation copy changes the zero test and frame size.",
+      "suspected_cause": "The bound copy may combine a nontrivial point copy with a distinct radius representation.",
+      "best_similarity": 66.6,
+      "similarity_basis": "341 of 512 aligned matching bytes",
+      "model": "openai/gpt-6.3-astra",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
     }
   ]
 }

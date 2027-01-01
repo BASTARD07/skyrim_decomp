@@ -54,6 +54,22 @@
       "best_code": {
         "kind": "none"
       }
+    },
+    {
+      "category": "control-flow",
+      "tried": [
+        "Bit-field predicates, a narrow enum getter and a masked predicate with an early return."
+      ],
+      "still_differs": "The compiler combines separate posture checks at entry.",
+      "suspected_cause": "The original posture accessors may expose different expressions to the optimizer.",
+      "best_similarity": 75.0,
+      "similarity_basis": "219 of 292 aligned matching bytes on the best compare",
+      "model": "openai/gpt-6.3-astra",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
     }
   ]
 }

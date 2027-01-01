@@ -36,6 +36,23 @@
       "best_code": {
         "kind": "none"
       }
+    },
+    {
+      "category": "eh-frame",
+      "tried": [
+        "Widened both property values before retrieving their names. Used a separate action type and an explicit actor parameter."
+      ],
+      "still_differs": "Only the incoming argument slots used to save and restore two register values differ.",
+      "suspected_cause": "A temporary or argument wrapper could reserve an additional slot.",
+      "best_similarity": 97.03,
+      "similarity_basis": "523 of 539 aligned matching bytes (unverified)",
+      "model": "openai/gpt-6.3-astra",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "draft",
+        "ref": "drafts/sse-steam-1-7-104/71f500.cpp"
+      }
     }
   ]
 }
