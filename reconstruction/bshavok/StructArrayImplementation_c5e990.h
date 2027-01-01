@@ -1,12 +1,12 @@
 // Source exposure: mixed (the pinned image listing and its run-time type information; through hkDataClassDict_c60a60.h, hkDataWorldDict_c5c580.h and hkpCdBody_b3fce0.h, community declarations).
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// StructArrayImplementation, hkDataArrayImpl: EXE_RTTI STANDIN; only what this function needs is declared; the merged headers of the two classes leave out the slots and members that it uses
+// StructArrayImplementation, hkDataArrayImpl: EXE_RTTI STANDIN; only what this function needs is declared; the comments at the classes say why no merged header is used
 // MemberValues, ElementClass, ObjectWorld, ArrayFactory: GUESS(low) STANDIN; only what this function needs is declared
 // AddMember, ExpandOneConstructed, a_array, NewElementObject, Create, name, values, members, elementClass, unk28, allocator, GetWorld, NewObject, classes, unk00, a_class, a_allocator, a_kind, a_tupleSize, a_count, a_member, a_size, a_index, a_value, AddReference, world: GUESS(low)
 // SetSize, SetText, SetVector, SetReal, SetInt, SetObject: GUESS(low); named after the kind of default value that AddMember gives them
 // Unk01, Unk02, Unk03, Unk05, Unk06, Unk07, Unk08, Unk09, Unk0B, Unk0D, Unk0F, Unk10, Unk11, Unk12, Unk13, Unk15: GUESS(low) STANDIN; slots whose use is not shown here, numbered in hex
-// MemberKind and its values: GUESS(low); the numbers and the vector widths as in the merged unit unmapped/support/Objc612a0 that makes the arrays; 5 is a guess, as no array is made for it
+// DataArray_c62bd0 and its kinds: from unmapped/support/DataArray_c62bd0.h, labelled there
 #pragma once
 
 #include <cstddef>
@@ -15,24 +15,11 @@
 
 #include "hkDataClassDict_c60a60.h"
 #include "hkDataWorldDict_c5c580.h"
+#include "../unmapped/support/DataArray_c62bd0.h"
 
-// What a member of a class holds. The vectors are named after their number of floats.
-enum MemberKind : std::int32_t
-{
-    kNone = 0,
-    kByte = 1,
-    kInt = 2,
-    kReal = 3,
-    kVector4 = 4,
-    kVector8 = 5,
-    kVector12 = 6,
-    kVector16 = 7,
-    kStruct = 9,
-    kText = 10
-};
-
-// An array of values of one kind. The merged views of this class (hkDataArrayImpl_c5f710.h, hkDataWorldDict_c5bbc0.h,
-// StructArrayImplementation_c5d9e0.h, ArrayOfTuplesImplementation_c63ad0.h) end before the slots 14 and 16 that are called here.
+// An array of values of one kind. Most merged views of this class end before the slots 14 and 16 that are called here. The one in
+// unmapped/support/ArrayOfTuplesImplementation_c63bc0.h is longer, but defines hkDataRefCounted again; DataArray_c62bd0, whose setters
+// agree with these, has no reference count and no setter for integers of 64 bits.
 class hkDataArrayImpl : public hkDataRefCounted
 {
 public:
@@ -64,6 +51,7 @@ public:
 
 // The world that keeps classes and makes objects of them. DataWorld of hkDataClassDict_c60a60.h has no virtual functions,
 // and hkDataWorldDict of hkDataWorldDict_c5c580.h shows another slot and another type of tracker.
+// hkDataWorldDict_c5bc50.h records NewObject as slot 4 too, as a plain member of a view without virtual functions.
 class ObjectWorld : public hkReferencedObject
 {
 public:

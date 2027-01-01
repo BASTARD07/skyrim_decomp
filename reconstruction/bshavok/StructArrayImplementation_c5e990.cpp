@@ -10,7 +10,7 @@
 // Adds the array of one more member and fills it with the default value of the member.
 std::int32_t StructArrayImplementation::AddMember(const DeclaredMember& a_member, std::int32_t a_size)
 {
-    if (a_member.kind == kNone) {
+    if (a_member.kind == 0) {
         return -1;
     }
     MemberValues& added = ExpandOneConstructed(members, *allocator);
@@ -23,18 +23,18 @@ std::int32_t StructArrayImplementation::AddMember(const DeclaredMember& a_member
     added.values->SetSize(a_size);
 
     // A structure member gets an object for every element even without a default.
-    if (a_member.defaultValue || a_member.kind == kStruct) {
+    if (a_member.defaultValue || a_member.kind == DataArray_c62bd0::kStruct) {
         for (std::int32_t i = 0; i < a_size; ++i) {
-            if (a_member.kind == kByte || a_member.kind == kInt) {
+            if (a_member.kind == DataArray_c62bd0::kByte || a_member.kind == DataArray_c62bd0::kInt) {
                 added.values->SetInt(i, *static_cast<const std::int64_t*>(a_member.defaultValue));
-            } else if (a_member.kind == kReal) {
+            } else if (a_member.kind == DataArray_c62bd0::kReal) {
                 added.values->SetReal(i, *static_cast<const float*>(a_member.defaultValue));
-            } else if (a_member.kind == kVector4 || a_member.kind == kVector8 || a_member.kind == kVector12 || a_member.kind == kVector16) {
+            } else if (a_member.kind == DataArray_c62bd0::kVector || a_member.kind == DataArray_c62bd0::kVectorPair || a_member.kind == DataArray_c62bd0::kMatrix || a_member.kind == DataArray_c62bd0::kTransform) {
                 added.values->SetVector(i, static_cast<const float*>(a_member.defaultValue));
-            } else if (a_member.kind == kStruct) {
+            } else if (a_member.kind == DataArray_c62bd0::kStruct) {
                 hkDataObject object = NewElementObject(memberClass);
                 added.values->SetObject(i, object.impl);
-            } else if (a_member.kind == kText) {
+            } else if (a_member.kind == DataArray_c62bd0::kText) {
                 added.values->SetText(i, static_cast<const char*>(a_member.defaultValue));
             }
         }
