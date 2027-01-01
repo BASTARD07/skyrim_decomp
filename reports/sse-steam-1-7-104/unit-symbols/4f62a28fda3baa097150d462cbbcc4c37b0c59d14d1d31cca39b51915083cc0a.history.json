@@ -1,0 +1,26 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/4f62a28fda3baa097150d462cbbcc4c37b0c59d14d1d31cca39b51915083cc0a.json",
+  "versions": [
+    {
+      "sha256": "4f62a28fda3baa097150d462cbbcc4c37b0c59d14d1d31cca39b51915083cc0a",
+      "base": null,
+      "added": [
+        "__imp_GetCurrentThreadId",
+        "__imp_Sleep",
+        "__CxxFrameHandler3",
+        "?Function75e4f0@PlayerCharacter@@QEAAXXZ",
+        "?g_currentTime324430c@@3MA",
+        "?g_sampleInterval20b7348@@3VSetting@@A",
+        "?g_velocityLock3244cd0@@3VBSSpinLock@@A",
+        "?GetLinearVelocity@Actor@@QEBAXAEAVNiPoint3@@@Z",
+        "??_7?$BSTArrayAllocatorFunctor@VBSTArrayHeapAllocator@@@@6B@",
+        "?AddUninitialized@BSTArrayBase@@QEAAIAEBVIAllocatorFunctor@1@II@Z",
+        "?g_sampleLifetime20b7330@@3VSetting@@A",
+        "?MoveItems@BSTArrayBase@@QEAAXPEAXIIII@Z",
+        "??1BSSpinLockGuard@@QEAA@XZ",
+        "??1?$BSTArrayAllocatorFunctor@VBSTArrayHeapAllocator@@@@UEAA@XZ"
+      ]
+    }
+  ]
+}

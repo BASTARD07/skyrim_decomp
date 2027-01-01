@@ -1,0 +1,155 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "__real@3c8efa35": {
+      "rva": 25240008,
+      "size": null
+    },
+    "__real@3f800000": {
+      "rva": 28687912,
+      "size": null
+    },
+    "?Update@TESWaterNormals@@QEAAXXZ": {
+      "rva": 5410000,
+      "size": 1687
+    },
+    "?Function3070b0@TESWaterForm@@QEAAII@Z": {
+      "rva": 3174576,
+      "size": null
+    },
+    "?GetNoisePathBySlot@TESWaterForm@@QEAAPEBDI@Z": {
+      "rva": 3174656,
+      "size": null
+    },
+    "?RequestTexture@@YA?AW4TextureResult_fd6990@@PEBDAEAVTextureEntryHolder_fd6990@@_N2HI2@Z": {
+      "rva": 16595008,
+      "size": null
+    },
+    "?Function307010@TESWaterForm@@QEBA_NXZ": {
+      "rva": 3174416,
+      "size": null
+    },
+    "?Function307060@TESWaterForm@@QEBA_NXZ": {
+      "rva": 3174496,
+      "size": null
+    },
+    "??4?$NiPointer@VNiTexture@@@@QEAAAEAV0@PEAVNiTexture@@@Z": {
+      "rva": 4409360,
+      "size": null
+    },
+    "?g_defaultTexture3336448@@3PEAVNiSourceTexture@@EA": {
+      "rva": 53699656,
+      "size": null
+    },
+    "__libm_sse2_sincosf_": {
+      "rva": 22708304,
+      "size": null
+    },
+    "?g_accum529370@@3NA": {
+      "rva": 52445248,
+      "size": null
+    },
+    "fmodf": {
+      "rva": 22714510,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "__real@3c8efa35",
+        "rva": "0x18121c8",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "__real@3f800000",
+        "rva": "0x1b5be28",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Update@TESWaterNormals@@QEAAXXZ",
+        "rva": "0x528cd0",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Function3070b0@TESWaterForm@@QEAAII@Z",
+        "rva": "0x3070b0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?GetNoisePathBySlot@TESWaterForm@@QEAAPEBDI@Z",
+        "rva": "0x307100",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?RequestTexture@@YA?AW4TextureResult_fd6990@@PEBDAEAVTextureEntryHolder_fd6990@@_N2HI2@Z",
+        "rva": "0xfd3840",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Function307010@TESWaterForm@@QEBA_NXZ",
+        "rva": "0x307010",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Function307060@TESWaterForm@@QEBA_NXZ",
+        "rva": "0x307060",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??4?$NiPointer@VNiTexture@@@@QEAAAEAV0@PEAVNiTexture@@@Z",
+        "rva": "0x434810",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_defaultTexture3336448@@3PEAVNiSourceTexture@@EA",
+        "rva": "0x3336448",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "__libm_sse2_sincosf_",
+        "rva": "0x15a8050",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_accum529370@@3NA",
+        "rva": "0x3204040",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "fmodf",
+        "rva": "0x15a988e",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

@@ -1,0 +1,53 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/89abdfd49cf1a95198ed5882816e9cdd46fbc612116a76af8ee7d0523e713990.json",
+  "versions": [
+    {
+      "sha256": "89abdfd49cf1a95198ed5882816e9cdd46fbc612116a76af8ee7d0523e713990",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "__std_terminate",
+        "?LoadGame@TESNPC@@UEAAXPEAVBGSLoadFormBuffer@@@Z",
+        "?LoadGame@TESActorBase@@UEAAXPEAVBGSLoadFormBuffer@@@Z",
+        "?LoadDataEndian@BGSLoadGameBuffer@@QEAAXPEAXII@Z",
+        "??4Skills@TESNPC@@QEAAAEAU01@AEBUSavedSkills@1@@Z",
+        "?ReadFormID@BGSLoadGameBuffer@@QEAA_NAEAI@Z",
+        "?LookupFormByID@@YAPEAVTESForm@@I@Z",
+        "??_R0?AVTESClass@@@8",
+        "??_R0?AVTESForm@@@8",
+        "__RTDynamicCast",
+        "??_R0?AVTESRace@@@8",
+        "?Function3c8e10@TESNPC@@QEAAXII@Z",
+        "?g_memoryManagerState@@3IA",
+        "?g_memoryManager@@3VMemoryManager@@A",
+        "?SetUpOnce@MemoryManager@@QEAAXPEAI@Z",
+        "?Allocate@MemoryManager@@QEAAPEAX_KH_N@Z",
+        "??_R0?AVBGSColorForm@@@8",
+        "??_R0?AVBGSTextureSet@@@8",
+        "??0BSTArrayBase@@QEAA@XZ",
+        "??_7?$BSTArrayAllocatorFunctor@VBSScrapArrayAllocator@@@@6B@",
+        "?InitialReserve@BSTArrayBase@@QEAA_NAEAVIAllocatorFunctor@1@II@Z",
+        "??_7IAllocatorFunctor@BSTArrayBase@@6B@",
+        "?AddUninitialized@BSTArrayBase@@QEAAIAEBVIAllocatorFunctor@1@II@Z",
+        "?Function3c5850@TESNPC@@QEAAXXZ",
+        "?LoadVariableSizedValue@BGSLoadGameBuffer@@QEAAIXZ",
+        "?Allocate_ce1010@@YA_NPEAVBSScrapArrayAllocator@@II@Z",
+        "?Reallocate_ce10a0@@YA_NPEAVBSScrapArrayAllocator@@IIIII@Z",
+        "??_R0?AVBGSHeadPart@@@8",
+        "?MoveItems@BSTArrayBase@@QEAAXPEAXIIII@Z",
+        "?g_defaultFaceData209c9d0@@3UFaceData@TESNPC@@A",
+        "?Deallocate@BSScrapArrayAllocator@@QEAAXXZ",
+        "??1BSTArrayBase@@QEAA@XZ",
+        "?SetActorBaseFlag@TESActorBaseData@@QEAAXI_N0@Z",
+        "?SetAttackData@BGSAttackDataForm@@QEAAXPEAVBGSAttackDataMap@@@Z",
+        "?SwitchRace@TESNPC@@QEAA_NPEAVTESRace@@@Z",
+        "??_R0?AVBGSOutfit@@@8",
+        "?Function3c14a0@TESNPC@@QEAAXXZ",
+        "?Function3b06b0@TESActorBase@@QEAAXE@Z",
+        "??1?$BSScrapArray@PEAVBGSHeadPart@@@@QEAA@XZ",
+        "??1?$BSTArrayAllocatorFunctor@VBSScrapArrayAllocator@@@@UEAA@XZ"
+      ]
+    }
+  ]
+}

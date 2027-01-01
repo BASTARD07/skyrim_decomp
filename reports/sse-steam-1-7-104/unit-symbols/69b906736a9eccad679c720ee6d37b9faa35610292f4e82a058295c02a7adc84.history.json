@@ -1,0 +1,28 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/69b906736a9eccad679c720ee6d37b9faa35610292f4e82a058295c02a7adc84.json",
+  "versions": [
+    {
+      "sha256": "69b906736a9eccad679c720ee6d37b9faa35610292f4e82a058295c02a7adc84",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "__std_terminate",
+        "?CheckShouldEquip@CombatMagicCasterDisarm@@SA_NPEAVCombatController@@PEAVCombatInventoryItemMagic@@@Z",
+        "?IsFleeing@CombatController@@QEBA_NXZ",
+        "?g_disarmTimerKey3254a30@@3V?$CombatBlackboardKey@UAITimer@@@@B",
+        "?HashKeyce25f0@@YAXPEAIPEBX@Z",
+        "?g_clock324430c@@3MA",
+        "??$GetSmartPointer@VActor@@@BSPointerHandleManagerInterface@@SA_NAEBV?$BSPointerHandle@VActor@@@@AEAV?$NiPointer@VActor@@@@@Z",
+        "?Function68b6b0@@YAPEAVInventoryEntryData@@PEAVActor@@@Z",
+        "?CheckCost@CombatMagicCaster@@SA_NPEAVCombatController@@PEAVCombatInventoryItemMagic@@@Z",
+        "?CheckTargetValid@CombatMagicCaster@@SA_NPEAVCombatController@@PEAVActor@@PEAVCombatInventoryItemMagic@@@Z",
+        "?GetWeapon@Actor@@QEAAPEAVTESObjectWEAP@@_N@Z",
+        "?CalculateItemMaxRange@CombatUtilities@@SAMPEAVActor@@PEAVTESForm@@1@Z",
+        "?fCombatMagicDisarmDistance@@3VSetting@@A",
+        "??1CombatActorLock@@QEAA@XZ",
+        "??1?$NiPointer@VActor@@@@QEAA@XZ"
+      ]
+    }
+  ]
+}

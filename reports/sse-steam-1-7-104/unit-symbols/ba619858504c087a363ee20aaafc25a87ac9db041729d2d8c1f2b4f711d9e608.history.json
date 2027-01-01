@@ -1,0 +1,41 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/ba619858504c087a363ee20aaafc25a87ac9db041729d2d8c1f2b4f711d9e608.json",
+  "versions": [
+    {
+      "sha256": "ba619858504c087a363ee20aaafc25a87ac9db041729d2d8c1f2b4f711d9e608",
+      "base": null,
+      "added": [
+        "__real@3f800000",
+        "__CxxFrameHandler3",
+        "__std_terminate",
+        "?UpdatePortalVisibility@TES@@QEAAXPEAVBSCullingProcess@@@Z",
+        "?SetRelativeClipPlanes@@YAXAEBVNiFrustumPlanes@@AEBUNiPoint3@@@Z",
+        "?g_shadowSceneNode20d68b0@@3PEAVShadowSceneNode@@EA",
+        "?ClearVisibility@BSPortalGraphEntry@@QEAAXXZ",
+        "?ClearRoomAccumList@BSPortalGraphEntry@@QEAAXXZ",
+        "?IsCompatibleEntry@BSPortalGraph@@QEBA_NPEBVBSPortalGraphEntry@@@Z",
+        "?SetPortalGraph@BSPortalGraphEntry@@QEAAXPEAVBSPortalGraph@@@Z",
+        "?PropagateRoomVisibility@ShadowSceneNode@@QEAAXPEAVBSMultiBoundRoom@@PEAVBSCullingProcess@@PEAVNiFrustumPlanes@@_N3@Z",
+        "?SetRoomRoot@BSPortalGraphEntry@@QEAAXPEAVBSMultiBoundRoom@@@Z",
+        "?GetCell3D@TESObjectCELL@@QEBAPEAVNiNode@@XZ",
+        "?TestGeometryVisibility@ShadowSceneNode@@QEAAXPEAVBSMultiBoundNode@@AEBUNiPoint3@@PEAVBSCullingProcess@@@Z",
+        "?GetWorldTerrainManager@TESWorldSpace@@QEAAPEAVBGSTerrainManager@@XZ",
+        "?Function516f50@BGSTerrainManager@@QEAAXPEAVNiCamera@@@Z",
+        "?Function516960@BGSTerrainManager@@QEAAXPEAVNiCamera@@@Z",
+        "?g_uGridsToLoad2079ea8@@3VSetting@@A",
+        "?GetCellSlot@GridCellArray@@QEBAPEAPEAVTESObjectCELL@@II@Z",
+        "?GetLand@TESObjectCELL@@QEAAPEAVTESObjectLAND@@XZ",
+        "?Function2ad340@TESObjectLAND@@QEBAMXZ",
+        "?g_interfaceStrings21a05c8@@3PEAVInterfaceStrings@@EA",
+        "?g_ui219e5c0@@3PEAVUI@@EA",
+        "?IsMenuOpen@UI@@QEBA_NAEBVBSFixedString@@@Z",
+        "?g_frameSeconds20d68d4@@3MA",
+        "?g_fadeSeconds20d666c@@3MA",
+        "?g_fadeStepLimit20d668c@@3MA",
+        "?Function2ad3a0@TESObjectLAND@@QEAAXM@Z",
+        "??1?$NiPointer@VBSMultiBoundRoom@@@@QEAA@XZ"
+      ]
+    }
+  ]
+}

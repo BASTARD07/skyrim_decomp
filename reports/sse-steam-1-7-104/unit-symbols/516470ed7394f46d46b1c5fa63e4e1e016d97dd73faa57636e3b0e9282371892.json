@@ -1,0 +1,78 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "__xmm@80000000800000008000000080000000": {
+      "rva": 28690224,
+      "size": null
+    },
+    "?Update@PathFollowerStateFollowPathToParameter@@UEAA?AW4UPDATE_RESULT@IPathFollowerState@@AEBUPathFollowerStateUpdateData@@AEAVMovementPlannerAgentReturnDataSmallDelta@@AEAUMovementTweenerAgentOutputData@@@Z": {
+      "rva": 19160704,
+      "size": 592
+    },
+    "?ComputeCurrentMovementDirection@PathFollowerStateFollowPathToParameter@@SA_NAEBUPathFollowerStateUpdateData@@AEAUNiPoint3@@@Z": {
+      "rva": 19162368,
+      "size": null
+    },
+    "atan2f": {
+      "rva": 22714732,
+      "size": null
+    },
+    "?g_noPoint20ced88@@3UNiPoint3@@B": {
+      "rva": 34401672,
+      "size": null
+    },
+    "?ComputeDistanceBetweenParameters@BSPathingSolution@@QEBAMMM@Z": {
+      "rva": 18711648,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "__xmm@80000000800000008000000080000000",
+        "rva": "0x1b5c730",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Update@PathFollowerStateFollowPathToParameter@@UEAA?AW4UPDATE_RESULT@IPathFollowerState@@AEBUPathFollowerStateUpdateData@@AEAVMovementPlannerAgentReturnDataSmallDelta@@AEAUMovementTweenerAgentOutputData@@@Z",
+        "rva": "0x1245e80",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?ComputeCurrentMovementDirection@PathFollowerStateFollowPathToParameter@@SA_NAEBUPathFollowerStateUpdateData@@AEAUNiPoint3@@@Z",
+        "rva": "0x1246500",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "atan2f",
+        "rva": "0x15a996c",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_noPoint20ced88@@3UNiPoint3@@B",
+        "rva": "0x20ced88",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?ComputeDistanceBetweenParameters@BSPathingSolution@@QEBAMMM@Z",
+        "rva": "0x11d8460",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

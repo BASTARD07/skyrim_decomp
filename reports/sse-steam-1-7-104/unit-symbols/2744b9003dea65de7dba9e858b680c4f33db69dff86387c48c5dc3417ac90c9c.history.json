@@ -1,0 +1,35 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/2744b9003dea65de7dba9e858b680c4f33db69dff86387c48c5dc3417ac90c9c.json",
+  "versions": [
+    {
+      "sha256": "2744b9003dea65de7dba9e858b680c4f33db69dff86387c48c5dc3417ac90c9c",
+      "base": null,
+      "added": [
+        "__real@3f800000",
+        "__real@42c80000",
+        "__CxxFrameHandler3",
+        "__std_terminate",
+        "?SendLockInfoToMenu@LockpickingMenu@@QEAAXXZ",
+        "??_7?$FxResponseArgs@$05@@6B@",
+        "??1GFxValue@@QEAA@XZ",
+        "??0GFxValue@@QEAA@XZ",
+        "??_L@YAXPEAX_K1P6AX0@Z2@Z",
+        "?g_player3230778@@3PEAVPlayerCharacter@@EA",
+        "?GetClampedActorValue@ActorValueOwner@@QEAAMW4ActorValue@@@Z",
+        "?GetSkillData@PlayerSkills@@QEBAXIAEAM00PEAI@Z",
+        "?ObjectRelease@ObjectInterface@GFxValue@@QEAAXPEAV2@PEAX@Z",
+        "?ObjectAddRef@ObjectInterface@GFxValue@@QEAAXPEAV2@PEAX@Z",
+        "?g_lockLevel20baf50@@3HA",
+        "?g_lockLevelNames2077190@@3PAPEAVSetting@@A",
+        "?g_lockpick31df2b0@@3PEAVTESBoundObject@@EA",
+        "?GetItemCount@PlayerCharacter@@QEAAHPEAVTESBoundObject@@@Z",
+        "?g_setLockInfoMethod1979c20@@3QBDB",
+        "?Function117a9d0@@YAXPEAVGFxMovieView@@PEBDAEAVFxResponseArgsBase@@@Z",
+        "??_M@YAXPEAX_K1P6AX0@Z@Z",
+        "??1?$FxResponseArgs@$05@@UEAA@XZ",
+        "??1FxResponseArgsBase@@UEAA@XZ"
+      ]
+    }
+  ]
+}

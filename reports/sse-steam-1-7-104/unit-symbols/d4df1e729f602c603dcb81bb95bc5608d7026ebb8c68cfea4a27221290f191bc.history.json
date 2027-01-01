@@ -1,0 +1,41 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/d4df1e729f602c603dcb81bb95bc5608d7026ebb8c68cfea4a27221290f191bc.json",
+  "versions": [
+    {
+      "sha256": "d4df1e729f602c603dcb81bb95bc5608d7026ebb8c68cfea4a27221290f191bc",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "__std_terminate",
+        "?Function930c80@ItemList@@QEAAXPEAVInventoryChanges@@PEAVTESBoundObject@@AEBUItemFilter930c80@@@Z",
+        "??0BSTArrayHeapAllocator@@QEAA@XZ",
+        "??0BSTArrayBase@@QEAA@XZ",
+        "?CreateRefHandle@TESObjectREFR@@QEAAPEAV?$BSPointerHandle@VTESObjectREFR@@@@PEAV2@@Z",
+        "?g_nullHandle219e55c@@3V?$BSPointerHandle@VTESObjectREFR@@@@B",
+        "?CollectEntries@InventoryChanges@@QEAAXPEAVTESBoundObject@@PEAV?$BSTArray@PEAVInventoryEntryData@@VBSTArrayHeapAllocator@@@@@Z",
+        "?Function940d00@@YA_NPEAVInventoryEntryData@@@Z",
+        "?IsQuestObject@InventoryEntryData@@QEBA_NXZ",
+        "?g_filterList32565b8@@3PEAVBGSListForm@@EA",
+        "?GetKeywordForm@TESForm@@QEAAPEAVBGSKeywordForm@@XZ",
+        "??RFormMatcher942320@@QEAA?AW4ForEachResult@BSContainer@@PEAVTESForm@@@Z",
+        "?g_gifterHandle3256688@@3V?$BSPointerHandle@VActor@@@@B",
+        "?g_playerHandle3230774@@3V?$BSPointerHandle@VActor@@@@B",
+        "?g_showStolenItems32565c0@@3_NA",
+        "?GetOwner@ExtraDataList@@QEAAPEAVTESForm@@XZ",
+        "?GetCount@ExtraDataList@@QEBAFXZ",
+        "?GetCountDelta@InventoryEntryData@@QEBAHXZ",
+        "?SetCountDelta@InventoryEntryData@@QEAAXH@Z",
+        "?IsWorn@InventoryEntryData@@QEBA_NXZ",
+        "?Function904df0@ItemList@@QEAAPEAUItem@1@PEAVInventoryEntryData@@AEBV?$BSPointerHandle@VTESObjectREFR@@@@@Z",
+        "?Function940e50@@YAXPEAVInventoryEntryData@@PEAVGFxValue@@@Z",
+        "??1InventoryEntryData@@QEAA@XZ",
+        "??3@YAXPEAX_K@Z",
+        "?Free@BSTArrayHeapAllocator@@QEAAXXZ",
+        "??1BSTArrayBase@@QEAA@XZ",
+        "??1BSTArrayHeapAllocator@@QEAA@XZ",
+        "??1?$BSTArray@PEAVInventoryEntryData@@VBSTArrayHeapAllocator@@@@QEAA@XZ"
+      ]
+    }
+  ]
+}

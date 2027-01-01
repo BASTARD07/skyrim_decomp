@@ -1,0 +1,37 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/25eb2b9687eb00cf9b210261ebd7e5ac5001e833faf58ba4bc1362f87bec52f7.json",
+  "versions": [
+    {
+      "sha256": "25eb2b9687eb00cf9b210261ebd7e5ac5001e833faf58ba4bc1362f87bec52f7",
+      "base": null,
+      "added": [
+        "__imp_GetCurrentThreadId",
+        "__CxxFrameHandler3",
+        "__std_terminate",
+        "?SaveGame@MovementControllerNPC@@UEAAXPEAVBGSSaveFormBuffer@@@Z",
+        "??0PathingStreamSaveGame@@QEAA@PEAVBGSSaveGameBuffer@@@Z",
+        "?ShouldSaveAnimationData@Actor@@QEAA_NXZ",
+        "?Write@BSPathingLocation@@QEBAXAEAVBSPathingStreamWrite@@@Z",
+        "??0BSTArrayBase@@QEAA@XZ",
+        "??_7?$BSTArrayAllocatorFunctor@VBSScrapArrayAllocator@@@@6B@",
+        "?InitialReserve@BSTArrayBase@@QEAA_NAEBVIAllocatorFunctor@1@II@Z",
+        "??_7IAllocatorFunctor@BSTArrayBase@@6B@",
+        "?AddUninitialized@BSTArrayBase@@QEAAIAEBVIAllocatorFunctor@1@II@Z",
+        "??0BSPathingLocation@@QEAA@AEBV0@@Z",
+        "?GetClassType@MovementMessagePlayIdle@@SAIXZ",
+        "??$RemoveMessagesOfType@VBSScrapArrayAllocator@@@@YA_NAEAV?$BSTArray@V?$BSTSmartPointer@VMovementMessage@@UBSTSmartPointerIntrusiveRefCount@@@@VBSScrapArrayAllocator@@@@IAEAV?$BSTArray@UOptWarpToMessage@@VBSScrapArrayAllocator@@@@@Z",
+        "??1BSPathingLocation@@QEAA@XZ",
+        "?Deallocate@BSScrapArrayAllocator@@QEAAXXZ",
+        "??1BSTArrayBase@@QEAA@XZ",
+        "??0BSSpinLockGuard@@QEAA@AEAVBSSpinLock@@@Z",
+        "?SaveAnimationGraphs@BGSSaveFormBuffer@@QEAA_NPEAUGraph_7dab90@@PEAUGraphArray_7dab90@@_N@Z",
+        "??1PathingStreamSaveGame@@QEAA@XZ",
+        "??1?$BSTArray@V?$BSTSmartPointer@VMovementMessage@@UBSTSmartPointerIntrusiveRefCount@@@@VBSScrapArrayAllocator@@@@QEAA@XZ",
+        "??1?$BSTArray@UOptWarpToMessage@@VBSScrapArrayAllocator@@@@QEAA@XZ",
+        "??1BSSpinLockGuard@@QEAA@XZ",
+        "??1?$BSTArrayAllocatorFunctor@VBSScrapArrayAllocator@@@@UEAA@XZ"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,50 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/bb2c2a485be3368f02720b9554b2820444a51b53607da1c5ce44f1fdf618c3be.json",
+  "versions": [
+    {
+      "sha256": "bb2c2a485be3368f02720b9554b2820444a51b53607da1c5ce44f1fdf618c3be",
+      "base": null,
+      "added": [
+        "__real@3f800000",
+        "__CxxFrameHandler3",
+        "__std_terminate",
+        "?SpawnCollisionEffects@Projectile@@QEAAXPEAVTESObjectREFR@@AEBVNiPoint3@@1I_N@Z",
+        "?Function14b780@EffectSetting@@QEAAPEAVBGSImpactDataSet@@_N@Z",
+        "?GetMaterialType@BGSMaterialType@@SAPEAV1@I@Z",
+        "?GetImpactData@BGSImpactDataSet@@QEAAPEAVBGSImpactData@@PEAVBGSMaterialType@@@Z",
+        "?hNull@BSUntypedPointerHandle@@2V1@B",
+        "?GetSmartPointer@?$BSPointerHandleManagerInterface@VActor@@@@SA_NAEBV?$BSPointerHandle@VActor@@@@AEAV?$NiPointer@VActor@@@@@Z",
+        "?Function31def0@BGSImpactData@@QEAAHXZ",
+        "?SetActorsDetectionEvent@AIProcess@@QEAAXPEAVActor@@AEBVNiPoint3@@HPEAVTESObjectREFR@@@Z",
+        "?WorldRootCamera@Main@@SAPEAVNiCamera@@XZ",
+        "?g_fGunParticleCameraDistance20a5fe8@@3VSetting@@A",
+        "?g_secondsSinceLastFrame3275608@@3MA",
+        "?g_playerHandle3230774@@3V?$BSPointerHandle@VActor@@@@B",
+        "?g_fHitEffectThresholdSevere20b6a28@@3VSetting@@A",
+        "?g_fHitEffectThresholdMod20b6a40@@3VSetting@@A",
+        "?GuardGlobal_323042c@@3IA",
+        "?GetHandle@TESObjectREFR@@QEAA?AV?$BSPointerHandle@VTESObjectREFR@@@@XZ",
+        "?GetSmartPointer@?$BSPointerHandleManagerInterface@VTESObjectREFR@@@@SA_NAEBV?$BSPointerHandle@VTESObjectREFR@@@@AEAV?$NiPointer@VTESObjectREFR@@@@@Z",
+        "?GetScriptEventSourceHolder@@YAPEAVScriptEventSourceHolder@@XZ",
+        "?SendEvent6d1330@@YAXPEAV?$BSTEventSource@UTESHitEvent@@@@PEBUTESHitEvent@@@Z",
+        "?ApplyDecals@Projectile@@QEAAXAEBVNiPoint3@@0I_NPEAVBGSImpactData@@PEAVBGSDecalGroup@@1@Z",
+        "__xmm@80000000800000008000000080000000",
+        "?UnitizeVector2b6540@@YAXAEAVNiPoint3@@@Z",
+        "?GetMatrixAlongfddf10@@YAXAEBVNiPoint3@@AEAVNiMatrix3@@@Z",
+        "?SpawnParticle_4aeaf0@@YAXPEAVTESObjectCELL@@MPEBDAEBVNiMatrix3@@AEBVNiPoint3@@MIPEAVNiAVObject@@@Z",
+        "?SpawnTurned4ae870@BSTempEffectParticle@@SAXPEAVTESObjectCELL@@MPEBDAEBVNiPoint3@@2MIPEAVNiAVObject@@@Z",
+        "?g_impactManager31dfd70@@3PEAVBGSImpactManager@@EA",
+        "?PlayImpactDataSounds@BGSImpactManager@@QEAA_NAEAUImpactSoundData@@AEAUImpactSoundDebugData@@@Z",
+        "?g_zeroPoint331c458@@3VNiPoint3@@B",
+        "?SetFromSpell7ecf20@HazardSpawnData@@QEAAXPEAVMagicItem@@PEAVEffectSetting@@_NM@Z",
+        "?Spawn@Hazard@@SAPEAV1@AEBUHazardSpawnData@@@Z",
+        "??1?$BSPointerHandleSmartPointer@V?$BSPointerHandleManagerInterface@VActor@@@@@@QEAA@XZ",
+        "??1?$BSPointerHandleSmartPointer@V?$BSPointerHandleManagerInterface@VTESObjectREFR@@@@@@QEAA@XZ",
+        "??1?$NiPointer@VActor@@@@QEAA@XZ",
+        "??1?$NiPointer@VTESObjectREFR@@@@QEAA@XZ",
+        "??1TESHitEvent@@QEAA@XZ"
+      ]
+    }
+  ]
+}

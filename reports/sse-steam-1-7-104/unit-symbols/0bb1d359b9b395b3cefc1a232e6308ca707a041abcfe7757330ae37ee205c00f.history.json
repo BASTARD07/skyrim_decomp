@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/0bb1d359b9b395b3cefc1a232e6308ca707a041abcfe7757330ae37ee205c00f.json",
+  "versions": [
+    {
+      "sha256": "0bb1d359b9b395b3cefc1a232e6308ca707a041abcfe7757330ae37ee205c00f",
+      "base": null,
+      "added": [
+        "?RemoveWornItems@InventoryChanges@@QEAAXXZ",
+        "?IsWorn@ExtraDataList@@QEBA_N_N0@Z",
+        "?GetEquippedLeftHand@AIProcess@@QEAAPEAVTESForm@@XZ",
+        "?GetEquippedRightHand@AIProcess@@QEAAPEAVTESForm@@XZ",
+        "?GetCount@ExtraDataList@@QEBAFXZ",
+        "?Function232330@InventoryChanges@@QEAA_NPEA_NPEAVTESBoundObject@@HPEAVActor@@PEAVExtraDataList@@_N@Z",
+        "?Function721270@AIProcess@@QEAAXPEAVActor@@PEAVExtraDataList@@@Z",
+        "?SendInventoryUpdateMessage@@YAXPEAVTESObjectREFR@@PEBVTESBoundObject@@@Z",
+        "?Function6eb430@AIProcess@@QEAAXXZ"
+      ]
+    }
+  ]
+}

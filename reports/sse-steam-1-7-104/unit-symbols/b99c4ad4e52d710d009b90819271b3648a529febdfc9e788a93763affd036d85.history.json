@@ -1,0 +1,31 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/b99c4ad4e52d710d009b90819271b3648a529febdfc9e788a93763affd036d85.json",
+  "versions": [
+    {
+      "sha256": "b99c4ad4e52d710d009b90819271b3648a529febdfc9e788a93763affd036d85",
+      "base": null,
+      "added": [
+        "__real@3c8efa35",
+        "__xmm@0000000000000000000000003f800000",
+        "__xmm@80000000800000008000000080000000",
+        "__real@447a0000",
+        "__CxxFrameHandler3",
+        "?Unk_03@MapCamera@@UEAAXPEAVNiNode@@AEBUNiPoint3@@@Z",
+        "?g_memoryContext_tls_0x768@@3IA",
+        "?g_player3230778@@3PEAVPlayerCharacter@@EA",
+        "?GetWorldMapData@TESWorldSpace@@QEAAPEAUWORLD_MAP_DATA@@XZ",
+        "__libm_sse2_sincosf_",
+        "?UpdateObjectUpwards@NiAVObject@@QEAAXAEAVNiUpdateData@@@Z",
+        "?Function998060@World@MapCameraStates@@QEAAXAEBUNiPoint3@@@Z",
+        "?IsInInteriorOrOutsideWorld@PlayerCharacter@@QEBA_NXZ",
+        "?g_fMapTransitionSpeed20bc370@@3VSetting@@A",
+        "?SetTargetState@TransitionState@@QEAAXAEBV?$BSTSmartPointer@VTESCameraState@@UBSTSmartPointerIntrusiveRefCount@@@@M@Z",
+        "?SetState@TESCamera@@QEAAXPEAVTESCameraState@@@Z",
+        "??1AutoMemContext@@QEAA@XZ",
+        "??1?$BSTSmartPointer@VTESCameraState@@UBSTSmartPointerIntrusiveRefCount@@@@QEAA@XZ",
+        "??1?$BSTSmartPointer@VTransition@MapCameraStates@@UBSTSmartPointerIntrusiveRefCount@@@@QEAA@XZ"
+      ]
+    }
+  ]
+}
