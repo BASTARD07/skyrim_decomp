@@ -11,7 +11,7 @@
 
 ## What differed
 
-The separate reference check recovers both conditional moves and the smart pointer release. The actor and result still trade registers and the rejection exits merge differently. The actor query and the collision layer tests may have different inline boundaries.
+Checking the reference before choosing the actor aligns the selection and smart pointer release. The actor and result still trade registers and the rejection exits merge differently. The actor query and the collision layer tests may have different inline boundaries.
 
 ## Spellings tried that did not help
 

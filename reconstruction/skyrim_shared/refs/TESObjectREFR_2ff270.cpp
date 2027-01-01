@@ -15,7 +15,10 @@ bool TESObjectREFR::Function2ff270(std::uint32_t marker, Actor* actor, bool set,
     AddChange(kGameOnlyExtra);
     auto* used = extraList.GetByType<ExtraUsedMarkers>(ExtraDataType::kUsedMarkers);
     const bool wasUsed = used && used->Function181f20(marker);
-    used = EnsureMarkerData(extraList, used, set);
+    if (set && !used) {
+        used = new ExtraUsedMarkers;
+        extraList.Add(used);
+    }
     if (used) {
         if (!overwrite) {
             // The non-overwrite path requires reservation data for the furniture.
@@ -32,11 +35,7 @@ bool TESObjectREFR::Function2ff270(std::uint32_t marker, Actor* actor, bool set,
         }
     }
     if (result && actor != g_player31df300 && !set && wasUsed) {
-        auto* reserved = static_cast<ExtraReservedMarkers*>(extraList.GetByType(ExtraDataType::kReservedMarkers));
-        reserved = EnsureMarkerData(extraList, reserved, set);
-        if (reserved) {
-            reserved->SetMarkerReserved(marker, actor, set);
-        }
+        UpdateReservation(extraList, marker, actor, false);
     }
     return result;
 }

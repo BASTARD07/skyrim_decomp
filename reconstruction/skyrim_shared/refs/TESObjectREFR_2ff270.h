@@ -5,11 +5,11 @@
 // MarkerUsedData, usedMarkers, reservedMarkerArray, markerID, ActorHandle, extraList: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // GetMarkerUser, GetMarkerReserver, SetMarkerReserved: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140470000_c_f4.cpp:214 via TESObjectREFR_2ff520.h.
-// Function2ff270, Function181f20, Function181f50, actor, unknown*, ActorRef, g_player31df300, EnsureMarkerData, list, record, set, marker, overwrite, result, wasUsed, used, user, reserved, owner, guard: GUESS(low)
+// Function2ff270, Function181f20, Function181f50, actor, unknown*, ActorRef, g_player31df300, UpdateReservation, list, set, marker, overwrite, result, wasUsed, used, user, reserved, owner, guard: GUESS(low)
 // kGameOnlyExtra: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // expiration: CRASHLOGGER_PDB(59818@2026.10.24); type follows ExtraReservedMarkers.h
 // lock: GUESS(low); via ExtraReservedMarkers.h
-// Adapted bodies: EnsureMarkerData uses the allocation path in TESObjectREFR_2ff520.cpp at 6f9a478862.
+// Adapted bodies: UpdateReservation is the reservation update in TESObjectREFR_2ff520.cpp:25-32 at 6f9a478862 (MIT, adapted from the cited Fallout 4 sibling).
 #pragma once
 #include "bscore/BSTArray_3ac6e0.h"
 #include "skyrim_shared/refs/BSPointerHandle_194880.h"
@@ -46,15 +46,18 @@ public:
     BSReadWriteLock lock;
 };
 
-// Adding a marker needs storage. Clearing one leaves an absent record alone.
-template <class T>
-T* EnsureMarkerData(ExtraDataList& list, T* record, bool set)
+// Update a reservation under the caller's write lock. SetMarkerReserved at 0x2ff520
+// uses both paths: it creates the record on first reservation and leaves it absent on release.
+inline void UpdateReservation(ExtraDataList& list, std::uint32_t marker, Actor* actor, bool set)
 {
-    if (set && !record) {
-        record = new T;
-        list.Add(record);
+    auto* reserved = static_cast<ExtraReservedMarkers*>(list.GetByType(ExtraDataType::kReservedMarkers));
+    if (set && !reserved) {
+        reserved = new ExtraReservedMarkers;
+        list.Add(reserved);
     }
-    return record;
+    if (reserved) {
+        reserved->SetMarkerReserved(marker, actor, set);
+    }
 }
 class TESObjectREFR : public TESForm, public BSHandleRefObject
 {

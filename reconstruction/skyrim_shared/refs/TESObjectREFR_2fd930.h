@@ -33,6 +33,7 @@ struct NiPoint3;
 
 struct BSAnimationUpdateData
 {
+    // Prepare a frame with the default animation options and no callbacks.
     explicit BSAnimationUpdateData(float a_delta) :
         deltaTime(a_delta),
         unkFunctionPtr(nullptr),
@@ -137,6 +138,7 @@ class NiTimeController : public NiObject
 {
 public:
     static constexpr std::uint16_t kActive = 1u << 3;
+    // Whether the controller is running.
     bool IsActive() const { return ((flags >> 3) & 1u) != 0; }
     std::uint16_t flags;
     unsigned char unknown12[0x36];
@@ -222,7 +224,9 @@ public:
     virtual void Slot7E();
     virtual const BSTSmartPointer<BipedAnim>& GetBiped2() const;  // 7F
 
+    // Whether the reference has been marked for deletion.
     bool IsDeleted() const { return (formFlags >> 5) & 1; }
+    // Whether the reference is switched off.
     bool IsDisabled() const { return (formFlags >> 11) & 1; }
     bool QueryUpdateFlag();
     void Function2fd930(float a_delta);
