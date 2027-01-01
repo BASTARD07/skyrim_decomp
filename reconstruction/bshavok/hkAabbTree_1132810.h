@@ -51,8 +51,8 @@ class NodeLookup_1132810 : public hkAabbTree<Aabb, Index>::NodeManager
 public:
     typedef typename hkAabbTree<Aabb, Index>::Node Node;
 
-    Node& operator[](std::int32_t a_index);  // callee at 0x1135e80
-    Node* GetNode(std::int32_t a_index);     // callee at 0x1135e90
+    Node& operator[](Index a_index);  // callees at 0x1135e80 and 0x1135e60
+    Node* GetNode(Index a_index);     // callees at 0x1135e90 and 0x1135e70
 };
 
 // The sum of a box's corners, which is twice its centre.
@@ -92,7 +92,7 @@ public:
     typedef typename hkAabbTree<Aabb, Index>::Node Node;
 
     // Puts a leaf into the subtree below a_root. a_parent is an unused node; it becomes the parent of the leaf and of the leaf found there.
-    void InsertLeaf(Index a_root, Index a_leaf, Index a_parent);  // compared: 0x1132810
+    void InsertLeaf(Index a_root, Index a_leaf, Index a_parent);  // compared: 0x1132810 and 0x1132560
 
 private:
     // The node manager seen with its two lookup functions; the included class does not declare them, and the view adds no members.
@@ -125,7 +125,7 @@ void hkAabbTreeInserter_1132810<Aabb, Index>::InsertLeaf(Index a_root, Index a_l
     Node* const parent = &GetNodes()[a_parent];
     const __m128 minimum = leaf->m_volume.m_min.quad;
     const __m128 maximum = leaf->m_volume.m_max.quad;
-    const __m128 center = _mm_add_ps(maximum, minimum);  // twice the centre; SumOfCorners gives the same value, but two registers change places with it
+    const __m128 center = SumOfCorners(leaf->m_volume);  // twice the centre
 
     // Walk down to a leaf.
     // NOTE: original goes to the child whose centre is farther away in each step.
@@ -141,7 +141,7 @@ void hkAabbTreeInserter_1132810<Aabb, Index>::InsertLeaf(Index a_root, Index a_l
     }
 
     const Index ancestorIndex = GetParentIndex(sibling);
-    Node* ancestor = GetParent(sibling);
+    Node* ancestor = ancestorIndex != hkAabbTree<Aabb, Index>::kNoNode ? GetNodes().GetNode(ancestorIndex) : nullptr;
 
     // The new parent holds the leaf that was found and the added one.
     parent->m_volume.m_min.quad = _mm_min_ps(minimum, sibling->m_volume.m_min.quad);                // the smaller of each lane
