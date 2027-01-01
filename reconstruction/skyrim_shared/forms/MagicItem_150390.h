@@ -6,7 +6,9 @@
 // AutoMemContext: declared and labelled in the included bscore/AutoMemContext.h
 // TESFile, TESFullName, GetFullNameLength, GetFullName, BGSKeywordForm, TESObject, TESBoundObject, MagicItem, MagicItem::GetChunkID, MagicItem::LoadMagicItemChunk, MagicItem::LoadChunkDataPostProcess, MagicItem::InitFromChunk, EffectSetting: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // GetTESChunkID, SeekNextSubrecord, ReadData, actualChunkSize, effectItem, magnitude, area, duration, baseEffect, cost, conditions, hostileCount: CRASHLOGGER_PDB(59818@2026.10.24)
-// keywords, numKeywords, LoadEffectChunk, Load_150390, AutoScrapBuffer, MagicItem_150390, Effect_150390, Load_1483b0, IsHostile_1489c0, AddEffect_151140, InitLoad1e6900, LoadScripts1e6640, LoadFullName1e83d0, LoadKeywords1d87b0, LookupByID_1e5860, AddCompileIndex_1e6d00, g_loadingEffect219def8, objectBounds, swapBytes, unk0C, unk1C, EffectItem_150390: GUESS(low) STANDIN
+// keywords, numKeywords: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); also CRASHLOGGER_PDB(59818@2026.10.24)
+// AddCompileIndex_1e6d00: CRASHLOGGER_PDB(59818@2026.10.24); TESForm::AddCompileIndex, declared here by address
+// LoadEffectChunk, Load_150390, AutoScrapBuffer, MagicItem_150390, Effect_150390, Load_1483b0, IsHostile_1489c0, AddEffect_151140, InitLoad1e6900, LoadScripts1e6640, LoadFullName1e83d0, LoadKeywords1d87b0, LookupByID_1e5860, g_loadingEffect219def8, objectBounds, swapBytes, unk0C, unk1C, EffectItem_150390: GUESS(low) STANDIN
 #pragma once
 
 #include <cstddef>

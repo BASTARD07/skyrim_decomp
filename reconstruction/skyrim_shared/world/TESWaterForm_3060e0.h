@@ -26,7 +26,7 @@
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e src/staging/blk_00a80000_o2.cpp:3643
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/staging/blk_00a80000_o2.cpp:3614
 // WaterShaderData::uvScaleA, WaterShaderData::amplitudeA: CRASHLOGGER_PDB(59818@2026.10.24)
-// TESWaterForm::Load, LoadScripts1e6640, GetDataSize1e50c0, unk00, unkC4, a_file, a_flag: GUESS(low)
+// TESWaterForm::Load, LoadScripts1e6640, GetDataSize1e50c0, unk00, unkC4, a_file: GUESS(low)
 #pragma once
 
 #include <cstddef>
