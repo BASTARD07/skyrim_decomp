@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0xc03d90",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "Canceled broad phase pairs with direct matching below the threshold and a count and index map for large inputs."
+      ],
+      "still_differs": "The packed key read and counter update were close. The short search saved different indices and the following erase moved its two cursors separately.",
+      "suspected_cause": "A dedicated byte copy with a variable spacing may enable one advancing destination pointer. A pointer-sized search index changed both loops.",
+      "best_similarity": 45.26,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

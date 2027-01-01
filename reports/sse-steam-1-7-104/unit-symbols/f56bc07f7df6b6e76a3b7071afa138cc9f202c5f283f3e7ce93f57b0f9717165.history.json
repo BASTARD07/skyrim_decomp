@@ -1,0 +1,25 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/f56bc07f7df6b6e76a3b7071afa138cc9f202c5f283f3e7ce93f57b0f9717165.json",
+  "versions": [
+    {
+      "sha256": "f56bc07f7df6b6e76a3b7071afa138cc9f202c5f283f3e7ce93f57b0f9717165",
+      "base": null,
+      "added": [
+        "__imp_TlsGetValue",
+        "??0Objb7c550@@QEAA@PEAVhkpWorld@@H_N@Z",
+        "??_7Objb7c550@@6BCountedBorder@@@",
+        "??_7Objb7c550@@6BhkpWorldDeletionListener@@@",
+        "??_7Objb7c550@@6BhkpPhantomOverlapListener@@@",
+        "??_7Objb7c550@@6BhkpWorldPostSimulationListener@@@",
+        "?AddReference@@YAXPEAVhkReferencedObject@@@Z",
+        "?AddDeletionListener@hkpWorld@@QEAAXPEAVhkpWorldDeletionListener@@@Z",
+        "?AddPostListener@hkpWorld@@QEAAXPEAVhkpWorldPostSimulationListener@@@Z",
+        "?g_hkMemoryRouterTlsSlot@@3IA",
+        "??0hkpAabbPhantom@@QEAA@AEBVhkAabb@@I@Z",
+        "?AddOverlapListener@@YAXPEAVhkpPhantom@@PEAVhkpPhantomOverlapListener@@@Z",
+        "?AddPhantom@hkpWorld@@QEAAPEAVhkpPhantom@@PEAV2@@Z"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,49 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/eb5677dc15fe70b01dedb10ba703352cd641f93205ff46822a836328bb33a333.json",
+  "versions": [
+    {
+      "sha256": "eb5677dc15fe70b01dedb10ba703352cd641f93205ff46822a836328bb33a333",
+      "base": null,
+      "added": [
+        "__real@bf000000",
+        "__real@3f000000",
+        "__real@461c4000",
+        "__real@3f800000",
+        "__CxxFrameHandler3",
+        "??0Obj24c550@@QEAA@XZ",
+        "?g_instance24c550@@3PEAUObj24c550@@EA",
+        "??1Image24c550@@QEAA@XZ",
+        "??0Image24c550@@QEAA@XZ",
+        "??_L@YAXPEAX_K1P6AX0@Z2@Z",
+        "?g_enable24c550@@3_NA",
+        "?g_width24c550@@3IA",
+        "?g_height24c550@@3IA",
+        "?g_memoryManagerState@@3IA",
+        "?g_memoryManager@@3VMemoryManager@@A",
+        "?SetUpOnce@MemoryManager@@QEAAXPEAI@Z",
+        "?Allocate@MemoryManager@@QEAAPEAX_KH_N@Z",
+        "??0Camera24c550@@QEAA@XZ",
+        "?Update@Camera24c550@@QEAAXAEAUUpdate24c550@@@Z",
+        "?g_up24c550@@3UVector24c550@@B",
+        "?g_focus24c550@@3UVector24c550@@B",
+        "?Aim@Camera24c550@@QEAAXAEBUVector24c550@@0@Z",
+        "??0NiFrustum@@QEAA@_N@Z",
+        "?Project@Camera24c550@@QEAAXAEBUNiFrustum@@@Z",
+        "??0Node24c550@@QEAA@I@Z",
+        "?Function24db10@@YAPEAUStaticHolder_24db10@@XZ",
+        "?g_first24c550@@3PEBDEB",
+        "?Load24c550@@YAXPEBDAEAUSmartPtr_24db10@@_N2HH2@Z",
+        "?g_second24c550@@3PEBDEB",
+        "?g_third24c550@@3PEBDEB",
+        "??1Published24c550@@QEAA@XZ",
+        "??1?$NiPointer@UNode24c550@@@@QEAA@XZ",
+        "??1?$NiPointer@UCamera24c550@@@@QEAA@XZ",
+        "??_M@YAXPEAX_K1P6AX0@Z@Z",
+        "??1MemoryContextScope@@QEAA@XZ",
+        "??3@YAXPEAX_K@Z",
+        "?t_memoryContext@@3IA"
+      ]
+    }
+  ]
+}

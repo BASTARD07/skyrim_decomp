@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0xb17fc0",
+  "records": [
+    {
+      "category": "eh-frame",
+      "tried": [
+        "Dispatched six sensing modes and reused the frame collector before searching the owner properties under a lock."
+      ],
+      "still_differs": "The length matched. The context and the candidate list occupied opposite saved registers, changing unwind coverage and all six switch cases.",
+      "suspected_cause": "Saving the character inside each query and constructing the array first restored the frame. The two pointer lifetimes still overlap differently.",
+      "best_similarity": 9.11,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

@@ -1,0 +1,28 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/2ae2ec837582ac0b42bd6f902af5e9502900c81cfbaf24e801763a31cd02c9ca.json",
+  "versions": [
+    {
+      "sha256": "2ae2ec837582ac0b42bd6f902af5e9502900c81cfbaf24e801763a31cd02c9ca",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "?Function399350@Obj399350@@QEAAPEAUResult399350@@I@Z",
+        "?g_memoryManagerState@@3IA",
+        "?g_memoryManager@@3VMemoryManager@@A",
+        "?SetUpOnce@MemoryManager@@QEAAXPEAI@Z",
+        "?Allocate@MemoryManager@@QEAAPEAX_KH_N@Z",
+        "??0Result399350@@QEAA@I@Z",
+        "?AddCount@CountList399680@@QEAAXPEBVCountedItem399680@@PEAVCountTarget399680@@@Z",
+        "??_7?$BSTArrayAllocatorFunctor@VBSTArrayHeapAllocator@@@@6B@",
+        "?AddUninitialized@BSTArrayBase@@QEAAIAEBVIAllocatorFunctor@1@II@Z",
+        "??_7IAllocatorFunctor@BSTArrayBase@@6B@",
+        "?HasConditions@CountTarget399680@@QEAA_NXZ",
+        "??1MemoryContextScope@@QEAA@XZ",
+        "??3@YAXPEAX_K@Z",
+        "??1?$BSTArrayAllocatorFunctor@VBSTArrayHeapAllocator@@@@UEAA@XZ",
+        "?t_memoryContext@@3IA"
+      ]
+    }
+  ]
+}

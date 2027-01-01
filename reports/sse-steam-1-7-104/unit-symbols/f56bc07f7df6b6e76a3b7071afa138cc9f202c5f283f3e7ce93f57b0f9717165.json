@@ -1,0 +1,155 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "__imp_TlsGetValue": {
+      "rva": 24937496,
+      "size": null
+    },
+    "??0Objb7c550@@QEAA@PEAVhkpWorld@@H_N@Z": {
+      "rva": 12043600,
+      "size": 1010
+    },
+    "??_7Objb7c550@@6BCountedBorder@@@": {
+      "rva": 27221856,
+      "size": null
+    },
+    "??_7Objb7c550@@6BhkpWorldDeletionListener@@@": {
+      "rva": 27221904,
+      "size": null
+    },
+    "??_7Objb7c550@@6BhkpPhantomOverlapListener@@@": {
+      "rva": 27221936,
+      "size": null
+    },
+    "??_7Objb7c550@@6BhkpWorldPostSimulationListener@@@": {
+      "rva": 27221968,
+      "size": null
+    },
+    "?AddReference@@YAXPEAVhkReferencedObject@@@Z": {
+      "rva": 11151024,
+      "size": null
+    },
+    "?AddDeletionListener@hkpWorld@@QEAAXPEAVhkpWorldDeletionListener@@@Z": {
+      "rva": 11900160,
+      "size": null
+    },
+    "?AddPostListener@hkpWorld@@QEAAXPEAVhkpWorldPostSimulationListener@@@Z": {
+      "rva": 11899200,
+      "size": null
+    },
+    "?g_hkMemoryRouterTlsSlot@@3IA": {
+      "rva": 52799556,
+      "size": null
+    },
+    "??0hkpAabbPhantom@@QEAA@AEBVhkAabb@@I@Z": {
+      "rva": 11854720,
+      "size": null
+    },
+    "?AddOverlapListener@@YAXPEAVhkpPhantom@@PEAVhkpPhantomOverlapListener@@@Z": {
+      "rva": 11990704,
+      "size": null
+    },
+    "?AddPhantom@hkpWorld@@QEAAPEAVhkpPhantom@@PEAV2@@Z": {
+      "rva": 11886656,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "__imp_TlsGetValue",
+        "rva": "0x17c8418",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??0Objb7c550@@QEAA@PEAVhkpWorld@@H_N@Z",
+        "rva": "0xb7c550",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??_7Objb7c550@@6BCountedBorder@@@",
+        "rva": "0x19f5f60",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??_7Objb7c550@@6BhkpWorldDeletionListener@@@",
+        "rva": "0x19f5f90",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??_7Objb7c550@@6BhkpPhantomOverlapListener@@@",
+        "rva": "0x19f5fb0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??_7Objb7c550@@6BhkpWorldPostSimulationListener@@@",
+        "rva": "0x19f5fd0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?AddReference@@YAXPEAVhkReferencedObject@@@Z",
+        "rva": "0xaa26b0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?AddDeletionListener@hkpWorld@@QEAAXPEAVhkpWorldDeletionListener@@@Z",
+        "rva": "0xb59500",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?AddPostListener@hkpWorld@@QEAAXPEAVhkpWorldPostSimulationListener@@@Z",
+        "rva": "0xb59140",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_hkMemoryRouterTlsSlot@@3IA",
+        "rva": "0x325a844",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??0hkpAabbPhantom@@QEAA@AEBVhkAabb@@I@Z",
+        "rva": "0xb4e380",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?AddOverlapListener@@YAXPEAVhkpPhantom@@PEAVhkpPhantomOverlapListener@@@Z",
+        "rva": "0xb6f6b0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?AddPhantom@hkpWorld@@QEAAPEAVhkpPhantom@@PEAV2@@Z",
+        "rva": "0xb56040",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

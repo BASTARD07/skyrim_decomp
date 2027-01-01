@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x875d90",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "Compared a separate timing check with a direct walk using scoped actor references and typed timer lookups."
+      ],
+      "still_differs": "The smart pointer cleanup stays out of line and the two handle lookups retain different temporaries.",
+      "suspected_cause": "A wrapper combining a raw actor and a held reference may need separate construction and resolution steps.",
+      "best_similarity": 25.34,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

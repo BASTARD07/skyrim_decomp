@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0xab45b0",
+  "records": [
+    {
+      "category": "control-flow",
+      "tried": [
+        "Rebuilt snapshot blocks with a type lookup, cached call stacks, then restored names in a separate scope."
+      ],
+      "still_differs": "At full size the pointer-sized index preserved the record loop but reused its wide sentinel as the default lookup value. An int caused a spill.",
+      "suspected_cause": "The trace field is narrow and the map values are wide. Splitting the original lookup result from the stored trace index may preserve both widths.",
+      "best_similarity": 99.15,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}
