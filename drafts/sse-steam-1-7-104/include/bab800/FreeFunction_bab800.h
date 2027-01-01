@@ -16,7 +16,7 @@
 #include <cstdint>
 #include <intrin.h>
 
-#include "hkMotionState_b4f6a0.h"
+#include "../../../../reconstruction/bshavok/hkMotionState_b4f6a0.h"
 
 // Puts a point into the space a transform starts from.
 void SetTransformedInversePosition(hkVector4& a_out, const hkTransform& a_transform, const hkVector4& a_point);  // callee at 0xaa7200

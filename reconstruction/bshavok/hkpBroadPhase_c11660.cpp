@@ -66,9 +66,9 @@ void hkp3AxisSweep::SetBitsBasedOnXInterval(std::int32_t a_numNodes, std::int32_
             // Take out the boxes that begin inside the marker's box: the walk below begins there and meets them.
             const hkpBpNode&     markerNode = nodes._data[marker.nodeIndex];
             const hkpBpEndPoint* last = &axis[0].endPoints._data[markerNode.maxX];
-            for (endPoint = &axis[0].endPoints._data[markerNode.minX + 1]; endPoint < last; ++endPoint) {
-                if (!IsUpperEnd(*endPoint)) {
-                    ClearBit(a_bits, endPoint->nodeIndex);
+            for (const hkpBpEndPoint* inside = &axis[0].endPoints._data[markerNode.minX + 1]; inside < last; ++inside) {
+                if (!IsUpperEnd(*inside)) {
+                    ClearBit(a_bits, inside->nodeIndex);
                 }
             }
             endPoint = &axis[0].endPoints._data[markerNode.minX + 1];

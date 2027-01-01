@@ -4,7 +4,7 @@
 // MoppPlaneMachine_b8dc50, Functionb8e440, Functionb8efc0, unk00, unk08, unk10, inverseScale, unk20, unk28, unk30, numGroups, groups, absoluteGroups: GUESS(low) STANDIN; the first 0x30 bytes as in MoppSphereMachine_b8fb70.h; the two callees may belong to two classes with the same fields
 // FourPlanes_b8dc50, x, y, z, distance, Set, SetAbsolute, GetDistance, a_first, a_second, a_third, a_fourth, a_planes, a_point: GUESS(low) STANDIN
 // PlaneList_b8dc50, count, data: GUESS(low) STANDIN; that the vectors are planes is a guess from their use
-// MoppPlaneWalk_b8dc50, Walk, RunPlanes, a_code, a_planes, a_unk00, a_unk20, a_cursor, a_commands, a_bounds, kMaxGroups: GUESS(low)
+// MoppPlaneWalk_b8dc50, Walk, RunPlanes, a_code, a_planes, a_unk00, a_unk20, a_cursor, a_commands, a_bounds, kMaxGroups, point, alongX, alongY, alongZ: GUESS(low)
 // g_absolute17f3db0: GUESS(low); as in AabbSteps_c3b510.h
 // MoppCode_b8e250, MoppCursor_b8e250, MoppBounds_b8e250, hkVector4f_b8e250: from bshavok/MoppSphereMachine_b8fb70.h, labelled there
 #pragma once

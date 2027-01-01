@@ -1,13 +1,13 @@
+// Near miss: 100.0% | other
 // Source exposure: mixed (the pinned image listing; sibling-build symbol names; CrashLogger PDB names and CommonLibSSE-NG declarations through hkMotionState_b4f6a0.h and hkpCdBody_b3fce0.h; locations in the FNV, FO3 and FO4 siblings named there, not opened; bshavok/ConvexHullView_10f3d30.h, the sources named there).
 // Code origin: original reconstruction from the pinned image listing; GetW follows bshavok/ConvexHullView_10f3d30.h.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Recipe: reconstruction/recipes/msvc-19.00.23918-o2-noeh-reconstruction.json
 // 0xbab800 AppendToPoweredChain
 // Adapted bodies: GetW, from the merged bshavok/ConvexHullView_10f3d30.h
-// SetCross, GetW, SetW, Scaled, Dot4, SetTurn, real, a_rhs, a_result, a_vector, a_value, a_factor, a_left, a_right, a_from, a_to, forward, backward, spread, result, product, pairs, turn: GUESS(low)
-// hkSimdReal: GUESS(low) STANDIN; as in the merged bshavok/ConvexHullView_10f3d30.h, whose type leaves the copying to the compiler, which does not give this function
+// SetCross, GetW, SetW, Scaled, Dot4, SetTurn, a_result, a_vector, a_value, a_factor, a_left, a_right, a_from, a_to, forward, backward, spread, result, product, pairs, turn: GUESS(low)
 // data, previous, next, link: GUESS(low)
-#include "FreeFunction_bab800.h"
+#include "include/bab800/FreeFunction_bab800.h"
 
 // The cross product of the first three lanes, from the lanes in the orders yzx (0xC9) and zxy (0xD2).
 inline void SetCross(hkVector4& a_result, const hkVector4& a_left, const hkVector4& a_right)
@@ -17,46 +17,39 @@ inline void SetCross(hkVector4& a_result, const hkVector4& a_left, const hkVecto
     a_result.quad = _mm_sub_ps(forward, backward);                                                                                         // subtracts all lanes at once
 }
 
-// A number of the library's vector unit; only the first lane counts, so whoever needs it in another lane has to spread it.
-struct hkSimdReal
-{
-    hkSimdReal() {}
-    hkSimdReal(const hkSimdReal& a_rhs) : real(a_rhs.real) {}
-
-    __m128 real;  // 00
-};
+// The helpers below hand on a single number in an hkVector4 of which only the first lane counts; whoever needs it in another lane spreads it.
 
 // The last lane of a vector, as a number.
-inline hkSimdReal GetW(const hkVector4& a_vector)
+inline hkVector4 GetW(const hkVector4& a_vector)
 {
-    hkSimdReal result;
-    result.real = _mm_shuffle_ps(a_vector.quad, a_vector.quad, 0xFF);  // brings the last lane to the first
+    hkVector4 result;
+    result.quad = _mm_shuffle_ps(a_vector.quad, a_vector.quad, 0xFF);  // brings the last lane to the first
     return result;
 }
 
 // Puts a number into the last lane of a vector.
-inline void SetW(hkVector4& a_vector, const hkSimdReal& a_value)
+inline void SetW(hkVector4& a_vector, const hkVector4& a_value)
 {
-    const __m128 spread = _mm_shuffle_ps(a_value.real, a_value.real, 0x00);                     // the number in every lane, so also in the last
+    const __m128 spread = _mm_shuffle_ps(a_value.quad, a_value.quad, 0x00);                     // the number in every lane, so also in the last
     a_vector.quad = _mm_shuffle_ps(a_vector.quad, _mm_unpackhi_ps(a_vector.quad, spread), 0xC4);  // x, y and z with the number behind them
 }
 
 // The vector times a number.
-inline hkVector4 Scaled(const hkVector4& a_vector, hkSimdReal a_factor)
+inline hkVector4 Scaled(const hkVector4& a_vector, hkVector4 a_factor)
 {
-    a_factor.real = _mm_shuffle_ps(a_factor.real, a_factor.real, 0x00);  // the number in every lane
+    a_factor.quad = _mm_shuffle_ps(a_factor.quad, a_factor.quad, 0x00);  // the number in every lane
     hkVector4 result = a_vector;
-    result.quad = _mm_mul_ps(result.quad, a_factor.real);  // multiplies all lanes at once
+    result.quad = _mm_mul_ps(result.quad, a_factor.quad);  // multiplies all lanes at once
     return result;
 }
 
 // The dot product of all four lanes, as a number.
-inline hkSimdReal Dot4(const hkVector4& a_left, const hkVector4& a_right)
+inline hkVector4 Dot4(const hkVector4& a_left, const hkVector4& a_right)
 {
     const __m128 product = _mm_mul_ps(a_left.quad, a_right.quad);                      // multiplies all lanes at once
     const __m128 pairs = _mm_add_ps(_mm_shuffle_ps(product, product, 0x4E), product);  // the upper half added to the lower half
-    hkSimdReal   result;
-    result.real = _mm_add_ps(_mm_shuffle_ps(pairs, pairs, 0xB1), pairs);  // and the second lane to the first
+    hkVector4    result;
+    result.quad = _mm_add_ps(_mm_shuffle_ps(pairs, pairs, 0xB1), pairs);  // and the second lane to the first
     return result;
 }
 

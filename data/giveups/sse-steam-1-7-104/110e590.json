@@ -1,0 +1,25 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x110e590",
+  "records": [
+    {
+      "category": "other",
+      "tried": [
+        "the draft with the maximum written in the open: all bytes agree",
+        "a search of the image for other clamps of this kind: only outside Havok, near 0x102ef57 and 0x10304ee; 0xcb1670 uses the same number conversion without a clamp"
+      ],
+      "still_differs": "Nothing in the compiled result: the draft matches every byte. It takes the maximum with zero of a number that is made from two halves that are never negative.",
+      "suspected_cause": "The original probably calls a general clamp of its vector library with a low and a high bound. No accepted unit shows such a helper yet, and the code rules refuse a step that can never matter when it is written in the open or in a helper made for one function (#5827, #7517). If a shared vector clamp turns up, the draft can use it.",
+      "best_similarity": 100.0,
+      "similarity_basis": "aligned matching bytes of the last compare (unverified)",
+      "model": "claude-opus-5-6",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "draft",
+        "ref": "drafts/sse-steam-1-7-104/110e590.cpp"
+      }
+    }
+  ]
+}
