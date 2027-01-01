@@ -1,0 +1,29 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x312810",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "visit of the references near a point, same size, 428 of 428 instructions: coordinates stepped before the ring size and then the counter (needed)",
+        "merged or own map and lock types; three lookup forms; key helpers; const lookup; search as own function",
+        "cell local for each loop; local for the first or persistent cell; wrapped body; early exits",
+        "null result as ternary or two returns; accessors for the persistent cell and the cell map, alone and together",
+        "16-bit parameters, found flag, radius helper, cell helper, iterator-like lookup, other size compares (worse)",
+        "both distance tests in one helper; lookup as free function that takes the world",
+        "guarded lookup as member; one distance test for each helper call (worse)"
+      ],
+      "still_differs": "the world space and the visitor, later the loop counter, sit in the register of each other",
+      "suspected_cause": "suspected: one use more or less of one of the two in the lookup or the loops",
+      "best_similarity": 90.9,
+      "similarity_basis": "instruction or byte similarity of the best local variant",
+      "model": "claude-opus-5-6",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

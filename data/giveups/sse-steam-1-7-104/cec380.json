@@ -1,0 +1,28 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0xcec380",
+  "records": [
+    {
+      "category": "control-flow",
+      "tried": [
+        "growth of a memory heap, 1973 of 2000 bytes: address helper with out references; no outer list test; separate left; required size in steps",
+        "allocated size by reference, local, compound; growth as else-if (80.2); new end in each arm (80.3)",
+        "needed size local or before the branch; ternary minimum; smallest size local; swapped operands",
+        "32-bit size store; integer or pointer arithmetic; size as ternary; separate split flag",
+        "tree root stepping, index and root both stepped, 32-bit index (82.5); heap top as block (86.9)",
+        "tail read directly (82.3), block as tail (87.3); finish step removed in two ways"
+      ],
+      "still_differs": "three growth arms: the image computes the required size in each, ours merges them; initial size, tree root pointer, split flag register, stack places, order of the commit limit",
+      "suspected_cause": "not known",
+      "best_similarity": 87.3,
+      "similarity_basis": "instruction or byte similarity of the best local variant",
+      "model": "claude-opus-5-6",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

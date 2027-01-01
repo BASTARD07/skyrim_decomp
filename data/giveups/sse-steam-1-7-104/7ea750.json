@@ -1,0 +1,26 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x7ea750",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "update of a flame projectile, 1982 of 1993 bytes: minimum by library, ternary, if; distance multiplied inside and outside; arguments direct and by getter",
+        "group getter as shift, mask, halves, signed, bit field; group local; layer variable",
+        "cache by value, reference, holder; constructor; setter spellings",
+        "lane by union, full store, scalar store, shuffle, reference, out parameter, index and template getter",
+        "conversion by component, in one constructor, scaled later; origin moved in three ways",
+        "x spread to all lanes, in a constructor and a local; one lane local used twice; three named lanes"
+      ],
+      "still_differs": "the x lane of the ray is kept on the stack as a whole vector and also as a float; one instruction order near the start",
+      "suspected_cause": "not known",
+      "model": "claude-opus-5-6",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x6227f0",
+  "records": [
+    {
+      "category": "control-flow",
+      "tried": [
+        "saving of a game, full match exists, not offered",
+        "automatic save asked for twice in one condition: matches, 1850 of 1850 bytes",
+        "without the second question, and five other forms of the test: no match"
+      ],
+      "still_differs": "the question for the automatic save is already part of a flag in the same condition, so one of the two never matters",
+      "suspected_cause": "not known",
+      "model": "claude-opus-5-6",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

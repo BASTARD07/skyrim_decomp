@@ -1,0 +1,27 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x3d3d10",
+  "records": [
+    {
+      "category": "callee-missing",
+      "tried": [
+        "filling of the aliases of a quest, 1880 of 1938 bytes: count sum in both orders; count in its own block, statement, helper",
+        "alias pointer in a local and read again; second read of the alias count",
+        "key by value and by reference; handle declared, then assigned",
+        "copy of the timed-out flag; order of the flags; order of the forced flag and the count",
+        "test only: three callee bodies made visible: similarity 82"
+      ],
+      "still_differs": "the image keeps values over calls that our build treats as unknown",
+      "suspected_cause": "supported by that test: the compiler saw the function that finds the references for an alias and the constructor and destructor of the scrap map; do that function first",
+      "best_similarity": 69.0,
+      "similarity_basis": "instruction or byte similarity of the best local variant",
+      "model": "claude-opus-5-6",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

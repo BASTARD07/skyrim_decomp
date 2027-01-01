@@ -1,0 +1,28 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x759b90",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "pickpocket attempt on an actor, 683 of 683 bytes, 158 of 165 instructions",
+        "detection in the call, result variable (large gains); detection getter, flag, level local",
+        "player local by position, type, smart pointer or none; by global, getter, base type; own block",
+        "maximum by library or if; cast helpers; value owner as member or base; bit field or mask setter",
+        "random helper inline or static, range helper in one and two layers, generator getter; roll local",
+        "chance as member helper, in the condition, with the thief passed, unsigned; points local",
+        "failure branch first; compare turned; ternaries; fast floats; object before weight; entry getters",
+        "empty values first; event constructor; caught flag"
+      ],
+      "still_differs": "the player pointer and the detection result have swapped saved registers",
+      "suspected_cause": "not known",
+      "model": "claude-opus-5-6",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

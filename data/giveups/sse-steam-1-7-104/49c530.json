@@ -1,0 +1,24 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x49c530",
+  "records": [
+    {
+      "category": "other",
+      "tried": [
+        "procedure type of a package, full match exists, not offered",
+        "warning text formatted into a local buffer that nobody reads: matches, 1844 of 1844 bytes",
+        "base object by a small accessor, actor flag set before the target is tested (both right)",
+        "base object read directly: two saved registers swapped; flag set inside the target test: cleared too late"
+      ],
+      "still_differs": "the image formats a text into a local buffer and never uses it",
+      "suspected_cause": "suspected: the warning that showed the text is gone from the release build",
+      "model": "claude-opus-5-6",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

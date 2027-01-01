@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x7f09d0",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "damage reduction of a hit, 1616 of 1633 bytes, 380 of 400 instructions: 39 local variants, most forms not recorded",
+        "second spelling of the clamp: operand order right, but two float registers swap"
+      ],
+      "still_differs": "the register of the yes/no value whether a drawn weapon blocks, and through it the reload of the count constant and the bare hands test; operand order in the clamp of the blocked share",
+      "suspected_cause": "not known",
+      "model": "claude-opus-5-6",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

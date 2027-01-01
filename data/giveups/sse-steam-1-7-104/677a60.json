@@ -21,6 +21,25 @@
       "best_code": {
         "kind": "none"
       }
+    },
+    {
+      "category": "register-schedule",
+      "tried": [
+        "killing of a dying actor, 467 of 471 bytes: race test by mask, shift helper, conditional, merged race method (right)",
+        "matrix from sine and cosine, entry or point first; result by constructor, three locals, filled local",
+        "scale in place, by operator, by component, with a named force; point by value with scale in place (near)",
+        "forward vector in place, named, copied first, copied into the push and turned there",
+        "separate vector scaled and copied; written-out assignment with five scale forms",
+        "own copy constructor and assignment, with and without; globals not const"
+      ],
+      "still_differs": "rotate-and-scale block: the image reads the forward vector first, the setting once, then scales and stores part by part; no form gives this and the frame size together",
+      "suspected_cause": "not known",
+      "model": "claude-opus-5-6",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
     }
   ]
 }

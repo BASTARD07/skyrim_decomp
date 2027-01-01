@@ -1,0 +1,25 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x2f4360",
+  "records": [
+    {
+      "category": "other",
+      "tried": [
+        "change of the place of a reference, full match exists, not offered",
+        "second copy of the old position: matches, 1757 of 1757 bytes",
+        "one copy only: 1779 of 1757 bytes",
+        "setters and getters by value, named or by reference; copy in the branch; restores swapped or in one helper",
+        "extra not-a-number tests replaced by one general check of the point: matches, so they are not needed"
+      ],
+      "still_differs": "the old position is kept in two locals that never differ; the sibling body has both, but uses the second one for more",
+      "suspected_cause": "not known",
+      "model": "claude-opus-5-6",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

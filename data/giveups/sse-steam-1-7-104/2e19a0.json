@@ -1,0 +1,28 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x2e19a0",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "loading of the physics data of a reference, same length of 1958 bytes, 496 of 509 instructions",
+        "3D getter as nested ifs, early return, conditional; collision cast with early null return (kept)",
+        "order of motion type and actor, of the two counts; controller angles by setter (kept) or direct",
+        "velocities as braces, members, references, copied point, conversion helpers, temporaries",
+        "velocities as plain locals, as register vectors, by helpers with a scale or as named locals (worse)",
+        "third walk as small function, holder member, temporary functor, member initialiser",
+        "first two or all three walks as small functions; common base class of the three functors",
+        "severed limb node as own local (kept); visitor with one more member (kept); body object as local"
+      ],
+      "still_differs": "base and index of the thread context address in the third graph walk; scratch register of the bodies array while the angular velocity is read",
+      "suspected_cause": "suspected: scratch register choice over the whole function, small late changes also move early registers",
+      "model": "claude-opus-5-6",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

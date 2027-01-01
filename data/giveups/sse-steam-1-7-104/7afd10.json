@@ -20,6 +20,27 @@
       "best_code": {
         "kind": "none"
       }
+    },
+    {
+      "category": "register-schedule",
+      "tried": [
+        "loading of a control graph of the player, 736 of 756 bytes",
+        "counterpart found: PlayerControls::LoadControlGraph in the Fallout 4 sibling",
+        "references to count and points chosen once, after the reset, or written out at every use",
+        "whole graph by reference; points before count; index form in one or both functions",
+        "reset as static helper or member; signed and unsigned number; chosen number passed on or stored back (worse)",
+        "pointer chosen by a condition; setting prefix in three places; three find loops; loop or library fill"
+      ],
+      "still_differs": "the image shares the place of the count between reset and loader but works out the points twice; two stack places are one apart; the block for a found setting stands elsewhere",
+      "suspected_cause": "suspected: type or order of the two index choices, perhaps one more inline accessor",
+      "best_similarity": 86.1,
+      "similarity_basis": "instruction or byte similarity of the best local variant",
+      "model": "claude-opus-5-6",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
     }
   ]
 }

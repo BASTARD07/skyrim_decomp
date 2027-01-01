@@ -1,0 +1,28 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x5cc430",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "explosion of a magic caster, 1966 of 1966 bytes, one register pair away",
+        "factor first; half width first; extent as a point; no half width local; settings record earlier",
+        "box corners as named points in both orders, from plain numbers (swaps two float registers)",
+        "box helper by value, returning the vector, as a method of the settings record",
+        "rotation by reference, plain, assigned; scale and rotation stored later",
+        "pointers const or not; overlap pointer forms; collidable local; entity in the condition; types tested inline",
+        "handle getter by value; handle as temporary",
+        "lower corner as a point, upper corner as three numbers: same code locally, not offered as source"
+      ],
+      "still_differs": "the spell and the last word of the copied rotation sit in the register of each other",
+      "suspected_cause": "not known",
+      "model": "claude-opus-5-6",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

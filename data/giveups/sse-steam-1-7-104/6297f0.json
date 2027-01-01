@@ -20,6 +20,29 @@
       "best_code": {
         "kind": "none"
       }
+    },
+    {
+      "category": "register-schedule",
+      "tried": [
+        "scan of the save list, 720 of 720 bytes, 192 of 192 instructions",
+        "no counterpart found; the reverse walk follows an array of the Fallout 4 sibling",
+        "array ends that test the size; id and mark of the save read before the key is built (right)",
+        "same-character test as a local lambda that takes the key by reference (right, frees a stack place)",
+        "setter of the last file name known not to throw; save number as a second local or inline member (right)",
+        "table as member and base; store wrapper on map, table, both; direct call; map by local reference",
+        "functor as local, by value, temporary, with constructor; key by value; name as temporary or reference",
+        "callee as free function; inline member for the autosave alone and for both kinds"
+      ],
+      "still_differs": "in the call that stores an autosave name the table address is loaded first in ours and last in the image",
+      "suspected_cause": "not known",
+      "best_similarity": 99.0,
+      "similarity_basis": "instruction or byte similarity of the best local variant",
+      "model": "claude-opus-5-6",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
     }
   ]
 }

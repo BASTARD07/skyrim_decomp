@@ -21,6 +21,24 @@
       "best_code": {
         "kind": "none"
       }
+    },
+    {
+      "category": "register-schedule",
+      "tried": [
+        "stagger of a hit actor, 387 of 396 bytes, flow, calls and float steps agree",
+        "new and right: stagger starts as the magnitude, flag by index helper, lower limit read after the subtraction",
+        "weapon as ternary, null and then if, declared at the top or after the shield test, pointer to const",
+        "weapon helpers with one and two returns, with a process test, taking the weapon, whole rating",
+        "named bool; nested ifs; named owner of the aggressor; early return; six forms of the limit"
+      ],
+      "still_differs": "the image makes one null value early, keeps it over all calls and tests the weapon even without an entry; ours skips that test, which shifts one saved register and the frame",
+      "suspected_cause": "not known",
+      "model": "claude-opus-5-6",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
     }
   ]
 }

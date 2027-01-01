@@ -38,6 +38,22 @@
       "best_code": {
         "kind": "none"
       }
+    },
+    {
+      "category": "control-flow",
+      "tried": [
+        "target of an explosion, new against our earlier record: merged headers for the physics wrapper, motion test and cast",
+        "found reference handed to the constructor of the merged pointer: 699 of 659 bytes",
+        "empty merged pointer that is then assigned: 676 of 659 bytes"
+      ],
+      "still_differs": "only the counted pointer to the found reference: the merged constructor tests its own member after storing it, which leaves a second copy of the pointer; the earlier form tests the argument",
+      "suspected_cause": "the pointer class; not tried: a plain pointer beside the counted one that keeps the reference alive",
+      "model": "claude-opus-5-6",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
     }
   ]
 }

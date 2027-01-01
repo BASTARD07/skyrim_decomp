@@ -18,6 +18,27 @@
       "best_code": {
         "kind": "none"
       }
+    },
+    {
+      "category": "register-schedule",
+      "tried": [
+        "position of the player camera, 597 bytes",
+        "counterpart found: PlayerCamera::GetCameraPosition in the Fallout 4 sibling, one parameter more there",
+        "visible handle look-up (large gain), early leave before the index test, entry as pointer, copy by member (right)",
+        "sum: both orders of the product and of the sum; eye level as a named local; by parts; added afterwards",
+        "offset as a local; copy of the unit vector before or after the call; unit vector by value, const or not",
+        "operator through a local result; fast math; helper for the first person position (worse)"
+      ],
+      "still_differs": "only the vector sum: the image multiplies copies of the eye level by the unit vector in memory, ours loads the unit vector first",
+      "suspected_cause": "suspected: the spelling of the product with a number, or the type of the unit vector",
+      "best_similarity": 92.0,
+      "similarity_basis": "instruction or byte similarity of the best local variant",
+      "model": "claude-opus-5-6",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
     }
   ]
 }

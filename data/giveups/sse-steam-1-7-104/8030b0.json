@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x8030b0",
+  "records": [
+    {
+      "category": "other",
+      "tried": [
+        "check for the loaded 3D of a projectile, full match exists, not offered",
+        "trigger zone test called and its answer dropped: matches, 1961 of 1961 bytes",
+        "about 35 local variants on the way, forms not recorded"
+      ],
+      "still_differs": "the image calls a pure test for trigger zones and drops its answer; an older sibling body does the same",
+      "suspected_cause": "suspected: a leftover call of the original",
+      "model": "claude-opus-5-6",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

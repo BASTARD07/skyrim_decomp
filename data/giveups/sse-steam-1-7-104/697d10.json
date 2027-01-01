@@ -1,0 +1,28 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x697d10",
+  "records": [
+    {
+      "category": "eh-frame",
+      "tried": [
+        "head loss of an actor, a guess, 1899 of 1904 bytes, 416 of 432 instructions",
+        "both float recipes; result transform declared, then assigned (large gain); member copy; empty visitor destructor",
+        "setter with a copied point (gain), by value, three setters, scale setter; process local (gain)",
+        "weapon direction in its own variable (gain), copied from zero (gain, unnatural), by three helper forms",
+        "sum compound and by value; vector by value; normalised copy; one direction only",
+        "blood effect by ternary, if, getter, race local, helpers, getter on a race getter",
+        "throw as member function (much worse); visitor in a helper (gain) or in the function",
+        "killer by getter, with own local, declared empty and then looked up; helper that takes it by value"
+      ],
+      "still_differs": "the image has 8 exception states, ours 7: the extra one has no code and lies between the second new node and the killer; also scale load order, two stack places, direction reloads, a null test of the blood effect",
+      "suspected_cause": "suspected: a small class or inline function with a destructor is missing there",
+      "model": "claude-opus-5-6",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

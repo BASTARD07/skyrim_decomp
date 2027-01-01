@@ -35,6 +35,28 @@
       "best_code": {
         "kind": "none"
       }
+    },
+    {
+      "category": "register-schedule",
+      "tried": [
+        "insertion into a leveled list, same size, 173 of 173 instructions",
+        "counterpart found: TESLeveledList::InsertLeveledEntry in the Fallout 4 sibling",
+        "entry as pointer, reference, by index, pointer sum, byte offset; old list const or read again",
+        "source of the second copy as local pointer or reference right before the call (best)",
+        "that source as sum, by index, as byte sum, or formed before both copies",
+        "byte count from a local before or after, as a difference, from an entry count; count of 8, 32, 64 bits",
+        "copy template that takes entry counts; safe copy called directly; copy helper declared only or visible"
+      ],
+      "still_differs": "in the second copy ours forms the address of the moved entries before the byte count, the image after it; one register follows from that",
+      "suspected_cause": "not known",
+      "best_similarity": 96.5,
+      "similarity_basis": "instruction or byte similarity of the best local variant",
+      "model": "claude-opus-5-6",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
     }
   ]
 }
