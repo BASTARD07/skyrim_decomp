@@ -1,0 +1,45 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "?mergeCollisions@@YAXAEAU?$hkArray@UAddedCollision@@@@AEAU?$hkArray@UCollision@@@@@Z": {
+      "rva": 12065888,
+      "size": 470
+    },
+    "?s_alloc@hkContainerHeapAllocator@@2UAllocator@1@A": {
+      "rva": 34328072,
+      "size": null
+    },
+    "?swap@?$hkArray@UCollision@@@@QEAAXAEAU1@@Z": {
+      "rva": 12066368,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "?mergeCollisions@@YAXAEAU?$hkArray@UAddedCollision@@@@AEAU?$hkArray@UCollision@@@@@Z",
+        "rva": "0xb81c60",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?s_alloc@hkContainerHeapAllocator@@2UAllocator@1@A",
+        "rva": "0x20bce08",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?swap@?$hkArray@UCollision@@@@QEAAXAEAU1@@Z",
+        "rva": "0xb81e40",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}
