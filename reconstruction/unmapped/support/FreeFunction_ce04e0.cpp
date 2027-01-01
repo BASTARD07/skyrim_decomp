@@ -82,9 +82,7 @@ inline bool RepairLeft(FreeSpan_ce0040** a_root, FreeSpan_ce0040*& a_span, FreeS
         }
         sibling->SetColor(a_parent->IsBlack());
         a_parent->SetBlack();
-        if (sibling->right) {
-            sibling->right->SetBlack();
-        }
+        FreeSpan_ce0040::SetChildBlack(sibling->right);
         RotateLeft(a_root, a_parent);
         done = true;
     }
@@ -118,9 +116,7 @@ inline bool RepairRight(FreeSpan_ce0040** a_root, FreeSpan_ce0040*& a_span, Free
         }
         sibling->SetColor(a_parent->IsBlack());
         a_parent->SetBlack();
-        if (sibling->left) {
-            sibling->left->SetBlack();
-        }
+        FreeSpan_ce0040::SetChildBlack(sibling->left);
         RotateRight(a_root, a_parent);
         done = true;
     }
@@ -210,8 +206,6 @@ void UnlinkTree_ce04e0(FreeSpan_ce0040* a_span)
                 done = RepairRight(root, child, childParent);
             }
         } while (!done);
-        if (child) {
-            child->SetBlack();
-        }
+        FreeSpan_ce0040::SetChildBlack(child);
     }
 }

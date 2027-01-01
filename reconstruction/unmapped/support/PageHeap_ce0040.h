@@ -3,7 +3,7 @@
 // SPDX-License-Identifier: CC0-1.0
 // PageHeap_ce0040::Remove, PageHeap_ce0040, FreeSpan_ce0040: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); body and declarations adapted from the file named in the .cpp; where the sibling only has an address, the name is chosen here
 // IsBlack, IsRed, SetBlack, SetColor: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); bodies adapted from the tree node in src/f4staging/f4blk_141b10000_4_o2.cpp:533, where SetColor is SetBlackMasked
-// SetRed, kBlack, a_black, value: GUESS(low)
+// SetChildBlack, a_child, SetRed, kBlack, a_black, value: GUESS(low)
 // sizeAndFlags, unk08, prev, next, root, left, right, parentAndColor, unk00, smallBins, largeRoot, unk40, freeCount, smallCount, Parent, SetParent, UnlinkTree, a_span, size, bin, other, head, parent, lower, upper: GUESS(low); takes a free span out of the list or tree that holds it
 #pragma once
 
@@ -25,6 +25,15 @@ struct FreeSpan_ce0040
     bool IsBlack() const { return (parentAndColor & kBlack) != 0; }
     bool IsRed() const { return (~parentAndColor & kBlack) != 0; }
     void SetBlack() { parentAndColor |= kBlack; }
+
+    // Makes a child black; a missing child counts as black already.
+    static void SetChildBlack(FreeSpan_ce0040* a_child)
+    {
+        if (a_child) {
+            a_child->SetBlack();
+        }
+    }
+
     void SetRed() { parentAndColor &= ~kBlack; }
     void SetColor(bool a_black)
     {
