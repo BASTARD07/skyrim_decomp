@@ -374,6 +374,7 @@ class BotHelperCompareTests(replay.Replay):
         self.bot.config['compare_prefetch'] = False
         blob = helper_object()
         self.runs = seen = []
+        self.waited = []
 
         def run(argv, **kw):
             if str(argv[1]).endswith('export_pack.py'):
@@ -416,7 +417,8 @@ class BotHelperCompareTests(replay.Replay):
             return subprocess.CompletedProcess(argv, 1, b'', b'')
 
         with mock.patch.object(self.bot, 'run', run), mock.patch('local_load.limit', return_value=None), \
-                mock.patch('bind.find_undname', return_value=None):
+                mock.patch('bind.find_undname', return_value=None), \
+                mock.patch.object(pr_bot.time, 'sleep', self.waited.append):
             results = pr_bot.Bot.compare_on_host(self.bot, {cpp: [0x1000, RVA]}, tag)
         return results, task, retry, seen
 
@@ -450,23 +452,41 @@ class BotHelperCompareTests(replay.Replay):
         self.assertEqual(self.bot.host2_why['7-abcdef14'][RVA], 'reference')
         self.assertFalse(retry.exists())
 
-    def test_a_timeout_and_a_missing_report_share_one_retry(self):
+    # One run of the unit, two of the helper beside the others and four of the helper alone.
+    EVERY_RUN = 7
+
+    def test_a_timeout_and_a_missing_report_share_the_retries(self):
         with self.assertRaises(pr_bot.HostFailure):
-            self.compare(outcomes=[(subprocess.TimeoutExpired('attempt', 1), None), (1, None)])
-        self.assertEqual(len(self.runs), 3)
+            self.compare(outcomes=[(subprocess.TimeoutExpired('attempt', 1), None), (1, None)] * 3)
+        self.assertEqual(len(self.runs), self.EVERY_RUN)
 
     def test_a_retry_cannot_use_the_report_of_an_aborted_attempt(self):
         with self.assertRaises(pr_bot.HostFailure):
-            self.compare(outcomes=[(2, '{"result":"pass"}'), (0, None)])
-        self.assertEqual(len(self.runs), 3)
+            self.compare(outcomes=[(2, '{"result":"pass"}')] + [(0, None)] * 5)
+        self.assertEqual(len(self.runs), self.EVERY_RUN)
 
-    def test_two_incomplete_helper_runs_are_a_host_failure(self):
+    def test_a_helper_without_a_verdict_is_tried_again_alone(self):
+        # Two tries beside the other helpers gave nothing; dropping the PR's whole comparison for it repeats hours.
+        for lost in (2, 3, 5):
+            with self.subTest(lost=lost):
+                results, task, retry, seen = self.compare(outcomes=[(2, None)] * lost)
+                self.assertEqual(seen, [task] + [retry] * (lost + 1))
+                self.assertEqual(results, {0x1000: 'pass', RVA: 'pass'})
+                self.assertEqual(self.waited, [0, *pr_bot.HELPER_WAITS[:lost - 2]])
+
+    def test_a_helper_host_failure_says_what_the_comparator_said(self):
+        said = json.dumps(dict(result='error', detail='Traceback\nValueError: the map names no such helper\n'))
+        with self.assertRaises(pr_bot.HostFailure) as caught:
+            self.compare(outcomes=[(2, said)] * 6)
+        self.assertIn('ValueError: the map names no such helper', caught.exception.error)
+
+    def test_incomplete_helper_runs_on_every_try_are_a_host_failure(self):
         for code, text in [(0, None), (1, '{'), (1, '[]'), (1, '{}'), (1, '{"result":"error"}'),
                            (3, None), (4, None), (2, None)]:
             with self.subTest(code=code, text=text):
                 with self.assertRaises(pr_bot.HostFailure):
-                    self.compare(outcomes=[(code, text)] * 2)
-                self.assertEqual(len(self.runs), 3)
+                    self.compare(outcomes=[(code, text)] * 6)
+                self.assertEqual(len(self.runs), self.EVERY_RUN)
 
     def test_a_helper_build_error_retries_with_a_clean_directory(self):
         build = sht.build
