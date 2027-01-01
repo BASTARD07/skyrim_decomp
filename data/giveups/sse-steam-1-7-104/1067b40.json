@@ -18,6 +18,22 @@
       "best_code": {
         "kind": "none"
       }
+    },
+    {
+      "category": "register-schedule",
+      "tried": [
+        "Tried a shared box and point type, extracting scaled lanes, forming the center first, and passing one scale to both conversions."
+      ],
+      "still_differs": "Using a snapshot of the scale gives the expected registers and arithmetic. Only the order of the opening three loads differs.",
+      "suspected_cause": "An external scale is fetched before the box. A constant scale changes the register allocation for both point conversions.",
+      "best_similarity": 93.94,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
     }
   ]
 }

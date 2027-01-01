@@ -25,6 +25,20 @@
         "kind": "local",
         "ref": ".local/giveups/sse-steam-1-7-104/317690/1"
       }
+    },
+    {
+      "category": "register-schedule",
+      "tried": [
+        "Used the shared child list and a checked downcast with separate returns for null and identical forms."
+      ],
+      "still_differs": "The register saves and the exits for the two early cases occur at different points.",
+      "suspected_cause": "The compiler may have seen the recursive search through a different inline boundary.",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
     }
   ]
 }

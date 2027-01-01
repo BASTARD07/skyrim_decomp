@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/47844175b675834c23c6e8fa0286bf200d7b9f0a6be6c51dd7c00ca177edb41a.json",
+  "versions": [
+    {
+      "sha256": "47844175b675834c23c6e8fa0286bf200d7b9f0a6be6c51dd7c00ca177edb41a",
+      "base": null,
+      "added": [
+        "__real@3c6a161e",
+        "__xmm@3c6a161e3c6a161e3c6a161e3c6a161e",
+        "?Function10ec3b0@Obj10ec3b0@@SAXAEAUhkSphere@@PEBMHM_N@Z",
+        "?FindSphere_1113a30@@YA?AUhkSphere@@AEBUhkStridedVertices@@M@Z"
+      ]
+    }
+  ]
+}

@@ -18,6 +18,20 @@
       "best_code": {
         "kind": "none"
       }
+    },
+    {
+      "category": "register-schedule",
+      "tried": [
+        "Compared scoped ownership with direct release, a saved object pointer and a separate release helper."
+      ],
+      "still_differs": "The final virtual deletion gains a null check or reuses the pointer loaded for the decrement.",
+      "suspected_cause": "The reference wrapper may separate releasing the count from destroying the object.",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
     }
   ]
 }

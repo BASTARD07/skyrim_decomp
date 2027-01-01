@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/194b352030b65b8ded23810b6fb77375b6cf29de574149840192a00db19f42cb.json",
+  "versions": [
+    {
+      "sha256": "194b352030b65b8ded23810b6fb77375b6cf29de574149840192a00db19f42cb",
+      "base": null,
+      "added": [
+        "?Function1079410@Obj1079410@@QEAAPEAUbhkCinfo@@PEAVNiAVObject@@@Z",
+        "?FindCollisionObjectRecursive@@YAPEAVbhkCollisionObject@@PEAVNiAVObject@@@Z",
+        "?GetRigidBody@bhkCollisionObject@@QEBAPEAVbhkRigidBody@@XZ"
+      ]
+    }
+  ]
+}

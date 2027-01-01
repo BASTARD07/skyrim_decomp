@@ -18,6 +18,20 @@
       "best_code": {
         "kind": "none"
       }
+    },
+    {
+      "category": "control-flow",
+      "tried": [
+        "Compared nested traversal, an early mesh return, a guarded joint loop and a local child pointer."
+      ],
+      "still_differs": "The mesh branch jumps to the shared exit, and the recursive path uses different registers.",
+      "suspected_cause": "A separate traversal helper may account for the original arrangement of exits.",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
     }
   ]
 }

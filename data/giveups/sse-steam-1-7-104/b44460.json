@@ -16,6 +16,22 @@
       "best_code": {
         "kind": "none"
       }
+    },
+    {
+      "category": "register-schedule",
+      "tried": [
+        "Tried a shared triangle and two loops, distinct stores, extruded face and sphere setters, and named corner sums."
+      ],
+      "still_differs": "A sphere setter gets the last sum right but swaps the inputs of the second. Direct stores leave the third sum reversed.",
+      "suspected_cause": "The scheduler appears sensitive to the order in which the corner, extrusion and radius references enter a setter.",
+      "best_similarity": 92.38,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
     }
   ]
 }

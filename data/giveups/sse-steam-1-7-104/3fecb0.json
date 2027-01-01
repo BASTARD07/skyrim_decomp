@@ -18,6 +18,20 @@
       "best_code": {
         "kind": "none"
       }
+    },
+    {
+      "category": "control-flow",
+      "tried": [
+        "Used the shared array append with an aggregate entry and compared placement construction and two compiler versions."
+      ],
+      "still_differs": "The size update after construction uses different branches and registers.",
+      "suspected_cause": "The array append may keep a local count until the new element has been constructed.",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
     }
   ]
 }

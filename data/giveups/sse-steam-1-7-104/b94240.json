@@ -16,6 +16,22 @@
       "best_code": {
         "kind": "none"
       }
+    },
+    {
+      "category": "control-flow",
+      "tried": [
+        "Tried pairs of transforms and groups of three vectors, implicit copying and array members of two or three elements."
+      ],
+      "still_differs": "A two-element array alongside a single vector keeps the loop but reads all source vectors relative to the destination.",
+      "suspected_cause": "The middle vector may belong to a nested member with a separate copy operator.",
+      "best_similarity": 52.86,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
     }
   ]
 }
