@@ -1,0 +1,13 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/65adf2ee318b268859009d71cc251c72569aeeceae483e862e6271fa6269ad75.json",
+  "versions": [
+    {
+      "sha256": "65adf2ee318b268859009d71cc251c72569aeeceae483e862e6271fa6269ad75",
+      "base": null,
+      "added": [
+        "??$ForEachTopicList@VTopicFinder@@@TESQuest@@QEBAXAEAVTopicFinder@@@Z"
+      ]
+    }
+  ]
+}

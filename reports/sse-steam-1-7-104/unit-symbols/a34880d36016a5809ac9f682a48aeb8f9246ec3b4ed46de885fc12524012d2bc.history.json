@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/a34880d36016a5809ac9f682a48aeb8f9246ec3b4ed46de885fc12524012d2bc.json",
+  "versions": [
+    {
+      "sha256": "a34880d36016a5809ac9f682a48aeb8f9246ec3b4ed46de885fc12524012d2bc",
+      "base": null,
+      "added": [
+        "__real@3b808081",
+        "__real@3f800000",
+        "?AddWeightedTracks_bf01b0@@YAXAEBUBlendInput_bf01b0@@PEAM1@Z"
+      ]
+    }
+  ]
+}
