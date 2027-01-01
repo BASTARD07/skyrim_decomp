@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x1112970",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "Compared a reverse array cleanup loop and explicit face iterators with a stack of tagged neighbors."
+      ],
+      "still_differs": "Most remaining differences occur in the initial edge selection and two adjacency list searches.",
+      "suspected_cause": "Iterator comparison and integer key ordering may be inlined from different helper types.",
+      "best_similarity": 52.99,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x1158730",
+  "records": [
+    {
+      "category": "control-flow",
+      "tried": [
+        "Tried adaptive edge bisection with a guarded default feature, two child appends, implicit or explicit pair copying and both VS 2015 updates."
+      ],
+      "still_differs": "Update 1 moved the local static guard back before the query, as needed. At 588/1752 the pair copy still emitted three small vector loops.",
+      "suspected_cause": "The two endpoints may use named fields or a trivially copyable vector, unlike arrays of vectors with an explicit copy constructor.",
+      "best_similarity": 33.56,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x1163b50",
+  "records": [
+    {
+      "category": "control-flow",
+      "tried": [
+        "Tried a packed segment/triangle crossing and shared transpose with separate or paired closest-feature results and two compilers."
+      ],
+      "still_differs": "At 481/1632 the normal uses different vector temporaries and the side-mask dispatch handles the last feature inline.",
+      "suspected_cause": "Inlining the edge tests and keeping both endpoints live changes the stack frame and cold block split.",
+      "best_similarity": 29.47,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x114e100",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "Tried boundary chain merging with a shared deletion path or separate erasure on each join, two append helpers and two compilers."
+      ],
+      "still_differs": "The best shape aligned 542 of 1241 bytes. It saved the additional chain pointer early and used a larger frame throughout the merge.",
+      "suspected_cause": "The chain container and swap operation probably affect which pointers stay live across heap deallocation.",
+      "best_similarity": 43.67,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x1101fb0",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "Compared shared and per-wrapper finalization and a common return for unchanged shapes."
+      ],
+      "still_differs": "The compiler duplicates some finalization calls, changing the temporary storage and offsets for recursive results.",
+      "suspected_cause": "The local ownership of recursive results likely differs between wrapper cases.",
+      "best_similarity": 47.18,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}
