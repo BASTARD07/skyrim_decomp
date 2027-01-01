@@ -8,7 +8,7 @@
 #include "Obj1079410.h"
 
 // Shape user data connects the collidable to its engine wrapper.
-static bhkSerializable* GetWrapper(const bhkRigidBody& body)
+static inline bhkSerializable* GetWrapper(const bhkRigidBody& body)
 {
     auto collidable = body.GetCollidable();
     if (collidable) {
