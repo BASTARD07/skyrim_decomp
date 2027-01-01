@@ -47,7 +47,6 @@ import re
 import sys
 import time
 
-import claims as github_claims
 import profiles
 import agent_identity
 import agent_advice
@@ -158,6 +157,7 @@ def claim(qdir, worker, t=None, profile=None, repo=None, refresh=False, tier="fi
     explicit_model = model is not None
     model = agent_identity.resolve(model, agent=worker, profile=profile, tier=tier)
     t = now() if t is None else t
+    import claims as github_claims  # only here: a comparison imports this module and never reads claims
     u = _claim(qdir, worker, t, profile, tier=tier, model=model, external=github_claims.project_claims(queue_repo(qdir) if repo is None else repo, refresh))
     if u is not None:
         lock = tier_dir(qdir, 'claims', tier) / f'{u["key"]}.lock'
@@ -213,6 +213,7 @@ def check_coverage(root, unit):
 
 
 def blocked_functions(functions, external):
+    import claims as github_claims
     index, login = external
     blocked = False
     for value in functions:
@@ -417,6 +418,7 @@ def add(qdir, dirs, repo=None, refresh=False):
             units.append(d)
         else:
             raise QueueError(f'{arg} has neither task.json nor group.json')
+    import claims as github_claims
     external = github_claims.project_claims(repo, refresh)
     added = []
     with locked(qdir / 'results.lock'):

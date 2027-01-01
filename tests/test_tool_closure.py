@@ -143,7 +143,7 @@ def check_attempt_imports():
     loaded.update(Path(m.__file__).resolve() for m in (attempt, host_agent, unit_build))
     fixture.assertLessEqual({p.relative_to(TOOLS).as_posix() for p in loaded if TOOLS in p.parents}, inside)
     fixture.assertTrue({'verifier/attempt', 'verifier/host_agent.py', 'ghidra/export_pack.py'} <= inside)
-    fixture.assertTrue({'pr_bot.py', 'contrib.py'}.isdisjoint(inside))
+    fixture.assertTrue({'pr_bot.py', 'contrib.py', 'claims.py'}.isdisjoint(inside))
 
 
 class RepositoryClosure(unittest.TestCase):

@@ -10,6 +10,7 @@
 #pragma once
 
 #include "ConsoleFunctions.h"
+#include "GameFunctions.h"
 
 class MovementControllerNPC
 {
