@@ -56,8 +56,9 @@ public:
     explicit BSSpinLockGuard(BSSpinLock& a_lock) : lock(&a_lock) { lock->Lock(0); }
     ~BSSpinLockGuard()
     {
-        // NOTE: original tests the pointer although the constructor always sets it; the merged guard in
-        // bscore/BSSpinLockGuard_14b8dd0.h has the same test.
+        // NOTE: original tests the pointer although the constructor always sets it. The merged guard in bscore/BSSpinLockGuard_14b8dd0.h
+        // has the same members and test, and so has the image's own body of this destructor at 0x17b5d0, compared in
+        // bscore/Unlock17b5d0.cpp.
         if (lock) {
             lock->Unlock();
         }

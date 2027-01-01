@@ -14,7 +14,6 @@
 // BGSLoadedReferenceCollection::AddReference: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); by its place in the sibling's AttachToWorldRefHelper
 // BGSLoadedReferenceCollection, BGSLoadedReferenceCollection::RemoveReference, TESWorldSpace::RemoveFromPersistentRefData: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0); by their place in the sibling's RemoveReference
 // BGSLargeRefData::PromoteLargeRefsForCell: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); by its place in the sibling's TESWorldSpace::LoadCell
-// TESWorldSpace::GetOverlappedMultiBoundRefs: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); by its place in the sibling's CreateLoadedData
 // TESFile::GetTempOffsetForCell: SYMBOLS(fo4-pdb)
 // TESWorldSpace::EnumReferencesCloseToPoint: SYMBOLS(tesv-2013-map)
 // BGSSaveLoadGame: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the merged skyrim_shared/saveload/BGSSaveLoadGame_617030.h has neither of the two functions called here
@@ -29,6 +28,7 @@
 #include <cstddef>
 #include <cstdint>
 
+#include "../../bscore/MemoryManager.h"
 #include "TESObjectCELL_2d94b0.h"
 
 class CFilter;
@@ -160,9 +160,7 @@ class TESWorldSpace : public TESForm, public TESFullName
 {
 public:
     TESObjectCELL* CellAtCoordinates(std::int32_t a_x, std::int32_t a_y);  // callee at 0x1b4b50
-    // The references of other cells whose bounds reach into a cell, or nothing.
-    BSSimpleList<TESObjectREFR*>* GetOverlappedMultiBoundRefs(TESObjectCELL* a_cell);  // callee at 0x30eef0
-    void                          RemoveFromPersistentRefData(TESObjectREFR* a_ref);   // callee at 0x310060
+    void           RemoveFromPersistentRefData(TESObjectREFR* a_ref);      // callee at 0x310060
     void EnumReferencesCloseToPoint(const NiPoint3& a_origin, float a_originRadius, const NiPoint3& a_destination, float a_destinationRadius,
         ReferenceVisitor a_visit, void* a_data);  // callee at 0x312810
 

@@ -98,9 +98,6 @@ public:
         }
     }
 
-    // Appends a copy of an element and returns its index.
-    std::uint32_t Add(const T& a_item);  // callee at 0x2d3d80 for a reference
-
     // Appends an element made of a_item; returns its index, or kNoRoom when there is no room.
     template <class U>
     std::uint32_t Add(U a_item)
