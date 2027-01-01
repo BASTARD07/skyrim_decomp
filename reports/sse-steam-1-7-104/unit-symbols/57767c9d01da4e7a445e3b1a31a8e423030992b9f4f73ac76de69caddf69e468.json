@@ -1,0 +1,143 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "?Walk@?$AabbTreeWalker_1134a70@UhkAabbTreeAabb16@hkAabbTreeData@@@@QEAAXPEBUNode@?$hkAabbTree@UhkAabbTreeAabb16@hkAabbTreeData@@I@@@Z": {
+      "rva": 18041456,
+      "size": 292
+    },
+    "?Walk@?$AabbTreeWalker_1134a70@UhkAabbTreeAabb@hkAabbTreeData@@@@QEAAXPEBUNode@?$hkAabbTree@UhkAabbTreeAabb@hkAabbTreeData@@I@@@Z": {
+      "rva": 18042096,
+      "size": 292
+    },
+    "?CollectNodes@?$AabbTreeWalker_1134a70@UhkAabbTreeAabb16@hkAabbTreeData@@@@QEAAXIPEAU?$hkArray@I@@0@Z": {
+      "rva": 18043296,
+      "size": 487
+    },
+    "?CollectNodes@?$AabbTreeWalker_1134a70@UhkAabbTreeAabb@hkAabbTreeData@@@@QEAAXIPEAU?$hkArray@I@@0@Z": {
+      "rva": 18044304,
+      "size": 487
+    },
+    "?GetNode@?$NodeLookup_113a3d0@UhkAabbTreeAabb16@hkAabbTreeData@@IUNode@?$hkAabbTree@UhkAabbTreeAabb16@hkAabbTreeData@@I@@@@SAPEBUNode@?$hkAabbTree@UhkAabbTreeAabb16@hkAabbTreeData@@I@@AEBVNodeManager@3@I@Z": {
+      "rva": 18046544,
+      "size": null
+    },
+    "?g_allocator_20bce08@@3VTreeStackAllocator@@A": {
+      "rva": 34328072,
+      "size": null
+    },
+    "??$GrowArray_aa3780@$$CBUNode@?$hkAabbTree@UhkAabbTreeAabb16@hkAabbTreeData@@I@@@@YAXAEAVTreeStackAllocator@@PEAU?$NodeStack@$$CBUNode@?$hkAabbTree@UhkAabbTreeAabb16@hkAabbTreeData@@I@@@@H@Z": {
+      "rva": 11155328,
+      "size": null
+    },
+    "?GetNode@?$NodeLookup_113a3d0@UhkAabbTreeAabb@hkAabbTreeData@@IUNode@?$hkAabbTree@UhkAabbTreeAabb@hkAabbTreeData@@I@@@@SAPEBUNode@?$hkAabbTree@UhkAabbTreeAabb@hkAabbTreeData@@I@@AEBVNodeManager@3@I@Z": {
+      "rva": 18046608,
+      "size": null
+    },
+    "??$GrowArray_aa3780@$$CBUNode@?$hkAabbTree@UhkAabbTreeAabb@hkAabbTreeData@@I@@@@YAXAEAVTreeStackAllocator@@PEAU?$NodeStack@$$CBUNode@?$hkAabbTree@UhkAabbTreeAabb@hkAabbTreeData@@I@@@@H@Z": {
+      "rva": 11155328,
+      "size": null
+    },
+    "?s_alloc@hkContainerHeapAllocator@@2UAllocator@1@A": {
+      "rva": 34328072,
+      "size": null
+    },
+    "?_reserveMore@hkArrayUtil@@SAXAEAVhkMemoryAllocator@@PEAXH@Z": {
+      "rva": 11155328,
+      "size": null
+    }
+  },
+  "folds": [
+    [
+      "?g_allocator_20bce08@@3VTreeStackAllocator@@A",
+      "?s_alloc@hkContainerHeapAllocator@@2UAllocator@1@A"
+    ],
+    [
+      "??$GrowArray_aa3780@$$CBUNode@?$hkAabbTree@UhkAabbTreeAabb16@hkAabbTreeData@@I@@@@YAXAEAVTreeStackAllocator@@PEAU?$NodeStack@$$CBUNode@?$hkAabbTree@UhkAabbTreeAabb16@hkAabbTreeData@@I@@@@H@Z",
+      "??$GrowArray_aa3780@$$CBUNode@?$hkAabbTree@UhkAabbTreeAabb@hkAabbTreeData@@I@@@@YAXAEAVTreeStackAllocator@@PEAU?$NodeStack@$$CBUNode@?$hkAabbTree@UhkAabbTreeAabb@hkAabbTreeData@@I@@@@H@Z",
+      "?_reserveMore@hkArrayUtil@@SAXAEAVhkMemoryAllocator@@PEAXH@Z"
+    ]
+  ],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "?Walk@?$AabbTreeWalker_1134a70@UhkAabbTreeAabb16@hkAabbTreeData@@@@QEAAXPEBUNode@?$hkAabbTree@UhkAabbTreeAabb16@hkAabbTreeData@@I@@@Z",
+        "rva": "0x1134a70",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Walk@?$AabbTreeWalker_1134a70@UhkAabbTreeAabb@hkAabbTreeData@@@@QEAAXPEBUNode@?$hkAabbTree@UhkAabbTreeAabb@hkAabbTreeData@@I@@@Z",
+        "rva": "0x1134cf0",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?CollectNodes@?$AabbTreeWalker_1134a70@UhkAabbTreeAabb16@hkAabbTreeData@@@@QEAAXIPEAU?$hkArray@I@@0@Z",
+        "rva": "0x11351a0",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?CollectNodes@?$AabbTreeWalker_1134a70@UhkAabbTreeAabb@hkAabbTreeData@@@@QEAAXIPEAU?$hkArray@I@@0@Z",
+        "rva": "0x1135590",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?GetNode@?$NodeLookup_113a3d0@UhkAabbTreeAabb16@hkAabbTreeData@@IUNode@?$hkAabbTree@UhkAabbTreeAabb16@hkAabbTreeData@@I@@@@SAPEBUNode@?$hkAabbTree@UhkAabbTreeAabb16@hkAabbTreeData@@I@@AEBVNodeManager@3@I@Z",
+        "rva": "0x1135e50",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_allocator_20bce08@@3VTreeStackAllocator@@A",
+        "rva": "0x20bce08",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??$GrowArray_aa3780@$$CBUNode@?$hkAabbTree@UhkAabbTreeAabb16@hkAabbTreeData@@I@@@@YAXAEAVTreeStackAllocator@@PEAU?$NodeStack@$$CBUNode@?$hkAabbTree@UhkAabbTreeAabb16@hkAabbTreeData@@I@@@@H@Z",
+        "rva": "0xaa3780",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?GetNode@?$NodeLookup_113a3d0@UhkAabbTreeAabb@hkAabbTreeData@@IUNode@?$hkAabbTree@UhkAabbTreeAabb@hkAabbTreeData@@I@@@@SAPEBUNode@?$hkAabbTree@UhkAabbTreeAabb@hkAabbTreeData@@I@@AEBVNodeManager@3@I@Z",
+        "rva": "0x1135e90",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??$GrowArray_aa3780@$$CBUNode@?$hkAabbTree@UhkAabbTreeAabb@hkAabbTreeData@@I@@@@YAXAEAVTreeStackAllocator@@PEAU?$NodeStack@$$CBUNode@?$hkAabbTree@UhkAabbTreeAabb@hkAabbTreeData@@I@@@@H@Z",
+        "rva": "0xaa3780",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?s_alloc@hkContainerHeapAllocator@@2UAllocator@1@A",
+        "rva": "0x20bce08",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?_reserveMore@hkArrayUtil@@SAXAEAVhkMemoryAllocator@@PEAXH@Z",
+        "rva": "0xaa3780",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x12e9c60",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "Applied the fixed header list and queue handoff with an asynchronous proxy and the shared service holder."
+      ],
+      "still_differs": "The same separate heap destructor call remains as in the adjacent request builder, with another register saved for options.",
+      "suspected_cause": "The optimizer stops inlining at the heap cleanup and keeps the options argument live across the builder.",
+      "best_similarity": 43.94,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

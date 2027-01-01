@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x113e8a0",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "Tried a shared stack resizing helper, full index pairs, explicit overlap tests and placement construction of the result."
+      ],
+      "still_differs": "The local pair array occupies a larger frame and the first capacity store moves after the root pair.",
+      "suspected_cause": "The pair construction and array initialization may require different local lifetimes.",
+      "best_similarity": 49.33,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

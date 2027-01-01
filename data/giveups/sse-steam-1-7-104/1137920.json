@@ -18,6 +18,22 @@
       "best_code": {
         "kind": "none"
       }
+    },
+    {
+      "category": "register-schedule",
+      "tried": [
+        "Ported the compact UnlinkLeaf lookup helpers and sibling cancellation to a floating-point refit with packed corner comparisons."
+      ],
+      "still_differs": "The new accessor version needs a smaller stack frame and no longer saves the original leaf in a local slot.",
+      "suspected_cause": "The full-coordinate operation may materialize its combined bounds on the stack before testing for equality.",
+      "best_similarity": 34.03,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
     }
   ]
 }

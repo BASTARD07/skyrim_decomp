@@ -18,6 +18,22 @@
       "best_code": {
         "kind": "none"
       }
+    },
+    {
+      "category": "register-schedule",
+      "tried": [
+        "Applied the compact tree's separate leaf and link lookups, sibling cancellation and rightmost path update to full coordinates."
+      ],
+      "still_differs": "The float refit remains shorter and the first parent number is held in a register instead of occupying a stack slot.",
+      "suspected_cause": "The combined bounds or an accessor return may occupy extra stack space during the ancestor walk.",
+      "best_similarity": 56.35,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
     }
   ]
 }

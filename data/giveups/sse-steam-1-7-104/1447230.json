@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x1447230",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "Tried an atomic slot guard, inline request storage with a shared tree and explicit input views."
+      ],
+      "still_differs": "The frame pointer is omitted and guard state uses a different register. The request constructor and tree cleanup are present.",
+      "suspected_cause": "The compiler tracks the slot owner and acquisition flag differently through the virtual calls.",
+      "best_similarity": 32.35,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

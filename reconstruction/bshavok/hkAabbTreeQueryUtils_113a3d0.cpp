@@ -6,7 +6,9 @@
 // 0x113a640 hkAabbTreeRayCaster_113a3d0<hkAabbTreeData::hkAabbTreeAabb16, std::uint32_t>::CastRay
 // 0x1139f00 hkAabbTreeRayCaster_113a3d0<hkAabbTreeData::hkAabbTreeAabb, std::uint16_t>::CastBox
 // 0x113a170 hkAabbTreeRayCaster_113a3d0<hkAabbTreeData::hkAabbTreeAabb, std::uint32_t>::CastBox
-// Adapted bodies: CastBox uses the traversal and slab test of CastRay in this unit (MIT).
+// 0x113a8b0 hkAabbTreeRayCaster_113a3d0<hkAabbTreeData::hkAabbTreeAabb, std::uint16_t>::CastWorldRay
+// 0x113aa90 hkAabbTreeRayCaster_113a3d0<hkAabbTreeData::hkAabbTreeAabb, std::uint32_t>::CastWorldRay
+// Adapted bodies: CastBox and CastWorldRay use the traversal and slab test of CastRay in this unit (MIT).
 // Adapted bodies: GetReciprocal and the lane with 1 from bshavok/hkAabbTree_1130b80.cpp (MIT)
 // GetReciprocal, GetInverseDirection, GetGridPoint, a_value, a_direction, a_coordinates, estimate: GUESS(low)
 // isZero, divisor, zAndOne, inverse, gridStep, offset, from, inverseDirection, fraction, node, next, low, high, toLow, toHigh, nearest, farthest, zero, enter, leave: GUESS(low)
@@ -55,7 +57,7 @@ void hkAabbTreeRayCaster_113a3d0<Aabb, Index>::CastRay(const hkAabbTreeRayCaster
         const Vector_113a3d0 zero(g_zero19ba670);
         const __m128 high = _mm_sub_ps(_mm_mul_ps(GetGridPoint(node->m_volume.m_max), gridStep), offset);  // from the grid to the world
         const __m128 low = _mm_sub_ps(_mm_mul_ps(GetGridPoint(node->m_volume.m_min), gridStep), offset);   // from the grid to the world
-        const Node* const next = node->next != hkAabbTree<Aabb, Index>::kNoNode ? a_tree->GetNodes().GetNode(node->next) : nullptr;
+        const Node* const next = Lookup::GetNext(a_tree->m_nodeManager, node->next);
 
         // For each axis the fractions of the way at which the ray enters and leaves the box.
         const Vector_113a3d0 toLow(_mm_mul_ps(_mm_sub_ps(low, from), inverseDirection));    // lane by lane
@@ -76,7 +78,7 @@ void hkAabbTreeRayCaster_113a3d0<Aabb, Index>::CastRay(const hkAabbTreeRayCaster
         if (_mm_movemask_ps(_mm_cmplt_ps(enter.quad, leave.quad)) & 1) {  // only the first lane counts
             // Go down to the first child; its own next node leads on to the second one.
             if (!(node->parentAndFlag & hkAabbTree<Aabb, Index>::kLeafFlag)) {
-                node = a_tree->GetNodes().GetNode(node->children[0]);
+                node = Lookup::GetNode(a_tree->m_nodeManager, node->children[0]);
                 continue;
             }
             fraction = _mm_set1_ps(a_collector->Slot01(node));  // in all lanes
@@ -92,6 +94,61 @@ void hkAabbTreeRayCaster_113a3d0<Aabb, Index>::CastRay(const hkAabbTreeRayCaster
 
 template void hkAabbTreeRayCaster_113a3d0<hkAabbTreeData::hkAabbTreeAabb16, std::uint16_t>::CastRay(const hkAabbTreeRayCaster_113a3d0*, const hkVector4&, const hkVector4&, Collector*, float);
 template void hkAabbTreeRayCaster_113a3d0<hkAabbTreeData::hkAabbTreeAabb16, std::uint32_t>::CastRay(const hkAabbTreeRayCaster_113a3d0*, const hkVector4&, const hkVector4&, Collector*, float);
+
+// Cast a ray through world-space boxes without grid conversion.
+template <class Aabb, class Index>
+void hkAabbTreeRayCaster_113a3d0<Aabb, Index>::CastWorldRay(const hkAabbTreeRayCaster_113a3d0* a_tree, const hkVector4& a_from, const hkVector4& a_to, Collector* a_collector, float a_largestFraction)
+{
+    if (!a_tree || !a_tree->m_rootNode) {
+        return;
+    }
+
+    const __m128 from = _mm_load_ps(a_from.quad);                    // all lanes at once
+    const __m128 inverseDirection = GetInverseDirection(_mm_sub_ps(_mm_load_ps(a_to.quad), from));  // of the whole way
+    __m128       fraction = _mm_set1_ps(a_largestFraction);          // in all lanes
+
+    const Node* node = static_cast<const Node*>(a_tree->m_rootNode);
+    for (;;) {
+        const Vector_113a3d0 zero(g_zero19ba670);
+        const __m128 low = _mm_load_ps(node->m_volume.m_min.quad);  // all lower bounds
+        const __m128 high = _mm_load_ps(node->m_volume.m_max.quad);  // all upper bounds
+        const Node* const next = Lookup::GetNext(a_tree->m_nodeManager, node->next);
+
+        // For each axis the fractions of the way at which the ray enters and leaves the box.
+        const Vector_113a3d0 toLow(_mm_mul_ps(_mm_sub_ps(low, from), inverseDirection));    // lane by lane
+        const Vector_113a3d0 toHigh(_mm_mul_ps(_mm_sub_ps(high, from), inverseDirection));  // lane by lane
+        Vector_113a3d0 nearest;
+        nearest.SetMin(toLow, toHigh);
+        Vector_113a3d0 farthest;
+        farthest.SetMax(toLow, toHigh);
+
+        // The ray is in the box from the last entry to the first exit, and only between its own ends. The first lane holds the result.
+        Vector_113a3d0 enter;
+        enter.SetMax(nearest, zero);
+        enter.SetMax(enter, nearest.GetMaxYZ());
+        Vector_113a3d0 leave;
+        leave.SetMin(farthest, fraction);
+        leave.SetMin(leave, farthest.GetMinYZ());
+
+        if (_mm_movemask_ps(_mm_cmplt_ps(enter.quad, leave.quad)) & 1) {  // only the first lane counts
+            // Go down to the first child; its own next node leads on to the second one.
+            if (!(node->parentAndFlag & hkAabbTree<Aabb, Index>::kLeafFlag)) {
+                node = Lookup::GetNode(a_tree->m_nodeManager, node->children[0]);
+                continue;
+            }
+            fraction = _mm_set1_ps(a_collector->Slot01(node));  // in all lanes
+        }
+
+        // Go on behind this subtree.
+        node = next;
+        if (!next) {
+            break;
+        }
+    }
+}
+
+template void hkAabbTreeRayCaster_113a3d0<hkAabbTreeData::hkAabbTreeAabb, std::uint16_t>::CastWorldRay(const hkAabbTreeRayCaster_113a3d0*, const hkVector4&, const hkVector4&, Collector*, float);
+template void hkAabbTreeRayCaster_113a3d0<hkAabbTreeData::hkAabbTreeAabb, std::uint32_t>::CastWorldRay(const hkAabbTreeRayCaster_113a3d0*, const hkVector4&, const hkVector4&, Collector*, float);
 
 // Sweep the center against each box expanded by the moving half extents and margin.
 template <class Aabb, class Index>
@@ -116,7 +173,7 @@ int hkAabbTreeRayCaster_113a3d0<Aabb, Index>::CastBox(const hkAabbTreeRayCaster_
         const Vector_113a3d0 zero(g_zero19ba670);
         const __m128 low = _mm_sub_ps(_mm_load_ps(node->m_volume.m_min.quad), extent);  // lower each bound by its extent
         const __m128 high = _mm_add_ps(_mm_load_ps(node->m_volume.m_max.quad), extent);  // raise each bound by its extent
-        const Node* const next = node->next != hkAabbTree<Aabb, Index>::kNoNode ? a_tree->GetNodes().GetNode(node->next) : nullptr;
+        const Node* const next = Lookup::GetNext(a_tree->m_nodeManager, node->next);
 
         // For each axis the fractions of the way at which the ray enters and leaves the box.
         const Vector_113a3d0 toLow(_mm_mul_ps(_mm_sub_ps(low, from), inverseDirection));    // lane by lane
@@ -137,7 +194,7 @@ int hkAabbTreeRayCaster_113a3d0<Aabb, Index>::CastBox(const hkAabbTreeRayCaster_
         if (_mm_movemask_ps(_mm_cmplt_ps(enter.quad, leave.quad)) & 1) {  // only the first lane counts
             // Go down to the first child; its own next node leads on to the second one.
             if (!(node->parentAndFlag & hkAabbTree<Aabb, Index>::kLeafFlag)) {
-                node = a_tree->GetNodes().GetNode(node->children[0]);
+                node = Lookup::GetNode(a_tree->m_nodeManager, node->children[0]);
                 continue;
             }
             if (a_collector) {

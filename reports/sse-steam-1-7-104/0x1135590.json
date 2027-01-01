@@ -1,0 +1,214 @@
+{
+  "build": {
+    "added_flags": [
+      "/showIncludes"
+    ],
+    "claim": "Build facts are self-reported by each compile host (tools/verifier/unit_build.py build record). tools/check.py verifies only that they are present and consistent with the runs and the translation unit.",
+    "cleared_environment": [
+      "CL",
+      "EXTERNAL_INCLUDE",
+      "INCLUDE",
+      "LIB",
+      "LIBPATH",
+      "_CL_"
+    ],
+    "hosts": {
+      "mac-wine": {
+        "command_flags": [
+          "/nologo",
+          "/c",
+          "/O2",
+          "/MD",
+          "/GS-",
+          "/GR",
+          "/fp:precise",
+          "/Gy",
+          "/Ireconstruction",
+          "/showIncludes"
+        ],
+        "object_sha256": "c3276daaaafdb825ab908799a397933a266a6eb63d5aecb954734f580e7dc9b5",
+        "opened_equals_closure": true,
+        "repository_files_opened": [
+          "reconstruction/bshavok/AabbTreeWalker_1134920.h",
+          "reconstruction/bshavok/AabbTreeWalker_1134a70.cpp",
+          "reconstruction/bshavok/AabbTreeWalker_1134a70.h",
+          "reconstruction/bshavok/hkAabbTreeQueryUtils.h",
+          "reconstruction/bshavok/hkAabbTreeQueryUtils_113a3d0.h",
+          "reconstruction/bshavok/hkAabbTree_11370b0.h",
+          "reconstruction/bshavok/hkArray.h",
+          "reconstruction/bshavok/hkArrayOps.h",
+          "reconstruction/bshavok/hkArrayUtil.h",
+          "reconstruction/bshavok/hkContainerHeapAllocator.h",
+          "reconstruction/bshavok/hkMemoryAllocator_aaa830.h",
+          "reconstruction/bshavok/hkVector4.h"
+        ]
+      }
+    }
+  },
+  "ci_confirmation": {
+    "base_sha": "5c7b7c44323c6ac6fd41339d697d937936d907fc",
+    "build_id": "sse-steam-1-7-104",
+    "compiler_pins_sha256": "084cfde04a6f5e00b99382c90d8121d5c3f6a5be4cb11a2cae6252c3b356db84",
+    "conclusion": "success",
+    "event": "pull_request",
+    "first_host": {
+      "host_id": "mac-wine",
+      "loader": "wine",
+      "machine": "maintainer-mac",
+      "os": "macos"
+    },
+    "head_sha": "6b4594d9ef206308e48c899599404c4a2520b4f6",
+    "host_id": "github-windows-native",
+    "job": "hash",
+    "kind": "pr-check-hash",
+    "layout_sha256": "6e50d11d258c5f219c13d68fb97c1bafdb4ef7d7e5350f1dd358c40e44bd1979",
+    "loader": "native",
+    "machine": "github-hosted-windows",
+    "map_status": "pass",
+    "normalized_sha256": "eb067f30273d626af67de2c93ae8ce98b3a32e1b2d50b5af7283cf09820d74d6",
+    "os": "windows",
+    "recipe_sha256": "5572f5fe875a414aa3a0948aa5afbd8d7acb71e5bcba2c0b9e01d79b0f42eb9f",
+    "result": "hash-match",
+    "run_attempt": 1,
+    "run_id": 53147975448,
+    "rva": "0x1135590",
+    "schema": 2,
+    "source_sha256": "f1edcc73657dca5a6ef0cbfd0619311c8f5e4dfa6b7a2d9951ab4d50788e9830",
+    "status": "pass",
+    "symbols": [
+      "?CollectNodes@?$AabbTreeWalker_1134a70@UhkAabbTreeAabb@hkAabbTreeData@@@@QEAAXIPEAU?$hkArray@I@@0@Z"
+    ],
+    "target": {
+      "extraction": "linked-reference-inference",
+      "layout_sha256": "6e50d11d258c5f219c13d68fb97c1bafdb4ef7d7e5350f1dd358c40e44bd1979",
+      "normalized_sha256": "eb067f30273d626af67de2c93ae8ce98b3a32e1b2d50b5af7283cf09820d74d6",
+      "rva": 18044304,
+      "size": 487
+    },
+    "toolset": "MATCH",
+    "unit": "reconstruction/bshavok/AabbTreeWalker_1134a70.cpp",
+    "workflow": ".github/workflows/pr-check.yml"
+  },
+  "drafter_model": "gpt-6",
+  "function_id": "sse-steam-1-7-104-0x1135590",
+  "match_record_schema": 2,
+  "notes": [
+    "Second host: the pr-check hash job (target-hash commitments, no game bytes in CI); the first host's comparator report is verbatim."
+  ],
+  "recipe": {
+    "path": "reconstruction/recipes/msvc-19.00.23918-o2-noeh-root-includes.json",
+    "sha256": "5572f5fe875a414aa3a0948aa5afbd8d7acb71e5bcba2c0b9e01d79b0f42eb9f"
+  },
+  "reproduction": "Compile with the pinned recipe and compare with tools/verifier/attempt on a registered first host; the second host is the pr-check.yml hash job of the recorded run, which compiles the same source and checks the published target hashes.",
+  "runs": [
+    {
+      "compared_on": "mac-wine",
+      "compiled_on": "mac-wine",
+      "report": {
+        "acceptance": "not-evaluated",
+        "candidate": {
+          "code_section_sha256": "79694bbfda401344c6055f4f9904b3571633dd9532fe433467beb0649a99d092",
+          "code_sections": 1,
+          "object_sha256": "c3276daaaafdb825ab908799a397933a266a6eb63d5aecb954734f580e7dc9b5"
+        },
+        "comparator": {
+          "source_sha256": "6bf71d89b21ea1da2659302269501becec45984942f017f52a1b71d339d08e46",
+          "version": "0.6.1-runtime"
+        },
+        "contract_version": 2,
+        "coverage": {
+          "aliases_declared": [],
+          "code_bytes_by_reference": 52,
+          "code_bytes_exact": 435,
+          "code_bytes_total": 487,
+          "eh": {
+            "bytes": 60,
+            "handlers": {},
+            "int_fields": 0,
+            "ref_fields": 6,
+            "structures": {},
+            "type_names_compared": 0
+          },
+          "funclet_bytes_by_reference": 0,
+          "funclet_bytes_exact": 0,
+          "funclet_bytes_total": 0,
+          "funclet_end_evidence": {},
+          "funclet_ranges": [],
+          "funclet_sections": 0,
+          "relocations_by_type": {
+            "REL32": 13
+          },
+          "self_rva_fields": 0,
+          "unwind": "covered",
+          "unwind_bytes_exact": 36,
+          "unwind_chained_entries": 2,
+          "unwind_entries": 3
+        },
+        "detail": "all contract v2 checks passed",
+        "function": {
+          "build_id": "sse-steam-1-7-104",
+          "rva": 18044304,
+          "size": 487,
+          "symbol": "?CollectNodes@?$AabbTreeWalker_1134a70@UhkAabbTreeAabb@hkAabbTreeData@@@@QEAAXIPEAU?$hkArray@I@@0@Z"
+        },
+        "reason": "all-checks-passed",
+        "recipe": {
+          "compiler_binary_sha256": "6eb5a82907d122084c992c75c3f5700da764aebee8fa5371fb816a9bff770902",
+          "compiler_version": "19.00.23918 for x64 (toolset dir 14.00.23918, VS 2015 Update 2 packages of Microsoft's vs2015.2.com_enu image)",
+          "flags": [
+            "/nologo",
+            "/c",
+            "/O2",
+            "/MD",
+            "/GS-",
+            "/GR",
+            "/fp:precise",
+            "/Gy",
+            "/Ireconstruction"
+          ],
+          "recipe_sha256": "5572f5fe875a414aa3a0948aa5afbd8d7acb71e5bcba2c0b9e01d79b0f42eb9f"
+        },
+        "report_schema": 1,
+        "result": "pass",
+        "source": {
+          "path": "reconstruction/bshavok/AabbTreeWalker_1134a70.cpp",
+          "source_revision": "f1edcc73657dca5a6ef0cbfd0619311c8f5e4dfa6b7a2d9951ab4d50788e9830"
+        },
+        "symbol_map_sha256": "57767c9d01da4e7a445e3b1a31a8e423030992b9f4f73ac76de69caddf69e468",
+        "target": {
+          "expected_image_sha256": "846efccf0c1374d71f892907f46549560f2fcb0a75cb87a3eed438baa0f1402f",
+          "image_sha256": "846efccf0c1374d71f892907f46549560f2fcb0a75cb87a3eed438baa0f1402f"
+        },
+        "task_id": "sse-steam-1-7-104-0x1135590"
+      }
+    }
+  ],
+  "source": {
+    "compiled": "reconstruction/bshavok/AabbTreeWalker_1134a70.cpp",
+    "digest": "f1edcc73657dca5a6ef0cbfd0619311c8f5e4dfa6b7a2d9951ab4d50788e9830",
+    "digest_method": "tu-sha256-v2",
+    "translation_unit": [
+      "reconstruction/bshavok/AabbTreeWalker_1134920.h",
+      "reconstruction/bshavok/AabbTreeWalker_1134a70.cpp",
+      "reconstruction/bshavok/AabbTreeWalker_1134a70.h",
+      "reconstruction/bshavok/hkAabbTreeQueryUtils.h",
+      "reconstruction/bshavok/hkAabbTreeQueryUtils_113a3d0.h",
+      "reconstruction/bshavok/hkAabbTree_11370b0.h",
+      "reconstruction/bshavok/hkArray.h",
+      "reconstruction/bshavok/hkArrayOps.h",
+      "reconstruction/bshavok/hkArrayUtil.h",
+      "reconstruction/bshavok/hkContainerHeapAllocator.h",
+      "reconstruction/bshavok/hkMemoryAllocator_aaa830.h",
+      "reconstruction/bshavok/hkVector4.h"
+    ]
+  },
+  "submitter": "yn1046",
+  "symbol_map": {
+    "path": "reports/sse-steam-1-7-104/unit-symbols/57767c9d01da4e7a445e3b1a31a8e423030992b9f4f73ac76de69caddf69e468.json",
+    "sha256": "57767c9d01da4e7a445e3b1a31a8e423030992b9f4f73ac76de69caddf69e468"
+  },
+  "toolchain_pin": {
+    "path": "tools/verifier/pinned/19.00.23918.sha256",
+    "sha256": "084cfde04a6f5e00b99382c90d8121d5c3f6a5be4cb11a2cae6252c3b356db84"
+  }
+}

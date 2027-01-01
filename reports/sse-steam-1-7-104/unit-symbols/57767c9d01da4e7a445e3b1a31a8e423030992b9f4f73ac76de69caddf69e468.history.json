@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/57767c9d01da4e7a445e3b1a31a8e423030992b9f4f73ac76de69caddf69e468.json",
+  "versions": [
+    {
+      "sha256": "57767c9d01da4e7a445e3b1a31a8e423030992b9f4f73ac76de69caddf69e468",
+      "base": null,
+      "added": [
+        "?Walk@?$AabbTreeWalker_1134a70@UhkAabbTreeAabb16@hkAabbTreeData@@@@QEAAXPEBUNode@?$hkAabbTree@UhkAabbTreeAabb16@hkAabbTreeData@@I@@@Z",
+        "?Walk@?$AabbTreeWalker_1134a70@UhkAabbTreeAabb@hkAabbTreeData@@@@QEAAXPEBUNode@?$hkAabbTree@UhkAabbTreeAabb@hkAabbTreeData@@I@@@Z",
+        "?CollectNodes@?$AabbTreeWalker_1134a70@UhkAabbTreeAabb16@hkAabbTreeData@@@@QEAAXIPEAU?$hkArray@I@@0@Z",
+        "?CollectNodes@?$AabbTreeWalker_1134a70@UhkAabbTreeAabb@hkAabbTreeData@@@@QEAAXIPEAU?$hkArray@I@@0@Z",
+        "?GetNode@?$NodeLookup_113a3d0@UhkAabbTreeAabb16@hkAabbTreeData@@IUNode@?$hkAabbTree@UhkAabbTreeAabb16@hkAabbTreeData@@I@@@@SAPEBUNode@?$hkAabbTree@UhkAabbTreeAabb16@hkAabbTreeData@@I@@AEBVNodeManager@3@I@Z",
+        "?g_allocator_20bce08@@3VTreeStackAllocator@@A",
+        "??$GrowArray_aa3780@$$CBUNode@?$hkAabbTree@UhkAabbTreeAabb16@hkAabbTreeData@@I@@@@YAXAEAVTreeStackAllocator@@PEAU?$NodeStack@$$CBUNode@?$hkAabbTree@UhkAabbTreeAabb16@hkAabbTreeData@@I@@@@H@Z",
+        "?GetNode@?$NodeLookup_113a3d0@UhkAabbTreeAabb@hkAabbTreeData@@IUNode@?$hkAabbTree@UhkAabbTreeAabb@hkAabbTreeData@@I@@@@SAPEBUNode@?$hkAabbTree@UhkAabbTreeAabb@hkAabbTreeData@@I@@AEBVNodeManager@3@I@Z",
+        "??$GrowArray_aa3780@$$CBUNode@?$hkAabbTree@UhkAabbTreeAabb@hkAabbTreeData@@I@@@@YAXAEAVTreeStackAllocator@@PEAU?$NodeStack@$$CBUNode@?$hkAabbTree@UhkAabbTreeAabb@hkAabbTreeData@@I@@@@H@Z",
+        "?s_alloc@hkContainerHeapAllocator@@2UAllocator@1@A",
+        "?_reserveMore@hkArrayUtil@@SAXAEAVhkMemoryAllocator@@PEAXH@Z"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x139a500",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "Tried port lookup by reference and pointer, a shared owner and explicit member copies of the weak handle."
+      ],
+      "still_differs": "The temporary handles use different stack slots, base initialization uses a zero register and cleanup boundaries differ.",
+      "suspected_cause": "The lifetime of the port result and temporary owner conversions appears to change the stack layout.",
+      "best_similarity": 73.78,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

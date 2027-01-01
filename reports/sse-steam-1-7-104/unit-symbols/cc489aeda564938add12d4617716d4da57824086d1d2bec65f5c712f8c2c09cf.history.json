@@ -1,0 +1,26 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/cc489aeda564938add12d4617716d4da57824086d1d2bec65f5c712f8c2c09cf.json",
+  "versions": [
+    {
+      "sha256": "cc489aeda564938add12d4617716d4da57824086d1d2bec65f5c712f8c2c09cf",
+      "base": null,
+      "added": [
+        "?CastRay@?$hkAabbTreeRayCaster_113a3d0@UhkAabbTreeAabb16@hkAabbTreeData@@G@@SAXPEBV1@AEBUhkVector4@@1PEAUCollector@?$hkAabbTreeQueryUtils@UhkAabbTreeAabb16@hkAabbTreeData@@G@@M@Z",
+        "?g_zero19ba670@@3T__m128@@B",
+        "?g_ones19ba680@@3T__m128@@B",
+        "?g_largestVector1a98810@@3T__m128@@B",
+        "?CastBox@?$hkAabbTreeRayCaster_113a3d0@UhkAabbTreeAabb@hkAabbTreeData@@G@@SAHPEBV1@PEBXAEBUSweep@1@PEAUCollector@?$hkAabbTreeQueryUtils@UhkAabbTreeAabb@hkAabbTreeData@@G@@MPEA_KH@Z",
+        "?CastBox@?$hkAabbTreeRayCaster_113a3d0@UhkAabbTreeAabb@hkAabbTreeData@@I@@SAHPEBV1@PEBXAEBUSweep@1@PEAUCollector@?$hkAabbTreeQueryUtils@UhkAabbTreeAabb@hkAabbTreeData@@I@@MPEA_KH@Z",
+        "?CastRay@?$hkAabbTreeRayCaster_113a3d0@UhkAabbTreeAabb16@hkAabbTreeData@@I@@SAXPEBV1@AEBUhkVector4@@1PEAUCollector@?$hkAabbTreeQueryUtils@UhkAabbTreeAabb16@hkAabbTreeData@@I@@M@Z",
+        "?g_unitFraction1829440@@3T__m128@@B",
+        "?CastWorldRay@?$hkAabbTreeRayCaster_113a3d0@UhkAabbTreeAabb@hkAabbTreeData@@G@@SAXPEBV1@AEBUhkVector4@@1PEAUCollector@?$hkAabbTreeQueryUtils@UhkAabbTreeAabb@hkAabbTreeData@@G@@M@Z",
+        "?CastWorldRay@?$hkAabbTreeRayCaster_113a3d0@UhkAabbTreeAabb@hkAabbTreeData@@I@@SAXPEBV1@AEBUhkVector4@@1PEAUCollector@?$hkAabbTreeQueryUtils@UhkAabbTreeAabb@hkAabbTreeData@@I@@M@Z",
+        "?GetNode@?$NodeLookup_113a3d0@UhkAabbTreeAabb@hkAabbTreeData@@GUNode@?$hkAabbTreeQueryUtils@UhkAabbTreeAabb@hkAabbTreeData@@G@@@@SAPEBUNode@?$hkAabbTreeQueryUtils@UhkAabbTreeAabb@hkAabbTreeData@@G@@AEBVNodeManager@?$hkAabbTree@UhkAabbTreeAabb@hkAabbTreeData@@G@@G@Z",
+        "?GetNode@?$NodeLookup_113a3d0@UhkAabbTreeAabb@hkAabbTreeData@@IUNode@?$hkAabbTreeQueryUtils@UhkAabbTreeAabb@hkAabbTreeData@@I@@@@SAPEBUNode@?$hkAabbTreeQueryUtils@UhkAabbTreeAabb@hkAabbTreeData@@I@@AEBVNodeManager@?$hkAabbTree@UhkAabbTreeAabb@hkAabbTreeData@@I@@I@Z",
+        "?GetNode@?$NodeLookup_113a3d0@UhkAabbTreeAabb16@hkAabbTreeData@@GUNode@?$hkAabbTreeQueryUtils@UhkAabbTreeAabb16@hkAabbTreeData@@G@@@@SAPEBUNode@?$hkAabbTreeQueryUtils@UhkAabbTreeAabb16@hkAabbTreeData@@G@@AEBVNodeManager@?$hkAabbTree@UhkAabbTreeAabb16@hkAabbTreeData@@G@@G@Z",
+        "?GetNode@?$NodeLookup_113a3d0@UhkAabbTreeAabb16@hkAabbTreeData@@IUNode@?$hkAabbTreeQueryUtils@UhkAabbTreeAabb16@hkAabbTreeData@@I@@@@SAPEBUNode@?$hkAabbTreeQueryUtils@UhkAabbTreeAabb16@hkAabbTreeData@@I@@AEBVNodeManager@?$hkAabbTree@UhkAabbTreeAabb16@hkAabbTreeData@@I@@I@Z"
+      ]
+    }
+  ]
+}

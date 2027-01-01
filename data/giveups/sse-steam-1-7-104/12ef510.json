@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x12ef510",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "Tried the shared fixed vector, a direct vector with inline storage and both named and temporary service operations."
+      ],
+      "still_differs": "The compiler calls the heap vector destructor separately, changing the register set and temporary locations.",
+      "suspected_cause": "The optimizer stops inlining during the cleanup of the fixed list.",
+      "best_similarity": 33.9,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

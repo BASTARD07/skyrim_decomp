@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x1285f10",
+  "records": [
+    {
+      "category": "control-flow",
+      "tried": [
+        "Tried a result factory, direct construction, both range loops and a value accessor for the optional trailing field."
+      ],
+      "still_differs": "The constructor and both vector growth calls align, but the optional value copy branches differently and fewer registers are saved.",
+      "suspected_cause": "The compiler folds the optional copy and value selection into a single branch.",
+      "best_similarity": 71.31,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}
