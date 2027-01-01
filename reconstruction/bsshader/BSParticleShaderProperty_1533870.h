@@ -10,7 +10,7 @@
 
 #include <cstddef>
 #include <cstdint>
-#include <emmintrin.h>
+#include <intrin.h>
 
 #include "bscore/BSTArray_675110.h"
 #include "bsshader/BSShaderProperty.h"
