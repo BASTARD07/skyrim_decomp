@@ -1,0 +1,78 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "??$Add@UCallback_d1b110@@@?$GHashSetBase@UCallback_d1b110@@UCallbackHash_d1b110@@U?$AutoHashAllocator@$0BED@@@V?$GHashsetEntry@UCallback_d1b110@@UCallbackHash_d1b110@@@@@@QEAAXPEAXAEBUCallback_d1b110@@_K@Z": {
+      "rva": 13742352,
+      "size": 462
+    },
+    "?SetRawCapacity@?$GHashSetBase@UCallback_d1b110@@UCallbackHash_d1b110@@U?$AutoHashAllocator@$0BED@@@V?$GHashsetEntry@UCallback_d1b110@@UCallbackHash_d1b110@@@@@@QEAAXPEAX_K@Z": {
+      "rva": 13825312,
+      "size": null
+    },
+    "?SetLocalFrame@FunctionReference_d1b110@@QEAAXPEAUGCNode@@_N@Z": {
+      "rva": 13727888,
+      "size": null
+    },
+    "??0?$GHashsetEntry@UCallback_d1b110@@UCallbackHash_d1b110@@@@QEAA@AEBV0@@Z": {
+      "rva": 13746512,
+      "size": null
+    },
+    "?ReleaseNode@GASStringNode@@QEAAXXZ": {
+      "rva": 13674464,
+      "size": null
+    },
+    "??4FunctionReference_d1b110@@QEAAXAEBU0@@Z": {
+      "rva": 13723680,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "??$Add@UCallback_d1b110@@@?$GHashSetBase@UCallback_d1b110@@UCallbackHash_d1b110@@U?$AutoHashAllocator@$0BED@@@V?$GHashsetEntry@UCallback_d1b110@@UCallbackHash_d1b110@@@@@@QEAAXPEAXAEBUCallback_d1b110@@_K@Z",
+        "rva": "0xd1b110",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?SetRawCapacity@?$GHashSetBase@UCallback_d1b110@@UCallbackHash_d1b110@@U?$AutoHashAllocator@$0BED@@@V?$GHashsetEntry@UCallback_d1b110@@UCallbackHash_d1b110@@@@@@QEAAXPEAX_K@Z",
+        "rva": "0xd2f520",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?SetLocalFrame@FunctionReference_d1b110@@QEAAXPEAUGCNode@@_N@Z",
+        "rva": "0xd17890",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??0?$GHashsetEntry@UCallback_d1b110@@UCallbackHash_d1b110@@@@QEAA@AEBV0@@Z",
+        "rva": "0xd1c150",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?ReleaseNode@GASStringNode@@QEAAXXZ",
+        "rva": "0xd0a7e0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??4FunctionReference_d1b110@@QEAAXAEBU0@@Z",
+        "rva": "0xd16820",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

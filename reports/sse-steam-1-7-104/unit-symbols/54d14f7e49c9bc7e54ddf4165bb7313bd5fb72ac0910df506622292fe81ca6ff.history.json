@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/54d14f7e49c9bc7e54ddf4165bb7313bd5fb72ac0910df506622292fe81ca6ff.json",
+  "versions": [
+    {
+      "sha256": "54d14f7e49c9bc7e54ddf4165bb7313bd5fb72ac0910df506622292fe81ca6ff",
+      "base": null,
+      "added": [
+        "??$Add@UCallback_d1b110@@@?$GHashSetBase@UCallback_d1b110@@UCallbackHash_d1b110@@U?$AutoHashAllocator@$0BED@@@V?$GHashsetEntry@UCallback_d1b110@@UCallbackHash_d1b110@@@@@@QEAAXPEAXAEBUCallback_d1b110@@_K@Z",
+        "?SetRawCapacity@?$GHashSetBase@UCallback_d1b110@@UCallbackHash_d1b110@@U?$AutoHashAllocator@$0BED@@@V?$GHashsetEntry@UCallback_d1b110@@UCallbackHash_d1b110@@@@@@QEAAXPEAX_K@Z",
+        "?SetLocalFrame@FunctionReference_d1b110@@QEAAXPEAUGCNode@@_N@Z",
+        "??0?$GHashsetEntry@UCallback_d1b110@@UCallbackHash_d1b110@@@@QEAA@AEBV0@@Z",
+        "?ReleaseNode@GASStringNode@@QEAAXXZ",
+        "??4FunctionReference_d1b110@@QEAAXAEBU0@@Z"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,166 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "__imp__invalid_parameter_noinfo_noreturn": {
+      "rva": 24940248,
+      "size": null
+    },
+    "__CxxFrameHandler3": {
+      "rva": 22714324,
+      "size": null
+    },
+    "??$_Emplace_reallocate@AEBV?$shared_ptr@USharedItem_1265350@@@std@@@?$vector@V?$shared_ptr@USharedItem_1265350@@@std@@V?$allocator@V?$shared_ptr@USharedItem_1265350@@@std@@@2@@std@@QEAAPEAV?$shared_ptr@USharedItem_1265350@@@1@PEAV21@AEBV21@@Z": {
+      "rva": 19288912,
+      "size": 665
+    },
+    "?g_memoryManagerState@@3IA": {
+      "rva": 57257112,
+      "size": null
+    },
+    "?g_memoryManager@@3VMemoryManager@@A": {
+      "rva": 57255952,
+      "size": null
+    },
+    "?SetUpOnce@MemoryManager@@QEAAXPEAI@Z": {
+      "rva": 13494288,
+      "size": null
+    },
+    "?Allocate@MemoryManager@@QEAAPEAX_KH_N@Z": {
+      "rva": 13492816,
+      "size": null
+    },
+    "??$_Destroy_range@V?$allocator@V?$shared_ptr@USharedItem_1265350@@@std@@@std@@@std@@YAXPEAV?$shared_ptr@USharedItem_1265350@@@0@0AEAV?$allocator@V?$shared_ptr@USharedItem_1265350@@@std@@@0@@Z": {
+      "rva": 19288784,
+      "size": null
+    },
+    "?_Umove@?$vector@V?$shared_ptr@USharedItem_1265350@@@std@@V?$allocator@V?$shared_ptr@USharedItem_1265350@@@std@@@2@@std@@AEAAPEAV?$shared_ptr@USharedItem_1265350@@@2@PEAV32@00@Z": {
+      "rva": 19349680,
+      "size": null
+    },
+    "??3@YAXPEAX_K@Z": {
+      "rva": 22705212,
+      "size": null
+    },
+    "?_Xlength@?$vector@V?$shared_ptr@USharedItem_1265350@@@std@@V?$allocator@V?$shared_ptr@USharedItem_1265350@@@std@@@2@@std@@CAXXZ": {
+      "rva": 19349952,
+      "size": null
+    },
+    "?_Destroy@?$vector@V?$shared_ptr@USharedItem_1265350@@@std@@V?$allocator@V?$shared_ptr@USharedItem_1265350@@@std@@@2@@std@@AEAAXPEAV?$shared_ptr@USharedItem_1265350@@@2@0@Z": {
+      "rva": 19347744,
+      "size": null
+    },
+    "?deallocate@?$allocator@V?$shared_ptr@USharedItem_1265350@@@std@@@std@@QEAAXQEAV?$shared_ptr@USharedItem_1265350@@@2@_K@Z": {
+      "rva": 19351952,
+      "size": null
+    },
+    "_CxxThrowException": {
+      "rva": 22714396,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "__imp__invalid_parameter_noinfo_noreturn",
+        "rva": "0x17c8ed8",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "__CxxFrameHandler3",
+        "rva": "0x15a97d4",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??$_Emplace_reallocate@AEBV?$shared_ptr@USharedItem_1265350@@@std@@@?$vector@V?$shared_ptr@USharedItem_1265350@@@std@@V?$allocator@V?$shared_ptr@USharedItem_1265350@@@std@@@2@@std@@QEAAPEAV?$shared_ptr@USharedItem_1265350@@@1@PEAV21@AEBV21@@Z",
+        "rva": "0x1265350",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_memoryManagerState@@3IA",
+        "rva": "0x369ac98",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_memoryManager@@3VMemoryManager@@A",
+        "rva": "0x369a810",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?SetUpOnce@MemoryManager@@QEAAXPEAI@Z",
+        "rva": "0xcde810",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Allocate@MemoryManager@@QEAAPEAX_KH_N@Z",
+        "rva": "0xcde250",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??$_Destroy_range@V?$allocator@V?$shared_ptr@USharedItem_1265350@@@std@@@std@@@std@@YAXPEAV?$shared_ptr@USharedItem_1265350@@@0@0AEAV?$allocator@V?$shared_ptr@USharedItem_1265350@@@std@@@0@@Z",
+        "rva": "0x12652d0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?_Umove@?$vector@V?$shared_ptr@USharedItem_1265350@@@std@@V?$allocator@V?$shared_ptr@USharedItem_1265350@@@std@@@2@@std@@AEAAPEAV?$shared_ptr@USharedItem_1265350@@@2@PEAV32@00@Z",
+        "rva": "0x12740b0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??3@YAXPEAX_K@Z",
+        "rva": "0x15a743c",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?_Xlength@?$vector@V?$shared_ptr@USharedItem_1265350@@@std@@V?$allocator@V?$shared_ptr@USharedItem_1265350@@@std@@@2@@std@@CAXXZ",
+        "rva": "0x12741c0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?_Destroy@?$vector@V?$shared_ptr@USharedItem_1265350@@@std@@V?$allocator@V?$shared_ptr@USharedItem_1265350@@@std@@@2@@std@@AEAAXPEAV?$shared_ptr@USharedItem_1265350@@@2@0@Z",
+        "rva": "0x1273920",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?deallocate@?$allocator@V?$shared_ptr@USharedItem_1265350@@@std@@@std@@QEAAXQEAV?$shared_ptr@USharedItem_1265350@@@2@_K@Z",
+        "rva": "0x1274990",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "_CxxThrowException",
+        "rva": "0x15a981c",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

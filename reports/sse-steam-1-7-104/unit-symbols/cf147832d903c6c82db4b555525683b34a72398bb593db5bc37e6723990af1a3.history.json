@@ -1,0 +1,26 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/cf147832d903c6c82db4b555525683b34a72398bb593db5bc37e6723990af1a3.json",
+  "versions": [
+    {
+      "sha256": "cf147832d903c6c82db4b555525683b34a72398bb593db5bc37e6723990af1a3",
+      "base": null,
+      "added": [
+        "__imp__invalid_parameter_noinfo_noreturn",
+        "__CxxFrameHandler3",
+        "??$_Emplace_reallocate@AEBV?$shared_ptr@USharedItem_1265350@@@std@@@?$vector@V?$shared_ptr@USharedItem_1265350@@@std@@V?$allocator@V?$shared_ptr@USharedItem_1265350@@@std@@@2@@std@@QEAAPEAV?$shared_ptr@USharedItem_1265350@@@1@PEAV21@AEBV21@@Z",
+        "?g_memoryManagerState@@3IA",
+        "?g_memoryManager@@3VMemoryManager@@A",
+        "?SetUpOnce@MemoryManager@@QEAAXPEAI@Z",
+        "?Allocate@MemoryManager@@QEAAPEAX_KH_N@Z",
+        "??$_Destroy_range@V?$allocator@V?$shared_ptr@USharedItem_1265350@@@std@@@std@@@std@@YAXPEAV?$shared_ptr@USharedItem_1265350@@@0@0AEAV?$allocator@V?$shared_ptr@USharedItem_1265350@@@std@@@0@@Z",
+        "?_Umove@?$vector@V?$shared_ptr@USharedItem_1265350@@@std@@V?$allocator@V?$shared_ptr@USharedItem_1265350@@@std@@@2@@std@@AEAAPEAV?$shared_ptr@USharedItem_1265350@@@2@PEAV32@00@Z",
+        "??3@YAXPEAX_K@Z",
+        "?_Xlength@?$vector@V?$shared_ptr@USharedItem_1265350@@@std@@V?$allocator@V?$shared_ptr@USharedItem_1265350@@@std@@@2@@std@@CAXXZ",
+        "?_Destroy@?$vector@V?$shared_ptr@USharedItem_1265350@@@std@@V?$allocator@V?$shared_ptr@USharedItem_1265350@@@std@@@2@@std@@AEAAXPEAV?$shared_ptr@USharedItem_1265350@@@2@0@Z",
+        "?deallocate@?$allocator@V?$shared_ptr@USharedItem_1265350@@@std@@@std@@QEAAXQEAV?$shared_ptr@USharedItem_1265350@@@2@_K@Z",
+        "_CxxThrowException"
+      ]
+    }
+  ]
+}
