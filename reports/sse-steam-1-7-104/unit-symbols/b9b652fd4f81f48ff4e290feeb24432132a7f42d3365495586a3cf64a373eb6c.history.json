@@ -1,0 +1,25 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/b9b652fd4f81f48ff4e290feeb24432132a7f42d3365495586a3cf64a373eb6c.json",
+  "versions": [
+    {
+      "sha256": "b9b652fd4f81f48ff4e290feeb24432132a7f42d3365495586a3cf64a373eb6c",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "__std_terminate",
+        "?Function9a6510@@YAXAEBVFxDelegateArgs@@@Z",
+        "?ObjectAddRef@ObjectInterface@GFxValue@@QEAAXPEAV2@PEAX@Z",
+        "?g_saveLoadManager3223e60@@3PEAVBGSSaveLoadManager@@EA",
+        "?Function6231f0@BGSSaveLoadManager@@QEAA_N_N@Z",
+        "?ObjectRelease@ObjectInterface@GFxValue@@QEAAXPEAV2@PEAX@Z",
+        "?g_string1842808@@3QBDB",
+        "?SetMember@ObjectInterface@GFxValue@@QEAA_NPEAXPEBDAEBV2@_N@Z",
+        "?Function623310@BGSSaveLoadManager@@QEAA_NXZ",
+        "?Function624780@BGSSaveLoadManager@@QEBA_NXZ",
+        "?GetSingleton@BSWin32SaveDataSystemUtility@@SAPEAV1@XZ",
+        "??1GFxValue@@QEAA@XZ"
+      ]
+    }
+  ]
+}
