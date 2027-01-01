@@ -10,7 +10,7 @@
 // hkpMoppMediator: EXE_RTTI; only named here
 // hkpMoppCode, hkpShapeContainer: CRASHLOGGER_PDB(59818@2026.10.24); only named here
 // hkError: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); as in the merged FreeFunction_10ce250.h, which brings a second hkArray
-// Unk00, Unk01, Unk02, Unk03, SetEnabled, IsEnabled, g_hkError, a_id, a_enabled: GUESS(low); as there, with the one-byte boolean
+// Unk01, Unk02, Unk03, SetEnabled, IsEnabled, g_hkError, a_id, a_enabled: GUESS(low); as there, with the one-byte boolean
 // BuildMoppCode, a_mediator, a_container, a_settings, a_chunks, a_quality, a_params, a_buffer, a_bufferSize, a_allocator, a_index, a_items, a_count: GUESS(low)
 // unk00, unk04, unk08, unk0C, unk10, unk14, unk1C, unk20: GUESS(low)
 // hkVector4, ContainerArray, hkArray, hkMemoryAllocator, hkContainerHeapAllocator, hkMemoryRouter, GetMemoryRouter, hkBool: from the included headers, labelled there

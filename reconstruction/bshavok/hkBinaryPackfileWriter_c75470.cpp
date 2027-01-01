@@ -25,7 +25,7 @@ hkResult hkBinaryPackfileWriter::Save(hkStreamWriter* a_stream, const PackfileOp
 
     // Leave room for the section headers; they are known only when everything else is written.
     const std::int32_t headersStart = stream.tell();
-    const std::size_t  headersSize = GetSizeInBytes(context.m_sectionHeaders);
+    const std::size_t  headersSize = GetSizeInBytes(context.m_sectionHeaders);  // guess: kept as a size, like any count of bytes
     stream.Seek(static_cast<std::int32_t>(headersSize), hkStreamWriter::kFromHere);
     WriteContents(context);
 
