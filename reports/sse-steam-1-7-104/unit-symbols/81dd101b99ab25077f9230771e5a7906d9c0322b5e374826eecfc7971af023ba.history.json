@@ -1,0 +1,53 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/81dd101b99ab25077f9230771e5a7906d9c0322b5e374826eecfc7971af023ba.json",
+  "versions": [
+    {
+      "sha256": "81dd101b99ab25077f9230771e5a7906d9c0322b5e374826eecfc7971af023ba",
+      "base": null,
+      "added": [
+        "__real@3a83126f",
+        "__real@3c6a161e",
+        "__CxxFrameHandler3",
+        "__std_terminate",
+        "?CreateCameraRigidBody@PlayerCamera@@QEAAXXZ",
+        "?g_memoryContext_tls_0x768@@3IA",
+        "?g_memoryManagerState@@3IA",
+        "?g_memoryManager@@3VMemoryManager@@A",
+        "?SetUpOnce@MemoryManager@@QEAAXPEAI@Z",
+        "?Allocate@MemoryManager@@QEAAPEAX_KH_N@Z",
+        "??0bhkRefObject@@QEAA@XZ",
+        "??_7bhkShape@@6B@",
+        "?sInstanceCount@bhkShape@@2HA",
+        "??_7bhkSphereRepShape@@6B@",
+        "?sInstanceCount@bhkSphereRepShape@@2HA",
+        "??_7bhkConvexShape@@6B@",
+        "?sInstanceCount@bhkConvexShape@@2HA",
+        "??_7bhkSphereShape@@6B@",
+        "?sInstanceCount@bhkSphereShape@@2HA",
+        "??0bhkRigidBodyCinfo@@QEAA@XZ",
+        "??0bhkWorldObject@@QEAA@XZ",
+        "??_7bhkEntity@@6B@",
+        "?sInstanceCount@bhkEntity@@2HA",
+        "??_7bhkRigidBody@@6B@",
+        "??0BSTArrayHeapAllocator@@QEAA@XZ",
+        "??0BSTArrayBase@@QEAA@XZ",
+        "?Unk_2E@bhkRigidBody@@UEAAXPEAUbhkCinfo@@@Z",
+        "?sInstanceCount@bhkRigidBody@@2HA",
+        "?setActivated@bhkRigidBody@@QEAAX_N@Z",
+        "?GetSmartPointer@?$HandleManager18ff80@VActor@@@@SA_NAEBV?$BSPointerHandle@VActor@@@@AEAV?$NiPointer@VActor@@@@@Z",
+        "?g_zeroVector19ba670@@3UhkVector4@@B",
+        "?SetLinearVelocity@bhkRigidBody@@QEAAXAEBUhkVector4@@@Z",
+        "?s_alloc@hkContainerHeapAllocator@@2UAllocator@1@A",
+        "?GetbhkWorld@TESObjectCELL@@QEBAPEAVbhkWorld@@XZ",
+        "??1AutoMemContext@@QEAA@XZ",
+        "??3@YAXPEAX_K@Z",
+        "??1bhkRigidBodyCinfo@@QEAA@XZ",
+        "??1?$NiPointer@VActor@@@@QEAA@XZ",
+        "??1bhkEntity@@UEAA@XZ",
+        "??1?$BSTArray@PEAXVBSTArrayHeapAllocator@@@@QEAA@XZ",
+        "??1BSTArrayHeapAllocator@@QEAA@XZ"
+      ]
+    }
+  ]
+}

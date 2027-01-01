@@ -1,0 +1,29 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/1900c47c664f342a1123b2fc12fc155b13efe141b777624bead410a3f729f0f1.json",
+  "versions": [
+    {
+      "sha256": "1900c47c664f342a1123b2fc12fc155b13efe141b777624bead410a3f729f0f1",
+      "base": null,
+      "added": [
+        "__real@3f800000",
+        "__real@38d1b717",
+        "?InitItemImpl@TESWaterForm@@UEAAXXZ",
+        "?GetFile@TESForm@@QEBAPEAVTESFile@@H@Z",
+        "?AddCompileIndex@TESForm@@SAXAEAIPEAVTESFile@@@Z",
+        "?Function559a10@BGSSoundDescriptorForm@@SAPEAV1@I@Z",
+        "?LookupByID@TESForm@@SAPEAV1@I@Z",
+        "??_R0?AVSpellItem@@@8",
+        "??_R0?AVTESForm@@@8",
+        "__RTDynamicCast",
+        "?g_archetypeInfo2076028@@3QBUArchetypeInfo2076028@@B",
+        "__xmm@7fffffff7fffffff7fffffff7fffffff",
+        "?GetMagnitude@Effect@@QEBAMXZ",
+        "??_R0?AVTESImageSpace@@@8",
+        "??_R0?AVTESWaterForm@@@8",
+        "??_R0?AVBGSMaterialType@@@8",
+        "?SetInitialized@TESForm@@QEAAX_N@Z"
+      ]
+    }
+  ]
+}

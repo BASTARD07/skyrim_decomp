@@ -1,0 +1,17 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/e176501836b949c5a6bbd2b8dc0fea463afc0882e77a9763adeb3f5bfd28e5c5.json",
+  "versions": [
+    {
+      "sha256": "e176501836b949c5a6bbd2b8dc0fea463afc0882e77a9763adeb3f5bfd28e5c5",
+      "base": null,
+      "added": [
+        "?CanBeActivated@Actor@@QEBA_NXZ",
+        "?g_menuTopicManager31df408@@3PEAVMenuTopicManager@@EA",
+        "?Function3a7630@BGSScene@@QEAA_NPEBVTESObjectREFR@@I@Z",
+        "?g_sSceneBlockingActorActivation20af858@@3VSetting@@A",
+        "?ShowNotification991a30@@YAXPEBD0_N@Z"
+      ]
+    }
+  ]
+}

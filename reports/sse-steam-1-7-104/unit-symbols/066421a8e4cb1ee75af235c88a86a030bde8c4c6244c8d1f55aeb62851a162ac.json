@@ -1,0 +1,144 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "__imp_Sleep": {
+      "rva": 24937544,
+      "size": null
+    },
+    "__CxxFrameHandler3": {
+      "rva": 22714324,
+      "size": null
+    },
+    "__std_terminate": {
+      "rva": 22714318,
+      "size": 6
+    },
+    "?RemoveAllDecals@BGSDecalManager@@QEAAX_N@Z": {
+      "rva": 2095568,
+      "size": 607
+    },
+    "?g_shadowSceneNode20d68b0@@3PEAVShadowSceneNode@@EA": {
+      "rva": 34433200,
+      "size": null
+    },
+    "?Function2033b0@BGSDecalNode@@QEAAXPEAVBSTempEffect@@@Z": {
+      "rva": 2110384,
+      "size": null
+    },
+    "?UpdateAlwaysRenderObject@ShadowSceneNode@@QEAAXPEAVNiAVObject@@_N1@Z": {
+      "rva": 22077936,
+      "size": null
+    },
+    "?RemoveFast@?$BSTArray@V?$NiPointer@VBGSDecalNode@@@@VBSTArrayHeapAllocator@@@@QEAAXII@Z": {
+      "rva": 2108816,
+      "size": null
+    },
+    "?Free@BSTArrayHeapAllocator@@QEAAXXZ": {
+      "rva": 13504208,
+      "size": null
+    },
+    "?g_decalLock21a3df0@@3VBSNonReentrantSpinLock@@A": {
+      "rva": 35274224,
+      "size": null
+    },
+    "?DeleteAll@?$BSTArray@PEAVBGSDecalEmitter@@VBSTArrayHeapAllocator@@@@QEAAX_N@Z": {
+      "rva": 2104336,
+      "size": null
+    },
+    "??1BSNonReentrantSpinLockGuard@@QEAA@XZ": {
+      "rva": 1860112,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "__imp_Sleep",
+        "rva": "0x17c8448",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "__CxxFrameHandler3",
+        "rva": "0x15a97d4",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "__std_terminate",
+        "rva": "0x15a97ce",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?RemoveAllDecals@BGSDecalManager@@QEAAX_N@Z",
+        "rva": "0x1ff9d0",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_shadowSceneNode20d68b0@@3PEAVShadowSceneNode@@EA",
+        "rva": "0x20d68b0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Function2033b0@BGSDecalNode@@QEAAXPEAVBSTempEffect@@@Z",
+        "rva": "0x2033b0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?UpdateAlwaysRenderObject@ShadowSceneNode@@QEAAXPEAVNiAVObject@@_N1@Z",
+        "rva": "0x150e1f0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?RemoveFast@?$BSTArray@V?$NiPointer@VBGSDecalNode@@@@VBSTArrayHeapAllocator@@@@QEAAXII@Z",
+        "rva": "0x202d90",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Free@BSTArrayHeapAllocator@@QEAAXXZ",
+        "rva": "0xce0ed0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_decalLock21a3df0@@3VBSNonReentrantSpinLock@@A",
+        "rva": "0x21a3df0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?DeleteAll@?$BSTArray@PEAVBGSDecalEmitter@@VBSTArrayHeapAllocator@@@@QEAAX_N@Z",
+        "rva": "0x201c10",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??1BSNonReentrantSpinLockGuard@@QEAA@XZ",
+        "rva": "0x1c6210",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

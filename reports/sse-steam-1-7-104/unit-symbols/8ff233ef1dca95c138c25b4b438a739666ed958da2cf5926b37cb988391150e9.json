@@ -1,0 +1,424 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "__real@358637bd": {
+      "rva": 28687792,
+      "size": null
+    },
+    "__real@3f800000": {
+      "rva": 28687912,
+      "size": null
+    },
+    "__xmm@7fffffff7fffffff7fffffff7fffffff": {
+      "rva": 25089728,
+      "size": null
+    },
+    "__real@3c8efa35": {
+      "rva": 25240008,
+      "size": null
+    },
+    "__real@3f000000": {
+      "rva": 28687892,
+      "size": null
+    },
+    "__real@bf800000": {
+      "rva": 25045024,
+      "size": null
+    },
+    "__CxxFrameHandler3": {
+      "rva": 22714324,
+      "size": null
+    },
+    "__std_terminate": {
+      "rva": 22714318,
+      "size": 6
+    },
+    "?UpdateSpeed@CombatApproachTargetSpeedController@@UEAAXPEAVCombatPath@@@Z": {
+      "rva": 9363296,
+      "size": 1150
+    },
+    "?g_clock324430c@@3MA": {
+      "rva": 52708108,
+      "size": null
+    },
+    "?GetSmartPointer@?$BSPointerHandleManagerInterface@VActor@@@@SA_NAEBV?$BSPointerHandle@VActor@@@@AEAV?$NiPointer@VActor@@@@@Z": {
+      "rva": 2520768,
+      "size": null
+    },
+    "?GetSmartPointer@?$HandleManager18ff80@VActor@@@@SA_NAEBV?$BSPointerHandle@VActor@@@@AEAV?$NiPointer@VActor@@@@@Z": {
+      "rva": 1638272,
+      "size": null
+    },
+    "?QMovementControllerNPC@Actor@@QEBAAEBQEAVMovementControllerNPC@@XZ": {
+      "rva": 6967728,
+      "size": null
+    },
+    "?g_movementInterfaceKey3350950@@3UMovementInterfaceKey@@B": {
+      "rva": 53807440,
+      "size": null
+    },
+    "?CalculateDistanceSquared@CombatUtilities@@YAMPEBVTESObjectREFR@@0@Z": {
+      "rva": 8824624,
+      "size": null
+    },
+    "?IsTargetIncapacitated@CombatUtilities@@YA_NPEBVActor@@@Z": {
+      "rva": 8825392,
+      "size": null
+    },
+    "?GetLinearVelocity@Actor@@QEBAXAEAUNiPoint3@@@Z": {
+      "rva": 6779280,
+      "size": null
+    },
+    "?CalculateSpeed@Actor@@QEAAMH@Z": {
+      "rva": 9280384,
+      "size": null
+    },
+    "?g_fCombatApproachTargetSlowdownDistance20a3e90@@3VSetting@@A": {
+      "rva": 34225808,
+      "size": null
+    },
+    "?GetAngleFromMotion86ab30@@YAMPEBVActor@@AEBUNiPoint3@@@Z": {
+      "rva": 8825648,
+      "size": null
+    },
+    "?g_fCombatApproachTargetSlowdownVelocityAngle20a3ed8@@3VSetting@@A": {
+      "rva": 34225880,
+      "size": null
+    },
+    "?Function8f1c10@@YAMMMMMMMM@Z": {
+      "rva": 9378832,
+      "size": null
+    },
+    "?Function11d6a50@ActorState@@QEAAMM@Z": {
+      "rva": 18704976,
+      "size": null
+    },
+    "?SetNormalizedSpeed@CombatPath@@QEAAXM@Z": {
+      "rva": 9279152,
+      "size": null
+    },
+    "?g_bCombatPathSprinting20b9fd8@@3VSetting@@A": {
+      "rva": 34316248,
+      "size": null
+    },
+    "?CalculateActorRange@CombatUtilities@@YAMPEAVActor@@PEAVTESObjectREFR@@@Z": {
+      "rva": 8827456,
+      "size": null
+    },
+    "?Function86a870@@YA_NPEAVActor@@AEBUNiPoint3@@@Z": {
+      "rva": 8824944,
+      "size": null
+    },
+    "?g_fCombatApproachTargetSprintStopMovingRange20a3e78@@3VSetting@@A": {
+      "rva": 34225784,
+      "size": null
+    },
+    "?g_fCombatApproachTargetSprintStopRange20a3e60@@3VSetting@@A": {
+      "rva": 34225760,
+      "size": null
+    },
+    "?g_fCombatApproachTargetSlowdownDecelerationMult20a3ef0@@3VSetting@@A": {
+      "rva": 34225904,
+      "size": null
+    },
+    "?g_fCombatPathingDecelerationMult20a3d58@@3VSetting@@A": {
+      "rva": 34225496,
+      "size": null
+    },
+    "?SetAccelerationDecelerationMult@CombatPath@@QEAAXMM@Z": {
+      "rva": 9279824,
+      "size": null
+    },
+    "?g_fCombatApproachTargetSlowdownUpdateTime20a3ec0@@3VSetting@@A": {
+      "rva": 34225856,
+      "size": null
+    },
+    "?g_fCombatApproachTargetUpdateTime20a3ea8@@3VSetting@@A": {
+      "rva": 34225832,
+      "size": null
+    },
+    "??1?$BSPointerHandleSmartPointer@V?$BSPointerHandleManagerInterface@VActor@@@@@@QEAA@XZ": {
+      "rva": 1632656,
+      "size": null
+    },
+    "??1?$BSPointerHandleSmartPointer@V?$HandleManager18ff80@VActor@@@@@@QEAA@XZ": {
+      "rva": 1632656,
+      "size": null
+    },
+    "??1?$NiPointer@VActor@@@@QEAA@XZ": {
+      "rva": 1633056,
+      "size": null
+    }
+  },
+  "folds": [
+    [
+      "??1?$BSPointerHandleSmartPointer@V?$BSPointerHandleManagerInterface@VActor@@@@@@QEAA@XZ",
+      "??1?$BSPointerHandleSmartPointer@V?$HandleManager18ff80@VActor@@@@@@QEAA@XZ"
+    ]
+  ],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "__real@358637bd",
+        "rva": "0x1b5bdb0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "__real@3f800000",
+        "rva": "0x1b5be28",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "__xmm@7fffffff7fffffff7fffffff7fffffff",
+        "rva": "0x17ed6c0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "__real@3c8efa35",
+        "rva": "0x18121c8",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "__real@3f000000",
+        "rva": "0x1b5be14",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "__real@bf800000",
+        "rva": "0x17e2820",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "__CxxFrameHandler3",
+        "rva": "0x15a97d4",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "__std_terminate",
+        "rva": "0x15a97ce",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?UpdateSpeed@CombatApproachTargetSpeedController@@UEAAXPEAVCombatPath@@@Z",
+        "rva": "0x8edf60",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_clock324430c@@3MA",
+        "rva": "0x324430c",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?GetSmartPointer@?$BSPointerHandleManagerInterface@VActor@@@@SA_NAEBV?$BSPointerHandle@VActor@@@@AEAV?$NiPointer@VActor@@@@@Z",
+        "rva": "0x2676c0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?GetSmartPointer@?$HandleManager18ff80@VActor@@@@SA_NAEBV?$BSPointerHandle@VActor@@@@AEAV?$NiPointer@VActor@@@@@Z",
+        "rva": "0x18ff80",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?QMovementControllerNPC@Actor@@QEBAAEBQEAVMovementControllerNPC@@XZ",
+        "rva": "0x6a51b0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_movementInterfaceKey3350950@@3UMovementInterfaceKey@@B",
+        "rva": "0x3350950",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?CalculateDistanceSquared@CombatUtilities@@YAMPEBVTESObjectREFR@@0@Z",
+        "rva": "0x86a730",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?IsTargetIncapacitated@CombatUtilities@@YA_NPEBVActor@@@Z",
+        "rva": "0x86aa30",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?GetLinearVelocity@Actor@@QEBAXAEAUNiPoint3@@@Z",
+        "rva": "0x677190",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?CalculateSpeed@Actor@@QEAAMH@Z",
+        "rva": "0x8d9b80",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_fCombatApproachTargetSlowdownDistance20a3e90@@3VSetting@@A",
+        "rva": "0x20a3e90",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?GetAngleFromMotion86ab30@@YAMPEBVActor@@AEBUNiPoint3@@@Z",
+        "rva": "0x86ab30",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_fCombatApproachTargetSlowdownVelocityAngle20a3ed8@@3VSetting@@A",
+        "rva": "0x20a3ed8",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Function8f1c10@@YAMMMMMMMM@Z",
+        "rva": "0x8f1c10",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Function11d6a50@ActorState@@QEAAMM@Z",
+        "rva": "0x11d6a50",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?SetNormalizedSpeed@CombatPath@@QEAAXM@Z",
+        "rva": "0x8d96b0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_bCombatPathSprinting20b9fd8@@3VSetting@@A",
+        "rva": "0x20b9fd8",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?CalculateActorRange@CombatUtilities@@YAMPEAVActor@@PEAVTESObjectREFR@@@Z",
+        "rva": "0x86b240",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Function86a870@@YA_NPEAVActor@@AEBUNiPoint3@@@Z",
+        "rva": "0x86a870",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_fCombatApproachTargetSprintStopMovingRange20a3e78@@3VSetting@@A",
+        "rva": "0x20a3e78",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_fCombatApproachTargetSprintStopRange20a3e60@@3VSetting@@A",
+        "rva": "0x20a3e60",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_fCombatApproachTargetSlowdownDecelerationMult20a3ef0@@3VSetting@@A",
+        "rva": "0x20a3ef0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_fCombatPathingDecelerationMult20a3d58@@3VSetting@@A",
+        "rva": "0x20a3d58",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?SetAccelerationDecelerationMult@CombatPath@@QEAAXMM@Z",
+        "rva": "0x8d9950",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_fCombatApproachTargetSlowdownUpdateTime20a3ec0@@3VSetting@@A",
+        "rva": "0x20a3ec0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_fCombatApproachTargetUpdateTime20a3ea8@@3VSetting@@A",
+        "rva": "0x20a3ea8",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??1?$BSPointerHandleSmartPointer@V?$BSPointerHandleManagerInterface@VActor@@@@@@QEAA@XZ",
+        "rva": "0x18e990",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??1?$BSPointerHandleSmartPointer@V?$HandleManager18ff80@VActor@@@@@@QEAA@XZ",
+        "rva": "0x18e990",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??1?$NiPointer@VActor@@@@QEAA@XZ",
+        "rva": "0x18eb20",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

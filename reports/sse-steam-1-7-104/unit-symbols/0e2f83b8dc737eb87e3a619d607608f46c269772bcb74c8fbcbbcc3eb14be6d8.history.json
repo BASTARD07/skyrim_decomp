@@ -1,0 +1,31 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/0e2f83b8dc737eb87e3a619d607608f46c269772bcb74c8fbcbbcc3eb14be6d8.json",
+  "versions": [
+    {
+      "sha256": "0e2f83b8dc737eb87e3a619d607608f46c269772bcb74c8fbcbbcc3eb14be6d8",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "__std_terminate",
+        "?EvaluateReferenceForUse@SandBoxActorPackageData@@SA_NPEAVTESObjectREFR@@PEAUSandBoxScanData@@@Z",
+        "?GetSmartPointer@?$BSPointerHandleManagerInterface@VActor@@@@SA_NAEAV?$BSPointerHandle@VActor@@@@AEAV?$NiPointer@VActor@@@@@Z",
+        "?CreateRefHandle@TESObjectREFR@@QEAA?AV?$BSPointerHandle@VTESObjectREFR@@@@XZ",
+        "?GetSmartPointer@?$BSPointerHandleManagerInterface@VTESObjectREFR@@@@SA_NAEAV?$BSPointerHandle@VTESObjectREFR@@@@AEAV?$NiPointer@VTESObjectREFR@@@@@Z",
+        "?CanChildUseObject@Actor@@QEBA_NPEAVTESObjectREFR@@@Z",
+        "?GetCurrentPackage@Actor@@QEBAPEAVTESPackage@@XZ",
+        "?IsAnOwner@TESObjectREFR@@QEBA_NPEBVActor@@_N1@Z",
+        "?HasIdleForActor@BGSIdleCollection@@QEAA_NPEAVActor@@PEAVTESObjectREFR@@@Z",
+        "?SetTargeted@TESObjectREFR@@QEAAX_N@Z",
+        "?push_back@?$BSTArray@USandBoxEntry@@VBSTArrayHeapAllocator@@@@QEAAIAEBUSandBoxEntry@@@Z",
+        "?FindBSFurnitureMarkerNode@BSFurnitureMarkerNode@@SAPEAV1@PEAVNiAVObject@@@Z",
+        "?CanSleep@TESFurniture@@QEBA_NXZ",
+        "?CanSit@TESFurniture@@QEBA_NXZ",
+        "??1?$BSPointerHandleSmartPointer@V?$BSPointerHandleManagerInterface@VActor@@@@@@QEAA@XZ",
+        "??1?$BSPointerHandleSmartPointer@V?$BSPointerHandleManagerInterface@VTESObjectREFR@@@@@@QEAA@XZ",
+        "??1?$NiPointer@VActor@@@@QEAA@XZ",
+        "??1?$NiPointer@VTESObjectREFR@@@@QEAA@XZ"
+      ]
+    }
+  ]
+}

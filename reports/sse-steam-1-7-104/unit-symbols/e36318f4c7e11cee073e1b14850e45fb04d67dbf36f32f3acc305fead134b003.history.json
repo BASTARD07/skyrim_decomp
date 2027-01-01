@@ -1,0 +1,33 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/e36318f4c7e11cee073e1b14850e45fb04d67dbf36f32f3acc305fead134b003.json",
+  "versions": [
+    {
+      "sha256": "e36318f4c7e11cee073e1b14850e45fb04d67dbf36f32f3acc305fead134b003",
+      "base": null,
+      "added": [
+        "__ImageBase",
+        "__xmm@000000003f8000003f8000003f800000",
+        "__CxxFrameHandler3",
+        "?Load@TESImageSpaceModifier@@UEAA_NPEAVTESFile@@@Z",
+        "?g_memoryContext_tls_0x768@@3IA",
+        "?GetFormType@TESFile@@QEAA?AW4FormType@@XZ",
+        "?Function1e6900@@YAXPEAVTESForm@@PEAVTESFile@@@Z",
+        "?SetFormFlag1e60b0@@YAXPEAVTESForm@@_N@Z",
+        "?GetCurrentSubRecordType@TESFile@@QEAAHXZ",
+        "?LoadColorTrack2a8740@@YAPEAVNiColorInterpolator@@PEAVTESFile@@AEAI_NAEBVNiColorA@@@Z",
+        "??4?$NiPointer@VNiColorInterpolator@@@@QEAAAEAV0@PEAVNiColorInterpolator@@@Z",
+        "?LoadFloatTrack2a8460@@YAPEAVNiFloatInterpolator@@PEAVTESFile@@AEAI_NM@Z",
+        "??4?$NiPointer@VNiFloatInterpolator@@@@QEAAAEAV0@PEAVNiFloatInterpolator@@@Z",
+        "??0AutoScrapBuffer@@QEAA@_K0@Z",
+        "?ReadData@TESFile@@QEAA_NPEAXI@Z",
+        "??1AutoScrapBuffer@@QEAA@XZ",
+        "?Function1e6640@@YAXPEAVTESForm@@PEAVTESFile@@@Z",
+        "?SwapEndian2a69b0@ImageSpaceModifierData@@QEAAXXZ",
+        "?g_multAddDefault207b7d8@@3QBMB",
+        "?SeekNextSubrecord@TESFile@@QEAA_NXZ",
+        "??1AutoMemContext@@QEAA@XZ"
+      ]
+    }
+  ]
+}

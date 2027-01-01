@@ -1,0 +1,25 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/5cfa4f13109c3bf0bde7f946f2dd435afc9381a1aac38cbedbb34cf0d83ec850.json",
+  "versions": [
+    {
+      "sha256": "5cfa4f13109c3bf0bde7f946f2dd435afc9381a1aac38cbedbb34cf0d83ec850",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "__std_terminate",
+        "?Function8def00@CombatPathBuilder@@QEAA_NAEAVBSPathingLocation@@MAEAV?$BSScrapArray@UBSNavmeshEdgeLocation@@@@@Z",
+        "??0BSTArrayBase@@QEAA@XZ",
+        "?g_pathing31df208@@3PEAVPathing@@EA",
+        "?Function4daaa0@Pathing@@QEAAXPEBVBSNavmeshInfo@@AEAV?$BSScrapArray@V?$BSTSmartPointer@VBSNavmesh@@@@@@@Z",
+        "?ArrayQuickSortRecursive@@YAXAEAV?$BSScrapArray@V?$BSTSmartPointer@VBSNavmesh@@@@@@AEBU?$ArrayQuickSortFunctor@V?$BSTSmartPointer@VBSNavmesh@@@@@@II@Z",
+        "MoveItems",
+        "?Deallocate@BSScrapArrayAllocator@@QEAAXXZ",
+        "??1BSTArrayBase@@QEAA@XZ",
+        "?g_pathing31ec8d8@@3PEAVBSPathing@@EA",
+        "?FindClosestEdges@BSPathing@@QEAA_NAEAVBSPathingLocation@@IAEBV?$BSScrapArray@V?$BSTSmartPointer@VBSNavmesh@@@@@@MAEAV?$BSScrapArray@UBSNavmeshEdgeLocation@@@@@Z",
+        "??1?$BSScrapArray@V?$BSTSmartPointer@VBSNavmesh@@@@@@QEAA@XZ"
+      ]
+    }
+  ]
+}

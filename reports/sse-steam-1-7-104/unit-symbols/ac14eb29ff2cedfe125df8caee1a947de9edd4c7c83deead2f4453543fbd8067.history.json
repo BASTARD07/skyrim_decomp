@@ -1,0 +1,25 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/ac14eb29ff2cedfe125df8caee1a947de9edd4c7c83deead2f4453543fbd8067.json",
+  "versions": [
+    {
+      "sha256": "ac14eb29ff2cedfe125df8caee1a947de9edd4c7c83deead2f4453543fbd8067",
+      "base": null,
+      "added": [
+        "__real@3c6a161e",
+        "?ProcessInWater@Actor@@UEAA_NPEAUhkpCollidable@@MM@Z",
+        "?GetCharController@AIProcess@@QEAAPEAVbhkCharacterController@@XZ",
+        "?GetState@hkpCharacterContext@@QEBA?AW4hkpCharacterStateType@@XZ",
+        "?GetWaterHeight@TESObjectREFR@@QEBAMXZ",
+        "?Function524e30@@YA_NPEAUContext_524e30@@M@Z",
+        "?IsMoving@Actor@@QEBA_NXZ",
+        "?GetHeight@Actor@@QEBAMXZ",
+        "?hNull@BSUntypedPointerHandle@@2V1@B",
+        "??0?$BSPointerHandle@VActor@@@@QEAA@PEAVActor@@@Z",
+        "?g_taskQueue3242650@@3PEAVTaskQueueInterface@@EA",
+        "?Function669590@TaskQueueInterface@@QEAAXAEBIE@Z",
+        "?ProcessInWater@TESObjectREFR@@UEAA_NPEAUhkpCollidable@@MM@Z"
+      ]
+    }
+  ]
+}

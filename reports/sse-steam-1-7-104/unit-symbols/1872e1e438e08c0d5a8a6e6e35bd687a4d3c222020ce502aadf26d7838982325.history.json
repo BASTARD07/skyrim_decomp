@@ -1,0 +1,42 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/1872e1e438e08c0d5a8a6e6e35bd687a4d3c222020ce502aadf26d7838982325.json",
+  "versions": [
+    {
+      "sha256": "1872e1e438e08c0d5a8a6e6e35bd687a4d3c222020ce502aadf26d7838982325",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "__std_terminate",
+        "?Function626e00@BGSSaveLoadManager@@QEAAXXZ",
+        "?g_state3223e68@@3IA",
+        "??0BSTArrayHeapAllocator@@QEAA@XZ",
+        "??0BSTArrayBase@@QEAA@XZ",
+        "?g_loadOrderNames322ffc0@@3ULoadOrderNames322ffc0@@A",
+        "??_7?$BSTArrayAllocatorFunctor@VBSTArrayHeapAllocator@@@array_reserve@@6B@",
+        "??_7IAllocatorFunctor@array_reserve@@6B@",
+        "?AddUninitialized@BSTArrayBase@@QEAAIAEBUIAllocatorFunctor@array_reserve@@II@Z",
+        "??0BSFixedString@@QEAA@AEBV0@@Z",
+        "?g_object21a36f8@@3PEAVObjecta69f30@@EA",
+        "?Functiona69280@Objecta69f30@@QEAA_NAEBV?$BSTArray@VBSFixedString@@@@_N@Z",
+        "?g_saveLoadManager3223e60@@3PEAVBGSSaveLoadManager@@EA",
+        "?g_main3230530@@3PEAVMain@@EA",
+        "??1BSFixedString@@QEAA@XZ",
+        "?Deallocate@BSTArrayHeapAllocator@@QEAAXXZ",
+        "??1BSTArrayBase@@QEAA@XZ",
+        "??1BSTArrayHeapAllocator@@QEAA@XZ",
+        "?Function581c10@@YAXAEBV?$BSTArray@VBSFixedString@@@@AEAV1@@Z",
+        "?g_installedContentSingleton@@3PEAVInstalledContent@@EA",
+        "?Function608820@InstalledContent@@QEAAXAEBV?$BSTArray@VBSFixedString@@@@@Z",
+        "?Function57ebe0@@YAXAEBV?$BSTArray@VBSFixedString@@@@@Z",
+        "??1?$BSTArray@VBSFixedString@@@@QEAA@XZ",
+        "?Functiona69f30@Objecta69f30@@QEAA_NAEBV?$BSTArray@VBSFixedString@@@@@Z",
+        "?IsCorrupt@BGSSaveLoadFileEntry@@QEAA_NXZ",
+        "?g_uiSaveLoadManager31e0140@@3PEAVUISaveLoadManager@@EA",
+        "?Function990c10@UISaveLoadManager@@QEAAXPEAVBGSSaveLoadFileEntry@@@Z",
+        "?Function990c20@UISaveLoadManager@@QEAAXXZ",
+        "??1?$BSTArrayAllocatorFunctor@VBSTArrayHeapAllocator@@@array_reserve@@UEAA@XZ"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,42 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/ea4ec5789e5212b0acf571aaa48318c8e828cd787b23ab257f8e0286748f2d2a.json",
+  "versions": [
+    {
+      "sha256": "ea4ec5789e5212b0acf571aaa48318c8e828cd787b23ab257f8e0286748f2d2a",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "__std_terminate",
+        "?LoadGame@RefrInteraction@@SAXPEAVBGSLoadGameBuffer@@@Z",
+        "?g_memoryContext_tls_0x768@@3IA",
+        "_Init_thread_epoch",
+        "?LoadDataEndian@BGSLoadGameBuffer@@QEAAXPEAXII@Z",
+        "?$TSS0@?1??GetSingleton@InteractionFactoryManager@@SAAEAV2@XZ@4HA",
+        "?SizeOf32@CRC32Calculator@@SAXAEAII@Z",
+        "?instance@?1??GetSingleton@InteractionFactoryManager@@SAAEAV2@XZ@4V2@A",
+        "?ReadFormID@BGSLoadGameBuffer@@QEAA_NAEAI@Z",
+        "?LookupByID@@YAPEAVTESForm@@I@Z",
+        "??_R0?AVActor@@@8",
+        "??_R0?AVTESForm@@@8",
+        "__RTDynamicCast",
+        "?g_invalidHandle219e55c@@3IB",
+        "?CreateRefHandle17e4b0@@YAXAEAV?$BSPointerHandle@VActor@@@@PEAVActor@@@Z",
+        "??_R0?AVTESObjectREFR@@@8",
+        "?CreateRefHandle17e640@@YAXAEAV?$BSPointerHandle@VTESObjectREFR@@@@PEAVTESObjectREFR@@@Z",
+        "?GetSmartPointer@?$HandleManager18ff80@VActor@@@@SA_NAEBV?$BSPointerHandle@VActor@@@@AEAV?$NiPointer@VActor@@@@@Z",
+        "?SetInteractionData@ExtraDataList@@QEAAXAEBV?$BSTSmartPointer@VRefrInteraction@@UBSTSmartPointerIntrusiveRefCount@@@@@Z",
+        "_Init_thread_header",
+        "memset",
+        "?sentinel@InteractionCreatorStorage@@2IA",
+        "??__Finstance@?1??GetSingleton@InteractionFactoryManager@@SAAEAV1@XZ@YAXXZ",
+        "atexit",
+        "_Init_thread_footer",
+        "??1AutoMemContext@@QEAA@XZ",
+        "??1?$BSTSmartPointer@VRefrInteraction@@UBSTSmartPointerIntrusiveRefCount@@@@QEAA@XZ",
+        "??1?$BSPointerHandleSmartPointer@V?$HandleManager18ff80@VActor@@@@@@QEAA@XZ",
+        "??1?$NiPointer@VActor@@@@QEAA@XZ"
+      ]
+    }
+  ]
+}

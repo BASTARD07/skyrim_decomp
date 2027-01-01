@@ -1,0 +1,25 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/154c707a2427019388f5ea3087e53200b99e7b4eaab0635b9492799180bb10be.json",
+  "versions": [
+    {
+      "sha256": "154c707a2427019388f5ea3087e53200b99e7b4eaab0635b9492799180bb10be",
+      "base": null,
+      "added": [
+        "__std_terminate",
+        "?Function23a960@InventoryChanges@@QEAA_NAEAPEAVInventoryEntryData@@AEAPEAV?$BSSimpleList@PEAVInventoryEntryData@@@@AEAPEAVExtraDataList@@AEAPEAV?$BSSimpleList@PEAVExtraDataList@@@@AEA_N4AEAHPEAVTESBoundObject@@_NPEAVTESObjectREFR@@8777@Z",
+        "?IsQuestItem@ExtraDataList@@QEBA_NXZ",
+        "?GetCount@ExtraDataList@@QEBAFXZ",
+        "?RemoveItem@InventoryChanges@@QEAA?AV?$BSPointerHandle@VTESObjectREFR@@@@PEAVTESObjectREFR@@PEAVTESBoundObject@@HW4ITEM_REMOVE_REASON@@PEAVExtraDataList@@0PEBVNiPoint3@@4@Z",
+        "?CountNodes@ExtraDataList@@QEAAIXZ",
+        "??_G?$BSSimpleList@PEAVExtraDataList@@@@QEAAPEAXI@Z",
+        "?GetLeveledNPC@ExtraDataList@@QEBAPEAVTESNPC@@XZ",
+        "?GetOwner@TESObjectREFR@@QEAAPEAVTESForm@@XZ",
+        "?IsGold@@YA_NPEAVTESBoundObject@@@Z",
+        "?GetOwner@ExtraDataList@@QEAAPEAVTESForm@@XZ",
+        "?SetOwnerForm@ExtraDataList@@QEAAXPEAVTESForm@@@Z",
+        "?RemoveOwnership@ExtraDataList@@QEAAXXZ"
+      ]
+    }
+  ]
+}

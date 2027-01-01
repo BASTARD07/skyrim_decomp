@@ -1,0 +1,232 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "__real@3c23d70a": {
+      "rva": 28687824,
+      "size": null
+    },
+    "?ComputeWaterVisibility@TESWaterSystem@@QEAA_NPEAVTESWaterObject@@AEBVNiPoint3@@PEAVBSCullingProcess@@@Z": {
+      "rva": 5424992,
+      "size": 1113
+    },
+    "?g_tes32303b8@@3PEAVTES@@EA": {
+      "rva": 52626360,
+      "size": null
+    },
+    "?GetWorldSpace@TES@@QEBAPEAVTESWorldSpace@@XZ": {
+      "rva": 1713680,
+      "size": null
+    },
+    "?g_shadowSceneNode20d68b0@@3PEAVShadowSceneNode@@EA": {
+      "rva": 34433200,
+      "size": null
+    },
+    "?g_rttiMultiBoundNode332e3c0@@3UNiRTTI@@B": {
+      "rva": 53666752,
+      "size": null
+    },
+    "?TestCachedAABBVisibility@ShadowSceneNode@@QEAAXPEAVBSMultiBoundShape@@AEBVNiPoint3@@AEAVBSCullingProcess@@@Z": {
+      "rva": 22089136,
+      "size": null
+    },
+    "?IsVisiblePastOccluders1514e70@@YA_NAEBVNiPoint3@@AEAVBSCullingProcess@@PEAVBSMultiBoundShape@@@Z": {
+      "rva": 22105712,
+      "size": null
+    },
+    "?TestGeometryVisibility@ShadowSceneNode@@QEAAXPEAVBSMultiBoundNode@@AEBVNiPoint3@@AEAVBSCullingProcess@@@Z": {
+      "rva": 22088848,
+      "size": null
+    },
+    "?WorldRootCamera@Main@@SAPEAVNiCamera@@XZ": {
+      "rva": 6669440,
+      "size": null
+    },
+    "?NodeInFrustum@@YA_NPEAVNiAVObject@@PEAVNiCamera@@@Z": {
+      "rva": 2246208,
+      "size": null
+    },
+    "?IsVisiblePastOccluders1514ce0@@YA_NAEBVNiPoint3@@AEAVBSCullingProcess@@PEAVBSMultiBound@@@Z": {
+      "rva": 22105312,
+      "size": null
+    },
+    "?g_multiBoundRoomRTTI@@3UNiRTTI@@B": {
+      "rva": 53639192,
+      "size": null
+    },
+    "?FindVisibility@BSPortalGraphEntry@@QEBAPEAVBSCompoundFrustum@@PEBVNiNode@@@Z": {
+      "rva": 16619776,
+      "size": null
+    },
+    "?g_portalSharedNodeRTTI@@3UNiRTTI@@B": {
+      "rva": 53666424,
+      "size": null
+    },
+    "?GetActivePlaneState@BSCompoundFrustum@@QEAAXPEAII@Z": {
+      "rva": 16749024,
+      "size": null
+    },
+    "?TestBaseVisibility@BSCullingProcess@@QEAA_NAEAVBSMultiBoundShape@@@Z": {
+      "rva": 16706128,
+      "size": null
+    },
+    "?ProcessMultiBoundShape@BSCompoundFrustum@@QEAA_NPEAVBSMultiBoundShape@@@Z": {
+      "rva": 16743136,
+      "size": null
+    },
+    "?SetActivePlaneState@BSCompoundFrustum@@QEAAXPEAII@Z": {
+      "rva": 16749104,
+      "size": null
+    },
+    "?Process@BSCompoundFrustum@@QEAA_NAEBVNiAVObject@@@Z": {
+      "rva": 16742288,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "__real@3c23d70a",
+        "rva": "0x1b5bdd0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?ComputeWaterVisibility@TESWaterSystem@@QEAA_NPEAVTESWaterObject@@AEBVNiPoint3@@PEAVBSCullingProcess@@@Z",
+        "rva": "0x52c760",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_tes32303b8@@3PEAVTES@@EA",
+        "rva": "0x32303b8",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?GetWorldSpace@TES@@QEBAPEAVTESWorldSpace@@XZ",
+        "rva": "0x1a2610",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_shadowSceneNode20d68b0@@3PEAVShadowSceneNode@@EA",
+        "rva": "0x20d68b0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_rttiMultiBoundNode332e3c0@@3UNiRTTI@@B",
+        "rva": "0x332e3c0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?TestCachedAABBVisibility@ShadowSceneNode@@QEAAXPEAVBSMultiBoundShape@@AEBVNiPoint3@@AEAVBSCullingProcess@@@Z",
+        "rva": "0x1510db0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?IsVisiblePastOccluders1514e70@@YA_NAEBVNiPoint3@@AEAVBSCullingProcess@@PEAVBSMultiBoundShape@@@Z",
+        "rva": "0x1514e70",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?TestGeometryVisibility@ShadowSceneNode@@QEAAXPEAVBSMultiBoundNode@@AEBVNiPoint3@@AEAVBSCullingProcess@@@Z",
+        "rva": "0x1510c90",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?WorldRootCamera@Main@@SAPEAVNiCamera@@XZ",
+        "rva": "0x65c480",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?NodeInFrustum@@YA_NPEAVNiAVObject@@PEAVNiCamera@@@Z",
+        "rva": "0x224640",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?IsVisiblePastOccluders1514ce0@@YA_NAEBVNiPoint3@@AEAVBSCullingProcess@@PEAVBSMultiBound@@@Z",
+        "rva": "0x1514ce0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_multiBoundRoomRTTI@@3UNiRTTI@@B",
+        "rva": "0x3327818",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?FindVisibility@BSPortalGraphEntry@@QEBAPEAVBSCompoundFrustum@@PEBVNiNode@@@Z",
+        "rva": "0xfd9900",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_portalSharedNodeRTTI@@3UNiRTTI@@B",
+        "rva": "0x332e278",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?GetActivePlaneState@BSCompoundFrustum@@QEAAXPEAII@Z",
+        "rva": "0xff91e0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?TestBaseVisibility@BSCullingProcess@@QEAA_NAEAVBSMultiBoundShape@@@Z",
+        "rva": "0xfeea50",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?ProcessMultiBoundShape@BSCompoundFrustum@@QEAA_NPEAVBSMultiBoundShape@@@Z",
+        "rva": "0xff7ae0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?SetActivePlaneState@BSCompoundFrustum@@QEAAXPEAII@Z",
+        "rva": "0xff9230",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Process@BSCompoundFrustum@@QEAA_NAEBVNiAVObject@@@Z",
+        "rva": "0xff7790",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

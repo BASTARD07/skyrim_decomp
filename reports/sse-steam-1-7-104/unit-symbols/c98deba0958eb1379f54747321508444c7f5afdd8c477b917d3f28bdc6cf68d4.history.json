@@ -1,0 +1,52 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/c98deba0958eb1379f54747321508444c7f5afdd8c477b917d3f28bdc6cf68d4.json",
+  "versions": [
+    {
+      "sha256": "c98deba0958eb1379f54747321508444c7f5afdd8c477b917d3f28bdc6cf68d4",
+      "base": null,
+      "added": [
+        "__real@3fe38e39",
+        "__real@40490fdb",
+        "__real@3a83126f",
+        "__xmm@7fffffff7fffffff7fffffff7fffffff",
+        "__CxxFrameHandler3",
+        "__std_terminate",
+        "?Function965e80@MistMenu@@QEAA_NMUNiPoint3@@0PEBD@Z",
+        "?g_iSizeW20d02b0@@3VSetting@@A",
+        "?g_iSizeH20d02c8@@3VSetting@@A",
+        "?FromEulerAnglesXYZ@NiQuaternion@@QEAAXMMM@Z",
+        "?ToRotation@NiQuaternion@@QEBAXAEAUNiMatrix3@@@Z",
+        "?GetSingleton@BGSDefaultObjectManager@@SAPEAV1@XZ",
+        "?g_imageSpaceManager33d40a0@@3PEAVImageSpaceManager@@EA",
+        "?Function14eeb00@ImageSpaceManager@@QEAAXPEBUImageSpaceBaseData@@@Z",
+        "?g_fUIAltLogoModel_TranslateX_G20bb488@@3VSetting@@A",
+        "?g_fUIAltLogoModel_TranslateY_G20bb4a0@@3VSetting@@A",
+        "?g_fUIAltLogoModel_TranslateZ_G20bb4b8@@3VSetting@@A",
+        "?g_string3258448@@3VBSFixedString@@A",
+        "?g_string3258450@@3VBSFixedString@@A",
+        "?SetMaterial@BSShaderProperty@@QEAAXPEAVBSShaderMaterial@@_N@Z",
+        "?g_flag3257fe0@@3_NA",
+        "?g_bUserClosesLoadingMenu20bb410@@3VSetting@@A",
+        "?g_fUIMistMenu_DefaultLogoNIFScale20bb710@@3VSetting@@A",
+        "?FindScabbardNode@BSFadeNode@@QEAA_NXZ",
+        "?Clone@NiAVObject@@QEAAPEAV1@XZ",
+        "?g_invMarkerName332fe68@@3VBSFixedString@@B",
+        "?GetExtraDataByName@NiObjectNET@@QEBAPEAVNiExtraData@@AEBVBSFixedString@@@Z",
+        "?SetEulerAnglesXYZ@NiMatrix3@@QEAAXMMM@Z",
+        "??DNiMatrix3@@QEBA?AU0@AEBU0@@Z",
+        "?g_uiSceneManager3230a00@@3PEAVUI3DSceneManager@@EA",
+        "?AttachChild@UI3DSceneManager@@QEAAXPEAVNiAVObject@@@Z",
+        "?UpdateObjectUpwards@NiAVObject@@QEAAXAEAVNiUpdateData@@@Z",
+        "?RecalculateWorldTransform@NiAVObject@@QEAAXXZ",
+        "?UpdateCollisionObject@NiAVObject@@QEAAX_N@Z",
+        "?Function224420@@YAXPEAVNiNode@@@Z",
+        "?QClassType@ClassTypeLeaf545380@@SAAEBVBSFixedString@@XZ",
+        "?g_defaultText20bb730@@3PEBDEB",
+        "?InitLoadScreen3D@MistMenu@@QEAAXPEBD@Z",
+        "?g_flag3258428@@3_NA",
+        "??1?$NiPointer@VNiAVObject@@@@QEAA@XZ"
+      ]
+    }
+  ]
+}

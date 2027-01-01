@@ -1,0 +1,17 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/67f0b0f0ad70a8f8865d68ef51d9f7b7788594fd119ca1b2f8ada165826782eb.json",
+  "versions": [
+    {
+      "sha256": "67f0b0f0ad70a8f8865d68ef51d9f7b7788594fd119ca1b2f8ada165826782eb",
+      "base": null,
+      "added": [
+        "?UpdateColorsFromTemplate@Sky@@QEAAXXZ",
+        "?g_colorBlack@@3UNiColor@@B",
+        "?GetPreviousRoomLightingTemplate@Sky@@QEBAPEAVBGSLightingTemplate@@XZ",
+        "?sub_1403B6250@Sky@@QEAAXPEAVBGSLightingTemplate@@AEAUNiColor@@111@Z",
+        "?GetCurrentRoomLightingTemplate@Sky@@QEBAPEAVBGSLightingTemplate@@XZ"
+      ]
+    }
+  ]
+}

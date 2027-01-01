@@ -1,0 +1,35 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/410ee4986895981cc8e413f2f2ccdb28cdb3a09e7ed5275e96e312aa129d4380.json",
+  "versions": [
+    {
+      "sha256": "410ee4986895981cc8e413f2f2ccdb28cdb3a09e7ed5275e96e312aa129d4380",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "?Function30f620@TESWorldSpace@@QEAAPEAVBSPortalGraph@@XZ",
+        "?g_memoryContext_tls_0x768@@3IA",
+        "?g_memoryManagerState@@3IA",
+        "?g_memoryManager@@3VMemoryManager@@A",
+        "?SetUpOnce@MemoryManager@@QEAAXPEAI@Z",
+        "?Allocate@MemoryManager@@QEAAPEAX_KH_N@Z",
+        "??0BSPortalGraph@@QEAA@XZ",
+        "??_7?$NiTMapBase@V?$DFALL@U?$NiTMapItem@UObjectRefHandle@@V?$NiPointer@VBSMultiBoundNode@@@@@@@@UObjectRefHandle@@V?$NiPointer@VBSMultiBoundNode@@@@@@6B@",
+        "?Functioneac790@@YAPEAX_K@Z",
+        "memset",
+        "??_7?$NiTMap@UObjectRefHandle@@V?$NiPointer@VBSMultiBoundNode@@@@@@6B@",
+        "??_7?$NiTMapBase@V?$DFALL@U?$NiTMapItem@PEAVBSMultiBoundNode@@UObjectRefHandle@@@@@@PEAVBSMultiBoundNode@@UObjectRefHandle@@@@6B@",
+        "??_7?$NiTMap@PEAVBSMultiBoundNode@@UObjectRefHandle@@@@6B@",
+        "??0NiNode@@QEAA@I@Z",
+        "?g_multiBoundNodeName182c370@@3QBDB",
+        "??0BSFixedString@@QEAA@PEBD@Z",
+        "?SetName@NiObjectNET@@QEAAXAEBVBSFixedString@@@Z",
+        "??1BSFixedString@@QEAA@XZ",
+        "?g_shadowSceneNode20d68b0@@3PEAVShadowSceneNode@@EA",
+        "?g_portalSharedNodeName182c388@@3QBDB",
+        "??1AutoMemContext@@QEAA@XZ",
+        "??3@YAXPEAX_K@Z"
+      ]
+    }
+  ]
+}

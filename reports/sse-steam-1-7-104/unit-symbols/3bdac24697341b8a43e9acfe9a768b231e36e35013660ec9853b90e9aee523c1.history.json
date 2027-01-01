@@ -1,0 +1,31 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/3bdac24697341b8a43e9acfe9a768b231e36e35013660ec9853b90e9aee523c1.json",
+  "versions": [
+    {
+      "sha256": "3bdac24697341b8a43e9acfe9a768b231e36e35013660ec9853b90e9aee523c1",
+      "base": null,
+      "added": [
+        "__xmm@7fffffff7fffffff7fffffff7fffffff",
+        "__CxxFrameHandler3",
+        "__std_terminate",
+        "?LoadBook@BookMenu@@QEAAXXZ",
+        "?g_book3255c40@@3PEAVTESObjectBOOK@@EA",
+        "?g_defaultBookModel196feb8@@3QBDB",
+        "?Demand@BSModelDB@@YA?AW4ErrorCode@BSResource@@PEBDAEAV?$NiPointer@VNiNode@@@@AEBUArgsType@DBTraits@1@@Z",
+        "?Clone@NiAVObject@@QEAAPEAV1@XZ",
+        "?CreateBackgroundSimpleManager@SimpleAnimationGraphManagerHolder@@QEAA_N_KPEAVNiAVObject@@W4IO_TASK_PRIORITY@@@Z",
+        "?g_bookPosition3255c70@@3UNiPoint3@@A",
+        "?g_bookScale20ba7a0@@3MA",
+        "?g_bookRotation3255c80@@3UNiMatrix3@@A",
+        "?UpdateObjectUpwards@NiAVObject@@QEAAXAEAVNiUpdateData@@@Z",
+        "?g_uiSceneManager3230a00@@3PEAVUI3DSceneManager@@EA",
+        "?AttachChild@UI3DSceneManager@@QEAAXPEAVNiAVObject@@H@Z",
+        "?g_bookNodeNames20ba7b8@@3PAPEBDA",
+        "??0BSFixedString@@QEAA@PEBD@Z",
+        "??1BSFixedString@@QEAA@XZ",
+        "??1?$NiPointer@VNiNode@@@@QEAA@XZ"
+      ]
+    }
+  ]
+}

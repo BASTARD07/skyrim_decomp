@@ -1,0 +1,46 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/cb1677baf0c0a547c4a17d8241ee0c34c900274f1c1a3162a8aee4db02ee224c.json",
+  "versions": [
+    {
+      "sha256": "cb1677baf0c0a547c4a17d8241ee0c34c900274f1c1a3162a8aee4db02ee224c",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "__std_terminate",
+        "?HandleClimateChange@Sky@@QEAAXXZ",
+        "?LoadModel@Stars@@QEAAXPEBD@Z",
+        "?HasValue@BSFixedString@@QEBAHXZ",
+        "?Set@?$BSStringT@D$0?0VDynamicMemoryManagementPol@@@@QEAA_NPEBDI@Z",
+        "??Y?$BSStringT@D$0?0VDynamicMemoryManagementPol@@@@QEAAAEAV0@PEBD@Z",
+        "??_C@_00CNPNBAHC@@",
+        "?GetTexture@BSShaderManager@@SAXPEBD_NAEAV?$NiPointer@VNiTexture@@@@1@Z",
+        "?SetSlot@BSSkyShaderProperty@@QEAAXIPEAVNiTexture@@@Z",
+        "?g_memoryManagerState@@3IA",
+        "?g_memoryManager@@3VMemoryManager@@A",
+        "?SetUpOnce@MemoryManager@@QEAAXPEAI@Z",
+        "?Deallocate@MemoryManager@@QEAAXPEAX_N@Z",
+        "?Allocate@MemoryManager@@QEAAPEAX_KH_N@Z",
+        "?g_iMasserSize209e658@@3VSetting@@A",
+        "?g_fMasserZOffset209e640@@3VSetting@@A",
+        "?g_fMasserSpeed209e628@@3VSetting@@A",
+        "?g_fMasserAngleShadowEarlyFade209e610@@3VSetting@@A",
+        "?g_fMasserAngleFadeEnd209e5f8@@3VSetting@@A",
+        "?g_fMasserAngleFadeStart209e5e0@@3VSetting@@A",
+        "?g_masserName1869da0@@3QBDB",
+        "??0Moon@@QEAA@PEBDMMMMMI@Z",
+        "?g_iSecundaSize209e6e8@@3VSetting@@A",
+        "?g_fSecundaZOffset209e6d0@@3VSetting@@A",
+        "?g_fSecundaSpeed209e6b8@@3VSetting@@A",
+        "?g_fSecundaAngleShadowEarlyFade209e6a0@@3VSetting@@A",
+        "?g_fSecundaAngleFadeEnd209e688@@3VSetting@@A",
+        "?g_fSecundaAngleFadeStart209e670@@3VSetting@@A",
+        "?g_secundaName1869da8@@3QBDB",
+        "?UpdateObjectUpwards@NiAVObject@@QEAAXAEAUNiUpdateData@@@Z",
+        "??1BSString@@QEAA@XZ",
+        "??1?$NiPointer@VNiTexture@@@@QEAA@XZ",
+        "??3@YAXPEAX_K@Z"
+      ]
+    }
+  ]
+}

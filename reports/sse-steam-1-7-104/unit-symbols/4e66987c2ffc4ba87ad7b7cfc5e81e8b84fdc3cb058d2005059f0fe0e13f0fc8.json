@@ -1,0 +1,177 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "__real@3f800000": {
+      "rva": 28687912,
+      "size": null
+    },
+    "__real@41200000": {
+      "rva": 28688000,
+      "size": null
+    },
+    "?UpdateAllChildrenMorphData@BSFaceGenNiNode@@QEAAX_N@Z": {
+      "rva": 4430192,
+      "size": 1133
+    },
+    "?GetFaceGenMorphDataHead@BSFaceGenUtils@@YAPEAVBSFaceGenMorphDataHead@@PEAVBSTriShape@@@Z": {
+      "rva": 4436704,
+      "size": null
+    },
+    "?g_string31e76a8@@3VBSFixedString@@A": {
+      "rva": 52328104,
+      "size": null
+    },
+    "?GetExtraDataByName@NiAVObject@@QEBAPEAVNiExtraData@@AEBVBSFixedString@@@Z": {
+      "rva": 15642256,
+      "size": null
+    },
+    "?g_faceGenManager219e5e0@@3PEAVBSFaceGenManager@@EA": {
+      "rva": 35251680,
+      "size": null
+    },
+    "?RefreshMeshFromBaseMorphExtraData@BSFaceGenManager@@QEAAXPEAVBSTriShape@@@Z": {
+      "rva": 4401216,
+      "size": null
+    },
+    "?GetCameraPosition@BSFaceGenManager@@QEBAAEBUNiPoint3@@XZ": {
+      "rva": 4402032,
+      "size": null
+    },
+    "?g_ui219e5c0@@3PEAVUI@@EA": {
+      "rva": 35251648,
+      "size": null
+    },
+    "?g_fLodDistance20b06c8@@3VSetting@@A": {
+      "rva": 34277064,
+      "size": null
+    },
+    "?g_fTalkingDistance20b06e0@@3VSetting@@A": {
+      "rva": 34277088,
+      "size": null
+    },
+    "?Function438370@BSFaceGenMorphDataHead@@QEAAXIIPEAVBSTriShape@@M@Z": {
+      "rva": 4424560,
+      "size": null
+    },
+    "?ApplyFacialModifiers@BSFaceGenNiNode@@QEAAXAEAUFaceGenUpdateData@@@Z": {
+      "rva": 4431520,
+      "size": null
+    },
+    "?Reset@BSFaceGenAnimationData@@QEAAXM_N000@Z": {
+      "rva": 4342224,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "__real@3f800000",
+        "rva": "0x1b5be28",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "__real@41200000",
+        "rva": "0x1b5be80",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?UpdateAllChildrenMorphData@BSFaceGenNiNode@@QEAAX_N@Z",
+        "rva": "0x439970",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?GetFaceGenMorphDataHead@BSFaceGenUtils@@YAPEAVBSFaceGenMorphDataHead@@PEAVBSTriShape@@@Z",
+        "rva": "0x43b2e0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_string31e76a8@@3VBSFixedString@@A",
+        "rva": "0x31e76a8",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?GetExtraDataByName@NiAVObject@@QEBAPEAVNiExtraData@@AEBVBSFixedString@@@Z",
+        "rva": "0xeeae90",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_faceGenManager219e5e0@@3PEAVBSFaceGenManager@@EA",
+        "rva": "0x219e5e0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?RefreshMeshFromBaseMorphExtraData@BSFaceGenManager@@QEAAXPEAVBSTriShape@@@Z",
+        "rva": "0x432840",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?GetCameraPosition@BSFaceGenManager@@QEBAAEBUNiPoint3@@XZ",
+        "rva": "0x432b70",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_ui219e5c0@@3PEAVUI@@EA",
+        "rva": "0x219e5c0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_fLodDistance20b06c8@@3VSetting@@A",
+        "rva": "0x20b06c8",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_fTalkingDistance20b06e0@@3VSetting@@A",
+        "rva": "0x20b06e0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Function438370@BSFaceGenMorphDataHead@@QEAAXIIPEAVBSTriShape@@M@Z",
+        "rva": "0x438370",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?ApplyFacialModifiers@BSFaceGenNiNode@@QEAAXAEAUFaceGenUpdateData@@@Z",
+        "rva": "0x439ea0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Reset@BSFaceGenAnimationData@@QEAAXM_N000@Z",
+        "rva": "0x4241d0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

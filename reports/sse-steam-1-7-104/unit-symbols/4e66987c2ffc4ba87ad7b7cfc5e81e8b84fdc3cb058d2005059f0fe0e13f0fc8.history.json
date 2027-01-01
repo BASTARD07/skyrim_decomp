@@ -1,0 +1,27 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/4e66987c2ffc4ba87ad7b7cfc5e81e8b84fdc3cb058d2005059f0fe0e13f0fc8.json",
+  "versions": [
+    {
+      "sha256": "4e66987c2ffc4ba87ad7b7cfc5e81e8b84fdc3cb058d2005059f0fe0e13f0fc8",
+      "base": null,
+      "added": [
+        "__real@3f800000",
+        "__real@41200000",
+        "?UpdateAllChildrenMorphData@BSFaceGenNiNode@@QEAAX_N@Z",
+        "?GetFaceGenMorphDataHead@BSFaceGenUtils@@YAPEAVBSFaceGenMorphDataHead@@PEAVBSTriShape@@@Z",
+        "?g_string31e76a8@@3VBSFixedString@@A",
+        "?GetExtraDataByName@NiAVObject@@QEBAPEAVNiExtraData@@AEBVBSFixedString@@@Z",
+        "?g_faceGenManager219e5e0@@3PEAVBSFaceGenManager@@EA",
+        "?RefreshMeshFromBaseMorphExtraData@BSFaceGenManager@@QEAAXPEAVBSTriShape@@@Z",
+        "?GetCameraPosition@BSFaceGenManager@@QEBAAEBUNiPoint3@@XZ",
+        "?g_ui219e5c0@@3PEAVUI@@EA",
+        "?g_fLodDistance20b06c8@@3VSetting@@A",
+        "?g_fTalkingDistance20b06e0@@3VSetting@@A",
+        "?Function438370@BSFaceGenMorphDataHead@@QEAAXIIPEAVBSTriShape@@M@Z",
+        "?ApplyFacialModifiers@BSFaceGenNiNode@@QEAAXAEAUFaceGenUpdateData@@@Z",
+        "?Reset@BSFaceGenAnimationData@@QEAAXM_N000@Z"
+      ]
+    }
+  ]
+}

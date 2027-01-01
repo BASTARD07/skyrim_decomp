@@ -1,0 +1,39 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/6303eaae663a58cc5f993ee4e903e2af38a822cdffb74994c7477282f1d8e09c.json",
+  "versions": [
+    {
+      "sha256": "6303eaae663a58cc5f993ee4e903e2af38a822cdffb74994c7477282f1d8e09c",
+      "base": null,
+      "added": [
+        "__real@3f800000",
+        "__CxxFrameHandler3",
+        "?Function3c6bd0@TESNPC@@SAXPEBD@Z",
+        "?g_player3230778@@3PEAVPlayerCharacter@@EA",
+        "??0BSFile@@QEAA@PEBDW4OpenMode@NiFile@@_K_N@Z",
+        "?Open@BSFile@@UEAA_N_N0@Z",
+        "?IsFemale@TESNPC@@QEBAHXZ",
+        "?g_male185f420@@3QBDB",
+        "?g_female185f424@@3QBDB",
+        "?g_sexFormat185f428@@3QBDB",
+        "?BSsprintf@@YAHPEAD_KPEBDZZ",
+        "?WriteBytes@BSFile@@UEAAIPEBXI@Z",
+        "?g_raceFormat185f438@@3QBDB",
+        "?g_morphFormat185f448@@3QBDB",
+        "?g_partFormat185f458@@3QBDB",
+        "?g_hairColorFormat185f468@@3QBDB",
+        "?g_weightFormat185f480@@3QBDB",
+        "?g_heightFormat185f490@@3QBDB",
+        "?g_complexionFormat185f4a0@@3QBDB",
+        "?HasOverlays@TESNPC@@QEAA_NXZ",
+        "?HashKeyce25f0@@YAXAEAIPEBX@Z",
+        "?g_baseOverlays209c8b8@@3V?$BSTHashMap@PEBVTESNPC@@PEAV?$BSTArray@PEAVBGSHeadPart@@@@@@A",
+        "?g_headPartFormat185f410@@3QBDB",
+        "?Function73f650@TintMaskLists@@QEAAPEAV?$BSTArray@PEAVTintMask@@@@XZ",
+        "?g_tintFormat185f4b8@@3QBDB",
+        "?Functionebebb0@NiFile@@QEAAXXZ",
+        "??1BSFile@@UEAA@XZ"
+      ]
+    }
+  ]
+}

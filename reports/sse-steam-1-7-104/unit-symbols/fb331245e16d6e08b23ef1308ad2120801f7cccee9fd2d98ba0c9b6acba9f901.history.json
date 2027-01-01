@@ -1,0 +1,41 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/fb331245e16d6e08b23ef1308ad2120801f7cccee9fd2d98ba0c9b6acba9f901.json",
+  "versions": [
+    {
+      "sha256": "fb331245e16d6e08b23ef1308ad2120801f7cccee9fd2d98ba0c9b6acba9f901",
+      "base": null,
+      "added": [
+        "__real@41f00000",
+        "__CxxFrameHandler3",
+        "?Function2b3380@TESObjectLAND@@QEAA_NXZ",
+        "?g_memoryContext_tls_0x768@@3IA",
+        "?g_memoryManagerState@@3IA",
+        "?g_memoryManager@@3VMemoryManager@@A",
+        "?SetUpOnce@MemoryManager@@QEAAXPEAI@Z",
+        "?Allocate@MemoryManager@@QEAAPEAX_KH_N@Z",
+        "??0BSLightingShaderProperty@@QEAA@XZ",
+        "??0BSLightingShaderMaterialLandscape@@QEAA@XZ",
+        "?g_defaultTexture3336448@@3PEAVNiSourceTexture@@EA",
+        "?SetMaterial@BSShaderProperty@@QEAAXPEAVBSShaderMaterial@@_N@Z",
+        "?Function2b7300@TESLandTexture@@QEBA_NXZ",
+        "?Function2b72e0@TESLandTexture@@QEBAEXZ",
+        "?Function32d700@BGSTextureSet@@QEAAPEAVBSTextureSet@@XZ",
+        "?g_defaultLandTexture31def00@@3PEAVTESLandTexture@@EA",
+        "?SetLandscapeTextureSet@BSLightingShaderProperty@@QEAAXIPEAVBSTextureSet@@M_N@Z",
+        "?g_bEnableLandFade207b980@@3VSetting@@A",
+        "?g_tes32303b8@@3PEAVTES@@EA",
+        "?GetWorldSpace@TES@@QEBAPEAVTESWorldSpace@@XZ",
+        "?GetWorldTerrainManager@TESWorldSpace@@QEAAPEAVBGSTerrainManager@@XZ",
+        "?SetFlags@BSShaderProperty@@QEAAXW4EShaderPropertyFlag8@@_N@Z",
+        "?g_bDrawLandShadows207b838@@3VSetting@@A",
+        "?g_bLandSpecular207b968@@3VSetting@@A",
+        "?g_shadowSceneNode20d68b0@@3PEAVShadowSceneNode@@EA",
+        "?AttachObject@ShadowSceneNode@@QEAAXPEAVNiAVObject@@@Z",
+        "??1BSLightingShaderMaterialLandscape@@UEAA@XZ",
+        "??1AutoMemContext@@QEAA@XZ",
+        "??3@YAXPEAX_K@Z"
+      ]
+    }
+  ]
+}

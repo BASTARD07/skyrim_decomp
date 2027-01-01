@@ -1,0 +1,46 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/7aee8f63fd8971f0a2042e3d1a326609fb0ab0642ad43d978695b760382c7654.json",
+  "versions": [
+    {
+      "sha256": "7aee8f63fd8971f0a2042e3d1a326609fb0ab0642ad43d978695b760382c7654",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "__std_terminate",
+        "?SwitchRace@TESNPC@@QEAA_NPEAVTESRace@@@Z",
+        "?SetAlternateHeadPartList@TESNPC@@QEAAXPEAPEAVBGSHeadPart@@I@Z",
+        "?g_player3230778@@3PEAVPlayerCharacter@@EA",
+        "?Function73f430@TintMaskLists@@QEAAXPEBV?$BSTArray@PEAVTintMask@@VBSTArrayHeapAllocator@@@@@Z",
+        "?Function73f650@TintMaskLists@@QEAAPEAV?$BSTArray@PEAVTintMask@@VBSTArrayHeapAllocator@@@@XZ",
+        "?Function3bfe40@TESNPC@@QEAAXAEAVNiColor@@PEBVTintMask@@_N2@Z",
+        "??0BSTArrayBase@@QEAA@XZ",
+        "??_7?$BSTArrayAllocatorFunctor@VBSScrapArrayAllocator@@@@6B@",
+        "?InitialReserve@BSTArrayBase@@QEAA_NAEBVIAllocatorFunctor@1@II@Z",
+        "??_7IAllocatorFunctor@BSTArrayBase@@6B@",
+        "?GenerateFlattenedHeadPartArray@TESNPC@@QEAAXAEAV?$BSTArray@PEAVBGSHeadPart@@VBSScrapArrayAllocator@@@@@Z",
+        "?CopyHeadPartsFrom@TESNPC@@QEAAXPEBQEAVBGSHeadPart@@IAEAPEAPEAV2@AEAI@Z",
+        "?Free@BSScrapArrayAllocator@@QEAAXXZ",
+        "??1BSTArrayBase@@QEAA@XZ",
+        "?IsFemale@TESNPC@@QEBA?AW4SEX@@XZ",
+        "??RMergeHeadPartsFunctor@@QEBA?AW4ForEachResult@BSContainer@@PEAVBGSHeadPart@@@Z",
+        "?ForEachHeadPart@TESNPC@@QEAAXAEBUMergeHeadPartsFunctor@@@Z",
+        "?g_memoryManagerState@@3IA",
+        "?g_memoryManager@@3VMemoryManager@@A",
+        "?SetUpOnce@MemoryManager@@QEAAXPEAI@Z",
+        "?Deallocate@MemoryManager@@QEAAXPEAX_N@Z",
+        "?Function3e89d0@TESRace@@QEAA_NXZ",
+        "??0BSTArrayHeapAllocator@@QEAA@XZ",
+        "?Function43cc90@@YAXAEBV?$BSTArray@PEAVTintMask@@VBSTArrayHeapAllocator@@@@AEAV1@@Z",
+        "?GetDefaultAlpha@TintAsset@@QEAAMXZ",
+        "?GetActorBase@PlayerCharacter@@QEAAPEAVTESNPC@@XZ",
+        "?Free@BSTArrayHeapAllocator@@QEAAXXZ",
+        "??1BSTArrayHeapAllocator@@QEAA@XZ",
+        "?SetAttackData@BGSAttackDataForm@@QEAAXPEAVBGSAttackDataMap@@@Z",
+        "??1?$BSTArray@PEAVBGSHeadPart@@VBSScrapArrayAllocator@@@@QEAA@XZ",
+        "??1?$BSTArray@PEAVTintMask@@VBSTArrayHeapAllocator@@@@QEAA@XZ",
+        "??1?$BSTArrayAllocatorFunctor@VBSScrapArrayAllocator@@@@UEAA@XZ"
+      ]
+    }
+  ]
+}
