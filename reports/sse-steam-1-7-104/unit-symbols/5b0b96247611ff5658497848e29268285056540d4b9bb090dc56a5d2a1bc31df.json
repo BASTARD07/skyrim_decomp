@@ -1,0 +1,100 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "?Function112db10@Obj112db10@@QEAAHPEAUNode@1@PEAVSplitState@@1@Z": {
+      "rva": 18012944,
+      "size": 677
+    },
+    "?Prepare@Obj112db10@@QEAAXPEAUNode@1@@Z": {
+      "rva": 18011408,
+      "size": null
+    },
+    "?Accept@Obj112db10@@QEBA?AUhkBool@@PEAUNode@1@AEBVSplitState@@@Z": {
+      "rva": 18012896,
+      "size": null
+    },
+    "?BuildLeaf@Obj112db10@@QEAAHPEAUNode@1@PEAVSplitState@@1@Z": {
+      "rva": 18006736,
+      "size": null
+    },
+    "?Adjust@Obj112db10@@QEAAXPEAUNode@1@PEAVSplitState@@1AEAUBranchInfo@1@@Z": {
+      "rva": 18006624,
+      "size": null
+    },
+    "?SplitChild@Obj112db10@@SAXAEAVSplitState@@AEBV2@AEBUNode@1@PEBX@Z": {
+      "rva": 18016176,
+      "size": null
+    },
+    "?Finish@Obj112db10@@QEAAXPEAUNode@1@@Z": {
+      "rva": 18016080,
+      "size": null
+    },
+    "?WriteBranch@Obj112db10@@QEAAHPEAUNode@1@PEAVSplitState@@1AEBUBranchInfo@1@@Z": {
+      "rva": 18006880,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "?Function112db10@Obj112db10@@QEAAHPEAUNode@1@PEAVSplitState@@1@Z",
+        "rva": "0x112db10",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Prepare@Obj112db10@@QEAAXPEAUNode@1@@Z",
+        "rva": "0x112d510",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Accept@Obj112db10@@QEBA?AUhkBool@@PEAUNode@1@AEBVSplitState@@@Z",
+        "rva": "0x112dae0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?BuildLeaf@Obj112db10@@QEAAHPEAUNode@1@PEAVSplitState@@1@Z",
+        "rva": "0x112c2d0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Adjust@Obj112db10@@QEAAXPEAUNode@1@PEAVSplitState@@1AEAUBranchInfo@1@@Z",
+        "rva": "0x112c260",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?SplitChild@Obj112db10@@SAXAEAVSplitState@@AEBV2@AEBUNode@1@PEBX@Z",
+        "rva": "0x112e7b0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Finish@Obj112db10@@QEAAXPEAUNode@1@@Z",
+        "rva": "0x112e750",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?WriteBranch@Obj112db10@@QEAAHPEAUNode@1@PEAVSplitState@@1AEBUBranchInfo@1@@Z",
+        "rva": "0x112c360",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

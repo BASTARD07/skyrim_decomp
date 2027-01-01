@@ -18,6 +18,22 @@
       "best_code": {
         "kind": "none"
       }
+    },
+    {
+      "category": "register-schedule",
+      "tried": [
+        "Combined shared vector math with a typed plane append, sign mask and shared resize on rejection."
+      ],
+      "still_differs": "The normal flip and last dot product trigger extra vector loads, and the length sum uses different registers.",
+      "suspected_cause": "The compiler selects different memory operands for the sign mask and the final product.",
+      "best_similarity": 82.99,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
     }
   ]
 }

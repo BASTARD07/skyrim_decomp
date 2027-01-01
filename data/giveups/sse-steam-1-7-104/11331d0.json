@@ -18,6 +18,22 @@
       "best_code": {
         "kind": "none"
       }
+    },
+    {
+      "category": "eh-frame",
+      "tried": [
+        "Used the shared tree with an owning array, copying upper and lower bounds separately with a signed index and a local root for one leaf."
+      ],
+      "still_differs": "The best version matched 398 of 502 bytes at full length. The saved registers and unwind information differed.",
+      "suspected_cause": "The input range and temporary box copy may use a different iterator type or copy constructor.",
+      "best_similarity": 79.28,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
     }
   ]
 }

@@ -18,6 +18,22 @@
       "best_code": {
         "kind": "none"
       }
+    },
+    {
+      "category": "control-flow",
+      "tried": [
+        "Reused the fixed buffer collector and dispatcher with typed point reservations and grouped word copies."
+      ],
+      "still_differs": "The shape loads move past the collector stores and the reservation and copy loops use different registers.",
+      "suspected_cause": "The command loop bound and the lifetime of the two shape pointers may change scheduling.",
+      "best_similarity": 72.07,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
     }
   ]
 }

@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x1126850",
+  "records": [
+    {
+      "category": "control-flow",
+      "tried": [
+        "Tried shared ray transforms, an explicit hit result, grouped record copies and early exits for failed tests."
+      ],
+      "still_differs": "The stack frame remains larger and the missing shape and collector branches occupy different positions.",
+      "suspected_cause": "The ray result lifetime and the shape of the early returns may affect frame reuse and branch placement.",
+      "best_similarity": 75.34,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

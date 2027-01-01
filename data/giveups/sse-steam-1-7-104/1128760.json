@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x1128760",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "Tried inline pair storage, a typed search, a saved cross product and a common return for the two corner tests."
+      ],
+      "still_differs": "The plane pair and visited array use different saved registers, and the pair lookup walks by pointer.",
+      "suspected_cause": "The compiler keeps the array capacity live and handles the search index differently across retries.",
+      "best_similarity": 39.61,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

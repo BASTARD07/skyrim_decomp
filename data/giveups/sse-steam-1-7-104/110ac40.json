@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x110ac40",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "Tried a copied constraint input, ordered buffer cleanup and both member and free callback declarations."
+      ],
+      "still_differs": "The function length agrees but the saved instance pointer uses a different register during the atom walk.",
+      "suspected_cause": "The optimizer may have kept the instance live across the child traversal in a different register.",
+      "best_similarity": 98.34,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/b58880aacef3fcd9991ec4061cb6836bff3339bb89dd72abbebdcd48f97494bb.json",
+  "versions": [
+    {
+      "sha256": "b58880aacef3fcd9991ec4061cb6836bff3339bb89dd72abbebdcd48f97494bb",
+      "base": null,
+      "added": [
+        "?Function112e050@Obj112e050@@QEAAXHHHHH@Z",
+        "?Grow@hkpMoppCodeWriter@@QEAAXXZ",
+        "?WriteOffset@Obj112e050@@QEAAXH@Z"
+      ]
+    }
+  ]
+}

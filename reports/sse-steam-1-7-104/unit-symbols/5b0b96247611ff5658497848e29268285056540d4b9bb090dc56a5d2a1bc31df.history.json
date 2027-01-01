@@ -1,0 +1,20 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/5b0b96247611ff5658497848e29268285056540d4b9bb090dc56a5d2a1bc31df.json",
+  "versions": [
+    {
+      "sha256": "5b0b96247611ff5658497848e29268285056540d4b9bb090dc56a5d2a1bc31df",
+      "base": null,
+      "added": [
+        "?Function112db10@Obj112db10@@QEAAHPEAUNode@1@PEAVSplitState@@1@Z",
+        "?Prepare@Obj112db10@@QEAAXPEAUNode@1@@Z",
+        "?Accept@Obj112db10@@QEBA?AUhkBool@@PEAUNode@1@AEBVSplitState@@@Z",
+        "?BuildLeaf@Obj112db10@@QEAAHPEAUNode@1@PEAVSplitState@@1@Z",
+        "?Adjust@Obj112db10@@QEAAXPEAUNode@1@PEAVSplitState@@1AEAUBranchInfo@1@@Z",
+        "?SplitChild@Obj112db10@@SAXAEAVSplitState@@AEBV2@AEBUNode@1@PEBX@Z",
+        "?Finish@Obj112db10@@QEAAXPEAUNode@1@@Z",
+        "?WriteBranch@Obj112db10@@QEAAHPEAUNode@1@PEAVSplitState@@1AEBUBranchInfo@1@@Z"
+      ]
+    }
+  ]
+}

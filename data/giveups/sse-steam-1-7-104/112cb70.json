@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x112cb70",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "Tried exclusive subtree, leaf and branch paths with the shared array destructor, pushBack, placement copy and explicit append."
+      ],
+      "still_differs": "The placement copy matched 695 of 732 bytes. It added a null check. Ordinary assignment combined the destination address and the store.",
+      "suspected_cause": "The original array append may use a placement construction overload that returns a guaranteed live slot.",
+      "best_similarity": 94.95,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}
