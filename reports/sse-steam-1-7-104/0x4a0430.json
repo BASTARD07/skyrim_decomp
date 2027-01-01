@@ -27,7 +27,7 @@
           "/Ireconstruction",
           "/showIncludes"
         ],
-        "object_sha256": "ba5cf6503aa651df703b4fb527d33fe8d4106b6ca2ebcd90ba3159609c23f214",
+        "object_sha256": "b1be2043f2e60fa71c7ee5cfebfe5210a028866b9cfc285578832dfe0510a739",
         "opened_equals_closure": true,
         "repository_files_opened": [
           "reconstruction/bscore/MemoryManager.h",
@@ -36,6 +36,7 @@
           "reconstruction/skyrim/ai/TESDialoguePackageData_4a0430.cpp",
           "reconstruction/skyrim/ai/TESDialoguePackageData_4a0430.h",
           "reconstruction/skyrim/ai/TESEatPackageData_4a0830.h",
+          "reconstruction/skyrim/ai/TESPackageData_7bbaf0.h",
           "reconstruction/skyrim_shared/forms/BaseFormComponent.h",
           "reconstruction/skyrim_shared/forms/TESForm.h",
           "reconstruction/skyrim_shared/saveload/BGSLoadGameBuffer_637e70.h"
@@ -44,7 +45,7 @@
     }
   },
   "ci_confirmation": {
-    "base_sha": "ce3b07005028a8cee37dee159f386e8010b12f47",
+    "base_sha": "edb65493118907930e88245d00cb88b4561e9498",
     "build_id": "sse-steam-1-7-104",
     "compiler_pins_sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf",
     "conclusion": "success",
@@ -55,7 +56,7 @@
       "machine": "homelab-podman",
       "os": "linux"
     },
-    "head_sha": "455bf0fc6e28f8317d0ea070f04892d892bca0a4",
+    "head_sha": "718492b5da49de5b8fb7cf0df4cf03c5538499b4",
     "host_id": "github-windows-native",
     "job": "hash",
     "kind": "pr-check-hash",
@@ -68,10 +69,10 @@
     "recipe_sha256": "b1119bb6d7e96bcd776dd4e4ac598fb74441d25e055ecd1c733a71482655bcfc",
     "result": "hash-match",
     "run_attempt": 1,
-    "run_id": 52876103914,
+    "run_id": 53058199048,
     "rva": "0x4a0430",
     "schema": 2,
-    "source_sha256": "a1e0dec5c1501d79fbb61487b525690e0ce407ff4f439968db214a8bba5d0b45",
+    "source_sha256": "f6ef2e5c23ca3b4aadd24e7494fd8fbc920bf848e2286717731b41592d9aac8d",
     "status": "pass",
     "symbols": [
       "?LoadGame@TESDialoguePackageData_4a0430@@UEAAXPEAVBGSLoadFormBuffer@@@Z"
@@ -107,7 +108,7 @@
         "candidate": {
           "code_section_sha256": "86f65a98bc175e6caddfecb8461442c6acea6ae2d36ba510072ffa7c99e41a93",
           "code_sections": 2,
-          "object_sha256": "ba5cf6503aa651df703b4fb527d33fe8d4106b6ca2ebcd90ba3159609c23f214"
+          "object_sha256": "b1be2043f2e60fa71c7ee5cfebfe5210a028866b9cfc285578832dfe0510a739"
         },
         "comparator": {
           "source_sha256": "6bf71d89b21ea1da2659302269501becec45984942f017f52a1b71d339d08e46",
@@ -185,7 +186,7 @@
         "result": "pass",
         "source": {
           "path": "reconstruction/skyrim/ai/TESDialoguePackageData_4a0430.cpp",
-          "source_revision": "a1e0dec5c1501d79fbb61487b525690e0ce407ff4f439968db214a8bba5d0b45"
+          "source_revision": "f6ef2e5c23ca3b4aadd24e7494fd8fbc920bf848e2286717731b41592d9aac8d"
         },
         "symbol_map_sha256": "827f0c1c3f2299422c0040331c9173afe752dd49e3fa16f433846eae14601ce8",
         "target": {
@@ -198,7 +199,7 @@
   ],
   "source": {
     "compiled": "reconstruction/skyrim/ai/TESDialoguePackageData_4a0430.cpp",
-    "digest": "a1e0dec5c1501d79fbb61487b525690e0ce407ff4f439968db214a8bba5d0b45",
+    "digest": "f6ef2e5c23ca3b4aadd24e7494fd8fbc920bf848e2286717731b41592d9aac8d",
     "digest_method": "tu-sha256-v2",
     "translation_unit": [
       "reconstruction/bscore/MemoryManager.h",
@@ -207,6 +208,7 @@
       "reconstruction/skyrim/ai/TESDialoguePackageData_4a0430.cpp",
       "reconstruction/skyrim/ai/TESDialoguePackageData_4a0430.h",
       "reconstruction/skyrim/ai/TESEatPackageData_4a0830.h",
+      "reconstruction/skyrim/ai/TESPackageData_7bbaf0.h",
       "reconstruction/skyrim_shared/forms/BaseFormComponent.h",
       "reconstruction/skyrim_shared/forms/TESForm.h",
       "reconstruction/skyrim_shared/saveload/BGSLoadGameBuffer_637e70.h"

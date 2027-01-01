@@ -10,28 +10,15 @@
 // PackageLocation::Function4a39f0, a_other: GUESS(low); compares two such objects and returns a bool
 #pragma once
 
+#include "TESPackageData_7bbaf0.h"
+
 #include <cstddef>
 #include <cstdint>
-
-class BGSLoadFormBuffer;
-class BGSSaveFormBuffer;
-class TESForm;
 
 class PackageLocation
 {
 public:
     bool Function4a39f0(const PackageLocation* a_other) const;  // compared callee: 0x4a39f0
-};
-
-class TESPackageData
-{
-public:
-    virtual ~TESPackageData();                                     // 00
-    virtual void Copy(TESPackageData* a_package, TESForm* a_form);  // 01
-    virtual bool Compare(TESPackageData* a_package);                // 02
-    virtual void InitItem(TESForm* a_form);                         // 03
-    virtual void SaveGame(BGSSaveFormBuffer* a_buf);                // 04
-    virtual void LoadGame(BGSLoadFormBuffer* a_buf);                // 05
 };
 
 class TESFollowPackageData : public TESPackageData

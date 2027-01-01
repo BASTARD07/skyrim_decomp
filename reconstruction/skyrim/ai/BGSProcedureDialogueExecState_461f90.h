@@ -1,4 +1,4 @@
-// Source exposure: mixed (CrashLogger PDB names; the pinned image listing).
+// Source exposure: mixed (CrashLogger PDB names; the pinned image listing, community declarations and sibling names through the execution state header).
 // Code origin: original reconstruction from the pinned image listing; names as labelled below
 // SPDX-License-Identifier: CC0-1.0
 // BGSProcedureDialogueExecState, IProcedureTreeExecState, BGSSaveGameBuffer, BGSSaveFormBuffer: EXE_RTTI
@@ -6,6 +6,8 @@
 // BGSProcedureDialogueExecState::SaveGame, BGSSaveFormBuffer::WriteFormID, DialogueTargetSet461f90, DialogueTargetSet461f90::Save, DialogueTargetSet461f90::unk00, DialogueTargetSet461f90::unk08, stage08, speakerID, topicID, targets, finished, unk29, buffer, data, bytes, count, flags, id, remap, formID: GUESS(low)
 // unk14: GUESS(low)
 #pragma once
+
+#include "IProcedureTreeExecState.h"
 
 #include <cstdint>
 
@@ -28,12 +30,6 @@ struct DialogueTargetSet461f90
 
     std::uint64_t unk00;
     std::uint64_t unk08;
-};
-
-class IProcedureTreeExecState
-{
-public:
-    virtual ~IProcedureTreeExecState();
 };
 
 class BGSProcedureDialogueExecState : public IProcedureTreeExecState

@@ -1,5 +1,5 @@
 // Source exposure: mixed (the pinned image listing; the run-time type information of the image; the Fallout 4 sibling decompilation; the merged procedure-base unit; the existing AI timestamp declaration of skyrim_shared/actors/ActorKnowledge_7c4340.h; community declarations through the included smart-pointer header; CrashLogger PDB names).
-// Code origin: original reconstruction from the pinned image listing, with the steps and order of the sibling body named below.
+// Code origin: adapted from the cited sibling body, with layout and calls from the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1406f0000_3_f2.cpp:321 BGSProcedureSandbox::InitExecState (CC0-1.0)

@@ -1,4 +1,4 @@
-// Source exposure: mixed (community declarations through the included header; CrashLogger PDB names; the image's run-time type information; the pinned image listing).
+// Source exposure: mixed (community declarations through the included header; CrashLogger PDB names; the image's run-time type information; the pinned image listing, community declarations and sibling names through the execution state header).
 // Code origin: original reconstruction from the pinned image listing; names as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // BGSProcedureBase, IProcedureTreeExecState: EXE_RTTI
@@ -9,16 +9,12 @@
 // BGSProcedureAcquireExecState::remaining, ::targetHandle, ::unk10, ::unk14, ::unk18, ::child, ::unk28, ::unk30, ::unk38, ::search, ::Reset, a_context, a_acquired, a_index, a_packageData, a_kind, a_value, a_state: GUESS(low)
 #pragma once
 
+#include "IProcedureTreeExecState.h"
+
 #include <cstddef>
 #include <cstdint>
 
 #include "BGSPackageDataObjectList_452460.h"
-
-class IProcedureTreeExecState
-{
-public:
-    virtual ~IProcedureTreeExecState();
-};
 
 // The parameters of a procedure, looked up by position for the package that runs it.
 class ProcedureParams
