@@ -1,0 +1,25 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/2720f840a8580fa9ca7d2dd057f2e7d66d54fcada70fb5934edb1971f80ed9a7.json",
+  "versions": [
+    {
+      "sha256": "2720f840a8580fa9ca7d2dd057f2e7d66d54fcada70fb5934edb1971f80ed9a7",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "?Function1ed800@@YAXPEAUSourceContainer1ed800@@PEAX@Z",
+        "?g_counter1ed800@@3JA",
+        "?g_tlsInitState1ed800@@3IA",
+        "?g_threadScrapHeap1ed800@@3UThreadScrapHeap1ed800@@A",
+        "?Functioncde810@@YAXPEAUThreadScrapHeap1ed800@@PEAI@Z",
+        "?GetScrapHeap@ThreadScrapHeap1ed800@@QEAAPEAUScrapHeap1ed800@@I@Z",
+        "??_7TempMap1ed800@@6B@",
+        "?Allocate@ScrapHeap1ed800@@QEAAPEAX_K0@Z",
+        "memset",
+        "?Function1ee0e0@@YAXPEAXPEAVTempMap1ed800@@PEAI@Z",
+        "??1TempMap1ed800@@UEAA@XZ",
+        "??1TempMapBase1ed800@@UEAA@XZ"
+      ]
+    }
+  ]
+}
