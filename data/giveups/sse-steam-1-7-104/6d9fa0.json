@@ -18,6 +18,23 @@
       "best_code": {
         "kind": "none"
       }
+    },
+    {
+      "category": "register-schedule",
+      "tried": [
+        "Moved the second slot search into a member, varied the index width and scoped the ability visitor.",
+        "Tried two event lifetimes and 481 permutations."
+      ],
+      "still_differs": "The code reaches the expected length but the other-slot search ends differently. The event ID and reference release use opposite registers.",
+      "suspected_cause": "The slot search and the inlined equip event both keep values live across the ability visits.",
+      "best_similarity": 81.35,
+      "similarity_basis": "554 of 681 aligned matching bytes",
+      "model": "openai/gpt-6.3-astra",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
     }
   ]
 }

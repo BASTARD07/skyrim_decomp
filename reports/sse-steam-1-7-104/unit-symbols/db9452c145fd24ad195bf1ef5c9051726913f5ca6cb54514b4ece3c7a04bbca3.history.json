@@ -1,0 +1,26 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/db9452c145fd24ad195bf1ef5c9051726913f5ca6cb54514b4ece3c7a04bbca3.json",
+  "versions": [
+    {
+      "sha256": "db9452c145fd24ad195bf1ef5c9051726913f5ca6cb54514b4ece3c7a04bbca3",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "__std_terminate",
+        "?Function3011f0@TESObjectREFR@@QEAAXXZ",
+        "?GetLockData@ExtraDataList@@QEAAPEAUREFR_LOCK@@XZ",
+        "?ClearLockData@ExtraDataList@@QEAAXXZ",
+        "?CreateRefHandle@TESObjectREFR@@QEAA?AV?$BSPointerHandle@VTESObjectREFR@@@@XZ",
+        "?GetSmartPointer@?$BSPointerHandleManagerInterface@VTESObjectREFR@@@@SA_NAEBV?$BSPointerHandle@VTESObjectREFR@@@@AEAV?$NiPointer@VTESObjectREFR@@@@@Z",
+        "?GetSingleton@ScriptEventSourceHolder@@SAPEAV1@XZ",
+        "?SendLockChangedEvent@ScriptEventSourceHolder@@QEAAXAEBV?$NiPointer@VTESObjectREFR@@@@@Z",
+        "?GetTeleportData@ExtraDataList@@QEAAPEAUDoorTeleportData@@XZ",
+        "?SendEvent@?$BSTEventSource@UTESLockChangedEvent@@@@QEAAXPEBUTESLockChangedEvent@@@Z",
+        "??1?$BSPointerHandleSmartPointer@V?$BSPointerHandleManagerInterface@VTESObjectREFR@@@@@@QEAA@XZ",
+        "??1TESLockChangedEvent@@QEAA@XZ",
+        "??1?$NiPointer@VTESObjectREFR@@@@QEAA@XZ"
+      ]
+    }
+  ]
+}

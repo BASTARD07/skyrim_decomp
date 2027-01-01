@@ -40,6 +40,23 @@
       "best_code": {
         "kind": "none"
       }
+    },
+    {
+      "category": "register-schedule",
+      "tried": [
+        "Adapted the existing draft with a result spanning the entire valid-input block and a direct equipped-array reference.",
+        "The permuter tested 481 candidates on the direct array version."
+      ],
+      "still_differs": "The result variable moved the floating saves into the valid-input path. The loop still saves its end pointer outside the loop scope. The highest diagnostic score retained an invalid member address check from the draft.",
+      "suspected_cause": "A different equipment collection abstraction may account for the missing check and save boundaries.",
+      "best_similarity": 82.79,
+      "similarity_basis": "409 of 494 aligned matching bytes",
+      "model": "openai/gpt-6.3-astra",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
     }
   ]
 }

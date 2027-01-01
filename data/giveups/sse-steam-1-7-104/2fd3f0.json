@@ -58,6 +58,23 @@
       "best_code": {
         "kind": "none"
       }
+    },
+    {
+      "category": "register-schedule",
+      "tried": [
+        "Adapted the project draft using direct base reads, a cached weapon, a cached form type and a chained conditional.",
+        "The conditional variant produced the expected base register but moved the NPC path out of line. The permuter exhausted 123 candidates."
+      ],
+      "still_differs": "A switch restores case order but retains the node in its argument register and moves the base to another register.",
+      "suspected_cause": "The weapon type tests may be inlined methods that use the node argument differently.",
+      "best_similarity": 70.45,
+      "similarity_basis": "93 of 132 aligned matching bytes",
+      "model": "openai/gpt-6.3-astra",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
     }
   ]
 }

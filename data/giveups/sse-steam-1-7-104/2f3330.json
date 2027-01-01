@@ -55,6 +55,23 @@
       "best_code": {
         "kind": "none"
       }
+    },
+    {
+      "category": "control-flow",
+      "tried": [
+        "Used the recorded multiple inheritance views, a switch, ordered casts and a shared loop test.",
+        "The search on the switch form ran out of variants after 145 candidates."
+      ],
+      "still_differs": "The dropped reference loop aligns with one shared test. Both container checks still combine the two base adjustments.",
+      "suspected_cause": "The original container accessor may have used different conversions for the two forms.",
+      "best_similarity": 83.8,
+      "similarity_basis": "450 of 537 aligned matching bytes",
+      "model": "openai/gpt-6.3-astra",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
     }
   ]
 }

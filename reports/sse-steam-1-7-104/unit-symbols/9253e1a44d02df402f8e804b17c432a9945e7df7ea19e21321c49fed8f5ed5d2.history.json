@@ -1,0 +1,43 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/9253e1a44d02df402f8e804b17c432a9945e7df7ea19e21321c49fed8f5ed5d2.json",
+  "versions": [
+    {
+      "sha256": "9253e1a44d02df402f8e804b17c432a9945e7df7ea19e21321c49fed8f5ed5d2",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "__std_terminate",
+        "?Function2ff270@TESObjectREFR@@QEAA_NIPEAVActor@@_N1@Z",
+        "?LockForWrite@BSReadWriteLock@@QEAAXXZ",
+        "?LockForRead@BSReadWriteLock@@QEAAXXZ",
+        "?GetExtraDataUnsafe@ExtraDataList@@QEBAPEAVBSExtraData@@W4ExtraDataType@@@Z",
+        "?UnlockForRead@BSReadWriteLock@@QEAAXXZ",
+        "?Function181f20@ExtraUsedMarkers@@QEAA_NI@Z",
+        "?g_memoryManagerState@@3IA",
+        "?g_memoryManager@@3VMemoryManager@@A",
+        "?SetUpOnce@MemoryManager@@QEAAXPEAI@Z",
+        "?Allocate@MemoryManager@@QEAAPEAX_KH_N@Z",
+        "??_7ExtraUsedMarkers@@6B@",
+        "??0BSTArrayHeapAllocator@@QEAA@XZ",
+        "??0BSTArrayBase@@QEAA@XZ",
+        "?Add@ExtraDataList@@QEAAPEAVBSExtraData@@PEAV2@@Z",
+        "?GetByType@ExtraDataList@@QEBAPEAVBSExtraData@@W4ExtraDataType@@@Z",
+        "?GetMarkerReserver@ExtraReservedMarkers@@QEAA?AV?$BSPointerHandle@VActor@@@@I@Z",
+        "?GetSmartPointer@?$BSPointerHandleManagerInterface@VActor@@@@SA_NAEBV?$BSPointerHandle@VActor@@@@AEAV?$NiPointer@VActor@@@@@Z",
+        "?GetMarkerUser@ExtraUsedMarkers@@QEBA?AV?$BSPointerHandle@VActor@@@@I@Z",
+        "?Function181f50@ExtraUsedMarkers@@QEAAXIPEAVActor@@_N@Z",
+        "?g_player31df300@@3PEAVActor@@EA",
+        "?SetMarkerReserved@ExtraReservedMarkers@@QEAAXIPEAVActor@@_N@Z",
+        "?UnlockForWrite@BSReadWriteLock@@QEAAXXZ",
+        "??1BSWriteLockGuard@@QEAA@XZ",
+        "??3@YAXPEAX_K@Z",
+        "??1?$BSPointerHandleSmartPointer@V?$BSPointerHandleManagerInterface@VActor@@@@@@QEAA@XZ",
+        "??1BSReadLockGuard@@QEAA@XZ",
+        "??1BSExtraData@@UEAA@XZ",
+        "??1BSTArrayHeapAllocator@@QEAA@XZ",
+        "??1?$NiPointer@VActor@@@@QEAA@XZ"
+      ]
+    }
+  ]
+}

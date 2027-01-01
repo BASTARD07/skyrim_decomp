@@ -37,6 +37,23 @@
       "best_code": {
         "kind": "none"
       }
+    },
+    {
+      "category": "register-schedule",
+      "tried": [
+        "Adapted Character_68ddc0 playback. Compared an output parameter, a handle constructor and a typed invalid handle. Copied the three sound fields separately.",
+        "The permuter tested 481 candidates."
+      ],
+      "still_differs": "The local handle and fieldwise sound copy recover the full length. Only the temporary used to copy the invalid handle differs.",
+      "suspected_cause": "The inline boundary of the speaker handle constructor may decide which temporary the compiler reuses.",
+      "best_similarity": 98.13,
+      "similarity_basis": "683 of 696 aligned matching bytes",
+      "model": "openai/gpt-6.3-astra",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
     }
   ]
 }

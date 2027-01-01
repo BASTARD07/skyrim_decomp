@@ -33,6 +33,23 @@
       "best_code": {
         "kind": "none"
       }
+    },
+    {
+      "category": "register-schedule",
+      "tried": [
+        "Compared a nullable actor helper and an actor cast after the reference check, a combined rejection path, nested layer checks and a local result.",
+        "Used the shared handle manager. The permuter tested 481 candidates."
+      ],
+      "still_differs": "Checking the reference before choosing the actor aligns the selection and smart pointer release. The actor and result still trade registers and the rejection exits merge differently.",
+      "suspected_cause": "The actor query and the collision layer tests may have different inline boundaries.",
+      "best_similarity": 74.36,
+      "similarity_basis": "232 of 312 aligned matching bytes",
+      "model": "openai/gpt-6.3-astra",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
     }
   ]
 }

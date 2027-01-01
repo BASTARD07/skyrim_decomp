@@ -32,6 +32,22 @@
       "best_code": {
         "kind": "none"
       }
+    },
+    {
+      "category": "register-schedule",
+      "tried": [
+        "Tested a separate controller holder reference, two stop conditions, an explicit count and element references. The permuter tested 481 candidates."
+      ],
+      "still_differs": "Using a shifted 16-bit flags field and putting the saved sequence path last restored the length and branches. The sequence and loop counter use opposite registers.",
+      "suspected_cause": "An inline controller accessor might extend the index lifetime across the lookup.",
+      "best_similarity": 78.5,
+      "similarity_basis": "241 of 307 aligned matching bytes",
+      "model": "openai/gpt-6.3-astra",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
     }
   ]
 }
