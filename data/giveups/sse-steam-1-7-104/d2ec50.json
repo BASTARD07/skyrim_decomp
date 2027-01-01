@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0xd2ec50",
+  "records": [
+    {
+      "category": "control-flow",
+      "tried": [
+        "Used the shared value stack and drag state with nullable argument access and fieldwise state transfer."
+      ],
+      "still_differs": "The local drag state is initialized using a temporary point and the paged argument lookups have different branch layouts.",
+      "suspected_cause": "The shared drag state copy operations and the lifetime of stack argument pointers may affect register allocation.",
+      "best_similarity": 67.92,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

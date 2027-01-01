@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0xd0e090",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "Compared script value conversion with reference cleanup and a constructor taking the source function value."
+      ],
+      "still_differs": "The compiler calls the reference destructor out of line and routes early numeric returns to a common final exit.",
+      "suspected_cause": "The callable reference probably had a different cleanup boundary or type in the conversion routine.",
+      "best_similarity": 52.91,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

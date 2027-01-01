@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0xd42390",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "Compared conditional placement construction, both comparison orders and a request method for destination matching."
+      ],
+      "still_differs": "The final duplicate scan uses different registers for the new request and handles, shifting the shared exit.",
+      "suspected_cause": "The inlined destination comparison may retain the request and its handle over different ranges.",
+      "best_similarity": 86.63,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

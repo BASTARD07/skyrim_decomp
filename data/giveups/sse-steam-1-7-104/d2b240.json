@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0xd2b240",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "Compared lookup record constructors, a by-value scope flag test and different assignment points for the result."
+      ],
+      "still_differs": "The compiler stores the lookup record fields after acquiring the path reference instead of interleaving those operations.",
+      "suspected_cause": "The original lookup object likely grouped its output value and its name fields differently.",
+      "best_similarity": 97.61,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0xe632a0",
+  "records": [
+    {
+      "category": "control-flow",
+      "tried": [
+        "Used the shared vertex pages and a sum of two absolute float deltas. Tried copying complete vertices and writing each coordinate separately."
+      ],
+      "still_differs": "The loop unrolled four times and the size agreed. The two coordinates of each loaded vertex occupied opposite registers.",
+      "suspected_cause": "Testing for a distance at least as large as the tolerance fixed the branch direction. The coordinate lifetime may depend on the vertex copy operation.",
+      "best_similarity": 85.24,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

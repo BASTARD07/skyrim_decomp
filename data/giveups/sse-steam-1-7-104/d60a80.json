@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0xd60a80",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "Compared two compiler recipes, explicit rectangle coordinates and a local emptiness test."
+      ],
+      "still_differs": "Bounds merging retains another floating point register and branches directly on the two comparisons.",
+      "suspected_cause": "Inlining the rectangle emptiness check may have eliminated a boolean temporary.",
+      "best_similarity": 51.58,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

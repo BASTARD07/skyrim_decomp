@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0xe8db10",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "Reserved the scan buffers with the shared allocator, moved the sweep counters and separated the removal of finished edges."
+      ],
+      "still_differs": "Initializing both counters before allocating edge buffers matched the total size. The register saved for the active count still differed.",
+      "suspected_cause": "The compiler keeps separate wide and narrow copies of the sorted index. Moving the initialization changes when those copies are saved.",
+      "best_similarity": 50.98,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

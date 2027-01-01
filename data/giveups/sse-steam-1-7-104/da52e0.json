@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0xda52e0",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "Compared direct and named script number values with external and inline name comparisons."
+      ],
+      "still_differs": "The compiler merges the numeric property returns and omits three cleanup calls on the packed color path.",
+      "suspected_cause": "The packed color operation may involve other script values whose roles remain unknown.",
+      "best_similarity": 24.87,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0xe83880",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "Used page accessors for the previous and next points, two join helpers and then direct calls with signed loop counters."
+      ],
+      "still_differs": "Calling the join directly kept both walks inline. Register choices still differ at the start of the reverse walk.",
+      "suspected_cause": "The predecessor index is used for both distance and position. The wrap condition can cause the optimizer to compute it twice.",
+      "best_similarity": 67.49,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0xd2cdd0",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "Compared the action dictionary resize loop, an explicit size test and a helper for interning each string."
+      ],
+      "still_differs": "The compiler reloads the string context from the stack and keeps the previous array length in a different register.",
+      "suspected_cause": "The string context may remain live through the resize helper in the original implementation.",
+      "best_similarity": 75.25,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}
