@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/b0282cdd7b9f26afba4915f25eddbbaa2ffc92234e36d0536471b64c4310c928.json",
+  "versions": [
+    {
+      "sha256": "b0282cdd7b9f26afba4915f25eddbbaa2ffc92234e36d0536471b64c4310c928",
+      "base": null,
+      "added": [
+        "__real@3f800000",
+        "?Functionf059e0@NiTriShapeData_f1f0a0@@SAXPEAVNiPoint3@@II@Z",
+        "?g_sqrtMantissaTable331d980@@3PEBIEB"
+      ]
+    }
+  ]
+}
