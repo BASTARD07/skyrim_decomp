@@ -20,9 +20,9 @@
 // path, demand, out, isHeightMap: GUESS(low); as in the merged bsshader/BSShaderManager_14ec0a0.h
 // SetRotationX, SetRotationZ, SetRows, sine, cosine, result, a_matrix, a_angle, a_lhs, a_00 to a_22: GUESS(low); as in the merged gamebryo/nimain/NiMatrix3_ede280.h
 // g_color331d6f0, g_moonPhase31e0b88, g_skyShaderPropertyType3436648, Functionfd39a0: GUESS(low); names of merged units, the phase is an unsigned number in Sky_40d370.h but is read as a signed one here
-// blendColor, baseTexture, objectType, SkyObjectType, kMoon, kMoonShadow: GUESS(low); baseTexture as in the merged SkyShaderProperty40e770.h
+// blendColor, baseTexture, objectType: GUESS(low); baseTexture as in the merged SkyShaderProperty40e770.h
 // Scene objects, NiPointer, NiMatrix3, BSTriShape, BSShaderProperty, NiAlphaProperty: from the included skyrim_shared/forms/TESEffectShader_26b820.h, labelled there
-// kDegreesToRadians, kDisplayObjectBit, lateStart, lateEnd, start, end, a_object, a_culled, a_display, a_path, a_texture, a_demand, a_flag, a_kind, a_flag2, a_flag3, a_bytes, unkNN: GUESS(low)
+// kDegreesToRadians, kDisplayObjectBit, lateStart, lateEnd, start, end, a_object, a_culled, a_display, a_path, a_texture, a_demand, a_flag, a_kind, a_flag2, a_flag3, unkNN: GUESS(low)
 #pragma once
 
 #include <algorithm>
@@ -31,7 +31,6 @@
 #include <cstdint>
 
 #include "bscore/AutoMemContext.h"
-#include "bscore/MemoryManager.h"
 #include "skyrim_shared/forms/TESEffectShader_26b820.h"
 #include "skyrim_shared/sky/Sky_415b80.h"
 
@@ -54,22 +53,10 @@ static_assert(sizeof(NiColorA) == 0x10, "NiColorA size");
 class BSSkyShaderProperty : public BSShaderProperty
 {
 public:
-    // The parts of the sky that are used here.
-    enum class SkyObjectType : std::uint32_t
-    {
-        kMoon = 6,
-        kMoonShadow = 7
-    };
-
-    // Properties live on the game heap.
-    static void* operator new(std::size_t a_bytes) { return MemoryManager::Instance().Allocate(a_bytes, 0, false); }
-
-    BSSkyShaderProperty();  // callee at 0x1553390
-
     NiColorA             blendColor;   // 88
     NiPointer<NiTexture> baseTexture;  // 98
     std::uint8_t         unkA0[0x20];  // A0
-    SkyObjectType        objectType;   // C0
+    std::uint32_t        objectType;   // C0
 };
 static_assert(offsetof(BSSkyShaderProperty, blendColor) == 0x88, "BSSkyShaderProperty::blendColor offset");
 static_assert(sizeof(BSSkyShaderProperty) == 0xC8, "BSSkyShaderProperty size");

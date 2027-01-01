@@ -4,12 +4,15 @@
 // Recipe: reconstruction/recipes/o2-fpfast-root-includes.json
 // 0x411ec0 Sky::Update
 // Adapted bodies: Sky::Update, from the sibling cited in the header (CC0-1.0)
+// kSkyMemoryContext: GUESS(low); as in the merged bsmain/Main_65c0f0.h
 #include "Sky_411ec0.h"
 
 // Brings the sky up to date once per frame: the light of the room the camera is in, the weather, the wind, the moons and everything the sky draws.
 void Sky::Update(float a_delta)
 {
-    AutoMemContext context(0x5D);
+    constexpr std::uint32_t kSkyMemoryContext = 0x5D;
+
+    AutoMemContext context(kSkyMemoryContext);
     if (!g_player3230778->parentCell) {
         return;
     }
@@ -20,7 +23,7 @@ void Sky::Update(float a_delta)
     BSMultiBoundRoom* const cameraRoom = g_main3230530->GetCameraRootMultiBound();
     // The sibling also asks for the player's cell again once the room is known.
     if (cameraRoom && g_player3230778->parentCell) {
-        g_player3230778->parentCell->GetRefMultiboundMap()->GetAt(reinterpret_cast<BSMultiBoundNode*>(cameraRoom), newRoom);
+        g_player3230778->parentCell->GetRefMultiboundMap()->GetAt(cameraRoom, newRoom);
     }
 
     bool lightingReset = false;

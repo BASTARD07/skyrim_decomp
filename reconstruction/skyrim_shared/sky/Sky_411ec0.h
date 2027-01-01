@@ -11,7 +11,8 @@
 // Main, Precipitation: EXE_RTTI STANDIN; partial views, the merged views lack the functions used here
 // Atmosphere, Sun, Clouds, TES, TESObjectREFR, Actor, Character, PlayerCharacter, TESObjectCELL, TESImageSpace, ExtraDataList, BGSSaveLoadGame, Calendar, ImageSpaceManager: EXE_RTTI STANDIN; partial views, some without their bases; the merged views lack what is used here
 // Update: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// BSMultiBoundNode, BSMultiBoundRoom, TESObjectCELL: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// BSNiNode, BSMultiBoundNode, BSMultiBoundRoom: EXE_RTTI STANDIN; only the bases, no members
+// TESObjectCELL: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // ImageSpaceBaseData, HDR, Cinematic, Tint, ColorF, DepthOfField, hdr, cinematic, tint, depthOfField, eyeAdaptSpeed, bloomBlurRadius, bloomThreshold, bloomScale, receiveBloomThreshold, white, sunlightScale, skyScale, eyeAdaptStrength, saturation, brightness, contrast, amount, color, red, green, blue, strength, distance, range: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // TESImageSpace::data, parentCell, loadedData, extraList, BSExtraData, BaseExtraList, BaseExtraList::data, presence, PresenceBitfield, _extraData, _lock: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // NiTMap, NiTMapItem, next, first, second, item, hash_function, key_eq, a_key, a_lhs, a_rhs, _capacity, _data, value_type: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
@@ -46,11 +47,20 @@
 #include "skyrim_shared/refs/BSPointerHandle_194880.h"
 #include "skyrim_shared/sky/Sky_415b80.h"
 
-class BSMultiBoundNode;
-class BSMultiBoundRoom;
 class BSTransformDeltaEvent;
 class TESObjectCELL;
 class bhkCharacterMoveFinishEvent;
+
+// The classes of a room, with their bases only.
+class BSNiNode : public NiNode
+{
+};
+class BSMultiBoundNode : public BSNiNode
+{
+};
+class BSMultiBoundRoom : public BSMultiBoundNode
+{
+};
 
 struct ImageSpaceBaseData
 {

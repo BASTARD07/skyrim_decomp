@@ -184,7 +184,7 @@ public:
     static constexpr std::uint32_t kPhaseCount = 8;
 
     ~Moon() override;                                 // 00
-    void Init(NiNode* a_root) override;               // 02, compared: 0x40d930
+    void Init(NiNode* a_root) override;               // 02, callee at 0x40d930
     void Update(Sky* a_sky, float a_delta) override;  // 03, compared: 0x40e0f0
 
     // How well the moon can be seen where it stands, from 0 to 1; defined in Moon_40e0f0.h.

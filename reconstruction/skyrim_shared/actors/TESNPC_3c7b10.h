@@ -2,6 +2,7 @@
 // Code origin: adapted from the cited sibling body, corrected to the pinned image listing
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_1405bb9c0.cpp:433
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1403a0000_e_f4.cpp:25 resembles RedOf, GreenOf (:26) and BlueOf (:27) (found by the origin check after drafting; not opened; nothing was adapted from it; CC0-1.0)
 // Adapted bodies: BGSLoadGameBuffer::LoadData and ::LoadForm, BGSLoadFormBuffer::QChangeFlag and ::QFlag, TESRace::QFlag, TESNPC::GetHairColor, TESNPC::HeadRelatedData::operator new, Reserve, BSTArray::SetSize, Find and RemoveFast, from the file above (CC0-1.0); the constructor of FaceData from the merged TESNPC_3bf230.h
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1409e0000_8_o2.cpp:296 resembles Find (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1400b0000_e_f4_mbstarrayheap.cpp:180 resembles RemoveFast (not opened while drafting; nothing was adapted from it; CC0-1.0)
@@ -10,8 +11,8 @@
 // TESNPC::LoadGame, TESActorBase::LoadGame, a_buf, Skills, values, offsets, health, magicka, stamina, farawayModelDistance, playerSkills, npcClass, headRelatedData, originalRace, height, weight, defaultOutfit, sleepOutfit, headParts, numHeadParts, bodyTintColor, faceData, race, HeadRelatedData, hairColor, faceDetails, FaceData, morphs, parts, red, green, blue, alpha: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // BGSLoadGameBuffer, BGSLoadFormData, BGSLoadFormBuffer, MenuOpenCloseEvent: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); bases, order and sizes only
 // buffer, bufferPosition, formID, size, uncompressedSize, form, changeFlags, oldChangeFlags, flags, LoadDataEndian, ACTOR_BASE_DATA, ACTOR_BASE_DATA::Flag, actorBaseFlags, kFemale, actorData, IsFemale, BGSListForm, PerkRankData, perks, perkCount, aiData, aiPackages, spectatorOverRidePackList, observeCorpseOverRidePackList, guardWarnOverRidePackList, enterCombatOverRidePackList, BGSLoadGameBuffer::unk1C, ::unk20: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// heap, bufferSize: GUESS(low); as in BGSSaveLoadManager_6227f0.h
-// DecalData, decalData: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the texture set has the form of TESObjectREFR_2e40c0.h
+// heap, bufferSize: GUESS(low)
+// DecalData, decalData: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // BGSColorForm, BGSTextureSet, BGSHeadPart, BGSOutfit, TESClass: STANDIN EXE_RTTI; empty views, only the class is needed for the cast; the bases after the first are left out
 // TESNPC, TESActorBase, TESActorBaseData, TESSpellList, TESAIForm, BGSSkinForm, BGSAttackDataForm, BGSPerkRankArray, TESRaceForm, BGSOverridePackCollection, TESRace, BGSBipedObjectForm: STANDIN EXE_RTTI; partial views with their full base lists
 // attackDataMap, BGSAttackDataMap, TESActorBaseData::SetActorBaseFlag: CRASHLOGGER_PDB(59818@2026.10.24)
@@ -22,7 +23,7 @@
 // The parameter of SetAttackData has the type of the member it replaces; the merged BGSAttackDataForm_1d1d50.cpp calls that type AttackData
 // BGSAttackDataForm::SetAttackData, TESNPC::Function3c5850, TESNPC::Function3c8e10, TESNPC::Function3c14a0, TESActorBase::Function3b06b0, ResetFlag, kResetHead, kResetAll: GUESS(low); as in merged TESNPC_3c8410.h
 // kNPCSkillsBit, kClassBit, kFaceBit, kDefaultOutfitBit, kSleepOutfitBit, kGenderBit, kRaceBit, kOverlayHeadPartListBit, kOverrideHeadPartListBit: GUESS(low); named as the masks of TESNPC::ChangeFlags and of the race flags in the community headers, here as bit numbers
-// ChangeBit, RaceBit, raceFlags, TESNPC::Color, SavedSkills, HeadPartArray, kNumMorphs, kNumParts, kDefaultMorph, kDefaultPart, g_defaultFaceData209c9d0, every other unk field, parameter and local: GUESS(low)
+// RedOf, GreenOf, BlueOf, kResetBit, ChangeBit, RaceBit, raceFlags, TESNPC::Color, SavedSkills, HeadPartArray, kNumMorphs, kNumParts, kDefaultMorph, kDefaultPart, g_defaultFaceData209c9d0, every other unk field, parameter and local: GUESS(low)
 #pragma once
 
 #include <cfloat>
@@ -78,6 +79,12 @@ T* LookupFormByID(std::uint32_t a_formID)
     return dynamic_cast<T*>(LookupFormByID(a_formID));
 }
 
+// The parts of a color that is packed into one number, red in the lowest byte.
+inline std::uint8_t RedOf(std::uint32_t a_color) { return static_cast<std::uint8_t>(a_color); }
+inline std::uint8_t GreenOf(std::uint32_t a_color) { return static_cast<std::uint8_t>(static_cast<std::uint16_t>(a_color) >> 8); }
+inline std::uint8_t BlueOf(std::uint32_t a_color) { return static_cast<std::uint8_t>(a_color >> 16); }
+
+// Arrays take their storage from the engine's allocator.
 inline void* operator new[](std::size_t a_size) { return MemoryManager::Instance().Allocate(a_size, 0, false); }
 
 class BGSLoadGameBuffer
@@ -136,6 +143,8 @@ public:
     bool QChangeFlag(std::uint32_t a_bit) const { return (changeFlags >> a_bit) & 1; }
     // Whether the record of the form has a bit set.
     bool QFlag(std::uint32_t a_bit) const { return (flags >> a_bit) & 1; }
+
+    static constexpr std::uint32_t kResetBit = 3;  // guess: the actor starts afresh
 };
 static_assert(sizeof(BGSLoadFormBuffer) == 0x50, "BGSLoadFormBuffer size");
 
@@ -321,6 +330,7 @@ public:
     {
         HeadRelatedData() : hairColor(nullptr), faceDetails(nullptr) {}
 
+        // Takes its storage from the engine's allocator.
         static void* operator new(std::size_t a_size) { return MemoryManager::Instance().Allocate(a_size, 0, false); }
 
         BGSColorForm*  hairColor;    // 00
@@ -344,6 +354,7 @@ public:
             std::memset(parts, 0xFF, sizeof(parts));
         }
 
+        // Takes its storage from the engine's allocator.
         static void* operator new(std::size_t a_size) { return MemoryManager::Instance().Allocate(a_size, 0, false); }
 
         float        morphs[kNumMorphs];  // 00
@@ -394,6 +405,7 @@ public:
     void Function3c5850();                                            // callee at 0x3c5850
     void Function3c8e10(std::uint32_t a_unk1, std::uint32_t a_unk2);  // callee at 0x3c8e10
 
+    // The color of the hair, or null when the head has no data of its own.
     BGSColorForm* GetHairColor() const { return headRelatedData ? headRelatedData->hairColor : nullptr; }
 
     Skills           playerSkills;     // 190
@@ -459,8 +471,8 @@ inline bool BSTArray<BGSHeadPart*, BSScrapArrayAllocator>::SetSize(std::uint32_t
 template <class T>
 std::uint32_t Find(const BSScrapArray<T>& a_array, const T& a_item)
 {
-    std::uint32_t found = HeadPartArray::kNotFound;
-    for (std::uint32_t i = 0; i < a_array._size && found == HeadPartArray::kNotFound; ++i) {
+    std::uint32_t found = BSScrapArray<T>::kNotFound;
+    for (std::uint32_t i = 0; i < a_array._size && found == BSScrapArray<T>::kNotFound; ++i) {
         if (a_array[i] == a_item) {
             found = i;
         }

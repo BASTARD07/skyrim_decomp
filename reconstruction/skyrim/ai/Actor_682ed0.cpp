@@ -24,6 +24,7 @@ void Actor::AttackAlarm(Actor* a_attacker, bool a_minor, std::int32_t a_aggressi
     if (Function6c8d10() && a_attacker && a_attacker->Function6c8d10()) {
         return;
     }
+    // NOTE: original: the line above allows for no attacker at all, the lines from here on do not.
     if (a_attacker->IsGuard()) {
         return;
     }

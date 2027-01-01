@@ -6,7 +6,7 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_140fcf230.cpp:185
 // Adapted bodies: Projectile::TestProjectileInTriggerZone, from the cited file (CC0-1.0).
 // projectile, result, world, lo, hi, aabb, lock, i: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
-// broadPhase, physicsWorld, pairs, extent, collidable, body, filter: GUESS(low)
+// broadPhase, pairs, extent, collidable, body, filter: GUESS(low)
 #include "Projectile_7fcab0.h"
 
 // Whether the box around the projectile touches a trigger.
@@ -19,9 +19,8 @@ bool Projectile::TestProjectileInTriggerZone()
         if (!world) {
             return false;
         }
-        WorldReadLock              lock(world);
-        hkpWorld* const            physicsWorld = world->GetWorld1();
-        const hkpBroadPhase* const broadPhase = physicsWorld ? physicsWorld->broadPhase : nullptr;
+        WorldLock                  lock(world, WorldLockMode::kRead);
+        const hkpBroadPhase* const broadPhase = world->GetBroadPhase();
         const NiPoint3             extent = g_extent20ced78;
         const NiPoint3             lo = data.location - extent;
         const NiPoint3             hi = data.location + extent;

@@ -22,6 +22,7 @@ bool MenuTopicManager::BeginDialogueWithPlayer(TESObjectREFR* a_speaker, bool a_
         if (lastActor != actor) {
             TESTopicInfo* const topicInfo = g_menuTopicManager31df408->lastTopicInfo;
             if (topicInfo) {
+                // NOTE: original: no test that the last speaker is an actor.
                 topicInfo->Function3f2bb0(TOPIC_INFO_RESULT_SCRIPT_END, ObjectRefHandle(lastActor->Function687400().handle), true);
                 g_menuTopicManager31df408->lastTopicInfo = nullptr;
             }
@@ -66,6 +67,7 @@ bool MenuTopicManager::BeginDialogueWithPlayer(TESObjectREFR* a_speaker, bool a_
     }
 
     if (started) {
+        // NOTE: original: the speaker is used without the test that is made above.
         SendUIMessage::ShowDialogueMenu(a_speaker->GetDisplayFullName());
         menuOpen = true;
         if (lastSelectedDialogue) {

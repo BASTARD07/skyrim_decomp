@@ -153,9 +153,8 @@ bool Explosion::CheckInit3D()
             ActorCause* const cause = GetActorCause();
             const ActorPtr    causeActor(ActorHandle(cause ? cause->actor.handle : g_invalidHandle219e55c));
             if (causeActor && causeActor->currentProcess) {
-                const ObjectRefHandle handle = explodedRef;
-                const ObjectRefPtr    exploded(handle);
-                AIProcess* const      process = causeActor->currentProcess;
+                const ObjectRefPtr exploded(GetExplodedRef());
+                AIProcess* const   process = causeActor->currentProcess;
                 process->SetActorsDetectionEvent(causeActor, data.location, GetBaseExplosion()->GetSoundLevelValue(), exploded);
             }
 

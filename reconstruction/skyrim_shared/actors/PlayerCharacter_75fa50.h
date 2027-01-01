@@ -21,7 +21,7 @@
 // PlayerCharacter::Function75fa50, Function75c770, Function679b50, Function6fec30, Function728ec0, UpdateSunGaze, UpdateBeingChased, GetDefaultObject154440: GUESS(low)
 // g_player3230778, g_combatManager3254a78, g_menuTopicManager31df408, g_processLists219e570, g_tes32303b8, g_flag3244a94, g_skipFlag32303b3, g_flag32303b2, g_secondsSinceLastFrame3275608: GUESS(low); as in the merged units that read them
 // g_lowHealthModifier3244a98, g_lowHealthTimer20b7164, g_chaseInterval20a8fd0, g_sortInterval20a0728, g_heartbeatSlow20a86b8, g_heartbeatFast20a86d0, g_lowHealthStrongest20b7688, g_lowHealthWeakest20b7670: GUESS(low)
-// g_lowHealthInterval20b7658, g_sunGazeDot20b76e8, g_sunGazeDelay20b76d0, unk, a_time, a_value, a_modifier, a_handles, a_index, a_out, a_point: GUESS(low)
+// g_lowHealthInterval20b7658, g_sunGazeDot20b76e8, g_sunGazeDelay20b76d0, unk, a_time, a_value, a_modifier, a_handles, a_processLists, a_index, a_out, a_point: GUESS(low)
 // length, inverse, direction, rotation, dot, player, attackers, attacker, health, hasRange, slope, strength, ratio, i: GUESS(low)
 // Character, SkyObject: EXE_RTTI STANDIN; partial views, with the bases that the run-time type information gives
 // BSAnimationGraphEvent, BSTransformDeltaEvent, LOADED_REF_DATA, NiNode, bhkCharacterMoveFinishEvent, data, loadedData, root: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)

@@ -3,8 +3,7 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Adapted bodies: BGSSaveLoadManager::Function623080 after BGSSaveLoadManager_623080.cpp, BGSSaveLoadManager::Function624de0 after BGSSaveLoadManager_624de0.cpp, BGSSaveLoadManager::sub_140589070 after BGSSaveLoadManager_624ec0.cpp (all merged units of this project, MIT)
 // RequestType, kFillList, kLoadEntry, kLoadFile, kLoadLast, kQuickLoad, kLoadReader, kAutoSave, kSave80, kQuickSave, kSave800, kSaveLoadContext, kWaitRuns, kLastStep: GUESS(low)
-// The merged BGSSaveLoadManager_623080.cpp returns early where Function623080 here keeps the answer; the steps are the same
-// fileName, isEmpty, path, request, hasName, name, memoryContext, canShow, doneKinds, waiting, flags, kind, sky, load, file: GUESS(low)
+// fileName, path, request, hasName, name, memoryContext, canShow, doneKinds, waiting, flags, kind, sky, load, file: GUESS(low)
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
 // 0x625b90 BGSSaveLoadManager::Function625b90
 #include "BGSSaveLoadManager_625b90.h"
@@ -38,8 +37,7 @@ inline bool BGSSaveLoadManager::Function623080()
 {
     // NOTE: original has no check that an entry was found.
     const char* fileName = Function629e70(currentPlayerID)->lastQuicksave._data;
-    const bool  isEmpty = !fileName || !*fileName;
-    if (!isEmpty) {
+    if (!IsEmpty(fileName)) {
         SendEvent(BGSSaveLoadManagerEvent{ kEventType2, false });
 
         char path[kPathSize];
@@ -50,8 +48,9 @@ inline bool BGSSaveLoadManager::Function623080()
         request.Function159b440(true);
         request.Function159b420(0);
         GetSaveDataSystemUtility()->Unk_17(path, &request);
+        return true;
     }
-    return !isEmpty;
+    return false;
 }
 
 // guess: opens the last-named save file; false when no file name is stored.
@@ -105,7 +104,7 @@ void BGSSaveLoadManager::Function625b90()
 {
     AutoMemContext memoryContext(kSaveLoadContext);
 
-    if (g_flag19e5f6) {
+    if (g_flag219e5f6) {
         g_delay3230008 = kWaitRuns;
         return;
     }

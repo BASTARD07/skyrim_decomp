@@ -15,7 +15,7 @@
 // HasFlag, BSRandom, Generator, Float: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); as in the merged units named above
 // NiRTTILink, NiRTTILink::name, NiRTTILink::parent, NiRTTI_bhkRigidBody3337678, IsKindOf, a_object, a_type, rtti: GUESS(low) STANDIN; as in the merged bshavok/NiAVObject_1054aa0.h, which cannot be included because its NiAVObject lacks GetCollisionObject
 // HandleEntry, HandleEntry::flags, HandleEntry::unk04, HandleEntry::ptr, g_handleTable21a4280, BSPointerHandle::handle, BSPointerHandleLookup, Lookup, BSPointerHandleSmartPointer, kIndexMask, kAgeMask, kInUseBit, kIndexShift, handle, index, age, entry, a_out: GUESS(low) STANDIN; as in the merged skyrim_shared/refs/BSPointerHandleLookup.h, which cannot be included because it defines a second NiPointer
-// IsBodyPart, kShieldPart, GetShapeHolder, GetMaterial, AsActor, AsRigidBody, a_filter, a_part, a_body, shape, GetGenerator, GetRandomNumber, kGeneratorValues, kStep, a_min, a_max, auiMax, values, position, seeded, kShieldHit, HandleSpellImpact, Function5cab50, Function7f70a0, Function7fe1a0, sub_140632180, a_hitSpell, a_perkUser, a_weaponForm, kArrowsStickBit, GuardGlobal_323042c, ObjectRefHandle, ObjectRefPtr, Unk<slot>, unk<offset> and the other parameters: GUESS(low)
+// IsBodyPart, kShieldPart, GetShapeHolder, GetMaterial, AsActor, AsRigidBody, a_filter, a_part, a_body, shape, GetShooter, GetGenerator, GetRandomNumber, kGeneratorValues, kStep, a_min, a_max, auiMax, values, position, seeded, kShieldHit, HandleSpellImpact, Function5cab50, Function7f70a0, Function7fe1a0, sub_140632180, a_hitSpell, a_perkUser, a_weaponForm, kArrowsStickBit, GuardGlobal_323042c, ObjectRefHandle, ObjectRefPtr, Unk<slot>, unk<offset> and the other parameters: GUESS(low)
 // bhkRigidBody and its bases, GetCollidable, GetCollisionFilter, CFilter, hkpShape, hkpLinkedCollidable, bhkShape, NiObject, NiPointer, BSHandleRefObject, TESForm, FormType, ActorCharacter, BSTEventSink, IAnimationGraphManagerHolder, BSAnimationGraphEvent, ExtraDataList: from the included headers, labelled there
 // BSTransformDeltaEvent, bhkCharacterMoveFinishEvent: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // ActorState, ActorValueOwner, IPostAnimationChannelUpdateFunctor, MagicTarget: from the included headers, labelled there
@@ -443,6 +443,9 @@ public:
 
     // guess: gives the item whose effects the projectile brings, or takes it away.
     void Function7fe1a0(MagicItem* a_spell);  // callee at 0x7fe1a0
+
+    // Who fired the projectile.
+    ObjectRefHandle GetShooter() const { return shooter; }
 
     // guess: lets the shooter's caster apply the item that the projectile brings.
     void HandleSpellImpact(TESObjectREFR* a_target, const NiPoint3& a_position, float a_arg3, float a_arg4);  // callee at 0x8010c0

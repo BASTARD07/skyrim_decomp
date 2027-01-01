@@ -6,7 +6,7 @@
 // SetCameraRoot, a_root, Update, SetState, a_state, rotationInput, translationInput, zoomInput, cameraRoot, currentState, enabled: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // PlayerCharacter: EXE_RTTI STANDIN; a partial view
 // Get3D1, a_firstPerson: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// SetTargetState, a_target, a_blendSeconds, blendSeconds, unk7C, Transition::unk80, playerWasHidden, IsInInteriorOrOutsideWorld: GUESS(low); as in the merged units of these functions
+// SetTargetState, a_target, a_blendTime, blendTime, unk7C, Transition::unk80, playerWasHidden, IsInInteriorOrOutsideWorld: GUESS(low); as in the merged units of these functions
 // MakeXRotation: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0)
 // MapCameraStates::World::Function998060, a_matrix, a_angle, sine, cosine, a_position, position, worldStateIndex, kDegreesToRadians, kMillisecondsPerSecond, g_player3230778, g_fMapTransitionSpeed20bc370: GUESS(low)
 // _refCount: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
@@ -192,7 +192,7 @@ class TransitionState : public TESCameraState
 {
 public:
     // Aims the blend at another state.
-    void SetTargetState(const BSTSmartPointer<TESCameraState>& a_target, float a_blendSeconds);  // callee at 0x5590f0
+    void SetTargetState(const BSTSmartPointer<TESCameraState>& a_target, float a_blendTime);  // callee at 0x5590f0
 
     NiQuaternion                    startRotation;     // 20
     NiQuaternion                    endRotation;       // 30
@@ -223,7 +223,7 @@ namespace MapCameraStates
     class Transition : public TransitionState
     {
     public:
-        float         blendSeconds;  // 78
+        float         blendTime;     // 78
         bool          unk7C;         // 7C
         std::uint32_t unk80;         // 80
     };

@@ -2,8 +2,9 @@
 // Code origin: declarations as labelled below.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // SPDX-License-Identifier: GPL-3.0-or-later (powerof3/CommonLibSSE declarations; full text: licenses/CommonLibSSE-GPL-3.0.txt)
-// Adapted bodies: TESHitEvent's constructor and ScriptEventSourceHolder::SendHitEvent from the merged skyrim_shared/actors/Actor_6cd850.h; ImpactSoundData's and HazardSpawnData's constructors and Projectile::GetImpactDataSet from momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140fd0000_5_f2.cpp (CC0-1.0)
+// Adapted bodies: TESHitEvent's constructor and ScriptEventSourceHolder::SendHitEvent from the merged skyrim_shared/actors/Actor_6cd850.h; ImpactSoundData's and HazardSpawnData's constructors and Projectile::GetImpactDataSet from momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140fd0000_5_f2.cpp, BGSImpactData::CalculateOrientationVector from its src/f4staging/f4blk_1404a0000_c_o2.cpp (CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140fd0000_5_f2.cpp:327 (ImpactSoundData), :348 (HazardSpawnData), :449 (Projectile::GetImpactDataSet), read before drafting; CC0-1.0
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1404a0000_c_o2.cpp:209 (BGSImpactData::CalculateOrientationVector), read before drafting; CC0-1.0
 // Similar short helper: powerof3/CommonLibSSE@654e55f src/RE/N/NiPoint3.cpp:147 resembles operator- (found by the origin check after drafting; not opened; nothing was adapted from it; GPL-3.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1408d0000_a_f2_mnipoint3.cpp:20 resembles operator- (found by the origin check after drafting; not opened; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e src/gamebryo2.2/corelibs/nicollision/nicapsulebv.cpp:137 resembles operator* (found by the origin check after drafting; not opened; nothing was adapted from it; CC0-1.0)
@@ -16,7 +17,7 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140fb0000_9_o2.cpp:1782 resembles Projectile::IsFlagSet (found by the origin check after drafting; not opened; nothing was adapted from it; CC0-1.0)
 // RULE-EXCEPTION: R1, partial views of BGSImpactData, BGSImpactManager, HazardSpawnData and TESHitEvent; the merged headers that have them bring other classes for the same names.
 // Projectile, TESObjectREFR, Actor, AIProcess, BGSImpactData, BGSImpactDataSet, BGSImpactManager, BGSMaterialType, MagicItem, EffectSetting, TESObjectWEAP, NiCamera, ActorCause, Hazard, Main, BSTempEffectParticle: STANDIN EXE_RTTI; partial views
-// SpawnCollisionEffects, apCollidee, arContactPoint, arContactNormal, aeMaterial, abRotateToProjectileDirection, ApplyDecals, abPermanent, apImpactData, apDecalGroup, abForceAdd, GetImpactDataSet, ImpactSoundDebugData, ORIENT_SURFACE_NORMAL, ORIENT_PROJ_VECTOR, ORIENT_PROJ_REFLECT: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
+// CalculateOrientationVector, aeOrientation, arProjectileMovement, arSurfaceNormal, arOrientationVec, SpawnCollisionEffects, apCollidee, arContactPoint, arContactNormal, aeMaterial, abRotateToProjectileDirection, ApplyDecals, abPermanent, apImpactData, apDecalGroup, abForceAdd, GetImpactDataSet, ImpactSoundDebugData, ORIENT_SURFACE_NORMAL, ORIENT_PROJ_VECTOR, ORIENT_PROJ_REFLECT: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // IMPACT_DATA_DATA, ORIENTATION, effectDuration, orient, decalTextureSet, decalTextureSet2, sound1, sound2, hazard, GetModel, GetCastingType, GetActorCause, WorldRootCamera, kConcentration, impactDataSet, currentProcess, velocity, linearVelocity, shooter, desiredTarget, explosion, spell, avEffect, power, weaponSource, ammoSource, flags, kIsDual, parentCell, loadedData, extraList, refScale, modelState, preDestroyed, formType, formID, objectReference: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // ProcessEvent, a_event, a_eventSource, TESHitEvent, target, cause, source, projectile, ScriptEventSourceHolder, impactData, position, objectToFollow, playSound1, playSound2, actor: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // SetActorsDetectionEvent, a_actor, a_location, a_soundLevel, a_ref, GetHandle: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
@@ -26,7 +27,7 @@
 // Function31def0, GetImpactData, Function14b780, UnitizeVector2b6540, GetMatrixAlongfddf10, SpawnTurned4ae870, SpawnParticle_4aeaf0, SetFromSpell7ecf20, powerAttack, sneakAttack, bashAttack, hitBlocked, GetScriptEventSourceHolder, hitSource, SendEvent6d1330, SendHitEvent, event: GUESS(low); names of the merged units
 // g_invalidHandle219e55c, g_playerHandle3230774, GuardGlobal_323042c, g_secondsSinceLastFrame3275608, g_impactManager31dfd70, g_zeroPoint331c458: GUESS(low); names of the merged units
 // g_fGunParticleCameraDistance20a5fe8, g_fHitEffectThresholdSevere20b6a28, g_fHitEffectThresholdMod20b6a40: GUESS(low); after the setting names stored in the executable
-// lifetime, hostile, GetShooter, IsFlagSet, SetFlag, Flag, kEffectsSpawned, AsActor, Dot, Length, operator-, operator*, unk*, Slot*, every other parameter and local: GUESS(low)
+// lifetime, hostile, back, normal, GetShooter, IsFlagSet, SetFlag, Flag, kEffectsSpawned, AsActor, Dot, Length, operator-, operator*, unk*, Slot*, every other parameter and local: GUESS(low)
 // BSTransformDeltaEvent, bhkCharacterMoveFinishEvent: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // BGSCollisionSoundEvent, BGSCombatImpactEvent, BGSFootstepEvent: EXE_RTTI; only named
 // ActorState, ActorValueOwner, BSTSingletonSDM, BSTSingletonSDMOpStaticBuffer, IPostAnimationChannelUpdateFunctor, MagicTarget: EXE_RTTI; from the included headers
@@ -128,6 +129,34 @@ class BGSImpactData : public TESForm, public TESModel
 {
 public:
     std::int32_t Function31def0();  // callee at 0x31def0; how loud the impact is for those who listen
+
+    // The direction, of length one, in which the effect of the impact points; any other orientation counts as the surface normal.
+    static void CalculateOrientationVector(IMPACT_DATA_DATA::ORIENTATION aeOrientation, const NiPoint3& arProjectileMovement, const NiPoint3& arSurfaceNormal, NiPoint3& arOrientationVec)
+    {
+        switch (aeOrientation) {
+        case IMPACT_DATA_DATA::ORIENT_SURFACE_NORMAL:
+            arOrientationVec = arSurfaceNormal;
+            UnitizeVector2b6540(arOrientationVec);
+            break;
+        case IMPACT_DATA_DATA::ORIENT_PROJ_VECTOR:
+            arOrientationVec = -arProjectileMovement;
+            UnitizeVector2b6540(arOrientationVec);
+            break;
+        case IMPACT_DATA_DATA::ORIENT_PROJ_REFLECT:
+            {
+                NiPoint3 back = -arProjectileMovement;
+                UnitizeVector2b6540(back);
+                NiPoint3 normal = arSurfaceNormal;
+                UnitizeVector2b6540(normal);
+                arOrientationVec = normal * (Dot(normal, back) * 2.0f) - back;
+                break;
+            }
+        default:
+            arOrientationVec = arSurfaceNormal;
+            UnitizeVector2b6540(arOrientationVec);
+            break;
+        }
+    }
 
     IMPACT_DATA_DATA        data;              // 48
     BGSTextureSet*          decalTextureSet;   // 60

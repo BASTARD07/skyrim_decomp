@@ -2,10 +2,10 @@
 // Code origin: original reconstruction from the pinned image listing; names as labelled below.
 // SPDX-License-Identifier: CC0-1.0
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_142500000_4_f4.cpp:144 (Update; names)
-// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_142540000_1_f2_mnipoint3a-nipoint3copy-nipoint3math-nipoint3ops-nipoint3.cpp:104 (WeightedModifier::Set and the constructor of MovementVector; names)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_142540000_1_f2_mnipoint3a-nipoint3copy-nipoint3math-nipoint3ops-nipoint3.cpp:104 (the constructors of WeightedModifier and MovementVector; names)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_142500000_3_f2.cpp:470 (ICheckEndReachedFunctor; names)
 // PathFollowerStateFollowPathToParameter, IPathFollowerState, ICheckEndReachedFunctor: EXE_RTTI STANDIN; partial views; the merged PathFollowerStateFollowPathToParameter_1246500.h has neither the members nor this function and is built on another smart pointer
-// Update, IsEndReached, MovementTweenerAgentOutputData, Set, ComputeCurrentMovementDirection, ComputeDistanceBetweenParameters: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
+// Update, IsEndReached, MovementTweenerAgentOutputData, ComputeCurrentMovementDirection, ComputeDistanceBetweenParameters: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // PathFollowerStateUpdateData, CurrentLocation, CurrentEuler, spRequest, spPath, rMovementState, pRegisterInterface, rCurrentPointOnPath, fCurrentParameter, fTimeDelta: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); as in the merged PathFollowerStateFollowPathToParameter_1246500.h
 // IMovementParameters: EXE_RTTI STANDIN; partial view
 // IMovementState, IMovementControllerRegisterInterface: EXE_RTTI; declared only
@@ -14,7 +14,7 @@
 // weight, value, eulerAngles, speed, movement, angles, parameters, spheres, polygons: GUESS(low); as in the merged bscore/BSScrapArray_1226870.h
 // BSNavmeshInfo, BSPathingLocation, location, navMeshInfo, navMeshInfoArray, pathingCell, triangle, flags, clientData, BSPathingGoal, targetPoint, targetAngleTolerance, zDelta, goalRadius, normalizeSpeedAtGoal, BSPathingRequest, goal, spDefaultParameters, BSPathingNode, BSPathingSolution, CurrentPathingNodes: STANDIN CRASHLOGGER_PDB(59818@2026.10.24); partial views, as in the merged Pathing_4d8700.h, which is built on another smart pointer
 // UPDATE_RESULT, kGoesOn, kFinished, distanceToEnd, speedAtEnd, hasEnd, endIsGoal, endSpeed, endParameter, endCheck, kEndMask, kLastNodeIsEnd, EndsAtLastNode, kAngleWeight, T, Slot02, Slot03, g_noPoint20ced88: GUESS(low)
-// a_startParameter, a_goalParameter, a_update, a_return, a_output, a_direction, a_speed, a_value, a_weight, anyAngles, distance, result: GUESS(low)
+// a_startParameter, a_goalParameter, a_update, a_return, a_output, a_direction, a_speed, a_value, a_weight, distance, result: GUESS(low)
 // unk04, unk08, unk0C, unk10, unk2C, unk30, unk4C, unk98: GUESS(low); named by offset
 // BSTArray, QSize, size, BSTSmartPointer, BSIntrusiveRefCounted, NiPoint3: from the included headers, labelled there
 // Location: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); as in the merged MovementAgentPathFollowerStandard_11d0ee0.h
@@ -26,8 +26,9 @@
 #include <cstdint>
 
 #include "../../bscore/BSTArray_3ac6e0.h"
-#include "../../bscore/BSTSmartPointer_6c5220.h"
+#include "../../bscore/BSTSmartPointer_194880.h"
 #include "../../gamebryo/nimain/NiPoint3_2dfa60.h"
+#include "../../generated/crashlogger_pdb/types/BSIntrusiveRefCounted.h"
 
 class BSNavmeshInfo;
 class BSPathingCell;
@@ -156,11 +157,10 @@ static_assert(sizeof(MovementVector) == 0x10, "MovementVector size");
 template <class T>
 struct WeightedModifier
 {
-    void Set(const T& a_value, float a_weight)
-    {
-        weight = a_weight;
-        value = a_value;
-    }
+    WeightedModifier(const T& a_value, float a_weight) :
+        weight(a_weight),
+        value(a_value)
+    {}
 
     float weight;  // 00
     T     value;

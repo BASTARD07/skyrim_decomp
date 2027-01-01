@@ -1,13 +1,15 @@
 // Source exposure: mixed (community declarations; CrashLogger PDB names; run-time type information; the public Fallout 4 sibling, named by the origin check only; merged units of this project; the pinned image listing).
 // Code origin: written from the pinned image listing; the message queue, its lock and the load functions follow the merged units named below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// Adapted bodies: BSTCommonMessageQueue::TryLock and Unlock after the merged bsscript/BSTCommonLLMessageQueue_9ec440.h (this project, MIT); SaveFileReader6149f0::GetText and BGSSaveLoadManager::GetText after the merged BGSSaveLoadManager_624ec0.h and BGSSaveLoadManager_624de0.h (this project, MIT)
+// Adapted bodies: BSTCommonMessageQueue::TryLock and Unlock after the merged bsscript/BSTCommonLLMessageQueue_9ec440.h (this project, MIT); SaveFileReader6149f0::GetText and BGSSaveLoadManager::GetText after the merged BGSSaveLoadManager_624ec0.h and BGSSaveLoadManager_624de0.h; IsEmpty after the merged skyrim/interface/FreeFunction_90e190.h (this project)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140d50000_1_o2.cpp:943 resembles BSTCommonMessageQueue::Push (not opened while drafting; nothing was adapted from it; CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140390000_e_f4.cpp:256 resembles IsEmpty (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_142750000_a_f4.cpp:195 resembles BSTCommonMessageQueue::TryLock (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // BGSSaveLoadManager, BGSSaveLoadManager::~BGSSaveLoadManager, BGSSaveLoadManager::ProcessEvent, a_event, a_eventSource, Save_Impl, a_outputStats, a_fileName, BGSSaveLoadManager::currentPlayerID, BGSSaveLoadManager::unk250, unk258, unk260, unk262, unk370: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // BSTCommonMessageQueue::BSTCommonMessageQueue, BSTCommonStaticMessageQueue::BSTCommonStaticMessageQueue: GUESS(low)
 // BSTMessageQueue, BSTCommonMessageQueue, BSTCommonStaticMessageQueue, Push, TryPush, Pop, TryPop, PushInternal, PopInternal, a_obj, lock, queueBuffer, numEntries, pushIdx, popIdx: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); declared again because the merged BGSSaveLoadManager.h has the queue without bodies
 // BSFixedString, BSFixedString::_data, InterfaceStrings, mistMenu, kinectMenu, UIMessageQueue, AddMessage, a_menuName, a_type, a_data, IUIMessageData, UI_MESSAGE_TYPE, kUpdate, Main, TES, TES::sky, BGSSaveLoadFileEntry: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views; the two menu names stand where the merged skyrim/interface/InterfaceStrings_660a60.h has them in this build
+// IsEmpty: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); as in the merged skyrim/interface/FreeFunction_90e190.h
 // UI, IsMenuOpen: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // BGSSaveLoadManager::sub_140589070, SaveEntry, characterID, isModded, lastFileName, lastFileNameLength, lastQuicksave, unk24C: CRASHLOGGER_PDB(59818@2026.10.24)
 // bgs, saveload, Request, LoadRequest: EXE_RTTI
@@ -17,10 +19,10 @@
 // Sky: from the included Sky_415b80.h, labelled there
 // CharacterRequest, EntryRequest, LoadRequest::file, LoadRequest::id, LoadRequest::active, LoadRequest::urgent, CharacterRequest::key, EntryRequest::entry, a_entry: GUESS(low); as in the merged SaveThread_62a300.h and BGSSaveLoadManager_626380.h
 // CharacterKey, Function629e70, Function6236e0, Function623080, Function624de0, Function627de0, Function627b20, Function614660, Function65c460, Function665fc0, Function665f80, Functioncdd6d0, a_key, a_character, a_manager, a_ptr, SaveFileReader6149f0, textBB0, GetText, SaveCategory, kUnk1, kAutoSave, kQuickSave, kUnk5, a_category, kPathSize, kEventType2, g_emptyText1b58020, g_flag20b5500, unk261: GUESS(low); as in merged units
-// Request::flags, Request::delay, kKindMask, kOncePerRun, kWaitsForScreen, CountDown, GetFile, GetID, IsActive, IsUrgent, TryLock, Lock, Unlock, locked, pushed, popped, RequestPointer, RequestQueue, a_file, a_id, a_active, a_urgent, a_flags: GUESS(low)
+// Request::flags, Request::delay, kKindMask, kOncePerRun, kWaitsForScreen, CountDown, GetFile, GetID, IsActive, IsUrgent, a_string, TryLock, Lock, Unlock, locked, pushed, popped, RequestPointer, RequestQueue, a_file, a_id, a_active, a_urgent, a_flags: GUESS(low)
 // BGSSaveLoadManager::Function625b90, unk00, unk000, unk08, unk070, unk0D8, unk180: GUESS(low)
 // SaveCategory: the kinds are a signed type here, as the parameter of Save_Impl in CommonLibSSE-NG is; the merged BGSSaveLoadManager_622390.h has them unsigned
-// g_flag19e5f6, g_delay3230008, g_quicksaveStep323000c, g_step323000d, g_quickloadStep323000e, g_flag20b54e8, g_unk_3230524, g_ui219e5c0, g_uiMessageQueue21a05c0, g_interfaceStrings21a05c8, g_main3230530, g_tes32303b8: GUESS(low)
+// g_flag219e5f6, g_delay3230008, g_quicksaveStep323000c, g_step323000d, g_quickloadStep323000e, g_flag20b54e8, g_unk_3230524, g_ui219e5c0, g_uiMessageQueue21a05c0, g_interfaceStrings21a05c8, g_main3230530, g_tes32303b8: GUESS(low)
 // _mm_mfence, _InterlockedCompareExchange: OBSERVED; compiler intrinsics
 #pragma once
 
@@ -44,6 +46,12 @@ class BSFixedString
 public:
     const char* _data;  // 00
 };
+
+// True for a missing or empty text.
+inline bool IsEmpty(const char* a_string)
+{
+    return !a_string || !*a_string;
+}
 
 // The names of the menus. Partial view.
 class InterfaceStrings
@@ -346,7 +354,7 @@ static_assert(offsetof(BGSSaveLoadManager, unk258) == 0x258, "BGSSaveLoadManager
 static_assert(offsetof(BGSSaveLoadManager, unk261) == 0x261, "BGSSaveLoadManager::unk261 offset");
 static_assert(sizeof(BGSSaveLoadManager) == 0x418, "BGSSaveLoadManager size");
 
-extern bool              g_flag19e5f6;                          // rva: 0x219e5f6
+extern bool              g_flag219e5f6;                         // rva: 0x219e5f6
 extern std::int32_t      g_delay3230008;                        // rva: 0x3230008
 extern std::uint8_t      g_quicksaveStep323000c;                // rva: 0x323000c
 extern std::uint8_t      g_step323000d;                         // rva: 0x323000d

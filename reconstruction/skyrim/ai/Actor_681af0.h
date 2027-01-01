@@ -276,7 +276,6 @@ public:
     void ClearPath();  // callee at 0x790790
 };
 
-// A person or creature in the world. Partial view.
 // The values of an actor, such as its skills. Partial view: the slots after the destructor are left out.
 class ActorValueOwner
 {
@@ -298,6 +297,7 @@ public:
 };
 static_assert(sizeof(ActorState) == 0x10, "ActorState size");
 
+// A person or creature in the world. Partial view.
 class Actor :
     public TESObjectREFR,                              // 000
     public MagicTarget,                                // 0A0

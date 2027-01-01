@@ -5,7 +5,7 @@
 // Recipe: reconstruction/recipes/o2-fpfast-root-includes.json
 // Adapted bodies: Explosion::ProcessTargets and TESObjectREFR_Events::SendHit, from momusdigital/f4_decomp@ac7151ed src/f4global/f4g_140fad9b0.cpp (CC0-1.0)
 // 0x7e5ee0 Explosion::ProcessTargets
-// distance, handle, target, node, cause, update, holder, event, object, push, process: GUESS(low)
+// distance, target, node, cause, update, holder, event, object, push, process: GUESS(low)
 // targetRef, power, strength, actor, isPlayer, imageSpace, causeActor, causeRef, sourceID, damage, hitData, owner, enchantment, caster: GUESS(low); after the locals of the sibling body, which have type prefixes
 #include "Explosion_7e5ee0.h"
 
@@ -19,10 +19,9 @@ void Explosion::ProcessTargets()
         ExplosionTarget* const target = node->item;
         node = node->next;
         if (target && !target->IsProcessed()) {
-            const ObjectRefHandle handle = target->handle;
-            const ObjectRefPtr    targetRef(handle);
+            const ObjectRefPtr targetRef(target->GetHandle());
             if (targetRef && !targetRef->IsObjectDestroyed() && !targetRef->IsDisabled()) {
-                const float distance = Length(targetRef->data.location - data.location);
+                const float distance = Length(targetRef->GetPosition() - GetPosition());
                 const float power = CombatFormulas::CalcExplosionPower(radius, distance);
                 const float strength = imodRadius > 0.0f ? CombatFormulas::CalcExplosionPower(imodRadius, distance) : 1.0f;
 
@@ -56,7 +55,7 @@ void Explosion::ProcessTargets()
                     }
 
                     if (actor) {
-                        if (RunLOSPick(data.location, actor)) {
+                        if (RunLOSPick(GetPosition(), actor)) {
                             HitData hitData;
                             if (!IsNoHit()) {
                                 Actor* const owner = GetOwnerActor();
@@ -105,7 +104,7 @@ void Explosion::ProcessTargets()
                                 if (push) {
                                     AIProcess* const process = actor->currentProcess;
                                     if (process && power > g_fExplosionForceKnockdownMinimum20a9c48.GetFloat()) {
-                                        process->KnockExplosion(actor, NiPoint3(data.location), 0.0f);
+                                        process->KnockExplosion(actor, GetPosition(), 0.0f);
                                     }
                                 }
                             }

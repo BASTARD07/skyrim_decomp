@@ -34,6 +34,7 @@ void MapCamera::Unk_03(NiNode* a_root, const NiPoint3& a_position)
         unk68[worldStateIndex]->Function998060(position);
         BSTSmartPointer<TESCameraState> state(unk68[worldStateIndex]);
         unk80->unk80 = 1;
+        // NOTE: original: the player is used without the test that is made above.
         unk80->SetTargetState(state, g_player3230778->IsInInteriorOrOutsideWorld() ? 0.0f : g_fMapTransitionSpeed20bc370.GetFloat() * kMillisecondsPerSecond);
         BSTSmartPointer<MapCameraStates::Transition> transition(unk80);
         SetState(transition.get());

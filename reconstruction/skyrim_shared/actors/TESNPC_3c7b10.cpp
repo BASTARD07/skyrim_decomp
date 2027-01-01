@@ -23,7 +23,7 @@ void TESNPC::LoadGame(BGSLoadFormBuffer* a_buf)
     }
 
     std::uint8_t resetFlags = 0;
-    if (a_buf->QFlag(3)) {
+    if (a_buf->QFlag(BGSLoadFormBuffer::kResetBit)) {
         resetFlags |= kResetAll;
     }
 
@@ -53,9 +53,9 @@ void TESNPC::LoadGame(BGSLoadFormBuffer* a_buf)
             a_buf->LoadForm(headRelatedData->hairColor);
             std::uint32_t bodyTint = 0;
             a_buf->LoadData(bodyTint);
-            bodyTintColor.red = static_cast<std::uint8_t>(bodyTint);
-            bodyTintColor.green = static_cast<std::uint8_t>(static_cast<std::uint16_t>(bodyTint) >> 8);
-            bodyTintColor.blue = static_cast<std::uint8_t>(bodyTint >> 16);
+            bodyTintColor.red = RedOf(bodyTint);
+            bodyTintColor.green = GreenOf(bodyTint);
+            bodyTintColor.blue = BlueOf(bodyTint);
             a_buf->LoadForm(headRelatedData->faceDetails);
         }
 

@@ -33,7 +33,7 @@
 
 extern "C" __declspec(dllimport) void __stdcall Sleep(unsigned long a_milliseconds);
 
-// Takes the lock. The owner only adds a hold; another thread polls once, then sleeps until the count is zero.
+// Takes the lock. The owner only adds a hold; another thread polls up to the given number of pauses, then sleeps until the count is zero.
 inline void BSSpinLock::Lock(std::uint32_t a_pauses)
 {
     const std::uint32_t currentThread = GetCurrentThreadId();

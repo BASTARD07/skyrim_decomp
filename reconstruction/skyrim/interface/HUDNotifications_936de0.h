@@ -149,7 +149,7 @@ public:
         BSString status;  // 10
     };
 
-    // The lines that belong to a message.
+    // The lines that belong to a message. CommonLibSSE-NG has a plain array here; the class name is a guess for the array with its own destructor.
     class ObjectiveArray : public BSTArray<Objective>
     {
     public:

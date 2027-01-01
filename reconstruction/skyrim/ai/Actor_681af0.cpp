@@ -1,6 +1,7 @@
 // Source exposure: mixed (the pinned image listing; the Fallout 4 sibling decompilation; CommonLibSSE-NG names).
 // Code origin: drafted from the pinned image listing, except the body named under Adapted bodies; the function name and the scope around ClearPath follow the Fallout 4 decompilation
-// SPDX-License-Identifier: CC0-1.0
+// SPDX-License-Identifier: GPL-3.0-or-later (powerof3/CommonLibSSE declarations; full text: licenses/CommonLibSSE-GPL-3.0.txt)
+// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
 // 0x681af0 Actor::InitiateFavorPackage
 // Adapted bodies: TESPackage::SetPackFlag, in the header (momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140d80000_1_f4.cpp, CC0-1.0)

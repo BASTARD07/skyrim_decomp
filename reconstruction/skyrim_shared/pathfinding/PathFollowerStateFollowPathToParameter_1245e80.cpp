@@ -15,10 +15,9 @@ IPathFollowerState::UPDATE_RESULT PathFollowerStateFollowPathToParameter::Update
     } else if (a_update.spPath->CurrentPathingNodes.size > 0) {
         NiPoint3 direction;
         if (ComputeCurrentMovementDirection(a_update, direction)) {
-            a_return.movement.Set(MovementVector(direction, a_update.spRequest->spDefaultParameters->GetSpeed()), 1.0f);
-            a_return.parameters.Set(BSTSmartPointer<IMovementParameters>(a_update.spRequest->spDefaultParameters), 1.0f);
-            const NiPoint3 anyAngles = g_noPoint20ced88;
-            a_return.angles.Set(anyAngles, kAngleWeight);
+            a_return.movement = WeightedModifier<MovementVector>(MovementVector(direction, a_update.spRequest->spDefaultParameters->GetSpeed()), 1.0f);
+            a_return.parameters = WeightedModifier<BSTSmartPointer<IMovementParameters>>(a_update.spRequest->spDefaultParameters, 1.0f);
+            a_return.angles = WeightedModifier<NiPoint3>(g_noPoint20ced88, kAngleWeight);
 
             float distance = 0.0f;
             if (!a_update.spRequest->goal.EndsAtLastNode()) {

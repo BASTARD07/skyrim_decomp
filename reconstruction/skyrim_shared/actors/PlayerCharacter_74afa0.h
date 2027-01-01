@@ -208,7 +208,7 @@ public:
         }
     }
 
-    // The object comes from the game heap.
+    // The object comes from the game heap; the general operator delete at 0x15a743c gives it back.
     static void* operator new(std::size_t a_size) { return MemoryManager::Instance().Allocate(a_size, 0, false); }
 
 private:

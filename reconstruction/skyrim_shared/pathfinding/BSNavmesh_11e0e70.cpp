@@ -11,12 +11,12 @@
 void BSNavmesh::ComputeLogicalBounds(NiPoint3& a_boundsMin, NiPoint3& a_boundsMax) const
 {
     if (triangles.QSize() != 0) {
-        NiPoint3 max = vertices.QItems()[triangles.QItems()[0].vertices[0]];
+        NiPoint3 max = GetVertexLocation(*this, GetTriangle(*this, 0).vertices[0]);
         NiPoint3 min = max;
         for (std::uint32_t index = 0; index < triangles.QSize(); ++index) {
-            const BSNavmeshTriangle& triangle = triangles.QItems()[static_cast<std::uint16_t>(index)];
+            const BSNavmeshTriangle& triangle = GetTriangle(*this, index);
             for (std::int32_t corner = 0; corner < 3; ++corner) {
-                const NiPoint3 point = vertices.QItems()[triangle.vertices[corner]];
+                const NiPoint3 point = GetVertexLocation(*this, triangle.vertices[corner]);
                 if (point.x < min.x) {
                     min.x = point.x;
                 } else if (point.x > max.x) {

@@ -32,11 +32,11 @@
 // BSTArray, BSSpinLock, BSTEventSink, IAnimationGraphManagerHolder, ExtraDataList, BSExtraData, Setting, NiPoint3, NiUpdateData, NiObject, NiAVObject, NiAVObject::Update, OBJ_REFR, TESForm, FormID, FormType, TESBoundObject, TESFullName, TESModel, TESEnchantableForm, BGSPreloadable, TESImageSpaceModifiableForm, BSPointerHandle, BSPointerHandleManagerInterface, BSPointerHandleSmartPointer, BSHandleRefObject, NiPointer, ActorState, ActorValueOwner, IPostAnimationChannelUpdateFunctor, MagicTarget: from the included headers, labelled there
 // CombatFormulas::CheckKnockdown: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); the merged ActorValueOwner_41f890.h has it too
 // PlayerCharacter::AddPlayerAction: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
-// TESObjectREFR::data: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// TESObjectREFR::data, TESObjectREFR::GetPosition: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // TESImageSpaceModifier::Trigger: GUESS(low); a member of ImageSpaceModifierInstanceForm in CommonLibSSE-NG
 // Explosion::GetActorOwner: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // HitData: CRASHLOGGER_PDB(59818@2026.10.24)
-// TESObjectREFR::AsActor, TESObjectREFR::IsObjectDestroyed: GUESS(low)
+// TESObjectREFR::AsActor, TESObjectREFR::IsObjectDestroyed, ExplosionTarget::GetHandle, Explosion::GetExplodedRef: GUESS(low)
 // The merged Explosion_7e5d00.h, Explosion_7e5930.h and Explosion_7e59f0.h each show other parts of these classes, without the slots and members used here.
 // BSTransformDeltaEvent, bhkCharacterMoveFinishEvent: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // unkE8: GUESS(low)
@@ -325,6 +325,8 @@ public:
     bool   IsObjectDestroyed() const { return TestFormFlag(23); }
     Actor* AsActor();
 
+    NiPoint3 GetPosition() const { return data.location; }
+
     OBJ_REFR         data;          // 40
     TESObjectCELL*   parentCell;    // 60
     LOADED_REF_DATA* loadedData;    // 68
@@ -508,6 +510,8 @@ public:
         bool IsBit1() const { return TestFlag(1); }
         bool IsProcessed() const { return TestFlag(2); }
 
+        ObjectRefHandle GetHandle() const { return handle; }
+
         ObjectRefHandle handle;  // 00
         std::uint32_t   flags;   // 04
     };
@@ -527,6 +531,8 @@ public:
     BGSExplosion* GetBaseExplosion() const { return static_cast<BGSExplosion*>(data.objectReference); }
     // The actor the explosion belongs to.
     ActorHandle GetActorOwner() const { return actorOwner; }
+    // The object that exploded.
+    ObjectRefHandle GetExplodedRef() const { return explodedRef; }
     // Whether the flag with this bit index is set.
     bool GetFlag(std::uint32_t a_bit) const;
     bool IsNoHit() const { return (flags >> 7) & 1; }

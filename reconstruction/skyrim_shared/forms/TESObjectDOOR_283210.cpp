@@ -5,7 +5,7 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140330000_b_f4_mnipoint3copy-nipoint3ops-nipoint3.cpp:602
 // 0x283210 TESObjectDOOR::Activate
 // Adapted bodies: TESObjectDOOR::Activate, from the cited file (CC0-1.0); this build has no transition cells, and fewer messages.
-// matched, teleport, lock, actor, destination, extraLock, process, format, message, hasLockpick, cell, world, mover, sound, kMessageSize, kTrespassCrime, kDoorSoundFlags: GUESS(low)
+// matched, teleport, lock, actor, destination, extraLock, process, format, message, hasLockpick, cell, world, location, mover, sound, kMessageSize, kTrespassCrime, kDoorSoundFlags: GUESS(low)
 #include "TESObjectDOOR_283210.h"
 
 namespace

@@ -5,7 +5,7 @@
 // 0x7de340 ArrowProjectile::AddImpact
 // Adapted bodies: ArrowProjectile::AddImpact from the cited sibling file (CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_140fa2620.cpp:184
-// impact, target, collision, body, deflectChance, roll, handle, shooterRef, caster, shooterActor, hitSpell, kMaxChance: GUESS(low)
+// impact, target, collision, body, deflectChance, roll, shooterRef, caster, shooterActor, hitSpell, kMaxChance: GUESS(low)
 #include "ArrowProjectile_7de340.h"
 
 namespace
@@ -52,8 +52,7 @@ ImpactData* ArrowProjectile::AddImpact(TESObjectREFR* a_ref, const NiPoint3& a_t
             Function7fe1a0(nullptr);
         }
 
-        const ObjectRefHandle handle(shooter);
-        const ObjectRefPtr    shooterRef(handle);
+        const ObjectRefPtr shooterRef(GetShooter());
         if (shooterRef && target) {
             if (poison) {
                 MagicCaster* const caster = shooterRef->GetMagicCaster(MagicSystem::CastingSource::kInstant);

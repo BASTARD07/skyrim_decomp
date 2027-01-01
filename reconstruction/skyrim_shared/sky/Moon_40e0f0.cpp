@@ -4,6 +4,7 @@
 // Recipe: reconstruction/recipes/o2-fpfast-root-includes.json
 // 0x40e0f0 Moon::Update
 // Adapted bodies: Moon::Update, from the cited siblings (CC0-1.0)
+// kSkyMemoryContext: GUESS(low); as in the merged bsmain/Main_65c0f0.h
 #include "Moon_40e0f0.h"
 
 #include <cfloat>
@@ -11,7 +12,9 @@
 // Moves the moon along its way, gives it the picture of its phase, and fades it near the horizon and in daylight.
 void Moon::Update(Sky* a_sky, float a_delta)
 {
-    AutoMemContext context(0x5D);
+    constexpr std::uint32_t kSkyMemoryContext = 0x5D;
+
+    AutoMemContext context(kSkyMemoryContext);
     SkyObject::Update(a_sky, a_delta);
 
     if (lastUpdateHour == FLT_MAX) {
@@ -38,6 +41,7 @@ void Moon::Update(Sky* a_sky, float a_delta)
         BSSkyShaderProperty* const property = static_cast<BSSkyShaderProperty*>(moonMesh->shaderProperty.get());
         NiPointer<NiTexture>       texture;
         NiPointer<NiTexture>       loadedTexture;
+        // The first call reads the file of the phase and keeps its texture loaded; the second one asks for the texture by its name.
         Functionfd39a0(stateTextures[g_moonPhase31e0b88].c_str(), loadedTexture, true, false, 3, false, true);
         BSShaderManager::GetTexture(stateTextures[g_moonPhase31e0b88].c_str(), true, texture, false);
         NiTexture* const picture = texture;

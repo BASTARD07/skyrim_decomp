@@ -1,5 +1,5 @@
 // Source exposure: mixed (the pinned image listing; the public Fallout 4 sibling decompilation; community headers; CrashLogger PDB names; run-time type names; a sibling symbol map).
-// Code origin: declarations follow the cited sibling and the merged headers named in the labels; offsets come from the pinned image listing.
+// Code origin: declarations follow the cited sibling and the merged headers named in the labels; offsets and the body of DoGetAliasedRef come from the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1405d0000_c_f4_mbsscraparray-bstarray-nipoint3a.cpp:603
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1405e0000_2_o2.cpp:105
@@ -23,7 +23,7 @@
 // forcedLocation, forcedFromAlias, forcedAliasFilter, forcedFromEvent, forcedEventData, externalQuest, externalAlias, aliasedLocMap: GUESS(low); as in the merged quest/BGSLocAlias_392280.h and quest/TESQuest_3cdf70.h
 // SetTemporary, FindLocationWithKeyword, RandomGenerator, GetSingleton, GetRandomNumber, g_invalidHandle219e55c, g_dataHandler219ded8, g_testCharacterBase31df268, RefPtr17ebe0, ObjectRefHandlePtr: GUESS(low); names of merged units
 // FILL_TYPE, kConditions, kForced, kFromAlias, kFromEvent, kFromExternal: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the last value is that of a location alias
-// a_size, a_location, a_filter, a_params, a_index, a_count, a_array, a_type, a_functor, QIndex, Function3dc4e0, a_refHandle, a_limit, unk*, Slot*: GUESS(low)
+// a_size, a_location, a_filter, a_params, a_index, a_count, a_array, a_type, a_functor, QIndex, Function3dc4e0, a_refHandle, a_limit, testRef, clearedLocs, unclearedLocs, LocationMap, kNoAlias, kDeletedBit, kAllowReuseBit, kAllowReservedBit, kAllowClearedBit, unk*, Slot*: GUESS(low)
 #pragma once
 
 #include <cstddef>
@@ -87,24 +87,78 @@ public:
 
     static void* operator new(std::size_t a_size);  // callee at 0x10b9f0
 
-    virtual void Slot3B(); virtual void Slot3C(); virtual void Slot3D(); virtual void Slot3E();
-    virtual void Slot3F(); virtual void Slot40(); virtual void Slot41(); virtual void Slot42();
-    virtual void Slot43(); virtual void Slot44(); virtual void Slot45(); virtual void Slot46();
-    virtual void Slot47(); virtual void Slot48(); virtual void Slot49(); virtual void Slot4A();
-    virtual void Slot4B(); virtual void Slot4C(); virtual void Slot4D(); virtual void Slot4E();
-    virtual void Slot4F(); virtual void Slot50(); virtual void Slot51(); virtual void Slot52();
-    virtual void Slot53(); virtual void Slot54(); virtual void Slot55(); virtual void Slot56();
-    virtual void Slot57(); virtual void Slot58(); virtual void Slot59(); virtual void Slot5A();
-    virtual void Slot5B(); virtual void Slot5C(); virtual void Slot5D(); virtual void Slot5E();
-    virtual void Slot5F(); virtual void Slot60(); virtual void Slot61(); virtual void Slot62();
-    virtual void Slot63(); virtual void Slot64(); virtual void Slot65(); virtual void Slot66();
-    virtual void Slot67(); virtual void Slot68(); virtual void Slot69(); virtual void Slot6A();
-    virtual void Slot6B(); virtual void Slot6C(); virtual void Slot6D(); virtual void Slot6E();
-    virtual void Slot6F(); virtual void Slot70(); virtual void Slot71(); virtual void Slot72();
-    virtual void Slot73(); virtual void Slot74(); virtual void Slot75(); virtual void Slot76();
-    virtual void Slot77(); virtual void Slot78(); virtual void Slot79(); virtual void Slot7A();
-    virtual void Slot7B(); virtual void Slot7C(); virtual void Slot7D(); virtual void Slot7E();
-    virtual void Slot7F(); virtual void Slot80(); virtual void Slot81(); virtual void Slot82();
+    virtual void Slot3B();
+    virtual void Slot3C();
+    virtual void Slot3D();
+    virtual void Slot3E();
+    virtual void Slot3F();
+    virtual void Slot40();
+    virtual void Slot41();
+    virtual void Slot42();
+    virtual void Slot43();
+    virtual void Slot44();
+    virtual void Slot45();
+    virtual void Slot46();
+    virtual void Slot47();
+    virtual void Slot48();
+    virtual void Slot49();
+    virtual void Slot4A();
+    virtual void Slot4B();
+    virtual void Slot4C();
+    virtual void Slot4D();
+    virtual void Slot4E();
+    virtual void Slot4F();
+    virtual void Slot50();
+    virtual void Slot51();
+    virtual void Slot52();
+    virtual void Slot53();
+    virtual void Slot54();
+    virtual void Slot55();
+    virtual void Slot56();
+    virtual void Slot57();
+    virtual void Slot58();
+    virtual void Slot59();
+    virtual void Slot5A();
+    virtual void Slot5B();
+    virtual void Slot5C();
+    virtual void Slot5D();
+    virtual void Slot5E();
+    virtual void Slot5F();
+    virtual void Slot60();
+    virtual void Slot61();
+    virtual void Slot62();
+    virtual void Slot63();
+    virtual void Slot64();
+    virtual void Slot65();
+    virtual void Slot66();
+    virtual void Slot67();
+    virtual void Slot68();
+    virtual void Slot69();
+    virtual void Slot6A();
+    virtual void Slot6B();
+    virtual void Slot6C();
+    virtual void Slot6D();
+    virtual void Slot6E();
+    virtual void Slot6F();
+    virtual void Slot70();
+    virtual void Slot71();
+    virtual void Slot72();
+    virtual void Slot73();
+    virtual void Slot74();
+    virtual void Slot75();
+    virtual void Slot76();
+    virtual void Slot77();
+    virtual void Slot78();
+    virtual void Slot79();
+    virtual void Slot7A();
+    virtual void Slot7B();
+    virtual void Slot7C();
+    virtual void Slot7D();
+    virtual void Slot7E();
+    virtual void Slot7F();
+    virtual void Slot80();
+    virtual void Slot81();
+    virtual void Slot82();
     virtual void Slot83();
     virtual void SetObjectReference(TESBoundObject* a_object);  // 84
 

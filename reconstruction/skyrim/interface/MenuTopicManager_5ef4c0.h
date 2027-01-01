@@ -21,10 +21,11 @@
 // TESTopicInfo::parentTopic, TOPIC_INFO_DATA, TOPIC_INFO_DATA::flags, timeUntilReset, TESTopicInfo::data: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // TOPIC_INFO_RESULT_SCRIPT, TOPIC_INFO_RESULT_SCRIPT_BEGIN, TOPIC_INFO_RESULT_SCRIPT_END: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // TESTopic::ownerQuest: CRASHLOGGER_PDB(59818@2026.10.24)
-// SelectFirstResponse, a_skipSubtype, HasResponse, IsFirstCategory, DialogueSubtypeInfo, category, g_dialogueSubtypeTable209ce58, unk16, unk30, unk34, unk38: GUESS(low); as in the merged skyrim/interface/MenuTopicManager_5eec80.h
+// SelectFirstResponse, a_skipSubtype, HasResponse, IsFirstCategory, DialogueSubtypeInfo, category, g_dialogueSubtypeTable209ce58, unk16, unk30, unk34, unk38, Dialogue::parentTopic: GUESS(low); as in the merged skyrim/interface/MenuTopicManager_5eec80.h
 // Function5f04b0, Function3ef230, Function300c30, Function300c60, Function3f2bb0, Function3efe60, Function749ed0, Function53bfc0, Function687400, Function6f4030, SendVoiceReady_98e5a0: GUESS(low); as in the merged units of these functions
 // ShowDialogueMenu, ShowDialogueText, ShowDialogueList: GUESS(low); as in the merged skyrim/interface/SendUIMessage_98df90.h
-// TESObjectREFR, Actor, PlayerCharacter, Actor::currentProcess, TESObjectREFR::GetDisplayFullName, TESBoundObject, ActorHandle, ObjectRefHandle, a_topic, a_size, Dialogue::parentTopic, unkB9, unkBB: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views
+// subtype: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); in the DIALOGUE_DATA of TESTopic there
+// TESObjectREFR, Actor, PlayerCharacter, Actor::currentProcess, TESObjectREFR::GetDisplayFullName, TESBoundObject, ActorHandle, ObjectRefHandle, a_topic, a_size, unkB9, unkBB: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views
 // ObjectRefHandlePtr, RefPtr17ebe0, MakeRefHandle, AsActor, HasSubtitle, GetLastSpeaker, g_invalidHandle219e55c: GUESS(low)
 // BSSpinLock::Lock, attempts, BSSpinLockGuard, _lock, a_lock: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // Sleep: OBSERVED

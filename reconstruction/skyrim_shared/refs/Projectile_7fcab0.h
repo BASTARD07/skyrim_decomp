@@ -1,9 +1,9 @@
 // Source exposure: mixed (sibling symbol map; CrashLogger PDB names; the executable's run-time type information; the public Fallout 4 sibling decompilation; community declarations; merged units; the pinned image listing).
-// Code origin: declarations as labelled below; the lock guard has the shape of the project draft 868130.
+// Code origin: declarations as labelled below; the lock guard is that of the merged skyrim_shared/world/LoadedAreaBound_401b10.h.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Projectile, TESObjectREFR, BGSProjectile, TESObjectCELL, bhkWorld, bhkWorldObject, hkpWorldObject, hkpWorld, hkpBroadPhase: STANDIN EXE_RTTI; partial views
 // ahkpWorld, ahkpWorld::userData: CRASHLOGGER_PDB(59818@2026.10.24); as in the merged bshavok/bhkWorld_104fca0.h
-// LockForRead, UnlockForRead: SYMBOLS(tesv-2013-map); as in the merged bshavok/bhkWorld_104fca0.h
+// LockForRead, UnlockForRead, LockForWrite, UnlockForWrite: SYMBOLS(tesv-2013-map); as in the merged bshavok/bhkWorld_104fca0.h
 // TestProjectileInTriggerZone, GetProjectileBase: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140fd0000_5_f4.cpp:442 (Projectile::GetProjectileBase)
 // QLength, arString: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); as in the merged bsmain/BSModelDB_fc86e0.h
@@ -15,8 +15,8 @@
 // Resembles CharmedBaryon/CommonLibSSE-NG@b93280e include/RE/H/hkpCollidable.h (hkpCollidable::GetOwner), written before that body was read
 // Resembles powerof3/CommonLibSSE src/RE/C/CFilter.cpp (CFilter::GetCollisionLayer), found by the origin check; that body was not opened
 // CFilter, filter: CRASHLOGGER_PDB(59818@2026.10.24) STANDIN; as in the merged bshavok/bhkRigidBody.h
-// GetCollisionFilter: GUESS(low); as in the merged bshavok/bhkRigidBody.h
-// WorldReadLock, mode, a_owner, ToHavok, kHavokScale, a_point, a_out, a_box, a_pairs, HasMuzzleFlash, IsTriggerLayer, a_layer, isTrigger, GetCollisionLayer, kPhantom, g_extent20ced78, unk*, Slot*: GUESS(low)
+// GetHavokBody, GetCollidable, GetCollisionFilter, WorldLock, WorldLockMode, kRead, kWrite, kReleased, mode, a_world, a_mode, owner: GUESS(low); as in the merged bshavok/bhkRigidBody.h
+// GetBroadPhase, physicsWorld, body, ToHavok, kHavokScale, a_point, a_out, a_box, a_pairs, HasMuzzleFlash, IsTriggerLayer, a_layer, isTrigger, GetCollisionLayer, kPhantom, g_extent20ced78, unk*, Slot*: GUESS(low)
 // TESForm, TESFullName, TESModel, TESBoundObject, BGSPreloadable, BGSDestructibleObjectForm, BSFixedString, BSHandleRefObject, BSTEventSink, IAnimationGraphManagerHolder, ExtraDataList, NiObject, NiPoint3, hkReferencedObject, hkContainerHeapAllocator, getAllocator: from the included headers, labelled there
 #pragma once
 
@@ -65,8 +65,17 @@ public:
     virtual hkpWorld*  GetWorld1();  // 27
     virtual ahkpWorld* GetWorld2();  // 28
 
-    void LockForRead();    // callee at 0x104fca0
-    void UnlockForRead();  // callee at 0x104fcc0
+    // The sorted boxes of the physics world, or null while the engine's world has no physics world.
+    hkpBroadPhase* GetBroadPhase()
+    {
+        hkpWorld* const physicsWorld = GetWorld1();
+        return physicsWorld ? physicsWorld->broadPhase : nullptr;
+    }
+
+    void LockForRead();     // callee at 0x104fca0
+    void UnlockForRead();   // callee at 0x104fcc0
+    void LockForWrite();    // callee at 0x104fce0
+    void UnlockForWrite();  // callee at 0x104fd00
 };
 
 std::uint32_t QLength(const BSFixedString& arString);  // callee at 0xeb1380
@@ -171,12 +180,22 @@ static_assert(offsetof(hkpWorldObject, collidable) == 0x20, "hkpWorldObject::col
 class bhkWorldObject : public NiObject
 {
 public:
+    // The body of the physics library, or null.
+    hkpWorldObject* GetHavokBody() const { return referencedObject; }
+
+    // The collision data of the body, or null without a body.
+    const hkpCollidable* GetCollidable() const
+    {
+        const hkpWorldObject* body = GetHavokBody();
+        return body ? &body->collidable : nullptr;
+    }
+
+    // The filter the body collides with, or an empty one without a body.
     CFilter GetCollisionFilter() const
     {
-        const hkpWorldObject* const object = referencedObject;
-        const hkpCollidable* const  collidable = object ? &object->collidable : nullptr;
-        CFilter                     filter;
-        if (object && collidable) {
+        const hkpCollidable* collidable = GetCollidable();
+        CFilter              filter;
+        if (GetHavokBody() && collidable) {
             filter.filter = collidable->broadPhaseHandle.collisionFilterInfo;
         }
         return filter;
@@ -195,7 +214,6 @@ struct hkpBroadPhaseHandlePair
 template <class T>
 struct hkArray
 {
-    hkArray() : data(nullptr), size(0), capacityAndFlags(0x80000000) {}
     hkArray(T* a_data, int a_capacity) : data(a_data), size(0), capacityAndFlags(a_capacity | 0x80000000) {}
     ~hkArray()
     {
@@ -229,28 +247,58 @@ public:
     virtual void QuerySingleAabb(const hkAabb& a_box, hkArray<hkpBroadPhaseHandlePair>& a_pairs) const;  // 12
 };
 
+enum class WorldLockMode : std::uint32_t
+{
+    kRead = 0,
+    kWrite = 1,
+    kReleased = 2
+};
 
-// Holds the read lock of a physics world for the length of a scope; a null world is not locked.
-class WorldReadLock
+// Holds the lock of a physics world for the length of a scope; a missing world is not locked.
+class WorldLock
 {
 public:
-    explicit WorldReadLock(bhkWorld* a_owner) : mode(0)
+    WorldLock(bhkWorld* a_world, WorldLockMode a_mode) : mode(a_mode)
     {
-        world = a_owner ? a_owner->GetWorld2() : nullptr;
-        if (world && world->userData) {
-            world->userData->LockForRead();
-        }
-    }
-    ~WorldReadLock()
-    {
-        if (world && world->userData) {
-            world->userData->UnlockForRead();
+        world = a_world ? a_world->GetWorld2() : nullptr;
+        if (world) {
+            bhkWorld* owner = world->userData;
+            if (mode == WorldLockMode::kRead) {
+                if (owner) {
+                    owner->LockForRead();
+                }
+            } else {
+                if (owner) {
+                    owner->LockForWrite();
+                }
+            }
         }
     }
 
+    // Gives the lock back and leaves the guard released.
+    ~WorldLock()
+    {
+        if (world) {
+            bhkWorld* owner = world->userData;
+            if (mode == WorldLockMode::kRead) {
+                if (owner) {
+                    owner->UnlockForRead();
+                }
+            } else {
+                if (owner) {
+                    owner->UnlockForWrite();
+                }
+            }
+            world = nullptr;
+            mode = WorldLockMode::kReleased;
+        }
+    }
+
+private:
     ahkpWorld*    world;  // 00
-    std::uint32_t mode;   // 08
+    WorldLockMode mode;   // 08
 };
+static_assert(sizeof(WorldLock) == 0x10, "WorldLock size");
 
 class TESObjectCELL : public TESForm, public TESFullName
 {

@@ -3,11 +3,10 @@
 // SPDX-License-Identifier: CC0-1.0
 // Recipe: reconstruction/recipes/o2-fpfast-root-includes.json
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140fd0000_5_f2.cpp:474
-// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1404a0000_c_o2.cpp:209 (the three directions of the particles)
 // 0x801a50 Projectile::SpawnCollisionEffects
-// Adapted bodies: Projectile::SpawnCollisionEffects follows the two cited functions of momusdigital/f4_decomp@ac7151ed (CC0-1.0)
+// Adapted bodies: Projectile::SpawnCollisionEffects follows the cited function of momusdigital/f4_decomp@ac7151ed (CC0-1.0)
 // maxDistance, impact: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); its spellings without the prefixes
-// impactSet, sourceID, cameraDiff, surfaceType, actorCause, causeHandle, causeActor, causeRefHandle, cause, hitRef, process, skip, frameTime, projectileID, model, effectVector, back, normal, particleRotation, soundData, debugData, spawnData, kSkip*, kLevelShift: GUESS(low)
+// impactSet, sourceID, cameraDiff, surfaceType, actorCause, causeHandle, causeActor, causeRefHandle, cause, hitRef, process, skip, frameTime, projectileID, model, effectVector, particleRotation, soundData, debugData, spawnData, kSkip*, kLevelShift: GUESS(low)
 #include "Projectile_801a50.h"
 
 void Projectile::SpawnCollisionEffects(TESObjectREFR* apCollidee, const NiPoint3& arContactPoint, const NiPoint3& arContactNormal, std::uint32_t aeMaterial, bool abRotateToProjectileDirection)
@@ -72,7 +71,7 @@ void Projectile::SpawnCollisionEffects(TESObjectREFR* apCollidee, const NiPoint3
         const ObjectRefHandle causeRefHandle = causeActor ? ObjectRefHandle(causeActor->GetHandle().handle) : ObjectRefHandle(g_invalidHandle219e55c);
         BSPointerHandleSmartPointer<BSPointerHandleManagerInterface<TESObjectREFR>> cause(causeRefHandle);
         BSPointerHandleSmartPointer<BSPointerHandleManagerInterface<TESObjectREFR>> hitRef(apCollidee->GetHandle());
-        const std::uint32_t projectileID = reinterpret_cast<TESForm*>(data.objectReference)->formID;
+        const std::uint32_t projectileID = data.objectReference->formID;
         GetScriptEventSourceHolder()->SendHitEvent(hitRef, cause, sourceID, projectileID);
     }
 
@@ -88,30 +87,7 @@ void Projectile::SpawnCollisionEffects(TESObjectREFR* apCollidee, const NiPoint3
         const char* const model = impact->GetModel();
         if (model && *model) {
             NiPoint3 effectVector;
-            // NOTE: original: the cited Fallout 4 function names the surface normal beside the default too.
-            switch (impact->data.orient) {
-            case IMPACT_DATA_DATA::ORIENT_SURFACE_NORMAL:
-                effectVector = arContactNormal;
-                UnitizeVector2b6540(effectVector);
-                break;
-            case IMPACT_DATA_DATA::ORIENT_PROJ_VECTOR:
-                effectVector = -velocity;
-                UnitizeVector2b6540(effectVector);
-                break;
-            case IMPACT_DATA_DATA::ORIENT_PROJ_REFLECT:
-                {
-                    NiPoint3 back = -velocity;
-                    UnitizeVector2b6540(back);
-                    NiPoint3 normal = arContactNormal;
-                    UnitizeVector2b6540(normal);
-                    effectVector = normal * (Dot(normal, back) * 2.0f) - back;
-                    break;
-                }
-            default:
-                effectVector = arContactNormal;
-                UnitizeVector2b6540(effectVector);
-                break;
-            }
+            BGSImpactData::CalculateOrientationVector(impact->data.orient, velocity, arContactNormal, effectVector);
 
             if (abRotateToProjectileDirection) {
                 NiMatrix3 particleRotation;

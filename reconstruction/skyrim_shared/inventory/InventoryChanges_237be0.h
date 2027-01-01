@@ -13,7 +13,7 @@
 // SendInventoryUpdateMessage, a_inventoryRef, a_updateObj: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); declared in its RE/S/SendUIMessage.h
 // Function232330, AIProcess::Function721270, AIProcess::Function6eb430: GUESS(low); as in the merged skyrim_shared/actors/Actor_6b3a20.h, skyrim_shared/refs/TESObjectREFR_23f770.h and skyrim/ai/ActorProcess_6eb430.h
 // GetNext: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0); as in the merged bscore/BSSimpleList_3033e0.h
-// TakeOffWornStacks, HasHandItem, a_handled, a_wornObject, a_number, a_owner, a_extra, a_left, wearer, hand, leftHand, extraNode, extra, stackCount, entryGone, handled, kHands, unk0F4, SlotA2 to SlotB1: GUESS(low)
+// TakeOffWornStacks, HasHandItem, a_handled, a_wornObject, a_number, a_owner, a_extra, a_left, wearer, hand, leftHand, handsUsed, extraNode, extra, stackCount, entryGone, handled, kHands, unk0F4, SlotA2 to SlotB1: GUESS(low)
 // TESObjectREFR, TESObjectREFR::AsActor: from skyrim_shared/refs/TESObjectREFR_194880.h; MagicTarget, ActorValueOwner, ActorState, IPostAnimationChannelUpdateFunctor: through skyrim_shared/actors/ActorState_73c5c0.h, labelled there
 // ExtraDataList, TESForm, FormType: through the same header of the reference, labelled in theirs
 #pragma once

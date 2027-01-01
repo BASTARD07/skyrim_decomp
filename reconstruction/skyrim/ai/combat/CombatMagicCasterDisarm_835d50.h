@@ -8,16 +8,19 @@
 // CombatMagicCasterDisarm::CheckShouldEquip: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // fCombatMagicDisarmDistance: OBSERVED; the name the setting has in the image
 // g_disarmTimerKey3254a30, Function68b6b0, a_actor, a_controller, a_item: GUESS(low); Function68b6b0 is a member of Actor in the merged skyrim_shared/actors/Actor_68b6b0.h, the shared Actor used here lacks it
+// InventoryEntryData: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 #pragma once
 
 #include "CombatInventory.h"
 #include "Setting.h"
 
+class InventoryEntryData;
+
 extern const CombatBlackboardKey<AITimer> g_disarmTimerKey3254a30;  // the time of the last disarm; rva: 0x3254a30
 
 extern Setting fCombatMagicDisarmDistance;  // rva: 0x20a2df8
 
-void* Function68b6b0(Actor* a_actor);  // the weapon the actor can be made to drop, or null; callee at 0x68b6b0, declared only
+InventoryEntryData* Function68b6b0(Actor* a_actor);  // the weapon the actor can be made to drop, or null; callee at 0x68b6b0, declared only
 
 class CombatMagicCasterDisarm : public CombatMagicCaster
 {

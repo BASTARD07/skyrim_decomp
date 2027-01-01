@@ -1,5 +1,6 @@
 // Source exposure: mixed (Fallout 4 and New Vegas siblings; community declarations; merged units of this project; the pinned image listing).
 // Code origin: drafted from the pinned image listing, except the bodies named under Adapted bodies
+// SPDX-License-Identifier: GPL-3.0-or-later (powerof3/CommonLibSSE declarations; full text: licenses/CommonLibSSE-GPL-3.0.txt)
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_142814ee0.cpp:610
 // Adapted bodies: the room search, from the file above (CC0-1.0)

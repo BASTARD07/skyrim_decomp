@@ -287,11 +287,6 @@ static_assert(offsetof(TESObjectREFR, data) == 0x40, "TESObjectREFR::data offset
 static_assert(offsetof(TESObjectREFR, extraList) == 0x70, "TESObjectREFR::extraList offset");
 static_assert(sizeof(TESObjectREFR) == 0xA0, "TESObjectREFR size");
 
-enum class PROCESS_TYPE : std::uint8_t
-{
-    kHigh = 0,
-};
-
 class ActorProcess
 {
 public:
