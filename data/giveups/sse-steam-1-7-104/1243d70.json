@@ -18,6 +18,22 @@
       "best_code": {
         "kind": "none"
       }
+    },
+    {
+      "category": "register-schedule",
+      "tried": [
+        "Built the turn separately for each direction, then reused the arc angle sum and advance helpers with an explicit midpoint."
+      ],
+      "still_differs": "Best 219/242. The sine and cosine of the starting angle load into each other's registers despite the matching output layout.",
+      "suspected_cause": "The inlined angle sum keeps two input components live for the final pair of products.",
+      "best_similarity": 90.5,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
     }
   ]
 }

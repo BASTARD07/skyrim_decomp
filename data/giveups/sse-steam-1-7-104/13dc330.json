@@ -21,6 +21,22 @@
       "best_code": {
         "kind": "none"
       }
+    },
+    {
+      "category": "control-flow",
+      "tried": [
+        "Tried a view with memberwise copy, direct std::find, a prefix method and a test of the returned view length."
+      ],
+      "still_differs": "The fallback search and handling of a missing separator still differ.",
+      "suspected_cause": "The original view may keep its own length across the search.",
+      "best_similarity": 75.0,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
     }
   ]
 }

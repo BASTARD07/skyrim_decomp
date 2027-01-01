@@ -18,6 +18,22 @@
       "best_code": {
         "kind": "none"
       }
+    },
+    {
+      "category": "register-schedule",
+      "tried": [
+        "Used the shared filter constructor, matrix component copies and search helpers taking a depth, a placement record or an array."
+      ],
+      "still_differs": "A depth search using a cached count leaves just the list and item pointer registers exchanged.",
+      "suspected_cause": "The optimizer may assign the search base differently for a container with its own element accessor.",
+      "best_similarity": 96.02,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
     }
   ]
 }

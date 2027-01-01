@@ -18,6 +18,22 @@
       "best_code": {
         "kind": "none"
       }
+    },
+    {
+      "category": "control-flow",
+      "tried": [
+        "Used two levels of destruction, backward row iteration and the shared heap interface, then factored out the resize rule."
+      ],
+      "still_differs": "The backward loop and direct heap call agree except for padding after the zero capacity reserve.",
+      "suspected_cause": "The compiler may give the resize branches different weights after inlining.",
+      "best_similarity": 89.83,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
     }
   ]
 }

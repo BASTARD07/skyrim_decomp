@@ -18,6 +18,22 @@
       "best_code": {
         "kind": "none"
       }
+    },
+    {
+      "category": "register-schedule",
+      "tried": [
+        "Tested typed save loops and a single-pointer count helper. Excluded a byte match with a redundant pointer test (rule 5827)."
+      ],
+      "still_differs": "With the single-pointer helper the counts load through the array instead of its owner and two registers trade places.",
+      "suspected_cause": "Inlining the conversion to the array count base may affect the address used for the load.",
+      "best_similarity": 75.9,
+      "similarity_basis": "aligned matching bytes of the last compare",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
     }
   ]
 }

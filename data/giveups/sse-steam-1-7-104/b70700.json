@@ -18,6 +18,22 @@
       "best_code": {
         "kind": "none"
       }
+    },
+    {
+      "category": "register-schedule",
+      "tried": [
+        "Compared column rotation and cross products using vector values, then shared vector references and separate permutation helpers."
+      ],
+      "still_differs": "At 162/224 the frame matches but the first pair of cross products is scheduled in the opposite order.",
+      "suspected_cause": "Taking the vectors by reference brings back a saved vector register. The permutations still have different live ranges.",
+      "best_similarity": 72.32,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
     }
   ]
 }

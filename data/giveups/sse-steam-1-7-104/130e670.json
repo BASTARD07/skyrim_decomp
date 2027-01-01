@@ -18,6 +18,22 @@
       "best_code": {
         "kind": "none"
       }
+    },
+    {
+      "category": "register-schedule",
+      "tried": [
+        "Used the shared client flag, text owner and holder with different atomic access forms and a named forwarding predicate."
+      ],
+      "still_differs": "The client address and suppression flag are loaded into opposite registers before the shared pointer is acquired.",
+      "suspected_cause": "The client flag accessor may have a different return type or be inlined at a different stage.",
+      "best_similarity": 88.67,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
     }
   ]
 }

@@ -18,6 +18,22 @@
       "best_code": {
         "kind": "none"
       }
+    },
+    {
+      "category": "control-flow",
+      "tried": [
+        "Tried the shared trees and a generic byte range check for both free runs and pool chunks."
+      ],
+      "still_differs": "An inline lower bound was already guaranteed by the lookup. The general check matched either the trim or both pool functions, never all three.",
+      "suspected_cause": "The two callers compare the address and start in opposite orders. An independent range abstraction remains unconfirmed.",
+      "best_similarity": 97.31,
+      "similarity_basis": "aligned matching bytes of the last compare",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
     }
   ]
 }
