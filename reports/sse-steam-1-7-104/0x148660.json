@@ -1,0 +1,202 @@
+{
+  "build": {
+    "added_flags": [
+      "/showIncludes"
+    ],
+    "claim": "Build facts are self-reported by each compile host (tools/verifier/unit_build.py build record). tools/check.py verifies only that they are present and consistent with the runs and the translation unit.",
+    "cleared_environment": [
+      "CL",
+      "EXTERNAL_INCLUDE",
+      "INCLUDE",
+      "LIB",
+      "LIBPATH",
+      "_CL_"
+    ],
+    "hosts": {
+      "mac-wine": {
+        "command_flags": [
+          "/nologo",
+          "/c",
+          "/O2",
+          "/MD",
+          "/GS-",
+          "/EHsc",
+          "/GR",
+          "/fp:precise",
+          "/Gy",
+          "/showIncludes"
+        ],
+        "object_sha256": "81e5782415a61795ab14b763fe16e7a64db4fc7be88d1d24aaed1517827b9773",
+        "opened_equals_closure": true,
+        "repository_files_opened": [
+          "reconstruction/generated/crashlogger_pdb/types/EffectItem.h",
+          "reconstruction/skyrim_shared/conditions/TESCondition_4a6940.h",
+          "reconstruction/skyrim_shared/forms/BaseFormComponent.h",
+          "reconstruction/skyrim_shared/forms/TESForm.h",
+          "reconstruction/skyrim_shared/magic/Effect_148660.cpp",
+          "reconstruction/skyrim_shared/magic/Effect_148660.h"
+        ]
+      }
+    }
+  },
+  "ci_confirmation": {
+    "base_sha": "348668a3ac93627111eed2770a4411faacb03584",
+    "build_id": "sse-steam-1-7-104",
+    "compiler_pins_sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf",
+    "conclusion": "success",
+    "event": "pull_request",
+    "first_host": {
+      "host_id": "mac-wine",
+      "loader": "wine",
+      "machine": "maintainer-mac",
+      "os": "macos"
+    },
+    "head_sha": "f0dc068a26b2c57474d7b5f99b670fe28d4e61d9",
+    "host_id": "github-windows-native",
+    "job": "hash",
+    "kind": "pr-check-hash",
+    "layout_sha256": "4bc07327c454740304c2cfe72968c5fee53f65ffc29ebad68dace07a9a2ceb46",
+    "loader": "native",
+    "machine": "github-hosted-windows",
+    "map_status": "pass",
+    "normalized_sha256": "b90b98411ab6a472df32061eb471c0fbe486fad051524a73d9e73ab9d14b6ba3",
+    "os": "windows",
+    "recipe_sha256": "923a7ef7ea6d9792a66669014f059f40af29e111b065f2ae6b0a6835d7f4e838",
+    "result": "hash-match",
+    "run_attempt": 2,
+    "run_id": 53186208722,
+    "rva": "0x148660",
+    "schema": 2,
+    "source_sha256": "9866895520099be834453d51f0aac7aa065337159cdf14c7c76331d2abab48c5",
+    "status": "pass",
+    "symbols": [
+      "?Function148660@Effect@@QEAAXPEAVTESForm@@@Z"
+    ],
+    "target": {
+      "extraction": "linked-reference-inference",
+      "layout_sha256": "4bc07327c454740304c2cfe72968c5fee53f65ffc29ebad68dace07a9a2ceb46",
+      "normalized_sha256": "b90b98411ab6a472df32061eb471c0fbe486fad051524a73d9e73ab9d14b6ba3",
+      "rva": 1345120,
+      "size": 21
+    },
+    "toolset": "MATCH",
+    "unit": "reconstruction/skyrim_shared/magic/Effect_148660.cpp",
+    "workflow": ".github/workflows/pr-check.yml"
+  },
+  "drafter_model": "GPT-6",
+  "function_id": "sse-steam-1-7-104-0x148660",
+  "match_record_schema": 2,
+  "notes": [
+    "Second host: the pr-check hash job (target-hash commitments, no game bytes in CI); the first host's comparator report is verbatim."
+  ],
+  "recipe": {
+    "path": "reconstruction/recipes/msvc-19.16.27054-o2.json",
+    "sha256": "923a7ef7ea6d9792a66669014f059f40af29e111b065f2ae6b0a6835d7f4e838"
+  },
+  "reproduction": "Compile with the pinned recipe and compare with tools/verifier/attempt on a registered first host; the second host is the pr-check.yml hash job of the recorded run, which compiles the same source and checks the published target hashes.",
+  "runs": [
+    {
+      "compared_on": "mac-wine",
+      "compiled_on": "mac-wine",
+      "report": {
+        "acceptance": "not-evaluated",
+        "candidate": {
+          "code_section_sha256": "856a1531f5649b8e6f62a5886a3528b58cb3e79fedb132aef2a218c80f044f24",
+          "code_sections": 1,
+          "object_sha256": "81e5782415a61795ab14b763fe16e7a64db4fc7be88d1d24aaed1517827b9773"
+        },
+        "comparator": {
+          "source_sha256": "6bf71d89b21ea1da2659302269501becec45984942f017f52a1b71d339d08e46",
+          "version": "0.6.1-runtime"
+        },
+        "contract_version": 2,
+        "coverage": {
+          "aliases_declared": [],
+          "code_bytes_by_reference": 4,
+          "code_bytes_exact": 17,
+          "code_bytes_total": 21,
+          "eh": {
+            "bytes": 0,
+            "handlers": {},
+            "int_fields": 0,
+            "ref_fields": 0,
+            "structures": {},
+            "type_names_compared": 0
+          },
+          "funclet_bytes_by_reference": 0,
+          "funclet_bytes_exact": 0,
+          "funclet_bytes_total": 0,
+          "funclet_end_evidence": {},
+          "funclet_ranges": [],
+          "funclet_sections": 0,
+          "relocations_by_type": {
+            "REL32": 1
+          },
+          "self_rva_fields": 0,
+          "unwind": "none-in-range",
+          "unwind_bytes_exact": 0,
+          "unwind_chained_entries": 0,
+          "unwind_entries": 0
+        },
+        "detail": "all contract v2 checks passed",
+        "function": {
+          "build_id": "sse-steam-1-7-104",
+          "rva": 1345120,
+          "size": 21,
+          "symbol": "?Function148660@Effect@@QEAAXPEAVTESForm@@@Z"
+        },
+        "reason": "all-checks-passed",
+        "recipe": {
+          "compiler_binary_sha256": "5d118b3d66dd574616ea5be3b74d20793a4f37a0fa067cf09c52388a8c492e7e",
+          "compiler_version": "19.16.27054 for x64 (toolset dir 14.16.27023, VS 2017 15.9.85 manifest)",
+          "flags": [
+            "/nologo",
+            "/c",
+            "/O2",
+            "/MD",
+            "/GS-",
+            "/EHsc",
+            "/GR",
+            "/fp:precise",
+            "/Gy"
+          ],
+          "recipe_sha256": "923a7ef7ea6d9792a66669014f059f40af29e111b065f2ae6b0a6835d7f4e838"
+        },
+        "report_schema": 1,
+        "result": "pass",
+        "source": {
+          "path": "reconstruction/skyrim_shared/magic/Effect_148660.cpp",
+          "source_revision": "9866895520099be834453d51f0aac7aa065337159cdf14c7c76331d2abab48c5"
+        },
+        "symbol_map_sha256": "1949e3fc26fce1712e1afa8e1849f9fd5f1da1d0c45cd4d9a552abdac3ac89de",
+        "target": {
+          "expected_image_sha256": "846efccf0c1374d71f892907f46549560f2fcb0a75cb87a3eed438baa0f1402f",
+          "image_sha256": "846efccf0c1374d71f892907f46549560f2fcb0a75cb87a3eed438baa0f1402f"
+        },
+        "task_id": "sse-steam-1-7-104-0x148660"
+      }
+    }
+  ],
+  "source": {
+    "compiled": "reconstruction/skyrim_shared/magic/Effect_148660.cpp",
+    "digest": "9866895520099be834453d51f0aac7aa065337159cdf14c7c76331d2abab48c5",
+    "digest_method": "tu-sha256-v2",
+    "translation_unit": [
+      "reconstruction/generated/crashlogger_pdb/types/EffectItem.h",
+      "reconstruction/skyrim_shared/conditions/TESCondition_4a6940.h",
+      "reconstruction/skyrim_shared/forms/BaseFormComponent.h",
+      "reconstruction/skyrim_shared/forms/TESForm.h",
+      "reconstruction/skyrim_shared/magic/Effect_148660.cpp",
+      "reconstruction/skyrim_shared/magic/Effect_148660.h"
+    ]
+  },
+  "submitter": "nonergad",
+  "symbol_map": {
+    "path": "reports/sse-steam-1-7-104/unit-symbols/1949e3fc26fce1712e1afa8e1849f9fd5f1da1d0c45cd4d9a552abdac3ac89de.json",
+    "sha256": "1949e3fc26fce1712e1afa8e1849f9fd5f1da1d0c45cd4d9a552abdac3ac89de"
+  },
+  "toolchain_pin": {
+    "path": "tools/verifier/pinned.sha256",
+    "sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf"
+  }
+}
