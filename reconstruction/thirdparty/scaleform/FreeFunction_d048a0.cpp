@@ -5,7 +5,13 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_142110000_e_o2.cpp:39
 // 0xd048a0 DecodeNextCharacterd048a0
 // CI hash: 0xd048a0 ?DecodeNextCharacterd048a0@@YAIPEAPEBD@Z
-// Adapted bodies: DecodeNextChar_Advance0 of momusdigital/f4_decomp@ac7151ed (CC0-1.0).
+// 0xd04c20 DecodeStringd04c20
+// CI hash: 0xd04c20 ?DecodeStringd04c20@@YA_KPEA_WPEBD_J@Z
+// 0xd05260 GetByteIndexd05260
+// CI hash: 0xd05260 ?GetByteIndexd05260@@YA_J_JPEBD0@Z
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_142110000_d_o2.cpp:185
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_142110000_d_o2.cpp:504
+// Adapted bodies: DecodeNextChar_Advance0, DecodeString and GetByteIndex of momusdigital/f4_decomp@ac7151ed (CC0-1.0).
 #include "FreeFunction_d048a0.h"
 
 // The six bits of the code that a following byte carries, moved to their place.
@@ -205,4 +211,60 @@ std::uint32_t DecodeNextCharacterd048a0(const char** a_text)
         return code;
     }
     return kMalformedd048a0;
+}
+
+// Reads characters up to the end of the text, or as many as the length says, and ends the wide text with a zero.
+std::uint64_t DecodeStringd04c20(wchar_t* a_buffer, const char* a_text, std::int64_t a_length)
+{
+    wchar_t* begin = a_buffer;
+    if (a_length == kZeroTerminatedd048a0) {
+        while (true) {
+            std::uint32_t character = DecodeNextCharacterd048a0(&a_text);
+            if (character == 0) {
+                break;
+            }
+            if (character >= 0xFFFF) {
+                character = kMalformedd048a0;
+            }
+            *a_buffer++ = static_cast<wchar_t>(character);
+        }
+    } else {
+        while (a_length > 0) {
+            std::uint32_t character = DecodeNextCharacterd048a0(&a_text);
+            --a_length;
+            if (character == 0) {
+                break;
+            }
+            if (character >= 0xFFFF) {
+                character = kMalformedd048a0;
+            }
+            *a_buffer++ = static_cast<wchar_t>(character);
+        }
+    }
+    *a_buffer = 0;
+    return a_buffer - begin;
+}
+
+// Steps over the characters in front of the wanted one; stops early at the end of the text.
+std::int64_t GetByteIndexd05260(std::int64_t a_index, const char* a_text, std::int64_t a_length)
+{
+    const char* position = a_text;
+    if (a_length != kZeroTerminatedd048a0) {
+        while (position - a_text < a_length && a_index > 0) {
+            std::uint32_t character = DecodeNextCharacterd048a0(&position);
+            --a_index;
+            if (character == 0) {
+                break;
+            }
+        }
+        return position - a_text;
+    }
+    while (a_index > 0) {
+        std::uint32_t character = DecodeNextCharacterd048a0(&position);
+        --a_index;
+        if (character == 0) {
+            break;
+        }
+    }
+    return position - a_text;
 }
