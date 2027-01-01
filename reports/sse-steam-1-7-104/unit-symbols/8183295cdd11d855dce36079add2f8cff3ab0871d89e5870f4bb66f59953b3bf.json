@@ -1,0 +1,144 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "?Save@hkBinaryPackfileWriter@@UEAA?AW4hkResult@@PEAVhkStreamWriter@@AEBUPackfileOptions_c768d0@@@Z": {
+      "rva": 13063280,
+      "size": 429
+    },
+    "??0hkPlatformObjectWriter@@QEAA@AEAY03$$CBEPEAVLayoutCache@@UWriterFlags@@@Z": {
+      "rva": 13344752,
+      "size": null
+    },
+    "??0hkCachedHashMap@@QEAA@UhkStringMapOperations@@@Z": {
+      "rva": 11228512,
+      "size": null
+    },
+    "?g_hostLayoutRules20c2888@@3ULayoutRules_c75470@@B": {
+      "rva": 34351240,
+      "size": null
+    },
+    "??_7hkSubStreamWriter@@6B@": {
+      "rva": 27366376,
+      "size": null
+    },
+    "?fillSectionTags@hkBinaryPackfileWriter@@QEAAXAEAUSaveContext@1@@Z": {
+      "rva": 13063936,
+      "size": null
+    },
+    "?WriteHeader@hkPackfileWriter_c768d0@@QEAAXPEAXAEBUPackfileOptions_c768d0@@H@Z": {
+      "rva": 13068496,
+      "size": null
+    },
+    "?GetSizeInBytes@@YAIAEBV?$hkArray@UhkPackfileSectionHeader@@@@@Z": {
+      "rva": 13067664,
+      "size": null
+    },
+    "?WriteContents@hkBinaryPackfileWriter@@QEAAXAEAUSaveContext@1@@Z": {
+      "rva": 13064208,
+      "size": null
+    },
+    "?WriteSectionHeaders@hkBinaryPackfileWriter@@QEAAXAEAUSaveContext@1@H@Z": {
+      "rva": 13066432,
+      "size": null
+    },
+    "??_7hkBaseObject@@6B@": {
+      "rva": 25299864,
+      "size": null
+    },
+    "??1SaveContext@hkBinaryPackfileWriter@@QEAA@XZ": {
+      "rva": 13067680,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "?Save@hkBinaryPackfileWriter@@UEAA?AW4hkResult@@PEAVhkStreamWriter@@AEBUPackfileOptions_c768d0@@@Z",
+        "rva": "0xc75470",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??0hkPlatformObjectWriter@@QEAA@AEAY03$$CBEPEAVLayoutCache@@UWriterFlags@@@Z",
+        "rva": "0xcb9ff0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??0hkCachedHashMap@@QEAA@UhkStringMapOperations@@@Z",
+        "rva": "0xab5560",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_hostLayoutRules20c2888@@3ULayoutRules_c75470@@B",
+        "rva": "0x20c2888",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??_7hkSubStreamWriter@@6B@",
+        "rva": "0x1a193e8",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?fillSectionTags@hkBinaryPackfileWriter@@QEAAXAEAUSaveContext@1@@Z",
+        "rva": "0xc75700",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?WriteHeader@hkPackfileWriter_c768d0@@QEAAXPEAXAEBUPackfileOptions_c768d0@@H@Z",
+        "rva": "0xc768d0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?GetSizeInBytes@@YAIAEBV?$hkArray@UhkPackfileSectionHeader@@@@@Z",
+        "rva": "0xc76590",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?WriteContents@hkBinaryPackfileWriter@@QEAAXAEAUSaveContext@1@@Z",
+        "rva": "0xc75810",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?WriteSectionHeaders@hkBinaryPackfileWriter@@QEAAXAEAUSaveContext@1@H@Z",
+        "rva": "0xc760c0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??_7hkBaseObject@@6B@",
+        "rva": "0x1820b98",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??1SaveContext@hkBinaryPackfileWriter@@QEAA@XZ",
+        "rva": "0xc765a0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

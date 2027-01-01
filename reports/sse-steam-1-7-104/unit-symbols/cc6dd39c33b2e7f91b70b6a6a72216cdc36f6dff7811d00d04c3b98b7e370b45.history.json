@@ -1,0 +1,26 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/cc6dd39c33b2e7f91b70b6a6a72216cdc36f6dff7811d00d04c3b98b7e370b45.json",
+  "versions": [
+    {
+      "sha256": "cc6dd39c33b2e7f91b70b6a6a72216cdc36f6dff7811d00d04c3b98b7e370b45",
+      "base": null,
+      "added": [
+        "__imp_TlsGetValue",
+        "__real@34000000",
+        "__real@3f000000",
+        "?RunClosestPointsJob11250b0@@YAHPEAVJobQueue11250b0@@PEAUClosestPointsJob11250b0@@@Z",
+        "?g_hkMonitorStreamTlsIndex@@3IA",
+        "?g_timerClosestPoints1a986a8@@3QBDB",
+        "??_7hkCpuWorldGetClosestPointsCollector@@6BhkpBroadPhaseCastCollector@@@",
+        "??_7hkpFixedBufferCdPointCollector@@6B@",
+        "??_7hkCpuWorldGetClosestPointsCollector@@6B?$Collector@UhkAabbTreeAabb16@@@hkAabbTreeQueryUtils@@@",
+        "??_7hkCpuWorldGetClosestPointsCollector@@6BhkKdTreeCastCollector@@@",
+        "?QueryBoxTree@@YAXPEBVBoxTree11250b0@@AEBVhkAabb@@PEAV?$Collector@UhkAabbTreeAabb16@@@hkAabbTreeQueryUtils@@@Z",
+        "?QueryBodyTree@@YAXPEBVBodyTree11250b0@@AEBVhkAabb@@PEAVhkKdTreeCastCollector@@@Z",
+        "?g_timerEnd19c09c0@@3QBDB",
+        "?FinishAndGetNext@JobQueue11250b0@@QEAAHPEAUClosestPointsJob11250b0@@0H@Z"
+      ]
+    }
+  ]
+}

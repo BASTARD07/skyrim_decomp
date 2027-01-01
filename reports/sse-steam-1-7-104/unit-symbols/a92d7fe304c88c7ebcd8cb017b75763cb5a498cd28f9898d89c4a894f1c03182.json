@@ -1,0 +1,144 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "__imp_TlsGetValue": {
+      "rva": 24937496,
+      "size": null
+    },
+    "??0hkpCharacterRigidBody@@QEAA@AEBVhkpCharacterRigidBodyCinfo@@@Z": {
+      "rva": 12158432,
+      "size": 441
+    },
+    "??_7hkpCharacterRigidBody@@6BhkReferencedObject@@@": {
+      "rva": 27224496,
+      "size": null
+    },
+    "??_7hkpCharacterRigidBody@@6BhkpEntityListener@@@": {
+      "rva": 27224552,
+      "size": null
+    },
+    "??_7hkpCharacterRigidBody@@6BhkpWorldPostSimulationListener@@@": {
+      "rva": 27224608,
+      "size": null
+    },
+    "??0HavokBodySettings@@QEAA@XZ": {
+      "rva": 11967440,
+      "size": null
+    },
+    "?g_memoryRouterTlsSlot@@3IA": {
+      "rva": 52799556,
+      "size": null
+    },
+    "??0hkpRigidBody@@QEAA@AEBUHavokBodySettings@@@Z": {
+      "rva": 11847808,
+      "size": null
+    },
+    "?SetInertiaInvLocal@@YAXPEAVhkpRigidBody@@AEBUMatrix3@@@Z": {
+      "rva": 11849264,
+      "size": null
+    },
+    "?SetProperty@@YAXPEAVhkpEntity@@I_J@Z": {
+      "rva": 11917008,
+      "size": null
+    },
+    "cosf": {
+      "rva": 22714600,
+      "size": null
+    },
+    "?AddEntityListener@@YAXPEAVhkpEntity@@PEAVhkpEntityListener@@@Z": {
+      "rva": 11840432,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "__imp_TlsGetValue",
+        "rva": "0x17c8418",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??0hkpCharacterRigidBody@@QEAA@AEBVhkpCharacterRigidBodyCinfo@@@Z",
+        "rva": "0xb985e0",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??_7hkpCharacterRigidBody@@6BhkReferencedObject@@@",
+        "rva": "0x19f69b0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??_7hkpCharacterRigidBody@@6BhkpEntityListener@@@",
+        "rva": "0x19f69e8",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??_7hkpCharacterRigidBody@@6BhkpWorldPostSimulationListener@@@",
+        "rva": "0x19f6a20",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??0HavokBodySettings@@QEAA@XZ",
+        "rva": "0xb69bd0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_memoryRouterTlsSlot@@3IA",
+        "rva": "0x325a844",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??0hkpRigidBody@@QEAA@AEBUHavokBodySettings@@@Z",
+        "rva": "0xb4c880",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?SetInertiaInvLocal@@YAXPEAVhkpRigidBody@@AEBUMatrix3@@@Z",
+        "rva": "0xb4ce30",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?SetProperty@@YAXPEAVhkpEntity@@I_J@Z",
+        "rva": "0xb5d6d0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "cosf",
+        "rva": "0x15a98e8",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?AddEntityListener@@YAXPEAVhkpEntity@@PEAVhkpEntityListener@@@Z",
+        "rva": "0xb4abb0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}
