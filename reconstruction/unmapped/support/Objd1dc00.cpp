@@ -44,6 +44,6 @@ GASObject* Objd1dc00::Functiond1dc00(GASObject* root, GASObject* prototype, cons
         }
         current.Assign(child);
     }
-    // The returned pointer borrows the reference held by its parent.
+    // The borrowed result relies on the parent retaining the child. Insertion success is not checked.
     return current.get();
 }
