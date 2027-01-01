@@ -13,7 +13,7 @@
       "_CL_"
     ],
     "hosts": {
-      "mac-wine": {
+      "homelab-wine": {
         "command_flags": [
           "/nologo",
           "/c",
@@ -25,11 +25,12 @@
           "/Gy",
           "/showIncludes"
         ],
-        "object_sha256": "eec4e20b848809ef73765acdd61e800199b787da30acd740ffb9f526fda3a283",
+        "object_sha256": "103f0f448d5c38bb22bfd1731437be8a090fa482a136ecec855730111b2b7dfd",
         "opened_equals_closure": true,
         "repository_files_opened": [
           "reconstruction/bshavok/FreeFunction_110c490.cpp",
           "reconstruction/bshavok/FreeFunction_110c490.h",
+          "reconstruction/bshavok/hkMemoryAllocator_aaa830.h",
           "reconstruction/bshavok/hkMemoryRouter_1107950.h",
           "reconstruction/unmapped/support/FreeFunction_ad9bf0.h",
           "reconstruction/unmapped/support/hkbWorld_ad98a0.h"
@@ -38,18 +39,18 @@
     }
   },
   "ci_confirmation": {
-    "base_sha": "89f682610c3a1df99650a9df678361b6d6864bb9",
+    "base_sha": "040d385d64724baa82534609aa2eaf160d58f17c",
     "build_id": "sse-steam-1-7-104",
     "compiler_pins_sha256": "084cfde04a6f5e00b99382c90d8121d5c3f6a5be4cb11a2cae6252c3b356db84",
     "conclusion": "success",
     "event": "pull_request",
     "first_host": {
-      "host_id": "mac-wine",
+      "host_id": "homelab-wine",
       "loader": "wine",
-      "machine": "maintainer-mac",
-      "os": "macos"
+      "machine": "homelab-podman",
+      "os": "linux"
     },
-    "head_sha": "85b1f50f8b658b94fc185e7972a2eb6b61bf1c31",
+    "head_sha": "ca72bf829be8a6f8fd00d5b9af00f274e846861e",
     "host_id": "github-windows-native",
     "job": "hash",
     "kind": "pr-check-hash",
@@ -62,10 +63,10 @@
     "recipe_sha256": "c8d901ddc2ba137986cf257d2a50fca4c0fd1737ded0fb0461729e1f2fc28a78",
     "result": "hash-match",
     "run_attempt": 1,
-    "run_id": 53067302577,
+    "run_id": 53071607020,
     "rva": "0x110c490",
     "schema": 2,
-    "source_sha256": "77844f5e0290a8b33cf90c4d38741834db2c51e3e08faf8351a65d919496cfd2",
+    "source_sha256": "c3bba1fdc8551d2f7b77813d5ee233395d443c1d36916570ef91bf760955a0ab",
     "status": "pass",
     "symbols": [
       "?MergeCollisionResults110c490@@YAHPEAUJobOwner110c490@@PEAVJobQueue110c490@@PEAUCollisionJob110c490@@@Z"
@@ -94,14 +95,14 @@
   "reproduction": "Compile with the pinned recipe and compare with tools/verifier/attempt on a registered first host; the second host is the pr-check.yml hash job of the recorded run, which compiles the same source and checks the published target hashes.",
   "runs": [
     {
-      "compared_on": "mac-wine",
-      "compiled_on": "mac-wine",
+      "compared_on": "homelab-wine",
+      "compiled_on": "homelab-wine",
       "report": {
         "acceptance": "not-evaluated",
         "candidate": {
           "code_section_sha256": "7bbe0a516ed8f9d0e0ea3c0ce4446d85035d5c02e5e902e555d8c522c45d0044",
           "code_sections": 1,
-          "object_sha256": "eec4e20b848809ef73765acdd61e800199b787da30acd740ffb9f526fda3a283"
+          "object_sha256": "103f0f448d5c38bb22bfd1731437be8a090fa482a136ecec855730111b2b7dfd"
         },
         "comparator": {
           "source_sha256": "6bf71d89b21ea1da2659302269501becec45984942f017f52a1b71d339d08e46",
@@ -163,7 +164,7 @@
         "result": "pass",
         "source": {
           "path": "reconstruction/bshavok/FreeFunction_110c490.cpp",
-          "source_revision": "77844f5e0290a8b33cf90c4d38741834db2c51e3e08faf8351a65d919496cfd2"
+          "source_revision": "c3bba1fdc8551d2f7b77813d5ee233395d443c1d36916570ef91bf760955a0ab"
         },
         "symbol_map_sha256": "d43404726cab38403e124c8b0b163df9bf65089b5fac1fea13f8e357c8df4098",
         "target": {
@@ -176,11 +177,12 @@
   ],
   "source": {
     "compiled": "reconstruction/bshavok/FreeFunction_110c490.cpp",
-    "digest": "77844f5e0290a8b33cf90c4d38741834db2c51e3e08faf8351a65d919496cfd2",
+    "digest": "c3bba1fdc8551d2f7b77813d5ee233395d443c1d36916570ef91bf760955a0ab",
     "digest_method": "tu-sha256-v2",
     "translation_unit": [
       "reconstruction/bshavok/FreeFunction_110c490.cpp",
       "reconstruction/bshavok/FreeFunction_110c490.h",
+      "reconstruction/bshavok/hkMemoryAllocator_aaa830.h",
       "reconstruction/bshavok/hkMemoryRouter_1107950.h",
       "reconstruction/unmapped/support/FreeFunction_ad9bf0.h",
       "reconstruction/unmapped/support/hkbWorld_ad98a0.h"

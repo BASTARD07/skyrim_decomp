@@ -12,20 +12,11 @@
 #include <cstddef>
 #include <cstdint>
 
+#include "hkReferencedObject_aa26b0.h"
 #include "gamebryo/nimain/NiObject.h"
 
 class hkpWorld;
 class ahkpWorld;
-
-class hkReferencedObject
-{
-public:
-    virtual ~hkReferencedObject();  // 00
-
-    std::uint16_t memSizeAndFlags;  // 08
-    std::int16_t  referenceCount;   // 0A
-};
-static_assert(sizeof(hkReferencedObject) == 0x10, "hkReferencedObject size");
 
 class hkpWorldObject : public hkReferencedObject
 {

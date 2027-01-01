@@ -11,7 +11,7 @@ bool GameFunctions::SetFavorState(const SCRIPT_PARAMETER* a_paramInfo, ScriptDat
                                   TESObjectREFR* a_containingObj, Script* a_scriptObj, ScriptLocals* a_locals, double&,
                                   std::uint32_t& a_opcodeOffsetPtr)
 {
-    Character* const character = a_thisObj->AsCharacter();
+    Character* const character = a_thisObj->formType == FormType::ActorCharacter ? static_cast<Character*>(a_thisObj) : nullptr;
     if (character) {
         std::uint32_t favorState = 0;
         if (Script::ParseParameters(a_paramInfo, a_scriptData, a_opcodeOffsetPtr, a_thisObj, a_containingObj, a_scriptObj,

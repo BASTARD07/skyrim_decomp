@@ -1,13 +1,14 @@
-// Source exposure: mixed (the pinned image listing and its run-time type information; through hkVector4_b06940.h, CommonLibSSE-NG declarations).
+// Source exposure: mixed (the pinned image listing and its run-time type information; through bshavok/hkVector4_b06940.h and bshavok/hkReferencedObject_aa26b0.h, CommonLibSSE-NG declarations).
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
 // hkpCollidableCollidableFilter, hkpRayCollidableFilter, hkpRayShapeCollectionFilter, hkpShapeCollectionFilter, hkReferencedObject, hkpCollisionFilter, hkpCollisionFilterList: EXE_RTTI
-// unk08, unk30, unk48: GUESS(low); offsets and sizes are from the listing
+// unk30, unk48: GUESS(low); offsets and sizes are from the listing
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
 
+#include "hkReferencedObject_aa26b0.h"
 #include "hkVector4_b06940.h"
 
 class hkpCollidableCollidableFilter
@@ -32,14 +33,6 @@ class hkpShapeCollectionFilter
 {
 public:
     virtual ~hkpShapeCollectionFilter();
-};
-
-class hkReferencedObject
-{
-public:
-    virtual ~hkReferencedObject();
-
-    std::uint8_t unk08[0x8];  // 08
 };
 
 // The base; only what this constructor needs is declared.

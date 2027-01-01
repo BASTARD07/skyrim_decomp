@@ -26,7 +26,7 @@
           "/Gy",
           "/showIncludes"
         ],
-        "object_sha256": "b2d713a43f24429c71e2af652ab4e6d0581ec0d94a9d3db181a5d69c9694042e",
+        "object_sha256": "1737f33a302ec55465af34688a020bc179a9685e86e45d7309a2a31614b6d4a3",
         "opened_equals_closure": true,
         "repository_files_opened": [
           "reconstruction/bscore/AutoMemContext.h",
@@ -37,13 +37,16 @@
           "reconstruction/bsscript/ScriptMemoryScope.h",
           "reconstruction/bsscript/SkyrimVM.h",
           "reconstruction/bsscript/SkyrimVM_9dd3c0.cpp",
-          "reconstruction/bsscript/SkyrimVM_9dd3c0.h"
+          "reconstruction/bsscript/SkyrimVM_9dd3c0.h",
+          "reconstruction/bsscript/TESObjectREFR_9dbf40.h",
+          "reconstruction/bsscript/ZeroFunctionArguments.h",
+          "reconstruction/skyrim_shared/refs/BSHandleRefObject.h"
         ]
       }
     }
   },
   "ci_confirmation": {
-    "base_sha": "ac55350ec10686a387fce166d7adcb2135267f93",
+    "base_sha": "040d385d64724baa82534609aa2eaf160d58f17c",
     "build_id": "sse-steam-1-7-104",
     "compiler_pins_sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf",
     "conclusion": "success",
@@ -54,7 +57,7 @@
       "machine": "homelab-podman",
       "os": "linux"
     },
-    "head_sha": "7fc082e0a6e224ed21c9833783714da8897cdb6d",
+    "head_sha": "ca72bf829be8a6f8fd00d5b9af00f274e846861e",
     "host_id": "github-windows-native",
     "job": "hash",
     "kind": "pr-check-hash",
@@ -67,10 +70,10 @@
     "recipe_sha256": "923a7ef7ea6d9792a66669014f059f40af29e111b065f2ae6b0a6835d7f4e838",
     "result": "hash-match",
     "run_attempt": 1,
-    "run_id": 53016512784,
+    "run_id": 53071607020,
     "rva": "0x9dd3c0",
     "schema": 2,
-    "source_sha256": "cb86eb44328f1b7d1f0d8399d18f825ea5de0dd772573a15760f8d76aced2601",
+    "source_sha256": "460f09d2bebe93eec1bb4832eb3aa1bc4e3674ce82324b59ecf889c64d4f0381",
     "status": "pass",
     "symbols": [
       "?ProcessEvent@SkyrimVM@@UEAA?AW4BSEventNotifyControl@@PEBUTESMagicWardHitEvent@@PEAV?$BSTEventSource@UTESMagicWardHitEvent@@@@@Z"
@@ -106,7 +109,7 @@
         "candidate": {
           "code_section_sha256": "4be1f09749e521cc54d4064aa23077a4b80024212ed80641bf3b794779daa6e0",
           "code_sections": 5,
-          "object_sha256": "b2d713a43f24429c71e2af652ab4e6d0581ec0d94a9d3db181a5d69c9694042e"
+          "object_sha256": "1737f33a302ec55465af34688a020bc179a9685e86e45d7309a2a31614b6d4a3"
         },
         "comparator": {
           "source_sha256": "6bf71d89b21ea1da2659302269501becec45984942f017f52a1b71d339d08e46",
@@ -197,7 +200,7 @@
         "result": "pass",
         "source": {
           "path": "reconstruction/bsscript/SkyrimVM_9dd3c0.cpp",
-          "source_revision": "cb86eb44328f1b7d1f0d8399d18f825ea5de0dd772573a15760f8d76aced2601"
+          "source_revision": "460f09d2bebe93eec1bb4832eb3aa1bc4e3674ce82324b59ecf889c64d4f0381"
         },
         "symbol_map_sha256": "16a42b0d336581a4126c733ae7b4e691e4bb147d75c0aed9b199f61e5088f4eb",
         "target": {
@@ -210,7 +213,7 @@
   ],
   "source": {
     "compiled": "reconstruction/bsscript/SkyrimVM_9dd3c0.cpp",
-    "digest": "cb86eb44328f1b7d1f0d8399d18f825ea5de0dd772573a15760f8d76aced2601",
+    "digest": "460f09d2bebe93eec1bb4832eb3aa1bc4e3674ce82324b59ecf889c64d4f0381",
     "digest_method": "tu-sha256-v2",
     "translation_unit": [
       "reconstruction/bscore/AutoMemContext.h",
@@ -221,7 +224,10 @@
       "reconstruction/bsscript/ScriptMemoryScope.h",
       "reconstruction/bsscript/SkyrimVM.h",
       "reconstruction/bsscript/SkyrimVM_9dd3c0.cpp",
-      "reconstruction/bsscript/SkyrimVM_9dd3c0.h"
+      "reconstruction/bsscript/SkyrimVM_9dd3c0.h",
+      "reconstruction/bsscript/TESObjectREFR_9dbf40.h",
+      "reconstruction/bsscript/ZeroFunctionArguments.h",
+      "reconstruction/skyrim_shared/refs/BSHandleRefObject.h"
     ]
   },
   "submitter": "piktrip",

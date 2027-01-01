@@ -4,7 +4,7 @@
 // Recipe: reconstruction/recipes/msvc-19.00.23918-o2.json
 // 0xb3b730 hkpCapsuleShape::Unk_0E
 // CI hash: 0xb3b730 ?Unk_0E@hkpCapsuleShape@@QEBAXAEBUhkVector4@@AEAUVertexWithID@@@Z
-// Adapted bodies: Dot3 is similar to the helper in the sibling files cited below (CC0-1.0), which were not opened; the compared body is original
+// Adapted bodies: none. Dot3 is similar to the helper in the sibling files cited below (CC0-1.0), which were not opened; the compared body is original
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e src/staging/blk_00dc0000_od_o2_gs_nood_nogs_variant.cpp:114
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/staging/blk_00dc0000_od_o2_gs_nood_nogs_variant.cpp:173
 #include "hkpCapsuleShape_b3b730.h"
