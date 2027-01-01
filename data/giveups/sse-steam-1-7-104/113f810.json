@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x113f810",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "Tried a shared in-place stack of index pairs, scalar leaf masks, a pair constructor and growth based on the array size or a local limit."
+      ],
+      "still_differs": "The best version matched 465 of 893 bytes. Saved registers, growth decisions and the order of the vector comparisons differed.",
+      "suspected_cause": "The original may preserve a local stack limit and reuse different temporary pair slots across the child cases.",
+      "best_similarity": 52.07,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

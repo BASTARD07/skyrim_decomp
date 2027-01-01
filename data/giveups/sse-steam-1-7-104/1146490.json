@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x1146490",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "Tried angle-weighted normals with broadcast lengths, cached constants and separate squared lengths, numerators and cosine results."
+      ],
+      "still_differs": "Best match was 654 of 840 bytes. The angle calculation used different vector registers and the divisions were scheduled differently.",
+      "suspected_cause": "The source may keep a small scalar vector wrapper throughout evaluation of the law of cosines.",
+      "best_similarity": 77.86,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

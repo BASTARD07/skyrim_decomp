@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x115e4e0",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "Tried separate leaf cases, scoped split data and child buffers, and a shared mask for both recursive calls."
+      ],
+      "still_differs": "The leaf cases largely agree, but packing the parent and initializing both children changes the second half.",
+      "suspected_cause": "A separate branch node constructor or different child initialization order might explain the temporary storage.",
+      "best_similarity": 64.35,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

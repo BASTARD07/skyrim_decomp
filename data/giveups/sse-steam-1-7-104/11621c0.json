@@ -18,6 +18,22 @@
       "best_code": {
         "kind": "none"
       }
+    },
+    {
+      "category": "control-flow",
+      "tried": [
+        "Tried shared vector assignment, a typed record stride, moving output pointers and indexed output on both compilers."
+      ],
+      "still_differs": "The inner batch loop nearly agrees, but two spilled counts occupy different stack slots.",
+      "suspected_cause": "The compiler may have reused incoming parameter slots for the batch length and the number of single entries.",
+      "best_similarity": 68.39,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
     }
   ]
 }
