@@ -12,7 +12,7 @@
 
 // Reads the object at a key with the converter of its type. The instance for NamedPart_143a690 is the function at 0x1438350, which the
 // merged JsonCallbackExtractors.cpp has as Wrap1438350, with reader types of its own.
-// guess: the original had the body in sight here as well, since ConvertEntitlement_143a780 puts a text where its reader was.
+// guess: a template of a shared header, which every unit that reads objects can see.
 template <class T>
 // noinline: own body at 0x1438350; the image calls it out of line.
 __declspec(noinline) bool ReadObject(JsonReader* a_reader, const char* a_key, void (*a_convert)(void* a_json, T* a_value, JsonErrorState* a_state, JsonErrorText* a_message), T* a_value)

@@ -7,7 +7,8 @@
 // Adapted bodies: none
 #include "BSUserContentCollection_12758b0.h"
 
-// Copies every member but the two values at F0 and F8.
+// Copies every member but the two values at F0 and F8. The two arrays of entries are emptied and then filled entry by entry, each
+// entry by way of a temporary.
 BSPlatform::BSUserContentCollection& BSPlatform::BSUserContentCollection::operator=(const BSUserContentCollection& a_other)
 {
     if (this != &a_other) {
@@ -42,8 +43,24 @@ BSPlatform::BSUserContentCollection& BSPlatform::BSUserContentCollection::operat
         unk100 = a_other.unk100;
         unk110 = a_other.unk110;
         a_other.unk120.CopyTo(unk120);
-        unk138.CopyEntries(a_other.unk138);
-        unk150.CopyEntries(a_other.unk150);
+        auto& firstEntries = unk138;
+        if (firstEntries.QItems()) {
+            firstEntries.DestructItems(0, firstEntries.QSize());
+            firstEntries.Free();
+            firstEntries.iSize = 0;
+        }
+        for (std::uint32_t index = 0; index < a_other.unk138.QSize(); ++index) {
+            firstEntries.AddUnchecked(TextPairEntry(a_other.unk138.QItems()[index]));
+        }
+        auto& secondEntries = unk150;
+        if (secondEntries.QItems()) {
+            secondEntries.DestructItems(0, secondEntries.QSize());
+            secondEntries.Free();
+            secondEntries.iSize = 0;
+        }
+        for (std::uint32_t index = 0; index < a_other.unk150.QSize(); ++index) {
+            secondEntries.AddUnchecked(TextPairEntry(a_other.unk150.QItems()[index]));
+        }
         a_other.unk168.CopyTo(unk168);
         a_other.unk180.CopyTo(unk180);
     }

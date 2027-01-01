@@ -6,7 +6,8 @@
 // Adapted bodies: LogTransport, from LogError_13e3000 (reconstruction/unmapped/support/FreeFunction_13e3000.h, this repository, CC0-1.0)
 #include "FreeFunction_13e2b30.h"
 
-// Writes the message and the error to the console and the log sink, unless the channel filters the level out.
+// Writes the message and the error to the console and to the log sink, to each only when it is on for this level. Writes nothing when
+// the channel filters the level out.
 // __forceinline: guess; a logging macro in the original, since every function that logs repeats these calls.
 __forceinline void LogTransport(std::int32_t a_level, const char* a_format, std::uint32_t a_error)
 {
@@ -20,7 +21,8 @@ __forceinline void LogTransport(std::int32_t a_level, const char* a_format, std:
     }
 }
 
-// Gives the error code of the game for an error of Windows or of its HTTP client, and logs an error that has no code of its own.
+// Gives the error code of the game for an error of Windows or of its HTTP client. Logs the errors that become the general transport
+// error, and the three for a wrong header or request.
 std::uint64_t ConvertSystemError_13e2b30(std::uint32_t a_error)
 {
     std::uint64_t result = kTransportError_13e3000;

@@ -3,6 +3,7 @@
 // SPDX-License-Identifier: CC0-1.0
 // ContentParams134f820, ContentList134f820: GUESS(low) STANDIN; the members are named after the keys of the JSON
 // product, title, description, overview, platforms, contentType, customData, defaultLocale, supportedLocales, categories, requiredDLC, requiredMods: GUESS(low); named after the key that writes each
+// AddLocales, a_result, a_locales, WriteBody, a_params, it: GUESS(low)
 // T, Room, heap, count, inlineValues, begin, end, a_other, index: GUESS(low); as in CategoryList136d180, in the included header
 // g_name1aed608, g_name1af31c0, g_name1af31d0, g_name1af31e8, g_name1af31f8: GUESS(low); texts of the image, named by address
 // CreateContentRequest134f820, WebRequestResult, OptionalStorage, FixedString, FixedText136d180, CategoryList136d180, HookAllocator1281c90: labelled in the included headers
@@ -27,8 +28,14 @@ extern const char g_name1af31f8[];  // external: 0x1af31f8, the name of a value
 template <class T, std::size_t Room>
 struct ContentList134f820
 {
-    // Copies the values that a_other holds: first its heap vector, then the values in place when that is empty.
+    // Starts with a copy of the heap vector and then takes the values over by assignment.
     ContentList134f820(const ContentList134f820& a_other) : heap(a_other.heap)
+    {
+        *this = a_other;
+    }
+
+    // Drops the values held so far and copies those of a_other: its heap vector, and the values in place when that is empty.
+    ContentList134f820& operator=(const ContentList134f820& a_other)
     {
         if (!heap.empty()) {
             heap.clear();
@@ -41,6 +48,7 @@ struct ContentList134f820
             }
         }
         count = a_other.count;
+        return *this;
     }
 
     ~ContentList134f820();  // callee at 0x126e050 for the languages

@@ -10,6 +10,7 @@
 #include "FreeFunction_1438460.h"
 #include "Owner1326480_1326480.h"
 
+// Each kind of field has a reader of its own, all with the same object, state and message.
 // Reads the fields one after another and stops at the first that is needed but cannot be read. Only businessID, inGameID and
 // platformIDs may be missing.
 void ConvertEntitlement_143a780(void* a_json, Entitlement_143a780* a_value, JsonErrorState* a_state, JsonErrorText* a_message)

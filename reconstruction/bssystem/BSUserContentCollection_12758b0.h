@@ -1,9 +1,9 @@
 // Source exposure: mixed (the pinned image listing; the image's run-time type information; the declarations of the included merged headers, which draw on community headers, sibling game-code names and bodies, 2013 map names and CrashLogger PDB names).
-// Code origin: the class and its members follow the merged unmapped/support/CollectionListHandler_132f940.h; CopyEntries is an original reconstruction from the pinned image listing.
+// Code origin: the class and its members follow the merged unmapped/support/CollectionListHandler_132f940.h; the assignment is an original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // SPDX-License-Identifier: LicenseRef-Author-Permission
 // BSPlatform::BSUserContentCollection: EXE_RTTI
-// CollectionKey_12758b0, EntryArray_12758b0, CopyEntries, a_other, index, the members unk08 to unk180: GUESS(low)
+// CollectionKey_12758b0, firstEntries, secondEntries, a_other, index, the members unk08 to unk180: GUESS(low)
 // BSString, BSTArray, BSTArrayHeapAllocator, BSPlatform::TextPairKey, BSPlatform::TextPairEntry: from the included header, labelled there
 #pragma once
 
@@ -19,25 +19,6 @@ namespace BSPlatform
     struct CollectionKey_12758b0 : TextPairKey
     {
         CollectionKey_12758b0& operator=(const CollectionKey_12758b0& a_other);  // callee at 0x58ef50, declared only
-    };
-
-    // An array of entries that a collection keeps.
-    class EntryArray_12758b0 : public BSTArray<TextPairEntry, BSTArrayHeapAllocator>
-    {
-    public:
-        // Replaces the entries with copies of those of another array. Each entry is copied to a temporary first.
-        // __forceinline: guess; the assignment below contains this work twice and the compiler would otherwise make it a call.
-        __forceinline void CopyEntries(const EntryArray_12758b0& a_other)
-        {
-            if (QItems()) {
-                DestructItems(0, QSize());
-                Free();
-                iSize = 0;
-            }
-            for (std::uint32_t index = 0; index < a_other.QSize(); ++index) {
-                AddUnchecked(TextPairEntry(a_other.QItems()[index]));
-            }
-        }
     };
 
     // A collection of user content. The merged unmapped/support/CollectionListHandler_132f940.h and
@@ -81,8 +62,8 @@ namespace BSPlatform
         std::shared_ptr<void> unk100;  // 100
         std::shared_ptr<void> unk110;  // 110
         BSTArray<std::shared_ptr<void>, BSTArrayHeapAllocator> unk120;  // 120
-        EntryArray_12758b0                                     unk138;  // 138
-        EntryArray_12758b0                                     unk150;  // 150
+        BSTArray<TextPairEntry, BSTArrayHeapAllocator>         unk138;  // 138
+        BSTArray<TextPairEntry, BSTArrayHeapAllocator>         unk150;  // 150
         BSTArray<std::uint32_t, BSTArrayHeapAllocator>         unk168;  // 168
         BSTArray<BSString, BSTArrayHeapAllocator>              unk180;  // 180
     };

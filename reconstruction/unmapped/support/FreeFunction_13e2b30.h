@@ -100,5 +100,6 @@ extern const char g_httpText_13e2b30[];       // data at 0x1b0ce00
 extern const char g_headerText_13e2b30[];     // data at 0x1b0ce20
 extern const char g_requestText_13e2b30[];    // data at 0x1b0ce48
 
-// Gives the error code of the game for an error of Windows or of its HTTP client, and logs an error that has no code of its own.
+// Gives the error code of the game for an error of Windows or of its HTTP client. Logs the errors that become the general transport
+// error, and the three for a wrong header or request.
 std::uint64_t ConvertSystemError_13e2b30(std::uint32_t a_error);  // compared: 0x13e2b30
