@@ -1,150 +1,6 @@
 {
   "functions": [
     {
-      "rva": 14929488,
-      "size": 914,
-      "extent_source": "local-function-table",
-      "window": true
-    },
-    {
-      "rva": 14930848,
-      "size": 747,
-      "extent_source": "local-function-table",
-      "window": true
-    },
-    {
-      "rva": 14931872,
-      "size": 798,
-      "extent_source": "local-function-table",
-      "window": true
-    },
-    {
-      "rva": 14933024,
-      "size": 745,
-      "extent_source": "local-function-table",
-      "window": true
-    },
-    {
-      "rva": 14934080,
-      "size": 1110,
-      "extent_source": "local-function-table",
-      "window": true
-    },
-    {
-      "rva": 14935408,
-      "size": 142,
-      "extent_source": "local-function-table",
-      "window": true
-    },
-    {
-      "rva": 14935696,
-      "size": 216,
-      "extent_source": "local-function-table",
-      "window": true
-    },
-    {
-      "rva": 14936592,
-      "size": 7071,
-      "extent_source": "local-function-table",
-      "window": true
-    },
-    {
-      "rva": 14943712,
-      "size": 224,
-      "extent_source": "local-function-table",
-      "window": true
-    },
-    {
-      "rva": 14944256,
-      "size": 104,
-      "extent_source": "local-function-table",
-      "window": true
-    },
-    {
-      "rva": 14944720,
-      "size": 1128,
-      "extent_source": "local-function-table",
-      "window": true
-    },
-    {
-      "rva": 14947632,
-      "size": 394,
-      "extent_source": "local-function-table",
-      "window": true
-    },
-    {
-      "rva": 14948032,
-      "size": 1503,
-      "extent_source": "local-function-table",
-      "window": true
-    },
-    {
-      "rva": 14949536,
-      "size": 624,
-      "extent_source": "local-function-table",
-      "window": true
-    },
-    {
-      "rva": 14950160,
-      "size": 1337,
-      "extent_source": "local-function-table",
-      "window": true
-    },
-    {
-      "rva": 14951504,
-      "size": 290,
-      "extent_source": "local-function-table",
-      "window": true
-    },
-    {
-      "rva": 14952512,
-      "size": 343,
-      "extent_source": "local-function-table",
-      "window": true
-    },
-    {
-      "rva": 14952912,
-      "size": 1616,
-      "extent_source": "local-function-table",
-      "window": true
-    },
-    {
-      "rva": 14954816,
-      "size": 1446,
-      "extent_source": "local-function-table",
-      "window": true
-    },
-    {
-      "rva": 14956304,
-      "size": 68,
-      "extent_source": "local-function-table",
-      "window": true
-    },
-    {
-      "rva": 14956560,
-      "size": 624,
-      "extent_source": "local-function-table",
-      "window": true
-    },
-    {
-      "rva": 14957712,
-      "size": 467,
-      "extent_source": "local-function-table",
-      "window": true
-    },
-    {
-      "rva": 14958592,
-      "size": 1215,
-      "extent_source": "local-function-table",
-      "window": true
-    },
-    {
-      "rva": 14959952,
-      "size": 193,
-      "extent_source": "local-function-table",
-      "window": true
-    },
-    {
       "rva": 14960432,
       "size": 973,
       "extent_source": "local-function-table",
@@ -6174,12 +6030,6 @@
       "window": true
     },
     {
-      "rva": 17394640,
-      "size": 770,
-      "extent_source": "local-function-table",
-      "window": true
-    },
-    {
       "rva": 17396784,
       "size": 613,
       "extent_source": "local-function-table",
@@ -6767,12 +6617,6 @@
     {
       "rva": 17627040,
       "size": 243,
-      "extent_source": "local-function-table",
-      "window": true
-    },
-    {
-      "rva": 17627488,
-      "size": 808,
       "extent_source": "local-function-table",
       "window": true
     },
@@ -18270,6 +18114,173 @@
     {
       "rva": 22117072,
       "size": 315,
+      "extent_source": "local-function-table",
+      "window": true
+    },
+    {
+      "rva": 22118944,
+      "size": 247,
+      "extent_source": "local-function-table",
+      "window": true
+    },
+    {
+      "rva": 22122944,
+      "size": 398,
+      "extent_source": "local-function-table",
+      "class": "BSLightingShaderProperty",
+      "window": true
+    },
+    {
+      "rva": 22124560,
+      "size": 358,
+      "extent_source": "local-function-table",
+      "class": "BSLightingShaderProperty",
+      "window": true
+    },
+    {
+      "rva": 22138928,
+      "size": 154,
+      "extent_source": "local-function-table",
+      "window": true
+    },
+    {
+      "rva": 22140816,
+      "size": 297,
+      "extent_source": "local-function-table",
+      "class": "BSGrassShaderProperty",
+      "window": true
+    },
+    {
+      "rva": 22143360,
+      "size": 344,
+      "extent_source": "local-function-table",
+      "class": "BSShaderAccumulator",
+      "window": true
+    },
+    {
+      "rva": 22157696,
+      "size": 236,
+      "extent_source": "local-function-table",
+      "window": true
+    },
+    {
+      "rva": 22159168,
+      "size": 220,
+      "extent_source": "local-function-table",
+      "on_demand": true
+    },
+    {
+      "rva": 22159408,
+      "size": 104,
+      "extent_source": "local-function-table",
+      "on_demand": true
+    },
+    {
+      "rva": 22159520,
+      "size": 220,
+      "extent_source": "local-function-table",
+      "on_demand": true
+    },
+    {
+      "rva": 22159760,
+      "size": 104,
+      "extent_source": "local-function-table",
+      "on_demand": true
+    },
+    {
+      "rva": 22179696,
+      "size": 67,
+      "extent_source": "local-function-table",
+      "class": "BSLightingShaderMaterialFacegenTint",
+      "window": true
+    },
+    {
+      "rva": 22182080,
+      "size": 230,
+      "extent_source": "local-function-table",
+      "class": "BSLightingShaderMaterialLandscape",
+      "window": true
+    },
+    {
+      "rva": 22206192,
+      "size": 140,
+      "extent_source": "local-function-table",
+      "class": "BSBloodSplatterShaderProperty",
+      "window": true
+    },
+    {
+      "rva": 22208128,
+      "size": 803,
+      "extent_source": "local-function-table",
+      "window": true
+    },
+    {
+      "rva": 22209808,
+      "size": 17,
+      "extent_source": "local-function-table",
+      "on_demand": true
+    },
+    {
+      "rva": 22209968,
+      "size": 145,
+      "extent_source": "local-function-table",
+      "class": "BSLensFlareSpriteRenderData",
+      "window": true
+    },
+    {
+      "rva": 22212272,
+      "size": 1627,
+      "extent_source": "local-function-table",
+      "class": "NiCamera",
+      "window": true
+    },
+    {
+      "rva": 22214624,
+      "size": 1107,
+      "extent_source": "local-function-table",
+      "window": true
+    },
+    {
+      "rva": 22215744,
+      "size": 767,
+      "extent_source": "local-function-table",
+      "window": true
+    },
+    {
+      "rva": 22216528,
+      "size": 277,
+      "extent_source": "local-function-table",
+      "window": true
+    },
+    {
+      "rva": 22219296,
+      "size": 289,
+      "extent_source": "local-function-table",
+      "window": true
+    },
+    {
+      "rva": 22226736,
+      "size": 221,
+      "extent_source": "local-function-table",
+      "window": true
+    },
+    {
+      "rva": 22231152,
+      "size": 248,
+      "extent_source": "local-function-table",
+      "class": "BSParticleShaderProperty",
+      "window": true
+    },
+    {
+      "rva": 22232048,
+      "size": 188,
+      "extent_source": "local-function-table",
+      "class": "BSParticleShaderGeometry",
+      "window": true
+    },
+    {
+      "rva": 22234080,
+      "size": 889,
       "extent_source": "local-function-table",
       "window": true
     }
