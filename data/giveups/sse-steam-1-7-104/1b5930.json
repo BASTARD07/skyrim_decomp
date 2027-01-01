@@ -1,0 +1,39 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x1b5930",
+  "records": [
+    {
+      "category": "other",
+      "tried": [
+        "no compare run"
+      ],
+      "still_differs": "not compared",
+      "suspected_cause": "drafting not started",
+      "model": "openrouter/deepseek/deepseek-v4.1-flash-1214",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    },
+    {
+      "category": "layout-unknown",
+      "tried": [
+        "translated GetbhkWorld and scratch-array setup head",
+        "added cell flag branch and world lookup"
+      ],
+      "still_differs": "candidate 218 bytes vs target 1490; only entry checks match",
+      "suspected_cause": "TESObjectCELL/TLS/Havok member and helper layout unknown",
+      "best_similarity": 1.74,
+      "similarity_basis": "aligned matching bytes of the last compare (unverified)",
+      "model": "openrouter/deepseek/deepseek-v4.1-flash-1214",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "draft",
+        "ref": "drafts/sse-steam-1-7-104/1b5930.cpp"
+      }
+    }
+  ]
+}
