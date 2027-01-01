@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x14bb2c0",
+  "records": [
+    {
+      "category": "control-flow",
+      "tried": [
+        "Tried a timed do loop, a separate property set, early continuation and a named removal decision."
+      ],
+      "still_differs": "The property table and saved limits occupy different local slots, and the locked object branch stays in the main loop.",
+      "suspected_cause": "The script property container may have a larger layout or a different cleanup scope.",
+      "best_similarity": 75.75,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

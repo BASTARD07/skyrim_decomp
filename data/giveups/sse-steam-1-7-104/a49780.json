@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0xa49780",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "Tried a linked data base, temporary vectors, a copied handle, named events and a manager notification helper."
+      ],
+      "still_differs": "The parent cell spill and both failure events differ in pointer reloads and release scheduling.",
+      "suspected_cause": "The engine likely constructs each event from a distinct smart pointer copy operation.",
+      "best_similarity": 81.29,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

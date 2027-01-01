@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0xd437d0",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "Tried heap placement new with a single entry constructor, then separate constructors for level and character targets and a shared level path."
+      ],
+      "still_differs": "The closest size was four bytes short, but alignment peaked at 283 of 883 bytes. The handle update stayed a separate call in the split version.",
+      "suspected_cause": "Constructor overloads change which reference operations inline and how long the target and method remain live.",
+      "best_similarity": 32.05,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0xd69d30",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "Adapted the shared slice sort with scan guards, exchanged pivot orders and value predicates holding a pointer or a reference."
+      ],
+      "still_differs": "The reference predicate matched 837 of 869 bytes. The first pair comparison used opposite vector registers and a scan address used the opposite base.",
+      "suspected_cause": "The shape of the pair passed to the predicate could affect register allocation after the pivot exchange.",
+      "best_similarity": 96.32,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

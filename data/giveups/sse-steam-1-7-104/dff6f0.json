@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0xdff6f0",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "Tried a paragraph intersection with scalar setters, explicit marker masks, alternate flag tests and a caller-provided result buffer."
+      ],
+      "still_differs": "The best version matched 367 of 704 bytes. Output flag updates and the order of the field stores differed throughout the intersection.",
+      "suspected_cause": "The setter for each measurement may keep the destination flags live in a register until the next test.",
+      "best_similarity": 52.13,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}
