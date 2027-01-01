@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x11f12b0",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "Tried a shared path, door upcasts on append, explicit construction in the new slot and a helper to copy each range."
+      ],
+      "still_differs": "The best version matched 642 of 710 bytes. Both door copies matched but two mesh appends folded the destination calculation into the store.",
+      "suspected_cause": "The actual append helper may pass a destination slot by address across an inline copy operation.",
+      "best_similarity": 90.42,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

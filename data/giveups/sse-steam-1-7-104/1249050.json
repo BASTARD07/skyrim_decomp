@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x1249050",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "Tried a segment reference, a by-value segment, segment constructors and passing the point by value."
+      ],
+      "still_differs": "The by-value segment keeps the right values live, but stores the delta later and swaps registers and temporary slots.",
+      "suspected_cause": "The outgoing segment may have been built directly in argument storage while a separate copy remained live for reversal.",
+      "best_similarity": 68.67,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

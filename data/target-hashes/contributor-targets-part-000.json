@@ -1532,13 +1532,6 @@
       "window": true
     },
     {
-      "rva": 1377168,
-      "size": 867,
-      "extent_source": "local-function-table",
-      "class": "MagicItem",
-      "window": true
-    },
-    {
       "rva": 1379824,
       "size": 126,
       "extent_source": "local-function-table",
@@ -6032,13 +6025,6 @@
       "rva": 3166768,
       "size": 786,
       "extent_source": "local-function-table",
-      "window": true
-    },
-    {
-      "rva": 3171808,
-      "size": 1568,
-      "extent_source": "local-function-table",
-      "class": "TESWaterForm",
       "window": true
     },
     {
@@ -18972,6 +18958,18 @@
     {
       "rva": 8778368,
       "size": 482,
+      "extent_source": "local-function-table",
+      "window": true
+    },
+    {
+      "rva": 8780880,
+      "size": 259,
+      "extent_source": "local-function-table",
+      "window": true
+    },
+    {
+      "rva": 8782144,
+      "size": 226,
       "extent_source": "local-function-table",
       "window": true
     }

@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x120f7e0",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "Tried returning a velocity, filling an output point, then scaling each column component in place."
+      ],
+      "still_differs": "The helper calls inline, but matrix loads, the acceleration selection and the limiting calculation use different registers.",
+      "suspected_cause": "The vector operators likely preserve different intermediate values through the second rotation call.",
+      "best_similarity": 36.64,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

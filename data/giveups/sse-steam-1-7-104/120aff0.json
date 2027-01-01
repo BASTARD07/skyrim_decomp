@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x120aff0",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "Tried a shared probe helper, separate probe scopes, individual option fields, earlier hit initialization and explicit success handling."
+      ],
+      "still_differs": "The two probes match in size, but the first follow-up call prepares a result address in a different register and order.",
+      "suspected_cause": "The lifetime of the first probe result or the temporary receiver likely affects argument scheduling.",
+      "best_similarity": 97.4,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

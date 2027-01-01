@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x124cd60",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "Tried direct edge flags, explicit flag branches, byte flags and a separate output membership check."
+      ],
+      "still_differs": "The flag writes use a common store instead of separate true and false stores. Index handling also differs in both searches.",
+      "suspected_cause": "The element accessor or flag setter may change whether the compiler combines branches and reuses the output address.",
+      "best_similarity": 32.38,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

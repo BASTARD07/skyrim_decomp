@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x11feb10",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "Tried the shared avoidance nodes with per-axis projection, explicit normalization and both live and cached node counts."
+      ],
+      "still_differs": "The first loads of the output origin and register assignments differed. Caching the count with a whole-point copy also led to vectorization.",
+      "suspected_cause": "Copies through the shared plain point type may produce a different alias analysis than a point with member operators.",
+      "best_similarity": 15.66,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x121e100",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "Tried shared reference-counted arrays, a corrected context width, component copies and explicit pointer temporaries."
+      ],
+      "still_differs": "The best score used a wider context field. The corrected draft still differs in reference handling, register saves and node insertion.",
+      "suspected_cause": "Pointer ownership and the temporary array element likely change exception cleanup and memory reloads.",
+      "best_similarity": 19.37,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}
