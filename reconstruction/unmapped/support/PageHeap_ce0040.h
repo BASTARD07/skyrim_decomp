@@ -2,6 +2,8 @@
 // Code origin: adapted from the sibling decompilation; adapted bodies are named in the .cpp.
 // SPDX-License-Identifier: CC0-1.0
 // PageHeap_ce0040::Remove, PageHeap_ce0040, FreeSpan_ce0040: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); body and declarations adapted from the file named in the .cpp; where the sibling only has an address, the name is chosen here
+// IsBlack, IsRed, SetBlack, SetColor: GUESS(low); bodies adapted from the tree node in momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141b10000_4_o2.cpp:533 (CC0-1.0), where SetColor is SetBlackMasked
+// SetRed, kBlack, a_black, value: GUESS(low)
 // sizeAndFlags, unk08, prev, next, root, left, right, parentAndColor, unk00, smallBins, largeRoot, unk40, freeCount, smallCount, Parent, SetParent, UnlinkTree, a_span, size, bin, other, head, parent, lower, upper: GUESS(low); takes a free span out of the list or tree that holds it
 #pragma once
 
@@ -10,8 +12,30 @@
 // A free span: a list node, and a tree node when it is large.
 struct FreeSpan_ce0040
 {
-    FreeSpan_ce0040* Parent() const { return reinterpret_cast<FreeSpan_ce0040*>(parentAndColor & ~1ULL); }
-    void SetParent(FreeSpan_ce0040* a_span) { parentAndColor = (parentAndColor & 1ULL) | reinterpret_cast<std::uint64_t>(a_span); }
+    static constexpr std::uint64_t kBlack = 1;
+
+    FreeSpan_ce0040* Parent() const { return reinterpret_cast<FreeSpan_ce0040*>(parentAndColor & ~kBlack); }
+    void SetParent(FreeSpan_ce0040* a_span)
+    {
+        parentAndColor &= kBlack;
+        parentAndColor |= reinterpret_cast<std::uint64_t>(a_span);
+    }
+
+    // In the tree a span is either black or red; the lowest bit of the parent link says which.
+    bool IsBlack() const { return (parentAndColor & kBlack) != 0; }
+    bool IsRed() const { return (~parentAndColor & kBlack) != 0; }
+    void SetBlack() { parentAndColor |= kBlack; }
+    void SetRed() { parentAndColor &= ~kBlack; }
+    void SetColor(bool a_black)
+    {
+        std::uint64_t value = parentAndColor;
+        if (a_black) {
+            value |= kBlack;
+        } else {
+            value &= ~kBlack;
+        }
+        parentAndColor = value;
+    }
 
     std::uint64_t     sizeAndFlags;    // 00
     std::uint64_t     unk08;           // 08
