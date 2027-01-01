@@ -3672,12 +3672,6 @@
       "window": true
     },
     {
-      "rva": 2297024,
-      "size": 327,
-      "extent_source": "local-function-table",
-      "window": true
-    },
-    {
       "rva": 2297360,
       "size": 614,
       "extent_source": "local-function-table",
@@ -3860,12 +3854,6 @@
     {
       "rva": 2353184,
       "size": 523,
-      "extent_source": "local-function-table",
-      "window": true
-    },
-    {
-      "rva": 2353728,
-      "size": 284,
       "extent_source": "local-function-table",
       "window": true
     },
@@ -11137,12 +11125,6 @@
       "window": true
     },
     {
-      "rva": 5390464,
-      "size": 318,
-      "extent_source": "local-function-table",
-      "window": true
-    },
-    {
       "rva": 5393424,
       "size": 527,
       "extent_source": "local-function-table",
@@ -15168,12 +15150,6 @@
       "window": true
     },
     {
-      "rva": 7198640,
-      "size": 318,
-      "extent_source": "local-function-table",
-      "window": true
-    },
-    {
       "rva": 7202240,
       "size": 859,
       "extent_source": "local-function-table",
@@ -16132,12 +16108,6 @@
     {
       "rva": 7562960,
       "size": 860,
-      "extent_source": "local-function-table",
-      "window": true
-    },
-    {
-      "rva": 7565728,
-      "size": 191,
       "extent_source": "local-function-table",
       "window": true
     },
@@ -18970,6 +18940,37 @@
     {
       "rva": 8782144,
       "size": 226,
+      "extent_source": "local-function-table",
+      "window": true
+    },
+    {
+      "rva": 8788528,
+      "size": 183,
+      "extent_source": "local-function-table",
+      "window": true
+    },
+    {
+      "rva": 8790752,
+      "size": 1715,
+      "extent_source": "local-function-table",
+      "class": "CombatTargetSelectorStandard",
+      "window": true
+    },
+    {
+      "rva": 8792480,
+      "size": 139,
+      "extent_source": "local-function-table",
+      "window": true
+    },
+    {
+      "rva": 8793936,
+      "size": 259,
+      "extent_source": "local-function-table",
+      "window": true
+    },
+    {
+      "rva": 8796864,
+      "size": 1147,
       "extent_source": "local-function-table",
       "window": true
     }
