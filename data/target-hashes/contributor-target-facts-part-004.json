@@ -1052,12 +1052,6 @@
     "size": 839
    }
   },
-  "0x1079410": {
-   "crashlogger": {
-    "label": "CRASHLOGGER_PDB(59818@2026.10.24)",
-    "size": 108
-   }
-  },
   "0x1079490": {
    "crashlogger": {
     "label": "CRASHLOGGER_PDB(59818@2026.10.24)",
@@ -1134,12 +1128,6 @@
    "crashlogger": {
     "label": "CRASHLOGGER_PDB(59818@2026.10.24)",
     "size": 766
-   }
-  },
-  "0x10809a0": {
-   "crashlogger": {
-    "label": "CRASHLOGGER_PDB(59818@2026.10.24)",
-    "size": 527
    }
   },
   "0x1080bc0": {
@@ -2718,12 +2706,6 @@
     "size": 109
    }
   },
-  "0x10ec3b0": {
-   "crashlogger": {
-    "label": "CRASHLOGGER_PDB(59818@2026.10.24)",
-    "size": 115
-   }
-  },
   "0x10ec6c0": {
    "crashlogger": {
     "label": "CRASHLOGGER_PDB(59818@2026.10.24)",
@@ -3632,12 +3614,6 @@
    "crashlogger": {
     "label": "CRASHLOGGER_PDB(59818@2026.10.24)",
     "size": 7342
-   }
-  },
-  "0x1121d30": {
-   "crashlogger": {
-    "label": "CRASHLOGGER_PDB(59818@2026.10.24)",
-    "size": 184
    }
   },
   "0x1121ec0": {
@@ -6568,6 +6544,34 @@
    "crashlogger": {
     "label": "CRASHLOGGER_PDB(59818@2026.10.24)",
     "size": 362
+   }
+  },
+  "0x120aac0": {
+   "crashlogger": {
+    "class": "BSLight",
+    "convention": "thiscall",
+    "label": "CRASHLOGGER_PDB(59818@2026.10.24)",
+    "name": "BSLight::DeleteThis",
+    "prototype": "void (BSLight*)",
+    "size": 364
+   }
+  },
+  "0x120ac40": {
+   "crashlogger": {
+    "label": "CRASHLOGGER_PDB(59818@2026.10.24)",
+    "size": 378
+   }
+  },
+  "0x120ae00": {
+   "crashlogger": {
+    "label": "CRASHLOGGER_PDB(59818@2026.10.24)",
+    "size": 434
+   }
+  },
+  "0x120aff0": {
+   "crashlogger": {
+    "label": "CRASHLOGGER_PDB(59818@2026.10.24)",
+    "size": 615
    }
   },
   "0xea6320": {

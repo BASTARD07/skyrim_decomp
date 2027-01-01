@@ -1,36 +1,6 @@
 {
   "functions": [
     {
-      "rva": 21864256,
-      "size": 1734,
-      "extent_source": "local-function-table",
-      "window": true
-    },
-    {
-      "rva": 21866448,
-      "size": 1058,
-      "extent_source": "local-function-table",
-      "window": true
-    },
-    {
-      "rva": 21867520,
-      "size": 1963,
-      "extent_source": "local-function-table",
-      "window": true
-    },
-    {
-      "rva": 21870528,
-      "size": 728,
-      "extent_source": "local-function-table",
-      "window": true
-    },
-    {
-      "rva": 21871472,
-      "size": 170,
-      "extent_source": "local-function-table",
-      "window": true
-    },
-    {
       "rva": 21872752,
       "size": 218,
       "extent_source": "local-function-table",
@@ -154,13 +124,6 @@
       "rva": 21910816,
       "size": 80,
       "extent_source": "local-function-table",
-      "window": true
-    },
-    {
-      "rva": 21913232,
-      "size": 15,
-      "extent_source": "local-function-table",
-      "class": "BSLeafAnimNode",
       "window": true
     },
     {
