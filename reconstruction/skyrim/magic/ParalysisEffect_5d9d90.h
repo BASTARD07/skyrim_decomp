@@ -2,9 +2,9 @@
 // Code origin: original reconstruction from the pinned image listing; names and declarations as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // ParalysisEffect, ParalysisEffect::ShouldApply: CRASHLOGGER_PDB(59818@2026.10.24); declared static, as the compared code reads the target straight from the first argument
-// ActiveEffectFactory, CheckTargetArgs, ValueModifierEffect, ValueModifierEffect::CheckTarget: STANDIN CRASHLOGGER_PDB(59818@2026.10.24) SYMBOLS(fo4-pdb); as in skyrim/magic/ValueModifierEffect_5e6fc0.h
+// ActiveEffectFactory, CheckTargetArgs, ValueModifierEffect, ValueModifierEffect::CheckTarget: STANDIN CRASHLOGGER_PDB(59818@2026.10.24) SYMBOLS(fo4-pdb)
 // CheckTargetArgs::target, a_args: GUESS(low)
-// MagicTarget, MagicTarget::GetOwnerActor: STANDIN COMMUNITY(meh321/AddressLibraryDatabase@0379cb6, permission); as in skyrim_shared/magic/MagicTarget_5d26e0.h
+// MagicTarget, MagicTarget::GetOwnerActor: STANDIN COMMUNITY(meh321/AddressLibraryDatabase@0379cb6, permission); callee at 0x5d26e0
 // Actor, Actor::IsInRagdollState, ActorState1, actorState1, lifeState, ACTOR_LIFE_STATE, boolBits: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the words at 0xc8 and 0xe8
 // Character, Character::Function6cc970: GUESS(low); the name used by skyrim_shared/actors/Character_6cc970.h
 // Actor::IsParalyzed, CanParalyze, kParalyzedBit, unk000, unk0CC: GUESS(low)
@@ -13,13 +13,7 @@
 #include <cstddef>
 #include <cstdint>
 
-class Actor;
-
-class MagicTarget
-{
-public:
-    Actor* GetOwnerActor();  // compared callee: 0x5d26e0
-};
+#include "../../skyrim_shared/magic/MagicTarget_5d26e0.h"
 
 enum class ACTOR_LIFE_STATE : std::uint32_t
 {

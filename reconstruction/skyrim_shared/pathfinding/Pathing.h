@@ -29,6 +29,8 @@
 // Function4df3e0, a_items: GUESS(low); called without an object, whose member it is, if anyone's, is not known
 // kPathingMemContext, kMemContext4E: GUESS(low)
 // a_info, a_gameCell, a_actor, a_ref, a_formID, a_spaceOut, a_collidable, a_request, a_requestOut, a_solution, a_resultOut, a_results, a_navMesh, a_navMeshes, a_triangle, a_locationOut, a_heightOut, a_first, a_second, a_from, a_to, a_path, a_rayCast, a_splitter, a_arg2, a_arg3: GUESS(low)
+// Function4dc740, Function4da700, Function4dbef0, Function4da720, Function4dd070, Function4daa70, Function4dcf90, Function4daaa0, Function4dd230, Function4daad0, Function4dd150, Function4dab00, Function11b92d0, Function11b9360, Function11b93e0: GUESS(low); their ownership by Pathing is also a guess
+// a_value, a_third, a_object, a_unused, a_flags, a_target: GUESS(low)
 #pragma once
 
 #include "BSPathingLocation.h"
@@ -119,9 +121,24 @@ public:
     bool Function4d98d0(const BSPathingLocation& a_from, const BSPathingLocation& a_to, TeleportPath& a_path, TELEPORT_DOOR_PATH_RESTRICTION a_restriction, float a_maxDistance, BSPathingLockData* a_lockData, DOOR_LOCK_DISPOSITION a_lockDisposition);
     float Function4d9a50(const BSPathingLocation& a_from, const BSPathingLocation& a_to, float a_maxDistance, BSPathingLockData* a_lockData, DOOR_LOCK_DISPOSITION a_lockDisposition);
     bool Function4da580(const NiPoint3& a_location, TESObjectCELL* a_cell, TESWorldSpace* a_worldSpace, float& a_heightOut);
+    static void Function4dc740(void* a_first, float a_value, void* a_second, void* a_third);
+    void Function4da700(void* a_first, float a_value, void* a_second);  // compared: 0x4da700
+    static void Function4dbef0(void* a_first, float a_value, void* a_second, void* a_third);
+    void Function4da720(void* a_first, float a_value, void* a_second);  // compared: 0x4da720
+    static void Function4dd070(void* a_object, const std::uint64_t* a_value);
+    static void Function4daa70(void* a_unused, void* a_object, std::uint64_t a_value);
+    static void Function4dcf90(void* a_object, const std::uint64_t* a_value);
+    static void Function4daaa0(void* a_unused, void* a_object, std::uint64_t a_value);
+    static void Function4dd230(void* a_object, const std::uint64_t* a_value);
+    static void Function4daad0(void* a_unused, void* a_object, std::uint64_t a_value);
+    static void Function4dd150(void* a_object, const std::uint64_t* a_value);
+    static void Function4dab00(void* a_unused, void* a_object, std::uint64_t a_value);
     bool Function4dab30(BSPathingLocation& a_first, BSPathingLocation& a_second);
     bool Function4dac70(const BSNavmeshInfo* a_first, const BSNavmeshInfo* a_second);
 
+    std::uint32_t Function11b92d0(const BSTSmartPointer<BSPathingRequest>& a_request, const BSTSmartPointer<BSPathingSolution>& a_solution, std::uint32_t a_flags, void* a_target);  // compared: 0x11b92d0
+    std::uint32_t Function11b9360(const BSTSmartPointer<BSPathingRequest>& a_request, const BSTSmartPointer<BSPathingSolution>& a_solution);  // compared: 0x11b9360
+    std::uint32_t Function11b93e0(const BSTSmartPointer<BSPathingRequest>& a_request, const BSTSmartPointer<BSPathingSolution>& a_solution, std::uint32_t a_flags);  // compared: 0x11b93e0
     std::uint32_t Function11b94c0(BSPathingLocation& a_location, std::uint32_t a_arg2, void* a_arg3);
     bool Function11b9630(BSPathingLocation& a_location, std::uint32_t a_arg2, BSScrapArray<BSTSmartPointer<BSNavmesh>>& a_navMeshes, float a_radius, void* a_arg3);
     bool Function11b9af0(const NiPoint3& a_location, float a_radius, BSNavmeshEdgeLocation& a_resultOut);

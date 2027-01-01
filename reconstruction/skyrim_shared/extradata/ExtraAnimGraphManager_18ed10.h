@@ -1,8 +1,8 @@
-// Source exposure: mixed (community headers; compared functions from the pinned image).
+// Source exposure: mixed (community headers; sibling name; compared functions from the pinned image).
 // Code origin: original reconstruction from the pinned image listing; names and prototypes as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // ExtraAnimGraphManager, ExtraAnimGraphManager::animGraphMgr, ::~ExtraAnimGraphManager: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// BSExtraData, BSExtraData::next, BSAnimationGraphManager, BSTSmartPointer: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial, only what the destructor touches
+// BSExtraData, BSExtraData::next, BSAnimationGraphManager, BSTSmartPointer: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // BSAnimationGraphManager::DecRef: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) OBSERVED; here an atomic decrement of the count at +08 of the pointee
 // BSAnimationGraphManager::refCount, BSTSmartPointerAnimGraphManager: GUESS(low)
 // ExtraAnimGraphManager::ExtraAnimGraphManager: SIBLING(fo4-private@1b765c70, author-permission); name only
@@ -12,13 +12,7 @@
 #include <cstddef>
 #include <intrin.h>
 
-class BSExtraData
-{
-public:
-    virtual ~BSExtraData() {}
-
-    BSExtraData* next;
-};
+#include "BSExtraData_185420.h"
 
 class BSAnimationGraphManager
 {

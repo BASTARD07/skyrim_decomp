@@ -1,11 +1,13 @@
 // Source exposure: mixed (the pinned image listing; community headers; the sibling decompilations and symbol names of sibling builds through the included headers).
-// Code origin: original reconstruction from the pinned image listing.
+// Code origin: declarations from the pinned image listing. The implementation uses the constructor credited in bscore/AutoMemContext.h.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // MenuCursor, cursorPosX, cursorPosY, safeZoneX, safeZoneY, screenWidthX, screenWidthY, cursorSensitivity, unk20, unk24, defaultMouseSpeed, showCursorCount, InterfaceStrings, cursorMenu: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // SetCursorPos, unk00: GUESS(low)
-// MouseMessageSource3210e30, Function1172c40, Function116eca0, g_mouseMessageSource3210e30, g_interfaceStrings21a05c8, HideSystemCursor, Clamp, kMouseMoveMessage, kMouse, kMenuMemoryContext, a_value, a_low, a_high, a_x, a_y: GUESS(low); the first two as in the merged unit skyrim/interface/MenuControls_95fb80.h
-// Adapted bodies: none
+// MouseMessageSource3210e30, Function1172c40, Function116eca0, g_mouseMessageSource3210e30, HideSystemCursor, Clamp, kMouseMoveMessage, kMouse, kMenuMemoryContext, a_value, a_low, a_high, a_x, a_y: GUESS(low); the first two as in the merged unit skyrim/interface/MenuControls_95fb80.h
+// Adapted bodies: none in this file. The allocation context constructor is credited in bscore/AutoMemContext.h.
 #pragma once
+
+#include "InterfaceStrings_660a60.h"
 
 #include "bscore/AutoMemContext.h"
 #include "bscore/BSFixedString.h"
@@ -15,12 +17,6 @@
 
 extern "C" __declspec(dllimport) int __stdcall ShowCursor(int a_show);
 
-// The names of the menus. Only the member the function uses is named.
-struct InterfaceStrings
-{
-    std::uint8_t  unk000[0xB8];  // 000
-    BSFixedString cursorMenu;    // 0B8
-};
 static_assert(offsetof(InterfaceStrings, cursorMenu) == 0xB8, "InterfaceStrings cursorMenu offset");
 
 class MouseMessageSource3210e30
@@ -31,7 +27,6 @@ public:
 
 void Function116eca0(const BSFixedString& a_menuName, void* a_message);  // callee at 0x116eca0
 
-extern InterfaceStrings*          g_interfaceStrings21a05c8;    // rva: 0x21a05c8
 extern MouseMessageSource3210e30* g_mouseMessageSource3210e30;  // rva: 0x3210e30
 
 // The cursor that menus use instead of that of the system.

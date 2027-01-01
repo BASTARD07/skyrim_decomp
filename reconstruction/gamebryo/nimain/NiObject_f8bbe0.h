@@ -1,22 +1,14 @@
-// Source exposure: binary-analysis (pinned image listing only).
+// Source exposure: mixed (pinned image listing and community declarations).
 // Code origin: original reconstruction from the pinned image listing; names and prototypes as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// NiObject: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); only the base constructor and a virtual destructor are declared
+// NiObject: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through gamebryo/nimain/NiObject.h
 // NiObjectF8bbe0: GUESS(low); placeholder for an unidentified NiObject-derived class
 // NiObjectF8bbe0::kind10, NiObjectF8bbe0::scale14, NiObjectF8bbe0::scale18, NiObjectF8bbe0::count1c: GUESS(low)
 #pragma once
 
 #include <cstdint>
 
-class NiObject
-{
-public:
-    NiObject();
-    virtual ~NiObject();
-
-private:
-    std::uint64_t unk08;
-};
+#include "NiObject.h"
 
 class NiObjectF8bbe0 : public NiObject
 {

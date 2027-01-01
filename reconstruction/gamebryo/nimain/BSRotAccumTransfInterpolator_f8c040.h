@@ -7,20 +7,14 @@
 // NiQuaternion, NiTransformData, BSRotAccumTransfInterpolator::GetRotData: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0)
 // NiRotKey, numRotKeys, rotKeys, data, accumRot, NiTransformInterpolator::LinkObject, unk00, unk40, time, value: GUESS(low)
 // NiQuaternion::w, NiQuaternion::x, NiQuaternion::y, NiQuaternion::z: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// NiQuaternion layout: CRASHLOGGER_PDB(59818@2026.10.24); through gamebryo/nimain/NiQuaternion_ef8d30.h
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
+#include "NiQuaternion_ef8d30.h"
 
 class NiStream;
-
-struct NiQuaternion
-{
-    float w;
-    float x;
-    float y;
-    float z;
-};
 
 // One timed rotation key.
 struct NiRotKey
