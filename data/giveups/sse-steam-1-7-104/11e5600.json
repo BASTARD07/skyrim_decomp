@@ -20,6 +20,26 @@
       "best_code": {
         "kind": "none"
       }
+    },
+    {
+      "category": "register-schedule",
+      "tried": [
+        "search for the crossed edge of a navmesh triangle, 601 of 600 bytes, 123 of 127 instructions: point copies in the loop and as three statements",
+        "side test as helper by reference, by value, with a flat point, with plain floats",
+        "order of the four side values; all swaps of factors and products",
+        "conditions as one, nested, inverted; triangle before and after the points",
+        "next corner by three ternaries, if, if/else, from zero, unsigned; skipped index unsigned",
+        "references to corners; pointer parameters; non-const; double zero constants",
+        "form of the sibling body: right size and float part, other address order, 118 of 127"
+      ],
+      "still_differs": "in the first side value, for the end of the way, the two factors of the first product are exchanged",
+      "suspected_cause": "suspected: operand order chosen by the compiler",
+      "model": "claude-opus-5-6",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
     }
   ]
 }

@@ -1,0 +1,27 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x9092d0",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "message handling of the console, 457 of 508 instructions, most of the gap is the jump table: printer with a virtual destructor from an interface (right)",
+        "click: negated compare, copies, raw numbers, two calls, single return, own index local, preset handle",
+        "click: selected test by reference and value, free list helper, toggle method, accessor for the pick",
+        "next: increment first, count local, both ternaries, lookup by the local, shared range check",
+        "one select-by-index for next and previous, or separate methods, with lookup in the list or the menu",
+        "merged handle class; click expression of the sibling; handle with null default; setter by reference",
+        "lookup that only forwards to a second one: closes the gap, not offered as source"
+      ],
+      "still_differs": "for the next entry the image reads the list size once, ours twice; with a plain lookup that is right and the click case is wrong",
+      "suspected_cause": "not known",
+      "model": "claude-opus-5-6",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

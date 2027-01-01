@@ -1,0 +1,24 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x40d930",
+  "records": [
+    {
+      "category": "control-flow",
+      "tried": [
+        "set-up of the moon, full match exists, not offered",
+        "smart pointer local cleared as the last statement of its scope: matches, 1975 of 1975 bytes",
+        "no clearing; function scope with an early release; empty and then assigned (no match)",
+        "copy initialisation; helper that returns the pointer (no match; the best of the five misses by one byte)"
+      ],
+      "still_differs": "matches only when a local smart pointer is cleared right before its scope ends, which has no effect of its own; an older sibling body has the same clearing",
+      "suspected_cause": "not known",
+      "model": "claude-opus-5-6",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

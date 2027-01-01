@@ -1,0 +1,27 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x9161c0",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "message handling of the crafting menu, 377 of 402 instructions before the last gain",
+        "process of the player read before the kept furniture pointer is declared (right)",
+        "kept pointer const, raw, from null, assigned; lookup by value, external, plain",
+        "two bench helpers; bench getter as member; base read through the furniture; extra furniture test",
+        "bench test on the reference; accessors for base object and process; for the bench type (worse)",
+        "result declared first or later; direct return in default; three case orders; reference data nested",
+        "two other merged pointer classes (worse)"
+      ],
+      "still_differs": "the kept and the looked-up furniture pointer have swapped registers; the first value of the kept pointer is stored from its own register",
+      "suspected_cause": "not known",
+      "model": "claude-opus-5-6",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

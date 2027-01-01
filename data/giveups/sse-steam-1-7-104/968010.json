@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x968010",
+  "records": [
+    {
+      "category": "other",
+      "tried": [
+        "message handling of the race menu, full match exists, not offered",
+        "loop that asks for the name and works out whether it is blank, answer unused: matches, 2061 of 2061 bytes"
+      ],
+      "still_differs": "the image walks the name to see whether it is blank, and nothing reads the answer; no observable effect of the repeated calls could be shown",
+      "suspected_cause": "not known",
+      "model": "claude-opus-5-6",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

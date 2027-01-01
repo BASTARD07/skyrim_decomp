@@ -18,6 +18,21 @@
       "best_code": {
         "kind": "none"
       }
+    },
+    {
+      "category": "control-flow",
+      "tried": [
+        "package target, new against our earlier record: why a helper does not explain the test",
+        "nothing compiled in this batch; only both ways out of the test and the sibling body were looked at"
+      ],
+      "still_differs": "both ways of the null test on the address of the extra data reach the same call, so no helper that returns null describes it; the sibling body has no such test",
+      "suspected_cause": "not known; the helper suspected in our earlier record does not fit this",
+      "model": "claude-opus-5-6",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
     }
   ]
 }

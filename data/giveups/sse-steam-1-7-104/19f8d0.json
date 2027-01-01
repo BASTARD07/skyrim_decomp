@@ -1,0 +1,28 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x19f8d0",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "destructor of the world manager, 2126 of 2126 bytes, 566 of 566 instructions, exception tables match",
+        "player from the global or local; list as shared or local template; written cache destructor (fixed the exception table)",
+        "interior purge: continue, nested ifs, flag, cell local, signed index (much worse), slot reference (worse)",
+        "interior purge: counted or returned result, while, pointer arithmetic, accessor, buffer local, unload helper",
+        "exterior purge with flag and world parameters: the same flip moves there; exterior cell local; detach inlined",
+        "cache loop as for; clearing of all cells inline; resets by an empty smart pointer",
+        "merged smart pointer classes, alone and together; fewer helpers; pointer destructor without a local (worse)",
+        "diagnosis only: 180 or more unused locals give the exact order, 90 do not"
+      ],
+      "still_differs": "base and index order of the second load of a buffer slot in the interior purge loop",
+      "suspected_cause": "supported by the padding test: the number of values the compiler counts; in another test it was right when the cache clean-up and list clearing stayed calls",
+      "model": "claude-opus-5-6",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

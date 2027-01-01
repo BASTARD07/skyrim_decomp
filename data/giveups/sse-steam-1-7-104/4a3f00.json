@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x4a3f00",
+  "records": [
+    {
+      "category": "control-flow",
+      "tried": [
+        "place of a package location, full match exists, not offered",
+        "second test for the reference alias kind inside the two alias cases: matches, 1512 of 1512 bytes",
+        "11 other forms, not listed in our report: no match"
+      ],
+      "still_differs": "the second test for the alias kind can never be false where it stands; the sibling body has the same test with one more kind",
+      "suspected_cause": "suspected: a shared piece of the original that asks for the kind itself",
+      "model": "claude-opus-5-6",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

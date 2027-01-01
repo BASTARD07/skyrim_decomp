@@ -1,0 +1,25 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x802580",
+  "records": [
+    {
+      "category": "other",
+      "tried": [
+        "explosion check of a projectile, full match exists, not offered: state of the countdown sound asked and the answer dropped: matches, 1586 bytes",
+        "velocity by setter or copy; root or string named first; light lookup as member, helper, with getter",
+        "facing by reference, pointer, getter, if; impact named, unnamed, by getter; result before or after the cell",
+        "victim by reference or ternary; process named or by getter; sound level local; location getter",
+        "event by constructor, braces, reference; seven spellings of the blink formula"
+      ],
+      "still_differs": "the image asks whether the countdown sound is valid and drops the answer; the merged body of that query does nothing else",
+      "suspected_cause": "the sibling body drops the answer too; an older sibling starts the sound at this place",
+      "model": "claude-opus-5-6",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

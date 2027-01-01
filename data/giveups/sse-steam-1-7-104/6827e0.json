@@ -1,0 +1,27 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x6827e0",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "pickpocket alarm of an actor, right size of 1674 bytes, 463 of 464 instructions",
+        "const handle reference in the loop (best); small real getters (helped); merged handle class",
+        "declaration orders of faction, guard flag and robbed pointer; crime earlier or null first; visitor scope",
+        "refusal as if/else; alive result local; nested sneak test; warning code written out; victim null tests",
+        "handle local, pointer default argument, untyped base, null handle copied, visible getter",
+        "faction read back; maximum by library; count through base; flag class and packed date; date by method",
+        "player getter; process accessor; flag test method; int index; non-const pointers"
+      ],
+      "still_differs": "the null store of one smart pointer stands one instruction too late",
+      "suspected_cause": "not known; more small inline functions removed the larger differences",
+      "model": "claude-opus-5-6",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

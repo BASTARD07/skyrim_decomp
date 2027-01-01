@@ -1,0 +1,28 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x18b650",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "next position on a path, right size of 1864 bytes, exception data fits",
+        "keys in an inner scope, tolerance as an early local, aligned basis, up vector assigned later (all helped)",
+        "cross product by value, by out parameter, direct with unitize, as unit vector by value (much worse)",
+        "sum compound, by member, by operator, reversed, through a local; step operands exchanged; precise recipe",
+        "clamp by reference, by value, into a new vector; one clamp helper; general wrap helper",
+        "flag set in branches; difference by constructor and compound; order of step and delta; limit in place",
+        "spline helper of the sibling (worse); fuller array class; keys set by a two-argument setter; column setter in two layers",
+        "diagnosis only: 100 or 200 unused locals give the exact order, 50 do not"
+      ],
+      "still_differs": "adding the step to the angles: the operands of x and y are exchanged, z is right",
+      "suspected_cause": "supported by the padding test: the original expands more small inline functions than our draft, so the compiler numbers its values differently",
+      "model": "claude-opus-5-6",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

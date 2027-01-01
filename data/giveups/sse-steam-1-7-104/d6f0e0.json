@@ -19,6 +19,23 @@
       "best_code": {
         "kind": "none"
       }
+    },
+    {
+      "category": "other",
+      "tried": [
+        "reading of one line of an input device file, full match exists, not offered",
+        "two pointers to the same new button: matches, 567 of 567 bytes",
+        "reference to the button beside the pointer: matches too, still two names for one object",
+        "one pointer only, two forms: no match"
+      ],
+      "still_differs": "matches only with two names for one object, without a reason in the source; the sibling body has two pointers too",
+      "suspected_cause": "not known",
+      "model": "claude-opus-5-6",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
     }
   ]
 }

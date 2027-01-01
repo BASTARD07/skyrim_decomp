@@ -1,0 +1,28 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x9492e0",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "effect text of an item card, 1676 of 1675 bytes: duration text in each of three branches, loop on item and effect, merged array, text flag first (all right)",
+        "next-effect helper: one or two returns, separate increment, early return, iterator class, used once or twice",
+        "for loop; endless loop with break; outer if; condition in the first fetch and in the loop",
+        "accessor with if; access written directly; increment as own statement",
+        "functor with two small members, one large, initialisers, body assignment, flag as parameter, made inline",
+        "next-effect helper with the index by reference: loop body right, loop end too short (best)"
+      ],
+      "still_differs": "ours keeps a zero in a register over the functor and the loop, the image sets it on the spot and keeps the description argument in a register instead; the frame is 16 bytes larger",
+      "suspected_cause": "suspected: a form between the plain loop and the helper",
+      "best_similarity": 93.8,
+      "similarity_basis": "instruction or byte similarity of the best local variant",
+      "model": "claude-opus-5-6",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}
