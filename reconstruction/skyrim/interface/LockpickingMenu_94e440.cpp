@@ -17,8 +17,8 @@ void LockpickingMenu::SendLockInfoToMenu()
     float       levelThreshold = 0.0f;
     g_player3230778->GetSkills()->GetSkillData(static_cast<std::uint32_t>(kLockpicking), level, xp, levelThreshold, nullptr);
 
-    // literal: OBSERVED; copied inline: the extern form was tried and does not match
     // room for four characters; one blank is used and the rest is zero
+    // literal: OBSERVED; copied inline: the extern form was tried and does not match
     char noProgressText[5] = " ";
     response.Add(GFxValue(static_cast<double>(skill)));
     if (xp == levelThreshold) {
