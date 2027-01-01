@@ -5996,28 +5996,30 @@
     "size": 307
    }
   },
-  "0xe82d90": {
+  "0x11cf0b0": {
    "crashlogger": {
+    "class": "IMovementQueryPathFollowing",
     "label": "CRASHLOGGER_PDB(59818@2026.10.24)",
-    "size": 1150
+    "name": "IMovementQueryPathFollowing::Func17_1410BCAC0",
+    "size": 224
    }
   },
-  "0xe83210": {
+  "0x11d0630": {
    "crashlogger": {
     "label": "CRASHLOGGER_PDB(59818@2026.10.24)",
-    "size": 1641
+    "size": 1831
    }
   },
-  "0xe83880": {
+  "0x11d11e0": {
    "crashlogger": {
     "label": "CRASHLOGGER_PDB(59818@2026.10.24)",
-    "size": 1135
+    "size": 81
    }
   },
-  "0xe83cf0": {
+  "0x11d1240": {
    "crashlogger": {
     "label": "CRASHLOGGER_PDB(59818@2026.10.24)",
-    "size": 1085
+    "size": 1111
    }
   },
   "0xe84130": {

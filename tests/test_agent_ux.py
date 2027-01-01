@@ -68,11 +68,11 @@ class Attribution(unittest.TestCase):
         with tempfile.TemporaryDirectory() as tmp:
             qdir = Path(tmp)
             (qdir / 'queue.tsv').write_text('unit\treconstruction/misc/X.cpp\t0x1000\t4\n')
-            with patch.object(queue.github_claims, 'project_claims', return_value=({}, None)):
+            with patch('claims.project_claims', return_value=({}, None)):
                 queue.claim(qdir, 'session-1', model='actual-model')
             claim = json.loads((qdir / 'claims/unit.lock').read_text())
             self.assertEqual(claim['model'], 'actual-model')
-            with patch.object(queue.github_claims, 'project_claims', return_value=({}, None)):
+            with patch('claims.project_claims', return_value=({}, None)):
                 self.assertTrue(queue.claim(qdir, 'session-1')['resumed'])
             with self.assertRaisesRegex(queue.QueueError, 'differs from claim'):
                 queue.finish(qdir, 'unit', ['{"rva":"0x1000","result":"fail"}'], model='another-model')
