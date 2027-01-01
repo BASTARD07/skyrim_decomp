@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0xdf2810",
+  "records": [
+    {
+      "category": "control-flow",
+      "tried": [
+        "Tried a source descriptor with a file or image, shared counted pointers, separate readers and three constructors for upload policies."
+      ],
+      "still_differs": "The decoder branches agree on the image sizes. Resource cleanup after an open failure and the two deferred constructors share different exits.",
+      "suspected_cause": "The image reference may outlive both the file and texture. Keeping the caller's heap and the decoder's optional heap distinct influences the register choice.",
+      "best_similarity": 54.78,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

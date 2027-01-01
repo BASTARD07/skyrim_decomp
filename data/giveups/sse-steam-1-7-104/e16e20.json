@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0xe16e20",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "Used the compacted font reader, expanded edge commands with the recorded Advance logic and accumulated contours in a temporary path."
+      ],
+      "still_differs": "The glyph reader and shape allocation are close. Positions and the edge count reload from the iterator inside the contour instead of remaining live.",
+      "suspected_cause": "Passing the decoder by address appears to expose the entire cursor. Describing the decoder as a separate subobject did not remove the reloads.",
+      "best_similarity": 33.74,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

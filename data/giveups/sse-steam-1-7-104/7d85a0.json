@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x7d85a0",
+  "records": [
+    {
+      "category": "control-flow",
+      "tried": [
+        "Combined shared allocation, locking and biped types with task lookup and removal by last entry."
+      ],
+      "still_differs": "The loop caches the queue size, the type test uses a different selection and the lock release omits a null check.",
+      "suspected_cause": "The guard may allow optional ownership and the queue search may keep an iterator instead of an index.",
+      "best_similarity": 69.38,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

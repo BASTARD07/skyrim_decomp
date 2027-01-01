@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x73d5e0",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "Used shared scene nodes and intrusive pointers, then changed the channel allocator interface."
+      ],
+      "still_differs": "Both drafts keep the channel append work out of line and allocate less stack storage.",
+      "suspected_cause": "The channel container likely uses a different allocation callback and a smaller inline insertion method.",
+      "best_similarity": 37.18,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

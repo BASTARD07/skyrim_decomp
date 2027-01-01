@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x6089e0",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "Used the shared key lookup, scoped lists of interned names and a switch over the input result."
+      ],
+      "still_differs": "The stack frame, key copy arguments and error dispatch differ.",
+      "suspected_cause": "The key copying function and the local cleanup scopes may differ from the original constructors.",
+      "best_similarity": 20.43,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}
