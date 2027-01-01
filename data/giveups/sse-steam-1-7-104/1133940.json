@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x1133940",
+  "records": [
+    {
+      "category": "control-flow",
+      "tried": [
+        "Split 32-bit box ranges using a local work stack, a growing index array and an advancing split cursor with cached parent."
+      ],
+      "still_differs": "The initial order loop was close but the compiler saved an extra nonvolatile on entry and moved split counts into argument space.",
+      "suspected_cause": "The number of simultaneous parent and range pointers affects stack slots and the loop over the two subranges.",
+      "best_similarity": 48.62,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

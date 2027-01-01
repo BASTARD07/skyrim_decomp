@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x112c520",
+  "records": [
+    {
+      "category": "control-flow",
+      "tried": [
+        "Compiled recursive subtrees with one reused state, separate item lists and a shared reference to the output chunk array."
+      ],
+      "still_differs": "The last version was two bytes short. It saved the branch pointer earlier and placed the per-child cost locals differently.",
+      "suspected_cause": "Aliasing of the shared chunk list appears to change the lifetime of the parent pointer and the state used for both recursive calls.",
+      "best_similarity": 61.92,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

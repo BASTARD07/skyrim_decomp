@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x10d6d90",
+  "records": [
+    {
+      "category": "control-flow",
+      "tried": [
+        "Compared two compilers, explicit body selection and copying a displaced event one word at a time."
+      ],
+      "still_differs": "The event removal loop and temporary array teardown still use different stack slots and instruction order.",
+      "suspected_cause": "The original inline collection and deallocation helpers may have had a shorter lifetime for each cached body.",
+      "best_similarity": 58.8,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

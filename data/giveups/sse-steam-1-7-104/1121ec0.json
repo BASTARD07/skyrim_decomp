@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x1121ec0",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "Used a normalized plane, signed edge tests and optional area weights with a fallback to three existing segment distance calls."
+      ],
+      "still_differs": "The closest body computed the plane with an extra saved vector, and extracting the weights as a helper left a call.",
+      "suspected_cause": "Introducing packed temporaries keeps the query point live across more of the projection and area calculations.",
+      "best_similarity": 34.53,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

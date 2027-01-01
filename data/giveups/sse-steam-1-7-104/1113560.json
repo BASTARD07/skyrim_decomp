@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x1113560",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "Expanded triangle indices into a stack buffer, fit two bounding boxes and shared the final transform assignment."
+      ],
+      "still_differs": "The best fit shared the output stores but kept both volume scalars across calls, saving one extra vector and growing the stack frame.",
+      "suspected_cause": "The final bounds call may be compiled with the fit routine, exposing which vector registers it leaves intact.",
+      "best_similarity": 57.47,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

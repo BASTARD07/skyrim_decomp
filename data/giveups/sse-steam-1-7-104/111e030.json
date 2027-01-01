@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x111e030",
+  "records": [
+    {
+      "category": "control-flow",
+      "tried": [
+        "Tested precise and fast float comparisons, then normalized and negated each edge before computing the next one."
+      ],
+      "still_differs": "At 1052/1216 the loop loaded the sign mask ahead of the third point and chose different bases for indexed access.",
+      "suspected_cause": "Fast floating point matches the mark tests. The overlap between the three direction lifetimes still shifts the initial subtraction order.",
+      "best_similarity": 86.51,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

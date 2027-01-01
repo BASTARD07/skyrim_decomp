@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x1078f60",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "Compared explicit basis construction, direct joint indexing, pose lookup order and the source of the up vector."
+      ],
+      "still_differs": "The two inverse rotations keep the up vector and intermediate cross products in different registers.",
+      "suspected_cause": "The original pose accessor or quaternion helper may change the lifetimes of the vector temporaries.",
+      "best_similarity": 77.59,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}
