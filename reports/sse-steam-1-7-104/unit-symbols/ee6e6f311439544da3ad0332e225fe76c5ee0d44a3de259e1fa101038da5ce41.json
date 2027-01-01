@@ -1,0 +1,133 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "__CxxFrameHandler3": {
+      "rva": 22714324,
+      "size": null
+    },
+    "__std_terminate": {
+      "rva": 22714318,
+      "size": 6
+    },
+    "?Function754bb0@PlayerCharacter@@QEAAXXZ": {
+      "rva": 7687088,
+      "size": 548
+    },
+    "?GetLight@BipedAnim@@QEAAX_NAEAV?$NiPointer@VNiAVObject@@@@@Z": {
+      "rva": 2209520,
+      "size": null
+    },
+    "?g_scene20d68b0@@3PEAVScene@@EA": {
+      "rva": 34433200,
+      "size": null
+    },
+    "?UpdateLight@Scene@@QEAAXPEAVNiAVObject@@_N1@Z": {
+      "rva": 22085744,
+      "size": null
+    },
+    "??1BipedAnim@@QEAA@XZ": {
+      "rva": 2194736,
+      "size": null
+    },
+    "??3@YAXPEAX_K@Z": {
+      "rva": 22705212,
+      "size": null
+    },
+    "?Function2e7570@PlayerCharacter@@QEAAXPEAVNiLight@@@Z": {
+      "rva": 3044720,
+      "size": null
+    },
+    "??1?$BSTSmartPointer@VBipedAnim@@@@QEAA@XZ": {
+      "rva": 1682976,
+      "size": null
+    },
+    "??1?$NiPointer@VNiAVObject@@@@QEAA@XZ": {
+      "rva": 1384496,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "__CxxFrameHandler3",
+        "rva": "0x15a97d4",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "__std_terminate",
+        "rva": "0x15a97ce",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Function754bb0@PlayerCharacter@@QEAAXXZ",
+        "rva": "0x754bb0",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?GetLight@BipedAnim@@QEAAX_NAEAV?$NiPointer@VNiAVObject@@@@@Z",
+        "rva": "0x21b6f0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_scene20d68b0@@3PEAVScene@@EA",
+        "rva": "0x20d68b0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?UpdateLight@Scene@@QEAAXPEAVNiAVObject@@_N1@Z",
+        "rva": "0x1510070",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??1BipedAnim@@QEAA@XZ",
+        "rva": "0x217d30",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??3@YAXPEAX_K@Z",
+        "rva": "0x15a743c",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Function2e7570@PlayerCharacter@@QEAAXPEAVNiLight@@@Z",
+        "rva": "0x2e7570",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??1?$BSTSmartPointer@VBipedAnim@@@@QEAA@XZ",
+        "rva": "0x19ae20",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??1?$NiPointer@VNiAVObject@@@@QEAA@XZ",
+        "rva": "0x152030",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

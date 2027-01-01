@@ -1,0 +1,78 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "?Function940fc0@PlayerCharacter@@SAIPEAV1@PEAVTESForm@@PEBX2@Z": {
+      "rva": 9703360,
+      "size": 358
+    },
+    "?Function6d7070@PlayerCharacter@@QEAAPEAVTESForm@@XZ": {
+      "rva": 7172208,
+      "size": null
+    },
+    "?FindEquipType1d7310@@YAPEAVBGSEquipType@@PEAVTESForm@@@Z": {
+      "rva": 1930000,
+      "size": null
+    },
+    "?GetLeftHandEquip@BGSDefaultObjectManager@@SAPEAVBGSEquipSlot@@XZ": {
+      "rva": 3734064,
+      "size": null
+    },
+    "?ContainsSlot@BGSEquipSlot@@QEBA_NPEBV1@@Z": {
+      "rva": 3733776,
+      "size": null
+    },
+    "?GetRightHandEquip@BGSDefaultObjectManager@@SAPEAVBGSEquipSlot@@XZ": {
+      "rva": 3734080,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "?Function940fc0@PlayerCharacter@@SAIPEAV1@PEAVTESForm@@PEBX2@Z",
+        "rva": "0x940fc0",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Function6d7070@PlayerCharacter@@QEAAPEAVTESForm@@XZ",
+        "rva": "0x6d7070",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?FindEquipType1d7310@@YAPEAVBGSEquipType@@PEAVTESForm@@@Z",
+        "rva": "0x1d7310",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?GetLeftHandEquip@BGSDefaultObjectManager@@SAPEAVBGSEquipSlot@@XZ",
+        "rva": "0x38fa30",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?ContainsSlot@BGSEquipSlot@@QEBA_NPEBV1@@Z",
+        "rva": "0x38f910",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?GetRightHandEquip@BGSDefaultObjectManager@@SAPEAVBGSEquipSlot@@XZ",
+        "rva": "0x38fa40",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

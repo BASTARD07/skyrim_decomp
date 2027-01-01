@@ -36,6 +36,22 @@
       "best_code": {
         "kind": "none"
       }
+    },
+    {
+      "category": "register-schedule",
+      "tried": [
+        "Six individually constructed triples, aligned motion and request objects, receiver lookup helper and a result assigned on both branches."
+      ],
+      "still_differs": "The flag and receiver use opposite registers, and the saved locals begin a slot early.",
+      "suspected_cause": "A temporary from the movement interface lookup may still be missing.",
+      "best_similarity": 90.97,
+      "similarity_basis": "403 of 443 aligned matching bytes (unverified)",
+      "model": "openai/gpt-6.3-astra",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
     }
   ]
 }

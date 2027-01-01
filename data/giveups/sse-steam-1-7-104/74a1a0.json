@@ -33,6 +33,23 @@
       "best_code": {
         "kind": "none"
       }
+    },
+    {
+      "category": "register-schedule",
+      "tried": [
+        "Used a separate progress helper and named the end time. Reversed the operands of the sum in the fraction and compared both floating-point modes.",
+        "Tried min and max, direct clamping and a separate positive intermediate."
+      ],
+      "still_differs": "The camera cases agree. The progress helper reuses the end time and the clamp returns in a different register.",
+      "suspected_cause": "The end time may be calculated by separate inlined time conversion helpers.",
+      "best_similarity": 86.12,
+      "similarity_basis": "366 of 425 aligned matching bytes",
+      "model": "openai/gpt-6.3-astra",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
     }
   ]
 }
