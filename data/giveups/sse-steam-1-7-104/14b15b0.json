@@ -8,7 +8,7 @@
       "tried": [
         "Used the shared VM, a locked parent walk, an initially empty smart pointer and a Boolean search over the interned-name bucket chain."
       ],
-      "still_differs": "At 654/655 the lock and type slots were swapped. A hit branched straight to assignment rather than joining the miss at a flag test.",
+      "still_differs": "Code length was 654 bytes versus 655. Lock and type slots were swapped. A hit went straight to assignment and skipped the shared flag test.",
       "suspected_cause": "The map likely writes the result through a lookup helper. Returning an entry or a Boolean lets the optimizer separate the two paths.",
       "best_similarity": 78.93,
       "similarity_basis": "best aligned matching bytes over the task compares",

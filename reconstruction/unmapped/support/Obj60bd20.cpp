@@ -13,7 +13,7 @@
 #include "Obj60bd20.h"
 
 // Test a private copy of the parsed content key.
-static bool UsesId(Key60bd20 key)
+static inline bool UsesId(Key60bd20 key)
 {
     return Function125b030(key);
 }
