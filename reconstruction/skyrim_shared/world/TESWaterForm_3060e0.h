@@ -108,6 +108,7 @@ public:
     void ClearDataComponent() override;                     // 02
     void CopyComponent(BaseFormComponent* a_rhs) override;  // 03
     virtual std::uint16_t GetAttackDamage() const;          // 04
+    void Function1df190(std::uint16_t a_damage);            // callee at 0x1df190
 
     std::uint16_t attackDamage;  // 08
     std::uint16_t unk0A;         // 0A
@@ -123,7 +124,9 @@ public:
 
     void Function305f40() noexcept;  // callee at 0x305f40
 
-    std::uint8_t values[0xE8];  // 00
+    std::uint8_t values[0xAC];  // 00
+    float        fog[6];        // AC
+    std::uint8_t unkC4[0x24];   // C4
 };
 static_assert(sizeof(WaterShaderData) == 0xE8, "WaterShaderData size");
 
@@ -135,6 +138,11 @@ class TESWaterForm :
 public:
     TESWaterForm();  // compared: 0x3060e0
     ~TESWaterForm() override;
+    bool Load(TESFile* a_file) override;                   // compared: 0x3065e0
+    void LoadColorData1e37d0(TESFile* a_file, void* a_data, std::uint32_t a_size);  // guess: reads the record's data block
+    std::uint32_t GetColorDataSize1e50c0();                // callee at 0x1e50c0
+    void Function1e60b0(bool a_flag);                      // callee at 0x1e60b0
+    void LoadScripts1e6640(TESFile* a_file);               // callee at 0x1e6640
 
     // Gives the record's own values their defaults (the same steps as at 0x306520).
     void InitializeData() override
