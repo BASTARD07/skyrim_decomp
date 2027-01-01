@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0xeac180",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "Adapted the sample window update from momusdigital/f4_decomp@ac7151ed, testing a member and a free function with per-axis spreads."
+      ],
+      "still_differs": "The compiler held running sums and extrema across the sample-count test. Extra nonvolatile saves appeared before the division.",
+      "suspected_cause": "Saving the sample values for the mean and spread may depend on how the window is passed between the accumulation and update helpers.",
+      "best_similarity": 17.38,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

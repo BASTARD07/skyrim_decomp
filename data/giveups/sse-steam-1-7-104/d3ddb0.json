@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0xd3ddb0",
+  "records": [
+    {
+      "category": "control-flow",
+      "tried": [
+        "Reconstructed a native constructor with level lookup, a character handle and a shared reference to the queued work."
+      ],
+      "still_differs": "The fallback level search and virtual dispatch blocks appear in a different order with shorter branch distances.",
+      "suspected_cause": "The original helper for reading a level flag may have been inlined at a different boundary.",
+      "best_similarity": 52.54,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

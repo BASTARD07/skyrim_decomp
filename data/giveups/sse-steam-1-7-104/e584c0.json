@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0xe584c0",
+  "records": [
+    {
+      "category": "control-flow",
+      "tried": [
+        "Used the shared reference and table assignments with typed records of two sizes. Constructed each new slot before advancing its pointer."
+      ],
+      "still_differs": "Separate construction and increment recovered the clearing loop. The copy still computed two element addresses before acquiring the source reference.",
+      "suspected_cause": "The shared smart pointer assignment takes a reference. A range copy could instead retain base pointers and a common index through both calls.",
+      "best_similarity": 57.35,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

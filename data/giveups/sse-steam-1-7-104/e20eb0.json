@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0xe20eb0",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "Read the styles, scaled start and edge deltas. Used a decreasing index for the fixed-size key fragments and the stack-cookie recipe."
+      ],
+      "still_differs": "The short records expanded and the size agreed, but the edge record preceded the path reader and the frame was sixteen bytes larger.",
+      "suspected_cause": "The compiler may classify the two buffers differently when the real reader's stream and edge records replace the partial views.",
+      "best_similarity": 56.45,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

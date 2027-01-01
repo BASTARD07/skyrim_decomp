@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0xe505a0",
+  "records": [
+    {
+      "category": "control-flow",
+      "tried": [
+        "Constructed the text format on the document heap, selected an override if present, inserted ten highlights and assigned five styles."
+      ],
+      "still_differs": "An indexed loop removed a range check. The constructor still saved more registers and placed the default format at a different frame offset.",
+      "suspected_cause": "Passing a packed color to the style setter created a temporary in a home slot. The original appears to build that color locally.",
+      "best_similarity": 17.18,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}
