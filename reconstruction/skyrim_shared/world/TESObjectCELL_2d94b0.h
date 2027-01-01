@@ -1,7 +1,7 @@
 // Source exposure: mixed (community declarations; CrashLogger PDB names and layout; symbol names of sibling builds; sibling sources; the executable's run-time type information; the pinned image listing).
 // Code origin: original declarations; the inline bodies follow the merged units and the siblings named below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// Adapted bodies: NiTMapBase::SetAt (momusdigital/fnv_decomp@2b07cb3e, CC0-1.0); SetEntry, ReferenceTable::AddElement (fo4-private@1b765c70, author-permission)
+// Adapted bodies: NiTMapBase::SetAt, NiTMapBase::RemoveAt (momusdigital/fnv_decomp@2b07cb3e, CC0-1.0); SetEntry, ReferenceTable::AddElement (fo4-private@1b765c70, author-permission)
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e src/gamebryo2.2/corelibs/nimain/nitmapbase.inl:46 (SetAt), :94 (RemoveAt)
 // Sibling source: fo4-private@1b765c70 src/BSCore/BSTSet.h:8 (SetEntry), :114 (AddElement)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_141ace260.cpp:158 resembles BSTArray::QItems (found by the origin check; nothing was adapted from it; CC0-1.0)
@@ -62,6 +62,10 @@
 // SetLowestProcessToMiddleLow: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); by its place among the callers
 // AddExtraData: GUESS(low); the names of the merged units
 // RemoveExtraDataByType, RemoveExtraData: GUESS(low)
+// ForEach, GetOccupied, BeginImpl, EndImpl, ConstIterator: SYMBOLS(tesv-2013-map); as named in the merged unmapped/support/PositionCheck2cff30.h
+// ForEachImpl: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); as named in the merged unmapped/support/Table9c1e60_9cde70.h
+// ReferenceEntries::Shim, ConstIterator::current, ConstIterator::end, Shim::visit: GUESS(low); Shim is the name in the merged unmapped/support/FreeFunction_2cec80.h
+// g_actor31df300: GUESS(low); the name in the merged unmapped/support/FreeFunction_447270.h
 // Update3DPosition, TryMoveToMiddleLow: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // TESObjectCELL::UpdateManagedNodes: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0)
 // UpdateActivatingRefs, UpdateReferencePaths, pathRefs, SetRotation: GUESS(low)
@@ -74,7 +78,7 @@
 // TESObjectREFR::MoveToEditorLocation: SYMBOLS(tesv-2013-map)
 // TESObjectCELL::GetLand: CRASHLOGGER_PDB(59818@2026.10.24)
 // CellData, cellData, EXTERIOR_DATA, INTERIOR_DATA, TESRegion::dataList, TESRegion::pointLists, TESRegionDataList, TESRegionPointList, ForEachResult: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// Function2f40a0, Function2c04e0, Function2c1400, kTempDataLoaded, ReferenceVisitor, ReferenceEntries: GUESS(low)
+// Function2f40a0, Function2c04e0, Function2c1400, kTempDataLoaded, kFullySeen, kFlagsChanged, kSeenDataChanged, ReferenceVisitor, ReferenceEntries: GUESS(low)
 // NiTMapBase::RemoveAt: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0); body adapted from src/gamebryo2.2/corelibs/nimain/nitmapbase.inl:94
 // TESRegion::SelectWeather, TESRegion::SetCurrentWeather, COLOR_BLEND: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); by their place in the sibling's bodies
 // Sky::FillColorBlend, Sky::FillColorBlendColors, Sky::SetColor, Sky::GetFlash, TESObjectCELL::UpdateAllRefsLoaded: SYMBOLS(tesv-2013-map)
@@ -434,6 +438,8 @@ public:
 static_assert(offsetof(TESObjectREFR, objectReference) == 0x40, "TESObjectREFR::objectReference offset");
 static_assert(offsetof(TESObjectREFR, extraList) == 0x70, "TESObjectREFR::extraList offset");
 static_assert(sizeof(TESObjectREFR) == 0xA0, "TESObjectREFR size");
+
+extern TESObjectREFR* g_actor31df300;  // data at 0x31df300; presumably the player
 
 // The handle of a reference; one that nobody holds gets the empty handle.
 inline ObjectRefHandle GetHandle(TESObjectREFR* a_ref)
@@ -963,10 +969,8 @@ __declspec(noinline) inline bool ReferenceTable::RemoveElement(const NiPointer<T
         EntryType* entry = &entries[hash & (uiSize - 1)];
         if (entry->pNext) {
             EntryType* previous = nullptr;
-            bool       found = false;
             do {
                 if (entry->Key == a_key) {
-                    found = true;
                     removed = true;
                     EntryType* const next = entry->pNext;
                     if (next == pSentinel) {
@@ -977,6 +981,8 @@ __declspec(noinline) inline bool ReferenceTable::RemoveElement(const NiPointer<T
                         entry->~EntryType();
                     } else {
                         // The next entry of the chain moves into the place that became free.
+                        // NOTE: original clears the link here although the copy overwrites it. So does the general removal,
+                        // ConditionalRemoveAt in bscore/BSTScatterTable.h, which cannot be used here as it needs entries with a value.
                         entry->pNext = nullptr;
                         entry->~EntryType();
                         memcpy_s(entry, sizeof(EntryType), next, sizeof(EntryType));
@@ -987,7 +993,7 @@ __declspec(noinline) inline bool ReferenceTable::RemoveElement(const NiPointer<T
                     previous = entry;
                     entry = entry->pNext;
                 }
-            } while (!found && entry != pSentinel);
+            } while (!removed && entry != pSentinel);
         }
     }
     return removed;
@@ -1010,6 +1016,9 @@ public:
     static constexpr std::uint32_t kSkyCellBit = 13;         // of the form's flags
     static constexpr std::uint16_t kInteriorFlag = 1;        // of the cell's flags
     static constexpr std::uint16_t kTempDataLoaded = 0x10;   // of the cell's flags
+    static constexpr std::uint16_t kFullySeen = 1;           // of the cell's game flags
+    static constexpr std::uint32_t kFlagsChanged = 1u << 1;      // of the changes that a save keeps
+    static constexpr std::uint32_t kSeenDataChanged = 1u << 31;  // of the changes that a save keeps
     static constexpr std::uint8_t  kAttaching = 6;           // cellState
     static constexpr std::uint8_t  kAttached = 7;            // cellState
 
@@ -1033,6 +1042,12 @@ public:
     // The seen squares of one section of an interior cell; adds the section when it is missing and asked for.
     IntSeenData* GetIntSeenSection(std::int8_t a_x, std::int8_t a_y, bool a_create);  // callee at 0x2c8fe0
 
+    void ClearSeenData();            // expanded in 0x2c89c0
+    void SetFullySeen(bool a_seen);  // expanded in 0x2c89c0
+
+    EXTERIOR_DATA* GetExteriorData() const;                            // expanded in 0x2c89c0
+    void           GetWorldCoordinates(float& a_x, float& a_y) const;  // own body at 0x2bc6d0, expanded in 0x2c89c0
+
     // Removes references that the cell holds more than once; returns how many.
     std::int32_t RemoveDuplicateReferences();                       // compared: 0x2db4f0
     std::int32_t RemoveDuplicateReferences(NiPointer<TESObjectREFR> a_ref);
@@ -1054,8 +1069,8 @@ public:
     // Where a plugin keeps what an interior cell holds only while it is loaded, or zero.
     std::uint32_t GetTempDataOffset(TESFile* a_file);
 
-    // Shows a visitor the references within a radius of either of two points, in the cell and in all that its doors lead to; returns
-    // whether the visitor never asked to stop.
+    // Shows a visitor the references within a radius of either of two points, in the cell and in all that its doors lead to. Returns
+    // false when the visitor asked to stop, and also whenever the walk went on in the world outside.
     static bool EnumReferencesCloseToPointFromInterior(TESObjectCELL* a_cell, const NiPoint3& a_origin, float a_originRadius, const NiPoint3& a_destination,
         float a_destinationRadius, ReferenceVisitor a_visit, void* a_data);  // compared: 0x2c28f0
 

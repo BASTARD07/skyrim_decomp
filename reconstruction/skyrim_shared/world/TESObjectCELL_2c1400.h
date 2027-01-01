@@ -3,7 +3,7 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // BSFadeNode: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial view
 // currentFade: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// g_actor31df300, kDetachMemoryContext, DetachVisitor, FadeOutVisitor: GUESS(low)
+// kDetachMemoryContext, DetachVisitor, FadeOutVisitor: GUESS(low)
 #pragma once
 
 #include <cstddef>
@@ -21,8 +21,6 @@ public:
     float currentFade;  // 130
 };
 static_assert(offsetof(BSFadeNode, currentFade) == 0x130, "BSFadeNode::currentFade offset");
-
-extern TESObjectREFR* g_actor31df300;  // data at 0x31df300; presumably the player
 
 // The allocation context for taking a cell apart.
 constexpr std::uint32_t kDetachMemoryContext = 0x67;

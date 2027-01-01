@@ -30,6 +30,7 @@ void TESObjectCELL::CreateLoadedData()
 
     for (std::uint32_t i = 0; i < children.size(); ++i) {
         NiPointer<TESObjectREFR> child(children[i]);
+        // NOTE: original tests each entry. The collector lists no empty one, but the list itself does not promise that.
         if (child) {
             TESObjectREFR*    parent = child->GetMultiBoundRef();
             BSMultiBoundNode* childNode = GetMultiBoundNode(GetHandle(child));

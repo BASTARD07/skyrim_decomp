@@ -1,10 +1,14 @@
-// Source exposure: mixed (community declarations; CrashLogger PDB names; symbol names of sibling builds; sibling sources; the pinned image listing).
-// Code origin: declarations as labelled; the coordinates of a section from the cited siblings' bodies and the pinned image listing
+// Source exposure: mixed (community declarations; CrashLogger PDB names; symbol names of sibling builds; sibling sources; the merged units named below; the pinned image listing).
+// Code origin: declarations as labelled; the coordinates of a section from the cited siblings' bodies and the pinned image listing; GetExteriorData and GetWorldCoordinates as in the merged TESObjectCELL_2bd4b0.h
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
+// Adapted bodies: TESObjectCELL::ClearSeenData, TESObjectCELL::SetFullySeen (momusdigital/fnv_decomp@2b07cb3e, CC0-1.0); TESObjectCELL::GetExteriorData, TESObjectCELL::GetWorldCoordinates (merged TESObjectCELL_2bd4b0.h, MIT)
+// Sibling source: momusdigital/fnv_decomp@2b07cb3e src/fallout_shared/tesobjectcell.cpp:5893 (SetFullySeen), :15905 (ClearSeenData)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_1403c13f0.cpp:26 resembles SeenData::operator new (found by the origin check; nothing was adapted from it; CC0-1.0)
 // EXTERIOR_DATA, cellX, cellY, maxHeightData, lodVisData, worldX, worldY, landHideFlags: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // SeenData, SeenData::UpdateSeenData, SeenData::ShiftCoordToSeenPos, IntSeenData: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // seenBits, sectionX, sectionY, nextSection: GUESS(low); the names of the merged unmapped/leaves/IntSeenData_666870.h
+// TESObjectCELL::ClearSeenData, TESObjectCELL::SetFullySeen: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0)
+// TESObjectCELL::GetExteriorData, TESObjectCELL::GetWorldCoordinates: GUESS(low); the names of the merged TESObjectCELL_2b9710.cpp
 // SectionIndex, SectionStart: GUESS(low)
 // g_fSeenDataUpdateRadius207b9d8: OBSERVED; the name the setting carries in the image
 // kSectionShift, kSectionHalf: GUESS(low)
@@ -73,6 +77,43 @@ inline std::int8_t SectionIndex(float a_pos)
 inline float SectionStart(int a_section)
 {
     return static_cast<float>((a_section << kSectionShift) + kSectionHalf);
+}
+
+// The place of an exterior cell, or null for an interior one: the record then holds other data.
+inline EXTERIOR_DATA* TESObjectCELL::GetExteriorData() const
+{
+    return IsInteriorCell() ? nullptr : cellData.exterior;
+}
+
+// The world coordinates of the corner of an exterior cell; zero for an interior one.
+inline void TESObjectCELL::GetWorldCoordinates(float& a_x, float& a_y) const
+{
+    if (const EXTERIOR_DATA* exterior = GetExteriorData()) {
+        a_x = exterior->worldX;
+        a_y = exterior->worldY;
+    } else {
+        a_x = 0.0f;
+        a_y = 0.0f;
+    }
+}
+
+// Drops the seen squares and forgets that the whole cell was seen.
+inline void TESObjectCELL::ClearSeenData()
+{
+    extraList.SetSeenData(nullptr);
+    cellGameFlags &= ~kFullySeen;
+    RemoveChange(kSeenDataChanged);
+}
+
+// Says whether the whole cell is seen.
+inline void TESObjectCELL::SetFullySeen(bool a_seen)
+{
+    if (a_seen) {
+        cellGameFlags |= kFullySeen;
+    } else {
+        cellGameFlags &= ~kFullySeen;
+    }
+    AddChange(kFlagsChanged);
 }
 
 extern Setting g_fSeenDataUpdateRadius207b9d8;  // data at 0x207b9d8

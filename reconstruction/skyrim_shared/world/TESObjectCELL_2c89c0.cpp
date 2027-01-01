@@ -7,7 +7,6 @@
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e src/staging/blk_00540000_od.cpp:2215
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_1403c13f0.cpp:70
 // TESObjectCELL::UpdateSeenData: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0)
-// kFullySeen, kFlagsChanged, kSeenDataChanged: GUESS(low)
 #include "TESObjectCELL_2c89c0.h"
 
 #include <cstring>
@@ -17,10 +16,6 @@
 // completely keeps a flag in place of its squares.
 void TESObjectCELL::UpdateSeenData(const NiPoint3& a_coord)
 {
-    constexpr std::uint16_t kFullySeen = 1;              // of cellGameFlags
-    constexpr std::uint32_t kFlagsChanged = 1u << 1;     // of the changes that a save keeps
-    constexpr std::uint32_t kSeenDataChanged = 1u << 31;
-
     AutoMemContext context(kCellMemoryContext);
     if (IsInteriorCell()) {
         NiPoint3 shiftCoord = a_coord;
@@ -56,8 +51,8 @@ void TESObjectCELL::UpdateSeenData(const NiPoint3& a_coord)
             sections[0] = GetIntSeenSection(sectionX, sectionY, true);
             starts[0] = NiPoint3(SectionStart(sectionX), SectionStart(sectionY), shiftCoord.z);
 
-            // The upper corner adds the side of a section to the number of the section, not to its coordinate. It lies far away, so in
-            // practice only the lower neighbours come within reach.
+            // BUG: the upper corner adds the side of a section to the number of the section, not to its coordinate. It lies far away, so
+            // in practice only the lower neighbours come within reach.
             const NiPoint2 sectionMin = { SectionStart(sectionX), SectionStart(sectionY) };
             const NiPoint2 sectionMax = { SectionStart(sectionX + (1 << kSectionShift)), SectionStart(sectionY + (1 << kSectionShift)) };
             std::int8_t    xShift = 0;
@@ -104,20 +99,11 @@ void TESObjectCELL::UpdateSeenData(const NiPoint3& a_coord)
         }
 
         NiPoint3 cellStart;
-        if (!IsInteriorCell() && cellData.exterior) {
-            cellStart.x = cellData.exterior->worldX;
-            cellStart.y = cellData.exterior->worldY;
-        } else {
-            cellStart.x = 0.0f;
-            cellStart.y = 0.0f;
-        }
+        GetWorldCoordinates(cellStart.x, cellStart.y);
         cellStart.z = a_coord.z;
         if (seenData->UpdateSeenData(a_coord, cellStart)) {
-            extraList.SetSeenData(nullptr);
-            cellGameFlags &= ~kFullySeen;
-            RemoveChange(kSeenDataChanged);
-            cellGameFlags |= kFullySeen;
-            AddChange(kFlagsChanged);
+            ClearSeenData();
+            SetFullySeen(true);
         }
     }
 }

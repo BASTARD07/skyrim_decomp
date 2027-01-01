@@ -30,7 +30,8 @@ void LoadedAreaBound::SetBodiesMotionOutsideAABB(const hkAabb& a_bound, const hk
                     WorldLock lock(GetOwner(world), WorldLockMode::kRead);
                     world->broadPhase->GetAabb(&collidable->broadPhaseHandle, aabb);
                 }
-                // NOTE: original also tests the overlap, which only an inverted box can fail once it is contained.
+                // An empty box, with its corners the wrong way round as SetEmpty leaves them, counts as contained anywhere. Only the
+                // overlap test tells it apart, and nothing here rules out that the broad phase gives such a box.
                 if (!a_bound.Contains(aabb) || !aabb.Overlaps(a_bound)) {
                     hkpRigidBody* body = GetRigidBody(collidable);
                     if (body && body->GetMotionType() != kMotionKeyframed && body->GetMotionType() != kMotionFixed &&

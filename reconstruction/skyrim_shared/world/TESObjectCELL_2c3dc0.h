@@ -4,7 +4,7 @@
 // BGSEncounterZone: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial view
 // TESObjectCELL::CheckShouldReset: SYMBOLS(tesv-2013-map)
 // Function28fb20, Function28f980: GUESS(low); placeholder names
-// IsSaving, g_saveLoadGame3223e18, g_hoursToRespawnCell207ba08, g_hoursToRespawnCellCleared207ba20, kNeverAttached, kDetachTimeChanges: GUESS(low)
+// g_hoursToRespawnCell207ba08, g_hoursToRespawnCellCleared207ba20, kNeverAttached, kDetachTimeChanges: GUESS(low)
 // ReferenceResetter2cf9d0, ExpiredReferenceVisitor, currentTime, neverAttached, cellReset, zone, zoneReset: GUESS(low)
 #pragma once
 
@@ -12,7 +12,6 @@
 #include <cstdint>
 
 #include "../../bsmain/Setting_24ebc0.h"
-#include "../saveload/BGSSaveLoadGame_617030.h"
 #include "Calendar_785fe0.h"
 #include "TESWorldSpace_2bfe20.h"
 #include "TESObjectCELL_2d94b0.h"
@@ -25,15 +24,8 @@ public:
     bool Function28f980(TESObjectCELL* a_cell);      // callee at 0x28f980
 };
 
-// Whether a game is being written.
-inline bool IsSaving(const BGSSaveLoadGame* a_game)
-{
-    return (a_game->flags340 >> 1) & 1;
-}
-
-extern BGSSaveLoadGame* g_saveLoadGame3223e18;             // data at 0x3223e18
-extern Setting          g_hoursToRespawnCell207ba08;         // rva: 0x207ba08
-extern Setting          g_hoursToRespawnCellCleared207ba20;  // rva: 0x207ba20
+extern Setting g_hoursToRespawnCell207ba08;         // data at 0x207ba08
+extern Setting g_hoursToRespawnCellCleared207ba20;  // data at 0x207ba20
 
 // Resets what the references of a cell hold.
 class ReferenceResetter2cf9d0

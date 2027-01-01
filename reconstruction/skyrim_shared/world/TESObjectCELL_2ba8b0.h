@@ -6,9 +6,9 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_1402139a0.cpp:169 resembles BSTArrayIterator::operator++ (found by the origin check; nothing was adapted from it; CC0-1.0)
 // ExtraRefrPath: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial view
 // BSTArrayIterator: SYMBOLS(tesv-2013-map)
-// Begin, End, IndexOf, RemoveUnorderedAt, FloorToWhole, CellCoordinate, g_secondsSinceLastFrame3275608: GUESS(low); the names of merged units
+// Begin, End, IndexOf, RemoveUnorderedAt, g_secondsSinceLastFrame3275608: GUESS(low); the names of merged units
 // ExtraRefrPath::ComputeNextPosition: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
-// SendTranslationEvent, kRefrPathType, g_actor31df300: GUESS(low)
+// SendTranslationEvent, kRefrPathType: GUESS(low)
 #pragma once
 
 #include <cstddef>
@@ -19,7 +19,9 @@
 #include "TESObjectCELL_2b9750.h"
 #include "TESObjectCELL_2d94b0.h"
 
-// A place in an array.
+// A place in an array. The copy constructor and the destructor are written out as in the merged
+// unmapped/support/BGSSynchronizedAnimationInstance_54e8c0.h: with them a place is handed over in memory and not in a register, which is
+// how the image's bodies that take one, such as the removal at 0x202ba0, get it.
 template <class T>
 class BSTArrayIterator
 {
@@ -91,18 +93,4 @@ inline void SendTranslationEvent(const NiPointer<TESObjectREFR>& a_ref, Translat
     holder->translationSource.SendEvent(&event);
 }
 
-// The value rounded down to a whole number.
-inline float FloorToWhole(float a_value)
-{
-    const float whole = static_cast<float>(static_cast<int>(a_value));
-    return a_value - whole >= 0.0f ? whole : whole - 1.0f;
-}
-
-// The exterior cell coordinate of a world coordinate; a cell is 4096 units wide.
-inline int CellCoordinate(float a_value)
-{
-    return static_cast<int>(FloorToWhole(a_value)) >> 12;
-}
-
-extern float          g_secondsSinceLastFrame3275608;  // data at 0x3275608
-extern TESObjectREFR* g_actor31df300;                  // data at 0x31df300; presumably the player
+extern float g_secondsSinceLastFrame3275608;  // data at 0x3275608

@@ -5,6 +5,7 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_1409d40d0.cpp:213 resembles BSExtraData::operator new (found by the origin check; nothing was adapted from it; CC0-1.0)
 // BSExtraData, DoorTeleportData, BSTEventSource, ScriptEventSourceHolder, BGSLocation, TESWorldSpace, TES, TESFile, Actor: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views, one for all cell units, with the members that they use; the merged headers of these classes bring a reference class of their own
 // TESObjectREFRTranslationEvent, TESCellAttachDetachEvent, TESCellFullyLoadedEvent, TESCellReadyToApplyDecalsEvent, SendEvent, ScriptEventSourceHolder::GetSingleton: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// BSTEventSink, sinks, pendingRegisters, pendingUnregisters, BSTEventSource::lock, notifying: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); as in the merged bsscript/ScriptEventSourceHolder_2fbd10.h
 // lastChecked, cleared, everCleared, encounterZone, BGSLargeRefData, largeRefData, TES::sky, TES::GetCell, Actor::GetHeading, Actor::SetPosition: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // Actor::GetRagdollPenetrationUtil: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); by its place in the sibling's WarpBody
 // Actor::GetCollisionFilterInfo, Actor::editorLocCoord: CRASHLOGGER_PDB(59818@2026.10.24)
@@ -16,6 +17,9 @@
 // TESWorldSpace::GetOverlappedMultiBoundRefs: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); by its place in the sibling's CreateLoadedData
 // TESFile::GetTempOffsetForCell: SYMBOLS(fo4-pdb)
 // TESWorldSpace::EnumReferencesCloseToPoint: SYMBOLS(tesv-2013-map)
+// BGSSaveLoadGame: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the merged skyrim_shared/saveload/BGSSaveLoadGame_617030.h has neither of the two functions called here
+// Function616430, Function616de0, kSavingBit, IsSaving, flags340, g_saveLoadGame3223e18: GUESS(low)
+// FloorToWhole, CellCoordinate, kCellShift: GUESS(low)
 // TESWorldSpace::CellAtCoordinates: GUESS(low); the name of the merged skyrim_shared/world/TESWorldSpace.h
 // GetTeleportPosition, GetTeleportCell, Function29a270, LoadLocation, Function1a73c0, GetFileForForm: GUESS(low)
 // cellAttachDetach, cellFullyLoaded, cellReadyToApplyDecals, translationSource, TranslationEventKind, kComplete, kAlmostComplete: GUESS(low)
@@ -30,6 +34,7 @@
 class CFilter;
 class bhkCharacterController;
 class bhkRagdollPenetrationUtil;
+struct BGSChangeFlags;
 
 // One record of a list of extra data.
 class BSExtraData
@@ -54,15 +59,24 @@ public:
     TESObjectCELL*  GetTeleportCell() const;      // callee at 0x1918a0
 };
 
-// Hands an event to those who listen for it. Partial view.
+// Listens for one kind of event.
+template <class Event>
+class BSTEventSink;
+
+// Hands an event to those who listen for it. Who comes or goes while an event is under way waits in a list of its own.
 template <class Event>
 class BSTEventSource
 {
 public:
     void SendEvent(const Event* a_event);
 
-    std::uint64_t unk00[11];  // 00
+    BSTArray<BSTEventSink<Event>*> sinks;               // 00
+    BSTArray<BSTEventSink<Event>*> pendingRegisters;    // 18
+    BSTArray<BSTEventSink<Event>*> pendingUnregisters;  // 30
+    BSSpinLock                     lock;                // 48
+    bool                           notifying;           // 50
 };
+static_assert(offsetof(BSTEventSource<void>, notifying) == 0x50, "BSTEventSource::notifying offset");
 static_assert(sizeof(BSTEventSource<void>) == 0x58, "BSTEventSource size");
 
 // Tells that a reference became part of the attached world or left it.
@@ -160,6 +174,22 @@ public:
 static_assert(offsetof(TESWorldSpace, encounterZone) == 0x220, "TESWorldSpace::encounterZone offset");
 static_assert(offsetof(TESWorldSpace, largeRefData) == 0x250, "TESWorldSpace::largeRefData offset");
 
+// The side of an exterior cell is 1 << kCellShift units.
+constexpr int kCellShift = 12;
+
+// The value rounded down to a whole number.
+inline float FloorToWhole(float a_value)
+{
+    const float whole = static_cast<float>(static_cast<int>(a_value));
+    return a_value - whole >= 0.0f ? whole : whole - 1.0f;
+}
+
+// The coordinate of the exterior cell that holds a world coordinate.
+inline int CellCoordinate(float a_value)
+{
+    return static_cast<int>(FloorToWhole(a_value)) >> kCellShift;
+}
+
 // The references of the loaded cells, by kind.
 class BGSLoadedReferenceCollection
 {
@@ -221,5 +251,23 @@ public:
 };
 static_assert(offsetof(Actor, editorLocCoord) == 0x128, "Actor::editorLocCoord offset");
 
+// Writes and reads saved games. Partial view.
+class BGSSaveLoadGame
+{
+public:
+    static constexpr std::uint32_t kSavingBit = 1;
+
+    void Function616430(TESForm* a_form, bool a_arg2);                   // callee at 0x616430
+    bool Function616de0(const TESForm* a_form, BGSChangeFlags a_flags);  // callee at 0x616de0
+
+    // Whether a game is being written.
+    bool IsSaving() const { return (flags340 >> kSavingBit) & 1; }
+
+    std::uint64_t unk000[104];  // 000
+    std::uint32_t flags340;     // 340
+};
+static_assert(offsetof(BGSSaveLoadGame, flags340) == 0x340, "BGSSaveLoadGame::flags340 offset");
+
+extern BGSSaveLoadGame*              g_saveLoadGame3223e18;      // data at 0x3223e18
 extern TES*                          g_tes32303b8;               // data at 0x32303b8
 extern BGSLoadedReferenceCollection* g_loadedReferences31a5730;  // data at 0x31a5730

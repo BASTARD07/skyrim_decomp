@@ -63,6 +63,7 @@ void TESObjectCELL::AttachToWorldRefHelper(ObjectRefHandle a_ref)
             for (std::uint32_t i = 0; i < count; ++i) {
                 TESObjectREFR* linkedRef = LookupReferenceByID(missingLinks->linkedRefs[i].refID);
                 if (linkedRef) {
+                    // NOTE: original passes no keyword, although the record holds the one of the link.
                     linkedRef->extraList.AddLinkedRefChild(a_ref, nullptr);
                 }
             }

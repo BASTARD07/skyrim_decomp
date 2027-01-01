@@ -1,6 +1,8 @@
 // Source exposure: mixed (community declarations; CrashLogger PDB names; symbol names of sibling builds; a sibling source; the pinned image listing).
-// Code origin: original declarations; the list of visited cells does what the list in the sibling named in the source file does
+// Code origin: original declarations; the list of visited cells is adapted from the cited sibling
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
+// Adapted bodies: VisitedCellList::AddTail, VisitedCellList::Clear (momusdigital/f4_decomp@ac7151ed, CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1403b0000_a_f5_mbsscraparray-bstarray-nipoint3copy-nipoint3.cpp:51
 // VisitedCellList, AddTail, Clear: GUESS(low)
 // TeleportDoorCollector, exitRadius, exitWorld, exitPosition, doors, visited, g_zeroPoint331c458: GUESS(low)
 #pragma once

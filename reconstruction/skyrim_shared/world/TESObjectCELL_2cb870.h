@@ -5,6 +5,8 @@
 // LOADED_REF_DATA: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // NavMeshObstacleManager, AddObstacleForReference, OnDoorClose, AddMasterParticleAddonNodes, GetOpenState, OPEN_STATE, HasParticleAddonFlag: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); by their place in the sibling's body
 // MissingIDArray, ActivateParentID, ExtraMissingRefIDs, ExtraMissingLinkedRefIDs: GUESS(low); the first three and the last are the names of merged units
+// ActivateParentID::refID, ActivateParentID::activateDelay: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// LinkedRefID, LinkedRefID::keyword, LinkedRefID::refID, linkedRefs, enableStateParentID, attachRefID: GUESS(low); the merged extradata/ExtraDataList_167450.h calls the record MissingLinkedRefID
 // SendCellAttachDetach, LookupReferenceByID, g_navMeshObstacles21a05a8, g_setting207bab0: GUESS(low)
 #pragma once
 

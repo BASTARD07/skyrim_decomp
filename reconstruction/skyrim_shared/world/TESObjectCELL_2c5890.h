@@ -1,18 +1,15 @@
 // Source exposure: mixed (community declarations; CrashLogger PDB names; symbol names of sibling builds; a sibling source; the pinned image listing).
 // Code origin: original declarations
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// SPDX-License-Identifier: GPL-3.0-or-later (powerof3/CommonLibSSE declarations; full text: licenses/CommonLibSSE-GPL-3.0.txt)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1401a0000_6_o2.cpp:1487 resembles BSTSmartPointer::BSTSmartPointer (found by the origin check; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_142796430.cpp:121 resembles BSTSmartPointer::~BSTSmartPointer (found by the origin check; nothing was adapted from it; CC0-1.0)
 // BSTSmartPointer: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// TESObjectLAND, TESChildCell, GetSaveParentCell, BSNavmesh, NavMesh, NavMeshArray, BGSSaveLoadGame: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); views of the classes
+// TESObjectLAND, TESChildCell, GetSaveParentCell, BSNavmesh, NavMesh, NavMeshArray: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); views of the classes
 // GarbageCollector, GarbageCollector::Add: CRASHLOGGER_PDB(59818@2026.10.24)
-// BGSSaveLoadGame: the merged skyrim_shared/saveload/BGSSaveLoadGame_617030.h has neither of the two functions called here
 // BGSChangeFlags: SIBLING(fo4-private@1b765c70, author-permission)
-// globalFlags: COMMUNITY(powerof3/CommonLibSSE@654e55f, GPL-3.0)
-// Function616430, Function616de0, kCreatedChange, kSavingBit, IsSaving: GUESS(low)
+// kCreatedChange: GUESS(low)
 // NavMeshArray::GetAt, NavMeshArray::RemoveAt, ReferenceListLock2057e0, DelayedUnloadVisitor, RemoveReferences2d00d0: GUESS(low)
-// g_saveLoadGame3223e18, g_garbageCollector219e5d0, g_actor31df300, gFlags_tls_0x670, kLandMemoryContext, kNavMeshMemoryContext: GUESS(low)
+// g_garbageCollector219e5d0, gFlags_tls_0x670, SetThreadFlag, kLandMemoryContext, kNavMeshMemoryContext: GUESS(low)
 #pragma once
 
 #include <cstddef>
@@ -100,22 +97,6 @@ struct BGSChangeFlags
 // The changes that a reference created in the game has.
 constexpr std::uint32_t kCreatedChange = 8;
 
-// Writes and reads saved games. Partial view.
-class BGSSaveLoadGame
-{
-public:
-    static constexpr std::uint32_t kSavingBit = 1;
-
-    void Function616430(TESForm* a_form, bool a_arg2);                 // callee at 0x616430
-    bool Function616de0(const TESForm* a_form, BGSChangeFlags a_flags);  // callee at 0x616de0
-
-    bool IsSaving() const { return (globalFlags >> kSavingBit) & 1; }
-
-    std::uint64_t unk000[104];  // 000
-    std::uint32_t globalFlags;  // 340
-};
-static_assert(offsetof(BGSSaveLoadGame, globalFlags) == 0x340, "BGSSaveLoadGame::globalFlags offset");
-
 // Deletes objects later, when no one uses them.
 class GarbageCollector
 {
@@ -123,11 +104,19 @@ public:
     void Add(TESObjectREFR* a_ref, bool a_now);  // callee at 0x64dab0
 };
 
-extern BGSSaveLoadGame*  g_saveLoadGame3223e18;      // data at 0x3223e18
 extern GarbageCollector* g_garbageCollector219e5d0;  // data at 0x219e5d0
-extern TESObjectREFR*    g_actor31df300;             // data at 0x31df300; presumably the player
 
 extern __declspec(thread) std::uint32_t gFlags_tls_0x670;  // flags of the running thread
+
+// Sets or clears the first flag of the running thread.
+inline void SetThreadFlag(bool a_set)
+{
+    if (a_set) {
+        gFlags_tls_0x670 |= 1;
+    } else {
+        gFlags_tls_0x670 &= ~1u;
+    }
+}
 
 // Holds the lock on references that other threads may still pick up, for its lifetime.
 class ReferenceListLock2057e0

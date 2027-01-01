@@ -21,7 +21,9 @@ public:
     // constexpr: a static lock is free from the start; the image sets up no local static at run time where it uses one.
     constexpr BSSpinLock() : owningThread(0), lockCount(0) {}
 
-    // noexcept: taking a spin lock only spins and yields; the unwind tables of the callers have no entry for this call.
+    // noexcept: in 0x2c1400 the AutoMemContext is alive at this call, so its cleanup is live. The next call, 0x2cb090, must have the
+    // exception-table entry for that cleanup, and the entry starts only there. Nothing in the callee can throw: its body, in
+    // bscore/BSSpinLockGuard_199fa0.cpp, counts, pauses and sleeps.
     void Lock(std::uint32_t a_pauses) noexcept;  // callee at 0x1b4d80
 
     // Gives one hold of the owning thread back.
@@ -54,7 +56,8 @@ public:
     explicit BSSpinLockGuard(BSSpinLock& a_lock) : lock(&a_lock) { lock->Lock(0); }
     ~BSSpinLockGuard()
     {
-        // NOTE: original tests the pointer although it always has one.
+        // NOTE: original tests the pointer although the constructor always sets it; the merged guard in
+        // bscore/BSSpinLockGuard_14b8dd0.h has the same test.
         if (lock) {
             lock->Unlock();
         }

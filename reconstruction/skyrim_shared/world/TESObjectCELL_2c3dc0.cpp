@@ -8,11 +8,12 @@
 // TESObjectCELL::HandleExpiredReferences: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 #include "TESObjectCELL_2c3dc0.h"
 
-// Brings the references of a cell up to date after an absence and says whether the cell was reset. Nothing happens while a game is
-// saved.
+// Brings the references of a cell up to date after an absence. The answer says whether a reset was due: always for a cell without a
+// detach time or one that was never attached, otherwise as its encounter zone says, or as its own time says when it has no zone.
+// Nothing happens while a game is saved.
 bool TESObjectCELL::HandleExpiredReferences()
 {
-    if (IsSaving(g_saveLoadGame3223e18)) {
+    if (g_saveLoadGame3223e18->IsSaving()) {
         return false;
     }
 

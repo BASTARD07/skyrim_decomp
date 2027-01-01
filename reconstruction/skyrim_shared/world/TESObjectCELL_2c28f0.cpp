@@ -3,7 +3,7 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Recipe: reconstruction/recipes/o2-fpfast-root-includes.json
 // 0x2c28f0 TESObjectCELL::EnumReferencesCloseToPointFromInterior
-// Adapted bodies: TESObjectCELL::EnumReferencesCloseToPointFromInterior and the list of visited cells (momusdigital/f4_decomp@ac7151ed, CC0-1.0)
+// Adapted bodies: TESObjectCELL::EnumReferencesCloseToPointFromInterior (momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1403b0000_a_f5_mbsscraparray-bstarray-nipoint3copy-nipoint3.cpp:125
 // TESObjectCELL::EnumReferencesCloseToPointFromInterior: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 #include "TESObjectCELL_2c28f0.h"
@@ -71,6 +71,7 @@ bool TESObjectCELL::EnumReferencesCloseToPointFromInterior(TESObjectCELL* a_cell
     if (depth == 0) {
         visited.Clear();
         if (!stopped && exitWorld) {
+            // NOTE: original counts a walk that went on outside as stopped, whatever the visitor said there; that walk gives no answer.
             exitWorld->EnumReferencesCloseToPoint(exitPosition, exitRadius, a_destination, FLT_MAX, a_visit, a_data);
             stopped = true;
         }

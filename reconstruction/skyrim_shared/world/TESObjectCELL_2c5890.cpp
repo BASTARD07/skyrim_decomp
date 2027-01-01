@@ -42,11 +42,7 @@ void TESObjectCELL::UnLoadAllTempData()
             }
         }
     }
-    if (!wasClear) {
-        gFlags_tls_0x670 |= 1;
-    } else {
-        gFlags_tls_0x670 &= ~1u;
-    }
+    SetThreadFlag(!wasClear);
     spinLock.Unlock();
 
     TESObjectLAND* land = GetLand();
