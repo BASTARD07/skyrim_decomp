@@ -1,0 +1,35 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/4defa2ce5906694e18779b34cdbb9cb8cb6730285167e0229387bc05c311a8c1.json",
+  "versions": [
+    {
+      "sha256": "4defa2ce5906694e18779b34cdbb9cb8cb6730285167e0229387bc05c311a8c1",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "__std_terminate",
+        "?AddReferenceSimple@TESObjectCELL@@QEAAXPEAVTESObjectREFR@@@Z",
+        "?g_memoryContext_tls_0x768@@3IA",
+        "?g_suppressCellCreation_tls_0x5d8@@3_NA",
+        "?g_invalidHandle219e55c@@3IB",
+        "??0?$BSPointerHandle@VTESObjectREFR@@@@QEAA@PEAVTESObjectREFR@@@Z",
+        "?IsPersistentCell@TESObjectCELL@@QEBA_NXZ",
+        "?EnterReferenceListLock@TESObjectCELL@@QEAAXXZ",
+        "??$SetAtImpl@UNoOpPreviousValueFunctor@@@?$BSTScatterTable@UReferenceTableTraits@@@@QEAA_NAEBV?$NiPointer@VTESObjectREFR@@@@0AEAUNoOpPreviousValueFunctor@@@Z",
+        "??4?$NiPointer@VTESObjectREFR@@@@QEAAAEAV0@PEAVTESObjectREFR@@@Z",
+        "?g_multiBoundBase31df240@@3PEAVTESBoundObject@@EA",
+        "?g_multiBoundBase31df250@@3PEAVTESBoundObject@@EA",
+        "??$Add@PEAVTESObjectREFR@@@?$BSTArray@V?$NiPointer@VTESObjectREFR@@@@@@QEAAIPEAVTESObjectREFR@@@Z",
+        "?ExitReferenceListLock@TESObjectCELL@@QEAAXXZ",
+        "?GetSmartPointer@?$HandleManager17ebe0@VTESObjectREFR@@@@SA_NAEBV?$BSPointerHandle@VTESObjectREFR@@@@AEAV?$NiPointer@VTESObjectREFR@@@@@Z",
+        "?SetPersistentCell@ExtraDataList@@QEAAXPEAVTESObjectCELL@@@Z",
+        "?RemoveReference@TESObjectCELL@@QEAAXPEAVTESObjectREFR@@@Z",
+        "?IsPersistent@TESObjectREFR@@QEBA_NXZ",
+        "?AddLight@TESObjectREFR@@QEAAX_N@Z",
+        "??1AutoMemContext@@QEAA@XZ",
+        "??1?$NiPointer@VTESObjectREFR@@@@QEAA@XZ",
+        "??1?$BSPointerHandleSmartPointer@V?$HandleManager17ebe0@VTESObjectREFR@@@@@@QEAA@XZ"
+      ]
+    }
+  ]
+}

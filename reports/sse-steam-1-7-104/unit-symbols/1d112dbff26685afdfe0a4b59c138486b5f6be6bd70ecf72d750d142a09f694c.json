@@ -1,0 +1,133 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "__imp_Sleep": {
+      "rva": 24937544,
+      "size": null
+    },
+    "__real@3f800000": {
+      "rva": 28687912,
+      "size": null
+    },
+    "?UpdateGrassFade@TESObjectCELL@@QEAAXXZ": {
+      "rva": 2929408,
+      "size": 488
+    },
+    "?g_grassFadeSetting20794e8@@3VSetting@@A": {
+      "rva": 34051304,
+      "size": null
+    },
+    "?GetGrassHandles@ExtraDataList@@QEAAPEAV?$BSTArray@PEAUCellGrassData@@@@_N@Z": {
+      "rva": 1520960,
+      "size": null
+    },
+    "?g_grassFadeSecondsSetting20794d0@@3VSetting@@A": {
+      "rva": 34051280,
+      "size": null
+    },
+    "?g_groupLock332e210@@3JA": {
+      "rva": 53666320,
+      "size": null
+    },
+    "?AddN@?$BSTArray@M@@QEAAIAEBMI@Z": {
+      "rva": 2964992,
+      "size": null
+    },
+    "?g_frameSeconds20d68d4@@3MA": {
+      "rva": 34433236,
+      "size": null
+    },
+    "?g_maxFadeStep20d668c@@3MA": {
+      "rva": 34432652,
+      "size": null
+    },
+    "?EnsureScaleCount@BSGrassShaderProperty@@QEAAXI@Z": {
+      "rva": 22141936,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "__imp_Sleep",
+        "rva": "0x17c8448",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "__real@3f800000",
+        "rva": "0x1b5be28",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?UpdateGrassFade@TESObjectCELL@@QEAAXXZ",
+        "rva": "0x2cb300",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_grassFadeSetting20794e8@@3VSetting@@A",
+        "rva": "0x20794e8",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?GetGrassHandles@ExtraDataList@@QEAAPEAV?$BSTArray@PEAUCellGrassData@@@@_N@Z",
+        "rva": "0x173540",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_grassFadeSecondsSetting20794d0@@3VSetting@@A",
+        "rva": "0x20794d0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_groupLock332e210@@3JA",
+        "rva": "0x332e210",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?AddN@?$BSTArray@M@@QEAAIAEBMI@Z",
+        "rva": "0x2d3e00",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_frameSeconds20d68d4@@3MA",
+        "rva": "0x20d68d4",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_maxFadeStep20d668c@@3MA",
+        "rva": "0x20d668c",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?EnsureScaleCount@BSGrassShaderProperty@@QEAAXI@Z",
+        "rva": "0x151dbf0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/9b2dca0defe14017fd95c2ceef9cb1d40def005518d63f4260516510185f1513.json",
+  "versions": [
+    {
+      "sha256": "9b2dca0defe14017fd95c2ceef9cb1d40def005518d63f4260516510185f1513",
+      "base": null,
+      "added": [
+        "?HandleExpiredReferences@TESObjectCELL@@QEAA_NXZ",
+        "?g_saveLoadGame3223e18@@3PEAVBGSSaveLoadGame@@EA",
+        "?g_calendar21a05d0@@3PEAVCalendar@@EA",
+        "?GetHoursPassed@Calendar@@QEBAIXZ",
+        "?GetDetachTime@ExtraDataList@@QEBAIXZ",
+        "?Lock@BSSpinLock@@QEAAXI@Z",
+        "??$ForEachImpl@V?$Shim@VReferenceResetter2cf9d0@@@ReferenceEntries@@@ReferenceEntries@@QEBA?AW4ForEachResult@BSContainer@@AEAV?$Shim@VReferenceResetter2cf9d0@@@0@@Z",
+        "?ExitReferenceListLock@TESObjectCELL@@QEAAXXZ",
+        "?GetEncounterZone@TESObjectCELL@@QEBAPEAVBGSEncounterZone@@XZ",
+        "?GetLocation@TESObjectCELL@@QEBAPEAVBGSLocation@@XZ",
+        "?g_hoursToRespawnCell207ba08@@3VSetting@@A",
+        "?g_hoursToRespawnCellCleared207ba20@@3VSetting@@A",
+        "?Function28fb20@BGSEncounterZone@@QEBA_NXZ",
+        "?Function28f980@BGSEncounterZone@@QEAA_NPEAVTESObjectCELL@@@Z",
+        "??RExpiredReferenceVisitor@@QEBA?AW4ForEachResult@BSContainer@@V?$NiPointer@VTESObjectREFR@@@@@Z",
+        "?SetDetachTime@ExtraDataList@@QEAAXI@Z"
+      ]
+    }
+  ]
+}

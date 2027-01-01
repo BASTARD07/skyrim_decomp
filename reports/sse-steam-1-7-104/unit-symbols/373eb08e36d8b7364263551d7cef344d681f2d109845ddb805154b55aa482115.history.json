@@ -1,0 +1,20 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/373eb08e36d8b7364263551d7cef344d681f2d109845ddb805154b55aa482115.json",
+  "versions": [
+    {
+      "sha256": "373eb08e36d8b7364263551d7cef344d681f2d109845ddb805154b55aa482115",
+      "base": null,
+      "added": [
+        "__real@45800000",
+        "?UpdateSeenDataForPlayerLoc@TESObjectCELL@@SAXAEBUNiPoint3@@PEAV1@@Z",
+        "?ShiftCoordToSeenPos@SeenData@@SAXAEAUNiPoint3@@@Z",
+        "?lastCoord@?1??UpdateSeenDataForPlayerLoc@TESObjectCELL@@SAXAEBUNiPoint3@@PEAV2@@Z@4U3@A",
+        "?WorldToCellCoord@@YAHM@Z",
+        "?g_fSeenDataUpdateRadius207b9d8@@3VSetting@@A",
+        "?CellAtCoordinates@TESWorldSpace@@QEAAPEAVTESObjectCELL@@HH@Z",
+        "?UpdateSeenData@TESObjectCELL@@QEAAXAEBUNiPoint3@@@Z"
+      ]
+    }
+  ]
+}

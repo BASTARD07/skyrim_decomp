@@ -1,0 +1,29 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/e2eb85fa25c11c0765f16aca05e215d01e8bbd5ef686d60bd5de15c3f3bd25d3.json",
+  "versions": [
+    {
+      "sha256": "e2eb85fa25c11c0765f16aca05e215d01e8bbd5ef686d60bd5de15c3f3bd25d3",
+      "base": null,
+      "added": [
+        "__imp_GetCurrentThreadId",
+        "?LoadAllTempData@TESObjectCELL@@QEAA_NXZ",
+        "?g_ioManager331f570@@3PEAVIOManager@@EA",
+        "?Functionfc7090@IOManager@@QEAAXXZ",
+        "?GetFileForForm@@YAPEAVTESFile@@PEBVTESForm@@H@Z",
+        "?Duplicate@TESFile@@QEAAPEAV1@I@Z",
+        "?IsESM@TESFile@@QEBA_NXZ",
+        "?GetLastParent@TESFile@@QEAAPEAV1@XZ",
+        "?GetTempOffsetForCell@TESFile@@QEBAIPEBVTESObjectCELL@@@Z",
+        "?Seek@TESFile@@QEAA_NI@Z",
+        "?SeekForm@TESFile@@QEAA_NPEAVTESForm@@@Z",
+        "?LoadTempDataFromFile@TESObjectCELL@@QEAA_NPEAVTESFile@@@Z",
+        "?Functionfc70d0@IOManager@@QEAAXXZ",
+        "?GetLocation@TESObjectCELL@@QEBAPEAVBGSLocation@@XZ",
+        "?LoadLocation@BGSLocation@@QEAAXXZ",
+        "?PromoteLargeRefsForCell@BGSLargeRefData@@QEAAXPEAVTESObjectCELL@@@Z",
+        "?HandleExpiredReferences@TESObjectCELL@@QEAA_NXZ"
+      ]
+    }
+  ]
+}

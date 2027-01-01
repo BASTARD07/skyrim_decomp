@@ -1,0 +1,26 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/756c4f436fc5e70f6a08e90e72490571699d45ced8234270afb3b8a623a2cfa8.json",
+  "versions": [
+    {
+      "sha256": "756c4f436fc5e70f6a08e90e72490571699d45ced8234270afb3b8a623a2cfa8",
+      "base": null,
+      "added": [
+        "__real@3c8efa35",
+        "__imp_GetTickCount",
+        "?RenderTestPos@TESObjectCELL@@SA_NPEAV1@AEBUNiPoint3@@PEAURENDER_TEST_DATA@1@@Z",
+        "?RenderTestPosRot@TESObjectCELL@@SA_NPEAV1@AEBUNiPoint3@@AEBVNiMatrix3@@PEAURENDER_TEST_DATA@1@@Z",
+        "__xmm@80000000800000008000000080000000",
+        "__libm_sse2_sincosf_",
+        "?g_worldSceneGraph3230740@@3V?$NiPointer@VSceneGraph@@@@A",
+        "?UpdateObjectUpwards@NiAVObject@@QEAAXAEAVNiUpdateData@@@Z",
+        "?g_main3230530@@3PEAVMain@@EA",
+        "?Render@Main@@QEAAXXZ",
+        "?g_timerFunction33d3d08@@3P6AMH_N@ZEA",
+        "?g_shaderState@@3UState@BSShaderManager@@A",
+        "?g_accumulator3436230@@3PEAVBSShaderAccumulator@@EA",
+        "?CountLitShadowLights@ShadowSceneNode@@QEAAGXZ"
+      ]
+    }
+  ]
+}

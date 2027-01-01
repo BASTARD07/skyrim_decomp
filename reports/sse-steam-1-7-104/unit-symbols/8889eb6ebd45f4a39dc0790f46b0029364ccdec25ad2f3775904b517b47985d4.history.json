@@ -1,0 +1,37 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/8889eb6ebd45f4a39dc0790f46b0029364ccdec25ad2f3775904b517b47985d4.json",
+  "versions": [
+    {
+      "sha256": "8889eb6ebd45f4a39dc0790f46b0029364ccdec25ad2f3775904b517b47985d4",
+      "base": null,
+      "added": [
+        "__real@3f800000",
+        "__CxxFrameHandler3",
+        "__std_terminate",
+        "?UpdateReferencePaths@TESObjectCELL@@QEAAXAEAV?$BSScrapArray@V?$NiPointer@VTESObjectREFR@@@@@@@Z",
+        "?g_secondsSinceLastFrame3275608@@3MA",
+        "?GetSmartPointer@?$HandleManager17ebe0@VTESObjectREFR@@@@SA_NAEBV?$BSPointerHandle@VTESObjectREFR@@@@AEAV?$NiPointer@VTESObjectREFR@@@@@Z",
+        "?GetByType@ExtraDataList@@QEBAPEAVBSExtraData@@I@Z",
+        "?ComputeNextPosition@ExtraRefrPath@@QEAA_NAEBUNiPoint3@@MAEAU2@1AEA_N@Z",
+        "?SetPosition@TESObjectREFR@@QEAAXAEBUNiPoint3@@@Z",
+        "?g_actor31df300@@3PEAVTESObjectREFR@@EA",
+        "?SetRotation@TESObjectREFR@@QEAAXAEBUNiPoint3@@@Z",
+        "??_7?$BSTArrayAllocatorFunctor@VBSScrapArrayAllocator@@@@6B@",
+        "?AddUninitialized@BSTArrayBase@@QEAAIAEBVIAllocatorFunctor@1@II@Z",
+        "??_7IAllocatorFunctor@BSTArrayBase@@6B@",
+        "?GetSingleton@ScriptEventSourceHolder@@SAPEAV1@XZ",
+        "?SendEvent@?$BSTEventSource@UTESObjectREFRTranslationEvent@@@@QEAAXPEBUTESObjectREFRTranslationEvent@@@Z",
+        "?LockForWrite@BSReadWriteLock@@QEAAXXZ",
+        "?RemoveExtraDataByTypeUnsafe@ExtraDataList@@QEAAXI@Z",
+        "?UnlockForWrite@BSReadWriteLock@@QEAAXXZ",
+        "?MoveItems@@YAXPEAIPEAXIIII@Z",
+        "??1?$BSPointerHandleSmartPointer@V?$HandleManager17ebe0@VTESObjectREFR@@@@@@QEAA@XZ",
+        "??1?$NiPointer@VTESObjectREFR@@@@QEAA@XZ",
+        "??1?$BSTArrayAllocatorFunctor@VBSScrapArrayAllocator@@@@UEAA@XZ",
+        "??1TESObjectREFRTranslationEvent@@QEAA@XZ",
+        "??1BSWriteLockGuard@@QEAA@XZ"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,51 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/27832002f601f83e0531d5a173fe4f00ba24fc77003286f1183eb0e94e24dc2c.json",
+  "versions": [
+    {
+      "sha256": "27832002f601f83e0531d5a173fe4f00ba24fc77003286f1183eb0e94e24dc2c",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "__std_terminate",
+        "?AttachToWorldRefHelper@TESObjectCELL@@QEAAXV?$BSPointerHandle@VTESObjectREFR@@@@@Z",
+        "?GetSmartPointer@?$HandleManager17ebe0@VTESObjectREFR@@@@SA_NAEBV?$BSPointerHandle@VTESObjectREFR@@@@AEAV?$NiPointer@VTESObjectREFR@@@@@Z",
+        "?AddMasterParticleAddonNodes@@YA_NPEAVNiNode@@@Z",
+        "?g_loadedReferences31a5730@@3PEAVBGSLoadedReferenceCollection@@EA",
+        "?AddReference@BGSLoadedReferenceCollection@@QEAAXPEAVTESObjectREFR@@@Z",
+        "?g_navMeshObstacles21a05a8@@3PEAVNavMeshObstacleManager@@EA",
+        "?AddObstacleForReference@NavMeshObstacleManager@@QEAAXPEAVTESObjectREFR@@@Z",
+        "?GetOpenState@@YA?AW4OPEN_STATE@@PEBVTESObjectREFR@@@Z",
+        "?IsSliding@TESObjectDOOR@@QEBA_NXZ",
+        "?OnDoorClose@NavMeshObstacleManager@@QEAAXPEAVTESObjectREFR@@@Z",
+        "?AddWaterRefToWaterSystem@TESObjectREFR@@QEAAXXZ",
+        "?GetOcclusionShape@ExtraDataList@@QEBAPEAVBSOcclusionShape@@XZ",
+        "?AttachObjectToMultibounds@TESObjectCELL@@QEAAXPEAVTESObjectREFR@@_N1@Z",
+        "?AddLight@TESObjectREFR@@QEAAX_N@Z",
+        "?ShouldPlaySound@TESObjectREFR@@QEBA_NXZ",
+        "?IsUsableLight@TESObjectREFR@@QEBA_NXZ",
+        "?AttachSound@TESObjectREFR@@QEAAX_N@Z",
+        "?GetByType@ExtraDataList@@QEBAPEAVBSExtraData@@I@Z",
+        "?LookupByID@@YAPEAVTESForm@@I@Z",
+        "?GetHandle@TESObjectREFR@@QEAA?AV?$BSPointerHandle@VTESObjectREFR@@@@XZ",
+        "?AddEnableStateChild@ExtraDataList@@QEAAXV?$BSPointerHandle@VTESObjectREFR@@@@@Z",
+        "?AddActivateRefChild@ExtraDataList@@QEAAXPEAVTESObjectREFR@@@Z",
+        "?LockForRead@BSReadWriteLock@@QEAAXXZ",
+        "?GetExtraDataUnsafe@ExtraDataList@@QEBAPEAVBSExtraData@@I@Z",
+        "?UnlockForRead@BSReadWriteLock@@QEAAXXZ",
+        "?AddLinkedRefChild@ExtraDataList@@QEAAXV?$BSPointerHandle@VTESObjectREFR@@@@PEAVBGSKeyword@@@Z",
+        "?g_setting207bab0@@3VSetting@@A",
+        "?GetTeleportData@TESObjectREFR@@QEAAPEAVDoorTeleportData@@XZ",
+        "?GetTeleportCell@DoorTeleportData@@QEBAPEAVTESObjectCELL@@XZ",
+        "?g_tes32303b8@@3PEAVTES@@EA",
+        "?Function1a73c0@TES@@QEAAXPEAVTESObjectCELL@@@Z",
+        "?GetSingleton@ScriptEventSourceHolder@@SAPEAV1@XZ",
+        "?SendEvent@?$BSTEventSource@UTESCellAttachDetachEvent@@@@QEAAXPEBUTESCellAttachDetachEvent@@@Z",
+        "??1?$BSPointerHandleSmartPointer@V?$HandleManager17ebe0@VTESObjectREFR@@@@@@QEAA@XZ",
+        "??1?$NiPointer@VTESObjectREFR@@@@QEAA@XZ",
+        "??1BSReadLockGuard@@QEAA@XZ",
+        "??1TESCellAttachDetachEvent@@QEAA@XZ"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,166 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "__real@3c8efa35": {
+      "rva": 25240008,
+      "size": null
+    },
+    "__imp_GetTickCount": {
+      "rva": 24937528,
+      "size": null
+    },
+    "?RenderTestPos@TESObjectCELL@@SA_NPEAV1@AEBUNiPoint3@@PEAURENDER_TEST_DATA@1@@Z": {
+      "rva": 2909168,
+      "size": 959
+    },
+    "?RenderTestPosRot@TESObjectCELL@@SA_NPEAV1@AEBUNiPoint3@@AEBVNiMatrix3@@PEAURENDER_TEST_DATA@1@@Z": {
+      "rva": 2910144,
+      "size": 553
+    },
+    "__xmm@80000000800000008000000080000000": {
+      "rva": 28690224,
+      "size": null
+    },
+    "__libm_sse2_sincosf_": {
+      "rva": 22708304,
+      "size": null
+    },
+    "?g_worldSceneGraph3230740@@3V?$NiPointer@VSceneGraph@@@@A": {
+      "rva": 52627264,
+      "size": null
+    },
+    "?UpdateObjectUpwards@NiAVObject@@QEAAXAEAVNiUpdateData@@@Z": {
+      "rva": 15599920,
+      "size": null
+    },
+    "?g_main3230530@@3PEAVMain@@EA": {
+      "rva": 52626736,
+      "size": null
+    },
+    "?Render@Main@@QEAAXXZ": {
+      "rva": 6645168,
+      "size": null
+    },
+    "?g_timerFunction33d3d08@@3P6AMH_N@ZEA": {
+      "rva": 54344968,
+      "size": null
+    },
+    "?g_shaderState@@3UState@BSShaderManager@@A": {
+      "rva": 34433200,
+      "size": null
+    },
+    "?g_accumulator3436230@@3PEAVBSShaderAccumulator@@EA": {
+      "rva": 54747696,
+      "size": null
+    },
+    "?CountLitShadowLights@ShadowSceneNode@@QEAAGXZ": {
+      "rva": 22085152,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "__real@3c8efa35",
+        "rva": "0x18121c8",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "__imp_GetTickCount",
+        "rva": "0x17c8438",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?RenderTestPos@TESObjectCELL@@SA_NPEAV1@AEBUNiPoint3@@PEAURENDER_TEST_DATA@1@@Z",
+        "rva": "0x2c63f0",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?RenderTestPosRot@TESObjectCELL@@SA_NPEAV1@AEBUNiPoint3@@AEBVNiMatrix3@@PEAURENDER_TEST_DATA@1@@Z",
+        "rva": "0x2c67c0",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "__xmm@80000000800000008000000080000000",
+        "rva": "0x1b5c730",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "__libm_sse2_sincosf_",
+        "rva": "0x15a8050",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_worldSceneGraph3230740@@3V?$NiPointer@VSceneGraph@@@@A",
+        "rva": "0x3230740",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?UpdateObjectUpwards@NiAVObject@@QEAAXAEAVNiUpdateData@@@Z",
+        "rva": "0xee0930",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_main3230530@@3PEAVMain@@EA",
+        "rva": "0x3230530",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Render@Main@@QEAAXXZ",
+        "rva": "0x6565b0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_timerFunction33d3d08@@3P6AMH_N@ZEA",
+        "rva": "0x33d3d08",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_shaderState@@3UState@BSShaderManager@@A",
+        "rva": "0x20d68b0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_accumulator3436230@@3PEAVBSShaderAccumulator@@EA",
+        "rva": "0x3436230",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?CountLitShadowLights@ShadowSceneNode@@QEAAGXZ",
+        "rva": "0x150fe20",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

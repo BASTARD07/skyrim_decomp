@@ -1,0 +1,298 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "__real@3f800000": {
+      "rva": 28687912,
+      "size": null
+    },
+    "__real@3b808081": {
+      "rva": 28687816,
+      "size": null
+    },
+    "__CxxFrameHandler3": {
+      "rva": 22714324,
+      "size": null
+    },
+    "__std_terminate": {
+      "rva": 22714318,
+      "size": 6
+    },
+    "?UpdateEmittance@TESObjectCELL@@QEAAXM@Z": {
+      "rva": 2859008,
+      "size": 1482
+    },
+    "?SelectWeather@TESRegion@@QEBAPEAVTESWeather@@XZ": {
+      "rva": 2422944,
+      "size": null
+    },
+    "?SetCurrentWeather@TESRegion@@QEAAXPEAVTESWeather@@@Z": {
+      "rva": 2422816,
+      "size": null
+    },
+    "?LookupByID@@YAPEAVTESForm@@I@Z": {
+      "rva": 1988704,
+      "size": null
+    },
+    "??_R0?AVTESWeather@@@8": {
+      "rva": 34490928,
+      "size": null
+    },
+    "??_R0?AVTESForm@@@8": {
+      "rva": 34454008,
+      "size": null
+    },
+    "__RTDynamicCast": {
+      "rva": 22714330,
+      "size": null
+    },
+    "?GetSingleton@Sky@@SAPEAV1@XZ": {
+      "rva": 1867008,
+      "size": null
+    },
+    "?FillColorBlend@Sky@@QEAAXAEAUCOLOR_BLEND@1@PEAVTESWeather@@MAEAH2@Z": {
+      "rva": 4286304,
+      "size": null
+    },
+    "?FillColorBlendColors@Sky@@QEAAXAEAUCOLOR_BLEND@1@PEAVTESWeather@@1HAEAH2@Z": {
+      "rva": 4287008,
+      "size": null
+    },
+    "?fWeatherFlashDirectional_0x209e768@@3MA": {
+      "rva": 34203496,
+      "size": null
+    },
+    "?SetColor@Sky@@QEBAXAEAUNiColor@@PEAUCOLOR_BLEND@1@M@Z": {
+      "rva": 4279536,
+      "size": null
+    },
+    "?GetSmartPointer@?$HandleManager17ebe0@VTESObjectREFR@@@@SA_NAEBV?$BSPointerHandle@VTESObjectREFR@@@@AEAV?$NiPointer@VTESObjectREFR@@@@@Z": {
+      "rva": 1567712,
+      "size": null
+    },
+    "?g_white20cee50@@3UNiColor@@B": {
+      "rva": 34401872,
+      "size": null
+    },
+    "?GetEmittanceSource@TESObjectREFR@@QEAAPEAVTESForm@@XZ": {
+      "rva": 3153904,
+      "size": null
+    },
+    "?g_playerRegionState21a36f0@@3PEAVPlayerRegionState@@EA": {
+      "rva": 35272432,
+      "size": null
+    },
+    "?GetLight@TESObjectREFR@@QEAAPEAUREFR_LIGHT@@XZ": {
+      "rva": 3044704,
+      "size": null
+    },
+    "?GetSingleton@ScriptEventSourceHolder@@SAPEAV1@XZ": {
+      "rva": 1943792,
+      "size": null
+    },
+    "?SendEvent@?$BSTEventSource@UTESCellFullyLoadedEvent@@@@QEAAXPEBUTESCellFullyLoadedEvent@@@Z": {
+      "rva": 1789520,
+      "size": null
+    },
+    "?SendEvent@?$BSTEventSource@UTESCellReadyToApplyDecalsEvent@@@@QEAAXPEBUTESCellReadyToApplyDecalsEvent@@@Z": {
+      "rva": 2969312,
+      "size": null
+    },
+    "??1?$BSPointerHandleSmartPointer@V?$HandleManager17ebe0@VTESObjectREFR@@@@@@QEAA@XZ": {
+      "rva": 1553952,
+      "size": null
+    },
+    "??1?$NiPointer@VTESObjectREFR@@@@QEAA@XZ": {
+      "rva": 1555616,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "__real@3f800000",
+        "rva": "0x1b5be28",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "__real@3b808081",
+        "rva": "0x1b5bdc8",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "__CxxFrameHandler3",
+        "rva": "0x15a97d4",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "__std_terminate",
+        "rva": "0x15a97ce",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?UpdateEmittance@TESObjectCELL@@QEAAXM@Z",
+        "rva": "0x2ba000",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?SelectWeather@TESRegion@@QEBAPEAVTESWeather@@XZ",
+        "rva": "0x24f8a0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?SetCurrentWeather@TESRegion@@QEAAXPEAVTESWeather@@@Z",
+        "rva": "0x24f820",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?LookupByID@@YAPEAVTESForm@@I@Z",
+        "rva": "0x1e5860",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??_R0?AVTESWeather@@@8",
+        "rva": "0x20e4a30",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??_R0?AVTESForm@@@8",
+        "rva": "0x20db9f8",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "__RTDynamicCast",
+        "rva": "0x15a97da",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?GetSingleton@Sky@@SAPEAV1@XZ",
+        "rva": "0x1c7d00",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?FillColorBlend@Sky@@QEAAXAEAUCOLOR_BLEND@1@PEAVTESWeather@@MAEAH2@Z",
+        "rva": "0x416760",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?FillColorBlendColors@Sky@@QEAAXAEAUCOLOR_BLEND@1@PEAVTESWeather@@1HAEAH2@Z",
+        "rva": "0x416a20",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?fWeatherFlashDirectional_0x209e768@@3MA",
+        "rva": "0x209e768",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?SetColor@Sky@@QEBAXAEAUNiColor@@PEAUCOLOR_BLEND@1@M@Z",
+        "rva": "0x414cf0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?GetSmartPointer@?$HandleManager17ebe0@VTESObjectREFR@@@@SA_NAEBV?$BSPointerHandle@VTESObjectREFR@@@@AEAV?$NiPointer@VTESObjectREFR@@@@@Z",
+        "rva": "0x17ebe0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_white20cee50@@3UNiColor@@B",
+        "rva": "0x20cee50",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?GetEmittanceSource@TESObjectREFR@@QEAAPEAVTESForm@@XZ",
+        "rva": "0x301ff0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_playerRegionState21a36f0@@3PEAVPlayerRegionState@@EA",
+        "rva": "0x21a36f0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?GetLight@TESObjectREFR@@QEAAPEAUREFR_LIGHT@@XZ",
+        "rva": "0x2e7560",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?GetSingleton@ScriptEventSourceHolder@@SAPEAV1@XZ",
+        "rva": "0x1da8f0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?SendEvent@?$BSTEventSource@UTESCellFullyLoadedEvent@@@@QEAAXPEBUTESCellFullyLoadedEvent@@@Z",
+        "rva": "0x1b4e50",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?SendEvent@?$BSTEventSource@UTESCellReadyToApplyDecalsEvent@@@@QEAAXPEBUTESCellReadyToApplyDecalsEvent@@@Z",
+        "rva": "0x2d4ee0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??1?$BSPointerHandleSmartPointer@V?$HandleManager17ebe0@VTESObjectREFR@@@@@@QEAA@XZ",
+        "rva": "0x17b620",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??1?$NiPointer@VTESObjectREFR@@@@QEAA@XZ",
+        "rva": "0x17bca0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

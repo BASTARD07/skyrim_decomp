@@ -1,0 +1,47 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/bd5affe48261982a2520d2c952990bc46af7ec63bcde07c740c421ca0ffcb193.json",
+  "versions": [
+    {
+      "sha256": "bd5affe48261982a2520d2c952990bc46af7ec63bcde07c740c421ca0ffcb193",
+      "base": null,
+      "added": [
+        "__real@7f7fffff",
+        "__imp_GetCurrentThreadId",
+        "__CxxFrameHandler3",
+        "__std_terminate",
+        "?EnumReferencesCloseToPointFromInterior@TESObjectCELL@@SA_NPEAV1@AEBUNiPoint3@@M1MP6A_NPEAVTESObjectREFR@@PEAX@Z3@Z",
+        "_Init_thread_epoch",
+        "?Lock@BSSpinLock@@QEAAXI@Z",
+        "?$TSS0@?1??EnumReferencesCloseToPointFromInterior@TESObjectCELL@@SA_NPEAV2@AEBUNiPoint3@@M1MP6A_NPEAVTESObjectREFR@@PEAX@Z3@Z@4HA",
+        "?depth@?1??EnumReferencesCloseToPointFromInterior@TESObjectCELL@@SA_NPEAV2@AEBUNiPoint3@@M1MP6A_NPEAVTESObjectREFR@@PEAX@Z3@Z@4IA",
+        "?g_zeroPoint331c458@@3UNiPoint3@@B",
+        "?exitPosition@?1??EnumReferencesCloseToPointFromInterior@TESObjectCELL@@SA_NPEAV2@AEBUNiPoint3@@M1MP6A_NPEAVTESObjectREFR@@PEAX@Z3@Z@4U3@A",
+        "?exitWorld@?1??EnumReferencesCloseToPointFromInterior@TESObjectCELL@@SA_NPEAV2@AEBUNiPoint3@@M1MP6A_NPEAVTESObjectREFR@@PEAX@Z3@Z@4PEAVTESWorldSpace@@EA",
+        "?exitRadius@?1??EnumReferencesCloseToPointFromInterior@TESObjectCELL@@SA_NPEAV2@AEBUNiPoint3@@M1MP6A_NPEAVTESObjectREFR@@PEAX@Z3@Z@4MA",
+        "?g_memoryManagerState@@3IA",
+        "?g_memoryManager@@3VMemoryManager@@A",
+        "?SetUpOnce@MemoryManager@@QEAAXPEAI@Z",
+        "?Allocate@MemoryManager@@QEAAPEAX_KH_N@Z",
+        "?visited@?1??EnumReferencesCloseToPointFromInterior@TESObjectCELL@@SA_NPEAV2@AEBUNiPoint3@@M1MP6A_NPEAVTESObjectREFR@@PEAX@Z3@Z@4VVisitedCellList@@A",
+        "??0BSTArrayBase@@QEAA@XZ",
+        "??RTeleportDoorCollector@@QEAA?AW4ForEachResult@BSContainer@@AEBV?$NiPointer@VTESObjectREFR@@@@@Z",
+        "?Function2f40a0@TESObjectREFR@@QEAAMAEBUNiPoint3@@@Z",
+        "?GetTeleportData@TESObjectREFR@@QEAAPEAVDoorTeleportData@@XZ",
+        "?GetTeleportPosition@DoorTeleportData@@QEBAAEBUNiPoint3@@XZ",
+        "?GetTeleportCell@DoorTeleportData@@QEBAPEAVTESObjectCELL@@XZ",
+        "?Deallocate@BSScrapArrayAllocator@@QEAAXXZ",
+        "??1BSTArrayBase@@QEAA@XZ",
+        "??3@YAXPEAX_K@Z",
+        "?EnumReferencesCloseToPoint@TESWorldSpace@@QEAAXAEBUNiPoint3@@M0MP6A_NPEAVTESObjectREFR@@PEAX@Z2@Z",
+        "_Init_thread_header",
+        "??__Fvisited@?1??EnumReferencesCloseToPointFromInterior@TESObjectCELL@@SA_NPEAV1@AEBUNiPoint3@@M1MP6A_NPEAVTESObjectREFR@@PEAX@Z3@Z@YAXXZ",
+        "atexit",
+        "_Init_thread_footer",
+        "??1?$BSScrapArray@PEAVTESObjectREFR@@@@QEAA@XZ",
+        "??1BSSpinLockGuard@@QEAA@XZ",
+        "??1?$NiPointer@VTESObjectREFR@@@@QEAA@XZ"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,37 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/f8da15caf3fb2ff5f1f6c58e48339164718b35c22776432a9b7780bcb98187ed.json",
+  "versions": [
+    {
+      "sha256": "f8da15caf3fb2ff5f1f6c58e48339164718b35c22776432a9b7780bcb98187ed",
+      "base": null,
+      "added": [
+        "__imp_GetCurrentThreadId",
+        "__CxxFrameHandler3",
+        "__std_terminate",
+        "?SetLowestProcessToMiddleLow@TESObjectCELL@@QEAAX_N@Z",
+        "?g_memoryContext_tls_0x768@@3IA",
+        "?lock@?1??SetLowestProcessToMiddleLow@TESObjectCELL@@QEAAX_N@Z@4VBSSpinLock@@A",
+        "?Lock@BSSpinLock@@QEAAXI@Z",
+        "?LockForRead@BSReadWriteLock@@QEAAXXZ",
+        "?GetExtraDataUnsafe@ExtraDataList@@QEBAPEAVBSExtraData@@I@Z",
+        "?UnlockForRead@BSReadWriteLock@@QEAAXXZ",
+        "?g_memoryManagerState@@3IA",
+        "?g_memoryManager@@3VMemoryManager@@A",
+        "?SetUpOnce@MemoryManager@@QEAAXPEAI@Z",
+        "?Allocate@MemoryManager@@QEAAPEAX_KH_N@Z",
+        "??_7ExtraProcessMiddleLow@@6B@",
+        "?LockForWrite@BSReadWriteLock@@QEAAXXZ",
+        "?AddExtraDataUnsafe@ExtraDataList@@QEAAXPEAVBSExtraData@@@Z",
+        "?UnlockForWrite@BSReadWriteLock@@QEAAXXZ",
+        "?ExitReferenceListLock@TESObjectCELL@@QEAAXXZ",
+        "?RemoveExtraDataUnsafe@ExtraDataList@@QEAAXPEAVBSExtraData@@_N@Z",
+        "??1BSSpinLockGuard@@QEAA@XZ",
+        "??1AutoMemContext@@QEAA@XZ",
+        "??1BSReadLockGuard@@QEAA@XZ",
+        "??1BSWriteLockGuard@@QEAA@XZ",
+        "??1?$NiPointer@VTESObjectREFR@@@@QEAA@XZ"
+      ]
+    }
+  ]
+}

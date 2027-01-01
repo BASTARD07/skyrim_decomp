@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/1d112dbff26685afdfe0a4b59c138486b5f6be6bd70ecf72d750d142a09f694c.json",
+  "versions": [
+    {
+      "sha256": "1d112dbff26685afdfe0a4b59c138486b5f6be6bd70ecf72d750d142a09f694c",
+      "base": null,
+      "added": [
+        "__imp_Sleep",
+        "__real@3f800000",
+        "?UpdateGrassFade@TESObjectCELL@@QEAAXXZ",
+        "?g_grassFadeSetting20794e8@@3VSetting@@A",
+        "?GetGrassHandles@ExtraDataList@@QEAAPEAV?$BSTArray@PEAUCellGrassData@@@@_N@Z",
+        "?g_grassFadeSecondsSetting20794d0@@3VSetting@@A",
+        "?g_groupLock332e210@@3JA",
+        "?AddN@?$BSTArray@M@@QEAAIAEBMI@Z",
+        "?g_frameSeconds20d68d4@@3MA",
+        "?g_maxFadeStep20d668c@@3MA",
+        "?EnsureScaleCount@BSGrassShaderProperty@@QEAAXI@Z"
+      ]
+    }
+  ]
+}

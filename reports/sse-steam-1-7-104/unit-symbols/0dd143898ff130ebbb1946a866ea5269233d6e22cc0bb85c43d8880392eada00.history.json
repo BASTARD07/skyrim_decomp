@@ -1,0 +1,26 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/0dd143898ff130ebbb1946a866ea5269233d6e22cc0bb85c43d8880392eada00.json",
+  "versions": [
+    {
+      "sha256": "0dd143898ff130ebbb1946a866ea5269233d6e22cc0bb85c43d8880392eada00",
+      "base": null,
+      "added": [
+        "__xmm@ff7fffeeff7fffeeff7fffeeff7fffee",
+        "__xmm@7f7fffee7f7fffee7f7fffee7f7fffee",
+        "__CxxFrameHandler3",
+        "__std_terminate",
+        "?CheckForDynamicBodiesOutsideBound@LoadedAreaBound@@QEAAXXZ",
+        "?g_zeroQuad19ba670@@3UhkVector4@@B",
+        "?LockForRead@bhkWorld@@QEAAXXZ",
+        "?UnlockForRead@bhkWorld@@QEAAXXZ",
+        "?GetbhkWorld@TESObjectCELL@@QEBAPEAVbhkWorld@@XZ",
+        "?LockForWrite@bhkWorld@@QEAAXXZ",
+        "?ReturnCharacters@LoadedAreaBound@@QEAAXAEBUhkAabb@@AEBU?$hkArray@PEAVhkpWorldObject@@@@PEAVhkpWorld@@@Z",
+        "?SetBodiesMotionOutsideAABB@LoadedAreaBound@@QEAAXAEBUhkAabb@@AEBU?$hkArray@PEAVhkpSimulationIsland@@@@@Z",
+        "?UnlockForWrite@bhkWorld@@QEAAXXZ",
+        "??1WorldLock@@QEAA@XZ"
+      ]
+    }
+  ]
+}

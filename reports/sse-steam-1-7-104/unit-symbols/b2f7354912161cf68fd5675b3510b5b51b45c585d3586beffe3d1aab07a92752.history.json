@@ -1,0 +1,46 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/b2f7354912161cf68fd5675b3510b5b51b45c585d3586beffe3d1aab07a92752.json",
+  "versions": [
+    {
+      "sha256": "b2f7354912161cf68fd5675b3510b5b51b45c585d3586beffe3d1aab07a92752",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "__std_terminate",
+        "?AddMultiBoundRef@TESObjectCELL@@QEAAPEAVBSMultiBoundNode@@V?$BSPointerHandle@VTESObjectREFR@@@@_N@Z",
+        "?g_memoryContext_tls_0x768@@3IA",
+        "?GetSmartPointer@?$HandleManager17ebe0@VTESObjectREFR@@@@SA_NAEBV?$BSPointerHandle@VTESObjectREFR@@@@AEAV?$NiPointer@VTESObjectREFR@@@@@Z",
+        "?g_multiBoundBase31df240@@3PEAVTESBoundObject@@EA",
+        "?g_multiBoundBase31df250@@3PEAVTESBoundObject@@EA",
+        "?GetRoom@ExtraDataList@@QEBAPEAVBSMultiBoundRoom@@XZ",
+        "?g_invalidHandle219e55c@@3IB",
+        "??0?$BSPointerHandle@VTESObjectREFR@@@@QEAA@PEAVTESObjectREFR@@@Z",
+        "?GetMultiBoundRoom@TESObjectREFR@@SAPEAVBSMultiBoundRoom@@V?$BSPointerHandle@VTESObjectREFR@@@@@Z",
+        "?GetMasterRoom@ExtraDataList@@QEBA?AV?$BSPointerHandle@VTESObjectREFR@@@@XZ",
+        "?GetMultiBound@TESObjectREFR@@SAPEAVBSMultiBound@@V?$BSPointerHandle@VTESObjectREFR@@@@@Z",
+        "?g_memoryManagerState@@3IA",
+        "?g_memoryManager@@3VMemoryManager@@A",
+        "?SetUpOnce@MemoryManager@@QEAAXPEAI@Z",
+        "?Allocate@MemoryManager@@QEAAPEAX_KH_N@Z",
+        "?GetRoomLightingTemplate@ExtraDataList@@QEBAPEAVBGSLightingTemplate@@XZ",
+        "?SetRoomLightingTemplate@ExtraDataList@@QEAAXPEAVBGSLightingTemplate@@@Z",
+        "??2BSMultiBoundNode@@SAPEAX_K@Z",
+        "??0BSMultiBoundNode@@QEAA@XZ",
+        "?SetMultiBound@BSMultiBoundNode@@QEAAXPEAVBSMultiBound@@@Z",
+        "?GetPrimitive@ExtraDataList@@QEBAPEAVBGSPrimitive@@XZ",
+        "?SetShape@BSMultiBound@@QEAAXPEAVBSMultiBoundShape@@@Z",
+        "?GetRotationMatrix@TESObjectREFR@@QEBAPEAVNiMatrix3@@AEAV2@@Z",
+        "?GetMultiboundRefMap@TESObjectCELL@@QEAAPEAV?$NiTMap@V?$BSPointerHandle@VTESObjectREFR@@@@V?$NiPointer@VBSMultiBoundNode@@@@@@XZ",
+        "?SetAt@?$NiTMapBase@V?$DFALL@U?$NiTMapItem@V?$BSPointerHandle@VTESObjectREFR@@@@V?$NiPointer@VBSMultiBoundNode@@@@@@@@V?$BSPointerHandle@VTESObjectREFR@@@@V?$NiPointer@VBSMultiBoundNode@@@@@@QEAAXV?$BSPointerHandle@VTESObjectREFR@@@@V?$NiPointer@VBSMultiBoundNode@@@@@Z",
+        "?GetRefMultiboundMap@TESObjectCELL@@QEAAPEAV?$NiTMap@PEAVBSMultiBoundNode@@V?$BSPointerHandle@VTESObjectREFR@@@@@@XZ",
+        "??1AutoMemContext@@QEAA@XZ",
+        "??1?$BSPointerHandleSmartPointer@V?$HandleManager17ebe0@VTESObjectREFR@@@@@@QEAA@XZ",
+        "??3BSMultiBoundNode@@SAXPEAX_K@Z",
+        "??1?$NiPointer@VBSMultiBoundNode@@@@QEAA@XZ",
+        "??1?$NiPointer@VTESObjectREFR@@@@QEAA@XZ",
+        "??1?$NiPointer@VBSMultiBound@@@@QEAA@XZ"
+      ]
+    }
+  ]
+}

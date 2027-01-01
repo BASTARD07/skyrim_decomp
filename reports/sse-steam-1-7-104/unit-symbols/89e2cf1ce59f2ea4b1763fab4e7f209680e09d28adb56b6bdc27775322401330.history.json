@@ -1,0 +1,38 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/89e2cf1ce59f2ea4b1763fab4e7f209680e09d28adb56b6bdc27775322401330.json",
+  "versions": [
+    {
+      "sha256": "89e2cf1ce59f2ea4b1763fab4e7f209680e09d28adb56b6bdc27775322401330",
+      "base": null,
+      "added": [
+        "__real@3f800000",
+        "__real@3b808081",
+        "__CxxFrameHandler3",
+        "__std_terminate",
+        "?UpdateEmittance@TESObjectCELL@@QEAAXM@Z",
+        "?SelectWeather@TESRegion@@QEBAPEAVTESWeather@@XZ",
+        "?SetCurrentWeather@TESRegion@@QEAAXPEAVTESWeather@@@Z",
+        "?LookupByID@@YAPEAVTESForm@@I@Z",
+        "??_R0?AVTESWeather@@@8",
+        "??_R0?AVTESForm@@@8",
+        "__RTDynamicCast",
+        "?GetSingleton@Sky@@SAPEAV1@XZ",
+        "?FillColorBlend@Sky@@QEAAXAEAUCOLOR_BLEND@1@PEAVTESWeather@@MAEAH2@Z",
+        "?FillColorBlendColors@Sky@@QEAAXAEAUCOLOR_BLEND@1@PEAVTESWeather@@1HAEAH2@Z",
+        "?fWeatherFlashDirectional_0x209e768@@3MA",
+        "?SetColor@Sky@@QEBAXAEAUNiColor@@PEAUCOLOR_BLEND@1@M@Z",
+        "?GetSmartPointer@?$HandleManager17ebe0@VTESObjectREFR@@@@SA_NAEBV?$BSPointerHandle@VTESObjectREFR@@@@AEAV?$NiPointer@VTESObjectREFR@@@@@Z",
+        "?g_white20cee50@@3UNiColor@@B",
+        "?GetEmittanceSource@TESObjectREFR@@QEAAPEAVTESForm@@XZ",
+        "?g_playerRegionState21a36f0@@3PEAVPlayerRegionState@@EA",
+        "?GetLight@TESObjectREFR@@QEAAPEAUREFR_LIGHT@@XZ",
+        "?GetSingleton@ScriptEventSourceHolder@@SAPEAV1@XZ",
+        "?SendEvent@?$BSTEventSource@UTESCellFullyLoadedEvent@@@@QEAAXPEBUTESCellFullyLoadedEvent@@@Z",
+        "?SendEvent@?$BSTEventSource@UTESCellReadyToApplyDecalsEvent@@@@QEAAXPEBUTESCellReadyToApplyDecalsEvent@@@Z",
+        "??1?$BSPointerHandleSmartPointer@V?$HandleManager17ebe0@VTESObjectREFR@@@@@@QEAA@XZ",
+        "??1?$NiPointer@VTESObjectREFR@@@@QEAA@XZ"
+      ]
+    }
+  ]
+}

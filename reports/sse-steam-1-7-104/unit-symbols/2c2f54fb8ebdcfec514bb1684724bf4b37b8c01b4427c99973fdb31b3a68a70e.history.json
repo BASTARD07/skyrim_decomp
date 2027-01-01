@@ -1,0 +1,24 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/2c2f54fb8ebdcfec514bb1684724bf4b37b8c01b4427c99973fdb31b3a68a70e.json",
+  "versions": [
+    {
+      "sha256": "2c2f54fb8ebdcfec514bb1684724bf4b37b8c01b4427c99973fdb31b3a68a70e",
+      "base": null,
+      "added": [
+        "__imp_GetCurrentThreadId",
+        "__CxxFrameHandler3",
+        "__std_terminate",
+        "?Function2c1400@TESObjectCELL@@QEAAXXZ",
+        "?g_memoryContext_tls_0x768@@3IA",
+        "?Lock@BSSpinLock@@QEAAXI@Z",
+        "?Function2cb090@TESObjectCELL@@QEAAXXZ",
+        "?g_actor31df300@@3PEAVTESObjectREFR@@EA",
+        "?GetNiNode@TESObjectREFR@@QEAAPEAVNiAVObject@@XZ",
+        "?Function17fcd0@TESObjectREFR@@QEAAXI_N@Z",
+        "??1AutoMemContext@@QEAA@XZ",
+        "??1?$NiPointer@VTESObjectREFR@@@@QEAA@XZ"
+      ]
+    }
+  ]
+}

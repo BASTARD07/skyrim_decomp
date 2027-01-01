@@ -1,0 +1,17 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/f9423239e1f9d41725c53092a552871ef31c02fca2e1c68ea9a69b7ea085374b.json",
+  "versions": [
+    {
+      "sha256": "f9423239e1f9d41725c53092a552871ef31c02fca2e1c68ea9a69b7ea085374b",
+      "base": null,
+      "added": [
+        "__real@3b808081",
+        "?GetDataDirectionalAmbientColors@TESObjectCELL@@QEAAXAEAY121UNiColor@@AEAU2@AEAM@Z",
+        "?g_tes32303b8@@3PEAVTES@@EA",
+        "?GetDirectionalAmbientColorsFromTemplate@Sky@@QEAAXPEAVBGSLightingTemplate@@0MAEAY121UNiColor@@AEAU3@AEAM@Z",
+        "?g_color331d6f0@@3UNiColor@@B"
+      ]
+    }
+  ]
+}

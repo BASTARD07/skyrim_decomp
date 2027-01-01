@@ -1,0 +1,25 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/fda5fdafe091bd8668ea1b146745896ab3ab6055f82f27e2d589799f2d621c12.json",
+  "versions": [
+    {
+      "sha256": "fda5fdafe091bd8668ea1b146745896ab3ab6055f82f27e2d589799f2d621c12",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "__std_terminate",
+        "?AddEmittanceRef@TESObjectCELL@@QEAAXV?$BSPointerHandle@VTESObjectREFR@@@@@Z",
+        "?g_memoryContext_tls_0x768@@3IA",
+        "?GetSmartPointer@?$HandleManager17ebe0@VTESObjectREFR@@@@SA_NAEBV?$BSPointerHandle@VTESObjectREFR@@@@AEAV?$NiPointer@VTESObjectREFR@@@@@Z",
+        "?GetEmittanceSource@TESObjectREFR@@QEAAPEAVTESForm@@XZ",
+        "?IsSkyStaticRef@TESObjectREFR@@QEBA_NXZ",
+        "?GetSingleton@Sky@@SAPEAV1@XZ",
+        "?AddSkyStaticRef@Sky@@QEAAXV?$BSPointerHandle@VTESObjectREFR@@@@@Z",
+        "?Function14ebfd0@@YAXPEAVNiAVObject@@PEAUNiColor@@@Z",
+        "??1AutoMemContext@@QEAA@XZ",
+        "??1?$BSPointerHandleSmartPointer@V?$HandleManager17ebe0@VTESObjectREFR@@@@@@QEAA@XZ",
+        "??1?$NiPointer@VTESObjectREFR@@@@QEAA@XZ"
+      ]
+    }
+  ]
+}

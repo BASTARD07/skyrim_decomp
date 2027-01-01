@@ -1,0 +1,100 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "__real@45800000": {
+      "rva": 25163740,
+      "size": null
+    },
+    "?UpdateSeenDataForPlayerLoc@TESObjectCELL@@SAXAEBUNiPoint3@@PEAV1@@Z": {
+      "rva": 2918176,
+      "size": 655
+    },
+    "?ShiftCoordToSeenPos@SeenData@@SAXAEAUNiPoint3@@@Z": {
+      "rva": 6710800,
+      "size": null
+    },
+    "?lastCoord@?1??UpdateSeenDataForPlayerLoc@TESObjectCELL@@SAXAEBUNiPoint3@@PEAV2@@Z@4U3@A": {
+      "rva": 34061136,
+      "size": null
+    },
+    "?WorldToCellCoord@@YAHM@Z": {
+      "rva": 1794192,
+      "size": null
+    },
+    "?g_fSeenDataUpdateRadius207b9d8@@3VSetting@@A": {
+      "rva": 34060760,
+      "size": null
+    },
+    "?CellAtCoordinates@TESWorldSpace@@QEAAPEAVTESObjectCELL@@HH@Z": {
+      "rva": 1788752,
+      "size": null
+    },
+    "?UpdateSeenData@TESObjectCELL@@QEAAXAEBUNiPoint3@@@Z": {
+      "rva": 2918848,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "__real@45800000",
+        "rva": "0x17ff7dc",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?UpdateSeenDataForPlayerLoc@TESObjectCELL@@SAXAEBUNiPoint3@@PEAV1@@Z",
+        "rva": "0x2c8720",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?ShiftCoordToSeenPos@SeenData@@SAXAEAUNiPoint3@@@Z",
+        "rva": "0x666610",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?lastCoord@?1??UpdateSeenDataForPlayerLoc@TESObjectCELL@@SAXAEBUNiPoint3@@PEAV2@@Z@4U3@A",
+        "rva": "0x207bb50",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?WorldToCellCoord@@YAHM@Z",
+        "rva": "0x1b6090",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_fSeenDataUpdateRadius207b9d8@@3VSetting@@A",
+        "rva": "0x207b9d8",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?CellAtCoordinates@TESWorldSpace@@QEAAPEAVTESObjectCELL@@HH@Z",
+        "rva": "0x1b4b50",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?UpdateSeenData@TESObjectCELL@@QEAAXAEBUNiPoint3@@@Z",
+        "rva": "0x2c89c0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

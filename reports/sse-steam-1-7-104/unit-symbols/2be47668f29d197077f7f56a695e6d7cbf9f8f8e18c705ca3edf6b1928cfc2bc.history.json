@@ -1,0 +1,29 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/2be47668f29d197077f7f56a695e6d7cbf9f8f8e18c705ca3edf6b1928cfc2bc.json",
+  "versions": [
+    {
+      "sha256": "2be47668f29d197077f7f56a695e6d7cbf9f8f8e18c705ca3edf6b1928cfc2bc",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "?UpdateSeenData@TESObjectCELL@@QEAAXAEBUNiPoint3@@@Z",
+        "?g_memoryContext_tls_0x768@@3IA",
+        "?GetNorthRotation@ExtraDataList@@QEAAMXZ",
+        "memset",
+        "?GetIntSeenSection@TESObjectCELL@@QEAAPEAVIntSeenData@@CC_N@Z",
+        "?UpdateSeenData@SeenData@@QEAA_NAEBUNiPoint3@@0@Z",
+        "?g_fSeenDataUpdateRadius207b9d8@@3VSetting@@A",
+        "?GetSeenData@ExtraDataList@@QEBAPEAVSeenData@@XZ",
+        "?g_memoryManagerState@@3IA",
+        "?g_memoryManager@@3VMemoryManager@@A",
+        "?SetUpOnce@MemoryManager@@QEAAXPEAI@Z",
+        "?Allocate@MemoryManager@@QEAAPEAX_KH_N@Z",
+        "??0SeenData@@QEAA@XZ",
+        "?SetSeenData@ExtraDataList@@QEAAXPEAVSeenData@@@Z",
+        "??1AutoMemContext@@QEAA@XZ",
+        "??3@YAXPEAX_K@Z"
+      ]
+    }
+  ]
+}

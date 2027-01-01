@@ -1,0 +1,43 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/1383d5d6680bda34373447714be10bff3dbb7401fd128fb5f26970beddc8ffa6.json",
+  "versions": [
+    {
+      "sha256": "1383d5d6680bda34373447714be10bff3dbb7401fd128fb5f26970beddc8ffa6",
+      "base": null,
+      "added": [
+        "__imp_GetCurrentThreadId",
+        "__CxxFrameHandler3",
+        "__std_terminate",
+        "?UnLoadAllTempData@TESObjectCELL@@QEAAXXZ",
+        "?g_memoryContext_tls_0x768@@3IA",
+        "?gFlags_tls_0x670@@3IA",
+        "?GetLocation@TESObjectCELL@@QEBAPEAVBGSLocation@@XZ",
+        "?Function29a270@BGSLocation@@QEAAXXZ",
+        "?Lock@BSSpinLock@@QEAAXI@Z",
+        "?Function2c04e0@TESObjectCELL@@QEAAXXZ",
+        "??0ReferenceListLock2057e0@@QEAA@XZ",
+        "??0BSTArrayBase@@QEAA@XZ",
+        "?RemoveReferences2d00d0@@YAIPEAVTESObjectCELL@@AEBVDelayedUnloadVisitor@@@Z",
+        "?g_saveLoadGame3223e18@@3PEAVBGSSaveLoadGame@@EA",
+        "?Function616430@BGSSaveLoadGame@@QEAAXPEAVTESForm@@_N@Z",
+        "?Function616de0@BGSSaveLoadGame@@QEAA_NPEBVTESForm@@UBGSChangeFlags@@@Z",
+        "?MoveToEditorLocation@TESObjectREFR@@QEAA_NPEAVTESObjectCELL@@_N@Z",
+        "?g_actor31df300@@3PEAVTESObjectREFR@@EA",
+        "?g_garbageCollector219e5d0@@3PEAVGarbageCollector@@EA",
+        "?Add@GarbageCollector@@QEAAXPEAVTESObjectREFR@@_N@Z",
+        "?Deallocate@BSScrapArrayAllocator@@QEAAXXZ",
+        "??1BSTArrayBase@@QEAA@XZ",
+        "??1ReferenceListLock2057e0@@QEAA@XZ",
+        "?GetLand@TESObjectCELL@@QEAAPEAVTESObjectLAND@@XZ",
+        "?GetFileForForm@@YAPEAVTESFile@@PEBVTESForm@@H@Z",
+        "?IsESM@TESFile@@QEBA_NXZ",
+        "?GetAt@NavMeshArray@@QEBA?AV?$BSTSmartPointer@VNavMesh@@UBSTSmartPointerIntrusiveRefCount@@@@I@Z",
+        "?RemoveAt@NavMeshArray@@QEAAXI@Z",
+        "??1AutoMemContext@@QEAA@XZ",
+        "??1?$BSScrapArray@V?$NiPointer@VTESObjectREFR@@@@@@QEAA@XZ",
+        "??1?$BSTSmartPointer@VNavMesh@@UBSTSmartPointerIntrusiveRefCount@@@@QEAA@XZ"
+      ]
+    }
+  ]
+}

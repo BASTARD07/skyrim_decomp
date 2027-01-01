@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/a4f867939c3d8d798f89c2f0e39a7b72a7fb544fe54ca0cc9bd0ff82ab7ab6fa.json",
+  "versions": [
+    {
+      "sha256": "a4f867939c3d8d798f89c2f0e39a7b72a7fb544fe54ca0cc9bd0ff82ab7ab6fa",
+      "base": null,
+      "added": [
+        "__xmm@7f7fffee7f7fffee7f7fffee7f7fffee",
+        "__xmm@ff7fffeeff7fffeeff7fffeeff7fffee",
+        "__real@3c6a161e",
+        "?FindWarpLocation@LoadedAreaBound@@QEAAXPEAVTESObjectREFR@@AEBUNiPoint3@@AEAU3@@Z",
+        "?g_pathing31df208@@3PEAVPathing@@EA",
+        "?Function4da580@Pathing@@QEAA_NAEBUNiPoint3@@PEAVTESObjectCELL@@PEAVTESWorldSpace@@AEAM@Z",
+        "?GetEditorInteriorCell@Actor@@QEAAPEAVTESObjectCELL@@XZ",
+        "?g_tes32303b8@@3PEAVTES@@EA",
+        "?GetCell@TES@@QEAAPEAVTESObjectCELL@@UNiPoint3@@@Z",
+        "?GetGroundPoint@TESObjectCELL@@QEAAXAEAUNiPoint3@@0_N@Z"
+      ]
+    }
+  ]
+}

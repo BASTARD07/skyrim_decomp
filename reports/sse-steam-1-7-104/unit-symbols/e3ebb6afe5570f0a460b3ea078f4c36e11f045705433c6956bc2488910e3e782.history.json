@@ -1,0 +1,45 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/e3ebb6afe5570f0a460b3ea078f4c36e11f045705433c6956bc2488910e3e782.json",
+  "versions": [
+    {
+      "sha256": "e3ebb6afe5570f0a460b3ea078f4c36e11f045705433c6956bc2488910e3e782",
+      "base": null,
+      "added": [
+        "__imp_GetCurrentThreadId",
+        "__CxxFrameHandler3",
+        "__std_terminate",
+        "?RemoveReference@TESObjectCELL@@QEAAXPEAVTESObjectREFR@@@Z",
+        "?g_suppressCellCreation_tls_0x5d8@@3_NA",
+        "?GetHandle@TESObjectREFR@@QEAA?AV?$BSPointerHandle@VTESObjectREFR@@@@XZ",
+        "?GetEncounterZone@TESObjectREFR@@QEBAPEAVBGSEncounterZone@@XZ",
+        "?GetEncounterZone@TESObjectCELL@@QEBAPEAVBGSEncounterZone@@XZ",
+        "?gDefaultEncounterZone@@3PEAVBGSEncounterZone@@EA",
+        "?SetEncounterZone@TESObjectREFR@@QEAAXPEAVBGSEncounterZone@@@Z",
+        "?Lock@BSSpinLock@@QEAAXI@Z",
+        "?RemoveElement@ReferenceTable@@QEAA_NAEBV?$NiPointer@VTESObjectREFR@@@@@Z",
+        "?g_loadedReferences31a5730@@3PEAVBGSLoadedReferenceCollection@@EA",
+        "?RemoveReference@BGSLoadedReferenceCollection@@QEAAXPEAVTESObjectREFR@@@Z",
+        "?IsActivatingChildren@TESObjectREFR@@QEBA_NXZ",
+        "?RemoveActivatingRef@TESObjectCELL@@QEAAXV?$BSPointerHandle@VTESObjectREFR@@@@@Z",
+        "?RemoveAnimatedRef@TESObjectCELL@@QEAAXV?$BSPointerHandle@VTESObjectREFR@@@@@Z",
+        "?RemoveEmittanceRef@TESObjectCELL@@QEAAXV?$BSPointerHandle@VTESObjectREFR@@@@@Z",
+        "?RemoveLoadedEntry2d9010@TESObjectCELL@@QEAAXV?$BSPointerHandle@VTESObjectREFR@@@@@Z",
+        "?RemoveSkyActor@TESObjectCELL@@QEAAXPEAVActor@@@Z",
+        "?PlacesDecal@TESObjectREFR@@QEBA_NXZ",
+        "?IsTemporaryFormID@TESObjectREFR@@QEBA_NXZ",
+        "?RemoveDecalRef@TESObjectCELL@@QEAAXV?$BSPointerHandle@VTESObjectREFR@@@@@Z",
+        "?SetPersistentCell@ExtraDataList@@QEAAXPEAVTESObjectCELL@@@Z",
+        "?RemoveFromPersistentRefData@TESWorldSpace@@QEAAXPEAVTESObjectREFR@@@Z",
+        "?g_planeMarkerBase31df248@@3PEAVTESBoundObject@@EA",
+        "?GetOcclusionPlaneLinkedRefData@ExtraDataList@@QEAAPEAUOcclusionPlaneLinkedRefData@@XZ",
+        "?GetSmartPointer@?$HandleManager17ebe0@VTESObjectREFR@@@@SA_NAEBV?$BSPointerHandle@VTESObjectREFR@@@@AEAV?$NiPointer@VTESObjectREFR@@@@@Z",
+        "?IsPersistent@TESObjectREFR@@QEBA_NXZ",
+        "?g_dataHandler219ded8@@3PEAVTESDataHandler@@EA",
+        "?IsClearing@TESDataHandler@@QEBA_NXZ",
+        "??1?$NiPointer@VTESObjectREFR@@@@QEAA@XZ",
+        "??1?$BSPointerHandleSmartPointer@V?$HandleManager17ebe0@VTESObjectREFR@@@@@@QEAA@XZ"
+      ]
+    }
+  ]
+}

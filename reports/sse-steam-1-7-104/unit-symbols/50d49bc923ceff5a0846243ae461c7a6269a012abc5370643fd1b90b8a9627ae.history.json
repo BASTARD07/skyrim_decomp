@@ -1,0 +1,33 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/50d49bc923ceff5a0846243ae461c7a6269a012abc5370643fd1b90b8a9627ae.json",
+  "versions": [
+    {
+      "sha256": "50d49bc923ceff5a0846243ae461c7a6269a012abc5370643fd1b90b8a9627ae",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "__std_terminate",
+        "?UpdateManagedNodes@TESObjectCELL@@QEAAXM@Z",
+        "?g_memoryContext_tls_0x768@@3IA",
+        "?UpdateActivatingRefs@TESObjectCELL@@QEAAXXZ",
+        "?GetHavokWorld@ExtraDataList@@QEAAPEAVbhkWorld@@XZ",
+        "?QLoadLevel@NiTexture@@SAIXZ",
+        "?SetJobTaskEvent@@YAXI@Z",
+        "?g_taskQueue3242650@@3PEAVTaskQueueInterface@@EA",
+        "?Function6676f0@TaskQueueInterface@@QEAAXPEAVNiAVObject@@_N@Z",
+        "?Function2d55d0@@YAXPEAVNiAVObject@@@Z",
+        "?Function667a50@TaskQueueInterface@@QEAAXPEAVNiAVObject@@@Z",
+        "?g_player3230778@@3PEAVPlayerCharacter@@EA",
+        "?g_flickeringLightDistance207ba88@@3MA",
+        "?GetSmartPointer@?$HandleManager17ebe0@VTESObjectREFR@@@@SA_NAEBV?$BSPointerHandle@VTESObjectREFR@@@@AEAV?$NiPointer@VTESObjectREFR@@@@@Z",
+        "?GetLight@TESObjectREFR@@QEAAPEAUREFR_LIGHT@@XZ",
+        "?Update@TESObjectLIGH@@QEAAXPEAUREFR_LIGHT@@PEAVTESObjectREFR@@@Z",
+        "?MoveItems@@YAXPEAIPEAXIIII@Z",
+        "??1AutoMemContext@@QEAA@XZ",
+        "??1?$BSPointerHandleSmartPointer@V?$HandleManager17ebe0@VTESObjectREFR@@@@@@QEAA@XZ",
+        "??1?$NiPointer@VTESObjectREFR@@@@QEAA@XZ"
+      ]
+    }
+  ]
+}
