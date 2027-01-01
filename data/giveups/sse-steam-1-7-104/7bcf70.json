@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x7bcf70",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "Compared returning a counted waypoint with resolving it through an output reference and a separate handle accessor."
+      ],
+      "still_differs": "The traversal keeps the waypoint count and temporary handles in different locations, changing the cleanup paths.",
+      "suspected_cause": "The original handle lookup may combine temporary construction and reference transfer in a different inline helper.",
+      "best_similarity": 44.36,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

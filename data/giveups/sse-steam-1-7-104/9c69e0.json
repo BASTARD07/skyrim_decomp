@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x9c69e0",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "Combined shared quest and VM declarations with an intrusive request map and tried separate removal paths for chain tails."
+      ],
+      "still_differs": "The request lookup and removal use extra stack storage, and the two release paths are arranged differently.",
+      "suspected_cause": "The mapped value likely uses an owning entry wrapper that releases its payload when the slot is cleared.",
+      "best_similarity": 40.75,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

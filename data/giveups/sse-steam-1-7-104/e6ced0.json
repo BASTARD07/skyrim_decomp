@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0xe6ced0",
+  "records": [
+    {
+      "category": "control-flow",
+      "tried": [
+        "Adapted the adjacent 112-entry search with separate masks, held both UTF-16 codes and split the final whitespace scan."
+      ],
+      "still_differs": "Both searches expanded. Each forward scan still branched differently around the line feed test and the saved registers changed.",
+      "suspected_cause": "The image tests the text pointer after scanning it. A common helper that can also serve a caller without text might explain that test.",
+      "best_similarity": 52.67,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

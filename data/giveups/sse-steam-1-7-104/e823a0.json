@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0xe823a0",
+  "records": [
+    {
+      "category": "control-flow",
+      "tried": [
+        "Reused the 64-point pages and append call. Compared an inline replacement, a helper and a fresh page lookup after growth."
+      ],
+      "still_differs": "The size and distance checks agreed. In the replacement loop the page table survived the growth check and was only loaded again on the slow path.",
+      "suspected_cause": "The merged control path may expect both the count and page table to be loaded after growth. Recomputing the page as well changed the size.",
+      "best_similarity": 88.09,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

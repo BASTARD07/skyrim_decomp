@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x2d1e70",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "Tried a counted argument, then a second reference held across construction of the borrowed door pointer."
+      ],
+      "still_differs": "The temporary door pointer uses a different stack slot and the second retained reference uses another register.",
+      "suspected_cause": "The copy and conversion between the counted reference and the array element likely have different lifetime boundaries.",
+      "best_similarity": 58.99,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x501a40",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "Compared a shared floor helper with a direct endpoint test and an inlined sampling loop under fast floating point."
+      ],
+      "still_differs": "The first pathing space and cell releases use different temporaries, changing the length of the cleanup sequence.",
+      "suspected_cause": "The cell pointer may have a different ownership wrapper or a different lifetime around the first floor query.",
+      "best_similarity": 92.65,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

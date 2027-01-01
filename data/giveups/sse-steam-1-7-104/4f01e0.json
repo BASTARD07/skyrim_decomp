@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x4f01e0",
+  "records": [
+    {
+      "category": "eh-frame",
+      "tried": [
+        "Used the common search base and a defaulted derived destructor. Rechecked the bucket cleanup without an exception specification."
+      ],
+      "still_differs": "The 827 code bytes agree. The first exception map boundary differs. A noexcept declaration matched but lacks a live cleanup at the call.",
+      "suspected_cause": "The bucket hook at 0x4ea490 has an empty body. Its true declaration and the surrounding lifetime boundaries need independent evidence.",
+      "best_similarity": 100.0,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}
