@@ -11,15 +11,9 @@
 
 #include <cstddef>
 #include <cstdint>
-#include "NiPoint3_fe54f0.h"
+#include "NiBound.h"
 
 struct NiRTTI;
-
-struct NiBound
-{
-    NiPoint3 center;
-    float    radius;
-};
 
 extern float        g_lodRadiusUnit20d6680;
 extern float        g_lodRadiusBase20d6684;

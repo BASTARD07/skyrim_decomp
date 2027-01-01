@@ -10,19 +10,14 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1428c0000_0_f2_mbstarrayheap-nipoint3a-nipoint3.cpp:507 resembles ConstantGroup::Map (not opened while drafting; nothing was adapted from it; CC0-1.0)
 #pragma once
 
+#include "../gamebryo/nimain/NiColor.h"
+
 #include <cstddef>
 #include <cstdint>
 
 #include "bsshader/BSShader_1578980.h"
 #include "bsshader/DeviceContext.h"
 #include "../skyrim/ai/combat/Setting.h"
-
-struct NiColor
-{
-    float red;    // 0
-    float green;  // 4
-    float blue;   // 8
-};
 
 // Four floats: a colour, or a packed view of neighbouring members.
 struct NiColorA

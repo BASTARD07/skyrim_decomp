@@ -12,26 +12,14 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1403a0000_8_f5_mnipoint3copy-nipoint3math-nipoint3ops-nipoint3.cpp:177 resembles BSLightingShaderProperty::operator new (operatornew in the origin check) (not opened while drafting; nothing was adapted from it; CC0-1.0)
 #pragma once
 
+#include "../gamebryo/nimain/NiColor.h"
+#include "../gamebryo/nimain/NiColorA.h"
+
 #include <cstddef>
 #include <cstdint>
 
 #include "bscore/MemoryManager.h"
 #include "bsshader/BSShaderProperty.h"
-
-struct NiColor
-{
-    float red;    // 00
-    float green;  // 04
-    float blue;   // 08
-};
-
-struct NiColorA
-{
-    float red;    // 00
-    float green;  // 04
-    float blue;   // 08
-    float alpha;  // 0C
-};
 
 // The flag of a property that owns its emissive colour.
 constexpr EShaderPropertyFlag8 kOwnEmit = static_cast<EShaderPropertyFlag8>(22);

@@ -1,11 +1,13 @@
 // Source exposure: mixed (pinned image, sibling spelling and cited declarations; sibling symbol-file names).
-// Code origin: original reconstruction from the pinned image, shaped after the cited sibling.
+// Code origin: LinkObject adapted from the cited Fallout 3 and New Vegas siblings and the pinned image.
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
 // 0xeea710 NiObjectNET::LinkObject
 // Adapted bodies: NiObjectNET::LinkObject follows momusdigital/f3_decomp@f5bac1b5 src/gamebryo2.2/corelibs/nimain/niobjectnet.cpp
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/gamebryo2.2/corelibs/nimain/niobjectnet.cpp:81
 // Adapted bodies: NiObjectNET::LinkObject follows momusdigital/fnv_decomp@91e1b6e8 src/gamebryo2.2/corelibs/nimain/niobjectnet.cpp
 // Sibling source: momusdigital/fnv_decomp@91e1b6e8 src/gamebryo2.2/corelibs/nimain/niobjectnet.cpp:103
+// NiObjectNET::LinkObject: SIBLING(momusdigital/f3_decomp@f5bac1b5, CC0-1.0)
+// NiObjectNET::LinkObject: SIBLING(momusdigital/fnv_decomp@91e1b6e8, no-licence)
 #include "NiObjectNET_eea710.h"
 
 void NiObjectNET::LinkObject(NiStream& stream)

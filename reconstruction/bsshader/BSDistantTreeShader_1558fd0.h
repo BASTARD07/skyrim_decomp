@@ -10,6 +10,8 @@
 // NiPoint3::Unitize, GetAmbientColor, GetDiffuseColor, GetWorldDirection, BeginTechnique, GetShaderTechnique, SetConstant, SetTexture, SetTextureAddressMode, RendererShadowState, VertexShader, PixelShader, ConstantGroup, constantGroups, constantTable, DeviceContext, MappedBuffer, Texture, GetResourceView, Function14ec040, Function158dd00, Function158dd10, slot names, technique names, other g_* globals, unk*, unrecovered*: GUESS(low)
 #pragma once
 
+#include "../gamebryo/nimain/NiColor.h"
+
 #include <cmath>
 #include <cstddef>
 #include <cstdint>
@@ -52,13 +54,6 @@ struct NiPoint3
     float x;  // 0
     float y;  // 4
     float z;  // 8
-};
-
-struct NiColor
-{
-    float red;    // 0
-    float green;  // 4
-    float blue;   // 8
 };
 
 struct NiColorA

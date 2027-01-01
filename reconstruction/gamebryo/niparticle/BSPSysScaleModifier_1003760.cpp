@@ -1,11 +1,12 @@
 // Source exposure: mixed (community headers; CrashLogger PDB names; the pinned image listing; sibling decompilation code; sibling symbol-file names).
-// Code origin: original reconstruction from the pinned image listing; names as labelled below
+// Code origin: reconstruction from the pinned image with the shared AutoMemContext constructor and NiPointer assignment.
+// NiPointer::operator=: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); through gamebryo/nimain/NiPointer_194880.h
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // 0x1003760 BSPSysScaleModifier::CreateClone
 // BSPSysScaleModifier::CreateClone: CRASHLOGGER_PDB(59818@2026.10.24)
 // AutoMemContext: SYMBOLS(fo4-pdb)
 // AutoMemContext::AutoMemContext: SIBLING(momusdigital/f3_decomp@f5bac1b5, CC0-1.0)
-// Adapted bodies: none in this file; the header states which of its bodies resemble sibling code.
+// Adapted bodies: AutoMemContext::AutoMemContext in bscore/AutoMemContext.h and the pointer assignment in gamebryo/nimain/NiPointer_194880.h.
 #include "BSPSysScaleModifier_1003760.h"
 
 #include "../../bscore/AutoMemContext.h"

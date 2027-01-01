@@ -11,15 +11,9 @@
 
 #include <cstddef>
 #include <cstdint>
-#include "NiPoint3_fe54f0.h"
+#include "NiBound.h"
 
 struct NiRTTI;
-
-struct NiBound
-{
-    NiPoint3 center;
-    float    radius;
-};
 
 extern bool         g_fadeEnabled20d663c;
 extern std::int32_t g_fadeFrame20d6690;

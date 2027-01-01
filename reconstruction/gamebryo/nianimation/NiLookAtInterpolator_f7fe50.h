@@ -1,4 +1,4 @@
-// Source exposure: mixed (community headers; CrashLogger PDB names; sibling member names; the pinned image listing).
+// Source exposure: mixed (CrashLogger layout and sibling declaration through the quaternion header; community headers; CrashLogger PDB names; sibling member names; the pinned image listing).
 // Code origin: original declarations; layouts follow the pinned field accesses, names as labelled below.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_008e0000_o2.cpp:22380 (similar body: NiPoint3::operator=)
@@ -9,7 +9,10 @@
 // NiObject, NiQuatTransform, NiPoint3, NiQuaternion, x, y, z, w: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // NiObject::Clone: CRASHLOGGER_PDB(59818@2026.10.24)
 // translate, rotate, scale, g_emptyString: GUESS(low)
+// NiQuaternion: CRASHLOGGER_PDB(59818@2026.10.24); through gamebryo/nimain/NiQuaternion_ef8d30.h
 #pragma once
+
+#include "../nimain/NiQuaternion_ef8d30.h"
 
 #include <cstddef>
 #include <cstdint>
@@ -33,14 +36,6 @@ public:
     float x;  // 00
     float y;  // 04
     float z;  // 08
-};
-
-struct NiQuaternion
-{
-    float w;  // 00
-    float x;  // 04
-    float y;  // 08
-    float z;  // 0C
 };
 
 struct NiQuatTransform

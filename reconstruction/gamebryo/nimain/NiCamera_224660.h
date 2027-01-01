@@ -7,16 +7,9 @@
 #pragma once
 
 #include <cstdint>
-#include "NiPoint3_fe54f0.h"
+#include "NiBound.h"
 
 class NiCamera;
-
-struct NiBound
-{
-    NiPoint3 center;
-    float radius;
-};
-static_assert(sizeof(NiBound) == 0x10, "NiBound size");
 
 struct NiPlane
 {

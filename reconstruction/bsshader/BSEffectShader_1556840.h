@@ -9,18 +9,13 @@
 // BeginTechnique, currentTechnique, technique bit names, RendererShadowState, Renderer, DepthStencilTexture, GetDepthView, VertexShader, PixelShader, ConstantGroup, constantGroups, constantTable, DeviceContext, MappedBuffer, SetTexture, ClearTexture, SetTextureAddressMode, SetTextureFilterMode, Function14ec040, Function158dab0, Function158dac0, slot names, other g_* globals, unk*, unrecovered*: GUESS(low)
 #pragma once
 
+#include "../gamebryo/nimain/NiColor.h"
+
 #include <cstddef>
 #include <cstdint>
 
 #include "bsshader/BSShader_1578980.h"
 #include "bsshader/ConstantGroup.h"
-
-struct NiColor
-{
-    float red;    // 0
-    float green;  // 4
-    float blue;   // 8
-};
 
 struct VertexShader
 {

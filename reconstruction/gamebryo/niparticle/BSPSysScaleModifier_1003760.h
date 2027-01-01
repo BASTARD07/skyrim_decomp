@@ -1,14 +1,17 @@
-// Source exposure: mixed (community headers; CrashLogger PDB names; the pinned image listing; sibling symbol-file names).
-// Code origin: original reconstruction from the pinned image listing, with the reference-release body attributed to CommonLibSSE-NG as stated below; names as labelled below
+// Source exposure: mixed (sibling sources, community headers; CrashLogger PDB names; the pinned image listing; sibling symbol-file names).
+// Code origin: reconstruction from the pinned image listing, with the reference-release body attributed to CommonLibSSE-NG as stated below; names as labelled below
+// NiPointer::operator=: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); through gamebryo/nimain/NiPointer_194880.h
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // BSPSysScaleModifier, NiPSysModifier: EXE_RTTI
 // BSPSysScaleModifier::CreateClone: CRASHLOGGER_PDB(59818@2026.10.24)
 // NiPSysModifier::CopyMembers: CRASHLOGGER_PDB(59818@2026.10.24)
+// CopyMembers: CRASHLOGGER_PDB(59818@2026.10.24); the clone calls the base implementation
 // NiRefObject, ~NiRefObject, DeleteThis, IncRefCount, DecRefCount, _refCount, NiPointer, _ptr, NiCloningProcess: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // MemoryManager, Allocate: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// NiRefObject::DecRefCount: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // Instance: SYMBOLS(fo4-pdb)
-// BSPSysScaleModifier::CopyMembers, pad0C, NiPSysModifier::pad10, scaleData: GUESS(low); the class is named CopyMembers after the base call it makes
-// Adapted bodies: NiRefObject::DecRefCount follows CharmedBaryon/CommonLibSSE-NG@b93280e src/RE/N/NiRefObject.cpp:28 (DecRefCount), MIT; that file was not opened for this unit, but the body has the same shape (decrement, then DeleteThis at zero). NiRefObject::IncRefCount resembles sibling bodies (CC0-1.0), which were not opened. The layout and NiPointer assignment follow the matched units BSPSysScaleModifier_1003860 and BSPSysScaleModifier_1003c80 in this folder.
+// pad0C, NiPSysModifier::pad10, scaleData: GUESS(low); the clone copies the member at 0x30
+// Adapted bodies: NiRefObject::DecRefCount follows CharmedBaryon/CommonLibSSE-NG@b93280e src/RE/N/NiRefObject.cpp:28 (DecRefCount), MIT; that file was not opened for this unit, but the body has the same shape (decrement, then DeleteThis at zero). NiRefObject::IncRefCount resembles sibling bodies (CC0-1.0), which were not opened. The pointer assignment is adapted in gamebryo/nimain/NiPointer_194880.h.
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/bsshader/distantlodshader_decls.h:21
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e src/bsshader/boltshader.cpp:27
 #pragma once
@@ -18,6 +21,7 @@
 #include <intrin.h>
 
 #include "../../bscore/MemoryManager.h"
+#include "../nimain/NiPointer_194880.h"
 
 class NiCloningProcess;
 
@@ -42,29 +46,6 @@ public:
 
     volatile std::uint32_t _refCount;  // 08
     std::uint32_t          pad0C;      // 0C
-};
-
-template <class T>
-class NiPointer
-{
-public:
-    NiPointer& operator=(const NiPointer& a_rhs)
-    {
-        T* const old = _ptr;
-        T* const ptr = a_rhs._ptr;
-        if (old != ptr) {
-            if (ptr) {
-                ptr->IncRefCount();
-            }
-            _ptr = ptr;
-            if (old) {
-                old->DecRefCount();
-            }
-        }
-        return *this;
-    }
-
-    T* _ptr{ nullptr };  // 0
 };
 
 class NiPSysModifier : public NiRefObject

@@ -1,15 +1,15 @@
 // Source exposure: mixed (the pinned image listing and its RTTI; community declarations and sibling sources through the included shared headers; FO4 PDB hints).
-// Code origin: original reconstruction from the pinned image listing; the factory form follows the matched pair 0xf690c0 / 0xf69440 (reconstruction/gamebryo/nianimation/NiFloatExtraDataController_f690c0.cpp).
+// Code origin: reconstruction from the pinned image listing with the shared pointer. The factory form follows the matched pair 0xf690c0 / 0xf69440 (reconstruction/gamebryo/nianimation/NiFloatExtraDataController_f690c0.cpp).
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// NiPSysMeshUpdateModifier, NiPSysModifier, NiTObjectArray, NiPointer, NiAVObject: EXE_RTTI
-// NiObject, MemoryManager, Allocate, NiAVObject::DecRefCount, NiTObjectArray::size, NiTNewInterface::Allocate, NiTNewInterface::Deallocate: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// NiPSysMeshUpdateModifier, NiPSysModifier, NiTObjectArray, NiAVObject: EXE_RTTI
+// NiPointer: EXE_RTTI; template name in the mesh array type
+// NiObject, MemoryManager, Allocate, NiRefObject::DecRefCount, NiTObjectArray::size, NiTNewInterface::Allocate, NiTNewInterface::Deallocate: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // Instance: SYMBOLS(fo4-pdb)
 // NiPSysModifier::NiPSysModifier: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0); name only, its body is not used
 // CreateStreamObject: GUESS(low); the second of the pair, named like the matched pair 0xf690c0 / 0xf69440
-// NiPointer::ptr, NiPSysModifier::unk10, NiPSysMeshUpdateModifier::meshes, NiTObjectArray::base, NiTObjectArray::maxSize, NiTObjectArray::eSize, NiTObjectArray::growBy, a_size: GUESS(low)
-// Adapted bodies: none known. The origin check reports NiPointer::~NiPointer as similar to momusdigital/fnv_decomp@2b07cb3e src/bsmenu/debugtext_ob1_variant.cpp:1535 and momusdigital/f3_decomp@f5bac1b5 src/bsshader/imagespaceshadermenuunpack.cpp:36 (CC0-1.0); those files were not opened while drafting; nothing was adapted from them.
-// Sibling source: momusdigital/fnv_decomp@2b07cb3e src/bsmenu/debugtext_ob1_variant.cpp:1535 (NiPointer::~NiPointer resembles it, found by the author's similarity scan after drafting; the body was not opened while drafting; nothing was adapted from it; CC0-1.0)
-// Sibling source: momusdigital/f3_decomp@f5bac1b5 src/bsshader/imagespaceshadermenuunpack.cpp:36 (NiPointer::~NiPointer resembles it, found by the author's similarity scan after drafting; the body was not opened while drafting; nothing was adapted from it; CC0-1.0)
+// NiPSysModifier::unk10, NiPSysMeshUpdateModifier::meshes, NiTObjectArray::base, NiTObjectArray::maxSize, NiTObjectArray::eSize, NiTObjectArray::growBy, a_size: GUESS(low)
+// Adapted bodies: none in this file. The smart pointer is in the included gamebryo/nimain/NiPointer.h, which credits its bodies.
+// NiPointer: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through gamebryo/nimain/NiPointer.h
 #pragma once
 
 #include <cstddef>
@@ -17,28 +17,11 @@
 
 #include "bscore/MemoryManager.h"
 #include "gamebryo/nimain/NiObject.h"
+#include "gamebryo/nimain/NiPointer.h"
 
 // NiAVObject: reduced to what the element release reaches
 class NiAVObject : public NiObject
 {
-public:
-    void DecRefCount();
-};
-
-// A counted pointer: the held object loses one reference when the pointer goes away.
-template <class T>
-class NiPointer
-{
-public:
-    NiPointer() : ptr(nullptr) {}
-    ~NiPointer()
-    {
-        if (ptr) {
-            ptr->DecRefCount();
-        }
-    }
-
-    T* ptr;  // 00
 };
 
 // Element storage for the arrays: allocated and released out of line.

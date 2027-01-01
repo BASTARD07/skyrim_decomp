@@ -16,6 +16,9 @@
 // CreateMaterial, a_MSN, a_alignment, a_arg1, a_backLighting, a_feature, a_other, a_rimLighting, a_size, a_skinned, a_softLighting, a_stream, a_textureSet, unk30, unk34: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 #pragma once
 
+#include "../gamebryo/nimain/NiColor.h"
+#include "../gamebryo/nimain/NiColorA.h"
+
 #include "../gamebryo/nimain/NiPoint3_2dfa60.h"
 
 class BSTextureSet;
@@ -34,21 +37,6 @@ class MemoryManager
 public:
     static MemoryManager& Instance();                          // callee at 0x10b9b0
     ScrapHeap* GetThreadScrapHeap(unsigned int a_reserved);  // callee at 0xcdd7e0
-};
-
-struct NiColor
-{
-    float red;    // 00
-    float green;  // 04
-    float blue;   // 08
-};
-
-struct NiColorA
-{
-    float red;    // 00
-    float green;  // 04
-    float blue;   // 08
-    float alpha;  // 0C
 };
 
 // White, the tint of a new hair material.
