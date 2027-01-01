@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/2207339ca709934639fcb7e96848ce39a448aa0778f7dcef8697fbbe632deeea.json",
+  "versions": [
+    {
+      "sha256": "2207339ca709934639fcb7e96848ce39a448aa0778f7dcef8697fbbe632deeea",
+      "base": null,
+      "added": [
+        "__real@3d2aaaab",
+        "__real@40800000",
+        "?GetRemainingAmount@PlayerCharacter@@QEAAGMHG@Z",
+        "?g_calendar21a05d0@@3PEAVCalendar@@EA",
+        "?GetYear@Calendar@@QEBAIXZ",
+        "?GetMonth@Calendar@@QEBAHXZ",
+        "?GetDay@Calendar@@QEBAHXZ",
+        "?GetHour@Calendar@@QEBAMXZ",
+        "?GetDailyLoss@PlayerCharacter@@QEAAMXZ",
+        "?GetDefaultObject@@YAPEAVTESGlobal@@I@Z"
+      ]
+    }
+  ]
+}

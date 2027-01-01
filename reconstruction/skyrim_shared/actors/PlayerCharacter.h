@@ -5,6 +5,7 @@
 // Adapted bodies: none. Body synthesized from the bounded leaf template.
 // PlayerCharacter: EXE_RTTI
 // Slot8: GUESS(low)
+// GetRemainingAmount, GetDailyLoss, a_hour, a_date, a_startAmount: GUESS(low)
 // Function75d390, Function5d2080, unknown98, Function697450, Node697450, g_collectedNodes, g_collectedNodeCount: GUESS(low)
 // member, padding, Function1e6030, flags10: GUESS(low); storage names invented for the measured member offset
 // Function67c210, AnimationGraphEventSink67c210, IAnimationGraphManagerHolder67c210, MovementControllerNPC67c210, MovementInterface67c210, FixedStrings67c210, g_movementInterfaceName324f0b0, graphHolder, eventSink, name568, name570, Function1544f0: GUESS(low)
@@ -341,6 +342,8 @@ public:
     NiAVObject* GetCurrent3D() const;
     void Function2ef830(TESForm* a_form, bool a_flag);
     bool Function760600();
+    std::uint16_t GetRemainingAmount(float a_hour, std::int32_t a_date, std::uint16_t a_startAmount);  // compared: 0x758770
+    inline float GetDailyLoss();  // callee at 0x758740, defined in PlayerCharacter_758770.h
     void Function67c210();
 
     LOADED_REF_DATA* loadedData;

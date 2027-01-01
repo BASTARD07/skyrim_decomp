@@ -1,0 +1,122 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "__real@3d2aaaab": {
+      "rva": 25600256,
+      "size": null
+    },
+    "__real@40800000": {
+      "rva": 28687976,
+      "size": null
+    },
+    "?GetRemainingAmount@PlayerCharacter@@QEAAGMHG@Z": {
+      "rva": 7702384,
+      "size": 331
+    },
+    "?g_calendar21a05d0@@3PEAVCalendar@@EA": {
+      "rva": 35259856,
+      "size": null
+    },
+    "?GetYear@Calendar@@QEBAIXZ": {
+      "rva": 6577904,
+      "size": null
+    },
+    "?GetMonth@Calendar@@QEBAHXZ": {
+      "rva": 6578080,
+      "size": null
+    },
+    "?GetDay@Calendar@@QEBAHXZ": {
+      "rva": 6578112,
+      "size": null
+    },
+    "?GetHour@Calendar@@QEBAMXZ": {
+      "rva": 6578144,
+      "size": null
+    },
+    "?GetDailyLoss@PlayerCharacter@@QEAAMXZ": {
+      "rva": 7702336,
+      "size": null
+    },
+    "?GetDefaultObject@@YAPEAVTESGlobal@@I@Z": {
+      "rva": 1393728,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "__real@3d2aaaab",
+        "rva": "0x186a100",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "__real@40800000",
+        "rva": "0x1b5be68",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?GetRemainingAmount@PlayerCharacter@@QEAAGMHG@Z",
+        "rva": "0x758770",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_calendar21a05d0@@3PEAVCalendar@@EA",
+        "rva": "0x21a05d0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?GetYear@Calendar@@QEBAIXZ",
+        "rva": "0x645ef0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?GetMonth@Calendar@@QEBAHXZ",
+        "rva": "0x645fa0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?GetDay@Calendar@@QEBAHXZ",
+        "rva": "0x645fc0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?GetHour@Calendar@@QEBAMXZ",
+        "rva": "0x645fe0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?GetDailyLoss@PlayerCharacter@@QEAAMXZ",
+        "rva": "0x758740",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?GetDefaultObject@@YAPEAVTESGlobal@@I@Z",
+        "rva": "0x154440",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}
