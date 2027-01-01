@@ -3,7 +3,6 @@
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
 // 0x3065e0 TESWaterForm::Load
 // CI hash: 0x3065e0 ?Load@TESWaterForm@@UEAA_NPEAVTESFile@@@Z
-// TODO body: RVA 0x3065e0, 1568 bytes, TESWaterForm::Load.
 // Code origin: original reconstruction from the pinned image listing.
 // Adapted bodies: none.
 #include "TESWaterForm_3065e0.h"
@@ -34,10 +33,10 @@ constexpr std::uint32_t kChunkAlignment = 8;
 constexpr std::uint32_t kEditorIDSize = 0x200;
 constexpr std::uint32_t kColorDataSize = 0xE8;
 
-// A form reference is four bytes in the file and a pointer-sized slot until it is resolved.
-// Forced: the target expands this in each reference case.
+// Reads one form reference, kept as an ID until the forms are linked.
 template <class T>
-__forceinline void ReadReference(TESFile* a_file, T*& a_slot)  // forced: expanded in each reference case
+// __forceinline: shared by every reference chunk, each with its own zeroed ID.
+__forceinline void ReadReference(TESFile* a_file, T*& a_slot)
 {
     std::uint32_t formID = 0;
     a_file->ReadData(&formID, sizeof(formID));
@@ -47,7 +46,8 @@ __forceinline void ReadReference(TESFile* a_file, T*& a_slot)  // forced: expand
     a_slot = reinterpret_cast<T*>(static_cast<std::uintptr_t>(formID));
 }
 
-// Forced: the target expands this in both velocity cases.
+// Reads three numbers, turns their bytes around if the file needs it, and stores the point.
+// __forceinline: shared by both velocity chunks, each with its own temporary.
 __forceinline void ReadPoint(TESFile* a_file, NiPoint3& a_target)
 {
     float point[3];
@@ -70,7 +70,7 @@ bool TESWaterForm::Load(TESFile* a_file)
     }
     LoadFormFlags_1e6900(this, a_file);
     Function1e60b0(false);
-    for (std::int32_t chunk = a_file->GetCurrentChunkID(); chunk != 0; chunk = a_file->GetCurrentChunkID()) {
+    for (std::int32_t chunk = a_file->GetTESChunkID(); chunk != 0; chunk = a_file->GetTESChunkID()) {
         switch (chunk) {
         case kNAM4:
             ReadTexture1f3100(&noiseTexture2, a_file);

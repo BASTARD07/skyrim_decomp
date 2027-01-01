@@ -2,8 +2,8 @@
 // Source exposure: mixed (community declarations via skyrim_shared/world/TESWaterForm_3060e0.h; CrashLogger PDB names; the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing; placeholder names.
 // TESWaterForm, TESWaterForm::Load: declared and labelled in the included skyrim_shared/world/TESWaterForm_3060e0.h
-// TESFile, GetFormType, GetCurrentChunkID, SeekNextSubrecord, ReadData: CRASHLOGGER_PDB(59818@2026.10.24)
-// TESFile1cdd, AutoScrapBuffer, LoadFormFlags_1e6900, LoadFullName1e83d0, ReadTexture1f3100, SwapColorData307920, Function1df190, LoadColorData1e37d0, LoadScripts1e6640: GUESS(low) STANDIN
+// TESFile, GetFormType, GetTESChunkID, SeekNextSubrecord, ReadData, chunkSize, fog, unkC4: CRASHLOGGER_PDB(59818@2026.10.24)
+// AutoScrapBuffer, swapBytes, ReadReference, ReadPoint, LoadFormFlags_1e6900, LoadFullName1e83d0, ReadTexture1f3100, SwapColorData307920, Function1df190, LoadColorData1e37d0, LoadScripts1e6640: GUESS(low) STANDIN
 #pragma once
 
 #include <cstddef>
@@ -20,7 +20,7 @@ class TESFile
 {
 public:
     std::uint8_t GetFormType();                                   // callee at 0x1cd7d0
-    std::int32_t GetCurrentChunkID();                             // callee at 0x1cdc10
+    std::int32_t GetTESChunkID();                             // callee at 0x1cdc10
     bool         SeekNextSubrecord();                             // callee at 0x1cdc60
     bool         ReadData(void* a_buffer, std::uint32_t a_size);  // callee at 0x1cdd10
 

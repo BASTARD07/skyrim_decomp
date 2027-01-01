@@ -5,8 +5,8 @@
 // MemoryManager, MemoryManager::Instance, MemoryManager::Allocate: declared and labelled in the included bscore/MemoryManager.h
 // AutoMemContext: declared and labelled in the included bscore/AutoMemContext.h
 // TESFile, TESFullName, GetFullNameLength, GetFullName, BGSKeywordForm, TESObject, TESBoundObject, MagicItem, MagicItem::GetChunkID, MagicItem::LoadMagicItemChunk, MagicItem::LoadChunkDataPostProcess, MagicItem::InitFromChunk, EffectSetting: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// GetCurrentChunkID, SeekNextSubrecord, AddCompileIndex: CRASHLOGGER_PDB(59818@2026.10.24)
-// AutoScrapBuffer, MagicItem_150390, Effect_150390, Load_1483b0, IsHostile_1489c0, AddEffect_151140, InitLoad1e6900, LoadScripts1e6640, LoadFullName1e83d0, LoadKeywords1d87b0, LookupByID_1e5860, AddCompileIndex_1e6d00, g_loadingEffect219def8, objectBounds, hostileCount, effectData: GUESS(low) STANDIN
+// GetTESChunkID, SeekNextSubrecord, ReadData, chunkSize, effectItem, magnitude, area, duration, baseEffect, cost, conditions, hostileCount: CRASHLOGGER_PDB(59818@2026.10.24)
+// AutoScrapBuffer, MagicItem_150390, Effect_150390, Load_1483b0, IsHostile_1489c0, AddEffect_151140, InitLoad1e6900, LoadScripts1e6640, LoadFullName1e83d0, LoadKeywords1d87b0, LookupByID_1e5860, AddCompileIndex_1e6d00, g_loadingEffect219def8, objectBounds, swapBytes, unk0C, unk1C, EffectItem_150390: GUESS(low) STANDIN
 #pragma once
 
 #include <cstddef>
@@ -22,7 +22,7 @@
 class TESFile
 {
 public:
-    std::int32_t GetCurrentChunkID();                             // callee at 0x1cdc10
+    std::int32_t GetTESChunkID();                             // callee at 0x1cdc10
     bool         SeekNextSubrecord();                             // callee at 0x1cdc60
     bool         ReadData(void* a_buffer, std::uint32_t a_size);  // callee at 0x1cdd10
 
@@ -51,6 +51,15 @@ class EffectSetting : public TESForm
 {
 };
 
+// The numbers of one effect.
+struct EffectItem_150390
+{
+    float         magnitude;  // 00
+    std::uint32_t area;       // 04
+    std::uint32_t duration;   // 08
+};
+static_assert(sizeof(EffectItem_150390) == 0xC, "EffectItem size");
+
 // One effect of a magic item.
 class Effect_150390
 {
@@ -66,8 +75,14 @@ public:
     bool Load_1483b0(TESFile* a_file, const char* a_itemName);  // guess: reads the effect's data and conditions
     bool IsHostile_1489c0();
 
-    std::uint8_t effectData[0x28];  // 00
+    EffectItem_150390 effectItem;  // 00
+    std::uint32_t     unk0C;       // 0C
+    EffectSetting*    baseEffect;  // 10
+    float             cost;        // 18
+    std::uint32_t     unk1C;       // 1C
+    void*             conditions;  // 20
 };
+static_assert(sizeof(Effect_150390) == 0x28, "Effect size");
 
 // The effect whose chunks are being read; condition chunks that follow belong to it.
 extern Effect_150390* g_loadingEffect219def8;

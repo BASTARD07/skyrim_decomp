@@ -21,7 +21,7 @@ constexpr std::uint32_t kEditorIDSize = 0x200;
 
 inline void MagicItem_150390::LoadEffectChunk(TESFile* a_file, const char* a_itemName)
 {
-    switch (a_file->GetCurrentChunkID()) {
+    switch (a_file->GetTESChunkID()) {
     case kEFID: {
         std::uint32_t formID;
         a_file->ReadData(&formID, 4);
@@ -58,7 +58,7 @@ inline void MagicItem_150390::LoadEffectChunk(TESFile* a_file, const char* a_ite
 bool MagicItem_150390::Load_150390(TESFile* a_file)
 {
     InitLoad1e6900(a_file);
-    for (std::int32_t chunk = a_file->GetCurrentChunkID(); chunk != 0; chunk = a_file->GetCurrentChunkID()) {
+    for (std::int32_t chunk = a_file->GetTESChunkID(); chunk != 0; chunk = a_file->GetTESChunkID()) {
         switch (chunk) {
         case kEDID: {
             AutoMemContext context(kEditorIDContext);
