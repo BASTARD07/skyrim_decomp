@@ -277,6 +277,26 @@ class Preflight(fixtures.SubmitTests):
         self.assertEqual(found['community_name'], 'TESActorBaseData::GetSynthetic')
         self.assertEqual(found['name_origin'], 'CRASHLOGGER_PDB(59818@test)')
 
+    def test_start_uses_the_member_not_a_qualified_template_argument(self):
+        source = self.repo / self.unit[1]
+        source.write_text('// 0x2000 Tree<Shape::Box, unsigned>::Walk\n'
+                          '// 0x3000 Tree<Pair<Shape::Box, int>>::Collect()\n'
+                          '// 0x4000 void Visit(const Range<Shape::Box>&)\n'
+                          '// Tree::Walk: GUESS(low)\n' + source.read_text())
+        functions = [{'rva': rva, 'name': f'Function{rva:x}'} for rva in (0x2000, 0x3000, 0x4000)]
+        with patch('pdb_facts.committed_facts', return_value={}):
+            found = contrib.start_names(self.repo, functions)
+        self.assertEqual([(fn['name'], fn.get('name_origin')) for fn in found], [
+            ('Tree::Walk', 'GUESS(low)'), ('Tree::Collect', 'GUESS'), ('Function4000', None)])
+
+    def test_start_uses_the_template_member_from_an_aligned_name(self):
+        functions = [{'rva': 0x3000, 'name': 'Tree::Function3000'}]
+        with patch('pdb_facts.committed_facts', return_value={'alignment': {
+                'name': 'Tree<Shape::Box>::Traverse', 'label': 'SYMBOLS(tesv-2013-map)'}}):
+            found = contrib.start_names(self.repo, functions)
+        self.assertEqual(found[0]['name'], 'Tree::Traverse')
+        self.assertEqual(found[0]['name_origin'], 'SYMBOLS(tesv-2013-map)')
+
     def test_start_uses_a_claiming_declaration_or_rva_aligned_symbol(self):
         source = self.repo / self.unit[1]
         source.write_text('// 0x2000 void TESActorBaseData::Declared()\n'

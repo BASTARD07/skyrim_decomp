@@ -3550,6 +3550,14 @@ def start_names(root, functions):
     pdb = pdb_types.load_tree(root)
     alignment = attempt_progress.read_json(root / 'data/symbol-alignment.json')
     name_in = re.compile(r'(?<![\w:])' + PLAIN_NAME.pattern + r'(?![\w:])')
+
+    def member_in(declaration):
+        # In Tree<Shape::Box>::Walk the member hint is Tree::Walk.
+        if '<' in declaration and not re.search(r'\boperator\b', declaration):
+            from check_origin import untemplate
+            declaration = untemplate(declaration)
+        return name_in.search(declaration)
+
     resolved = []
     for fn in functions:
         rva = fn['rva']
@@ -3563,7 +3571,7 @@ def start_names(root, functions):
                     continue
                 text = path.read_text(encoding='utf-8-sig')
                 for claimed, declaration in rva_headers.compact_claims(text):
-                    if claimed == rva and (m := name_in.search(declaration)) and not BARE_PLACEHOLDER.fullmatch(m[2]):
+                    if claimed == rva and (m := member_in(declaration)) and not BARE_PLACEHOLDER.fullmatch(m[2]):
                         name = m[0]
                         labels = [line['labels'] for line in map(LABEL_LINE.match, text.splitlines())
                                   if line and name in re.split(r'\s*,\s*', line['names'])]
@@ -3580,7 +3588,7 @@ def start_names(root, functions):
             decorated = re.fullmatch(r'\?(\w+)@(\w+)@@.*', raw)
             if decorated:
                 raw = f'{decorated[2]}::{decorated[1]}'
-            if m := (name_in.search(raw) or name_in.search(raw.replace('__', '::'))):
+            if m := (member_in(raw) or member_in(raw.replace('__', '::'))):
                 if (not owner or owner == m[1]) and not BARE_PLACEHOLDER.fullmatch(m[2]):
                     hints.setdefault(m[0], fact['label'])
         if hints:
