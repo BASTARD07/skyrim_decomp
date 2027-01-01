@@ -316,6 +316,15 @@
       "verified_matches": 2330,
       "matched_bytes": 316742
     },
+    "nonergad": {
+      "handle": "nonergad",
+      "false_claims": 0,
+      "strikes": 0,
+      "auto_merge_eligible": true,
+      "label": null,
+      "verified_matches": 2,
+      "matched_bytes": 171
+    },
     "orstedra": {
       "handle": "orstedra",
       "false_claims": 0,
