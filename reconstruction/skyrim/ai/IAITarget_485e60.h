@@ -1,4 +1,4 @@
-// Source exposure: mixed (the pinned image listing; sibling sources; community headers; the executable's run-time type information).
+// Source exposure: mixed (the pinned image listing; sibling sources; community headers; the executable's run-time type information; community declarations, image RTTI and CrashLogger size through skyrim/ai/IPackageData.h).
 // Code origin: declarations as labelled below; the constructor of AITargetContext comes from the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1406f0000_f_f4.cpp:227 (names only)
@@ -9,6 +9,8 @@
 // rUser, a_user, a_quest, Unk*: GUESS(low)
 // ObjectRefHandle, TESObjectREFR: from the included headers, labelled there
 #pragma once
+
+#include "IPackageData.h"
 
 #include "../../skyrim_shared/refs/TESObjectREFR_194880.h"
 
@@ -37,12 +39,6 @@ public:
     virtual const IAIWorldLocation* AllocateLocation(AIWorldLocationContext& a_context) const = 0;     // 01
     virtual PackageLocation* GetAsPackageLocation();                                                   // 02
     virtual bool IsRefAtLocation(AIWorldLocationContext& a_context, TESObjectREFR* a_ref) const = 0;  // 03
-};
-
-class IPackageData
-{
-public:
-    virtual ~IPackageData();  // 00
 };
 
 class IPackageDataAIWorldLocationHandle : public IAIWorldLocationHandle, public IPackageData

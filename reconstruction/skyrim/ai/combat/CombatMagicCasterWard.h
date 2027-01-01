@@ -4,9 +4,10 @@
 // CombatMagicCasterWard, GetObjectType: SIBLING(fo4-private@1b765c70, author-permission)
 // CombatObjectBase, WardTarget, Function834190, unknown00, wardTarget, value38: STANDIN GUESS(low)
 #pragma once
+
 #include <cstdint>
 
-class CombatObjectBase { public: static unsigned int GenerateClassType(const char*); };
+#include "CombatTargetSelector.h"
 
 struct WardTarget
 {

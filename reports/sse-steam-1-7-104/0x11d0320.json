@@ -26,7 +26,7 @@
           "/Gy",
           "/showIncludes"
         ],
-        "object_sha256": "43bac4457052eac9e634801a62279589bca8ab2dd4c64aef18ea4aecf25a8866",
+        "object_sha256": "9aef09a8ef4edcb69c7247d8fde733ee177bd93e93eba32b7eab914d0ec86860",
         "opened_equals_closure": true,
         "repository_files_opened": [
           "reconstruction/skyrim/ai/movement/IMovementInterface.h",
@@ -34,13 +34,14 @@
           "reconstruction/skyrim/ai/movement/IMovementSetPathFollowing.h",
           "reconstruction/skyrim/ai/movement/IPipelineStageInterface.h",
           "reconstruction/skyrim/ai/movement/MovementAgentPathFollowerStandard_11d0320.cpp",
-          "reconstruction/skyrim/ai/movement/MovementAgentPathFollowerStandard_11d0320.h"
+          "reconstruction/skyrim/ai/movement/MovementAgentPathFollowerStandard_11d0320.h",
+          "reconstruction/skyrim/ai/movement/MovementAgentPathFollowerStandard_11d0530.h"
         ]
       }
     }
   },
   "ci_confirmation": {
-    "base_sha": "301129285ce7953575bdb10260b4b3aa2c86c68d",
+    "base_sha": "edb65493118907930e88245d00cb88b4561e9498",
     "build_id": "sse-steam-1-7-104",
     "compiler_pins_sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf",
     "conclusion": "success",
@@ -51,7 +52,7 @@
       "machine": "homelab-podman",
       "os": "linux"
     },
-    "head_sha": "8047aea0b9e6a596b63ead6403be5c507d01b928",
+    "head_sha": "718492b5da49de5b8fb7cf0df4cf03c5538499b4",
     "host_id": "github-windows-native",
     "job": "hash",
     "kind": "pr-check-hash",
@@ -64,10 +65,10 @@
     "recipe_sha256": "923a7ef7ea6d9792a66669014f059f40af29e111b065f2ae6b0a6835d7f4e838",
     "result": "hash-match",
     "run_attempt": 1,
-    "run_id": 53026331186,
+    "run_id": 53058199048,
     "rva": "0x11d0320",
     "schema": 2,
-    "source_sha256": "ad8f843505a588a3f99a1cbfd5aff4eb9d8819315960e07cc94c8f413f76f7d6",
+    "source_sha256": "a267866c385cacf0a885d4a3bac5ceaffbb8fa1e2106188b310e9a82f988e47f",
     "status": "pass",
     "symbols": [
       "?EnterKeepLastDirection11d0320@MovementAgentPathFollowerStandard@@QEAAXPEAX@Z"
@@ -103,7 +104,7 @@
         "candidate": {
           "code_section_sha256": "55b4c1eac09b60e9dd85c6a92550ab9b437a08435f00ae06e4b2fb433e8a973c",
           "code_sections": 1,
-          "object_sha256": "43bac4457052eac9e634801a62279589bca8ab2dd4c64aef18ea4aecf25a8866"
+          "object_sha256": "9aef09a8ef4edcb69c7247d8fde733ee177bd93e93eba32b7eab914d0ec86860"
         },
         "comparator": {
           "source_sha256": "6bf71d89b21ea1da2659302269501becec45984942f017f52a1b71d339d08e46",
@@ -166,7 +167,7 @@
         "result": "pass",
         "source": {
           "path": "reconstruction/skyrim/ai/movement/MovementAgentPathFollowerStandard_11d0320.cpp",
-          "source_revision": "ad8f843505a588a3f99a1cbfd5aff4eb9d8819315960e07cc94c8f413f76f7d6"
+          "source_revision": "a267866c385cacf0a885d4a3bac5ceaffbb8fa1e2106188b310e9a82f988e47f"
         },
         "symbol_map_sha256": "b562cf84c88bd43650e2d2f9001997f1e4f56141810e5752b07f5296ee142882",
         "target": {
@@ -179,7 +180,7 @@
   ],
   "source": {
     "compiled": "reconstruction/skyrim/ai/movement/MovementAgentPathFollowerStandard_11d0320.cpp",
-    "digest": "ad8f843505a588a3f99a1cbfd5aff4eb9d8819315960e07cc94c8f413f76f7d6",
+    "digest": "a267866c385cacf0a885d4a3bac5ceaffbb8fa1e2106188b310e9a82f988e47f",
     "digest_method": "tu-sha256-v2",
     "translation_unit": [
       "reconstruction/skyrim/ai/movement/IMovementInterface.h",
@@ -187,7 +188,8 @@
       "reconstruction/skyrim/ai/movement/IMovementSetPathFollowing.h",
       "reconstruction/skyrim/ai/movement/IPipelineStageInterface.h",
       "reconstruction/skyrim/ai/movement/MovementAgentPathFollowerStandard_11d0320.cpp",
-      "reconstruction/skyrim/ai/movement/MovementAgentPathFollowerStandard_11d0320.h"
+      "reconstruction/skyrim/ai/movement/MovementAgentPathFollowerStandard_11d0320.h",
+      "reconstruction/skyrim/ai/movement/MovementAgentPathFollowerStandard_11d0530.h"
     ]
   },
   "submitter": "alphatech-development",

@@ -28,12 +28,15 @@
           "reconstruction",
           "/showIncludes"
         ],
-        "object_sha256": "3f456cab02116d276494b7dc1b0b23f3163bc65ddca20c099fdce50ecb019b64",
+        "object_sha256": "8b55be2a70fd862ca9c7f57dd2dee9a2a7911caca142537f7548b7f74b500ebe",
         "opened_equals_closure": true,
         "repository_files_opened": [
+          "reconstruction/bscore/MemoryManager.h",
           "reconstruction/bsmain/Setting450e00.h",
           "reconstruction/skyrim/ai/BGSProcedureFollow_46ee20.cpp",
           "reconstruction/skyrim/ai/BGSProcedureFollow_46ee20.h",
+          "reconstruction/skyrim/ai/IPackageData.h",
+          "reconstruction/skyrim/ai/IProcedureTreeExecState.h",
           "reconstruction/skyrim_shared/forms/BaseFormComponent.h",
           "reconstruction/skyrim_shared/forms/TESForm.h",
           "reconstruction/skyrim_shared/refs/BSHandleRefObject.h",
@@ -43,7 +46,7 @@
     }
   },
   "ci_confirmation": {
-    "base_sha": "ce3b07005028a8cee37dee159f386e8010b12f47",
+    "base_sha": "edb65493118907930e88245d00cb88b4561e9498",
     "build_id": "sse-steam-1-7-104",
     "compiler_pins_sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf",
     "conclusion": "success",
@@ -54,7 +57,7 @@
       "machine": "homelab-podman",
       "os": "linux"
     },
-    "head_sha": "455bf0fc6e28f8317d0ea070f04892d892bca0a4",
+    "head_sha": "718492b5da49de5b8fb7cf0df4cf03c5538499b4",
     "host_id": "github-windows-native",
     "job": "hash",
     "kind": "pr-check-hash",
@@ -67,10 +70,10 @@
     "recipe_sha256": "d3b77ebfa44411a6c999e79068c1f0b70b8c41803da5a354f306ee41714b3217",
     "result": "hash-match",
     "run_attempt": 1,
-    "run_id": 52876103914,
+    "run_id": 53058199048,
     "rva": "0x46ee20",
     "schema": 2,
-    "source_sha256": "f2cc1f2e782161e4e611cd96f5eab6a743c6715b9b07fb2d3e8a62669e5b219d",
+    "source_sha256": "53ab22de5363d06133c603a3f5716671ee088b08cd1d23d52c8393a62dd073e0",
     "status": "pass",
     "symbols": [
       "?Process@BGSProcedureFollow@@UEBAXAEAVBGSProcessContext@@@Z"
@@ -106,7 +109,7 @@
         "candidate": {
           "code_section_sha256": "82d18659e575938a8c0f31cb8c56ad1157e46318f366fcc9b2cf78e64e0cc114",
           "code_sections": 3,
-          "object_sha256": "3f456cab02116d276494b7dc1b0b23f3163bc65ddca20c099fdce50ecb019b64"
+          "object_sha256": "8b55be2a70fd862ca9c7f57dd2dee9a2a7911caca142537f7548b7f74b500ebe"
         },
         "comparator": {
           "source_sha256": "6bf71d89b21ea1da2659302269501becec45984942f017f52a1b71d339d08e46",
@@ -199,7 +202,7 @@
         "result": "pass",
         "source": {
           "path": "reconstruction/skyrim/ai/BGSProcedureFollow_46ee20.cpp",
-          "source_revision": "f2cc1f2e782161e4e611cd96f5eab6a743c6715b9b07fb2d3e8a62669e5b219d"
+          "source_revision": "53ab22de5363d06133c603a3f5716671ee088b08cd1d23d52c8393a62dd073e0"
         },
         "symbol_map_sha256": "917053f58ac8fa16abb9e663c28856e8d4740a0da9a6d99041c0e89277add3a4",
         "target": {
@@ -212,12 +215,15 @@
   ],
   "source": {
     "compiled": "reconstruction/skyrim/ai/BGSProcedureFollow_46ee20.cpp",
-    "digest": "f2cc1f2e782161e4e611cd96f5eab6a743c6715b9b07fb2d3e8a62669e5b219d",
+    "digest": "53ab22de5363d06133c603a3f5716671ee088b08cd1d23d52c8393a62dd073e0",
     "digest_method": "tu-sha256-v2",
     "translation_unit": [
+      "reconstruction/bscore/MemoryManager.h",
       "reconstruction/bsmain/Setting450e00.h",
       "reconstruction/skyrim/ai/BGSProcedureFollow_46ee20.cpp",
       "reconstruction/skyrim/ai/BGSProcedureFollow_46ee20.h",
+      "reconstruction/skyrim/ai/IPackageData.h",
+      "reconstruction/skyrim/ai/IProcedureTreeExecState.h",
       "reconstruction/skyrim_shared/forms/BaseFormComponent.h",
       "reconstruction/skyrim_shared/forms/TESForm.h",
       "reconstruction/skyrim_shared/refs/BSHandleRefObject.h",

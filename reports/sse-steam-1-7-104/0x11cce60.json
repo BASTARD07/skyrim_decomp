@@ -26,7 +26,7 @@
           "/Gy",
           "/showIncludes"
         ],
-        "object_sha256": "3407f203bcc9a89a33e25b1e6425a0680e5448d2fbe06f002a34afca7927ef56",
+        "object_sha256": "8fa314fa417be7b44c2c84fc18b115101611d4eb96ed5c939ac13648e3506bf5",
         "opened_equals_closure": true,
         "repository_files_opened": [
           "reconstruction/skyrim/ai/movement/IMovementInterface.h",
@@ -34,13 +34,14 @@
           "reconstruction/skyrim/ai/movement/IMovementSetPathFollowing.h",
           "reconstruction/skyrim/ai/movement/IPipelineStageInterface.h",
           "reconstruction/skyrim/ai/movement/MovementAgentPathFollowerStandard_11cce60.cpp",
-          "reconstruction/skyrim/ai/movement/MovementAgentPathFollowerStandard_11cce60.h"
+          "reconstruction/skyrim/ai/movement/MovementAgentPathFollowerStandard_11cce60.h",
+          "reconstruction/skyrim/ai/movement/MovementAgentPathFollowerStandard_11ccfa0.h"
         ]
       }
     }
   },
   "ci_confirmation": {
-    "base_sha": "301129285ce7953575bdb10260b4b3aa2c86c68d",
+    "base_sha": "edb65493118907930e88245d00cb88b4561e9498",
     "build_id": "sse-steam-1-7-104",
     "compiler_pins_sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf",
     "conclusion": "success",
@@ -51,7 +52,7 @@
       "machine": "homelab-podman",
       "os": "linux"
     },
-    "head_sha": "8047aea0b9e6a596b63ead6403be5c507d01b928",
+    "head_sha": "718492b5da49de5b8fb7cf0df4cf03c5538499b4",
     "host_id": "github-windows-native",
     "job": "hash",
     "kind": "pr-check-hash",
@@ -64,10 +65,10 @@
     "recipe_sha256": "923a7ef7ea6d9792a66669014f059f40af29e111b065f2ae6b0a6835d7f4e838",
     "result": "hash-match",
     "run_attempt": 1,
-    "run_id": 53026331186,
+    "run_id": 53058199048,
     "rva": "0x11cce60",
     "schema": 2,
-    "source_sha256": "580b18506d113bbf4d1b9c575555e796bc42644e11242b8a14f5c51ec74dc5a3",
+    "source_sha256": "35d72697e552a1e5fc51313957cd3562655c2afa0078c23aa652a6c9708ed7ee",
     "status": "pass",
     "symbols": [
       "?GetPipelineStage@MovementAgentPathFollowerStandard@@SAPEAVIPipelineStageInterface@@PEAV1@AEBVBSFixedString@@@Z"
@@ -103,7 +104,7 @@
         "candidate": {
           "code_section_sha256": "3ba0ba48768ebc827bce7c49ce012fd187d96edc7b3b3832a1637ed87f2719b6",
           "code_sections": 1,
-          "object_sha256": "3407f203bcc9a89a33e25b1e6425a0680e5448d2fbe06f002a34afca7927ef56"
+          "object_sha256": "8fa314fa417be7b44c2c84fc18b115101611d4eb96ed5c939ac13648e3506bf5"
         },
         "comparator": {
           "source_sha256": "6bf71d89b21ea1da2659302269501becec45984942f017f52a1b71d339d08e46",
@@ -166,7 +167,7 @@
         "result": "pass",
         "source": {
           "path": "reconstruction/skyrim/ai/movement/MovementAgentPathFollowerStandard_11cce60.cpp",
-          "source_revision": "580b18506d113bbf4d1b9c575555e796bc42644e11242b8a14f5c51ec74dc5a3"
+          "source_revision": "35d72697e552a1e5fc51313957cd3562655c2afa0078c23aa652a6c9708ed7ee"
         },
         "symbol_map_sha256": "981439945c0c672d4f175b084cfea3a2276b10644a04e14738d5bd1dc8f96136",
         "target": {
@@ -179,7 +180,7 @@
   ],
   "source": {
     "compiled": "reconstruction/skyrim/ai/movement/MovementAgentPathFollowerStandard_11cce60.cpp",
-    "digest": "580b18506d113bbf4d1b9c575555e796bc42644e11242b8a14f5c51ec74dc5a3",
+    "digest": "35d72697e552a1e5fc51313957cd3562655c2afa0078c23aa652a6c9708ed7ee",
     "digest_method": "tu-sha256-v2",
     "translation_unit": [
       "reconstruction/skyrim/ai/movement/IMovementInterface.h",
@@ -187,7 +188,8 @@
       "reconstruction/skyrim/ai/movement/IMovementSetPathFollowing.h",
       "reconstruction/skyrim/ai/movement/IPipelineStageInterface.h",
       "reconstruction/skyrim/ai/movement/MovementAgentPathFollowerStandard_11cce60.cpp",
-      "reconstruction/skyrim/ai/movement/MovementAgentPathFollowerStandard_11cce60.h"
+      "reconstruction/skyrim/ai/movement/MovementAgentPathFollowerStandard_11cce60.h",
+      "reconstruction/skyrim/ai/movement/MovementAgentPathFollowerStandard_11ccfa0.h"
     ]
   },
   "submitter": "alphatech-development",

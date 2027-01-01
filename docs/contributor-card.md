@@ -234,10 +234,11 @@ other function.
 
 ## If you can't match it
 
-A stuck function at a best score of 90% or higher goes to one [permuter run](permuter.md) with
-`--budget 300 --outage 0`. Use the best source, or hand it to an Engineer with a runner.
-Verify any winner with `compare` and submit it through the usual flow. For a lower score or
-a run that does not recover a match, park it in the near-miss pool with a give-up record:
+A permuter run is optional. For a stuck function at a best score of 90% or higher, when the
+checks in [the permuter guide](permuter.md) are done and a search may point at a spelling to try,
+make at most one run on the best source with `--budget 150 --outage 0`; no Engineer is needed.
+Verify any winner with `compare` and submit it through the usual flow. Otherwise, or if the run
+does not recover a match, park it in the near-miss pool with a give-up record:
 `./sr release 0x<rva> --reason "<one line>" --category <control-flow|register-schedule|inline-set|layout-unknown|eh-frame|callee-missing|signature-wrong|other> --tried "<one short try>" --tried "..." --still-differs "<in words>" --suspected-cause "<one sentence>"`
 releases the claim and writes `data/giveups/<build id>/<rva>.json` with those words, the best similarity of your last compare, your model (`--model <id>` if another one drafted it) and `./sr`. The file is committed by your next `submit`
 (a PR may carry it with units or notes, or alone); it is words and numbers only, and the leak scan and `tools/giveup.py check` refuse instructions, bytes and paths.

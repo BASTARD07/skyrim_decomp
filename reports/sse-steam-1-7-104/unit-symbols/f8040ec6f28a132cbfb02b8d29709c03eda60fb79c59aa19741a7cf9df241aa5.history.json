@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/f8040ec6f28a132cbfb02b8d29709c03eda60fb79c59aa19741a7cf9df241aa5.json",
+  "versions": [
+    {
+      "sha256": "f8040ec6f28a132cbfb02b8d29709c03eda60fb79c59aa19741a7cf9df241aa5",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "_Init_thread_header",
+        "_Init_thread_footer",
+        "_Init_thread_abort",
+        "_Init_thread_epoch",
+        "?GetClassType@CombatTargetLocation@@SAIXZ",
+        "?$TSS0@?1??GetClassType@CombatTargetLocation@@SAIXZ@4HA",
+        "?uiclassType@?1??GetClassType@CombatTargetLocation@@SAIXZ@4IA",
+        "??_C@_0BF@NEFFPPLG@CombatTargetLocation@",
+        "?GenerateClassType@CombatObjectBase@@SAIPEBD@Z"
+      ]
+    }
+  ]
+}

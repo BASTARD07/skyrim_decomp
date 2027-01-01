@@ -28,8 +28,8 @@ and shared class context; preserve the existing layout and function bodies.
    The sheet gives the exact total. The first three compile failures are free, as in the small kit.
    Keep going while matching bytes rise, even if the first mismatch stays put.
    A function is stuck after three scored, counted attempts (four under `full`) or five minutes
-   without a new best matching-byte score. Keep the hard unit budget. Run the
-   [permuter](permuter.md) once on the best source at 90% or higher with `--budget 300 --outage 0`.
+   without a new best matching-byte score. Keep the hard unit budget. At 90% or higher you may run the
+   [permuter](permuter.md) once on the best source with `--budget 150 --outage 0`, as that guide says.
    Verify any winner through the usual comparison and review. For lower scores or an unsuccessful
    run, park it in the near-miss pool under `<unit dir>/near-miss/<rva>.cpp`, explaining the difference.
    Fix missing diagnostics before routing by score. See the
