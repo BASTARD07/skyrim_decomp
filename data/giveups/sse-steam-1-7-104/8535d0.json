@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x8535d0",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "Reused the table and read guard, then compared separate seek and advance loops with both orders of the seek condition."
+      ],
+      "still_differs": "The table walk and stale-entry removal have fewer null and occupancy checks, with different register allocation.",
+      "suspected_cause": "The original table iterator likely supported other call sites where null positions and free slots could occur.",
+      "best_similarity": 54.55,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

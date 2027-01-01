@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0xe6ab70",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "Tried a stream-based DDS reader with a 30-word header, shared image metadata, palette cleanup and two image constructors."
+      ],
+      "still_differs": "At 285/963 the compiler uses a smaller stack frame and different register lifetimes after the metadata reset.",
+      "suspected_cause": "The reader may have a general purpose scratch buffer larger than the fixed header read here. No other use established its extent.",
+      "best_similarity": 29.6,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0xe92360",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "Tried a shared paged array, sorted scanline compaction and magnitude helpers taking values or references, with and without fast math."
+      ],
+      "still_differs": "The reference helper restored conditional negation instead of bitwise absolute value. At 442/618 the index page and vertex use different registers.",
+      "suspected_cause": "Loading both axis bounds through a common object may change scheduling and shorten the live range of the index page pointer.",
+      "best_similarity": 71.52,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

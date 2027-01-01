@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0xe78560",
+  "records": [
+    {
+      "category": "control-flow",
+      "tried": [
+        "Tried quadratic path bounds with point or scalar interpolation, per-axis extrema and varied endpoint lifetimes."
+      ],
+      "still_differs": "At 589/962 the zero used in the derivative test is hoisted before the path loop and one bound stays in a different register.",
+      "suspected_cause": "Coordinate helpers that accept scalar values avoid point copies, but the live ranges around the second extremum still differ.",
+      "best_similarity": 61.23,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

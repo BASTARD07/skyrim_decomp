@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x8aae50",
+  "records": [
+    {
+      "category": "eh-frame",
+      "tried": [
+        "Used the combat actor lock, null assignment, corrected the action release condition and tested state and timer helpers."
+      ],
+      "still_differs": "The packed state, plan flag update, timer comparison and exception references differ despite equal length.",
+      "suspected_cause": "State extraction and the plan flag field may have been bitfields. The timer expression also shares a load.",
+      "best_similarity": 84.04,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

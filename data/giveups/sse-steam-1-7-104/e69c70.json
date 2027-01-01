@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0xe69c70",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "Tried a shared counted pointer, cached height and pitch, two format switches and a call to the matching row converter."
+      ],
+      "still_differs": "At 115/664 the compiler saves some registers after allocation. That shifts both lookup tables even with the same format mapping.",
+      "suspected_cause": "The factory result lifetime and the point at which the two pitches become live may determine shrink wrapping around the allocation.",
+      "best_similarity": 17.32,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}
