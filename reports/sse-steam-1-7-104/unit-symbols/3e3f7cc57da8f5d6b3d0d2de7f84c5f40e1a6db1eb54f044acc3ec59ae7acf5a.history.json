@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/3e3f7cc57da8f5d6b3d0d2de7f84c5f40e1a6db1eb54f044acc3ec59ae7acf5a.json",
+  "versions": [
+    {
+      "sha256": "3e3f7cc57da8f5d6b3d0d2de7f84c5f40e1a6db1eb54f044acc3ec59ae7acf5a",
+      "base": null,
+      "added": [
+        "?RemoveReference230cc0@InventoryChanges_230cc0@@QEAA_NPEAVTESObjectREFR@@0_N@Z",
+        "?CreateRefHandle@TESObjectREFR@@QEAA?AUObjectRefHandle@@XZ",
+        "?GetReferenceHandle@ExtraDataList230cc0@@QEAA?AUObjectRefHandle@@XZ",
+        "?RemoveItem@InventoryChanges_230cc0@@QEAA?AUObjectRefHandle@@PEAVTESObjectREFR@@PEAVTESBoundObject@@HW4ITEM_REMOVE_REASON@@PEAVExtraDataList@@0PEBUNiPoint3@@4@Z"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,194 @@
+{
+  "build": {
+    "added_flags": [
+      "/showIncludes"
+    ],
+    "claim": "Build facts are self-reported by each compile host (tools/verifier/unit_build.py build record). tools/check.py verifies only that they are present and consistent with the runs and the translation unit.",
+    "cleared_environment": [
+      "CL",
+      "EXTERNAL_INCLUDE",
+      "INCLUDE",
+      "LIB",
+      "LIBPATH",
+      "_CL_"
+    ],
+    "hosts": {
+      "homelab-wine": {
+        "command_flags": [
+          "/nologo",
+          "/c",
+          "/O2",
+          "/MD",
+          "/GS-",
+          "/EHsc",
+          "/GR",
+          "/fp:precise",
+          "/Gy",
+          "/showIncludes"
+        ],
+        "object_sha256": "6ab766121add85657e8cfd58581b5fe692c93581d52c8fc32ab4e015523af6cf",
+        "opened_equals_closure": true,
+        "repository_files_opened": [
+          "reconstruction/unmapped/support/ActorEquipManager_6dd7b0.cpp",
+          "reconstruction/unmapped/support/ActorEquipManager_6dd7b0.h"
+        ]
+      }
+    }
+  },
+  "ci_confirmation": {
+    "base_sha": "ea58b9cf9b23cbdf7b0330720733541f035cbe07",
+    "build_id": "sse-steam-1-7-104",
+    "compiler_pins_sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf",
+    "conclusion": "success",
+    "event": "pull_request",
+    "first_host": {
+      "host_id": "homelab-wine",
+      "loader": "wine",
+      "machine": "homelab-podman",
+      "os": "linux"
+    },
+    "head_sha": "bfaa4693ff8bfd1cc3de9f2565412895ee02c202",
+    "host_id": "github-windows-native",
+    "job": "hash",
+    "kind": "pr-check-hash",
+    "layout_sha256": "77f4fd28c1fa6f1a7fc2644c545e3f453d0bb57b36971ed7969bf7175d44b4dd",
+    "loader": "native",
+    "machine": "github-hosted-windows",
+    "map_status": "pass",
+    "normalized_sha256": "1c7b0287437937efd674b77543265e2434b71d8faad36fa59db7c66e31bca04f",
+    "os": "windows",
+    "recipe_sha256": "923a7ef7ea6d9792a66669014f059f40af29e111b065f2ae6b0a6835d7f4e838",
+    "result": "hash-match",
+    "run_attempt": 1,
+    "run_id": 53162840097,
+    "rva": "0x6dd7b0",
+    "schema": 2,
+    "source_sha256": "9a7586b10780537762ab975efa797a43460d959c3ad28eb922b6f6e8a76420f1",
+    "status": "pass",
+    "symbols": [
+      "?EquipToSlot6dd7b0@ActorEquipManager@@QEAAXPEAVActor@@PEAVTESBoundObject@@PEAVBGSEquipSlot@@@Z"
+    ],
+    "target": {
+      "extraction": "linked-reference-inference",
+      "layout_sha256": "77f4fd28c1fa6f1a7fc2644c545e3f453d0bb57b36971ed7969bf7175d44b4dd",
+      "normalized_sha256": "1c7b0287437937efd674b77543265e2434b71d8faad36fa59db7c66e31bca04f",
+      "rva": 7198640,
+      "size": 318
+    },
+    "toolset": "MATCH",
+    "unit": "reconstruction/unmapped/support/ActorEquipManager_6dd7b0.cpp",
+    "workflow": ".github/workflows/pr-check.yml"
+  },
+  "drafter_model": "claude-opus-5-6",
+  "function_id": "sse-steam-1-7-104-0x6dd7b0",
+  "match_record_schema": 2,
+  "notes": [
+    "Second host: the pr-check hash job (target-hash commitments, no game bytes in CI); the first host's comparator report is verbatim."
+  ],
+  "recipe": {
+    "path": "reconstruction/recipes/msvc-19.16.27054-o2.json",
+    "sha256": "923a7ef7ea6d9792a66669014f059f40af29e111b065f2ae6b0a6835d7f4e838"
+  },
+  "reproduction": "Compile with the pinned recipe and compare with tools/verifier/attempt on a registered first host; the second host is the pr-check.yml hash job of the recorded run, which compiles the same source and checks the published target hashes.",
+  "runs": [
+    {
+      "compared_on": "homelab-wine",
+      "compiled_on": "homelab-wine",
+      "report": {
+        "acceptance": "not-evaluated",
+        "candidate": {
+          "code_section_sha256": "15561010b0fccef034f03bb038019cbded55dcb7227db3a324dd0f4ef36d9a6c",
+          "code_sections": 1,
+          "object_sha256": "6ab766121add85657e8cfd58581b5fe692c93581d52c8fc32ab4e015523af6cf"
+        },
+        "comparator": {
+          "source_sha256": "6bf71d89b21ea1da2659302269501becec45984942f017f52a1b71d339d08e46",
+          "version": "0.6.1-runtime"
+        },
+        "contract_version": 2,
+        "coverage": {
+          "aliases_declared": [],
+          "code_bytes_by_reference": 36,
+          "code_bytes_exact": 282,
+          "code_bytes_total": 318,
+          "eh": {
+            "bytes": 92,
+            "handlers": {},
+            "int_fields": 0,
+            "ref_fields": 12,
+            "structures": {},
+            "type_names_compared": 0
+          },
+          "funclet_bytes_by_reference": 0,
+          "funclet_bytes_exact": 0,
+          "funclet_bytes_total": 0,
+          "funclet_end_evidence": {},
+          "funclet_ranges": [],
+          "funclet_sections": 0,
+          "relocations_by_type": {
+            "REL32": 9
+          },
+          "self_rva_fields": 0,
+          "unwind": "covered",
+          "unwind_bytes_exact": 44,
+          "unwind_chained_entries": 4,
+          "unwind_entries": 5
+        },
+        "detail": "all contract v2 checks passed",
+        "function": {
+          "build_id": "sse-steam-1-7-104",
+          "rva": 7198640,
+          "size": 318,
+          "symbol": "?EquipToSlot6dd7b0@ActorEquipManager@@QEAAXPEAVActor@@PEAVTESBoundObject@@PEAVBGSEquipSlot@@@Z"
+        },
+        "reason": "all-checks-passed",
+        "recipe": {
+          "compiler_binary_sha256": "5d118b3d66dd574616ea5be3b74d20793a4f37a0fa067cf09c52388a8c492e7e",
+          "compiler_version": "19.16.27054 for x64 (toolset dir 14.16.27023, VS 2017 15.9.85 manifest)",
+          "flags": [
+            "/nologo",
+            "/c",
+            "/O2",
+            "/MD",
+            "/GS-",
+            "/EHsc",
+            "/GR",
+            "/fp:precise",
+            "/Gy"
+          ],
+          "recipe_sha256": "923a7ef7ea6d9792a66669014f059f40af29e111b065f2ae6b0a6835d7f4e838"
+        },
+        "report_schema": 1,
+        "result": "pass",
+        "source": {
+          "path": "reconstruction/unmapped/support/ActorEquipManager_6dd7b0.cpp",
+          "source_revision": "9a7586b10780537762ab975efa797a43460d959c3ad28eb922b6f6e8a76420f1"
+        },
+        "symbol_map_sha256": "7a1b572510c98c061dcc4217f51757ddd25adac09e32305c6936caf5a6e0acf7",
+        "target": {
+          "expected_image_sha256": "846efccf0c1374d71f892907f46549560f2fcb0a75cb87a3eed438baa0f1402f",
+          "image_sha256": "846efccf0c1374d71f892907f46549560f2fcb0a75cb87a3eed438baa0f1402f"
+        },
+        "task_id": "sse-steam-1-7-104-0x6dd7b0"
+      }
+    }
+  ],
+  "source": {
+    "compiled": "reconstruction/unmapped/support/ActorEquipManager_6dd7b0.cpp",
+    "digest": "9a7586b10780537762ab975efa797a43460d959c3ad28eb922b6f6e8a76420f1",
+    "digest_method": "tu-sha256-v2",
+    "translation_unit": [
+      "reconstruction/unmapped/support/ActorEquipManager_6dd7b0.cpp",
+      "reconstruction/unmapped/support/ActorEquipManager_6dd7b0.h"
+    ]
+  },
+  "submitter": "donereater",
+  "symbol_map": {
+    "path": "reports/sse-steam-1-7-104/unit-symbols/7a1b572510c98c061dcc4217f51757ddd25adac09e32305c6936caf5a6e0acf7.json",
+    "sha256": "7a1b572510c98c061dcc4217f51757ddd25adac09e32305c6936caf5a6e0acf7"
+  },
+  "toolchain_pin": {
+    "path": "tools/verifier/pinned.sha256",
+    "sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf"
+  }
+}

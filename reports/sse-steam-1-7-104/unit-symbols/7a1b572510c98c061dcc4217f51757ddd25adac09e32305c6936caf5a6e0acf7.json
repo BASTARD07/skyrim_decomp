@@ -1,0 +1,100 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "?EquipToSlot6dd7b0@ActorEquipManager@@QEAAXPEAVActor@@PEAVTESBoundObject@@PEAVBGSEquipSlot@@@Z": {
+      "rva": 7198640,
+      "size": 318
+    },
+    "?GetLeftHandEquip@BGSDefaultObjectManager@@SAPEAVBGSEquipSlot@@XZ": {
+      "rva": 3734064,
+      "size": null
+    },
+    "?GetRightHandEquip@BGSDefaultObjectManager@@SAPEAVBGSEquipSlot@@XZ": {
+      "rva": 3734080,
+      "size": null
+    },
+    "?EquipSpell@ActorEquipManager@@QEAAXPEAVActor@@PEAVSpellItem@@PEAVBGSEquipSlot@@@Z": {
+      "rva": 7193840,
+      "size": null
+    },
+    "?GetInventoryChanges@Actor@@QEAAPEAVInventoryChanges@@XZ": {
+      "rva": 2273984,
+      "size": null
+    },
+    "?FindEntry234260@InventoryChanges@@QEAAPEAVExtraDataList@@PEAVTESBoundObject@@PEAX_N@Z": {
+      "rva": 2310752,
+      "size": null
+    },
+    "?GetItemCount@InventoryChanges@@QEAAHPEAVTESBoundObject@@@Z": {
+      "rva": 2332096,
+      "size": null
+    },
+    "?EquipObject@ActorEquipManager@@QEAAXPEAVActor@@PEAVTESBoundObject@@PEAVExtraDataList@@IPEBVBGSEquipSlot@@_N444@Z": {
+      "rva": 7193360,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "?EquipToSlot6dd7b0@ActorEquipManager@@QEAAXPEAVActor@@PEAVTESBoundObject@@PEAVBGSEquipSlot@@@Z",
+        "rva": "0x6dd7b0",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?GetLeftHandEquip@BGSDefaultObjectManager@@SAPEAVBGSEquipSlot@@XZ",
+        "rva": "0x38fa30",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?GetRightHandEquip@BGSDefaultObjectManager@@SAPEAVBGSEquipSlot@@XZ",
+        "rva": "0x38fa40",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?EquipSpell@ActorEquipManager@@QEAAXPEAVActor@@PEAVSpellItem@@PEAVBGSEquipSlot@@@Z",
+        "rva": "0x6dc4f0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?GetInventoryChanges@Actor@@QEAAPEAVInventoryChanges@@XZ",
+        "rva": "0x22b2c0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?FindEntry234260@InventoryChanges@@QEAAPEAVExtraDataList@@PEAVTESBoundObject@@PEAX_N@Z",
+        "rva": "0x234260",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?GetItemCount@InventoryChanges@@QEAAHPEAVTESBoundObject@@@Z",
+        "rva": "0x2395c0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?EquipObject@ActorEquipManager@@QEAAXPEAVActor@@PEAVTESBoundObject@@PEAVExtraDataList@@IPEBVBGSEquipSlot@@_N444@Z",
+        "rva": "0x6dc310",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

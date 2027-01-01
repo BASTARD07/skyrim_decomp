@@ -1,0 +1,20 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/c9e0e3c5af9ae2ad3f68a71d793bed160bb81d99480bffd7c7097f0ae370192e.json",
+  "versions": [
+    {
+      "sha256": "c9e0e3c5af9ae2ad3f68a71d793bed160bb81d99480bffd7c7097f0ae370192e",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "__std_terminate",
+        "?SetSceneObject@bhkWorldObject1047f70@@QEAAXPEAVNiAVObject@@I@Z",
+        "?LockForWrite@bhkWorld@@QEAAXXZ",
+        "?removeProperty@hkpWorldObject10481e0@@QEAA?AUhkpPropertyValue@@I@Z",
+        "?UnlockForWrite@bhkWorld@@QEAAXXZ",
+        "?AddProperty@hkpWorldObject10481e0@@QEAAXIUhkpPropertyValue@@@Z",
+        "??1WorldLock@@QEAA@XZ"
+      ]
+    }
+  ]
+}
