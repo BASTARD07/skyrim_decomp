@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0xe3ac60",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "Constructed a paragraph cursor and an owning character run, using the current range's end to advance past a gap."
+      ],
+      "still_differs": "The range cursor is built in place but the paragraph search saves different registers and the temporary run's zero fields are stored separately.",
+      "suspected_cause": "The iterator constructor seems to have different initialization order. A named temporary and a direct assignment both retained the longer frame.",
+      "best_similarity": 47.53,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

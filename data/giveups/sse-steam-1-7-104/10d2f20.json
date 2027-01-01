@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x10d2f20",
+  "records": [
+    {
+      "category": "control-flow",
+      "tried": [
+        "Compared a sphere reference and a value, a collector with a default destructor, and both compiler generations."
+      ],
+      "still_differs": "The inverse rotation and sphere loop still schedule their vector operations and saved values differently.",
+      "suspected_cause": "The original may use a different division between vector methods and the collector constructor.",
+      "best_similarity": 41.67,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

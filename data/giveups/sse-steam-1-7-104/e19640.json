@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0xe19640",
+  "records": [
+    {
+      "category": "control-flow",
+      "tried": [
+        "Merged consecutive intervals into a counted string with shared formatters, distinct final emission and a cutoff for longer lists."
+      ],
+      "still_differs": "The frame matched with the buffer check enabled. The first interval still branched around the format calls and the previous end was kept as a base pointer.",
+      "suspected_cause": "Reusing one reference for both interval ends changes which value survives formatting. Sharing the run start assignment moved it past a reload.",
+      "best_similarity": 41.6,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

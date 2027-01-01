@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0xdea710",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "Combined the shared cached lookup with a lock, an owning handle and signed array construction from the unsigned counter count."
+      ],
+      "still_differs": "At 483 aligned bytes the first two fields still used separate zero stores, and the shared fixed-key lookup combined the upper bytes in another order.",
+      "suspected_cause": "Default construction of the capacity policy retained the size test. Initializing the whole array base changed the storage and register choices.",
+      "best_similarity": 72.74,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

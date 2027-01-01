@@ -89526,6 +89526,7 @@ integrated source (`docs/verification.md`, "Stale acceptances and delta reviews"
 | `unmapped/leaves/ArrayLeaf109e0f0` | `Function109e0f0` (GUESS) | `sse-steam-1-7-104` / `0x109e0f0` / 82 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x109e0f0.json` | matched | full | - |
 | `unmapped/support/Obj109e150` | `Function109e150` (GUESS) | `sse-steam-1-7-104` / `0x109e150` / 148 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x109e150.json` | matched | full | - |
 | `unmapped/leaves/ArrayLeaf109e1f0` | `Function109e1f0` (GUESS) | `sse-steam-1-7-104` / `0x109e1f0` / 82 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x109e1f0.json` | matched | full | - |
+| `unmapped/support/Obj109e250` | `Function109e250` (GUESS) | `sse-steam-1-7-104` / `0x109e250` / 909 | `msvc-19.16.27054-o2-root-includes` | `reports/sse-steam-1-7-104/0x109e250.json` | matched | full | - |
 | `skyrim/interface/Globals_109e5e0` | `Function109e5e0` (GUESS) | `sse-steam-1-7-104` / `0x109e5e0` / 52 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x109e5e0.json` | matched | full | - |
 | `skyrim/interface/Globals_109e620` | `Function109e620` (GUESS) | `sse-steam-1-7-104` / `0x109e620` / 52 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x109e620.json` | matched | full | - |
 | `unmapped/support/bhkRagdollTemplate_109e660` | `Function109e660` (GUESS) | `sse-steam-1-7-104` / `0x109e660` / 182 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x109e660.json` | matched | full | - |

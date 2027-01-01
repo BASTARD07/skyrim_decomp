@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x10d4ee0",
+  "records": [
+    {
+      "category": "control-flow",
+      "tried": [
+        "Compared indexed and cursor walks, a countdown for prefetching and a shared expansion shift."
+      ],
+      "still_differs": "The expansion loop spills different locals and handles the entity pointer differently across the bounds refresh.",
+      "suspected_cause": "The original loop may separate the pointer passed for refresh from the bounds source.",
+      "best_similarity": 47.44,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

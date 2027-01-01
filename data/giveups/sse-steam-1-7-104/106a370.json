@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x106a370",
+  "records": [
+    {
+      "category": "control-flow",
+      "tried": [
+        "Compared scalar vertices with packed vector storage and changed each ring loop to a countdown."
+      ],
+      "still_differs": "Ring traversal still compares a byte index and carries fewer counters across the two loops.",
+      "suspected_cause": "The paired coordinate tables may have used distinct iterator and count types.",
+      "best_similarity": 64.64,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

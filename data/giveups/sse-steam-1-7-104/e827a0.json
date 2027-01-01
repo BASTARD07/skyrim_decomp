@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0xe827a0",
+  "records": [
+    {
+      "category": "eh-frame",
+      "tried": [
+        "Appended arc vertices by reference through the shared page allocator, using double trigonometry and a 32-bit segment count."
+      ],
+      "still_differs": "At equal length the path and loop counter used opposite registers. The save locations left the unwind coverage unmatched.",
+      "suspected_cause": "Passing points instead of two floats got both endpoints inlined. The lifetime of the loop counter still competes with the path reference.",
+      "best_similarity": 79.59,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

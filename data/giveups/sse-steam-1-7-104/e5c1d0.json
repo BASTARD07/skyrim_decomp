@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0xe5c1d0",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "Used shared reference counts and arrays with nested lookup flags, copy-on-miss and a keyed accumulation loop."
+      ],
+      "still_differs": "At 652 bytes the owner stayed in a register across the append. The source and destination entry bases used opposite registers.",
+      "suspected_cause": "Keeping the entry by reference changed the append path. The row lookup and the two array helper lifetimes may still be coupled differently.",
+      "best_similarity": 48.85,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}
