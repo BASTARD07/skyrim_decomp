@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x11415d0",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "Tried a shared edge walk, inlined boundary repair, both a copy and reference for the start and an explicit open fan traversal."
+      ],
+      "still_differs": "The best alignment was 555 of 1330 bytes. The local edge copies and one-time initialization of the boundary edge used different storage.",
+      "suspected_cause": "The mesh may use another edge constructor when restarting the fan. Inlining the boundary lookup affected both face repairs.",
+      "best_similarity": 41.73,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

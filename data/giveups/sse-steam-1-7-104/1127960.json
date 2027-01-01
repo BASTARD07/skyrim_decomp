@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x1127960",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "Separated the four queue operations, copied graph pointers individually and cached the shared result buffer."
+      ],
+      "still_differs": "Task initialization, local filter placement and a few address calculations still differ.",
+      "suspected_cause": "The job and filter constructors appear to initialize their base and derived fields in distinct stages.",
+      "best_similarity": 88.82,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

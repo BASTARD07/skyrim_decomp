@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x112a430",
+  "records": [
+    {
+      "category": "control-flow",
+      "tried": [
+        "Compared packed 20-byte intervals and a nested split decision with a bitwise side classification."
+      ],
+      "still_differs": "The pending-range rotation and clipping calls use different pointer registers and branch order.",
+      "suspected_cause": "The original partition likely stored its front and back cursors in a dedicated range object.",
+      "best_similarity": 32.66,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

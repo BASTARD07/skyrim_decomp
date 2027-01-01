@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x110cd80",
+  "records": [
+    {
+      "category": "control-flow",
+      "tried": [
+        "Used inline index storage and shared triangle tests, compared append helpers, branch structure and cached triangle indices."
+      ],
+      "still_differs": "The point and loop counters occupy different registers and the coincidence flag reloads differ.",
+      "suspected_cause": "Cached indices improved the inner loop but the original reference lifetimes around the query remain unclear.",
+      "best_similarity": 73.33,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

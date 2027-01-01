@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x1111540",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "Compared sentinel keys with whole sentinel boxes and a scoped scratch allocator on the sorted sweep."
+      ],
+      "still_differs": "The scratch buffer, padded sorting range and squared-distance test use different temporaries.",
+      "suspected_cause": "The packing helper and array lifetime likely affect register usage, and sentinel payload initialization is uncertain.",
+      "best_similarity": 39.95,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}
