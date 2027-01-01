@@ -26,6 +26,7 @@ void bhkConstraintChain::CopyMembers(bhkConstraint* a_clone, NiCloningProcess& a
     for (std::int32_t i = 0; i < owners._size; ++i) {
         NiObject* clone;
         if (!a_cloning.cloneMap.table.GetValue(owners._data[i], clone)) {
+            // NOTE: original does not check for a body without an owner.
             clone = owners._data[i]->CreateClone(a_cloning);
         }
         hkpEntity* body = static_cast<hkpEntity*>(static_cast<bhkRefObject*>(clone)->referencedObject);

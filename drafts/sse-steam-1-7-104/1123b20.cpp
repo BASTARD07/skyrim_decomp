@@ -1,3 +1,4 @@
+// Near miss: 88.3% | other
 // Source exposure: mixed (the pinned image listing; through the header, the sources named there).
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
@@ -6,7 +7,7 @@
 // CI hash: 0x1123b20 ?CollectRandomInnerPoints@@YA_NAEBVSampledMesh@@HAEAU?$ContainerArray@UhkVector4@@UhkContainerHeapAllocator@@_K@@AEAVhkPseudoRandomGenerator@@@Z
 // kMissesPerPoint, bounds, lowest, extent, maxMisses, numMisses, point, closest, isInside: GUESS(low)
 // Adapted bodies: none
-#include "FreeFunction_1123b20.h"
+#include "include/1123b20/FreeFunction_1123b20.h"
 
 namespace
 {
@@ -25,7 +26,7 @@ bool CollectRandomInnerPoints(const SampledMesh& a_mesh, std::int32_t a_numPoint
     std::int32_t       numMisses = 0;
     while (a_numPoints != 0) {
         // A random place in the box.
-        hkVector4 point = g_zeroVector19ba670;
+        hkVector4 point;
         point.quad[0] = a_generator.NextFraction();
         point.quad[1] = a_generator.NextFraction();
         point.quad[2] = a_generator.NextFraction();

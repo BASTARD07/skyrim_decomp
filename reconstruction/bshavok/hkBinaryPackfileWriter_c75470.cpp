@@ -17,7 +17,7 @@ hkResult hkBinaryPackfileWriter::Save(hkStreamWriter* a_stream, const PackfileOp
 
     SaveContext       context(a_options);
     hkSubStreamWriter fromHere(a_stream);
-    hkStreamWriter&   stream = fromHere;
+    hkStreamWriter&   stream = fromHere;  // used as any other stream from here on, also by the context
     context.m_stream = &stream;
 
     fillSectionTags(context);

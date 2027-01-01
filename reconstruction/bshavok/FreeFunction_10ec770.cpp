@@ -15,6 +15,7 @@ namespace
 }
 
 // Builds the code for the shapes of a container. With a_chunks, the chunks of the code go to the front of that list.
+// The container itself is not used; the mediator hands out its shapes.
 hkpMoppCode* BuildMoppCode(hkpMoppMediator* a_mediator, const hkpShapeContainer*, const MoppSettings10ec770& a_settings, ChunkArray10ec770* a_chunks)
 {
     MoppBuilder10ec770 builder(0);

@@ -4,7 +4,6 @@
 // SampledMesh, Bounds, min, max, GetBounds, GetClosestPoint, a_point, a_closest, a_isInside: GUESS(low) STANDIN; GetBounds and GetClosestPoint as in the merged HullBuilder_11401a0.h and hkgpMeshView_1143300.h
 // hkPseudoRandomGenerator, unk00, current, kMultiplier, kIncrement: GUESS(low) STANDIN; as in the merged BSEventEveryNEventsModifier_bb72f0.h
 // NextFraction, kPerNumber: GUESS(low)
-// g_zeroVector19ba670: GUESS(low); data at 0x19ba670
 // CollectRandomInnerPoints, a_mesh, a_numPoints, a_points, a_generator: GUESS(low); named after what the function does
 // hkVector4, ContainerArray: from the included headers, labelled there
 #pragma once
@@ -13,10 +12,8 @@
 #include <cstdint>
 #include <intrin.h>
 
-#include "ContainerArray.h"
-#include "hkVector4.h"
-
-extern const hkVector4 g_zeroVector19ba670;  // data at 0x19ba670, four zeros
+#include "../../../../reconstruction/bshavok/ContainerArray.h"
+#include "../../../../reconstruction/bshavok/hkVector4.h"
 
 // Draws numbers from a sequence that only depends on where it starts. Declared again: the merged
 // BSEventEveryNEventsModifier_bb72f0.h brings another hkVector4 and hkArray with the behavior classes.
@@ -53,7 +50,7 @@ public:
     // The smallest box around all corners.
     Bounds GetBounds() const;  // callee at 0x11401a0
 
-    // The nearest point of the surface and its distance; also notes whether the given point lies inside.
+    // The nearest point of the surface; guess: answers the squared distance to it. Also notes whether the given point lies inside.
     float GetClosestPoint(const hkVector4& a_point, hkVector4& a_closest, bool* a_isInside) const;  // callee at 0x1143300
 };
 
