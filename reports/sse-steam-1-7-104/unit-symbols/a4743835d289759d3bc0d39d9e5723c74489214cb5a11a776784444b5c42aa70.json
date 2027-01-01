@@ -1,0 +1,67 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "?EndFont@FontCompactor@GFx@Scaleform@@QEAAXXZ": {
+      "rva": 15195584,
+      "size": 1081
+    },
+    "?AllocatePage@?$ArrayPagedPOD@E$0M@$0BAA@@Scaleform@@AEAAX_K@Z": {
+      "rva": 15208816,
+      "size": null
+    },
+    "?KerningPairLess@GFx@Scaleform@@YA_NAEBUKerningPairType@FontCompactor@12@0@Z": {
+      "rva": 15209552,
+      "size": null
+    },
+    "??$QuickSortSliced@V?$ArrayPagedPOD@UKerningPairType@FontCompactor@GFx@Scaleform@@$05$0EA@@Scaleform@@P6A_NAEBUKerningPairType@FontCompactor@GFx@2@0@Z@Alg@Scaleform@@YAXAEAV?$ArrayPagedPOD@UKerningPairType@FontCompactor@GFx@Scaleform@@$05$0EA@@1@_K1P6A_NAEBUKerningPairType@FontCompactor@GFx@1@2@Z@Z": {
+      "rva": 15190272,
+      "size": null
+    },
+    "?WriteUInt30@?$PathDataEncoder@V?$ArrayPagedPOD@E$0M@$0BAA@@Scaleform@@@GFx@Scaleform@@QEAAII@Z": {
+      "rva": 15207472,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "?EndFont@FontCompactor@GFx@Scaleform@@QEAAXXZ",
+        "rva": "0xe7ddc0",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?AllocatePage@?$ArrayPagedPOD@E$0M@$0BAA@@Scaleform@@AEAAX_K@Z",
+        "rva": "0xe81170",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?KerningPairLess@GFx@Scaleform@@YA_NAEBUKerningPairType@FontCompactor@12@0@Z",
+        "rva": "0xe81450",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??$QuickSortSliced@V?$ArrayPagedPOD@UKerningPairType@FontCompactor@GFx@Scaleform@@$05$0EA@@Scaleform@@P6A_NAEBUKerningPairType@FontCompactor@GFx@2@0@Z@Alg@Scaleform@@YAXAEAV?$ArrayPagedPOD@UKerningPairType@FontCompactor@GFx@Scaleform@@$05$0EA@@1@_K1P6A_NAEBUKerningPairType@FontCompactor@GFx@1@2@Z@Z",
+        "rva": "0xe7c900",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?WriteUInt30@?$PathDataEncoder@V?$ArrayPagedPOD@E$0M@$0BAA@@Scaleform@@@GFx@Scaleform@@QEAAII@Z",
+        "rva": "0xe80c30",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

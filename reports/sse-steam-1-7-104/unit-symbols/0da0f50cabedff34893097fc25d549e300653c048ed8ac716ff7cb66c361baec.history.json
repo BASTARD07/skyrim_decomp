@@ -1,0 +1,13 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/0da0f50cabedff34893097fc25d549e300653c048ed8ac716ff7cb66c361baec.json",
+  "versions": [
+    {
+      "sha256": "0da0f50cabedff34893097fc25d549e300653c048ed8ac716ff7cb66c361baec",
+      "base": null,
+      "added": [
+        "?UnlinkTree_ce04e0@@YAXPEAUFreeSpan_ce0040@@@Z"
+      ]
+    }
+  ]
+}
