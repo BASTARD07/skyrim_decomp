@@ -16,7 +16,7 @@ void BSNavmesh::FlipTriangle(std::uint16_t a_triangle)
     triangle.vertices[1] = triangle.vertices[0];
     triangle.vertices[0] = secondVertex;
 
-    std::uint32_t flags = triangle.triangleFlags;
+    std::uint32_t flags = triangle.flags;
     const bool firstLinked = HasEdgeLink(flags, 0);
     const bool secondLinked = HasEdgeLink(flags, 1);
     const std::uint16_t firstNeighbour = triangle.triangles[0];
@@ -26,7 +26,7 @@ void BSNavmesh::FlipTriangle(std::uint16_t a_triangle)
     triangle.triangles[1] = firstNeighbour;
     flags = WithEdgeLink(flags, 0, secondLinked);
     triangle.triangles[0] = secondNeighbour;
-    triangle.triangleFlags = flags;
+    triangle.flags = flags;
 
     // Both edges now run the other way, so the left and right sides of their cover trade places too.
     if ((flags & kCoverMask) > 0) {

@@ -26,18 +26,20 @@
           "/Gy",
           "/showIncludes"
         ],
-        "object_sha256": "a3263a32e902c0374223093dffb481ee52f41991f2eec4da79723a65e6a8bb5c",
+        "object_sha256": "ef613c49bd54f8a22c5f9f43eb685808148454a30ce656fbcad5566ce7f09eb7",
         "opened_equals_closure": true,
         "repository_files_opened": [
+          "reconstruction/thirdparty/scaleform/GFxEditTextCharacter_d90520.h",
           "reconstruction/thirdparty/scaleform/GFxEditTextCharacter_d98d40.cpp",
           "reconstruction/thirdparty/scaleform/GFxEditTextCharacter_d98d40.h",
-          "reconstruction/thirdparty/scaleform/GFxMovieRoot_d4b680.h"
+          "reconstruction/thirdparty/scaleform/GFxMovieRoot_d4b680.h",
+          "reconstruction/thirdparty/scaleform/GRefCountNTSImpl.h"
         ]
       }
     }
   },
   "ci_confirmation": {
-    "base_sha": "2bcdbc8d248641ad63d7425bfc33ddc319767a0d",
+    "base_sha": "decf8e16b1114745f1f52a5431e411ddfbe1e08e",
     "build_id": "sse-steam-1-7-104",
     "compiler_pins_sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf",
     "conclusion": "success",
@@ -48,7 +50,7 @@
       "machine": "homelab-podman",
       "os": "linux"
     },
-    "head_sha": "c38ac373e590ef7fe75b45344a9f921aac3f3c5f",
+    "head_sha": "a927a81b732c5593c900f2ec60a912644433b485",
     "host_id": "github-windows-native",
     "job": "hash",
     "kind": "pr-check-hash",
@@ -61,10 +63,10 @@
     "recipe_sha256": "923a7ef7ea6d9792a66669014f059f40af29e111b065f2ae6b0a6835d7f4e838",
     "result": "hash-match",
     "run_attempt": 1,
-    "run_id": 53014870619,
+    "run_id": 53049204390,
     "rva": "0xd98d40",
     "schema": 2,
-    "source_sha256": "74eb9cabbc3a1403900e9ad6272fe808073c473d6ffc759d77632dc52115f62e",
+    "source_sha256": "d1944c52f6000f1ed69c86e6b71051533ed0aa40519472d6c7f5abac4bd022b8",
     "status": "pass",
     "symbols": [
       "?Functiond98d40@GFxEditTextCharacter@@QEAAXXZ"
@@ -80,9 +82,16 @@
     "unit": "reconstruction/thirdparty/scaleform/GFxEditTextCharacter_d98d40.cpp",
     "workflow": ".github/workflows/pr-check.yml"
   },
-  "drafter_model": "claude-opus-5-5",
   "function_id": "sse-steam-1-7-104-0xd98d40",
   "match_record_schema": 2,
+  "matchers": [
+    {
+      "handle": "awarebayes"
+    },
+    {
+      "handle": "alphatech-development"
+    }
+  ],
   "notes": [
     "Second host: the pr-check hash job (target-hash commitments, no game bytes in CI); the first host's comparator report is verbatim."
   ],
@@ -98,9 +107,9 @@
       "report": {
         "acceptance": "not-evaluated",
         "candidate": {
-          "code_section_sha256": "fa97299d23151c368ef18d129228f3c219debc6459cb59c713944420605c4733",
+          "code_section_sha256": "3713bbba2e3ad27c664eefdc3c0bcddfd2408dbbad84f0692fecd6564c17660f",
           "code_sections": 1,
-          "object_sha256": "a3263a32e902c0374223093dffb481ee52f41991f2eec4da79723a65e6a8bb5c"
+          "object_sha256": "ef613c49bd54f8a22c5f9f43eb685808148454a30ce656fbcad5566ce7f09eb7"
         },
         "comparator": {
           "source_sha256": "6bf71d89b21ea1da2659302269501becec45984942f017f52a1b71d339d08e46",
@@ -163,9 +172,9 @@
         "result": "pass",
         "source": {
           "path": "reconstruction/thirdparty/scaleform/GFxEditTextCharacter_d98d40.cpp",
-          "source_revision": "74eb9cabbc3a1403900e9ad6272fe808073c473d6ffc759d77632dc52115f62e"
+          "source_revision": "d1944c52f6000f1ed69c86e6b71051533ed0aa40519472d6c7f5abac4bd022b8"
         },
-        "symbol_map_sha256": "7e291eb8cb2858341f000f6ed75510b397c48982078e3ba466f69a6133f29383",
+        "symbol_map_sha256": "d6409a19b129339fbb73a262009c7660a263b10422d08ec4ecf7eb3a04d66290",
         "target": {
           "expected_image_sha256": "846efccf0c1374d71f892907f46549560f2fcb0a75cb87a3eed438baa0f1402f",
           "image_sha256": "846efccf0c1374d71f892907f46549560f2fcb0a75cb87a3eed438baa0f1402f"
@@ -176,18 +185,20 @@
   ],
   "source": {
     "compiled": "reconstruction/thirdparty/scaleform/GFxEditTextCharacter_d98d40.cpp",
-    "digest": "74eb9cabbc3a1403900e9ad6272fe808073c473d6ffc759d77632dc52115f62e",
+    "digest": "d1944c52f6000f1ed69c86e6b71051533ed0aa40519472d6c7f5abac4bd022b8",
     "digest_method": "tu-sha256-v2",
     "translation_unit": [
+      "reconstruction/thirdparty/scaleform/GFxEditTextCharacter_d90520.h",
       "reconstruction/thirdparty/scaleform/GFxEditTextCharacter_d98d40.cpp",
       "reconstruction/thirdparty/scaleform/GFxEditTextCharacter_d98d40.h",
-      "reconstruction/thirdparty/scaleform/GFxMovieRoot_d4b680.h"
+      "reconstruction/thirdparty/scaleform/GFxMovieRoot_d4b680.h",
+      "reconstruction/thirdparty/scaleform/GRefCountNTSImpl.h"
     ]
   },
-  "submitter": "alphatech-development",
+  "submitter": "awarebayes",
   "symbol_map": {
-    "path": "reports/sse-steam-1-7-104/unit-symbols/7e291eb8cb2858341f000f6ed75510b397c48982078e3ba466f69a6133f29383.json",
-    "sha256": "7e291eb8cb2858341f000f6ed75510b397c48982078e3ba466f69a6133f29383"
+    "path": "reports/sse-steam-1-7-104/unit-symbols/d6409a19b129339fbb73a262009c7660a263b10422d08ec4ecf7eb3a04d66290.json",
+    "sha256": "d6409a19b129339fbb73a262009c7660a263b10422d08ec4ecf7eb3a04d66290"
   },
   "toolchain_pin": {
     "path": "tools/verifier/pinned.sha256",

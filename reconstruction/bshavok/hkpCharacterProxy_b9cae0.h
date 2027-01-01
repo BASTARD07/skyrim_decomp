@@ -1,4 +1,4 @@
-// Source exposure: mixed (the pinned image listing and its run-time type information; CommonLibSSE-NG declarations; through hkbNode_b06940.h, CommonLibSSE-NG declarations and CrashLogger PDB names; a location in the FO3 sibling, reported by the origin check and not opened).
+// Source exposure: mixed (the pinned image listing and its run-time type information; CommonLibSSE-NG declarations; through bshavok/hkbNode_b06940.h, CommonLibSSE-NG declarations and CrashLogger PDB names; a location in the FO3 sibling, reported by the origin check and not opened).
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // hkpEntityListener, hkpPhantomListener, hkpCharacterProxy: EXE_RTTI
@@ -6,22 +6,13 @@
 // Functionb9cef0, unk60, unk88: GUESS(low); offsets and sizes are from the listing
 #pragma once
 
+#include "hkpEntityListener.h"
+#include "hkpPhantomListener.h"
+
 #include <cstddef>
 #include <cstdint>
 
 #include "hkbNode_b06940.h"
-
-class hkpEntityListener
-{
-public:
-    virtual ~hkpEntityListener();
-};
-
-class hkpPhantomListener
-{
-public:
-    virtual ~hkpPhantomListener();
-};
 
 class hkpCharacterProxy : public hkReferencedObject, public hkpEntityListener, public hkpPhantomListener
 {

@@ -1,0 +1,17 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/5b8e787f274e95151b40f2e55ade5dbab4a29c2a008e69e802853b695dd107d9.json",
+  "versions": [
+    {
+      "sha256": "5b8e787f274e95151b40f2e55ade5dbab4a29c2a008e69e802853b695dd107d9",
+      "base": null,
+      "added": [
+        "?CheckForcedConstraints@@YA?AUhkBool@@AEBUSolverSetup@@AEBU?$hkArray@UConstraintToCheck@@@@AEBUQualityTable@@PEAU?$hkArray@UConstraintViolation@@@@@Z",
+        "?ComputeConstraintVelocities@@YAHPEBUhkpSolverInfo@@PEBUConstraintSchema@@PEBUSolverAccumulator@@HPEAM@Z",
+        "?FindLargestViolation@@YAHMAEBUConstraintToCheck@@PEBMHAEBUQualityTable@@@Z",
+        "?g_containerHeapAllocator@@3VhkMemoryAllocator@@A",
+        "?ReserveOneMore@@YAXAEAVhkMemoryAllocator@@PEAXH@Z"
+      ]
+    }
+  ]
+}

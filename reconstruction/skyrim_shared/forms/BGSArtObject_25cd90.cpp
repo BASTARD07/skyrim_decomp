@@ -5,11 +5,12 @@
 // 0x25cd90 BGSArtObject::BGSArtObject
 // CI hash: 0x25cd90 ??0BGSArtObject@@QEAA@XZ
 // Adapted bodies: none.
+// FormType, FormType::ArtObject: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through skyrim_shared/forms/TESForm_2636c0.h
 #include "BGSArtObject_25cd90.h"
 
 // Sets a new object to its starting values.
 BGSArtObject::BGSArtObject()
 {
-    formType = 0x7D;
+    formType = FormType::ArtObject;
     data_raw = 0;
 }

@@ -1,4 +1,4 @@
-// Source exposure: mixed (community declarations; the image's run-time type information; sibling sources; CrashLogger PDB names; the pinned image listing).
+// Source exposure: mixed (community declarations; the image's run-time type information; sibling sources; CrashLogger PDB names; the pinned image listing; community declarations, image RTTI and CrashLogger size through skyrim/ai/IPackageData.h).
 // Code origin: the compared body adapted from the cited sibling, with offsets, sizes and calls corrected to the pinned image listing
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140720000_1_o2.cpp:201
@@ -16,6 +16,10 @@
 // MemoryManager: from bscore/MemoryManager.h, labelled there
 #pragma once
 
+#include "IPackageData.h"
+
+#include "TESPackageData_7bbaf0.h"
+
 #include <cstddef>
 #include <cstdint>
 
@@ -30,13 +34,6 @@ class TESPackage;
 extern const BSFixedString g_floatTypeName;     // 0x31e9198
 extern const BSFixedString g_boolTypeName;      // 0x31e91a0
 extern const BSFixedString g_locationTypeName;  // 0x31e91b0
-
-// One value of a package. Partial view: only the destructor; the templates between it and the value classes are left out.
-class IPackageData
-{
-public:
-    virtual ~IPackageData();  // 00
-};
 
 // Partial view: the image has the class template BGSPackageDataSaveableTemplate between this class and its base; it is left out.
 class BGSPackageDataFloat : public IPackageData
@@ -118,13 +115,6 @@ public:
     std::uint8_t   nextUID;   // 12
 };
 static_assert(sizeof(BGSPackageDataList) == 0x18, "BGSPackageDataList size");
-
-// Partial view: only the destructor.
-class TESPackageData
-{
-public:
-    virtual ~TESPackageData();  // 00
-};
 
 class TESCustomPackageData : public TESPackageData
 {

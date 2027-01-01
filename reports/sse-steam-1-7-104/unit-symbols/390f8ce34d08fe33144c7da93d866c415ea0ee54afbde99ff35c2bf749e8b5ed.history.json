@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/390f8ce34d08fe33144c7da93d866c415ea0ee54afbde99ff35c2bf749e8b5ed.json",
+  "versions": [
+    {
+      "sha256": "390f8ce34d08fe33144c7da93d866c415ea0ee54afbde99ff35c2bf749e8b5ed",
+      "base": null,
+      "added": [
+        "__imp_ShowCursor",
+        "__CxxFrameHandler3",
+        "?SetCursorPos@MenuCursor@@QEAAXMM@Z",
+        "?g_memoryContext_tls_0x768@@3IA",
+        "?g_mouseMessageSource3210e30@@3PEAVMouseMessageSource3210e30@@EA",
+        "?Function1172c40@MouseMessageSource3210e30@@QEAAPEAXIIMMMI@Z",
+        "?Function116eca0@@YAXAEBVBSFixedString@@PEAX@Z",
+        "??1AutoMemContext@@QEAA@XZ",
+        "?liveInstance@?$BSTSingletonSDM@VInterfaceStrings@@UBSTSingletonSDMOpStaticBuffer@@@@2PEAVInterfaceStrings@@EA"
+      ]
+    }
+  ]
+}

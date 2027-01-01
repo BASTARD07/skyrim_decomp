@@ -1,4 +1,4 @@
-// Source exposure: mixed (community declarations; the executable's run-time type information; sibling sources; CrashLogger PDB names; the pinned image listing).
+// Source exposure: mixed (community declarations; the executable's run-time type information; sibling sources; CrashLogger PDB names; the 2013 Skyrim symbol map; the pinned image listing).
 // Code origin: shared declarations of the units that include this file; names as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // The base class lists of this file are those of the executable's run-time type information, except where a comment says partial view.
@@ -64,12 +64,17 @@ public:
     virtual void UpdateImpl(float a_delta) = 0;   // AB
     virtual bool ProcessImpacts();                // AC, callee at 0x7fa910
 
+    // Kill: SYMBOLS(tesv-2013-map)
+    // livingTime: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+    void Kill();
     void Init3D();            // 0x7f9e80
     void SpawnMuzzleFlash();  // callee at 0x802230
     void RemoveImpacts();     // compared: 0x6d1e90
 
     BSSimpleList<ImpactData*> impacts;        // 0A0
-    std::uint8_t              unk0B0[0x120];  // 0B0
+    std::uint8_t              unk0B0[0xEC];
+    float                     livingTime;
+    std::uint8_t              unk1A0[0x30];
     float                     scale;          // 1D0
     std::uint32_t             flags;          // 1D4
     std::uint64_t             unk1D8;         // 1D8

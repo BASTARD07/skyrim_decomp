@@ -7,8 +7,10 @@
 // hkStepInfo, startTime, endTime, deltaTime, invDeltaTime: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // unk10, unk14, a_world, a_stepInfo: GUESS(low)
 // g_timerList19f6380, g_timerName19f6398: GUESS(low); strings in the image, named by address
-// hkpWorld, hkReferencedObject, hkTimerBeginList, hkTimerEndList: from hkpWorld_b5a190.h, labelled there
+// hkpWorld, hkReferencedObject, hkTimerBeginList, hkTimerEndList: from bshavok/hkpWorld_b5a190.h, labelled there
 #pragma once
+
+#include "hkStepInfo.h"
 
 #include <cstddef>
 #include <cstdint>
@@ -17,16 +19,6 @@
 
 extern const char g_timerList19f6380[];
 extern const char g_timerName19f6398[];
-
-class hkStepInfo
-{
-public:
-    float startTime;     // 00
-    float endTime;       // 04
-    float deltaTime;     // 08
-    float invDeltaTime;  // 0C
-};
-static_assert(sizeof(hkStepInfo) == 0x10, "hkStepInfo size");
 
 // Keeps a physics world in order between steps.
 class hkpDefaultWorldMaintenanceMgr : public hkReferencedObject

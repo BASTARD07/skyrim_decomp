@@ -1,0 +1,20 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/cb860cc532ec4962010dedca9a23cbfc48b204971e0fe189150634247e1e3c82.json",
+  "versions": [
+    {
+      "sha256": "cb860cc532ec4962010dedca9a23cbfc48b204971e0fe189150634247e1e3c82",
+      "base": null,
+      "added": [
+        "__imp_strcpy_s",
+        "__imp_strcat_s",
+        "?SaveHavokWorld1a4b80@TES@@QEAAXPEBD@Z",
+        "?GetbhkWorld@TESObjectCELL@@QEBAPEAVbhkWorld@@XZ",
+        "?g_havokFileSuffix17f40f4@@3QBDB",
+        "?Function104dea0@bhkWorld@@QEAAXPEBD@Z",
+        "?gTES@@3PEAVTES@@EA",
+        "?gExteriorbhkWorld@@3PEAPEAVbhkWorld@@EA"
+      ]
+    }
+  ]
+}

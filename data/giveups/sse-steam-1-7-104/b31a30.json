@@ -17,6 +17,20 @@
       "best_code": {
         "kind": "none"
       }
+    },
+    {
+      "category": "register-schedule",
+      "tried": [
+        "5 forms with the merged local array, a class that sets its members first and a fill loop"
+      ],
+      "still_differs": "the time of the header stores, a worse form than the earlier record",
+      "suspected_cause": "not known",
+      "model": "claude-code",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
     }
   ]
 }

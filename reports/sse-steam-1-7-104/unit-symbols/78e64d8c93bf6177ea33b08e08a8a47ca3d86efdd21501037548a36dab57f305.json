@@ -1,0 +1,56 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "?Function7fe510@Projectile@@QEAAXPEAVNiAVObject@@@Z": {
+      "rva": 8381712,
+      "size": 69
+    },
+    "?RunCollisionCommandE@@YA_NPEAVNiAVObject@@_N11@Z": {
+      "rva": 17092896,
+      "size": null
+    },
+    "?SetMotionType@NiAVObject@@QEAA_NI_N00@Z": {
+      "rva": 17091472,
+      "size": null
+    },
+    "?Function1047f70@bhkSimpleShapePhantom@@QEAAXPEAVNiAVObject@@_N@Z": {
+      "rva": 17071984,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "?Function7fe510@Projectile@@QEAAXPEAVNiAVObject@@@Z",
+        "rva": "0x7fe510",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?RunCollisionCommandE@@YA_NPEAVNiAVObject@@_N11@Z",
+        "rva": "0x104d120",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?SetMotionType@NiAVObject@@QEAA_NI_N00@Z",
+        "rva": "0x104cb90",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Function1047f70@bhkSimpleShapePhantom@@QEAAXPEAVNiAVObject@@_N@Z",
+        "rva": "0x1047f70",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

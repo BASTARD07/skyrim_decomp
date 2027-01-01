@@ -6,7 +6,7 @@
 // SCRIPT_PARAMETER, ScriptData, ScriptLocals: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the parameter types of SCRIPT_FUNCTION::Execute_t (RE/S/SCRIPT_FUNCTION.h)
 // a_paramInfo, a_scriptData, a_thisObj, a_containingObj, a_scriptObj, a_locals, a_opcodeOffsetPtr: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the parameter names of Script::ParseParameters there
 // a_result: GUESS(low); named after the parameter of CommonLibSSE-NG's SCRIPT_FUNCTION::Execute_t
-// Script, Script::ParseParameters: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) OBSERVED; called as in the merged unit bsscript/Script_351170.h, with the script-data pointer CommonLibSSE-NG declares
+// Script, Script::ParseParameters: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) OBSERVED; the script-data pointer follows CommonLibSSE-NG
 // OBJ_REFR: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through skyrim_shared/refs/OBJ_REFR_2e1810.h
 // TESForm, TESBoundObject, TESObjectREFR: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); only the members the compared code uses are declared
 // TESForm::formType, TESObjectREFR::data, OBJ_REFR::objectReference: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); formType at 0x1A (RE/T/TESForm.h), data at 0x40 with objectReference first (RE/T/TESObjectREFR.h)
@@ -17,16 +17,14 @@
 // ConsoleLog, ConsoleLog::Function90f1b0: from skyrim/interface/ConsoleLog_90f1b0.h, labelled there
 #pragma once
 
+#include "GameFunctions_36abf0.h"
+
 #include <cstddef>
 #include <cstdint>
 #include <cstring>
 
 #include "../skyrim/interface/ConsoleLog_90f1b0.h"
 #include "../skyrim_shared/refs/OBJ_REFR_2e1810.h"
-
-struct SCRIPT_PARAMETER;
-class ScriptData;
-class ScriptLocals;
 
 struct FormTypeEntry
 {
@@ -65,19 +63,3 @@ static_assert(offsetof(TESObjectREFR, data) == 0x40, "TESObjectREFR::data offset
 extern __declspec(thread) bool Script_tls_0x600;
 extern ConsoleLog*                g_31dfb70;
 extern const char                g_format183e2c0[];
-
-class Script
-{
-public:
-    static bool ParseParameters(const SCRIPT_PARAMETER* a_paramInfo, ScriptData* a_scriptData, std::uint32_t& a_opcodeOffsetPtr,
-                                TESObjectREFR* a_thisObj, TESObjectREFR* a_containingObj, Script* a_scriptObj,
-                                ScriptLocals* a_locals, ...);  // compared callee: 0x344ca0
-};
-
-class GameFunctions
-{
-public:
-    static bool GetIsFormType(const SCRIPT_PARAMETER* a_paramInfo, ScriptData* a_scriptData, TESObjectREFR* a_thisObj,
-                              TESObjectREFR* a_containingObj, Script* a_scriptObj, ScriptLocals* a_locals,
-                              double& a_result, std::uint32_t& a_opcodeOffsetPtr);
-};

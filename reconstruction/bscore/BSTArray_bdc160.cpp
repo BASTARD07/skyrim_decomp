@@ -6,5 +6,9 @@
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-noeh.json
 #include "BSTArray_bdc160.h"
 
+// Shrinking a nonempty array releases only the removed range.
+// noinline: the target calls this instantiation out of line at 0xbda050; unmapped/support/HandleEntries_bda050.cpp compiles that address as HandleEntries::DestroyRange, for the same records.
+extern template void BSTArray<HandleRecord_bdc160, BSTArrayHeapAllocator>::DestructItems(std::uint32_t, std::uint32_t);  // callee at 0xbda050
+
 // Resizes the array, constructing empty records or releasing discarded handles.
 template bool BSTArray<HandleRecord_bdc160, BSTArrayHeapAllocator>::SetSize(std::uint32_t);

@@ -1,23 +1,17 @@
-// Source exposure: mixed
+// Source exposure: mixed (community declarations, CrashLogger PDB names and the pinned image listing).
 // Code origin: original reconstruction from the assigned local target; community declarations as labelled below.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // BSNavmesh, BSNavmeshTriangle, vertices, triangles: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // unk00, unk08, unk10, unk18, unk20: GUESS(low); unaccessed prefix members.
 // Partial BSNavmesh declaration: triangles represents only its array's data pointer.
-// triangleFlags: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) OBSERVED; one packed word spans NG's two flag halves.
+// triangleFlags: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) OBSERVED; the low half of BSNavmeshTriangle::flags
 // ReadEdgeCover: GUESS(low); inferred cover value and side indicators.
+// BSNavmeshTriangle::flags: GUESS(low); the triangle and traversal flags read as one word
 #pragma once
 #include <cstddef>
 #include <cstdint>
 
-struct BSNavmeshTriangle
-{
-    std::uint16_t vertices[3];
-    std::uint16_t triangles[3];
-    std::uint32_t triangleFlags;
-};
-static_assert(sizeof(BSNavmeshTriangle) == 0x10, "triangle stride");
-static_assert(offsetof(BSNavmeshTriangle, triangleFlags) == 0xC, "packed flags offset");
+#include "BSNavmeshTriangle_11fdf90.h"
 
 class BSNavmesh
 {

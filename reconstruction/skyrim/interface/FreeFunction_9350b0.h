@@ -9,13 +9,15 @@
 // sTo, sDiscoveredText: OBSERVED; the settings' own names in the image
 // SetLoadDoorInfo9350b0, ShowLocationDiscovery936680: GUESS(low); after the kind of message each one sends
 // GetLanguageState_159dfc0, Function118990, SetText10d710, kFormat1817260, g_emptyText1b58020, g_uiMessageQueue21a05c0, g_interfaceStrings21a05c8: GUESS(low); the first two and the globals named as in other merged units
-// kJapanese, kUiContext, kMessageSize, unk08, unk14, unk2C, unk41, unk00, unk18, a_show, a_text, a_discovery, a_string, a_maxLength, a_buffer, a_size, a_format: GUESS(low)
+// kJapanese, kUiContext, kMessageSize, unk14, unk2C, unk41, unk00, unk18, a_show, a_text, a_discovery, a_string, a_maxLength, a_buffer, a_size, a_format: GUESS(low)
 // BSString: from bscore/BSString_5bdd80.h, labelled there; LanguageState_159e110: from unmapped/support/LanguageState_159e110.h, labelled there
+// IUIMessageData layout: CRASHLOGGER_PDB(59818@2026.10.24); in skyrim/interface/IUIMessageData.h
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
 
+#include "IUIMessageData.h"
 #include "../../bscore/AutoMemContext.h"
 #include "../../bscore/BSFixedString.h"
 #include "../../bscore/BSString_5bdd80.h"
@@ -27,13 +29,6 @@ enum class HUD_MESSAGE_TYPE : std::int32_t
     kLocationDiscovery = 26
 };
 
-class IUIMessageData
-{
-public:
-    virtual ~IUIMessageData();  // 00
-
-    std::uint64_t unk08;  // 08
-};
 static_assert(sizeof(IUIMessageData) == 0x10, "IUIMessageData size");
 
 class HUDData : public IUIMessageData

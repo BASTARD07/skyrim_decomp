@@ -1,0 +1,35 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/161012b2007989fffce59275b2c326fe71389f5905159c24aee81ac26d206304.json",
+  "versions": [
+    {
+      "sha256": "161012b2007989fffce59275b2c326fe71389f5905159c24aee81ac26d206304",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "??1ObjectListItem@@UEAA@XZ",
+        "??0ObjectListItem@@QEAA@XZ",
+        "?ConstructItems@?$BSTArray@VObjectListItem@@VBSTArrayHeapAllocator@@@@QEAAXII@Z",
+        "?Remove@?$BSTArray@VObjectListItem@@VBSTArrayHeapAllocator@@@@QEAAXII@Z",
+        "??_7ObjectListItem@@6BIAIWorldLocationHandle@@@",
+        "??_7ObjectListItem@@6BIPackageData@@@",
+        "?g_invalidHandle@@3IA",
+        "??_7IPackageData@@6B@",
+        "?g_defaultFloat@@3MA",
+        "??_7IAIWorldLocationHandle@@6B@",
+        "?RemoveElements_ce0980@@YAXPEAX0IIII@Z",
+        "?Function4521a0@@YAXPEAVBGSPackageDataObjectList@@@Z",
+        "_Init_thread_epoch",
+        "?$TSS0@?M@??Function4521a0@@YAXPEAVBGSPackageDataObjectList@@@Z@4HA",
+        "?generator@?M@??Function4521a0@@YAXPEAVBGSPackageDataObjectList@@@Z@4VGenerator_ce4400@@A",
+        "?Functionce44e0@Generator_ce4400@@QEAAII@Z",
+        "_Init_thread_header",
+        "??0Generator_ce4400@@QEAA@XZ",
+        "??__Fgenerator@?M@??Function4521a0@@YAXPEAVBGSPackageDataObjectList@@@Z@YAXXZ",
+        "atexit",
+        "_Init_thread_footer",
+        "_Init_thread_abort"
+      ]
+    }
+  ]
+}

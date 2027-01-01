@@ -3,6 +3,7 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Adapted bodies: none.
 // 0x5aed00 Function5aed00
+// CI hash: 0x5aed00 ?Function5aed00@@YA_NUCapture584b00@@@Z
 #include "FreeFunction_5aed00.h"
 
 // For a set key, fills two lists and requests the second one; with an empty second list it finishes at once.

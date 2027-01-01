@@ -3,7 +3,7 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // MovementAgentPathFollowerStandard, MovementAgent, IPipelineStageInterface, IMovementPlannerAgent, IMovementPathManagerAgent, IMovementQueryPathFollowing, IMovementSetPathFollowing, IMovementPlayIdleResult, IMovementHandlerAgent: EXE_RTTI
 // IMovementInterface, IMovementState, IMovementControllerRegisterInterface, Unk_02, Unk_03, BSFixedString, _data: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// MovementAgentPathFollowerStandard::RegisterInterfaces, RegisterInterface, UnregisterInterface, refCount, movementState, unk048, registerInterface, queryPathFollowingName, setPathFollowingName: GUESS(low)
+// MovementAgentPathFollowerStandard::RegisterInterfaces, MovementAgentPathFollowerStandard::UnregisterInterfaces, MovementAgentPathFollowerStandard::GetPipelineStage, RegisterInterface, UnregisterInterface, refCount, movementState, unk048, registerInterface, queryPathFollowingName, setPathFollowingName, pathManagerStageName, plannerStageName, handlerStageName: GUESS(low)
 #pragma once
 
 #include "IMovementPlannerAgent.h"
@@ -34,6 +34,9 @@ public:
 class BSFixedString
 {
 public:
+    // Interned strings compare by their stored address.
+    friend inline bool operator==(const BSFixedString& a_lhs, const BSFixedString& a_rhs) { return a_lhs._data == a_rhs._data; }
+
     const char* _data;  // 00
 };
 
@@ -57,6 +60,8 @@ class MovementAgentPathFollowerStandard :
     public IMovementHandlerAgent         // 40
 {
 public:
+    static IPipelineStageInterface* GetPipelineStage(MovementAgentPathFollowerStandard* a_agent, const BSFixedString& a_name);
+    void UnregisterInterfaces();
     void RegisterInterfaces(IMovementControllerRegisterInterface* a_controller);
 
     std::uint64_t                         unk048[24];         // 048
@@ -66,3 +71,6 @@ static_assert(offsetof(MovementAgentPathFollowerStandard, registerInterface) == 
 
 extern const BSFixedString queryPathFollowingName;
 extern const BSFixedString setPathFollowingName;
+extern const BSFixedString pathManagerStageName;
+extern const BSFixedString plannerStageName;
+extern const BSFixedString handlerStageName;

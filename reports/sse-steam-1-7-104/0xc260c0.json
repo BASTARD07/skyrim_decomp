@@ -13,7 +13,7 @@
       "_CL_"
     ],
     "hosts": {
-      "mac-wine": {
+      "homelab-wine": {
         "command_flags": [
           "/nologo",
           "/c",
@@ -26,7 +26,7 @@
           "/Ireconstruction",
           "/showIncludes"
         ],
-        "object_sha256": "5897059d08b4b5e667add1a15c6de2062186ffeb179f9c193eb2f3935ed0b769",
+        "object_sha256": "e580673975b3781a43d1853975455b14653a6d450e7f778f65cd00952b1dca85",
         "opened_equals_closure": true,
         "repository_files_opened": [
           "reconstruction/bshavok/FreeFunction_c260c0.cpp",
@@ -34,6 +34,7 @@
           "reconstruction/bshavok/hkArray.h",
           "reconstruction/bshavok/hkSmallArray.h",
           "reconstruction/bshavok/hkbAnimationBindingWithTriggers_af9940.h",
+          "reconstruction/bshavok/hkpConstraintInfo.h",
           "reconstruction/bshavok/hkpSimulationIsland_b7b6e0.h",
           "reconstruction/bshavok/hkpSimulationIsland_b7ba70.h"
         ]
@@ -41,18 +42,18 @@
     }
   },
   "ci_confirmation": {
-    "base_sha": "968d690e70301c13ed40066b2dcb389e6b30dcaf",
+    "base_sha": "f18113a031c41771be40587f4c02c9521dfd5984",
     "build_id": "sse-steam-1-7-104",
     "compiler_pins_sha256": "084cfde04a6f5e00b99382c90d8121d5c3f6a5be4cb11a2cae6252c3b356db84",
     "conclusion": "success",
     "event": "pull_request",
     "first_host": {
-      "host_id": "mac-wine",
+      "host_id": "homelab-wine",
       "loader": "wine",
-      "machine": "maintainer-mac",
-      "os": "macos"
+      "machine": "homelab-podman",
+      "os": "linux"
     },
-    "head_sha": "a9dae7054d3077ebbac71ec7e17cc7941ee6590f",
+    "head_sha": "a270c5d5e4af263e258606dea103e507e1ba2579",
     "host_id": "github-windows-native",
     "job": "hash",
     "kind": "pr-check-hash",
@@ -65,10 +66,10 @@
     "recipe_sha256": "5572f5fe875a414aa3a0948aa5afbd8d7acb71e5bcba2c0b9e01d79b0f42eb9f",
     "result": "hash-match",
     "run_attempt": 1,
-    "run_id": 52910232042,
+    "run_id": 53045507787,
     "rva": "0xc260c0",
     "schema": 2,
-    "source_sha256": "8076e56201f2e5d2bab50693cb420796cf03daa22aac843a52a9a53059cdf1ee",
+    "source_sha256": "1c7870fbb21c25189c9bd69f85a418379f35684747727e27936fcaf46335160c",
     "status": "pass",
     "symbols": [
       "?hkpAgentNnTrack_CalcContentStatistics@@YAXAEBUhkpAgentNnTrack@@PEAVhkStatisticsCollector@@@Z"
@@ -97,14 +98,14 @@
   "reproduction": "Compile with the pinned recipe and compare with tools/verifier/attempt on a registered first host; the second host is the pr-check.yml hash job of the recorded run, which compiles the same source and checks the published target hashes.",
   "runs": [
     {
-      "compared_on": "mac-wine",
-      "compiled_on": "mac-wine",
+      "compared_on": "homelab-wine",
+      "compiled_on": "homelab-wine",
       "report": {
         "acceptance": "not-evaluated",
         "candidate": {
           "code_section_sha256": "eb8f3f6e2765d413532949e869bc0240cc8408ce48459612675c06e0ba35aea9",
           "code_sections": 1,
-          "object_sha256": "5897059d08b4b5e667add1a15c6de2062186ffeb179f9c193eb2f3935ed0b769"
+          "object_sha256": "e580673975b3781a43d1853975455b14653a6d450e7f778f65cd00952b1dca85"
         },
         "comparator": {
           "source_sha256": "6bf71d89b21ea1da2659302269501becec45984942f017f52a1b71d339d08e46",
@@ -168,7 +169,7 @@
         "result": "pass",
         "source": {
           "path": "reconstruction/bshavok/FreeFunction_c260c0.cpp",
-          "source_revision": "8076e56201f2e5d2bab50693cb420796cf03daa22aac843a52a9a53059cdf1ee"
+          "source_revision": "1c7870fbb21c25189c9bd69f85a418379f35684747727e27936fcaf46335160c"
         },
         "symbol_map_sha256": "86e806896adb9045e8ab65c6bd01aad6e8c7075b83b1b8f41463751724bde2f1",
         "target": {
@@ -181,7 +182,7 @@
   ],
   "source": {
     "compiled": "reconstruction/bshavok/FreeFunction_c260c0.cpp",
-    "digest": "8076e56201f2e5d2bab50693cb420796cf03daa22aac843a52a9a53059cdf1ee",
+    "digest": "1c7870fbb21c25189c9bd69f85a418379f35684747727e27936fcaf46335160c",
     "digest_method": "tu-sha256-v2",
     "translation_unit": [
       "reconstruction/bshavok/FreeFunction_c260c0.cpp",
@@ -189,6 +190,7 @@
       "reconstruction/bshavok/hkArray.h",
       "reconstruction/bshavok/hkSmallArray.h",
       "reconstruction/bshavok/hkbAnimationBindingWithTriggers_af9940.h",
+      "reconstruction/bshavok/hkpConstraintInfo.h",
       "reconstruction/bshavok/hkpSimulationIsland_b7b6e0.h",
       "reconstruction/bshavok/hkpSimulationIsland_b7ba70.h"
     ]

@@ -8,11 +8,12 @@
 // TESForm, TESObjectREFR, Actor: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); polymorphic so that the cast to Actor goes through the runtime type check; only the members the compared code uses are declared
 // Actor::boolBits, Actor::BOOL_BITS::kProcessMe: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); boolBits at 0xE8 (RE/A/Actor.h), as in the merged unit bsscript/GameFunctions_360900.h
 // TESObjectREFR::GetReferenceName: COMMUNITY(meh321/AddressLibraryDatabase@0379cb6, permission); the merged unit skyrim_shared/actors/Actor_3308c0.h uses the same name
-// Actor::Function688fb0: GUESS(low); the merged units skyrim_shared/actors/Actor_688fb0.h and bsscript/GameFunctions_360900.h use the same name; it takes whether the actor's AI runs
+// Actor::Function688fb0: GUESS(low); it takes whether the actor's AI runs
 // Actor::kProcessMeBit: GUESS(low); the bit number of CommonLibSSE-NG's BOOL_BITS::kProcessMe
 // TestBit: GUESS(low); a flag-word bit test by bit index, taking the word by value (docs/matching-cookbook.md, rule 16); the merged unit skyrim_shared/quest/TESQuestTarget_3e2be0.h declares the same helper
 // g_format183dd98, g_string17f4100, g_string17f40fc: GUESS(low); the format the console line is printed with and the two states it is given
-// a_runAI, a_flags, a_bit, a_thisObj, actor, log: GUESS(low)
+// a_thisObj: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the parameter name of Script::ParseParameters there
+// a_runAI, a_flags, a_bit, actor, log: GUESS(low)
 // Script_tls_0x600, g_31dfb70: GUESS(low); declared as in the merged unit skyrim_shared/conditions/Script.h (the console-mode flag and the console log pointer)
 // ConsoleLog, ConsoleLog::Function90f1b0: from skyrim/interface/ConsoleLog_90f1b0.h, labelled there
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_004e0000_o2.cpp:49422 resembles TestBit (found by the origin check on the merged unit skyrim_shared/quest/TESQuestTarget_3e2be0.h; not opened while drafting; nothing was adapted from it; CC0-1.0)
@@ -30,6 +31,8 @@
 // TESObjectREFR::refCount: GUESS(low); the count of the base BSHandleRefObject in CommonLibSSE-NG
 #pragma once
 
+#include "GameFunctions_36abf0.h"
+
 #include <cstddef>
 #include <cstdint>
 
@@ -37,11 +40,6 @@
 #include "../skyrim_shared/actors/TESForm_2b67f0.h"
 #include "../skyrim_shared/extradata/ExtraDataList_2ff700.h"
 #include "../skyrim_shared/refs/OBJ_REFR_2e1810.h"
-
-struct SCRIPT_PARAMETER;
-class ScriptData;
-class ScriptLocals;
-class Script;
 
 // A flag-word bit test by bit index, taking the word by value.
 inline bool TestBit(std::uint32_t a_flags, std::uint32_t a_bit)
@@ -102,10 +100,3 @@ extern ConsoleLog*                g_31dfb70;
 extern const char                g_format183dd98[];
 extern const char                g_string17f4100[];
 extern const char                g_string17f40fc[];
-
-class GameFunctions
-{
-public:
-    static bool ToggleActorsAI(const SCRIPT_PARAMETER*, ScriptData*, TESObjectREFR* a_thisObj, TESObjectREFR*, Script*,
-                               ScriptLocals*, double&, std::uint32_t&);
-};

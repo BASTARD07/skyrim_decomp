@@ -4,7 +4,7 @@
 // GameFunctions: GUESS(low); a static container for script command handlers; the original owner is unverified
 // GameFunctions::AddFlames: CRASHLOGGER_PDB(59818@2026.10.24); CrashLogger name without its old-build address suffix
 // SCRIPT_PARAMETER, ScriptData, ScriptLocals, Script: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the parameter types of SCRIPT_FUNCTION::Execute_t (RE/S/SCRIPT_FUNCTION.h)
-// a_thisObj: GUESS(low); named after the parameter of CommonLibSSE-NG Script::ParseParameters
+// a_thisObj: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the parameter name of Script::ParseParameters there
 // a_result: GUESS(low); named after the parameter of CommonLibSSE-NG's SCRIPT_FUNCTION::Execute_t
 // TESObjectREFR, NiAVObject: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); only the virtual slots up to the one the compared code calls are declared
 // NiAVObject::AsNode: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); virtual slot 0x03 of NiObject (RE/N/NiObject.h)
@@ -19,6 +19,8 @@
 // ConsoleLog, ConsoleLog::Function90f1b0: from skyrim/interface/ConsoleLog_90f1b0.h, labelled there
 #pragma once
 
+#include "GameFunctions_36abf0.h"
+
 #include <cmath>
 #include <cstddef>
 #include <cstdint>
@@ -26,10 +28,6 @@
 #include "../skyrim/interface/ConsoleLog_90f1b0.h"
 #include "TESObjectREFR_359250.h"
 
-struct SCRIPT_PARAMETER;
-class ScriptData;
-class ScriptLocals;
-class Script;
 class NiNode;
 
 class NiUpdateData
@@ -66,10 +64,3 @@ bool Function2e5c00(NiNode* a_node);  // compared callee: 0x2e5c00
 extern __declspec(thread) bool Script_tls_0x600;
 extern ConsoleLog*                g_31dfb70;
 extern const char                g_format183e348[];
-
-class GameFunctions
-{
-public:
-    static bool AddFlames(const SCRIPT_PARAMETER*, ScriptData*, TESObjectREFR* a_thisObj, TESObjectREFR*, Script*,
-                             ScriptLocals*, double& a_result, std::uint32_t&);
-};

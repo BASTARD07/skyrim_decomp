@@ -9,17 +9,13 @@
 // Actor::GetActorBase: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through skyrim_shared/actors/Actor_6d32c0.h, callee at 0x69dcd0
 #pragma once
 
-#include "Actor_6d32c0.h"
+#include "Character_674d70.h"
 #include <cstdint>
 
 class BGSRelationship
 {
 public:
     static std::int32_t GetRelationshipLevel(TESNPC* first, TESNPC* second);
-};
-
-class Character : public Actor
-{
 };
 
 // game setting values (an integer and a float) and a per relationship rank table of minimum offers

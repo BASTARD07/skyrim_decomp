@@ -1,20 +1,16 @@
 // Source exposure: mixed (community declarations and the contributor-owned pack).
 // Code origin: written from the pinned image listing for 0x49ecc0 (no upstream body adapted).
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// Base form: local stand-ins (no ancestor has a shared header).
 // TESCustomPackageData, TESPackageData: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // TESCustomPackageData::ctor, BGSPackageDataList::BGSPackageDataList: CRASHLOGGER_PDB(59818@2026.10.24)
 // BGSPackageDataList, unknown20, unknown28, unknown30, flags38: GUESS(low)
 #pragma once
 
+#include "TESPackageData_7bbaf0.h"
+
 #include <cstddef>
 #include <cstdint>
 
-class TESPackageData
-{
-public:
-    virtual ~TESPackageData();  // 00
-};
 static_assert(sizeof(TESPackageData) == 0x8, "TESPackageData size");
 
 class BGSPackageDataList

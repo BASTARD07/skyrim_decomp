@@ -145,17 +145,17 @@ The PR bot refreshes this block and the tracking and task issue bodies during ho
 
 <!-- inventory:start -->
 
-Build `sse-steam-1-7-104`. The published queue lists 18868 of 18868 ready functions. Matched functions come from `data/progress.json`, and functions under 359 open claim issues are counted as claimed.
+Build `sse-steam-1-7-104`. The published queue lists 18868 of 18868 ready functions. Matched functions come from `data/progress.json`, and functions under 356 open claim issues are counted as claimed.
 
 | Workstream | Known | Matched | Matched % | Claimed | Ready | Waiting | Unlisted | Open bytes |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|
-| A: Foundation | 523 | 503 | 96.2% | 6 | 0 | 14 | 0 | 5702 |
+| A: Foundation | 523 | 504 | 96.4% | 5 | 0 | 14 | 0 | 5702 |
 | B: Shaders and materials | 561 | 538 | 95.9% | 5 | 0 | 18 | 0 | 22074 |
 | C: Batching, passes, camera, culling | 380 | 364 | 95.8% | 9 | 0 | 7 | 0 | 4226 |
-| D: Image space, sky, water system | 875 | 845 | 96.6% | 10 | 0 | 20 | 0 | 31057 |
+| D: Image space, sky, water system | 875 | 845 | 96.6% | 13 | 0 | 17 | 0 | 25761 |
 | E: Shadows | 137 | 126 | 92.0% | 9 | 0 | 2 | 0 | 2240 |
-| **Total A-E** | 2476 | 2376 | 96.0% | 39 | 0 | 61 | 0 | 65299 |
-| Adjacent, not assigned | 1396 | 1340 | 96.0% | 29 | 0 | 27 | 0 | 43587 |
+| **Total A-E** | 2476 | 2377 | 96.0% | 41 | 0 | 58 | 0 | 60003 |
+| Adjacent, not assigned | 1396 | 1340 | 96.0% | 30 | 0 | 26 | 0 | 41762 |
 
 Known counts functions named in the CrashLogger tables or `data/progress.json`. Ready counts available functions in the published queue. Waiting covers give-ups, functions of unknown size and functions absent from the portion of the queue with complete coverage. Unlisted marks unknown readiness when the queue has incomplete coverage or is unavailable. Open bytes sum the sizes of the Ready, Waiting and Unlisted functions.
 
@@ -168,7 +168,7 @@ Scope: BSGraphics state, render targets, buffers, textures and resources, render
 | A1 BSGraphics renderer and state | 74 | 66 | 1 | 0 | 7 | 0 | absent from the ready queue (5) | bsshader |
 | A2 Render targets, buffers and depth-stencil | 9 | 9 | 0 | 0 | 0 | 0 |  | bsshader |
 | A3 Shader manager, shader resources and textures | 79 | 77 | 0 | 0 | 2 | 0 | absent from the ready queue (2) | bsshader |
-| A4 Lights | 93 | 88 | 2 | 0 | 3 | 0 | give-up record, register-schedule (2) | gamebryo |
+| A4 Lights | 93 | 89 | 1 | 0 | 3 | 0 | give-up record, register-schedule (2) | gamebryo |
 | A5 Render geometry (shapes, skin instances) | 268 | 263 | 3 | 0 | 2 | 0 | give-up record, register-schedule (2) | gamebryo |
 
 <details><summary>Classes of workstream A with unmatched functions</summary>
@@ -179,7 +179,7 @@ Scope: BSGraphics state, render targets, buffers, textures and resources, render
 | BSGraphics::State | A1 | 3 | 1 | 0 | 0 | 2 | 0 | 0 |
 | BSScaleformExternalTexture | A3 | 6 | 5 | 0 | 0 | 1 | 0 | 0 |
 | BSShaderManager | A3 | 5 | 4 | 0 | 0 | 1 | 0 | 0 |
-| BSLight | A4 | 23 | 19 | 2 | 0 | 2 | 0 | 105 |
+| BSLight | A4 | 23 | 20 | 1 | 0 | 2 | 0 | 105 |
 | CalculateActiveNonShadowCasterLights | A4 | 1 | 0 | 0 | 0 | 1 | 0 | 0 |
 | BSGeometry | A5 | 29 | 27 | 1 | 0 | 1 | 0 | 52 |
 | NiGeometryData | A5 | 13 | 11 | 1 | 0 | 1 | 0 | 84 |
@@ -249,8 +249,8 @@ Scope: image space, sky, weather, fog, water.
 | Group | Known | Matched | Claimed | Ready | Waiting | Unlisted | Main blocker | Unit area |
 |---|---:|---:|---:|---:|---:|---:|---|---|
 | D2 Image space: manager, effects and image-space shaders | 709 | 701 | 1 | 0 | 7 | 0 | absent from the ready queue (6) | bsshader |
-| D3 Sky, sun, clouds, weather and fog | 116 | 101 | 6 | 0 | 9 | 0 | absent from the ready queue (7) | skyrim_shared |
-| D4 Water system, displacement and reflections | 50 | 43 | 3 | 0 | 4 | 0 | absent from the ready queue (3) | skyrim_shared |
+| D3 Sky, sun, clouds, weather and fog | 116 | 101 | 8 | 0 | 7 | 0 | absent from the ready queue (5) | skyrim_shared |
+| D4 Water system, displacement and reflections | 50 | 43 | 4 | 0 | 3 | 0 | absent from the ready queue (2) | skyrim_shared |
 
 <details><summary>Classes of workstream D with unmatched functions</summary>
 
@@ -261,16 +261,16 @@ Scope: image space, sky, weather, fog, water.
 | ImageSpaceEffectHDR | D2 | 3 | 1 | 1 | 0 | 1 | 0 | 0 |
 | ImageSpaceEffectVolumetricLighting | D2 | 3 | 2 | 0 | 0 | 1 | 0 | 0 |
 | ImageSpaceEffectWaterDisplacement | D2 | 3 | 2 | 0 | 0 | 1 | 0 | 0 |
-| Sky | D3 | 50 | 42 | 4 | 0 | 4 | 0 | 145 |
+| Sky | D3 | 50 | 42 | 5 | 0 | 3 | 0 | 145 |
 | Sun | D3 | 11 | 10 | 0 | 0 | 1 | 0 | 0 |
 | Clouds | D3 | 7 | 6 | 0 | 0 | 1 | 0 | 0 |
-| Precipitation | D3 | 7 | 4 | 0 | 0 | 3 | 0 | 0 |
+| Precipitation | D3 | 7 | 4 | 1 | 0 | 2 | 0 | 0 |
 | TESWeather | D3 | 6 | 5 | 1 | 0 | 0 | 0 | 0 |
 | Stars | D3 | 5 | 4 | 1 | 0 | 0 | 0 | 0 |
 | TESWaterSystem | D4 | 20 | 17 | 1 | 0 | 2 | 0 | 0 |
 | TESWaterForm | D4 | 18 | 17 | 1 | 0 | 0 | 0 | 134 |
 | TESWaterDisplacement | D4 | 5 | 4 | 1 | 0 | 0 | 0 | 0 |
-| TESWaterReflections | D4 | 4 | 3 | 0 | 0 | 1 | 0 | 0 |
+| TESWaterReflections | D4 | 4 | 3 | 1 | 0 | 0 | 0 | 0 |
 | TESWaterNormals | D4 | 3 | 2 | 0 | 0 | 1 | 0 | 0 |
 
 </details>
@@ -304,7 +304,7 @@ Scope: listed for context, owned by the general rounds.
 |---|---:|---:|---:|---:|---:|---:|---|---|
 | X1 Particle systems and emitters | 838 | 824 | 11 | 0 | 3 | 0 | give-up record, register-schedule (1) | gamebryo |
 | X2 Scaleform UI renderer | 49 | 43 | 3 | 0 | 3 | 0 | absent from the ready queue (3) | thirdparty |
-| X3 Game cameras and camera states | 191 | 177 | 4 | 0 | 10 | 0 | absent from the ready queue (6) | skyrim |
+| X3 Game cameras and camera states | 191 | 177 | 5 | 0 | 9 | 0 | absent from the ready queue (5) | skyrim |
 | X4 Render-related forms, decals, effects, grass and LOD | 318 | 296 | 11 | 0 | 11 | 0 | absent from the ready queue (10) | skyrim_shared |
 
 <details><summary>Classes of adjacent with unmatched functions</summary>
@@ -323,7 +323,7 @@ Scope: listed for context, owned by the general rounds.
 | Scaleform::Render::Text::DocView | X2 | 15 | 12 | 3 | 0 | 0 | 0 | 0 |
 | Scaleform::Render::Text | X2 | 6 | 4 | 0 | 0 | 2 | 0 | 0 |
 | Scaleform::Render::Text::LineBuffer | X2 | 1 | 0 | 0 | 0 | 1 | 0 | 0 |
-| PlayerCamera | X3 | 72 | 67 | 1 | 0 | 4 | 0 | 144 |
+| PlayerCamera | X3 | 72 | 67 | 2 | 0 | 3 | 0 | 144 |
 | DragonCameraState | X3 | 15 | 13 | 2 | 0 | 0 | 0 | 0 |
 | HorseCameraState | X3 | 14 | 12 | 0 | 0 | 2 | 0 | 6 |
 | LocalMapCamera | X3 | 12 | 10 | 0 | 0 | 2 | 0 | 0 |

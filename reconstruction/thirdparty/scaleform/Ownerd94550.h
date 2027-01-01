@@ -1,12 +1,12 @@
 // Source exposure: mixed (community headers; CrashLogger PDB names; the pinned image listing).
-// Code origin: original reconstruction from the pinned image listing; class views follow reconstruction/thirdparty/scaleform/GFxEditTextCharacter_d98d40.h. Stamped as a twin of matched 0xd993a0 (thirdparty/scaleform/GFxEditTextCharacter_d993a0): source copied, names replaced by placeholders.
+// Code origin: original reconstruction from the pinned image listing following GFxEditTextCharacter::Functiond993a0.
 // SPDX-License-Identifier: CC0-1.0
 // GFxMovieRoot, Scaleform::Render::Text::DocView: CRASHLOGGER_PDB(59818@2026.10.24)
-// helper, root, value, first, second: GUESS(low)
+// helper, root, value, SharedText, editorKit, shared, GetMovieRoot, Slot01 through Slot20: GUESS(low)
 // Functiond94550, Ownerd94550: GUESS(low) STANDIN
 // kNeedsRedisplayd993a0, unk08, document: GUESS(low) STANDIN
 #pragma once
-#include "GFxEditTextCharacter_d993a0.h"
+#include "GFxEditTextCharacter_d90520.h"
 
 class Ownerd94550
 {
@@ -38,8 +38,6 @@ public:
     virtual GFxMovieRoot* GetMovieRoot();  // 15
 
     void Functiond94550(std::uint64_t value);
-    void Functiond99410(std::uint64_t first, std::uint64_t second);
-    void Functiond99480(std::uint64_t value);
 
     std::uint64_t unk08[0x22];
     // 118

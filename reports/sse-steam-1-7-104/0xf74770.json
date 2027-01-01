@@ -28,21 +28,24 @@
           "reconstruction",
           "/showIncludes"
         ],
-        "object_sha256": "4f860d7f3eb51d9aaf7d8e5989364f5a5194029400114dc72ca177370525da6a",
+        "object_sha256": "01dfe9a6c35c6825193bb565b6ac007236cde08a6df77478f65bbc03f416a882",
         "opened_equals_closure": true,
         "repository_files_opened": [
           "reconstruction/bscore/AutoMemContext.h",
           "reconstruction/bscore/MemoryManager.h",
+          "reconstruction/bssystem/NiStream_19e930.h",
+          "reconstruction/gamebryo/nianimation/NiBlendInterpolator_f72bc0.h",
           "reconstruction/gamebryo/nianimation/NiBlendQuaternionInterpolator_f74770.cpp",
           "reconstruction/gamebryo/nianimation/NiBlendQuaternionInterpolator_f74770.h",
-          "reconstruction/gamebryo/nimain/NiObject.h",
-          "reconstruction/gamebryo/nimain/NiRefObject.h"
+          "reconstruction/gamebryo/nianimation/NiInterpolator.h",
+          "reconstruction/gamebryo/nimain/NiPoint3_fe54f0.h",
+          "reconstruction/gamebryo/nimain/NiQuaternion_ef8d30.h"
         ]
       }
     }
   },
   "ci_confirmation": {
-    "base_sha": "3aac4d9ee9c24f84df6fd2162c5200e2a84b2b9a",
+    "base_sha": "decf8e16b1114745f1f52a5431e411ddfbe1e08e",
     "build_id": "sse-steam-1-7-104",
     "compiler_pins_sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf",
     "conclusion": "success",
@@ -53,7 +56,7 @@
       "machine": "homelab-podman",
       "os": "linux"
     },
-    "head_sha": "f7c185347608cfd6c4c4dcfcd70d62cd82c5c65c",
+    "head_sha": "b9d1cc3ecc661d7d9bd8df9336c819bf968ee75b",
     "host_id": "github-windows-native",
     "job": "hash",
     "kind": "pr-check-hash",
@@ -66,10 +69,10 @@
     "recipe_sha256": "1698d9007b615136ca0b49cc9429352698c68e3ff6b29a322f01b867d3d843d2",
     "result": "hash-match",
     "run_attempt": 1,
-    "run_id": 52974725336,
+    "run_id": 53051073629,
     "rva": "0xf74770",
     "schema": 2,
-    "source_sha256": "843a480761466fac99b42ae903432a11e58f32dede5d3d9ef7e98359a73f8005",
+    "source_sha256": "dab74f5f54cf707f1dd6321c8f55b9e25ea43ef3edba59ae18d9ec1ba7ece4d7",
     "status": "pass",
     "symbols": [
       "?CreateObject@NiBlendQuaternionInterpolator@@SAPEAVNiObject@@XZ"
@@ -105,7 +108,7 @@
         "candidate": {
           "code_section_sha256": "3f70bd0e7ae2e9b8f0a09bfe11142ed1589e0efa18ab700840959cfbabc67ab5",
           "code_sections": 3,
-          "object_sha256": "4f860d7f3eb51d9aaf7d8e5989364f5a5194029400114dc72ca177370525da6a"
+          "object_sha256": "01dfe9a6c35c6825193bb565b6ac007236cde08a6df77478f65bbc03f416a882"
         },
         "comparator": {
           "source_sha256": "6bf71d89b21ea1da2659302269501becec45984942f017f52a1b71d339d08e46",
@@ -190,7 +193,7 @@
         "result": "pass",
         "source": {
           "path": "reconstruction/gamebryo/nianimation/NiBlendQuaternionInterpolator_f74770.cpp",
-          "source_revision": "843a480761466fac99b42ae903432a11e58f32dede5d3d9ef7e98359a73f8005"
+          "source_revision": "dab74f5f54cf707f1dd6321c8f55b9e25ea43ef3edba59ae18d9ec1ba7ece4d7"
         },
         "symbol_map_sha256": "d8c93ea5ef01c2e05aa8933f0f027cb52987b46f88d914edb0cc10b0f8a29547",
         "target": {
@@ -203,15 +206,18 @@
   ],
   "source": {
     "compiled": "reconstruction/gamebryo/nianimation/NiBlendQuaternionInterpolator_f74770.cpp",
-    "digest": "843a480761466fac99b42ae903432a11e58f32dede5d3d9ef7e98359a73f8005",
+    "digest": "dab74f5f54cf707f1dd6321c8f55b9e25ea43ef3edba59ae18d9ec1ba7ece4d7",
     "digest_method": "tu-sha256-v2",
     "translation_unit": [
       "reconstruction/bscore/AutoMemContext.h",
       "reconstruction/bscore/MemoryManager.h",
+      "reconstruction/bssystem/NiStream_19e930.h",
+      "reconstruction/gamebryo/nianimation/NiBlendInterpolator_f72bc0.h",
       "reconstruction/gamebryo/nianimation/NiBlendQuaternionInterpolator_f74770.cpp",
       "reconstruction/gamebryo/nianimation/NiBlendQuaternionInterpolator_f74770.h",
-      "reconstruction/gamebryo/nimain/NiObject.h",
-      "reconstruction/gamebryo/nimain/NiRefObject.h"
+      "reconstruction/gamebryo/nianimation/NiInterpolator.h",
+      "reconstruction/gamebryo/nimain/NiPoint3_fe54f0.h",
+      "reconstruction/gamebryo/nimain/NiQuaternion_ef8d30.h"
     ]
   },
   "submitter": "computergiraffics",

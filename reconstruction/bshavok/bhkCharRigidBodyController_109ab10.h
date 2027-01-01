@@ -2,7 +2,7 @@
 // Code origin: reconstructed from the pinned image listing with adapted bodies as listed under Adapted bodies.
 // SPDX-License-Identifier: GPL-3.0-or-later (powerof3/CommonLibSSE declarations; full text: licenses/CommonLibSSE-GPL-3.0.txt)
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// Adapted bodies: WorldLock follows that of the merged bshavok/bhkRigidBody.h and bshavok/bhkWorld_109ae50.h; Cross3, Dot3 and RotateVector follow the merged bshavok/FreeFunction_b65570.h; bhkCharacterRigidBody::GetCharacterBody, ::GetRigidBody and ::SetPosition (after RemoveListener there) follow the merged bshavok/bhkCharRigidBodyController_109ae50.h; bhkCharacterRigidBody::GetBhkWorld is that of bhkSerializable in the merged bshavok/bhkWorld_109ae50.h
+// Adapted bodies: WorldLock follows that of the merged bshavok/bhkRigidBody.h and bshavok/bhkWorld_109ae50.h; Cross3, Dot3 and RotateVector follow Cross3, DotSum3 and RotateVector in bshavok/FreeFunction_b65570.h; bhkCharacterRigidBody::GetCharacterBody, ::GetRigidBody and ::SetPosition (after RemoveListener there) follow the merged bshavok/bhkCharRigidBodyController_109ae50.h; bhkCharacterRigidBody::GetBhkWorld is that of bhkSerializable in the merged bshavok/bhkWorld_109ae50.h
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e src/havok/physics/internal/collide/gjk/gskmanifold/hkpgskmanifoldutil_gs_ehsc_nogs_noehsc_variant.cpp:360 resembles Cross3 (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/havok/physics/internal/collide/gjk/gskmanifold/hkpgskmanifoldutil_gs_ehsc_nogs_noehsc_variant.cpp:279 resembles Cross3 (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141dc0000_b_f4.cpp:53 (a guard of the same form as WorldLock; cited by the merged bshavok/bhkWorld_109ae50.h, from which WorldLock is taken; CC0-1.0)
@@ -26,6 +26,8 @@
 // Bases left out: ahkpWorld (hkpWorld); hkpEntity::motion is a hkpMaxSizeMotion in the original; bhkCharacterController (BSTEventSource<bhkCharacterMoveFinishEvent>); hkpCharacterRigidBody (hkpEntityListener, hkpWorldPostSimulationListener); bhkCharRigidBodyController (hkpCharacterRigidBodyListener)
 #pragma once
 
+#include "hkStepInfo.h"
+
 #include <cstddef>
 #include <cstdint>
 
@@ -39,16 +41,6 @@ class bhkWorld;
 extern const __m128 g_zeroVector19ba670;      // rva: 0x19ba670; zero in every lane
 extern const __m128 g_negativeHalf19ba520;    // rva: 0x19ba520; -0.5 in every lane
 extern float        g_frameDeltaTime20d1748;  // rva: 0x20d1748; guess: the length of a frame in seconds; named as in the merged bshavok/bhkWorld_104ac30.h
-
-// The time span of a physics step.
-class hkStepInfo
-{
-public:
-    float startTime;     // 00
-    float endTime;       // 04
-    float deltaTime;     // 08
-    float invDeltaTime;  // 0C
-};
 
 struct hkQuaternion
 {

@@ -10,17 +10,12 @@
 // Actor::UpdateAlpha: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through skyrim_shared/actors/Actor_6d32c0.h, slot 0xE0
 #pragma once
 
+#include "AIProcess_66fc60.h"
 #include "Actor_6d32c0.h"
 #include <cstddef>
 #include <cstdint>
 
 class VM;
-
-class AIProcess
-{
-public:
-    void Function7260d0(float a_alpha);
-};
 
 static_assert(offsetof(Actor, currentProcess) == 0xF8, "process offset");
 

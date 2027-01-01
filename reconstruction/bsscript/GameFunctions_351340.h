@@ -5,7 +5,7 @@
 // GameFunctions::AddSpell: CRASHLOGGER_PDB(59818@2026.10.24); CrashLogger name without its old-build address suffix
 // SCRIPT_PARAMETER, ScriptData, ScriptLocals: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the parameter types of SCRIPT_FUNCTION::Execute_t (RE/S/SCRIPT_FUNCTION.h)
 // a_paramInfo, a_scriptData, a_thisObj, a_containingObj, a_scriptObj, a_locals, a_opcodeOffsetPtr: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the parameter names of Script::ParseParameters there
-// Script, Script::ParseParameters: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) OBSERVED; declared as in the merged unit bsscript/GameFunctions_351530.h
+// Script, Script::ParseParameters: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) OBSERVED; the script-data pointer follows CommonLibSSE-NG
 // TESBoundObject, TESFullName, MagicItem, SpellItem: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); MagicItem derives from TESBoundObject and TESFullName at 0x30 (RE/M/MagicItem.h)
 // boundMinX, boundMinY, boundMinZ, boundMaxX, boundMaxY, boundMaxZ: GUESS(low); after the two corners of TESBoundObject::BOUND_DATA, one member each here
 // TESFullName::GetFullNameLength, TESFullName::GetFullName: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); virtual slots 0x04 and 0x05 (RE/T/TESFullName.h)
@@ -26,6 +26,8 @@
 // PlayerCharacter: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the name this unit was drafted with; declared in the included skyrim_shared/actors/PlayerCharacter_741580.h, which names its own source
 #pragma once
 
+#include "GameFunctions_36abf0.h"
+
 #include "../skyrim_shared/actors/PlayerCharacter_741580.h"
 
 #include <cstddef>
@@ -33,10 +35,6 @@
 
 #include "bscore/BSString_60b4f0.h"
 #include "skyrim/interface/ConsoleLog_90f1b0.h"
-
-struct SCRIPT_PARAMETER;
-class ScriptData;
-class ScriptLocals;
 
 class TESBoundObject : public TESForm
 {
@@ -77,19 +75,3 @@ extern const char*      g_spellAdded20ac158;
 extern const char       kFormat1817260[];
 extern const char       g_format183e010[];
 extern const char       g_format183e028[];
-
-class Script
-{
-public:
-    static bool ParseParameters(const SCRIPT_PARAMETER* a_paramInfo, ScriptData* a_scriptData, std::uint32_t& a_opcodeOffsetPtr,
-                                TESObjectREFR* a_thisObj, TESObjectREFR* a_containingObj, Script* a_scriptObj,
-                                ScriptLocals* a_locals, ...);  // compared callee: 0x344ca0
-};
-
-class GameFunctions
-{
-public:
-    static bool AddSpell(const SCRIPT_PARAMETER* a_paramInfo, ScriptData* a_scriptData, TESObjectREFR* a_thisObj,
-                         TESObjectREFR* a_containingObj, Script* a_scriptObj, ScriptLocals* a_locals, double& a_result,
-                         std::uint32_t& a_opcodeOffsetPtr);  // compared: 0x351340
-};

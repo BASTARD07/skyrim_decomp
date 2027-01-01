@@ -1,4 +1,4 @@
-// Source exposure: mixed (the pinned image listing; the public Fallout 4 sibling decompilation; CrashLogger names; community headers).
+// Source exposure: mixed (the pinned image listing; the public Fallout 4 sibling decompilation; CrashLogger names; community headers; community declarations, image RTTI and CrashLogger size through skyrim/ai/IPackageData.h, sibling and symbol-file names through skyrim/ai/IProcedureTreeExecState.h).
 // Code origin: declarations follow the cited sibling; offsets come from the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1406d0000_a_f5.cpp:254
@@ -12,6 +12,9 @@
 // Refr46ee20, RefrHandle46ee20, RefrLookup46ee20: GUESS(low) STANDIN; the reference class is the game's TESObjectREFR
 // TESForm, BSHandleRefObject, BSPointerHandle, HandleManager17ebe0, Setting450e00: declared in the included headers
 #pragma once
+
+#include "IPackageData.h"
+#include "IProcedureTreeExecState.h"
 
 #include <cstddef>
 #include <cstdint>
@@ -32,12 +35,6 @@ static_assert(sizeof(Refr46ee20) == 0x30, "Refr46ee20 size");
 
 using RefrHandle46ee20 = BSPointerHandle<Refr46ee20>;
 using RefrLookup46ee20 = HandleManager17ebe0<Refr46ee20>;
-
-class IPackageData
-{
-public:
-    virtual ~IPackageData();  // 00
-};
 
 // A yes/no value of a package.
 class BGSPackageDataBool : public IPackageData
@@ -71,12 +68,6 @@ public:
     Actor*              pActor;     // 00
     TESQuest*           pQuest;     // 08
     BGSPackageDataList* pDataList;  // 10
-};
-
-class IProcedureTreeExecState
-{
-public:
-    virtual ~IProcedureTreeExecState();  // 00
 };
 
 // One step of a running procedure.

@@ -27,12 +27,13 @@
           "/Ireconstruction",
           "/showIncludes"
         ],
-        "object_sha256": "e74faff736858e22b13932c8a5aa5cd5126d8fa3e161c65a499f65f78bfa1ac4",
+        "object_sha256": "25371705eeee1f6718b9f35d23c7cd897cfb69da1449e62ce945f420fd1e276b",
         "opened_equals_closure": true,
         "repository_files_opened": [
           "reconstruction/bscore/BSFixedString.h",
           "reconstruction/bscore/BSSpinLock.h",
           "reconstruction/bscore/MemoryManager.h",
+          "reconstruction/bsscript/ConsoleFunctions.h",
           "reconstruction/bsscript/ConsoleFunctions_37ce50.cpp",
           "reconstruction/bsscript/ConsoleFunctions_37ce50.h",
           "reconstruction/bsscript/GameFunctions.h",
@@ -45,7 +46,7 @@
     }
   },
   "ci_confirmation": {
-    "base_sha": "38be15dbd88c86104093839353501b6866e33e2a",
+    "base_sha": "027d246a484326cefb74845ec1a421ae6388f0a7",
     "build_id": "sse-steam-1-7-104",
     "compiler_pins_sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf",
     "conclusion": "success",
@@ -56,7 +57,7 @@
       "machine": "homelab-podman",
       "os": "linux"
     },
-    "head_sha": "a19e823e05966febc4059d8746a1ac8bc25b65cf",
+    "head_sha": "f2f8f5fd4d3d3d59ac4fac5e90ed6780c603b50c",
     "host_id": "github-windows-native",
     "job": "hash",
     "kind": "pr-check-hash",
@@ -69,10 +70,10 @@
     "recipe_sha256": "a6df3f3f1af44ec7ba9c6e181357718ee3fa4577d33abb58c3176ae33fd52d2c",
     "result": "hash-match",
     "run_attempt": 1,
-    "run_id": 52957656635,
+    "run_id": 53046805953,
     "rva": "0x37ce50",
     "schema": 2,
-    "source_sha256": "640f2fa3bc2e50e8461d9f34a726c702e18fdd2ab5d818976929dbe500939d20",
+    "source_sha256": "9ad9c509db969f22b6b7c9f1ce5c905bdb056409f2606a0d2c5854e991b22d4b",
     "status": "pass",
     "symbols": [
       "?ConfigureIBL@ConsoleFunctions@@SA_NPEBUSCRIPT_PARAMETER@@PEAVScriptData@@PEAVTESObjectREFR@@2PEAVScript@@PEAVScriptLocals@@AEANAEAI@Z"
@@ -108,7 +109,7 @@
         "candidate": {
           "code_section_sha256": "a2e54d420364439981ce50c73c83129622c071237b77df37ca872cb98faad240",
           "code_sections": 1,
-          "object_sha256": "e74faff736858e22b13932c8a5aa5cd5126d8fa3e161c65a499f65f78bfa1ac4"
+          "object_sha256": "25371705eeee1f6718b9f35d23c7cd897cfb69da1449e62ce945f420fd1e276b"
         },
         "comparator": {
           "source_sha256": "6bf71d89b21ea1da2659302269501becec45984942f017f52a1b71d339d08e46",
@@ -172,7 +173,7 @@
         "result": "pass",
         "source": {
           "path": "reconstruction/bsscript/ConsoleFunctions_37ce50.cpp",
-          "source_revision": "640f2fa3bc2e50e8461d9f34a726c702e18fdd2ab5d818976929dbe500939d20"
+          "source_revision": "9ad9c509db969f22b6b7c9f1ce5c905bdb056409f2606a0d2c5854e991b22d4b"
         },
         "symbol_map_sha256": "931aaa248be6baa5bec73bf24b53f22922c3f75cf18c6631b9fc1520962cea72",
         "target": {
@@ -185,12 +186,13 @@
   ],
   "source": {
     "compiled": "reconstruction/bsscript/ConsoleFunctions_37ce50.cpp",
-    "digest": "640f2fa3bc2e50e8461d9f34a726c702e18fdd2ab5d818976929dbe500939d20",
+    "digest": "9ad9c509db969f22b6b7c9f1ce5c905bdb056409f2606a0d2c5854e991b22d4b",
     "digest_method": "tu-sha256-v2",
     "translation_unit": [
       "reconstruction/bscore/BSFixedString.h",
       "reconstruction/bscore/BSSpinLock.h",
       "reconstruction/bscore/MemoryManager.h",
+      "reconstruction/bsscript/ConsoleFunctions.h",
       "reconstruction/bsscript/ConsoleFunctions_37ce50.cpp",
       "reconstruction/bsscript/ConsoleFunctions_37ce50.h",
       "reconstruction/bsscript/GameFunctions.h",

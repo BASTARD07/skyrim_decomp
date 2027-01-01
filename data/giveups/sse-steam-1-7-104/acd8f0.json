@@ -18,6 +18,23 @@
       "best_code": {
         "kind": "none"
       }
+    },
+    {
+      "category": "register-schedule",
+      "tried": [
+        "Tried caching the header, passing the output handle by value and keeping a track block with its index. None beat looking up the weight after the copy."
+      ],
+      "still_differs": "The best draft has the right size. It keeps the output owner alive across the attribute copy and then reads the track block again. The target keeps the block itself just before the copy.",
+      "suspected_cause": "The lifetime of the owner and the block matters more than the copy length. Keep the negated zero-first timestep comparison. It restored the allocation path for unordered values.",
+      "best_similarity": 98.87,
+      "similarity_basis": "1135/1148 aligned matching bytes in the best local comparison",
+      "model": "gpt-6.3-astra",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "note",
+        "ref": "docs/cookbook-notes/acd8f0-graph-output-tracks.md"
+      }
     }
   ]
 }

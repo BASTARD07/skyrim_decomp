@@ -25,7 +25,7 @@
           "/Gy",
           "/showIncludes"
         ],
-        "object_sha256": "d961e4b5c6485721de5e6cdf5e426af40a5e78e3c93a8b0058e86f18b559f943",
+        "object_sha256": "d642db7c328473922d05525d01af9061fbccfde4f3c7b5e8749bef37a671e566",
         "opened_equals_closure": true,
         "repository_files_opened": [
           "reconstruction/thirdparty/scaleform/GFxEditTextCharacter_d8fac0.cpp",
@@ -36,7 +36,7 @@
     }
   },
   "ci_confirmation": {
-    "base_sha": "2bcdbc8d248641ad63d7425bfc33ddc319767a0d",
+    "base_sha": "decf8e16b1114745f1f52a5431e411ddfbe1e08e",
     "build_id": "sse-steam-1-7-104",
     "compiler_pins_sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf",
     "conclusion": "success",
@@ -47,7 +47,7 @@
       "machine": "homelab-podman",
       "os": "linux"
     },
-    "head_sha": "c38ac373e590ef7fe75b45344a9f921aac3f3c5f",
+    "head_sha": "a927a81b732c5593c900f2ec60a912644433b485",
     "host_id": "github-windows-native",
     "job": "hash",
     "kind": "pr-check-hash",
@@ -60,10 +60,10 @@
     "recipe_sha256": "2d2e80cb1fbe24617771a680f7cc57ee8bc35e8e5f3ba4aa4028efbec0de121e",
     "result": "hash-match",
     "run_attempt": 1,
-    "run_id": 53014870619,
+    "run_id": 53049204390,
     "rva": "0xd8fac0",
     "schema": 2,
-    "source_sha256": "6ee2cf9e2f88887984747c640362d1002daad822360ae465ea70363acc3f09b2",
+    "source_sha256": "87f295daa203c45faa6ff77622b437d074446ea15a94ecd76967c6d6a3a96d5f",
     "status": "pass",
     "symbols": [
       "?ResetDocumentText@GFxEditTextCharacter@@QEAAXXZ"
@@ -106,7 +106,7 @@
         "candidate": {
           "code_section_sha256": "469b3d4e74eab44523a6f2b37e991d785704bab4fb20b1ab5d0039ff344b70d9",
           "code_sections": 1,
-          "object_sha256": "d961e4b5c6485721de5e6cdf5e426af40a5e78e3c93a8b0058e86f18b559f943"
+          "object_sha256": "d642db7c328473922d05525d01af9061fbccfde4f3c7b5e8749bef37a671e566"
         },
         "comparator": {
           "source_sha256": "6bf71d89b21ea1da2659302269501becec45984942f017f52a1b71d339d08e46",
@@ -168,7 +168,7 @@
         "result": "pass",
         "source": {
           "path": "reconstruction/thirdparty/scaleform/GFxEditTextCharacter_d8fac0.cpp",
-          "source_revision": "6ee2cf9e2f88887984747c640362d1002daad822360ae465ea70363acc3f09b2"
+          "source_revision": "87f295daa203c45faa6ff77622b437d074446ea15a94ecd76967c6d6a3a96d5f"
         },
         "symbol_map_sha256": "87b630c050ea22da952c45654365664f878129ca1f044cdaa9e699aca5fc634f",
         "target": {
@@ -181,7 +181,7 @@
   ],
   "source": {
     "compiled": "reconstruction/thirdparty/scaleform/GFxEditTextCharacter_d8fac0.cpp",
-    "digest": "6ee2cf9e2f88887984747c640362d1002daad822360ae465ea70363acc3f09b2",
+    "digest": "87f295daa203c45faa6ff77622b437d074446ea15a94ecd76967c6d6a3a96d5f",
     "digest_method": "tu-sha256-v2",
     "translation_unit": [
       "reconstruction/thirdparty/scaleform/GFxEditTextCharacter_d8fac0.cpp",

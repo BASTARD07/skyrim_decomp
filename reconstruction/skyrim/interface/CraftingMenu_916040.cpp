@@ -20,5 +20,5 @@ CraftingMenu::CraftingMenu()
     g_controlMap31a5690->ToggleControls(UEFlag::kLooking, false, false);
     g_controlMap31a5690->ToggleControls(UEFlag::kPOVSwitch, false, false);
     g_controlMap31a5690->ToggleControls(UEFlag::kWheelZoom, false, false);
-    g_global3230018->IncrementBlurCount();
+    g_uiBlurManagerInstance->IncrementBlurCount();
 }

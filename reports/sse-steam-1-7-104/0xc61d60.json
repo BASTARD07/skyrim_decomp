@@ -13,7 +13,7 @@
       "_CL_"
     ],
     "hosts": {
-      "mac-wine": {
+      "homelab-wine": {
         "command_flags": [
           "/nologo",
           "/c",
@@ -26,7 +26,7 @@
           "/Ireconstruction",
           "/showIncludes"
         ],
-        "object_sha256": "3e0806c9489aaee82ed487a4d4a27effc0a6311291998cc61d8a854ed0381958",
+        "object_sha256": "ae868a10ed7612fb724a0c6c3d2b3da2d8475727103ef60e4753d499454d057d",
         "opened_equals_closure": true,
         "repository_files_opened": [
           "reconstruction/bshavok/ArrayOfTuplesImplementation_c63ad0.h",
@@ -42,6 +42,8 @@
           "reconstruction/bshavok/hkLifoAllocator_aa2ed0.h",
           "reconstruction/bshavok/hkLocalBuffer_107aab0.h",
           "reconstruction/bshavok/hkMemoryAllocator_aaa830.h",
+          "reconstruction/bshavok/hkMemoryRouter_c467a0.h",
+          "reconstruction/bshavok/hkMemorySystem_abfb00.h",
           "reconstruction/bshavok/hkReferencedObject.h",
           "reconstruction/bshavok/hkSingletonInitNode_caf20.h",
           "reconstruction/unmapped/support/Objc61d60.cpp",
@@ -51,18 +53,18 @@
     }
   },
   "ci_confirmation": {
-    "base_sha": "474ad0f35efe9ce97857061f2721f8a10b47017a",
+    "base_sha": "f18113a031c41771be40587f4c02c9521dfd5984",
     "build_id": "sse-steam-1-7-104",
     "compiler_pins_sha256": "084cfde04a6f5e00b99382c90d8121d5c3f6a5be4cb11a2cae6252c3b356db84",
     "conclusion": "success",
     "event": "pull_request",
     "first_host": {
-      "host_id": "mac-wine",
+      "host_id": "homelab-wine",
       "loader": "wine",
-      "machine": "maintainer-mac",
-      "os": "macos"
+      "machine": "homelab-podman",
+      "os": "linux"
     },
-    "head_sha": "cc462f67b623e5b1e93898f33d83b049b4e81185",
+    "head_sha": "a270c5d5e4af263e258606dea103e507e1ba2579",
     "host_id": "github-windows-native",
     "job": "hash",
     "kind": "pr-check-hash",
@@ -75,10 +77,10 @@
     "recipe_sha256": "5572f5fe875a414aa3a0948aa5afbd8d7acb71e5bcba2c0b9e01d79b0f42eb9f",
     "result": "hash-match",
     "run_attempt": 1,
-    "run_id": 53007297129,
+    "run_id": 53045507787,
     "rva": "0xc61d60",
     "schema": 2,
-    "source_sha256": "616e0ee5e473112e6395fb0a9bccede43ac746cfa4265dc9daf1052ec7576de4",
+    "source_sha256": "80fad95840366f0ab39b52f615e96d640e724f2b36cc237f51bb6dce1f99a549",
     "status": "pass",
     "symbols": [
       "?Functionc61d60@Objc61d60@@QEAAXPEBUTypec61d60@@@Z"
@@ -107,14 +109,14 @@
   "reproduction": "Compile with the pinned recipe and compare with tools/verifier/attempt on a registered first host; the second host is the pr-check.yml hash job of the recorded run, which compiles the same source and checks the published target hashes.",
   "runs": [
     {
-      "compared_on": "mac-wine",
-      "compiled_on": "mac-wine",
+      "compared_on": "homelab-wine",
+      "compiled_on": "homelab-wine",
       "report": {
         "acceptance": "not-evaluated",
         "candidate": {
           "code_section_sha256": "60de42b401b1651a9099bbb0b2515fc6eb925508ee96b0de09c1a882e4dcda80",
           "code_sections": 1,
-          "object_sha256": "3e0806c9489aaee82ed487a4d4a27effc0a6311291998cc61d8a854ed0381958"
+          "object_sha256": "ae868a10ed7612fb724a0c6c3d2b3da2d8475727103ef60e4753d499454d057d"
         },
         "comparator": {
           "source_sha256": "6bf71d89b21ea1da2659302269501becec45984942f017f52a1b71d339d08e46",
@@ -177,7 +179,7 @@
         "result": "pass",
         "source": {
           "path": "reconstruction/unmapped/support/Objc61d60.cpp",
-          "source_revision": "616e0ee5e473112e6395fb0a9bccede43ac746cfa4265dc9daf1052ec7576de4"
+          "source_revision": "80fad95840366f0ab39b52f615e96d640e724f2b36cc237f51bb6dce1f99a549"
         },
         "symbol_map_sha256": "7401d2fddb2d0b832e5ddfcc027d77cd83d99d51bd718ef1b6af43b5a56edf42",
         "target": {
@@ -190,7 +192,7 @@
   ],
   "source": {
     "compiled": "reconstruction/unmapped/support/Objc61d60.cpp",
-    "digest": "616e0ee5e473112e6395fb0a9bccede43ac746cfa4265dc9daf1052ec7576de4",
+    "digest": "80fad95840366f0ab39b52f615e96d640e724f2b36cc237f51bb6dce1f99a549",
     "digest_method": "tu-sha256-v2",
     "translation_unit": [
       "reconstruction/bshavok/ArrayOfTuplesImplementation_c63ad0.h",
@@ -206,6 +208,8 @@
       "reconstruction/bshavok/hkLifoAllocator_aa2ed0.h",
       "reconstruction/bshavok/hkLocalBuffer_107aab0.h",
       "reconstruction/bshavok/hkMemoryAllocator_aaa830.h",
+      "reconstruction/bshavok/hkMemoryRouter_c467a0.h",
+      "reconstruction/bshavok/hkMemorySystem_abfb00.h",
       "reconstruction/bshavok/hkReferencedObject.h",
       "reconstruction/bshavok/hkSingletonInitNode_caf20.h",
       "reconstruction/unmapped/support/Objc61d60.cpp",

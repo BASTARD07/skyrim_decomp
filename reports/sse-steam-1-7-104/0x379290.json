@@ -26,15 +26,17 @@
           "/Gy",
           "/showIncludes"
         ],
-        "object_sha256": "23e9976ce41751aafb99d79d56d2e98243a348fc34dea8d91f1a4435acb72bb8",
+        "object_sha256": "be6c29d8ee2d339eafea9d438e37ba67562994dd65d44080086eb37095f0c779",
         "opened_equals_closure": true,
         "repository_files_opened": [
           "reconstruction/bscore/BSFixedString.h",
           "reconstruction/bscore/BSReadWriteLock.h",
           "reconstruction/bscore/BSTSmartPointer_6c5220.h",
           "reconstruction/bsscript/Actor_6c5220.h",
+          "reconstruction/bsscript/ConsoleFunctions.h",
           "reconstruction/bsscript/ConsoleFunctions_379290.cpp",
           "reconstruction/bsscript/ConsoleFunctions_379290.h",
+          "reconstruction/bsscript/GameFunctions_36abf0.h",
           "reconstruction/declarations/BSTEventSink.h",
           "reconstruction/declarations/BaseFormComponent.h",
           "reconstruction/skyrim_shared/refs/BSHandleRefObject.h",
@@ -45,7 +47,7 @@
     }
   },
   "ci_confirmation": {
-    "base_sha": "236e019c19d4646c359f1346e16616a1f1e1b700",
+    "base_sha": "027d246a484326cefb74845ec1a421ae6388f0a7",
     "build_id": "sse-steam-1-7-104",
     "compiler_pins_sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf",
     "conclusion": "success",
@@ -56,7 +58,7 @@
       "machine": "homelab-podman",
       "os": "linux"
     },
-    "head_sha": "0d61eb630aaac59bee1ad5e917446e3391ad9b19",
+    "head_sha": "f2f8f5fd4d3d3d59ac4fac5e90ed6780c603b50c",
     "host_id": "github-windows-native",
     "job": "hash",
     "kind": "pr-check-hash",
@@ -69,10 +71,10 @@
     "recipe_sha256": "923a7ef7ea6d9792a66669014f059f40af29e111b065f2ae6b0a6835d7f4e838",
     "result": "hash-match",
     "run_attempt": 1,
-    "run_id": 52885960046,
+    "run_id": 53046805953,
     "rva": "0x379290",
     "schema": 2,
-    "source_sha256": "58ba36938416b79d9a70521886da919649f9cf2371bb7c14105db75a2751d72c",
+    "source_sha256": "48e06bc2be8d9a7aaa670c21d543934a81b2d620cf501e596cebf0af5a21128c",
     "status": "pass",
     "symbols": [
       "?SetTreeTrunkFlexibility@ConsoleFunctions@@SA_NPEBUSCRIPT_PARAMETER@@PEAVScriptData@@PEAVTESObjectREFR@@2PEAVScript@@PEAVScriptLocals@@AEANAEAI@Z"
@@ -108,7 +110,7 @@
         "candidate": {
           "code_section_sha256": "b84983b62b43ec34fe06cc057cefb6fc403f1d20a934379a84db79e95a4c0ac2",
           "code_sections": 1,
-          "object_sha256": "23e9976ce41751aafb99d79d56d2e98243a348fc34dea8d91f1a4435acb72bb8"
+          "object_sha256": "be6c29d8ee2d339eafea9d438e37ba67562994dd65d44080086eb37095f0c779"
         },
         "comparator": {
           "source_sha256": "6bf71d89b21ea1da2659302269501becec45984942f017f52a1b71d339d08e46",
@@ -171,7 +173,7 @@
         "result": "pass",
         "source": {
           "path": "reconstruction/bsscript/ConsoleFunctions_379290.cpp",
-          "source_revision": "58ba36938416b79d9a70521886da919649f9cf2371bb7c14105db75a2751d72c"
+          "source_revision": "48e06bc2be8d9a7aaa670c21d543934a81b2d620cf501e596cebf0af5a21128c"
         },
         "symbol_map_sha256": "f84536ce06109ec4f78e23d1d936a7872f4e243516c1fc51234b904f70ca6232",
         "target": {
@@ -184,15 +186,17 @@
   ],
   "source": {
     "compiled": "reconstruction/bsscript/ConsoleFunctions_379290.cpp",
-    "digest": "58ba36938416b79d9a70521886da919649f9cf2371bb7c14105db75a2751d72c",
+    "digest": "48e06bc2be8d9a7aaa670c21d543934a81b2d620cf501e596cebf0af5a21128c",
     "digest_method": "tu-sha256-v2",
     "translation_unit": [
       "reconstruction/bscore/BSFixedString.h",
       "reconstruction/bscore/BSReadWriteLock.h",
       "reconstruction/bscore/BSTSmartPointer_6c5220.h",
       "reconstruction/bsscript/Actor_6c5220.h",
+      "reconstruction/bsscript/ConsoleFunctions.h",
       "reconstruction/bsscript/ConsoleFunctions_379290.cpp",
       "reconstruction/bsscript/ConsoleFunctions_379290.h",
+      "reconstruction/bsscript/GameFunctions_36abf0.h",
       "reconstruction/declarations/BSTEventSink.h",
       "reconstruction/declarations/BaseFormComponent.h",
       "reconstruction/skyrim_shared/refs/BSHandleRefObject.h",

@@ -1,8 +1,8 @@
-// Source exposure: mixed (community declarations; CrashLogger PDB names; the pinned image listing).
-// Code origin: original reconstruction from the pinned image listing; names as labelled in the header
+// Source exposure: mixed (sibling fo4-private list declarations and bodies; community declarations; CrashLogger PDB names; the pinned image listing).
+// Code origin: the handler follows the pinned image listing; the list cleanup it inlines is adapted, see bscore/BSSimpleList_309d30.h; names as labelled in the header
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // 0x376e90 ConsoleFunctions::ShowFullQuestLog
-// Adapted bodies: none
+// Adapted bodies: none in this file; BSSimpleList::~BSSimpleList and RemoveAll, which the compared function inlines, are adapted in bscore/BSSimpleList_309d30.h
 #include "ConsoleFunctions_376e90.h"
 
 // Reads one quest (none by default) and collects the quest log entries for that quest. For each entry up to the

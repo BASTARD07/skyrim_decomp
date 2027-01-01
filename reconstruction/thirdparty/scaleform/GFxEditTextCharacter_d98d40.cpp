@@ -5,15 +5,15 @@
 // Adapted bodies: none
 #include "GFxEditTextCharacter_d98d40.h"
 
-// When the document has a layout helper, lets it run and then flags the movie root.
+// When the document has an editor, calls it and then flags the movie root.
 void GFxEditTextCharacter::Functiond98d40()
 {
-    TextLayoutHelperd98d40* helper = document->layoutHelper;
+    Scaleform::GFx::Text::EditorKit* helper = document->editorKit;
     if (helper) {
         helper->Functione53470();
         GFxMovieRoot* root = GetMovieRoot();
         if (root) {
-            root->flags |= kNeedsRedisplayd98d40;
+            root->flags |= kRootTextDirty;
         }
     }
 }

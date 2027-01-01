@@ -31,7 +31,9 @@ COMPARE_ROOTS = BOT_ROOTS + ('verifier/attempt', 'compare_batch', 'host_agent', 
                              'compare_lambda', 'compare_internal')
 COMPARE_CUTS = frozenset({
     # Only planning asks open_claim_rvas about other contributors. Export and binding never do.
-    ('export_pack', 'contrib'),
+    ('export_pack', 'contrib'), ('export_pack', 'claims'),
+    # Only handing out and queueing units reads claims.
+    ('work_queue', 'claims'),
 })
 
 MARK = '.compare.json'

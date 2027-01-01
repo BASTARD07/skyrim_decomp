@@ -1,13 +1,15 @@
-// Source exposure: mixed (the pinned image listing and its run-time type information; CommonLibSSE-NG declarations; CrashLogger PDB name; through hkpCdBody_b3fce0.h, community declarations).
+// Source exposure: mixed (the pinned image listing and its run-time type information; CommonLibSSE-NG declarations; CrashLogger PDB name; through bshavok/hkpCdBody_b3fce0.h, community declarations).
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // hkbEventRangeDataArray, hkbEventsFromRangeModifier: EXE_RTTI STANDIN; only what these functions need is declared
 // hkStringPtr: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN; only what these functions need is declared
-// text, hkbEventRangeData, upperBound, unk04, eventData, IsValid, unk10, lowerBound, eventRanges, g_firstRangeText, g_rangeOrderText: GUESS(low); offsets and sizes are from the listing
+// hkbEventRangeData, upperBound, unk04, eventData, IsValid, unk10, lowerBound, eventRanges, g_firstRangeText, g_rangeOrderText: GUESS(low); offsets and sizes are from the listing
 // Bases left out: hkbEventsFromRangeModifier (hkbModifier, hkbNode, hkbBindable)
 // Slot01, Slot02, Slot03, Slot05, Slot06, Slot07, Slot08, Slot09, wasActiveInPreviousFrame: GUESS(low)
 // Func4_140A2E090: CRASHLOGGER_PDB(59818@2026.10.24)
 #pragma once
+
+#include "hkStringPtr.h"
 
 #include <cstddef>
 #include <cstdint>
@@ -17,14 +19,6 @@
 // Texts of the game, referred to and not repeated here.
 extern const char g_firstRangeText[];  // data at 0x19e4660
 extern const char g_rangeOrderText[];  // data at 0x19e46b0
-
-class hkStringPtr
-{
-public:
-    hkStringPtr& operator=(const char* a_text);  // callee at 0xaa77f0
-
-    char* text;  // 00
-};
 
 struct hkbEventRangeData
 {

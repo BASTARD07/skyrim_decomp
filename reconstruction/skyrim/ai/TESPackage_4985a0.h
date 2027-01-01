@@ -3,14 +3,16 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // TESPackage, TESDialoguePackageData, TESPackageData: EXE_RTTI
 // TESDialoguePackageData, TESDialoguePackageData::TESDialoguePackageData: CRASHLOGGER_PDB(59818@2026.10.24)
-// bNOHeadtracking: SYMBOLS(fo4-pdb)
-// TESPackage, TESForm, TESPackage::data, TESPackage::packData, TESPackageData: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); only the members used here are declared
-// TESPackage::SetNoHeadtracking, PackageHeader, PackageHeader::flags, PackageHeader::type, PackageHeader::unk05, TESForm::unk08, TESDialoguePackageData::unk08, TESDialoguePackageData::unk21, kPackageDialogue, kPackageInGameDialogue, g_memoryGuard369ac98, g_memoryManager369a810, MemoryEnsure0cde810, MemoryAllocate0cde250: GUESS(low)
+// bNOHeadtracking, bDoNotControlTarget, bSayTo: SYMBOLS(fo4-pdb)
+// TESPackage, TESForm, TESPackage::data, TESPackage::packData, TESPackageData: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views
+// TESPackage::SetNoHeadtracking, PackageHeader, PackageHeader::flags, PackageHeader::type, PackageHeader::unk05, TESForm::unk08, TESDialoguePackageData::unk08, TESDialoguePackageData::unk22, TESDialoguePackageData::unk29, TESPackage::SetDoNotControlTarget, TESPackage::SetSayTo, kPackageDialogue, kPackageInGameDialogue, g_memoryGuard369ac98, g_memoryManager369a810, MemoryEnsure0cde810, MemoryAllocate0cde250: GUESS(low)
 // TESTopic: EXE_RTTI STANDIN
 // TESPackage::SetDialogueTopic: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // unk18: GUESS(low); placeholder, purpose unknown
 // a_topic, TESDialoguePackageData::topic: GUESS(low); the sibling calls the member pTopic
 #pragma once
+
+#include "TESPackageData_7bbaf0.h"
 
 #include <cstddef>
 #include <cstdint>
@@ -33,12 +35,6 @@ public:
     std::uint8_t unk08[0x18];
 };
 static_assert(sizeof(TESForm) == 0x20, "TESForm size");
-
-class TESPackageData
-{
-public:
-    virtual ~TESPackageData();
-};
 
 class TESTopic;
 
@@ -65,10 +61,18 @@ public:
     // 20
     bool bNOHeadtracking;
     // 21
-    std::uint8_t unk21[0xF];
+    bool bDoNotControlTarget;
+    // 22
+    std::uint8_t unk22[6];
+    // 28
+    bool bSayTo;
+    // 29
+    std::uint8_t unk29[7];
 };
 static_assert(sizeof(TESDialoguePackageData) == 0x30, "TESDialoguePackageData size");
 static_assert(offsetof(TESDialoguePackageData, bNOHeadtracking) == 0x20, "TESDialoguePackageData::bNOHeadtracking offset");
+static_assert(offsetof(TESDialoguePackageData, bSayTo) == 0x28, "TESDialoguePackageData::bSayTo offset");
+static_assert(offsetof(TESDialoguePackageData, bDoNotControlTarget) == 0x21, "TESDialoguePackageData::bDoNotControlTarget offset");
 
 struct PackageHeader
 {
@@ -84,10 +88,10 @@ static_assert(sizeof(PackageHeader) == 0x10, "PackageHeader size");
 class TESPackage : public TESForm
 {
 public:
-    // Sets the no-head-tracking flag of the dialogue data, creating the data first when the package has none.
+    // Each setter creates dialogue data if needed.
     void SetNoHeadtracking(bool a_value);  // compared: 0x4985a0
-
-    // Sets the topic of the dialogue data, creating the data first when the package has none.
+    void SetSayTo(bool a_value);  // compared: 0x498750
+    void SetDoNotControlTarget(bool a_value);  // compared: 0x4986c0
     void SetDialogueTopic(TESTopic* a_topic);  // compared: 0x498510
 
     // 20

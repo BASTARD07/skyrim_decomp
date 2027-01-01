@@ -1,0 +1,56 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "??0NiPSysRotationModifier@@QEAA@XZ": {
+      "rva": 16486288,
+      "size": 88
+    },
+    "??0NiPSysModifier@@QEAA@XZ": {
+      "rva": 16388784,
+      "size": null
+    },
+    "??_7NiPSysRotationModifier@@6B@": {
+      "rva": 27683360,
+      "size": null
+    },
+    "?kAxisDefaultfb8f90@@3UNiPoint3@@A": {
+      "rva": 34401608,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "??0NiPSysRotationModifier@@QEAA@XZ",
+        "rva": "0xfb8f90",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??0NiPSysModifier@@QEAA@XZ",
+        "rva": "0xfa12b0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??_7NiPSysRotationModifier@@6B@",
+        "rva": "0x1a66a20",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?kAxisDefaultfb8f90@@3UNiPoint3@@A",
+        "rva": "0x20ced48",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

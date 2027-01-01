@@ -1,20 +1,17 @@
-// Source exposure: mixed (community declarations and the contributor-owned pack).
+// Source exposure: mixed (community declarations and the contributor-owned pack, public Fallout 4 sibling bodies through the point header).
 // Code origin: original reconstruction from the pinned image listing
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // TESObjectLAND: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// NiPoint3, LandHeightmap: GUESS(low); offsets read from the listing.; TESObjectLAND local view, WorldCell and WorldHeight
+// NiPoint3: GUESS(low); for the draft of this unit
+// NiPoint3: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through gamebryo/nimain/NiPoint3_f274e0.h
+// LandHeightmap, WorldCell, WorldHeight: GUESS(low); offsets read from the listing
 #pragma once
+
+#include "../../gamebryo/nimain/NiPoint3_f274e0.h"
 
 #include <cstdint>
 #include <cstddef>
 
-class NiPoint3
-{
-public:
-    float x;  // 00
-    float y;  // 04
-    float z;  // 08
-};
 static_assert(sizeof(NiPoint3) == 0xC, "NiPoint3 size");
 
 class WorldHeight

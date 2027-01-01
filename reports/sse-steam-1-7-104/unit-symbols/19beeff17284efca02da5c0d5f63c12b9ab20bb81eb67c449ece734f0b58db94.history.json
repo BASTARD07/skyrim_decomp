@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/19beeff17284efca02da5c0d5f63c12b9ab20bb81eb67c449ece734f0b58db94.json",
+  "versions": [
+    {
+      "sha256": "19beeff17284efca02da5c0d5f63c12b9ab20bb81eb67c449ece734f0b58db94",
+      "base": null,
+      "added": [
+        "?Begin@FirstPersonState@@UEAAXXZ",
+        "?g_player3230778@@3PEAVPlayerStandin@@EA",
+        "?CallPlayer748d10@PlayerStandin@@QEAAX_N@Z",
+        "?gPlayerControls31a5698@@3PEAVPlayerControlsStandin@@EA",
+        "?RegisterHandler@PlayerControlsStandin@@QEAAXPEAVPlayerInputHandler@@H@Z",
+        "?gDefaultVec331c458@@3UDefaultVec331c458@@B"
+      ]
+    }
+  ]
+}

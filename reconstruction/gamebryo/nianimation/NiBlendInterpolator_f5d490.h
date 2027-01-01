@@ -1,43 +1,19 @@
-// Source exposure: mixed (FNV and Fallout 3 sibling resemblances, neither opened while drafting; community headers; CrashLogger PDB size; the pinned image and its RTTI; public Fallout 4 sibling helpers through the shared header).
-// Code origin: original reconstruction from the pinned image listing; names as labelled below
+// Source exposure: mixed (pinned image listing, community headers, CrashLogger PDB, image RTTI, Fallout 4 sibling helpers).
+// Code origin: pinned image reconstruction with DecRefCount adapted from CommonLibSSE-NG and NiPointer helpers adapted from the public Fallout 4 sibling.
+// Adapted bodies: none in this file. gamebryo/nimain/NiRefObject.h supplies NiRefObject::DecRefCount. gamebryo/nimain/NiPointer_194880.h supplies NiPointer::~NiPointer, NiPointer::Release.
+// NiPointer::~NiPointer, NiPointer::Release: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); through gamebryo/nimain/NiPointer_194880.h
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // NiBlendInterpolator, NiInterpolator, NiObject, NiRefObject: EXE_RTTI
 // NiBlendInterpolator size: CRASHLOGGER_PDB(59818@2026.10.24); 0x48 bytes, as in the generated layout
 // DeleteThis, DecRefCount, _refCount: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// BlendSlot, BlendSlot::dtor_vector, interpArray, source, cachedInterpolator, unk0C, unk10, unk18, unk1C, unk30, slotWeight, slotNormalized, slotPriority, slotEase, slotTime, slotPad: GUESS(low)
-// Adapted bodies: gamebryo/nimain/NiPointer_194880.h supplies the NiPointer constructors, assignments and destructor adapted from the public Fallout 4 sibling.
-// NiRefObject::DecRefCount and the former NiPointer destructor resemble CharmedBaryon/CommonLibSSE-NG@b93280e src/RE/N/NiRefObject.cpp:28 and include/RE/N/NiSmartPointer.h (MIT). Neither file was opened while drafting.
-// Sibling source: momusdigital/fnv_decomp@2b07cb3e src/bsmenu/debugtext_ob1_variant.cpp:1535 resembles the former NiPointer::~NiPointer (not opened while drafting, CC0-1.0)
-// Sibling source: momusdigital/f3_decomp@f5bac1b5 src/bssystem/archive.cpp:2513 resembles the former NiPointer::~NiPointer (not opened while drafting, CC0-1.0)
+// BlendSlot, BlendSlot::dtor_vector, interpArray, source, cachedInterpolator, unk10, unk18, unk1C, unk30, slotWeight, slotNormalized, slotPriority, slotEase, slotTime, slotPad: GUESS(low)
 // NiPointer: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through gamebryo/nimain/NiPointer_194880.h
 #pragma once
 
 #include <cstdint>
-#include <intrin.h>
+
+#include "../nimain/NiObject.h"
 #include "../nimain/NiPointer_194880.h"
-
-class NiRefObject
-{
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
-
-    void DecRefCount()
-    {
-        const std::uint32_t remaining = _InterlockedDecrement(reinterpret_cast<long*>(&_refCount));  // the reference count is an interlocked counter
-        if (remaining == 0) {
-            DeleteThis();
-        }
-    }
-
-    // 08
-    std::uint32_t _refCount;
-    std::uint32_t          unk0C;
-};
-
-class NiObject : public NiRefObject
-{
-};
 
 class NiInterpolator : public NiObject
 {

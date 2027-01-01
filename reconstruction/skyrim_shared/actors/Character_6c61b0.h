@@ -1,4 +1,4 @@
-// Source exposure: mixed (community headers; the pinned image listing).
+// Source exposure: mixed (community headers, CrashLogger PDB names and the pinned image listing).
 // Code origin: original, from the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Character: STANDIN EXE_RTTI
@@ -6,19 +6,15 @@
 // ActorValueStorage: STANDIN CRASHLOGGER_PDB(59818@2026.10.24)
 // avStorage, healthModifiers, magickaModifiers, staminaModifiers: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // ActorValueOwner, GetActorValue, GetPermanentActorValue, GetBaseActorValue: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// Character::Function6c62e0, permanent, temporary, damage: STANDIN GUESS(low)
+// Character::Function6c7160, Character::Function6c6250, Character::Function6c54c0, ActorValueStorage::Function6e2de0, ActorValueStorage::Function6e2e80: STANDIN GUESS(low)
+// ActorValueChange, actor, actorValue, value: STANDIN GUESS(low)
+// LocalMap, actorValues, entries, baseValues, modifiers: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) CRASHLOGGER_PDB(59818@2026.10.24); the map uses the pointer representation of actorValues in skyrim_shared/actors/Actor_6d32c0.h
 #pragma once
 
+#include "ActorValueOwner_6c61b0.h"
 #include <cstddef>
 #include <cstdint>
-
-class ActorValueOwner
-{
-public:
-	virtual ~ActorValueOwner();
-	virtual float GetActorValue(std::int32_t a_actorValue) const;  // 01
-	virtual float GetPermanentActorValue(std::int32_t a_actorValue) const;  // 02
-	virtual float GetBaseActorValue(std::int32_t a_actorValue) const;  // 03
-};
 
 struct ActorValueModifiers
 {
@@ -30,20 +26,49 @@ struct ActorValueModifiers
 };
 static_assert(sizeof(ActorValueModifiers) == 12, "ActorValueModifiers size");
 
+class Character;
+
+struct ActorValueChange
+{
+	Character* actor;  // 00
+	std::int32_t actorValue;  // 08
+	float value;  // 0C
+};
+
 class ActorValueStorage
 {
 public:
 	ActorValueModifiers* FindModifiers(std::int32_t a_actorValue);
 
-	std::uint8_t unk00[32];  // 00
+	void Function6e2de0(std::int32_t a_actorValue, float* a_value);
+	void Function6e2e80(std::int32_t a_actorValue, float a_value);
+
+	template <class T>
+	struct LocalMap
+	{
+		const char* actorValues;  // 00
+		T* entries;  // 08
+	};
+
+	LocalMap<float> baseValues;  // 00
+	LocalMap<ActorValueModifiers> modifiers;  // 10
 };
+
+static_assert(sizeof(ActorValueStorage) == 0x20, "ActorValueStorage size");
+static_assert(offsetof(ActorValueStorage, modifiers) == 0x10, "modifiers offset");
 
 class Character
 {
 public:
+	void Function6c7160(std::int32_t a_actorValue, ActorValueChange* a_change, Character* a_source);
+	void Function6c6250(std::int32_t a_actorValue);
+	void Function6c54c0(std::int32_t a_actorValue, float a_old, float a_delta, Character* a_source);
 	float Function6c61b0(std::int32_t a_actorValue);
 
-	ActorValueModifiers* LookupModifiers(std::int32_t a_actorValue)
+	float Function6c62e0(std::int32_t a_actorValue);
+
+	// The four common values keep their modifiers on the character. The rest use the storage map.
+	inline ActorValueModifiers* LookupModifiers(std::int32_t a_actorValue)
 	{
 		switch (a_actorValue) {
 		case 0x18:

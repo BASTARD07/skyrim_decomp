@@ -43,7 +43,8 @@ Do these in order before the first `attempt`. Each step is a few seconds of read
 7. **Draft, then loop.** `tools/verifier/attempt <task-dir>`; read `attempts/<NNN>/0x<rva>/side-by-side.txt`
    locally; keep going while matching bytes rise.
 8. **Register-only or schedule-only residue** (same instructions, different registers or order):
-   stop editing by hand and run the permuter (below), then explain the winner in authentic source.
+   stop editing by hand. One short permuter run is optional ([permuter.md](permuter.md)); explain any
+   winner in authentic source, or release the function.
 9. **Idiom you have not seen** (SIMD shuffles, STL instances, scope guards): search the sibling
    listings and the library-shape index (below) for the shape before writing it from scratch.
 10. **Before finishing:** `check_labels`, `check_origin`, `lint_reconstruction`, `check_code_rules`

@@ -13,7 +13,7 @@
       "_CL_"
     ],
     "hosts": {
-      "mac-wine": {
+      "homelab-wine": {
         "command_flags": [
           "/nologo",
           "/c",
@@ -27,12 +27,13 @@
           "/Ireconstruction",
           "/showIncludes"
         ],
-        "object_sha256": "c5b19a464afbb3e15b46c96cd4398681b01ed3450e73aeedc49d4922c24f427b",
+        "object_sha256": "ec61a3604cec4c43f95ef9c8a80e5517290b87e387b602244322c521758f2daa",
         "opened_equals_closure": true,
         "repository_files_opened": [
           "reconstruction/bscore/BSScrapArray.h",
           "reconstruction/bscore/ScrapHeapAllocator1d04c0.h",
           "reconstruction/gamebryo/nimain/NiPoint3_f23b90.h",
+          "reconstruction/skyrim_shared/pathfinding/BSNavmeshTriangle_11fdf90.h",
           "reconstruction/skyrim_shared/pathfinding/TrianglePathWaterAndLedgeSplitter_11c0ef0.cpp",
           "reconstruction/skyrim_shared/pathfinding/TrianglePathWaterAndLedgeSplitter_11c0ef0.h"
         ]
@@ -40,18 +41,18 @@
     }
   },
   "ci_confirmation": {
-    "base_sha": "1aeb9a0edf24dc64a566cf2d86e3864c45d406f5",
+    "base_sha": "decf8e16b1114745f1f52a5431e411ddfbe1e08e",
     "build_id": "sse-steam-1-7-104",
     "compiler_pins_sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf",
     "conclusion": "success",
     "event": "pull_request",
     "first_host": {
-      "host_id": "mac-wine",
+      "host_id": "homelab-wine",
       "loader": "wine",
-      "machine": "maintainer-mac",
-      "os": "macos"
+      "machine": "homelab-podman",
+      "os": "linux"
     },
-    "head_sha": "e0b097ec3bf885078a491d4af50c105580030435",
+    "head_sha": "b9d1cc3ecc661d7d9bd8df9336c819bf968ee75b",
     "host_id": "github-windows-native",
     "job": "hash",
     "kind": "pr-check-hash",
@@ -64,10 +65,10 @@
     "recipe_sha256": "b1119bb6d7e96bcd776dd4e4ac598fb74441d25e055ecd1c733a71482655bcfc",
     "result": "hash-match",
     "run_attempt": 1,
-    "run_id": 53021404903,
+    "run_id": 53051073629,
     "rva": "0x11c0ef0",
     "schema": 2,
-    "source_sha256": "edec5717544a824da5bbd85691094577190aef56e8b51d89276a6870c8f8036d",
+    "source_sha256": "fd6acceca92d2e8c980d7fe7077db3137072e93e1fd8b515a2c56d9d64cc1dac",
     "status": "pass",
     "symbols": [
       "?GetRayValidatorAndNodeGeneratorForSegment@TrianglePathWaterAndLedgeSplitter@@UEAA_NAEBUTrianglePathSegment@@AEAV?$BSScrapArray@VBSPathingNode@@@@AEAPEAUISmoothingRayValidator@@AEAPEAUIPathingNodeGenerator@@@Z"
@@ -96,14 +97,14 @@
   "reproduction": "Compile with the pinned recipe and compare with tools/verifier/attempt on a registered first host; the second host is the pr-check.yml hash job of the recorded run, which compiles the same source and checks the published target hashes.",
   "runs": [
     {
-      "compared_on": "mac-wine",
-      "compiled_on": "mac-wine",
+      "compared_on": "homelab-wine",
+      "compiled_on": "homelab-wine",
       "report": {
         "acceptance": "not-evaluated",
         "candidate": {
           "code_section_sha256": "e41406d0b0abf1552477896bfa2a939e17a5e376f56867ddb11aae52756d3eee",
           "code_sections": 7,
-          "object_sha256": "c5b19a464afbb3e15b46c96cd4398681b01ed3450e73aeedc49d4922c24f427b"
+          "object_sha256": "ec61a3604cec4c43f95ef9c8a80e5517290b87e387b602244322c521758f2daa"
         },
         "comparator": {
           "source_sha256": "6bf71d89b21ea1da2659302269501becec45984942f017f52a1b71d339d08e46",
@@ -203,7 +204,7 @@
         "result": "pass",
         "source": {
           "path": "reconstruction/skyrim_shared/pathfinding/TrianglePathWaterAndLedgeSplitter_11c0ef0.cpp",
-          "source_revision": "edec5717544a824da5bbd85691094577190aef56e8b51d89276a6870c8f8036d"
+          "source_revision": "fd6acceca92d2e8c980d7fe7077db3137072e93e1fd8b515a2c56d9d64cc1dac"
         },
         "symbol_map_sha256": "11dff692a540780984d0eaabf14b4d1c17de09166b5b64a2f52e37f622b3936c",
         "target": {
@@ -216,12 +217,13 @@
   ],
   "source": {
     "compiled": "reconstruction/skyrim_shared/pathfinding/TrianglePathWaterAndLedgeSplitter_11c0ef0.cpp",
-    "digest": "edec5717544a824da5bbd85691094577190aef56e8b51d89276a6870c8f8036d",
+    "digest": "fd6acceca92d2e8c980d7fe7077db3137072e93e1fd8b515a2c56d9d64cc1dac",
     "digest_method": "tu-sha256-v2",
     "translation_unit": [
       "reconstruction/bscore/BSScrapArray.h",
       "reconstruction/bscore/ScrapHeapAllocator1d04c0.h",
       "reconstruction/gamebryo/nimain/NiPoint3_f23b90.h",
+      "reconstruction/skyrim_shared/pathfinding/BSNavmeshTriangle_11fdf90.h",
       "reconstruction/skyrim_shared/pathfinding/TrianglePathWaterAndLedgeSplitter_11c0ef0.cpp",
       "reconstruction/skyrim_shared/pathfinding/TrianglePathWaterAndLedgeSplitter_11c0ef0.h"
     ]

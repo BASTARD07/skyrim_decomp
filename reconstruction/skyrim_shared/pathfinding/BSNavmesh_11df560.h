@@ -1,22 +1,16 @@
-// Source exposure: mixed (community declarations; the pinned image listing)
+// Source exposure: mixed (community declarations, CrashLogger PDB names and the pinned image listing)
 // Code origin: original reconstruction from the pinned image listing; names as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// BSNavmesh, BSNavmeshTriangle, vertices, triangles, triangleFlags: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// BSNavmesh, BSNavmeshTriangle, vertices, triangles: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // unk00, unk08, unk10, unk18, unk20, Function11df560, Function11fe0d0, a_triangle, a_first, a_second, a_third, a_fourth: GUESS(low); unaccessed prefix members and invented names
+// triangleFlags: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the low half of BSNavmeshTriangle::flags
+// BSNavmeshTriangle::flags: GUESS(low); the triangle and traversal flags read as one word
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
 
-struct BSNavmeshTriangle
-{
-    std::uint16_t vertices[3];   // 00
-    std::uint16_t triangles[3];  // 06
-    std::uint32_t triangleFlags;  // 0C
-
-    void Function11fe0d0(std::uint16_t a_first, std::uint16_t a_second, std::uint8_t a_third, std::uint8_t a_fourth);
-};
-static_assert(sizeof(BSNavmeshTriangle) == 0x10, "triangle stride");
+#include "BSNavmeshTriangle_11fdf90.h"
 
 class BSNavmesh
 {

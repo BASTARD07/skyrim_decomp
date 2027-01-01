@@ -5,25 +5,15 @@
 // FindTriangleForLocationFilter, IsValidTri: CRASHLOGGER_PDB(59818@2026.10.24)
 // BSNavmeshTriangle, BSNavmeshTriangle::vertices, BSNavmeshTriangle::triangles: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // BSNavmeshTriangle::flags, BSNavmeshTriangle::IsWater, BSNavmeshTriangle::kWaterBit, NavmeshTriangles, NavmeshTriangles::unk00, NavmeshTriangles::GetTriangle, a_index, NavmeshTriangles::triangles, FindTriangleForLocationWaterFilter::maxAbove, FindTriangleForLocationWaterFilter::maxBelow, FindTriangleForLocationWaterFilter::waterHeight, FindTriangleForLocationWaterFilter::kMaxBelowWater: GUESS(low) STANDIN
+// Adapted bodies: none in this file. The water test is in BSNavmeshTriangle_11fdf90.h.
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
 
+#include "BSNavmeshTriangle_11fdf90.h"
+
 #include "BSPathingLocation_11b66b0.h"
-
-struct BSNavmeshTriangle
-{
-    std::uint16_t vertices[3];   // 00
-    std::uint16_t triangles[3];  // 06
-    static constexpr std::uint32_t kWaterBit = 9;
-
-    // Tells whether the water bit is set.
-    bool IsWater() const { return (flags >> kWaterBit) & 1; }
-
-    std::uint32_t flags;         // 0C
-};
-static_assert(sizeof(BSNavmeshTriangle) == 0x10, "BSNavmeshTriangle size");
 
 // The part of a navmesh the filter reads: its triangle data.
 struct NavmeshTriangles

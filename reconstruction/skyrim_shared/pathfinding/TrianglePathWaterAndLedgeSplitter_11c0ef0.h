@@ -1,7 +1,7 @@
 // Source exposure: mixed (the cited sibling source; run-time type information; CrashLogger PDB names; merged units; community declarations; the pinned image listing; the sources of the included headers).
 // Code origin: adapted from the cited sibling body, corrected to the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// Adapted bodies: TrianglePathWaterAndLedgeSplitter::GetRayValidatorAndNodeGeneratorForSegment and BSFastNavmeshTriHandle::GetTriangle, from the cited sibling file; ISmoothingRayValidator::operator new, ISmoothingRayValidator::operator delete, IPathingNodeGenerator::operator new and IPathingNodeGenerator::operator delete from the merged bsshader/BSWaterShaderProperty_152c280.h; BSNavmeshTriangle::IsWater from the merged FindTriangleForLocationWaterFilter_11b8fe0.h
+// Adapted bodies: TrianglePathWaterAndLedgeSplitter::GetRayValidatorAndNodeGeneratorForSegment and BSFastNavmeshTriHandle::GetTriangle, from the cited sibling file; ISmoothingRayValidator::operator new, ISmoothingRayValidator::operator delete, IPathingNodeGenerator::operator new and IPathingNodeGenerator::operator delete from the merged bsshader/BSWaterShaderProperty_152c280.h; BSNavmeshTriangle::IsWater is credited in BSNavmeshTriangle_11fdf90.h
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_142494940.cpp:146
 // TrianglePathWaterAndLedgeSplitter, ITrianglePathSplitter, ISmoothingRayValidator, IPathingNodeGenerator, WaterPathRayValidator, GroundPathRayValidator, WaterPathPathingNodeGenerator, GroundPathPathingNodeGenerator, BSNavmesh: EXE_RTTI STANDIN; partial views
 // GetRayValidatorAndNodeGeneratorForSegment, TrianglePathSplitLocationAndAction, TrianglePathSegment, StartLocAndAction, EndLocAndAction, Nodes, Links, GetTriangle: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
@@ -11,7 +11,7 @@
 // BSNavmesh::vertices, BSNavmesh::triangles: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // BSFastNavmeshEdgeHandle: EXE_RTTI STANDIN; declared only
 // BSNavmeshVertex, MovementMessage: CRASHLOGGER_PDB(59818@2026.10.24); declared only
-// BSNavmeshTriangle::flags, IsWater, kWaterBit: GUESS(low); as in the merged FindTriangleForLocationWaterFilter_11b8fe0.h
+// BSNavmeshTriangle::flags, IsWater, kWaterBit: GUESS(low)
 // fMinThresholdAngle, fMinThresholdRadius, fMaxThresholdAngle, fStepAngle: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); this function only hands their address on, so their order is not checked here
 // NodeArray, Slot01, a_segment, a_outNodes, a_outValidator, a_outGenerator, a_request, a_arcParameters, a_origin, a_normal, a_size, a_heap, a_block, triangle, origin, direction, side, normal, g_unitZ20ced68: GUESS(low)
 // NiPoint3, BSScrapArray, BSTArray, BSIntrusiveRefCounted, ScrapHeap, CurrentScrapHeap: from the included headers, labelled there
@@ -19,6 +19,8 @@
 
 #include <cstddef>
 #include <cstdint>
+
+#include "BSNavmeshTriangle_11fdf90.h"
 
 #include "bscore/BSScrapArray.h"
 #include "bscore/ScrapHeapAllocator1d04c0.h"
@@ -31,20 +33,6 @@ struct BSFastNavmeshEdgeHandle;
 struct BSNavmeshVertex;
 
 extern const NiPoint3 g_unitZ20ced68;  // data at 0x20ced68, the upward unit vector
-
-// One triangle of a navmesh.
-struct BSNavmeshTriangle
-{
-    static constexpr std::uint32_t kWaterBit = 9;
-
-    // Tells whether the triangle lies in water.
-    bool IsWater() const { return (flags >> kWaterBit) & 1; }
-
-    std::uint16_t vertices[3];   // 00
-    std::uint16_t triangles[3];  // 06
-    std::uint32_t flags;         // 0C
-};
-static_assert(sizeof(BSNavmeshTriangle) == 0x10, "BSNavmeshTriangle size");
 
 // A shared navigation mesh. Partial view.
 class BSNavmesh : public BSIntrusiveRefCounted

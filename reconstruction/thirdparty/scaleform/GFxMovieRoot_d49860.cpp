@@ -9,5 +9,5 @@
 // guess, from the name of the method: how the movie is scaled to its viewport.
 std::uint32_t GFxMovieRoot::GetViewScaleMode() const
 {
-    return unkC0;
+    return viewScaleMode;
 }

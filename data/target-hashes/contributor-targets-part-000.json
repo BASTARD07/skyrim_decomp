@@ -1254,12 +1254,6 @@
       "window": true
     },
     {
-      "rva": 1220320,
-      "size": 67,
-      "extent_source": "local-function-table",
-      "on_demand": true
-    },
-    {
       "rva": 1223248,
       "size": 62,
       "extent_source": "local-function-table",
@@ -9526,12 +9520,6 @@
       "window": true
     },
     {
-      "rva": 4530592,
-      "size": 564,
-      "extent_source": "local-function-table",
-      "window": true
-    },
-    {
       "rva": 4532656,
       "size": 10,
       "extent_source": "local-function-table",
@@ -12756,12 +12744,6 @@
     {
       "rva": 5957552,
       "size": 702,
-      "extent_source": "local-function-table",
-      "window": true
-    },
-    {
-      "rva": 5958912,
-      "size": 459,
       "extent_source": "local-function-table",
       "window": true
     },
@@ -19024,6 +19006,24 @@
     {
       "rva": 8518336,
       "size": 1762,
+      "extent_source": "local-function-table",
+      "window": true
+    },
+    {
+      "rva": 8520112,
+      "size": 2293,
+      "extent_source": "local-function-table",
+      "window": true
+    },
+    {
+      "rva": 8522416,
+      "size": 1168,
+      "extent_source": "local-function-table",
+      "window": true
+    },
+    {
+      "rva": 8528848,
+      "size": 949,
       "extent_source": "local-function-table",
       "window": true
     }
