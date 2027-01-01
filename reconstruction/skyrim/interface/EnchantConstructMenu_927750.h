@@ -2,9 +2,9 @@
 // Code origin: original reconstruction from the pinned image listing; names as labelled below.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // EnchantConstructMenu_927750, CraftingSubMenus: EXE_RTTI STANDIN
-// listEntries, selected: STANDIN GUESS(low); as the merged EnchantConstructMenu names them
-// EnchantConstructMenu, CraftingSubMenu, CategoryListEntry, Selections, InventoryEntry228bc0, GFxValue, BSTArrayWithAccess: from the included headers, labelled there
-// Function927750, Function928d50, Entry, ItemEntry, data, enchantmentCost, g_string1973ea8, kDisenchantKinds, kSoulGemKind, IsObject, unk100, unk130, unk1A0, shown, soulGem, a_filter, a_fullRebuild, a_index, a_arg2, a_value: GUESS(low)
+// listEntries, selected: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through skyrim/interface/EnchantConstructMenu_928890.h
+// EnchantConstructMenu, CraftingSubMenu, CategoryListEntry, Selections, InventoryEntry228bc0, GFxValue, BSTArray: from the included headers, labelled there
+// Function927750, Function928d50, Entry, ItemEntry, data, enchantmentCost, g_string1973ea8, kDisenchantKinds, kSoulGemKind, ::IsObject, unk100, unk130, unk1A0, shown, soulGem, a_filter, a_fullRebuild, a_index, a_arg2, a_value: GUESS(low)
 #pragma once
 
 #include <cstddef>
@@ -35,7 +35,7 @@ namespace CraftingSubMenus
         bool Function928d50(std::uint32_t a_index, bool a_arg2);          // callee at 0x928d50
 
         std::uint8_t                                          unk100[0x18];     // 100
-        BSTArrayWithAccess<BSTSmartPointer<Entry>>            listEntries;      // 118
+        BSTArray<BSTSmartPointer<Entry>>                      listEntries;      // 118
         std::uint8_t                                          unk130[0x40];     // 130
         EnchantConstructMenu::Selections                      selected;         // 170
         std::uint8_t                                          unk1A0[0x74];     // 1A0

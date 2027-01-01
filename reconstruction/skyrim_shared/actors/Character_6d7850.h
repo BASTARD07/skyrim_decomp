@@ -1,8 +1,9 @@
 // Source exposure: mixed (the pinned image listing; the pinned image's run-time type information and setting names; community declarations; names in merged units of this repository; CrashLogger PDB names).
 // Code origin: original reconstruction from the pinned image listing; isolated partial type declarations; names as labelled below.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// Character, Actor, TESObjectREFR, TESForm, BSHandleRefObject, NiRefObject, MagicTarget, MagicCaster, ActorMagicCaster, MagicItem, AIProcess, InventoryChanges, TESContainer, ProcessLists, Setting: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views, only what this function uses is declared
-// TESObjectREFR::IsDead, TESObjectREFR::MakeInventoryChanges, TESObjectREFR::GetContainer, MagicCaster::GetCastingSource, MagicCaster::currentSpell, ActorMagicCaster::Update, MagicCaster::sounds, MagicCaster::desiredTarget, MagicSystem::CastingSource, AIProcess::GetVoiceRecoveryTime, Actor::currentProcess, Actor::magicCasters, Actor::lastUpdate, TESForm::sourceFiles, TESForm::formFlags, TESForm::formID, NiRefObject::_refCount: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// NiRefObject: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) EXE_RTTI; through gamebryo/nimain/NiRefObject.h
+// Character, Actor, TESObjectREFR, TESForm, BSHandleRefObject, MagicTarget, MagicCaster, ActorMagicCaster, MagicItem, AIProcess, InventoryChanges, TESContainer, ProcessLists, Setting: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views, only what this function uses is declared
+// TESObjectREFR::IsDead, TESObjectREFR::MakeInventoryChanges, TESObjectREFR::GetContainer, MagicCaster::GetCastingSource, MagicCaster::currentSpell, ActorMagicCaster::Update, MagicCaster::sounds, MagicCaster::desiredTarget, MagicSystem::CastingSource, AIProcess::GetVoiceRecoveryTime, Actor::currentProcess, Actor::magicCasters, Actor::lastUpdate, TESForm::sourceFiles, TESForm::formFlags, TESForm::formID: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // ProcessLists::GetSystemTimeClock, TESContainer::GetItemWeight: CRASHLOGGER_PDB(59818@2026.10.24)
 // Actor::GetProcessLevel: GUESS(low); as the merged unit skyrim_shared/conditions/ConditionFunctions_33d1c0.h names it
 // Actor::RestoreHealth, Actor::RestoreStamina, Actor::RestoreMagicka, AIProcess::GetAbsorbTimer, AIProcess::SetAbsorbTimer, VATS, VATS::PlayerTimeScale8082d0, Actor::Function6cf240, InventoryChanges::Function23e450, g_vats31a5720, g_processLists219e570, g_actor31df300: GUESS(low); spelled as merged units name them
@@ -16,6 +17,7 @@
 
 #include "../../bscore/AutoMemContext.h"
 #include "../../bsmain/Setting_24ebc0.h"
+#include "../../gamebryo/nimain/NiRefObject.h"
 
 class MagicItem;
 
@@ -42,17 +44,6 @@ public:
     std::uint64_t unk18;
 };
 static_assert(sizeof(TESForm) == 0x20, "a form header is 0x20 bytes");
-
-class NiRefObject
-{
-public:
-    virtual ~NiRefObject();  // 00
-
-    // 08
-    std::uint32_t _refCount;
-    // 0C
-    std::uint32_t unk0C;
-};
 
 class BSHandleRefObject : public NiRefObject
 {

@@ -1,17 +1,21 @@
-// Origin: adapted declarations from CommonLibSSE-NG, MIT, b93280e832f263dbef44e44cbe2936622a02f91a.
+// Code origin: adapted declarations from CommonLibSSE-NG, MIT, b93280e832f263dbef44e44cbe2936622a02f91a.
 // Source exposure: mixed (local binary analysis and pinned public declarations).
 // PlayerCamera: EXE_RTTI
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 #pragma once
 #include <cstdint>
 #include "../../bscore/BSSpinLock.h"
-// PlayerCamera, TESCamera, BSTSmallArray, BSTArrayBase, BSTSmallArrayHeapAllocator, BSTSingletonSDM, BSTSmartPointer, NiPointer, BSTPoint2, BSTPoint3, NiPoint3, ObjectRefHandle, ActorHandle, Unk120, TESCameraState, cameraStates, currentState, tempReturnStates, unk165, SetState: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e832f263dbef44e44cbe2936622a02f91a, MIT)
+#include "../../bscore/BSTArray_3aa130.h"
+#include "../../gamebryo/nimain/NiPoint3_2dfa60.h"
+#include "../../gamebryo/nimain/NiPointer.h"
+// BSTArrayBase: EXE_RTTI COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e832f263dbef44e44cbe2936622a02f91a, MIT); through bscore/BSTArray_3aa130.h
+// NiPoint3: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e832f263dbef44e44cbe2936622a02f91a, MIT); through gamebryo/nimain/NiPoint3_2dfa60.h
+// NiPointer: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e832f263dbef44e44cbe2936622a02f91a, MIT); through gamebryo/nimain/NiPointer.h
+// PlayerCamera, TESCamera, BSTSmallArray, BSTSmallArrayHeapAllocator, BSTSingletonSDM, BSTSmartPointer, BSTPoint2, BSTPoint3, ObjectRefHandle, ActorHandle, Unk120, TESCameraState, cameraStates, currentState, tempReturnStates, unk165, SetState: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e832f263dbef44e44cbe2936622a02f91a, MIT)
 // BSSpinLock: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e832f263dbef44e44cbe2936622a02f91a, MIT); declared in the included bscore/BSSpinLock.h
 // Function8fa270, Function8f94c0, GetTargetState, ptr: GUESS(low)
 class NiNode; class TESCameraState; class bhkRigidBody;
-template<class T> class NiPointer { public: T* ptr; };
 template<class T> class BSTSmartPointer { public: T* ptr; };
-struct BSTArrayBase { std::uint32_t size; };
 template<class T, std::uint32_t N> struct BSTSmallArrayHeapAllocator {
  std::uint32_t capacity:31; std::uint32_t local:1;
  union Data { void* heap; T localValues[N]; } data;
@@ -23,7 +27,6 @@ template<class Traits> struct BSTSingletonSDMBase : Traits, Traits::Allocator {}
 template<class T> struct BSTSingletonSDM : BSTSingletonSDMBase<BSTSDMTraits<T>> {};
 template<class T> struct BSTPoint2 { T x,y; };
 template<class T> struct BSTPoint3 { T x,y,z; };
-struct NiPoint3 { float x,y,z; };
 struct ObjectRefHandle { std::uint32_t value; };
 struct ActorHandle { std::uint32_t value; };
 class TESCamera {

@@ -4,7 +4,8 @@
 // Character, PlayerCharacter, IAnimationGraphManagerHolder: EXE_RTTI
 // Character::GetPitch: CRASHLOGGER_PDB(59818@2026.10.24); the unit file is named for PlayerCharacter by the queue, the PDB places the function in Character
 // IAnimationGraphManagerHolder, IAnimationGraphManagerHolder::GetGraphVariableImpl1, IAnimationGraphManagerHolder::GetGraphVariableImpl3, OBJ_REFR::angle, TESObjectREFR::data: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// PlayerCharacter (an empty stand-in for the class the queue named), BSHandleRefObject::refCount08, BSHandleRefObject::unk0C, AnimationGraphEventSink, Character::unk40Block, Character::angleX, AnimationVariableNames1544f0, AnimationVariableNames1544f0::unk00, AnimationVariableNames1544f0::pitchName550, AnimationVariableNames1544f0::unk558, AnimationVariableNames1544f0::flagName5B0, Function1544f0, IAnimationGraphManagerHolder::SlotNN: GUESS(low)
+// BSHandleRefObject: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through skyrim_shared/refs/BSHandleRefObject.h
+// PlayerCharacter (an empty stand-in for the class the queue named), AnimationGraphEventSink, Character::unk40Block, Character::angleX, AnimationVariableNames1544f0, AnimationVariableNames1544f0::unk00, AnimationVariableNames1544f0::pitchName550, AnimationVariableNames1544f0::unk558, AnimationVariableNames1544f0::flagName5B0, Function1544f0, IAnimationGraphManagerHolder::SlotNN: GUESS(low)
 // BSFixedString: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); declared and labelled in the included bscore/BSFixedString.h
 // TESForm: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); this class and the types declared with it are labelled in the included skyrim_shared/forms/TESForm.h
 #pragma once
@@ -12,6 +13,7 @@
 #include <cstdint>
 #include "../../bscore/BSFixedString.h"
 #include "../forms/TESForm.h"
+#include "../refs/BSHandleRefObject.h"
 
 class IAnimationGraphManagerHolder
 {
@@ -39,17 +41,6 @@ struct AnimationVariableNames1544f0
 };
 
 AnimationVariableNames1544f0* Function1544f0();
-
-class BSHandleRefObject
-{
-public:
-    virtual ~BSHandleRefObject();
-
-    // 08
-    std::int32_t refCount08;
-    // 0C
-    std::uint32_t unk0C;
-};
 
 class AnimationGraphEventSink
 {

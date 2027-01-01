@@ -2,9 +2,10 @@
 // Code origin: original reconstruction from the pinned image listing
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Adapted bodies: none
-// TESUniqueIDChangeEvent, oldBaseID, newBaseID, objectID, oldUniqueID, newUniqueID, TESBoundObject: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// TESBoundObject: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through skyrim_shared/forms/TESContainer.h
+// TESUniqueIDChangeEvent, oldBaseID, newBaseID, objectID, oldUniqueID, newUniqueID: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // SaveLoadState_2310f0, IsBusy, flags340, g_saveLoadGame3223e18, InventoryChanges_2310f0, Function2310f0, ScriptEventSourceHolder_2310f0, uniqueIDChangeSource: GUESS(low)
-// ExtraDataList_2310f0, SetUniqueIDs, SendContainerChanged, SendUniqueIDChange, unk*, a_*, holder, event, reference, referenceID, uniqueID, baseID: GUESS(low)
+// ExtraDataList_2310f0, SetUniqueIDs, SendContainerChanged, SendUniqueIDChange, unk*, a_*, holder, event, referenceID, uniqueID, baseID: GUESS(low)
 // InventoryChanges, ExtraDataList, NiPointer, TESObjectREFR, TESContainerChangedEvent: from the included header, labelled there
 #pragma once
 
@@ -12,11 +13,7 @@
 #include <cstdint>
 
 #include "skyrim_shared/inventory/InventoryChanges_23f640.h"
-
-// Partial view: only its number is used.
-class TESBoundObject : public TESForm
-{
-};
+#include "../forms/TESContainer.h"
 
 // Tells that an item with a number of its own went to another owner.
 struct TESUniqueIDChangeEvent

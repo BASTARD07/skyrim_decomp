@@ -1,14 +1,15 @@
-// Source exposure: mixed (community declarations; the public Fallout 4 sibling decompilation; CrashLogger PDB names; the pinned image listing; through the included headers, permitted sibling game code).
-// Code origin: written from the pinned image listing with the cited sibling body at hand; names as labelled below.
-// Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_008e0000_o2.cpp:22380 resembles NiPoint3::operator= (found by the origin check after the unit was written; CC0-1.0)
-// Sibling source: momusdigital/f4_decomp@ac7151ed include/NiPoint3.h:54 resembles NiPoint3::operator= (found by the origin check after the unit was written; CC0-1.0)
+// Source exposure: mixed (community declarations; the public Fallout 4 and FNV sibling decompilations; CrashLogger PDB names; the pinned image listing; through the included headers, permitted sibling game code).
+// Code origin: written from the pinned image listing with the cited sibling body at hand; names as labelled below. NiPoint3 is defined in gamebryo/nimain/NiPoint3_7fe600.h.
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1403a0000_0_f5_mnipoint2.cpp:98 resembles TESObjectCELL::IsInteriorCell (found by the origin check after the unit was written; CC0-1.0)
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // TESObjectDOOR, TESObjectDOOR::closeSound, TESObjectREFR, OBJ_REFR::objectReference, OBJ_REFR::angle, OBJ_REFR::location, parentCell, TESObjectCELL, cellFlags, kIsInteriorCell, IsInteriorCell, PlayerCharacter, ProcessLists, updateActorsInPlayerCell: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views, declared again because TESObjectDOOR_283ad0.h keeps the angles, the place and the close sound in raw bytes
 // TESObjectDOOR::DoorTeleportPlayerArrivalCallback, aiArrivalData: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // TESObjectREFR::GetWorldSpace: COMMUNITY(meh321/AddressLibraryDatabase@0379cb6, permission)
 // Function685360, Function677370, Function2c0a20, Function7513a0, Function2841d0, Function2c5d10, GetLocation, unk*, a_*, g_player3230778, g_processLists219e570, g_saveOnTravel20bc7c0: GUESS(low); the last one is the value of the setting bSaveOnTravel
-// NiPoint3, NiTransform, NiCamera, TESWorldSpace, BGSTerrainManager, GetWorldTerrainManager, Function5160c0, CameraOwner3230740, g_cameraOwner3230740: declared again after bsscript/ConsoleFunctions_36ee80.h, labelled there, because its point has no copy constructor
+// NiTransform, NiPoint3: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through gamebryo/nimain/NiPoint3_7fe600.h
+// NiCamera, TESWorldSpace, BGSTerrainManager: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); as in bsscript/ConsoleFunctions_36ee80.h
+// TESWorldSpace::GetWorldTerrainManager: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0); as in bsscript/ConsoleFunctions_36ee80.h
+// BGSTerrainManager::Function5160c0, CameraOwner3230740, g_cameraOwner3230740: GUESS(low); as in bsscript/ConsoleFunctions_36ee80.h
 // BGSSoundDescriptorForm: from skyrim_shared/audio/BGSSoundDescriptorForm_992170.h, labelled there
 #pragma once
 
@@ -16,33 +17,8 @@
 #include <cstdint>
 
 #include "skyrim_shared/audio/BGSSoundDescriptorForm_992170.h"
+#include "../../gamebryo/nimain/NiPoint3_7fe600.h"
 
-// A point or three angles.
-class NiPoint3
-{
-public:
-    NiPoint3() {}
-    NiPoint3(const NiPoint3& a_rhs) : x(a_rhs.x), y(a_rhs.y), z(a_rhs.z) {}
-
-    NiPoint3& operator=(const NiPoint3& a_rhs)
-    {
-        x = a_rhs.x;
-        y = a_rhs.y;
-        z = a_rhs.z;
-        return *this;
-    }
-
-    float x;  // 00
-    float y;  // 04
-    float z;  // 08
-};
-
-struct NiTransform
-{
-    float    rotate[3][3];  // 00
-    NiPoint3 translate;     // 24
-    float    scale;         // 30
-};
 static_assert(sizeof(NiTransform) == 0x34, "NiTransform size");
 
 // Partial view: where the world is seen from.

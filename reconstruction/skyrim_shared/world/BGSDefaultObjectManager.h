@@ -3,7 +3,8 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Adapted bodies: none declared in this header; tools/check_origin.py reports none above its
 // threshold at the pinned community and sibling revisions.
-// BaseFormComponent, TESForm, TESForm::InitializeData ... QAvailableInGame, TESForm::formFlags, ::formID, ::formType, ::sourceFiles: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the slot names 04 to 3A follow NG and only the slot order matters here
+// BaseFormComponent: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through declarations/BaseFormComponent.h
+// TESForm, TESForm::InitializeData ... QAvailableInGame, TESForm::formFlags, TESForm::formID, TESForm::formType, TESForm::sourceFiles: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the slot names 04 to 3A follow NG and only the slot order matters here
 // TESForm::LookupByID, TESForm::kInitialized: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the address is the one the Address Library names TESDataHandler::GetForm (id 14617)
 // BGSDefaultObjectManager, BGSDefaultObjectManager::InitItemImpl, ::Load, ::objects: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) OBSERVED; NG declares objects with 0x1c3 entries, 0x174 here
 // BGSDefaultObjectManager::GetLeftHandEquip, ::GetRightHandEquip, ::GetVoiceEquip, ::GetEquipSlot: COMMUNITY(meh321/AddressLibraryDatabase@0379cb6, permission); static here, the listings take no this
@@ -22,6 +23,7 @@
 #pragma once
 
 #include <cstdint>
+#include "../../declarations/BaseFormComponent.h"
 
 enum class FormType : std::uint8_t {
     None = 0
@@ -37,14 +39,6 @@ class FORM;
 class FORM_GROUP;
 class BGSSaveFormBuffer;
 class BGSLoadFormBuffer;
-
-class BaseFormComponent {
-public:
-    virtual ~BaseFormComponent();                            // 00
-    virtual void InitializeDataComponent() = 0;              // 01
-    virtual void ClearDataComponent() = 0;                   // 02
-    virtual void CopyComponent(BaseFormComponent* a_rhs);    // 03
-};
 
 class TESForm : public BaseFormComponent {
 public:

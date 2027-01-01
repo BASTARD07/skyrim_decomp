@@ -1,7 +1,7 @@
 // Source exposure: mixed (community declarations; CrashLogger PDB names; the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing; names as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// ActorProcess: CRASHLOGGER_PDB(59818@2026.10.24)
+// ActorProcess: EXE_RTTI CRASHLOGGER_PDB(59818@2026.10.24); through skyrim/ai/ActorProcess.h
 // TESForm, TESObjectREFR, TESObjectREFR::Get3D1, MagicTarget, ActorValueOwner, ActorValueOwner::GetActorValue, ActorValue, ActorValue::kHealth, ActorState, ActorState::actorState1, ActorState::actorState2, IAnimationGraphManagerHolder, IAnimationGraphManagerHolder::GetGraphVariableImpl3, BSTEventSink, BSTEventSink::ProcessEvent, BSTEventSource, BSEventNotifyControl, BSEventNotifyControl::kContinue, BSAnimationGraphEvent, TESRace, NiAVObject, Actor, Actor::BOOL_FLAGS, Actor::BOOL_FLAGS::kBribedByPlayer, Actor::BOOL_FLAGS::kAttackOnSight, Actor::CalcArmorRating, Actor::currentProcess, Actor::intimidateBribeDayStamp, Actor::race, Actor::boolFlags: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // Actor::Function67f340, Slot01 to Slot6E, Slot70 to SlotE5, HolderSlot01 to HolderSlot11, TESForm::gap08, TESObjectREFR::gap40, MagicTarget::gap08, Actor::gapD0, Actor::gap100, Actor::gap188, Actor::gap200, event, eventSrc, variableName, outValue, firstPerson, value: GUESS(low)
 // BSAnimationGraphEvent::tag, BSAnimationGraphEvent::holder: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
@@ -13,15 +13,11 @@
 
 #include "../refs/BSPointerHandleLookup.h"
 #include "TESObjectREFR_673bb0.h"
+#include "../../skyrim/ai/ActorProcess.h"
 
 class TESRace;
 class NiAVObject;
 class Actor;
-
-class ActorProcess
-{
-public:
-};
 
 class Actor : public TESObjectREFR, public MagicTarget, public ActorValueOwner, public ActorState
 {
@@ -153,7 +149,6 @@ public:
     virtual float CalcArmorRating();  // E6
 
     static BSEventNotifyControl Function67f340(const BSAnimationGraphEvent* event, BSTEventSource<BSAnimationGraphEvent>* eventSrc);
-
 
     std::uint8_t  gapD0[0x28];              // 0D0
     ActorProcess* currentProcess;           // 0F8

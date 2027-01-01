@@ -1,8 +1,9 @@
 // Source exposure: mixed (community declarations; CrashLogger PDB names; the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing; names as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// NiRefObject, NiObject, NiExtraData, NiColor, NiColor::red, NiColor::green, NiColor::blue: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// NiRefObject::~NiRefObject, NiRefObject::DeleteThis, NiRefObject::_refCount, NiExtraData::name: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// NiRefObject: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through gamebryo/nimain/NiRefObject.h
+// NiObject, NiExtraData, NiColor, NiColor::red, NiColor::green, NiColor::blue: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// NiExtraData::name: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // NiColorExtraData: EXE_RTTI
 // NiColorExtraData::NiColorExtraData: CRASHLOGGER_PDB(59818@2026.10.24)
 // NiColorA, NiColorA::red, NiColorA::green, NiColorA::blue, NiColorA::alpha: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
@@ -11,24 +12,9 @@
 #pragma once
 
 #include <cstddef>
-#include <cstdint>
 #include "../../bscore/BSFixedString.h"
+#include "NiObject.h"
 
-class NiRefObject
-{
-public:
-    virtual ~NiRefObject();     // 00
-    virtual void DeleteThis();  // 01
-
-    std::uint32_t _refCount;  // 08
-};
-
-class NiObject : public NiRefObject
-{
-public:
-    NiObject();
-    ~NiObject() override;
-};
 static_assert(sizeof(NiObject) == 0x10, "NiObject size");
 
 class NiExtraData : public NiObject

@@ -1,13 +1,15 @@
 // Source exposure: mixed (community declarations; the pinned image listing; project cell units).
 // Code origin: original reconstruction from the pinned image listing; declarations follow the merged unit TESObjectCELL_2be7c0.h.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// TESObjectCELL, TESForm, TESObjectREFR, TESBoundObject, BGSListForm, ExtraDataList, extraList, formType, forms, data, objectReference, OBJ_REFR, BSTArray, iterator, begin, end, empty, capacity: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// OBJ_REFR: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through skyrim_shared/refs/OBJ_REFR_2e1810.h
+// TESObjectCELL, TESForm, TESObjectREFR, TESBoundObject, BGSListForm, ExtraDataList, extraList, formType, forms, data, objectReference, BSTArray, iterator, begin, end, empty, capacity: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // QueryLockList: GUESS(low); the name of the merged unit ExtraDataList_163940
 // IsOnLockList2be800, at, entries, count, member, unk00, unk08, unk0c: GUESS(low)
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
+#include "../refs/OBJ_REFR_2e1810.h"
 
 class TESForm
 {
@@ -20,12 +22,6 @@ public:
 
 class TESBoundObject : public TESForm
 {
-};
-
-struct OBJ_REFR
-{
-    TESBoundObject* objectReference;
-    std::uint8_t unk08[0x18];
 };
 
 class TESObjectREFR

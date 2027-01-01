@@ -19,7 +19,7 @@
 // TESObjectREFR::unk30, TESObjectREFR::unk38: GUESS(low); the places of two further bases, which nothing here uses
 // unk70, unk78, unk80, unk90, unk9C: GUESS(low)
 // TESObjectREFR::unk88: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// NiPoint3, x, y, z: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// NiPoint3: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through gamebryo/nimain/NiPoint3_2dfa60.h
 // ThreatManager::unk00..ThreatManager::unk20: GUESS(low)
 // TESForm: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); this class and the types declared with it are labelled in the included skyrim_shared/forms/TESForm.h
 // TESForm::formType, FormType::ActorCharacter: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through skyrim_shared/forms/TESForm.h
@@ -27,6 +27,7 @@
 
 #include "BSPointerHandleLookup.h"
 #include "../forms/TESForm.h"
+#include "../../gamebryo/nimain/NiPoint3_2dfa60.h"
 
 class Actor;
 class Projectile;
@@ -86,12 +87,6 @@ public:
 struct LOADED_REF_DATA;
 class TESObjectCELL;
 
-struct NiPoint3
-{
-    float x;  // 00
-    float y;  // 04
-    float z;  // 08
-};
 static_assert(sizeof(NiPoint3) == 0x0C, "NiPoint3 size");
 
 class TESObjectREFR : public TESForm, public BSHandleRefObject

@@ -4,8 +4,12 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // 0x22a610 InventoryEntryData::LoadGame
 // TESForm, TESBoundObject, TESObjectREFR: EXE_RTTI STANDIN
-// BaseFormComponent, TESObject, BSHandleRefObject, BSTEventSink, IAnimationGraphManagerHolder: EXE_RTTI STANDIN
-// InventoryEntryData, object, extraLists, countDelta, BSSimpleList, BSSimpleList::item, BSSimpleList::next, BaseExtraList, ExtraDataList, ExtraDataList::_extraData, ExtraDataList::_lock, ExtraDataList::HasType, ExtraDataList::GetByType, ExtraUniqueID, ExtraUniqueID::baseID, ExtraUniqueID::uniqueID, ExtraDataType, kReferenceHandle, kUniqueID, BGSLoadGameBuffer, BGSLoadGameBuffer::LoadDataEndian, BSExtraData, BSExtraData::next, TESLevItem: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN
+// BSExtraData: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) EXE_RTTI; through skyrim_shared/extradata/BSExtraData_185420.h
+// BSTEventSink: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) EXE_RTTI; through bscore/BSTEventSink.h
+// BaseFormComponent: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) EXE_RTTI; through declarations/BaseFormComponent.h
+// IAnimationGraphManagerHolder: EXE_RTTI STANDIN; through gamebryo/nianimation/IAnimationGraphManagerHolder_194880.h
+// TESObject, BSHandleRefObject: EXE_RTTI STANDIN
+// InventoryEntryData, object, extraLists, countDelta, BSSimpleList, BSSimpleList::item, BSSimpleList::next, BaseExtraList, ExtraDataList, ExtraDataList::_extraData, ExtraDataList::_lock, ExtraDataList::HasType, ExtraDataList::GetByType, ExtraUniqueID, ExtraUniqueID::baseID, ExtraUniqueID::uniqueID, ExtraDataType, kReferenceHandle, kUniqueID, BGSLoadGameBuffer, BGSLoadGameBuffer::LoadDataEndian, BSExtraData::next, TESLevItem: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN
 // BaseExtraList::presence, TESForm::formID, TESForm::LookupByID, TESObjectREFR::objectReference, GetBaseObject, extraList: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // BGSLoadGameBuffer::ReadFormID: COMMUNITY(meh321/AddressLibraryDatabase@0379cb6, permission)
 // ExtraDataList::GetReferenceHandle: CRASHLOGGER_PDB(59818@2026.10.24)
@@ -27,6 +31,10 @@
 #include "../../bscore/BSReadWriteLock.h"
 #include "../../bscore/MemoryManager.h"
 #include "../refs/BSPointerHandleLookup.h"
+#include "../../bscore/BSTEventSink.h"
+#include "../../declarations/BaseFormComponent.h"
+#include "../../gamebryo/nianimation/IAnimationGraphManagerHolder_194880.h"
+#include "../extradata/BSExtraData_185420.h"
 
 class TESLevItem;
 
@@ -34,13 +42,6 @@ enum class ExtraDataType : std::uint32_t
 {
     kReferenceHandle = 0x1C,
     kUniqueID = 0x9F
-};
-
-// The base of every form and its components.
-class BaseFormComponent
-{
-public:
-    virtual ~BaseFormComponent();  // 00
 };
 
 class TESForm : public BaseFormComponent
@@ -63,14 +64,6 @@ class TESBoundObject : public TESObject
 {
 };
 
-// One kind of extra information.
-class BSExtraData
-{
-public:
-    virtual ~BSExtraData();  // 00
-
-    BSExtraData* next;  // 08
-};
 static_assert(sizeof(BSExtraData) == 0x10, "BSExtraData size");
 
 // Names one stack of an item: the reference that carries it and a number.
@@ -134,20 +127,7 @@ public:
 };
 static_assert(sizeof(ExtraDataList) == 0x20, "ExtraDataList size");
 
-template <class T>
-class BSTEventSink
-{
-public:
-    virtual ~BSTEventSink();  // 00
-};
-
-class BSAnimationGraphEvent;
-
-class IAnimationGraphManagerHolder
-{
-public:
-    virtual ~IAnimationGraphManagerHolder();  // 00
-};
+struct BSAnimationGraphEvent;
 
 // Partial view of a reference: its base object and its extra data.
 class TESObjectREFR :

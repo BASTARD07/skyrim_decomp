@@ -1,7 +1,8 @@
 // Source exposure: mixed (community headers; compared functions from the pinned image).
 // Code origin: original reconstruction from the pinned image listing; names and prototypes as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// BSReadWriteLock, BSReadWriteLock::_writerThread, ::_lock, ::LockForRead: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// BSReadWriteLock: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through bscore/BSReadWriteLock.h
+// BSReadWriteLock::_writerThread, ::_lock, ::LockForRead: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); LockForRead at 0xce3250
 // BSReadWriteLock::kLockWrite, ::kLockCountMask: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // SpinBackoff, SpinBackoff::SpinBackoff, SpinBackoff::Pause, SpinBackoff::spins: GUESS(low); original names for a one-member spin counter object, the shape is read from the pinned image listing
 // GetCurrentThreadId, Sleep: OBSERVED; kernel32 imports called by the target
@@ -9,6 +10,7 @@
 
 #include <cstdint>
 #include <cstddef>
+#include "BSReadWriteLock.h"
 
 extern "C" __declspec(dllimport) unsigned long __stdcall GetCurrentThreadId();
 extern "C" __declspec(dllimport) void __stdcall Sleep(unsigned long);
@@ -37,19 +39,3 @@ inline void SpinBackoff::Pause()
         ::Sleep(1);
     }
 }
-
-class BSReadWriteLock
-{
-public:
-    enum : std::uint32_t
-    {
-        kLockWrite = 0x80000000,
-        kLockCountMask = 0xFFFFFFF
-    };
-
-    void LockForRead();  // compared: 0xce3250
-
-private:
-    std::uint32_t _writerThread;   // 0
-    volatile std::uint32_t _lock;  // 4
-};

@@ -2,14 +2,16 @@
 // Code origin: original reconstruction from the pinned image listing; names as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // TESObjectREFR: EXE_RTTI
-// TESObjectREFR::data, OBJ_REFR, OBJ_REFR::objectReference, TESBoundObject, TESBoundObject::formType: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// TESObjectREFR::Function2fd880, TESObjectREFR::Function2eeb70, TESObjectREFR::unk00, TESObjectREFR::HasSearchableBase, TESBoundObject::unk00, NiAVObject2fd880, NiAVObject2fd880::Function549600, NameTarget2fd880, NameTarget2fd880::Function19ebc0, SearchResult2fd880, root, sink, name, result, pooledName, start, searchable, found, kFormType24, kFormType28, kFormType29, kFormType36, kFormType50, kFormType51: GUESS(low)
+// OBJ_REFR: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through skyrim_shared/refs/OBJ_REFR_2e1810.h
+// TESObjectREFR::data, OBJ_REFR::objectReference, TESBoundObject, TESBoundObject::formType: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// TESObjectREFR::Function2fd880, TESObjectREFR::Function2eeb70, TESObjectREFR::unk00, TESObjectREFR::HasSearchableBase, TESBoundObject::unk00, NiAVObject2fd880, NiAVObject2fd880::Function549600, NameTarget2fd880, NameTarget2fd880::Function19ebc0, SearchResult2fd880, root, sink, name, result, pooledName, start, searchable, kFormType24, kFormType28, kFormType29, kFormType36, kFormType50, kFormType51: GUESS(low)
 // BSFixedString: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); declared and labelled in the included bscore/BSFixedString.h
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
 #include "../bscore/BSFixedString.h"
+#include "../skyrim_shared/refs/OBJ_REFR_2e1810.h"
 
 class TESBoundObject
 {
@@ -18,12 +20,6 @@ public:
     std::uint8_t unk00[0x1A];
     // 1A
     std::uint8_t formType;
-};
-
-struct OBJ_REFR
-{
-    // 00
-    TESBoundObject* objectReference;
 };
 
 class SearchResult2fd880;

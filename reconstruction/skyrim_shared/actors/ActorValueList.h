@@ -1,33 +1,18 @@
 // Source exposure: mixed (community declarations; CrashLogger PDB names; the pinned image listing).
 // Code origin: original, from the pinned image listing and community declarations.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// ActorValueInfo, TESFullName, BaseFormComponent, ActorValueList, GetSingleton, GetFullName, GetFullNameLength: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// TESFullName: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through skyrim_shared/forms/TESForm_2636c0.h
+// ActorValueInfo, ActorValueList, GetSingleton, GetFullName: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // ActorValueList::GetActorValueName: CRASHLOGGER_PDB(59818@2026.10.24)
-// ActorValueList::unk00, actorValues, enumName, TESFullName::fullName: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// ActorValueList::unk00, actorValues, enumName: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // unk04, nameComponent, unk30, gActorValues: GUESS(low)
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
 #include <cstring>
+#include "../forms/TESForm_2636c0.h"
 
-class BaseFormComponent
-{
-public:
-    virtual ~BaseFormComponent();
-    virtual void InitializeDataComponent();
-    virtual void ClearDataComponent();
-    virtual void CopyComponent(BaseFormComponent* a_rhs);
-};
-
-class TESFullName : public BaseFormComponent
-{
-public:
-    virtual std::uint32_t GetFullNameLength() const;
-    virtual const char* GetFullName() const;
-
-    std::uint64_t fullName;  // 08
-};
 static_assert(sizeof(TESFullName) == 0x10, "TESFullName size");
 
 class ActorValueInfo

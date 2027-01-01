@@ -1,12 +1,13 @@
 // Source exposure: mixed (community declarations; the pinned image listing and its RTTI names).
 // Code origin: original reconstruction from the pinned image listing; names as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// BaseFormComponent, TESModel, TESModelTextureSwap: EXE_RTTI
+// BaseFormComponent: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) EXE_RTTI; through declarations/BaseFormComponent.h
+// TESModel, TESModelTextureSwap: EXE_RTTI
 // BGSTextureSet, AlternateTexture: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views
-// InitializeDataComponent, ClearDataComponent, CopyComponent, model, textures, alternateTextures, numAlternateTextures, textureSet, index3D, name3D: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// model, textures, alternateTextures, numAlternateTextures, textureSet, index3D, name3D: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // AutoMemContext: from bscore/AutoMemContext.h, labelled there
 // AlternateTexture::unk0C: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// TESModel::unk18, TESModel::unk20, TESModelTextureSwap::unk34, BaseFormComponent::Slot04 to BaseFormComponent::Slot06: GUESS(low)
+// TESModel::unk18, TESModel::unk20, TESModelTextureSwap::unk34, TESModel::Slot04 to TESModel::Slot06: GUESS(low)
 // TESModelTextureSwap::ReadAlternateTextures, TESModelTextureSwap::AddAlternateTexture, TESModelTextureSwap::LoadTextureSwap, kMemoryContextModels, ReadUInt32, kTexturesTag2, kTexturesTag3, kTexturesTag4, kTexturesTag: GUESS(low)
 // TESModel::IsModelSubrecord, TESModel::LoadModelSubrecord, FORM::unk00, FORM::unk04, FORM::unk08, FORM::unk0C, FORM::unk10, FORM::unk16, CHUNK::type, TESFile::unk000: GUESS(low)
 // TESFile, FORM, currentform, formVersion, GetCurrentSubRecordType, ReadData: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views
@@ -21,6 +22,7 @@
 
 #include "../../bscore/AutoMemContext.h"
 #include "../../bscore/BSFixedString.h"
+#include "../../declarations/BaseFormComponent.h"
 
 // Stack allocation that lasts until the calling function returns (the runtime's declaration).
 extern "C" void* __cdecl _alloca(std::size_t a_size);
@@ -70,15 +72,6 @@ public:
 };
 static_assert(offsetof(TESFile, currentform) == 0x284, "record header offset");
 static_assert(offsetof(TESFile, currentchunk) == 0x29C, "subrecord header offset");
-
-class BaseFormComponent
-{
-public:
-    virtual ~BaseFormComponent();                                  // 00
-    virtual void InitializeDataComponent();                        // 01
-    virtual void ClearDataComponent();                             // 02
-    virtual void CopyComponent(BaseFormComponent* a_other);        // 03
-};
 
 class TESModel : public BaseFormComponent
 {

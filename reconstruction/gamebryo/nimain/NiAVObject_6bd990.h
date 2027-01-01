@@ -1,26 +1,22 @@
-// Source exposure: mixed (community headers; CrashLogger PDB names; the pinned image listing).
+// Source exposure: mixed (community headers; CrashLogger PDB names; the pinned image listing; the public Fallout 4 sibling decompilation through the included gamebryo/nimain/NiPoint3_f23b90.h).
 // Code origin: original reconstruction from the pinned image listing; names as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // NiObject, NiAVObject, bhkCollisionObject, bhkRigidBody, bhkShape, hkpRigidBody, hkpShape, hkpCapsuleShape: EXE_RTTI
 // NiAVObject::LookupBoneNodeByName, bhkCollisionObject::GetRigidBody: CRASHLOGGER_PDB(59818@2026.10.24)
-// NiPoint3, hkVector4, hkTransform, hkpCdBody, hkpCollidable, hkpConvexShape: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// NiPoint3: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0) COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through gamebryo/nimain/NiPoint3_f23b90.h
+// hkVector4, hkTransform, hkpCdBody, hkpCollidable, hkpConvexShape: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // GetCollisionObject, GetTransform, GetShape, referencedObject, collidable, shape, userData, type, radius, vertexA, vertexB, rotation, translation, x, y, z: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // NiAVObject::GetBoneCapsule6bd990, SetTransformedPositionaa71c0, GetCollidable, GetX, GetY, GetZ, kCapsuleShapeType, kHavokToSkyrim, xyzw, Slot01..Slot39, gap00, gap08, gap10, gap1C, gap24, searchChildren: GUESS(low)
 // BSFixedString: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); declared and labelled in the included bscore/BSFixedString.h
+// NiNode, NiAVObject::parent: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); as in gamebryo/nimain/NiAVObject.h
+// NiAVObject::gap38: GUESS(low)
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
 #include <intrin.h>
 #include "../../bscore/BSFixedString.h"
-
-class NiPoint3
-{
-public:
-    float x;
-    float y;
-    float z;
-};
+#include "NiPoint3_f23b90.h"
 
 class hkVector4
 {
@@ -201,6 +197,8 @@ public:
     bhkRigidBody* GetRigidBody();
 };
 
+class NiNode;
+
 class NiAVObject : public NiObject
 {
 public:
@@ -212,7 +210,9 @@ public:
     bool GetBoneCapsule6bd990(const BSFixedString& boneName, NiPoint3& pointA, NiPoint3& pointB, float& capsuleRadius);
 
     // 10
-    std::uint8_t gap10[0x100];
+    std::uint8_t gap10[0x20];
+    NiNode*      parent;       // 30
+    std::uint8_t gap38[0xD8];  // 38
 };
 
 // Havok units to scene-graph units.

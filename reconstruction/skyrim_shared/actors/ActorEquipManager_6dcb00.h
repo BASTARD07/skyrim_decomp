@@ -4,7 +4,8 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // ActorEquipManager::UnequipObject, Unequip, ObjectEquipParams: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // ExtraDataList::IsWorn, Actor::GetItemEquipSlot: CRASHLOGGER_PDB(59818@2026.10.24)
-// Actor, ActorEquipManager, TESBoundObject, ExtraDataList, BGSEquipSlot, BSSpinLock, BSSpinLock::Lock, BSSpinLock::Unlock, BSSpinLockGuard, kFastSpinThreshold, count, equipSlot, forceEquip: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// ExtraDataList: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through skyrim_shared/extradata/ExtraDataList_2ff700.h
+// Actor, ActorEquipManager, TESBoundObject, BGSEquipSlot, BSSpinLock, BSSpinLock::Lock, BSSpinLock::Unlock, BSSpinLockGuard, kFastSpinThreshold, count, equipSlot, forceEquip: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // GetCurrentThreadId, Sleep: OBSERVED
 // g_equipLock, g_slotBeingReplaced_tls_0x680, lock, thread, attempts, spins, acquired, extraData: GUESS(low)
 // slotBeingReplaced, queueEquip, playEquipSounds, applyNow, extraWasDeleted: GUESS(low); the Fallout 4 decompilation has these members under other names
@@ -20,6 +21,7 @@
 #include <cstdint>
 
 #include <intrin.h>
+#include "../extradata/ExtraDataList_2ff700.h"
 
 class Actor;
 class BGSEquipSlot;
@@ -115,12 +117,6 @@ extern BSSpinLock g_equipLock;  // 0x3243eb0
 
 // The slot that another object is about to take on the running thread.
 extern __declspec(thread) const BGSEquipSlot* g_slotBeingReplaced_tls_0x680;
-
-class ExtraDataList
-{
-public:
-    bool IsWorn(bool a_either, bool a_left) const;  // callee at 0x164630, declared only
-};
 
 class BGSDefaultObjectManager
 {

@@ -3,7 +3,8 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // BGSQuestInstanceText, BGSQuestInstanceText::GetFullNameFormIDForAlias: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0) STANDIN; the names the merged BGSQuestInstanceText_399b70.h uses
 // TESForm, TESForm::formID, TESForm::formType, TESBoundObject, TESNPC, ACTOR_BASE_DATA and its members, TESActorBaseData, TESActorBaseData::actorData, TESActorBaseData::baseTemplateForm: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN; partial views with the members of the merged TESActorBaseData_1dca70.h
-// TESObjectREFR, TESObjectREFR::extraList, Actor, ExtraDataList, BaseExtraList, BaseExtraList::data, BaseExtraList::presence, PresenceBitfield, BSReadWriteLock, BSExtraData, ExtraDataList::extraData, ExtraDataList::lock: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN; partial views
+// BSReadWriteLock: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through bscore/BSReadWriteLock.h
+// TESObjectREFR, TESObjectREFR::extraList, Actor, ExtraDataList, BaseExtraList, BaseExtraList::data, BaseExtraList::presence, PresenceBitfield, BSExtraData, ExtraDataList::extraData, ExtraDataList::lock: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN; partial views
 // TESQuest, TESQuest::CreateRefHandleByAliasID, BGSBaseAlias, BGSBaseAlias::aliasID, BGSBaseAlias::owningQuest, BGSLocation, ObjectRefHandle: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN; partial views
 // Actor::IsLeveled, TESActorBaseData::GetTemplateUseFlag, ExtraDataList::GetLeveledNPC, TESQuest::FindAliasData: CRASHLOGGER_PDB(59818@2026.10.24)
 // BGSBaseAlias::QType: SYMBOLS(tesv-2013-map); as in the merged bsscript/TESForm.h
@@ -20,6 +21,7 @@
 
 #include "skyrim_shared/refs/BSPointerHandleLookup.h"
 #include "../../bscore/BSFixedString.h"
+#include "../../bscore/BSReadWriteLock.h"
 
 class TESForm
 {
@@ -95,12 +97,6 @@ public:
     PresenceBitfield* presence;  // 10
 };
 static_assert(sizeof(BaseExtraList) == 0x18, "BaseExtraList size");
-
-struct BSReadWriteLock
-{
-    std::uint32_t writerThread;  // 00
-    std::uint32_t lockCount;     // 04
-};
 
 class ExtraDataList
 {

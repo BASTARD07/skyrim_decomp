@@ -2,9 +2,10 @@
 // Code origin: written from the pinned image listing; the members of the entries come from the included header; names are labelled below.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Adapted bodies: none
-// InventoryEntryData, object, extraLists, countDelta, AddExtraList, BSSimpleList, item, next, ExtraDataList, ExtraDataList::ExtraDataList, TESBoundObject: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// BSSimpleList: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through bscore/BSSimpleList_3033e0.h
+// InventoryEntryData, object, extraLists, countDelta, AddExtraList, item, ExtraDataList, ExtraDataList::ExtraDataList, TESBoundObject: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // SmithingMenu925f70, SmithingItemEntryArray925f70, GetItems, ToggleEntry925f70, Function928b60, entries, unk118, highlighted, selected, unk158, preview, kNone, kSmallestGain, SetHealth, a_index, a_list, a_flag, a_health, unk14, unk<offset>: GUESS(low)
-// CraftingSubMenus::SmithingMenu, SmithingItemEntry, BSTArrayWithAccess: from CraftingSubMenu_9187f0.h, labelled there; MemoryManager: from bscore/MemoryManager.h, labelled there
+// CraftingSubMenus::SmithingMenu, SmithingItemEntry, BSTArrayWithAccess: from skyrim/interface/CraftingSubMenu_9187f0.h, labelled there; MemoryManager: from bscore/MemoryManager.h, labelled there
 #pragma once
 
 #include <cstddef>
@@ -12,6 +13,7 @@
 
 #include "../../bscore/MemoryManager.h"
 #include "CraftingSubMenu_9187f0.h"
+#include "../../bscore/BSSimpleList_3033e0.h"
 
 class TESBoundObject;
 
@@ -30,15 +32,6 @@ public:
     std::uint64_t unk18;  // 18
 };
 static_assert(sizeof(ExtraDataList) == 0x20, "ExtraDataList size");
-
-// A singly linked list whose head node is stored in place. Only its layout is used here.
-template <class T>
-class BSSimpleList
-{
-public:
-    T             item;  // 00
-    BSSimpleList* next;  // 08
-};
 
 // Some items of one kind with their extra data.
 class InventoryEntryData

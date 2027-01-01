@@ -5,7 +5,8 @@
 // bhkAction, bhkUnaryAction, bhkMouseSpringAction: EXE_RTTI; the merged bshavok/bhkActionCinfo.h declares the first two without the constructors that run here
 // bhkMouseSpringActionCinfo: GUESS(low); as in the merged bshavok/bhkMouseSpringAction_109f390.h, whose wrapper class has no constructor
 // MoveToWorld, GetMass, hkpRigidBody, motion, motionState, transform, bhkWorld, CinfoVector, AutoMemContext, MemoryManager: from the included headers, labelled there
-// NiPoint3, x, y, z: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// NiPoint3: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through gamebryo/nimain/NiPoint3_2dfa60.h
+// x, y, z: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // Function104f570, Build, Slot32, instanceCount, userData, body, unk*, a_*, kHavokScale, LaneOf, kLane, RotateByInverse, SetLanes: GUESS(low)
 #pragma once
 
@@ -14,13 +15,8 @@
 #include <intrin.h>
 
 #include "bshavok/CinfoTransform.h"
+#include "../gamebryo/nimain/NiPoint3_2dfa60.h"
 
-struct NiPoint3
-{
-    float x;  // 00
-    float y;  // 04
-    float z;  // 08
-};
 static_assert(sizeof(NiPoint3) == 0xC, "NiPoint3 size");
 
 // The settings of a spring that pulls a body towards a point.

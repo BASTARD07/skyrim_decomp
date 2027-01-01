@@ -8,9 +8,10 @@
 // CheckTextures, StartParticleShaders, ClearTextureRequests, Flag, IsLoaded, GetTextureFromHandle: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // TextureRequest, ParticleShader, particleShaderProp, particleEmitter, textureRequests, particleShaders, unk0A8, soundHandle, particleShaderTexture, particlePaletteTexture, fillTexture, holesTexture, paletteTexture, lastRootNode, wornObject, effectData, effectShaderData, targetRoot, alphaTimer, addonAlpha, addonScale, effectShaderAge, flags, pushCount, BSEffectShaderData: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // addonObjects, modelHandles: CRASHLOGGER_PDB(59818@2026.10.24)
-// BSSoundHandle, soundID, assumeSuccess, state, BSParticleShaderProperty, BSParticleShaderObjectEmitter, NiSourceTexture: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// BSSoundHandle: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through bsaudio/BSSoundHandle_164a40.h
+// state, BSParticleShaderProperty, BSParticleShaderObjectEmitter, NiSourceTexture: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // TextureHandle, entry: GUESS(low); as the merged unit bssystem/EntryDBBase_20bd20.h has them
-// SetFlag, a_on, TextureRequest::handle, TextureRequest::texture, Function26c030, Function5e1440, ModelHandle, kTexturesLoaded, kStarted, kReplaceEmitters, unk05, a_bit, a_texture, a_handle, a_emitter, a_property: GUESS(low)
+// SetFlag, a_on, TextureRequest::handle, TextureRequest::texture, Function26c030, Function5e1440, ModelHandle, kTexturesLoaded, kStarted, kReplaceEmitters, a_bit, a_texture, a_handle, a_emitter, a_property: GUESS(low)
 // TESEffectShader, NiTexture, NiProperty, NiShadeProperty, BSShaderProperty, BSParticleShaderEmitter: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) EXE_RTTI; partial views
 // ShaderReferenceEffect::ShaderReferenceEffect, a_controller: GUESS(low); the constructor the load of an active effect calls
 // ShaderReferenceEffect::Update: CRASHLOGGER_PDB(59818@2026.10.24)
@@ -27,6 +28,7 @@
 #include "../../bssystem/EntryBase_721a90.h"
 #include "../forms/TESForm_6b3a20.h"
 #include "ReferenceEffect_36d190.h"
+#include "../../bsaudio/BSSoundHandle_164a40.h"
 
 class BSEffectShaderData;
 
@@ -110,13 +112,6 @@ struct TextureHandle
 
 void GetTextureFromHandle(NiPointer<NiSourceTexture>& a_texture, TextureHandle& a_handle);  // 0xfd66f0
 
-struct BSSoundHandle
-{
-    std::uint32_t soundID;        // 0
-    bool          assumeSuccess;  // 4
-    std::uint8_t  unk05[3];       // 5
-    std::uint32_t state;          // 8
-};
 static_assert(sizeof(BSSoundHandle) == 0xC, "BSSoundHandle size");
 struct ModelHandle;
 

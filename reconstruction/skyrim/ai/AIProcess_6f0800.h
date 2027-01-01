@@ -1,44 +1,38 @@
 // Source exposure: mixed (the pinned image listing; community declarations; the public Fallout 4 sibling decompilation; names from the symbol files of sibling builds; sibling bodies that the origin check or an index names, not opened).
-// Code origin: adapted from the cited sibling body and checked against the pinned image listing.
+// Code origin: adapted from the cited sibling body and checked against the pinned image listing. Reference counting for BSHandleRefObject is defined in skyrim_shared/refs/BSHandleRefObject.h. BSPointerHandle and NiPointer are defined in skyrim_shared/refs/BSPointerHandleLookup.h.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140e30000_5_f4.cpp:204
-// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_1403754a0.cpp:53 resembles BSHandleRefObject::IncRefCount (found by the origin check after drafting; not opened while drafting; nothing was adapted from it; CC0-1.0)
-// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140fe0000_8_f4.cpp:941 resembles BSHandleRefObject::DecRefCount (found by the origin check after drafting; not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140110000_9_f4.cpp:288 resembles TESObjectREFR::operator new (operatornew) (found by the origin check after drafting; not opened while drafting; nothing was adapted from it; CC0-1.0)
-// Sibling source: momusdigital/fnv_decomp@2b07cb3e src/bsmenu/debugtext_ob1_variant.cpp:1535 resembles NiPointer::~NiPointer (found by the origin check after drafting; not opened while drafting; nothing was adapted from it; CC0-1.0)
-// Sibling source: momusdigital/f3_decomp@f5bac1b5 src/bsshader/imagespaceshadermenuunpack.cpp:36 resembles NiPointer::~NiPointer (found by the origin check after drafting; not opened while drafting; nothing was adapted from it; CC0-1.0)
-// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1403b0000_a_f4.cpp:78 resembles NiPointer::~NiPointer (found by the origin check after drafting; not opened while drafting; nothing was adapted from it; CC0-1.0)
-// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_140540610.cpp:146 resembles NiPointer::operator= (found by the origin check after drafting; not opened while drafting; nothing was adapted from it; CC0-1.0)
-// BSPointerHandle, TESForm::sourceFiles, TESForm::formFlags, TESForm::formID, BSHandleRefObject, BSHandleRefObject::IncRefCount, BSHandleRefObject::DecRefCount, BSHandleRefObject::kRefCountMask, TESObjectREFR::SetObjectReference, TESObjectREFR::CreateRefHandle, NiPointer, NiPointer::operator=, NiPointer::get, NiPointer::operator->, NiPointer::operator bool: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// BSPointerHandle: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through skyrim_shared/refs/BSPointerHandleLookup.h
+// NiPointer: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through skyrim_shared/refs/BSPointerHandleLookup.h
+// BSHandleRefObject: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through skyrim_shared/refs/BSHandleRefObject.h
+// TESForm::sourceFiles, TESForm::formFlags, TESForm::formID, TESObjectREFR::SetObjectReference, TESObjectREFR::CreateRefHandle, NiPointer::get: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // ActionInput::source, ActionInput::target, ActionInput::action, ActionOutput::animEvent, ActionOutput::targetAnimEvent, ActionOutput::result, ActionOutput::sequence, ActionOutput::animObjIdle, ActionOutput::sequenceIndex, BGSActionData::flags, HighProcessData::idleTimer, AIProcess::middleLow, AIProcess::middleHigh, AIProcess::high: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// BSPointerHandle::handle, TESForm::SetTemporary, BSHandleRefObject::DeleteThis, BSHandleRefObject::refCount, BGSDefaultObjectManager::GetDefaultObject, BGSActionData::HasIdle, AIProcess::FindSpecialIdletoPlay: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
+// TESForm::SetTemporary, BGSDefaultObjectManager::GetDefaultObject, BGSActionData::HasIdle, AIProcess::FindSpecialIdletoPlay: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // TESForm, TESObjectREFR, Actor, BGSAction, BGSDefaultObjectManager, ActionInput, ActionOutput, BGSActionData, TESActionData, HighProcessData, AIProcess: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN; only what the compared code uses is declared
-// TESForm::Slot01 to TESForm::Slot3A, TESForm::unk18, BSHandleRefObject::unk0C, TESObjectREFR::Slot3B to TESObjectREFR::Slot83, TESObjectREFR::unk30, Function1c7bb0, ActionInput::unk20, ActionInput::unk24, ActionOutput::unk14, ActionOutput::unk2C, BGSActionData::unk5C, HighProcessData::unk000, HighProcessData::unk320, HighProcessData::unk455, AIProcess::Function703360: GUESS(low); placeholders, purpose unknown
-// TESObjectREFR::operator new, TESObjectREFR::operator delete, ObjectRefHandle, NiPointer::ptr, AIProcess::ResetIdleTimer: GUESS(low)
+// TESForm::Slot01 to TESForm::Slot3A, TESForm::unk18, TESObjectREFR::Slot3B to TESObjectREFR::Slot83, TESObjectREFR::unk30, Function1c7bb0, ActionInput::unk20, ActionInput::unk24, ActionOutput::unk14, ActionOutput::unk2C, BGSActionData::unk5C, HighProcessData::unk000, HighProcessData::unk320, HighProcessData::unk455, AIProcess::Function703360: GUESS(low); placeholders, purpose unknown
+// TESObjectREFR::operator new, TESObjectREFR::operator delete, ObjectRefHandle, AIProcess::ResetIdleTimer: GUESS(low)
 // g_specialIdleTime209fb60: GUESS(low); data named after its use, with its address
 // a_object, a_action, a_actor: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // a_size, a_memory, a_handle, a_index, a_unk20, a_source, a_target, a_reference, a_data, a_checkConditions: GUESS(low)
 // AIProcess::FindSpecialIdletoPlay: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); the steps of the body
 // Adapted bodies: the steps of FindSpecialIdletoPlay, from momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140e30000_5_f4.cpp:204 (CC0-1.0)
 // BSFixedString: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); declared and labelled in the included bscore/BSFixedString.h
+// TESObjectCELL, TESObjectREFR::parentCell: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); as in skyrim_shared/refs/TESObjectREFR_2e6f30.h
+// TESObjectREFR::gap68: GUESS(low)
+// NiPointer::operator->, NiPointer::operator bool: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// BSPointerHandle::handle, BSHandleRefObject::DeleteThis, BSHandleRefObject::refCount: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); the sibling supports these three names, the members compiled here are declared and labelled in skyrim_shared/refs/BSPointerHandleLookup.h and skyrim_shared/refs/BSHandleRefObject.h
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
-#include <intrin.h>
 
 #include "../../bscore/MemoryManager.h"
 #include "../../bscore/BSFixedString.h"
+#include "../../skyrim_shared/refs/BSPointerHandleLookup.h"
 
 class TESBoundObject;
 class TESIdleForm;
-
-template <class T>
-class BSPointerHandle
-{
-public:
-    std::uint32_t handle;  // 00
-};
 
 class TESForm
 {
@@ -69,27 +63,7 @@ public:
 };
 static_assert(sizeof(TESForm) == 0x20, "TESForm size");
 
-// The count of uses shares its word with other data.
-class BSHandleRefObject
-{
-public:
-    virtual ~BSHandleRefObject();  // 00
-    virtual void DeleteThis();     // 01
-
-    void IncRefCount() { _InterlockedIncrement(&refCount); }  // the count is shared between threads
-    void DecRefCount()
-    {
-        const std::uint32_t remaining = _InterlockedDecrement(&refCount);  // the count is shared between threads
-        if ((remaining & kRefCountMask) == 0) {
-            DeleteThis();
-        }
-    }
-
-    static constexpr std::uint32_t kRefCountMask = 0x3FF;
-
-    long          refCount;  // 08
-    std::uint32_t unk0C;     // 0C
-};
+class TESObjectCELL;
 
 class TESObjectREFR : public TESForm, public BSHandleRefObject
 {
@@ -122,49 +96,15 @@ public:
 
     BSPointerHandle<TESObjectREFR> CreateRefHandle();  // callee at 0x2f60c0
 
-    std::uint8_t unk30[0x70];  // 30
+    std::uint8_t   unk30[0x30];  // 30
+    TESObjectCELL* parentCell;   // 60
+    std::uint8_t   gap68[0x38];  // 68
 };
 static_assert(sizeof(TESObjectREFR) == 0xA0, "TESObjectREFR size");
 
 using ObjectRefHandle = BSPointerHandle<TESObjectREFR>;
 
 void Function1c7bb0(const ObjectRefHandle& a_handle);  // callee at 0x1c7bb0, frees a handle
-
-// A counted pointer.
-template <class T>
-class NiPointer
-{
-public:
-    NiPointer() : ptr(nullptr) {}
-    ~NiPointer()
-    {
-        if (ptr) {
-            ptr->DecRefCount();
-        }
-    }
-
-    NiPointer& operator=(T* a_object)
-    {
-        T* const old = ptr;
-        if (old != a_object) {
-            if (a_object) {
-                a_object->IncRefCount();
-            }
-            ptr = a_object;
-            if (old) {
-                old->DecRefCount();
-            }
-        }
-        return *this;
-    }
-
-    T* get() const { return ptr; }
-    T* operator->() const { return ptr; }
-    explicit operator bool() const { return ptr != nullptr; }
-
-private:
-    T* ptr;  // 00
-};
 
 class Actor : public TESObjectREFR
 {

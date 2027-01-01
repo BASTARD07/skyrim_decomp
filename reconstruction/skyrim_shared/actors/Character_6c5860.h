@@ -1,15 +1,18 @@
 // Source exposure: mixed (the pinned image listing; community declarations; names in merged units of this repository; CrashLogger PDB names).
 // Code origin: original reconstruction from the pinned image listing; isolated partial type declarations; names as labelled below.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// Character, Actor, TESObjectREFR, TESForm, MagicTarget, ActorValueOwner, ActorState, IPostAnimationChannelUpdateFunctor, ActorValueInfo, ActorValueList, ActorValueStorage, AIProcess, PlayerCharacter, BaseFormComponent, TESFullName, TESDescription, TESTexture, TESIcon: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views, only what this function uses is declared
-// ActorValueOwner::GetActorValue, ActorValueOwner::GetPermanentActorValue, ActorValueOwner::GetBaseActorValue, ActorValue, kHealth, kMagicka, kStamina, kVoicePoints, kTotal, ACTOR_VALUE_MODIFIER, kPermanent, kTemporary, kDamage, ActorValueList::actorValues, ActorValueInfo::flags, ActorValueInfo::enumName, ActorValueInfo::abbreviation, TESFullName::fullName, TESTexture::textureName, TESDescription::fileOffset, Actor::boolBits, Actor::currentProcess, Actor::avStorage, Actor::healthModifiers, Actor::magickaModifiers, Actor::staminaModifiers, Actor::voicePointsModifiers, Actor::exclusiveBranch, BGSDialogueBranch, AIProcess::cachedValues, CachedValues, CachedValues::flags, CachedValues::booleanValues, CachedValues::actorValueCache, CachedValues::maxActorValueCache, CachedValueData, CachedValueData::value, CachedValueData::invalid, kHealthDamaged, kMagickaPointsDamaged, kStaminaDamaged: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// TESFullName: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) EXE_RTTI; through skyrim_shared/forms/TESForm_6b3a20.h
+// BaseFormComponent: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through declarations/BaseFormComponent.h
+// TESForm: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) EXE_RTTI; through skyrim_shared/forms/TESForm_6b3a20.h
+// BSTEventSink: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through bscore/BSTEventSink.h
+// Character, Actor, TESObjectREFR, MagicTarget, ActorValueOwner, ActorState, IPostAnimationChannelUpdateFunctor, ActorValueInfo, ActorValueList, ActorValueStorage, AIProcess, PlayerCharacter, TESDescription, TESTexture, TESIcon: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views, only what this function uses is declared
+// ActorValueOwner::GetActorValue, ActorValueOwner::GetPermanentActorValue, ActorValueOwner::GetBaseActorValue, ActorValue, kHealth, kMagicka, kStamina, kVoicePoints, kTotal, ACTOR_VALUE_MODIFIER, kPermanent, kTemporary, kDamage, ActorValueList::actorValues, ActorValueInfo::flags, ActorValueInfo::enumName, ActorValueInfo::abbreviation, TESTexture::textureName, TESDescription::fileOffset, Actor::boolBits, Actor::currentProcess, Actor::avStorage, Actor::healthModifiers, Actor::magickaModifiers, Actor::staminaModifiers, Actor::voicePointsModifiers, Actor::exclusiveBranch, BGSDialogueBranch, AIProcess::cachedValues, CachedValues, CachedValues::flags, CachedValues::booleanValues, CachedValues::actorValueCache, CachedValues::maxActorValueCache, CachedValueData, CachedValueData::value, CachedValueData::invalid, kHealthDamaged, kMagickaPointsDamaged, kStaminaDamaged: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // ActorValueStorage::LocalMap, LocalMap::actorValues, LocalMap::entries, ActorValueStorage::baseValues, ActorValueStorage::modifiers, AIProcess::unk00, ActorValueList::unk00: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // Modifiers, Modifiers::values: GUESS(low); spelled as the merged unit bsscript/Actor_6c5220.h spells them
 // Character::Function6c5860, Actor::GetModifierValue, Actor::FindModifiers, ActorValueInfo::IsResetOnUpdate, kResetOnUpdateBit, ActorValueStorage::Function6e3120, CachedValues::InvalidateActorValue, CachedValues::InvalidateMaxActorValue, PlayerCharacter::Function75c140, CachedArray, CachedArray::data, CachedArray::capacity, CachedArray::size, CachedArray::unk0C, CachedArray::unk14, g_actorValueList219dec8, g_actor31df300, g_player3230778: GUESS(low); globals named as merged units name them
 // ActorValueStorage::GetModifiers: GUESS(low); the name the merged unit bsscript/Actor_6c5220.h gives the callee at 0x6e3500
 // ActorValueStorage::Function6e3120: CrashLogger calls 0x6e3120 a getter of the storage, but its body removes an entry, so a placeholder name is used
-// TESForm::sourceFiles, TESForm::formFlags, TESForm::formID: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// TESForm::unk18, TESObjectREFR::unk20, MagicTarget::unk08, ActorState::unk08, ActorState::unk0C, Actor::unkF0..unk204, CachedValues::cachedFloats, ActorValueList::unk04, TESDescription::chunkOffset, Slot<number>, a_*: GUESS(low); unknown ranges, undeclared slots and parameter names
+// TESObjectREFR::unk20, MagicTarget::unk08, ActorState::unk08, ActorState::unk0C, Actor::unkF0..unk204, CachedValues::cachedFloats, ActorValueList::unk04, TESDescription::chunkOffset, Slot<number>, a_*: GUESS(low); placeholders for unknown ranges, slots and parameters
 // BSFixedString: from the included header, labelled there
 #pragma once
 
@@ -17,6 +20,8 @@
 #include <cstdint>
 
 #include "../../bscore/BSFixedString.h"
+#include "../../bscore/BSTEventSink.h"
+#include "../forms/TESForm_6b3a20.h"
 
 class BGSDialogueBranch;
 
@@ -36,35 +41,7 @@ enum class ACTOR_VALUE_MODIFIER : std::int32_t
     kDamage = 2
 };
 
-// The engine's base of every form; only the members this function needs are named.
-class TESForm
-{
-public:
-    virtual ~TESForm();  // 00
-
-    // 08
-    void* sourceFiles;
-    // 10
-    std::uint32_t formFlags;
-    // 14
-    std::uint32_t formID;
-    // 18
-    std::uint64_t unk18;
-};
 static_assert(sizeof(TESForm) == 0x20, "a form header is 0x20 bytes");
-
-class BaseFormComponent
-{
-public:
-    virtual ~BaseFormComponent();  // 00
-};
-
-class TESFullName : public BaseFormComponent
-{
-public:
-    // 08
-    BSFixedString fullName;
-};
 
 class TESDescription : public BaseFormComponent
 {
@@ -244,13 +221,6 @@ public:
     std::uint32_t unk0C;
 };
 static_assert(sizeof(ActorState) == 0x10, "an actor state is 0x10 bytes");
-
-template <class Event>
-class BSTEventSink
-{
-public:
-    virtual ~BSTEventSink();  // 00
-};
 
 struct BSTransformDeltaEvent;
 struct bhkCharacterMoveFinishEvent;

@@ -7,7 +7,8 @@
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e src/fallout_shared/tesobjectrefr.cpp:28214
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1403b0000_9_f4.cpp:1171
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1403e0000_b_f4.cpp:52
-// ExtraDataType, kStartingPosition, BSExtraData, BSExtraData::next, BaseExtraList, BaseExtraList::data, BaseExtraList::presence, ExtraDataList, _extraData, _lock, GetByType, a_type, ObjectRefHandle: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views; this build has the later layout, whose list has a virtual destructor
+// BSExtraData: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) EXE_RTTI; through skyrim_shared/extradata/BSExtraData_185420.h
+// ExtraDataType, kStartingPosition, BaseExtraList, BaseExtraList::data, BaseExtraList::presence, ExtraDataList, _extraData, _lock, GetByType, a_type, ObjectRefHandle: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views; this build has the later layout, whose list has a virtual destructor
 // GetRadius, GetLeveledItemBase, GetStartingWorldOrCell, GetActivateRefChildren: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // GetActivateChildrenTimer, SetActivateChildrenTimer: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0)
 // GetReferenceHandle: CRASHLOGGER_PDB(59818@2026.10.24); the merged ExtraDataList_164c80.h writes the place of the returned handle as a parameter
@@ -16,11 +17,13 @@
 // DropTextDisplayFrom, message, quest, Function172a00: GUESS(low); the names of the merged units that compare these callees
 // a_alias, a_timer, a_reference, SetStartingPlace: GUESS(low)
 // BGSMessage, BGSRefAlias, TESForm, TESLevItem, TESObjectREFR, TESQuest, REF_ACTIVATE_DATA, BSSimpleList: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); forward-declared only
+// BSExtraData::next: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 #pragma once
 
 #include <cstdint>
 
 #include "../refs/BSPointerHandle_2e7400.h"
+#include "BSExtraData_185420.h"
 
 class BGSMessage;
 class BGSRefAlias;
@@ -39,14 +42,6 @@ enum class ExtraDataType : std::uint32_t
     kStartingPosition = 0x0E,
 };
 
-// One piece of extra data. Partial view: the virtual functions after the destructor are left out.
-class BSExtraData
-{
-public:
-    virtual ~BSExtraData();  // 00
-
-    BSExtraData* next;  // 08
-};
 static_assert(sizeof(BSExtraData) == 0x10, "BSExtraData size");
 
 // Partial view: what every list of extra data holds.

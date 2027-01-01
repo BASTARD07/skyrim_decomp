@@ -3,7 +3,8 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // BSAnimInteractionMarker: EXE_RTTI
 // NiExtraData, NiExtraData::name, NiExtraData::SetName, MemoryManager, Allocate: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// NiPoint3, CreateStreamObject, markerX, markerY, markerZ, markerFlags, g_pointOrigin331c458, unk08, g_fixedString332e3f8, g_fixedString331d820: GUESS(low); named after the matched pair 0xf7c030 / 0xf7c3d0, whose names are guesses too
+// NiPoint3: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through gamebryo/nimain/NiPoint3_2dfa60.h
+// CreateStreamObject, markerX, markerY, markerZ, markerFlags, g_pointOrigin331c458, unk08, g_fixedString332e3f8, g_fixedString331d820: GUESS(low); named after the matched pair 0xf7c030 / 0xf7c3d0, whose names are guesses too
 // BSFixedString: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); declared and labelled in the included bscore/BSFixedString.h
 #pragma once
 
@@ -12,6 +13,7 @@
 
 #include "bscore/MemoryManager.h"
 #include "../../bscore/BSFixedString.h"
+#include "../nimain/NiPoint3_2dfa60.h"
 
 class NiExtraData
 {
@@ -26,13 +28,6 @@ public:
 };
 static_assert(sizeof(NiExtraData) == 0x18, "NiExtraData size");
 
-struct NiPoint3
-{
-    float x;  // 00
-    float y;  // 04
-    float z;  // 08
-
-};
 static_assert(sizeof(NiPoint3) == 0xC, "NiPoint3 size");
 
 class BSAnimInteractionMarker : public NiExtraData

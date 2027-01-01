@@ -1,8 +1,10 @@
+// Code origin: community declarations and pinned image analysis with adapted bodies credited in the implementation.
+// BGSMessageIcon::InitializeDataComponent, BGSMessageIcon::ClearDataComponent: SIBLING(fo4-private@1b765c70, author-permission)
 // Adapted declarations: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e832f263dbef44e44cbe2936622a02f91a, MIT); paths listed below.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// Source exposure: mixed.
-// Origin: original reconstruction from independently decoded target and anonymous sibling.
+// Source exposure: mixed (community headers, the pinned image and the private Fallout 4 sibling).
 // Field names and declarations: GUESS; calls and offsets corroborated by target.
+// BaseFormComponent: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through declarations/BaseFormComponent.h
 /*
 MIT License
 
@@ -30,8 +32,8 @@ SOFTWARE.
 #pragma once
 #include <cstdint>
 #include "../../bscore/BSFixedString.h"
+#include "../../declarations/BaseFormComponent.h"
 class BSString;
-class BaseFormComponent { public: virtual ~BaseFormComponent(); virtual void InitializeDataComponent()=0; virtual void ClearDataComponent()=0; virtual void CopyComponent(BaseFormComponent*); };
 class TESTexture: public BaseFormComponent { public: void InitializeDataComponent() override; void ClearDataComponent() override; void CopyComponent(BaseFormComponent*) override; virtual std::uint32_t GetMaxAllowedSize(); virtual const char* GetAsNormalFile(BSString&) const; virtual const char* GetDefaultPath() const; BSFixedString textureName; };
 class TESIcon: public TESTexture { public: const char* GetDefaultPath() const override; };
 class BGSMessageIcon: public BaseFormComponent { public: void InitializeDataComponent() override; void ClearDataComponent() override; TESIcon icon; };
