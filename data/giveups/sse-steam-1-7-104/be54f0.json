@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0xbe54f0",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "Reused the animation binding loader, non-null fixed strings and named event lookup, with an inline payload buffer and trigger copies."
+      ],
+      "still_differs": "The name selection and binding construction were close. Trigger insertion and the temporary event cleanup required a larger frame.",
+      "suspected_cause": "Nullable placement construction recovered the slot test. Matching the cleanup may also need the array's original copy helper and an event wrapper.",
+      "best_similarity": 37.36,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

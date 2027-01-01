@@ -1,0 +1,27 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/41a97e4284bebf322cbe55c7decc1353937320950e3df46fc0f600693d338942.json",
+  "versions": [
+    {
+      "sha256": "41a97e4284bebf322cbe55c7decc1353937320950e3df46fc0f600693d338942",
+      "base": null,
+      "added": [
+        "__real@3f800000",
+        "?Function1fa0b0@Obj1fa0b0@@QEAAXPEAUForm1fa0b0@@I@Z",
+        "?Resolve1fa0b0@@YAXPEAVTESObjectCELL@@AEAPEAV1@AEAPEAVTESWorldSpace@@@Z",
+        "?World@Ref1fa0b0@@QEBAPEAVTESWorldSpace@@XZ",
+        "?Exterior@Obj1fa0b0@@QEAAXPEAVTESWorldSpace@@HHPEAUForm1fa0b0@@II@Z",
+        "?Interior@Obj1fa0b0@@QEAAXPEAVTESObjectCELL@@PEAUForm1fa0b0@@II@Z",
+        "?Parent1fa0b0@@YAPEAVTESObjectCELL@@PEAUForm1fa0b0@@@Z",
+        "?Y1fa0b0@@YAHPEAVTESObjectCELL@@@Z",
+        "?X1fa0b0@@YAHPEAVTESObjectCELL@@@Z",
+        "?g_types1fa0b0@@3PAUType1fa0b0@@A",
+        "?Hash1fa0b0@@YAXAEAII@Z",
+        "??2Bucket1fa0b0@@SAPEAX_K@Z",
+        "?g_end1fa0b0@@3UEntry1fa0b0@@A",
+        "?Insert@Table1fa0b0@@QEAA_NAEBIAEBQEAUBucket1fa0b0@@AEA_N@Z",
+        "?Add@Bucket1fa0b0@@QEAAXPEAUForm1fa0b0@@II@Z"
+      ]
+    }
+  ]
+}

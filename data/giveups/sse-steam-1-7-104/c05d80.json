@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0xc05d80",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "Dispatched typed pairs with temporary body transforms, separate short and long inputs and a cached separating vector."
+      ],
+      "still_differs": "The frame size agreed after narrowing the scope of the transformed count. Input motion loads and the projected advance had different schedules.",
+      "suspected_cause": "Different lifetimes for the body references and the saved motion pointers can change register use through the switch. Alignment ends at its dispatch.",
+      "best_similarity": 10.19,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

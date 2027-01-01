@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0xb56fd0",
+  "records": [
+    {
+      "category": "control-flow",
+      "tried": [
+        "Reused the world timers, phantom update, lock and query. Changed pair removal from whole elements to handle copies."
+      ],
+      "still_differs": "A narrower scope matched the temporary pair buffer and shifted its release before the timer stop. The removal loop still held different registers.",
+      "suspected_cause": "A full secondary filter interface avoids a null conversion. Copying individual handles recovers the loop but introduces another saved register.",
+      "best_similarity": 70.22,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

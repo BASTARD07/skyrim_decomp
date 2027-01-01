@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0xbae020",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "Dispatched primitive shapes to their mass helpers and recursively composed transforms for the children of collections."
+      ],
+      "still_differs": "The local result and the two merge elements shared the expected areas, but the switch bound was one lower. Alignment reported a missing riz key.",
+      "suspected_cause": "The last case may be an explicit no-op. Decoding the padded jump table also blocked alignment and automatic binding, as reported in tooling PR #8373.",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

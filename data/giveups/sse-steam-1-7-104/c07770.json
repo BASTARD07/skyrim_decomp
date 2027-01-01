@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0xc07770",
+  "records": [
+    {
+      "category": "control-flow",
+      "tried": [
+        "Assembled the sweep from shared marker and node types with a slot allocator taking the node array by reference."
+      ],
+      "still_differs": "The reserve sequence and most of the marker loop aligned. Loading the upper bound and the correction bias still used different registers.",
+      "suspected_cause": "Assigning back through the first node reference appears to extend the original storage lifetime. Taking a fresh reference lost the saved slot.",
+      "best_similarity": 86.79,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

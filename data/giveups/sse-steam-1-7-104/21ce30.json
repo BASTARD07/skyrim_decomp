@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x21ce30",
+  "records": [
+    {
+      "category": "control-flow",
+      "tried": [
+        "Compared a type-chain test, a separate group cast and scoped ownership of the attachment parent."
+      ],
+      "still_differs": "The candidate combines the null-object exits and keeps one fewer temporary in the frame across the child loop.",
+      "suspected_cause": "The scene cast may operate on a held pointer whose lifetime extends into the transfer of properties.",
+      "best_similarity": 61.1,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

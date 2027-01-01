@@ -1,0 +1,49 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/c1f362fcf224bafde5f7ef1bcf4195a5e4e48c75544030e6e941303c5842d0b5.json",
+  "versions": [
+    {
+      "sha256": "c1f362fcf224bafde5f7ef1bcf4195a5e4e48c75544030e6e941303c5842d0b5",
+      "base": null,
+      "added": [
+        "__ImageBase",
+        "__imp_Sleep",
+        "__CxxFrameHandler3",
+        "?Function659620@Obj659620@@QEAAXXZ",
+        "_Init_thread_epoch",
+        "?$TSS0@?1??Function659620@Obj659620@@QEAAXXZ@4HA",
+        "?timer@?1??Function659620@Obj659620@@QEAAXXZ@4UTimer659620@@A",
+        "?Tick@Timer659620@@QEAAX_N@Z",
+        "?g_phase659620@@3IA",
+        "?StepA659620@@YAX_N@Z",
+        "??0HeapScope659620@@QEAA@XZ",
+        "?HeapFor659620@@YAPEAUHeap659620@@XZ",
+        "?Collect@Heap659620@@QEAAXAEAUHeapScope659620@@@Z",
+        "?g_first659620@@3PEAUResource659620@@EA",
+        "?g_second659620@@3PEAUResource659620@@EA",
+        "?g_third659620@@3PEAUResource659620@@EA",
+        "?g_fourth659620@@3PEAUResource659620@@EA",
+        "??1HeapScope659620@@QEAA@XZ",
+        "?g_fifth659620@@3PEAUResource659620@@EA",
+        "?g_manager659620@@3PEAUManager659620@@EA",
+        "?Refresh@Manager659620@@QEAAXXZ",
+        "?StepB659620@@YAX_N@Z",
+        "?g_data659620@@3PEAUData659620@@EA",
+        "?Refresh@Data659620@@QEAAX_N@Z",
+        "?g_models659620@@3PEAV?$EntryDB@UDBTraits@BSModelDB@@@BSResource@@EA",
+        "?ReleaseEntry@?$EntryDBBase@U?$EntryDBTraits@UDBTraits@BSModelDB@@V?$EntryDB@UDBTraits@BSModelDB@@@BSResource@@@BSResource@@@BSResource@@QEAAXPEAV?$Entry@V?$NiPointer@VNiNode@@@@UCArgs@?$EntryDBTraits@UDBTraits@BSModelDB@@V?$EntryDB@UDBTraits@BSModelDB@@@BSResource@@@BSResource@@@2@I@Z",
+        "?StepC659620@@YAX_N@Z",
+        "?g_cache659620@@3PEAUCache659620@@EA",
+        "?Update@Cache659620@@QEAAXXZ",
+        "?StepD659620@@YAX_N@Z",
+        "?StepE659620@@YAX_N@Z",
+        "_Init_thread_header",
+        "??0Timer659620@@QEAA@XZ",
+        "??__Ftimer@?1??Function659620@Obj659620@@QEAAXXZ@YAXXZ",
+        "atexit",
+        "_Init_thread_footer",
+        "_Init_thread_abort"
+      ]
+    }
+  ]
+}
