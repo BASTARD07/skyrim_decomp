@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/10212d05c40b610fdb1795c1093b58b5c0d4b234ee4fffcac1fe3726d3e45d3d.json",
+  "versions": [
+    {
+      "sha256": "10212d05c40b610fdb1795c1093b58b5c0d4b234ee4fffcac1fe3726d3e45d3d",
+      "base": null,
+      "added": [
+        "?ComputeInverseDiagonal@@YAXAEBUMassProperties@@AEAUInverseMatrix@@@Z",
+        "?g_unit@@3MB",
+        "?g_minimum@@3T__m128@@B"
+      ]
+    }
+  ]
+}

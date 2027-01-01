@@ -1,0 +1,13 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/8554073fd7987d0afdc89ca7322612ff45324d152bec97354e7a4caf023a54e7.json",
+  "versions": [
+    {
+      "sha256": "8554073fd7987d0afdc89ca7322612ff45324d152bec97354e7a4caf023a54e7",
+      "base": null,
+      "added": [
+        "?CanTraverse@@YA_NAEBURouteContext@@AEBURouteLocation@@1@Z"
+      ]
+    }
+  ]
+}

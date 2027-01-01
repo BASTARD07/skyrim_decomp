@@ -1,0 +1,56 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "?ReleaseTreeRange@@YAXXZ": {
+      "rva": 24712576,
+      "size": 52
+    },
+    "?g_linkRange@@3ULinkRange@@A": {
+      "rva": 52498056,
+      "size": null
+    },
+    "?Erase@LinkRange@@QEAA?AULinkIterator@@U2@0@Z": {
+      "rva": 5832432,
+      "size": null
+    },
+    "?ReleaseLink@@YAXPEAUTreeLink@@_K@Z": {
+      "rva": 22705212,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "?ReleaseTreeRange@@YAXXZ",
+        "rva": "0x1791580",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_linkRange@@3ULinkRange@@A",
+        "rva": "0x3210e88",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Erase@LinkRange@@QEAA?AULinkIterator@@U2@0@Z",
+        "rva": "0x58fef0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?ReleaseLink@@YAXPEAUTreeLink@@_K@Z",
+        "rva": "0x15a743c",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}
