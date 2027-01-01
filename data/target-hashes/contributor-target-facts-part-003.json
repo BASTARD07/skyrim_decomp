@@ -1,25 +1,5 @@
 {
  "facts": {
-  "0xbf4fb0": {
-   "crashlogger": {
-    "class": "hkaRagdollInstance",
-    "label": "CRASHLOGGER_PDB(59818@2026.10.24)",
-    "name": "hkaRagdollInstance::sub_140B161E0",
-    "size": 532
-   }
-  },
-  "0xbf55d0": {
-   "crashlogger": {
-    "label": "CRASHLOGGER_PDB(59818@2026.10.24)",
-    "size": 491
-   }
-  },
-  "0xbf5a40": {
-   "crashlogger": {
-    "label": "CRASHLOGGER_PDB(59818@2026.10.24)",
-    "size": 603
-   }
-  },
   "0xbf5e50": {
    "crashlogger": {
     "class": "hkaDefaultAnimationControl",
@@ -9438,6 +9418,24 @@
    "crashlogger": {
     "label": "CRASHLOGGER_PDB(59818@2026.10.24)",
     "size": 972
+   }
+  },
+  "0xe823a0": {
+   "crashlogger": {
+    "label": "CRASHLOGGER_PDB(59818@2026.10.24)",
+    "size": 464
+   }
+  },
+  "0xe827a0": {
+   "crashlogger": {
+    "label": "CRASHLOGGER_PDB(59818@2026.10.24)",
+    "size": 681
+   }
+  },
+  "0xe82a50": {
+   "crashlogger": {
+    "label": "CRASHLOGGER_PDB(59818@2026.10.24)",
+    "size": 824
    }
   }
  }
