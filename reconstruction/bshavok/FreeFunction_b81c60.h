@@ -4,7 +4,7 @@
 // hkpConstraintInstance, hkpSimpleConstraintContactMgr: EXE_RTTI STANDIN; only what this function needs is declared
 // hkpConstraintInstance::entities, hkpSimpleConstraintContactMgr::constraint: CRASHLOGGER_PDB(59818@2026.10.24)
 // Collision, AddedCollision: GUESS(low) STANDIN; the records of bshavok/hkpCollisionCallbackUtil_b5c5c0.h, declared again because that header brings another hkArray, which cannot stand beside ContainerArray and also clears its size when it ends, which this function does not do
-// manager, collision, unk00, unk08, unk10, unk18, PairId, PairOrder, CollisionBuffer, mergeCollisions, a_numElements, a_left, a_right, a_added, a_collisions: GUESS(low)
+// manager, collision, unk08, unk10, unk18, PairId, PairOrder, CollisionBuffer, mergeCollisions, a_numElements, a_left, a_right, a_added, a_collisions: GUESS(low)
 // hkReferencedObject, hkpEntity, uid, hkArray, swap, ContainerArray, FreeStorage, kNotOwned, hkContainerHeapAllocator, getAllocator: from the included headers, labelled there
 #pragma once
 

@@ -95,6 +95,7 @@ public:
     void InsertLeaf(Index a_root, Index a_leaf, Index a_parent);  // compared: 0x1132810
 
 private:
+    // The node manager seen with its two lookup functions; the included class does not declare them, and the view adds no members.
     NodeLookup_1132810<Aabb, Index>& GetNodes() { return static_cast<NodeLookup_1132810<Aabb, Index>&>(this->m_nodeManager); }
 
     // Not zero for a leaf.
@@ -124,9 +125,10 @@ void hkAabbTreeInserter_1132810<Aabb, Index>::InsertLeaf(Index a_root, Index a_l
     Node* const parent = &GetNodes()[a_parent];
     const __m128 minimum = leaf->m_volume.m_min.quad;
     const __m128 maximum = leaf->m_volume.m_max.quad;
-    const __m128 center = _mm_add_ps(maximum, minimum);  // twice the centre, as SumOfCorners gives it for the other boxes
+    const __m128 center = _mm_add_ps(maximum, minimum);  // twice the centre; SumOfCorners gives the same value, but two registers change places with it
 
-    // Walk down to a leaf. Each step goes to the child whose centre is farther away, which is what the image does.
+    // Walk down to a leaf.
+    // NOTE: original goes to the child whose centre is farther away in each step.
     Index siblingIndex = a_root;
     Node* sibling = &GetNodes()[siblingIndex];
     std::int32_t side = 0;

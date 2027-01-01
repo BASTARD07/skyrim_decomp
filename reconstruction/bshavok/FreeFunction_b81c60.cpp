@@ -6,6 +6,7 @@
 // Adapted bodies: none.
 #include "FreeFunction_b81c60.h"
 
+// Merges the contacts added during a step into the waiting ones and empties the added ones.
 void mergeCollisions(hkArray<AddedCollision>& a_added, hkArray<Collision>& a_collisions)
 {
     const AddedCollision* added = a_added._data;

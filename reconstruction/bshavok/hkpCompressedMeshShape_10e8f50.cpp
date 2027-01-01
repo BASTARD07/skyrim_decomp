@@ -30,6 +30,7 @@ struct VertexMap10e8f50 : hkArray<std::int32_t>
     }
 };
 
+// Adds the triangles of a chunk to a geometry, each vertex once.
 void hkpCompressedMeshShape::AppendChunk(std::int32_t a_chunk, hkGeometry& a_geometry) const
 {
     hkQsTransform transform(hkQsTransform::kIdentity);

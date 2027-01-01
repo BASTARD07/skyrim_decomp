@@ -14,7 +14,7 @@
 // hkpCollisionDispatcher, hkpConvexListFilter, hkpCollisionFilter, hkpCollisionAgentConfig: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); declared only
 // Unk0A, Unk0E, Unk0F, Unk10, Unk11, unk10, unk1F, unk28, quad, SetOwner, a_owner, kNoOwner, kNoQuality, kDefaultPpuFlags, kDepthNotSet, kSectorSize, a_radius, a_shape, a_motion, a_rhs, a_translation, a_collidable: GUESS(low)
 // getClosestPoints: GUESS(low); as in the merged hkpWorld_b5a190.h, the name is the timer text that function logs
-// Functionafbeb0, a_world, a_filterInfo, a_position, a_distance: GUESS(low); as in the merged hkbCharacter_ad7660.h
+// Functionafbeb0, a_world, a_filterInfo, a_position, a_distance: GUESS(low); as in the merged hkbCharacter_ad7660.h, which has the filter as a signed number and another name for the collector's class
 #pragma once
 
 #include <cstddef>
@@ -227,6 +227,7 @@ struct hkpProcessCollisionInput : public hkpCollisionInput
 {
     static constexpr std::int32_t kSectorSize = 0x200;
 
+    // NOTE: original copies the base members twice, once to build the base and once more in the assignment.
     hkpProcessCollisionInput(const hkpProcessCollisionInput& a_rhs) : hkpCollisionInput(a_rhs), spareAgentSector(nullptr) { *this = a_rhs; }
     ~hkpProcessCollisionInput()
     {
