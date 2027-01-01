@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x239f10",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "Used a pointer-sized container count, shared inventory lookup and an entry subclass with engine allocation."
+      ],
+      "still_differs": "The cast target remains unbound, and stack arguments and node iteration differ.",
+      "suspected_cause": "The omitted item type and ownership handling for new inventory entries are uncertain.",
+      "best_similarity": 49.16,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

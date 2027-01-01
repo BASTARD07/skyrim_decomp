@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x194e00",
+  "records": [
+    {
+      "category": "control-flow",
+      "tried": [
+        "Compared shared queue guards, task state transitions, and different scopes for the retained task reference."
+      ],
+      "still_differs": "The worker loop uses different spill slots and emits additional checks when releasing the processed task.",
+      "suspected_cause": "The task holder and completion queue likely use a different combination of copy and release helpers.",
+      "best_similarity": 50.94,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

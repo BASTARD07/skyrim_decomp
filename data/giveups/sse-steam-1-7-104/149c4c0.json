@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x149c4c0",
+  "records": [
+    {
+      "category": "control-flow",
+      "tried": [
+        "Counted references with a shared visited tree and a combined lower-bound search and insertion returning a split key and child."
+      ],
+      "still_differs": "The first tag test, insertion result slots and lower-bound branch differ. Following the root split, the call still needs a different register shuffle.",
+      "suspected_cause": "Folding insertion into a conditional removed the separate root load. The copied type and insertion status lifetime still affect the register set.",
+      "best_similarity": 41.57,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

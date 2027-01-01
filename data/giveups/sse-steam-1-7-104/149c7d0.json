@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x149c7d0",
+  "records": [
+    {
+      "category": "control-flow",
+      "tried": [
+        "Constructed a script frame with a shared Variable, a page hint, a fallback page search and a static default for the locals."
+      ],
+      "still_differs": "The initial page scan and member stores nearly matched. The walk over the remaining pages cached more of the storage union and shortened the loop.",
+      "suspected_cause": "Separating page lookup from slot assignment restored the prologue. A page array accessor may need different aliasing across updates of the running offset.",
+      "best_similarity": 41.9,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

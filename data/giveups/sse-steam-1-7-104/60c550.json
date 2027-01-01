@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x60c550",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "Tried fixed-capacity path appends, explicit length saturation and a file size helper with a wider cleanup counter."
+      ],
+      "still_differs": "The temporary file size and path array occupy different slots, and the scrap allocator emits an extra destructor call.",
+      "suspected_cause": "The array likely used inline allocator cleanup and a different file status helper.",
+      "best_similarity": 84.78,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

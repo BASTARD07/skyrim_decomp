@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x5f28e0",
+  "records": [
+    {
+      "category": "control-flow",
+      "tried": [
+        "Used pointer-width Shell sort indices, then changed the fallback countdown and node rebuild index."
+      ],
+      "still_differs": "The comparison loop uses different saved registers and node allocation has a separate head path.",
+      "suspected_cause": "The original list likely combined the first node and allocation paths through an inline constructor.",
+      "best_similarity": 60.67,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}
