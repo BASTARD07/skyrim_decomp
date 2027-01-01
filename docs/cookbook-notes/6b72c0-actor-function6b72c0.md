@@ -11,7 +11,7 @@
 
 ## What differed
 
-All 645 code bytes agree. The collection cleanup state begins just before fetching the actor base in the draft. The target starts that state at the call that queries the actor base. This is a difference in exception metadata. The permuter reported zero distance on the starting source and stopped without resolving it.
+All 645 code bytes agreed in one attempt. The collection cleanup state began just before fetching the actor base. The target starts that state at the call that queries the actor base. This is a difference in exception metadata. The permuter reported zero distance on the starting source and stopped without resolving it. The attempt also tested addresses of embedded members in two inventory loops. Those tests cannot reject an item and should be removed before further comparisons.
 
 ## Spellings tried that did not help
 

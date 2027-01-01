@@ -16,8 +16,7 @@
       "harness": "sr",
       "lane": "contributor",
       "best_code": {
-        "kind": "draft",
-        "ref": "drafts/sse-steam-1-7-104/6b72c0.cpp"
+        "kind": "none"
       }
     }
   ]

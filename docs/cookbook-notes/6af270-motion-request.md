@@ -15,6 +15,7 @@ Constructing six named triples, aligning the motion and request objects and assi
 
 ## Spellings tried that did not help
 
+- The request was only sized. Its initialization and use require recovering its members before sharing a draft.
 - A separate receiver lookup helper and a reference to the receiver produced the same best score.
 - Initialising the result to false before the two checks extended its lifetime.
 - The permuter stopped after 481 candidates without improving the starting distance.
