@@ -31,36 +31,7 @@ constexpr std::int32_t kXNAM = 0x4D414E58;
 constexpr std::uint32_t kEditorIDContext = 0x65;
 constexpr std::uint32_t kChunkAlignment = 8;
 constexpr std::uint32_t kEditorIDSize = 0x200;
-constexpr std::uint32_t kColorDataSize = 0xE8;
-
-// Reads one form reference, kept as an ID until the forms are linked.
-template <class T>
-// __forceinline: shared by every reference chunk, each with its own zeroed ID.
-__forceinline void ReadReference(TESFile* a_file, T*& a_slot)
-{
-    std::uint32_t formID = 0;
-    a_file->ReadData(&formID, sizeof(formID));
-    if (a_file->swapBytes) {
-        ByteOrder::Swap(formID);
-    }
-    a_slot = reinterpret_cast<T*>(static_cast<std::uintptr_t>(formID));
-}
-
-// Reads three numbers, turns their bytes around if the file needs it, and stores the point.
-// __forceinline: shared by both velocity chunks, each with its own temporary.
-__forceinline void ReadPoint(TESFile* a_file, NiPoint3& a_target)
-{
-    float point[3];
-    a_file->ReadData(point, sizeof(point));
-    if (a_file->swapBytes) {
-        for (std::uint32_t i = 0; i < 3; ++i) {
-            ByteOrder::Swap(point[i]);
-        }
-    }
-    a_target.x = point[0];
-    a_target.y = point[1];
-    a_target.z = point[2];
-}
+constexpr std::uint32_t kWaterDataSize = 0xE8;
 
 // Reads the water type from a plugin file, one chunk at a time.
 bool TESWaterForm::Load(TESFile* a_file)
@@ -81,12 +52,32 @@ bool TESWaterForm::Load(TESFile* a_file)
         case kNAM2:
             ReadTexture1f3100(&noiseTexture0, a_file);
             break;
-        case kNAM1:
-            ReadPoint(a_file, angularVelocity);
+        case kNAM1: {
+            float point[3];
+            a_file->ReadData(point, sizeof(point));
+            if (a_file->swapBytes) {
+                for (std::uint32_t axis = 0; axis < 3; ++axis) {
+                    ByteOrder::Swap(point[axis]);
+                }
+            }
+            angularVelocity.x = point[0];
+            angularVelocity.y = point[1];
+            angularVelocity.z = point[2];
             break;
-        case kNAM0:
-            ReadPoint(a_file, linearVelocity);
+        }
+        case kNAM0: {
+            float point[3];
+            a_file->ReadData(point, sizeof(point));
+            if (a_file->swapBytes) {
+                for (std::uint32_t axis = 0; axis < 3; ++axis) {
+                    ByteOrder::Swap(point[axis]);
+                }
+            }
+            linearVelocity.x = point[0];
+            linearVelocity.y = point[1];
+            linearVelocity.z = point[2];
             break;
+        }
         case kNAM5:
             ReadTexture1f3100(&noiseTexture3, a_file);
             break;
@@ -95,7 +86,7 @@ bool TESWaterForm::Load(TESFile* a_file)
             break;
         case kEDID: {
             AutoMemContext context(kEditorIDContext);
-            AutoScrapBuffer buffer(a_file->chunkSize, kChunkAlignment);
+            AutoScrapBuffer buffer(a_file->actualChunkSize, kChunkAlignment);
             char* editorID = static_cast<char*>(buffer.data);
             a_file->ReadData(editorID, kEditorIDSize);
             SetFormEditorID(editorID);
@@ -105,23 +96,24 @@ bool TESWaterForm::Load(TESFile* a_file)
             LoadScripts1e6640(a_file);
             break;
         case kDATA: {
-            const std::uint32_t size = a_file->chunkSize;
-            if (size == GetColorDataSize1e50c0()) {
-                LoadColorData1e37d0(a_file, nullptr, 0);
+            const std::uint32_t size = a_file->actualChunkSize;
+            if (size == GetDataSize1e50c0()) {
+                LoadData(a_file, nullptr, 0);
+                // NOTE: this path swaps data although nothing here has read into it.
                 if (a_file->swapBytes) {
-                    SwapColorData307920(&data);
+                    SwapData307920(&data);
                 }
             } else {
-                LoadColorData1e37d0(a_file, &data, kColorDataSize);
+                LoadData(a_file, &data, kWaterDataSize);
                 if (a_file->swapBytes) {
-                    SwapColorData307920(&data);
+                    SwapData307920(&data);
                 }
-                data.fog[0] = 100.0f;
-                data.fog[1] = 100.0f;
-                data.fog[2] = 100.0f;
-                data.fog[3] = 1.0f;
-                data.fog[4] = 0.5f;
-                data.fog[5] = 0.25f;
+                data.uvScaleA[0] = 100.0f;
+                data.uvScaleA[1] = 100.0f;
+                data.uvScaleA[2] = 100.0f;
+                data.amplitudeA[0] = 1.0f;
+                data.amplitudeA[1] = 0.5f;
+                data.amplitudeA[2] = 0.25f;
                 TESAttackDamageForm::Function1df190(0);
             }
             break;
@@ -130,9 +122,9 @@ bool TESWaterForm::Load(TESFile* a_file)
             LoadFullName1e83d0(this, a_file);
             break;
         case kDNAM:
-            a_file->ReadData(&data, a_file->chunkSize < kColorDataSize ? a_file->chunkSize : kColorDataSize);
+            a_file->ReadData(&data, a_file->actualChunkSize < kWaterDataSize ? a_file->actualChunkSize : kWaterDataSize);
             if (a_file->swapBytes) {
-                SwapColorData307920(&data);
+                SwapData307920(&data);
             }
             break;
         case kNNAM:
@@ -146,18 +138,46 @@ bool TESWaterForm::Load(TESFile* a_file)
         case kFNAM:
             a_file->ReadData(&flags, 1);
             break;
-        case kSNAM:
-            ReadReference(a_file, waterSound);
+        case kSNAM: {
+            std::uint32_t formID = 0;
+            a_file->ReadData(&formID, sizeof(formID));
+            if (a_file->swapBytes) {
+                ByteOrder::Swap(formID);
+            }
+            // The ID stays in the pointer's slot until the forms are linked.
+            waterSound = reinterpret_cast<decltype(waterSound)>(static_cast<std::uintptr_t>(formID));
             break;
-        case kXNAM:
-            ReadReference(a_file, contactSpell);
+        }
+        case kXNAM: {
+            std::uint32_t formID = 0;
+            a_file->ReadData(&formID, sizeof(formID));
+            if (a_file->swapBytes) {
+                ByteOrder::Swap(formID);
+            }
+            // The ID stays in the pointer's slot until the forms are linked.
+            contactSpell = reinterpret_cast<decltype(contactSpell)>(static_cast<std::uintptr_t>(formID));
             break;
-        case kINAM:
-            ReadReference(a_file, imageSpace);
+        }
+        case kINAM: {
+            std::uint32_t formID = 0;
+            a_file->ReadData(&formID, sizeof(formID));
+            if (a_file->swapBytes) {
+                ByteOrder::Swap(formID);
+            }
+            // The ID stays in the pointer's slot until the forms are linked.
+            imageSpace = reinterpret_cast<decltype(imageSpace)>(static_cast<std::uintptr_t>(formID));
             break;
-        case kTNAM:
-            ReadReference(a_file, materialType);
+        }
+        case kTNAM: {
+            std::uint32_t formID = 0;
+            a_file->ReadData(&formID, sizeof(formID));
+            if (a_file->swapBytes) {
+                ByteOrder::Swap(formID);
+            }
+            // The ID stays in the pointer's slot until the forms are linked.
+            materialType = reinterpret_cast<decltype(materialType)>(static_cast<std::uintptr_t>(formID));
             break;
+        }
         case kGNAM: {
             FormChunkReader29ec80 reader(a_file);
             for (std::size_t i = 0; i < 3; ++i) {

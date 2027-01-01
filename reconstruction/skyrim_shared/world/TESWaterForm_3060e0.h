@@ -25,6 +25,8 @@
 // Adapted bodies: TESWaterForm::InitializeData from the merged unit for 0x306520 (skyrim_shared/world/TESWaterForm_306520); NiPoint3::operator[] from CharmedBaryon/CommonLibSSE-NG@b93280e (src/RE/N/NiPoint3.cpp:6, MIT); the TESAttackDamageForm declaration from TESObjectWEAP_289310.h of pull request 4577 at 5a0fb00bf7 (same contributor, MIT)
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e src/staging/blk_00a80000_o2.cpp:3643
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/staging/blk_00a80000_o2.cpp:3614
+// WaterShaderData::uvScaleA, WaterShaderData::amplitudeA: CRASHLOGGER_PDB(59818@2026.10.24)
+// TESWaterForm::Load, Function1e60b0, LoadScripts1e6640, GetDataSize1e50c0, unk00, unkC4, a_file, a_flag: GUESS(low)
 #pragma once
 
 #include <cstddef>
@@ -124,9 +126,10 @@ public:
 
     void Function305f40() noexcept;  // callee at 0x305f40
 
-    std::uint8_t values[0xAC];  // 00
-    float        fog[6];        // AC
-    std::uint8_t unkC4[0x24];   // C4
+    std::uint8_t unk00[0xAC];    // 00
+    float        uvScaleA[3];    // AC
+    float        amplitudeA[3];  // B8
+    std::uint8_t unkC4[0x24];    // C4
 };
 static_assert(sizeof(WaterShaderData) == 0xE8, "WaterShaderData size");
 
@@ -139,8 +142,7 @@ public:
     TESWaterForm();  // compared: 0x3060e0
     ~TESWaterForm() override;
     bool Load(TESFile* a_file) override;                   // compared: 0x3065e0
-    void LoadColorData1e37d0(TESFile* a_file, void* a_data, std::uint32_t a_size);  // guess: reads the record's data block
-    std::uint32_t GetColorDataSize1e50c0();                // callee at 0x1e50c0
+    std::uint32_t GetDataSize1e50c0();                // callee at 0x1e50c0
     void Function1e60b0(bool a_flag);                      // callee at 0x1e60b0
     void LoadScripts1e6640(TESFile* a_file);               // callee at 0x1e6640
 

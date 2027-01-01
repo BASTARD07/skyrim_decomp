@@ -5,7 +5,7 @@
 // MemoryManager, MemoryManager::Instance, MemoryManager::Allocate: declared and labelled in the included bscore/MemoryManager.h
 // AutoMemContext: declared and labelled in the included bscore/AutoMemContext.h
 // TESFile, TESFullName, GetFullNameLength, GetFullName, BGSKeywordForm, TESObject, TESBoundObject, MagicItem, MagicItem::GetChunkID, MagicItem::LoadMagicItemChunk, MagicItem::LoadChunkDataPostProcess, MagicItem::InitFromChunk, EffectSetting: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// GetTESChunkID, SeekNextSubrecord, ReadData, chunkSize, effectItem, magnitude, area, duration, baseEffect, cost, conditions, hostileCount: CRASHLOGGER_PDB(59818@2026.10.24)
+// GetTESChunkID, SeekNextSubrecord, ReadData, actualChunkSize, effectItem, magnitude, area, duration, baseEffect, cost, conditions, hostileCount: CRASHLOGGER_PDB(59818@2026.10.24)
 // AutoScrapBuffer, MagicItem_150390, Effect_150390, Load_1483b0, IsHostile_1489c0, AddEffect_151140, InitLoad1e6900, LoadScripts1e6640, LoadFullName1e83d0, LoadKeywords1d87b0, LookupByID_1e5860, AddCompileIndex_1e6d00, g_loadingEffect219def8, objectBounds, swapBytes, unk0C, unk1C, EffectItem_150390: GUESS(low) STANDIN
 #pragma once
 
@@ -27,11 +27,11 @@ public:
     bool         ReadData(void* a_buffer, std::uint32_t a_size);  // callee at 0x1cdd10
 
     std::uint8_t  unk000[0x2A0];  // 000
-    std::uint32_t chunkSize;      // 2A0
+    std::uint32_t actualChunkSize;      // 2A0
     std::uint8_t  unk2A4[0x45];   // 2A4
     bool          swapBytes;      // 2E9
 };
-static_assert(offsetof(TESFile, chunkSize) == 0x2A0, "chunkSize offset");
+static_assert(offsetof(TESFile, actualChunkSize) == 0x2A0, "actualChunkSize offset");
 static_assert(offsetof(TESFile, swapBytes) == 0x2E9, "swapBytes offset");
 
 // Memory for a short time, given back at the end of the scope.

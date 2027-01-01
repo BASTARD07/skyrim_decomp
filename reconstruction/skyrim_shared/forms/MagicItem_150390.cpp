@@ -19,6 +19,7 @@ constexpr std::uint32_t kEditorIDContext = 0x65;
 constexpr std::uint32_t kChunkAlignment = 8;
 constexpr std::uint32_t kEditorIDSize = 0x200;
 
+// Reads an effect and adds it, or passes a condition chunk to the effect read last.
 inline void MagicItem_150390::LoadEffectChunk(TESFile* a_file, const char* a_itemName)
 {
     switch (a_file->GetTESChunkID()) {
@@ -62,7 +63,7 @@ bool MagicItem_150390::Load_150390(TESFile* a_file)
         switch (chunk) {
         case kEDID: {
             AutoMemContext context(kEditorIDContext);
-            AutoScrapBuffer buffer(a_file->chunkSize, kChunkAlignment);
+            AutoScrapBuffer buffer(a_file->actualChunkSize, kChunkAlignment);
             char* editorID = static_cast<char*>(buffer.data);
             a_file->ReadData(editorID, kEditorIDSize);
             SetFormEditorID(editorID);
