@@ -51,7 +51,7 @@ void GraphicsState_155d270::SetScreenCamera(const NiRect_155d270<float>* a_port)
     camera.up = XMVectorSet(0.0f, -1.0f, 0.0f, 0.0f);
     camera.right = XMVectorSet(1.0f, 0.0f, 0.0f, 0.0f);
 
-    // Two units span the screen each way, moved by half a pixel.
+    // One unit spans the screen each way; the image is moved by half a pixel.
     SetColumn_101c720(camera.projection, 0, 2.0f, 0.0f, 0.0f, -1.0f / width);
     SetColumn_101c720(camera.projection, 1, 0.0f, 2.0f, 0.0f, 1.0f / height);
     SetColumn_101c720(camera.projection, 2, 0.0f, 0.0f, kDepthScale_101c720, -kDepthScale_101c720);

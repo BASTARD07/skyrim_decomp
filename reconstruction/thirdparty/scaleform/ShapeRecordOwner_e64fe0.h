@@ -47,6 +47,7 @@ struct GrowingArray_e64fe0 : GArrayDataBase<T, AutoHeapAllocator>
 };
 
 // One end of an edge. A copy goes through Set, which takes the four values.
+// guess: the record copy at 0xe63be0 copies each member of every point on its own, where the implicit copy would move whole blocks.
 struct ShapePoint_e64fe0
 {
     ShapePoint_e64fe0(const ShapePoint_e64fe0& a_other) { Set(a_other.unk00, a_other.x, a_other.y, a_other.z); }
