@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0xbe0f20",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "Used the shared loader and entry handle with separate temporary and stored string owners for the rig names."
+      ],
+      "still_differs": "The temporary string cleanup came close but the file handle was repeatedly read back at release and the stack layout changed.",
+      "suspected_cause": "The compiler did not keep a cached entry across the inner loader lifetime, possibly due to aliasing during move assignment.",
+      "best_similarity": 48.36,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

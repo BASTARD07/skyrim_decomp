@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x10b8620",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "Compared explicit construction of normal and soft constraints, a named type check and a shared return pointer."
+      ],
+      "still_differs": "The result still differs in allocation context setup, type tests, constructor stores and cleanup binding.",
+      "suspected_cause": "The precise constraint information constructors and their base class cleanup remain uncertain.",
+      "best_similarity": 63.45,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

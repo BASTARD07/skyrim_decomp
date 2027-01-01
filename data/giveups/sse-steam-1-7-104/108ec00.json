@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x108ec00",
+  "records": [
+    {
+      "category": "control-flow",
+      "tried": [
+        "Tried explicit sector wraparound, shared world guards, a sign mask and scalar versus vector distance tests."
+      ],
+      "still_differs": "The closest body omits a broadcast before the final square root. Its branch distances then differ.",
+      "suspected_cause": "The scalar distance is the only lane consumed. Optimization may have simplified the vector helper too early.",
+      "best_similarity": 95.65,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

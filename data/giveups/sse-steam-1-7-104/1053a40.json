@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x1053a40",
+  "records": [
+    {
+      "category": "control-flow",
+      "tried": [
+        "Tried a block queue, separate begin and end paths, an iterator cursor and reusable queue cleanup."
+      ],
+      "still_differs": "The first block selection and release loops still allocate different registers and arrange the final cleanup differently.",
+      "suspected_cause": "The original queue iterator may keep its current block and entry together. The lifetime of the allocator is also uncertain.",
+      "best_similarity": 54.69,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

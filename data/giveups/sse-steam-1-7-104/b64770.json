@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0xb64770",
+  "records": [
+    {
+      "category": "control-flow",
+      "tried": [
+        "Rotated a shared basis per column using both vector libraries, then compared the two candidate perpendicular lengths explicitly."
+      ],
+      "still_differs": "The two masked halves of the selected perpendicular switched destinations and later broadcasts used different temporaries.",
+      "suspected_cause": "The mask can be reused by either half, and allocation at the selection affects how the axes span the first pivot conversion.",
+      "best_similarity": 85.74,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}
