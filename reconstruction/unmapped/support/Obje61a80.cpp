@@ -24,14 +24,16 @@ void Obje61a80::Functione61a80(Stream_e620d0* stream, unsigned version) const
     if (version >= 6) {
         WriteValue_e620d0(stream, static_cast<unsigned>(rows.size));
         for (std::size_t i = 0; i < rows.size; ++i) {
-            if (version >= 11)
+            if (version >= 11) {
                 Functione626f0(stream, rows.data[i]->name);
+            }
             WriteValue_e620d0(stream, rows.data[i]->value);
         }
     }
     records->Write(stream);
     Functione60d00(part60, stream, version);
     Functione61e80(part68, stream, version);
-    if (version >= 25)
+    if (version >= 25) {
         Functione60440(part70, stream, version);
+    }
 }

@@ -11,7 +11,7 @@
 
 ## What differed
 
-The base form comparison uses an existing zero register where the expected operation uses an immediate zero.
+The base form check still differs after the member initializers.
 
 ## Spellings tried that did not help
 

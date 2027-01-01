@@ -20,14 +20,16 @@ void Obje231d0::Functione231d0(float scale, Settings* settings, float ratio)
     auto buffer = memory ? new (memory) Obje68510(GMemory::pGlobalHeap) : nullptr;
     float mode = 20.0f / scale;
     float threshold = mode * 0.75f * settings->ratio;
-    mesh = new (this) MeshCache_e231d0(mode, threshold, enabled, false);
+    AllocInfo info(131);
+    auto storage = GMemory::pGlobalHeap->AllocAutoHeap(this, sizeof(TextObject_e64220), &info);
+    mesh = storage ? new (storage) TextObject_e64220(mode, threshold, enabled, false) : nullptr;
     // The original assumes both heap allocations succeed when using the path and mesh.
     auto* path = &buffer->unk10;
     Reset(path);
     Tolerance(path, threshold);
     path->unk68 = (flags & 8) != 0;
     if (flags & 16) {
-        mesh->Copy(bounds, ratio);
+        SetBounds(mesh, &bounds, ratio);
     }
 
     Cursor current(this);
@@ -36,7 +38,7 @@ void Obje231d0::Functione231d0(float scale, Settings* settings, float ratio)
     while (current.status34 != 1) {
         if (current.status34 == 2) {
             Finish(path, threshold * 0.25f);
-            mesh->Build(path, styles, count, nullptr, settings);
+            Build(mesh, path, styles, count, nullptr, settings);
             Reset(path);
             current.Skip();
         } else {
@@ -44,6 +46,6 @@ void Obje231d0::Functione231d0(float scale, Settings* settings, float ratio)
         }
     }
     Finish(path, threshold * 0.25f);
-    mesh->Build(path, styles, count, nullptr, settings);
+    Build(mesh, path, styles, count, nullptr, settings);
     Release(buffer);
 }

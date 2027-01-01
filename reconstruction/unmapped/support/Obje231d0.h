@@ -1,12 +1,15 @@
 // Source exposure: mixed (pinned image listing and shared headers with community declarations and sibling credits).
 // Code origin: original mesh construction using the shared shape iterator and rasterizer.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// Obje231d0, Functione231d0, Settings, MeshCache_e231d0, Cursor, Read, NextEdge, Disabled, Build, Skip, Copy, Finish, Tolerance, Release, Reset, styles, count, mode, owner, path, buffer, scale, threshold, settings, ratio, mesh, flags, options, current, memory, enabled, bounds, GetStyles, info, bytes, Style: GUESS(low) STANDIN; build a mesh from runs of shape records
+// Obje231d0, Functione231d0, Settings, Cursor, Read, NextEdge, Disabled, Build, Skip, SetBounds, Finish, Tolerance, Release, Reset, styles, count, mode, owner, path, buffer, scale, threshold, settings, ratio, mesh, flags, options, current, memory, enabled, bounds, GetStyles, info, storage, Style: GUESS(low) STANDIN; build a mesh from runs of shape records
 // ShapePath_e25f90 and its members: declared and labelled in FreeFunction_e25f90.h.
 // Obje68510, GlyphRasterizer, unk10, unk68, AllocInfo, GMemory, pGlobalHeap: labelled by Obje68510.h and its includes.
 #pragma once
 #include "Obje68510.h"
 #include "FreeFunction_e25f90.h"
+// TextObject_e64220 and PathScalere68470::Bounds are labelled in their headers.
+#include "TextObject_e64220.h"
+#include "PathScalere68470.h"
 #include <new>
 
 struct Obje231d0
@@ -22,19 +25,9 @@ struct Obje231d0
         bool Disabled() const { return (options >> 9) & 1; }
     };
     struct Style;
-    struct MeshCache_e231d0
-    {
-        // Allocate on the heap of the shape.
-        static void* operator new(std::size_t bytes, const void* owner) noexcept
-        {
-            AllocInfo info(131);
-            return GMemory::pGlobalHeap->AllocAutoHeap(owner, bytes, &info);
-        }
-        MeshCache_e231d0(float, float, bool, bool); // 0xe63af0
-        void Copy(const void*, float); // 0xe68470
-        void Build(GlyphRasterizer*, Style*, unsigned, void*, Settings*); // 0xe646c0
-        unsigned char unk00[0xc8];
-    };
+    // 0xe68470 computes the scale fields in the shared object's prefix.
+    static void SetBounds(TextObject_e64220*, const PathScalere68470::Bounds*, float); // 0xe68470
+    static void Build(TextObject_e64220*, GlyphRasterizer*, Style*, unsigned, void*, Settings*); // 0xe646c0
     struct Cursor : ShapePath_e25f90
     {
         explicit Cursor(Obje231d0*); // 0xe24b00
@@ -96,8 +89,9 @@ struct Obje231d0
     virtual void Slot07();
     virtual void Slot08();
     virtual Style* GetStyles(unsigned*); // 09
-    unsigned char bounds[0x28]; // 08
-    MeshCache_e231d0* mesh; // 30
+    PathScalere68470::Bounds bounds; // 08
+    unsigned char unk18[0x18];
+    TextObject_e64220* mesh; // 30
     unsigned char flags; // 38
     void Functione231d0(float scale, Settings* settings, float ratio);
 };
