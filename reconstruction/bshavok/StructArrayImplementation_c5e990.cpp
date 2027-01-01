@@ -18,7 +18,7 @@ std::int32_t StructArrayImplementation::AddMember(const DeclaredMember& a_member
     const char*      className = a_member.type->className;
     WorldClasses*    classes = elementClass->GetWorld()->classes;
     hkDataClassImpl* memberClass = className ? classes->byName.Find(className, nullptr) : nullptr;
-    added.values = CreateArray(allocator, a_member.kind, memberClass, a_member.tupleSize, 0);
+    added.values = allocator->Create(a_member.kind, memberClass, a_member.tupleSize, 0);
     added.values->AddReference();
     added.values->SetSize(a_size);
 
