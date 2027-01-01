@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0xb752e0",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "Transformed both pivots, chose a perpendicular to the suspension and built the steering frames with cached reference axes."
+      ],
+      "still_differs": "The first pivot and two normalizations matched. The next transpose changed the order of the high lanes, and the perpendicular kept an extra vector.",
+      "suspected_cause": "A common inverse rotation helper changes the lifetime of the coordinate splats. A separate local pivot helper moved the first difference earlier.",
+      "best_similarity": 74.41,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

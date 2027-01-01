@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x7643d0",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "Compared plain handles and a typed handle copy with the shared scratch array and a polymorphic search filter."
+      ],
+      "still_differs": "The saved actor and search filter occupy different stack positions. The selection handle is reloaded after the lookup.",
+      "suspected_cause": "The lookup likely constructs a typed handle and a separate owning reference whose lifetimes overlap.",
+      "best_similarity": 38.1,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

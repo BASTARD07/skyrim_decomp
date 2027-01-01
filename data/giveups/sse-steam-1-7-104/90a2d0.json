@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x90a2d0",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "Compared null-aware array ranges, shared iterators and owning handle resolution around a cell visitor."
+      ],
+      "still_differs": "The command range uses a different induction pointer and the function saves a register in another stack slot.",
+      "suspected_cause": "The array may expose a non-const iterator that caches its end and treats an empty array as a null range.",
+      "best_similarity": 67.52,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x376100",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "Compared a buffered stream, a report visitor with its own line buffer and explicit traversal of occupied entries."
+      ],
+      "still_differs": "The compiler reuses the iterator bound when comparing the stop position and schedules the last write differently.",
+      "suspected_cause": "The table may return two independent iterator objects. The stream may use a separate helper to flush its pending count.",
+      "best_similarity": 82.22,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

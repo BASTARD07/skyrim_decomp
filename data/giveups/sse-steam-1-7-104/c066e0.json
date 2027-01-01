@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0xc066e0",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "Walked sectors, dispatched each pair inside the loop and submitted newly generated contacts to the manager."
+      ],
+      "still_differs": "The shared distance temporary recovered the frame size and the floating save. The monitor count occupies another stack slot before the switch.",
+      "suspected_cause": "A separate processing helper stayed out of line. Keeping the switch in the walk helps but changes how the counter lives across the callbacks.",
+      "best_similarity": 14.45,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

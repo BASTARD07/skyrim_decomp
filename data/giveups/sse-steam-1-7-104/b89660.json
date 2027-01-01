@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0xb89660",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "Reused SetFromAxes from FreeFunction_c16d70.cpp, wrote separate unit columns and advanced the cursor from the fixed slot."
+      ],
+      "still_differs": "The size and second conversion agreed. The fixed slot still scheduled the sign shuffles and root step differently, and slot offsets added in reverse.",
+      "suspected_cause": "Independent identity column stores let the optimizer reuse the middle column. Its value lifetime may still differ from the original inlined fixed initializer.",
+      "best_similarity": 97.01,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}
