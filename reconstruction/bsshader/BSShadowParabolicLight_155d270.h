@@ -10,7 +10,7 @@
 // IsShadowLight, GetIsFrustumLight, GetIsParabolicLight, GetIsOmniLight: CRASHLOGGER_PDB(59818@2026.10.24); in the slots of the merged unit bsshader/BSLightingShaderProperty_151b1e0.h
 // Renderer_155d270, GraphicsState_155d270, SetCameraView, SetScreenCamera, CameraView_155d270, view, projection, SceneAccumArray_155d270, Clear, data, capacity, size, Slot02, Slot04, Slot06, unk*, g_*, a_*: GUESS(low)
 // DepthStencilTargetProperties_155d270, RenderTargetManager_155d270, arraySize, depthStencilTargetData, height, width: GUESS(low)
-// screenWidth, screenHeight: GUESS(low); CommonLibSSE-NG has members of these names at the same offsets of BSGraphics::State
+// screenWidth, screenHeight: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the members of BSGraphics::State at the same offsets
 #pragma once
 
 #include <DirectXMath.h>

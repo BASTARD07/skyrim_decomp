@@ -5,7 +5,7 @@
 // position, forward, up, right, view, projection, combined, state, frustum, camera: GUESS(low)
 // NiFrustum_155d270, NiRect_155d270, port: CRASHLOGGER_PDB(59818@2026.10.24); via included header
 // GraphicsState_155d270, SetCameraView, NiPoint3: from BSShadowParabolicLight_155d270.h, labelled there
-// SetRow_101c720, SetColumn_101c720, kDepthScale_101c720, a_row, a_matrix, a_column, a_x, a_y, a_z, a_w, a_0, a_1, a_2, a_3: GUESS(low)
+// SetRow_101c720, SetColumn_101c720, kDepthScale_101c720, screen, a_row, a_matrix, a_column, a_x, a_y, a_z, a_w, a_0, a_1, a_2, a_3: GUESS(low)
 #pragma once
 
 #include "bsshader/BSShadowParabolicLight_155d270.h"

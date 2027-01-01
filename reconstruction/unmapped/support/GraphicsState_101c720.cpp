@@ -33,7 +33,8 @@ void GraphicsState_155d270::SetCameraView(const NiPoint3& position, const NiPoin
     SetViewport101c720(port);
 }
 
-// Sets a flat camera over the whole screen, then applies the given viewport, or the full screen size without one.
+// Sets a flat camera over the whole screen, applies the given viewport, or the full screen size without one, and then
+// works out the combined matrix again.
 void GraphicsState_155d270::SetScreenCamera(const NiRect_155d270<float>* a_port)
 {
     using namespace DirectX;
