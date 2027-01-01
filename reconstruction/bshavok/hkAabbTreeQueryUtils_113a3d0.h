@@ -2,7 +2,7 @@
 // Code origin: original reconstruction from the pinned image listing; names as labelled below.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // hkAabbTreeRayCaster_113a3d0, NodeLookup_113a3d0, CastRay, GetNode, GetNodes, a_index: GUESS(low) STANDIN
-// CastBox, Sweep, start, end, halfExtents, a_sweep, a_margin, a_hits, a_limit, g_unitFraction1829440: GUESS(low) STANDIN; sweep input, margin and optional leaf buffer.
+// CastWorldRay, CastBox, Sweep, start, end, halfExtents, a_sweep, a_margin, a_hits, a_limit, g_unitFraction1829440: GUESS(low) STANDIN; sweep input, margin and optional leaf buffer.
 // offsetMin, offsetMax, scale: GUESS(low); as in bshavok/hkAabbTree16_1138490.h, which has 32-bit node numbers
 // inverseScale: GUESS(low); as in bshavok/hkAabbTree_1130b80.h, which has another hkVector4 and only declares the node
 // Vector_113a3d0, quad, SetMin, SetMax, GetMinYZ, GetMaxYZ, Broadcast, Lane, a_value, a_left, a_right, result: GUESS(low) STANDIN; a vector kept in a register, which the hkVector4 of the included headers is not
@@ -76,7 +76,7 @@ class NodeLookup_113a3d0 : public hkAabbTree<Aabb, Index>::NodeManager
 public:
     typedef typename hkAabbTreeQueryUtils<Aabb, Index>::Node Node;
 
-    // noinline: node lookups at 0x1135e30 and 0x1135e50 for CastRay, 0x1135e70 and 0x1135e90 for CastBox.
+    // noinline: node lookups at 0x1135e30 and 0x1135e50 for CastRay, 0x1135e70 and 0x1135e90 for CastBox and CastWorldRay.
     __declspec(noinline) const Node* GetNode(Index a_index) const { return static_cast<const Node*>(&this->m_nodes._data[a_index]); }
 };
 
@@ -90,6 +90,9 @@ public:
 
     // Hands every leaf that a ray meets to the collector. The ray ends at a_largestFraction of the way, until the collector answers with another fraction.
     static void CastRay(const hkAabbTreeRayCaster_113a3d0* a_tree, const hkVector4& a_from, const hkVector4& a_to, Collector* a_collector, float a_largestFraction);  // compared: 0x113a3d0, 0x113a640
+
+    // Walk full precision boxes directly in world coordinates.
+    static void CastWorldRay(const hkAabbTreeRayCaster_113a3d0* a_tree, const hkVector4& a_from, const hkVector4& a_to, Collector* a_collector, float a_largestFraction);  // compared: 0x113a8b0, 0x113aa90
 
     // The box moves between two centers with the same half extents.
     struct Sweep

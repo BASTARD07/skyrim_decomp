@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x141f7f0",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "Tried a shared byte view, message parser and logging macro, plus named and temporary error strings."
+      ],
+      "still_differs": "The message result occupies the lower stack slot instead of the error text. Register choices also differ when reading the packet.",
+      "suspected_cause": "The inferred error text constructor gives its temporary a shorter lifetime.",
+      "best_similarity": 60.27,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x113e030",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "Tried a 64-pair stack, index masks, explicit pair constructors, separate pushes and both forms of the growth threshold."
+      ],
+      "still_differs": "The paired traversal sets up the local buffer and saves its two node managers in a different order.",
+      "suspected_cause": "The dynamic array may expose logical size and capacity through a separate resizing operation.",
+      "best_similarity": 66.1,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}
