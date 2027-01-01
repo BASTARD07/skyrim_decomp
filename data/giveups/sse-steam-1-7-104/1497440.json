@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x1497440",
+  "records": [
+    {
+      "category": "control-flow",
+      "tried": [
+        "Tried tagged payloads and shared simple values, direct element accesses and a separate array type helper."
+      ],
+      "still_differs": "The initial tag conversion folds the array range test and the loop spills the tag instead of the count.",
+      "suspected_cause": "Inlining the original type accessors may change range propagation and register allocation.",
+      "best_similarity": 47.01,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

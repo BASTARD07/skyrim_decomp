@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x14df3e0",
+  "records": [
+    {
+      "category": "control-flow",
+      "tried": [
+        "Compared a counted parent link with two release spellings, a path search and explicit checks for both resolved states."
+      ],
+      "still_differs": "The search increments and checks the found index on different branches, and the cleanup boundary differs.",
+      "suspected_cause": "The source may have used a separate array search helper and a different temporary reference lifetime.",
+      "best_similarity": 47.17,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

@@ -3,6 +3,10 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Recipe: reconstruction/recipes/msvc-19.00.23918-o2-noeh-root-includes.json
 // 0x113a3d0 hkAabbTreeRayCaster_113a3d0<hkAabbTreeData::hkAabbTreeAabb16, std::uint16_t>::CastRay
+// 0x113a640 hkAabbTreeRayCaster_113a3d0<hkAabbTreeData::hkAabbTreeAabb16, std::uint32_t>::CastRay
+// 0x1139f00 hkAabbTreeRayCaster_113a3d0<hkAabbTreeData::hkAabbTreeAabb, std::uint16_t>::CastBox
+// 0x113a170 hkAabbTreeRayCaster_113a3d0<hkAabbTreeData::hkAabbTreeAabb, std::uint32_t>::CastBox
+// Adapted bodies: CastBox uses the traversal and slab test of CastRay in this unit (MIT).
 // Adapted bodies: GetReciprocal and the lane with 1 from bshavok/hkAabbTree_1130b80.cpp (MIT)
 // GetReciprocal, GetInverseDirection, GetGridPoint, a_value, a_direction, a_coordinates, estimate: GUESS(low)
 // isZero, divisor, zAndOne, inverse, gridStep, offset, from, inverseDirection, fraction, node, next, low, high, toLow, toHigh, nearest, farthest, zero, enter, leave: GUESS(low)
@@ -87,3 +91,73 @@ void hkAabbTreeRayCaster_113a3d0<Aabb, Index>::CastRay(const hkAabbTreeRayCaster
 }
 
 template void hkAabbTreeRayCaster_113a3d0<hkAabbTreeData::hkAabbTreeAabb16, std::uint16_t>::CastRay(const hkAabbTreeRayCaster_113a3d0*, const hkVector4&, const hkVector4&, Collector*, float);
+template void hkAabbTreeRayCaster_113a3d0<hkAabbTreeData::hkAabbTreeAabb16, std::uint32_t>::CastRay(const hkAabbTreeRayCaster_113a3d0*, const hkVector4&, const hkVector4&, Collector*, float);
+
+// Sweep the center against each box expanded by the moving half extents and margin.
+template <class Aabb, class Index>
+int hkAabbTreeRayCaster_113a3d0<Aabb, Index>::CastBox(const hkAabbTreeRayCaster_113a3d0* a_tree, const void*, const Sweep& a_sweep,
+                                                      Collector* a_collector, float a_margin, std::uint64_t* a_hits, int a_limit)
+{
+    if (!a_tree) {
+        return 0;
+    }
+    const Node* node = static_cast<const Node*>(a_tree->m_rootNode);
+    if (!node) {
+        return 0;
+    }
+
+    const __m128 from = _mm_load_ps(a_sweep.start.quad);  // load all three center coordinates
+    const __m128 inverseDirection = GetInverseDirection(_mm_sub_ps(_mm_load_ps(a_sweep.end.quad), from));  // one displacement per axis
+    __m128 extent = _mm_set1_ps(a_margin);  // same margin in each lane
+    extent = _mm_add_ps(extent, a_sweep.halfExtents.quad);  // expand the three half extents together
+    __m128 fraction = g_unitFraction1829440;
+    int count = 0;
+    for (;;) {
+        const Vector_113a3d0 zero(g_zero19ba670);
+        const __m128 low = _mm_sub_ps(_mm_load_ps(node->m_volume.m_min.quad), extent);  // lower each bound by its extent
+        const __m128 high = _mm_add_ps(_mm_load_ps(node->m_volume.m_max.quad), extent);  // raise each bound by its extent
+        const Node* const next = node->next != hkAabbTree<Aabb, Index>::kNoNode ? a_tree->GetNodes().GetNode(node->next) : nullptr;
+
+        // For each axis the fractions of the way at which the ray enters and leaves the box.
+        const Vector_113a3d0 toLow(_mm_mul_ps(_mm_sub_ps(low, from), inverseDirection));    // lane by lane
+        const Vector_113a3d0 toHigh(_mm_mul_ps(_mm_sub_ps(high, from), inverseDirection));  // lane by lane
+        Vector_113a3d0 nearest;
+        nearest.SetMin(toLow, toHigh);
+        Vector_113a3d0 farthest;
+        farthest.SetMax(toLow, toHigh);
+
+        // The ray is in the box from the last entry to the first exit, and only between its own ends. The first lane holds the result.
+        Vector_113a3d0 enter;
+        enter.SetMax(nearest, zero);
+        enter.SetMax(enter, nearest.GetMaxYZ());
+        Vector_113a3d0 leave;
+        leave.SetMin(farthest, fraction);
+        leave.SetMin(leave, farthest.GetMinYZ());
+
+        if (_mm_movemask_ps(_mm_cmplt_ps(enter.quad, leave.quad)) & 1) {  // only the first lane counts
+            // Go down to the first child; its own next node leads on to the second one.
+            if (!(node->parentAndFlag & hkAabbTree<Aabb, Index>::kLeafFlag)) {
+                node = a_tree->GetNodes().GetNode(node->children[0]);
+                continue;
+            }
+            if (a_collector) {
+                fraction = _mm_set1_ps(a_collector->Slot01(node));  // apply the new limit on every axis
+            } else if (a_hits) {
+                // The limit check follows the write. A hit at the limit is stored but does not increase the count.
+                *a_hits++ = node->value;
+                if (count >= a_limit) {
+                    return count;
+                }
+            }
+            ++count;
+        }
+        node = next;
+        if (!node) {
+            break;
+        }
+    }
+    return count;
+}
+
+template int hkAabbTreeRayCaster_113a3d0<hkAabbTreeData::hkAabbTreeAabb, std::uint16_t>::CastBox(const hkAabbTreeRayCaster_113a3d0*, const void*, const Sweep&, Collector*, float, std::uint64_t*, int);
+template int hkAabbTreeRayCaster_113a3d0<hkAabbTreeData::hkAabbTreeAabb, std::uint32_t>::CastBox(const hkAabbTreeRayCaster_113a3d0*, const void*, const Sweep&, Collector*, float, std::uint64_t*, int);

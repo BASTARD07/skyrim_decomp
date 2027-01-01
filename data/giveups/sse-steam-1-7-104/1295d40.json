@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x1295d40",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "Recovered the request types, used their shared callbacks and separated event reporting from download parsing."
+      ],
+      "still_differs": "The two leading fields of the download information are cleared separately instead of together.",
+      "suspected_cause": "The original type may group the first two fields under a single aggregate initializer.",
+      "best_similarity": 98.31,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

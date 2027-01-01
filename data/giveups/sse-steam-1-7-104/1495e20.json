@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x1495e20",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "Adapted the neighboring name quicksort and reference swap, then varied the right cursor and temporary ownership."
+      ],
+      "still_differs": "The right cursor and displaced entry use each other's saved registers.",
+      "suspected_cause": "The shared entry wrapper and its copy assignment may change the lifetimes during the inline swap.",
+      "best_similarity": 76.89,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

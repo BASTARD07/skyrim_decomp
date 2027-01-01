@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x1300150",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "Tried a value return and a constructor with an inline text buffer, then shared and per-case append calls."
+      ],
+      "still_differs": "The highest alignment score came from separate appends, but the switch generates extra call sites and a larger function.",
+      "suspected_cause": "The original likely shares a single append after choosing the escape and uses a different cursor lifetime.",
+      "best_similarity": 27.9,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

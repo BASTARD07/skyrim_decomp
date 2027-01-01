@@ -18,6 +18,22 @@
       "best_code": {
         "kind": "none"
       }
+    },
+    {
+      "category": "control-flow",
+      "tried": [
+        "Scoped the counter before the lock, used the shared spin guard and operation pointer, then separated dispatch and queue draining."
+      ],
+      "still_differs": "At 534/583 the saved allocation context and guard exchange registers before and after the loop. The job operations match.",
+      "suspected_cause": "The context must remain live past guard destruction. Moving the batch into a helper puts the entire loop out of line.",
+      "best_similarity": 91.6,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
     }
   ]
 }

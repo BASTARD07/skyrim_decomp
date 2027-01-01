@@ -20,6 +20,22 @@
       "best_code": {
         "kind": "none"
       }
+    },
+    {
+      "category": "register-schedule",
+      "tried": [
+        "Used the shared scrap array, a two-pointer iterator and smart pointer assignment or construction inside the traversal."
+      ],
+      "still_differs": "The scratch allocator fixes the array owner address. The two arguments remain exchanged and acquisition is still different.",
+      "suspected_cause": "Building the iterator by value recovers its initial empty state but changes which locals are kept through cleanup.",
+      "best_similarity": 60.5,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
     }
   ]
 }
