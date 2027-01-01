@@ -4,6 +4,8 @@
 // Recipe: reconstruction/recipes/msvc-19.00.23918-o2-noeh-root-includes.json
 // 0xb3a2f0 hkpPlaneShape::hkpPlaneShape
 // CI hash: 0xb3a2f0 ??0hkpPlaneShape@@QEAA@AEBT__m128@@00@Z
+// 0xb3a290 hkpPlaneShape::hkpPlaneShape
+// CI hash: 0xb3a290 ??0hkpPlaneShape@@QEAA@AEBT__m128@@AEBUhkAabb@@@Z
 // Adapted bodies: none known
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e src/havok/common/internal/geometryprocessing/mesh/hkgpmesh.cpp:4102 resembles Dot3 (found by the origin check after drafting; not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/havok/physics/utilities/charactercontrol/characterproxy/hkpcharacterproxy.cpp:2546 resembles Dot3 (found by the origin check after drafting; not opened while drafting; nothing was adapted from it; CC0-1.0)
@@ -28,4 +30,15 @@ hkpPlaneShape::hkpPlaneShape(const __m128& a_direction, const __m128& a_center, 
     plane.m128_f32[3] = -Dot3(a_direction, a_center);
     center = a_center;
     halfExtents = a_halfExtents;
+}
+
+// Store the plane equation and derive its center and half extents from the box.
+hkpPlaneShape::hkpPlaneShape(const __m128& a_direction, const hkAabb& a_bounds) :
+    hkpHeightFieldShape(static_cast<std::uint32_t>(hkpShapeType::kPlane))
+{
+    plane = a_direction;
+    // Average the two corners component by component.
+    center = _mm_mul_ps(_mm_add_ps(a_bounds.max, a_bounds.min), g_halfB3a290);
+    // Halve the span along each axis.
+    halfExtents = _mm_mul_ps(_mm_sub_ps(a_bounds.max, a_bounds.min), g_halfB3a290);
 }
