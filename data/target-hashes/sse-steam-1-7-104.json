@@ -6,8 +6,8 @@
   "hash_algorithm": "SHA-256",
   "comparator_sha256": "a9bc14136d2f69195e5062cf3a2652b8caf1b948b2cf9ae57d94502978828b55",
   "normalizer_sha256": "409ef1aa7df4b3f5567ca13692861001ca4c8157786bb35dfdce4be89ac594d4",
-  "inventory_sha256": "36dcadb11da7839d2c933599bb0a452ab2c0d194f4137d083dcb5c2fcb5b7479",
-  "offered_inventory_sha256": "b559579371c5c5bbd38d41f740a8ffbc84b0751ef2fceb2aab4c57dd3c52d269",
+  "inventory_sha256": "c8b2db3eceda2e9c1448c586f7206095ac74f3f76dddf348af27e41ab01665b8",
+  "offered_inventory_sha256": "b6812bedb45f0a0502242ba2018c92683034a092a47face2f7ab4a70681b7cfa",
   "compiler_pins_sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf",
   "recipe_sha256": {
     "reconstruction/recipes/msvc-14.00.50727-o1-gs-reconstruction.json": "21aacf12d67eeadd949ffd796772bafbea27d32a3cfaa7afe43ea492f76d69af",
