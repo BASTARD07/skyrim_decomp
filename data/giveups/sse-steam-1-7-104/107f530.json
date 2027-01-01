@@ -1,0 +1,25 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x107f530",
+  "records": [
+    {
+      "category": "other",
+      "tried": [
+        "the shared hit types with the sort of the draft, about 890 wordings: 98.9 percent, two stores change places",
+        "the merged sorts with the shared hit types: the shape keys are copied as two vectors, most instructions differ"
+      ],
+      "still_differs": "Nothing in the compiled result: the draft matches every byte. It declares the vector, the hit types and the sort again, although merged headers have them.",
+      "suspected_cause": "The assignment of the shared hkVector4 returns the vector; with one that returns nothing the stores come in the right order. The merged sorts set their copies where they declare them; here they seem to be assigned afterwards. If the shared vector and a shared sort allow that, the draft can use them.",
+      "best_similarity": 100.0,
+      "similarity_basis": "aligned matching bytes of the last compare (unverified)",
+      "model": "claude-opus-5-6",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "draft",
+        "ref": "drafts/sse-steam-1-7-104/107f530.cpp"
+      }
+    }
+  ]
+}
