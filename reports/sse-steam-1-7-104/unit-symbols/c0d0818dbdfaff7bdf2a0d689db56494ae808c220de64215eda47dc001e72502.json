@@ -1,0 +1,133 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "__real@7f7fffee": {
+      "rva": 25588840,
+      "size": null
+    },
+    "__xmm@80000000800000008000000080000000": {
+      "rva": 28690224,
+      "size": null
+    },
+    "?modify@hkbDetectCloseToGroundModifier@@UEAAXAEBVhkbContext@@AEAVhkbGeneratorOutput@@@Z": {
+      "rva": 11565888,
+      "size": 433
+    },
+    "?Functionad7f70@hkbCharacter@@QEBAPEAVhkaRaycastInterface@@XZ": {
+      "rva": 11370352,
+      "size": null
+    },
+    "?GetRagdoll@hkbRagdollDriver@@QEBAPEAVhkaRagdollInstance@@XZ": {
+      "rva": 11300016,
+      "size": null
+    },
+    "?Functionad8a40@@YAXHAEBVhkbGeneratorOutput@@PEBUhkaSkeleton@@AEAUhkQsTransform@@@Z": {
+      "rva": 11373120,
+      "size": null
+    },
+    "?StoreTransformed@@YAXAEAUhkVector4@@AEBUhkQsTransform@@AEBU1@@Z": {
+      "rva": 11170704,
+      "size": null
+    },
+    "?GetUp@hkbContext@@QEBAAEBUhkVector4@@XZ": {
+      "rva": 11316896,
+      "size": null
+    },
+    "?GetWorld@hkbContext@@QEBAPEAVhkpWorld@@XZ": {
+      "rva": 11316848,
+      "size": null
+    },
+    "?MarkForWrite@hkpWorld@@QEAAXXZ": {
+      "rva": 11897680,
+      "size": null
+    },
+    "?UnmarkForWrite@hkpWorld@@QEAAXXZ": {
+      "rva": 11897728,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "__real@7f7fffee",
+        "rva": "0x1867468",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "__xmm@80000000800000008000000080000000",
+        "rva": "0x1b5c730",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?modify@hkbDetectCloseToGroundModifier@@UEAAXAEBVhkbContext@@AEAVhkbGeneratorOutput@@@Z",
+        "rva": "0xb07b40",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Functionad7f70@hkbCharacter@@QEBAPEAVhkaRaycastInterface@@XZ",
+        "rva": "0xad7f70",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?GetRagdoll@hkbRagdollDriver@@QEBAPEAVhkaRagdollInstance@@XZ",
+        "rva": "0xac6cb0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Functionad8a40@@YAXHAEBVhkbGeneratorOutput@@PEBUhkaSkeleton@@AEAUhkQsTransform@@@Z",
+        "rva": "0xad8a40",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?StoreTransformed@@YAXAEAUhkVector4@@AEBUhkQsTransform@@AEBU1@@Z",
+        "rva": "0xaa7390",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?GetUp@hkbContext@@QEBAAEBUhkVector4@@XZ",
+        "rva": "0xacaea0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?GetWorld@hkbContext@@QEBAPEAVhkpWorld@@XZ",
+        "rva": "0xacae70",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?MarkForWrite@hkpWorld@@QEAAXXZ",
+        "rva": "0xb58b50",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?UnmarkForWrite@hkpWorld@@QEAAXXZ",
+        "rva": "0xb58b80",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}
