@@ -2,7 +2,7 @@
 // Code origin: adapted from the sibling decompilation; adapted bodies are named in the .cpp.
 // SPDX-License-Identifier: CC0-1.0
 // PageHeap_ce0040::Remove, PageHeap_ce0040, FreeSpan_ce0040: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); body and declarations adapted from the file named in the .cpp; where the sibling only has an address, the name is chosen here
-// IsBlack, IsRed, SetBlack, SetColor: GUESS(low); bodies adapted from the tree node in momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141b10000_4_o2.cpp:533 (CC0-1.0), where SetColor is SetBlackMasked
+// IsBlack, IsRed, SetBlack, SetColor: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); bodies adapted from the tree node in src/f4staging/f4blk_141b10000_4_o2.cpp:533, where SetColor is SetBlackMasked
 // SetRed, kBlack, a_black, value: GUESS(low)
 // sizeAndFlags, unk08, prev, next, root, left, right, parentAndColor, unk00, smallBins, largeRoot, unk40, freeCount, smallCount, Parent, SetParent, UnlinkTree, a_span, size, bin, other, head, parent, lower, upper: GUESS(low); takes a free span out of the list or tree that holds it
 #pragma once

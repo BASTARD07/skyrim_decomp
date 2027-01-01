@@ -2,7 +2,7 @@
 // Code origin: original, from the pinned image listing; the form follows those units.
 // SPDX-License-Identifier: CC0-1.0
 // FrameCounts_e59820: GUESS(low) STANDIN
-// Divide, a_divisor, meshes, levels, firstTree, secondTree, thirdTree, DivideSizes, DivideRows, DivideTree, a_counts, a_levels, a_sizes, a_node, entries, i, j: GUESS(low)
+// Divide, a_divisor, meshes, levels, firstTree, secondTree, thirdTree, DivideSizes, DivideRows, DivideTree, a_counts, a_levels, a_sizes, a_node, entries, mesh, i, j: GUESS(low)
 // unk00, unkD0: GUESS(low); members at their offsets whose meaning is not known
 // unk18, unk1C, unk20, unk24, unk28, unk2C, unk30, unk34, unk38, unk3C, unk40, unk44, unk48, unk4C, unk50, unk54, unk58, unk5C, unk60, unk64, unk68, unk6C, unk70, unk74, unk78, unk7C, unk80, unk84, unk88, unk8C, unk90, unk94, unk98, unk9C, unkA0, unkA4, unkA8, unkAC: GUESS(low); counters at their offsets whose meaning is not known
 // MeshCounts_e58f50, RowTable_e58f50, LevelRow_e58f50, SizeRow_e58f50, GRenderVertexCounts, GArrayData, NodeE596e0: from the included headers, labelled there

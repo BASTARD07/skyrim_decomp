@@ -5,7 +5,7 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_142110000_d_o2.cpp:185
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_142110000_d_o2.cpp:504
 // DecodeNextCharacterd048a0, kMalformedd048a0, PayloadBits, a_text: GUESS(low) STANDIN
-// DecodeStringd04c20, GetByteIndexd05260: GUESS(low); DecodeString and GetByteIndex of momusdigital/f4_decomp@ac7151ed (CC0-1.0), with the address added here
+// DecodeStringd04c20, GetByteIndexd05260: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); DecodeString and GetByteIndex there, with the address added here
 // kZeroTerminatedd048a0, a_buffer, a_length, a_index, begin, character, position: GUESS(low); names chosen here
 #pragma once
 
@@ -22,7 +22,7 @@ std::uint32_t DecodeNextCharacterd048a0(const char** a_text);
 constexpr std::int64_t kZeroTerminatedd048a0 = -1;
 
 // Turns a UTF-8 text into a wide text that ends with a zero and returns its length without the zero. A length other
-// than -1 is the most characters to read. Codes that do not fit in 16 bits become kMalformedd048a0.
+// than -1 is the most characters to read. Codes from 0xFFFF up become kMalformedd048a0.
 std::uint64_t DecodeStringd04c20(wchar_t* a_buffer, const char* a_text, std::int64_t a_length);  // compared: 0xd04c20
 
 // The offset in bytes of the character with the given index in a UTF-8 text of a_length bytes, or of a

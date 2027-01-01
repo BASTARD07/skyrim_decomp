@@ -179,7 +179,7 @@ private:
         Ring* next;  // 08
     };
 
-    // The start of a ring of entries whose links come after their data.
+    // guess: the start of a ring of entries whose links come after their data.
     struct EntryRing
     {
         EntryRing() : prev(this), next(this) {}
