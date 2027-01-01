@@ -1,0 +1,33 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/b843982d524250b2f5db82678e4a2ed6b33631eef88b03e94afd241d7028550c.json",
+  "versions": [
+    {
+      "sha256": "b843982d524250b2f5db82678e4a2ed6b33631eef88b03e94afd241d7028550c",
+      "base": null,
+      "added": [
+        "__imp_Sleep",
+        "__CxxFrameHandler3",
+        "?Add@ClonePool2220e0@@QEAAXPEAVNiObject_221f00@@I@Z",
+        "?g_memoryContext_tls_0x768@@3IA",
+        "?g_memoryManagerState@@3IA",
+        "?g_memoryManager@@3VMemoryManager@@A",
+        "?SetUpOnce@MemoryManager@@QEAAXPEAI@Z",
+        "?Allocate@MemoryManager@@QEAAPEAX_KH_N@Z",
+        "??0CloneArray2220e0@@QEAA@I@Z",
+        "?kSentinel@?$PointerMapTable@PEAVNiObject@@PEAV1@@@2EB",
+        "?kSentinel@?$PointerMapTable@PEAVNiObject@@_N@@2EB",
+        "?kDefaultCopyType@@3IB",
+        "?kDefaultAppendChar@@3DB",
+        "?Clone@NiObject_221f00@@QEAAPEAV1@AEAVNiCloningProcess@@@Z",
+        "??1?$PointerMapTable@PEAVNiObject@@_N@@QEAA@XZ",
+        "??1?$PointerMapTable@PEAVNiObject@@PEAV1@@@QEAA@XZ",
+        "??1AutoMemContext@@QEAA@XZ",
+        "??1SpinLockGuard_221f00@@QEAA@XZ",
+        "??3CloneItem2220e0@@SAXPEAX_K@Z",
+        "??1CloneArray2220e0@@QEAA@XZ",
+        "??1NiCloningProcess@@QEAA@XZ"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,33 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/a945d19a81a59379e9785f4e3dd1af93552ce888cc676e82c6716c7c86c8c3d4.json",
+  "versions": [
+    {
+      "sha256": "a945d19a81a59379e9785f4e3dd1af93552ce888cc676e82c6716c7c86c8c3d4",
+      "base": null,
+      "added": [
+        "__GSHandlerCheck_EH",
+        "__std_terminate",
+        "?ReportProduct12fd7a0@@YAXXZ",
+        "__security_cookie",
+        "?Function12fc810@@YAPEAUSettings_12fc810@@XZ",
+        "?GetSystemText12fd7a0@@YAPEBDXZ",
+        "?Text1290ea0@@YAPEBDXZ",
+        "?Text1290e90@@YAPEBDXZ",
+        "?g_platform1ae6850@@3QBDB",
+        "?g_format1ae6860@@3QBDB",
+        "?Format@BodyText128c940@@QEAAAEAU1@PEBDZZ",
+        "??_7?$Callback@VEventResponse@Telemetry@bnet@@VHttpResponseInfo@3@@bnet@@6B@",
+        "?g_str1ae5508@@3QBDB",
+        "?SendEvent_12f6510@@YA?AUOperationProxy_130e940@@PEBD0HAEBV?$Callback@VEventResponse@Telemetry@bnet@@VHttpResponseInfo@3@@bnet@@@Z",
+        "??1OperationProxy_130e940@@QEAA@XZ",
+        "?gGlobalAllocFn@@3P6APEAX_K@ZEA",
+        "?gGlobalFreeFn@@3P6AXPEAX@ZEA",
+        "?g_allocator3356368@@3UAllocator3356368@@A",
+        "__security_check_cookie",
+        "??1BodyText128c940@@QEAA@XZ",
+        "??1?$Callback@VEventResponse@Telemetry@bnet@@VHttpResponseInfo@3@@bnet@@UEAA@XZ"
+      ]
+    }
+  ]
+}

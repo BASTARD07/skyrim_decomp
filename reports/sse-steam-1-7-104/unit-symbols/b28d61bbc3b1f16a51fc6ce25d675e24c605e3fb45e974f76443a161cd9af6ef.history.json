@@ -1,0 +1,17 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/b28d61bbc3b1f16a51fc6ce25d675e24c605e3fb45e974f76443a161cd9af6ef.json",
+  "versions": [
+    {
+      "sha256": "b28d61bbc3b1f16a51fc6ce25d675e24c605e3fb45e974f76443a161cd9af6ef",
+      "base": null,
+      "added": [
+        "__std_terminate",
+        "?GetNextItem@InventoryChanges23e820@@QEAA_NAEAUInventoryIterator23e820@@AEAPEAVInventoryEntryData@@I@Z",
+        "?GetContainer_2e8660@@YAPEAVTESContainer@@PEAVTESObjectREFR@@@Z",
+        "?IsQuestObject_228e90@@YA_NPEBVInventoryEntryData@@@Z",
+        "?CountObject_1e0b10@@YAHPEAVTESContainer@@PEAVTESBoundObject@@@Z"
+      ]
+    }
+  ]
+}

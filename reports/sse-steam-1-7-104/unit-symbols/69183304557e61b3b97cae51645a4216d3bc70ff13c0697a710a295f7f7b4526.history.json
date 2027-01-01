@@ -1,0 +1,31 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/69183304557e61b3b97cae51645a4216d3bc70ff13c0697a710a295f7f7b4526.json",
+  "versions": [
+    {
+      "sha256": "69183304557e61b3b97cae51645a4216d3bc70ff13c0697a710a295f7f7b4526",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "__imp_GetCurrentThreadId",
+        "?Function8e5cd0@@YA_NPEAXAEBV?$SmartPtr_8e5cd0@VRequest_8e5cd0@@@@AEAUSolutionPtr_8e5cd0@@@Z",
+        "?GetTaskletMgr_ec3870@@YAPEAVTaskletMgr_8e5cd0@@XZ",
+        "?GetTaskTable_4d45c0@@YAPEAVTaskTable_8e5cd0@@XZ",
+        "?Find_11f3ed0@TaskTable_8e5cd0@@QEAAPEAVResult_8e5cd0@@AEBV?$SmartPtr_8e5cd0@VBaseRequest_8e5cd0@@@@@Z",
+        "?Insert_11f3dd0@TaskTable_8e5cd0@@QEAAXAEBV?$SmartPtr_8e5cd0@VBaseRequest_8e5cd0@@@@PEAVResult_8e5cd0@@@Z",
+        "?CopyTo_11d9f40@Solution_8e5cd0@@QEBAXPEAV1@@Z",
+        "??1?$SmartPtr_8e5cd0@VBaseRequest_8e5cd0@@@@QEAA@XZ",
+        "?Build@?$AutoRegisterPathBuilderFactory@VCombatPathingRequestStandard@@VCombatPathingRequestBuilder@@@@UEAA_NAEBV?$RequestPtr@VPathingRequest@@@@VPathingSolutionPtr@@@Z",
+        "?Build@?$AutoRegisterPathBuilderFactory@VCombatPathingRequestMultiGoal@@VCombatPathingRequestBuilder@@@@UEAA_NAEBV?$RequestPtr@VPathingRequest@@@@VPathingSolutionPtr@@@Z",
+        "?TypeId@CombatPathingRequestStandard@@SAIXZ",
+        "??1PathingSolution11d7300@@QEAA@XZ",
+        "??3@YAXPEAX_K@Z",
+        "??1PathingSolutionPtr@@QEAA@XZ",
+        "??1?$RequestPtr@VCombatPathingRequestStandard@@@@QEAA@XZ",
+        "??1?$RequestPtr@VPathingRequest@@@@QEAA@XZ",
+        "?TypeId@CombatPathingRequestMultiGoal@@SAIXZ",
+        "??1?$RequestPtr@VCombatPathingRequestMultiGoal@@@@QEAA@XZ"
+      ]
+    }
+  ]
+}

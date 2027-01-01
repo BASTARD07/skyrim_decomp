@@ -1,0 +1,45 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "??$Add@PEAUFormat@Objdfcf90@@@?$GHashSetBase@URef@Objdfcf90@@UHash@2@U?$HeapHashAllocator@$01@@UFormatEntry@2@@@QEAAXPEAXAEBQEAUFormat@Objdfcf90@@_K@Z": {
+      "rva": 14667664,
+      "size": 680
+    },
+    "?SetRawCapacity@?$GHashSetBase@URef@Objdfcf90@@UHash@2@U?$HeapHashAllocator@$01@@UFormatEntry@2@@@QEAAXPEAX_K@Z": {
+      "rva": 14683408,
+      "size": null
+    },
+    "?pGlobalHeap@GMemory@@2PEAVGMemoryHeap@@EA": {
+      "rva": 52910816,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "??$Add@PEAUFormat@Objdfcf90@@@?$GHashSetBase@URef@Objdfcf90@@UHash@2@U?$HeapHashAllocator@$01@@UFormatEntry@2@@@QEAAXPEAXAEBQEAUFormat@Objdfcf90@@_K@Z",
+        "rva": "0xdfcf90",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?SetRawCapacity@?$GHashSetBase@URef@Objdfcf90@@UHash@2@U?$HeapHashAllocator@$01@@UFormatEntry@2@@@QEAAXPEAX_K@Z",
+        "rva": "0xe00d10",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?pGlobalHeap@GMemory@@2PEAVGMemoryHeap@@EA",
+        "rva": "0x3275ae0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

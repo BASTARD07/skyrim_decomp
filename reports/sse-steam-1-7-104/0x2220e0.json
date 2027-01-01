@@ -1,0 +1,262 @@
+{
+  "build": {
+    "added_flags": [
+      "/showIncludes"
+    ],
+    "claim": "Build facts are self-reported by each compile host (tools/verifier/unit_build.py build record). tools/check.py verifies only that they are present and consistent with the runs and the translation unit.",
+    "cleared_environment": [
+      "CL",
+      "EXTERNAL_INCLUDE",
+      "INCLUDE",
+      "LIB",
+      "LIBPATH",
+      "_CL_"
+    ],
+    "hosts": {
+      "homelab-wine": {
+        "command_flags": [
+          "/nologo",
+          "/c",
+          "/O2",
+          "/MD",
+          "/GS-",
+          "/EHsc",
+          "/GR",
+          "/fp:precise",
+          "/Gy",
+          "/Ireconstruction",
+          "/showIncludes"
+        ],
+        "object_sha256": "387c310fff0590df85c356b3b9e16f733e416350ba418eb5b645c99fc5d51931",
+        "opened_equals_closure": true,
+        "repository_files_opened": [
+          "reconstruction/bscore/AutoMemContext.h",
+          "reconstruction/bscore/BSFixedString.h",
+          "reconstruction/bscore/BSNonReentrantSpinLock.h",
+          "reconstruction/bscore/BSScrapArray.h",
+          "reconstruction/bscore/BSSimpleList.h",
+          "reconstruction/bscore/BSTHashMap_3d90a0.h",
+          "reconstruction/bscore/BSTScatterTable.h",
+          "reconstruction/bscore/BSTScatterTableKernel_12b7770.h",
+          "reconstruction/bscore/MemoryManager.h",
+          "reconstruction/gamebryo/nimain/NiCloningProcess_21ff50.h",
+          "reconstruction/gamebryo/nimain/NiPoint3_2dfa60.h",
+          "reconstruction/gamebryo/nimain/NiPointer.h",
+          "reconstruction/gamebryo/nimain/NiRefObject.h",
+          "reconstruction/unmapped/support/ClonePool2220e0.cpp",
+          "reconstruction/unmapped/support/ClonePool2220e0.h",
+          "reconstruction/unmapped/support/FreeFunction_221f00.h"
+        ]
+      }
+    }
+  },
+  "ci_confirmation": {
+    "base_sha": "4854f523ec31e9ab091dd71243e8f5532c10ed12",
+    "build_id": "sse-steam-1-7-104",
+    "compiler_pins_sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf",
+    "conclusion": "success",
+    "event": "pull_request",
+    "first_host": {
+      "host_id": "homelab-wine",
+      "loader": "wine",
+      "machine": "homelab-podman",
+      "os": "linux"
+    },
+    "head_sha": "251fc5a058552fd014bf0051a44ad4b8e00efbb3",
+    "host_id": "github-windows-native",
+    "job": "hash",
+    "kind": "pr-check-hash",
+    "layout_sha256": "e8ff74ee1cabbe6d46448716f23616caaae4a7534c57b45cb5b1c63249854ab8",
+    "loader": "native",
+    "machine": "github-hosted-windows",
+    "map_status": "pass",
+    "normalized_sha256": "69112fe221179acbf8e976195b3bc79b0586a6597d59315747909c0fe457097a",
+    "os": "windows",
+    "recipe_sha256": "b1119bb6d7e96bcd776dd4e4ac598fb74441d25e055ecd1c733a71482655bcfc",
+    "result": "hash-match",
+    "run_attempt": 1,
+    "run_id": 53215359808,
+    "rva": "0x2220e0",
+    "schema": 2,
+    "source_sha256": "955f9c089dd62ee0a8d421057a815519160c07a136dc2442e5cff8b2b6098a60",
+    "status": "pass",
+    "symbols": [
+      "?Add@ClonePool2220e0@@QEAAXPEAVNiObject_221f00@@I@Z"
+    ],
+    "target": {
+      "extraction": "linked-reference-inference",
+      "layout_sha256": "e8ff74ee1cabbe6d46448716f23616caaae4a7534c57b45cb5b1c63249854ab8",
+      "normalized_sha256": "69112fe221179acbf8e976195b3bc79b0586a6597d59315747909c0fe457097a",
+      "rva": 2236640,
+      "size": 599
+    },
+    "toolset": "MATCH",
+    "unit": "reconstruction/unmapped/support/ClonePool2220e0.cpp",
+    "workflow": ".github/workflows/pr-check.yml"
+  },
+  "drafter_model": "claude-opus-5-6",
+  "function_id": "sse-steam-1-7-104-0x2220e0",
+  "match_record_schema": 2,
+  "notes": [
+    "Second host: the pr-check hash job (target-hash commitments, no game bytes in CI); the first host's comparator report is verbatim."
+  ],
+  "recipe": {
+    "path": "reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json",
+    "sha256": "b1119bb6d7e96bcd776dd4e4ac598fb74441d25e055ecd1c733a71482655bcfc"
+  },
+  "reproduction": "Compile with the pinned recipe and compare with tools/verifier/attempt on a registered first host; the second host is the pr-check.yml hash job of the recorded run, which compiles the same source and checks the published target hashes.",
+  "runs": [
+    {
+      "compared_on": "homelab-wine",
+      "compiled_on": "homelab-wine",
+      "report": {
+        "acceptance": "not-evaluated",
+        "candidate": {
+          "code_section_sha256": "1cf21edfc13f8b70957ae5f50110db336ae018e46ddcd3db887d2c69dcc97ee2",
+          "code_sections": 7,
+          "object_sha256": "387c310fff0590df85c356b3b9e16f733e416350ba418eb5b645c99fc5d51931"
+        },
+        "comparator": {
+          "source_sha256": "6bf71d89b21ea1da2659302269501becec45984942f017f52a1b71d339d08e46",
+          "version": "0.6.1-runtime"
+        },
+        "contract_version": 2,
+        "coverage": {
+          "aliases_declared": [],
+          "code_bytes_by_reference": 96,
+          "code_bytes_exact": 503,
+          "code_bytes_total": 599,
+          "eh": {
+            "bytes": 188,
+            "handlers": {
+              "__CxxFrameHandler3": 1
+            },
+            "int_fields": 19,
+            "ref_fields": 19,
+            "structures": {
+              "funcinfo": 1,
+              "ip_to_state": 7,
+              "unwind_map_entry": 6
+            },
+            "type_names_compared": 0
+          },
+          "funclet_bytes_by_reference": 24,
+          "funclet_bytes_exact": 69,
+          "funclet_bytes_total": 93,
+          "funclet_end_evidence": {
+            "compared-code": 3,
+            "funclet-entry": 1,
+            "pdata-end": 1,
+            "pdata-start": 1
+          },
+          "funclet_ranges": [
+            [
+              23297916,
+              12
+            ],
+            [
+              23297928,
+              12
+            ],
+            [
+              23297940,
+              29
+            ],
+            [
+              23297969,
+              12
+            ],
+            [
+              23297981,
+              16
+            ],
+            [
+              23297997,
+              12
+            ]
+          ],
+          "funclet_sections": 6,
+          "relocations_by_type": {
+            "REL32": 27,
+            "REL32_1": 2,
+            "SECREL": 1
+          },
+          "self_rva_fields": 0,
+          "unwind": "covered",
+          "unwind_bytes_exact": 36,
+          "unwind_chained_entries": 0,
+          "unwind_entries": 2
+        },
+        "detail": "all contract v2 checks passed",
+        "function": {
+          "build_id": "sse-steam-1-7-104",
+          "rva": 2236640,
+          "size": 599,
+          "symbol": "?Add@ClonePool2220e0@@QEAAXPEAVNiObject_221f00@@I@Z"
+        },
+        "reason": "all-checks-passed",
+        "recipe": {
+          "compiler_binary_sha256": "5d118b3d66dd574616ea5be3b74d20793a4f37a0fa067cf09c52388a8c492e7e",
+          "compiler_version": "19.16.27054 for x64 (toolset dir 14.16.27023, VS 2017 15.9.85 manifest)",
+          "flags": [
+            "/nologo",
+            "/c",
+            "/O2",
+            "/MD",
+            "/GS-",
+            "/EHsc",
+            "/GR",
+            "/fp:precise",
+            "/Gy",
+            "/Ireconstruction"
+          ],
+          "recipe_sha256": "b1119bb6d7e96bcd776dd4e4ac598fb74441d25e055ecd1c733a71482655bcfc"
+        },
+        "report_schema": 1,
+        "result": "pass",
+        "source": {
+          "path": "reconstruction/unmapped/support/ClonePool2220e0.cpp",
+          "source_revision": "955f9c089dd62ee0a8d421057a815519160c07a136dc2442e5cff8b2b6098a60"
+        },
+        "symbol_map_sha256": "b843982d524250b2f5db82678e4a2ed6b33631eef88b03e94afd241d7028550c",
+        "target": {
+          "expected_image_sha256": "846efccf0c1374d71f892907f46549560f2fcb0a75cb87a3eed438baa0f1402f",
+          "image_sha256": "846efccf0c1374d71f892907f46549560f2fcb0a75cb87a3eed438baa0f1402f"
+        },
+        "task_id": "sse-steam-1-7-104-0x2220e0"
+      }
+    }
+  ],
+  "source": {
+    "compiled": "reconstruction/unmapped/support/ClonePool2220e0.cpp",
+    "digest": "955f9c089dd62ee0a8d421057a815519160c07a136dc2442e5cff8b2b6098a60",
+    "digest_method": "tu-sha256-v2",
+    "translation_unit": [
+      "reconstruction/bscore/AutoMemContext.h",
+      "reconstruction/bscore/BSFixedString.h",
+      "reconstruction/bscore/BSNonReentrantSpinLock.h",
+      "reconstruction/bscore/BSScrapArray.h",
+      "reconstruction/bscore/BSSimpleList.h",
+      "reconstruction/bscore/BSTHashMap_3d90a0.h",
+      "reconstruction/bscore/BSTScatterTable.h",
+      "reconstruction/bscore/BSTScatterTableKernel_12b7770.h",
+      "reconstruction/bscore/MemoryManager.h",
+      "reconstruction/gamebryo/nimain/NiCloningProcess_21ff50.h",
+      "reconstruction/gamebryo/nimain/NiPoint3_2dfa60.h",
+      "reconstruction/gamebryo/nimain/NiPointer.h",
+      "reconstruction/gamebryo/nimain/NiRefObject.h",
+      "reconstruction/unmapped/support/ClonePool2220e0.cpp",
+      "reconstruction/unmapped/support/ClonePool2220e0.h",
+      "reconstruction/unmapped/support/FreeFunction_221f00.h"
+    ]
+  },
+  "submitter": "flamingdoritos",
+  "symbol_map": {
+    "path": "reports/sse-steam-1-7-104/unit-symbols/b843982d524250b2f5db82678e4a2ed6b33631eef88b03e94afd241d7028550c.json",
+    "sha256": "b843982d524250b2f5db82678e4a2ed6b33631eef88b03e94afd241d7028550c"
+  },
+  "toolchain_pin": {
+    "path": "tools/verifier/pinned.sha256",
+    "sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf"
+  }
+}

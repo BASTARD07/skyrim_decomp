@@ -1,0 +1,67 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "__std_terminate": {
+      "rva": 22714318,
+      "size": 6
+    },
+    "?GetNextItem@InventoryChanges23e820@@QEAA_NAEAUInventoryIterator23e820@@AEAPEAVInventoryEntryData@@I@Z": {
+      "rva": 2353184,
+      "size": 523
+    },
+    "?GetContainer_2e8660@@YAPEAVTESContainer@@PEAVTESObjectREFR@@@Z": {
+      "rva": 3049056,
+      "size": null
+    },
+    "?IsQuestObject_228e90@@YA_NPEBVInventoryEntryData@@@Z": {
+      "rva": 2264720,
+      "size": null
+    },
+    "?CountObject_1e0b10@@YAHPEAVTESContainer@@PEAVTESBoundObject@@@Z": {
+      "rva": 1968912,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "__std_terminate",
+        "rva": "0x15a97ce",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?GetNextItem@InventoryChanges23e820@@QEAA_NAEAUInventoryIterator23e820@@AEAPEAVInventoryEntryData@@I@Z",
+        "rva": "0x23e820",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?GetContainer_2e8660@@YAPEAVTESContainer@@PEAVTESObjectREFR@@@Z",
+        "rva": "0x2e8660",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?IsQuestObject_228e90@@YA_NPEBVInventoryEntryData@@@Z",
+        "rva": "0x228e90",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?CountObject_1e0b10@@YAHPEAVTESContainer@@PEAVTESBoundObject@@@Z",
+        "rva": "0x1e0b10",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

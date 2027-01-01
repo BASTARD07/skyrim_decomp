@@ -1,0 +1,35 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/72d17ce994d6c10a3ec1e3face5bcc6ef934eb5e387e42a357960291f24b5d32.json",
+  "versions": [
+    {
+      "sha256": "72d17ce994d6c10a3ec1e3face5bcc6ef934eb5e387e42a357960291f24b5d32",
+      "base": null,
+      "added": [
+        "__GSHandlerCheck_EH",
+        "__std_terminate",
+        "?MakeUploadRequest1342b60@@YA?AV?$UniquePtr@VUploadRequest1342b60@@@bnet@@PEBDPEAXPEAUBody13dba50@@AEBVReplyTarget1342b60@@_N4@Z",
+        "__chkstk",
+        "__security_cookie",
+        "?GetPort_1384aa0@@YAGPEBDG@Z",
+        "?CountCharacters_128eb90@RecordUpdates@@SA_KPEBD@Z",
+        "?GetPath_13dbed0@@YA?AUUrlView1342b60@@AEBU1@@Z",
+        "?Append@?$ServiceText@$0IAA@$00@@QEAAXPEBD_K@Z",
+        "?GetHost_13dc330@@YA?AUUrlView1342b60@@AEBU1@@Z",
+        "?g_allocator3356368@@3UAllocator3356368@@A",
+        "??0Request13dba50@@QEAA@IPEBDG0PEAUBody13dba50@@_N@Z",
+        "??_7UploadRequest1342b60@@6B@",
+        "?g_binaryType1af10c0@@3QBDB",
+        "?SetContentType13d4050@@YAXPEAVRequestBase13dba50@@PEBD@Z",
+        "?DeleteRequest_1342550@@YAXPEAVUploadRequest1342b60@@@Z",
+        "?gGlobalFreeFn@@3P6AXPEAX@ZEA",
+        "?gGlobalAllocFn@@3P6APEAX_K@ZEA",
+        "__security_check_cookie",
+        "??1?$ServiceText@$0IAA@$00@@QEAA@XZ",
+        "??1?$vector@DV?$StdAllocator@D@impl@bnet@@@std@@QEAA@XZ",
+        "??1Request13dba50@@UEAA@XZ",
+        "??1?$UniquePtr@VReplyTarget1342b60@@@bnet@@QEAA@XZ"
+      ]
+    }
+  ]
+}

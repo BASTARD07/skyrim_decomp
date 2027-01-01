@@ -1,0 +1,37 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/8b43ec828543665c326a9f974b4cbef4f8a28ec76fc10213b6407029520daf50.json",
+  "versions": [
+    {
+      "sha256": "8b43ec828543665c326a9f974b4cbef4f8a28ec76fc10213b6407029520daf50",
+      "base": null,
+      "added": [
+        "__GSHandlerCheck_EH",
+        "__std_terminate",
+        "?Send@SessionRefresh1388810@@QEAAXV?$shared_ptr@VSession1388810@@@std@@USteadyTime13880c0@@@Z",
+        "__security_cookie",
+        "gLogChannel_20d5044",
+        "?Function128c360@@YA_NHH@Z",
+        "?Function128c380@@YA_NXZ",
+        "?Function128c340@Owner128c340@@SAIH@Z",
+        "?g_text1afe0f8@@3QBDB",
+        "?Function131a540@Obj131a540@@SAXIPEBDZZ",
+        "?Function128c1a0@@YA_NHH@Z",
+        "?Function131a580@Obj131a580@@SAXIPEBDZZ",
+        "??_7?$MovedCallable138d6f0@VICopyableCallable@?$FunctionImpl@UCopyable@attrib@detail@bnet_std@@$$A6AX$$QEAU?$CallbackParams@V?$UniquePtr@USessionReply1388810@@@bnet@@VHttpResponseInfo@2@@bnet@@@Z@detail@bnet_std@@U?$CallbackParams@V?$UniquePtr@USessionReply1388810@@@bnet@@VHttpResponseInfo@2@@bnet@@URefreshReply1388810@@@@6B@",
+        "?Destroy@?$MovedCallable138d6f0@VICopyableCallable@?$FunctionImpl@UCopyable@attrib@detail@bnet_std@@$$A6AX$$QEAU?$CallbackParams@V?$UniquePtr@USessionReply1388810@@@bnet@@VHttpResponseInfo@2@@bnet@@@Z@detail@bnet_std@@U?$CallbackParams@V?$UniquePtr@USessionReply1388810@@@bnet@@VHttpResponseInfo@2@@bnet@@URefreshReply1388810@@@@SAXPEAVICopyableCallable@?$FunctionImpl@UCopyable@attrib@detail@bnet_std@@$$A6AX$$QEAU?$CallbackParams@V?$UniquePtr@USessionReply1388810@@@bnet@@VHttpResponseInfo@2@@bnet@@@Z@detail@bnet_std@@@Z",
+        "??_7?$MovedCallback138d6f0@V?$UniquePtr@USessionReply1388810@@@bnet@@VHttpResponseInfo@2@@@6B@",
+        "?SendRefresh_13892f0@@YA?AVOperationProxy146f980@@V?$shared_ptr@VSession1388810@@@std@@AEBV?$MovedCallback138d6f0@V?$UniquePtr@USessionReply1388810@@@bnet@@VHttpResponseInfo@2@@@@Z",
+        "?Detach@OperationLink146f980@@QEAAXXZ",
+        "?EnterShared12ed490@@YAXPEAUCriticalSection@@@Z",
+        "?LeaveShared12ed4a0@@YAXPEAUCriticalSection@@@Z",
+        "?Function12ed930@Obj12ed930@@QEBA_NXZ",
+        "gRefreshPeriod_20d6040",
+        "__security_check_cookie",
+        "??1?$shared_ptr@VSession1388810@@@std@@QEAA@XZ",
+        "??1RefreshReply1388810@@QEAA@XZ",
+        "??1?$MovedCallback138d6f0@V?$UniquePtr@USessionReply1388810@@@bnet@@VHttpResponseInfo@2@@@UEAA@XZ"
+      ]
+    }
+  ]
+}

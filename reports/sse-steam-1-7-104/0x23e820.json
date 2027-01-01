@@ -1,0 +1,216 @@
+{
+  "build": {
+    "added_flags": [
+      "/showIncludes"
+    ],
+    "claim": "Build facts are self-reported by each compile host (tools/verifier/unit_build.py build record). tools/check.py verifies only that they are present and consistent with the runs and the translation unit.",
+    "cleared_environment": [
+      "CL",
+      "EXTERNAL_INCLUDE",
+      "INCLUDE",
+      "LIB",
+      "LIBPATH",
+      "_CL_"
+    ],
+    "hosts": {
+      "homelab-wine": {
+        "command_flags": [
+          "/nologo",
+          "/c",
+          "/O2",
+          "/MD",
+          "/GS-",
+          "/EHsc",
+          "/GR",
+          "/fp:precise",
+          "/Gy",
+          "/Ireconstruction",
+          "/showIncludes"
+        ],
+        "object_sha256": "6199dce8119f9a456881c51212406145638b561a44ff997e2fcbd93a360aecfc",
+        "opened_equals_closure": true,
+        "repository_files_opened": [
+          "reconstruction/skyrim_shared/forms/BaseFormComponent.h",
+          "reconstruction/skyrim_shared/forms/TESBoundAnimObject.h",
+          "reconstruction/skyrim_shared/forms/TESContainer_1e0a10.h",
+          "reconstruction/skyrim_shared/forms/TESForm.h",
+          "reconstruction/skyrim_shared/forms/TESObjectWEAP.h",
+          "reconstruction/skyrim_shared/inventory/InventoryChanges_23bcd0.h",
+          "reconstruction/skyrim_shared/refs/BSHandleRefObject.h",
+          "reconstruction/skyrim_shared/refs/BSPointerHandleLookup.h",
+          "reconstruction/unmapped/support/FreeFunction_234120.h",
+          "reconstruction/unmapped/support/InventoryIterator23e820.cpp",
+          "reconstruction/unmapped/support/InventoryIterator23e820.h",
+          "reconstruction/unmapped/support/ItemChecks23e820.h"
+        ]
+      }
+    }
+  },
+  "ci_confirmation": {
+    "base_sha": "4854f523ec31e9ab091dd71243e8f5532c10ed12",
+    "build_id": "sse-steam-1-7-104",
+    "compiler_pins_sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf",
+    "conclusion": "success",
+    "event": "pull_request",
+    "first_host": {
+      "host_id": "homelab-wine",
+      "loader": "wine",
+      "machine": "homelab-podman",
+      "os": "linux"
+    },
+    "head_sha": "251fc5a058552fd014bf0051a44ad4b8e00efbb3",
+    "host_id": "github-windows-native",
+    "job": "hash",
+    "kind": "pr-check-hash",
+    "layout_sha256": "5e9fbd16480d126e4743d94e0333011bedee0f1fd3ce632dd6d402f4f41cf0dd",
+    "loader": "native",
+    "machine": "github-hosted-windows",
+    "map_status": "pass",
+    "normalized_sha256": "b1b5611aeb5226558fbe3c951f895d389e6b9914e3c841ef7846ad5d301ae33b",
+    "os": "windows",
+    "recipe_sha256": "b1119bb6d7e96bcd776dd4e4ac598fb74441d25e055ecd1c733a71482655bcfc",
+    "result": "hash-match",
+    "run_attempt": 1,
+    "run_id": 53215359808,
+    "rva": "0x23e820",
+    "schema": 2,
+    "source_sha256": "55c62b057c89cbd12eae02f907bf1270eaf3887d4acd23296e0bc02d800f16d3",
+    "status": "pass",
+    "symbols": [
+      "?GetNextItem@InventoryChanges23e820@@QEAA_NAEAUInventoryIterator23e820@@AEAPEAVInventoryEntryData@@I@Z"
+    ],
+    "target": {
+      "extraction": "linked-reference-inference",
+      "layout_sha256": "5e9fbd16480d126e4743d94e0333011bedee0f1fd3ce632dd6d402f4f41cf0dd",
+      "normalized_sha256": "b1b5611aeb5226558fbe3c951f895d389e6b9914e3c841ef7846ad5d301ae33b",
+      "rva": 2353184,
+      "size": 523
+    },
+    "toolset": "MATCH",
+    "unit": "reconstruction/unmapped/support/InventoryIterator23e820.cpp",
+    "workflow": ".github/workflows/pr-check.yml"
+  },
+  "drafter_model": "claude-opus-5-6",
+  "function_id": "sse-steam-1-7-104-0x23e820",
+  "match_record_schema": 2,
+  "notes": [
+    "Second host: the pr-check hash job (target-hash commitments, no game bytes in CI); the first host's comparator report is verbatim."
+  ],
+  "recipe": {
+    "path": "reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json",
+    "sha256": "b1119bb6d7e96bcd776dd4e4ac598fb74441d25e055ecd1c733a71482655bcfc"
+  },
+  "reproduction": "Compile with the pinned recipe and compare with tools/verifier/attempt on a registered first host; the second host is the pr-check.yml hash job of the recorded run, which compiles the same source and checks the published target hashes.",
+  "runs": [
+    {
+      "compared_on": "homelab-wine",
+      "compiled_on": "homelab-wine",
+      "report": {
+        "acceptance": "not-evaluated",
+        "candidate": {
+          "code_section_sha256": "05d0a12b830aa46707cfa5d2a21a501276f86d395d797bcd5411918083bd41d6",
+          "code_sections": 1,
+          "object_sha256": "6199dce8119f9a456881c51212406145638b561a44ff997e2fcbd93a360aecfc"
+        },
+        "comparator": {
+          "source_sha256": "6bf71d89b21ea1da2659302269501becec45984942f017f52a1b71d339d08e46",
+          "version": "0.6.1-runtime"
+        },
+        "contract_version": 2,
+        "coverage": {
+          "aliases_declared": [],
+          "code_bytes_by_reference": 16,
+          "code_bytes_exact": 507,
+          "code_bytes_total": 523,
+          "eh": {
+            "bytes": 28,
+            "handlers": {},
+            "int_fields": 0,
+            "ref_fields": 0,
+            "structures": {},
+            "type_names_compared": 0
+          },
+          "funclet_bytes_by_reference": 0,
+          "funclet_bytes_exact": 0,
+          "funclet_bytes_total": 0,
+          "funclet_end_evidence": {},
+          "funclet_ranges": [],
+          "funclet_sections": 0,
+          "relocations_by_type": {
+            "REL32": 4
+          },
+          "self_rva_fields": 0,
+          "unwind": "covered",
+          "unwind_bytes_exact": 28,
+          "unwind_chained_entries": 0,
+          "unwind_entries": 1
+        },
+        "detail": "all contract v2 checks passed",
+        "function": {
+          "build_id": "sse-steam-1-7-104",
+          "rva": 2353184,
+          "size": 523,
+          "symbol": "?GetNextItem@InventoryChanges23e820@@QEAA_NAEAUInventoryIterator23e820@@AEAPEAVInventoryEntryData@@I@Z"
+        },
+        "reason": "all-checks-passed",
+        "recipe": {
+          "compiler_binary_sha256": "5d118b3d66dd574616ea5be3b74d20793a4f37a0fa067cf09c52388a8c492e7e",
+          "compiler_version": "19.16.27054 for x64 (toolset dir 14.16.27023, VS 2017 15.9.85 manifest)",
+          "flags": [
+            "/nologo",
+            "/c",
+            "/O2",
+            "/MD",
+            "/GS-",
+            "/EHsc",
+            "/GR",
+            "/fp:precise",
+            "/Gy",
+            "/Ireconstruction"
+          ],
+          "recipe_sha256": "b1119bb6d7e96bcd776dd4e4ac598fb74441d25e055ecd1c733a71482655bcfc"
+        },
+        "report_schema": 1,
+        "result": "pass",
+        "source": {
+          "path": "reconstruction/unmapped/support/InventoryIterator23e820.cpp",
+          "source_revision": "55c62b057c89cbd12eae02f907bf1270eaf3887d4acd23296e0bc02d800f16d3"
+        },
+        "symbol_map_sha256": "b28d61bbc3b1f16a51fc6ce25d675e24c605e3fb45e974f76443a161cd9af6ef",
+        "target": {
+          "expected_image_sha256": "846efccf0c1374d71f892907f46549560f2fcb0a75cb87a3eed438baa0f1402f",
+          "image_sha256": "846efccf0c1374d71f892907f46549560f2fcb0a75cb87a3eed438baa0f1402f"
+        },
+        "task_id": "sse-steam-1-7-104-0x23e820"
+      }
+    }
+  ],
+  "source": {
+    "compiled": "reconstruction/unmapped/support/InventoryIterator23e820.cpp",
+    "digest": "55c62b057c89cbd12eae02f907bf1270eaf3887d4acd23296e0bc02d800f16d3",
+    "digest_method": "tu-sha256-v2",
+    "translation_unit": [
+      "reconstruction/skyrim_shared/forms/BaseFormComponent.h",
+      "reconstruction/skyrim_shared/forms/TESBoundAnimObject.h",
+      "reconstruction/skyrim_shared/forms/TESContainer_1e0a10.h",
+      "reconstruction/skyrim_shared/forms/TESForm.h",
+      "reconstruction/skyrim_shared/forms/TESObjectWEAP.h",
+      "reconstruction/skyrim_shared/inventory/InventoryChanges_23bcd0.h",
+      "reconstruction/skyrim_shared/refs/BSHandleRefObject.h",
+      "reconstruction/skyrim_shared/refs/BSPointerHandleLookup.h",
+      "reconstruction/unmapped/support/FreeFunction_234120.h",
+      "reconstruction/unmapped/support/InventoryIterator23e820.cpp",
+      "reconstruction/unmapped/support/InventoryIterator23e820.h",
+      "reconstruction/unmapped/support/ItemChecks23e820.h"
+    ]
+  },
+  "submitter": "flamingdoritos",
+  "symbol_map": {
+    "path": "reports/sse-steam-1-7-104/unit-symbols/b28d61bbc3b1f16a51fc6ce25d675e24c605e3fb45e974f76443a161cd9af6ef.json",
+    "sha256": "b28d61bbc3b1f16a51fc6ce25d675e24c605e3fb45e974f76443a161cd9af6ef"
+  },
+  "toolchain_pin": {
+    "path": "tools/verifier/pinned.sha256",
+    "sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf"
+  }
+}
