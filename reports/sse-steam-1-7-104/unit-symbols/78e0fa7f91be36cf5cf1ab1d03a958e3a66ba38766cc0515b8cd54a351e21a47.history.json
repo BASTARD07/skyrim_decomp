@@ -1,0 +1,24 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/78e0fa7f91be36cf5cf1ab1d03a958e3a66ba38766cc0515b8cd54a351e21a47.json",
+  "versions": [
+    {
+      "sha256": "78e0fa7f91be36cf5cf1ab1d03a958e3a66ba38766cc0515b8cd54a351e21a47",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "?Function9beea0@@YAXPEAXIAEAVBSStorage@@@Z",
+        "?g_skyrimVM_9beea0@@3PEAVSkyrimVM_9beea0@@EA",
+        "?QClassType@BSFixedStringCS@@SAAEBVBSFixedString@@XZ",
+        "??0BSFixedString@@QEAA@AEBV0@@Z",
+        "?ReadTextRaw_9beea0@@YA_NPEAVBSStorage@@AEAVBSFixedString@@@Z",
+        "??4BSFixedString@@QEAAAEAV0@AEBV0@@Z",
+        "??1BSFixedString@@QEAA@XZ",
+        "?SetRecord@Owner_9beea0@@QEAAXIIAEAVBSFixedString@@0@Z",
+        "??1MemoryContextScope@@QEAA@XZ",
+        "??1BSFixedStringCS@@QEAA@XZ",
+        "?t_memoryContext@@3IA"
+      ]
+    }
+  ]
+}

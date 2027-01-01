@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x7dc2e0",
+  "records": [
+    {
+      "category": "eh-frame",
+      "tried": [
+        "Compared cached and direct array sizes, early returns and different scopes for the empty slot index."
+      ],
+      "still_differs": "The best draft has the correct size but a different exception state boundary and swapped saved registers.",
+      "suspected_cause": "The handle and graph visitor scopes may change the live range of the selected slot.",
+      "best_similarity": 68.06,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x931500",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "Tried a timer list, conditional unregister under the shared spin guard, and two equivalent searches with early termination."
+      ],
+      "still_differs": "The timer and subscription searches use extra loads and a different set of saved registers through the removal paths.",
+      "suspected_cause": "The generic array accessor and lookup argument type may change aliasing and whether the compiler retains a cached element pointer.",
+      "best_similarity": 36.31,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

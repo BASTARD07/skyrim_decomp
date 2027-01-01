@@ -1,0 +1,166 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "__xmm@0000000000000000000000003f800000": {
+      "rva": 25275296,
+      "size": null
+    },
+    "__xmm@0000000000000000bf80000000000000": {
+      "rva": 27743120,
+      "size": null
+    },
+    "__xmm@3f8000003f8000003f000000bf000000": {
+      "rva": 27743136,
+      "size": null
+    },
+    "__real@bf800000": {
+      "rva": 25045024,
+      "size": null
+    },
+    "__xmm@000000003f8000000000000000000000": {
+      "rva": 25582496,
+      "size": null
+    },
+    "__real@3f800000": {
+      "rva": 28687912,
+      "size": null
+    },
+    "__real@38d1bc76": {
+      "rva": 27743108,
+      "size": null
+    },
+    "__real@b8d1bc76": {
+      "rva": 27743112,
+      "size": null
+    },
+    "?SetCameraView@GraphicsState_155d270@@QEAAXAEBVNiPoint3@@000AEBUNiFrustum_155d270@@AEBU?$NiRect_155d270@M@@@Z": {
+      "rva": 16893728,
+      "size": 826
+    },
+    "?g_cameraState101c720@@3UGraphicsState_101c720@@A": {
+      "rva": 34406272,
+      "size": null
+    },
+    "?g_cameraOrigin101c720@@3VNiPoint3@@A": {
+      "rva": 34406236,
+      "size": null
+    },
+    "?Function101d400@@YAXPEAVGraphicsState_155d270@@AEAUXMMATRIX@DirectX@@11AEBVNiPoint3@@22AEBUNiFrustum_155d270@@@Z": {
+      "rva": 16897024,
+      "size": null
+    },
+    "?SetScreenCamera@GraphicsState_155d270@@QEAAXPEBU?$NiRect_155d270@M@@@Z": {
+      "rva": 16895568,
+      "size": 1438
+    },
+    "?MatrixMultiply@@YQ?AUXMMATRIX@DirectX@@U12@AEBU12@@Z": {
+      "rva": 4908064,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "__xmm@0000000000000000000000003f800000",
+        "rva": "0x181aba0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "__xmm@0000000000000000bf80000000000000",
+        "rva": "0x1a75390",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "__xmm@3f8000003f8000003f000000bf000000",
+        "rva": "0x1a753a0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "__real@bf800000",
+        "rva": "0x17e2820",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "__xmm@000000003f8000000000000000000000",
+        "rva": "0x1865ba0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "__real@3f800000",
+        "rva": "0x1b5be28",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "__real@38d1bc76",
+        "rva": "0x1a75384",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "__real@b8d1bc76",
+        "rva": "0x1a75388",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?SetCameraView@GraphicsState_155d270@@QEAAXAEBVNiPoint3@@000AEBUNiFrustum_155d270@@AEBU?$NiRect_155d270@M@@@Z",
+        "rva": "0x101c720",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_cameraState101c720@@3UGraphicsState_101c720@@A",
+        "rva": "0x20cff80",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_cameraOrigin101c720@@3VNiPoint3@@A",
+        "rva": "0x20cff5c",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Function101d400@@YAXPEAVGraphicsState_155d270@@AEAUXMMATRIX@DirectX@@11AEBVNiPoint3@@22AEBUNiFrustum_155d270@@@Z",
+        "rva": "0x101d400",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?SetScreenCamera@GraphicsState_155d270@@QEAAXPEBU?$NiRect_155d270@M@@@Z",
+        "rva": "0x101ce50",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?MatrixMultiply@@YQ?AUXMMATRIX@DirectX@@U12@AEBU12@@Z",
+        "rva": "0x4ae420",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

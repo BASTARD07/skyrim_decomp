@@ -1,0 +1,17 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/a4743835d289759d3bc0d39d9e5723c74489214cb5a11a776784444b5c42aa70.json",
+  "versions": [
+    {
+      "sha256": "a4743835d289759d3bc0d39d9e5723c74489214cb5a11a776784444b5c42aa70",
+      "base": null,
+      "added": [
+        "?EndFont@FontCompactor@GFx@Scaleform@@QEAAXXZ",
+        "?AllocatePage@?$ArrayPagedPOD@E$0M@$0BAA@@Scaleform@@AEAAX_K@Z",
+        "?KerningPairLess@GFx@Scaleform@@YA_NAEBUKerningPairType@FontCompactor@12@0@Z",
+        "??$QuickSortSliced@V?$ArrayPagedPOD@UKerningPairType@FontCompactor@GFx@Scaleform@@$05$0EA@@Scaleform@@P6A_NAEBUKerningPairType@FontCompactor@GFx@2@0@Z@Alg@Scaleform@@YAXAEAV?$ArrayPagedPOD@UKerningPairType@FontCompactor@GFx@Scaleform@@$05$0EA@@1@_K1P6A_NAEBUKerningPairType@FontCompactor@GFx@1@2@Z@Z",
+        "?WriteUInt30@?$PathDataEncoder@V?$ArrayPagedPOD@E$0M@$0BAA@@Scaleform@@@GFx@Scaleform@@QEAAII@Z"
+      ]
+    }
+  ]
+}

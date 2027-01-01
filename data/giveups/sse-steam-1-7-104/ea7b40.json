@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0xea7b40",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "Used signed indices, two device predicates and three fixed-size labels. Rechecked the pad routine with the supported VS 2017 15.4 toolset."
+      ],
+      "still_differs": "The size now agrees. Publishing the slot after copying delays the result assignment. Publishing it earlier changes the last label copy.",
+      "suspected_cause": "The signed scans and pad toolset eliminated most differences. The result pointer lifetime may be set by a metadata copy helper.",
+      "best_similarity": 99.65,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

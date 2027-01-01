@@ -1,0 +1,441 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "?GetUtilityShaderDefines@@YAPEAUShaderMacro@@IPEAU1@@Z": {
+      "rva": 22602816,
+      "size": 1342
+    },
+    "?kEmptyString@@3QBDB": {
+      "rva": 28672032,
+      "size": null
+    },
+    "?kVertexColorMacroName@@3QBDB": {
+      "rva": 28220520,
+      "size": null
+    },
+    "?kTextureMacroName@@3QBDB": {
+      "rva": 28641024,
+      "size": null
+    },
+    "?kSkinnedMacroName@@3QBDB": {
+      "rva": 28636776,
+      "size": null
+    },
+    "?kNormalsMacroName@@3QBDB": {
+      "rva": 28541168,
+      "size": null
+    },
+    "?kBinormalTangentMacroName@@3QBDB": {
+      "rva": 28641000,
+      "size": null
+    },
+    "?kAlphaTestMacroName@@3QBDB": {
+      "rva": 28641256,
+      "size": null
+    },
+    "?kFocusShadowMacroName@@3QBDB": {
+      "rva": 28642816,
+      "size": null
+    },
+    "?kLODTerrainMacroName@@3QBDB": {
+      "rva": 28642832,
+      "size": null
+    },
+    "?kRenderNormalMacroName@@3QBDB": {
+      "rva": 28642848,
+      "size": null
+    },
+    "?kRenderNormalFalloffMacroName@@3QBDB": {
+      "rva": 28642864,
+      "size": null
+    },
+    "?kRenderNormalClampMacroName@@3QBDB": {
+      "rva": 28642888,
+      "size": null
+    },
+    "?kRenderNormalClearMacroName@@3QBDB": {
+      "rva": 28642912,
+      "size": null
+    },
+    "?kRenderDepthMacroName@@3QBDB": {
+      "rva": 28570856,
+      "size": null
+    },
+    "?kRenderShadowmapMacroName@@3QBDB": {
+      "rva": 28642936,
+      "size": null
+    },
+    "?kRenderShadowmapPBMacroName@@3QBDB": {
+      "rva": 28642960,
+      "size": null
+    },
+    "?kAdditionalAlphaMaskMacroName@@3QBDB": {
+      "rva": 28637048,
+      "size": null
+    },
+    "?kGrayscaleMaskMacroName@@3QBDB": {
+      "rva": 28642984,
+      "size": null
+    },
+    "?kRenderShadowmaskMacroName@@3QBDB": {
+      "rva": 28643000,
+      "size": null
+    },
+    "?kRenderShadowmaskspotMacroName@@3QBDB": {
+      "rva": 28643024,
+      "size": null
+    },
+    "?kRenderShadowmaskpbMacroName@@3QBDB": {
+      "rva": 28643048,
+      "size": null
+    },
+    "?kRenderShadowmaskdpbMacroName@@3QBDB": {
+      "rva": 28643072,
+      "size": null
+    },
+    "?kRenderBaseTextureMacroName@@3QBDB": {
+      "rva": 28643096,
+      "size": null
+    },
+    "?kTreeAnimMacroName@@3QBDB": {
+      "rva": 28637312,
+      "size": null
+    },
+    "?kLODObjectMacroName@@3QBDB": {
+      "rva": 28643120,
+      "size": null
+    },
+    "?kLocalmapFogofwarMacroName@@3QBDB": {
+      "rva": 28643136,
+      "size": null
+    },
+    "?kStencilAboveWaterMacroName@@3QBDB": {
+      "rva": 28643160,
+      "size": null
+    },
+    "?kOpaqueEffectMacroName@@3QBDB": {
+      "rva": 28643184,
+      "size": null
+    },
+    "?kGrayscaleToAlphaMacroName@@3QBDB": {
+      "rva": 28641192,
+      "size": null
+    },
+    "?kRenderShadowmapClampedMacroName@@3QBDB": {
+      "rva": 28643200,
+      "size": null
+    },
+    "?kDebugColorMacroName@@3QBDB": {
+      "rva": 28643232,
+      "size": null
+    },
+    "?kDebugShadowsplitMacroName@@3QBDB": {
+      "rva": 28643248,
+      "size": null
+    },
+    "?kDepthWriteDecalsMacroName@@3QBDB": {
+      "rva": 28637024,
+      "size": null
+    },
+    "?g_shadowFilterTexts@@3PAPEBDA": {
+      "rva": 34445024,
+      "size": null
+    },
+    "?kShadowFilterMacroName@@3QBDB": {
+      "rva": 28643272,
+      "size": null
+    },
+    "?g_shadowSplitCountText@@3PEBDEB": {
+      "rva": 34445088,
+      "size": null
+    },
+    "?kShadowSplitCountMacroName@@3QBDB": {
+      "rva": 28643288,
+      "size": null
+    },
+    "?kNoPixelShaderMacroName@@3QBDB": {
+      "rva": 28643312,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "?GetUtilityShaderDefines@@YAPEAUShaderMacro@@IPEAU1@@Z",
+        "rva": "0x158e440",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?kEmptyString@@3QBDB",
+        "rva": "0x1b58020",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?kVertexColorMacroName@@3QBDB",
+        "rva": "0x1ae9c68",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?kTextureMacroName@@3QBDB",
+        "rva": "0x1b50700",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?kSkinnedMacroName@@3QBDB",
+        "rva": "0x1b4f668",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?kNormalsMacroName@@3QBDB",
+        "rva": "0x1b380f0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?kBinormalTangentMacroName@@3QBDB",
+        "rva": "0x1b506e8",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?kAlphaTestMacroName@@3QBDB",
+        "rva": "0x1b507e8",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?kFocusShadowMacroName@@3QBDB",
+        "rva": "0x1b50e00",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?kLODTerrainMacroName@@3QBDB",
+        "rva": "0x1b50e10",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?kRenderNormalMacroName@@3QBDB",
+        "rva": "0x1b50e20",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?kRenderNormalFalloffMacroName@@3QBDB",
+        "rva": "0x1b50e30",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?kRenderNormalClampMacroName@@3QBDB",
+        "rva": "0x1b50e48",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?kRenderNormalClearMacroName@@3QBDB",
+        "rva": "0x1b50e60",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?kRenderDepthMacroName@@3QBDB",
+        "rva": "0x1b3f4e8",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?kRenderShadowmapMacroName@@3QBDB",
+        "rva": "0x1b50e78",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?kRenderShadowmapPBMacroName@@3QBDB",
+        "rva": "0x1b50e90",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?kAdditionalAlphaMaskMacroName@@3QBDB",
+        "rva": "0x1b4f778",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?kGrayscaleMaskMacroName@@3QBDB",
+        "rva": "0x1b50ea8",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?kRenderShadowmaskMacroName@@3QBDB",
+        "rva": "0x1b50eb8",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?kRenderShadowmaskspotMacroName@@3QBDB",
+        "rva": "0x1b50ed0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?kRenderShadowmaskpbMacroName@@3QBDB",
+        "rva": "0x1b50ee8",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?kRenderShadowmaskdpbMacroName@@3QBDB",
+        "rva": "0x1b50f00",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?kRenderBaseTextureMacroName@@3QBDB",
+        "rva": "0x1b50f18",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?kTreeAnimMacroName@@3QBDB",
+        "rva": "0x1b4f880",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?kLODObjectMacroName@@3QBDB",
+        "rva": "0x1b50f30",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?kLocalmapFogofwarMacroName@@3QBDB",
+        "rva": "0x1b50f40",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?kStencilAboveWaterMacroName@@3QBDB",
+        "rva": "0x1b50f58",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?kOpaqueEffectMacroName@@3QBDB",
+        "rva": "0x1b50f70",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?kGrayscaleToAlphaMacroName@@3QBDB",
+        "rva": "0x1b507a8",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?kRenderShadowmapClampedMacroName@@3QBDB",
+        "rva": "0x1b50f80",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?kDebugColorMacroName@@3QBDB",
+        "rva": "0x1b50fa0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?kDebugShadowsplitMacroName@@3QBDB",
+        "rva": "0x1b50fb0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?kDepthWriteDecalsMacroName@@3QBDB",
+        "rva": "0x1b4f760",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_shadowFilterTexts@@3PAPEBDA",
+        "rva": "0x20d96e0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?kShadowFilterMacroName@@3QBDB",
+        "rva": "0x1b50fc8",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_shadowSplitCountText@@3PEBDEB",
+        "rva": "0x20d9720",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?kShadowSplitCountMacroName@@3QBDB",
+        "rva": "0x1b50fd8",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?kNoPixelShaderMacroName@@3QBDB",
+        "rva": "0x1b50ff0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

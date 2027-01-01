@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x726250",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "Used the shared point type with separate light sampling paths for the player and other actors."
+      ],
+      "still_differs": "The frame layout, scene call order and storage for the averaged color components differ.",
+      "suspected_cause": "An unresolved local lifetime and different sampling helper boundaries may affect the frame and scheduling.",
+      "best_similarity": 36.82,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

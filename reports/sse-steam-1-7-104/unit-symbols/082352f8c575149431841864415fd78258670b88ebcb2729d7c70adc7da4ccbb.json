@@ -1,0 +1,78 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "__real@3d4ccccd": {
+      "rva": 25089692,
+      "size": null
+    },
+    "__real@3f800000": {
+      "rva": 28687912,
+      "size": null
+    },
+    "__ImageBase": {
+      "rva": 0,
+      "size": null
+    },
+    "??0ShapeReadere24b00@@QEAA@PEBVGFxConstShapeNoStyles@@@Z": {
+      "rva": 14830336,
+      "size": 1080
+    },
+    "?ReadRecord@ShapeReadere24b00@@QEAAXXZ": {
+      "rva": 14853616,
+      "size": 3096
+    },
+    "?ReadUInt@ShapeBitStreame24b00@@QEAAII@Z": {
+      "rva": 14129856,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "__real@3d4ccccd",
+        "rva": "0x17ed69c",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "__real@3f800000",
+        "rva": "0x1b5be28",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "__ImageBase",
+        "rva": "0x0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??0ShapeReadere24b00@@QEAA@PEBVGFxConstShapeNoStyles@@@Z",
+        "rva": "0xe24b00",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?ReadRecord@ShapeReadere24b00@@QEAAXXZ",
+        "rva": "0xe2a5f0",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?ReadUInt@ShapeBitStreame24b00@@QEAAII@Z",
+        "rva": "0xd79ac0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

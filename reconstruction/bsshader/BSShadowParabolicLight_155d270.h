@@ -8,8 +8,9 @@
 // RenderCascade, RenderCameraView, SetDepthStencilRenderTarget, SetRenderTarget, SetClearColors, UpdateRenderTargetsAndStates, SetClearColorFromArray: CRASHLOGGER_PDB(59818@2026.10.24); without parameters
 // lightTransform, camera, shaderAccumulator, cullingMode, renderTarget, shadowmapIndex, clipPlanes, unitsPerTexel, port, cullingProcess, clearRenderTarget, isEnabled, shadowMapCount, shadowmapDescriptors, focusShadowmapDescriptors, maskIndex, accumulatedIndex, sceneAccumArray, world, rotate, translate, scale, entry, worldToCam, viewFrustum, fLeft, fRight, fTop, fBottom, fNear, fFar, bOrtho, left, right, top, bottom: CRASHLOGGER_PDB(59818@2026.10.24)
 // IsShadowLight, GetIsFrustumLight, GetIsParabolicLight, GetIsOmniLight: CRASHLOGGER_PDB(59818@2026.10.24); in the slots of the merged unit bsshader/BSLightingShaderProperty_151b1e0.h
-// Renderer_155d270, GraphicsState_155d270, SetCameraView, CameraView_155d270, view, projection, SceneAccumArray_155d270, Clear, data, capacity, size, Slot02, Slot04, Slot06, unk*, g_*, a_*: GUESS(low)
+// Renderer_155d270, GraphicsState_155d270, SetCameraView, SetScreenCamera, CameraView_155d270, view, projection, SceneAccumArray_155d270, Clear, data, capacity, size, Slot02, Slot04, Slot06, unk*, g_*, a_*: GUESS(low)
 // DepthStencilTargetProperties_155d270, RenderTargetManager_155d270, arraySize, depthStencilTargetData, height, width: GUESS(low)
+// screenWidth, screenHeight: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the members of BSGraphics::State at the same offsets
 #pragma once
 
 #include <DirectXMath.h>
@@ -197,7 +198,14 @@ public:
     // guess: builds the matrices of g_cameraView_155d270 for a camera at the position with these axes.
     void SetCameraView(const NiPoint3& a_position, const NiPoint3& a_forward, const NiPoint3& a_up, const NiPoint3& a_right,
         const NiFrustum_155d270& a_frustum, const NiRect_155d270<float>& a_port);  // callee at 0x101c720
+    // Sets a flat camera over the whole screen and applies the viewport, or the full screen size without one.
+    void SetScreenCamera(const NiRect_155d270<float>* a_port);  // compared: 0x101ce50
+
+    std::uint8_t  unk00[0x24];   // 00
+    std::uint32_t screenWidth;   // 24
+    std::uint32_t screenHeight;  // 28
 };
+static_assert(offsetof(GraphicsState_155d270, screenWidth) == 0x24, "GraphicsState::screenWidth offset");
 
 // The matrices of the camera set last.
 struct CameraView_155d270

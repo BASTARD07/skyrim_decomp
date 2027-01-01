@@ -1,48 +1,6 @@
 {
   "functions": [
     {
-      "rva": 8854192,
-      "size": 145,
-      "extent_source": "local-function-table",
-      "window": true
-    },
-    {
-      "rva": 8854352,
-      "size": 307,
-      "extent_source": "local-function-table",
-      "window": true
-    },
-    {
-      "rva": 8856032,
-      "size": 290,
-      "extent_source": "local-function-table",
-      "window": true
-    },
-    {
-      "rva": 8859088,
-      "size": 452,
-      "extent_source": "local-function-table",
-      "window": true
-    },
-    {
-      "rva": 8861520,
-      "size": 1066,
-      "extent_source": "local-function-table",
-      "window": true
-    },
-    {
-      "rva": 8870320,
-      "size": 326,
-      "extent_source": "local-function-table",
-      "window": true
-    },
-    {
-      "rva": 8871312,
-      "size": 801,
-      "extent_source": "local-function-table",
-      "window": true
-    },
-    {
       "rva": 8872688,
       "size": 2772,
       "extent_source": "local-function-table",
@@ -794,12 +752,6 @@
     {
       "rva": 9321248,
       "size": 245,
-      "extent_source": "local-function-table",
-      "window": true
-    },
-    {
-      "rva": 9321504,
-      "size": 285,
       "extent_source": "local-function-table",
       "window": true
     },
@@ -2553,12 +2505,6 @@
       "window": true
     },
     {
-      "rva": 10118416,
-      "size": 1106,
-      "extent_source": "local-function-table",
-      "window": true
-    },
-    {
       "rva": 10120112,
       "size": 973,
       "extent_source": "local-function-table",
@@ -2945,13 +2891,6 @@
     {
       "rva": 10217056,
       "size": 1184,
-      "extent_source": "local-function-table",
-      "class": "ObjectBindPolicy",
-      "window": true
-    },
-    {
-      "rva": 10219168,
-      "size": 605,
       "extent_source": "local-function-table",
       "class": "ObjectBindPolicy",
       "window": true
@@ -6437,12 +6376,6 @@
     {
       "rva": 11748256,
       "size": 140,
-      "extent_source": "local-function-table",
-      "window": true
-    },
-    {
-      "rva": 11752224,
-      "size": 1791,
       "extent_source": "local-function-table",
       "window": true
     },
@@ -11114,12 +11047,6 @@
       "window": true
     },
     {
-      "rva": 12926928,
-      "size": 1463,
-      "extent_source": "local-function-table",
-      "window": true
-    },
-    {
       "rva": 12928400,
       "size": 447,
       "extent_source": "local-function-table",
@@ -13321,12 +13248,6 @@
       "window": true
     },
     {
-      "rva": 13501664,
-      "size": 1164,
-      "extent_source": "local-function-table",
-      "window": true
-    },
-    {
       "rva": 13505248,
       "size": 382,
       "extent_source": "local-function-table",
@@ -13831,20 +13752,8 @@
       "on_demand": true
     },
     {
-      "rva": 13650976,
-      "size": 1048,
-      "extent_source": "local-function-table",
-      "window": true
-    },
-    {
       "rva": 13652304,
       "size": 267,
-      "extent_source": "local-function-table",
-      "window": true
-    },
-    {
-      "rva": 13652576,
-      "size": 1053,
       "extent_source": "local-function-table",
       "window": true
     },
@@ -14368,13 +14277,6 @@
       "rva": 13833376,
       "size": 353,
       "extent_source": "local-function-table",
-      "window": true
-    },
-    {
-      "rva": 13833808,
-      "size": 1449,
-      "extent_source": "local-function-table",
-      "class": "GFxASCharacter",
       "window": true
     },
     {
@@ -16417,12 +16319,6 @@
       "window": true
     },
     {
-      "rva": 14520928,
-      "size": 675,
-      "extent_source": "local-function-table",
-      "window": true
-    },
-    {
       "rva": 14523360,
       "size": 2004,
       "extent_source": "local-function-table",
@@ -18230,6 +18126,108 @@
     {
       "rva": 14982448,
       "size": 1263,
+      "extent_source": "local-function-table",
+      "window": true
+    },
+    {
+      "rva": 14983712,
+      "size": 359,
+      "extent_source": "local-function-table",
+      "window": true
+    },
+    {
+      "rva": 14984128,
+      "size": 4986,
+      "extent_source": "local-function-table",
+      "window": true
+    },
+    {
+      "rva": 14989120,
+      "size": 4105,
+      "extent_source": "local-function-table",
+      "window": true
+    },
+    {
+      "rva": 14993328,
+      "size": 183,
+      "extent_source": "local-function-table",
+      "window": true
+    },
+    {
+      "rva": 14993520,
+      "size": 698,
+      "extent_source": "local-function-table",
+      "window": true
+    },
+    {
+      "rva": 14994224,
+      "size": 600,
+      "extent_source": "local-function-table",
+      "window": true
+    },
+    {
+      "rva": 14994832,
+      "size": 301,
+      "extent_source": "local-function-table",
+      "window": true
+    },
+    {
+      "rva": 14995776,
+      "size": 1044,
+      "extent_source": "local-function-table",
+      "window": true
+    },
+    {
+      "rva": 14997408,
+      "size": 301,
+      "extent_source": "local-function-table",
+      "window": true
+    },
+    {
+      "rva": 14997712,
+      "size": 125,
+      "extent_source": "local-function-table",
+      "window": true
+    },
+    {
+      "rva": 14997840,
+      "size": 256,
+      "extent_source": "local-function-table",
+      "window": true
+    },
+    {
+      "rva": 14998304,
+      "size": 380,
+      "extent_source": "local-function-table",
+      "window": true
+    },
+    {
+      "rva": 14999312,
+      "size": 56,
+      "extent_source": "local-function-table",
+      "window": true
+    },
+    {
+      "rva": 14999408,
+      "size": 2383,
+      "extent_source": "local-function-table",
+      "window": true
+    },
+    {
+      "rva": 15001792,
+      "size": 375,
+      "extent_source": "local-function-table",
+      "window": true
+    },
+    {
+      "rva": 15002176,
+      "size": 1321,
+      "extent_source": "local-function-table",
+      "window": true
+    },
+    {
+      "rva": 15003824,
+      "size": 1125,
       "extent_source": "local-function-table",
       "window": true
     }

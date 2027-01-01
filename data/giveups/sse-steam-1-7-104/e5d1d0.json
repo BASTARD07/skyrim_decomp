@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0xe5d1d0",
+  "records": [
+    {
+      "category": "control-flow",
+      "tried": [
+        "Read ranges through Stream_e5f040 and inserted a counted object into GHash after its name was filled, adopting it with GPtr_df3430."
+      ],
+      "still_differs": "Initializing the count in the base and deferring adoption recovered most of the second loop. Frame placement and two terms of the key calculation still differ.",
+      "suspected_cause": "Moving the smart pointer's lifetime out of the reader affects how the compiler assigns stack temporaries and saves registers.",
+      "best_similarity": 70.24,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

@@ -1,0 +1,111 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "?SwapMessageEndian15970d0@@YAXPEAUSystemMonitorHeader1597b50@@@Z": {
+      "rva": 22638800,
+      "size": 1828
+    },
+    "__ImageBase": {
+      "rva": 0,
+      "size": null
+    },
+    "?SwapEndian@SystemMonitorMessage1598720@@QEAAXXZ": {
+      "rva": 22644512,
+      "size": null
+    },
+    "?SwapEndian@SystemMonitorMessage1598930@@QEAAXXZ": {
+      "rva": 22645040,
+      "size": null
+    },
+    "?SwapEndian@SystemMonitorMessage1598b80@@QEAAXXZ": {
+      "rva": 22645632,
+      "size": null
+    },
+    "?SwapEndian@SystemMonitorMessage1597cd0@@QEAAXXZ": {
+      "rva": 22641872,
+      "size": null
+    },
+    "?SwapEndian@SystemMonitorMessage1598020@@QEAAXXZ": {
+      "rva": 22642720,
+      "size": null
+    },
+    "?SwapEndian@SystemMonitorMessage1598120@@QEAAXXZ": {
+      "rva": 22642976,
+      "size": null
+    },
+    "?SwapEndian@SystemMonitorMessage1598d40@@QEAAXXZ": {
+      "rva": 22646080,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "?SwapMessageEndian15970d0@@YAXPEAUSystemMonitorHeader1597b50@@@Z",
+        "rva": "0x15970d0",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "__ImageBase",
+        "rva": "0x0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?SwapEndian@SystemMonitorMessage1598720@@QEAAXXZ",
+        "rva": "0x1598720",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?SwapEndian@SystemMonitorMessage1598930@@QEAAXXZ",
+        "rva": "0x1598930",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?SwapEndian@SystemMonitorMessage1598b80@@QEAAXXZ",
+        "rva": "0x1598b80",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?SwapEndian@SystemMonitorMessage1597cd0@@QEAAXXZ",
+        "rva": "0x1597cd0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?SwapEndian@SystemMonitorMessage1598020@@QEAAXXZ",
+        "rva": "0x1598020",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?SwapEndian@SystemMonitorMessage1598120@@QEAAXXZ",
+        "rva": "0x1598120",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?SwapEndian@SystemMonitorMessage1598d40@@QEAAXXZ",
+        "rva": "0x1598d40",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

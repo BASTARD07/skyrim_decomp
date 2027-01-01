@@ -1,0 +1,51 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/159a8518d6af395d31b6b0c02de1be35f012ff7fd73a33a300c3fba3129ab8cf.json",
+  "versions": [
+    {
+      "sha256": "159a8518d6af395d31b6b0c02de1be35f012ff7fd73a33a300c3fba3129ab8cf",
+      "base": null,
+      "added": [
+        "?GetUtilityShaderDefines@@YAPEAUShaderMacro@@IPEAU1@@Z",
+        "?kEmptyString@@3QBDB",
+        "?kVertexColorMacroName@@3QBDB",
+        "?kTextureMacroName@@3QBDB",
+        "?kSkinnedMacroName@@3QBDB",
+        "?kNormalsMacroName@@3QBDB",
+        "?kBinormalTangentMacroName@@3QBDB",
+        "?kAlphaTestMacroName@@3QBDB",
+        "?kFocusShadowMacroName@@3QBDB",
+        "?kLODTerrainMacroName@@3QBDB",
+        "?kRenderNormalMacroName@@3QBDB",
+        "?kRenderNormalFalloffMacroName@@3QBDB",
+        "?kRenderNormalClampMacroName@@3QBDB",
+        "?kRenderNormalClearMacroName@@3QBDB",
+        "?kRenderDepthMacroName@@3QBDB",
+        "?kRenderShadowmapMacroName@@3QBDB",
+        "?kRenderShadowmapPBMacroName@@3QBDB",
+        "?kAdditionalAlphaMaskMacroName@@3QBDB",
+        "?kGrayscaleMaskMacroName@@3QBDB",
+        "?kRenderShadowmaskMacroName@@3QBDB",
+        "?kRenderShadowmaskspotMacroName@@3QBDB",
+        "?kRenderShadowmaskpbMacroName@@3QBDB",
+        "?kRenderShadowmaskdpbMacroName@@3QBDB",
+        "?kRenderBaseTextureMacroName@@3QBDB",
+        "?kTreeAnimMacroName@@3QBDB",
+        "?kLODObjectMacroName@@3QBDB",
+        "?kLocalmapFogofwarMacroName@@3QBDB",
+        "?kStencilAboveWaterMacroName@@3QBDB",
+        "?kOpaqueEffectMacroName@@3QBDB",
+        "?kGrayscaleToAlphaMacroName@@3QBDB",
+        "?kRenderShadowmapClampedMacroName@@3QBDB",
+        "?kDebugColorMacroName@@3QBDB",
+        "?kDebugShadowsplitMacroName@@3QBDB",
+        "?kDepthWriteDecalsMacroName@@3QBDB",
+        "?g_shadowFilterTexts@@3PAPEBDA",
+        "?kShadowFilterMacroName@@3QBDB",
+        "?g_shadowSplitCountText@@3PEBDEB",
+        "?kShadowSplitCountMacroName@@3QBDB",
+        "?kNoPixelShaderMacroName@@3QBDB"
+      ]
+    }
+  ]
+}

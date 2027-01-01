@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x18c870",
+  "records": [
+    {
+      "category": "control-flow",
+      "tried": [
+        "Used temporary interned names, a held child reference and a runtime type walk for collision bodies."
+      ],
+      "still_differs": "The frame offsets, branches for body selection and saved registers differ.",
+      "suspected_cause": "Testing the parent before reading its cell and extracting filter access into a helper may alter live ranges.",
+      "best_similarity": 39.42,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

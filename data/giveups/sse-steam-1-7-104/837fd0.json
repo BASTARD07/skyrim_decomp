@@ -20,6 +20,23 @@
       "best_code": {
         "kind": "none"
       }
+    },
+    {
+      "category": "register-schedule",
+      "tried": [
+        "shape of the disarm unit 835d50 with the paralyze timer key",
+        "std::max, a conditional expression in place and in a named value, a by-value larger-of helper, operand orders"
+      ],
+      "still_differs": "only which float register holds the setting value before the final sum and compare; with the conditional in place the sum folds the load into the add",
+      "suspected_cause": "the way the larger distance was written in the original is unknown",
+      "best_similarity": 98.2,
+      "similarity_basis": "share of equal instructions in a local variant checker",
+      "model": "claude-sonnet-5-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
     }
   ]
 }

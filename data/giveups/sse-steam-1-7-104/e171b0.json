@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0xe171b0",
+  "records": [
+    {
+      "category": "control-flow",
+      "tried": [
+        "Used the paged glyph lookup, decoded the next pen position with Advance and wrote contours through a temporary path."
+      ],
+      "still_differs": "The page reads agree closely. The compiler reloads the position and edge count inside the loop, including with a separate decoder subobject.",
+      "suspected_cause": "Calling the delta decoder through part of the cursor may allow it to change the other fields. Similar reloads occur with a flat buffer.",
+      "best_similarity": 40.16,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

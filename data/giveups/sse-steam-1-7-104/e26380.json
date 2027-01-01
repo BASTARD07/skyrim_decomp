@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0xe26380",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "Modeled the single-fill path through the existing binding builder and compared it with the path that transforms every paged vertex."
+      ],
+      "still_differs": "The placement of the binding and nine temporary edges differs. Leaving the edge kind to the producer recovered the gaps between initialized points.",
+      "suspected_cause": "The record constructor appears to initialize pairs of vertices. The exact point representation and the helper for selecting a valid fill remain uncertain.",
+      "best_similarity": 40.89,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

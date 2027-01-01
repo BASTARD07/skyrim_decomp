@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0xe21b80",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "Compared paired cursors with the shared HasEdge and edge data. Tested separate count snapshots and direct calls on each iterator."
+      ],
+      "still_differs": "Multiple iterator layouts came within a few bytes of the right size. Pen updates, iterator reloads and placement of the two snapshots still differ.",
+      "suspected_cause": "The callee recorded as void at 0xe28020 appears to propagate the edge count returned by 0xe26980. Escaping iterator addresses change which values remain live.",
+      "best_similarity": 22.44,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

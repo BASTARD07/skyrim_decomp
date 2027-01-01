@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x8b9200",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "Used thread-local combat state, a counted fighter lookup and a search by interned action name."
+      ],
+      "still_differs": "The fighter lookup uses fewer local slots and the clip search and point scaling use different registers.",
+      "suspected_cause": "The original actor lookup may keep its handle and optional direct pointer in a single object.",
+      "best_similarity": 39.76,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

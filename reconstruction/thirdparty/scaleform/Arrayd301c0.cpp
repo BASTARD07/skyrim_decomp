@@ -4,7 +4,12 @@
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-noeh-reconstruction.json
 // 0xd301c0 Arrayd301c0<GFxPlaceObjectUnpackedData::Filter>::Arrayd301c0
 // CI hash: 0xd301c0 ??0?$Arrayd301c0@UFilter@GFxPlaceObjectUnpackedData@@@@QEAA@AEBU0@@Z
+// 0xd31650 CopyElementsd301c0<GFxPlaceObjectUnpackedData::Filter>
+// CI hash: 0xd31650 ??$CopyElementsd301c0@UFilter@GFxPlaceObjectUnpackedData@@@@YAXPEAUFilter@GFxPlaceObjectUnpackedData@@_KPEBU01@@Z
 // Adapted bodies: none.
 #include "Arrayd301c0.h"
 
 template Arrayd301c0<GFxPlaceObjectUnpackedData::Filter>::Arrayd301c0(const Arrayd301c0& a_src);
+
+// Copies filters into the raw storage of an array.
+template void CopyElementsd301c0<GFxPlaceObjectUnpackedData::Filter>(GFxPlaceObjectUnpackedData::Filter* a_dest, UPInt a_count, const GFxPlaceObjectUnpackedData::Filter* a_values);

@@ -3,16 +3,20 @@
 // SPDX-License-Identifier: CC0-1.0
 // Scaleform, ConstructorPOD, Construct, ArrayPagedPOD, ValueAt, PushBack, Size, NumPages, MaxPages, Pages, FixedSizeHash, SDBM_Hash, HashsetCachedEntry, IsEmpty, GetCachedHash, NextInChain, HashValue, Value: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // HashSet, TableType, EntryCount, SizeMask, Get, pTable, E, GFx, PathDataDecoder, ReadUInt30, ReadRawEdge, Data, FontCompactor, KerningPairType, Char1, Char2, Adjustment, AddKerningPair, PathsEqual, Decoder, GlyphCodes, KerningTable: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
+// GetSize, operator[], PathDataEncoder, WriteUInt16fixlen, WriteSInt16fixlen, WriteUInt32fixlen, WriteUInt30, Encoder, GlyphInfoType, GlyphCode, AdvanceX, GlobalOffset, GlyphInfoTable, EndFont, Alg, QuickSort, QuickSortSliced, Seq: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // kPageMask, kEmpty, kMaxEdgeBytes, EntryType, g_edgeSizes1a3df20, unk<offset>: GUESS(low); names chosen here
 // AcquireDataPtr, AllocatePage, FindIndex, FindIndexCore: GUESS(low); the names of the sibling, written with a capital here
 // pBytes, uiHash, pEntry, uiIndex, iIndex: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // Shift, PoolGrowth, Elem, Hasher, Storage: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
-// apPlace, arValue, auiIndex, uiPage, auiPage, apBuffer, auiSize, auiSeed, arData, arKey, auiHashValue, uiHashValue, auiPos, apData, uiCount, auiChar1, auiChar2, aiAdjustment, arCmpPath, auiCmpPos: GUESS(low); names chosen here
+// apPlace, arValue, auiIndex, uiPage, auiPage, apBuffer, auiSize, auiSeed, arData, arKey, auiHashValue, uiHashValue, auiPos, apData, uiCount, auiChar1, auiChar2, aiAdjustment, auiValue, aiValue, arItems, auiFirst, auiLast, aBefore, Pred, KerningPairLess, arLeft, arRight, arCmpPath, auiCmpPos: GUESS(low); names chosen here
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_1424276b0.cpp:17 holds the same helper as ConstructorPOD::Construct (found by the origin check; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1420a0000_0_o2.cpp:30 holds the same helper as HashSet::Get (found by the origin check; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1420a0000_0_o2.cpp:37 holds the same helper as HashSet::E (found by the origin check; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1421b0000_6_o2.cpp:394 holds the same helper as FixedSizeHash::SDBM_Hash (found by the origin check; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_142420000_5_o2.cpp:364 holds the same helper as FixedSizeHash::operator() (found by the origin check; CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_142420000_6_o2.cpp:36 holds QuickSort and the declarations used by FontCompactor::EndFont (CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1420f0000_4_f4.cpp:233 holds the same helper as QuickSort (found by the origin check; not opened while drafting; CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_142420000_6_gs.cpp:45 resembles PathDataDecoder::ReadRawEdge (CC0-1.0)
 #pragma once
 
 #include <cstddef>
@@ -35,6 +39,8 @@ namespace Scaleform
     public:
         static constexpr std::uint32_t kPageMask = (1 << Shift) - 1;
 
+        std::uint64_t GetSize() const { return Size; }
+        const T& operator[](std::uint64_t auiIndex) const { return Pages[auiIndex >> Shift][auiIndex & kPageMask]; }
         T ValueAt(std::uint64_t auiIndex) const { return Pages[auiIndex >> Shift][auiIndex & kPageMask]; }
 
         void PushBack(const T& arValue)
@@ -156,6 +162,20 @@ namespace Scaleform
         }
     };
 
+    namespace Alg
+    {
+        // Sorts the elements from auiFirst up to, but not including, auiLast.
+        template <class Seq, class Pred>
+        void QuickSortSliced(Seq& arItems, std::uint64_t auiFirst, std::uint64_t auiLast, Pred aBefore);  // external: 0xe7c900
+
+        // Sorts all elements.
+        template <class Seq, class Pred>
+        void QuickSort(Seq& arItems, Pred aBefore)
+        {
+            QuickSortSliced(arItems, 0, arItems.GetSize(), aBefore);
+        }
+    }
+
     namespace GFx
     {
         // How many bytes follow the first one of an edge, by the low four bits of that byte.
@@ -183,10 +203,48 @@ namespace Scaleform
             const Storage* Data;  // 00
         };
 
+        // Writes numbers into the packed bytes, the lowest byte first.
+        template <class Storage>
+        class PathDataEncoder
+        {
+        public:
+            void WriteUInt16fixlen(std::uint32_t auiValue)
+            {
+                Data->PushBack(static_cast<std::uint8_t>(auiValue));
+                Data->PushBack(static_cast<std::uint8_t>(auiValue >> 8));
+            }
+
+            void WriteSInt16fixlen(std::int32_t aiValue)
+            {
+                Data->PushBack(static_cast<std::uint8_t>(aiValue));
+                Data->PushBack(static_cast<std::uint8_t>(aiValue >> 8));
+            }
+
+            void WriteUInt32fixlen(std::uint32_t auiValue)
+            {
+                Data->PushBack(static_cast<std::uint8_t>(auiValue));
+                Data->PushBack(static_cast<std::uint8_t>(auiValue >> 8));
+                Data->PushBack(static_cast<std::uint8_t>(auiValue >> 16));
+                Data->PushBack(static_cast<std::uint8_t>(auiValue >> 24));
+            }
+
+            // Writes a number in one to four bytes and gives how many it used.
+            std::uint32_t WriteUInt30(std::uint32_t auiValue);  // external: 0xe80c30
+
+            Storage* Data;  // 00
+        };
+
         // Packs the glyphs of a font and shares the outlines that are the same.
         class FontCompactor
         {
         public:
+            struct GlyphInfoType
+            {
+                std::uint16_t GlyphCode;     // 00
+                std::int16_t AdvanceX;       // 02
+                std::uint32_t GlobalOffset;  // 04
+            };
+
             struct KerningPairType
             {
                 std::uint16_t Char1;      // 00
@@ -199,13 +257,23 @@ namespace Scaleform
             void AddKerningPair(std::uint32_t auiChar1, std::uint32_t auiChar2, std::int32_t aiAdjustment);                        // compared: 0xe7d780
             bool PathsEqual(std::uint32_t auiPos, const FontCompactor& arCmpPath, std::uint32_t auiCmpPos) const;                 // compared: 0xe7ee00
 
-            std::uint8_t unk00[0x18];                                                  // 00
+            void EndFont();                                                                                                       // compared: 0xe7ddc0
+
+            std::uint8_t unk00[0x10];                                                  // 00
+            PathDataEncoder<ArrayPagedPOD<std::uint8_t, 12, 256>> Encoder;             // 10
             PathDataDecoder<ArrayPagedPOD<std::uint8_t, 12, 256>> Decoder;             // 18
             std::uint8_t unk20[0x70];                                                  // 20
             HashSet<std::uint16_t, FixedSizeHash<std::uint16_t>> GlyphCodes;           // 90
-            std::uint8_t unk98[0x20];                                                  // 98
+            ArrayPagedPOD<GlyphInfoType, 6, 64> GlyphInfoTable;                        // 98
             ArrayPagedPOD<KerningPairType, 6, 64> KerningTable;                        // B8
         };
+
+        // Orders kerning pairs by the first character, then by the second one.
+        bool KerningPairLess(const FontCompactor::KerningPairType& arLeft, const FontCompactor::KerningPairType& arRight);  // external: 0xe81450
+
+        static_assert(offsetof(FontCompactor, Encoder) == 0x10, "FontCompactor::Encoder offset");
+        static_assert(offsetof(FontCompactor, Decoder) == 0x18, "FontCompactor::Decoder offset");
+        static_assert(offsetof(FontCompactor, GlyphInfoTable) == 0x98, "FontCompactor::GlyphInfoTable offset");
         static_assert(offsetof(FontCompactor, GlyphCodes) == 0x90, "FontCompactor::GlyphCodes offset");
         static_assert(offsetof(FontCompactor, KerningTable) == 0xB8, "FontCompactor::KerningTable offset");
     }
