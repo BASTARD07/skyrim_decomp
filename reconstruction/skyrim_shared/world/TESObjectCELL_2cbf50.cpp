@@ -10,7 +10,7 @@
 namespace {
 // Handles one reference of the cell in the multi-bound pass of the loaded cell: a live multi-bound base is entered in the cell's
 // multi-bound nodes and listed with its parent when it has one.
-inline void ProcessMultiBoundReference(TESObjectCELL* a_cell, CellNiPointer<TESObjectREFR> a_ref, BSScrapArray<CellNiPointer<TESObjectREFR>>& a_boundChildren)
+inline void ProcessMultiBoundReference(TESObjectCELL* a_cell, CellNiPointer<TESObjectREFR> a_ref, CellScrapArray<CellNiPointer<TESObjectREFR>>& a_boundChildren)
 {
     if (a_ref && !TestBit(a_ref->formFlags, 5) &&
         (a_ref->objectReference == g_multiBoundBase31df240 || a_ref->objectReference == g_multiBoundBase31df250)) {
@@ -31,7 +31,7 @@ void TESObjectCELL::CreateLoadedData()
         loadedData = new LOADED_CELL_DATA;
     }
     spinLock.Lock();
-    BSScrapArray<CellNiPointer<TESObjectREFR>> boundChildren;
+    CellScrapArray<CellNiPointer<TESObjectREFR>> boundChildren;
     for (std::int32_t i = objectList.GetSize() - 1; i >= 0; --i) {
         ProcessMultiBoundReference(this, objectList[i], boundChildren);
     }

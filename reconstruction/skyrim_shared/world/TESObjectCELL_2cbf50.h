@@ -70,7 +70,11 @@ public:
     CellNiPointer() : ptr(nullptr) {}
     CellNiPointer(const CellNiPointer& a_rhs) : ptr(a_rhs.ptr)
     {
-        ptr = Retain(a_rhs.ptr);
+        T* const source = a_rhs.ptr;
+        if (source) {
+            source->IncRefCount();
+        }
+        ptr = source;
     }
     ~CellNiPointer()
     {
@@ -324,8 +328,8 @@ public:
     }
 };
 template <class T>
-using BSScrapArray = CellArray<T, CellScrapAllocator>;
-static_assert(sizeof(BSScrapArray<CellNiPointer<TESObjectREFR>>) == 0x20, "BSScrapArray size");
+using CellScrapArray = CellArray<T, CellScrapAllocator>;
+static_assert(sizeof(CellScrapArray<CellNiPointer<TESObjectREFR>>) == 0x20, "BSScrapArray size");
 static_assert(sizeof(CellArray<CellNiPointer<TESObjectREFR>, CellHeapAllocator>) == 0x18, "CellArray size");
 // Reads the calling thread's id.
 extern "C" __declspec(dllimport) unsigned long __stdcall GetCurrentThreadId();
