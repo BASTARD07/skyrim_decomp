@@ -1,20 +1,5 @@
 {
  "facts": {
-  "0x4a3f00": {
-   "crashlogger": {
-    "convention": "thiscall",
-    "label": "CRASHLOGGER_PDB(59818@2026.10.24)",
-    "name": "CombatNavmeshSearchT_CombatPathingGoalPolicyFindTargetLocation_CombatPathingSearchPolicyStandard_::Func2",
-    "prototype": "void (QueuedPromoteReferencesTask*)",
-    "size": 1457
-   }
-  },
-  "0x4a44f0": {
-   "crashlogger": {
-    "label": "CRASHLOGGER_PDB(59818@2026.10.24)",
-    "size": 851
-   }
-  },
   "0x4a4de0": {
    "crashlogger": {
     "label": "CRASHLOGGER_PDB(59818@2026.10.24)",
@@ -9549,6 +9534,19 @@
    "crashlogger": {
     "label": "CRASHLOGGER_PDB(59818@2026.10.24)",
     "size": 1293
+   }
+  },
+  "0x88fc00": {
+   "crashlogger": {
+    "label": "CRASHLOGGER_PDB(59818@2026.10.24)",
+    "size": 1955
+   }
+  },
+  "0x8903b0": {
+   "crashlogger": {
+    "label": "CRASHLOGGER_PDB(59818@2026.10.24)",
+    "name": "?_CombatNavmeshSearchT::vfunc_2",
+    "size": 460
    }
   }
  }
