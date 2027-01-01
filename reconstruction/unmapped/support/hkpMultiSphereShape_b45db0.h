@@ -2,44 +2,16 @@
 // Code origin: original body, declarations follow bshavok/hkpMultiSphereShape_b45d10.h and bshavok/hkpBvShape_b36c00.h.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // hkpMultiSphereShape: EXE_RTTI STANDIN; hkpSphereRepShape omitted
-// GetClassType, CalcContentStatistics, GetMaximumProjection, GetContainer, IsConvex, CalcSizeForSpu, CalcSizeForSpuInput, GetAabbImpl, CastRayImpl, CastRayWithCollectorImpl, hkpShapeRayCastInput, hkpRayHitCollector, AddRayHit: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// hkpShapeRayCastOutput, hkpShapeRayCastCollectorOutput, normal, hitFraction, extraInfo, shapeKey, shapeKeys, shapeKeyIndex: CRASHLOGGER_PDB(59818@2026.10.24)
+// hkReferencedObject::GetClassType, hkReferencedObject::CalcContentStatistics, hkpShape::GetMaximumProjection, hkpShape::GetContainer, hkpShape::IsConvex, hkpShape::CalcSizeForSpu, hkpShape::CalcSizeForSpuInput, hkpShape::GetAabbImpl, hkpShape::CastRayImpl, hkpShape::CastRayWithCollectorImpl: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); inherited slots and the nested input type in RE/H/hkReferencedObject.h and RE/H/hkpShape.h
+// hkpShapeRayCastInput, hkpRayHitCollector, AddRayHit: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // FindNearestSphere, FillRayOutput, SphereDistances, numSpheres, spheres: GUESS(low); contracts from bshavok/hkpMultiSphereShape_b45d10.h, first result is the hit count
-// hkpShapeRayCastOutput::Reset: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); name confirmed after drafting in RE/H/hkpShapeRayCastOutput.h
-// unk1C, kInvalidKey, a_input, a_body, a_collector, hits, distances, indices, index, output, transform: GUESS(low); named for hit collection and removal
-// Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_00780000_o2.cpp:55158 resembles hkpShapeRayCastOutput::hkpShapeRayCastOutput (not opened while drafting, nothing adapted, CC0-1.0)
+// hkpShapeRayCastOutput and hkpShapeRayCastCollectorOutput: from hkpShapeRayCastOutput_b45db0.h, labelled there
+// a_input, a_body, a_collector, hits, distances, indices, index, output, transform: GUESS(low); named for hit collection and removal
 #pragma once
 
 #include "../../bshavok/hkpCdBody_b3fce0.h"
 
-struct hkpShapeRayCastCollectorOutput
-{
-    hkVector4 normal;
-    float hitFraction;
-    int extraInfo;
-    unsigned shapeKey;
-    unsigned unk1C;
-};
-
-struct hkpShapeRayCastOutput : hkpShapeRayCastCollectorOutput
-{
-    // Start with the whole ray and no shape path.
-    hkpShapeRayCastOutput() { Reset(); }
-
-    // Discard the previous hit before looking for the next one.
-    void Reset()
-    {
-        hitFraction = 1.0f;
-        extraInfo = -1;
-        shapeKey = kInvalidKey;
-        shapeKeyIndex = 0;
-        shapeKeys[0] = kInvalidKey;
-    }
-
-    static constexpr unsigned kInvalidKey = ~0u;
-    unsigned shapeKeys[8];
-    int shapeKeyIndex;
-};
+#include "hkpShapeRayCastOutput_b45db0.h"
 
 class hkpRayHitCollector
 {
