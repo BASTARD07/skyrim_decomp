@@ -43,6 +43,7 @@ static_assert(sizeof(BoxQuery_b95d60) == 0x50, "BoxQuery_b95d60 size, as in BoxC
 // The state of one cast of a turned box against a tree.
 // BoxCast_b95510.h declares the same object, with this function as its Prepare. It keeps the fields that are read and written here
 // in an untyped array and takes the vectors as untyped pointers, so it cannot be used as it stands.
+// Its member at 58 has another type there, which has the tree at the same place as the code type used here.
 struct BoxCast_b95d60
 {
     // Puts the box around the turned box into the units of the tree and fills the first query from it.

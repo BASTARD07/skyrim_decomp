@@ -74,6 +74,7 @@ public:
 };
 
 // The allocator of an array and of the arrays in it; it also makes the array that fits a kind of value.
+// guess: both are one class, because the same object is used for both here.
 // hkDataWorldDict_c5bbc0.h declares the same member; that header cannot be included, as its MemberInfo and hkDataArrayImpl differ from those here.
 class ArrayFactory : public hkMemoryAllocator
 {
@@ -101,7 +102,7 @@ class StructArrayImplementation : public hkDataArrayImpl
 public:
     struct MemberValues
     {
-        // A fresh element has no name yet.
+        // A fresh element has no name yet; the append helper constructs every element, and the caller names it.
         MemberValues() : name(nullptr) {}
 
         const char*      name;    // 00

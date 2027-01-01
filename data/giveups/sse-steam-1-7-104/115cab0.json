@@ -10,7 +10,7 @@
         "all four rows written back, or the lanes stored without loops: other code"
       ],
       "still_differs": "Nothing in the compiled result: the draft matches every byte. It transposes each set of four vectors in a local array and stores the rows from there in a loop.",
-      "suspected_cause": "The original reads all eight vectors before it writes the first member. That fits a general transpose of a four by four matrix in the vector library, which works in place. No accepted unit shows such a function yet; if one turns up, the draft can use it.",
+      "suspected_cause": "The original source may call a general transpose of a four by four matrix in the vector library, which works in place. No accepted unit shows such a function yet; if one turns up, the draft can use it.",
       "best_similarity": 100.0,
       "similarity_basis": "aligned matching bytes of the last compare (unverified)",
       "model": "claude-opus-5-6",
