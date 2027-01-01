@@ -1,0 +1,28 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/48e96718f2206168c71c31d995a872917bed18dc831e77e26393e227967c613d.json",
+  "versions": [
+    {
+      "sha256": "48e96718f2206168c71c31d995a872917bed18dc831e77e26393e227967c613d",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "__std_terminate",
+        "??0Obj13fadc0@@QEAA@$$QEAV0@@Z",
+        "??0?$InlineText130c6e0@$0CH@UText1270740@@@@QEAA@$$QEAV0@@Z",
+        "??0?$MovableVector1390360@I$0BC@@@QEAA@$$QEAV0@@Z",
+        "?Append@FixedText1259dd0@@QEAAXPEBD_K@Z",
+        "??0?$InlineText130c6e0@$0DP@UText1270cc0@@@@QEAA@$$QEAV0@@Z",
+        "??0?$InlineText130c6e0@$0PP@UText1270500@@@@QEAA@$$QEAV0@@Z",
+        "??0?$InlineText130c6e0@$0DP@UText1270a00@@@@QEAA@$$QEAV0@@Z",
+        "??0?$FixedVector13fa000@V?$InlineText130c6e0@$0CH@UText1270740@@@@$03@@QEAA@$$QEAV0@@Z",
+        "??0?$FixedVector13fa000@V?$InlineText130c6e0@$0HP@UText1271510@@@@$03@@QEAA@$$QEAV0@@Z",
+        "??0?$FixedVector13fa000@VMovedText13f9db0@@$03@@QEAA@$$QEAV0@@Z",
+        "??0?$MovableVector1390360@_K$08@@QEAA@$$QEAV0@@Z",
+        "??0Element13fb480@@QEAA@$$QEAU0@@Z",
+        "??0?$InlineText130c6e0@$0HP@UText1271510@@@@QEAA@$$QEAV0@@Z",
+        "??0?$FixedVector13fa000@UElement13f2d00@@$07@@QEAA@$$QEAV0@@Z"
+      ]
+    }
+  ]
+}
