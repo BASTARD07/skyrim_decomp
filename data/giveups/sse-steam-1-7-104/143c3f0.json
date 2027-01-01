@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x143c3f0",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "Tried a random device, uniform distribution, explicit clock conversion, constructor, accessor, early exits and disabled exceptions."
+      ],
+      "still_differs": "The constructor and duration conversion give the same total length but the three initial settings loads use different registers.",
+      "suspected_cause": "A small settings wrapper or the return type of the session accessor could affect the lifetimes of these pointers.",
+      "best_similarity": 91.18,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

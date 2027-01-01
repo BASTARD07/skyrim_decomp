@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x133d1a0",
+  "records": [
+    {
+      "category": "control-flow",
+      "tried": [
+        "Used the shared reply, platform predicate and checked content array insertion. Used the optional page comparison from the first reply type."
+      ],
+      "still_differs": "The draft preserves the page count in a register across the loop and omits the separate test of the completion flag.",
+      "suspected_cause": "The page size may be an optional type whose comparison materializes a boolean independently of the final item limit.",
+      "best_similarity": 61.04,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

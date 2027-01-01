@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x1066f50",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "Tried shared vector normalization, a three-component velocity conversion, scalar and broadcast speeds and both floating point modes."
+      ],
+      "still_differs": "Component assignment recovered the lane updates but the priority read and the scaling of the impulse are scheduled differently.",
+      "suspected_cause": "The counted collision object and conversion through game units may each use a separate helper.",
+      "best_similarity": 69.08,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

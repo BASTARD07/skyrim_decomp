@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x1072160",
+  "records": [
+    {
+      "category": "control-flow",
+      "tried": [
+        "Tried separate vector lanes for the destination, paired short indices, a shared interpolation step, and two loop forms."
+      ],
+      "still_differs": "Component assignment and short indices give the right frame. The position and direction updates share an address and use a different loop counter.",
+      "suspected_cause": "The controller may pass the target by reference separately from the end position passed to the solver.",
+      "best_similarity": 42.95,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x12b7a60",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "Used the matching table traits and the checked copy step from the shared rehash method. Reused the first table draft with the second table traits."
+      ],
+      "still_differs": "The strongest draft expands the free entry search but leaves the checked copies as calls. The copy calls bind to an error handler.",
+      "suspected_cause": "The compiler may need separate boundaries for the free entry search and checked entry copy.",
+      "best_similarity": 14.95,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

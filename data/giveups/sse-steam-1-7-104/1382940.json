@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x1382940",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "Tried a shared vector, swapping child ownership and release callbacks, separate heap indexing and reversing the resize branches."
+      ],
+      "still_differs": "The base of the child list is folded into the owner and the inline resize paths have a different order.",
+      "suspected_cause": "The original likely implements resizing and indexed access on the fixed vector itself.",
+      "best_similarity": 36.63,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

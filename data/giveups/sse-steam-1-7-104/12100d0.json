@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x12100d0",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "Computed a signed curvature radius and solved for the elapsed time. Compared both orders of the bounds, conditional expressions and a separate quadratic solver."
+      ],
+      "still_differs": "The compiler keeps the radius and quadratic terms in different registers and changes the final speed clamps.",
+      "suspected_cause": "The original may calculate the speed and time together as a vector or a pair of outputs.",
+      "best_similarity": 45.63,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

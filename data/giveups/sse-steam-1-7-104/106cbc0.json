@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x106cbc0",
+  "records": [
+    {
+      "category": "eh-frame",
+      "tried": [
+        "Tried a shared stack buffer, an explicit parent lookup and an optional pose chosen only on successful sampling."
+      ],
+      "still_differs": "All 615 instruction bytes agree. The first exception map entry starts with transform composition instead of the next call that imports the pose.",
+      "suspected_cause": "The compiler may see a nonthrowing transform product in its header. No cleanup is live at that call to justify a declaration change.",
+      "best_similarity": 100.0,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

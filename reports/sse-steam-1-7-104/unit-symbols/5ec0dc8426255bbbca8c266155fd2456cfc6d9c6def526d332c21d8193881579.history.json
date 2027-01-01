@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/5ec0dc8426255bbbca8c266155fd2456cfc6d9c6def526d332c21d8193881579.json",
+  "versions": [
+    {
+      "sha256": "5ec0dc8426255bbbca8c266155fd2456cfc6d9c6def526d332c21d8193881579",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "__std_terminate",
+        "?Init@WeaponObject@@IEAAXUCFilter@@PEAVNiAVObject@@1PEAVbhkCollisionObject@@_N@Z",
+        "?g_memoryContext_tls_0x768@@3IA",
+        "?NiRTTI_bhkBlendCollisionObject@@3UTypeLink@@B",
+        "?SetBody@bhkNiCollisionObject@@QEAAXPEAVbhkWorldObject@@@Z",
+        "?Configure@WeaponObject@@IEAAX_NUCFilter@@PEAVNiAVObject@@20@Z",
+        "?GetRigidBody@bhkCollisionObject@@QEBAPEAVbhkRigidBody@@XZ",
+        "?IsMovingMotion105a590@@YA_NAEBW4BodyMotionType@@@Z",
+        "??1AutoMemContext@@QEAA@XZ",
+        "??1?$NiPointer@VbhkWorldObject@@@@QEAA@XZ"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x10ab060",
+  "records": [
+    {
+      "category": "control-flow",
+      "tried": [
+        "Tried a shared collector, two array views for plain and owning elements, and a geometry destructor releasing the pair of arrays."
+      ],
+      "still_differs": "The 217 instruction bytes agree with separate array views but FuncInfo has one state instead of two. Inlining the geometry changed the loop.",
+      "suspected_cause": "The element destructor or the ownership boundary of the geometry arrays may account for the unused cleanup state.",
+      "best_similarity": 100.0,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}
