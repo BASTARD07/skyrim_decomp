@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x10db270",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "Compared whole settings assignment with a field copy that leaves scratch memory owned by the new job."
+      ],
+      "still_differs": "The bucket setup and job state initialization differ in assignment order and retained values.",
+      "suspected_cause": "The job settings may have had a dedicated copy constructor and independent lifetime for scratch storage.",
+      "best_similarity": 53.78,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

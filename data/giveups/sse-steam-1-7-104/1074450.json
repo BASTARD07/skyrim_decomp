@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x1074450",
+  "records": [
+    {
+      "category": "control-flow",
+      "tried": [
+        "Compared direct and output-parameter parent lookups with shared scatter-table and memory-context helpers."
+      ],
+      "still_differs": "Parent lookup and the pose insertion use different temporary slots and sentinel branches.",
+      "suspected_cause": "A pointer-key table in the caller may avoid the temporary for the integral key.",
+      "best_similarity": 73.05,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

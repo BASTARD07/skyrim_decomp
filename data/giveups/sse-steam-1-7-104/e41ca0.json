@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0xe41ca0",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "Used a lower bound search over paragraph intervals, a two-field lookup result and a scoped iterator with default formatting."
+      ],
+      "still_differs": "At 515/624 the midpoint and start registers were swapped. The text base was loaded after checking the start of the active range.",
+      "suspected_cause": "Initializing the format inside the iterator lifetime restored most saves. The inlined gap handling still seems to share the base load differently.",
+      "best_similarity": 82.53,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

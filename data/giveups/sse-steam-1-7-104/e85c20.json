@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0xe85c20",
+  "records": [
+    {
+      "category": "control-flow",
+      "tried": [
+        "Used paged cells, scratch arrays, row prefix sums, a local row count for clearing and a shared slice sort. Tried both addition orders."
+      ],
+      "still_differs": "At 671/676 only the operands used to combine the row offset and count were reversed. The frame and loop boundaries matched.",
+      "suspected_cause": "The compiler chose the same operand order with a named index and a post-increment. The row accessor may influence common expression selection.",
+      "best_similarity": 99.26,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x10663f0",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "Built a collision-layer switch and outward and reverse probes using the shared scratch array and inverse transform."
+      ],
+      "still_differs": "The candidate size differs and the alignment tool could not score the jump table or derive all reference hints.",
+      "suspected_cause": "The switch and shape filters may lower differently, and the alignment error prevents a reliable comparison.",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}
