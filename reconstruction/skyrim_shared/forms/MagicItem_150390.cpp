@@ -4,7 +4,7 @@
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
 // 0x150390 MagicItem_150390::Load_150390
 // CI hash: 0x150390 ?Load_150390@MagicItem_150390@@QEAA_NPEAVTESFile@@@Z
-// Adapted bodies: none.
+// Adapted bodies: MagicItem_150390::LoadEffectChunk from skyrim_shared/magic/EnchantmentItem_150880.cpp (EnchantmentItem_150880::LoadEffectChunk), names changed and the second argument retyped.
 #include "MagicItem_150390.h"
 
 constexpr std::int32_t kCTDA = 0x41445443;  // four letters, first one lowest

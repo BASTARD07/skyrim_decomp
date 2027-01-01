@@ -13,7 +13,7 @@
 // TESAttackDamageForm, attackDamage, GetAttackDamage: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); declared again on the shared BaseFormComponent of TESForm_2636c0.h, because the merged TESAttackDamageForm_1df080.h has it without that base
 // TESAttackDamageForm::TESAttackDamageForm: CRASHLOGGER_PDB(59818@2026.10.24); CrashLogger calls it TESAttackDamageForm::ctor
 // InitializeDataComponent, ClearDataComponent, CopyComponent, a_rhs: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// WaterShaderData: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the values are kept as raw bytes. Declared again because the merged one in TESWaterForm_306520.h has no constructor
+// WaterShaderData: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); only the UV scale and amplitude members are typed, the rest is kept as raw bytes. Declared again because the merged one in TESWaterForm_306520.h has no constructor
 // WaterShaderData::WaterShaderData, WaterShaderData::Function305f40, kDefaultAlpha, axis: GUESS(low); the callee at 0x305f40 is named as in the merged unit for 0x306520
 // noexcept: 0x305f40 only stores numbers and calls nothing in the image, and the exception data here has no state for it; that the source marks it so is a guess
 // NiPoint3, NiPoint3::x, NiPoint3::y, NiPoint3::z, NiPoint3::NiPoint3, NiPoint3::operator[], NiColorA, NiColorA::red, NiColorA::green, NiColorA::blue, NiColorA::alpha, NiColorA::NiColorA: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); declared again because the merged BSShaderAccumulator_151dea0.h has them together with shader classes that this unit does not use
@@ -21,12 +21,12 @@
 // BGSMaterialType, BGSSoundDescriptorForm, BSWaterShaderMaterial, NiTexture, SpellItem, TESImageSpace, TESObjectACTI: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); only named as pointer types
 // kWaterFormType: GUESS(low); the community value of FormType::Water, which the shared enumeration leaves out
 // g_unk331c458, g_unk331c45c, g_unk331c460: GUESS(low); three read-only numbers, named for their addresses as in the merged unit gamebryo/niparticle/NiPSysDragFieldModifier_fab9d0.h
-// values, unk0A, unk0C, unk41, unk074, unk0BA, unk0BC, unk1F4, unk238, unk23D, a_index: GUESS(low); the raw bytes, members whose use is unknown and an index
+// unk0A, unk0C, unk41, unk074, unk0BA, unk0BC, unk1F4, unk238, unk23D, a_index: GUESS(low); the raw bytes, members whose use is unknown and an index
 // Adapted bodies: TESWaterForm::InitializeData from the merged unit for 0x306520 (skyrim_shared/world/TESWaterForm_306520); NiPoint3::operator[] from CharmedBaryon/CommonLibSSE-NG@b93280e (src/RE/N/NiPoint3.cpp:6, MIT); the TESAttackDamageForm declaration from TESObjectWEAP_289310.h of pull request 4577 at 5a0fb00bf7 (same contributor, MIT)
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e src/staging/blk_00a80000_o2.cpp:3643
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/staging/blk_00a80000_o2.cpp:3614
 // WaterShaderData::uvScaleA, WaterShaderData::amplitudeA: CRASHLOGGER_PDB(59818@2026.10.24)
-// TESWaterForm::Load, Function1e60b0, LoadScripts1e6640, GetDataSize1e50c0, unk00, unkC4, a_file, a_flag: GUESS(low)
+// TESWaterForm::Load, LoadScripts1e6640, GetDataSize1e50c0, unk00, unkC4, a_file, a_flag: GUESS(low)
 #pragma once
 
 #include <cstddef>
@@ -143,7 +143,6 @@ public:
     ~TESWaterForm() override;
     bool Load(TESFile* a_file) override;                   // compared: 0x3065e0
     std::uint32_t GetDataSize1e50c0();                // callee at 0x1e50c0
-    void Function1e60b0(bool a_flag);                      // callee at 0x1e60b0
     void LoadScripts1e6640(TESFile* a_file);               // callee at 0x1e6640
 
     // Gives the record's own values their defaults (the same steps as at 0x306520).

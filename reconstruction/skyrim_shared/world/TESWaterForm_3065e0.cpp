@@ -1,4 +1,4 @@
-// Source exposure: mixed (community headers; the pinned image listing).
+// Source exposure: mixed (community headers; CrashLogger PDB names; the pinned image listing).
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
 // 0x3065e0 TESWaterForm::Load
@@ -40,7 +40,7 @@ bool TESWaterForm::Load(TESFile* a_file)
         return false;
     }
     LoadFormFlags_1e6900(this, a_file);
-    Function1e60b0(false);
+    SetFormFlag(false);
     for (std::int32_t chunk = a_file->GetTESChunkID(); chunk != 0; chunk = a_file->GetTESChunkID()) {
         switch (chunk) {
         case kNAM4:
