@@ -36,6 +36,10 @@ COMPARE_CUTS = frozenset({
     ('work_queue', 'claims'),
 })
 
+# systemd gives a service new values for these at every start. No comparison reads them, and with them in the key
+# a restarted bot could reuse nothing.
+PER_START = frozenset({'INVOCATION_ID', 'JOURNAL_STREAM', 'MANAGERPID', 'MANAGERPIDFDID', 'SYSTEMD_EXEC_PID'})
+
 MARK = '.compare.json'
 ERRORS = (OSError, ValueError, KeyError, TypeError, AttributeError, IndexError, RecursionError,
           pipeline.PipelineError, runners.RunnerError)
@@ -200,6 +204,11 @@ def adopt(root, directory, expected, hosts, image, source, mark):
     return True
 
 
+def environment():
+    """The environment the comparisons run in, without what differs at every service start."""
+    return {name: value for name, value in os.environ.items() if name not in PER_START}
+
+
 def prepare(root, tasks, donors, image, invocation):
     """Return the original inputs to mark on completion, and the tasks already satisfied."""
     pending, reused = {}, set()
@@ -216,7 +225,7 @@ def prepare(root, tasks, donors, image, invocation):
         helpers = [bind.find_undname(local.get('objdump')), disasm.find_objdump(local.get('objdump'))]
         slot = tool_closure.digest(root, COMPARE_ROOTS, cuts=COMPARE_CUTS)
         bot = tool_closure.digest(Path(__file__).resolve().parents[2], BOT_ROOTS, cuts=COMPARE_CUTS)
-        common = digest([slot.hex(), bot.hex(), config, local, invocation, dict(os.environ),
+        common = digest([slot.hex(), bot.hex(), config, local, invocation, environment(),
                          [pipeline.sha256_file(path) if path else None for path in helpers],
                          pipeline.sha256_file(root / bind.CRT_DEFAULTS),
                          pipeline.sha256_file(os.environ['SR_FUNCTION_TABLE'])])
