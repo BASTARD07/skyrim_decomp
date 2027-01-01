@@ -35,6 +35,7 @@
 // bhkWorldObject, hkpWorldObject: EXE_RTTI STANDIN; partial views
 // BSTransformDeltaEvent, bhkCharacterMoveFinishEvent: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // ActorState, ActorValueOwner, IPostAnimationChannelUpdateFunctor, MagicTarget: EXE_RTTI; from the included headers
+// _mm_store_ss: OBSERVED; compiler intrinsics
 #pragma once
 
 #include <cmath>

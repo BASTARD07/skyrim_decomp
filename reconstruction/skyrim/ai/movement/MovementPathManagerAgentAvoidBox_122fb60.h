@@ -28,6 +28,7 @@
 // kSmallestDeceleration, speed, deceleration, timeToStop, distanceToStop, nextStep, path, currentLocation, cell, angles, endOfPath, distanceToEnd, stoppingPoint, tangent, skipJumps, center, height, found, clear, otherSide, messages, message, doorOnPath: GUESS(low); in the .cpp
 // IMovementState::DoGetLocation, IMovementState::GetRadius, IMovementQueryPathFollowing::GetCurrentGoalAndRadius, arRetGoal, arfRetRadius: GUESS(low); as in the merged MovementAgentPathFollowerStandard_11d0ee0.h, not used here
 // BSIntrusiveRefCounted, IMovementInterface, IPipelineStageInterface, IMovementPathManagerAgent: from the included headers, labelled there
+// _InterlockedExchange: OBSERVED; compiler intrinsics
 #pragma once
 
 #include <cstddef>

@@ -161,7 +161,7 @@ void BGSSaveLoadManager::Function625b90()
             }
             if (g_quicksaveStep323000c == kLastStep) {
                 Save_Impl(SaveCategory::kQuickSave, 0, nullptr);
-                g_messageQueue21a05c0->AddMessage(g_interfaceStrings21a05c8->kinectMenu, UI_MESSAGE_TYPE::kUpdate, nullptr);
+                g_uiMessageQueue21a05c0->AddMessage(g_interfaceStrings21a05c8->kinectMenu, UI_MESSAGE_TYPE::kUpdate, nullptr);
                 g_quicksaveStep323000c = 0;
             } else {
                 ++g_quicksaveStep323000c;
@@ -171,7 +171,7 @@ void BGSSaveLoadManager::Function625b90()
         case kSave800:
             if (g_step323000d == kLastStep) {
                 Save_Impl(SaveCategory::kUnk5, 0, nullptr);
-                g_messageQueue21a05c0->AddMessage(g_interfaceStrings21a05c8->kinectMenu, UI_MESSAGE_TYPE::kUpdate, nullptr);
+                g_uiMessageQueue21a05c0->AddMessage(g_interfaceStrings21a05c8->kinectMenu, UI_MESSAGE_TYPE::kUpdate, nullptr);
                 g_step323000d = 0;
             } else {
                 ++g_step323000d;
@@ -205,7 +205,7 @@ void BGSSaveLoadManager::Function625b90()
             }
             if (g_quickloadStep323000e == kLastStep) {
                 if (Function623080()) {
-                    g_messageQueue21a05c0->AddMessage(g_interfaceStrings21a05c8->kinectMenu, UI_MESSAGE_TYPE::kUpdate, nullptr);
+                    g_uiMessageQueue21a05c0->AddMessage(g_interfaceStrings21a05c8->kinectMenu, UI_MESSAGE_TYPE::kUpdate, nullptr);
                 } else {
                     ShowNotification991a30(g_sSaveGameCorruptMenuMessage20ac3f0.data.s, nullptr, true);
                 }

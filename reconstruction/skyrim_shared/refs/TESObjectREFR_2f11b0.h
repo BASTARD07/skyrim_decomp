@@ -21,6 +21,8 @@
 // ObjectRefHandle, RefrPointer, RefrPointer17ebe0, ActivateResult, kRefused, kNone, kActivated, Event_2fa750, TestBit, IsDestroyed, IsFavorForbidden, HasFlag20, IsCopyOf, AsActor, IsInTransition, RemoveUnderLock, GetEventSource2fb8f0, transitionState, activateEvents, actor, reference, a_reference, a_user, a_parent, a_unk1, a_mask, a_bits, a_flags, a_bit, a_subject, a_subtype, a_branch, a_forceSubtitle, a_stop, a_queue, a_sayCallback, kFavors, kRefuse, kNoException, kUnk78, Sleep, a_pauses, attempts, sleeps, acquired, currentThread, Function*, TestFlags172810, SetFlags170a50, g_*, unk*, Unk_*: GUESS(low)
 // BGSDestructibleObjectForm, BGSOpenCloseForm, TESFullName, TESModel, TESModelTextureSwap: EXE_RTTI STANDIN; partial views, with the bases that the run-time type information gives
 // BSTransformDeltaEvent, bhkCharacterMoveFinishEvent, alternateTextures, boundData, fullName, model, numAlternateTextures: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// _mm_lfence, _mm_pause, _mm_sfence: OBSERVED; compiler intrinsics
+// Function170940, Function1719a0, Function1689b0, Function2f1b80, Function681af0, Function6a03d0, Function74ad20: GUESS(low); neutral names of callees
 #pragma once
 
 #include <cstddef>

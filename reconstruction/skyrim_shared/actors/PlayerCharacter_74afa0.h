@@ -22,6 +22,7 @@
 // BSTransformDeltaEvent, bhkCharacterMoveFinishEvent, fullName, lastVisitorID: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // unk0E8: GUESS(low)
 // ActorState, ActorValueOwner, BSFixedString, BSTEventSink, BaseFormComponent, IPostAnimationChannelUpdateFunctor, MagicTarget, TESForm, TESObjectREFR: from the included headers, labelled there
+// ConditionalSetAt, Deallocate, InitialReserve, SizeOf64: GUESS(low)
 #pragma once
 
 #include "bscore/AutoMemContext.h"

@@ -107,7 +107,7 @@ UI_MESSAGE_RESULTS RaceSexMenu::ProcessMessage(UIMessage* a_message)
                 if (unk19F) {
                     g_player3230778->Function748d10(true);
                 }
-                g_messageQueue21a05c0->AddMessage(g_interfaceStrings21a05c8->raceSexMenu, UI_MESSAGE_TYPE::kHide, nullptr);
+                g_uiMessageQueue21a05c0->AddMessage(g_interfaceStrings21a05c8->raceSexMenu, UI_MESSAGE_TYPE::kHide, nullptr);
             }
 
             if (unk19E && !unk1A0 && !BSIsThreadLockOwner(1)) {

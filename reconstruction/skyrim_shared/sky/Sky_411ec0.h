@@ -29,6 +29,7 @@
 // AutoMemContext, NiPointer, BSPointerHandle, Setting, TESForm, NiUpdateData, NiNode, BSReadWriteLock, ActorState, ActorValueOwner, BSFixedString, BaseFormComponent, IPostAnimationChannelUpdateFunctor, MagicTarget: from the included headers, labelled there
 // TESFullName: EXE_RTTI STANDIN; partial views, with the bases that the run-time type information gives
 // BSTransformDeltaEvent, bhkCharacterMoveFinishEvent, fullName: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// Function412df0, Function413a30, PublishSkyColor: GUESS(low)
 #pragma once
 
 #include <cmath>

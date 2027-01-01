@@ -23,6 +23,7 @@
 // NiMatrix3_2f4360, inGameFlags, maxLinearVelocity, maxAngularVelocity, radiusAsInt, SetReal, GetReal, GetMaxLinearVelocity, SetMaxLinearVelocity, IsActive, GetBody, ClearNotify, AsActor, ClearForceUpdateQuestTarget, IsFireOff, SetFireOff1e6230, kFireOffBit, kNoWaterHeight, kGroundNode, waterHeight, wasClear, stored, a_*, Function*, g_*, unk*, Unk_*: GUESS(low)
 // NiCollisionObject, NiObjectNET, TESFullName, hkpWorldObject: EXE_RTTI STANDIN; partial views, with the bases that the run-time type information gives
 // BSTransformDeltaEvent, NiLight, TESWorldSpace, bhkCharacterMoveFinishEvent, fullName: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// Function2b0850, Function2d4580, Function2d8740, Function2d8900: GUESS(low); neutral names of callees
 #pragma once
 
 #include <cfloat>

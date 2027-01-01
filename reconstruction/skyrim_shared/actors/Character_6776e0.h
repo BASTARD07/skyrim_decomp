@@ -15,6 +15,7 @@
 // TESObjectREFR, OBJ_REFR::angle: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views
 // BSAnimationGraphEvent, BSTransformDeltaEvent, TESBoundObject, bhkCharacterMoveFinishEvent, data, objectReference: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // ActorState, ActorValueOwner, BSHandleRefObject, BSTEventSink, IAnimationGraphManagerHolder, IPostAnimationChannelUpdateFunctor, MagicTarget, TESForm: from the included headers, labelled there
+// _mm_store_ss: OBSERVED; compiler intrinsics
 #pragma once
 
 #include <cstddef>

@@ -18,6 +18,7 @@
 // BSAnimationGraphEvent, BSTransformDeltaEvent, LOADED_REF_DATA, TESObjectCELL, bhkCharacterMoveFinishEvent, actorState2, loadedData, parentCell: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // ActorValueOwner, BSHandleRefObject, IAnimationGraphManagerHolder, IMovementInterface, IPostAnimationChannelUpdateFunctor, MagicTarget, OBJ_REFR, TESForm: from the included headers, labelled there
 // GetSaveDataSystemUtility, BSFixedString::operator=, Function5503f0: GUESS(low); the names that most units of main give these callees
+// Function159b3b0, Function159b420, Function159ab20, Function8fc100, Function1169700, Functiona66a40, Functiona66a90, Function9e1ac0, Function98cad0, Function98cae0, Functionfc7090, Functionfc70d0, Function204dd0, Function6170c0, Function618260, Function619400, Function61e9e0, Function61fd90, Function622390, Function629e70: GUESS(low); neutral names of callees
 #pragma once
 
 #include <cstddef>

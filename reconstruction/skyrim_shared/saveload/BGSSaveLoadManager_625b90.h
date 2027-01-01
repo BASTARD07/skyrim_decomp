@@ -20,7 +20,8 @@
 // Request::flags, Request::delay, kKindMask, kOncePerRun, kWaitsForScreen, CountDown, GetFile, GetID, IsActive, IsUrgent, TryLock, Lock, Unlock, locked, pushed, popped, RequestPointer, RequestQueue, a_file, a_id, a_active, a_urgent, a_flags: GUESS(low)
 // BGSSaveLoadManager::Function625b90, unk00, unk000, unk08, unk070, unk0D8, unk180: GUESS(low)
 // SaveCategory: the kinds are a signed type here, as the parameter of Save_Impl in CommonLibSSE-NG is; the merged BGSSaveLoadManager_622390.h has them unsigned
-// g_flag19e5f6, g_delay3230008, g_quicksaveStep323000c, g_step323000d, g_quickloadStep323000e, g_flag20b54e8, g_unk_3230524, g_ui219e5c0, g_messageQueue21a05c0, g_interfaceStrings21a05c8, g_main3230530, g_tes32303b8: GUESS(low)
+// g_flag19e5f6, g_delay3230008, g_quicksaveStep323000c, g_step323000d, g_quickloadStep323000e, g_flag20b54e8, g_unk_3230524, g_ui219e5c0, g_uiMessageQueue21a05c0, g_interfaceStrings21a05c8, g_main3230530, g_tes32303b8: GUESS(low)
+// _mm_mfence, _InterlockedCompareExchange: OBSERVED; compiler intrinsics
 #pragma once
 
 #include <cstddef>
@@ -354,7 +355,7 @@ extern bool              g_flag20b5500;                         // rva: 0x20b550
 extern bool              g_flag20b54e8;                         // rva: 0x20b54e8
 extern float             g_unk_3230524;                         // rva: 0x3230524
 extern UI*               g_ui219e5c0;                           // rva: 0x219e5c0
-extern UIMessageQueue*   g_messageQueue21a05c0;                 // rva: 0x21a05c0
+extern UIMessageQueue*   g_uiMessageQueue21a05c0;                 // rva: 0x21a05c0
 extern InterfaceStrings* g_interfaceStrings21a05c8;             // rva: 0x21a05c8
 extern Main*             g_main3230530;                         // rva: 0x3230530
 extern TES*              g_tes32303b8;                          // rva: 0x32303b8

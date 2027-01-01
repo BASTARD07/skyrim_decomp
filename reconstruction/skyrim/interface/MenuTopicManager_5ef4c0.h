@@ -37,6 +37,7 @@
 // Character: EXE_RTTI STANDIN; partial views, with the bases that the run-time type information gives
 // BSAnimationGraphEvent, BSTransformDeltaEvent, LOADED_REF_DATA, TESObjectCELL, bhkCharacterMoveFinishEvent, loadedData, parentCell: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // unk70, unkE8: GUESS(low)
+// _mm_lfence, _mm_pause, _mm_sfence: OBSERVED; compiler intrinsics
 #pragma once
 
 #include <cstddef>

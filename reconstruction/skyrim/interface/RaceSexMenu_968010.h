@@ -12,7 +12,7 @@
 // TextRequest924f20, Callback, shownText, accepted, cancelled, owner, lengthLimit, unk24, kLengthLimit, a_request, BSVirtualKeyboardDevice::Slot0B, GetProcessUtility, isSteamDeck: GUESS(low); as in the merged skyrim/interface/ContentMenu_573e80.h
 // Text96a420, a_text, a_callback, a_unk, a_depth, a_buttons, a_button, a_menu, menu, g_closeQuestion20af140, g_nameQuestion20af0f8: GUESS(low); as in the merged skyrim/papyrus/FreeFunction_96a420.h
 // Function971fd0, Function9720b0, a_unused, a_str, PlayerCharacter::Function748d10, TESNPC::GetFaceMorph, RaceSexMenu::Function96bcf0, a_npc, a_flag: GUESS(low); as in the merged units of these functions
-// g_player3230778, g_userEvents32048d0, g_controlMap31a5690, g_messageQueue21a05c0, g_scaleformManager369b060, g_inputDeviceManager3204b30, g_flag3258470, g_cameraMove20bb890, g_cameraTurn3258478, g_cameraPlace3258500, g_cameraPlace3258520, g_cameraPlace3258560, g_cameraMoveTime20bb828, g_counterValue3275610, g_frameTime327560c, g_updateTime219e5f0: GUESS(low); as in merged units
+// g_player3230778, g_userEvents32048d0, g_controlMap31a5690, g_uiMessageQueue21a05c0, g_scaleformManager369b060, g_inputDeviceManager3204b30, g_flag3258470, g_cameraMove20bb890, g_cameraTurn3258478, g_cameraPlace3258500, g_cameraPlace3258520, g_cameraPlace3258560, g_cameraMoveTime20bb828, g_counterValue3275610, g_frameTime327560c, g_updateTime219e5f0: GUESS(low); as in merged units
 // g_nameCancelled32584f0, kNameLengthLimit, SlotNN, unkNN, unk19D, unk19F, RaceSexMenu::unk1A3, kNumButtons, kMessageType, kMessageDepth, result, messageData, event, question, buttons, callback, index, blank, name, validName, cancelled, request, face, updateData: GUESS(low)
 // MessageButtons_969ea0, IMessageBoxCallback, FreeText969ea0, g_confirmButton20abc78, g_confirmButton20abcc0, g_interfaceStrings21a05c8, BSFixedString, BSStringT, BSTSmartPointer, NiPointer, Setting, NiPoint3, NiQuaternion, ActorState, ActorValueOwner, BSHandleRefObject, BSTEventSink, IAnimationGraphManagerHolder, IPostAnimationChannelUpdateFunctor, MagicTarget, NiAVObject, UpdateObjectUpwards, NiUpdateData, TESBoundObject, TESForm: from the included headers, labelled there
 // Actor, Character, TESObjectREFR: EXE_RTTI STANDIN; partial views, with the bases that the run-time type information gives
@@ -479,7 +479,7 @@ bool BSIsThreadLockOwner(std::uint32_t a_threadId);      // callee at 0x60e990
 extern PlayerCharacter*      g_player3230778;             // rva: 0x3230778
 extern UserEvents*           g_userEvents32048d0;         // rva: 0x32048d0
 extern ControlMap*           g_controlMap31a5690;         // rva: 0x31a5690
-extern UIMessageQueue*       g_messageQueue21a05c0;       // rva: 0x21a05c0
+extern UIMessageQueue*       g_uiMessageQueue21a05c0;       // rva: 0x21a05c0
 extern BSScaleformManager*   g_scaleformManager369b060;   // rva: 0x369b060
 extern BSInputDeviceManager* g_inputDeviceManager3204b30;  // rva: 0x3204b30
 extern BSFixedString         g_nameCancelled32584f0;      // rva: 0x32584f0
