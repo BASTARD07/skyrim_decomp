@@ -7,7 +7,7 @@
 // kQuestStarted, kQuestFailed, kObjectiveStarted, kObjectiveFailed, kSkillIncrease, kWordOfPower1, kWordOfPower2: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); values of HUDData::Type there
 // InitializeDataComponent, ClearDataComponent, CopyComponent, GetFullNameLength, GetFullName, GFxMovieView, HUDObject::view, HUDObject::root, fullName, translation, GetLevel, skills: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // Type: GUESS(low)
-// questRoot, Objective, Objective::text, Objective::status, ObjectiveArray, Queue, Queue::Remove, a_position, IsQuest, IsObjective, IsProgress, kType26: GUESS(low)
+// questRoot, Objective, Objective::text, Objective::status, Queue, Queue::Remove, a_position, IsQuest, IsObjective, IsProgress, kType26: GUESS(low)
 // PlayerSkills, Function78dc60, GetSkills, a_experience, a_nextExperience, FormatText118990, a_buffer, a_size, a_format, ShowNotification991a30, a_text, a_sound, a_cancelIfAlreadyQueued: GUESS(low); as in merged units
 // every unkNN and every global named after its address: GUESS(low)
 // BSString, BSFixedString, BSTArray, BSTArrayIterator, RemoveAll, MoveItems, SettingT, GFxValue, TESForm, BaseFormComponent, ActorState, ActorValueOwner, BSTEventSink, IPostAnimationChannelUpdateFunctor, MagicTarget, TESObjectREFR: from the included headers, labelled there
@@ -125,6 +125,17 @@ public:
 };
 static_assert(sizeof(HUDObject) == 0x28, "HUDObject size");
 
+// One line about a quest.
+struct Objective
+{
+    BSString text;    // 00
+    BSString status;  // 10
+};
+
+// noinline: own body at 0x93b810; the image calls it out of line for the array of a message
+template <>
+BSTArray<Objective>::~BSTArray();  // callee at 0x93b810
+
 // The part that shows quest messages, learned skills and learned words of power.
 class HUDNotifications : public HUDObject
 {
@@ -142,20 +153,6 @@ public:
         kType26 = 26
     };
 
-    // One line about a quest.
-    struct Objective
-    {
-        BSString text;    // 00
-        BSString status;  // 10
-    };
-
-    // The lines that belong to a message. CommonLibSSE-NG has a plain array here; the class name is a guess for the array with its own destructor.
-    class ObjectiveArray : public BSTArray<Objective>
-    {
-    public:
-        ~ObjectiveArray();  // callee at 0x93b810
-    };
-
     // One message that waits to be shown.
     struct Notification
     {
@@ -169,7 +166,7 @@ public:
         BSString            text;        // 00
         BSString            status;      // 10
         BSFixedString       sound;       // 20
-        ObjectiveArray      objectives;  // 28
+        BSTArray<Objective> objectives;  // 28
         std::uint32_t       type;        // 40
         TESQuest*           quest;       // 48
         TESWordOfPower*     word;        // 50

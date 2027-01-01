@@ -1,4 +1,4 @@
-// Source exposure: mixed (community headers; CrashLogger PDB names; the Fallout New Vegas sibling decompilation; merged units; the executable's run-time type information; the pinned image listing; the sources of the included headers).
+// Source exposure: mixed (community headers; CrashLogger PDB names; the Fallout New Vegas and Fallout 4 sibling decompilations; merged units; the executable's run-time type information; the pinned image listing; the sources of the included headers).
 // Code origin: written from the pinned image listing; the order of the refusals and the last part follow the cited sibling body
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e src/fallout_shared/tesobjectrefr.cpp:30986 (TESObjectREFR::Activate, an older and partly different version)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140400000_c_f4.cpp:534 (TESObjectREFR::ActivateRef; opened for comparison after the function was finished; nothing was adapted from it; CC0-1.0)
@@ -15,10 +15,11 @@
 // Activate, IsWater, IsChild, FormType, TalkingActivator, Door, Static, StaticCollection, MovableStatic, Furniture, IdleMarker, ActorCharacter, formFlags, formID, inGameFormFlags, formType, kInaccessible, objectReference, data, extraList, currentProcess, currentState, TESActivateEvent, objectActivated, actionRef, ExtraDataType, kBlockActivate, kBlockPlayerActivate, ExtraFlags, OBJECT_ACTION, kUseDefault, kActivate, GetHandle, DoorTeleportData, BGSDialogueBranch, TESCameraState, a_targetRef, a_activatorRef, a_arg3, a_targetCount, a_object, a_count, a_activator, a_defaultProcessingOnly, SendActivateEvent, a_objectActivated, a_actionRef, SendEvent, sinks, pendingRegisters, pendingUnregisters, lock, notifying, a_event, BSSpinLock::Lock, BSSpinLockGuard, _lock, a_lock, a_actor, a_type, RecordFlags, a_ref, a_crime, a_exception, a_target: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // GetAshPileRef, InitChildActivates, DispelAlteredStates, GetOccupiedFurniture: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); as merged units name these callees
 // RemoveExtraDataByTypeUnsafe, GetTeleportData: COMMUNITY(meh321/AddressLibraryDatabase@0379cb6, permission); as merged units name these callees
+// IsFurniture: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); the body as in the merged TESObjectREFR_2df5b0.cpp, where it is Function2ffa40
 // SetActionRef, GetActivateData, CalculateWouldDoFavor, ActivatedReference, ProcessGreet: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); as merged units name these callees
 // GetOpenCloseActivateRef, GetFadeState, GetFavorActor, QHidden, GetFullName, GetScriptEventSourceHolder: GUESS(low); the names merged units give these callees
 // GetAshPileRef (0x1672a0) and the callee at 0x169130 return the handle by value here, as the merged Actor_676210.h declares the first; the merged ExtraDataList_1672a0.cpp writes the result as a parameter
-// ObjectRefHandle, RefrPointer, RefrPointer17ebe0, ActivateResult, kRefused, kNone, kActivated, Event_2fa750, TestBit, IsDestroyed, IsFavorForbidden, HasFlag20, IsCopyOf, AsActor, IsInTransition, RemoveUnderLock, GetEventSource2fb8f0, transitionState, activateEvents, actor, reference, a_reference, a_user, a_parent, a_unk1, a_mask, a_bits, a_flags, a_bit, a_subject, a_subtype, a_branch, a_forceSubtitle, a_stop, a_queue, a_sayCallback, kFavors, kRefuse, kNoException, kUnk78, Sleep, a_pauses, attempts, sleeps, acquired, currentThread, Function*, TestFlags172810, SetFlags170a50, g_*, unk*, Unk_*: GUESS(low)
+// ObjectRefHandle, RefrPointer, RefrPointer17ebe0, ActivateResult, kRefused, kNone, kActivated, Event_2fa750, TestBit, IsDestroyed, IsFavorForbidden, HasFlag20, AsActor, IsInTransition, RemoveUnderLock, GetEventSource2fb8f0, transitionState, activateEvents, actor, reference, a_reference, a_user, a_parent, a_unk1, a_mask, a_bits, a_flags, a_bit, a_subject, a_subtype, a_branch, a_forceSubtitle, a_stop, a_queue, a_sayCallback, kFavors, kRefuse, kNoException, kUnk78, Sleep, a_pauses, attempts, sleeps, acquired, currentThread, Function*, TestFlags172810, SetFlags170a50, g_*, unk*, Unk_*: GUESS(low)
 // BGSDestructibleObjectForm, BGSOpenCloseForm, TESFullName, TESModel, TESModelTextureSwap: EXE_RTTI STANDIN; partial views, with the bases that the run-time type information gives
 // BSTransformDeltaEvent, bhkCharacterMoveFinishEvent, alternateTextures, boundData, fullName, model, numAlternateTextures: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // _mm_lfence, _mm_pause, _mm_sfence: OBSERVED; compiler intrinsics
@@ -405,8 +406,8 @@ public:
     DoorTeleportData* GetTeleportData();                                  // callee at 0x301090
     void              InitChildActivates(TESObjectREFR* a_activator);     // callee at 0x302bf0
 
-    // Whether the base object of the reference is of the type.
-    bool IsCopyOf(FormType a_type) const { return data.objectReference && data.objectReference->formType == a_type; }
+    // Whether the reference is a piece of furniture. The recorded body 0x2ffa40 has the same two tests.
+    bool IsFurniture() const { return data.objectReference && data.objectReference->formType == FormType::Furniture; }
     // The reference as an actor, if it is one.
     Actor* AsActor();
 

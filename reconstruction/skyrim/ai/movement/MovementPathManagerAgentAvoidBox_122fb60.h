@@ -1,8 +1,6 @@
 // Source exposure: mixed (the pinned image listing; the image's run-time type information; sibling sources; CrashLogger PDB names; community declarations; merged neighbour units).
 // Code origin: MovementPathManagerAgentAvoidBox::Update is adapted from the cited sibling body, corrected to the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_008e0000_o2.cpp:22380 resembles NiPoint3::operator= (found by the origin check after drafting; not opened; nothing was adapted from it; CC0-1.0)
-// Sibling source: momusdigital/f4_decomp@ac7151ed include/NiPoint3.h:54 resembles NiPoint3::operator= (found by the origin check after drafting; not opened; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_142540000_b_f4.cpp:254 resembles MovementAvoidBoxResultSignal::GetResult (read before drafting; the body follows the other cited file; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_142540000_b_f5_mnipoint3.cpp:472
 // Adapted bodies: MovementPathManagerAgentAvoidBox::Update, MovementAvoidBoxResultSignal::GetResult and the constructors of SkipJumpNode and IsTeleportDoorOnPath, after f4blk_142540000_b_f5_mnipoint3.cpp:472
@@ -11,7 +9,7 @@
 // MovementPathManagerAgentAvoidBox::AGENT_RESULT, AGENT_CONTINUE, AGENT_FAILED, AGENT_WAIT, AGENT_REPATH, AGENT_FAILED_NO_PATH: GUESS(low); the names of MovementPathManagerAgentReturnData in the cited body
 // IMovementQueryPathFollowing::GetStoppingPoint: GUESS(low); the names of the path follower's functions in src/f4staging/f4blk_142500000_6_f4.cpp:196 and src/f4staging/f4blk_142500000_6_o2.cpp:315, which take the same arguments
 // BSPathingDoor::IsDoorOpen, BSPathingDoor::IsDoorClosed, BSPathingDoor::IsDoorOpening, BSPathingDoor::IsDoorClosing, BSPathingDoor::GetOtherSideDoor, a_matchingDoor, BSPathingLockData::CanTraverse: GUESS(low); as in the merged BSNavmeshInfoSearch_11c7ec0.h
-// NiPoint3, NiPoint3::x, NiPoint3::y, NiPoint3::z, NiPoint3::operator=, a_x, a_y, a_z, a_rhs: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); NiPoint3 is a partial view
+// NiPoint3, NiPoint3::x, NiPoint3::y, NiPoint3::z, a_x, a_y, a_z, a_rhs: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); NiPoint3 is a partial view
 // NiPoint3::GetPolarAngle: GUESS(low); as in the merged NiPoint3_edbdc0.h
 // BSPathingLocation, BSPathingLocation::location, BSPathingLocation::navMeshInfo, BSPathingLocation::navMeshInfoArray, BSPathingLocation::pathingCell, BSPathingLocation::triangle, BSPathingLocation::flags, BSPathingLocation::clientData, BSPathingLocation::GetPathingCell, BSNavmeshInfo, BSPathingNode, BSPathingCell::QAttached: CRASHLOGGER_PDB(59818@2026.10.24); as in the merged BSPathingLocation.h
 // IMovementQueryPathFollowing::FindPointOnPath: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
@@ -52,15 +50,6 @@ struct NiPoint3
     NiPoint3(float a_x, float a_y, float a_z) : x(a_x), y(a_y), z(a_z) {}
     // Copies the three coordinates.
     NiPoint3(const NiPoint3& a_rhs) : x(a_rhs.x), y(a_rhs.y), z(a_rhs.z) {}
-
-    // Copies the three coordinates.
-    NiPoint3& operator=(const NiPoint3& a_rhs)
-    {
-        x = a_rhs.x;
-        y = a_rhs.y;
-        z = a_rhs.z;
-        return *this;
-    }
 
     float GetPolarAngle() const;  // callee at 0xedbdc0
 

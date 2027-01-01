@@ -1,4 +1,4 @@
-// Source exposure: mixed (community headers; CrashLogger PDB names; the Fallout New Vegas sibling decompilation; merged units; the pinned image listing; the sources of the included headers).
+// Source exposure: mixed (community headers; CrashLogger PDB names; the Fallout New Vegas and Fallout 4 sibling decompilations; merged units; the pinned image listing; the sources of the included headers).
 // Code origin: written from the pinned image listing; the order of the refusals and the last part follow the cited sibling body
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e src/fallout_shared/tesobjectrefr.cpp:30986 (TESObjectREFR::Activate, an older and partly different version)
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
@@ -109,7 +109,7 @@ bool TESObjectREFR::Activate(TESObjectREFR* a_activator, std::uint8_t a_unk1, TE
                     }
 
                     if (result == ActivateResult::kNone) {
-                        if (!a_activator || a_activator != g_actor31df300 || !IsCopyOf(FormType::Furniture)) {
+                        if (!a_activator || a_activator != g_actor31df300 || !IsFurniture()) {
                             InitChildActivates(a_activator);
                         }
                         if (data.objectReference->Activate(this, a_activator, a_unk1, a_object, a_count)) {

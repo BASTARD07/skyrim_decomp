@@ -1,4 +1,4 @@
-// Source exposure: mixed (community headers; the public Fallout 4 sibling decompilation; run-time type information; CrashLogger PDB names; merged headers; the pinned image listing).
+// Source exposure: mixed (community headers; the public Fallout New Vegas and Fallout 4 sibling decompilations; run-time type information; CrashLogger PDB names; merged headers; the pinned image listing).
 // Code origin: declarations as labelled below; the inline bodies are written from the pinned image listing
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Sky, Moon, TESWeather: EXE_RTTI STANDIN; partial views, the merged views lack members or functions that are used here
