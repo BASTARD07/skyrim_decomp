@@ -21,13 +21,12 @@
 #include <cstdint>
 #include <intrin.h>
 
-#include "../gamebryo/nimain/NiObject.h"
+#include "bhkRefObject.h"
 #include "hkVector4.h"
 
 class ahkpWorld;
 class bhkWorld;
 class hkpWorld;
-class hkReferencedObject;
 
 class NiBinaryStream
 {
@@ -75,16 +74,6 @@ static_assert(offsetof(NiStream, iStr) == 0x298, "NiStream iStr offset");
 struct bhkCinfo
 {
 };
-
-class bhkRefObject : public NiObject
-{
-public:
-    virtual void SetReferencedObject(hkReferencedObject* a_object);  // 25
-    virtual void AdjustRefCount(bool a_increment);                   // 26
-
-    hkReferencedObject* referencedObject;  // 10
-};
-static_assert(offsetof(bhkRefObject, referencedObject) == 0x10, "bhkRefObject referencedObject offset");
 
 class bhkSerializable : public bhkRefObject
 {

@@ -6,6 +6,8 @@
 // Clear: GUESS(low)
 #pragma once
 
+#include "BSExtraData_185420.h"
+
 #include <cstddef>
 #include <cstdint>
 
@@ -20,14 +22,6 @@ public:
 
     T item;                  // 00
     BSSimpleList<T>* next;   // 08
-};
-
-class BSExtraData
-{
-public:
-    virtual ~BSExtraData() {}
-
-    BSExtraData* next;  // 08
 };
 
 class ExtraActivateRef : public BSExtraData

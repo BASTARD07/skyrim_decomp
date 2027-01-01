@@ -4,7 +4,7 @@
 // CombatPath, IMovementParameters: EXE_RTTI
 // CombatPathingRequest: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // CombatPath::GetRequest, CombatPathingRequest::defaultParameters, CombatPath::actor, IMovementParameters::GetMaxSpeed, IMovementParameters::GetAcceleration, IMovementParameters::GetDeceleration, IMovementParameters::GetAngleAcceleration, IMovementParameters::GetRotationSpeedMult, IMovementParameters::GetType: GUESS(low); the name is ours, the Fallout 4 source has none of that name in that scope
-// BSTSmartPointer, BSTSmartPointer::_ptr, BSIntrusiveRefCounted, ActorState, ActorValueOwner, MagicTarget: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); only the sizes and bases used here are declared
+// BSTSmartPointer, BSTSmartPointer::_ptr, BSIntrusiveRefCounted, ActorState, ActorValueOwner, MagicTarget: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views for the movement parameters
 // CombatPath::Slot01, CombatPath::Slot02, CombatPath::Slot03, CombatPath::Slot04, CombatPath::unk08, CombatPathingRequest::unk010, BSTSmartPointer::Attach, IMovementParameters::unk0C, TESObjectREFR::unk30, MagicTarget::unk08, ActorState::unk08, ActorRefPtr: GUESS(low)
 // RACE_DATA::accelerate, RACE_DATA::decelerate, RACE_DATA::angleAccelerate: CRASHLOGGER_PDB(59818@2026.10.24)
 // RACE_DATA, TESRace, TESRace::data, Actor::race: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); offsets from the pinned image listing
@@ -17,13 +17,14 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_140837c90.cpp:120
 // Resembles CharmedBaryon/CommonLibSSE-NG@b93280e include/RE/B/BSTSmartPointer.h:61 and the last five sibling sources above, for BSTSmartPointer::BSTSmartPointer, BSTSmartPointer::~BSTSmartPointer, BSTSmartPointer::operator=, BSTSmartPointer::Release (found by the author's similarity scan after drafting; the bodies were not opened while drafting; nothing was adapted from them)
 // TESForm: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); this class and the types declared with it are labelled in the included skyrim_shared/forms/TESForm.h
-// MakeMovementParametersRun: from skyrim/ai/AIProcess_7146e0.h, labelled there
+// MakeMovementParametersRun: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); as in skyrim/ai/AIProcess_7146e0.h
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
 #include <intrin.h>
 
+#include "../../../skyrim_shared/actors/ActorValueOwner_675110.h"
 #include "../../../skyrim_shared/refs/BSPointerHandleLookup.h"
 #include "../../../skyrim_shared/forms/TESForm.h"
 
@@ -68,12 +69,6 @@ public:
     std::uint8_t unk08[0x10];  // 08
 };
 static_assert(sizeof(MagicTarget) == 0x18, "MagicTarget size");
-
-class ActorValueOwner
-{
-public:
-    virtual ~ActorValueOwner();  // 00
-};
 
 class ActorState
 {

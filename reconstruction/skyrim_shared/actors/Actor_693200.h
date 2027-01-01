@@ -46,6 +46,7 @@
 // TESForm::AddChange: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through skyrim_shared/forms/TESForm.h
 #pragma once
 
+#include "../../skyrim/ai/movement/IMovementInterface.h"
 #include "IPostAnimationChannelUpdateFunctor_73c5c0.h"
 #include "MagicTarget_73c5c0.h"
 #include <cstddef>
@@ -271,12 +272,6 @@ public:
     virtual ~ActorValueOwner();  // 00
 
     float Function41dc50(const TESNPC* a_base, const TESClass* a_class) const;  // callee at 0x41dc50
-};
-
-// Partial view: only the destructor is declared.
-struct IMovementInterface
-{
-    virtual ~IMovementInterface();  // 00
 };
 
 struct IMovementState : public IMovementInterface

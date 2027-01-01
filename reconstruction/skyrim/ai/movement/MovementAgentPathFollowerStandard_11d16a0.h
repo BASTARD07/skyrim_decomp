@@ -1,4 +1,4 @@
-// Source exposure: binary-analysis (the pinned image listing).
+// Source exposure: mixed (the pinned image listing, image RTTI and the sources credited in IMovementInterface.h).
 // Code origin: original reconstruction from the pinned image listing; names as labelled below
 // SPDX-License-Identifier: CC0-1.0
 // MovementAgentPathFollowerStandard, MovementAgent, IMovementPlannerAgent, IMovementPathManagerAgent, IMovementQueryPathFollowing, IPipelineStageInterface, IMovementInterface: EXE_RTTI
@@ -8,6 +8,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include "IMovementInterface.h"
 #include "../../../bscore/BSIntrusiveRefCounted.h"
 
 // Identifies one of the interfaces a movement owner hands out.
@@ -58,11 +59,6 @@ struct IMovementPlannerAgent : public IPipelineStageInterface
 
 struct IMovementPathManagerAgent : public IPipelineStageInterface
 {
-};
-
-struct IMovementInterface
-{
-    virtual ~IMovementInterface();
 };
 
 class IMovementQueryPathFollowing : public IMovementInterface

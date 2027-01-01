@@ -1,4 +1,4 @@
-// Source exposure: mixed (CrashLogger PDB names and layout; the pinned image listing; sibling bodies of the Fallout 3 and Fallout 4 and Fallout: New Vegas decompilations named by the origin check only, not opened).
+// Source exposure: mixed (community declarations through skyrim/ai/combat/AITimer.h; CrashLogger PDB names and layout; the pinned image listing; sibling bodies of the Fallout 3 and Fallout 4 and Fallout: New Vegas decompilations named by the origin check only, not opened).
 // Code origin: original reconstruction from the pinned image listing; names as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // CombatManager, combatGroups, lock, localActorTargetingMap, combatThreatMap, musicStartedTimeStamp, musicStopTimer, musicUpdateTimer, combatCount, groupCount: CRASHLOGGER_PDB(59818@2026.10.24)
@@ -14,6 +14,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include "AITimer.h"
 #include "../../../bscore/BSReadWriteLock.h"
 
 class CombatGroup;
@@ -46,12 +47,6 @@ static_assert(sizeof(NiTPrimitiveArray<CombatGroup*>) == 0x18, "NiTPrimitiveArra
 struct AITimeStamp
 {
     float timeStamp;  // 00
-};
-
-struct AITimer
-{
-    float aiTimer;  // 00
-    float timer;    // 04
 };
 
 void Function816f60();  // callee at 0x816f60, declared only

@@ -35,6 +35,7 @@
 #include <algorithm>
 #include <cstddef>
 #include <cstdint>
+#include "MagicTarget_73c5c0.h"
 #include "../forms/TESForm.h"
 
 class Actor;
@@ -419,17 +420,6 @@ static_assert(offsetof(TESObjectREFR, extraList) == 0x70, "extra list offset");
 static_assert(offsetof(TESObjectREFR, refScale) == 0x98, "reference scale offset");
 static_assert(sizeof(TESObjectREFR) == 0xA0, "reference size");
 
-class MagicTarget
-{
-public:
-    virtual ~MagicTarget();  // 00
-
-    void*         postUpdateDispelList;  // 08
-    std::uint8_t  flags;                 // 10
-    std::uint8_t  unk11;                 // 11
-    std::uint16_t unk12;                 // 12
-    std::uint32_t unk14;                 // 14
-};
 static_assert(sizeof(MagicTarget) == 0x18, "magic target size");
 
 class Actor : public TESObjectREFR, public MagicTarget, public ActorValueOwner

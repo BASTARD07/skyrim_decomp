@@ -9,7 +9,7 @@
 // CombatPathT, CombatPath, CombatObject, NiRefObject, CombatPathRequestLanding, CombatPathDestinationLocation, PathingRequestFly, PathingRequestFlyLand: EXE_RTTI
 // CombatPath::CombatPath, CombatPath::actorhandle, CombatPath::last_state, CombatPath::PathRetryTimer, CombatPath::speedcontroller, AITimer, AITimer::aiTimer, AITimer::timer, STATE: CRASHLOGGER_PDB(59818@2026.10.24)
 // CombatPath::pathState, CombatPath::pathSpeed, CombatPath::pathTimer, CombatPath::Function8da190, CombatPath::Function8d95e0, CombatPathDestinationLocation::location, CombatPathDestinationLocation::radius: GUESS(low)
-// The members of BGSWorldLocation have the names that the merged skyrim_shared/refs/TESObjectREFR_2f0b70.h guesses for them.
+// BGSWorldLocation::position, BGSWorldLocation::space: GUESS(low); as in ReferencePositionInSpace in skyrim_shared/refs/TESObjectREFR_2f0b70.h
 // a_actor, a_speed, a_location, a_radius, a_request, a_destination, a_size, g_defaultRadius19675c0: GUESS(low); the last one as in the merged CombatPathT_8e9920.h
 // From the included headers, labelled there: TESForm, TESObjectREFR, Actor (skyrim_shared/refs/TESObjectREFR_6b2000.h); BSPathingRequest, PathingRequest (skyrim_shared/pathfinding/BSPathingSolution_8ded50.h)
 #pragma once
@@ -17,6 +17,7 @@
 #include <cstddef>
 #include <cstdint>
 
+#include "AITimer.h"
 #include "skyrim_shared/pathfinding/BSPathingSolution_8ded50.h"
 #include "skyrim_shared/refs/TESObjectREFR_6b2000.h"
 
@@ -71,12 +72,6 @@ static_assert(sizeof(CombatPathDestinationLocation) == 0x20, "CombatPathDestinat
 // The base of the combat objects; its slots past the destructor are not declared here.
 class CombatObject : public NiRefObject
 {
-};
-
-struct AITimer
-{
-    float aiTimer;  // 00
-    float timer;    // 04
 };
 
 enum class STATE : std::int32_t;

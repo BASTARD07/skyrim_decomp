@@ -12,6 +12,7 @@
 // TESForm, TESObjectREFR, Actor, BGSKeyword, IPackageData, BGSPackageDataList: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views
 #pragma once
 
+#include "../../skyrim_shared/actors/TESForm_2b67f0.h"
 #include "IPackageData.h"
 #include "IProcedureTreeExecState.h"
 
@@ -38,14 +39,6 @@ class ExtraDataList
 public:
     TESObjectREFR* GetLinkedRef(BGSKeyword* a_keyword);  // callee at 0x167450
     PatrolRefData* Function16d980();                     // callee at 0x16d980
-};
-
-class TESForm
-{
-public:
-    virtual ~TESForm();  // 00
-
-    std::uint8_t unk08[0x18];  // 08
 };
 
 class TESObjectREFR : public TESForm, public BSHandleRefObject

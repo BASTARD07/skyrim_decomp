@@ -8,7 +8,7 @@
 // Name: the sibling calls this step TravelingToNextRef; main already uses that name for the function at 0x47a880, so the placeholder stays here
 // BGSProcedurePatrol, StartTravelToRef, SetNextReferenceForPatrol, BGSProcedureSitSleepExecState, InitSit, InitSleep, PackageTarget, SetTargType, SetTargReference, PACK_TARG_TYPE, PACK_TARG_REFERENCE: STANDIN SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); partial views
 // pPatrolData, spPathRequest: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); as in the merged BGSProcedurePatrol_47a880.h and BGSProcedurePatrol_47ac50.h
-// IPackageData, BGSPackageDataBool: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) EXE_RTTI; as in the merged BGSProcedureBase_477d50.h
+// IPackageData, BGSPackageDataBool: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) EXE_RTTI; as in IPackageData.h and BGSProcedureBase_477d50.h
 // BGSNamedPackageData, NameAndFlags, QData: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); as in that header
 // BGSTypedItem, T, Base: GUESS(low); the template of the run-time type information as in the merged BGSProcedureBase_477d50.h
 // ActorPackageData, TESObjectACTI, PatrolActorPackageData, BGSProcedurePatrolExecState, IAIWorldLocation, BGSAIWorldLocation, BGSAIWorldLocationRefRadius: STANDIN EXE_RTTI; partial views
@@ -27,6 +27,7 @@
 #include <cstddef>
 #include <cstdint>
 
+#include "IPackageData.h"
 #include "bscore/BSIntrusiveRefCounted.h"
 #include "bscore/BSTSmartPointer_194880.h"
 #include "bsmain/Setting_116fda0.h"
@@ -218,13 +219,6 @@ public:
 };
 static_assert(offsetof(BGSProcedurePatrolExecState, spPathRequest) == 0x48, "BGSProcedurePatrolExecState::spPathRequest offset");
 static_assert(offsetof(BGSProcedurePatrolExecState, bAtRef) == 0x51, "BGSProcedurePatrolExecState::bAtRef offset");
-
-// One piece of a package's data. Partial view: the slots after the destructor are left out.
-class IPackageData
-{
-public:
-    virtual ~IPackageData();  // 00
-};
 
 template <class Base>
 class BGSNamedPackageData : public Base

@@ -34,6 +34,9 @@
 #include <cstddef>
 #include <cstdint>
 
+#include "../../skyrim_shared/actors/ActorValueOwner_675110.h"
+#include "../../skyrim_shared/actors/IPostAnimationChannelUpdateFunctor_73c5c0.h"
+#include "../../skyrim_shared/actors/MagicTarget_73c5c0.h"
 #include "bscore/AutoMemContext.h"
 #include "bscore/BSFixedString.h"
 #include "bscore/BSReadWriteLock.h"
@@ -59,7 +62,6 @@ class TESObjectCELL;
 class bhkCharacterMoveFinishEvent;
 struct LOADED_REF_DATA;
 struct MiddleLowProcessData;
-struct SpellDispelData;
 
 // The memory context the walks over animation graphs run in.
 constexpr std::uint32_t kAnimationMemContext = 0x3A;
@@ -321,20 +323,20 @@ public:
     // The change flag of a reference that physics has moved.
     static constexpr std::uint32_t kHavokMoved = 1u << 2;
 
-    virtual void Slot3B(); virtual void Slot3C(); virtual void Slot3D(); virtual void Slot3E(); virtual void Slot3F();  // 3B
-    virtual void Slot40(); virtual void Slot41(); virtual void Slot42(); virtual void Slot43(); virtual void Slot44();  // 40
-    virtual void Slot45(); virtual void Slot46(); virtual void Slot47(); virtual void Slot48(); virtual void Slot49();  // 45
-    virtual void Slot4A(); virtual void Slot4B(); virtual void Slot4C(); virtual void Slot4D(); virtual void Slot4E();  // 4A
-    virtual void Slot4F(); virtual void Slot50(); virtual void Slot51(); virtual void Slot52(); virtual void Slot53();  // 4F
-    virtual void Slot54(); virtual void Slot55(); virtual void Slot56(); virtual void Slot57(); virtual void Slot58();  // 54
-    virtual void Slot59(); virtual void Slot5A(); virtual void Slot5B(); virtual void Slot5C(); virtual void Slot5D();  // 59
-    virtual void Slot5E(); virtual void Slot5F(); virtual void Slot60(); virtual void Slot61(); virtual void Slot62();  // 5E
+    virtual void Slot3B(); virtual void Slot3C(); virtual void Slot3D(); virtual void Slot3E(); virtual void Slot3F();  // slots 3B to 3F
+    virtual void Slot40(); virtual void Slot41(); virtual void Slot42(); virtual void Slot43(); virtual void Slot44();  // slots 40 to 44
+    virtual void Slot45(); virtual void Slot46(); virtual void Slot47(); virtual void Slot48(); virtual void Slot49();  // slots 45 to 49
+    virtual void Slot4A(); virtual void Slot4B(); virtual void Slot4C(); virtual void Slot4D(); virtual void Slot4E();  // slots 4A to 4E
+    virtual void Slot4F(); virtual void Slot50(); virtual void Slot51(); virtual void Slot52(); virtual void Slot53();  // slots 4F to 53
+    virtual void Slot54(); virtual void Slot55(); virtual void Slot56(); virtual void Slot57(); virtual void Slot58();  // slots 54 to 58
+    virtual void Slot59(); virtual void Slot5A(); virtual void Slot5B(); virtual void Slot5C(); virtual void Slot5D();  // slots 59 to 5D
+    virtual void Slot5E(); virtual void Slot5F(); virtual void Slot60(); virtual void Slot61(); virtual void Slot62();  // slots 5E to 62
     virtual BSFaceGenAnimationData* GetFaceGenAnimationData();  // 63
-    virtual void Slot64(); virtual void Slot65(); virtual void Slot66(); virtual void Slot67(); virtual void Slot68();  // 64
-    virtual void Slot69(); virtual void Slot6A(); virtual void Slot6B(); virtual void Slot6C(); virtual void Slot6D();  // 69
-    virtual void Slot6E(); virtual void Slot6F(); virtual void Slot70(); virtual void Slot71(); virtual void Slot72();  // 6E
-    virtual void Slot73(); virtual void Slot74(); virtual void Slot75(); virtual void Slot76(); virtual void Slot77();  // 73
-    virtual void Slot78(); virtual void Slot79(); virtual void Slot7A(); virtual void Slot7B(); virtual void Slot7C();  // 78
+    virtual void Slot64(); virtual void Slot65(); virtual void Slot66(); virtual void Slot67(); virtual void Slot68();  // slots 64 to 68
+    virtual void Slot69(); virtual void Slot6A(); virtual void Slot6B(); virtual void Slot6C(); virtual void Slot6D();  // slots 69 to 6D
+    virtual void Slot6E(); virtual void Slot6F(); virtual void Slot70(); virtual void Slot71(); virtual void Slot72();  // slots 6E to 72
+    virtual void Slot73(); virtual void Slot74(); virtual void Slot75(); virtual void Slot76(); virtual void Slot77();  // slots 73 to 77
+    virtual void Slot78(); virtual void Slot79(); virtual void Slot7A(); virtual void Slot7B(); virtual void Slot7C();  // slots 78 to 7C
     virtual void Slot7D();  // 7D
     virtual const BSTSmartPointer<BipedAnim>& GetBiped1(bool a_firstPerson) const;  // 7E
 
@@ -384,25 +386,7 @@ struct ActorState2
 };
 static_assert(sizeof(ActorState2) == 0x4, "ActorState2 size");
 
-// Something that magic can affect.
-class MagicTarget
-{
-public:
-    virtual ~MagicTarget();  // 00
-
-    SpellDispelData* postUpdateDispelList;  // 08
-    std::uint8_t     flags;                 // 10
-    std::uint8_t     unk11;                 // 11
-    std::uint16_t    unk12;                 // 12
-    std::uint32_t    unk14;                 // 14
-};
 static_assert(sizeof(MagicTarget) == 0x18, "MagicTarget size");
-
-class ActorValueOwner
-{
-public:
-    virtual ~ActorValueOwner();  // 00
-};
 
 // What an actor is doing. The other virtual functions are not declared: nothing here calls one.
 class ActorState
@@ -431,12 +415,6 @@ public:
     ActorState2 actorState2;  // 0C
 };
 static_assert(sizeof(ActorState) == 0x10, "ActorState size");
-
-class IPostAnimationChannelUpdateFunctor
-{
-public:
-    virtual ~IPostAnimationChannelUpdateFunctor();  // 00
-};
 
 class Actor :
     public TESObjectREFR,                              // 000

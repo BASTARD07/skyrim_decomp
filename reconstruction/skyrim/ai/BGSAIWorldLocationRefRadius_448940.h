@@ -6,8 +6,8 @@
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e src/speedtree/treeengine_ob1_variant.cpp:1728 resembles Max (found by the origin check after drafting; not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_00b00000_o2.cpp:7381 resembles Max (found by the origin check after drafting; not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140bc0000_b_o2.cpp:543 resembles Max (found by the origin check after drafting; not opened while drafting; nothing was adapted from it; CC0-1.0)
-// TESForm, TESObjectREFR, IBSTCreator: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN; only what the compared code uses is declared
-// TESForm::unk08, TESObjectREFR::unk30: GUESS(low); placeholders, purpose unknown
+// TESForm, TESObjectREFR, IBSTCreator: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN; partial views
+// TESObjectREFR::unk30: GUESS(low); placeholders, purpose unknown
 // TESObjectREFR::CreateRefHandle, TESObjectREFR::objectReference, IBSTCreator::Create: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // TESObjectREFR::IsFurniture, BGSAIWorldLocationRefRadius::Allocate, BGSAIWorldLocationRefRadius::hRef, BGSAIWorldLocationRefRadius::fRadius, BGSAIWorldLocationRefRadius::fHeight, BGSAIWorldLocationRefRadius::fAngleTolerance, BGSAIWorldLocationRefRadius::bPreferSoftPathing: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // IAIWorldLocation: CRASHLOGGER_PDB(59818@2026.10.24) STANDIN; only what the compared code uses is declared
@@ -19,19 +19,11 @@
 // Adapted bodies: the steps of Allocate with a height, from momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140000000_b_o2.cpp:1700 (CC0-1.0); the steps of Allocate without a height, from momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140000000_b_o2.cpp:1464 (CC0-1.0)
 #pragma once
 
+#include "../../skyrim_shared/actors/TESForm_2b67f0.h"
 #include "../../skyrim_shared/refs/BSPointerHandleSmartPointer.h"
 
 #include <cstddef>
 #include <cstdint>
-
-class TESForm
-{
-public:
-    virtual ~TESForm();
-
-    std::uint8_t unk08[0x18];  // 08
-};
-static_assert(sizeof(TESForm) == 0x20, "TESForm size");
 
 class TESBoundObject;
 

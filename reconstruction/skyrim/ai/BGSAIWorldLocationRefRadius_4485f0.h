@@ -1,11 +1,11 @@
 // Source exposure: mixed (the pinned image listing and its run-time type information; sibling source f3_decomp and f4_decomp, not opened while drafting; through the included headers, community headers and sibling symbol-file names; CrashLogger PDB names).
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// ObjectRefHandlePtr, GetLocation4485f0, WorldPlace, position, space, WorldPlace::WorldPlace, a_position, a_space, a_place, reference, unk00, unk08, GetPlace2f0b70, g_noPoint20ced88: GUESS(low)
+// ObjectRefHandlePtr, GetLocation4485f0, WorldPlace, position, space, WorldPlace::WorldPlace, a_position, a_space, a_place, reference, unk00, GetPlace2f0b70, g_noPoint20ced88: GUESS(low)
 // BGSAIWorldLocationRefRadius: EXE_RTTI CRASHLOGGER_PDB(59818@2026.10.24)
 // BGSAIWorldLocationRefRadius::hRef: SYMBOLS(fo4-pdb)
 // NiPoint3: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through gamebryo/nimain/NiPoint3_2dfa60.h
-// ObjectRefHandle, TESObjectREFR, TESForm: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); only what the compared code uses
+// ObjectRefHandle, TESObjectREFR, TESForm: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views
 // BSPointerHandleSmartPointer, BSPointerHandleManagerInterface, HandleManager17ebe0, BSPointerHandle, BSHandleRefObject: from the included header, labelled there
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_008e0000_o2.cpp:22380 resembles NiPoint3::operator= (found by the origin check after drafting; not opened while drafting; nothing was adapted from it; CC0-1.0); NiPoint3 is in the included gamebryo/nimain/NiPoint3_2dfa60.h
 // Sibling source: momusdigital/f4_decomp@ac7151ed include/NiPoint3.h:54 resembles NiPoint3::operator= (found by the origin check after drafting; not opened while drafting; nothing was adapted from it; CC0-1.0); NiPoint3 is in the included gamebryo/nimain/NiPoint3_2dfa60.h
@@ -14,17 +14,9 @@
 #include <cstddef>
 #include <cstdint>
 
+#include "../../skyrim_shared/actors/TESForm_2b67f0.h"
 #include "../../skyrim_shared/refs/BSPointerHandleLookup.h"
 #include "../../gamebryo/nimain/NiPoint3_2dfa60.h"
-
-class TESForm
-{
-public:
-    virtual ~TESForm();  // 00
-
-    std::uint8_t unk08[0x18];  // 08
-};
-static_assert(sizeof(TESForm) == 0x20, "TESForm size");
 
 static_assert(sizeof(NiPoint3) == 0xC, "NiPoint3 size");
 

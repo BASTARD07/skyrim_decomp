@@ -2,9 +2,12 @@
 // Code origin: original reconstruction from the pinned image listing; names as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // TESBoundAnimObject, TESFullName, TESModelTextureSwap, BGSDestructibleObjectForm, BGSOpenCloseForm, BGSKeywordForm, TESObjectACTI, BGSTalkingActivator, TESModel, BaseFormComponent: EXE_RTTI; class names as the image's type descriptors give them; other bases may be left out, and their storage and members are then declared on the class here
-// BGSTalkingActivator::unkC8, TESBoundAnimObject::unk08, TESFullName::unk08, TESModelTextureSwap::unk28, BGSDestructibleObjectForm::unk08, BGSKeywordForm::unk08, TESObjectACTI::unkA8, TESModel::unk08: GUESS(low); offsets from the image, purposes unknown
+// TESBoundAnimObject::unk08, TESFullName::unk08, TESModelTextureSwap::unk28, BGSDestructibleObjectForm::unk08, BGSKeywordForm::unk08, TESBoundAnimObject::unk1B, TESObjectACTI::unkC2, TESObjectACTI::unkC4, TESModel::unk08: GUESS(low); offsets from the image, purposes unknown
 // BGSTalkingActivator::ctor, BGSTalkingActivator::tempRef, BGSTalkingActivator::voiceType: CRASHLOGGER_PDB(59818@2026.10.24)
 // TESObjectACTI::ClearData: CRASHLOGGER_PDB(59818@2026.10.24); the PDB has it on BGSTalkingActivator, but sibling classes call it too
+// TESObjectACTI::InitializeData: GUESS(low); name as in BGSTalkingActivator_2670d0.cpp
+// TESBoundAnimObject::formType, TESObjectACTI::soundLoop, TESObjectACTI::soundActivate, TESObjectACTI::waterForm, TESObjectACTI::flags: CRASHLOGGER_PDB(59818@2026.10.24); offsets in the TESObjectACTI layout
+// TESObjectACTI::soundLoop, TESObjectACTI::soundActivate, TESObjectACTI::waterForm, TESObjectACTI::flags, BGSSoundDescriptorForm, TESWaterForm: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); spellings as in skyrim/camera/PlayerCamera_8f95b0.h
 #pragma once
 
 #include <cstddef>
@@ -74,6 +77,9 @@ public:
     std::uint8_t unk08[0x10];  // 08
 };
 
+class BGSSoundDescriptorForm;
+class TESWaterForm;
+
 class TESObjectACTI : public TESBoundAnimObject, public TESFullName, public TESModelTextureSwap, public BGSDestructibleObjectForm, public BGSOpenCloseForm, public BGSKeywordForm
 {
 public:
@@ -82,8 +88,19 @@ public:
     void InitializeData();  // callee at 0x279750
     void ClearData();  // callee at 0x279780
 
-    std::uint8_t unkA8[0x20];  // A8
+    BGSSoundDescriptorForm* soundLoop;      // A8
+    BGSSoundDescriptorForm* soundActivate;  // B0
+    TESWaterForm*           waterForm;      // B8
+    std::uint16_t           flags;          // C0
+    std::uint16_t           unkC2;          // C2
+    std::uint32_t           unkC4;          // C4
 };
+static_assert(offsetof(TESBoundAnimObject, formType) == 0x1A, "form type offset");
+static_assert(offsetof(TESObjectACTI, soundLoop) == 0xA8, "loop sound offset");
+static_assert(offsetof(TESObjectACTI, soundActivate) == 0xB0, "activation sound offset");
+static_assert(offsetof(TESObjectACTI, waterForm) == 0xB8, "water form offset");
+static_assert(offsetof(TESObjectACTI, flags) == 0xC0, "activator flags offset");
+static_assert(sizeof(TESObjectACTI) == 0xc8, "the size its deleting destructor passes to the delete");
 
 class BGSTalkingActivator : public TESObjectACTI
 {

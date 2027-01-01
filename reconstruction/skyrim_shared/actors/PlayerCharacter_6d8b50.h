@@ -11,16 +11,8 @@
 #include <cstddef>
 #include <cstdint>
 
+#include "TESForm_2b67f0.h"
 #include "../refs/BSPointerHandleLookup.h"
-
-class TESForm
-{
-public:
-    virtual ~TESForm();  // 00
-
-    std::uint8_t unk08[0x18];  // 08
-};
-static_assert(sizeof(TESForm) == 0x20, "TESForm size");
 
 class TESObjectREFR : public TESForm, public BSHandleRefObject
 {

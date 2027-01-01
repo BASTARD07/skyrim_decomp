@@ -6,24 +6,16 @@
 // NiPoint3: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through gamebryo/nimain/NiPoint3_2dfa60.h
 // ThirdPersonState::ResetFreeRotation_14084F830: CRASHLOGGER_PDB(59818@2026.10.24); the name carries a stale address suffix that is not this build's address
 // Slot01 to Slot03, Slot05 to Slot0D, QuaternionToMatrix2fbdf0, ApplyMatrix8fd3c0, refCount, g_defaultTranslation331c458, unk*: GUESS(low)
+// NiQuaternion: CRASHLOGGER_PDB(59818@2026.10.24); layout through gamebryo/nimain/NiQuaternion_ef8d30.h
+// NiMatrix3: CRASHLOGGER_PDB(59818@2026.10.24); layout through gamebryo/nimain/NiMatrix3_edd880.h
 #pragma once
+
+#include "../../gamebryo/nimain/NiMatrix3_edd880.h"
+#include "../../gamebryo/nimain/NiQuaternion_ef8d30.h"
 
 #include <cstddef>
 #include <cstdint>
 #include "../../gamebryo/nimain/NiPoint3_2dfa60.h"
-
-struct NiMatrix3
-{
-    float entry[3][3];
-};
-
-struct NiQuaternion
-{
-    float w;
-    float x;
-    float y;
-    float z;
-};
 
 class BSIntrusiveRefCounted
 {

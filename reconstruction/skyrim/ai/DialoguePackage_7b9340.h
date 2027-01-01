@@ -3,26 +3,18 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // DialoguePackage, TESPackage: EXE_RTTI
 // DialoguePackage::unk0E8, DialoguePackage::unk0EC: CRASHLOGGER_PDB(59818@2026.10.24)
-// Actor, Actor::currentProcess, Actor::StopMoving, AIProcess, TESForm, TESObjectREFR, ActorHandle: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); only the members used here are declared
+// Actor, Actor::currentProcess, Actor::StopMoving, AIProcess, TESForm, TESObjectREFR, ActorHandle: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views
 // Actor::VFunc6F8: GUESS(low); the name the merged unit skyrim_shared/actors/Actor_681420.h gives this slot
-// DialoguePackage::Function7b9340, DialoguePackage::unk0E0, DialoguePackage::unk0F0, DialoguePackage::unk0FC, TESPackage::unk20, TESForm::unk08, Actor::unk30, Actor::Slot01 to Actor::SlotDE, a_unk0FC, a_package, a_arg2, a_arg3, a_time: GUESS(low)
-// HandleManager18ff80, HandleManager18ff80::GetSmartPointer, ActorPointer18ff80, ActorRefPtr: STANDIN GUESS(low); as in the merged unit skyrim/magic/CommandEffect_5c4d80.h
+// DialoguePackage::Function7b9340, DialoguePackage::unk0E0, DialoguePackage::unk0F0, DialoguePackage::unk0FC, TESPackage::unk20, Actor::unk30, Actor::Slot01 to Actor::SlotDE, a_unk0FC, a_package, a_arg2, a_arg3, a_time: GUESS(low)
+// HandleManager18ff80, HandleManager18ff80::GetSmartPointer, ActorPointer18ff80, ActorRefPtr: STANDIN GUESS(low); the lookup at 0x18ff80 is in skyrim_shared/refs/HandleManager18ff80.h
 // BSPointerHandleManagerInterface, BSPointerHandleLookup, BSPointerHandleSmartPointer, NiPointer, BSPointerHandle, BSHandleRefObject: from skyrim_shared/refs/BSPointerHandleLookup.h, labelled there
 #pragma once
 
-#include "../../skyrim_shared/refs/BSPointerHandleLookup.h"
+#include "../../skyrim_shared/actors/TESForm_2b67f0.h"
+#include "../../skyrim_shared/refs/HandleManager18ff80.h"
 
 #include <cstddef>
 #include <cstdint>
-
-class TESForm
-{
-public:
-    virtual ~TESForm();  // 00
-
-    std::uint8_t unk08[0x18];  // 08
-};
-static_assert(sizeof(TESForm) == 0x20, "TESForm size");
 
 class TESObjectREFR : public TESForm, public BSHandleRefObject
 {
@@ -267,19 +259,6 @@ static_assert(offsetof(Actor, currentProcess) == 0xF8, "Actor::currentProcess of
 
 using ActorHandle = BSPointerHandle<Actor>;
 using ActorRefPtr = BSPointerHandleSmartPointer<BSPointerHandleManagerInterface<Actor>>;
-
-template <class T>
-class HandleManager18ff80
-{
-public:
-    using value_type = T;
-
-    // noinline: own body at 0x18ff80; the image calls it out of line from every function that uses this manager
-    __declspec(noinline) static bool GetSmartPointer(const BSPointerHandle<T>& a_handle, NiPointer<T>& a_out)
-    {
-        return BSPointerHandleLookup::Lookup(a_handle, a_out);
-    }
-};
 
 using ActorPointer18ff80 = BSPointerHandleSmartPointer<HandleManager18ff80<Actor>>;
 

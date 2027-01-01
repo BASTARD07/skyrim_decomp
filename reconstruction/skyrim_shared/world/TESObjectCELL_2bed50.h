@@ -3,8 +3,10 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // TESObjectCELL, TESForm, TESRegionList: EXE_RTTI
 // TESObjectCELL::cellFlags, TESObjectCELL::extraList, TESObjectCELL::IsInteriorCell, ExtraDataList: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// TESObjectCELL::SetRegionList2bed50, TESObjectCELL::unk20, TESObjectCELL::unk42, ExtraDataList::Function16f540, ExtraDataList::Function16f3f0, ExtraDataList::unk00, ExtraDataList::unk08, ExtraDataList::unk10, TESRegionList::Function2554f0, TESForm::unk08, TESForm::unk10, TESForm::unk18, regionList, current: GUESS(low)
+// TESObjectCELL::SetRegionList2bed50, TESObjectCELL::unk20, TESObjectCELL::unk42, ExtraDataList::Function16f540, ExtraDataList::Function16f3f0, ExtraDataList::unk00, ExtraDataList::unk08, ExtraDataList::unk10, TESRegionList::Function2554f0, regionList, current: GUESS(low)
 #pragma once
+
+#include "../forms/TESForm.h"
 
 #include <cstddef>
 #include <cstdint>
@@ -28,16 +30,6 @@ public:
     void*         unk00;
     void*         unk08;
     std::uint64_t unk10;
-};
-
-class TESForm
-{
-public:
-    virtual ~TESForm();
-
-    std::uint64_t unk08;
-    std::uint64_t unk10;
-    std::uint64_t unk18;
 };
 
 class TESObjectCELL : public TESForm

@@ -1,4 +1,4 @@
-// Source exposure: mixed (community headers; sibling sources; the image's run-time type information; the pinned image listing).
+// Source exposure: mixed (community headers; sibling sources; the image's run-time type information; the pinned image listing; the sources credited in IPackageData.h).
 // Code origin: adapted from the cited sibling bodies and checked against the pinned image listing
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Adapted bodies: BGSProcedureBase::GetParam and the QData accessors, from f4blk_1406e0000_c_f5.cpp:485 (CC0-1.0) and the merged unit skyrim/ai/BGSProcedureFollow_46ee20
@@ -15,6 +15,8 @@
 // BGSNamedPackageData, BGSPackageDataBasicTemplate, BGSPackageDataSaveableTemplate, BGSTypedItem, ParameterArray::parameters, ParameterArray::unk*, ParameterArray::resolved, IProcedure::Slot*, BGSProcedureBase::unk*, BGSProcedureTyped, Base, a_index, a_list, list, data: GUESS(low)
 #pragma once
 
+#include "IPackageData.h"
+
 #include <cstddef>
 #include <cstdint>
 
@@ -22,13 +24,6 @@ class Actor;
 class BGSPackageDataList;
 class BGSVisitProceduresInitActorLocation;
 class TESQuest;
-
-// One piece of a package's data. Partial view: the slots after the destructor are left out.
-class IPackageData
-{
-public:
-    virtual ~IPackageData();  // 00
-};
 
 template <class Base>
 class BGSNamedPackageData : public Base

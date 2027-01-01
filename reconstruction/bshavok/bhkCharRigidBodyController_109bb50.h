@@ -39,7 +39,7 @@
 #include <cstdint>
 #include <intrin.h>
 
-#include "gamebryo/nimain/NiObject.h"
+#include "bhkRefObject.h"
 
 extern const __m128 g_zeroVector_109bb50;          // data at 0x19ba670, four zeros
 extern const __m128 g_conjugateSigns_109bb50;      // data at 0x18ea790, the sign bit in the first three lanes
@@ -307,15 +307,6 @@ class hkpCharacterRigidBody : public hkReferencedObject
 public:
     hkpRigidBody* GetRigidBody() const;                             // callee at 0xb98910
     void          SetAngularVelocity(const hkVector4& a_velocity);  // callee at 0xb997c0
-};
-
-class bhkRefObject : public NiObject
-{
-public:
-    virtual void SetReferencedObject(hkReferencedObject* a_object);  // 25
-    virtual void AdjustRefCount(bool a_increment);                   // 26
-
-    hkReferencedObject* referencedObject;  // 10
 };
 
 // A serializable physics object.

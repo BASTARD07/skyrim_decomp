@@ -8,21 +8,14 @@
 // BGSSoundDescriptorForm, BSISoundDescriptor: EXE_RTTI
 // BSSoundHandle, BSSoundHandle::IsPlaying, BSSoundHandle::Stop, BSSoundHandle::FadeOutAndRelease, BSSoundHandle::Play, BSAudioManager, BSAudioManager::GetSingleton, BSAudioManager::BuildSoundDataFromDescriptor, DEFAULT_OBJECT, kHeartbeatSoundFast, kHeartbeatSoundSlow, TESForm: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); only the parts used here are declared
 // BSSoundHandle::Functioncc9dd0, BSSoundHandle::soundID, BSSoundHandle::assumedSource, BSSoundHandle::state: names from the merged units bsaudio/BSSoundHandle_cc9dd0.h and bsaudio/BSSoundHandle_cc9730.h
-// GetDefaultObject_154440, g_heartbeatSlowRatio_20a86c0, g_heartbeatFastRatio_20a86d8, g_heartbeatFadeTime_20a86f0, g_lastHealthRatio_20b49f0, unk08: GUESS(low); local names
+// GetDefaultObject_154440, g_heartbeatSlowRatio_20a86c0, g_heartbeatFastRatio_20a86d8, g_heartbeatFadeTime_20a86f0, g_lastHealthRatio_20b49f0: GUESS(low); local names
 // g_soundHandle20b4bd0: name from the merged unit skyrim_shared/saveload/BGSLoadGameBuffer_5e9d80.h
 #pragma once
 
+#include "../../skyrim_shared/actors/TESForm_2b67f0.h"
+
 #include <cstddef>
 #include <cstdint>
-
-class TESForm
-{
-public:
-    virtual ~TESForm();  // 00
-
-    std::uint8_t unk08[0x18];  // 08
-};
-static_assert(sizeof(TESForm) == 0x20, "TESForm size");
 
 class BSISoundDescriptor
 {

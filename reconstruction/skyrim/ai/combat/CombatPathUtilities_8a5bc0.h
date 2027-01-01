@@ -14,18 +14,12 @@
 #include <cstddef>
 #include <cstdint>
 
+#include "AITimer.h"
 #include "../../../bscore/BSTSmartPointer_4adbf0.h"
 #include "../../../bscore/CountedReference.h"
 #include "CombatObject_80ea70.h"
 
 class Actor;
-
-struct AITimer
-{
-    float aiTimer;  // 00
-    float timer;    // 04
-};
-static_assert(sizeof(AITimer) == 0x8, "AITimer size");
 
 enum class STATE : std::int32_t;
 
@@ -146,7 +140,7 @@ class CombatCoverSearch : public CombatObject
 {
 };
 
-// Shares a combat object that is counted with NiRefObject's functions. The merged pointer does the copying and leaves the end out.
+// Shares a combat object that is counted with NiRefObject's functions. The destructor releases the held reference.
 template <class T>
 class CombatObjectPointer : public AttachedReference<T>
 {

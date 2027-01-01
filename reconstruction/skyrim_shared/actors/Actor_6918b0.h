@@ -5,23 +5,14 @@
 // ObjectRefHandlePtr: STANDIN GUESS(low); from the shared header
 // AIProcess, AIProcess::GetHeadtrackTarget, Actor::currentProcess: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); currentProcess at 0xF8 as the merged units BGSProcedureEatExecState_4649d0.h and CombatActor.h place it
 // Actor::Function6918b0, Actor::unk00: GUESS(low); no direct caller is known, and 0x32 is the value returned when there is no process
-// TESForm, TESObjectREFR: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); only the members the compared code uses are declared
-// TESForm::unk08: GUESS(low)
+// TESForm, TESObjectREFR: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
 
+#include "TESForm_2b67f0.h"
 #include "../refs/BSPointerHandleSmartPointer.h"
-
-class TESForm
-{
-public:
-    virtual ~TESForm();
-
-    std::uint8_t unk08[0x18];  // 08
-};
-static_assert(sizeof(TESForm) == 0x20, "TESForm size");
 
 class TESObjectREFR : public TESForm, public BSHandleRefObject
 {

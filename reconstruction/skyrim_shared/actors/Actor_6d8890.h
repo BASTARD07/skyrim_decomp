@@ -14,6 +14,7 @@
 #include <cstddef>
 #include <cstdint>
 
+#include "TESForm_2b67f0.h"
 #include "skyrim_shared/refs/BSPointerHandleLookup.h"
 
 class Actor;
@@ -25,16 +26,6 @@ enum class ActorValue : std::int32_t
 {
     kNone = -1
 };
-
-// A form of the game's data. Only its size and its first slot are used here.
-class TESForm
-{
-public:
-    virtual ~TESForm();  // 00
-
-    std::uint8_t unk08[0x18];  // 08
-};
-static_assert(sizeof(TESForm) == 0x20, "TESForm size");
 
 // A spell or another item of magic.
 class MagicItem : public TESForm

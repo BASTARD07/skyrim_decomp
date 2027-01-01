@@ -22,6 +22,8 @@
 #include <cstddef>
 #include <cstdint>
 
+#include "BSNavmeshFlagCosts.h"
+
 #include "bscore/BSTArray_3c39c0.h"
 #include "gamebryo/nimain/NiPoint3_7fe600.h"
 
@@ -97,15 +99,6 @@ struct NavmeshSearchBadNodeFilter
     float                                              fBadNodeCostMultiplier;  // 08
 };
 
-// The cost factors that go with one triangle flag.
-struct BSNavmeshFlagCosts
-{
-    std::uint32_t uiFlag;               // 00
-    float         fHasFlagCost;         // 04
-    float         fDoesntHaveFlagCost;  // 08
-    float         fChangedFlagCost;     // 0C
-};
-
 // The flags a triangle must have or lack, and the cost factors of the others.
 struct BSNavmeshFlagFilters
 {
@@ -158,7 +151,7 @@ struct BSNavmeshSearchFilters : public INavmeshSearchFilterSet
 static_assert(sizeof(BSNavmeshSearchFilters) == 0x1C0, "BSNavmeshSearchFilters size");
 
 // A search over states joined by links. The number is the inline room of its last array. Partial view: its queue, its table of the
-// states already seen and that array stand as unnamed members; the merged skyrim_shared/pathfinding/AStarSearch_4e5920.h has them.
+// states already seen and that array stand as unnamed members.
 template <class State, class Link, int InlineCount>
 class AStarSearch
 {

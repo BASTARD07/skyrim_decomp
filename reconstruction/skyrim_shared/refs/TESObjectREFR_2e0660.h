@@ -37,6 +37,7 @@
 #include <cstddef>
 #include <cstdint>
 
+#include "../actors/ActorValueOwner_675110.h"
 #include "skyrim_shared/refs/BSPointerHandleLookup.h"
 #include "../../bscore/BSReadWriteLock.h"
 
@@ -388,13 +389,6 @@ public:
     std::uint8_t unk08[0x10];  // 08
 };
 static_assert(sizeof(MagicTarget) == 0x18, "MagicTarget size");
-
-// The part of an actor that holds its numbers.
-class ActorValueOwner
-{
-public:
-    virtual ~ActorValueOwner();  // 00
-};
 
 // How an actor is moving, sitting and faring.
 class ActorState

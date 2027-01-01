@@ -11,21 +11,16 @@
 // TransitionState::SetTargetState, targetState, targetRotation, blendTime, stateBody, gap20, gap40, gap58, gap60, gap78, nextState, blendSeconds, refs: GUESS(low)
 // Adapted bodies: none
 // Resembles CharmedBaryon/CommonLibSSE-NG@b93280e include/RE/B/BSTSmartPointer.h:113, for the smart pointer assignment (found by the author's similarity scan after drafting; the body was not opened while drafting; nothing was adapted from it)
+// NiQuaternion: CRASHLOGGER_PDB(59818@2026.10.24); layout through gamebryo/nimain/NiQuaternion_ef8d30.h
 #pragma once
+
+#include "../../gamebryo/nimain/NiQuaternion_ef8d30.h"
 
 #include <cstddef>
 #include <cstdint>
 #include <intrin.h>
 #include "../../bscore/BSIntrusiveRefCounted.h"
 #include "../../gamebryo/nimain/NiPoint3_2dfa60.h"
-
-struct NiQuaternion
-{
-    float w;
-    float x;
-    float y;
-    float z;
-};
 
 class TESCameraState
 {

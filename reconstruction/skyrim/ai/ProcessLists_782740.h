@@ -5,24 +5,16 @@
 // ProcessLists, ProcessLists::globalCrimes, Crime: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // ProcessLists::GetCrimeinGlobalCrimeList, Crime::criminal, Crime::item: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // TESObjectREFR, Actor: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); only the bases are declared
-// TESForm: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); only the size is declared
-// ActorHandlePtr, CrimeListNode, item, next, Crime::unk00, Crime::unk10, ProcessLists::unk00, TESForm::unk08, kCrimeTypeCount, kLastCheckedCrimeType: GUESS(low)
+// TESForm: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the form base occupies 0x20 bytes
+// ActorHandlePtr, CrimeListNode, item, next, Crime::unk00, Crime::unk10, ProcessLists::unk00, kCrimeTypeCount, kLastCheckedCrimeType: GUESS(low)
 // BSPointerHandle, BSPointerHandleManagerInterface, BSPointerHandleSmartPointer, ObjectRefHandle, ObjectRefHandlePtr, BSHandleRefObject: from skyrim_shared/refs/BSPointerHandleSmartPointer.h, labelled there
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
 
+#include "../../skyrim_shared/actors/TESForm_2b67f0.h"
 #include "../../skyrim_shared/refs/BSPointerHandleSmartPointer.h"
-
-class TESForm
-{
-public:
-    virtual ~TESForm();  // 00
-
-    std::uint8_t unk08[0x18];  // 08
-};
-static_assert(sizeof(TESForm) == 0x20, "TESForm size");
 
 class TESObjectREFR : public TESForm, public BSHandleRefObject
 {

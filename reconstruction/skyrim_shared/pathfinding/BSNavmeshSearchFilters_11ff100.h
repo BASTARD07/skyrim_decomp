@@ -19,22 +19,24 @@
 // BSPathingLockData: STANDIN SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); partial view
 // GetEdgeExtraInfo, Function11deea0, IsSameEdge, FindMesh, kNotFound, Allows, HasDoor, a_data, a_inOutCost: GUESS(low)
 // Adapted bodies: BSTArrayBase::size, BSTArray::data, BSScrapArray::data and BSTSmallArray::operator[], run from bscore/BSScrapArray.h, which follows CharmedBaryon/CommonLibSSE-NG@b93280e include/RE/B/BSTArray.h (MIT); BSNavmesh::GetEdgeExtraInfo as in skyrim_shared/pathfinding/BSNavmeshRaycast.h (MIT)
+// NiPoint3, NiPoint3::x, NiPoint3::y, NiPoint3::z: CRASHLOGGER_PDB(59818@2026.10.24)
 #pragma once
 
 #include <cmath>
 #include <cstddef>
 #include <cstdint>
 
+#include "BSNavmeshFlagCosts.h"
+
 #include "../../bscore/BSScrapArray.h"
+#include "../../generated/crashlogger_pdb/types/NiPoint3.h"
+
+static_assert(offsetof(NiPoint3, x) == 0x00, "NiPoint3::x offset");
+static_assert(offsetof(NiPoint3, y) == 0x04, "NiPoint3::y offset");
+static_assert(offsetof(NiPoint3, z) == 0x08, "NiPoint3::z offset");
 
 class BSNavmeshInfo;
 
-struct NiPoint3
-{
-    float x;  // 00
-    float y;  // 04
-    float z;  // 08
-};
 static_assert(sizeof(NiPoint3) == 0xC, "NiPoint3 size");
 
 struct BSNavmeshVertex
@@ -271,15 +273,6 @@ struct NavmeshSearchBadNodeFilter
 
     const BSScrapArray<BSFastNavmeshEdgeHandle>& rBadNodes;               // 00
     float                                        fBadNodeCostMultiplier;  // 08
-};
-
-// What it costs to enter a triangle that has a flag or lacks it.
-struct BSNavmeshFlagCosts
-{
-    std::uint32_t uiFlag;               // 00
-    float         fHasFlagCost;         // 04
-    float         fDoesntHaveFlagCost;  // 08
-    float         fChangedFlagCost;     // 0C
 };
 
 struct BSNavmeshFlagFilters

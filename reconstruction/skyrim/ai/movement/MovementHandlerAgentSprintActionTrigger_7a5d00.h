@@ -29,6 +29,7 @@
 #include <cstddef>
 #include <cstdint>
 
+#include "IPipelineStageInterface.h"
 #include "bscore/BSFixedString.h"
 #include "bsmain/SettingT.h"
 #include "skyrim/ai/BSPointerHandleManagerInterface.h"
@@ -38,7 +39,7 @@
 
 class INISettingCollection;
 
-// A point or direction; the merged point headers lack either the angle or the arithmetic used here.
+// A point or direction for the sprint angle test.
 class NiPoint3
 {
 public:
@@ -189,12 +190,6 @@ public:
 
     BSIntrusiveRefCounted     refCounted;          // 08
     IMovementControllerAgent* pMovementController;  // 10
-};
-
-class IPipelineStageInterface
-{
-public:
-    virtual ~IPipelineStageInterface();  // 00
 };
 
 class IMovementHandlerAgent : public IPipelineStageInterface

@@ -1,7 +1,7 @@
 // Source exposure: mixed (community declarations; the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing; names as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// TESForm, TESObjectREFR, BSHandleRefObject: EXE_RTTI; only the bases and members used here are declared
+// TESForm, TESObjectREFR, BSHandleRefObject: EXE_RTTI; partial views
 // OBJ_REFR: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through skyrim_shared/refs/OBJ_REFR_2e1810.h
 // TESForm::formType, TESBoundObject, OBJ_REFR::objectReference, TESObjectREFR::data, TESObjectREFR::extraList, TESObjectREFR::GetContainer, TESContainer, ExtraDataList, ObjectRefHandle: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // TESObjectREFR::SetSpawnContainerHandle, ExtraDataList::Function169f70: GUESS(low); 0x43 is the extra data type that CommonLibSSE-NG calls kSpawnContainer
@@ -20,28 +20,14 @@
 #include <cstddef>
 #include <cstdint>
 
+#include "../actors/TESForm_2b67f0.h"
 #include "BSPointerHandleLookup.h"
 #include "OBJ_REFR_2e1810.h"
 
 class TESContainer;
 class TESObjectREFR;
 
-class TESForm
-{
-public:
-    virtual ~TESForm();  // 00
-
-    void* sourceFiles;  // 08
-    std::uint32_t formFlags;  // 10
-    std::uint32_t formID;  // 14
-    std::uint16_t inGameFormFlags;  // 18
-    std::uint8_t formType;     // 1A
-    std::uint8_t unk1B;  // 1B
-    std::uint32_t unk1C;  // 1C
-};
 static_assert(offsetof(TESForm, formType) == 0x1A, "TESForm::formType offset");
-static_assert(sizeof(TESForm) == 0x20, "TESForm size");
-
 class TESBoundObject : public TESForm
 {
 };

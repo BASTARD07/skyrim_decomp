@@ -1,8 +1,8 @@
 // Source exposure: mixed (the pinned image listing and its run-time type information; through the included headers, community headers and sibling symbol-file names).
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// NextLinkedReference, GetReferenceHandle, CreateRefHandle17e640, g_emptyHandle219e55c, g_currentTime324430c, a_reference, a_out, unk00, unk70, unk78, reference, timer, held, linked, found, handle, isFollowing, unk08, unk30: GUESS(low)
-// TESForm, TESObjectREFR, TESObjectREFR::extraList, ExtraDataList, ExtraDataList::GetLinkedRef, a_keyword, BGSKeyword, ObjectRefHandle: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); only what the compared code uses
+// NextLinkedReference, GetReferenceHandle, CreateRefHandle17e640, g_emptyHandle219e55c, g_currentTime324430c, a_reference, a_out, unk00, unk70, unk78, reference, timer, held, linked, found, handle, isFollowing, unk30: GUESS(low)
+// TESForm, TESObjectREFR, TESObjectREFR::extraList, ExtraDataList, ExtraDataList::GetLinkedRef, a_keyword, BGSKeyword, ObjectRefHandle: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views
 // BGSProcedureSandboxExecState: EXE_RTTI
 // BSPointerHandleSmartPointer, HandleManager17ebe0, BSPointerHandle, BSHandleRefObject: from the included header, labelled there
 #pragma once
@@ -10,16 +10,8 @@
 #include <cstddef>
 #include <cstdint>
 
+#include "../../skyrim_shared/actors/TESForm_2b67f0.h"
 #include "../../skyrim_shared/refs/BSPointerHandleLookup.h"
-
-class TESForm
-{
-public:
-    virtual ~TESForm();  // 00
-
-    std::uint8_t unk08[0x18];  // 08
-};
-static_assert(sizeof(TESForm) == 0x20, "TESForm size");
 
 class BGSKeyword;
 class TESObjectREFR;

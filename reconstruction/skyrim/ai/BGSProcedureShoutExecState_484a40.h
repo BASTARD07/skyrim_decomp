@@ -5,26 +5,18 @@
 // ObjectRefHandlePtr: STANDIN GUESS(low); the name the shared header skyrim_shared/refs/BSPointerHandleSmartPointer.h gives this pointer
 // BSPointerHandleManagerInterface, BSPointerHandleSmartPointer, NiPointer, BSPointerHandle, BSHandleRefObject: from skyrim_shared/refs/BSPointerHandleLookup.h, labelled there
 // BGSProcedureShoutExecState, IProcedureTreeExecState, BSTEventSink: EXE_RTTI; the spell cast sink is the base at 0x8 and the compared function is its slot 1
-// BSTEventSink::ProcessEvent, a_event, a_eventSource, BSTEventSource, BSEventNotifyControl, BSEventNotifyControl::kContinue, TESSpellCastEvent, TESSpellCastEvent::object, TESSpellCastEvent::spell, TESForm, TESObjectREFR, SpellItem: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); only the members the compared code uses are declared
+// BSTEventSink::ProcessEvent, a_event, a_eventSource, BSTEventSource, BSEventNotifyControl, BSEventNotifyControl::kContinue, TESSpellCastEvent, TESSpellCastEvent::object, TESSpellCastEvent::spell, TESForm, TESObjectREFR, SpellItem: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views
 // TESShout::IsSpellItem, a_spell: CRASHLOGGER_PDB(59818@2026.10.24); the name the merged unit skyrim_shared/dialogue/TESShout_387ff0.h uses
 // TESShout: STANDIN GUESS(low); the owner the merged unit skyrim_shared/dialogue/TESShout_387ff0.h gives that function
 // LookupFormByID, a_formID: GUESS(low); the name the merged TESForm units give the helper at 0x1e5860
-// BGSProcedureShoutExecState::unk10, BGSProcedureShoutExecState::state, BGSProcedureShoutExecState::unk18, BGSProcedureShoutExecState::shout, BGSProcedureShoutExecState::unk30, BGSProcedureShoutExecState::casterHandle, kStateWaitingForShout, kStateShoutReady, kStateShouted, TESForm::unk08: GUESS(low); the state field and its values have the shape of the merged BGSProcedureUseMagicExecState_490620.h
+// BGSProcedureShoutExecState::unk10, BGSProcedureShoutExecState::state, BGSProcedureShoutExecState::unk18, BGSProcedureShoutExecState::shout, BGSProcedureShoutExecState::unk30, BGSProcedureShoutExecState::casterHandle, kStateWaitingForShout, kStateShoutReady, kStateShouted: GUESS(low); the state field and its values have the shape of the merged BGSProcedureUseMagicExecState_490620.h
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
 
+#include "../../skyrim_shared/actors/TESForm_2b67f0.h"
 #include "../../skyrim_shared/refs/BSPointerHandleLookup.h"
-
-class TESForm
-{
-public:
-    virtual ~TESForm();
-
-    std::uint8_t unk08[0x18];  // 08
-};
-static_assert(sizeof(TESForm) == 0x20, "TESForm size");
 
 class TESObjectREFR : public TESForm, public BSHandleRefObject
 {

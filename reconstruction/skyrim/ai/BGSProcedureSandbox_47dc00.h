@@ -1,4 +1,4 @@
-// Source exposure: mixed (the pinned image listing; the Fallout 4 sibling (f4_decomp); CrashLogger PDB names).
+// Source exposure: mixed (the pinned image listing; the Fallout 4 sibling (f4_decomp); CrashLogger PDB names; the sources credited in IPackageData.h).
 // Code origin: the checks and their order follow the opened Fallout 4 sibling body; the rest original, from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1406f0000_3_f2.cpp:491 BGSProcedureSandbox::Process (CC0-1.0)
@@ -6,22 +6,18 @@
 // Adapted bodies: BGSProcedureSandbox::Func12_14041BFE0 from momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1406f0000_3_f2.cpp:491 (CC0-1.0). BGSPackageDataBool::GetValue is a resemblance the origin check reports; that upstream file was not opened while drafting and nothing was adapted from it.
 // BGSProcedureSandbox, BGSProcedureSandbox::Func12_14041BFE0, BGSProcedureSandboxExecState, BGSProcedureSandboxExecState::Process: CRASHLOGGER_PDB(59818@2026.10.24)
 // BGSProcessParams, BGSProcessParams::pPackage, PackageFlagsHolder, PackageFlagsHolder::usFlags, IsValid: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
-// BGSProcessParams::pDataList, BGSProcessParams::GetDataList, pLocation, a_context, BGSPackageDataBool, BGSPackageDataBool::GetValue, BGSPackageDataBool::flags08, IPackageData, BGSPackageDataList, unk09, unk00, Slot01, Slot02, Slot03, Slot04, Slot05, Slot06, Slot07, Slot08, Slot09, Slot10, Slot11, Slot12, Slot13, Slot14, Slot15, Slot16, Slot17: GUESS(low)
+// BGSProcessParams::pDataList, BGSProcessParams::GetDataList, pLocation, a_context, BGSPackageDataBool, BGSPackageDataBool::GetValue, BGSPackageDataBool::flags08, BGSPackageDataList, unk09, unk00, Slot01, Slot02, Slot03, Slot04, Slot05, Slot06, Slot07, Slot08, Slot09, Slot10, Slot11, Slot12, Slot13, Slot14, Slot15, Slot16, Slot17: GUESS(low)
+// IPackageData: EXE_RTTI; as in skyrim/ai/IPackageData.h
 #pragma once
 
 #include <cstdint>
 #include <cstddef>
 
+#include "IPackageData.h"
 #include "BGSProcedureBase.h"
 
 class BGSPackageDataList;
 class BGSProcessContext;
-
-class IPackageData
-{
-public:
-    virtual ~IPackageData();
-};
 
 class BGSPackageDataBool : public IPackageData
 {

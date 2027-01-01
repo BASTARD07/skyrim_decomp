@@ -44,6 +44,7 @@
 #include <cstddef>
 #include <cstdint>
 
+#include "../../../skyrim_shared/actors/ActorValueOwner_675110.h"
 #include "bscore/BSReadWriteLock.h"
 #include "bsmain/SettingT.h"
 #include "skyrim/ai/BSPointerHandleManagerInterface.h"
@@ -119,12 +120,6 @@ public:
     virtual ~MagicTarget();
 
     std::uint8_t unk08[0x10];  // 08
-};
-
-class ActorValueOwner
-{
-public:
-    virtual ~ActorValueOwner();
 };
 
 class ActorState

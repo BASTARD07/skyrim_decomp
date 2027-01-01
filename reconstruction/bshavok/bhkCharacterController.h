@@ -24,7 +24,7 @@
 
 #include <intrin.h>
 
-#include "gamebryo/nimain/NiObject.h"
+#include "bhkRefObject.h"
 
 class bhkWorld;
 class hkpWorld;
@@ -83,16 +83,6 @@ public:
     std::uint8_t unk438[0x8];    // 438
 };
 static_assert(offsetof(ahkpWorld, userData) == 0x430, "userData offset");
-
-class bhkRefObject : public NiObject
-{
-public:
-    virtual void SetReferencedObject(hkReferencedObject* a_object);  // 25
-    virtual void AdjustRefCount(bool a_increment);                   // 26
-
-    hkReferencedObject* referencedObject;  // 10
-};
-static_assert(offsetof(bhkRefObject, referencedObject) == 0x10, "referencedObject offset");
 
 class bhkSerializable : public bhkRefObject
 {

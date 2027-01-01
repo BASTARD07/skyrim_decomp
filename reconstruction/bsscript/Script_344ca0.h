@@ -12,6 +12,11 @@
 // GameFunctions::PayCrimeGold: CRASHLOGGER_PDB(59818@2026.10.24); CrashLogger name without its old-build address suffix
 // GameFunctions::SetFavorState: CRASHLOGGER_PDB(59818@2026.10.24); CrashLogger name without its old-build address suffix
 // GameFunctions::Sin, GameFunctions::Cos: GUESS(low); named after the functions they compute, like the neighbour GameFunctions::Tan in bsscript/GameFunctions_36a9f0.h
+// GameFunctions::ResurrectActor: CRASHLOGGER_PDB(59818@2026.10.24); CrashLogger name without its old-build address suffix
+// GameFunctions::CastImmediateOnSelf: CRASHLOGGER_PDB(59818@2026.10.24); CrashLogger name without its old-build address suffix
+// GameFunctions::GetTalkedToPCParam: CRASHLOGGER_PDB(59818@2026.10.24); CrashLogger name without its old-build address suffix
+// GameFunctions::PlayMagicShaderVisuals: CRASHLOGGER_PDB(59818@2026.10.24); CrashLogger name without its old-build address suffix
+// GameFunctions::PlayMagicEffectVisuals: CRASHLOGGER_PDB(59818@2026.10.24); CrashLogger name without its old-build address suffix
 #pragma once
 
 #include <cstdint>
@@ -53,4 +58,19 @@ public:
     static bool Cos(const SCRIPT_PARAMETER* a_paramInfo, ScriptData* a_scriptData, TESObjectREFR* a_thisObj,
                     TESObjectREFR* a_containingObj, Script* a_scriptObj, ScriptLocals* a_locals, double& a_result,
                     std::uint32_t& a_opcodeOffsetPtr);
+    static bool ResurrectActor(const SCRIPT_PARAMETER* a_paramInfo, ScriptData* a_scriptData, TESObjectREFR* a_thisObj,
+                               TESObjectREFR* a_containingObj, Script* a_scriptObj, ScriptLocals* a_locals, double&,
+                               std::uint32_t& a_opcodeOffsetPtr);
+    static bool CastImmediateOnSelf(const SCRIPT_PARAMETER* a_paramInfo, ScriptData* a_scriptData, TESObjectREFR* a_thisObj,
+                                    TESObjectREFR* a_containingObj, Script* a_scriptObj, ScriptLocals* a_locals, double&,
+                                    std::uint32_t& a_opcodeOffsetPtr);
+    static bool GetTalkedToPCParam(const SCRIPT_PARAMETER* a_paramInfo, ScriptData* a_scriptData, TESObjectREFR* a_thisObj,
+                                   TESObjectREFR* a_containingObj, Script* a_scriptObj, ScriptLocals* a_locals,
+                                   double& a_result, std::uint32_t& a_opcodeOffsetPtr);
+    static bool PlayMagicShaderVisuals(const SCRIPT_PARAMETER* a_paramInfo, ScriptData* a_scriptData, TESObjectREFR* a_thisObj,
+                                       TESObjectREFR* a_containingObj, Script* a_scriptObj, ScriptLocals* a_locals, double&,
+                                       std::uint32_t& a_opcodeOffsetPtr);
+    static bool PlayMagicEffectVisuals(const SCRIPT_PARAMETER* a_paramInfo, ScriptData* a_scriptData, TESObjectREFR* a_thisObj,
+                                       TESObjectREFR* a_containingObj, Script* a_scriptObj, ScriptLocals* a_locals, double&,
+                                       std::uint32_t& a_opcodeOffsetPtr);
 };

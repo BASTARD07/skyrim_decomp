@@ -16,6 +16,9 @@
 #include <cstddef>
 #include <cstdint>
 
+#include "ActorValueOwner_675110.h"
+#include "IPostAnimationChannelUpdateFunctor_73c5c0.h"
+#include "MagicTarget_73c5c0.h"
 #include "bscore/BSReadWriteLock.h"
 #include "skyrim/ai/BSPointerHandleManagerInterface.h"
 #include "skyrim_shared/forms/TESForm_3f2180.h"
@@ -23,7 +26,6 @@
 
 class TESObjectCELL;
 class PackageLocation;
-struct SpellDispelData;
 struct BSAnimationGraphEvent;
 class BSTransformDeltaEvent;
 class bhkCharacterMoveFinishEvent;
@@ -103,12 +105,6 @@ public:
     virtual ~IAnimationGraphManagerHolder();
 };
 
-class IPostAnimationChannelUpdateFunctor
-{
-public:
-    virtual ~IPostAnimationChannelUpdateFunctor();
-};
-
 template <class Event>
 class BSTEventSink
 {
@@ -145,21 +141,6 @@ public:
     std::uint32_t  unk9C;         // 9C
 };
 static_assert(sizeof(TESObjectREFR) == 0xA0, "TESObjectREFR size");
-
-class MagicTarget
-{
-public:
-    virtual ~MagicTarget();
-
-    SpellDispelData* postUpdateDispelList;  // 08
-    std::uint8_t     flags;                 // 10
-};
-
-class ActorValueOwner
-{
-public:
-    virtual ~ActorValueOwner();
-};
 
 class IMovementState
 {

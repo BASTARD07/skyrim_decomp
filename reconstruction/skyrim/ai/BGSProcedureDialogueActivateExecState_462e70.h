@@ -11,8 +11,8 @@
 // BSHandleRefObject: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through skyrim_shared/refs/BSHandleRefObject.h
 // BSPointerHandle, BSHandleRefObject::IncRefCount, BSHandleRefObject::DecRefCount, NiPointer: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // BSPointerHandle::bits, NiPointer::operator T*, NiPointer::pObject, BGSAIWorldLocationRefRadius::Allocate, BGSProcedureDialogueActivateExecState::Init: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
-// TESForm, TESObjectREFR, Actor: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN; only what the compared code uses is declared
-// TESForm::unk08, BGSProcedureDialogueActivateExecState::unk28: GUESS(low); placeholders, purpose unknown
+// TESForm, TESObjectREFR, Actor: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN; partial views
+// BGSProcedureDialogueActivateExecState::unk28: GUESS(low); placeholders, purpose unknown
 // HandleManager18ff80, ActorPointer18ff80: GUESS(low); the number is an address
 // HandleManager18ff80::GetSmartPointer: GUESS(low)
 // IAIWorldLocation: CRASHLOGGER_PDB(59818@2026.10.24) STANDIN; only what the compared code uses is declared
@@ -27,6 +27,7 @@
 #include <cstddef>
 #include <cstdint>
 
+#include "../../skyrim_shared/actors/TESForm_2b67f0.h"
 #include "../../bscore/AutoMemContext.h"
 #include "../../skyrim_shared/refs/BSHandleRefObject.h"
 
@@ -35,14 +36,6 @@ class BSPointerHandle
 {
 public:
     std::uint32_t bits;  // 00
-};
-
-class TESForm
-{
-public:
-    virtual ~TESForm();  // 00
-
-    std::uint8_t unk08[0x18];  // 08
 };
 
 class TESObjectREFR : public TESForm, public BSHandleRefObject

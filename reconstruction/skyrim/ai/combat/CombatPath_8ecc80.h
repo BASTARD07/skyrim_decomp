@@ -18,6 +18,7 @@
 #include <cstddef>
 #include <cstdint>
 
+#include "AITimer.h"
 #include "../../../bscore/MemoryManager.h"
 #include "../../../skyrim_shared/refs/BSPointerHandle_4792c0.h"
 
@@ -44,13 +45,6 @@ enum class STATE : std::int32_t
     kStopped = 4,
     kUnreachable = 5
 };
-
-struct AITimer
-{
-    float aiTimer;  // 00
-    float timer;    // 04
-};
-static_assert(sizeof(AITimer) == 0x8, "AITimer size");
 
 // The way of an actor in combat. Its table has thirteen slots; the last eight are pure there.
 class CombatPath : public CombatObject

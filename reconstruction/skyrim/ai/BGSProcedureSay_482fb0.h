@@ -1,16 +1,18 @@
-// Source exposure: mixed (names and declarations from the sibling momusdigital/f4_decomp@ac7151ed; community headers; names in merged units of this repository; the pinned image listing).
+// Source exposure: mixed (names and declarations from the sibling momusdigital/f4_decomp@ac7151ed; community headers; names in merged units of this repository; the pinned image listing; the sources credited in IPackageData.h).
 // Code origin: adapted from the sibling momusdigital/f4_decomp@ac7151ed; the adapted bodies are named in the .cpp.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // BGSProcedureSay, BGSProcedureSay::Process, BGSPackageDataTopic: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // TESTopicInfo, TESTopicInfo::parentTopic: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// IPackageData, IAIWorldLocationHandle, IPackageDataAIWorldLocationHandle, IAITarget, IAITarget::GetRefOrContainer, IAITarget::GetIterInterface, AITargetContext, rUser, pQuest, BGSPackageDataBool, BGSPackageDataBool::GetValue, ParameterArray, ParameterArray::GetParam, ParametersA, bPointerMode, BGSProcessContext, BGSProcessContext::SetNodeSucceeded, BGSProcessContext::SetNodeFailed, BGSProcessParams, pActor, pDataList, BGSPackageDataList, TESQuest, rParams, rExecState, IProcedure, BGSProcedureBase, Unk01, Unk02, Unk03, Unk04, Unk05, Unk06, Unk07, Unk08, Unk09, Unk0A, Unk0B: GUESS(low); names as in the merged units for these addresses and classes
+// IAIWorldLocationHandle, IPackageDataAIWorldLocationHandle, IAITarget, IAITarget::GetRefOrContainer, IAITarget::GetIterInterface, AITargetContext, rUser, pQuest, BGSPackageDataBool, BGSPackageDataBool::GetValue, ParameterArray, ParameterArray::GetParam, ParametersA, bPointerMode, BGSProcessContext, BGSProcessContext::SetNodeSucceeded, BGSProcessContext::SetNodeFailed, BGSProcessParams, pActor, pDataList, BGSPackageDataList, TESQuest, rParams, rExecState, IProcedure, BGSProcedureBase, Unk01, Unk02, Unk03, Unk04, Unk05, Unk06, Unk07, Unk08, Unk09, Unk0A, Unk0B: GUESS(low); names as in the merged units for these addresses and classes
 // BGSPackageDataTopic::Function454530, ParameterArray::GetParamAs, ObjectListIterInterface, BGSProcedureSayExecState, BGSProcedureSayExecState::started, parameters, BoolParam, a_context, a_index, a_list, a_speaker, a_target, a_dispositionFailure, a_default, a_user, a_quest, flags, unk<offset>, Slot<number>: GUESS(low); names chosen here
 // IProcedureTreeExecState: from skyrim/ai/IProcedureTreeExecState.h, labelled there
 // TESForm, TESObjectREFR, Actor, ActorProcess, TESTopic, DialogueItem, GetStoredHandle, RunAtOnce, CanGreet, Function6f3e70: from skyrim_shared/refs/TESObjectREFR_2e0660.h, labelled there
+// IPackageData: EXE_RTTI; as in skyrim/ai/IPackageData.h
 #pragma once
 
 #include <cstdint>
 
+#include "IPackageData.h"
 #include "skyrim/ai/IProcedureTreeExecState.h"
 #include "skyrim_shared/refs/TESObjectREFR_2e0660.h"
 
@@ -23,13 +25,6 @@ public:
 
 class BGSPackageDataList;
 class TESQuest;
-
-// The value of one parameter of a package's procedure.
-class IPackageData
-{
-public:
-    virtual ~IPackageData();  // 00
-};
 
 class BGSPackageDataBool : public IPackageData
 {

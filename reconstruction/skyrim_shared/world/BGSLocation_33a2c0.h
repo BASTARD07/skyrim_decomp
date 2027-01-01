@@ -1,8 +1,8 @@
-// Source exposure: mixed
+// Source exposure: mixed (community declarations, pinned image analysis, sibling and CrashLogger names through skyrim_shared/forms/TESForm.h).
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// Origin: reduced copy of the declarations needed from reconstruction/forms/BGSLocation.h, source file SHA-256 ca6d12b9583c3b8c9c2a986de4daf467be7803e524e976275f872b5528e373f5, with the member layouts of the base classes and of BGSLocation restored from the community headers; only methods this unit does not call are left out.
+// Code origin: project declarations from the draft reconstruction/forms/BGSLocation.h at SHA-256 ca6d12b9583c3b8c9c2a986de4daf467be7803e524e976275f872b5528e373f5, with shared TESForm declarations.
 // BaseFormComponent, BaseFormComponent::InitializeDataComponent, ::ClearDataComponent, ::CopyComponent: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// TESForm, TESForm::sourceFiles, ::formFlags, ::formID, ::inGameFormFlags, ::formType, ::pad1B, ::pad1C: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the TESForm slots 04 and up are not declared, this unit calls none
+// TESForm, TESForm::sourceFiles, ::formFlags, ::formID, ::inGameFormFlags, ::formType, ::pad1B, ::pad1C: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through skyrim_shared/forms/TESForm.h
 // TESFileContainer, TESFileContainer::array, TESFileArray, TESFileArray::data, ::size: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); layout read as in the shared TESForm header
 // TESFile: STANDIN COMMUNITY(meh321/AddressLibraryDatabase@0379cb6, permission); opaque, only used by pointer
 // TESFullName, TESFullName::GetFullNameLength, ::GetFullName, ::fullName: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
@@ -10,7 +10,7 @@
 // BGSKeywordForm, BGSKeywordForm::HasKeyword, ::GetDefaultKeyword, ::keywords, ::numKeywords, ::pad14: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // BGSKeyword, BGSMusicType, TESFaction, Actor, BGSLocationRefType, QueuedPromoteLocationReferencesTask: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); opaque, only used by pointer
 // BSTArray::pad0C, BSTArray::pad14: GUESS(low); alignment padding after the 32-bit capacity and size
-// BSTArray, BSTArray::data, ::capacity, ::size: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); layout (data, capacity, size) read from the shared quest header, NG wraps it in an allocator
+// BSTArray, BSTArray::data, ::capacity, ::size: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); data, capacity and size with the allocator fields in place
 // UnloadedRefData, UnloadedRefData::CellKey, SpecialRefData, UniqueNPCData, OverrideData: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); OverrideData is opaque, only a pointer to it is a member
 // BGSLocation, BGSLocation::KEYWORD_DATA, ::parentLoc, ::unreportedCrimeFaction, ::musicType, ::worldLocMarker, ::worldLocRadius, ::horseLocMarker, ::pad6C, ::specialRefs, ::uniqueNPCs, ::overrideData, ::promoteRefsTask, ::promotedRefs, ::loadedCount, ::fileOffset, ::keywordData, ::lastChecked, ::cleared, ::everCleared, ::padEE: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // BGSLocation::promoteRefsTask: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) OBSERVED; NG declares NiPointer, a raw pointer here
@@ -19,53 +19,19 @@
 // BGSLocation::Function29a6f0: GUESS(low); name and signature from skyrim_shared/conditions/ConditionFunctions_33ad90.h
 #pragma once
 
+#include "../forms/TESForm.h"
+
 #include <cstddef>
 #include <cstdint>
 
 class BGSKeyword;
 class BGSMusicType;
 class TESFaction;
-class Actor;
 class BGSLocationRefType;
 class QueuedPromoteLocationReferencesTask;
 class BGSLocation;
-class TESFile;
 class OverrideData;
 
-class BaseFormComponent {
-public:
-    virtual ~BaseFormComponent();                          // 00
-    virtual void InitializeDataComponent() = 0;            // 01
-    virtual void ClearDataComponent() = 0;                 // 02
-    virtual void CopyComponent(BaseFormComponent* a_rhs);  // 03
-};
-
-struct TESFileArray {
-    TESFile**     data;  // 00
-    std::uint32_t size;  // 08
-};
-
-class TESFileContainer {
-public:
-    TESFileArray* array;  // 00
-};
-
-class TESForm : public BaseFormComponent {
-public:
-    ~TESForm() override;                                    // 00
-    void InitializeDataComponent() override;                // 01
-    void ClearDataComponent() override;                     // 02
-    void CopyComponent(BaseFormComponent* a_rhs) override;  // 03
-
-    // members
-    TESFileContainer sourceFiles;      // 08
-    std::uint32_t    formFlags;        // 10
-    std::uint32_t    formID;           // 14
-    std::uint16_t    inGameFormFlags;  // 18
-    std::uint8_t     formType;         // 1A
-    std::uint8_t     pad1B;            // 1B
-    std::uint32_t    pad1C;            // 1C
-};
 static_assert(sizeof(TESForm) == 0x20, "layout");
 
 class BSFixedString {

@@ -5,23 +5,14 @@
 // VM: STANDIN GUESS(low); the script machine, under the short name other papyrus units here use
 // Actor::unk30, ActorRefLock, a_vm, a_stackId, a_self: GUESS(low)
 // Actor, ActorHandle: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); only the bases and offset 0x100 are declared
-// TESForm, TESObjectREFR: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); only the bases are declared
-// TESForm::unk08: GUESS(low)
+// TESForm, TESObjectREFR: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
 
+#include "TESForm_2b67f0.h"
 #include "../refs/BSPointerHandleLock.h"
-
-class TESForm
-{
-public:
-    virtual ~TESForm();  // 00
-
-    std::uint8_t unk08[0x18];  // 08
-};
-static_assert(sizeof(TESForm) == 0x20, "TESForm size");
 
 class TESObjectREFR : public TESForm, public BSHandleRefObject
 {

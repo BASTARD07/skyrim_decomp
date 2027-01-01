@@ -22,7 +22,7 @@
 // PackageEventAction::type: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 #pragma once
 
-#include "../../skyrim_shared/refs/BSPointerHandleLookup.h"
+#include "../../skyrim_shared/refs/HandleManager18ff80.h"
 
 #include <cstddef>
 #include <cstdint>
@@ -206,20 +206,6 @@ public:
 
 class Actor : public TESObjectREFR
 {
-};
-
-// The image looks some actor handles up through 0x18ff80, another copy of the lookup.
-template <class T>
-class HandleManager18ff80
-{
-public:
-    using value_type = T;
-
-    // noinline: own body at 0x18ff80; the image calls it out of line from this function
-    __declspec(noinline) static bool GetSmartPointer(const BSPointerHandle<T>& a_handle, NiPointer<T>& a_out)
-    {
-        return BSPointerHandleLookup::Lookup(a_handle, a_out);
-    }
 };
 
 using ReferencePointer = BSPointerHandleSmartPointer<BSPointerHandleManagerInterface<TESObjectREFR>>;

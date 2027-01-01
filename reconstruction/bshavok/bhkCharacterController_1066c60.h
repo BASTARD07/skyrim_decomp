@@ -1,5 +1,5 @@
 // Source exposure: mixed (pinned image listing, CrashLogger PDB names, CommonLibSSE-NG declarations, merged project units, sibling names and symbol data via BSTScatterTable.h and data/symbol-names.json, FNV sibling momusdigital/fnv_decomp@2b07cb3e src/fallout_shared/tesobjectcell.cpp:448 read to check the bhkEntity::Getbhk accessor name, Fallout 4 sibling momusdigital/f4_decomp@ac7151ed ProcessHurtfulBody read after drafting to compare structure with nothing adapted from it, and origin reports for powerof3/CommonLibSSE@654e55f, CommonLibSSE-NG, momusdigital/fnv_decomp@2b07cb3e, momusdigital/f3_decomp@f5bac1b5 and momusdigital/f4_decomp@ac7151ed without opening the origin-report-flagged helper files).
-// Code origin: original reconstruction from the pinned image listing using the shared bscore/BSTScatterTable.h template and names labelled in the header.
+// Code origin: reconstructed from the pinned image listing with bscore/BSTScatterTable.h and the two adapted helpers credited below.
 // Adapted bodies: GetReal and ToNiPoint3 in the header follow bshavok/bhkCharRigidBodyController_1099c20.h.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_008e0000_o2.cpp:22380 resembles NiPoint3::operator= (found by the origin check; not opened while drafting; nothing was adapted from it; CC0-1.0)
@@ -49,12 +49,9 @@
 #include <cstdint>
 #include <intrin.h>
 
+#include "hkVector4_1081450.h"
 #include "../bscore/BSTScatterTable.h"
 
-struct hkVector4
-{
-    __m128 quad;  // 00
-};
 static_assert(sizeof(hkVector4) == 0x10, "hkVector4 size");
 
 struct NiPoint3

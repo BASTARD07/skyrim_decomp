@@ -1,5 +1,5 @@
 // Source exposure: mixed (pinned image listing and RTTI; sibling sources; CrashLogger PDB; community declarations; the merged headers named below).
-// Code origin: adapted from the cited sibling body, corrected to the pinned image listing; declarations as in the merged BSPathing_11ba150.h and BSNavmeshSearchMaxCostFilters_4f0960.h; only AvoidNodesPointer is declared differently, with Release as a function of its own
+// Code origin: adapted from the cited sibling body, corrected to the pinned image listing; declarations as in the merged BSPathing_11ba150.h and BSNavmeshSearchMaxCostFilters_4f0960.h; AvoidNodesPointer has a separate Release method
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Adapted bodies: BSPathBuilder::RunNavMeshSearch, from src/f4staging/f4blk_142520000_7_f4.cpp:269 of the cited sibling (CC0-1.0); OwningSmallArray::~OwningSmallArray and PlainSmallArray::~PlainSmallArray, from the merged BSPathing_11ba150.h, which follow BSTArray::clear of CharmedBaryon/CommonLibSSE-NG@b93280e (MIT)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_142520000_7_f4.cpp:269
@@ -27,6 +27,8 @@
 
 #include <cstddef>
 #include <cstdint>
+
+#include "BSNavmeshFlagCosts.h"
 
 #include "bscore/BSScrapArray.h"
 #include "gamebryo/nimain/NiPoint3_2dfa60.h"
@@ -198,14 +200,6 @@ struct NavmeshSearchBadNodeFilter
 {
     const BSScrapArray<BSFastNavmeshEdgeHandle>& rBadNodes;               // 00
     float                                        fBadNodeCostMultiplier;  // 08
-};
-
-struct BSNavmeshFlagCosts
-{
-    std::uint32_t uiFlag;               // 00
-    float         fHasFlagCost;         // 04
-    float         fDoesntHaveFlagCost;  // 08
-    float         fChangedFlagCost;     // 0C
 };
 
 struct BSNavmeshFlagFilters

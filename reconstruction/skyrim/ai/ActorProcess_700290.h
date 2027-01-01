@@ -1,7 +1,7 @@
 // Source exposure: mixed (the pinned image listing; the image's run-time type information; CrashLogger PDB names; community declarations; sibling names, through merged units of this project).
 // Code origin: original reconstruction from the pinned image listing; names as labelled below.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// SPDX-License-Identifier: GPL-3.0-or-later (powerof3/CommonLibSSE declarations through BSPathingLocation.h; full text: licenses/CommonLibSSE-GPL-3.0.txt)
+// SPDX-License-Identifier: GPL-3.0-or-later (powerof3/CommonLibSSE declarations through skyrim_shared/pathfinding/BSPathingLocation.h; full text: licenses/CommonLibSSE-GPL-3.0.txt)
 // Adapted bodies: none
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_1406cf600.cpp:50 resembles PathingLockData::operatornew (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_1406cf600.cpp:166 resembles BSActorPathingMessageQueue::operatornew (not opened while drafting; nothing was adapted from it; CC0-1.0)
@@ -27,6 +27,7 @@
 #include <cstddef>
 #include <cstdint>
 
+#include "../../skyrim_shared/actors/TESForm_2b67f0.h"
 #include "skyrim_shared/pathfinding/BSPathingLocation.h"
 #include "skyrim_shared/pathfinding/CountedArray_11d5690.h"
 #include "skyrim_shared/refs/BSPointerHandleLookup.h"
@@ -132,22 +133,6 @@ public:
 };
 
 extern Pathing* g_pathing31df208;  // rva: 0x31df208
-
-// A form of the game's data; the slots after the destructor are left out.
-class TESForm
-{
-public:
-    virtual ~TESForm();  // 00
-
-    void*         sourceFiles;      // 08
-    std::uint32_t formFlags;        // 10
-    std::uint32_t formID;           // 14
-    std::uint16_t inGameFormFlags;  // 18
-    std::uint8_t  formType;         // 1A
-    std::uint8_t  unk1B;            // 1B
-    std::uint32_t unk1C;            // 1C
-};
-static_assert(sizeof(TESForm) == 0x20, "TESForm size");
 
 // A part of the world that is loaded as one piece.
 class TESObjectCELL : public TESForm

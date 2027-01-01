@@ -24,6 +24,7 @@
 // TESForm: from skyrim_shared/forms/TESForm_2e1810.h; BSHandleRefObject: from skyrim_shared/refs/BSHandleRefObject.h; SettingT, GameSettingCollection: from bsmain/Setting_86b5d0.h; labelled there
 #pragma once
 
+#include "MagicTarget_73c5c0.h"
 #include "IPostAnimationChannelUpdateFunctor_73c5c0.h"
 #include "../../gamebryo/nimain/NiPoint3_fe54f0.h"
 #include <cstddef>
@@ -40,7 +41,6 @@ class BSTransformDeltaEvent;
 class TESObjectCELL;
 class bhkCharacterMoveFinishEvent;
 struct LOADED_REF_DATA;
-struct SpellDispelData;
 
 // The emotion of a dialogue response.
 enum class EmotionType : std::int32_t
@@ -231,17 +231,6 @@ static_assert(offsetof(TESObjectREFR, data) == 0x40, "TESObjectREFR::data offset
 static_assert(offsetof(TESObjectREFR, extraList) == 0x70, "TESObjectREFR::extraList offset");
 static_assert(sizeof(TESObjectREFR) == 0xA0, "TESObjectREFR size");
 
-class MagicTarget
-{
-public:
-    virtual ~MagicTarget();  // 00
-
-    SpellDispelData* postUpdateDispelList;  // 08
-    std::uint8_t     flags;                 // 10
-    std::uint8_t     unk11;                 // 11
-    std::uint16_t    unk12;                 // 12
-    std::uint32_t    unk14;                 // 14
-};
 static_assert(sizeof(MagicTarget) == 0x18, "MagicTarget size");
 
 class ActorValueOwner

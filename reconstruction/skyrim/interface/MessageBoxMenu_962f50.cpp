@@ -15,7 +15,7 @@ void MessageBoxMenu::ProcessButtonPress(const FxDelegateArgs& a_params)
         BSTSmartPointer<IMessageBoxCallback> callback;
         std::uint8_t                         pressedButton = 0;
         if (g_queuedMessages3258408.size != 0) {
-            MessageBoxData* const message = g_queuedMessages3258408.back();
+            MessageBoxData* const message = g_queuedMessages3258408[g_queuedMessages3258408.size - 1];
             g_messageBoxValue20bb3f8 = message->unk38;
             callback = message->callback;
             pressedButton = static_cast<std::uint8_t>(message->unk4C + static_cast<std::int32_t>(a_params._args[0].GetNumber()));

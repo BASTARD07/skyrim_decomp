@@ -1,4 +1,4 @@
-// Source exposure: mixed (the image's run-time type information; the pinned image listing).
+// Source exposure: mixed (the image's run-time type information; the pinned image listing; the sources credited in IPackageData.h).
 // Code origin: written from the pinned image listing; the member layout follows skyrim/ai/ObjectListItem_4511d0.h.
 // SPDX-License-Identifier: CC0-1.0
 // ObjectListItem: STANDIN EXE_RTTI; the owner follows from the sorted insert at 0x451ff0 into the package object list, which repeats the greater-than comparison on its 0x30-byte items
@@ -6,6 +6,8 @@
 // ObjectListItem::operator<, ::operator<=, ::operator>, ::operator>=, a_right: GUESS(low)
 // ObjectListItem::handle, ::unk14, ::object, ::unk20, ::unk24, ::unk28, ::unk2C: GUESS(low); the merged unit of 0x4511d0 types unk24 as signed, the comparisons here read an unsigned number
 #pragma once
+
+#include "IPackageData.h"
 
 #include <cstddef>
 #include <cstdint>
@@ -15,13 +17,6 @@ class IAITarget
 {
 public:
     virtual ~IAITarget();
-};
-
-// Second interface of a list item.
-class IPackageData
-{
-public:
-    virtual ~IPackageData();
 };
 
 // One object reference entry of a package's object list; entries are ordered by unk24, then by unk28.

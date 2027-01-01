@@ -17,6 +17,7 @@
 
 #include <intrin.h>
 
+#include "IPipelineStageInterface.h"
 #include "../../../bscore/BSReadWriteLock.h"
 
 // The reference count that shared engine objects carry as a base class.
@@ -98,12 +99,6 @@ public:
 
     std::uint64_t unk08;  // 08
     std::uint64_t unk10;  // 10
-};
-
-class IPipelineStageInterface
-{
-public:
-    virtual ~IPipelineStageInterface();  // 00
 };
 
 class IMovementPathManagerAgent : public IPipelineStageInterface

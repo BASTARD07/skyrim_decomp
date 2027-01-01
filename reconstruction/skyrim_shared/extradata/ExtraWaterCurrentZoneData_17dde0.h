@@ -4,19 +4,15 @@
 // ExtraWaterCurrentZoneData, BSExtraData, TESObjectCELL: EXE_RTTI
 // next, referenceToActionMap, cellAction, affectedCell, angularVelocity, linearVelocity, NiPoint3, x, y, z: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // ReferenceActionMap, ReferenceActionMap::Table, Table::~Table, Table::entries, Table::allocatorPad, CurrentAction, _pad00, _pad08, _capacity, _free, _good, _sentinel: GUESS(low); the map's storage part, released by an out-of-line destructor; the field names follow the community scatter table
+// NiPoint3: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); layout through gamebryo/nimain/NiPoint3_fe54f0.h
 #pragma once
+
+#include "../../gamebryo/nimain/NiPoint3_fe54f0.h"
 
 #include <cstdint>
 
 class TESObjectCELL;
 struct CurrentAction;
-
-struct NiPoint3
-{
-    float x;  // 0
-    float y;  // 4
-    float z;  // 8
-};
 
 // A map from reference handles to current actions; everything after its first word is the
 // storage part whose destructor frees the entries.

@@ -28,6 +28,8 @@
 #include <cstddef>
 #include <cstdint>
 
+#include "../../skyrim_shared/actors/ActorValueOwner_675110.h"
+#include "../../skyrim_shared/actors/MagicTarget_73c5c0.h"
 #include "../../bscore/BSFixedString.h"
 #include "../../skyrim_shared/actors/ActionInput_675110.h"
 #include "../../skyrim_shared/refs/BSPointerHandleLookup.h"
@@ -160,24 +162,7 @@ public:
 };
 static_assert(sizeof(TESObjectREFR) == 0xA0, "TESObjectREFR size");
 
-class MagicTarget
-{
-public:
-    virtual ~MagicTarget();  // 00
-
-    void*         postUpdateDispelList;  // 08
-    std::uint8_t  flags;                 // 10
-    std::uint8_t  unk11;                 // 11
-    std::uint16_t unk12;                 // 12
-    std::uint32_t unk14;                 // 14
-};
 static_assert(sizeof(MagicTarget) == 0x18, "MagicTarget size");
-
-class ActorValueOwner
-{
-public:
-    virtual ~ActorValueOwner();  // 00
-};
 
 // How far an actor is with sitting down, sleeping or getting up. Partial view.
 enum class SIT_SLEEP_STATE : std::int32_t

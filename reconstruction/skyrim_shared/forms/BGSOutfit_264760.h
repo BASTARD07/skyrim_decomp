@@ -1,8 +1,10 @@
-// Source exposure: mixed (the executable's run-time type information; the pinned image listing; community declarations through the included shared headers).
-// Code origin: original reconstruction from the pinned image listing; names as labelled below
+// Source exposure: mixed (the executable's run-time type information; the pinned image listing; community declarations and sibling and CrashLogger names through the included headers).
+// Code origin: reconstructed from the pinned image listing with the adapted array destructor credited below.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // TESForm, BGSOutfit: EXE_RTTI; class names as the image's type descriptors give them; other bases may be left out, and their storage and members are then declared on the class here
-// BGSOutfit::unk20, TESForm::unk08: GUESS(low); offsets from the image, purposes unknown
+// BGSOutfit::unk20: GUESS(low); offsets from the image, purposes unknown
+// TESForm::~TESForm: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); slot 00, callee at 0x1e3350
+// Adapted bodies: BSTArray::~BSTArray in bscore/BSTArray.h, credited there to CharmedBaryon/CommonLibSSE-NG@b93280e (MIT).
 #pragma once
 
 #include <cstddef>
@@ -10,14 +12,7 @@
 
 #include "bscore/BSTArray.h"
 #include "bscore/MemoryContextScope.h"
-
-class TESForm
-{
-public:
-    virtual ~TESForm();  // callee at 0x1e3350
-
-    std::uint8_t unk08[0x18];  // 08
-};
+#include "TESForm.h"
 
 class BGSOutfit : public TESForm
 {

@@ -11,19 +11,10 @@
 
 #include <cstddef>
 #include <cstdint>
+#include "../actors/TESForm_2b67f0.h"
 #include "../../gamebryo/nianimation/IAnimationGraphManagerHolder_194880.h"
 
-// Partial stand-in, open R1 work: this unit declares only what the destructor touches; other units declare other parts.
-class TESForm
-{
-public:
-    virtual ~TESForm();
-
-    std::uint8_t unk08[0x18];  // 08
-};
-static_assert(sizeof(TESForm) == 0x20, "form base size");
-
-// Partial stand-in, open R1 work: the handle-bearing base at 0x20 of the object.
+// Partial view: the handle-bearing base at 0x20 of the object.
 class BSHandleRefObject
 {
 public:
@@ -34,7 +25,7 @@ public:
 };
 static_assert(sizeof(BSHandleRefObject) == 0x10, "handle base size");
 
-// Partial stand-in, open R1 work: the event sink at 0x30 of the object.
+// Partial view: the event sink at 0x30 of the object.
 class BSTEventSink
 {
 public:
@@ -44,7 +35,7 @@ static_assert(sizeof(BSTEventSink) == 0x8, "sink base size");
 
 static_assert(sizeof(IAnimationGraphManagerHolder) == 0x8, "holder base size");
 
-// Partial stand-in, open R1 work: the counted object the pointer at 0xc8 owns.
+// Partial view: the counted object the pointer at 0xc8 owns.
 class NiRefObject
 {
 public:
@@ -70,7 +61,7 @@ public:
     T* held;  // 00
 };
 
-// Partial stand-in, open R1 work: the member at 0xa0 whose destructor the deleting destructor calls.
+// Partial view: the member at 0xa0 whose destructor the deleting destructor calls.
 class MemberA0
 {
 public:

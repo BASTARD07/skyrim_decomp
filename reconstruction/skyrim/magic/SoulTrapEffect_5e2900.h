@@ -15,15 +15,10 @@
 #include <cstddef>
 #include <cstdint>
 
+#include "../../skyrim_shared/actors/ActorValueOwner_675110.h"
 #include "../../skyrim_shared/refs/BSPointerHandleLookup.h"
 #include "../../skyrim_shared/magic/MagicTarget_5d26e0.h"
 #include "../../skyrim_shared/refs/TESObjectREFR_2e6f30.h"
-
-class ActorValueOwner
-{
-public:
-    virtual ~ActorValueOwner();  // 00
-};
 
 enum class ACTOR_LIFE_STATE : std::uint32_t
 {

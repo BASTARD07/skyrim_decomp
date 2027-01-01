@@ -3,7 +3,7 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // CommandEffect, CommandEffect::Finish, CommandEffect::commandedActor, ActiveEffect, ActiveEffect::Finish, ActiveEffect::caster: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); slot 15 and the members of RE/C/CommandEffect.h and RE/A/ActiveEffect.h; the RTTI of the vftable holding 0x5c4d80 agrees
 // ActiveEffect::Slot00 to ActiveEffect::Slot14, ActiveEffect::unk08, ActiveEffect::unk38: STANDIN GUESS(low)
-// HandleManager18ff80, HandleManager18ff80::GetSmartPointer, ActorPointer18ff80: STANDIN GUESS(low); the image looks the commanded actor up through 0x18ff80, a third copy of the lookup; the names of the merged unit skyrim_shared/saveload/HandleManager18ff80_442be0.h
+// HandleManager18ff80, HandleManager18ff80::GetSmartPointer, ActorPointer18ff80: STANDIN GUESS(low); the lookup at 0x18ff80 is in skyrim_shared/refs/HandleManager18ff80.h
 // ObjectRefHandle, ActorHandle: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // ActorRefPtr: STANDIN GUESS(low); a local name for the shared smart pointer
 // Actor::Function6d8ac0: GUESS(low); through skyrim_shared/actors/Actor_6d32c0.h
@@ -15,6 +15,7 @@
 // BSPointerHandleSmartPointer: STANDIN SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); through skyrim_shared/refs/BSPointerHandleLookup.h
 #pragma once
 
+#include "../../skyrim_shared/refs/HandleManager18ff80.h"
 #include "../../skyrim_shared/actors/Actor_6d32c0.h"
 
 #include <cstddef>
@@ -28,19 +29,6 @@ class ActiveEffect;
 
 using ActorHandle = BSPointerHandle<Actor>;
 using ActorRefPtr = BSPointerHandleSmartPointer<BSPointerHandleManagerInterface<Actor>>;
-
-template <class T>
-class HandleManager18ff80
-{
-public:
-    using value_type = T;
-
-    // noinline: own body at 0x18ff80; the image calls it out of line from every function that uses this manager
-    __declspec(noinline) static bool GetSmartPointer(const BSPointerHandle<T>& a_handle, NiPointer<T>& a_out)
-    {
-        return BSPointerHandleLookup::Lookup(a_handle, a_out);
-    }
-};
 
 using ActorPointer18ff80 = BSPointerHandleSmartPointer<HandleManager18ff80<Actor>>;
 

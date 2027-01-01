@@ -1,10 +1,11 @@
-// Source exposure: mixed (community declarations; CrashLogger PDB names and layout; the pinned image listing; through the included header, the sibling sources named there).
+// Source exposure: mixed (community declarations; CrashLogger PDB names and layout; sibling-build symbol names; the pinned image listing; through the included header, the sibling sources named there).
 // Code origin: original reconstruction from the pinned image listing; the handles and the smart pointer come from the included header; names as labelled below.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // CombatGroup_821a60, CombatTarget_821a60: CRASHLOGGER_PDB(59818@2026.10.24) STANDIN; views of the merged CombatGroup and CombatTarget
 // targets, targetHandle: CRASHLOGGER_PDB(59818@2026.10.24)
 // TESForm, TESObjectREFR, Actor, GetHandle, ScriptEventSourceHolder, GetSingleton: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// ACTOR_COMBAT_STATE, GetCombatState: from the merged skyrim_shared/conditions/ConditionFunctions_33e730.h, labelled there
+// ACTOR_COMBAT_STATE: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// Actor::GetCombatState: CRASHLOGGER_PDB(59818@2026.10.24) SYMBOLS(fo4-pdb); as in skyrim_shared/conditions/ConditionFunctions_33e730.h
 // Manager817110, Function817110, HandleManager18ff80, Function81bac0, Function821560, Function821480, Function5651c0, g_manager32543f0: GUESS(low); after the merged units of these functions where there are any
 // PlayerCharacter: EXE_RTTI STANDIN; a partial view
 // RemoveLostTargets, Position_821a60, TESObjectREFR::GetPosition, g_player3230778, kAnyDistance, kNoTime, kTargetGone, kTargetLost, targetCount, unk00, unk04, unk08, unk10, unk18, unk8C, unk90: GUESS(low); GetPosition returns the space too, unlike the library's function of that name
@@ -15,7 +16,7 @@
 #include <cstddef>
 #include <cstdint>
 
-#include "skyrim_shared/refs/BSPointerHandleLookup.h"
+#include "skyrim_shared/refs/HandleManager18ff80.h"
 
 // guess: far enough to find every member of a group.
 constexpr float kAnyDistance = 1000000.0f;
@@ -68,20 +69,6 @@ class PlayerCharacter : public Actor
 };
 
 extern PlayerCharacter* g_player3230778;  // external: 0x3230778
-
-// Looks actors up through 0x18ff80, a third copy of the lookup.
-template <class T>
-class HandleManager18ff80
-{
-public:
-    using value_type = T;
-
-    // noinline: own body at 0x18ff80; the image calls it out of line from 0x821a60
-    __declspec(noinline) static bool GetSmartPointer(const BSPointerHandle<T>& a_handle, NiPointer<T>& a_out)
-    {
-        return BSPointerHandleLookup::Lookup(a_handle, a_out);
-    }
-};
 
 using ActorPointer_821a60 = BSPointerHandleSmartPointer<HandleManager18ff80<Actor>>;
 using RefrPointer_821a60 = BSPointerHandleSmartPointer<BSPointerHandleManagerInterface<TESObjectREFR>>;

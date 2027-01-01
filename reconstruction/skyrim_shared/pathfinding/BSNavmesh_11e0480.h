@@ -1,5 +1,5 @@
 // Source exposure: mixed (CrashLogger PDB names and layout; run-time type information of the image; community and sibling declarations; the pinned image listing).
-// Code origin: original reconstruction from the pinned image listing; the arrays, whose members are expanded here, come from bscore/BSTArray_ce0a20.h
+// Code origin: original reconstruction from the pinned image listing; array declarations from bscore/BSTArray_ce0a20.h
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Adapted bodies: none in this file
 // BSNavmesh, BSPathingStreamRead, BSPathingCell, BSPathingDoor: EXE_RTTI STANDIN; partial views
@@ -21,6 +21,7 @@
 // BSTArray::Clear for BSNavmeshTriangleDoorPortal: written here from the pinned image listing; the other array members are in the included header
 // AutoMemContext, BSTArray, BSTArrayHeapAllocator, BSTSmartPointer, BSIntrusiveRefCounted: from the included headers, labelled there
 // ReadDouble, ReadFloat, ReadInt, ReadInt64, ReadUInt, ReadUShort, a_value: GUESS(low)
+// NiPoint3, NiPoint3::x, NiPoint3::y, NiPoint3::z: CRASHLOGGER_PDB(59818@2026.10.24)
 #pragma once
 
 #include <cstddef>
@@ -29,6 +30,11 @@
 #include "bscore/AutoMemContext.h"
 #include "bscore/BSTArray_ce0a20.h"
 #include "bscore/BSTSmartPointer.h"
+#include "../../generated/crashlogger_pdb/types/NiPoint3.h"
+
+static_assert(offsetof(NiPoint3, x) == 0x00, "NiPoint3::x offset");
+static_assert(offsetof(NiPoint3, y) == 0x04, "NiPoint3::y offset");
+static_assert(offsetof(NiPoint3, z) == 0x08, "NiPoint3::z offset");
 
 // guess: the allocation context that navigation mesh data is counted under.
 constexpr std::uint32_t kNavmeshLoadContext = 0x4C;
@@ -65,13 +71,6 @@ public:
 
 // Reads the kind of a cell and then the cell.
 bool ReadPathingCell11b8ac0(BSPathingStreamRead& a_stream, BSTSmartPointer<BSPathingCell>& a_cell);  // callee at 0x11b8ac0
-
-struct NiPoint3
-{
-    float x;  // 00
-    float y;  // 04
-    float z;  // 08
-};
 
 // A corner of the mesh.
 struct BSNavmeshVertex

@@ -1,53 +1,20 @@
-// Source exposure: mixed (community headers; the pinned image listing).
-// Code origin: original reconstruction from the pinned image listing; names and prototypes as labelled below
+// Source exposure: mixed (community headers; CrashLogger PDB names; the pinned image listing).
+// Code origin: reconstructed from the pinned image listing with the adapted array destructor credited below.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // ExtraCellGrassData: EXE_RTTI
 // ExtraCellGrassData::~ExtraCellGrassData: CRASHLOGGER_PDB(59818@2026.10.24)
 // BSExtraData, BSExtraData::next, BSTArrayBase, BSTArrayBase::size, BSTArrayHeapAllocator, BSTArrayHeapAllocator::data, BSTArrayHeapAllocator::capacity, BSTArray: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// BSTArrayHeapAllocator::Deallocate, GrassRefObject, GrassRefPtr, ExtraCellGrassData::grassData, ExtraCellGrassData::grassRef: GUESS(low) STANDIN
+// GrassRefObject, GrassRefPtr, ExtraCellGrassData::grassData, ExtraCellGrassData::grassRef: GUESS(low) STANDIN
+// CellGrassData: CRASHLOGGER_PDB(59818@2026.10.24); array element type
+// Adapted bodies: BSTArray::~BSTArray in bscore/BSTArray.h, credited there to CharmedBaryon/CommonLibSSE-NG@b93280e (MIT).
 #pragma once
+
+#include "../../bscore/BSTArray.h"
+#include "BSExtraData_185420.h"
 
 #include <cstddef>
 #include <cstdint>
 #include <intrin.h>
-
-class BSExtraData
-{
-public:
-    virtual ~BSExtraData() {}
-
-    BSExtraData* next;
-};
-static_assert(sizeof(BSExtraData) == 0x10, "BSExtraData size");
-
-struct BSTArrayHeapAllocator
-{
-    ~BSTArrayHeapAllocator();
-    void Deallocate();
-
-    void* data;
-    std::uint32_t capacity;
-};
-static_assert(sizeof(BSTArrayHeapAllocator) == 0x10, "BSTArrayHeapAllocator size");
-
-struct BSTArrayBase
-{
-    ~BSTArrayBase();
-
-    std::uint32_t size;
-};
-
-struct BSTArray : BSTArrayHeapAllocator, BSTArrayBase
-{
-    ~BSTArray()
-    {
-        if (data) {
-            Deallocate();
-            size = 0;
-        }
-    }
-};
-static_assert(sizeof(BSTArray) == 0x18, "BSTArray size");
 
 class GrassRefObject
 {
@@ -75,13 +42,15 @@ struct GrassRefPtr
     GrassRefObject* ptr;
 };
 
+struct CellGrassData;
+
 class ExtraCellGrassData : public BSExtraData
 {
 public:
     ExtraCellGrassData();
 
-    BSTArray grassData;
-    GrassRefPtr grassRef;
+    BSTArray<CellGrassData*> grassData;
+    GrassRefPtr              grassRef;
 };
 static_assert(offsetof(ExtraCellGrassData, grassData) == 0x10, "ExtraCellGrassData::grassData offset");
 static_assert(offsetof(ExtraCellGrassData, grassRef) == 0x28, "ExtraCellGrassData::grassRef offset");

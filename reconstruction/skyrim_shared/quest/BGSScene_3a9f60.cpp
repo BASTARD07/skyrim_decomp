@@ -1,8 +1,8 @@
-// Source exposure: mixed (community declarations; the pinned image listing).
+// Source exposure: mixed (community declarations; sibling sources and RTTI through the included headers; the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing; names as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // 0x3a9f60 BGSScene::Function3a9f60
-// Adapted bodies: none known. The origin check reports BSTArray::data as similar to CharmedBaryon/CommonLibSSE-NG@b93280e include/RE/B/BSTArray.h:486 (MIT); BSTArray::operator[] as similar to CharmedBaryon/CommonLibSSE-NG@b93280e include/RE/B/BSTArray.h:469 (MIT); those files were not opened while drafting and nothing was adapted from them.
+// Adapted bodies: none in this file. The array accessors are defined in bscore/BSTArray_3def40.h.
 #include "BGSScene_3a9f60.h"
 
 // The first of the scene's actor aliases that the quest has filled with the reference, or kNoAlias.

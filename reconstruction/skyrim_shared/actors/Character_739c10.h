@@ -20,6 +20,7 @@
 #include <cstddef>
 #include <cstdint>
 
+#include "ActorValueOwner_675110.h"
 #include "generated/crashlogger_pdb/types/PACKAGE_PROCEDURE_TYPE_ba5a54aa.h"
 #include "skyrim_shared/refs/BSPointerHandle_7ec1f0.h"
 
@@ -205,12 +206,6 @@ public:
     virtual ~MagicTarget();  // 00
 
     std::uint64_t unk08[2];  // 08
-};
-
-class ActorValueOwner
-{
-public:
-    virtual ~ActorValueOwner();  // 00
 };
 
 class ActorState

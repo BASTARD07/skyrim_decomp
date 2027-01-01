@@ -9,7 +9,8 @@
 // operator+=, operator*=, operator*, a_lhs, a_rhs, a_scale: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); free functions here because the included NiPoint3 lacks them
 // BSNavmesh::ComputeTriangleZForLocation: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); as in BSPathingLocation.h
 // GetNavMesh: SYMBOLS(tesv-2013-map); as in BSPathingLocation.h
-// BSNavmeshInfoArray_11b75a0, CopyTo, a_to: GUESS(low) STANDIN; the name CopyTo as in bscore/BSTArray_ce0a20.h
+// BSNavmeshInfoArray_11b75a0, a_to: GUESS(low) STANDIN
+// BSNavmeshInfoArray_11b75a0::CopyTo: SYMBOLS(tesv-2013-map) STANDIN; name from BSTArray::CopyTo in bscore/BSTArray_ce0a20.h. Applying it to this array is a guess.
 // NavmeshEdgeHit_11b75a0, kind, edge, point, FindCrossedEdge, a_hit, a_skippedEdge, a_start, a_end: GUESS(low) STANDIN; as in BSNavmesh_11e5450.h
 // a_maxDistAbove, a_maxDistBelow, a_point, a_triangle, FindClosestTriangle, a_filter, a_inside, TestTriangle, a_deltaZ, a_height, GetTriangleCenter, center, kNoHit, kNoEdge, kNoTriangle: GUESS(low)
 // Function11b83e0, kHasNavMeshInfo, a_cell, unk0C, unk2C: GUESS(low); as in BSPathingLocation_11b66b0.h
@@ -31,6 +32,12 @@
 #include <cstdint>
 
 #include "skyrim_shared/pathfinding/BSPathingLocation.h"
+#include "../../generated/crashlogger_pdb/types/BSNavmeshTriangle.h"
+
+static_assert(offsetof(BSNavmeshTriangle, vertices) == 0x00, "BSNavmeshTriangle::vertices offset");
+static_assert(offsetof(BSNavmeshTriangle, triangles) == 0x06, "BSNavmeshTriangle::triangles offset");
+static_assert(offsetof(BSNavmeshTriangle, triangleFlags) == 0x0C, "BSNavmeshTriangle::triangleFlags offset");
+static_assert(offsetof(BSNavmeshTriangle, traversalFlags) == 0x0E, "BSNavmeshTriangle::traversalFlags offset");
 
 class BSNavmesh_11b75a0;
 
@@ -94,13 +101,6 @@ struct NavmeshEdgeHit_11b75a0
 };
 static_assert(sizeof(NavmeshEdgeHit_11b75a0) == 0x14, "NavmeshEdgeHit_11b75a0 size");
 
-struct BSNavmeshTriangle
-{
-    std::uint16_t vertices[3];     // 00
-    std::uint16_t triangles[3];    // 06
-    std::uint16_t triangleFlags;   // 0C
-    std::uint16_t traversalFlags;  // 0E
-};
 static_assert(sizeof(BSNavmeshTriangle) == 0x10, "BSNavmeshTriangle size");
 
 // The shared navmesh declaration has neither its arrays nor the triangle searches.

@@ -9,14 +9,14 @@
 // hkpEntity::userData: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); declared as an integer there and as the wrapper object it holds here
 // hkpEntity::unk10: GUESS(low)
 // hkpBinaryAction, hkpBinaryAction::unk10, entityA, entityB, GetSettings, GetEntityA, GetEntityB, GetWrapperB, entity, wrapper, action: STANDIN GUESS(low); the Havok action behind the wrapper, which holds two bodies
-// bhkBinaryActionCinfo, bhkBinaryActionCinfo::unk00: STANDIN GUESS(low); the settings record the merged bhkRigidBody.h calls Cinfo
+// bhkBinaryActionCinfo, bhkBinaryActionCinfo::unk00: STANDIN GUESS(low); settings for a binary action
 // bhkSerializable, bhkRefObject: EXE_RTTI
 // bhkSerializable, bhkRefObject: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); only the slots and members the save functions use
 // bhkRefObject::SetReferencedObject, bhkRefObject::AdjustRefCount, referencedObject: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // bhkSerializable::LinkObject, bhkSerializable::RegisterStreamables, bhkSerializable::SaveBinary: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // bhkSerializable::GetWorld1, bhkSerializable::GetWorld2, bhkSerializable::MoveToWorld, bhkSerializable::RemoveFromCurrentWorld: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // bhkSerializable::Unk_2B, bhkSerializable::Unk_2C, bhkSerializable::Unk_2D, bhkSerializable::Unk_2E, bhkSerializable::Unk_2F, bhkSerializable::Unk_30, bhkSerializable::Unk_31: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); signatures as in the merged bhkRigidBody.h
-// bhkCinfo: STANDIN GUESS(low); the base of the settings records the merged bhkRigidBody.h calls Cinfo
+// bhkCinfo: STANDIN GUESS(low); the base of the settings records
 // cinfo: GUESS(low)
 // CopyMembers, CopyEntities, a_clone, a_cloning: GUESS(low)
 // NiBinaryStream, NiStream: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); only the members the save functions use
@@ -36,7 +36,7 @@
 #include <cstdint>
 #include <intrin.h>
 
-#include "../gamebryo/nimain/NiObject.h"
+#include "bhkRefObject.h"
 #include "hkReferencedObject.h"
 #include "hkVector4.h"
 
@@ -120,18 +120,7 @@ struct bhkCinfo
 {
 };
 
-class bhkRefObject : public NiObject
-{
-public:
-    virtual void SetReferencedObject(hkReferencedObject* a_object);  // 25
-    virtual void AdjustRefCount(bool a_increment);                   // 26
-
-    hkReferencedObject* referencedObject;  // 10
-};
-static_assert(offsetof(bhkRefObject, referencedObject) == 0x10, "bhkRefObject referencedObject offset");
-
-// The merged bhkRigidBody.h declares this class without its three stream overrides, which the functions here call by
-// name, so the class is declared again with the same slot names and members.
+// The stream operations call these three overrides by name.
 class bhkSerializable : public bhkRefObject
 {
 public:

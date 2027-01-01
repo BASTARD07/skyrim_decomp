@@ -15,11 +15,12 @@
 // maxCost (for MaxCostFilter.fMaxCost): SYMBOLS(fo4-pdb); as in the merged BSNavmeshSearchMaxCostFilters_4f09e0.h
 // AvoidNodesPointer, Release, nodes, a_nodes, a_data, a_inOutCost, a_request, a_navMeshes, a_badNodes: GUESS(low)
 // Adapted bodies: none
-// Partial declarations for this unit; of the filter classes, BSPathing_11ba150.h, BSNavmeshSearchHideFilter_4ee7d0.h, BSNavmeshSearchMaxCostFilters_4f09e0.h, BSNavmeshSearch_4f1250.h and BSNavmeshSearch_11ffbc0.h keep their own, and other units also declare BSNavmesh and BSPathingLockData (open R1 work).
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
+
+#include "BSNavmeshFlagCosts.h"
 
 #include "../../bscore/BSTSmallArray_19aa30.h"
 #include "../../bscore/BSTSmartPointer.h"
@@ -101,15 +102,6 @@ struct NavmeshSearchBadNodeFilter
 {
     const BSScrapArray<BSFastNavmeshEdgeHandle>& rBadNodes;               // 00
     float                                        fBadNodeCostMultiplier;  // 08
-};
-
-// What it costs to enter a triangle that has a flag or lacks it.
-struct BSNavmeshFlagCosts
-{
-    std::uint32_t uiFlag;               // 00
-    float         fHasFlagCost;         // 04
-    float         fDoesntHaveFlagCost;  // 08
-    float         fChangedFlagCost;     // 0C
 };
 
 struct BSNavmeshFlagFilters

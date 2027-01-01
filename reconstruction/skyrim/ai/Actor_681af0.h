@@ -28,6 +28,7 @@
 #include <cstddef>
 #include <cstdint>
 
+#include "../../skyrim_shared/actors/ActorValueOwner_675110.h"
 #include "../../bscore/BSReadWriteLock.h"
 #include "../../bscore/BSTEventSink.h"
 #include "../../gamebryo/nianimation/IAnimationGraphManagerHolder_194880.h"
@@ -275,13 +276,6 @@ class ActorMover
 {
 public:
     void ClearPath();  // callee at 0x790790
-};
-
-// The values of an actor, such as its skills. Partial view: the slots after the destructor are left out.
-class ActorValueOwner
-{
-public:
-    virtual ~ActorValueOwner();  // 00
 };
 
 // Partial view: its own virtual functions are left out.
