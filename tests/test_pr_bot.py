@@ -3413,6 +3413,11 @@ class MappingLaneTests(unittest.TestCase):
             self.assertIn('later call must have the exception-table entry', ' '.join(text.split()))
             self.assertIn('takes only the pointer and reads the count itself', ' '.join(text.split()))
             self.assertIn('getter that only returns the address of a member', ' '.join(text.split()))
+            self.assertIn('that itself tests for null and returns null is not such a getter', ' '.join(text.split()))
+            self.assertIn("or the helper's own recorded body has the check", ' '.join(text.split()))
+        # The brief also quotes the runbook, so pin the self-review's own paragraph in its file.
+        self.assertIn("helper's own recorded body has the check",
+                      ' '.join((ROOT / 'docs' / 'self-review.md').read_text(encoding='utf-8').split()))
         self.assertIn('a comment that says the original declared it is blocking', ' '.join(brief.split()))
         self.assertIn('under the conditions of checklist item 1', pr_bot.PREAMBLE)
 

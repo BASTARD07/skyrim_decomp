@@ -1,0 +1,206 @@
+{
+  "build": {
+    "added_flags": [
+      "/showIncludes"
+    ],
+    "claim": "Build facts are self-reported by each compile host (tools/verifier/unit_build.py build record). tools/check.py verifies only that they are present and consistent with the runs and the translation unit.",
+    "cleared_environment": [
+      "CL",
+      "EXTERNAL_INCLUDE",
+      "INCLUDE",
+      "LIB",
+      "LIBPATH",
+      "_CL_"
+    ],
+    "hosts": {
+      "homelab-wine": {
+        "command_flags": [
+          "/nologo",
+          "/c",
+          "/O2",
+          "/MD",
+          "/GS-",
+          "/EHsc",
+          "/GR",
+          "/fp:fast",
+          "/Gy",
+          "/Ireconstruction",
+          "/showIncludes"
+        ],
+        "object_sha256": "a4297c4c78c5040a53643964f6e27f9582478f5796557e6d92ccf07b35de8224",
+        "opened_equals_closure": true,
+        "repository_files_opened": [
+          "reconstruction/gamebryo/nimain/NiObject_150ed00.h",
+          "reconstruction/gamebryo/nimain/NiPointer_194880.h",
+          "reconstruction/skyrim_shared/forms/BaseFormComponent.h",
+          "reconstruction/skyrim_shared/forms/TESForm.h",
+          "reconstruction/skyrim_shared/refs/BSPointerHandle_194880.h",
+          "reconstruction/skyrim_shared/sky/Sky_415b80.cpp",
+          "reconstruction/skyrim_shared/sky/Sky_415b80.h"
+        ]
+      }
+    }
+  },
+  "ci_confirmation": {
+    "base_sha": "3a71275c436c900e4184f64a2a1c74d1f60f215a",
+    "build_id": "sse-steam-1-7-104",
+    "compiler_pins_sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf",
+    "conclusion": "success",
+    "event": "pull_request",
+    "first_host": {
+      "host_id": "homelab-wine",
+      "loader": "wine",
+      "machine": "homelab-podman",
+      "os": "linux"
+    },
+    "head_sha": "fbf7b4a343292e9f84ee6eaf1735cd8584b9fe16",
+    "host_id": "github-windows-native",
+    "job": "hash",
+    "kind": "pr-check-hash",
+    "layout_sha256": "0f07edf43f235df105c223ba6d1b1c5ca23e81e7cc609ee568af6102c53fbf27",
+    "loader": "native",
+    "machine": "github-hosted-windows",
+    "map_status": "pass",
+    "normalized_sha256": "5bf5a0e340839dfe17beb1d7d52c0cfc67e7d232b008f4b1ca23f25efb8c9b43",
+    "os": "windows",
+    "recipe_sha256": "a6df3f3f1af44ec7ba9c6e181357718ee3fa4577d33abb58c3176ae33fd52d2c",
+    "result": "hash-match",
+    "run_attempt": 1,
+    "run_id": 53095778659,
+    "rva": "0x415b80",
+    "schema": 2,
+    "source_sha256": "7cb59355c25c9366989318907604727ebde3acaaa2d67020ee022170827b4f7a",
+    "status": "pass",
+    "symbols": [
+      "?Function415b80@Sky@@QEAAXII_NM@Z"
+    ],
+    "target": {
+      "extraction": "linked-reference-inference",
+      "layout_sha256": "0f07edf43f235df105c223ba6d1b1c5ca23e81e7cc609ee568af6102c53fbf27",
+      "normalized_sha256": "5bf5a0e340839dfe17beb1d7d52c0cfc67e7d232b008f4b1ca23f25efb8c9b43",
+      "rva": 4283264,
+      "size": 443
+    },
+    "toolset": "MATCH",
+    "unit": "reconstruction/skyrim_shared/sky/Sky_415b80.cpp",
+    "workflow": ".github/workflows/pr-check.yml"
+  },
+  "drafter_model": "claude-opus-5-6",
+  "function_id": "sse-steam-1-7-104-0x415b80",
+  "match_record_schema": 2,
+  "notes": [
+    "Second host: the pr-check hash job (target-hash commitments, no game bytes in CI); the first host's comparator report is verbatim."
+  ],
+  "recipe": {
+    "path": "reconstruction/recipes/o2-fpfast-root-includes.json",
+    "sha256": "a6df3f3f1af44ec7ba9c6e181357718ee3fa4577d33abb58c3176ae33fd52d2c"
+  },
+  "reproduction": "Compile with the pinned recipe and compare with tools/verifier/attempt on a registered first host; the second host is the pr-check.yml hash job of the recorded run, which compiles the same source and checks the published target hashes.",
+  "runs": [
+    {
+      "compared_on": "homelab-wine",
+      "compiled_on": "homelab-wine",
+      "report": {
+        "acceptance": "not-evaluated",
+        "candidate": {
+          "code_section_sha256": "53f6e3f199026d1b24721e6629fb613b0f8abd891340489d66f220a9cd76f50e",
+          "code_sections": 1,
+          "object_sha256": "a4297c4c78c5040a53643964f6e27f9582478f5796557e6d92ccf07b35de8224"
+        },
+        "comparator": {
+          "source_sha256": "6bf71d89b21ea1da2659302269501becec45984942f017f52a1b71d339d08e46",
+          "version": "0.6.1-runtime"
+        },
+        "contract_version": 2,
+        "coverage": {
+          "aliases_declared": [],
+          "code_bytes_by_reference": 32,
+          "code_bytes_exact": 411,
+          "code_bytes_total": 443,
+          "eh": {
+            "bytes": 36,
+            "handlers": {},
+            "int_fields": 0,
+            "ref_fields": 0,
+            "structures": {},
+            "type_names_compared": 0
+          },
+          "funclet_bytes_by_reference": 0,
+          "funclet_bytes_exact": 0,
+          "funclet_bytes_total": 0,
+          "funclet_end_evidence": {},
+          "funclet_ranges": [],
+          "funclet_sections": 0,
+          "relocations_by_type": {
+            "REL32": 8
+          },
+          "self_rva_fields": 0,
+          "unwind": "covered",
+          "unwind_bytes_exact": 36,
+          "unwind_chained_entries": 0,
+          "unwind_entries": 1
+        },
+        "detail": "all contract v2 checks passed",
+        "function": {
+          "build_id": "sse-steam-1-7-104",
+          "rva": 4283264,
+          "size": 443,
+          "symbol": "?Function415b80@Sky@@QEAAXII_NM@Z"
+        },
+        "reason": "all-checks-passed",
+        "recipe": {
+          "compiler_binary_sha256": "5d118b3d66dd574616ea5be3b74d20793a4f37a0fa067cf09c52388a8c492e7e",
+          "compiler_version": "19.16.27054 for x64 (toolset dir 14.16.27023, VS 2017 15.9.85 manifest)",
+          "flags": [
+            "/nologo",
+            "/c",
+            "/O2",
+            "/MD",
+            "/GS-",
+            "/EHsc",
+            "/GR",
+            "/fp:fast",
+            "/Gy",
+            "/Ireconstruction"
+          ],
+          "recipe_sha256": "a6df3f3f1af44ec7ba9c6e181357718ee3fa4577d33abb58c3176ae33fd52d2c"
+        },
+        "report_schema": 1,
+        "result": "pass",
+        "source": {
+          "path": "reconstruction/skyrim_shared/sky/Sky_415b80.cpp",
+          "source_revision": "7cb59355c25c9366989318907604727ebde3acaaa2d67020ee022170827b4f7a"
+        },
+        "symbol_map_sha256": "4a0b787ecc06dd0ecdd98fd14b5518836183150e6cb8356f5d628c25b4a073c0",
+        "target": {
+          "expected_image_sha256": "846efccf0c1374d71f892907f46549560f2fcb0a75cb87a3eed438baa0f1402f",
+          "image_sha256": "846efccf0c1374d71f892907f46549560f2fcb0a75cb87a3eed438baa0f1402f"
+        },
+        "task_id": "sse-steam-1-7-104-0x415b80"
+      }
+    }
+  ],
+  "source": {
+    "compiled": "reconstruction/skyrim_shared/sky/Sky_415b80.cpp",
+    "digest": "7cb59355c25c9366989318907604727ebde3acaaa2d67020ee022170827b4f7a",
+    "digest_method": "tu-sha256-v2",
+    "translation_unit": [
+      "reconstruction/gamebryo/nimain/NiObject_150ed00.h",
+      "reconstruction/gamebryo/nimain/NiPointer_194880.h",
+      "reconstruction/skyrim_shared/forms/BaseFormComponent.h",
+      "reconstruction/skyrim_shared/forms/TESForm.h",
+      "reconstruction/skyrim_shared/refs/BSPointerHandle_194880.h",
+      "reconstruction/skyrim_shared/sky/Sky_415b80.cpp",
+      "reconstruction/skyrim_shared/sky/Sky_415b80.h"
+    ]
+  },
+  "submitter": "bastard07",
+  "symbol_map": {
+    "path": "reports/sse-steam-1-7-104/unit-symbols/4a0b787ecc06dd0ecdd98fd14b5518836183150e6cb8356f5d628c25b4a073c0.json",
+    "sha256": "4a0b787ecc06dd0ecdd98fd14b5518836183150e6cb8356f5d628c25b4a073c0"
+  },
+  "toolchain_pin": {
+    "path": "tools/verifier/pinned.sha256",
+    "sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf"
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/7994923a0b611a01ddff6e0e2bf1ed4f41af755667b816ebc6bfffb991ef16e2.json",
+  "versions": [
+    {
+      "sha256": "7994923a0b611a01ddff6e0e2bf1ed4f41af755667b816ebc6bfffb991ef16e2",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "?LoadGame@Projectile@@UEAAXPEAVBGSLoadFormBuffer@@@Z",
+        "?g_memoryContext_tls_0x768@@3IA",
+        "?LoadGame@TESObjectREFR@@UEAAXPEAVBGSLoadFormBuffer@@@Z",
+        "?LoadDataEndian@BGSLoadGameBuffer@@QEAAXPEAXII@Z",
+        "?ReadFormID@BGSLoadGameBuffer@@QEAA_NAEAI@Z",
+        "?LookupByID@TESForm@@SAPEAV1@I@Z",
+        "??_R0?AVTESObjectWEAP@@@8",
+        "??_R0?AVTESForm@@@8",
+        "__RTDynamicCast",
+        "??_R0?AVTESAmmo@@@8",
+        "?LoadReferenceHandle17a940@@YA_NPEAVBGSLoadGameBuffer@@PEAV?$BSPointerHandle@VTESObjectREFR@@@@@Z",
+        "?LoadBlock637eb0@@YAXPEAVBGSLoadGameBuffer@@PEAXI@Z",
+        "?FreeFunction_441fb0@@YAPEAVActorCause@@H@Z",
+        "?DecRefCount@ActorCause@@QEAAXXZ",
+        "?g_memoryManagerState@@3IA",
+        "?g_memoryManager@@3VMemoryManager@@A",
+        "?SetUpOnce@MemoryManager@@QEAAXPEAI@Z",
+        "?Allocate@MemoryManager@@QEAAPEAX_KH_N@Z",
+        "??0InventoryEntryData@@QEAA@XZ",
+        "?LoadGame@InventoryEntryData@@QEAAXPEAVBGSLoadGameBuffer@@PEAVTESObjectREFR@@@Z",
+        "?DestroyExtraLists@InventoryEntryData@@QEAAXXZ",
+        "??1InventoryEntryData@@QEAA@XZ",
+        "??3@YAXPEAX_K@Z",
+        "?Function637e10@BGSLoadFormBuffer@@QEAAIXZ",
+        "?g_zeroPoint331c458@@3VNiPoint3@@B",
+        "?hNull@BSUntypedPointerHandle@@2V1@B",
+        "??_R0?AVBGSMaterialType@@@8",
+        "??_R0?AVBGSExplosion@@@8",
+        "??_R0?AVMagicItem@@@8",
+        "??_R0?AVTESObjectREFR@@@8",
+        "??1AutoMemContext@@QEAA@XZ"
+      ]
+    }
+  ]
+}

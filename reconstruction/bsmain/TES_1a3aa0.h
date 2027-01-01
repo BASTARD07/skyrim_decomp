@@ -4,35 +4,18 @@
 // TES, TESObjectCELL, GridCellArray: EXE_RTTI
 // gridCells, cellFlags, GetCoordinates, IsInteriorCell: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // currentGridX, currentGridY: CRASHLOGGER_PDB(59818@2026.10.24)
-// TES::FindLoadedCellSlot, GridCellArray::GetCellSlot, kInteriorFlag, g_gridsToLoad2079eb0, cellX, cellY, slotX, slotY, half, gridLength, result, gap00, gap80, gap41: GUESS(low)
+// TES::FindLoadedCellSlot, g_gridsToLoad2079eb0, cellX, cellY, slotX, slotY, half, gridLength, result, gap00, gap80: GUESS(low)
+// GridCellArray::Get: CRASHLOGGER_PDB(59818@2026.10.24); called GetCellSlot in the draft
 #pragma once
+
+#include "../skyrim_shared/world/GridCellArray_227190.h"
+#include "../skyrim_shared/world/TESObjectCELL_2bf630.h"
 
 #include <cstddef>
 #include <cstdint>
 
 // Guess: the width of the loaded exterior grid, in cells.
 extern std::uint32_t g_gridsToLoad2079eb0;
-
-class TESObjectCELL
-{
-public:
-    static constexpr std::uint8_t kInteriorFlag = 0x1;
-
-    void GetCoordinates(std::int32_t& cellX, std::int32_t& cellY);
-
-    bool IsInteriorCell() const { return (cellFlags & kInteriorFlag) != 0; }
-
-    std::uint8_t gap00[0x40];
-    // 40
-    std::uint8_t cellFlags;
-};
-static_assert(0x40 == offsetof(TESObjectCELL, cellFlags), "cell flags byte");
-
-class GridCellArray
-{
-public:
-    TESObjectCELL** GetCellSlot(std::uint32_t slotX, std::uint32_t slotY) const;
-};
 
 class TES
 {

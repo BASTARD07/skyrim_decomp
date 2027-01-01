@@ -1,55 +1,33 @@
-// Source exposure: mixed (community declarations; CrashLogger PDB names; the pinned image listing).
+// Source exposure: mixed (sibling symbol file (fo4-pdb); community declarations; CrashLogger PDB names; the pinned image listing).
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Code origin: original reconstruction from pinned-image observations and community headers.
 // NiAdditionalGeometryData, NiObject, NiRefObject: EXE_RTTI
 // NiAdditionalGeometryData::dtor_deleting: CRASHLOGGER_PDB(59818@2026.10.24)
 // Deallocate: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // MemoryManager: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN; through bscore/MemoryManager.h
-// NiAGDDataStream, NiFree, g_memoryManager, g_memoryManagerGuard, InitMemoryManager, ms_totalObjects, ClearDataStream, numVertices, numStreams, dataStreams, dataBlockSize, dataBlock, ownsData, unknown00, unknown01, unknown02, unknown03, unknown04, unknown08, unknown10, unknown17, unknown24, unknown31, unknown32, unknown33: GUESS(low)
+// NiAGDDataStream, NiFree, ms_totalObjects, ClearDataStream, numVertices, numStreams, dataStreams, dataBlockSize, dataBlock, ownsData, unknown00, unknown01, unknown02, unknown03, unknown04, unknown08, unknown10, unknown17, unknown24, unknown31, unknown32, unknown33: GUESS(low)
+// MemoryManager::Instance: SYMBOLS(fo4-pdb)
+// Adapted bodies: none in this file. Reference counting is in gamebryo/nianimation/NiInterpolator.h, credited there.
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
-#include <intrin.h>
 #include "../../bscore/MemoryManager.h"
+#include "../nianimation/NiInterpolator.h"
 
 void NiFree(void* a_memory);
 
-extern MemoryManager g_memoryManager;
-extern std::int32_t  g_memoryManagerGuard;
-void InitMemoryManager(MemoryManager* a_manager, std::int32_t* a_guard);
-
-class NiRefObject
-{
-public:
-    virtual ~NiRefObject()
-    {
-        // Atomic decrement of the global live-object counter.
-        _InterlockedDecrement(&ms_totalObjects);
-    }
-
-    static long ms_totalObjects;
-
-    std::uint8_t unknown08[0x8];  // 08
-};
 static_assert(sizeof(NiRefObject) == 0x10, "NiRefObject size");
 
-class NiObject : public NiRefObject
-{
-public:
-    ~NiObject() override = default;
-};
 static_assert(sizeof(NiObject) == 0x10, "NiObject size");
 
 struct NiAGDDataStream
 {
-    static void operator delete[](void* a_ptr)
+    // Release the stream descriptors on the engine heap.
+    static inline void operator delete[](void* a_ptr)
     {
         if (a_ptr) {
-            if (g_memoryManagerGuard != 2) {
-                InitMemoryManager(&g_memoryManager, &g_memoryManagerGuard);
-            }
-            g_memoryManager.Deallocate(a_ptr, false);
+            MemoryManager::Instance().Deallocate(a_ptr, false);
         }
     }
 

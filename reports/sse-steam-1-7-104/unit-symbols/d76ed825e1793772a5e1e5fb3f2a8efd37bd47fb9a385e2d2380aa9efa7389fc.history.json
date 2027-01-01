@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/d76ed825e1793772a5e1e5fb3f2a8efd37bd47fb9a385e2d2380aa9efa7389fc.json",
+  "versions": [
+    {
+      "sha256": "d76ed825e1793772a5e1e5fb3f2a8efd37bd47fb9a385e2d2380aa9efa7389fc",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "__std_terminate",
+        "?Function4b3be0@BSTempEffectSimpleDecal@@QEBAXAEAUDECAL_CREATION_DATA@@@Z",
+        "?FindReferenceFor3D@TESObjectREFR@@SAPEAV1@PEAVNiAVObject@@@Z",
+        "?g_decalAngleCos20b2f14@@3MA",
+        "??1?$NiPointer@VTESObjectREFR@@@@QEAA@XZ",
+        "??1?$NiPointer@VNiAVObject@@@@QEAA@XZ"
+      ]
+    }
+  ]
+}

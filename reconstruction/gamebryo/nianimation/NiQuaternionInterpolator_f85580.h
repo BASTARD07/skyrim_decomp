@@ -5,9 +5,11 @@
 // NiKeyBasedInterpolator: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // RegisterStreamables, SaveBinary, GetKeyCount, GetKeyType, GetKeyArray, GetKeyStride, GuaranteeTimeRange: COMMUNITY(meh321/AddressLibraryDatabase@0379cb6, permission)
 // pose, data, cachedKeyIndex, keyCount, keyArray, keyType, keyStride, padding14, SetPoseValue: GUESS(low)
+// NiQuaternion, w, x, y, z: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 #pragma once
 
 #include "NiKeyBasedInterpolator.h"
+#include "../nimain/NiQuaternion_ef9410.h"
 
 // KeyType, kNoInterp: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 enum class KeyType : std::int32_t { kNoInterp = 0 };
@@ -22,15 +24,6 @@ public:
     std::uint8_t keyStride;
 };
 
-// NiQuaternion, w, x, y, z: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-class NiQuaternion
-{
-public:
-    float w;
-    float x;
-    float y;
-    float z;
-};
 static_assert(sizeof(NiQuaternion) == 0x10, "quaternion size");
 
 class NiQuaternionInterpolator : public NiKeyBasedInterpolator

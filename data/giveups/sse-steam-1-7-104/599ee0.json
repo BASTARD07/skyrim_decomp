@@ -18,6 +18,20 @@
       "best_code": {
         "kind": "none"
       }
+    },
+    {
+      "category": "register-schedule",
+      "tried": [
+        "8 forms from the merged siblings 0x59a920 and 0x59b070"
+      ],
+      "still_differs": "stack places of the temporary and the array, a worse form than the earlier record",
+      "suspected_cause": "the form test takes its argument by value",
+      "model": "claude-code",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
     }
   ]
 }

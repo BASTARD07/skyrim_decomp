@@ -1,9 +1,11 @@
 // Source exposure: mixed (the pinned image listing; community headers; the sibling decompilations and symbol names of sibling builds through the included headers).
-// Code origin: original reconstruction from the pinned image listing.
+// Code origin: reconstructed from the pinned image listing with the allocation context constructor credited below.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-reconstruction.json
 // 0x117a640 MenuCursor::SetCursorPos
-// Adapted bodies: none
+// Adapted bodies: AutoMemContext::AutoMemContext in bscore/AutoMemContext.h follows the sibling constructor credited there.
+// AutoMemContext::AutoMemContext: SIBLING(momusdigital/f3_decomp@f5bac1b5, CC0-1.0)
+// Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_005e0000_o2.cpp:27019
 #include "MenuCursor_117a640.h"
 
 // Limits a value to a range.
@@ -25,7 +27,7 @@ void MenuCursor::SetCursorPos(float a_x, float a_y)
     AutoMemContext context(kMenuMemoryContext);
     cursorPosX = Clamp(a_x, safeZoneX, screenWidthX);
     cursorPosY = Clamp(a_y, safeZoneY, screenWidthY);
-    InterfaceStrings* const strings = g_interfaceStrings21a05c8;
+    InterfaceStrings* const strings = InterfaceStrings::liveInstance;
     Function116eca0(strings->cursorMenu, g_mouseMessageSource3210e30->Function1172c40(kMouseMoveMessage, kMouse, cursorPosX, cursorPosY, 0.0f, 0));
     HideSystemCursor();
 }

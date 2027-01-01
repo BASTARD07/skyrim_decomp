@@ -18,6 +18,23 @@
       "best_code": {
         "kind": "none"
       }
+    },
+    {
+      "category": "inline-set",
+      "tried": [
+        "free side of a furniture, full match exists, not offered",
+        "helper that takes the side by reference and clears its answer in a second step: matches, 555 of 555 bytes",
+        "side by value, as enum or number: the helper stays a call",
+        "one condition; early return; named first condition; separate disabled test; template on the side: other code"
+      ],
+      "still_differs": "matches only with a constant handed over by reference and an answer built in two steps; for the reference a merged helper of the class is a model, for the two steps there is none",
+      "suspected_cause": "suspected: another helper of the class",
+      "model": "claude-opus-5-6",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
     }
   ]
 }

@@ -1,14 +1,16 @@
-// Source exposure: mixed (community declarations; CrashLogger PDB names; the pinned image listing; names from the 2013 linker map symbol file, through bsscript/BSTScatterTableBase_9bb380.h, whose scatter table this one follows).
-// Code origin: original reconstruction from the pinned image listing and community headers; InputLayoutMap::ReleaseAll follows ClearEachImpl of the merged bsscript/BSTScatterTableBase_9bb380.h.
+// Source exposure: mixed (community declarations; CrashLogger PDB names; the pinned image listing; names from the 2013 linker map symbol file, following bsscript/BSTScatterTableBase_9bb380.h, whose scatter table this one follows).
+// Code origin: reconstructed from the pinned image listing and community headers; InputLayoutMap::ReleaseAll follows ClearEachImpl of the merged bsscript/BSTScatterTableBase_9bb380.h.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // BSGraphics, Renderer: CRASHLOGGER_PDB(59818@2026.10.24)
 // RendererWindow, RenderTargetData, DepthStencilData, CubemapRenderTargetData, RendererData, hWnd, windowX, windowY, windowWidth, windowHeight, swapChain, renderView, resourceView, texture, textureCopy, RTV, SRV, SRVCopy, UAV, views, readOnlyViews, depthSRV, stencilSRV, cubeSideRTV, forwarder, context, renderWindows, renderTargets, depthStencils, cubemapRenderTargets, texture3DRenderTargets, clearColor, clearStencil, lock, className, hInstance, data: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // IUnknown, IDXGISwapChain, IDXGIOutput, ID3D11Texture2D, ID3D11Texture3D, ID3D11Buffer, ID3D11Query, ID3D11InputLayout, ID3D11RenderTargetView, ID3D11ShaderResourceView, ID3D11DepthStencilView, ID3D11UnorderedAccessView, ID3D11Device, ID3D11DeviceContext, ID3D11Debug, D3D11Guid, ReportLiveDeviceObjects, DestroyWindow, UnregisterClassA: GUESS(low) STANDIN; partial views of the platform's public interfaces
-// Texture3DTargetData, InputLayoutEntry, InputLayoutMap, UnusedLayout, RemoveIf, ReleaseAll, CriticalSectionStorage, kReportDetail, key, value, next, unknown00, unknown14, unknown18, unknown20, capacity, freeCount, lastFree, sentinel, entries, debugInfo, lockCount, recursionCount, owningThread, lockSemaphore, spinCount, resourceViewCopy, unorderedAccessView, UnknownSlot<number>, a_<parameters>: GUESS(low)
-// g_rendererContext, g_occlusionQueries, g_dynamicBuffers, g_dynamicBufferQueries, g_particleIndexBuffer, g_stripParticleIndexBuffer, g_particleInputLayout, g_stripParticleInputLayout, g_inputLayoutMap, g_perFramePSBuffer, g_perFrameBuffer, g_computeConstantBuffer: GUESS(low); most as in the merged bsshader/Renderer_100c980.h, Renderer_100cc20.h, Renderer_100c560.h, Renderer_10107b0.h and Renderer_100f4e0.h
+// Texture3DTargetData, InputLayoutEntry, InputLayoutMap, UnusedLayout, RemoveIf, ReleaseAll, CriticalSectionStorage, kReportDetail, key, value, next, unknown00, unknown18, capacity, freeCount, lastFree, sentinel, entries, debugInfo, lockCount, recursionCount, owningThread, lockSemaphore, spinCount, resourceViewCopy, unorderedAccessView, UnknownSlot<number>, a_<parameters>: GUESS(low)
+// g_rendererContext, g_occlusionQueries, g_dynamicBuffers, g_dynamicBufferQueries, g_particleIndexBuffer, g_stripParticleIndexBuffer, g_particleInputLayout, g_stripParticleInputLayout, g_inputLayoutMap, g_perFramePSBuffer, g_perFrameBuffer, g_computeConstantBuffer: GUESS(low)
 // g_sharedConstantBuffers, g_constantBuffers<address>, g_constantBuffer3331f10, g_output, g_debugDevice, g_iidID3D11Debug, Function1011dc0, Function102bb40: GUESS(low)
 // ClearState, Flush, QueryInterface, Release, SetFullscreenState, Shutdown: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 #pragma once
+
+#include "RenderTargetData.h"
 
 #include <cstddef>
 #include <cstdint>
@@ -202,17 +204,6 @@ namespace BSGraphics
         ID3D11UnorderedAccessView* unorderedAccessView;  // 48
     };
     static_assert(sizeof(RendererWindow) == 0x50, "RendererWindow size");
-
-    struct RenderTargetData
-    {
-        ID3D11Texture2D*           texture;      // 00
-        ID3D11Texture2D*           textureCopy;  // 08
-        ID3D11RenderTargetView*    RTV;          // 10
-        ID3D11ShaderResourceView*  SRV;          // 18
-        ID3D11ShaderResourceView*  SRVCopy;      // 20
-        ID3D11UnorderedAccessView* UAV;          // 28
-    };
-    static_assert(sizeof(RenderTargetData) == 0x30, "RenderTargetData size");
 
     struct DepthStencilData
     {

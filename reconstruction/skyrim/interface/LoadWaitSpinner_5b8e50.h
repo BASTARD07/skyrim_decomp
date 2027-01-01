@@ -14,16 +14,18 @@
 // Adapted bodies: BSTAtomicValue::Get, from f4g_141ca2a40.cpp:17 (CC0-1.0), where Increment and Decrement are only declared.
 // BSTEventSink: declared and labelled in the included headers
 // BSUIMessageData::data, UIMessage::data: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// IUIMessageData layout: CRASHLOGGER_PDB(59818@2026.10.24); in skyrim/interface/IUIMessageData.h
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
 #include <intrin.h>
 
+#include "IUIMessageData.h"
 #include "../../bscore/BSTArray_3def40.h"
 #include "../../bsscaleform/GFxValue_5b8e50.h"
 #include "../../skyrim_shared/forms/TESForm_6b3a20.h"
-#include "bscore/BSSpinLock.h"
+#include "../../bscore/BSSpinLock.h"
 #include "declarations/BSTEventSink.h"
 #include "IMenu_5b8e50.h"
 
@@ -59,14 +61,6 @@ enum class UI_MESSAGE_TYPE : std::uint32_t
     kUpdate = 0,
     kShow = 1,
     kHide = 3
-};
-
-class IUIMessageData
-{
-public:
-    virtual ~IUIMessageData();  // 00
-
-    std::uint64_t unk08;  // 08
 };
 
 class BSUIMessageData : public IUIMessageData

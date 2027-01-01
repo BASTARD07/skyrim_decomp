@@ -49,6 +49,22 @@
       "best_code": {
         "kind": "none"
       }
+    },
+    {
+      "category": "register-schedule",
+      "tried": [
+        "Fast floating point, assigning desired strength before distance calculation, a local creation result and a reference to strength."
+      ],
+      "still_differs": "The effect pointer stays live across the creation check.",
+      "suspected_cause": "The compiler shares the pointer read between the initial test and the strength calculation.",
+      "best_similarity": 80.0,
+      "similarity_basis": "220 of 275 aligned matching bytes on the best compare",
+      "model": "openai/gpt-6.3-astra",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
     }
   ]
 }

@@ -14,16 +14,18 @@
 // LockpickingMenu::unk11C, LockpickingMenu::unk11E, LockpickingMenu::unk120, LockpickingMenu::unk122, a_manager, a_sequence, a_id, a_value: GUESS(low)
 // a_message: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // g_main3230530, g_messageQueue21a05c0, g_userEvents32048d0, g_unk3257ff8, g_lockTurnSpeed20bafc8, g_openDelaySeconds20bb0a0, g_frameTime327560c, g_rumbleId20baf58, g_rumbleId20baf5c, kLockReturnScale, kMillisecondsPerSecond: GUESS(low)
+// IUIMessageData layout: CRASHLOGGER_PDB(59818@2026.10.24); in skyrim/interface/IUIMessageData.h
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
 
+#include "IUIMessageData.h"
 #include "bsaudio/BSSoundHandle_cc96a0.h"
-#include "bscore/BSFixedString.h"
-#include "bscore/MemoryContextScope.h"
-#include "skyrim/interface/IMenu.h"
-#include "skyrim/interface/InterfaceStrings_660a60.h"
+#include "../../bscore/BSFixedString.h"
+#include "../../bscore/MemoryContextScope.h"
+#include "IMenu.h"
+#include "InterfaceStrings_660a60.h"
 
 extern "C" __declspec(dllimport) unsigned long __stdcall GetCurrentThreadId();
 extern "C" __declspec(dllimport) unsigned long __stdcall GetTickCount();
@@ -34,14 +36,6 @@ enum class UI_MESSAGE_TYPE : std::uint32_t
     kShow = 1,
     kHide = 3,
     kUserEvent = 7
-};
-
-class IUIMessageData
-{
-public:
-    virtual ~IUIMessageData();  // 00
-
-    std::uint8_t unk08[0x8];  // 08
 };
 
 class BSUIMessageData : public IUIMessageData

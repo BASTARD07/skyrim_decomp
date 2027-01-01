@@ -7,19 +7,14 @@
 // Actor::actorValueOwner, Actor::unk00, Actor::unkC0, ActorProcess::Function700140, ActorProcess::Function7001c0, ActorValueUpdateCallback, g_avUpdateCallbacks, g_float20a96b0, g_float20a96c8, g_float20a96e0, g_float20a96f8: GUESS(low)
 #pragma once
 
+#include "ActorValueOwner_420980.h"
+
 #include <cstddef>
 #include <cstdint>
 
 class Actor;
 
 using ActorValueUpdateCallback = void (*)(Actor* a_actor, std::int32_t a_av, float a_prevValue, float a_delta, Actor* a_arg4);
-
-class ActorValueOwner
-{
-public:
-    virtual ~ActorValueOwner();
-    virtual float GetActorValue(std::int32_t a_value);
-};
 
 class ActorProcess
 {

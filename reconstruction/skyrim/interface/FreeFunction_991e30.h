@@ -4,17 +4,19 @@
 // FxDelegateArgs, FxDelegateArgs::Respond, _responseID, _handler, _movieView, _args, _numArgs: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN; as in the merged skyrim/interface/ContainerMenu_911cb0.h
 // GetString: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); a member of GFxValue there
 // SetString: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); a member of GFxValue there
-// BSInputDeviceManager: CRASHLOGGER_PDB(59818@2026.10.24) STANDIN; only what is called here is declared
+// BSInputDeviceManager: CRASHLOGGER_PDB(59818@2026.10.24); through bsinput/BSInputDeviceManager_cf97b0.h
 // ControlMap: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN; only what is called here is declared
 // BSFixedString: from bscore/BSFixedString.h, labelled there
-// HasValue: GUESS(low); as in the merged skyrim/interface/KeyMappingCollector_9a8880.h
+// BSFixedString::HasValue: COMMUNITY(meh321/AddressLibraryDatabase@0379cb6, permission); through bscore/BSFixedString.h
 // GFxValue, FxResponseArgsBase, FxResponseArgs: from skyrim/interface/FxResponseArgs.h, labelled there
-// Function991e30, Functioncf97b0, Functioncefd90, DeviceKind, kKeyboard, kMouse, kGamepad, g_controlMap31a5690, g_inputDeviceManager3204b30, eventName, buttonName, result, response, a_*: GUESS(low)
+// Function991e30, Functioncefd90, DeviceKind, kKeyboard, kMouse, kGamepad, g_controlMap31a5690, g_inputDeviceManager3204b30, eventName, buttonName, result, response, a_*: GUESS(low)
+// BSInputDeviceManager::Functioncf97b0: GUESS(low); callee at 0xcf97b0, possibly checks for a gamepad
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
 
+#include "../../bsinput/BSInputDeviceManager_cf97b0.h"
 #include "bscore/BSFixedString.h"
 #include "skyrim/interface/FxResponseArgs.h"
 
@@ -26,12 +28,6 @@ enum DeviceKind : std::uint32_t
     kKeyboard = 0,
     kMouse = 1,
     kGamepad = 2
-};
-
-class BSInputDeviceManager
-{
-public:
-    bool Functioncf97b0();  // callee at 0xcf97b0; guess: whether a gamepad is in use
 };
 
 class ControlMap

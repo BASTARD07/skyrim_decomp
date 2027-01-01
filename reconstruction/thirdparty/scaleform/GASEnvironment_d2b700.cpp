@@ -7,5 +7,5 @@
 // Returns whether the verbose ActionScript logging flag is set on the movie root.
 bool GASEnvironment::IsVerboseAction() const
 {
-    return (target->GetMovieRoot()->flags25E0 & (1u << 2)) != 0;
+    return (target->GetMovieRoot()->flags & (1u << 2)) != 0;
 }

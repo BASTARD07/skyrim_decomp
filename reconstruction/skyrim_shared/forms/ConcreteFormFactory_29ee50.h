@@ -5,19 +5,6 @@
 // Code origin: original explicit instantiation of the form-factory destructor template.
 #pragma once
 
-#include "IFormFactory.h"
+#include "ConcreteFormFactory.h"
 
 class BGSShaderParticleGeometryData;
-
-template<class T, unsigned char FormType>
-class ConcreteFormFactory : public IFormFactory
-{
-public:
-    ~ConcreteFormFactory() override { UnregisterFormFactory(FormType); }
-    TESForm* CreateImpl() override;
-    const char* GetFormName() const override;
-    unsigned char GetFormType() const override;
-
-protected:
-    const char* _name;
-};

@@ -1,3 +1,4 @@
+// Code origin: community declarations and project stand-ins for the bases.
 // Source exposure: mixed (names and declarations from community headers; base classes, sizes and
 // the compared functions from the pinned image).
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
@@ -7,17 +8,7 @@
 #pragma once
 
 #include <cstdint>
-#include "../forms/TESForm.h"
-
-class TESObject : public TESForm
-{
-public:
-};
-
-class TESBoundObject : public TESObject
-{
-public:
-};
+#include "../forms/TESBoundAnimObject.h"
 
 class BGSAcousticSpace : public TESBoundObject
 {

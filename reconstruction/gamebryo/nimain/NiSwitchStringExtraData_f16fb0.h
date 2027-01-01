@@ -5,21 +5,13 @@
 // NiSwitchStringExtraData::dtor_deleting: CRASHLOGGER_PDB(59818@2026.10.24)
 // name: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // NiFree, a_memory, size, strings, index: GUESS(low)
-// Partial declarations for this unit: other units of these classes still keep their own (open R1 work).
+// NiExtraData: CRASHLOGGER_PDB(59818@2026.10.24); the layout has a BSFixedString at 0x10
 #pragma once
 
-#include "gamebryo/nianimation/NiInterpolator.h"
+#include "NiExtraData_ef9840.h"
 
 // Returns memory to the engine; the function at 0xeaca30.
 void NiFree(void* a_memory);
-
-class NiExtraData : public NiObject
-{
-public:
-    ~NiExtraData() override;
-
-    const char* name;  // 10
-};
 
 // A counted list of strings.
 class NiSwitchStringExtraData : public NiExtraData

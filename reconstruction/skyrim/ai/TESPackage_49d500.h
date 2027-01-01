@@ -5,27 +5,18 @@
 // TESPackage, TESPackage::SaveGame, TESPackage::~TESPackage, TESPackage::InitializeData, TESPackage::ClearData, TESPackage::Load, TESPackage::LoadGame, TESPackage::Revert, TESPackage::InitItemImpl, TESPackage::GetRefCount, TESPackage::GetObjectTypeName, TESPackage::IsActorAtLocation, TESPackage::IsActorAtSecondLocation, TESPackage::IsActorAtRefTarget, TESPackage::IsTargetAtLocation, TESPackage::IsPackageOwner: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // Actor: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // BaseData_20, PackageData_30, PackageLocationData_38, PackageTargetData_40, procedureType, refCount: CRASHLOGGER_PDB(59818@2026.10.24)
-// TESPackageData, TESPackageTargetData: GUESS(low)
+// TESPackageData, TESPackageData::SaveGame: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// TESPackageTargetData: GUESS(low)
+// TESPackage::TargetData::SaveGame: GUESS(low); for the draft of this unit. The callee at 0x4A6380 is declared as TESPackageTargetData::SaveGame.
 #pragma once
+
+#include "TESPackageData_7bbaf0.h"
 
 #include <cstdint>
 #include <cstddef>
 #include "skyrim_shared/forms/TESForm_262b20.h"
 
 class Actor;
-class BGSSaveFormBuffer;
-
-// Minimal stand-ins for the package sub-objects the SaveGame body touches.
-// SaveGame: GUESS(low); method names follow the call shape, real names unknown.
-class TESPackageData
-{
-public:
-    virtual ~TESPackageData();
-    virtual void Unk01();
-    virtual void Unk02();
-    virtual void Unk03();
-    virtual void SaveGame(BGSSaveFormBuffer* a_buf);  // 04
-};
 
 // PackageLocation::SaveGame: GUESS(low); direct callee at 0x4A5300.
 class PackageLocation
@@ -34,7 +25,7 @@ public:
     void SaveGame(BGSSaveFormBuffer* a_buf);
 };
 
-// TESPackage::TargetData::SaveGame: GUESS(low); direct callee at 0x4A6380.
+// TESPackageTargetData::SaveGame: GUESS(low); direct callee at 0x4A6380.
 class TESPackageTargetData
 {
 public:

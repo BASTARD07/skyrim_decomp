@@ -34,6 +34,20 @@
       "best_code": {
         "kind": "none"
       }
+    },
+    {
+      "category": "register-schedule",
+      "tried": [
+        "about 25 forms of the scope class, the order and early returns"
+      ],
+      "still_differs": "one load and the order of an address sum, a worse form than the earlier record",
+      "suspected_cause": "the scope that sets the context of the thread",
+      "model": "claude-code",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
     }
   ]
 }

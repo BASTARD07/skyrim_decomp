@@ -21,6 +21,42 @@
       "best_code": {
         "kind": "none"
       }
+    },
+    {
+      "category": "register-schedule",
+      "tried": [
+        "12 forms with the merged entry header, a walked output and the found flag first"
+      ],
+      "still_differs": "the registers of the index byte and of the limit",
+      "suspected_cause": "not known",
+      "best_similarity": 91.0,
+      "similarity_basis": "share of equal instructions in a local variant checker",
+      "model": "claude-code",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    },
+    {
+      "category": "register-schedule",
+      "tried": [
+        "removal of script-added entries from a leveled list, 135 of 144 instructions",
+        "sibling body as is; entry pointer before the flag, const, by reference; or-assigned flag",
+        "outer counter before the cursor, outside, reversed compare; 32 bits: right registers, wrong width",
+        "inner counter of 8 bits, signed, outside; limit in a constant; explicit plus one; post-increment",
+        "output by index; cursor step at the end, in the subscript, chained; pointer arithmetic; while and continue",
+        "inline member scan with early return; free helper; move helper by reference and by pointer; subscript helpers",
+        "kept as pointer; clearing through the element; new array declared in the if; named added pointer; ternary"
+      ],
+      "still_differs": "the outer byte counter and the kept inner limit have swapped registers",
+      "suspected_cause": "not known",
+      "model": "claude-opus-5-6",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
     }
   ]
 }

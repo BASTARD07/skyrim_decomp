@@ -27,6 +27,6 @@ JournalMenu::JournalMenu() :
         inputContext = kJournalContext;
         depthPriority = 5;
         BSWin32SystemUtility::GetProcessUtility()->eventSource.AddEventSink(this);
-        g_uiBlurManager3230018->IncrementBlurCount();
+        g_uiBlurManagerInstance->IncrementBlurCount();
     }
 }

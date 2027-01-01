@@ -10,5 +10,5 @@ std::uint32_t GFxMovieRoot::GetControllerFocusGroup(std::uint32_t a_controllerId
     if (a_controllerIdx >= 0x10) {
         return 0;
     }
-    return unk2B4C[a_controllerIdx];
+    return controllerGroups[a_controllerIdx];
 }

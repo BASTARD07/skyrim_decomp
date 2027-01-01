@@ -129,8 +129,16 @@ function uses nothing but its size and its destructor; constructing it, copying 
 method on it needs the real members. A function that breaks the rule is blocking.
 The null test in a shared count helper that takes only the pointer and reads the count itself is allowed, also where the
 callers pass a member. One that is also given the count, or the test written directly on a member, is blocking (#5827).
-So is a null test on a getter that only returns the address of a member. Code on main with no record, or that passed
-review by a miss, is not precedent. Recorded functions that have the getter form are not reopened.
+So is a null test on a getter that only returns the address of a member. A general helper in a shared header, or a
+member of the wrapper class there, that itself tests for null and returns null is not such a getter, with or without
+an argument: a chain of two such steps is allowed, also where the caller cannot reach either test (#7335). A helper
+made for the one function, and the same test written in that function, are still blocking. Code on main with no record,
+or that passed review by a miss, is not precedent. Recorded functions that have the getter form are not reopened.
+A general member or inline helper may check its own argument, also where this caller cannot reach the check, if the
+check has a reason outside this caller: another caller can pass a value the check refuses (null, for example), or the
+helper's own recorded body has the check. A twin class is written with the same source as its recorded twin, not a
+copy shaped for one function. A check this caller cannot reach is still blocking when written in the open, or in a
+helper made for the one function. The count helper and getter rules above are unchanged (#7517).
 
 {plausible}
 

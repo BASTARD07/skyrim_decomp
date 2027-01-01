@@ -1,31 +1,16 @@
-// Source exposure: mixed (community PDB declarations; compared functions from the pinned image).
+// Source exposure: mixed (community PDB declarations; compared functions from the pinned image). Community declarations come from the included headers.
 // Code origin: original implementation based on the pinned game build.
 // SPDX-License-Identifier: CC0-1.0
 // ReadyWeaponHandler, ReadyWeaponHandler::CanProcess: CRASHLOGGER_PDB(59818@2026.10.24)
-// BSFixedString, InputEvent, UserEvents, gUserEvents, QUserEvent, readyWeapon: GUESS(low)
+// UserEvents, gUserEvents, readyWeapon: GUESS(low)
+// InputEvent: from skyrim/controls/InputEvent_961dd0.h, labelled there
+// Adapted bodies: none in this file. String equality is defined and credited in skyrim/controls/InputEvent_961dd0.h.
+// InputEvent, BSFixedString, QUserEvent: GUESS(low); for the draft of this unit
 #pragma once
 
-#include <cstdint>
-#include <cstddef>
+#include "InputEvent_961dd0.h"
 
-struct BSFixedString
-{
-    const char* data;  // 00
-
-    bool operator==(const BSFixedString& a_rhs) const
-    {
-        return data == a_rhs.data;
-    }
-};
 static_assert(sizeof(BSFixedString) == 0x08, "BSFixedString size");
-
-class InputEvent
-{
-public:
-    virtual ~InputEvent();  // 00
-    virtual bool HasIDCode() const;  // 01
-    virtual const BSFixedString& QUserEvent() const;  // 02 (0x10)
-};
 
 struct UserEvents
 {

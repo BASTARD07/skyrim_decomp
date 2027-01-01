@@ -12,7 +12,7 @@
 #include <cstddef>
 #include <cstdint>
 
-#include "GFxMovieDataDef_d80be0.h"
+#include "GLock_e6ec80.h"
 
 namespace Scaleform
 {
@@ -43,8 +43,7 @@ enum MovieLoadState
     LS_LoadError
 };
 
-// Partial view of what the loading of a movie fills in: the same object as LoadTaskData of the included
-// header, under the names of the cited function.
+// The playlist and lock filled in while the movie loads.
 class LoadTaskData
 {
 public:

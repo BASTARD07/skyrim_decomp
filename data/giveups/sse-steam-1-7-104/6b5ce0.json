@@ -22,6 +22,38 @@
       "best_code": {
         "kind": "none"
       }
+    },
+    {
+      "category": "register-schedule",
+      "tried": [
+        "8 forms of the multiply loops over pairs, by index, by pointer and do-while"
+      ],
+      "still_differs": "two registers around the loops, a worse form than the earlier record",
+      "suspected_cause": "not known",
+      "model": "claude-code",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    },
+    {
+      "category": "register-schedule",
+      "tried": [
+        "maximum movement speed of an actor, 371 of 371 bytes: new and right: two scale steps as one member helper with nested loops; copy loop with a signed index",
+        "limit by ternary, library maximum in both orders, in-place compare, pair reference, inner loop, loops exchanged",
+        "limit in the open, by speed accessor, for one direction as own member in a loop and four times (worse)",
+        "index unsigned, signed, 64-bit; product operands exchanged; signed scale loops; size local",
+        "speed bonus and load factor as own methods; multiply in place, limit in a second step (worse)"
+      ],
+      "still_differs": "limits of the four run speeds: the image finishes the first pair, then the other three together, ours all together or all apart; counter register of the first scale loop",
+      "suspected_cause": "not known",
+      "model": "claude-opus-5-6",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
     }
   ]
 }

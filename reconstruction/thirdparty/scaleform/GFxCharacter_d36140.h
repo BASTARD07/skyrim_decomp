@@ -2,18 +2,13 @@
 // Code origin: original implementation based on the pinned game build.
 // SPDX-License-Identifier: CC0-1.0
 // GFxCharacter, GFxCharacter::IsVerboseActionErrors: CRASHLOGGER_PDB(59818@2026.10.24)
-// GFxCharacterWeakBase, GFxLogBase, GFxMovieRoot, GetMovieRoot, flags: GUESS(low)
+// GFxCharacterWeakBase, GFxLogBase, GetMovieRoot, Slot01 to Slot14: GUESS(low)
+// GFxMovieRoot, GFxMovieRoot::flags: CRASHLOGGER_PDB(59818@2026.10.24)
 #pragma once
 
 #include <cstdint>
 #include <cstddef>
-
-struct GFxMovieRoot
-{
-    std::uint8_t unk00[0x25E0];  // 00
-    std::uint32_t flags;  // 25E0
-};
-static_assert(offsetof(GFxMovieRoot, flags) == 0x25E0, "flags offset");
+#include "GFxMovieRoot_d4b680.h"
 
 class GFxCharacterWeakBase
 {

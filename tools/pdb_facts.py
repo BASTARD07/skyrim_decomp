@@ -420,9 +420,9 @@ def canonical(name):
     return f'{cls}::{method}'
 
 
-def agreement(repo, rva, name, source=None, compiled_size=None):
+def agreement(repo, rva, name, source=None, target_size=None):
     """Advisory findings where a reconstruction disagrees with a known PDB name, prototype or size. An
-    empty list means no PDB fact contradicts it (or none exists)."""
+    empty list means no PDB fact contradicts it (or none exists). The size comes from the target inventory."""
     facts = committed_facts(repo, rva, name)
     cl = facts.get('crashlogger') or {}
     out = []
@@ -437,8 +437,8 @@ def agreement(repo, rva, name, source=None, compiled_size=None):
                 out.append(f'{name} takes {len(params)} parameters; the CrashLogger PDB prototype has {want[1]}')
             if ret and (ret == 'void') != (want[0] == 'void'):
                 out.append(f'{name} returns {ret}; the CrashLogger PDB prototype returns {want[0]}')
-    if cl.get('size') is not None and compiled_size is not None and cl['size'] != compiled_size:
-        out.append(f'compiled size 0x{compiled_size:x} differs from the PDB size 0x{cl["size"]:x}')
+    if cl.get('size') is not None and target_size is not None and cl['size'] != target_size:
+        out.append(f'target size 0x{target_size:x} differs from the PDB size 0x{cl["size"]:x}')
     return out
 
 

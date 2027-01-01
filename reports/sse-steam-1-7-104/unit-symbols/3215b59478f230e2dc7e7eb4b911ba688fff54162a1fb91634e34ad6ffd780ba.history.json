@@ -1,0 +1,25 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/3215b59478f230e2dc7e7eb4b911ba688fff54162a1fb91634e34ad6ffd780ba.json",
+  "versions": [
+    {
+      "sha256": "3215b59478f230e2dc7e7eb4b911ba688fff54162a1fb91634e34ad6ffd780ba",
+      "base": null,
+      "added": [
+        "__imp_GetTickCount",
+        "__real@5f800000",
+        "__real@447a0000",
+        "__real@3f800000",
+        "__CxxFrameHandler3",
+        "?Update@ExtraAttachedArrows3D@@QEAAX_N@Z",
+        "?g_memoryContext_tls_0x768@@3IA",
+        "?g_fAttachedArrowAgeMax2077620@@3VSetting@@A",
+        "?g_fadeEnabled20d663c@@3_NA",
+        "?IsTaskPoolRequired@@YA_NXZ",
+        "?g_taskQueue3242650@@3PEAVTaskQueueInterface@@EA",
+        "?QueueNodeDetach@TaskQueueInterface@@QEAAXPEAVNiAVObject@@@Z",
+        "??1AutoMemContext@@QEAA@XZ"
+      ]
+    }
+  ]
+}

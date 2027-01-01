@@ -1,0 +1,48 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/01a0c274e0dc62e767a22cb5da4abd3bda7a4682ef228be8678b739c6f8bebb9.json",
+  "versions": [
+    {
+      "sha256": "01a0c274e0dc62e767a22cb5da4abd3bda7a4682ef228be8678b739c6f8bebb9",
+      "base": null,
+      "added": [
+        "__xmm@80000000800000008000000080000000",
+        "__real@7f7fffff",
+        "__real@3f800000",
+        "__CxxFrameHandler3",
+        "?PickPathEndIdle@MovementAgentPathFollowerStandard@@QEAA_NXZ",
+        "_Init_thread_epoch",
+        "?g_selectIdleName3350a30@@3VBSFixedString@@B",
+        "?ComputeLocationFromParameter@BSPathingSolution@@QEBA_NMAEAUNiPoint3@@@Z",
+        "?g_zeroPoint331c458@@3UNiPoint3@@B",
+        "?ComputeCurrentPathDirection@PathFollowerStateFollowPathToParameter@@SA_NAEBVBSPathingSolution@@AEBUNiPoint3@@M1AEAU3@@Z",
+        "?GetPolarAngle@NiPoint3@@QEBAMXZ",
+        "__libm_sse2_sincosf_",
+        "?g_noPoint20ced88@@3UNiPoint3@@B",
+        "?GetCurrentGoalFaceTarget@MovementAgentPathFollowerStandard@@QEBA_NAEAUBSPathingFaceTarget@@@Z",
+        "?ComputeTargetAngle@BSPathingFaceTarget@@QEBAXAEBUNiPoint3@@0MAEAU2@@Z",
+        "?DenormalizeSpeed@IMovementState@@QEBAMM@Z",
+        "??0IdleResultMovementData@@QEAA@XZ",
+        "?$TSS0@?1???$GetSharedInstance@USelectFirstIdleFilter@MovementSelectIdleUtils@@@@YAPEAUSelectFirstIdleFilter@MovementSelectIdleUtils@@XZ@4HA",
+        "?instance@?1???$GetSharedInstance@USelectFirstIdleFilter@MovementSelectIdleUtils@@@@YAPEAUSelectFirstIdleFilter@MovementSelectIdleUtils@@XZ@4U12@A",
+        "?FindPointOnCircleAtGivenOffsetFromLine@BSNavmeshMath@@YA_NAEBUNiPoint3@@000MAEAU2@@Z",
+        "?Function11d2350@MovementAgentPathFollowerStandard@@QEAAXXZ",
+        "??2PathIdleData@@SAPEAX_K@Z",
+        "??0PathIdleData@@QEAA@XZ",
+        "??4?$BSTSmartPointer@UPathIdleData@@UBSTSmartPointerIntrusiveRefCount@@@@QEAAAEAV0@PEAUPathIdleData@@@Z",
+        "??4IdleResultMovementData@@QEAAAEAU0@AEBU0@@Z",
+        "?Function11d9020@BSPathingSolution@@QEBAXAEBUNiPoint3@@MAEAMAEAU2@@Z",
+        "?g_fMinFrictionSpeed20d3f00@@3VSetting@@A",
+        "?Function1218a40@MovementCorrection@@QEAAXAEBUIdleResultMovementData@@AEBUNiPoint3@@111@Z",
+        "??1BSFixedString@@QEAA@XZ",
+        "_Init_thread_header",
+        "??_7SelectFirstIdleFilter@MovementSelectIdleUtils@@6B@",
+        "??__Finstance@?1???$GetSharedInstance@USelectFirstIdleFilter@MovementSelectIdleUtils@@@@YAPEAUSelectFirstIdleFilter@MovementSelectIdleUtils@@XZ@YAXXZ",
+        "atexit",
+        "_Init_thread_footer",
+        "??1IdleResultMovementData@@QEAA@XZ",
+        "??3@YAXPEAX_K@Z"
+      ]
+    }
+  ]
+}

@@ -1,5 +1,5 @@
-// Source exposure: mixed (the pinned image listing; the run-time type information of the image; the Fallout 4 sibling decompilation; the existing AI timestamp declaration of skyrim_shared/actors/ActorKnowledge_7c4340.h; community declarations through the included smart-pointer header; CrashLogger PDB names).
-// Code origin: declarations follow the merged units of the class, the cited sibling and the existing AI timestamp declaration; the compared body is original plus the steps and names named below and in the .cpp.
+// Source exposure: mixed (the pinned image listing; the run-time type information of the image; the Fallout 4 sibling decompilation; the existing AI timestamp declaration of skyrim_shared/actors/ActorKnowledge_7c4340.h; community declarations through the included smart-pointer header; CrashLogger PDB names; community declarations, image RTTI and CrashLogger size through skyrim/ai/IPackageData.h, sibling and symbol-file names through skyrim/ai/IProcedureTreeExecState.h).
+// Code origin: declarations follow the merged units of the class, the cited sibling and the existing AI timestamp declaration; the compared body adapts the cited sibling steps to the pinned image.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1406f0000_3_f2.cpp:80 PatrolRefData (CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1406f0000_3_f2.cpp:321 BGSProcedureSandbox::InitExecState (CC0-1.0)
@@ -11,6 +11,9 @@
 // BSHandleRefObject, BSHandleRefObject::DeleteThis, BSHandleRefObject::DecRefCount, NiPointer, BSPointerHandle, BSPointerHandleSmartPointer, HandleManager17ebe0: from skyrim_shared/refs/BSPointerHandleLookup.h, labelled there
 // TESForm, TESObjectREFR, Actor, BGSKeyword, IPackageData, BGSPackageDataList: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views
 #pragma once
+
+#include "IPackageData.h"
+#include "IProcedureTreeExecState.h"
 
 #include <cstddef>
 #include <cstdint>
@@ -84,12 +87,6 @@ public:
     virtual bool IsValid() const;                                       // 12
 };
 
-class IProcedureTreeExecState
-{
-public:
-    virtual ~IProcedureTreeExecState();  // 00
-};
-
 extern float g_currentTime324430c;  // data at 0x324430c
 
 // A moment on the AI clock: the moment a delay after the current time.
@@ -159,12 +156,6 @@ public:
 
     BGSProcessParams&        rParams;    // 00
     IProcedureTreeExecState& rExecState; // 08
-};
-
-class IPackageData
-{
-public:
-    virtual ~IPackageData();  // 00
 };
 
 class BGSPackageDataBool : public IPackageData

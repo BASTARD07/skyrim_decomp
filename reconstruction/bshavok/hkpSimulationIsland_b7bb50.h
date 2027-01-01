@@ -13,8 +13,10 @@
 // multiThreadCheck, timeSinceLastHighFrequencyCheck, timeSinceLastLowFrequencyCheck, actions, timeOfDeactivation, entities, midphaseAgentTrack, narrowphaseAgentTrack: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // InplaceArray_b7bb50, InplaceArray_b7bb50::storage: STANDIN GUESS(low); stands for the community hkInplaceArray
 // unk03, unk04, unk33, unk5C: GUESS(low); the community headers treat these bytes as padding
-// OwningArray_ad6f80, hkReferencedObjectInlineView: from ArrayOwner_ad6f80.h and bshavok/hkReferencedObjectInlineView.h, labelled there; the view stands for hkReferencedObject
+// OwningArray_ad6f80, hkReferencedObjectInlineView: from bshavok/ArrayOwner_ad6f80.h and bshavok/hkReferencedObjectInlineView.h, labelled there; the view stands for hkReferencedObject
 #pragma once
+
+#include "hkpConstraintInfo.h"
 
 #include <cstddef>
 #include <cstdint>
@@ -34,15 +36,6 @@ class InplaceArray_b7bb50 : public OwningArray_ad6f80<T>
 public:
     T storage[N];  // 10
 };
-
-struct hkpConstraintInfo
-{
-    std::int32_t maxSizeOfSchema;     // 00
-    std::int32_t sizeOfSchemas;       // 04
-    std::int32_t numSolverResults;    // 08
-    std::int32_t numSolverElemTemps;  // 0C
-};
-static_assert(sizeof(hkpConstraintInfo) == 0x10, "hkpConstraintInfo size");
 
 class hkpConstraintOwner : public hkReferencedObjectInlineView
 {

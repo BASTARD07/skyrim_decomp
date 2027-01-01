@@ -372,6 +372,13 @@ class CompareTests(unittest.TestCase):
             self.assertEqual(self.ran, [A])
             self.assertFalse(self.prefetched)
 
+    def test_a_restarted_service_keeps_the_whole_comparison(self):
+        for head in 'ab':
+            with mock.patch.dict(os.environ, INVOCATION_ID=head, JOURNAL_STREAM=f'8:{head}', SYSTEMD_EXEC_PID=head,
+                                 MANAGERPID=head, MANAGERPIDFDID=head):
+                self.compare(head)
+        self.assertEqual(self.ran, [A])
+
     def test_changed_runner_selection_or_command_requires_a_run(self):
         self.compare('a')
         with mock.patch.dict(os.environ, SR_COMPARE_HOST='other'):

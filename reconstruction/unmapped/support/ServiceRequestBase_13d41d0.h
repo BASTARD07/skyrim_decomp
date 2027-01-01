@@ -8,6 +8,7 @@
 // HeaderList13772d0: from unmapped/support/HeaderList13772d0.h, labelled there
 // FixedText13d4ab0: from unmapped/buffers/FixedText13d4ab0.h, labelled there
 // Parts1384710: GUESS(low) STANDIN; as in unmapped/buffers/InlineWideText12ddcc0.cpp
+// begin, end: GUESS(low)
 // Adapted bodies: none.
 #pragma once
 
@@ -81,6 +82,12 @@ template <std::size_t Room>
 class FieldNameList
 {
 public:
+    // Returns the first field name.
+    const FieldName* begin() const { return items; }
+
+    // Returns the position past the last stored name.
+    const FieldName* end() const { return items + count; }
+
     // Adds a_name at the end; a full list stays as it is.
     void Add(FieldName&& a_name)
     {

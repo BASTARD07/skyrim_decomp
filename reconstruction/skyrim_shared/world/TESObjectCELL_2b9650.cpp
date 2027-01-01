@@ -12,9 +12,9 @@ std::uint32_t TESObjectCELL::GetGroupBlockKey()
     if (!(cellFlags & 1)) {
         std::int32_t x;
         std::int32_t y;
-        if (cellData) {
-            x = cellData->x;
-            y = cellData->y;
+        if (cellData.exterior) {
+            x = cellData.exterior->cellX;
+            y = cellData.exterior->cellY;
         } else {
             x = 0;
             y = 0;

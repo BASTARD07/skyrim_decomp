@@ -1,0 +1,27 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x3d34a0",
+  "records": [
+    {
+      "category": "other",
+      "tried": [
+        "start of a quest, 418 of 439 instructions, 434 with registers left out",
+        "lookup key by value and reference; free function, member of the map, member or base class of the table",
+        "entry finder returning entry, null or end mark; found flag as bool and pointer",
+        "break, while, for, endless loop, early returns, swapped compare, ternary start",
+        "lookup with an out value: set, not set, shared at several scopes, stored later; value pointer",
+        "iterator objects; one add-if-new helper with and without value",
+        "handle taken by non-const reference (right, large gain)"
+      ],
+      "still_differs": "in three lookups the image reads the end mark of the table again in every pass, ours reads it once before the loop; the answer of one alias query is dropped in the image",
+      "suspected_cause": "suspected: the original uses another lookup class",
+      "model": "claude-opus-5-6",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

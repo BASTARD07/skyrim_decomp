@@ -1,0 +1,13 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/b205b85674035e03e9ded68c12e665741c70264eb0ead5155ea81ddedf78b9d7.json",
+  "versions": [
+    {
+      "sha256": "b205b85674035e03e9ded68c12e665741c70264eb0ead5155ea81ddedf78b9d7",
+      "base": null,
+      "added": [
+        "?ComputeLogicalBounds@BSNavmesh@@QEBAXAEAUNiPoint3@@0@Z"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,30 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/10f846af92945e63c6826518c6c0064309744b84282a48fe1b07748723608c17.json",
+  "versions": [
+    {
+      "sha256": "10f846af92945e63c6826518c6c0064309744b84282a48fe1b07748723608c17",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "__std_terminate",
+        "?Function96ba60@RaceSexMenu@@QEAAXXZ",
+        "??0BSTArrayBase@@QEAA@XZ",
+        "??_7?$BSTArrayAllocatorFunctor@VBSScrapArrayAllocator@@@@6B@",
+        "??_7IAllocatorFunctor@BSTArrayBase@@6B@",
+        "?g_changeHeadPartName197ee40@@3QBDB",
+        "CompareText15a990c",
+        "?AddUninitialized@BSTArrayBase@@QEAAIAEBVIAllocatorFunctor@1@II@Z",
+        "?Function3ca030@@YA?AW4ForEachResult@BSContainer@@AEBV?$BSTArray@PEAVBGSHeadPart3cb8b0@@VBSScrapArrayAllocator@@@@AEBUHeadPartCollector3cb8b0@@@Z",
+        "?g_player3230778@@3PEAVPlayerCharacter@@EA",
+        "?GetActorBase@PlayerCharacter@@QEAAPEAVTESNPC@@XZ",
+        "?Function3c5850@TESNPC@@QEAAXXZ",
+        "?MergeHeadPartList@TESNPC@@QEAAXAEBV?$BSTArray@PEAVBGSHeadPart3cb8b0@@VBSScrapArrayAllocator@@@@@Z",
+        "?FreeStorage@@YAXAEAVBSScrapArrayAllocator@@@Z",
+        "??1BSTArrayBase@@QEAA@XZ",
+        "??1?$OwningArray5b6ed0@PEAVBGSHeadPart3cb8b0@@VBSScrapArrayAllocator@@@@QEAA@XZ",
+        "??1?$BSTArrayAllocatorFunctor@VBSScrapArrayAllocator@@@@UEAA@XZ"
+      ]
+    }
+  ]
+}

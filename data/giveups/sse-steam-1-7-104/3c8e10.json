@@ -23,6 +23,42 @@
       "best_code": {
         "kind": "none"
       }
+    },
+    {
+      "category": "register-schedule",
+      "tried": [
+        "5 forms of the map and the array of values"
+      ],
+      "still_differs": "the home places of the key and of the hash, a worse form than the earlier record",
+      "suspected_cause": "the map helper takes the key by reference",
+      "model": "claude-code",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    },
+    {
+      "category": "register-schedule",
+      "tried": [
+        "alternate head parts of a character, 187 against 186 instructions",
+        "counterpart found: TESNPC::SetAlternateHeadPartList in the Fallout 4 sibling",
+        "key copied for look-up and removal, argument itself handed to the insertion, run append (all right)",
+        "look-up by find helper, own hash local, hash helper, hash as argument, functor, found flag",
+        "removal as the merged one, own hash local, hash as argument, functor, removed flag",
+        "key by value and by reference in each; second local for the removed value; argument as another pointer type",
+        "empty case first, as early return; filled case with a return"
+      ],
+      "still_differs": "the hash local of the removal lies in the home place of the first argument in the image, with the other locals in ours; two instructions get longer by it",
+      "suspected_cause": "suspected: the scope in which the insertion keeps its key; not tried: a local lambda that takes the parameter by reference, which freed such a place in another function",
+      "best_similarity": 98.7,
+      "similarity_basis": "instruction or byte similarity of the best local variant",
+      "model": "claude-opus-5-6",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
     }
   ]
 }

@@ -1,0 +1,25 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x433120",
+  "records": [
+    {
+      "category": "eh-frame",
+      "tried": [
+        "shader setup of a head part, 1696 of 1643 bytes: names as locals and in place (helped); feature test by property and by local (helped); three pointer classes",
+        "hair colour doubled by operator, in place on a copy and on the member, two times colour, colour plus colour",
+        "mask loop by range, iterators, index, while, plain pointers in two forms",
+        "flag test folded and as shifted byte; precise and fast recipe",
+        "test only: one unused smart pointer gives the right stack places"
+      ],
+      "still_differs": "the exception data has one more object that needs a destructor and is never used; hair colour doubling, the mask loop and the tint texture assignment, a call in the image, differ too",
+      "suspected_cause": "suspected: an unused smart pointer in the original; an unused local is not offered as source",
+      "model": "claude-opus-5-6",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

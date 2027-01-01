@@ -20,6 +20,22 @@
       "best_code": {
         "kind": "none"
       }
+    },
+    {
+      "category": "other",
+      "tried": [
+        "test whether an explosion is under water, full match exists, not offered",
+        "unit extent times a factor of one, as in the New Vegas body: matches, 784 of 784 bytes",
+        "fast float mode, radius by its getter, world and broad phase fetched in two steps (all right)"
+      ],
+      "still_differs": "nothing in the code; held back because our pull request was full, and because the factor of one leaves nothing in the image and only the sibling shows it",
+      "suspected_cause": "not a compiler difference; may be offered later",
+      "model": "claude-opus-5-6",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
     }
   ]
 }

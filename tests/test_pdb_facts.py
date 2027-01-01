@@ -43,7 +43,7 @@ class Agreement(unittest.TestCase):
     def test_name_and_size_mismatch(self):
         out = self.check('Widget::Prod', 'bool Widget::Prod(int a) { return a; }', size=0x30)
         self.assertTrue(any('differs from the CrashLogger PDB name' in f for f in out))
-        self.assertTrue(any('0x30' in f for f in out))
+        self.assertIn('target size 0x30 differs from the PDB size 0x20', out)
 
     def test_placeholder_name_is_not_a_mismatch(self):
         out = self.check('Widget::Function001000', 'bool Widget::Function001000(int a) { return a; }')

@@ -21,10 +21,6 @@ static_assert(offsetof(HandleRecord_bdc160, handle) == 0x10, "HandleRecord_bdc16
 static_assert(offsetof(HandleRecord_bdc160, unk18) == 0x18, "HandleRecord_bdc160::unk18 offset");
 static_assert(sizeof(HandleRecord_bdc160) == 0x20, "HandleRecord_bdc160 size");
 
-// Shrinking a nonempty array releases only the removed range. HandleEntries::DestroyRange names this operation in HandleEntries_bda050.h.
-// noinline: 0xbda050 is called out of line in the image
-extern template void BSTArray<HandleRecord_bdc160, BSTArrayHeapAllocator>::DestructItems(std::uint32_t, std::uint32_t);  // callee at 0xbda050
-
 // Releases every handle and retains the allocated storage.
 template <>
 inline void BSTArray<HandleRecord_bdc160, BSTArrayHeapAllocator>::Clear()

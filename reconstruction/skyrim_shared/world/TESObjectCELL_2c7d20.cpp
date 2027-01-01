@@ -3,7 +3,7 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // CI hash: 0x2c7d20 ?Function2c7d20@TESObjectCELL@@QEAAXXZ
 // 0x2c7d20 TESObjectCELL::Function2c7d20
-// Adapted bodies: none.
+// Adapted bodies: none in this file. The point operations are in gamebryo/nimain/NiPoint3_2dfa60.h, credited there.
 #include "TESObjectCELL_2c7d20.h"
 
 #include "../../bscore/AutoMemContext.h"

@@ -1,0 +1,29 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x53a370",
+  "records": [
+    {
+      "category": "inline-set",
+      "tried": [
+        "search for quests that answer story events: timer with and without counter, stop flag, start values; timed-out flag before and after",
+        "event by reference and pointer; own take-first helper or the merged removal; expiry test inside and outside",
+        "size as member and method; compare order; index read before the manager call",
+        "send helpers with the holder first, last, in place; holder getter inline, declared, both",
+        "started test as or-chain, if-chain, negated; queue transfer as member",
+        "array forms: functor destructors, size compare, reversed branches, cached pointer, flat clear",
+        "two getters for one static object: 82.2, not offered as source"
+      ],
+      "still_differs": "which constants stay in saved registers for the whole function; the first-use construction of the holder is expanded in one place and called in the other",
+      "suspected_cause": "suspected: inlining budget and register priority of constants",
+      "best_similarity": 76.4,
+      "similarity_basis": "instruction or byte similarity of the best local variant",
+      "model": "claude-opus-5-6",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

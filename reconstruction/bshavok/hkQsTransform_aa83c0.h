@@ -1,8 +1,8 @@
-// Source exposure: mixed (the pinned image listing; CommonLibSSE-NG declarations; through hkpCdBody_b3fce0.h, the sources named there).
+// Source exposure: mixed (the pinned image listing; CommonLibSSE-NG declarations; through bshavok/hkpCdBody_b3fce0.h, the sources named there).
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // hkQsTransform: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN; only what these functions need is declared
-// hkQsTransform::translation, hkQsTransform::rotation, hkQsTransform::scale: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// hkVector4, hkVector4::quad, hkQsTransform::translation, hkQsTransform::rotation, hkQsTransform::scale: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // hasScale, hasSkew, unk32, DecomposeMatrix, Set: GUESS(low); offsets and sizes are from the listing
 // hkMatrix4, MatrixParts: GUESS(low) STANDIN; only what these functions need is declared
 #pragma once
@@ -31,7 +31,11 @@ struct hkQsTransform
 {
     hkBool Set(const hkMatrix4& a_matrix);
 
-    __m128       translation;  // 00
-    __m128       rotation;     // 10
-    __m128       scale;        // 20
+    hkVector4 translation;  // 00
+    hkVector4 rotation;     // 10
+    hkVector4 scale;        // 20
 };
+static_assert(offsetof(hkQsTransform, translation) == 0x00, "hkQsTransform::translation offset");
+static_assert(offsetof(hkQsTransform, rotation) == 0x10, "hkQsTransform::rotation offset");
+static_assert(offsetof(hkQsTransform, scale) == 0x20, "hkQsTransform::scale offset");
+static_assert(sizeof(hkQsTransform) == 0x30, "hkQsTransform size");

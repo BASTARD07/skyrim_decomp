@@ -6,12 +6,12 @@
 #include "Projectile_7f9e40.h"
 
 // Queues the model loads once per projectile: while bit 0 of flags1D6 is clear, it runs
-// the helper, queues the loads, then sets bit 16 of flags1D4 so later calls do nothing.
+// the manager call, queues the loads, then sets bit 16 of flags so later calls do nothing.
 void Projectile::sub_14074BCD0()
 {
     if ((flags1D6 & 1) == 0) {
-        Function7f7ab0(g_unk1421A36D0, this);
+        g_projectileManager21a36d0->Function7f7ab0(this);
         QueueModelLoads();
-        flags1D4 |= 0x10000;
+        flags |= 0x10000;
     }
 }

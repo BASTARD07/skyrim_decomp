@@ -18,6 +18,26 @@
       "best_code": {
         "kind": "none"
       }
+    },
+    {
+      "category": "register-schedule",
+      "tried": [
+        "bounce of a grenade, same size, 110 of 110 instructions",
+        "counterpart found: GrenadeProjectile::ProcessBounce in the Fallout 4 sibling, also a New Vegas body",
+        "negated column by minus of a returned column, by out parameter, times minus one, as a named local",
+        "point made from three negated entries; assignment after default construction",
+        "each part negated and assigned (best), also inside a method of the matrix",
+        "reflected velocity started from the zero point in three ways; two orders of the formula",
+        "fast and precise math; trivially copyable point (much worse)"
+      ],
+      "still_differs": "one store and one load of the negated y part stand in another order",
+      "suspected_cause": "suspected: how the negated matrix column is built; not tried: a free negate function, a point class with its own copy but no own assignment",
+      "model": "claude-opus-5-6",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
     }
   ]
 }

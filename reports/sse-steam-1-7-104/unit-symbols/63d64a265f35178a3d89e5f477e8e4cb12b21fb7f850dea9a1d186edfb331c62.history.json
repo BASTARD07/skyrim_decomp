@@ -1,0 +1,24 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/63d64a265f35178a3d89e5f477e8e4cb12b21fb7f850dea9a1d186edfb331c62.json",
+  "versions": [
+    {
+      "sha256": "63d64a265f35178a3d89e5f477e8e4cb12b21fb7f850dea9a1d186edfb331c62",
+      "base": null,
+      "added": [
+        "__imp_Sleep",
+        "__CxxFrameHandler3",
+        "__std_terminate",
+        "??RCanActorsRunSceneFunctor@@QEAA?AW4ForEachResult@BSContainer@@I@Z",
+        "?CreateRefHandleByAliasID@TESQuest@@QEAA?AV?$BSPointerHandle@VTESObjectREFR@@@@I@Z",
+        "?GetSmartPointer@?$BSPointerHandleManagerInterface@VTESObjectREFR@@@@SA_NAEBV?$BSPointerHandle@VTESObjectREFR@@@@AEAV?$NiPointer@VTESObjectREFR@@@@@Z",
+        "?Function3a9f60@BGSScene@@QEBAIPEBVTESObjectREFR@@@Z",
+        "?SetSceneActive@BGSScene@@QEAAX_N@Z",
+        "?Function3a7630@BGSScene@@QEAA_NPEBVTESObjectREFR@@I@Z",
+        "??1?$BSPointerHandleSmartPointer@V?$BSPointerHandleManagerInterface@VTESObjectREFR@@@@@@QEAA@XZ",
+        "??1?$BSAutoLock@VBSNonReentrantSpinLock@@@@QEAA@XZ",
+        "??1?$NiPointer@VTESObjectREFR@@@@QEAA@XZ"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,31 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/a68b2af54af6acba33b778b91e7c9a79eeac59abb1c343c6a1a5a34fe4618f0c.json",
+  "versions": [
+    {
+      "sha256": "a68b2af54af6acba33b778b91e7c9a79eeac59abb1c343c6a1a5a34fe4618f0c",
+      "base": null,
+      "added": [
+        "__real@bf800000",
+        "__real@3f800000",
+        "__ImageBase",
+        "__CxxFrameHandler3",
+        "?Function95fcd0@MenuControls@@QEAAPEAXPEAVInputEvent@@@Z",
+        "?g_memoryContext_tls_0x768@@3IA",
+        "?g_userEvents32048d0@@3PEAVUserEvents@@EA",
+        "?g_movieMessages3210e30@@3PEAVOwner1172c40@@EA",
+        "?Add1172b70@Owner1172c40@@QEAAPEAUEntry1172b70@@IIEIE@Z",
+        "?g_menuCursor3210e38@@3PEAVMenuCursor@@EA",
+        "?AddEntry@Owner1172c40@@QEAAPEAUItem1172c40@@IIMMMI@Z",
+        "?g_inputDeviceManager3204b30@@3PEAVBSInputDeviceManager@@EA",
+        "?Functioncf9700@BSInputDeviceManager@@QEAA_NHIPEAX@Z",
+        "?EmptyString17eed0@@YAAEBVBSFixedString@@XZ",
+        "?g_controlMap31a5690@@3PEAVControlMap@@EA",
+        "?g_lastKeyRepeat32583cc@@3MA",
+        "?g_keyRepeatDelay20bb380@@3VSetting@@A",
+        "?g_keyRepeatInterval20bb398@@3VSetting@@A",
+        "??1AutoMemContext@@QEAA@XZ"
+      ]
+    }
+  ]
+}

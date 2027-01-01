@@ -3,7 +3,7 @@
 // SPDX-License-Identifier: CC0-1.0
 // MovementAgentPathFollowerStandard, MovementAgent, IMovementPlannerAgent, IMovementPathManagerAgent, IMovementQueryPathFollowing, IMovementSetPathFollowing, IMovementPlayIdleResult, IMovementHandlerAgent, PathFollowerStateKeepLastDirection: EXE_RTTI
 // keepLastDirectionState, lastMovementEuler, eState, pCurrentState, IPathFollowerState: SYMBOLS(fo4-pdb)
-// MovementAgentPathFollowerStandard::EnterKeepLastDirection11d0530, MovementAgent::refCount, MovementAgent::state, unk48, unkC0, stopData, unkF4, unk11C, PathFollowerStateKeepLastDirection::Function1246b70, x, y, z, value, storedData, Direction1246b70: GUESS(low)
+// MovementAgentPathFollowerStandard::EnterKeepLastDirection11d0530, MovementAgentPathFollowerStandard::EnterKeepLastDirection11d0320, MovementAgentPathFollowerStandard::EnterKeepLastDirection11d0590, MovementAgent::refCount, MovementAgent::state, unk48, unkC0, stopData, unkF4, unk11C, PathFollowerStateKeepLastDirection::Function1246b70, x, y, z, value, storedData, Direction1246b70: GUESS(low)
 #pragma once
 
 #include "IMovementPlannerAgent.h"
@@ -63,6 +63,8 @@ class MovementAgentPathFollowerStandard :
 {
 public:
     void EnterKeepLastDirection11d0530(void* context);  // compared: 0x11d0530
+    void EnterKeepLastDirection11d0320(void* context);  // compared: 0x11d0320
+    void EnterKeepLastDirection11d0590(void* context);  // compared: 0x11d0590
 
     // 48
     std::uint64_t unk48[0xb];

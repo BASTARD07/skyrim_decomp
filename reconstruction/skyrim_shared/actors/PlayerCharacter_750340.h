@@ -6,6 +6,8 @@
 // PlayerCharacter::Function750340, Character::Function73a890, SaveLoadGame750340, RemapFormID, g_saveLoadGame3223e18, PackageRef750340, package, savedFormID, g_baseValue20ab378, g_valueScale20aac88, kGateValue750340, kEntryPoint750340, ActorBase750340, unk08, gapC0, gap6C8, gap6D8, firstPackage, secondPackage, scaledValue, savedID, id, entryPoint, perkOwner, av: GUESS(low)
 #pragma once
 
+#include "ActorValueOwner_420980.h"
+
 #include <cstdint>
 
 class TESForm
@@ -29,14 +31,6 @@ public:
 extern SaveLoadGame750340* g_saveLoadGame3223e18;
 extern float g_baseValue20ab378;
 extern float g_valueScale20aac88;
-
-class ActorValueOwner
-{
-public:
-    virtual ~ActorValueOwner();
-    // slot 1
-    virtual float GetActorValue(std::int32_t av);
-};
 
 // The part of Actor before its ActorValueOwner base.
 class ActorBase750340

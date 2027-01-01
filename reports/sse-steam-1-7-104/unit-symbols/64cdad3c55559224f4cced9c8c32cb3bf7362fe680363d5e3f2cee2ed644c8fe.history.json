@@ -1,0 +1,27 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/64cdad3c55559224f4cced9c8c32cb3bf7362fe680363d5e3f2cee2ed644c8fe.json",
+  "versions": [
+    {
+      "sha256": "64cdad3c55559224f4cced9c8c32cb3bf7362fe680363d5e3f2cee2ed644c8fe",
+      "base": null,
+      "added": [
+        "__real@3c8efa35",
+        "__real@bf800000",
+        "__CxxFrameHandler3",
+        "?ForceUpdateCCPitchAndRollUsingNavmesh@Character@@QEAAXXZ",
+        "?GetCharController@AIProcess@@QEAAPEAVbhkCharacterController@@XZ",
+        "?g_pathing31df208@@3PEAVPathing@@EA",
+        "?Function4d71a0@Pathing@@QEAA?AVBSPathingLocation@@PEAVActor@@@Z",
+        "?Function11bc210@Pathing@@QEAA_NAEAVBSPathingLocation@@AEAUNiPoint3@@@Z",
+        "?g_pitchTime20d1988@@3MA",
+        "?g_maxTilt20d1984@@3MA",
+        "__xmm@80000000800000008000000080000000",
+        "?g_upAxis3337700@@3UhkVector4@@B",
+        "?Functionaa46d0@@YAXAEAUhkVector4@@AEBU1@M@Z",
+        "?ApplyRotation@bhkCharacterController@@QEAAXAEBUhkVector4@@@Z",
+        "??1BSPathingLocation@@QEAA@XZ"
+      ]
+    }
+  ]
+}

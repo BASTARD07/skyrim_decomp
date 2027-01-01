@@ -1,0 +1,27 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x907d90",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "page layout of the book menu, 379 of 425 instructions: merged handle class, upper tests as not greater, separate bounds, area helper by reference (all helped)",
+        "fast recipe with four minimum and maximum forms; if statements",
+        "area by constructor, setter, four assignment orders; bad bounds first; inside and outside tests",
+        "bounds as a struct; four orders of the start values",
+        "helper returning the area, three bodies, two parameter forms; returning a yes/no; taking the shape",
+        "viewport arguments as locals, floats, swapped, from the member, by three helpers",
+        "size getters; signed sizes; globals read directly"
+      ],
+      "still_differs": "the smallest x of the texture area shares a register with its start value, the image keeps them apart; so ours has one more saved float register and a larger frame",
+      "suspected_cause": "not known",
+      "model": "claude-opus-5-6",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

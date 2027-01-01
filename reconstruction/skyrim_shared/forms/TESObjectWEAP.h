@@ -10,7 +10,7 @@
 #pragma once
 
 #include <cstdint>
-#include "TESForm.h"
+#include "TESBoundAnimObject.h"
 
 class BGSImpactDataSet;
 
@@ -18,16 +18,6 @@ class BGSImpactDataSet;
 extern std::uint8_t g_defaultNumProjectiles;
 // kObjectTypeNames: GUESS(low); the table of type name strings indexed by unk19D
 extern const char* kObjectTypeNames[];
-
-class TESObject : public TESForm
-{
-public:
-};
-
-class TESBoundObject : public TESObject
-{
-public:
-};
 
 class TESObjectWEAP : public TESBoundObject
 {

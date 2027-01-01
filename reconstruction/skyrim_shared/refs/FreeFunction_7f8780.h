@@ -3,26 +3,18 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Function7f8780, HandleManager5d03f0, HandleManager5d03f0::GetSmartPointer, ProjectilePointer5d03f0, a_context, a_handle: GUESS(low) STANDIN; the image looks the handle up through 0x5d03f0, another copy of the lookup
 // Projectile, Projectile::Kill: CRASHLOGGER_PDB(59818@2026.10.24)
-// TESForm: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through skyrim_shared/forms/TESForm.h
-// TESObjectREFR: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) EXE_RTTI; through skyrim_shared/refs/TESObjectREFR_2e6f30.h
-// BSPointerHandleLookup, BSPointerHandleSmartPointer, NiPointer, BSPointerHandle: from skyrim_shared/refs/BSPointerHandleLookup.h, labelled there
-// BSHandleRefObject: from skyrim_shared/refs/BSHandleRefObject.h, labelled there
+// TESForm: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through skyrim_shared/forms/TESForm_2e1810.h
+// TESObjectREFR: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) EXE_RTTI; for the draft of this unit, the definition is in skyrim_shared/refs/TESObjectREFR_194880.h
+// BSPointerHandleLookup, BSPointerHandleSmartPointer, BSPointerHandle: from skyrim_shared/refs/BSPointerHandle_194880.h, labelled there
+// BSHandleRefObject: from skyrim_shared/refs/BSPointerHandle_194880.h, labelled there
 #pragma once
 
-#include "TESObjectREFR_2e6f30.h"
-
-#include "BSPointerHandleLookup.h"
+#include "Projectile_7e1e60.h"
 
 #include <cstddef>
 #include <cstdint>
 
 static_assert(sizeof(TESForm) == 0x20, "TESForm size");
-
-class Projectile : public TESObjectREFR
-{
-public:
-    void Kill();  // compared callee: 0x7f9d70
-};
 
 template <class T>
 class HandleManager5d03f0

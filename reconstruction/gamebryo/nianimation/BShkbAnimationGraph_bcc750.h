@@ -1,4 +1,4 @@
-// Source exposure: mixed (CommonLibSSE-NG declarations; the image's run-time type information; the pinned image listing).
+// Source exposure: mixed (CrashLogger PDB names through gamebryo/nimain/NiPoint3_edbd10.h; CommonLibSSE-NG declarations; the image's run-time type information; the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing; names as labelled below.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // BShkbAnimationGraph, hkbCharacter, hkbCharacterSetup, hkbBehaviorGraph: STANDIN EXE_RTTI; partial views, only the members the code reads
@@ -15,17 +15,14 @@
 #include <intrin.h>
 
 #include "../../bshavok/hkVector4.h"
+#include "../nimain/NiPoint3_edbd10.h"
 
 class BSFixedString;
 class hkaSkeleton;
 
-class NiPoint3
-{
-public:
-    float x;  // 00
-    float y;  // 04
-    float z;  // 08
-};
+static_assert(offsetof(NiPoint3, x) == 0, "NiPoint3::x offset");
+static_assert(offsetof(NiPoint3, y) == 4, "NiPoint3::y offset");
+static_assert(offsetof(NiPoint3, z) == 8, "NiPoint3::z offset");
 static_assert(sizeof(NiPoint3) == 0x0C, "NiPoint3 size");
 
 class hkbCharacterSetup

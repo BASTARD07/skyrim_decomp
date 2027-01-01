@@ -8,7 +8,7 @@
 // ReadEdgeCover: GUESS(low); original body from the assigned local target.
 std::uint16_t BSNavmesh::ReadEdgeCover(std::uint16_t triangle, std::uint16_t edge, bool& left, bool& right) const
 {
-    std::uint32_t flags = triangles[triangle].triangleFlags;
+    std::uint32_t flags = triangles[triangle].flags;
     if ((flags & 0x0FBE0000) > 0) {
         flags >>= 16 + 6 * edge;
         left = (flags & 0x10) > 0;

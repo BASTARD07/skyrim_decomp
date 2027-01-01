@@ -1,35 +1,22 @@
-// Source exposure: mixed (community headers; compared functions from the pinned image).
+// Source exposure: mixed (CrashLogger PDB layout and community declarations through bssystem/NiBinaryStream.h; community headers; compared functions from the pinned image).
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // BSAnimNotes, BSAnimNotes::SaveBinary: CRASHLOGGER_PDB(59818@2026.10.24); CrashLogger name BSAnimNotes::SaveBinary_140CF5250
 // NiStream, NiBinaryStream, NiObject::SaveBinary: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); NiObject::SaveBinary is the callee at 0xedc7d0
 // NiObject: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) EXE_RTTI; through gamebryo/nimain/NiObject.h
 // BSAnimNote: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// SaveLinkID, absoluteCurrentPos, writeFn, binaryStream, notes, numNotes, unknown08: GUESS(low)
+// SaveLinkID, binaryStream, notes, numNotes, unknown08: GUESS(low)
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
 #include "../nimain/NiObject.h"
+#include "../../bssystem/NiBinaryStream.h"
 
 class BSAnimNote;
 
-struct NiBinaryStream
-{
-    using WriteFn = std::uint32_t (*)(
-        NiBinaryStream* a_this,
-        const void* a_buffer,
-        std::uint32_t a_bytes,
-        std::uint32_t* a_componentSizes,
-        std::uint32_t a_numComponents);
-
-    std::uint8_t unknown00[0x08];       // 00
-    std::uint32_t absoluteCurrentPos;   // 08
-    std::uint8_t unknown0C[0x0C];       // 0C
-    WriteFn writeFn;                    // 18
-};
-static_assert(offsetof(NiBinaryStream, absoluteCurrentPos) == 0x08, "NiBinaryStream::absoluteCurrentPos offset");
-static_assert(offsetof(NiBinaryStream, writeFn) == 0x18, "NiBinaryStream::writeFn offset");
+static_assert(offsetof(NiBinaryStream, _absoluteCurrentPos) == 0x08, "NiBinaryStream::_absoluteCurrentPos offset");
+static_assert(offsetof(NiBinaryStream, _writeFn) == 0x18, "NiBinaryStream::_writeFn offset");
 
 class NiStream
 {

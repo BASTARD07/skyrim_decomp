@@ -1,0 +1,28 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x40f890",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "camera of the rain occlusion map, 1569 of 1582 bytes, 322 of 341 instructions, exception table the same",
+        "axes declared together; cross product by a named inverse; direction by a column helper; raw camera pointer (all helped)",
+        "number left or right of the point; member operators; scale by reference; named result of the operator (worse)",
+        "snapping in place in the point; second point from the three numbers; numbers declared before the axes",
+        "step inside the operator, one expression, three statements, nine products written out (all worse)",
+        "scale that copies and then multiplies, sum that copies, each alone and together (worse)",
+        "function that rounds to the step; compound scaling (worse); camera pointer in a local",
+        "diagnosis only: unused locals have no effect or make it worse"
+      ],
+      "still_differs": "in the last sum the image reads the numbers of axes y and z first and multiplies them by the scalar, ours copies the scalar first; x is right",
+      "suspected_cause": "suspected: the declaration or kind of the y and z scalars",
+      "model": "claude-opus-5-6",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

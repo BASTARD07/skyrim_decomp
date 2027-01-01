@@ -8,6 +8,8 @@
 // Adapted bodies: none
 #pragma once
 
+#include "TESCondition_4a6810.h"
+
 #include <cstddef>
 #include <cstdint>
 
@@ -62,15 +64,6 @@ public:
     std::uint16_t _size;      // 08
     std::uint16_t _capacity;  // 0A
     std::uint32_t unk0C;      // 0C
-};
-
-class TESCondition
-{
-public:
-    TESCondition();  // callee at 0x4a67f0
-    ~TESCondition();
-
-    void* head;  // 00
 };
 
 struct IDLE_DATA

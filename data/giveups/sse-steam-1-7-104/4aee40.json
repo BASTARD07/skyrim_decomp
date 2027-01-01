@@ -1,0 +1,28 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x4aee40",
+  "records": [
+    {
+      "category": "other",
+      "tried": [
+        "temporary particle effect that loads its model, same code up to the loop that turns the emitters",
+        "inlined gravity reset, rotation set once, plain point, transpose of a copy, scale before translation (needed)",
+        "vector product in another term order, no-lifetime value as a constant in memory (small gains)",
+        "operand order, term order and grouping of the matrix product; order of the rotation assignments",
+        "rows helper; negative angle; library sine and cosine; update data forms",
+        "loops in the matrix product, copy of the whole transform, named copies (worse)"
+      ],
+      "still_differs": "the constant rotation folds differently in the first column; two stack places are 8 bytes off and the inverse translation is computed in another order; loop padding follows",
+      "suspected_cause": "suspected: another spelling of the constant rotation or of the matrix product",
+      "best_similarity": 83.2,
+      "similarity_basis": "instruction or byte similarity of the best local variant",
+      "model": "claude-opus-5-6",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

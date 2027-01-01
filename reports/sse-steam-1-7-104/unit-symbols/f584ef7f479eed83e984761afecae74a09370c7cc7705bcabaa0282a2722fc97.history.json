@@ -1,0 +1,37 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/f584ef7f479eed83e984761afecae74a09370c7cc7705bcabaa0282a2722fc97.json",
+  "versions": [
+    {
+      "sha256": "f584ef7f479eed83e984761afecae74a09370c7cc7705bcabaa0282a2722fc97",
+      "base": null,
+      "added": [
+        "__real@3f800000",
+        "__CxxFrameHandler3",
+        "?InitiateFavorPackage@Actor@@QEAAXPEAVTESObjectREFR@@@Z",
+        "?g_memoryContext_tls_0x768@@3IA",
+        "?CreatePackage@TESPackage@@SAPEAV1@W4PACKAGE_PROCEDURE_TYPE@@@Z",
+        "??0PackageLocation@@QEAA@XZ",
+        "?SetLocReference@PackageLocation@@QEAAXPEAVTESObjectREFR@@@Z",
+        "?IsFurniture@TESObjectREFR@@QEBA_NXZ",
+        "?g_markerRadius209f9e0@@3MA",
+        "?SetRadius@PackageLocation@@QEAAXI@Z",
+        "?SetPackageLocation@TESPackage@@QEAAXPEBVPackageLocation@@@Z",
+        "?StopMoving@Actor@@QEAAXM@Z",
+        "?InitiateMovementBlockedPackage@Actor@@QEAAXXZ",
+        "?g_player3230778@@3PEAVPlayerCharacter@@EA",
+        "?CreateRefHandle@TESObjectREFR@@QEAA?AV?$BSPointerHandle@VTESObjectREFR@@@@XZ",
+        "?SetMaxSpeed@TESPackage@@QEAAXW4PreferredSpeed@1@@Z",
+        "?ComputeLastTimeProcessed@AIProcess@@QEAAXXZ",
+        "?EndInterruptPackage@Actor@@QEAAX_N@Z",
+        "?SetCommandPackage@AIProcess@@QEAAXPEAVTESPackage@@@Z",
+        "?ProcessGreet@AIProcess@@QEAA_NPEAVActor@@W4DIALOGUE_TYPE@@IPEAVTESObjectREFR@@PEAVBGSDialogueBranch@@_N444@Z",
+        "?StopCurrentIdle@AIProcess@@QEAAXPEAVActor@@_N@Z",
+        "?GetActorMover@Actor@@QEAAPEAVActorMover@@XZ",
+        "?ClearPath@ActorMover@@QEAAXXZ",
+        "??1PackageLocation@@UEAA@XZ",
+        "??1AutoMemContext@@QEAA@XZ"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,28 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x232330",
+  "records": [
+    {
+      "category": "control-flow",
+      "tried": [
+        "inventory function that takes stacks out of an entry, 1933 of 1917 bytes, 504 of 545 instructions",
+        "list removal with and without early return or null test, by value, by reference, head apart, with callbacks (kept)",
+        "lookup by wrapper, as own function, conditional (kept); flags before or after the lookup test",
+        "equipped entry as one local at three scopes; count as int (kept) or 16 bits; narrow additions",
+        "merge loop: while, for, inverted, by result or break, null test first or as last else (kept), preset result",
+        "form type and player by accessor or local; index by conditional; slot local; weapon without local",
+        "all 24 orders of the four item cases; armor flag before the 3D update; early return as constant or break",
+        "result before the entry removal; entry cleared after deletion; swapped sum; hotkey test inverted"
+      ],
+      "still_differs": "which of the two copies of taking the stack out of the list is kept and shared; registers of the form type switch and the player test; two scratch registers in the entry removal",
+      "suspected_cause": "suspected: control flow around the merge, perhaps a helper that returns whether the stack was kept",
+      "model": "claude-opus-5-6",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

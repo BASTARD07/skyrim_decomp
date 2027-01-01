@@ -1,0 +1,28 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x641af0",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "footstep handling of the impact manager, 247 of 395 instructions, 388 with registers left out",
+        "search index unsigned with the no-room value of the array; ground material by early returns (both right)",
+        "material as out reference, returned, not initialised, ternary; interior as pointer, bool, read again",
+        "one or several helpers for contact, land and water; second-sound flag by expression and if",
+        "walk with a functor by pointer, reference, const, and with a lambda; end iterator kept",
+        "append by reference, value, rvalue, local copy, construct helper, element assignment, maker functor",
+        "impact set by ternary, if, helper, outside the loop; nested ifs and continue",
+        "event by reference; smart pointer in two steps and by constructor"
+      ],
+      "still_differs": "the material number has a stack slot in ours, the event pointer in the image; the image stores the set pointer once more before the append; one zero constant",
+      "suspected_cause": "suspected: register priority and one unknown extra local in the append",
+      "model": "claude-opus-5-6",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

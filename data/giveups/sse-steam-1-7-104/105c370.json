@@ -33,6 +33,22 @@
       "best_code": {
         "kind": "none"
       }
+    },
+    {
+      "category": "register-schedule",
+      "tried": [
+        "5 forms of a first draft"
+      ],
+      "still_differs": "the prologue and the zero register",
+      "suspected_cause": "The recursion over the children stands in a helper.",
+      "best_similarity": 39.0,
+      "similarity_basis": "share of equal instructions in a local variant checker",
+      "model": "claude-code",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
     }
   ]
 }

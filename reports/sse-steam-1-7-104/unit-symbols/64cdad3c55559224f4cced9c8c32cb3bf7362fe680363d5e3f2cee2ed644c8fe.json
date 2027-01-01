@@ -1,0 +1,177 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "__real@3c8efa35": {
+      "rva": 25240008,
+      "size": null
+    },
+    "__real@bf800000": {
+      "rva": 25045024,
+      "size": null
+    },
+    "__CxxFrameHandler3": {
+      "rva": 22714324,
+      "size": null
+    },
+    "?ForceUpdateCCPitchAndRollUsingNavmesh@Character@@QEAAXXZ": {
+      "rva": 6780640,
+      "size": 560
+    },
+    "?GetCharController@AIProcess@@QEAAPEAVbhkCharacterController@@XZ": {
+      "rva": 7479568,
+      "size": null
+    },
+    "?g_pathing31df208@@3PEAVPathing@@EA": {
+      "rva": 52294152,
+      "size": null
+    },
+    "?Function4d71a0@Pathing@@QEAA?AVBSPathingLocation@@PEAVActor@@@Z": {
+      "rva": 5075360,
+      "size": null
+    },
+    "?Function11bc210@Pathing@@QEAA_NAEAVBSPathingLocation@@AEAUNiPoint3@@@Z": {
+      "rva": 18596368,
+      "size": null
+    },
+    "?g_pitchTime20d1988@@3MA": {
+      "rva": 34412936,
+      "size": null
+    },
+    "?g_maxTilt20d1984@@3MA": {
+      "rva": 34412932,
+      "size": null
+    },
+    "__xmm@80000000800000008000000080000000": {
+      "rva": 28690224,
+      "size": null
+    },
+    "?g_upAxis3337700@@3UhkVector4@@B": {
+      "rva": 53704448,
+      "size": null
+    },
+    "?Functionaa46d0@@YAXAEAUhkVector4@@AEBU1@M@Z": {
+      "rva": 11159248,
+      "size": null
+    },
+    "?ApplyRotation@bhkCharacterController@@QEAAXAEBUhkVector4@@@Z": {
+      "rva": 17195664,
+      "size": null
+    },
+    "??1BSPathingLocation@@QEAA@XZ": {
+      "rva": 18574000,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "__real@3c8efa35",
+        "rva": "0x18121c8",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "__real@bf800000",
+        "rva": "0x17e2820",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "__CxxFrameHandler3",
+        "rva": "0x15a97d4",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?ForceUpdateCCPitchAndRollUsingNavmesh@Character@@QEAAXXZ",
+        "rva": "0x6776e0",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?GetCharController@AIProcess@@QEAAPEAVbhkCharacterController@@XZ",
+        "rva": "0x722110",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_pathing31df208@@3PEAVPathing@@EA",
+        "rva": "0x31df208",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Function4d71a0@Pathing@@QEAA?AVBSPathingLocation@@PEAVActor@@@Z",
+        "rva": "0x4d71a0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Function11bc210@Pathing@@QEAA_NAEAVBSPathingLocation@@AEAUNiPoint3@@@Z",
+        "rva": "0x11bc210",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_pitchTime20d1988@@3MA",
+        "rva": "0x20d1988",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_maxTilt20d1984@@3MA",
+        "rva": "0x20d1984",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "__xmm@80000000800000008000000080000000",
+        "rva": "0x1b5c730",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_upAxis3337700@@3UhkVector4@@B",
+        "rva": "0x3337700",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Functionaa46d0@@YAXAEAUhkVector4@@AEBU1@M@Z",
+        "rva": "0xaa46d0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?ApplyRotation@bhkCharacterController@@QEAAXAEBUhkVector4@@@Z",
+        "rva": "0x1066290",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??1BSPathingLocation@@QEAA@XZ",
+        "rva": "0x11b6ab0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

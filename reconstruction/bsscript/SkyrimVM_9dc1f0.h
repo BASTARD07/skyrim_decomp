@@ -8,40 +8,21 @@
 // BSTSmartPointer, BSTEventSource, ProcessEvent, IVirtualMachine, SendEvent, BSFixedString, BSScrapArray, Variable, IFunctionArguments, its call operator, RelayEvent, SendAndRelayEvent, kContinue, ISendEventFilter, TESObjectREFR, formType, IObjectHandlePolicy, GetHandleForObject, GetObjectHandlePolicy: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // BSTEventSink: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through bscore/BSTEventSink.h
 // BSEventNotifyControl: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through bscore/BSTEventSink.h
-// unmodelled ranges, slot placeholders, SkyrimVMEventPrefix, ScriptMemoryScope, kScriptEventContext, subject, argument fields, ScriptEventName, ReportMissingEventName: GUESS(low)
+// ScriptMemoryScope, subject, argument fields, ScriptEventName, ReportMissingEventName: GUESS(low)
 // DestructionStageChangedArguments: EXE_RTTI
 #pragma once
 
 #include "ScriptEventName.h"
+#include "TESObjectREFR_9dbf40.h"
+#include "ZeroFunctionArguments.h"
 #include "ScriptMemoryScope.h"
 #include "SkyrimVM.h"
 #include <cstdint>
-
-class TESObjectREFR
-{
-public:
-    std::uint8_t unk000[0x1a];
-    std::uint8_t formType;  // 01A
-};
 
 struct TESDestructionStageChangedEvent
 {
     TESObjectREFR* subject;  // 000
 };
-
-template <class T> class BSScrapArray;
-
-namespace BSScript
-{
-    class Variable;
-
-    class IFunctionArguments
-    {
-    public:
-        virtual ~IFunctionArguments();
-        virtual bool operator()(BSScrapArray<Variable>& destination) const = 0;
-    };
-}
 
 class DestructionStageChangedArguments : public BSScript::IFunctionArguments
 {

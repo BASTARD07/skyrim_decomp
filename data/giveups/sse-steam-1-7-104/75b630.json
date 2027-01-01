@@ -20,7 +20,7 @@
       "harness": "sr",
       "lane": "contributor",
       "best_code": {
-        "kind": "draft",
+        "kind": "draft-history",
         "ref": "drafts/sse-steam-1-7-104/75b630.cpp"
       }
     },
@@ -35,6 +35,23 @@
       "similarity_basis": "best aligned matching bytes over the task compares",
       "model": "gpt-6",
       "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    },
+    {
+      "category": "register-schedule",
+      "tried": [
+        "Compared out-parameter and by-value handle creation, separate copies for insertion and replacement, and direct lookups versus the shared handle manager.",
+        "Tried a scoped continuation flag, a loop condition, and a named reference to each array entry."
+      ],
+      "still_differs": "Copying the new handle before the limit query fixed its early load. Using the shared smart pointer restored both lookup slots. The index, loop flag and selected pointer still received different registers.",
+      "suspected_cause": "The scan may be an inlined visitor whose result and current element have different lifetimes.",
+      "best_similarity": 66.11,
+      "similarity_basis": "318 of 481 aligned matching bytes",
+      "model": "openai/gpt-6.3-astra",
+      "harness": "sr",
       "lane": "contributor",
       "best_code": {
         "kind": "none"

@@ -17,5 +17,5 @@ CraftingMenu::~CraftingMenu()
         fxDelegate->UnregisterHandler(subMenu._ptr);
     }
     SendHUDMessage::PopHUDMode(kModeName196f478);
-    g_blurManager->DecrementBlurCount();
+    g_uiBlurManagerInstance->DecrementBlurCount();
 }

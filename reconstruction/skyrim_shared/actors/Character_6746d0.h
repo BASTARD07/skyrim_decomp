@@ -1,4 +1,4 @@
-// Source exposure: mixed (community headers; the pinned image listing).
+// Source exposure: mixed (community headers, CrashLogger PDB names and the pinned image listing).
 // Code origin: original, from the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Character, AIProcess, TESPackage, currentProcess: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
@@ -6,6 +6,8 @@
 // TESPackage::procedureType: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 #pragma once
 
+#include "AIProcess_66fc60.h"
+#include "Character_674d70.h"
 #include <cstddef>
 #include <cstdint>
 
@@ -27,21 +29,6 @@ public:
 static_assert(offsetof(TESPackage, packFlags) == 0x20, "TESPackage::packFlags offset");
 static_assert(offsetof(TESPackage, procedureType) == 0xD8, "TESPackage::procedureType offset");
 
-class AIProcess
-{
-public:
-    TESPackage*  GetPackageThatIsRunning();
-    std::int32_t Function6e9ab0();
-};
-
 extern std::int32_t* g_procedureTable[];
 
-class Character
-{
-public:
-    bool Function6746d0() const;
-
-    std::uint8_t unk00[0xF8];     // 00
-    AIProcess*   currentProcess;  // F8
-};
 static_assert(offsetof(Character, currentProcess) == 0xF8, "Character::currentProcess offset");

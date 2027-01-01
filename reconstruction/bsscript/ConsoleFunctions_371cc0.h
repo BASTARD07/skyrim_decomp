@@ -6,11 +6,11 @@
 // SCRIPT_PARAMETER, ScriptData, ScriptLocals: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the parameter types of SCRIPT_FUNCTION::Execute_t (RE/S/SCRIPT_FUNCTION.h)
 // a_paramInfo, a_scriptData, a_thisObj, a_containingObj, a_scriptObj, a_locals, a_opcodeOffsetPtr: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the parameter names of Script::ParseParameters there
 // a_result: GUESS(low); named after the parameter of CommonLibSSE-NG's SCRIPT_FUNCTION::Execute_t
-// Script, Script::ParseParameters: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) OBSERVED; called as in the merged unit bsscript/Script_351170.h, with the script-data pointer CommonLibSSE-NG declares
+// Script, Script::ParseParameters: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) OBSERVED; the script-data pointer follows CommonLibSSE-NG
 // TESWorldSpace, TESObjectCELL, TESDataHandler, TES: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); only the members the compared code uses are declared
 // TESWorldSpace::GetOrCreateCell: CRASHLOGGER_PDB(59818@2026.10.24)
 // TESWorldSpace::Function1b4b50: GUESS(low); looks a cell up by cell coordinates, which the callers narrow to 16 bits; provisional name
-// TESDataHandler::Function1bab60: GUESS(low); the merged unit skyrim/controls/TESDataHandler_1bab60.h uses the same name; called with the worldspace as the last argument
+// TESDataHandler::Function1bab60: GUESS(low); called with the worldspace as the last argument
 // TES::ClearResourceCaches: CRASHLOGGER_PDB(59818@2026.10.24)
 // TES::Function1a46a0: GUESS(low); called after the cell lookup, paired with TES::ClearResourceCaches; provisional name
 // g_tes32303b8: GUESS(low); the merged unit bsmain/TES_1a4c20.h uses the same name
@@ -24,14 +24,13 @@
 // PlayerCharacter: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the name this unit was drafted with; declared in the included skyrim_shared/actors/PlayerCharacter_741580.h, which names its own source
 #pragma once
 
+#include "ConsoleFunctions.h"
+#include "GameFunctions_36abf0.h"
+
 #include "../skyrim_shared/actors/PlayerCharacter_741580.h"
 
 #include <cstddef>
 #include <cstdint>
-
-struct SCRIPT_PARAMETER;
-class ScriptData;
-class ScriptLocals;
 
 static_assert(offsetof(TESForm, formType) == 0x1A, "TESForm::formType offset");
 static_assert(sizeof(TESForm) == 0x20, "TESForm size");
@@ -62,19 +61,3 @@ public:
 
 extern TES*             g_tes32303b8;
 extern TESDataHandler*  g_dataHandler219ded8;
-
-class Script
-{
-public:
-    static bool ParseParameters(const SCRIPT_PARAMETER* a_paramInfo, ScriptData* a_scriptData, std::uint32_t& a_opcodeOffsetPtr,
-                                TESObjectREFR* a_thisObj, TESObjectREFR* a_containingObj, Script* a_scriptObj,
-                                ScriptLocals* a_locals, ...);  // compared callee: 0x344ca0
-};
-
-class ConsoleFunctions
-{
-public:
-    static bool CenterOnWorld(const SCRIPT_PARAMETER* a_paramInfo, ScriptData* a_scriptData, TESObjectREFR* a_thisObj,
-                       TESObjectREFR* a_containingObj, Script* a_scriptObj, ScriptLocals* a_locals, double& a_result,
-                       std::uint32_t& a_opcodeOffsetPtr);
-};

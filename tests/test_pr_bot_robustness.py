@@ -505,6 +505,15 @@ class FailureSignatureTests(unittest.TestCase):
         self.assertNotEqual(base, pr_bot.failure_signature(self.failure('attempt: task.json has no rva')))
         self.assertNotEqual(base, pr_bot.failure_signature(pr_bot.HostFailure('pack export did not complete (Stop)')))
 
+    def test_a_helper_comparison_without_a_verdict_is_one_failure_whichever_function_it_hit(self):
+        def signature(task, code=2):
+            public = f'static helper compare did not complete (exit {code}, {task})'
+            return pr_bot.failure_signature(pr_bot.HostFailure(public, error=f'see .local/tasks/{task}/attempts/002'))
+        one = signature('prbot-7-abcdef14-15-static-1c6d0')
+        self.assertEqual(one, signature('prbot-7-abcdef14-208-static-17b0d70'))
+        self.assertNotEqual(one, signature('prbot-7-abcdef14-15-static-1c6d0', code=5))
+        self.assertNotEqual(one, signature('prbot-7-abcdef14-15-vftable-1c6d0'))
+
     def test_other_stops_keep_their_message(self):
         self.assertEqual(pr_bot.failure_signature(pr_bot.Stop('git failed (fetch: x)')), 'Stop: git failed (fetch: x)')
 

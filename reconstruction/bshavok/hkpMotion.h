@@ -6,7 +6,8 @@
 // motionState, linearVelocity, angularVelocity, deactivationRefPosition, deactivationRefOrientation, savedMotion, savedQualityTypeIndex, hkHalf: CRASHLOGGER_PDB(59818@2026.10.24)
 // gravityFactor: CRASHLOGGER_PDB(59818@2026.10.24); the PDB places it two bytes later, the loaded-object functions write it straight after savedQualityTypeIndex
 // Slot03, Slot04, Slot05, Slot06, Slot07, Slot08, Slot09, Slot10, Slot11, Slot12, Slot13, Slot14, Slot15, Slot16, Slot17, Slot18, Slot19, Slot20, Slot21: GUESS(low); placeholders by slot number; the entries before belong to hkReferencedObject; the table of hkpMotion itself leaves 5 to 10, 18, 20 and 21 pure
-// hkHalf::value, unk10, inverseMass, a_value, a_flag: GUESS(low)
+// type: OBSERVED; name and offset from the image's reflection data of hkpMotion
+// hkHalf::value, unk11, inverseMass, a_value, a_flag: GUESS(low)
 #pragma once
 
 #include <cstddef>
@@ -66,7 +67,8 @@ public:
     // The CrashLogger prototype says void; the compared code hands back the mass it computed as a float.
     float GetMass();
 
-    std::uint64_t     unk10[2];                       // 010
+    std::uint8_t      type;                           // 010
+    std::uint8_t      unk11[0xF];                     // 011
     std::uint64_t     motionState[22];                // 020
     hkVector4         inertiaAndMassInv;              // 0D0
     hkVector4         linearVelocity;                 // 0E0

@@ -6,7 +6,7 @@
 // ConsoleFunctions::OutputTextureUseMap: CRASHLOGGER_PDB(59818@2026.10.24); CrashLogger name without its old-build address suffix
 // SCRIPT_PARAMETER, ScriptData, ScriptLocals, TESObjectREFR: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the parameter types of SCRIPT_FUNCTION::Execute_t (RE/S/SCRIPT_FUNCTION.h)
 // a_paramInfo, a_scriptData, a_thisObj, a_containingObj, a_scriptObj, a_locals, a_opcodeOffsetPtr: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the parameter names of Script::ParseParameters there
-// Script, Script::ParseParameters: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) OBSERVED; declared as in the merged unit bsscript/ConsoleFunctions_372740.h
+// Script, Script::ParseParameters: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) OBSERVED; the script-data pointer follows CommonLibSSE-NG
 // TESObjectREFR::Get3D2, NiAVObject: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); virtual slot 0x70 (RE/T/TESObjectREFR.h)
 // TESObjectREFR::Slot01 to TESObjectREFR::Slot6F: GUESS(low)
 // NiTMapItem, NiTMapBase, NiTMap, NiTexture, TEX_USER_DATA, DFALL: EXE_RTTI
@@ -26,6 +26,9 @@
 // ConsoleLog, ConsoleLog::Function90f1b0: from skyrim/interface/ConsoleLog_90f1b0.h, labelled there
 #pragma once
 
+#include "ConsoleFunctions.h"
+#include "GameFunctions_36abf0.h"
+
 #include <cstddef>
 #include <cstdint>
 #include <cstring>
@@ -36,9 +39,6 @@
 #include "unmapped/support/FreeFunction_10c240.h"
 #include "TESObjectREFR_359250.h"
 
-struct SCRIPT_PARAMETER;
-class ScriptData;
-class ScriptLocals;
 class NiAVObject;
 class NiTexture;
 struct TEX_USER_DATA;
@@ -163,19 +163,3 @@ extern const char g_format1841640[];
 extern const char g_format1841648[];
 extern const char g_format1841650[];
 extern const char g_text1841660[];
-
-class Script
-{
-public:
-    static bool ParseParameters(const SCRIPT_PARAMETER* a_paramInfo, ScriptData* a_scriptData, std::uint32_t& a_opcodeOffsetPtr,
-                                TESObjectREFR* a_thisObj, TESObjectREFR* a_containingObj, Script* a_scriptObj,
-                                ScriptLocals* a_locals, ...);  // compared callee: 0x344ca0
-};
-
-class ConsoleFunctions
-{
-public:
-    static bool OutputTextureUseMap(const SCRIPT_PARAMETER* a_paramInfo, ScriptData* a_scriptData, TESObjectREFR* a_thisObj,
-                                    TESObjectREFR* a_containingObj, Script* a_scriptObj, ScriptLocals* a_locals, double&,
-                                    std::uint32_t& a_opcodeOffsetPtr);  // compared: 0x372170
-};

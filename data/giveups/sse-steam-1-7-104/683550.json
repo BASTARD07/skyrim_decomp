@@ -1,0 +1,24 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x683550",
+  "records": [
+    {
+      "category": "control-flow",
+      "tried": [
+        "murder alarm of an actor, full match exists, not offered",
+        "player asked for again inside the branch for the player, victim held but not used: matches, 1804 of 1804 bytes",
+        "small real getters as nested inline methods, one visible detection body (right, closed the last gap)",
+        "merged handle class; index read by operator or getter; alive and detection helpers in several shapes"
+      ],
+      "still_differs": "tests in the open that can never matter: the player is asked for three times, and one branch can never run; the victim is held and not used; the sibling body has these too",
+      "suspected_cause": "not known; no general function was found that holds the tests",
+      "model": "claude-opus-5-6",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

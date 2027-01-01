@@ -1,11 +1,16 @@
 // Source exposure: mixed (the public Fallout 4 sibling decompilation; the pinned image listing and its run-time type information; CrashLogger PDB layouts; community headers and other sibling sources through the included headers).
-// Code origin: adapted from the cited sibling body and corrected to the pinned image listing.
+// Code origin: adapted from the cited Fallout 4 body and corrected to the pinned image listing, with the allocation context and array insertion credited below.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Recipe: reconstruction/recipes/o2-fpfast-root-includes.json
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1424b0000_0_f5_mbstarray-nipoint3copy-nipoint3.cpp:118
 // 0x11e1040 BSNavmesh::CreateGrid
 // CI hash: 0x11e1040 ?CreateGrid@BSNavmesh@@QEAAXXZ
-// Adapted bodies: BSNavmesh::CreateGrid, from the cited file (CC0-1.0); this build does not track the extents of a triangle, does not test the result of ComputeLogicalBounds and gives the filter two limits. Those of the inline helpers are listed in the header.
+// AutoMemContext::AutoMemContext: SIBLING(momusdigital/f3_decomp@f5bac1b5, CC0-1.0)
+// Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_005e0000_o2.cpp:27019
+// BSTArray::Add: SIBLING(fo4-private@1b765c70, author-permission)
+// Sibling source: fo4-private@1b765c70 src/BSCore/BSTArray.h:332
+// Adapted bodies: the constructor in bscore/AutoMemContext.h and Add in bscore/BSTArray_ce0a20.h follow the sibling sources credited there.
+// Adapted bodies: BSNavmesh::CreateGrid, from the cited public Fallout 4 file (CC0-1.0); this build does not track the extents of a triangle, does not test the result of ComputeLogicalBounds and gives the filter two limits. Those of the inline helpers are listed in the header.
 // CreateGrid, context, tempMin, tempMax, vertCell, verts, bottomLeft, bottomRight, topLeft, topRight, filter, cellEdge0, cellEdge1, triEdge0, triEdge1: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // kNavmeshContext, triangleCount, columnLen, rowLen, gridSize, triangleIndex, triangle, minColumn, maxColumn, minRow, maxRow, column, row, deltaZ, intersects, cellEdge, triEdge: GUESS(low)
 #include "BSNavmesh_11e1040.h"
@@ -13,11 +18,8 @@
 #include <cfloat>
 #include <cmath>
 
-namespace
-{
-    // guess: the memory context of the navmesh grids.
-    constexpr std::uint32_t kNavmeshContext = 0x4C;
-}
+// The memory context of the navmesh grids.
+constexpr std::uint32_t kNavmeshContext = 0x4C;
 
 // Builds the grid that finds the triangles near a location. A triangle goes into the list of every cell that it
 // touches: a cell with one of its corners in it, a cell with a corner under or over it, and a cell whose sides it crosses.

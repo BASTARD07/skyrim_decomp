@@ -1,0 +1,26 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x6d7f70",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "ward absorption of an actor, 1149 of 1149 bytes, 277 of 290 instructions: early return; absorbed as result of the compare, inverted, set last",
+        "order of state and absorbed amount; state in the block, after the ward, and at function scope before or after the flag",
+        "state as signed, unsigned and enum; status type in the inner block and at function scope; ward type for both states",
+        "owner as pointer and reference local, as base class; real base class in place of a member",
+        "damage helper on the actor and on the owner; magnitude helper and open code",
+        "event sending inline and in a helper; spell id at the call"
+      ],
+      "still_differs": "three saved registers are rotated",
+      "suspected_cause": "not known",
+      "model": "claude-opus-5-6",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

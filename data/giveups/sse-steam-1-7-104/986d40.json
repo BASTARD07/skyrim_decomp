@@ -21,6 +21,24 @@
       "best_code": {
         "kind": "none"
       }
+    },
+    {
+      "category": "control-flow",
+      "tried": [
+        "message processing of the tutorial menu, a full byte match exists, not offered: loop in a helper or in the body; yes/no predicate with the length loop (right)",
+        "length helper as ternary, reversed, if; nested length wrapper; while and break loops",
+        "string destructor out of line; declared-only setter; string getter forms",
+        "hide message absent, shared, as its own case, with a break to a call after the switch",
+        "value made from text or by a set method (right)"
+      ],
+      "still_differs": "the hide message needs a case of its own with the same body as the default",
+      "suspected_cause": "not known",
+      "model": "claude-opus-5-6",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
     }
   ]
 }

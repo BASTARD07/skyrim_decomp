@@ -1,0 +1,32 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/576588fc2ca152c09eef3c076d6ab6449bf9db29f9253fd99f5bf2976eed8016.json",
+  "versions": [
+    {
+      "sha256": "576588fc2ca152c09eef3c076d6ab6449bf9db29f9253fd99f5bf2976eed8016",
+      "base": null,
+      "added": [
+        "__real@3f800000",
+        "__CxxFrameHandler3",
+        "__std_terminate",
+        "?LaunchProjectile@ChainExplosion@@QEAAXXZ",
+        "?GetSmartPointer@?$BSPointerHandleManagerInterface@VActor@@@@SA_NAEBV?$BSPointerHandle@VActor@@@@AEAV?$NiPointer@VActor@@@@@Z",
+        "?GetSmartPointer@?$BSPointerHandleManagerInterface@VTESObjectREFR@@@@SA_NAEBV?$BSPointerHandle@VTESObjectREFR@@@@AEAV?$NiPointer@VTESObjectREFR@@@@@Z",
+        "??_7LaunchData@Projectile@@6B@",
+        "?g_zeroPoint331c458@@3VNiPoint3@@B",
+        "?GetAngleToProjectedTarget@@YA?AVNiPoint3@@V1@PEAVTESObjectREFR@@MMW4LOS_LOCATION@@@Z",
+        "?Launch@Projectile@@SA?AV?$BSPointerHandle@VProjectile@@@@AEAVLaunchData@1@@Z",
+        "?GetSmartPointer@?$BSPointerHandleManagerInterface@VProjectile@@@@SA_NAEBV?$BSPointerHandle@VProjectile@@@@AEAV?$NiPointer@VProjectile@@@@@Z",
+        "?AddEventSink@?$BSTEventSource@UBeamProjectileImpactEvent@@@@QEAAXPEAV?$BSTEventSink@UBeamProjectileImpactEvent@@@@@Z",
+        "?Function7f9e40@Projectile@@QEAAXXZ",
+        "??1LaunchData@Projectile@@UEAA@XZ",
+        "??1?$BSPointerHandleSmartPointer@V?$BSPointerHandleManagerInterface@VActor@@@@@@QEAA@XZ",
+        "??1?$BSPointerHandleSmartPointer@V?$BSPointerHandleManagerInterface@VTESObjectREFR@@@@@@QEAA@XZ",
+        "??1?$BSPointerHandleSmartPointer@V?$BSPointerHandleManagerInterface@VProjectile@@@@@@QEAA@XZ",
+        "??1?$NiPointer@VActor@@@@QEAA@XZ",
+        "??1?$NiPointer@VTESObjectREFR@@@@QEAA@XZ",
+        "??1?$NiPointer@VProjectile@@@@QEAA@XZ"
+      ]
+    }
+  ]
+}

@@ -3,43 +3,14 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // TES, TESObjectCELL, bhkWorld: EXE_RTTI
 // interiorCell, GetbhkWorld: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// TES::SaveHavokWorld1a4b80, bhkWorld::Function104dea0, g_tes32303b8, g_exteriorHavokWorld21a0598, g_havokFileSuffix17f40f4, baseName, path, world, unk000: GUESS(low)
+// TES::SaveHavokWorld1a4b80, bhkWorld::Function104dea0, g_havokFileSuffix17f40f4, baseName, path, world: GUESS(low)
+// g_tes32303b8, g_exteriorHavokWorld21a0598: GUESS(low); for the draft of this unit
+// gTES, gExteriorbhkWorld: GUESS(low); globals at RVAs 0x32303b8 and 0x21a0598
 #pragma once
 
-#include <cstddef>
-#include <cstdint>
 #include <cstring>
 
-class bhkWorld
-{
-public:
-    // Guess: writes the physics world to the file at the path.
-    void Function104dea0(const char* path);
-};
+#include "TES_1a7270.h"
 
-class TESObjectCELL
-{
-public:
-    bhkWorld* GetbhkWorld() const;
-};
-
-class TES;
-
-extern TES* g_tes32303b8;
-// Guess: where the physics world of the exterior is kept.
-extern bhkWorld** g_exteriorHavokWorld21a0598;
-// Guess: the file name suffix of a saved physics world.
+// The file name suffix of a saved physics world.
 extern const char g_havokFileSuffix17f40f4[];
-
-class TES
-{
-public:
-    // Guess: saves the physics world of the current interior cell, or of the exterior, to a file named
-    // after the base name; the receiver is not read, the singleton is.
-    void SaveHavokWorld1a4b80(const char* baseName);
-
-    std::uint8_t   unk000[0xC0];
-    // C0
-    TESObjectCELL* interiorCell;
-};
-static_assert(0xC0 == offsetof(TES, interiorCell), "the interior cell");

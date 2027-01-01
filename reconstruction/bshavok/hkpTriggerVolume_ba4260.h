@@ -1,4 +1,4 @@
-// Source exposure: mixed (the pinned image listing and its run-time type information; CrashLogger PDB names; CommonLibSSE-NG declarations; through hkpCdBody_b3fce0.h, community declarations).
+// Source exposure: mixed (the pinned image listing and its run-time type information; CrashLogger PDB names; CommonLibSSE-NG declarations; through bshavok/hkpCdBody_b3fce0.h, community declarations).
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // hkpEntity, hkpContactListener, hkpEntityListener, hkpWorldPostSimulationListener, hkpTriggerVolume: EXE_RTTI STANDIN; only what these functions need is declared
@@ -9,27 +9,17 @@
 // Bases left out: hkpEntity (hkpWorldObject)
 #pragma once
 
+#include "hkpEntityListener.h"
+
 #include <cstddef>
 #include <cstdint>
 
 #include "hkpCdBody_b3fce0.h"
 
-class hkpEntity;
 class hkpContactListener
 {
 public:
     virtual void ContactPointCallback(const void* a_event);
-};
-
-class hkpEntityListener
-{
-public:
-    virtual ~hkpEntityListener();
-    virtual void EntityAddedCallback(hkpEntity* a_entity);
-    virtual void EntityRemovedCallback(hkpEntity* a_entity);
-    virtual void EntityShapeSetCallback(hkpEntity* a_entity);
-    virtual void EntitySetMotionTypeCallback(hkpEntity* a_entity);
-    virtual void EntityDeletedCallback(hkpEntity* a_entity);
 };
 
 class hkpEntity : public hkReferencedObject

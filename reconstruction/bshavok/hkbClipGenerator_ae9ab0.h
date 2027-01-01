@@ -1,4 +1,4 @@
-// Source exposure: mixed (the pinned image listing and its run-time type information, CommonLibSSE-NG declarations, CrashLogger PDB names and the original sibling comparisons through hkpCdBody_b3fce0.h).
+// Source exposure: mixed (the pinned image listing and its run-time type information, CommonLibSSE-NG declarations, CrashLogger PDB names and sibling comparisons during drafting).
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // hkbCharacterSetup, hkbCharacter, hkaDefaultAnimationControl, hkbClipGenerator: EXE_RTTI STANDIN; only what these functions need is declared
@@ -9,6 +9,8 @@
 // Echo, unk10, unkA8, a_collector: GUESS(low); Echo follows hkbClipGeneratorView_ae79f0.h, with only the size established
 // Bases left out: hkbCharacterSetup (hkReferencedObject); hkbCharacter (hkReferencedObject); hkaDefaultAnimationControl (hkaAnimationControl); hkbClipGenerator (hkbGenerator)
 #pragma once
+
+#include "hkbContext.h"
 
 #include <cstddef>
 #include <cstdint>
@@ -48,11 +50,6 @@ public:
     hkbCharacterSetup*   setup;        // 50
     std::uint8_t         unk58[0x10];  // 58
     AnimationBindingSet* bindingSet;   // 68
-};
-class hkbContext
-{
-public:
-    hkbCharacter* character;  // 00
 };
 class hkaDefaultAnimationControl
 {

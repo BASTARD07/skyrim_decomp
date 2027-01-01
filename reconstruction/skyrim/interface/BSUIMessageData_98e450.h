@@ -4,13 +4,16 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // UIMessageQueue::AddMessage: CRASHLOGGER_PDB(59818@2026.10.24)
 // UIMessageQueue, UI_MESSAGE_TYPE, kUpdate, str, fixedStr, data, Data, u, b, f, p, BSUIMessageData: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// CreateMessageData, g_uiSaveLoadManager31e0140, targetMenu, payload, typeName, field08, operator=: GUESS(low)
+// CreateMessageData, g_uiSaveLoadManager31e0140, targetMenu, payload, typeName, operator=: GUESS(low)
 // IUIMessageData, UISaveLoadManager: EXE_RTTI
 // BSFixedString: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); declared and labelled in the included bscore/BSFixedString.h
+// IUIMessageData layout: CRASHLOGGER_PDB(59818@2026.10.24); in skyrim/interface/IUIMessageData.h
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
+
+#include "IUIMessageData.h"
 #include "../../bscore/BSFixedString.h"
 
 class UISaveLoadManager;
@@ -18,14 +21,6 @@ class UISaveLoadManager;
 enum class UI_MESSAGE_TYPE : std::uint32_t
 {
     kUpdate = 0,
-};
-
-class IUIMessageData
-{
-public:
-    virtual ~IUIMessageData();
-
-    std::uint64_t field08;
 };
 
 class BSUIMessageData : public IUIMessageData

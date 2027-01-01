@@ -21,7 +21,7 @@ void TES::Function1a82b0(std::int32_t x, std::int32_t y)
         for (std::uint32_t gridY = 0; gridY < g_gridsToLoad2079eb0; ++gridY) {
             if ((column == kAnyIndex || column == gridX) && (row == kAnyIndex || row == gridY)) {
                 TESObjectCELL* cell = *gridCells->Get(gridX, gridY);
-                if (cell && cell->cellState == TESObjectCELL::kStateLeaving) {
+                if (cell && cell->cellState == TESObjectCELL::kAttached) {
                     cell->ClearGrassFade();
                 }
             }

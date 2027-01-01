@@ -5,13 +5,16 @@
 // CraftingMenu: EXE_RTTI STANDIN; CrashLogger names the constructor
 // CraftingMenu::CraftingMenu, BSScaleformManager, BSScaleformManager::LoadMovie, ScaleModeType, SendHUDMessage, SendHUDMessage::PushHUDMode, ControlMap, ControlMap::StoreControls, ControlMap::ToggleControls, UIBlurManager, UIBlurManager::IncrementBlurCount: CRASHLOGGER_PDB(59818@2026.10.24) STANDIN; names of the callees
 // CraftingSubMenus, CraftingSubMenus::CraftingSubMenu, subMenu, ScaleModeType::kExactFit, UI_MENU_FLAGS, kUsesMenuContext, kDisablePauseMenu, kUpdateUsesCursor, kInventoryItemMenu, kDontHideCursorWhenTopmost, kItemMenu, UserEvents, UserEvents::USER_EVENT_FLAG, UEFlag, kLooking, kPOVSwitch, kWheelZoom, kVATS, a_flags, a_enable, a_menu, a_fileName, a_mode: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN; only what the compared code uses is declared
-// CraftingMenu::~CraftingMenu, a_view, a_alpha, a_modeName, a_arg3, g_scaleformManager369b060, g_controlMap31a5690, g_global3230018, g_movieName1974138, kModeName196f478: GUESS(low)
+// CraftingMenu::~CraftingMenu, a_view, a_alpha, a_modeName, a_arg3, g_scaleformManager369b060, g_controlMap31a5690, g_movieName1974138, kModeName196f478: GUESS(low)
 // IMenu, GPtr, GRefCountBase, GFxMovieView, INPUT_CONTEXT_ID: from skyrim/interface/IMenu.h, labelled there
+// UIBlurManager, UIBlurManager::IncrementBlurCount: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); in skyrim/interface/UIBlurManager.h, callee at 0x98ca60
+// g_uiBlurManagerInstance: GUESS(low); through skyrim/interface/UIBlurManager.h at RVA 0x3230018
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
 
+#include "UIBlurManager.h"
 #include "IMenu.h"
 
 // Only the flags the constructor sets.
@@ -58,12 +61,6 @@ public:
     void ToggleControls(UEFlag a_flags, bool a_enable, bool a_arg3);  // callee at 0xcefaa0
 };
 
-class UIBlurManager
-{
-public:
-    void IncrementBlurCount();  // callee at 0x98ca60
-};
-
 class SendHUDMessage
 {
 public:
@@ -72,7 +69,6 @@ public:
 
 extern BSScaleformManager* g_scaleformManager369b060;
 extern ControlMap*         g_controlMap31a5690;
-extern UIBlurManager*      g_global3230018;
 extern const char          g_movieName1974138[];  // constant text in the image, not copied here
 extern const char          kModeName196f478[];    // constant text in the image, not copied here
 

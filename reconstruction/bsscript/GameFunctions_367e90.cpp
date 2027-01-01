@@ -15,14 +15,14 @@ bool GameFunctions::ModCrimeGold(const SCRIPT_PARAMETER* a_paramInfo, ScriptData
                                  std::uint32_t& a_opcodeOffsetPtr)
 {
     if (a_thisObj) {
-        if (Character* const actor = a_thisObj->AsCharacter()) {
+        if (Character* const actor = a_thisObj->formType == FormType::ActorCharacter ? static_cast<Character*>(a_thisObj) : nullptr) {
             TESFaction*  faction = nullptr;
             std::int32_t amount = 0;
             std::int32_t violent = 0;
             if (Script::ParseParameters(a_paramInfo, a_scriptData, a_opcodeOffsetPtr, a_thisObj, a_containingObj,
                                         a_scriptObj, a_locals, &amount, &violent, &faction)) {
                 if (!faction) {
-                    faction = actor->GetCrimeFaction_1405DA660();
+                    faction = actor->GetCrimeFaction();
                     if (!faction) {
                         return true;
                     }

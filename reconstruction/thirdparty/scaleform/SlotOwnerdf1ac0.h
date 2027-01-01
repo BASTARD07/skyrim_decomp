@@ -1,16 +1,16 @@
-// Source exposure: mixed (the pinned image listing; through LoadTaskData_d827e0.h, CommonLibSSE-NG declarations and CrashLogger PDB names; community headers through the included header).
+// Source exposure: mixed (the pinned image listing; CommonLibSSE-NG declarations and CrashLogger PDB names through thirdparty/scaleform/GLock_e6ec80.h).
 // Code origin: original reconstruction from the pinned image listing; names as labelled below.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // SlotOwnerdf1ac0, SlotOwnerdf1ac0::ReleaseSlot, SlotOwnerdf1ac0::unk00, SlotOwnerdf1ac0::freeSlots, SlotOwnerdf1ac0::lock, a_user: GUESS(low) STANDIN
 // ListNodedf1ac0, ListNodedf1ac0::next, ListNodedf1ac0::prev, SlotListdf1ac0, SlotListdf1ac0::PushFront, SlotListdf1ac0::root, a_node: GUESS(low) STANDIN
 // Slotdf1ac0, Slotdf1ac0::user, SlotUserdf1ac0, SlotUserdf1ac0::unk00, SlotUserdf1ac0::unk20, SlotUserdf1ac0::slot: GUESS(low) STANDIN
-// GLock, GLock::Locker: declared in thirdparty/scaleform/LoadTaskData_d827e0.h
+// GLock, GLock::Locker: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through thirdparty/scaleform/GLock_e6ec80.h
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
 
-#include "LoadTaskData_d827e0.h"
+#include "GLock_e6ec80.h"
 
 struct ListNodedf1ac0
 {

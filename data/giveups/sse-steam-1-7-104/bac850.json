@@ -18,6 +18,20 @@
       "best_code": {
         "kind": "none"
       }
+    },
+    {
+      "category": "control-flow",
+      "tried": [
+        "about 12 forms of the append and the added reference"
+      ],
+      "still_differs": "one call where the original jumps, a worse form than the earlier record",
+      "suspected_cause": "guess: the last step is in a function of its own",
+      "model": "claude-code",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
     }
   ]
 }

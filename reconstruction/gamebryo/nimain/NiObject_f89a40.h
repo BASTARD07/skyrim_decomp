@@ -1,7 +1,7 @@
-// Source exposure: mixed (community headers; compared functions from the pinned image).
+// Source exposure: mixed (community headers, CrashLogger PDB names, sibling symbols and compared functions from the pinned image).
 // Code origin: original reconstruction from the pinned image listing; names and prototypes as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// NiObject: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); layout only, base ctor is the matched out-of-line one
+// NiObject: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through gamebryo/nimain/NiObject.h
 // NiUVData: CRASHLOGGER_PDB(59818@2026.10.24)
 // NiUVData::m_uiNumUOffsetKeys: SYMBOLS(fo4-pdb)
 // NiUVData::field14, NiUVData::field18, NiUVData::field20, NiUVData::field28, NiUVData::field30, NiUVData::field38, NiUVData::field40, NiUVData::field48, NiUVData::field50, NiUVData::field58, NiUVData::field5c, NiUVData::field60, NiUVData::field64, NiUVData::field65, NiUVData::field66, NiUVData::field67: GUESS(low)
@@ -9,16 +9,7 @@
 
 #include <cstdint>
 
-class NiObject
-{
-public:
-    NiObject();
-    virtual ~NiObject();
-
-private:
-    std::uint32_t refCount;
-    std::uint32_t pad0c;
-};
+#include "NiObject.h"
 
 class NiUVData : public NiObject
 {

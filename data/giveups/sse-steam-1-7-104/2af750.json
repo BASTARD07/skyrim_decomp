@@ -1,0 +1,30 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x2af750",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "preloading of grass data, same size and instruction count: signed counters in the last loop, the texture loops and both",
+        "element by operator, buffer getter, pointer addition, reversed index, cast raw data, byte offset, iterator",
+        "element by reference, by value, by wrapper struct; GetAt by value and reference; static, free and deeper accessors",
+        "index as signed, 64-bit and size_t, copied; counter declared elsewhere or shared; while loop",
+        "search merged, unsigned, with a signed result, through a const pointer; plain, guarded and direct append",
+        "load level read back; non-const arguments and handles; model cast; dereferenced local; count local",
+        "four other merged array headers; list accessors; joined walk condition",
+        "one helper for each texture list; add-if-new helper; named list item; named priority"
+      ],
+      "still_differs": "the operand order (base against index) of two element reads in the last loop",
+      "suspected_cause": "suspected: the cause is elsewhere in the function; in test copies of another function unrelated earlier code flipped the same order",
+      "best_similarity": 99.2,
+      "similarity_basis": "instruction or byte similarity of the best local variant",
+      "model": "claude-opus-5-6",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

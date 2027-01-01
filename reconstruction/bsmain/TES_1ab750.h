@@ -6,7 +6,8 @@
 // TESDataHandler::UnloadCell: CRASHLOGGER_PDB(59818@2026.10.24)
 // g_dataHandler219ded8, a_cell: GUESS(low)
 // TESDataHandler: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through skyrim/controls/TESDataHandler.h
-// TES, TESObjectCELL, g_exteriorBufferSize2077768, g_gridsToLoad2079eb0: from bsmain/TES_1a6bf0.h, labelled there
+// TES, g_exteriorBufferSize2077768, g_gridsToLoad2079eb0: from bsmain/TES_1a6bf0.h, labelled there
+// TESObjectCELL: from skyrim_shared/world/TESObjectCELL_2bf630.h, labelled there
 #pragma once
 
 #include <cstddef>

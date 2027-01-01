@@ -1,4 +1,5 @@
-// Source exposure: mixed (names and declarations from community headers; base classes, sizes and
+// Code origin: community declarations and project stand-ins for the bases.
+// Source exposure: mixed (community headers and the pinned image listing).
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // TESLevCharacter: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) EXE_RTTI
 // TESObject, TESBoundObject, TESBoundAnimObject: STANDIN EXE_RTTI

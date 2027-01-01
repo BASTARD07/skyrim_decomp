@@ -21,16 +21,13 @@
 // ConsoleLog, ConsoleLog::Function90f1b0: from skyrim/interface/ConsoleLog_90f1b0.h, labelled there
 #pragma once
 
+#include "ConsoleFunctions.h"
+
 #include <cstddef>
 #include <cstdint>
 
 #include "../skyrim/interface/ConsoleLog_90f1b0.h"
 #include "../bsmain/TES.h"
-
-struct SCRIPT_PARAMETER;
-class ScriptData;
-class ScriptLocals;
-class Script;
 
 class NiAVObject
 {
@@ -71,11 +68,3 @@ extern ConsoleLog*   g_31dfb70;
 extern const char    g_format1841510[];
 extern const char    g_string18414f0[];
 extern const char    g_string1841500[];
-
-class ConsoleFunctions
-{
-public:
-    static bool ToggleGrass(const SCRIPT_PARAMETER* a_paramInfo, ScriptData* a_scriptData, TESObjectREFR* a_thisObj,
-                       TESObjectREFR* a_containingObj, Script* a_scriptObj, ScriptLocals* a_locals, double& a_result,
-                       std::uint32_t& a_opcodeOffsetPtr);
-};

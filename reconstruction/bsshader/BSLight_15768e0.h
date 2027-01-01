@@ -7,12 +7,12 @@
 // NiPoint3::x, NiPoint3::y, NiPoint3::z: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // BSLight::IsInRange: CRASHLOGGER_PDB(59818@2026.10.24)
 // NiLight, NiRTTI: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// PosAdjustState, posAdjust, g_renderMode, g_zeroPoint, g_posAdjustState, NiRTTI_NiDirectionalLight, worldTranslate, Unk_00, Unk_01, unknown08, unknownAC, unknown10, unknown50: GUESS(low)
+// PosAdjustState, posAdjust, g_renderMode, g_zeroPoint, g_posAdjustState, NiRTTI_NiDirectionalLight, worldTranslate, Unk_00, Unk_01, unknown08, unknownAC, unknown50: GUESS(low)
 #pragma once
 
 #include <cstdint>
-#include "declarations/NiRefObject.h"
 #include "../gamebryo/nimain/NiPoint3_331c458.h"
+#include "BSLight_1577100.h"
 
 class NiRTTI;
 
@@ -39,17 +39,3 @@ extern const NiRTTI NiRTTI_NiDirectionalLight;
 extern std::uint32_t g_renderMode;
 extern const NiPoint3 g_zeroPoint;
 extern PosAdjustState* g_posAdjustState;
-
-class BSLight : public NiRefObject
-{
-public:
-    virtual ~BSLight();                      // 00
-    virtual bool Unk_02(NiLight* a_light);   // 02
-    virtual bool Unk_03();                   // 03
-    bool IsInRange(const NiBound& a_bound, NiLight* a_light, float a_radiusScale);  // compared: 0x15768e0
-
-    std::uint8_t unknown10[0x38];            // 10
-    NiLight* light;                          // 48
-    std::uint8_t unknown50[0xF0];            // 50
-};
-static_assert(sizeof(BSLight) == 0x140, "BSLight size");

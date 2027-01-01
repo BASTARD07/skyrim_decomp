@@ -5,8 +5,8 @@
 // Capture584b00, BSString, BSTArray_ce0cb0, MemoryManager: from the included headers, labelled there
 #pragma once
 
-// Builds the standard library without exception handling, as std/GameAllocation_10ec50.h infers for the image.
-#define _HAS_EXCEPTIONS 0
+// First, because it sets how the standard library is built; it also has the global allocation function.
+#include "../../std/GameAllocation_10ec50.h"
 
 #include <cstddef>
 #include <cstdint>
@@ -16,12 +16,6 @@
 #include "../../bscore/BSTArray_ce0cb0.h"
 #include "../../bscore/MemoryManager.h"
 #include "../../std/Lambda22f0981d_5ae5a0.h"
-
-// Inferred: the game replaces the global allocation function, so that the standard library takes its memory from here.
-inline void* operator new(std::size_t a_size)
-{
-    return MemoryManager::Instance().Allocate(a_size, 0, false);
-}
 
 // One entry of the first list: a key, a value and a text.
 struct Entry_5aed00
