@@ -113,7 +113,8 @@ struct Type1fa0b0
     unsigned char unk04[20];
 };
 
-// The insertion at 0x1f8d60 updates the persistence flags following the table.
+// Inferred from Function1f8d60 in FreeFunction_1f8d60.cpp, which updates the flags at 0x30
+// after inserting a form and checks whether its reference is persistent.
 struct Bucket1fa0b0
 {
     static void* operator new(std::size_t length);  // callee at 0x10b9f0

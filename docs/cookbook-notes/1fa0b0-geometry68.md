@@ -15,7 +15,7 @@ The best failing draft spilled the new bucket across insertion and reloaded the 
 
 ## Spellings tried that did not help
 
-Compared explicit float initialization, ordered cell coordinate conversions and a by-value table insertion wrapper.
+Explicit float initialization and ordering the cell coordinate conversions did not prevent the spill across insertion.
 
 ## Spelling that fixed it
 
