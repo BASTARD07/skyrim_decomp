@@ -1,0 +1,30 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/fea90e2ae2c8d33cf8992173c576a77a8239acef8edab3c9e4c79aca9f1c2842.json",
+  "versions": [
+    {
+      "sha256": "fea90e2ae2c8d33cf8992173c576a77a8239acef8edab3c9e4c79aca9f1c2842",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "__std_terminate",
+        "?InitScripts@InventoryChanges@@QEAAXXZ",
+        "?GetContainer@TESObjectREFR@@QEBAPEAVTESContainer@@XZ",
+        "?g_memoryManagerState@@3IA",
+        "?g_memoryManager@@3VMemoryManager@@A",
+        "?SetUpOnce@MemoryManager@@QEAAXPEAI@Z",
+        "?Allocate@MemoryManager@@QEAAPEAX_KH_N@Z",
+        "??0InventoryEntryData@@QEAA@PEAVTESBoundObject@@H@Z",
+        "?LockForRead@BSReadWriteLock@@QEAAXXZ",
+        "?HasTypeUnsafe@ExtraDataList@@QEBA_NW4ExtraDataType@@@Z",
+        "?UnlockForRead@BSReadWriteLock@@QEAAXXZ",
+        "??0ExtraDataList@@QEAA@XZ",
+        "?SetUniqueID@InventoryChanges@@QEAAXPEAVExtraDataList@@PEAVTESForm@@1@Z",
+        "?Function22cd20@InventoryChanges@@QEAAXPEAVInventoryEntryData@@_N@Z",
+        "?SetCount@ExtraDataList@@QEAAXG@Z",
+        "??3@YAXPEAX_K@Z",
+        "??1BSReadLockGuard@@QEAA@XZ"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,32 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/b31baae8de7ec696a215856981bb75f0e9f2f6a160eb17b63e3cfc1b073f178b.json",
+  "versions": [
+    {
+      "sha256": "b31baae8de7ec696a215856981bb75f0e9f2f6a160eb17b63e3cfc1b073f178b",
+      "base": null,
+      "added": [
+        "__real@3c23d70a",
+        "?ComputeWaterVisibility@TESWaterSystem@@QEAA_NPEAVTESWaterObject@@AEBVNiPoint3@@PEAVBSCullingProcess@@@Z",
+        "?g_tes32303b8@@3PEAVTES@@EA",
+        "?GetWorldSpace@TES@@QEBAPEAVTESWorldSpace@@XZ",
+        "?g_shadowSceneNode20d68b0@@3PEAVShadowSceneNode@@EA",
+        "?g_rttiMultiBoundNode332e3c0@@3UNiRTTI@@B",
+        "?TestCachedAABBVisibility@ShadowSceneNode@@QEAAXPEAVBSMultiBoundShape@@AEBVNiPoint3@@AEAVBSCullingProcess@@@Z",
+        "?IsVisiblePastOccluders1514e70@@YA_NAEBVNiPoint3@@AEAVBSCullingProcess@@PEAVBSMultiBoundShape@@@Z",
+        "?TestGeometryVisibility@ShadowSceneNode@@QEAAXPEAVBSMultiBoundNode@@AEBVNiPoint3@@AEAVBSCullingProcess@@@Z",
+        "?WorldRootCamera@Main@@SAPEAVNiCamera@@XZ",
+        "?NodeInFrustum@@YA_NPEAVNiAVObject@@PEAVNiCamera@@@Z",
+        "?IsVisiblePastOccluders1514ce0@@YA_NAEBVNiPoint3@@AEAVBSCullingProcess@@PEAVBSMultiBound@@@Z",
+        "?g_multiBoundRoomRTTI@@3UNiRTTI@@B",
+        "?FindVisibility@BSPortalGraphEntry@@QEBAPEAVBSCompoundFrustum@@PEBVNiNode@@@Z",
+        "?g_portalSharedNodeRTTI@@3UNiRTTI@@B",
+        "?GetActivePlaneState@BSCompoundFrustum@@QEAAXPEAII@Z",
+        "?TestBaseVisibility@BSCullingProcess@@QEAA_NAEAVBSMultiBoundShape@@@Z",
+        "?ProcessMultiBoundShape@BSCompoundFrustum@@QEAA_NPEAVBSMultiBoundShape@@@Z",
+        "?SetActivePlaneState@BSCompoundFrustum@@QEAAXPEAII@Z",
+        "?Process@BSCompoundFrustum@@QEAA_NAEBVNiAVObject@@@Z"
+      ]
+    }
+  ]
+}

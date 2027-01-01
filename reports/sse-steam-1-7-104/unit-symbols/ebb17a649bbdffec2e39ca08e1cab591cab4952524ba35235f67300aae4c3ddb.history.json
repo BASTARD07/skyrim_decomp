@@ -1,0 +1,36 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/ebb17a649bbdffec2e39ca08e1cab591cab4952524ba35235f67300aae4c3ddb.json",
+  "versions": [
+    {
+      "sha256": "ebb17a649bbdffec2e39ca08e1cab591cab4952524ba35235f67300aae4c3ddb",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "__std_terminate",
+        "?Initialize@Sky@@QEAAXPEAVBSMultiBoundNode@@PEAVBSFogProperty@@@Z",
+        "?g_memoryContext_tls_0x768@@3IA",
+        "?g_memoryManagerState@@3IA",
+        "?g_memoryManager@@3VMemoryManager@@A",
+        "?SetUpOnce@MemoryManager@@QEAAXPEAI@Z",
+        "?Allocate@MemoryManager@@QEAAPEAX_KH_N@Z",
+        "??0BSMultiBoundNode@@QEAA@XZ",
+        "?g_zeroPoint331c458@@3VNiPoint3@@B",
+        "??0Atmosphere@@QEAA@XZ",
+        "??0Stars@@QEAA@XZ",
+        "??0Sun@@QEAA@XZ",
+        "??0NiNode@@QEAA@G@Z",
+        "?g_bPrecipitation209e838@@3VSetting@@A",
+        "??0Precipitation@@QEAA@XZ",
+        "??0Clouds@@QEAA@XZ",
+        "??0NiObjectNET@@QEAA@XZ",
+        "??_7NiAlphaProperty@@6B@",
+        "?g_factor20d8fc0@@3MA",
+        "?g_factor20d8fc4@@3MA",
+        "??1AutoMemContext@@QEAA@XZ",
+        "??3@YAXPEAX_K@Z",
+        "??1?$NiPointer@VNiAlphaProperty@@@@QEAA@XZ"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,518 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "__real@c2c80000": {
+      "rva": 25207720,
+      "size": null
+    },
+    "__real@42c80000": {
+      "rva": 28688148,
+      "size": null
+    },
+    "__real@30800000": {
+      "rva": 28687784,
+      "size": null
+    },
+    "__real@40000000": {
+      "rva": 28687940,
+      "size": null
+    },
+    "__real@31000000": {
+      "rva": 26713196,
+      "size": null
+    },
+    "__real@2f800000": {
+      "rva": 25132272,
+      "size": null
+    },
+    "__real@3f000000": {
+      "rva": 28687892,
+      "size": null
+    },
+    "__real@3c23d70a": {
+      "rva": 28687824,
+      "size": null
+    },
+    "__real@3f333333": {
+      "rva": 28687900,
+      "size": null
+    },
+    "__real@3f4ccccd": {
+      "rva": 28687904,
+      "size": null
+    },
+    "__CxxFrameHandler3": {
+      "rva": 22714324,
+      "size": null
+    },
+    "__std_terminate": {
+      "rva": 22714318,
+      "size": 6
+    },
+    "?DamageLockpick@LockpickingMenu@@QEAAXXZ": {
+      "rva": 9762512,
+      "size": 1008
+    },
+    "?g_player3230778@@3PEAVPlayerCharacter@@EA": {
+      "rva": 52627320,
+      "size": null
+    },
+    "?HandleEntryPoint@@YAXW4ENTRY_POINT@@PEAVPlayerCharacter@@PEAM@Z": {
+      "rva": 3723248,
+      "size": null
+    },
+    "?g_frameTime327560c@@3MA": {
+      "rva": 52909580,
+      "size": null
+    },
+    "?g_pickHealth20baf54@@3MA": {
+      "rva": 34320212,
+      "size": null
+    },
+    "??_7?$FxResponseArgs@$00@@6B@": {
+      "rva": 26670552,
+      "size": null
+    },
+    "??1GFxValue@@QEAA@XZ": {
+      "rva": 5724512,
+      "size": null
+    },
+    "??0GFxValue@@QEAA@XZ": {
+      "rva": 5723472,
+      "size": null
+    },
+    "??_L@YAXPEAX_K1P6AX0@Z2@Z": {
+      "rva": 22708164,
+      "size": null
+    },
+    "?ObjectRelease@ObjectInterface@GFxValue@@QEAAXPEAV2@PEAX@Z": {
+      "rva": 13592720,
+      "size": null
+    },
+    "?ObjectAddRef@ObjectInterface@GFxValue@@QEAAXPEAV2@PEAX@Z": {
+      "rva": 13592624,
+      "size": null
+    },
+    "?g_updatePickHealth1979bd8@@3QBDB": {
+      "rva": 26713048,
+      "size": null
+    },
+    "?Function117a9d0@@YAXPEAVGFxMovieView@@PEBDAEAVFxResponseArgsBase@@@Z": {
+      "rva": 18328016,
+      "size": null
+    },
+    "?Stop@BSSoundHandle@@QEAA_NXZ": {
+      "rva": 13407904,
+      "size": null
+    },
+    "?g_pickBreakSound1979bf0@@3QBDB": {
+      "rva": 26713072,
+      "size": null
+    },
+    "?PlayMenuSound@@YAXPEBD@Z": {
+      "rva": 10035360,
+      "size": null
+    },
+    "?PlayAnimation@LockpickingMenu@@QEAAXPEAVNiControllerManager@@PEAVNiControllerSequence@@@Z": {
+      "rva": 9761504,
+      "size": null
+    },
+    "?g_rumbleId20baf5c@@3IA": {
+      "rva": 34320220,
+      "size": null
+    },
+    "?ModifyContinuousRumble@@YAXIM@Z": {
+      "rva": 13558800,
+      "size": null
+    },
+    "?g_rumbleId20baf58@@3IA": {
+      "rva": 34320216,
+      "size": null
+    },
+    "?g_lockedRef3257ff0@@3PEAVTESObjectREFR@@EA": {
+      "rva": 52789232,
+      "size": null
+    },
+    "?GetLockPickBrokenSkillUsage@@YAMXZ": {
+      "rva": 4331072,
+      "size": null
+    },
+    "?g_lockpick31df2b0@@3PEAVTESBoundObject@@EA": {
+      "rva": 52294320,
+      "size": null
+    },
+    "?CheckForLockpickingCrime@LockpickingMenu@@QEAA_NXZ": {
+      "rva": 9765920,
+      "size": null
+    },
+    "?liveInstance@?$BSTSingletonSDM@VInterfaceStrings@@UBSTSingletonSDMOpStaticBuffer@@@@2PEAVInterfaceStrings@@EA": {
+      "rva": 35259848,
+      "size": null
+    },
+    "?g_uiMessageQueue21a05c0@@3PEAVUIMessageQueue@@EA": {
+      "rva": 35259840,
+      "size": null
+    },
+    "?AddMessage@UIMessageQueue@@QEAAXAEBVBSFixedString@@W4UI_MESSAGE_TYPE@@PEAVIUIMessageData@@@Z": {
+      "rva": 1787888,
+      "size": null
+    },
+    "?GetSingleton@BSRandom@@SAPEAV1@XZ": {
+      "rva": 2009168,
+      "size": null
+    },
+    "?GetRandomNumber@BSRandom@@QEAAII@Z": {
+      "rva": 13518048,
+      "size": null
+    },
+    "?RotateLockpickModel@LockpickingMenu@@QEAAXM@Z": {
+      "rva": 9764160,
+      "size": null
+    },
+    "?RotateLockModel@LockpickingMenu@@QEAAXM@Z": {
+      "rva": 9765504,
+      "size": null
+    },
+    "??_M@YAXPEAX_K1P6AX0@Z@Z": {
+      "rva": 22707804,
+      "size": null
+    },
+    "??1?$FxResponseArgs@$00@@UEAA@XZ": {
+      "rva": 9454528,
+      "size": null
+    },
+    "??1FxResponseArgsBase@@UEAA@XZ": {
+      "rva": 9455216,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "__real@c2c80000",
+        "rva": "0x180a3a8",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "__real@42c80000",
+        "rva": "0x1b5bf14",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "__real@30800000",
+        "rva": "0x1b5bda8",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "__real@40000000",
+        "rva": "0x1b5be44",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "__real@31000000",
+        "rva": "0x1979c6c",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "__real@2f800000",
+        "rva": "0x17f7cf0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "__real@3f000000",
+        "rva": "0x1b5be14",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "__real@3c23d70a",
+        "rva": "0x1b5bdd0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "__real@3f333333",
+        "rva": "0x1b5be1c",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "__real@3f4ccccd",
+        "rva": "0x1b5be20",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "__CxxFrameHandler3",
+        "rva": "0x15a97d4",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "__std_terminate",
+        "rva": "0x15a97ce",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?DamageLockpick@LockpickingMenu@@QEAAXXZ",
+        "rva": "0x94f6d0",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_player3230778@@3PEAVPlayerCharacter@@EA",
+        "rva": "0x3230778",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?HandleEntryPoint@@YAXW4ENTRY_POINT@@PEAVPlayerCharacter@@PEAM@Z",
+        "rva": "0x38cff0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_frameTime327560c@@3MA",
+        "rva": "0x327560c",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_pickHealth20baf54@@3MA",
+        "rva": "0x20baf54",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??_7?$FxResponseArgs@$00@@6B@",
+        "rva": "0x196f5d8",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??1GFxValue@@QEAA@XZ",
+        "rva": "0x575960",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??0GFxValue@@QEAA@XZ",
+        "rva": "0x575550",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??_L@YAXPEAX_K1P6AX0@Z2@Z",
+        "rva": "0x15a7fc4",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?ObjectRelease@ObjectInterface@GFxValue@@QEAAXPEAV2@PEAX@Z",
+        "rva": "0xcf6890",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?ObjectAddRef@ObjectInterface@GFxValue@@QEAAXPEAV2@PEAX@Z",
+        "rva": "0xcf6830",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_updatePickHealth1979bd8@@3QBDB",
+        "rva": "0x1979bd8",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Function117a9d0@@YAXPEAVGFxMovieView@@PEBDAEAVFxResponseArgsBase@@@Z",
+        "rva": "0x117a9d0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Stop@BSSoundHandle@@QEAA_NXZ",
+        "rva": "0xcc96a0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_pickBreakSound1979bf0@@3QBDB",
+        "rva": "0x1979bf0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?PlayMenuSound@@YAXPEBD@Z",
+        "rva": "0x9920a0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?PlayAnimation@LockpickingMenu@@QEAAXPEAVNiControllerManager@@PEAVNiControllerSequence@@@Z",
+        "rva": "0x94f2e0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_rumbleId20baf5c@@3IA",
+        "rva": "0x20baf5c",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?ModifyContinuousRumble@@YAXIM@Z",
+        "rva": "0xcee410",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_rumbleId20baf58@@3IA",
+        "rva": "0x20baf58",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_lockedRef3257ff0@@3PEAVTESObjectREFR@@EA",
+        "rva": "0x3257ff0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?GetLockPickBrokenSkillUsage@@YAMXZ",
+        "rva": "0x421640",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_lockpick31df2b0@@3PEAVTESBoundObject@@EA",
+        "rva": "0x31df2b0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?CheckForLockpickingCrime@LockpickingMenu@@QEAA_NXZ",
+        "rva": "0x950420",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?liveInstance@?$BSTSingletonSDM@VInterfaceStrings@@UBSTSingletonSDMOpStaticBuffer@@@@2PEAVInterfaceStrings@@EA",
+        "rva": "0x21a05c8",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_uiMessageQueue21a05c0@@3PEAVUIMessageQueue@@EA",
+        "rva": "0x21a05c0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?AddMessage@UIMessageQueue@@QEAAXAEBVBSFixedString@@W4UI_MESSAGE_TYPE@@PEAVIUIMessageData@@@Z",
+        "rva": "0x1b47f0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?GetSingleton@BSRandom@@SAPEAV1@XZ",
+        "rva": "0x1ea850",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?GetRandomNumber@BSRandom@@QEAAII@Z",
+        "rva": "0xce44e0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?RotateLockpickModel@LockpickingMenu@@QEAAXM@Z",
+        "rva": "0x94fd40",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?RotateLockModel@LockpickingMenu@@QEAAXM@Z",
+        "rva": "0x950280",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??_M@YAXPEAX_K1P6AX0@Z@Z",
+        "rva": "0x15a7e5c",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??1?$FxResponseArgs@$00@@UEAA@XZ",
+        "rva": "0x9043c0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??1FxResponseArgsBase@@UEAA@XZ",
+        "rva": "0x904670",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

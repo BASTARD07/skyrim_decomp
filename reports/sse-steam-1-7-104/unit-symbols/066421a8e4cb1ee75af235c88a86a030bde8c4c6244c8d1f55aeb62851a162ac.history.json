@@ -1,0 +1,24 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/066421a8e4cb1ee75af235c88a86a030bde8c4c6244c8d1f55aeb62851a162ac.json",
+  "versions": [
+    {
+      "sha256": "066421a8e4cb1ee75af235c88a86a030bde8c4c6244c8d1f55aeb62851a162ac",
+      "base": null,
+      "added": [
+        "__imp_Sleep",
+        "__CxxFrameHandler3",
+        "__std_terminate",
+        "?RemoveAllDecals@BGSDecalManager@@QEAAX_N@Z",
+        "?g_shadowSceneNode20d68b0@@3PEAVShadowSceneNode@@EA",
+        "?Function2033b0@BGSDecalNode@@QEAAXPEAVBSTempEffect@@@Z",
+        "?UpdateAlwaysRenderObject@ShadowSceneNode@@QEAAXPEAVNiAVObject@@_N1@Z",
+        "?RemoveFast@?$BSTArray@V?$NiPointer@VBGSDecalNode@@@@VBSTArrayHeapAllocator@@@@QEAAXII@Z",
+        "?Free@BSTArrayHeapAllocator@@QEAAXXZ",
+        "?g_decalLock21a3df0@@3VBSNonReentrantSpinLock@@A",
+        "?DeleteAll@?$BSTArray@PEAVBGSDecalEmitter@@VBSTArrayHeapAllocator@@@@QEAAX_N@Z",
+        "??1BSNonReentrantSpinLockGuard@@QEAA@XZ"
+      ]
+    }
+  ]
+}

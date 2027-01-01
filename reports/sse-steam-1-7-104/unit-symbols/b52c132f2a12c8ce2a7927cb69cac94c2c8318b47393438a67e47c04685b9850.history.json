@@ -1,0 +1,44 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/b52c132f2a12c8ce2a7927cb69cac94c2c8318b47393438a67e47c04685b9850.json",
+  "versions": [
+    {
+      "sha256": "b52c132f2a12c8ce2a7927cb69cac94c2c8318b47393438a67e47c04685b9850",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "__std_terminate",
+        "?Function5e1440@ShaderReferenceEffect@@QEAAPEAVBSParticleShaderObjectEmitter@@PEAVBSParticleShaderProperty@@@Z",
+        "_Init_thread_epoch",
+        "?g_memoryManagerState@@3IA",
+        "?g_memoryManager@@3VMemoryManager@@A",
+        "?SetUpOnce@MemoryManager@@QEAAXPEAI@Z",
+        "?Allocate@MemoryManager@@QEAAPEAX_KH_N@Z",
+        "??_7NiRefObject@@6B@",
+        "?ms_totalObjects@NiRefObject@@2JC",
+        "??_7BSParticleShaderRayEmitter@@6B@",
+        "?GetSmartPointer@?$HandleManager17ebe0@VTESObjectREFR@@@@SA_NAEBV?$BSPointerHandle@VTESObjectREFR@@@@AEAV?$NiPointer@VTESObjectREFR@@@@@Z",
+        "??2BSParticleShaderEmitter@@SAPEAX_K@Z",
+        "??0BSParticleShaderGeometryEmitter@@QEAA@XZ",
+        "?g_playerHandle3230774@@3V?$BSPointerHandle@VActor@@@@B",
+        "?$TSS0@?1??GetSingleton@BGSDefaultObjectManager@@SAPEAV2@XZ@4HA",
+        "?singleton@?1??GetSingleton@BGSDefaultObjectManager@@SAPEAV2@XZ@4V2@A",
+        "??_7BSParticleShaderCollisionEmitter@@6B@",
+        "??_7?$NiTObjectArray@V?$NiPointer@VNiNode@@@@@@6B@",
+        "?Function5e18b0@@YA_NAEBVBSFixedString@@@Z",
+        "?Function1533280@BSParticleShaderProperty@@QEAAXPEAVBSParticleShaderEmitter@@@Z",
+        "?Function1534ef0@BSParticleShaderEmitter@@QEAAXXZ",
+        "_Init_thread_header",
+        "??0BGSDefaultObjectManager@@QEAA@XZ",
+        "??__Fsingleton@?1??GetSingleton@BGSDefaultObjectManager@@SAPEAV1@XZ@YAXXZ",
+        "atexit",
+        "_Init_thread_footer",
+        "??1?$BSPointerHandleSmartPointer@V?$HandleManager17ebe0@VTESObjectREFR@@@@@@QEAA@XZ",
+        "??3@YAXPEAX_K@Z",
+        "??1?$NiPointer@VTESObjectREFR@@@@QEAA@XZ",
+        "_Init_thread_abort",
+        "??1BSParticleShaderObjectEmitter@@UEAA@XZ"
+      ]
+    }
+  ]
+}

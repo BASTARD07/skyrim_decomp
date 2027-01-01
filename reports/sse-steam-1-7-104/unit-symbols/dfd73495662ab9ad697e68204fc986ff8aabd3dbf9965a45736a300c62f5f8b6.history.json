@@ -1,0 +1,27 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/dfd73495662ab9ad697e68204fc986ff8aabd3dbf9965a45736a300c62f5f8b6.json",
+  "versions": [
+    {
+      "sha256": "dfd73495662ab9ad697e68204fc986ff8aabd3dbf9965a45736a300c62f5f8b6",
+      "base": null,
+      "added": [
+        "__imp_GetTickCount",
+        "__xmm@7fffffff7fffffff7fffffff7fffffff",
+        "__CxxFrameHandler3",
+        "__std_terminate",
+        "?FinishLoadGame@DataItem@ExtraAttachedArrows3D@@QEAAXPEAVBSFadeNode@@@Z",
+        "?Demand@BSModelDB@@YA?AW4ErrorCode@BSResource@@PEBDAEAV?$NiPointer@VNiNode@@@@AEBUArgsType@DBTraits@1@@Z",
+        "?Clone@NiAVObject@@QEAAPEAV1@XZ",
+        "?HasAddonMarkerFlag@BSFadeNode@@SA_NPEAVNiNode@@@Z",
+        "?DetachAddonNodes@TESObjectREFR@@SAXPEAVNiNode@@@Z",
+        "?MarkCollisionObjectsSyncOnUpdateRecursive@NiAVObject@@SA_NPEAV1@_N1@Z",
+        "?DetachCollision404ff0@@YAXPEAVNiAVObject@@@Z",
+        "?GetFilteredRigidBodyAtIndex@BSFadeNode@@QEAAPEAVbhkCollisionObject@@I_N00@Z",
+        "?UpdateObjectUpwards@NiAVObject@@QEAAXAEAVNiUpdateData@@@Z",
+        "?Clear@DataItem@ExtraAttachedArrows3D@@QEAAXXZ",
+        "??1?$NiPointer@VNiNode@@@@QEAA@XZ"
+      ]
+    }
+  ]
+}

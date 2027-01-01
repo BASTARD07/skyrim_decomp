@@ -1,0 +1,36 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/9268f302fa7edc0237088af6f3856dbad4d609055e862a76ed01c15988c136d6.json",
+  "versions": [
+    {
+      "sha256": "9268f302fa7edc0237088af6f3856dbad4d609055e862a76ed01c15988c136d6",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "__std_terminate",
+        "?SetFavorite@InventoryChanges@@QEAAXPEAVInventoryEntryData@@PEAVExtraDataList@@@Z",
+        "?g_memoryContext_tls_0x768@@3IA",
+        "?LockForRead@BSReadWriteLock@@QEAAXXZ",
+        "?HasTypeUnsafe@ExtraDataList@@QEBA_NW4ExtraDataType@@@Z",
+        "?UnlockForRead@BSReadWriteLock@@QEAAXXZ",
+        "?g_memoryManagerState@@3IA",
+        "?g_memoryManager@@3VMemoryManager@@A",
+        "?SetUpOnce@MemoryManager@@QEAAXPEAI@Z",
+        "?Allocate@MemoryManager@@QEAAPEAX_KH_N@Z",
+        "??0InventoryEntryData@@QEAA@PEAVTESBoundObject@@H@Z",
+        "?IsExtraDefaultforContainer@ExtraDataList@@QEBA_N_N@Z",
+        "?SetHotkey@ExtraDataList@@QEAAXC@Z",
+        "??0ExtraDataList@@QEAA@XZ",
+        "?GetContainer@TESObjectREFR@@QEBAPEAVTESContainer@@XZ",
+        "?GetItemCount@TESContainer@@QEBAHPEAVTESBoundObject@@@Z",
+        "?GetCount@ExtraDataList@@QEBAFXZ",
+        "?IsWorn@ExtraDataList@@QEBA_N_N0@Z",
+        "?SetCount@ExtraDataList@@QEAAXG@Z",
+        "?SendInventoryUpdateMessage@@YAXPEAVTESObjectREFR@@PEBVTESBoundObject@@@Z",
+        "??1AutoMemContext@@QEAA@XZ",
+        "??3@YAXPEAX_K@Z",
+        "??1BSReadLockGuard@@QEAA@XZ"
+      ]
+    }
+  ]
+}

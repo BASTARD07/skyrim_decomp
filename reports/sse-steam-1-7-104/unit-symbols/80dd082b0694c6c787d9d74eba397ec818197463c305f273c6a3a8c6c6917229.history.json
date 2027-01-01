@@ -1,0 +1,45 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/80dd082b0694c6c787d9d74eba397ec818197463c305f273c6a3a8c6c6917229.json",
+  "versions": [
+    {
+      "sha256": "80dd082b0694c6c787d9d74eba397ec818197463c305f273c6a3a8c6c6917229",
+      "base": null,
+      "added": [
+        "__imp_FileTimeToLocalFileTime",
+        "__imp_FileTimeToSystemTime",
+        "__CxxFrameHandler3",
+        "__std_terminate",
+        "?PrepSaveGameScreenshot@UISaveLoadManager@@QEAA_NAEBVFxDelegateArgs@@@Z",
+        "?g_saveLoadManager3223e60@@3PEAVBGSSaveLoadManager@@EA",
+        "?GetSaveFileEntries@BGSSaveLoadManager@@QEAAPEAV?$BSTArray@PEAVBGSSaveLoadFileEntry@@@@XZ",
+        "?PopulateFileEntryData@BGSSaveLoadFileEntry@@QEAAXXZ",
+        "?GetScreenshot@BGSSaveLoadFileEntry@@QEAAXAEAV?$NiPointer@VNiTexture@@@@@Z",
+        "?SetTexture@BSScaleformExternalTexture@@QEAAXPEAVNiTexture@@@Z",
+        "?ObjectAddRef@ObjectInterface@GFxValue@@QEAAXPEAV2@PEAX@Z",
+        "?IsCorrupt@BGSSaveLoadFileEntry@@QEAA_NXZ",
+        "?ObjectRelease@ObjectInterface@GFxValue@@QEAAXPEAV2@PEAX@Z",
+        "?g_name19851f0@@3QBDB",
+        "?SetMember@ObjectInterface@GFxValue@@QEAA_NPEAXPEBDAEBV2@_N@Z",
+        "?g_oldestSaveVersion1908e30@@3HB",
+        "?g_name19851f8@@3QBDB",
+        "?g_name1974148@@3QBDB",
+        "?g_name1985208@@3QBDB",
+        "?g_name1985214@@3QBDB",
+        "?g_name1985220@@3QBDB",
+        "?g_text19852e8@@3QBDB",
+        "?Format@BSString@@QEAAHPEBDZZ",
+        "?g_emptyText1b58020@@3QBDB",
+        "?Function116f100@@YAXPEAVGFxMovieView@@AEAVGFxValue@@PEBD@Z",
+        "?g_name1985230@@3QBDB",
+        "?g_memoryManagerState@@3IA",
+        "?g_memoryManager@@3VMemoryManager@@A",
+        "?SetUpOnce@MemoryManager@@QEAAXPEAI@Z",
+        "?Deallocate@MemoryManager@@QEAAXPEAX_N@Z",
+        "??1?$NiPointer@VNiTexture@@@@QEAA@XZ",
+        "??1GFxValue@@QEAA@XZ",
+        "??1BSString@@QEAA@XZ"
+      ]
+    }
+  ]
+}

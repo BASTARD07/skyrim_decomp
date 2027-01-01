@@ -1,0 +1,244 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "__ImageBase": {
+      "rva": 0,
+      "size": null
+    },
+    "__xmm@000000003f8000003f8000003f800000": {
+      "rva": 25296480,
+      "size": null
+    },
+    "__CxxFrameHandler3": {
+      "rva": 22714324,
+      "size": null
+    },
+    "?Load@TESImageSpaceModifier@@UEAA_NPEAVTESFile@@@Z": {
+      "rva": 2784192,
+      "size": 1364
+    },
+    "?g_memoryContext_tls_0x768@@3IA": {
+      "kind": "thread-local",
+      "tls_offset": 1896,
+      "size": null
+    },
+    "?GetFormType@TESFile@@QEAA?AW4FormType@@XZ": {
+      "rva": 1890256,
+      "size": null
+    },
+    "?Function1e6900@@YAXPEAVTESForm@@PEAVTESFile@@@Z": {
+      "rva": 1992960,
+      "size": null
+    },
+    "?SetFormFlag1e60b0@@YAXPEAVTESForm@@_N@Z": {
+      "rva": 1990832,
+      "size": null
+    },
+    "?GetCurrentSubRecordType@TESFile@@QEAAHXZ": {
+      "rva": 1891344,
+      "size": null
+    },
+    "?LoadColorTrack2a8740@@YAPEAVNiColorInterpolator@@PEAVTESFile@@AEAI_NAEBVNiColorA@@@Z": {
+      "rva": 2787136,
+      "size": null
+    },
+    "??4?$NiPointer@VNiColorInterpolator@@@@QEAAAEAV0@PEAVNiColorInterpolator@@@Z": {
+      "rva": 2788288,
+      "size": null
+    },
+    "?LoadFloatTrack2a8460@@YAPEAVNiFloatInterpolator@@PEAVTESFile@@AEAI_NM@Z": {
+      "rva": 2786400,
+      "size": null
+    },
+    "??4?$NiPointer@VNiFloatInterpolator@@@@QEAAAEAV0@PEAVNiFloatInterpolator@@@Z": {
+      "rva": 2788352,
+      "size": null
+    },
+    "??0AutoScrapBuffer@@QEAA@_K0@Z": {
+      "rva": 13492032,
+      "size": null
+    },
+    "?ReadData@TESFile@@QEAA_NPEAXI@Z": {
+      "rva": 1891600,
+      "size": null
+    },
+    "??1AutoScrapBuffer@@QEAA@XZ": {
+      "rva": 13492176,
+      "size": null
+    },
+    "?Function1e6640@@YAXPEAVTESForm@@PEAVTESFile@@@Z": {
+      "rva": 1992256,
+      "size": null
+    },
+    "?SwapEndian2a69b0@ImageSpaceModifierData@@QEAAXXZ": {
+      "rva": 2779568,
+      "size": null
+    },
+    "?g_multAddDefault207b7d8@@3QBMB": {
+      "rva": 34060248,
+      "size": null
+    },
+    "?SeekNextSubrecord@TESFile@@QEAA_NXZ": {
+      "rva": 1891424,
+      "size": null
+    },
+    "??1AutoMemContext@@QEAA@XZ": {
+      "rva": 1340448,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "__ImageBase",
+        "rva": "0x0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "__xmm@000000003f8000003f8000003f800000",
+        "rva": "0x181fe60",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "__CxxFrameHandler3",
+        "rva": "0x15a97d4",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Load@TESImageSpaceModifier@@UEAA_NPEAVTESFile@@@Z",
+        "rva": "0x2a7bc0",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_memoryContext_tls_0x768@@3IA",
+        "tls_offset": "0x768",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from a tls: bind hint or the tls_0x<offset> name; the offset is the one the target code adds to the TLS block, the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?GetFormType@TESFile@@QEAA?AW4FormType@@XZ",
+        "rva": "0x1cd7d0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Function1e6900@@YAXPEAVTESForm@@PEAVTESFile@@@Z",
+        "rva": "0x1e6900",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?SetFormFlag1e60b0@@YAXPEAVTESForm@@_N@Z",
+        "rva": "0x1e60b0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?GetCurrentSubRecordType@TESFile@@QEAAHXZ",
+        "rva": "0x1cdc10",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?LoadColorTrack2a8740@@YAPEAVNiColorInterpolator@@PEAVTESFile@@AEAI_NAEBVNiColorA@@@Z",
+        "rva": "0x2a8740",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??4?$NiPointer@VNiColorInterpolator@@@@QEAAAEAV0@PEAVNiColorInterpolator@@@Z",
+        "rva": "0x2a8bc0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?LoadFloatTrack2a8460@@YAPEAVNiFloatInterpolator@@PEAVTESFile@@AEAI_NM@Z",
+        "rva": "0x2a8460",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??4?$NiPointer@VNiFloatInterpolator@@@@QEAAAEAV0@PEAVNiFloatInterpolator@@@Z",
+        "rva": "0x2a8c00",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??0AutoScrapBuffer@@QEAA@_K0@Z",
+        "rva": "0xcddf40",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?ReadData@TESFile@@QEAA_NPEAXI@Z",
+        "rva": "0x1cdd10",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??1AutoScrapBuffer@@QEAA@XZ",
+        "rva": "0xcddfd0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Function1e6640@@YAXPEAVTESForm@@PEAVTESFile@@@Z",
+        "rva": "0x1e6640",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?SwapEndian2a69b0@ImageSpaceModifierData@@QEAAXXZ",
+        "rva": "0x2a69b0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_multAddDefault207b7d8@@3QBMB",
+        "rva": "0x207b7d8",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?SeekNextSubrecord@TESFile@@QEAA_NXZ",
+        "rva": "0x1cdc60",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??1AutoMemContext@@QEAA@XZ",
+        "rva": "0x147420",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

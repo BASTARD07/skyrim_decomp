@@ -1,0 +1,25 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/def80f34ec8024fcf82a6b2a94879e156aefb7718cc663e4a0cc2fbe96dbbfcc.json",
+  "versions": [
+    {
+      "sha256": "def80f34ec8024fcf82a6b2a94879e156aefb7718cc663e4a0cc2fbe96dbbfcc",
+      "base": null,
+      "added": [
+        "?LoadGame@CombatTargetLocationSearch@@UEAAXPEAVBGSLoadGameBuffer@@@Z",
+        "?LoadObject@BGSLoadGameBuffer@@QEAAPEAVCombatObject@@XZ",
+        "?LoadPackedSize@BGSLoadGameBuffer@@QEAAIXZ",
+        "?Allocate@BSTArrayHeapAllocator@@QEAA_NII@Z",
+        "?Reallocate@BSTArrayHeapAllocator@@QEAA_NIIIII@Z",
+        "?LoadDataEndian@BGSLoadGameBuffer@@QEAAXPEAXII@Z",
+        "?LoadFormID@BGSLoadGameBuffer@@QEAA_NAEAI@Z",
+        "?LookupFormByID@@YAPEAVTESForm@@I@Z",
+        "??_R0?AVActor@@@8",
+        "??_R0?AVTESForm@@@8",
+        "__RTDynamicCast",
+        "?g_invalidHandle219e55c@@3IB",
+        "?CreateRefHandle17e4b0@@YA?AVActorHandle@@PEAVActor@@@Z"
+      ]
+    }
+  ]
+}

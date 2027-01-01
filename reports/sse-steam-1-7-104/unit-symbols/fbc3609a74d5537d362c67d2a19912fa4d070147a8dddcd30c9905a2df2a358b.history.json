@@ -1,0 +1,34 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/fbc3609a74d5537d362c67d2a19912fa4d070147a8dddcd30c9905a2df2a358b.json",
+  "versions": [
+    {
+      "sha256": "fbc3609a74d5537d362c67d2a19912fa4d070147a8dddcd30c9905a2df2a358b",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "__std_terminate",
+        "?CheckActivateParentLoop@TESObjectREFR@@QEBA_NXZ",
+        "?g_memoryContext_tls_0x768@@3IA",
+        "?g_memoryManagerState@@3IA",
+        "?g_memoryManager@@3VMemoryManager@@A",
+        "?SetUpOnce@MemoryManager@@QEAAXPEAI@Z",
+        "?GetThreadScrapHeap@@YAPEAVScrapHeap@@PEAVMemoryManager@@I@Z",
+        "??_7?$BSScrapMap@I_N@@6B@",
+        "?Allocate@ScrapHeap@@QEAAPEAX_K0@Z",
+        "memset",
+        "?GetActivateParentList@ExtraDataList@@QEBAPEAV?$BSSimpleList@PEAUREF_ACTIVATE_DATA@@@@XZ",
+        "?GetSmartPointer@?$BSPointerHandleManagerInterface@VTESObjectREFR@@@@SA_NAEAV?$BSPointerHandle@VTESObjectREFR@@@@AEAV?$NiPointer@VTESObjectREFR@@@@@Z",
+        "?Allocate@MemoryManager@@QEAAPEAX_KH_N@Z",
+        "?LookupByID@TESForm@@SAPEAV1@I@Z",
+        "??1?$BSSimpleList@PEBVTESObjectREFR@@@@QEAA@XZ",
+        "??3@YAXPEAX_K@Z",
+        "??1?$BSScrapMap@I_N@@UEAA@XZ",
+        "??1AutoMemContext@@QEAA@XZ",
+        "??1?$BSPointerHandleSmartPointer@V?$BSPointerHandleManagerInterface@VTESObjectREFR@@@@@@QEAA@XZ",
+        "??1?$BSMapBase@I_N@@UEAA@XZ",
+        "??1?$NiPointer@VTESObjectREFR@@@@QEAA@XZ"
+      ]
+    }
+  ]
+}

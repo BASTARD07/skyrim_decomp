@@ -1,0 +1,49 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/8ff233ef1dca95c138c25b4b438a739666ed958da2cf5926b37cb988391150e9.json",
+  "versions": [
+    {
+      "sha256": "8ff233ef1dca95c138c25b4b438a739666ed958da2cf5926b37cb988391150e9",
+      "base": null,
+      "added": [
+        "__real@358637bd",
+        "__real@3f800000",
+        "__xmm@7fffffff7fffffff7fffffff7fffffff",
+        "__real@3c8efa35",
+        "__real@3f000000",
+        "__real@bf800000",
+        "__CxxFrameHandler3",
+        "__std_terminate",
+        "?UpdateSpeed@CombatApproachTargetSpeedController@@UEAAXPEAVCombatPath@@@Z",
+        "?g_clock324430c@@3MA",
+        "?GetSmartPointer@?$BSPointerHandleManagerInterface@VActor@@@@SA_NAEBV?$BSPointerHandle@VActor@@@@AEAV?$NiPointer@VActor@@@@@Z",
+        "?GetSmartPointer@?$HandleManager18ff80@VActor@@@@SA_NAEBV?$BSPointerHandle@VActor@@@@AEAV?$NiPointer@VActor@@@@@Z",
+        "?QMovementControllerNPC@Actor@@QEBAAEBQEAVMovementControllerNPC@@XZ",
+        "?g_movementInterfaceKey3350950@@3UMovementInterfaceKey@@B",
+        "?CalculateDistanceSquared@CombatUtilities@@YAMPEBVTESObjectREFR@@0@Z",
+        "?IsTargetIncapacitated@CombatUtilities@@YA_NPEBVActor@@@Z",
+        "?GetLinearVelocity@Actor@@QEBAXAEAUNiPoint3@@@Z",
+        "?CalculateSpeed@Actor@@QEAAMH@Z",
+        "?g_fCombatApproachTargetSlowdownDistance20a3e90@@3VSetting@@A",
+        "?GetAngleFromMotion86ab30@@YAMPEBVActor@@AEBUNiPoint3@@@Z",
+        "?g_fCombatApproachTargetSlowdownVelocityAngle20a3ed8@@3VSetting@@A",
+        "?Function8f1c10@@YAMMMMMMMM@Z",
+        "?Function11d6a50@ActorState@@QEAAMM@Z",
+        "?SetNormalizedSpeed@CombatPath@@QEAAXM@Z",
+        "?g_bCombatPathSprinting20b9fd8@@3VSetting@@A",
+        "?CalculateActorRange@CombatUtilities@@YAMPEAVActor@@PEAVTESObjectREFR@@@Z",
+        "?Function86a870@@YA_NPEAVActor@@AEBUNiPoint3@@@Z",
+        "?g_fCombatApproachTargetSprintStopMovingRange20a3e78@@3VSetting@@A",
+        "?g_fCombatApproachTargetSprintStopRange20a3e60@@3VSetting@@A",
+        "?g_fCombatApproachTargetSlowdownDecelerationMult20a3ef0@@3VSetting@@A",
+        "?g_fCombatPathingDecelerationMult20a3d58@@3VSetting@@A",
+        "?SetAccelerationDecelerationMult@CombatPath@@QEAAXMM@Z",
+        "?g_fCombatApproachTargetSlowdownUpdateTime20a3ec0@@3VSetting@@A",
+        "?g_fCombatApproachTargetUpdateTime20a3ea8@@3VSetting@@A",
+        "??1?$BSPointerHandleSmartPointer@V?$BSPointerHandleManagerInterface@VActor@@@@@@QEAA@XZ",
+        "??1?$BSPointerHandleSmartPointer@V?$HandleManager18ff80@VActor@@@@@@QEAA@XZ",
+        "??1?$NiPointer@VActor@@@@QEAA@XZ"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,32 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/af5782a8091d879834bcd24dfe87d2f04a77d9f1dc9ccc0b54c67339aeeb5a54.json",
+  "versions": [
+    {
+      "sha256": "af5782a8091d879834bcd24dfe87d2f04a77d9f1dc9ccc0b54c67339aeeb5a54",
+      "base": null,
+      "added": [
+        "__ImageBase",
+        "__CxxFrameHandler3",
+        "__std_terminate",
+        "?Call@MainMenu@@UEAAXAEAVParams@@@Z",
+        "?g_value3258258@@3VGFxValue@@A",
+        "?ObjectRelease@ObjectInterface@GFxValue@@QEAAXPEAV2@PEAX@Z",
+        "?ObjectAddRef@ObjectInterface@GFxValue@@QEAAXPEAV2@PEAX@Z",
+        "?g_value3258270@@3VGFxValue@@A",
+        "?g_name197b6e8@@3QBDB",
+        "?SetMember@ObjectInterface@GFxValue@@QEAA_NPEAXPEBDAEBV2@_N@Z",
+        "?AddRef@GFxMovieView@@QEAAXXZ",
+        "?Function6000e0@@YAXPEBVGFxValue@@VMoviePtr95b130@@@Z",
+        "?g_controlMap31a5690@@3PEAVControlMap@@EA",
+        "?AllowTextInput@ControlMap@@QEAAC_N@Z",
+        "?Function95dfb0@@YAXPEAXPEBD@Z",
+        "?g_inputDeviceManager3204b30@@3PEAVBSInputDeviceManager@@EA",
+        "?GetVirtualKeyboard@BSInputDeviceManager@@QEAAPEAVBSVirtualKeyboardDevice@@XZ",
+        "?Function60f4f0@@YAXXZ",
+        "?Function95ce80@@YAXXZ",
+        "??1GFxValue@@QEAA@XZ"
+      ]
+    }
+  ]
+}

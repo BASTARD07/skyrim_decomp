@@ -1,0 +1,47 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/f880bf2fb4186e7a85dff0a9e0a1b0b5671a9eca1e9ea69e228cb7e586bc7b7d.json",
+  "versions": [
+    {
+      "sha256": "f880bf2fb4186e7a85dff0a9e0a1b0b5671a9eca1e9ea69e228cb7e586bc7b7d",
+      "base": null,
+      "added": [
+        "__xmm@7fffffff7fffffff7fffffff7fffffff",
+        "__CxxFrameHandler3",
+        "__std_terminate",
+        "?FinalizeGeometry@BSTempEffectSimpleDecal@@QEAA_NXZ",
+        "?g_memoryContext_tls_0x768@@3IA",
+        "?Clone@BSGeometry@@QEAAPEAVNiAVObject@@XZ",
+        "?Function4b2320@BSTempEffectSimpleDecal@@QEAAXPEAVBSGeometry@@PEAVBGSTextureSet@@_N@Z",
+        "?g_memoryManagerState@@3IA",
+        "?g_memoryManager@@3VMemoryManager@@A",
+        "?SetUpOnce@MemoryManager@@QEAAXPEAI@Z",
+        "?Allocate@MemoryManager@@QEAAPEAX_KH_N@Z",
+        "??0NiNode@@QEAA@G@Z",
+        "?g_processLists219e570@@3PEAVProcessLists@@EA",
+        "?AddEffect@ProcessLists@@QEAAXPEAVBSTempEffect@@@Z",
+        "?g_fadingDecals31eca78@@3VBSTempEffectNiPtrArray@@A",
+        "??$AddFrom@VBSTempEffectSimpleDecal@@@?$BSTArray@V?$NiPointer@VBSTempEffect@@@@VBSTArrayHeapAllocator@@@@QEAAIPEAVBSTempEffectSimpleDecal@@@Z",
+        "?g_fadingDecalCount31eca70@@3HA",
+        "?g_unk20b2f10@@3HA",
+        "?MoveItems@BSTArrayBase@@QEAAXPEAXIIII@Z",
+        "??_7?$BSTArrayAllocatorFunctor@VBSTArrayHeapAllocator@@@@6B@",
+        "?g_permanentDecals31eca90@@3VBSTempEffectNiPtrArray@@A",
+        "?AddUninitialized@BSTArrayBase@@QEAAIAEBVIAllocatorFunctor@1@II@Z",
+        "?NiRTTI_21a3e10@@3VNiRTTI@@B",
+        "?g_decalManager21a3df8@@3PEAVBGSDecalManager@@EA",
+        "?CreateNodeInstance@BGSDecalManager@@QEAAPEAVBGSDecalNode@@PEAVNiNode@@_N@Z",
+        "?AttachBSFadeNode@@YAXPEAVNiAVObject@@PEAVBSFadeNode@@@Z",
+        "?g_updateTime219e5f0@@3MA",
+        "?Update@NiAVObject@@QEAAXAEAUNiUpdateData@@@Z",
+        "?g_shadowSceneNode20d68b0@@3PEAVShadowSceneNode@@EA",
+        "?AttachObjectToList@ShadowSceneNode@@QEAAXPEAVNiAVObject@@_N@Z",
+        "?AddDecal@BGSDecalNode@@QEAAXPEAVBSTempEffect@@@Z",
+        "?Function4b0dc0@BSTempEffectSimpleDecal@@QEAAXXZ",
+        "??1AutoMemContext@@QEAA@XZ",
+        "??3@YAXPEAX_K@Z",
+        "??1?$BSTArrayAllocatorFunctor@VBSTArrayHeapAllocator@@@@UEAA@XZ"
+      ]
+    }
+  ]
+}

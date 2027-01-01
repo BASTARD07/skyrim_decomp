@@ -1,0 +1,30 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/f1d06d7f2245d5e58924b3c65157fe0e8a221f7e305f7eb30d3fb9d485b0b1a6.json",
+  "versions": [
+    {
+      "sha256": "f1d06d7f2245d5e58924b3c65157fe0e8a221f7e305f7eb30d3fb9d485b0b1a6",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "__std_terminate",
+        "?SetCharge@InventoryEntryData@@QEAAXMPEAVInventoryChanges@@PEAVExtraDataList@@@Z",
+        "??_R0?AVTESEnchantableForm@@@8",
+        "??_R0?AVTESBoundObject@@@8",
+        "__RTDynamicCast",
+        "?GetFormBaseCharge@TESEnchantableForm@@SAGPEAVTESForm@@PEBVExtraDataList@@@Z",
+        "?g_memoryManagerState@@3IA",
+        "?g_memoryManager@@3VMemoryManager@@A",
+        "?SetUpOnce@MemoryManager@@QEAAXPEAI@Z",
+        "?Allocate@MemoryManager@@QEAAPEAX_KH_N@Z",
+        "??0ExtraDataList@@QEAA@XZ",
+        "?SetCharge@ExtraDataList@@QEAAXM@Z",
+        "??2ExtraDataList@@SAPEAX_K@Z",
+        "?RemoveCharge@ExtraDataList@@QEAAXXZ",
+        "??_G?$BSSimpleList@PEAVExtraDataList@@@@QEAAPEAXI@Z",
+        "??1ExtraDataList@@QEAA@XZ",
+        "??3@YAXPEAX_K@Z"
+      ]
+    }
+  ]
+}

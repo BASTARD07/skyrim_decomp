@@ -1,0 +1,43 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/0eae73ae785437f1f9c81246918558b0a5f79339c9e6baa14ba4858f8f514654.json",
+  "versions": [
+    {
+      "sha256": "0eae73ae785437f1f9c81246918558b0a5f79339c9e6baa14ba4858f8f514654",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "__std_terminate",
+        "?CheckAttachCastingArt@ActorMagicCaster@@QEAAXXZ",
+        "?Function150db0@@YA_NPEBVMagicItem@@@Z",
+        "?Function556500@SimpleAnimationGraphManagerHolder@@QEAAXXZ",
+        "?g_ioManager331f570@@3PEAVIOManager@@EA",
+        "?CancelTask@IOManager@@QEAA_NPEAVBGSArtObjectCloneTask@@_N@Z",
+        "?Create@BGSArtObjectCloneTask@@SAXAEAV?$NiPointer@VBGSArtObjectCloneTask@@@@PEAVBGSArtObject@@@Z",
+        "?PollAvailableState@BGSArtObjectCloneTask@@QEAA_NXZ",
+        "?Function5564d0@SimpleAnimationGraphManagerHolder@@QEBA_NXZ",
+        "?GetSingleton@FixedStrings@@SAPEAV1@XZ",
+        "?Copy@BSFixedString@@QEAAXAEBV1@@Z",
+        "?SetName@@YAXPEAVNiAVObject@@AEBVBSFixedString@@@Z",
+        "?CreateBackgroundSimpleManager@SimpleAnimationGraphManagerHolder@@QEAA_NPEBDPEAVNiAVObject@@I@Z",
+        "??1BSFixedString@@QEAA@XZ",
+        "?Function5564e0@SimpleAnimationGraphManagerHolder@@QEBA_NXZ",
+        "?SetAnimationGraphTargets@IAnimationGraphManagerHolder@@QEAA_NPEAVNiAVObject@@@Z",
+        "?SetAttachRoot@RefAttachTechniqueInput@@QEAAXPEAVNiAVObject@@@Z",
+        "?GetbhkWorld@TESObjectCELL@@QEBAPEAVbhkWorld@@XZ",
+        "?GetCollisionFilterInfo@@YAPEAUCollisionFilter@@PEAVActor@@PEAU1@@Z",
+        "?AttachNodes@RefAttachTechniqueInput@@QEAA_NXZ",
+        "?GetCurrentProcessType@Actor@@QEBAHXZ",
+        "?GetAVEffect@MagicItem@@QEBAPEAVEffectSetting@@XZ",
+        "?GenDynamic@TESObjectLIGH@@QEAAPEAVNiLight@@PEAVActor@@PEAVNiNode@@_N22@Z",
+        "?g_shadowSceneNode20d68b0@@3PEAVShadowSceneNode@@EA",
+        "?FindQueuedAddLight@ShadowSceneNode@@QEAAPEAVBSLight@@PEAVNiLight@@@Z",
+        "?RunCollisionCommandE@@YA_NPEAVNiAVObject@@_N11@Z",
+        "?Function5c0cd0@ActorMagicCaster@@QEAAXXZ",
+        "?InterruptCastingAnimation@ActorMagicCaster@@QEAAXXZ",
+        "??1?$NiPointer@VNiNode@@@@QEAA@XZ",
+        "??1?$NiPointer@VNiAVObject@@@@QEAA@XZ"
+      ]
+    }
+  ]
+}

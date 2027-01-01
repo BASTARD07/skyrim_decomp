@@ -1,0 +1,33 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/6d567071b4b2e8e886e7c51590d6812ab3b4edef901b4a9a7a504f9d90f6b02c.json",
+  "versions": [
+    {
+      "sha256": "6d567071b4b2e8e886e7c51590d6812ab3b4edef901b4a9a7a504f9d90f6b02c",
+      "base": null,
+      "added": [
+        "__real@3f800000",
+        "__real@3c6a161e",
+        "__real@bfef5c28f5c28f5c",
+        "__CxxFrameHandler3",
+        "__std_terminate",
+        "?RunLOSPick@Explosion@@QEAA_NVNiPoint3@@PEAVTESObjectREFR@@@Z",
+        "?g_actor31df300@@3PEAVActor@@EA",
+        "?g_player3230778@@3PEAVPlayerCharacter@@EA",
+        "?GetbhkWorld@TESObjectCELL@@QEBAPEAVbhkWorld@@XZ",
+        "?g_collisionFilter21a3e00@@3PEAVbhkCollisionFilter@@EA",
+        "?SetLayerBitfield@bhkCollisionFilter@@QEAAXH_K@Z",
+        "?GetCharController@Actor@@QEBAPEAVbhkCharacterController@@XZ",
+        "?g_fExplosionLOSBufferDistance20a9d20@@3VSetting@@A",
+        "?g_vector19ba670@@3UhkVector4@@B",
+        "??0hkpAllRayHitTempCollector@@QEAA@XZ",
+        "?g_fExplosionLOSBuffer20a9ca8@@3VSetting@@A",
+        "?GetSmartPointer@?$BSPointerHandleManagerInterface@VTESObjectREFR@@@@SA_NAEBV?$BSPointerHandle@VTESObjectREFR@@@@AEAV?$NiPointer@VTESObjectREFR@@@@@Z",
+        "??_7hkpAllRayHitTempCollector@@6B@",
+        "?s_alloc@hkContainerTempAllocator@@2UAllocator@1@A",
+        "??1hkpAllRayHitTempCollector@@UEAA@XZ",
+        "??1?$NiPointer@VTESObjectREFR@@@@QEAA@XZ"
+      ]
+    }
+  ]
+}

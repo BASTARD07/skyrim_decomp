@@ -1,0 +1,42 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/062c05d07d2ac6db06362898d86fea0dcd2c9ca75446bf34d3839dc223d55021.json",
+  "versions": [
+    {
+      "sha256": "062c05d07d2ac6db06362898d86fea0dcd2c9ca75446bf34d3839dc223d55021",
+      "base": null,
+      "added": [
+        "__real@3c23d70a",
+        "__real@42c80000",
+        "__real@3f800000",
+        "__CxxFrameHandler3",
+        "?CheckAddiction@MagicTarget@@QEAA_NPEAVAlchemyItem@@@Z",
+        "_Init_thread_epoch",
+        "?GetUsageMonitorEffect@MagicItem@@QEAAPEAVEffect@@XZ",
+        "??_7IsSpellTargetFunctor@@6B@",
+        "??_7ForEachActiveEffectVisitor@MagicTarget@@6B@",
+        "?GetMagnitude@ActiveEffect@@QEBAMXZ",
+        "?g_fAddictionUsageMonitorThreshold20ab8f8@@3VSetting@@A",
+        "?HandleEntryPoint@@YAXW4ENTRY_POINT@@PEAVActor@@PEAM@Z",
+        "?$TSS0@?1??GetGenerator@BSRandom@@YAAEAVGenerator@2@XZ@4HA",
+        "?generator@?1??GetGenerator@BSRandom@@YAAEAVGenerator@2@XZ@4V32@A",
+        "?GetRandomNumber@Generator@BSRandom@@QEAAII@Z",
+        "?g_actor31df300@@3PEAVActor@@EA",
+        "?Dispel@ActiveEffect@@QEAAX_N@Z",
+        "?CastAddiction@MagicCaster@@QEAAXPEAVMagicItem@@_N@Z",
+        "?LookupByID@@YAPEAVTESForm@@I@Z",
+        "??_R0?AVTESImageSpaceModifier@@@8",
+        "??_R0?AVTESForm@@@8",
+        "__RTDynamicCast",
+        "?Trigger@ImageSpaceModifierInstanceForm@@SAPEAV1@PEAVTESImageSpaceModifier@@MPEAVNiAVObject@@@Z",
+        "_Init_thread_header",
+        "??0Generator@BSRandom@@QEAA@XZ",
+        "??__Fgenerator@?1??GetGenerator@BSRandom@@YAAEAVGenerator@1@XZ@YAXXZ",
+        "atexit",
+        "_Init_thread_footer",
+        "??1IsSpellTargetFunctor@@UEAA@XZ",
+        "_Init_thread_abort"
+      ]
+    }
+  ]
+}

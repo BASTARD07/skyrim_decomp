@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/c7c7012d4ef6f0aabc6e9825a8d97dcb93675e5f9d15af36066744096d7cc9b5.json",
+  "versions": [
+    {
+      "sha256": "c7c7012d4ef6f0aabc6e9825a8d97dcb93675e5f9d15af36066744096d7cc9b5",
+      "base": null,
+      "added": [
+        "?ClearOldestBufferedCell@TES@@QEAA_NXZ",
+        "?g_uInteriorCellBuffer2077748@@3VSetting@@A",
+        "?PromoteBufferedCellsNearQueuedGrid@TES@@QEAAXXZ",
+        "?g_uExteriorCellBuffer2077760@@3VSetting@@A",
+        "?singleton@TESDataHandler@@2PEAV1@EA",
+        "?UnloadCell@TESDataHandler@@QEAAXPEAVTESObjectCELL@@@Z",
+        "?DropHeightDataAndSkyCell@TESWorldSpace@@QEAAXXZ"
+      ]
+    }
+  ]
+}

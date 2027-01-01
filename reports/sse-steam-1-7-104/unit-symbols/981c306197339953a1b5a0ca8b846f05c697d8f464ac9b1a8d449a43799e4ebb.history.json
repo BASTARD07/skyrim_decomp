@@ -1,0 +1,39 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/981c306197339953a1b5a0ca8b846f05c697d8f464ac9b1a8d449a43799e4ebb.json",
+  "versions": [
+    {
+      "sha256": "981c306197339953a1b5a0ca8b846f05c697d8f464ac9b1a8d449a43799e4ebb",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "__std_terminate",
+        "?FillItemList930a00@@YAXPEAUItemList@@PEAVInventoryChanges@@AEBUItemFilter930a00@@@Z",
+        "?CreateRefHandle@TESObjectREFR@@QEAA?AV?$BSPointerHandle@VTESObjectREFR@@@@XZ",
+        "?g_invalidHandle219e55c@@3IB",
+        "?GetSmartPointer@?$HandleManager17ebe0@VTESObjectREFR@@@@SA_NAEBV?$BSPointerHandle@VTESObjectREFR@@@@AEAV?$NiPointer@VTESObjectREFR@@@@@Z",
+        "?Function941130@Actor@@QEAAXPEAVInventoryChanges@@@Z",
+        "?GetInventoryItemAt@InventoryChanges@@QEAAPEAVInventoryEntryData@@H@Z",
+        "?Function940d00@InventoryEntryData@@QEAA_NXZ",
+        "?IsQuestObject@InventoryEntryData@@QEBA_NXZ",
+        "?g_filterList32565b8@@3PEAVBGSListForm@@EA",
+        "?GetKeywordForm@@YAPEAVBGSKeywordForm@@PEAVTESForm@@@Z",
+        "??RFormMatcher942320@@QEAA?AW4ForEachResult@BSContainer@@PEAVTESForm@@@Z",
+        "?g_gifterHandle3256688@@3V?$BSPointerHandle@VActor@@@@A",
+        "?g_playerHandle3230774@@3V?$BSPointerHandle@VActor@@@@B",
+        "?g_showStolenItems32565c0@@3_NA",
+        "?GetOwner@ExtraDataList@@QEAAPEAVTESForm@@XZ",
+        "?GetCount@ExtraDataList@@QEBAFXZ",
+        "?GetCountDelta@InventoryEntryData@@QEBAHXZ",
+        "?SetCountDelta@InventoryEntryData@@QEAAXH@Z",
+        "?IsWorn@InventoryEntryData@@QEBA_NXZ",
+        "?Function904df0@ItemList@@QEAAPEAUItem@1@PEAVInventoryEntryData@@AEBV?$BSPointerHandle@VTESObjectREFR@@@@@Z",
+        "?Function940e50@InventoryEntryData@@QEAAXPEAVGFxValue@@@Z",
+        "??1InventoryEntryData@@QEAA@XZ",
+        "??3@YAXPEAX_K@Z",
+        "??1?$BSPointerHandleSmartPointer@V?$HandleManager17ebe0@VTESObjectREFR@@@@@@QEAA@XZ",
+        "??1?$NiPointer@VTESObjectREFR@@@@QEAA@XZ"
+      ]
+    }
+  ]
+}

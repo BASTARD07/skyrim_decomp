@@ -1,0 +1,25 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/4b3846f157aea1550d03b91a01f7c81428e7c6ddf03d4c66b908c1a38e6e8cfa.json",
+  "versions": [
+    {
+      "sha256": "4b3846f157aea1550d03b91a01f7c81428e7c6ddf03d4c66b908c1a38e6e8cfa",
+      "base": null,
+      "added": [
+        "__real@3f800000",
+        "__CxxFrameHandler3",
+        "__std_terminate",
+        "?ReturnToLastKnownGoodPosition@PlayerCharacter@@QEAAX_N@Z",
+        "?g_invalidHandle219e55c@@3IB",
+        "?GetMount@Actor@@QEAA_NAEAV?$NiPointer@VActor@@@@@Z",
+        "?GetCharController@Actor@@QEBAPEAVbhkCharacterController@@XZ",
+        "?g_dataHandler219ded8@@3PEAVTESDataHandler@@EA",
+        "?CreateCellAt@TESDataHandler@@QEAAPEAVTESObjectCELL@@HHPEAVTESWorldSpace@@_N@Z",
+        "?UpdateCollisionObject@NiAVObject@@QEAAX_N@Z",
+        "?UpdateObjectUpwards@NiAVObject@@QEAAXAEAUNiUpdateData@@@Z",
+        "?IsOnMount@Actor@@QEBA_NXZ",
+        "??1?$NiPointer@VActor@@@@QEAA@XZ"
+      ]
+    }
+  ]
+}
