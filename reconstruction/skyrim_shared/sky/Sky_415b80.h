@@ -14,9 +14,9 @@
 // GetMoonVisibility, GetMoonShadowVisibility: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0)
 // GetSingleton, Mode, kNone, kInterior, kSkyDomeOnly, kFull, kUpdateWind, moonsRoot, auroraRoot, auroraDBHandle, extLightingOverride, currentRoom, previousRoom, lightingTransition, lightingTransitionTimer, currentClimate, currentWeather, lastWeather, defaultWeather, overrideWeather, region, atmosphere, sun, clouds, masser, secunda, precip, skyColor, unk174, windAngle, currentGameHour, lastWeatherUpdate, currentWeatherPct, mode, skySoundList, flash, flashTime, lastMoonPhaseUpdate, flags: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the listing puts flashTime at 1CC and lastMoonPhaseUpdate at 1D0
 // UpdateWeather: CRASHLOGGER_PDB(59818@2026.10.24)
-// HandleClimateChange, UpdateSound, UpdateAurora, UpdateInterior, UpdateWind: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
+// HandleClimateChange, UpdateSound, UpdateAurora: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // Function412df0, Function413a30, Function4182d0, Function40d370, kSkyColor12: GUESS(low); as in the merged units; CrashLogger calls 0x40d370 Moon_UpdatePhase and 0x414780 UpdateClouds
-// Function415b80, a_startTime, a_endTime, a_blendTimes, a_startShare, a_delta, Flag, kUpdateAll, kResetLighting, kUpdateMoonPhase, kKeepLightingTransition, kMoonColor, kPhaseCount, PublishSkyColor, angle, lastUpdateHour, lighting, endShare, defaults, blended, GetVolumetricLighting, a_weather, a_time, unkNN: GUESS(low)
+// Function415b80, a_startTime, a_endTime, a_blendTimes, a_startShare, a_delta, Flag, kUpdateAll, kResetLighting, kUpdateMoonPhase, kKeepLightingTransition, kMoonColor, kPhaseCount, angle, lastUpdateHour, lighting, endShare, defaults, blended, GetVolumetricLighting, a_weather, a_time, unkNN: GUESS(low)
 // TESForm, NiPointer, BSPointerHandle: from the included headers, labelled there
 #pragma once
 
@@ -241,7 +241,7 @@ public:
 
     static Sky* GetSingleton();  // callee at 0x1c7d00
 
-    void Update(float a_delta);  // compared: 0x411ec0
+    void Update(float a_delta);  // callee at 0x411ec0
 
     void HandleClimateChange();  // callee at 0x414fe0
     void UpdateWeather();        // callee at 0x412810
@@ -255,12 +255,6 @@ public:
     // Blends the volumetric lighting of both weathers between two times of day.
     void Function415b80(std::uint32_t a_startTime, std::uint32_t a_endTime, bool a_blendTimes, float a_startShare);  // compared: 0x415b80
 
-    // Makes a darker copy of one of the colours of the sky known to the rest of the game; defined in Sky_411ec0.h.
-    void PublishSkyColor();
-    // Updates the parts of the sky that can be seen from inside; defined in Sky_411ec0.h.
-    void UpdateInterior(float a_delta);
-    // Takes the speed of the wind from the weather, and now and then a new direction; defined in Sky_411ec0.h.
-    void UpdateWind();
 
     NiPointer<NiNode>         root;                     // 008
     NiPointer<NiNode>         moonsRoot;                // 010

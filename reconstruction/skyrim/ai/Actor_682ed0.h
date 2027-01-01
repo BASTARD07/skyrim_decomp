@@ -1,14 +1,14 @@
 // Source exposure: mixed (the pinned image listing; a public Fallout 4 sibling body and names; community declarations; CrashLogger PDB names; merged units of this project).
 // Code origin: adapted from the cited sibling body, corrected to the pinned image listing; the class shapes follow the merged skyrim/ai/Actor_681de0.h and skyrim/ai/Actor_683c70.h
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// Adapted bodies: Actor::AttackAlarm, from momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140d80000_3_f4.cpp:550 (CC0-1.0); ResponderArray682ed0::~ResponderArray682ed0 and the constructor of the visitor, from the merged skyrim/ai/Actor_683c70.h; BGSStoryEventManager::AddEvent, from the merged skyrim/ai/Actor_6a9e50.h; the origin check reports BGSStoryEventManager::AddEvent (include/RE/B/BGSStoryEventManager.h:26) as similar to CharmedBaryon/CommonLibSSE-NG@b93280e (MIT), that file was not opened while drafting
+// Adapted bodies: Actor::AttackAlarm, from momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140d80000_3_f4.cpp:550 (CC0-1.0); ResponderArray682ed0::~ResponderArray682ed0 and ::Clear, from the merged bscore/BSTArray_3c39c0.h; the constructor of the visitor, from the merged skyrim/ai/Actor_683c70.h; BGSStoryEventManager::AddEvent, from the merged skyrim/ai/Actor_6a9e50.h; the origin check reports BGSStoryEventManager::AddEvent (include/RE/B/BGSStoryEventManager.h:26) as similar to CharmedBaryon/CommonLibSSE-NG@b93280e (MIT), that file was not opened while drafting
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140d80000_3_f4.cpp:550
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140da0000_3_o2_mbstarray.cpp:143 resembles Actor::GetActorBase (not opened; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_004e0000_o2.cpp:49422 resembles TestBit (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_140d7b020.cpp:972 resembles TestBit (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Actor::AttackAlarm: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); the third parameter is not in the sibling, its role is inferred from the caller at 0x687f70
 // Actor::GetShouldAttackActor, ActorProcess::SetEndAlarm, TESFaction::SetUpResistArrestTimeStamp: GUESS(low); as named in the merged units skyrim_shared/actors/Actor_68c9d0.h, skyrim_shared/actors/Actor_6c93b0.h and skyrim_shared/actors/PlayerCharacter_75a890.h
-// a_minor, a_aggression, victimFaction, crime, guardSaw, alarm, guardAnswers: GUESS(low); most of them say what the matching variable of the sibling body holds
+// a_minor, a_aggression, victimFaction, crime, alarm, guardAnswers: GUESS(low); most of them say what the matching variable of the sibling body holds
 // CRIME_TYPE, CRIME_TYPE::kAttack, DETECTION_PRIORITY, DETECTION_PRIORITY::kNormal, TESObjectREFR, TESObjectREFR::extraList, TESObjectREFR::GetCurrentLocation, TESObjectREFR::IsDead, a_notEssential, Actor, Actor::boolBits, Actor::currentProcess, Actor::IsGuard: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); only what the compared code uses is declared
 // TESNPC, PlayerCharacter, TESFaction, BGSLocation, BSTEventSource, BSTEventSource::SendEvent, a_event: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views
 // BGSStoryEventManager, BGSStoryEventManager::GetSingleton, BGSStoryEventManager::AddEvent, BGSStoryEventManager::AddEvent_Impl, a_index: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
@@ -22,6 +22,7 @@
 // Event_6bf270: GUESS(low) STANDIN; as in the merged unit leaves/EventSourceSend_01.h, the sibling body sends an assault event here
 // AssaultStoryEvent52fd80, AssaultStoryEvent52fd80::AssaultStoryEvent52fd80, uiIndex, attacker, location, reported: GUESS(low) STANDIN; the constructor has the merged body 0x52fd80 in leaves/BSPointerHandleCtor_01.cpp
 // TestBit, TESFaction::crimeValues, PlayerCharacter::assaultCount, PlayerCharacter::lastCrime, Crime::refCount, Crime::type, Crime::GetVictim, Crime::GetCriminal: GUESS(low); named after their use
+// Clear, a_freeMemory: GUESS(low); as in the merged bscore/BSTArray_3c39c0.h
 // ScrapStorage682ed0, ScrapStorage682ed0::Deallocate, ScrapStorage682ed0::QBuffer, pHeap, pBuffer, iAllocSize, ResponderArray682ed0: STANDIN GUESS(low); the scrap heap array of BSTArray_ce0a20.h with its release visible
 // g_player3230778, g_processLists219e570, g_calendar21a05d0: GUESS(low); the first is a counted pointer, as in the merged unit skyrim_shared/saveload/BGSSaveLoadManager_623310.h
 // a_attacker, a_target, a_priority, a_crime: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
@@ -448,10 +449,16 @@ public:
 class ResponderArray682ed0 : public BSTArray<ActorHandle, ScrapStorage682ed0>
 {
 public:
-    ~ResponderArray682ed0()
+    ~ResponderArray682ed0() { Clear(true); }
+
+    // Destroys the elements and empties the array; the storage goes back only when asked for.
+    void Clear(bool a_freeMemory)
     {
         if (QItems()) {
-            Deallocate();
+            DestructItems(0, QSize());
+            if (a_freeMemory) {
+                Deallocate();
+            }
             iSize = 0;
         }
     }

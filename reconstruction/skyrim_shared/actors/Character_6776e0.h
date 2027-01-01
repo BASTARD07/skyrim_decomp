@@ -4,8 +4,9 @@
 // Adapted bodies: Character::ForceUpdateCCPitchAndRollUsingNavmesh, bhkCharacterController::HasFlag and ClampAngle, after the cited sibling body; RotateByInverse and LaneOf, after the merged bshavok/FreeFunction_104f570.h, whose header cannot stand beside Pathing.h
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140d70000_7_f2_mhkmasktocmpfdat142d3f0a0.cpp:84
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140fe0000_1_f4.cpp:157 resembles bhkCharacterController::HasFlag (not opened while drafting; nothing was adapted from it; CC0-1.0)
-// Actor, AIProcess, AIProcess::GetCharController: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); partial views
-// bhkCharacterController, bhkCharacterController::GetTransformImpl, bhkCharacterController::supportNorm, bhkCharacterController::flags, bhkCharacterController::calculatePitchTimer, bhkCharacterController::pitchAngle, bhkCharacterController::rollAngle, Character, Actor::currentProcess: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// Actor, AIProcess, AIProcess::GetCharController: STANDIN SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); partial views
+// bhkCharacterController: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial view
+// bhkCharacterController::GetTransformImpl, bhkCharacterController::supportNorm, bhkCharacterController::flags, bhkCharacterController::calculatePitchTimer, bhkCharacterController::pitchAngle, bhkCharacterController::rollAngle, Character, Actor::currentProcess: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // kNoSim, kCanPitch, kCanRoll: GUESS(low); the community header has the flags as masks in CHARACTER_FLAGS
 // bhkCharacterController::HasFlag, bhkCharacterController::ApplyRotation, ClampAngle, maxTilt, wasSet: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // hkVector4, hkTransform, Pathing, BSPathingLocation, NiPoint3: from bshavok/hkpCdBody_b3fce0.h and skyrim_shared/pathfinding/Pathing.h, labelled there
@@ -15,7 +16,7 @@
 // TESObjectREFR, OBJ_REFR::angle: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views
 // BSAnimationGraphEvent, BSTransformDeltaEvent, TESBoundObject, bhkCharacterMoveFinishEvent, data, objectReference: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // ActorState, ActorValueOwner, BSHandleRefObject, BSTEventSink, IAnimationGraphManagerHolder, IPostAnimationChannelUpdateFunctor, MagicTarget, TESForm: from the included headers, labelled there
-// _mm_store_ss: OBSERVED; compiler intrinsics
+// _mm_store_ss, _mm_unpacklo_ps, _mm_unpackhi_ps, _mm_shuffle_ps, _mm_movelh_ps, _mm_movehl_ps, _mm_mul_ps, _mm_add_ps: OBSERVED; compiler intrinsics
 #pragma once
 
 #include <cstddef>
@@ -55,7 +56,7 @@ public:
 
     void ApplyRotation(const hkVector4& a_rotation);  // callee at 0x1066290
 
-    std::uint8_t  unk010[0x100];        // 010
+    std::uint8_t  unk010[0x100];        // 010; the class is aligned to 16 bytes, so its members start here
     hkVector4     supportNorm;          // 110
     std::uint8_t  unk120[0xF8];         // 120
     std::uint32_t flags;                // 218

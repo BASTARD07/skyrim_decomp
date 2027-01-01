@@ -8,9 +8,10 @@
 // SelectFirstResponse, GetSelectedDialogue, FindLastSelectedDialogueIndex, a_skipSubtype: GUESS(low); as in merged units, but GetSelectedDialogue
 // size, policy, DestroyItems_905220, a_items, a_count, a_item, a_value, FxResponseArgsList::Add, FxResponseArgsList::GetValues, a_params, args: GUESS(low); as in merged units
 // IMenu, uiMovie, GFxValue, FxResponseArgsBase, FxResponseArgs, Function117a9d0, g_globalHeap, BSString, BSTArray, BSTArrayIterator, BSTEventSink, BSCriticalSection, SettingT: from the included headers, labelled there
+// GArray::GetSize: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // operator==: GUESS(low); as in the merged bscore/BSTArray_12b8aa0.h
 // AddText: GUESS(low); as in the merged skyrim/interface/FreeFunction_5b3840.h
-// kNullValue, response, Function92b0d0, a_flag, GetLength, a_texts, a_text, a_left, a_right, MenuTopicManager::unk10, unk68, Dialogue::unk38, every global named after its address: GUESS(low)
+// FxResponseArgsList::GetCount, kNullValue, response, Function92b0d0, a_flag, GetLength, a_texts, a_text, a_left, a_right, MenuTopicManager::unk10, unk68, Dialogue::unk38, every global named after its address: GUESS(low)
 // Adapted bodies: none
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1400c0000_4_o2.cpp:968 resembles operator== (found by the origin check, not opened; nothing was adapted from it; CC0-1.0)
 #pragma once
@@ -51,6 +52,9 @@ public:
         g_globalHeap->Free(data);
     }
 
+    // How many elements there are.
+    std::uint64_t GetSize() const { return size; }
+
     void PushBack(const T& a_item);  // callee at 0x905790, for script values; guess: appends a copy
 
     T*            data;    // 00
@@ -76,6 +80,9 @@ public:
     }
 
     std::uint32_t GetValues(GFxValue** a_params) override;  // 01
+
+    // How many values the list holds.
+    std::uint32_t GetCount() const { return static_cast<std::uint32_t>(args.GetSize()); }
 
     // Appends a value.
     void Add(const GFxValue& a_value) { args.PushBack(a_value); }

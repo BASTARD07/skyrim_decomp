@@ -8,6 +8,7 @@
 #include "MenuTopicManager_5ef4c0.h"
 
 // Starts a talk with a line of the speaker, or with the topics when there is none; false when there is nothing to say.
+// NOTE: a_forceGreet is not used.
 bool MenuTopicManager::BeginDialogueWithPlayer(TESObjectREFR* a_speaker, bool a_forceGreet, TESTopicInfo* a_greetingInfo, bool a_skipSpeakGreeting)
 {
     BSAutoLock<BSCriticalSection> guard(criticalSection);

@@ -1,11 +1,12 @@
-// Source exposure: mixed (sibling symbol map; CrashLogger PDB names; the executable's run-time type information; the public Fallout 4 sibling decompilation; community declarations; merged units; the pinned image listing).
+// Source exposure: mixed (sibling symbol map; CrashLogger PDB names; the executable's run-time type information; the public Fallout sibling decompilations; community declarations; merged units; the pinned image listing).
 // Code origin: declarations as labelled below; the lock guard is that of the merged skyrim_shared/world/LoadedAreaBound_401b10.h.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// Projectile, TESObjectREFR, BGSProjectile, TESObjectCELL, bhkWorld, bhkWorldObject, hkpWorldObject, hkpWorld, hkpBroadPhase: STANDIN EXE_RTTI; partial views
+// Projectile, TESObjectREFR, BGSProjectile, TESObjectCELL, bhkWorld, bhkWorldObject, hkpWorldObject, hkpPhantom, hkpWorld, hkpBroadPhase: STANDIN EXE_RTTI; partial views
 // ahkpWorld, ahkpWorld::userData: CRASHLOGGER_PDB(59818@2026.10.24); as in the merged bshavok/bhkWorld_104fca0.h
 // LockForRead, UnlockForRead, LockForWrite, UnlockForWrite: SYMBOLS(tesv-2013-map); as in the merged bshavok/bhkWorld_104fca0.h
 // TestProjectileInTriggerZone, GetProjectileBase: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140fd0000_5_f4.cpp:442 (Projectile::GetProjectileBase)
+// hkpGetPhantom: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0); its body after f3_decomp@f5bac1b5 src/f3staging/f3blk_00920000_o2.cpp:13701 (CC0-1.0)
 // QLength, arString: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); as in the merged bsmain/BSModelDB_fc86e0.h
 // OBJ_REFR, objectReference, angle, location, data, parentCell, loadedData, extraList, refScale, modelState, preDestroyed, LOADED_REF_DATA, GetbhkWorld, muzzleFlashModel, BGSProjectileData, flags, COL_LAYER, kTrigger, kProjectileZone, kGasTrap: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // hkpWorldObject::world, GetWorld1, GetWorld2, referencedObject, hkVector4, hkAabb, hkpBroadPhaseHandlePair, hkpTypedBroadPhaseHandle, ownerOffset, objectQualityType, collisionFilterInfo, hkpCollidable, shape, shapeKey, motion, forceCollideOntoPpu, GetOwner, broadPhaseHandle, collidable, userData, broadPhase, QuerySingleAabb: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
@@ -16,7 +17,7 @@
 // Resembles powerof3/CommonLibSSE src/RE/C/CFilter.cpp (CFilter::GetCollisionLayer), found by the origin check; that body was not opened
 // CFilter, filter: CRASHLOGGER_PDB(59818@2026.10.24) STANDIN; as in the merged bshavok/bhkRigidBody.h
 // GetHavokBody, GetCollidable, GetCollisionFilter, WorldLock, WorldLockMode, kRead, kWrite, kReleased, mode, a_world, a_mode, owner: GUESS(low); as in the merged bshavok/bhkRigidBody.h
-// GetBroadPhase, physicsWorld, body, ToHavok, kHavokScale, a_point, a_out, a_box, a_pairs, HasMuzzleFlash, IsTriggerLayer, a_layer, isTrigger, GetCollisionLayer, kPhantom, g_extent20ced78, unk*, Slot*: GUESS(low)
+// GetBroadPhase, physicsWorld, body, a_collidable, ToHavok, kHavokScale, a_point, a_out, a_box, a_pairs, HasMuzzleFlash, IsTriggerLayer, a_layer, isTrigger, GetCollisionLayer, kPhantom, g_extent20ced78, unk*, Slot*: GUESS(low)
 // TESForm, TESFullName, TESModel, TESBoundObject, BGSPreloadable, BGSDestructibleObjectForm, BSFixedString, BSHandleRefObject, BSTEventSink, IAnimationGraphManagerHolder, ExtraDataList, NiObject, NiPoint3, hkReferencedObject, hkContainerHeapAllocator, getAllocator: from the included headers, labelled there
 #pragma once
 
@@ -175,6 +176,20 @@ public:
     hkpCollidable   collidable;  // 20
 };
 static_assert(offsetof(hkpWorldObject, collidable) == 0x20, "hkpWorldObject::collidable offset");
+
+// A body that only notices what touches it. Partial view: its own members are left out.
+class hkpPhantom : public hkpWorldObject
+{
+};
+
+// The phantom a collidable belongs to, or null when it is part of something else.
+inline hkpPhantom* hkpGetPhantom(hkpCollidable* a_collidable)
+{
+    if (a_collidable->broadPhaseHandle.type == kPhantom) {
+        return static_cast<hkpPhantom*>(a_collidable->GetOwner());
+    }
+    return nullptr;
+}
 
 // The engine's side of a body.
 class bhkWorldObject : public NiObject

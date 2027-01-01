@@ -2,7 +2,7 @@
 // Code origin: declarations as labelled below.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // SPDX-License-Identifier: GPL-3.0-or-later (powerof3/CommonLibSSE declarations; full text: licenses/CommonLibSSE-GPL-3.0.txt)
-// Adapted bodies: TESHitEvent's constructor and ScriptEventSourceHolder::SendHitEvent from the merged skyrim_shared/actors/Actor_6cd850.h; ImpactSoundData's and HazardSpawnData's constructors and Projectile::GetImpactDataSet from momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140fd0000_5_f2.cpp, BGSImpactData::CalculateOrientationVector from its src/f4staging/f4blk_1404a0000_c_o2.cpp (CC0-1.0)
+// Adapted bodies: the handle classes from the merged BSPointerHandle_5e4540.h and BSPointerHandle_194880.h; TESHitEvent's constructor and ScriptEventSourceHolder::SendHitEvent from the merged skyrim_shared/actors/Actor_6cd850.h; ImpactSoundData's and HazardSpawnData's constructors and Projectile::GetImpactDataSet from momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140fd0000_5_f2.cpp, BGSImpactData::CalculateOrientationVector from its src/f4staging/f4blk_1404a0000_c_o2.cpp (CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140fd0000_5_f2.cpp:327 (ImpactSoundData), :348 (HazardSpawnData), :449 (Projectile::GetImpactDataSet), read before drafting; CC0-1.0
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1404a0000_c_o2.cpp:209 (BGSImpactData::CalculateOrientationVector), read before drafting; CC0-1.0
 // Similar short helper: powerof3/CommonLibSSE@654e55f src/RE/N/NiPoint3.cpp:147 resembles operator- (found by the origin check after drafting; not opened; nothing was adapted from it; GPL-3.0)
@@ -15,7 +15,15 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1408c0000_b_f2_mnipoint3.cpp:21 resembles Dot (found by the origin check after drafting; not opened; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1401f0000_b_f4.cpp:275 resembles TESObjectREFR::AsActor (found by the origin check after drafting; not opened; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140fb0000_9_o2.cpp:1782 resembles Projectile::IsFlagSet (found by the origin check after drafting; not opened; nothing was adapted from it; CC0-1.0)
-// RULE-EXCEPTION: R1, partial views of BGSImpactData, BGSImpactManager, HazardSpawnData and TESHitEvent; the merged headers that have them bring other classes for the same names.
+// RULE-EXCEPTION: R1, partial views of BGSImpactData, BGSImpactManager, HazardSpawnData and TESHitEvent, and the handle classes of BSPointerHandle_5e4540.h; the merged headers that have them bring other classes for the same names.
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_140343840.cpp:19 resembles BSHandleRefObject::DecRefCount (found by the origin check; nothing was adapted from it; CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_1406f7dc0.cpp:75 resembles BSPointerHandleManagerInterface::GetSmartPointer (found by the origin check; nothing was adapted from it; CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_1401c0040.cpp:458 resembles BSPointerHandleSmartPointer::BSPointerHandleSmartPointer (found by the origin check; nothing was adapted from it; CC0-1.0)
+// BSUntypedPointerHandle, BSUntypedPointerHandle::hNull: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); as in the merged skyrim_shared/refs/BSPointerHandle_5e4540.h
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_1401ef4e0.cpp:70 (BSUntypedPointerHandle)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_140118c50.cpp:233 (BSPointerHandle from an untyped handle)
+// BSHandleRefObject, BSPointerHandle, BSPointerHandleManagerInterface, value_type, GetSmartPointer, kRefCountMask, a_handle, a_rhs: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views
+// BSUntypedPointerHandle::handle, HandleEntry, HandleEntry::*, g_handleTable21a4280, kIndexMask, kAgeMask, kInUseBit, kIndexShift, BSPointerHandleLookup, Lookup, BSPointerHandleSmartPointer, Manager, index, age, entry, a_out: GUESS(low); as in the merged BSPointerHandle_194880.h
 // Projectile, TESObjectREFR, Actor, AIProcess, BGSImpactData, BGSImpactDataSet, BGSImpactManager, BGSMaterialType, MagicItem, EffectSetting, TESObjectWEAP, NiCamera, ActorCause, Hazard, Main, BSTempEffectParticle: STANDIN EXE_RTTI; partial views
 // CalculateOrientationVector, aeOrientation, arProjectileMovement, arSurfaceNormal, arOrientationVec, SpawnCollisionEffects, apCollidee, arContactPoint, arContactNormal, aeMaterial, abRotateToProjectileDirection, ApplyDecals, abPermanent, apImpactData, apDecalGroup, abForceAdd, GetImpactDataSet, ImpactSoundDebugData, ORIENT_SURFACE_NORMAL, ORIENT_PROJ_VECTOR, ORIENT_PROJ_REFLECT: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // IMPACT_DATA_DATA, ORIENTATION, effectDuration, orient, decalTextureSet, decalTextureSet2, sound1, sound2, hazard, GetModel, GetCastingType, GetActorCause, WorldRootCamera, kConcentration, impactDataSet, currentProcess, velocity, linearVelocity, shooter, desiredTarget, explosion, spell, avEffect, power, weaponSource, ammoSource, flags, kIsDual, parentCell, loadedData, extraList, refScale, modelState, preDestroyed, formType, formID, objectReference: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
@@ -25,7 +33,7 @@
 // lowPriority, pool: COMMUNITY(powerof3/CommonLibSSE@654e55f, GPL-3.0); names only, through the merged skyrim_shared/forms/BGSImpactManager_642610.h
 // HazardSpawnData, cell, location, impactNormal, forwardVector, actorCause, radius, magnitude, persistent, ignoreRadiusCheck, Spawn: as in the merged skyrim_shared/refs/Hazard_7edab0.h, labelled there
 // Function31def0, GetImpactData, Function14b780, UnitizeVector2b6540, GetMatrixAlongfddf10, SpawnTurned4ae870, SpawnParticle_4aeaf0, SetFromSpell7ecf20, powerAttack, sneakAttack, bashAttack, hitBlocked, GetScriptEventSourceHolder, hitSource, SendEvent6d1330, SendHitEvent, event: GUESS(low); names of the merged units
-// g_invalidHandle219e55c, g_playerHandle3230774, GuardGlobal_323042c, g_secondsSinceLastFrame3275608, g_impactManager31dfd70, g_zeroPoint331c458: GUESS(low); names of the merged units
+// g_playerHandle3230774, GuardGlobal_323042c, g_secondsSinceLastFrame3275608, g_impactManager31dfd70, g_zeroPoint331c458: GUESS(low); names of the merged units
 // g_fGunParticleCameraDistance20a5fe8, g_fHitEffectThresholdSevere20b6a28, g_fHitEffectThresholdMod20b6a40: GUESS(low); after the setting names stored in the executable
 // lifetime, hostile, back, normal, GetShooter, IsFlagSet, SetFlag, Flag, kEffectsSpawned, AsActor, Dot, Length, operator-, operator*, unk*, Slot*, every other parameter and local: GUESS(low)
 // BSTransformDeltaEvent, bhkCharacterMoveFinishEvent: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
@@ -36,6 +44,7 @@
 #include <cmath>
 #include <cstddef>
 #include <cstdint>
+#include <intrin.h>
 
 #include "../../bscore/BSFixedString.h"
 #include "../../bscore/BSTEventSource_2e1810.h"
@@ -43,10 +52,10 @@
 #include "../../bsmain/Setting_116fda0.h"
 #include "../../gamebryo/nianimation/IAnimationGraphManagerHolder_194880.h"
 #include "../../gamebryo/nimain/NiAVObject_150ed00.h"
+#include "../../gamebryo/nimain/NiPointer_194880.h"
 #include "../actors/ActorState_73c5c0.h"
 #include "../extradata/ExtraDataList_2ff700.h"
 #include "../forms/TESBoundObject_262530.h"
-#include "BSPointerHandle_194880.h"
 #include "OBJ_REFR_2e1810.h"
 
 class AIProcess;
@@ -66,6 +75,108 @@ struct BGSCombatImpactEvent;
 struct BGSFootstepEvent;
 struct ImpactData;
 struct LOADED_REF_DATA;
+
+// The part of a reference that counts its holders. The low bits of the count word are the count, the others belong to its handle.
+class BSHandleRefObject : public NiRefObject
+{
+public:
+    static constexpr std::uint32_t kRefCountMask = 0x3FF;
+
+    // Takes one holder away; the last one deletes the object.
+    void DecRefCount()
+    {
+        // the count is shared across threads
+        if ((_InterlockedDecrement(reinterpret_cast<long*>(&_refCount)) & kRefCountMask) == 0) {
+            DeleteThis();
+        }
+    }
+};
+static_assert(sizeof(BSHandleRefObject) == 0x10, "BSHandleRefObject size");
+
+// The number in a handle, whatever kind of object it names.
+class BSUntypedPointerHandle
+{
+public:
+    static const BSUntypedPointerHandle hNull;  // rva: 0x219e55c; the handle that names nothing
+
+    std::uint32_t handle;  // 00
+};
+
+// The number that stands for a counted object.
+template <class T>
+class BSPointerHandle : public BSUntypedPointerHandle
+{
+public:
+    // Names nothing.
+    BSPointerHandle() : BSUntypedPointerHandle(hNull) {}
+    // Names what the untyped handle names.
+    BSPointerHandle(const BSUntypedPointerHandle& a_rhs) : BSUntypedPointerHandle(a_rhs) {}
+};
+
+struct HandleEntry
+{
+    std::uint32_t      flags;  // 00
+    std::uint32_t      unk04;  // 04
+    BSHandleRefObject* ptr;    // 08
+};
+static_assert(sizeof(HandleEntry) == 0x10, "HandleEntry size");
+
+extern HandleEntry g_handleTable21a4280[];  // data at 0x21a4280
+
+// Points the output at the object a handle names, or at nothing when the handle is empty or stale.
+// Not compared: the body follows that of the merged header.
+class BSPointerHandleLookup
+{
+public:
+    template <class T>
+    static bool Lookup(const BSPointerHandle<T>& a_handle, NiPointer<T>& a_out)
+    {
+        constexpr std::uint32_t kIndexMask = 0xFFFFF;
+        constexpr std::uint32_t kAgeMask = 0x3F00000;
+        constexpr std::uint32_t kInUseBit = 1 << 26;
+        constexpr std::uint32_t kIndexShift = 11;
+
+        const std::uint32_t handle = a_handle.handle;
+        if (handle) {
+            const std::uint32_t index = handle & kIndexMask;
+            const std::uint32_t age = handle & kAgeMask;
+            const HandleEntry&  entry = g_handleTable21a4280[index];
+            a_out = static_cast<T*>(entry.ptr);
+            if ((entry.flags & kInUseBit) == 0 || (entry.flags & kAgeMask) != age ||
+                (a_out->_refCount >> kIndexShift) != index) {
+                a_out = nullptr;
+            }
+        } else {
+            a_out = nullptr;
+        }
+        return static_cast<bool>(a_out);
+    }
+};
+
+// Finds the object a handle names.
+template <class T>
+class BSPointerHandleManagerInterface
+{
+public:
+    using value_type = T;
+
+    // noinline: own body at 0x17ed00 (TESObjectREFR) and 0x2676c0 (Actor); the compared function calls it there; as in the merged BSPointerHandle_194880.h
+    __declspec(noinline) static bool GetSmartPointer(const BSPointerHandle<T>& a_handle, NiPointer<T>& a_out)
+    {
+        return BSPointerHandleLookup::Lookup(a_handle, a_out);
+    }
+};
+
+// Holds the object a handle names for as long as it lives.
+template <class Manager>
+class BSPointerHandleSmartPointer : public NiPointer<typename Manager::value_type>
+{
+public:
+    explicit BSPointerHandleSmartPointer(const BSPointerHandle<typename Manager::value_type>& a_handle)
+    {
+        Manager::GetSmartPointer(a_handle, *this);
+    }
+};
 
 using ActorHandle = BSPointerHandle<Actor>;
 using ObjectRefHandle = BSPointerHandle<TESObjectREFR>;
@@ -203,13 +314,12 @@ public:
 };
 static_assert(offsetof(TESObjectWEAP, impactDataSet) == 0x1F8, "TESObjectWEAP::impactDataSet offset");
 
-extern const std::uint32_t g_invalidHandle219e55c;  // data at 0x219e55c
 
 // Who is to blame for what happens. Partial view.
 class ActorCause
 {
 public:
-    std::uint32_t actor;  // 00, a handle
+    ActorHandle actor;  // 00
 };
 
 // An object placed in the world.

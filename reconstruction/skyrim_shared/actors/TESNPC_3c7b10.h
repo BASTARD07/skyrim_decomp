@@ -23,7 +23,7 @@
 // The parameter of SetAttackData has the type of the member it replaces; the merged BGSAttackDataForm_1d1d50.cpp calls that type AttackData
 // BGSAttackDataForm::SetAttackData, TESNPC::Function3c5850, TESNPC::Function3c8e10, TESNPC::Function3c14a0, TESActorBase::Function3b06b0, ResetFlag, kResetHead, kResetAll: GUESS(low); as in merged TESNPC_3c8410.h
 // kNPCSkillsBit, kClassBit, kFaceBit, kDefaultOutfitBit, kSleepOutfitBit, kGenderBit, kRaceBit, kOverlayHeadPartListBit, kOverrideHeadPartListBit: GUESS(low); named as the masks of TESNPC::ChangeFlags and of the race flags in the community headers, here as bit numbers
-// RedOf, GreenOf, BlueOf, kResetBit, ChangeBit, RaceBit, raceFlags, TESNPC::Color, SavedSkills, HeadPartArray, kNumMorphs, kNumParts, kDefaultMorph, kDefaultPart, g_defaultFaceData209c9d0, every other unk field, parameter and local: GUESS(low)
+// RedOf, GreenOf, BlueOf, kResetBit, ChangeBit, RaceBit, raceFlags, TESNPC::Color, SavedSkills, HeadPartArray, kNumMorphs, kNumParts, kDefaultMorph, g_defaultFaceData209c9d0, every other unk field, parameter and local: GUESS(low)
 #pragma once
 
 #include <cfloat>
@@ -343,7 +343,6 @@ public:
         static constexpr std::uint32_t kNumMorphs = 19;
         static constexpr std::uint32_t kNumParts = 4;
         static constexpr float         kDefaultMorph = FLT_MAX;
-        static constexpr std::int32_t  kDefaultPart = -1;
 
         // Every value starts as "take the default".
         FaceData()
@@ -351,7 +350,7 @@ public:
             for (std::uint32_t i = 0; i < kNumMorphs; ++i) {
                 morphs[i] = kDefaultMorph;
             }
-            std::memset(parts, 0xFF, sizeof(parts));
+            std::memset(parts, 0xFF, sizeof(parts));  // -1 for each part
         }
 
         // Takes its storage from the engine's allocator.

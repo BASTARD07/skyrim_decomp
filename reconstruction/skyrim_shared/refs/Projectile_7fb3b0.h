@@ -174,7 +174,7 @@ public:
     InventoryEntryData();   // callee at 0x227ed0
     ~InventoryEntryData();  // callee at 0x228110
 
-    // Entries come from the game heap.
+    // Entries come from the game heap; the global operator delete gives them back.
     static void* operator new(std::size_t a_size) { return MemoryManager::Instance().Allocate(a_size, 0, false); }
 
     void LoadGame(BGSLoadGameBuffer* a_buffer, TESObjectREFR* a_owner);  // callee at 0x22a610

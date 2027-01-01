@@ -16,8 +16,8 @@ namespace
     constexpr std::int32_t kNoException = -1;
 }
 
-// Lets somebody use the reference: refuses when it is not to be used, tells the scripts, and unless they have to
-// ask for it has the base object do what it does. Returns whether anything came of it.
+// Lets somebody use the reference, unless it is not to be used, and tells the scripts.
+// The base object then does what it does, except when that is left to a script. Returns whether anything came of it.
 bool TESObjectREFR::Activate(TESObjectREFR* a_activator, std::uint8_t a_unk1, TESBoundObject* a_object, std::int32_t a_count, bool a_defaultProcessingOnly)
 {
     BSSpinLockGuard guard(g_activateLock31df340);

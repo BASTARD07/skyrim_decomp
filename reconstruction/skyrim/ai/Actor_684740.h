@@ -2,7 +2,7 @@
 // Code origin: adapted from the Fallout 4 decompilation, with this game's layout and callees read from the pinned image listing
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_140d852d0.cpp:590
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140d70000_2_o2.cpp:1010
-// Adapted bodies: SetLockHandlingType, SetAllowIncompletePath, SetFlag, ClearFlag and Actor::WarpFollowers from f4g_140d852d0.cpp, Actor::IsWaiting from f4blk_140d70000_2_o2.cpp (CC0-1.0); Actor::GetRadius after the merged skyrim_shared/actors/Actor_674b70.cpp, SetLocation after the merged skyrim_shared/pathfinding/BSPathingLocation.h, BSPathfindingTemporary after the merged skyrim/ai/AIProcess_7197d0.h
+// Adapted bodies: CachedValues::IsDirty, SetLockHandlingType, SetAllowIncompletePath, SetFlag, ClearFlag and Actor::WarpFollowers from f4g_140d852d0.cpp, Actor::IsWaiting from f4blk_140d70000_2_o2.cpp (CC0-1.0); Actor::GetRadius after the merged skyrim_shared/actors/Actor_674b70.cpp, SetLocation after the merged skyrim_shared/pathfinding/BSPathingLocation.h, BSPathfindingTemporary after the merged skyrim/ai/AIProcess_7197d0.h
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140d80000_6_o2.cpp:37 resembles Actor::GetRadius (found by the origin check; not opened; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_005e0000_o2.cpp:14738 resembles operator+ (found by the origin check; not opened; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140580000_f_f2_mnipoint3.cpp:110 resembles operator+ (found by the origin check; not opened; nothing was adapted from it; CC0-1.0)
@@ -17,9 +17,10 @@
 // PlayerCharacter::IsSleepingorResting, BSPathfindingTemporary, IMovementQueryPathingState::GetCurrentPath, Pathing::BuildPath, Pathing::MakePathingLocation: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // SetLockHandlingType, LOCK_HANDLING_TYPE, LOCK_HANDLING_CANT_OPEN, LOCK_HANDLING_MASK, SetAllowIncompletePath, ALLOW_INCOMPLETE_PATH, FLAGS, SetFlag, ClearFlag: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // BSPathingSolution::FindClosestPointOnVirtualPath, BSPathingSolution::FindPointOnVirtualPath: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
+// CachedValues::IsDirty: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); src/f4global/f4g_140d852d0.cpp:334
 // nVisFlags, kNoProcedureType, PROCEDURE, kProcedureWait: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); that they are the same here is a guess from the same use
 // Actor, TESObjectREFR, AIProcess, TESPackage, PlayerCharacter, Pathing: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views
-// IsDead, Get3D2, currentProcess, movementController, packData, procedureType, CachedValues, cachedRadius, cachedValues, CachedValues::flags, CachedValues::kRadius, kDeleted, kDisabled: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// IsDead, Get3D2, currentProcess, movementController, packData, procedureType, CachedValues, cachedRadius, cachedValues, CachedValues::flags, CachedValues::Flags, CachedValues::kRadius, kDeleted, kDisabled: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // BSPathingCell, BSPathingLocation, BSPathingSolution, BSPathingStart, BSPathingGoal, BSPathingRequest, BSPathingActorAttributes: STANDIN CRASHLOGGER_PDB(59818@2026.10.24); partial views, declared again because the shared header is built on another pointer class
 // navMeshInfo, navMeshInfoArray, pathingCell, triangle, BSPathingLocation::flags, clientData, start, goal, searchParameters, actorAttributes, tangent, targetPoint, targetAngleTolerance, zDelta, goalRadius, normalizeSpeedAtGoal, radius, height, lockData, data, BSNavmeshInfo: CRASHLOGGER_PDB(59818@2026.10.24)
 // BSPathingSearchParameters, preferredCostFactor, tangentSmoothingFactor, retryCount, BSPathingSearchParameters::flags, IsInSameSpace, a_otherCell: STANDIN COMMUNITY(powerof3/CommonLibSSE@654e55f, GPL-3.0)
@@ -27,7 +28,7 @@
 // PathingRequest, IMovementQueryPathingState, MovementControllerNPC: EXE_RTTI STANDIN; partial views
 // operator+, operator*: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); members of NiPoint3 there
 // GetPackageThatIsRunning, GetProcedureIndexRunning, GetPathingCell, SetLocation, GetDisabledOrDeleted, g_pathing31df208, g_player3230778, g_movementInterfaceKey3350988, g_packageProcedures20b7dc0: GUESS(low); as the merged units name them
-// g_followerSpacingSetting20a0dd0, kAllVisFlags, TESPackage::IsWaiting, kWaitingBit, missing, Unk<slot>, unk<offset>, a_<name>: GUESS(low)
+// g_followerSpacingSetting20a0dd0, kAllVisFlags, TESPackage::IsWaiting, kWaitingBit, Unk<slot>, unk<offset>, a_<name>: GUESS(low)
 // Character, PlayerFlags, PlayerFlags::travelUseDoor, PlayerFlags::fastTraveling, PlayerFlags::attemptedYieldInCurrentCombat, PlayerFlags::isLoading, playerFlags, MovementControllerAI::unk048: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); only the first of the flags is used here
 // MovementControllerAI, MovementArbiter, MovementAgent, IMovementControllerRegisterInterface: EXE_RTTI STANDIN; partial views, the bases as in the merged MovementControllerNPC_796550.h; GetInterface as in the merged MovementAgentPathFollowerStandard_11d0ee0.h, whose names of interfaces are fixed strings too
 // BSHandleRefObject, MagicTarget, IAnimationGraphManagerHolder, IPostAnimationChannelUpdateFunctor, BSTEventSink, BSReadWriteLock, IMovementInterface: from the other included headers, labelled there
@@ -364,7 +365,13 @@ extern const std::int32_t* g_packageProcedures20b7dc0[];  // data at 0x20b7dc0
 // Values of an actor that are kept until something changes them. Partial view.
 struct CachedValues
 {
-    static constexpr std::uint32_t kRadius = 1 << 0;
+    enum Flags : std::uint32_t
+    {
+        kRadius = 1 << 0
+    };
+
+    // Whether the value of the flag has to be worked out again.
+    bool IsDirty(Flags a_flag) const { return (flags & a_flag) != a_flag; }
 
     float         cachedRadius;  // 00
     std::uint8_t  unk04[0x28];   // 04
@@ -587,8 +594,7 @@ public:
         if (currentProcess) {
             const CachedValues* const values = currentProcess->cachedValues;
             if (values) {
-                const std::uint8_t missing = static_cast<std::uint8_t>(~values->flags);
-                if (missing & CachedValues::kRadius) {
+                if (values->IsDirty(CachedValues::kRadius)) {
                     return CalculateCachedRadius();
                 }
                 return values->cachedRadius;

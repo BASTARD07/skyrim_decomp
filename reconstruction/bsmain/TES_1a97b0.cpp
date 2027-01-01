@@ -108,7 +108,8 @@ void TES::UpdatePortalVisibility(BSCullingProcess* a_process)
                     TESObjectLAND* land = cell->GetLand();
                     if (land) {
                         const float fade = land->Function2ad340();
-                        if (!(fade >= 1.0f)) {
+                        const bool  isFadedIn = fade >= 1.0f;
+                        if (!isFadedIn) {
                             float newFade;
                             if (g_ui219e5c0->IsMenuOpen(g_interfaceStrings21a05c8->faderMenu) || g_ui219e5c0->IsMenuOpen(g_interfaceStrings21a05c8->loadingMenu)) {
                                 newFade = 1.0f;

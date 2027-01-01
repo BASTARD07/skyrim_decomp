@@ -6,7 +6,7 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_140fcf230.cpp:185
 // Adapted bodies: Projectile::TestProjectileInTriggerZone, from the cited file (CC0-1.0).
 // projectile, result, world, lo, hi, aabb, lock, i: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
-// broadPhase, pairs, extent, collidable, body, filter: GUESS(low)
+// broadPhase, pairs, extent, collidable, phantom, filter: GUESS(low)
 #include "Projectile_7fcab0.h"
 
 // Whether the box around the projectile touches a trigger.
@@ -32,12 +32,10 @@ bool Projectile::TestProjectileInTriggerZone()
         broadPhase->QuerySingleAabb(aabb, pairs);
         for (int i = 0; !result && i < pairs.size; ++i) {
             hkpCollidable* const collidable = static_cast<hkpCollidable*>(pairs.data[i].b->GetOwner());
-            if (collidable->broadPhaseHandle.type == kPhantom) {
-                hkpWorldObject* const body = static_cast<hkpWorldObject*>(collidable->GetOwner());
-                if (body && body->userData) {
-                    const CFilter filter = body->userData->GetCollisionFilter();
-                    result = IsTriggerLayer(filter.GetCollisionLayer());
-                }
+            hkpPhantom* const    phantom = hkpGetPhantom(collidable);
+            if (phantom && phantom->userData) {
+                const CFilter filter = phantom->userData->GetCollisionFilter();
+                result = IsTriggerLayer(filter.GetCollisionLayer());
             }
         }
     }

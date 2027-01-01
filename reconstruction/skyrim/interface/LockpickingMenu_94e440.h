@@ -89,7 +89,7 @@ constexpr float kPercent = 100.0f;
 class LockpickingMenu : public IMenu
 {
 public:
-    // The most values one call of the script function takes.
+    // How many values the list for the script function has room for; five are added.
     static constexpr std::uint32_t kValueCount = 6;
 
     // Tells the movie the player's skill and its progress, the name of the lock's level and the number of lockpicks.

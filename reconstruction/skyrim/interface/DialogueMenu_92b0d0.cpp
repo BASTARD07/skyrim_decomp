@@ -31,7 +31,7 @@ void DialogueMenu::Function92b0d0(bool a_flag)
             ++index;
         } while (g_menuTopicManager31df408->SelectNextResponse());
 
-        if (static_cast<std::uint32_t>(dialogueList.args.size) <= 1) {
+        if (dialogueList.GetCount() <= 1) {
             g_menuTopicManager31df408->shutMenu = true;
         } else {
             bool isSameList = unk38.size() != 0;

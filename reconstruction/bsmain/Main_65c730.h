@@ -103,7 +103,7 @@ public:
     public:
         explicit iterator(T* a_ptr) : p(a_ptr) {}
         iterator(const iterator& a_rhs) : p(a_rhs.p) {}
-        ~iterator() {}  // empty in the merged array header as well
+        ~iterator() {}  // a place does not own its element
 
         T& operator*() const { return *p; }
 

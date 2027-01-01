@@ -42,7 +42,7 @@ void Actor::AttackAlarm(Actor* a_attacker, bool a_minor, std::int32_t a_aggressi
     Crime* const crime = new Crime(CRIME_TYPE::kAttack, TESObjectREFR::GetHandle(this), ActorHandles::GetHandle(a_attacker), nullptr, 0, nullptr);
     ++g_player3230778->assaultCount;
 
-    bool guardSaw = false;
+    bool reported = false;
     bool alarm = false;
     crime->crimeFaction = victimFaction;
     if (IsAliveOrNone6be290(ActorRefPtr(crime->GetCriminal()))) {
@@ -56,7 +56,7 @@ void Actor::AttackAlarm(Actor* a_attacker, bool a_minor, std::int32_t a_aggressi
             ActorHandle       handle = responders[i];
             const ActorRefPtr responder(handle);
             if (responder && responder.get() != this && responder->GetDetectionCalculatedValue(a_attacker, DETECTION_PRIORITY::kNormal) > 0) {
-                guardSaw = guardSaw || responder->IsGuard();
+                reported = reported || responder->IsGuard();
                 crime->AddActorToKnowList(responders[i]);
                 responder->GetProcess()->SetCrimeToReactTo(crime);
                 if (!responder->GetShouldAttackActor(this, -1) && responder->IsInSharedCrimeFaction(victimFaction) &&
@@ -88,7 +88,7 @@ void Actor::AttackAlarm(Actor* a_attacker, bool a_minor, std::int32_t a_aggressi
 
     if (alarm || (!IsDead(true) && GetDetectionCalculatedValue(criminal.get(), DETECTION_PRIORITY::kNormal) > 0)) {
         ReportCrime69d730(crime);
-        guardSaw = true;
+        reported = true;
         if (a_attacker == g_player3230778.get()) {
             SetAngryWithPlayerFlag(true);
             crime->AddActorToKnowList(GetActorHandle687400());
@@ -110,7 +110,7 @@ void Actor::AttackAlarm(Actor* a_attacker, bool a_minor, std::int32_t a_aggressi
     }
 
     if (!GetActorBase()->IsSimpleActor()) {
-        const AssaultStoryEvent52fd80 event(this, a_attacker, GetCurrentLocation(), guardSaw);
+        const AssaultStoryEvent52fd80 event(this, a_attacker, GetCurrentLocation(), reported);
         BGSStoryEventManager::GetSingleton()->AddEvent(event);
     }
 

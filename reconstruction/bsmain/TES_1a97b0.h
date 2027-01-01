@@ -16,7 +16,7 @@
 // BSPortalGraph::IsCompatibleEntry is BSPortalGraph::MatchesEntry in gamebryo/nimain/BSPortalGraph_fda6c0.h, on a stand-in of the entry; the CrashLogger and sibling name and the real class are kept here
 // ShadowSceneNode::TestGeometryVisibility takes three stand-in classes in bsshader/ShadowSceneNode_Visibility.cpp; the classes the caller holds are declared here
 // GetWorldTerrainManager: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0)
-// TestGeometryVisibility, GetCellSlot, BGSTerrainManager, SetRelativeClipPlanes, ChildNode, kLandNode, kMultiBoundNode, Function2ad340, Function2ad3a0, Function516960, Function516f50, g_interfaceStrings21a05c8, g_shadowSceneNode20d68b0, g_ui219e5c0, g_fadeSeconds20d666c, g_fadeStepLimit20d668c, g_frameSeconds20d68d4, every unk name, every other parameter and local: GUESS(low)
+// TestGeometryVisibility, GetCellSlot, BGSTerrainManager, SetRelativeClipPlanes, ChildNode, kLandNode, kMultiBoundNode, Function2ad340, Function2ad3a0, Function516960, Function516f50, g_interfaceStrings21a05c8, g_shadowSceneNode20d68b0, g_ui219e5c0, g_fadeSeconds20d666c, g_fadeStepLimit20d668c, g_frameSeconds20d68d4, BSMultiBoundShape::cullResult, isFadedIn, every other unk name, every other parameter and local: GUESS(low)
 // g_uGridsToLoad2079ea8: OBSERVED; named after the setting that the object holds
 // GridCellArray::GetCellSlot is named as in the merged GridCellArray_226c40.cpp; the CrashLogger name is Get
 // TESFullName, TESModel: EXE_RTTI STANDIN; partial views, with the bases that the run-time type information gives

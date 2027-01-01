@@ -6,17 +6,19 @@
 // 0x801a50 Projectile::SpawnCollisionEffects
 // Adapted bodies: Projectile::SpawnCollisionEffects follows the cited function of momusdigital/f4_decomp@ac7151ed (CC0-1.0)
 // maxDistance, impact: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); its spellings without the prefixes
-// impactSet, sourceID, cameraDiff, surfaceType, actorCause, causeHandle, causeActor, causeRefHandle, cause, hitRef, process, skip, frameTime, projectileID, model, effectVector, particleRotation, soundData, debugData, spawnData, kSkip*, kLevelShift: GUESS(low)
+// impactSet, sourceID, cameraDiff, surfaceType, actorCause, causeHandle, causeActor, causeRefHandle, cause, hitRef, process, skip, frameTime, projectileID, model, effectVector, particleRotation, soundData, debugData, spawnData, kSkipSounds, kSkipDecals, kSlow, kVerySlow, kSlowLevelShift: GUESS(low)
 #include "Projectile_801a50.h"
 
+// Tells an actor nearby of the impact, then shows and plays what the surface gives for it, once for each projectile.
 void Projectile::SpawnCollisionEffects(TESObjectREFR* apCollidee, const NiPoint3& arContactPoint, const NiPoint3& arContactNormal, std::uint32_t aeMaterial, bool abRotateToProjectileDirection)
 {
-    // Which effects are left out: because the impact is far away, or because the game runs slowly.
+    // What is left out because the impact is far away.
     constexpr std::uint32_t kSkipSounds = 1;
     constexpr std::uint32_t kSkipDecals = 2;
-    constexpr std::uint32_t kSkipSome = 4;
-    constexpr std::uint32_t kSkipMost = 8;
-    constexpr std::uint32_t kLevelShift = 2;
+    // How slowly the game runs, as a level above the two bits: 1 when slow, 3 when very slow. The last one leaves out decals and particles too.
+    constexpr std::uint32_t kSlow = 4;
+    constexpr std::uint32_t kVerySlow = 8;
+    constexpr std::uint32_t kSlowLevelShift = 2;
 
     if (IsFlagSet(kEffectsSpawned)) {
         return;
@@ -29,7 +31,7 @@ void Projectile::SpawnCollisionEffects(TESObjectREFR* apCollidee, const NiPoint3
 
     if (impact) {
         ActorCause* const actorCause = GetActorCause();
-        const ActorHandle causeHandle = actorCause ? ActorHandle(actorCause->actor) : ActorHandle(g_invalidHandle219e55c);
+        const ActorHandle causeHandle = actorCause ? actorCause->actor : ActorHandle();
         BSPointerHandleSmartPointer<BSPointerHandleManagerInterface<Actor>> causeActor(causeHandle);
         if (causeActor) {
             AIProcess* const process = causeActor->currentProcess;
@@ -49,11 +51,12 @@ void Projectile::SpawnCollisionEffects(TESObjectREFR* apCollidee, const NiPoint3
     const float    frameTime = g_secondsSinceLastFrame3275608;
     std::uint32_t  skip;
     if (GetShooter().handle != g_playerHandle3230774.handle && frameTime >= g_fHitEffectThresholdSevere20b6a28.GetFloat()) {
-        skip = kSkipSome | kSkipMost;
+        skip = kSlow | kVerySlow;
     } else {
-        skip = frameTime >= g_fHitEffectThresholdMod20b6a40.GetFloat() ? kSkipSome : 0;
+        skip = frameTime >= g_fHitEffectThresholdMod20b6a40.GetFloat() ? kSlow : 0;
     }
-    maxDistance /= static_cast<float>((skip >> kLevelShift) + 1);
+    // The slower the game runs, the nearer an impact has to be: half the distance when slow, a quarter when very slow.
+    maxDistance /= static_cast<float>((skip >> kSlowLevelShift) + 1);
     if (GuardGlobal_323042c || Length(cameraDiff) > maxDistance) {
         skip |= kSkipSounds | kSkipDecals;
     }
@@ -66,9 +69,9 @@ void Projectile::SpawnCollisionEffects(TESObjectREFR* apCollidee, const NiPoint3
             sourceID = spell->formID;
         }
         ActorCause* const actorCause = GetActorCause();
-        const ActorHandle causeHandle = actorCause ? ActorHandle(actorCause->actor) : ActorHandle(g_invalidHandle219e55c);
+        const ActorHandle causeHandle = actorCause ? actorCause->actor : ActorHandle();
         BSPointerHandleSmartPointer<BSPointerHandleManagerInterface<Actor>> causeActor(causeHandle);
-        const ObjectRefHandle causeRefHandle = causeActor ? ObjectRefHandle(causeActor->GetHandle().handle) : ObjectRefHandle(g_invalidHandle219e55c);
+        const ObjectRefHandle causeRefHandle = causeActor ? causeActor->GetHandle() : BSUntypedPointerHandle::hNull;
         BSPointerHandleSmartPointer<BSPointerHandleManagerInterface<TESObjectREFR>> cause(causeRefHandle);
         BSPointerHandleSmartPointer<BSPointerHandleManagerInterface<TESObjectREFR>> hitRef(apCollidee->GetHandle());
         const std::uint32_t projectileID = data.objectReference->formID;
@@ -79,11 +82,11 @@ void Projectile::SpawnCollisionEffects(TESObjectREFR* apCollidee, const NiPoint3
         return;
     }
 
-    if (!(skip & (kSkipDecals | kSkipMost))) {
+    if (!(skip & (kSkipDecals | kVerySlow))) {
         ApplyDecals(arContactPoint, arContactNormal, aeMaterial, false, impact, nullptr, false);
     }
 
-    if (!(skip & kSkipMost)) {
+    if (!(skip & kVerySlow)) {
         const char* const model = impact->GetModel();
         if (model && *model) {
             NiPoint3 effectVector;

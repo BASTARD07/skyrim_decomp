@@ -58,7 +58,7 @@ class BSMultiStreamInstanceTriShape : public BSInstanceTriShape
 {
 };
 
-// Destroys a key and its value; empty for plain numbers and pointers.
+// guess: destroys a key and its value.
 void DestroyEntry50f0e0(void* a_key, void* a_value);  // callee at 0x50f0e0
 
 // Finds values by key. The entries stand in one block; an entry with a next one is in use.
