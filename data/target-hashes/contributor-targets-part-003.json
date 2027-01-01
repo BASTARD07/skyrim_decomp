@@ -1,159 +1,6 @@
 {
   "functions": [
     {
-      "rva": 22359600,
-      "size": 144,
-      "extent_source": "local-function-table",
-      "on_demand": true
-    },
-    {
-      "rva": 22360144,
-      "size": 153,
-      "extent_source": "local-function-table",
-      "class": "BSSkyShaderProperty",
-      "window": true
-    },
-    {
-      "rva": 22368864,
-      "size": 114,
-      "extent_source": "local-function-table",
-      "window": true
-    },
-    {
-      "rva": 22375488,
-      "size": 1070,
-      "extent_source": "local-function-table",
-      "window": true
-    },
-    {
-      "rva": 22380368,
-      "size": 509,
-      "extent_source": "local-function-table",
-      "window": true
-    },
-    {
-      "rva": 22380896,
-      "size": 1058,
-      "extent_source": "local-function-table",
-      "window": true
-    },
-    {
-      "rva": 22395120,
-      "size": 1944,
-      "extent_source": "local-function-table",
-      "window": true
-    },
-    {
-      "rva": 22397936,
-      "size": 15,
-      "extent_source": "local-function-table",
-      "on_demand": true
-    },
-    {
-      "rva": 22400672,
-      "size": 611,
-      "extent_source": "local-function-table",
-      "class": "BSShadowDirectionalLight",
-      "window": true
-    },
-    {
-      "rva": 22404944,
-      "size": 603,
-      "extent_source": "local-function-table",
-      "window": true
-    },
-    {
-      "rva": 22408704,
-      "size": 186,
-      "extent_source": "local-function-table",
-      "class": "BSBatchRenderer",
-      "window": true
-    },
-    {
-      "rva": 22411264,
-      "size": 1160,
-      "extent_source": "local-function-table",
-      "class": "BSBatchRenderer",
-      "window": true
-    },
-    {
-      "rva": 22416656,
-      "size": 1107,
-      "extent_source": "local-function-table",
-      "class": "BSBatchRenderer",
-      "window": true
-    },
-    {
-      "rva": 22418368,
-      "size": 208,
-      "extent_source": "local-function-table",
-      "class": "BSBatchRenderer",
-      "window": true
-    },
-    {
-      "rva": 22419024,
-      "size": 297,
-      "extent_source": "local-function-table",
-      "class": "BSBatchRenderer",
-      "window": true
-    },
-    {
-      "rva": 22419440,
-      "size": 175,
-      "extent_source": "local-function-table",
-      "class": "BSBatchRenderer",
-      "window": true
-    },
-    {
-      "rva": 22425712,
-      "size": 523,
-      "extent_source": "local-function-table",
-      "window": true
-    },
-    {
-      "rva": 22428944,
-      "size": 672,
-      "extent_source": "local-function-table",
-      "window": true
-    },
-    {
-      "rva": 22438000,
-      "size": 849,
-      "extent_source": "local-function-table",
-      "window": true
-    },
-    {
-      "rva": 22452096,
-      "size": 220,
-      "extent_source": "local-function-table",
-      "window": true
-    },
-    {
-      "rva": 22453440,
-      "size": 444,
-      "extent_source": "local-function-table",
-      "window": true
-    },
-    {
-      "rva": 22456576,
-      "size": 103,
-      "extent_source": "local-function-table",
-      "class": "NiMemStream",
-      "window": true
-    },
-    {
-      "rva": 22458416,
-      "size": 450,
-      "extent_source": "local-function-table",
-      "window": true
-    },
-    {
-      "rva": 22460704,
-      "size": 114,
-      "extent_source": "local-function-table",
-      "on_demand": true
-    },
-    {
       "rva": 22460960,
       "size": 278,
       "extent_source": "local-function-table",
@@ -288,12 +135,6 @@
     {
       "rva": 22488480,
       "size": 1002,
-      "extent_source": "local-function-table",
-      "window": true
-    },
-    {
-      "rva": 22492880,
-      "size": 1036,
       "extent_source": "local-function-table",
       "window": true
     },
@@ -527,12 +368,6 @@
       "size": 1475,
       "extent_source": "local-function-table",
       "window": true
-    },
-    {
-      "rva": 22638800,
-      "size": 1828,
-      "extent_source": "local-function-table",
-      "on_demand": true
     },
     {
       "rva": 22655168,
