@@ -276,7 +276,7 @@ static_assert(sizeof(SimpleAnimationGraphManagerHolder) == 0x18, "SimpleAnimatio
 class MistMenu : public IMenu, public SimpleAnimationGraphManagerHolder, public MenuEventHandler
 {
 public:
-    void AdvanceMovie(float a_interval, std::uint32_t a_currentTime);                                      // compared: 0x964c80
+    virtual void AdvanceMovie(float a_interval, std::uint32_t a_currentTime);                              // 05; compared: 0x964c80
     bool Function965e80(float a_scale, NiPoint3 a_rotation, NiPoint3 a_translation, const char* a_text);  // callee at 0x965e80; puts the loaded model on the load screen
     void InitLoadScreen3D(const char* a_text);                                                            // callee at 0x966320
 

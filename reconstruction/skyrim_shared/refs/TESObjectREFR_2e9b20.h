@@ -1,5 +1,5 @@
 // Source exposure: mixed (the pinned image listing and its run-time type information; community declarations; sibling sources through merged units; further sources through the included merged header, which names them).
-// Code origin: original reconstruction from the pinned image listing; names as labelled below
+// Code origin: drafted from the pinned image listing; names as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // TESObjectREFR, bhkRigidBody, bhkShape, bhkNiTriStripsShape, bhkPackedNiTriStripsShape, bhkBvTreeShape, hkpShape, hkNiTriStripsShape, hkPackedNiTriStripsShape, hkpShapeContainer, hkpShapeCollection, bhkSerializable, bhkWorldObject, bhkEntity, bhkNiCollisionObject, bhkShapeCollection: EXE_RTTI; partial views
 // bhkRefObject, hkpWorldObject, hkpCollidable, bhkCollisionObject, hkVector4, hkTransform: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views

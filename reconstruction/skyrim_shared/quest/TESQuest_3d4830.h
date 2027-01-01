@@ -1,5 +1,5 @@
 // Source exposure: mixed (the pinned image listing and its run-time type information; community declarations; CrashLogger PDB names; the Fallout 4 sibling's table clean-up; further sources through the included merged headers, which name them).
-// Code origin: original reconstruction from the pinned image listing except KillTable, which is adapted as stated below; names as labelled below
+// Code origin: drafted from the pinned image listing except KillTable, which is adapted as stated below; names as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Adapted bodies: KillTable follows BSTScatterTableBase::KillTable_14001dcd0, momusdigital/f4_decomp@ac7151ed src/f4global/f4g_14001dcd0.cpp:119 (CC0-1.0); ReleaseHandle has the steps of the merged bssystem/BSPointerHandleManager_1c7bb0.cpp
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_14001dcd0.cpp:119 (KillTable; adapted)

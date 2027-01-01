@@ -1,5 +1,5 @@
 // Source exposure: mixed (the pinned image listing and its run-time type information; community declarations; CrashLogger PDB names; the Fallout 4 sibling's removal of a table entry while walking; further sources through the included headers, which name them).
-// Code origin: original reconstruction from the pinned image listing except RemoveAtImpl, which is adapted as stated below; names as labelled below
+// Code origin: drafted from the pinned image listing except RemoveAtImpl, which is adapted as stated below; names as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Adapted bodies: RemoveAtImpl follows BSTScatterTableBase::RemoveAtImpl, momusdigital/f4_decomp@ac7151ed src/f4global/f4g_14016dd00.cpp:176 (CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_14016dd00.cpp:176 (RemoveAtImpl; adapted)

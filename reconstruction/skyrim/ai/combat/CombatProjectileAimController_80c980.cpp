@@ -2,6 +2,7 @@
 // Code origin: adapted from the cited sibling bodies, corrected to the pinned image listing; the random part at the end is drafted from the listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Recipe: reconstruction/recipes/o2-fpfast-root-includes.json
+// 0x80c980 CombatProjectileAimController::UpdateAimSolution
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140ff0000_3_f5_mbsuntypedpointerhandle-nipoint3copy-nipoint3.cpp:354
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140ff0000_4_f2.cpp:54
 // Adapted bodies: CombatProjectileAimController::UpdateAimSolution, the steps up to the aim from CalculateAimLocation in f4blk_140ff0000_3_f5_mbsuntypedpointerhandle-nipoint3copy-nipoint3.cpp, the search for the meeting point from the function in f4blk_140ff0000_4_f2.cpp
@@ -9,7 +10,6 @@
 // attacker, previousTime, attackLocation, location, gravity, angle, maxIterations, i, delta, time, distance, aim, range, otherLocation, otherAttackLocation, difference, share: GUESS(low)
 #include "CombatProjectileAimController_80c980.h"
 
-// 0x80c980 CombatProjectileAimController::UpdateAimSolution
 // Works out where the attacker has to aim so that his shot meets the target. The flight time decides where the target will be and
 // that place the flight time, so both are worked out in turns until the time settles. The aim of an unsteady attacker is then moved by chance.
 void CombatProjectileAimController::UpdateAimSolution(Actor* a_target)
