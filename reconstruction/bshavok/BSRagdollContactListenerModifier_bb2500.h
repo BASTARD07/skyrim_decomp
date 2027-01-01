@@ -11,7 +11,7 @@
 // AddContactListener: CRASHLOGGER_PDB(59818@2026.10.24); as in the merged hkpEntity_b4aea0.h
 // hkpShape: EXE_RTTI; only named here
 // AddListeners, RemoveListeners, GetRagdoll, GetBodyOfBone, GetWorld, UpdateCollisionFilterOnEntity, SetQualityType: GUESS(low)
-// QualityType, kKeyframedReporting: GUESS(low); what the value stands for is a guess
+// QualityType, kReportsKeyframedContacts: GUESS(low); own names, after the one use here
 // a_context, a_event, a_ragdoll, a_bone, a_body, a_updateMode, a_updateShapes, a_listener, a_qualityType, bodyIndex, unk010, unk050: GUESS(low)
 // Adapted bodies: none from outside this repository; hkbCharacter::GetRagdoll follows the merged hkbSenseHandleModifier_b18700.h
 // hkaRagdollInstance: from hkaRagdollInstance_bf34e0.h; hkbBoneIndexArray: from hkbBoneIndexArray_b16830.h; hkbModifier, hkbEventProperty, hkRefPtr, hkArray: from hkReferencedObject_af3a50.h; labelled there
@@ -58,7 +58,7 @@ struct hkpTypedBroadPhaseHandle
 {
     enum QualityType : std::int8_t
     {
-        kKeyframedReporting = 9
+        kReportsKeyframedContacts = 9  // guess: set here for keyframed bodies that get a contact listener
     };
 
     std::uint32_t id;                   // 00

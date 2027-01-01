@@ -20,6 +20,7 @@ void hkbDetectCloseToGroundModifier::modify(const hkbContext& a_context, hkbGene
     hkVector4 from;
     if (boneIndex != kNoBone) {
         const hkpRigidBody* body = GetRigidBody(*a_context.character->GetRagdoll(), boneIndex);
+        // NOTE: original does not check for a bone without a body.
         from = body->transform.translation;
     } else {
         hkQsTransform modelTransform;
