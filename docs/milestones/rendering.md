@@ -145,7 +145,7 @@ The PR bot refreshes this block and the tracking and task issue bodies during ho
 
 <!-- inventory:start -->
 
-Build `sse-steam-1-7-104`. The published queue lists 18868 of 18868 ready functions. Matched functions come from `data/progress.json`, and functions under 260 open claim issues are counted as claimed.
+Build `sse-steam-1-7-104`. The published queue lists 18868 of 18868 ready functions. Matched functions come from `data/progress.json`, and functions under 209 open claim issues are counted as claimed.
 
 | Workstream | Known | Matched | Matched % | Claimed | Ready | Waiting | Unlisted | Open bytes |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|
@@ -155,7 +155,7 @@ Build `sse-steam-1-7-104`. The published queue lists 18868 of 18868 ready functi
 | D: Image space, sky, water system | 884 | 855 | 96.7% | 9 | 0 | 20 | 0 | 31057 |
 | E: Shadows | 137 | 126 | 92.0% | 9 | 0 | 2 | 0 | 2240 |
 | **Total A-E** | 2485 | 2388 | 96.1% | 35 | 0 | 62 | 0 | 66406 |
-| Adjacent, not assigned | 1402 | 1346 | 96.0% | 27 | 0 | 29 | 0 | 45325 |
+| Adjacent, not assigned | 1402 | 1346 | 96.0% | 26 | 0 | 30 | 0 | 45553 |
 
 Known counts functions named in the CrashLogger tables or `data/progress.json`. Ready counts available functions in the published queue. Waiting covers give-ups, functions of unknown size and functions absent from the portion of the queue with complete coverage. Unlisted marks unknown readiness when the queue has incomplete coverage or is unavailable. Open bytes sum the sizes of the Ready, Waiting and Unlisted functions.
 
@@ -301,7 +301,7 @@ Scope: listed for context, owned by the general rounds.
 
 | Group | Known | Matched | Claimed | Ready | Waiting | Unlisted | Main blocker | Unit area |
 |---|---:|---:|---:|---:|---:|---:|---|---|
-| X1 Particle systems and emitters | 838 | 824 | 11 | 0 | 3 | 0 | give-up record, register-schedule (1) | gamebryo |
+| X1 Particle systems and emitters | 838 | 824 | 10 | 0 | 4 | 0 | give-up record, register-schedule (2) | gamebryo |
 | X2 Scaleform UI renderer | 49 | 43 | 3 | 0 | 3 | 0 | absent from the ready queue (3) | thirdparty |
 | X3 Game cameras and camera states | 193 | 179 | 2 | 0 | 12 | 0 | give-up record, register-schedule (5) | skyrim |
 | X4 Render-related forms, decals, effects, grass and LOD | 322 | 300 | 11 | 0 | 11 | 0 | absent from the ready queue (10) | skyrim_shared |
@@ -314,7 +314,7 @@ Scope: listed for context, owned by the general rounds.
 | BSParticleSystemManager | X1 | 25 | 21 | 3 | 0 | 1 | 0 | 0 |
 | NiPSysMeshEmitter | X1 | 16 | 14 | 2 | 0 | 0 | 0 | 33 |
 | BSPSysInheritVelocityModifier | X1 | 14 | 13 | 0 | 0 | 1 | 0 | 0 |
-| BSPSysMultiTargetEmitterCtlr | X1 | 13 | 12 | 1 | 0 | 0 | 0 | 0 |
+| BSPSysMultiTargetEmitterCtlr | X1 | 13 | 12 | 0 | 0 | 1 | 0 | 0 |
 | BSPSysArrayEmitter | X1 | 9 | 8 | 1 | 0 | 0 | 0 | 23 |
 | NiPSysPlanarCollider | X1 | 7 | 6 | 0 | 0 | 1 | 0 | 0 |
 | NiParticleMeshesData | X1 | 6 | 5 | 1 | 0 | 0 | 0 | 0 |
