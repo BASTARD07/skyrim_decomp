@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/a8e5e7c9e40c927f7b18e191cdb1f4b2f1211adf1303e29c86aa995880d845fb.json",
+  "versions": [
+    {
+      "sha256": "a8e5e7c9e40c927f7b18e191cdb1f4b2f1211adf1303e29c86aa995880d845fb",
+      "base": null,
+      "added": [
+        "__xmm@80000000800000008000000080000000",
+        "__real@3e800000",
+        "__real@40490fdb",
+        "?Functione82a50@Obje82a50@@QEBAXAEAUTessellator_e25f90@@AEBUVertex_e25f90@@1MI@Z",
+        "?AllocatePage_e2bf20@PagedVertexArray_e25f90@@QEAAX_K@Z",
+        "atan2",
+        "acos",
+        "cos",
+        "sin"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,67 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "?Functione61a80@Obje61a80@@QEBAXPEAVStream_e620d0@@I@Z": {
+      "rva": 15080064,
+      "size": 749
+    },
+    "?Functione626f0@@YAXPEAVStream_e620d0@@AEBUGString@@@Z": {
+      "rva": 15083248,
+      "size": null
+    },
+    "?Functione60d00@@YAXPEBUCollection@Records_e60d00@@PEAVStream_e620d0@@I@Z": {
+      "rva": 15076608,
+      "size": null
+    },
+    "?Functione61e80@@YAXPEBUCollection@Records_e61e80@@PEAVStream_e620d0@@I@Z": {
+      "rva": 15081088,
+      "size": null
+    },
+    "?Functione60440@@YAXPEBUCollection@Records_e60440@@PEAVStream_e620d0@@I@Z": {
+      "rva": 15074368,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "?Functione61a80@Obje61a80@@QEBAXPEAVStream_e620d0@@I@Z",
+        "rva": "0xe61a80",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Functione626f0@@YAXPEAVStream_e620d0@@AEBUGString@@@Z",
+        "rva": "0xe626f0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Functione60d00@@YAXPEBUCollection@Records_e60d00@@PEAVStream_e620d0@@I@Z",
+        "rva": "0xe60d00",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Functione61e80@@YAXPEBUCollection@Records_e61e80@@PEAVStream_e620d0@@I@Z",
+        "rva": "0xe61e80",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Functione60440@@YAXPEBUCollection@Records_e60440@@PEAVStream_e620d0@@I@Z",
+        "rva": "0xe60440",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

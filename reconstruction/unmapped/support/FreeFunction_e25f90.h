@@ -3,6 +3,8 @@
 // SPDX-License-Identifier: CC0-1.0
 // Vertex_e25f90, Edge_e25f90, PagedVertexArray_e25f90, Path_e25f90, Tessellator_e25f90, ShapePath_e25f90, PathIter_e25f90: STANDIN GUESS(low)
 // AllocatePage_e2bf20, AddQuad_e62780, AddPath_e629a0, Advance_e2a5f0, GetEdge_e27e20, PushBack, NextEdge, Functione25f90: GUESS(low)
+// HasEdge, controlX68, controlY6C, anchorX70, anchorY74, lineX78, lineY7C: GUESS(low); pen deltas read by the skip operation at 0xe231d0
+// tolerance, scale: GUESS(low); the first float controls round cap subdivision at 0xe82a50.
 #pragma once
 
 #include <cstddef>
@@ -59,7 +61,8 @@ struct Tessellator_e25f90
     void AddPath_e629a0(std::int32_t a_fill0, std::int32_t a_fill1, std::int32_t a_line, float a_x, float a_y);  // external: 0xe629a0
     void AddQuad_e62780(float a_cx, float a_cy, float a_ax, float a_ay);                                         // external: 0xe62780
 
-    std::uint64_t           unk00;       // 00
+    float                   tolerance;   // 00
+    float                   scale;       // 04
     PagedVertexArray_e25f90 vertices08;  // 08
     std::uint8_t            unk28[0x20];
     Path_e25f90*            curPath48;   // 48
@@ -69,6 +72,15 @@ static_assert(offsetof(Tessellator_e25f90, curPath48) == 0x48, "Tessellator_e25f
 
 struct ShapePath_e25f90
 {
+    // Both reading and skipping an edge stop at the end marker or a non-edge record.
+    bool HasEdge() const
+    {
+        if (status34 == 1 || (status34 & 0x80) == 0) {
+            return false;
+        }
+        return true;
+    }
+
     void Advance_e2a5f0();  // external: 0xe2a5f0
 
     std::uint8_t unk00[0x28];
@@ -79,7 +91,13 @@ struct ShapePath_e25f90
     std::uint8_t unk35[0x0B];
     std::int32_t x40;         // 40
     std::int32_t y44;         // 44
-    std::uint8_t unk48[0x38];
+    std::uint8_t unk48[0x20];
+    std::int32_t controlX68;  // 68
+    std::int32_t controlY6C;  // 6C
+    std::int32_t anchorX70;   // 70
+    std::int32_t anchorY74;   // 74
+    std::int32_t lineX78;     // 78
+    std::int32_t lineY7C;     // 7C
     float        scale80;     // 80
     std::int8_t  flags84;     // 84
 };
@@ -93,9 +111,10 @@ struct PathIter_e25f90
 {
     void GetEdge_e27e20(Edge_e25f90* a_edge, bool a_flag);  // external: 0xe27e20
 
+    // Read one edge from the current path.
     bool NextEdge(Edge_e25f90* a_edge)
     {
-        if (src00->status34 == 1 || (src00->status34 & 0x80) == 0) {
+        if (!src00->HasEdge()) {
             return false;
         }
         GetEdge_e27e20(a_edge, false);

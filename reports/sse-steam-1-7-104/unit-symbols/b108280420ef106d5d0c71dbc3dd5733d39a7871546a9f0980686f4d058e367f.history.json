@@ -1,0 +1,28 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/b108280420ef106d5d0c71dbc3dd5733d39a7871546a9f0980686f4d058e367f.json",
+  "versions": [
+    {
+      "sha256": "b108280420ef106d5d0c71dbc3dd5733d39a7871546a9f0980686f4d058e367f",
+      "base": null,
+      "added": [
+        "__real@41a00000",
+        "__real@3f400000",
+        "__real@3e800000",
+        "?Functione231d0@Obje231d0@@QEAAXMPEAUSettings@1@M@Z",
+        "?pGlobalHeap@GMemory@@2PEAVGMemoryHeap@@EA",
+        "??0Obje68510@@QEAA@PEAX@Z",
+        "??0TextObject_e64220@@QEAA@MM_N0@Z",
+        "?Reset@Obje231d0@@SAXPEAUGlyphRasterizer@@@Z",
+        "?Tolerance@Obje231d0@@SAXPEAUGlyphRasterizer@@M@Z",
+        "?SetBounds@Obje231d0@@SAXPEAVTextObject_e64220@@PEBUBounds@PathScalere68470@@M@Z",
+        "??0Cursor@Obje231d0@@QEAA@PEAU1@@Z",
+        "?Finish@Obje231d0@@SAXPEAUGlyphRasterizer@@M@Z",
+        "?Build@Obje231d0@@SAXPEAVTextObject_e64220@@PEAUGlyphRasterizer@@PEAUStyle@1@IPEAXPEAUSettings@1@@Z",
+        "?Advance_e2a5f0@ShapePath_e25f90@@QEAAXXZ",
+        "?Read@Cursor@Obje231d0@@QEAAXPEAUGlyphRasterizer@@@Z",
+        "?Release@Obje231d0@@SAXPEAVObje68510@@@Z"
+      ]
+    }
+  ]
+}

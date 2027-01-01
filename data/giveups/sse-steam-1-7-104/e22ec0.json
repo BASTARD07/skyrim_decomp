@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0xe22ec0",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "Reused the mesh settings and adapted the packed iterator from 0xe24ab0. Tried a constructor, an initializer and a scoped owner for the buffer."
+      ],
+      "still_differs": "The first test read the cursor count and index from the stack after the virtual style call. The image retains the count and knows the index starts at zero.",
+      "suspected_cause": "The compiler appears to allow calls to change the cursor after its address escapes. This also causes reloads around the group flush.",
+      "best_similarity": 21.59,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

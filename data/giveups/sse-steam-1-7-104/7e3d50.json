@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x7e3d50",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "Used a real derived constructor, explicit point initializers, a shared actor cast and a flag setter."
+      ],
+      "still_differs": "The base form check still differs after the member initializers.",
+      "suspected_cause": "The optimizer may see a different lifetime for the zero used by the initializers and the optional caster.",
+      "best_similarity": 83.39,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

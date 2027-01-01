@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x1ca110",
+  "records": [
+    {
+      "category": "control-flow",
+      "tried": [
+        "Modeled the paired file opens, retry loop and per-thread allocation context, then corrected both error paths."
+      ],
+      "still_differs": "The closest draft had two incorrect retry and cleanup branches. The corrected draft changes register use in the retry loop.",
+      "suspected_cause": "Sharing the retry call changes which values the compiler preserves across the file open and error reporting calls.",
+      "best_similarity": 96.27,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}
