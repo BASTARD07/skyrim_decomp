@@ -145,16 +145,16 @@ The PR bot refreshes this block and the tracking and task issue bodies during ho
 
 <!-- inventory:start -->
 
-Build `sse-steam-1-7-104`. The published queue lists 18868 of 18868 ready functions. Matched functions come from `data/progress.json`, and functions under 191 open claim issues are counted as claimed.
+Build `sse-steam-1-7-104`. The published queue lists 18868 of 18868 ready functions. Matched functions come from `data/progress.json`, and functions under 189 open claim issues are counted as claimed.
 
 | Workstream | Known | Matched | Matched % | Claimed | Ready | Waiting | Unlisted | Open bytes |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|
 | A: Foundation | 523 | 505 | 96.6% | 3 | 0 | 15 | 0 | 6002 |
 | B: Shaders and materials | 561 | 538 | 95.9% | 5 | 0 | 18 | 0 | 22074 |
 | C: Batching, passes, camera, culling | 380 | 364 | 95.8% | 8 | 0 | 8 | 0 | 5333 |
-| D: Image space, sky, water system | 884 | 855 | 96.7% | 9 | 0 | 20 | 0 | 31057 |
+| D: Image space, sky, water system | 885 | 856 | 96.7% | 9 | 0 | 20 | 0 | 31057 |
 | E: Shadows | 137 | 126 | 92.0% | 9 | 0 | 2 | 0 | 2240 |
-| **Total A-E** | 2485 | 2388 | 96.1% | 34 | 0 | 63 | 0 | 66706 |
+| **Total A-E** | 2486 | 2389 | 96.1% | 34 | 0 | 63 | 0 | 66706 |
 | Adjacent, not assigned | 1402 | 1346 | 96.0% | 26 | 0 | 30 | 0 | 45553 |
 
 Known counts functions named in the CrashLogger tables or `data/progress.json`. Ready counts available functions in the published queue. Waiting covers give-ups, functions of unknown size and functions absent from the portion of the queue with complete coverage. Unlisted marks unknown readiness when the queue has incomplete coverage or is unavailable. Open bytes sum the sizes of the Ready, Waiting and Unlisted functions.
@@ -250,7 +250,7 @@ Scope: image space, sky, weather, fog, water.
 |---|---:|---:|---:|---:|---:|---:|---|---|
 | D2 Image space: manager, effects and image-space shaders | 710 | 702 | 1 | 0 | 7 | 0 | absent from the ready queue (6) | bsshader |
 | D3 Sky, sun, clouds, weather and fog | 122 | 107 | 6 | 0 | 9 | 0 | absent from the ready queue (5) | skyrim_shared |
-| D4 Water system, displacement and reflections | 52 | 46 | 2 | 0 | 4 | 0 | absent from the ready queue (3) | skyrim_shared |
+| D4 Water system, displacement and reflections | 53 | 47 | 2 | 0 | 4 | 0 | absent from the ready queue (3) | skyrim_shared |
 
 <details><summary>Classes of workstream D with unmatched functions</summary>
 
