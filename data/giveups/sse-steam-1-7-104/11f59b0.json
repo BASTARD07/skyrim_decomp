@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x11f59b0",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "Tried a state switch, equivalent conditionals, a shared physics task collector and several notification lifetimes."
+      ],
+      "still_differs": "The switch matched 519 of 796 bytes. Cleanup metadata, the state tests, local list offsets and job pointer register differed.",
+      "suspected_cause": "The original state handling may have a separate path that folds away after switch lowering. A shared lock guard could also affect cleanup.",
+      "best_similarity": 65.2,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

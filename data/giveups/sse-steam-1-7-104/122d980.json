@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x122d980",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "Tried a common request flag, an explicit switch, a complete agent reference and a different order for the switch cases."
+      ],
+      "still_differs": "The build completion and array transfer path appears before the shared request block, with different stack slots and saves.",
+      "suspected_cause": "The source may have factored the state dispatch and polygon transfer into inline helpers with different branch weights.",
+      "best_similarity": 34.75,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

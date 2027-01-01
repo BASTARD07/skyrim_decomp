@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x11d86c0",
+  "records": [
+    {
+      "category": "control-flow",
+      "tried": [
+        "Tried a shared path array and a fallback to total length with point subtraction, component assignments and local point copies."
+      ],
+      "still_differs": "All four matched 494 of 706 bytes. The unrolled loop differs first in which coordinate is loaded and then in its register use.",
+      "suspected_cause": "The same loop in the full path calculation has the same scheduling issue. A shared point length helper may be the source.",
+      "best_similarity": 69.97,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

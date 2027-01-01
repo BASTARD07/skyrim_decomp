@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x11ed9c0",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "Tried thread heap placement allocation, the shared scratch array, a corner link helper and narrow or widened triangle counts."
+      ],
+      "still_differs": "The best version matched 320 of 695 bytes. Corner traversal matched more closely with a wide face count but register saves and incident array access differed.",
+      "suspected_cause": "An inline search over the incident list may retain a reference to both the vertex and its list while the corner loop advances.",
+      "best_similarity": 46.04,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

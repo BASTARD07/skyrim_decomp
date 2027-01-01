@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x11d8080",
+  "records": [
+    {
+      "category": "control-flow",
+      "tried": [
+        "Tried a shared path node array with point subtraction, explicit components, a size guard and a single loop starting at node one."
+      ],
+      "still_differs": "The single loop matched the length and first 128 bytes. The unrolled body loaded coordinates and allocated vector registers in a different order.",
+      "suspected_cause": "The vector subtraction helper or the way it constructs a point may change expression order before the unrolling pass.",
+      "best_similarity": 68.26,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

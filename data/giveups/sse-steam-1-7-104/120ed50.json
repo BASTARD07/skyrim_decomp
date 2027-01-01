@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x120ed50",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "Tried a loop product, component helpers, explicit matrix products in both orders and a common output block."
+      ],
+      "still_differs": "The general rotation path uses different floating-point registers and spills while multiplying and projecting the two matrices.",
+      "suspected_cause": "The original matrix and point operators likely schedule the nine products and the projection differently.",
+      "best_similarity": 10.26,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

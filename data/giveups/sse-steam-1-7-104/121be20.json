@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x121be20",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "Tried writing a full rotation product in row and column order and compared precise and fast floating-point recipes."
+      ],
+      "still_differs": "The two rotations use different stack slots, with fewer saved registers and spills during matrix composition.",
+      "suspected_cause": "The product and direction operators likely expose a different evaluation order to the compiler.",
+      "best_similarity": 8.52,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}
