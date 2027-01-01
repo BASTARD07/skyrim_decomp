@@ -76,7 +76,83 @@ public:
 
     BSFaceGenAnimationData();
 
-    std::uint8_t unk10[0x220];  // 10
+    struct FaceKeyframe {
+        void* vftable;              // 00
+        std::uint8_t unk08[8];      // 08
+    };
+    struct KeyframeMultiple {
+        FaceKeyframe base;          // 00
+        float* values;              // 10
+        std::uint32_t count;        // 18
+        bool isUpdated;             // 1C
+        std::uint8_t pad1D;         // 1D
+        std::uint16_t pad1E;        // 1E
+    };
+    struct SpinLock {
+        std::uint32_t owningThread; // 00
+        std::uint32_t lockCount;    // 04
+    };
+    struct DialogueData;
+
+    BSFixedString name;                                 // 10
+    KeyframeMultiple* transitionTargetKeyFrame;         // 18
+    KeyframeMultiple expressionKeyFrame;                // 20
+    KeyframeMultiple expressionKeyFrame2;               // 40
+    KeyframeMultiple modifierKeyFrame;                  // 60
+    KeyframeMultiple phenomeKeyFrame;                   // 80
+    KeyframeMultiple customKeyFrame;                    // A0
+    KeyframeMultiple expression3;                       // C0
+    KeyframeMultiple modifier1;                         // E0
+    KeyframeMultiple modifier3;                         // 100
+    KeyframeMultiple phoneme1;                          // 120
+    KeyframeMultiple phoneme3;                          // 140
+    KeyframeMultiple custom1;                           // 160
+    KeyframeMultiple custom3;                           // 180
+    float unk1A0;                                       // 1A0
+    float unk1A4;                                       // 1A4
+    float unk1A8;                                       // 1A8
+    std::uint32_t unk1AC;                               // 1AC
+    std::uint32_t unk1B0;                               // 1B0
+    std::uint32_t unk1B4;                               // 1B4
+    std::uint32_t unk1B8;                               // 1B8
+    float eyesHeading;                                  // 1BC
+    float eyesPitch;                                    // 1C0
+    std::uint32_t pad1C4;                               // 1C4
+    std::uint64_t unk1C8;                               // 1C8
+    std::uint8_t unk1D0;                                // 1D0
+    std::uint8_t unk1D1;                                // 1D1
+    std::uint8_t unk1D2;                                // 1D2
+    std::uint8_t unk1D3;                                // 1D3
+    float eyesHeadingBase;                              // 1D4
+    float eyesPitchBase;                                // 1D8
+    std::uint32_t unk1DC;                               // 1DC
+    std::uint32_t unk1E0;                               // 1E0
+    std::uint32_t unk1E4;                               // 1E4
+    std::uint32_t unk1E8;                               // 1E8
+    std::uint32_t unk1EC;                               // 1EC
+    std::uint32_t unk1F0;                               // 1F0
+    std::uint32_t unk1F4;                               // 1F4
+    std::uint32_t unk1F8;                               // 1F8
+    std::uint32_t unk1FC;                               // 1FC
+    std::uint32_t eyesBlinkingStage;                    // 200
+    float eyesBlinkingTimer;                            // 204
+    float eyesOffsetTimer;                              // 208
+    float eyesHeadingOffset;                            // 20C
+    float eyesPitchOffset;                              // 210
+    std::uint8_t unk214;                                // 214
+    std::uint8_t unk215;                                // 215
+    std::uint8_t unk216;                                // 216
+    bool unk217;                                        // 217
+    std::uint8_t unk218;                                // 218
+    std::uint8_t unk219;                                // 219
+    std::uint8_t unk21A;                                // 21A
+    std::uint8_t unk21B;                                // 21B
+    std::uint8_t unk21C;                                // 21C
+    std::uint8_t unk21D;                                // 21D
+    bool exprOverride;                                  // 21E
+    std::uint8_t unk21F;                                // 21F
+    SpinLock lock;                                      // 220
+    DialogueData* dialogueData;                         // 228
 };
 static_assert(sizeof(BSFaceGenAnimationData) == 0x230, "BSFaceGenAnimationData size");
 

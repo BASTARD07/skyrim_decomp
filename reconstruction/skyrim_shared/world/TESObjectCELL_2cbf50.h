@@ -30,7 +30,7 @@
 constexpr std::uint32_t kCellMemoryContext = 0x6A;
 // The bit of the cell's flags that marks an interior cell.
 constexpr std::uint16_t kInteriorFlag = 1;
-// Whether a bit of a word is set. The image tests form flags as a load, a shift by the bit index and a test of the low bit.
+// Whether a bit of a word is set.
 inline bool TestBit(std::uint32_t a_flags, std::uint32_t a_bit)
 {
     return ((a_flags >> a_bit) & 1) != 0;
@@ -113,8 +113,20 @@ extern TESBoundObject* g_multiBoundBase31df250;  // data at 0x31df250
 class ExtraDataList
 {
 public:
+    struct BaseExtraList {
+        void* vftable;       // 00
+        void* data;          // 08
+        void* presence;      // 10
+    };
+    struct ReadWriteLock {
+        std::uint32_t writerThread;  // 00
+        std::uint32_t lock;          // 04
+    };
+
     BGSEncounterZone* GetEncounterZone() const;  // callee at 0x16a0a0
-    std::uint8_t unk00[0x20];                    // 00
+
+    BaseExtraList extraData;  // 00
+    ReadWriteLock lock;       // 18
 };
 static_assert(sizeof(ExtraDataList) == 0x20, "ExtraDataList size");
 // A placed object.
@@ -183,13 +195,28 @@ public:
     };
     template <class Visitor>
     BSContainer::ForEachResult ForEachImpl(Shim<Visitor>& a_visit) const;
+    struct Slot {
+        TESObjectREFR* reference;  // 00
+        Slot* next;                // 08
+    };
+    struct SlotBlock {
+        std::uint64_t blockHeader;  // 00
+        Slot* slots;                // 08
+    };
+
     template <class Visitor>
     BSContainer::ForEachResult ForEach(Visitor& a_visit) const
     {
         Shim<Visitor> shim(a_visit);
         return ForEachImpl(shim);
     }
-    std::uint8_t unk00[0x28];  // 00
+
+    std::uint32_t unk00;       // 00
+    std::uint32_t slotCount;   // 04
+    std::uint32_t freeCount;   // 08
+    std::uint32_t lastFree;    // 0C
+    const Slot* chainEnd;      // 10
+    SlotBlock block;           // 18
 };
 static_assert(sizeof(ReferenceEntries) == 0x28, "ReferenceEntries size");
 // What lies before the table of the reference set.
