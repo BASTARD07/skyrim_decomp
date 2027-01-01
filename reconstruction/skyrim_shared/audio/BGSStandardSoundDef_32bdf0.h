@@ -3,7 +3,7 @@
 // SPDX-License-Identifier: CC0-1.0
 // BGSStandardSoundDef, InitSound, outputModel, conditions, BGSSoundOutput: CRASHLOGGER_PDB(59818@2026.10.24); PDB names for the class, its members and the cast target, never identity evidence
 // GetFile, AddCompileIndex, LookupByID: GUESS(low); free-function spellings of the TESForm members this body calls (header-gap TESForm)
-// BGSSoundDescriptor_InitSound, TESCondition::InitItem: GUESS(low); callees named from their call position only
+// BGSSoundDescriptor_InitSound: GUESS(low); callee named from its call position only
 #pragma once
 
 #include <cstdint>
@@ -11,21 +11,15 @@
 
 #include "skyrim_shared/audio/BGSSoundDescriptor.h"
 #include "declarations/TESForm.h"
+#include "skyrim_shared/conditions/TESCondition_4a6940.h"
 
 class TESFile;
-class TESCondition;
 class BGSSoundOutput;
 
 TESFile* GetFile(TESForm* a_this, std::int32_t a_idx);
 void AddCompileIndex(std::uint32_t& a_id, TESFile* a_file);
 TESForm* LookupByID(std::uint32_t a_id);
 void BGSSoundDescriptor_InitSound(BGSSoundDescriptor* a_this, TESForm* a_src);
-
-class TESCondition
-{
-public:
-    void InitItem(TESForm* a_owner);
-};
 
 class BGSSoundOutput : public TESForm
 {

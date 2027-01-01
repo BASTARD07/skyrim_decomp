@@ -17,7 +17,5 @@ void BGSStandardSoundDef::InitSound(TESForm* a_src)
             outputModel = dynamic_cast<BGSSoundOutput*>(LookupByID(id));
         }
     }
-    if (conditions != nullptr) {
-        conditions->InitItem(a_src);
-    }
+    TESCondition::InitItemIfPresent(conditions, a_src);
 }
