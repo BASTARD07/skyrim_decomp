@@ -1,0 +1,111 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "__real@3f800000": {
+      "rva": 28687912,
+      "size": null
+    },
+    "?Function1551b90@@YAXPEAUEffect1551b90@@@Z": {
+      "rva": 22354832,
+      "size": 624
+    },
+    "?gManager1551b90@@3PEAUEffectManager1551b90@@EA": {
+      "rva": 54345888,
+      "size": null
+    },
+    "?gRenderer1551b90@@3PEAURendererData1551b90@@EA": {
+      "rva": 54345000,
+      "size": null
+    },
+    "?gParam4_1551b90@@3UFloat4_1551b90@@A": {
+      "rva": 54748304,
+      "size": null
+    },
+    "?SetShaderParam1551b90@@YAXPEAUEffectParam1551b90@@IMMMM@Z": {
+      "rva": 22196592,
+      "size": null
+    },
+    "?gParam5_1551b90@@3UFloat3_1551b90@@A": {
+      "rva": 54748320,
+      "size": null
+    },
+    "?gBlurRadius1551b90@@3MA": {
+      "rva": 57249552,
+      "size": null
+    },
+    "?SetEffectTarget1551b90@@YAXPEAUEffect1551b90@@IPEAXII@Z": {
+      "rva": 22364496,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "__real@3f800000",
+        "rva": "0x1b5be28",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Function1551b90@@YAXPEAUEffect1551b90@@@Z",
+        "rva": "0x1551b90",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?gManager1551b90@@3PEAUEffectManager1551b90@@EA",
+        "rva": "0x33d40a0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?gRenderer1551b90@@3PEAURendererData1551b90@@EA",
+        "rva": "0x33d3d28",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?gParam4_1551b90@@3UFloat4_1551b90@@A",
+        "rva": "0x3436490",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?SetShaderParam1551b90@@YAXPEAUEffectParam1551b90@@IMMMM@Z",
+        "rva": "0x152b170",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?gParam5_1551b90@@3UFloat3_1551b90@@A",
+        "rva": "0x34364a0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?gBlurRadius1551b90@@3MA",
+        "rva": "0x3698f10",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?SetEffectTarget1551b90@@YAXPEAUEffect1551b90@@IPEAXII@Z",
+        "rva": "0x1554150",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

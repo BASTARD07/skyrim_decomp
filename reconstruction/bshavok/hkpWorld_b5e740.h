@@ -1,8 +1,8 @@
-// Source exposure: mixed (the pinned image listing, its run-time type information and its reflection data; community declarations; through hkpMotion_b4f3d0.h, the sources named there, with CrashLogger PDB names).
+// Source exposure: mixed (the pinned image listing, its run-time type information and its reflection data; community declarations; through bshavok/hkpMotion_b4f3d0.h, the sources named there, with CrashLogger PDB names).
 // Code origin: original reconstruction from the pinned image listing; declarations after CommonLibSSE-NG.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// hkpConstraintOwner, hkpSimulationIsland, hkpWorldObject, hkpEntity, hkpWorld: EXE_RTTI STANDIN; declared again because no merged header has the two lists of islands, the entity's motion and the marks of an island together; hkpWorld_b5b0b0.h comes nearest, but lacks activeMark and leaves the fixed island untyped
-// hkpConstraintInfo: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN; declared again because the merged headers with it bring their own hkpConstraintOwner or hkpSimulationIsland
+// hkpConstraintOwner, hkpSimulationIsland, hkpWorldObject, hkpEntity, hkpWorld: EXE_RTTI STANDIN
+// hkpConstraintInfo: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN
 // hkpAction, hkpConstraintInstance, hkpShape, hkpShapeModifier, hkWorldOperation, Result, hkClass, hkStatisticsCollector, SetShape, UpdateShape, GetMotionState, a_collector, a_class, a_constraint, a_request, a_shape, a_shapeModifier, GetClassType, CalcContentStatistics, AddConstraintToCriticalLockedIsland, RemoveConstraintFromCriticalLockedIsland, AddCallbackRequest, CheckAccessRW: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // maxSizeOfSchema, sizeOfSchemas, numSolverResults, numSolverElemTemps, constraintInfo, storageIndex, dirtyListIndex, splitCheckFrameCounter, splitCheckRequested, isSparse, actionListCleanupNeeded, allowIslandLocking, isInActiveIslandsArray, activeMark, tryToIncreaseIslandSizeMark, inIntegrateJob, actions, timeOfDeactivation, entities, numConstraints, world: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // simulation, gravity, fixedIsland, fixedRigidBody, activeSimulationIslands, inactiveSimulationIslands, wantSimulationIslands, userData, uid, motion: OBSERVED; names and offsets from the image's reflection data
@@ -10,6 +10,8 @@
 // a_world, a_entity, a_activation, a_islands, a_size, a_exclude: GUESS(low)
 // Adapted bodies: none
 #pragma once
+
+#include "hkpConstraintInfo.h"
 
 #include <cstddef>
 #include <cstdint>
@@ -37,16 +39,6 @@ constexpr std::int32_t kSizeToAdd = 4;
 constexpr std::uint8_t kFixedMotion = 5;
 // guess: the entity starts in an island that is simulated.
 constexpr std::int32_t kActivate = 1;
-
-// What the solver needs to know about the constraints of one owner.
-struct hkpConstraintInfo
-{
-    std::int32_t maxSizeOfSchema;     // 00
-    std::int32_t sizeOfSchemas;       // 04
-    std::int32_t numSolverResults;    // 08
-    std::int32_t numSolverElemTemps;  // 0C
-};
-static_assert(sizeof(hkpConstraintInfo) == 0x10, "hkpConstraintInfo size");
 
 // Something that constraints can be added to.
 class hkpConstraintOwner : public hkReferencedObject

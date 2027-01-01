@@ -10,6 +10,8 @@
 // hkReferencedObject, removeReference, hkArray: from bshavok/hkReferencedObject_af3a50.h, labelled there
 #pragma once
 
+#include "hkpEntityListener.h"
+
 #include <cstddef>
 #include <cstdint>
 
@@ -25,7 +27,7 @@ public:
     void RemovePostSimulationListener(hkpWorldPostSimulationListener* a_listener);  // callee at 0xb591a0, compared as WorldListenersb591a0::Remove
 };
 
-// Gives up one use of a world extension. The merged FreeFunction_ba4820.h cannot stand next to the shared header.
+// Gives up one use of a world extension.
 void ReleaseExtension_ba4820(WorldView_ba4350* a_world);  // callee at 0xba4820, compared as Functionba4820
 
 class hkpEntity : public hkReferencedObject
@@ -41,12 +43,6 @@ class hkpContactListener
 {
 public:
     virtual void ContactPointCallback(const void* a_event);
-};
-
-class hkpEntityListener
-{
-public:
-    virtual ~hkpEntityListener();
 };
 
 // Reports which bodies enter and leave the space of one body.

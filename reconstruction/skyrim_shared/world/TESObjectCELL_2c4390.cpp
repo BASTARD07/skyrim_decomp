@@ -7,10 +7,10 @@
 
 void TESObjectCELL::FormatDebugName(DebugText* output)
 {
-    if (stateFlags & 1) {
+    if (cellFlags & 1) {
         EnsureLoaded();
         char buffer[0x104];
-        FormatText(buffer, sizeof(buffer), g_cellNameFormat17fbf68, GetEditorIdText());
+        FormatText(buffer, sizeof(buffer), g_cellNameFormat17fbf68, GetFormEditorID());
         output->Assign(buffer);
     }
 }

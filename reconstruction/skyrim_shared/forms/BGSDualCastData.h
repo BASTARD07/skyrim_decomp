@@ -1,10 +1,10 @@
-// Source exposure: mixed (community headers; the pinned image listing).
+// Source exposure: mixed (community headers, CrashLogger PDB layouts and the pinned image listing).
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// Code origin: original; the listing and community declarations only
+// Code origin: original; the listing, community declarations and the CrashLogger PDB layout
 // BGSDualCastData, BGSDualCastData::~BGSDualCastData, BGSDualCastData::Load, BGSDualCastData::InitItemImpl, TESObject::~TESObject, TESObject::IsObject, TESObject::GetRefCount, TESObject::Unk_3B, TESObject::IsBoundAnimObject, TESObject::GetWaterType, TESObject::IsAutoCalc, TESObject::SetAutoCalc, TESObject::Clone3D, TESObject::UnClone3D, TESObject::IsMarker, TESObject::IsOcclusionMarker, TESObject::ReplaceModel, TESObject::IncRef, TESObject::DecRef, TESObject::LoadGraphics, TESBoundObject::~TESBoundObject, TESBoundObject::LoadObjectBound, TESBoundObject::IsBoundObject, TESBoundObject::Activate, TESBoundObject::Clone3D, TESBoundObject::ReplaceModel, TESBoundObject::SetObjectVoiceType, TESBoundObject::GetObjectVoiceType, TESBoundObject::GetActivateText, TESBoundObject::CalculateDoFavor, TESBoundObject::HandleRemoveItemFromContainer, TESBoundObject::OnRemove3D, TESBoundObject::OnCheckModels, TESBoundObject::OnCopyReference, TESBoundObject::OnFinishScale: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// TESObject, TESBoundObject: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); main's TESObject.h and TESBoundObject.h declare no virtual slots, so the slots this unit needs are repeated here
+// TESObject, TESBoundObject: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // TESWaterForm, NiAVObject, BGSVoiceType, BSString, Actor: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); forward declarations only
-// unknown20, unknown28, unknown30, unknown38, unknown40, unknown48, unknown50, unknown58: GUESS(low); the compared destructor reads none of them
+// unknown30, unknown38, unknown40, unknown48, unknown50, unknown58: GUESS(low); the compared destructor reads none of them
 #pragma once
 
 #include <cstdint>
@@ -32,7 +32,7 @@ public:
     virtual void UnClone3D(TESObjectREFR* a_ref);  // 41
     virtual bool IsMarker();  // 42
     virtual bool IsOcclusionMarker();  // 43
-    virtual bool ReplaceModel();  // 44
+    virtual bool ReplaceModel();  // 44, RVA 0x275f10
     virtual std::uint32_t IncRef();  // 45
     virtual std::uint32_t DecRef();  // 46
     virtual NiAVObject* LoadGraphics(TESObjectREFR* a_ref);  // 47
@@ -52,7 +52,7 @@ public:
     virtual BGSVoiceType* GetObjectVoiceType() const;  // 49
     virtual NiAVObject* Clone3D(TESObjectREFR* a_ref);  // 4A
     virtual bool ReplaceModel(const char* a_str);  // 4B
-    virtual bool GetActivateText(TESObjectREFR* a_activator, BSString& a_dst);  // 4C
+    virtual bool GetActivateText(TESObjectREFR* a_activator, BSString& a_dst);  // 4C, RVA 0x278ed0
     virtual bool CalculateDoFavor(Actor* a_activator, bool a_arg2, TESObjectREFR* a_toActivate, float a_arg3);  // 4D
     virtual void HandleRemoveItemFromContainer(TESObjectREFR* a_container);  // 4E
     virtual void OnRemove3D(NiAVObject* a_obj3D);  // 4F
@@ -60,9 +60,18 @@ public:
     virtual void OnCopyReference();  // 51
     virtual void OnFinishScale();  // 52
 
-    std::uint64_t unknown20;  // 20
-    std::uint64_t unknown28;  // 28
+    // TESBoundObject::boundData: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+    // BoundData, boundMin, boundMax: CRASHLOGGER_PDB(59818@2026.10.24)
+    struct BoundData
+    {
+        std::int16_t boundMin[3];  // 00
+        std::int16_t boundMax[3];  // 06
+    };
+
+    BoundData boundData;  // 20, followed by four bytes of tail padding
 };
+static_assert(sizeof(TESBoundObject::BoundData) == 0xC, "bounds size");
+static_assert(offsetof(TESBoundObject, boundData) == 0x20, "bounds offset");
 static_assert(sizeof(TESBoundObject) == 0x30, "TESBoundObject size");
 
 class BGSDualCastData : public TESBoundObject

@@ -1,4 +1,4 @@
-// Source exposure: mixed (the public Fallout 4 sibling decompilation; community declarations; CrashLogger PDB names; the image's run-time type information; the pinned image listing).
+// Source exposure: mixed (the public Fallout 4 sibling decompilation; community declarations; CrashLogger PDB names; the image's run-time type information; the pinned image listing; community declarations, image RTTI and CrashLogger size through skyrim/ai/IPackageData.h).
 // Code origin: adapted from the cited sibling body, corrected to the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1406c0000_1_f4.cpp:480
@@ -15,6 +15,8 @@
 // ACQUIRE_TYPE, kNone, kSteal, kUnk4, kUnk5, GetBoolParam, kAllowStealingParam, kAllowPickpocketingParam, kAllowKillingParam, a_context, a_group, a_index: GUESS(low)
 // BGSProcedureBase, ParameterArray, BGSProcessContext, BGSProcessParams, IProcedureTreeExecState, Actor, TESObjectREFR, BSPointerHandle, BSPointerHandleSmartPointer, HandleManager17ebe0: from the included headers, labelled there
 #pragma once
+
+#include "IPackageData.h"
 
 #include <cstddef>
 #include <cstdint>
@@ -37,13 +39,6 @@ class AIProcess
 public:
     TESPackage* GetPackageThatIsRunning();                                        // callee at 0x6e9a80
     bool        EnterCombat(Actor* a_actor, Actor* a_target, CombatGroup* a_group);  // callee at 0x6f5520
-};
-
-// One piece of a package's data. Partial view: the slots after the destructor are left out.
-class IPackageData
-{
-public:
-    virtual ~IPackageData();  // 00
 };
 
 template <class Base>

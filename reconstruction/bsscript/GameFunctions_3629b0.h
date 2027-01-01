@@ -6,14 +6,14 @@
 // GameFunctions: GUESS(low); a static container for script command handlers; the original owner is unverified
 // GameFunctions::MarkForDelete: CRASHLOGGER_PDB(59818@2026.10.24); CrashLogger name without its old-build address suffix
 // SCRIPT_PARAMETER, ScriptData, ScriptLocals, Script: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the parameter types of SCRIPT_FUNCTION::Execute_t (RE/S/SCRIPT_FUNCTION.h)
-// a_thisObj: GUESS(low); named like the parameter of CommonLibSSE-NG's Script::ParseParameters; the other parameters are not read
+// a_thisObj: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the parameter name of Script::ParseParameters there
 // TESFile: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); only named as a result type
 // TESForm, TESObjectREFR, PlayerCharacter: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); only the members the compared code uses are declared
 // TESForm::formFlags, TESForm::SetDelete, a_set: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); formFlags at 0x10, SetDelete in vtable slot 0x23 (RE/T/TESForm.h)
 // TESForm::GetFile, a_idx: CRASHLOGGER_PDB(59818@2026.10.24) COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); CrashLogger names the callee at 0x1e5ae0 TESForm::GetFile, CommonLibSSE-NG declares the same member (RE/T/TESForm.h)
-// TESForm::IsPersistent: COMMUNITY(meh321/AddressLibraryDatabase@0379cb6, permission); declared as in the merged unit bsscript/GameFunctions_35b0f0.h
+// TESForm::IsPersistent: COMMUNITY(meh321/AddressLibraryDatabase@0379cb6, permission)
 // TESForm::kDeletedBit: GUESS(low); the bit number of CommonLibSSE-NG's TESForm::RecordFlags::kDeleted
-// TESObjectREFR::Function1e6b60, a_mask: GUESS(low); declared as in the merged unit skyrim_shared/refs/TESObjectREFR_1e6b60.h (sets or clears in-game form flags)
+// TESObjectREFR::Function1e6b60, a_mask: GUESS(low); sets or clears in-game form flags
 // TESObjectREFR::kInGameFlagMask: GUESS(low); the in-game flag this command sets, its meaning is unknown
 // BSSimpleList, BSSimpleList::BSSimpleList, BSSimpleList::operator new, BSSimpleList::m_item, BSSimpleList::m_pkNext, BSSimpleList::AddHead, a_item, a_create, a_data, a_size: SIBLING(fo4-private@1b765c70, author-permission); declared as in the merged unit bscore/BSSimpleList_2409f0.h, with its game-heap node allocation
 // MemMgrGuard_369ac98, MemMgrInst_369a810, MemMgrEnsure_cde810, MemMgrAlloc_cde250, self, state, size, align, alignReq: GUESS(low); the heap singleton, its init guard and its allocation call, as the merged unit bscore/BSSimpleList_2409f0.h declares them
@@ -24,13 +24,11 @@
 // TESForm::Slot01..Slot22, TESForm::unk08, TESForm::unk14, node, a_flags, a_bit: GUESS(low)
 #pragma once
 
+#include "GameFunctions_36abf0.h"
+
 #include <cstddef>
 #include <cstdint>
 
-struct SCRIPT_PARAMETER;
-class ScriptData;
-class ScriptLocals;
-class Script;
 class TESFile;
 
 // A flag-word bit test by bit index, taking the word by value.
@@ -151,10 +149,3 @@ class PlayerCharacter : public TESObjectREFR
 
 extern PlayerCharacter*              g_player3230778;
 extern BSSimpleList<TESObjectREFR*> g_list31dfbd8;
-
-class GameFunctions
-{
-public:
-    static bool MarkForDelete(const SCRIPT_PARAMETER*, ScriptData*, TESObjectREFR* a_thisObj, TESObjectREFR*, Script*,
-                              ScriptLocals*, double&, std::uint32_t&);
-};

@@ -1,4 +1,4 @@
-// Source exposure: mixed (community declarations; the run-time type information of the image; CrashLogger PDB names; sibling source f3_decomp, cited for a resemblance only; the pinned image listing).
+// Source exposure: mixed (community declarations; the run-time type information of the image; CrashLogger PDB names; F3 and F4 sibling sources cited for resemblances only; the pinned image listing).
 // Code origin: written from the pinned image listing, shaped like the merged unit TESSound_3887e0 (0x3887e0).
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_004e0000_o2.cpp:49422 (TestBit resembles it; not opened while drafting; nothing was adapted from it; CC0-1.0)
@@ -7,14 +7,15 @@
 // TESObjectBOOK::InitItemImpl: CRASHLOGGER_PDB(59818@2026.10.24)
 // OBJ_BOOK: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // OBJ_BOOK::Flag, kAdvancesActorValue, kTeachesSpell, OBJ_BOOK::Teaches, flags, type, teaches, actorValueToAdvance, spell, TESObjectBOOK::data, inventoryModel: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// AddCompileIndex, GetFile, LookupByID, a_id, a_file, a_idx, a_formID, a_set: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); NG declares them on TESForm, declared here because the shared TESForm.h has none
+// AddCompileIndex, GetFile, a_id, a_file, a_idx, a_set: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); NG declares the methods on TESForm; the shared TESForm.h has neither of the two
+// LookupByID: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the NG name of TESForm::LookupFormById, which the shared TESForm.h declares
 // SetFormFlag, Function1ed110, Function1d2dc0, Function1db770, Function1d89d0: GUESS(low); callees whose names are unknown
 // BOUND_DATA, boundMin, boundMax, boundData, fullName, model, textures, addons, numTextures, numAddons, alternateTextures, numAlternateTextures, textureName, weight, fileOffset, BGSMessageIcon::icon, DestructibleObjectData, BGSDestructibleObjectForm::data, BGSKeyword, keywords, numKeywords: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // pickupSound, putdownSound, BGSSoundDescriptorForm, descriptionText: CRASHLOGGER_PDB(59818@2026.10.24); the text is a string class of four bytes there and a plain word here
-// The base classes have the members and sizes of the recorded CrashLogger layouts. The merged headers named after the four called ones (such as BGSKeywordForm.h) each define a BaseFormComponent of their own, so they do not fit beside TESForm.h.
+// Component layouts: CRASHLOGGER_PDB(59818@2026.10.24)
 // BSFixedString: from bscore/BSFixedString.h, labelled there
 // TestBit, formID, kFirstBookSkill, kBookSkillRange, kNoBookSkill, kFormInitializedBit, unk02, unk04, a_flags, a_bit, a_owner, id, skillIndex: GUESS(low)
-// TESForm, BaseFormComponent, TESValueForm: from skyrim_shared/forms/TESForm.h and skyrim_shared/forms/MagicItem_1f3560.h, labelled there
+// TESForm, BaseFormComponent, TESValueForm: declared in TESForm.h, BaseFormComponent.h and MagicItem_1f3560.h respectively.
 #pragma once
 
 #include <cstddef>
@@ -185,7 +186,6 @@ public:
 
     static void     AddCompileIndex(std::uint32_t& a_id, TESFile* a_file);  // callee at 0x1e6d00
     TESFile*        GetFile(std::int32_t a_idx) const;                      // callee at 0x1e5ae0
-    static TESForm* LookupByID(std::uint32_t a_formID);                     // callee at 0x1e5860
     void            SetFormFlag(bool a_set);                                // callee at 0x1e60b0
 
     OBJ_BOOK       data;            // 110

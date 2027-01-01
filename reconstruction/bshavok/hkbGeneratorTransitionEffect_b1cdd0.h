@@ -3,30 +3,20 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // hkbContext, hkbCharacter: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN; only what this function needs is declared
 // character, behaviorGraph: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// hkbGeneratorTransitionEffect: EXE_RTTI STANDIN; declared again because bshavok/hkbGeneratorTransitionEffect_b1cae0.h brings another hkReferencedObject than hkbBehaviorGraph_ace230.h
+// hkbGeneratorTransitionEffect: EXE_RTTI STANDIN
 // transitionGenerator, blendInDuration, blendOutDuration, syncToGeneratorStartTime, fromGenerator, toGenerator, timeInTransition, duration, effectiveBlendInDuration, effectiveBlendOutDuration, toGeneratorState, echoTransitionGenerator, echoToGenerator, justActivated, updateActiveNodes: OBSERVED; names and offsets from the image's reflection data
 // UpdateSync: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // a_context, a_infoOut, unk61, Functionb1d080, Functionb29ef0, a_graph, a_blendIn, a_blendOut, kStateStarting, kStateActive, kStateEchoed: GUESS(low)
 // hkbGeneratorSyncInfo, NodeInfo: from bshavok/hkbBehaviorGraph_ace230.h, labelled there
 #pragma once
 
+#include "hkbCharacter.h"
+#include "hkbContext.h"
+
 #include <cstddef>
 #include <cstdint>
 
 #include "bshavok/hkbBehaviorGraph_ace230.h"
-
-class hkbCharacter
-{
-public:
-    std::uint8_t      unk00[0x58];    // 00
-    hkbBehaviorGraph* behaviorGraph;  // 58
-};
-
-class hkbContext
-{
-public:
-    hkbCharacter* character;  // 00
-};
 
 // A transition that plays a generator of its own between the two others.
 class hkbGeneratorTransitionEffect : public hkReferencedObject

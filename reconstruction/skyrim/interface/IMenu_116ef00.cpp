@@ -24,13 +24,13 @@ void IMenu::Function116ef00(GFxMovieView* a_movie)
         }
 
         if (RefreshCursor116ef00(gamepad)) {
-            if (g_ui219e5c0->IsMenuOpen(g_interfaceStrings21a05c8->cursorMenu)) {
-                g_uiMessageQueue21a05c0->AddMessage(g_interfaceStrings21a05c8->cursorMenu, UI_MESSAGE_TYPE::kUpdate, nullptr);
+            if (g_ui219e5c0->IsMenuOpen(InterfaceStrings::liveInstance->cursorMenu)) {
+                g_uiMessageQueue21a05c0->AddMessage(InterfaceStrings::liveInstance->cursorMenu, UI_MESSAGE_TYPE::kUpdate, nullptr);
             } else {
-                g_uiMessageQueue21a05c0->AddMessage(g_interfaceStrings21a05c8->cursorMenu, UI_MESSAGE_TYPE::kShow, nullptr);
+                g_uiMessageQueue21a05c0->AddMessage(InterfaceStrings::liveInstance->cursorMenu, UI_MESSAGE_TYPE::kShow, nullptr);
             }
         } else {
-            g_uiMessageQueue21a05c0->AddMessage(g_interfaceStrings21a05c8->cursorMenu, UI_MESSAGE_TYPE::kHide, nullptr);
+            g_uiMessageQueue21a05c0->AddMessage(InterfaceStrings::liveInstance->cursorMenu, UI_MESSAGE_TYPE::kHide, nullptr);
         }
     }
 }

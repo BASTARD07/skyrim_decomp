@@ -1,12 +1,14 @@
-// Source exposure: mixed (the pinned image listing and its run-time type information; CrashLogger PDB names; CommonLibSSE-NG declarations; through hkpCdBody_b3fce0.h, hkbVariableBindingSet_b07a30.h, community declarations).
+// Source exposure: mixed (the pinned image listing and its run-time type information; CrashLogger PDB names; CommonLibSSE-NG declarations; through bshavok/hkpCdBody_b3fce0.h, hkbVariableBindingSet_b07a30.h, community declarations).
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // hkbDetectCloseToGroundModifier: EXE_RTTI STANDIN; only what these functions need is declared
 // hkStringPtr: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN; only what these functions need is declared
 // hkbDetectCloseToGroundModifier::IsValid: CRASHLOGGER_PDB(59818@2026.10.24)
-// text, IsBoneSet, variableBindingSet, unk18, boneIndex, animBoneIndex, g_ragdollBonePath, g_animationBonePath, g_noBoneText, g_twoBonesText: GUESS(low); offsets and sizes are from the listing
+// IsBoneSet, variableBindingSet, unk18, boneIndex, animBoneIndex, g_ragdollBonePath, g_animationBonePath, g_noBoneText, g_twoBonesText: GUESS(low); offsets and sizes are from the listing
 // Bases left out: hkbDetectCloseToGroundModifier (hkbModifier, hkbNode, hkbBindable)
 #pragma once
+
+#include "hkStringPtr.h"
 
 #include <cstddef>
 #include <cstdint>
@@ -18,14 +20,6 @@ extern const char g_ragdollBonePath[];    // data at 0x19dcb00
 extern const char g_animationBonePath[];  // data at 0x19dcc30
 extern const char g_noBoneText[];         // data at 0x19e44e0
 extern const char g_twoBonesText[];       // data at 0x19e4520
-
-class hkStringPtr
-{
-public:
-    hkStringPtr& operator=(const char* a_text);  // callee at 0xaa77f0
-
-    char* text;  // 00
-};
 
 class hkbDetectCloseToGroundModifier : public hkReferencedObject
 {

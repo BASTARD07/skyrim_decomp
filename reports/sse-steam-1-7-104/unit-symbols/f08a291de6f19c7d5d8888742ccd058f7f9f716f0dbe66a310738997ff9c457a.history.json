@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/f08a291de6f19c7d5d8888742ccd058f7f9f716f0dbe66a310738997ff9c457a.json",
+  "versions": [
+    {
+      "sha256": "f08a291de6f19c7d5d8888742ccd058f7f9f716f0dbe66a310738997ff9c457a",
+      "base": null,
+      "added": [
+        "__imp_strncmp",
+        "??RGeometryCollector_10abd30@@QEAA?AW4BSVisitControl@@PEAVNiAVObject@@@Z",
+        "?GetLength@PooledName_10abd30@@QEBAIXZ",
+        "?s_alloc@hkContainerHeapAllocator@@2UAllocator@1@A",
+        "?_reserveMore@hkArrayUtil@@SAXAEAVhkMemoryAllocator@@PEAXH@Z",
+        "?Function10ac2f0@@YAXPEAVNiTriBasedGeomData_10ac2f0@@AEAUhkGeometry@@H@Z"
+      ]
+    }
+  ]
+}

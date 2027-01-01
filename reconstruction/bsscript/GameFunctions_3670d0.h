@@ -5,7 +5,7 @@
 // GameFunctions::SetLocationAliasCleared: CRASHLOGGER_PDB(59818@2026.10.24); CrashLogger name without its old-build address suffix
 // SCRIPT_PARAMETER, ScriptData, ScriptLocals, TESObjectREFR: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the parameter types of SCRIPT_FUNCTION::Execute_t (RE/S/SCRIPT_FUNCTION.h)
 // a_paramInfo, a_scriptData, a_thisObj, a_containingObj, a_scriptObj, a_locals, a_opcodeOffsetPtr: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the parameter names of Script::ParseParameters there
-// Script, Script::ParseParameters: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) OBSERVED; called as in the merged unit bsscript/Script_351170.h, with the script-data pointer CommonLibSSE-NG declares
+// Script, Script::ParseParameters: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) OBSERVED; the script-data pointer follows CommonLibSSE-NG
 // BGSLocation, TESQuest: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); only the members the compared code calls are declared
 // TESQuest::FindAliasData: CRASHLOGGER_PDB(59818@2026.10.24); the name the merged unit bsscript/TESQuest_3d8610.h uses, with the result typed as a location as the comment above the class says
 // BGSLocation::Function299c40, a_cleared: GUESS(low); the merged unit unmapped/support/Obj299c40.h names this address Obj299c40::Function299c40 on a placeholder owner whose cleared flags sit where CommonLibSSE-NG puts BGSLocation::cleared; presumably sets whether the location is cleared
@@ -13,12 +13,9 @@
 // kNoAliasID, aliasID, cleared, quest, location: GUESS(low)
 #pragma once
 
-#include <cstdint>
+#include "GameFunctions_36abf0.h"
 
-struct SCRIPT_PARAMETER;
-class ScriptData;
-class ScriptLocals;
-class TESObjectREFR;
+#include <cstdint>
 
 class BGSLocation
 {
@@ -35,19 +32,3 @@ public:
 };
 
 extern __declspec(thread) TESQuest* Script_tls_0x620;
-
-class Script
-{
-public:
-    static bool ParseParameters(const SCRIPT_PARAMETER* a_paramInfo, ScriptData* a_scriptData, std::uint32_t& a_opcodeOffsetPtr,
-                                TESObjectREFR* a_thisObj, TESObjectREFR* a_containingObj, Script* a_scriptObj,
-                                ScriptLocals* a_locals, ...);  // compared callee: 0x344ca0
-};
-
-class GameFunctions
-{
-public:
-    static bool SetLocationAliasCleared(const SCRIPT_PARAMETER* a_paramInfo, ScriptData* a_scriptData, TESObjectREFR* a_thisObj,
-                                        TESObjectREFR* a_containingObj, Script* a_scriptObj, ScriptLocals* a_locals, double&,
-                                        std::uint32_t& a_opcodeOffsetPtr);
-};

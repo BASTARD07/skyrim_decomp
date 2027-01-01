@@ -8,5 +8,5 @@
 bool ToggleRunHandler::Function7b51d0(InputEvent* event)
 {
     UserEvents* events = gUserEvents;
-    return event->QUserEvent().data == events->toggleRun.data;
+    return event->QUserEvent().value == events->toggleRun.value;
 }

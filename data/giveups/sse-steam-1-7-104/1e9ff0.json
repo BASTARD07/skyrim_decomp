@@ -21,6 +21,22 @@
       "best_code": {
         "kind": "none"
       }
+    },
+    {
+      "category": "register-schedule",
+      "tried": [
+        "12 forms with the merged entry header, a walked output and the found flag first"
+      ],
+      "still_differs": "the registers of the index byte and of the limit",
+      "suspected_cause": "not known",
+      "best_similarity": 91.0,
+      "similarity_basis": "share of equal instructions in a local variant checker",
+      "model": "claude-code",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
     }
   ]
 }

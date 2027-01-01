@@ -1,12 +1,15 @@
 // Source exposure: mixed (community declarations; CrashLogger PDB names; the executable's run-time type information; sibling-build symbol names and sibling sources through the included shared headers; the pinned image listing).
-// Code origin: from the pinned image listing; the source is copied from the twin BGSMessage_323d00 of the open pull request #3859 (same contributor) and changed where the listing differs; names as labelled below
+// Code origin: from the pinned image listing; the source is copied from the twin BGSMessage_323d00 (same contributor, #3859) and changed where the listing differs; names as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// TESForm and BaseFormComponent: from the declarations headers, labelled there; TESDescription: from TESDescription_1e1590.h, labelled there; Obj3246a0: from unmapped/support/Obj3246a0.h, labelled there, with the layout of a list node; BSFixedString: from bscore/BSFixedString.h, labelled there
+// TESForm, BaseFormComponent, TESDescription, BSFixedString: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// Obj3246a0: GUESS(low); list node in unmapped/support/Obj3246a0.h
 // BGSMessage, TESFullName: STANDIN EXE_RTTI; class names, bases and offsets as the image's type descriptors give them. The function has no name and no direct caller; the class is taken from its list of buttons at 0x50
 // BGSMessage::icon, BGSMessage::ownerQuest, BGSMessage::menuButtons, BGSMessage::flags, BGSMessage::displayTime, BGSMenuIcon, TESQuest: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // BGSMessage::MESSAGEBOX_BUTTON, text, conditions, TESCondition, TESCondition::~TESCondition, TESCondition::head: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // BGSMessage::Function323de0, TESFullName::unk08, ListIsEmpty, ListPopFront, a_list, first, second, button: GUESS(low); the two list helpers are written for this unit
 #pragma once
+
+#include "TESCondition_4a6810.h"
 
 #include <cstddef>
 #include <cstdint>
@@ -18,14 +21,6 @@
 
 class BGSMenuIcon;
 class TESQuest;
-
-class TESCondition
-{
-public:
-    ~TESCondition();  // callee at 0x4a6810
-
-    void* head;  // 00
-};
 
 class TESFullName : public BaseFormComponent
 {

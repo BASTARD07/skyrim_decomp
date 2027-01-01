@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/dc877d7b2e56b0e2f38958c7ea5118fc607298a0b32fba244207322f072eabb4.json",
+  "versions": [
+    {
+      "sha256": "dc877d7b2e56b0e2f38958c7ea5118fc607298a0b32fba244207322f072eabb4",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "__std_terminate",
+        "??1TweenMenu@@UEAA@XZ",
+        "??_7TweenMenu@@6B@",
+        "?DecrementBlurCount@UIBlurManager@@QEAAXXZ",
+        "?kTweenModeName@@3QBDB",
+        "?PopHUDMode@SendHUDMessage@@YAXPEBD@Z",
+        "??1TweenMenuMember@@QEAA@XZ",
+        "??1IMenu@@UEAA@XZ",
+        "?g_uiBlurManagerInstance@@3PEAVUIBlurManager@@EA"
+      ]
+    }
+  ]
+}

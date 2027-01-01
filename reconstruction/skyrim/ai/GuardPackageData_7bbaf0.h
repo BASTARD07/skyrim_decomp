@@ -9,26 +9,14 @@
 // unk08, unk0C, unk10: GUESS(low)
 #pragma once
 
+#include "TESPackageData_7bbaf0.h"
+
 #include "../../skyrim_shared/saveload/BGSLoadGameBuffer_637e70.h"
 
 #include <cstdint>
 
 class BGSLoadFormBuffer : public BGSLoadGameBuffer
 {
-};
-
-class TESForm;
-class BGSSaveFormBuffer;
-
-class TESPackageData
-{
-public:
-    virtual ~TESPackageData();                                      // 00
-    virtual void Copy(TESPackageData* a_package, TESForm* a_form);  // 01
-    virtual bool Compare(TESPackageData* a_package);                // 02
-    virtual void InitItem(TESForm* a_form);                         // 03
-    virtual void SaveGame(BGSSaveFormBuffer* a_buf);                // 04
-    virtual void LoadGame(BGSLoadFormBuffer* a_buf);                // 05
 };
 
 class GuardPackageData : public TESPackageData

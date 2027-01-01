@@ -35,6 +35,22 @@
       "best_code": {
         "kind": "none"
       }
+    },
+    {
+      "category": "control-flow",
+      "tried": [
+        "20 forms: several types of the hand, switch, helper, conditional expression"
+      ],
+      "still_differs": "the test of the hand",
+      "suspected_cause": "The helper that picks the hand.",
+      "best_similarity": 70.0,
+      "similarity_basis": "share of equal instructions in a local variant checker",
+      "model": "claude-code",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
     }
   ]
 }

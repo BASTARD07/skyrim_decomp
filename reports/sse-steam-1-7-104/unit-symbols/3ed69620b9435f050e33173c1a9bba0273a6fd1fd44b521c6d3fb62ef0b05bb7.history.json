@@ -1,0 +1,24 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/3ed69620b9435f050e33173c1a9bba0273a6fd1fd44b521c6d3fb62ef0b05bb7.json",
+  "versions": [
+    {
+      "sha256": "3ed69620b9435f050e33173c1a9bba0273a6fd1fd44b521c6d3fb62ef0b05bb7",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "?ForceAddRagdollToWorld@ObjectReference@papyrus@@SA_NPEAVVM@@IPEAVTESObjectREFR@@@Z",
+        "?g_memoryManagerState369ac98@@3IA",
+        "?g_memoryManager369a810@@3VMemoryManager@@A",
+        "?EnsureInit@MemoryManager@@QEAAXPEAI@Z",
+        "?Allocate@MemoryManager@@QEAAPEAXII_N@Z",
+        "??_7ForceAddRemoveRagdollFunctor@SkyrimScript@@6B@",
+        "?g_skyrimVM21a36e0@@3PEAVSkyrimVM@@EA",
+        "?QueuePostRenderCall@SkyrimVM@@QEAA_NAEBV?$BSTSmartPointer@VDelayFunctor@SkyrimScript@@@@@Z",
+        "??3@YAXPEAX_K@Z",
+        "??1?$BSTSmartPointer@VDelayFunctor@SkyrimScript@@@@QEAA@XZ",
+        "?CreateRefHandle@TESObjectREFR@@QEAAPEAV?$BSPointerHandle@VTESObjectREFR@@@@PEAV2@@Z"
+      ]
+    }
+  ]
+}

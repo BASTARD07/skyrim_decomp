@@ -20,6 +20,20 @@
       "best_code": {
         "kind": "none"
       }
+    },
+    {
+      "category": "register-schedule",
+      "tried": [
+        "11 forms of early returns, a flag and the first index"
+      ],
+      "still_differs": "two registers and one stack place, a worse form than the earlier record",
+      "suspected_cause": "not known",
+      "model": "claude-code",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
     }
   ]
 }

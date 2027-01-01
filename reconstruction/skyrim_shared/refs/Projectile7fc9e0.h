@@ -1,5 +1,5 @@
 // Source exposure: mixed (community headers; CrashLogger PDB names; the pinned image listing).
-// Code origin: original reconstruction from the pinned image listing, except IsEqual, which is adapted; names as labelled below.
+// Code origin: reconstruction from the pinned image listing with IsEqual adapted as credited below; names as labelled below.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Projectile7fc9e0: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); a partial view of Projectile, inferred from the neighbouring functions
 // Projectile7fc9e0::parentCell: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
@@ -10,9 +10,9 @@
 // SameLanes7fc9e0, lanes: GUESS(low) STANDIN; one number in all four lanes
 // hkVector4_7fc9e0::IsEqual, a_epsilon: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the method and its second parameter in hkVector4 there
 // kSameTolerance7fc9e0: GUESS(low) STANDIN; its value is the default of a_epsilon there
-// hkVector4_7fc9e0::GetX, hkVector4_7fc9e0::GetY, hkVector4_7fc9e0::GetZ, hkVector4_7fc9e0::SetSum, HavokToGamePoint7fc9e0, a_value, a_vector, a_left, a_right, a_other, unk20, unk30, zeroVector19ba670, kHavokToSkyrim7fc9e0: GUESS(low)
-// NiPoint3: from unmapped/support/NiPoint3_56f9e0.h, labelled there
-// TESObjectCELL, TESObjectCELL::ContainsWater, TESObjectCELL::GetExteriorWaterHeight: from skyrim_shared/world/TESObjectCELL_2bee00.h, labelled there
+// point, hkVector4_7fc9e0::GetX, hkVector4_7fc9e0::GetY, hkVector4_7fc9e0::GetZ, hkVector4_7fc9e0::SetSum, HavokToGamePoint7fc9e0, a_value, a_vector, a_left, a_right, a_other, unk20, unk30, zeroVector19ba670, kHavokToSkyrim7fc9e0: GUESS(low)
+// NiPoint3: from gamebryo/nimain/NiPoint3_331c458.h, labelled there
+// TESObjectCELL, TESObjectCELL::ContainsWater, TESObjectCELL::GetExteriorWaterHeight: from skyrim_shared/world/TESObjectCELL_2bf630.h, labelled there
 // Adapted bodies: hkVector4_7fc9e0::IsEqual follows hkVector4::IsEqual in CharmedBaryon/CommonLibSSE-NG@b93280e src/RE/H/hkVector4.cpp:31 (MIT), but tests three lanes where that tests four.
 #pragma once
 
@@ -20,8 +20,8 @@
 #include <cstdint>
 #include <intrin.h>
 
-#include "../../unmapped/support/NiPoint3_56f9e0.h"
-#include "../world/TESObjectCELL_2bee00.h"
+#include "../../gamebryo/nimain/NiPoint3_331c458.h"
+#include "../world/TESObjectCELL_2bf630.h"
 
 // How far two vectors may differ in x, y and z and still count as the same.
 constexpr float kSameTolerance7fc9e0 = 0.001f;
@@ -71,10 +71,11 @@ struct hkVector4_7fc9e0
 // Converts a position of the physics world to game units.
 inline NiPoint3 HavokToGamePoint7fc9e0(const hkVector4_7fc9e0& a_vector)
 {
-    const float x = a_vector.GetX() * kHavokToSkyrim7fc9e0;
-    const float y = a_vector.GetY() * kHavokToSkyrim7fc9e0;
-    const float z = a_vector.GetZ() * kHavokToSkyrim7fc9e0;
-    return NiPoint3(x, y, z);
+    NiPoint3 point;
+    point.x = a_vector.GetX() * kHavokToSkyrim7fc9e0;
+    point.y = a_vector.GetY() * kHavokToSkyrim7fc9e0;
+    point.z = a_vector.GetZ() * kHavokToSkyrim7fc9e0;
+    return point;
 }
 
 extern const hkVector4_7fc9e0 zeroVector19ba670;  // data at 0x19ba670

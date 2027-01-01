@@ -1,6 +1,6 @@
 // New function names and signatures, unknown global names, and newly split unknown regions: GUESS(low); declarations follow the observed operations.
 // Code origin: declarations retained from the labelled existing local unit; new members inferred from the local listing.
-// Source exposure: mixed (names and declarations from community headers; base classes, sizes and
+// Source exposure: mixed (community headers and the pinned image listing).
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // TESLevCharacter: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) EXE_RTTI
 // TESObject, TESBoundObject, TESBoundAnimObject: STANDIN EXE_RTTI
@@ -12,8 +12,6 @@
 
 namespace ReconstructedTESLevCharacter {
 
-
-#include <cstdint>
 #include "TESForm.h"
 
 class TESLevCharacter;
@@ -22,7 +20,6 @@ class TESLevCharacter;
 void InitLeveledListState(void* a_list, TESLevCharacter* a_owner);
 void InitModelTextureSwapState(void* a_swap, TESLevCharacter* a_owner);
 void ResetOwnerState(TESLevCharacter* a_owner, bool a_flag);
-
 
 class TESObject : public TESForm
 {

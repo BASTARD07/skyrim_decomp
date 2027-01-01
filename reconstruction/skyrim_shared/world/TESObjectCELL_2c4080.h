@@ -3,13 +3,15 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Adapted bodies: none
 // TESObjectCELL, Setting, Setting::GetUInt, Setting::data, Setting::Data, Data::u, Setting::name: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// TESObjectCELL, Setting: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); only the members this function reads
+// TESObjectCELL, Setting: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the setting exposes its unsigned value
 // TESObjectCELL::iHoursToRespawnCell, TESObjectCELL::iHoursToRespawnCellCleared: SYMBOLS(tesv-2013-map)
 // isCellReset: CRASHLOGGER_PDB(59818@2026.10.24); the function name only, without an owner class
 // TESObjectCELL::isCellReset: GUESS(low); owner inferred because the function reads the two TESObjectCELL settings
 // a_currentHours, a_lastReset, a_cleared, hours, result: GUESS(low)
 // TESObjectCELL, Setting: SIBLING(momusdigital/f3_decomp@f5bac1b5, CC0-1.0); not taken from it
 #pragma once
+
+#include "TESObjectCELL_2bf630.h"
 
 #include <cstdint>
 
@@ -28,14 +30,4 @@ public:
 
     Data        data;  // 08
     const char* name;  // 10
-};
-
-class TESObjectCELL
-{
-public:
-    static bool isCellReset(std::uint32_t a_currentHours, std::uint32_t a_lastReset, bool a_cleared);
-
-protected:
-    static Setting iHoursToRespawnCell;
-    static Setting iHoursToRespawnCellCleared;
 };

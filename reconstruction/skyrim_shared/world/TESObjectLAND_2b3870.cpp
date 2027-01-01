@@ -1,9 +1,9 @@
-// Source exposure: mixed (community headers; the pinned image listing).
+// Source exposure: mixed (community headers, public Fallout 4 sibling bodies through the point header, the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
 // 0x2b3870 TESObjectLAND::Function2b3870
-// Adapted bodies: none
+// Adapted bodies: none in this file. The point operations are in gamebryo/nimain/NiPoint3_f274e0.h, credited there.
 #include "TESObjectLAND_2b3870.h"
 
 void TESObjectLAND::Function2b3870(int a_quadrant, int a_vertex, NiPoint3* a_out)

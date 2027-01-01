@@ -1,5 +1,5 @@
 // Source exposure: mixed (community declarations and names; CrashLogger PDB names; the executable's run-time type information; names from a 2013 linker map and a Fallout 4 symbol file; sibling f4_decomp names; the pinned image listing).
-// Code origin: original reconstruction from the pinned image listing; names as labelled in the header
+// Code origin: the handler follows the pinned image listing; the adapted BSTArray bodies are in bsscript/GameFunctions.h; names as labelled in the header
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // 0x37f730 ConsoleFunctions::SyncCharacterFromSaveFile
 // Adapted bodies: through the headers, from CharmedBaryon/CommonLibSSE-NG@b93280e (MIT): BSTArray empty, begin and end from include/RE/B/BSTArray.h:39, :489 and :493.

@@ -577,6 +577,9 @@ class GhTests(unittest.TestCase):
                 self.assertEqual(data['verdict'], 'ready')
                 self.assertEqual(data['model'], model)
         self.assertEqual(len(posts), 2)
+        path.write_text(safe, encoding='utf-8-sig')
+        self.assertEqual(self.invoke(cli)[0], contrib.OK)
+        self.assertEqual(posts[2:], [posts[0]])
 
     def test_a_ready_self_review_hands_a_draft_pr_to_the_bot(self):
         path = Path(self.tmp.name) / 'self-review.txt'

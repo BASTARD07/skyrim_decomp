@@ -11,16 +11,12 @@
 // ConsoleLog, ConsoleLog::Function90f1b0: from skyrim/interface/ConsoleLog_90f1b0.h, labelled there
 #pragma once
 
+#include "ConsoleFunctions.h"
+
 #include <cstddef>
 #include <cstdint>
 
 #include "../skyrim/interface/ConsoleLog_90f1b0.h"
-
-struct SCRIPT_PARAMETER;
-class ScriptData;
-class ScriptLocals;
-class TESObjectREFR;
-class Script;
 
 // The object holding the postpone-blurry-effect flag, reduced to that flag.
 struct Global333d40a0
@@ -35,11 +31,3 @@ extern ConsoleLog*     g_31dfb70;
 extern const char      g_format1844180[];
 extern const char      g_string1840898[];
 extern const char      g_string184089c[];
-
-class ConsoleFunctions
-{
-public:
-    static bool TogglePostponeBlurryEffect(const SCRIPT_PARAMETER*, ScriptData*, TESObjectREFR*,
-                                           TESObjectREFR*, Script*, ScriptLocals*, double&,
-                                           std::uint32_t&);
-};

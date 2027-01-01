@@ -27,26 +27,36 @@
           "/Ireconstruction",
           "/showIncludes"
         ],
-        "object_sha256": "9fef9072fef12f2ca8aac9b57a2add961cda294c0cafabfdb14e021dcad59b83",
+        "object_sha256": "384c5b6d2163e30f7ccfafa7ee3c6109de83cc82dbeaed43b9f1404ebc79755d",
         "opened_equals_closure": true,
         "repository_files_opened": [
+          "reconstruction/bsaudio/BSSoundHandle_164a40.h",
           "reconstruction/bscore/BSFixedString.h",
           "reconstruction/bscore/BSReadWriteLock.h",
-          "reconstruction/skyrim_shared/forms/BaseFormComponent.h",
-          "reconstruction/skyrim_shared/forms/ExtraDataList_1e1fd0.h",
-          "reconstruction/skyrim_shared/forms/TESContainer.h",
-          "reconstruction/skyrim_shared/forms/TESForm.h",
-          "reconstruction/skyrim_shared/refs/BSHandleRefObject.h",
+          "reconstruction/bscore/BSSimpleList_183090.h",
+          "reconstruction/bscore/BSSpinLock.h",
+          "reconstruction/bscore/BSTEventSink.h",
+          "reconstruction/bscore/BSTSmartPointer_194880.h",
+          "reconstruction/bscore/MemoryManager.h",
+          "reconstruction/gamebryo/nianimation/IAnimationGraphManagerHolder_194880.h",
+          "reconstruction/gamebryo/nimain/NiObject_150ed00.h",
+          "reconstruction/gamebryo/nimain/NiPointer_194880.h",
+          "reconstruction/gamebryo/nimain/NiTransform_73c5c0.h",
+          "reconstruction/skyrim_shared/extradata/ExtraDataList_2ff700.h",
+          "reconstruction/skyrim_shared/forms/TESForm_2e1810.h",
+          "reconstruction/skyrim_shared/refs/BSPointerHandle_194880.h",
           "reconstruction/skyrim_shared/refs/BeamProjectile_7e0700.h",
           "reconstruction/skyrim_shared/refs/BeamProjectile_7e07f0.cpp",
           "reconstruction/skyrim_shared/refs/BeamProjectile_7e07f0.h",
-          "reconstruction/skyrim_shared/refs/TESObjectREFR.h"
+          "reconstruction/skyrim_shared/refs/OBJ_REFR_2e1810.h",
+          "reconstruction/skyrim_shared/refs/Projectile_7e1e60.h",
+          "reconstruction/skyrim_shared/refs/TESObjectREFR_194880.h"
         ]
       }
     }
   },
   "ci_confirmation": {
-    "base_sha": "ce3b07005028a8cee37dee159f386e8010b12f47",
+    "base_sha": "decf8e16b1114745f1f52a5431e411ddfbe1e08e",
     "build_id": "sse-steam-1-7-104",
     "compiler_pins_sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf",
     "conclusion": "success",
@@ -57,7 +67,7 @@
       "machine": "homelab-podman",
       "os": "linux"
     },
-    "head_sha": "455bf0fc6e28f8317d0ea070f04892d892bca0a4",
+    "head_sha": "da5e6bf1b2cc043bcc7e9fb38dea4867cf1d74e6",
     "host_id": "github-windows-native",
     "job": "hash",
     "kind": "pr-check-hash",
@@ -70,10 +80,10 @@
     "recipe_sha256": "b1119bb6d7e96bcd776dd4e4ac598fb74441d25e055ecd1c733a71482655bcfc",
     "result": "hash-match",
     "run_attempt": 1,
-    "run_id": 52876103914,
+    "run_id": 53048015473,
     "rva": "0x7e07f0",
     "schema": 2,
-    "source_sha256": "25b8877f56cb47898b117e3f6c3364963426371ecb458e4f70c1900de6f7e4f6",
+    "source_sha256": "ef038d4ec793c6405616e5cc1a530c1d7a13cc901cc2aed39bb6e2855f579756",
     "status": "pass",
     "symbols": [
       "?Function7e07f0@BeamProjectile_7e07f0@@QEAAMXZ"
@@ -109,7 +119,7 @@
         "candidate": {
           "code_section_sha256": "4c775b7480f8b433bce48f59bb3be2115347e8dcbf0397af3db73183866ba912",
           "code_sections": 2,
-          "object_sha256": "9fef9072fef12f2ca8aac9b57a2add961cda294c0cafabfdb14e021dcad59b83"
+          "object_sha256": "384c5b6d2163e30f7ccfafa7ee3c6109de83cc82dbeaed43b9f1404ebc79755d"
         },
         "comparator": {
           "source_sha256": "6bf71d89b21ea1da2659302269501becec45984942f017f52a1b71d339d08e46",
@@ -188,7 +198,7 @@
         "result": "pass",
         "source": {
           "path": "reconstruction/skyrim_shared/refs/BeamProjectile_7e07f0.cpp",
-          "source_revision": "25b8877f56cb47898b117e3f6c3364963426371ecb458e4f70c1900de6f7e4f6"
+          "source_revision": "ef038d4ec793c6405616e5cc1a530c1d7a13cc901cc2aed39bb6e2855f579756"
         },
         "symbol_map_sha256": "971fa6418ce053fab4b85a838d104d83df711e682f6e9c20630c325caa87bea7",
         "target": {
@@ -201,20 +211,30 @@
   ],
   "source": {
     "compiled": "reconstruction/skyrim_shared/refs/BeamProjectile_7e07f0.cpp",
-    "digest": "25b8877f56cb47898b117e3f6c3364963426371ecb458e4f70c1900de6f7e4f6",
+    "digest": "ef038d4ec793c6405616e5cc1a530c1d7a13cc901cc2aed39bb6e2855f579756",
     "digest_method": "tu-sha256-v2",
     "translation_unit": [
+      "reconstruction/bsaudio/BSSoundHandle_164a40.h",
       "reconstruction/bscore/BSFixedString.h",
       "reconstruction/bscore/BSReadWriteLock.h",
-      "reconstruction/skyrim_shared/forms/BaseFormComponent.h",
-      "reconstruction/skyrim_shared/forms/ExtraDataList_1e1fd0.h",
-      "reconstruction/skyrim_shared/forms/TESContainer.h",
-      "reconstruction/skyrim_shared/forms/TESForm.h",
-      "reconstruction/skyrim_shared/refs/BSHandleRefObject.h",
+      "reconstruction/bscore/BSSimpleList_183090.h",
+      "reconstruction/bscore/BSSpinLock.h",
+      "reconstruction/bscore/BSTEventSink.h",
+      "reconstruction/bscore/BSTSmartPointer_194880.h",
+      "reconstruction/bscore/MemoryManager.h",
+      "reconstruction/gamebryo/nianimation/IAnimationGraphManagerHolder_194880.h",
+      "reconstruction/gamebryo/nimain/NiObject_150ed00.h",
+      "reconstruction/gamebryo/nimain/NiPointer_194880.h",
+      "reconstruction/gamebryo/nimain/NiTransform_73c5c0.h",
+      "reconstruction/skyrim_shared/extradata/ExtraDataList_2ff700.h",
+      "reconstruction/skyrim_shared/forms/TESForm_2e1810.h",
+      "reconstruction/skyrim_shared/refs/BSPointerHandle_194880.h",
       "reconstruction/skyrim_shared/refs/BeamProjectile_7e0700.h",
       "reconstruction/skyrim_shared/refs/BeamProjectile_7e07f0.cpp",
       "reconstruction/skyrim_shared/refs/BeamProjectile_7e07f0.h",
-      "reconstruction/skyrim_shared/refs/TESObjectREFR.h"
+      "reconstruction/skyrim_shared/refs/OBJ_REFR_2e1810.h",
+      "reconstruction/skyrim_shared/refs/Projectile_7e1e60.h",
+      "reconstruction/skyrim_shared/refs/TESObjectREFR_194880.h"
     ]
   },
   "submitter": "unwit1",

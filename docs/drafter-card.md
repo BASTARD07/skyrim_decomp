@@ -226,8 +226,8 @@ after `ucomiss`, which `/fp:fast` omits), stop and report it as the blocker: rec
 yours to change. **Never** edit tools/, reports/, data/, recipes or another unit, mark anything
 `matched`, commit, push, post, start agents or drive Boat by hand.
 
-**When a function is stuck**, route a best score of at least 90% to one
-[permuter run](permuter.md) with `--budget 300 --outage 0`, using the best source.
+**When a function is stuck** at a best score of at least 90%, you may make one
+[permuter run](permuter.md) with `--budget 150 --outage 0` on the best source, as that guide says.
 Verify any winner through the usual comparison and review. For lower scores or an unsuccessful
 run, park the best try in the near-miss pool. Take the function out of the unit so the rest still
 passes. Save the function, and any header lines only it needs, to

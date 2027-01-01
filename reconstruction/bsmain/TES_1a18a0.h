@@ -1,6 +1,5 @@
 // Build sse-steam-1-7-104. Source exposure: mixed (community headers, CrashLogger PDB names, FO4 PDB hints, pinned image listing).
 // Code origin: original declarations from the pinned image listing; names and prototypes as labelled below
-// Names from the Fallout 4 database are permitted by the 2026-11-22 decision in docs/authorizations.md.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Labels: v2
 // TES, TES::gridCells, TES::interiorCell, TES::exteriorBuffer, TES::worldSpace, TES::GetCell, GridCellArray, TESWorldSpace, TESWorldSpace::largeRefData, BGSLargeRefData, TESObjectCELL, TESObjectCELL::formFlags, TESObjectCELL::cellFlags, TESObjectCELL::cellState, TESObjectCELL::CellState, TESObjectCELL::worldSpace, TESDataHandler, CellState: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
@@ -13,6 +12,7 @@
 
 
 #include "TESGlobals.h"
+#include "../skyrim_shared/world/GridCellArray_227190.h"
 #include "../unmapped/support/NiPoint3_1a18a0.h"
 #include <cstddef>
 #include <cstdint>
@@ -70,13 +70,6 @@ public:
 };
 static_assert(offsetof(TESObjectCELL, cellState) == 0x44, "cellState offset");
 static_assert(offsetof(TESObjectCELL, worldSpace) == 0x128, "worldSpace offset");
-
-// Partial view: only the members this unit uses.
-class GridCellArray
-{
-public:
-    void UpdateManagedNodes();  // callee at 0x227810
-};
 
 // Partial view: only the members this unit uses.
 class TESDataHandler

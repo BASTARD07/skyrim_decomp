@@ -26,13 +26,15 @@
           "/Gy",
           "/showIncludes"
         ],
-        "object_sha256": "abc7a3b1a28b74e1afad76ca3126f8127b6a6174b16267158e44d215e6511b0b",
+        "object_sha256": "6d0547b3adada8d08b196ceeeb56403457c15cb42864fdf67e86675335fa5fd5",
         "opened_equals_closure": true,
         "repository_files_opened": [
           "reconstruction/bscore/BSTArray_301750.h",
           "reconstruction/bscore/BSTSmartPointer.h",
+          "reconstruction/bsscript/ConsoleFunctions.h",
           "reconstruction/bsscript/ConsoleFunctions_3663b0.cpp",
           "reconstruction/bsscript/ConsoleFunctions_3663b0.h",
+          "reconstruction/bsscript/GameFunctions_36abf0.h",
           "reconstruction/gamebryo/nianimation/IAnimationGraphManagerHolder_6b6920.h",
           "reconstruction/skyrim/interface/ConsoleLog_90f1b0.h",
           "reconstruction/skyrim_shared/refs/BSHandleRefObject.h"
@@ -41,7 +43,7 @@
     }
   },
   "ci_confirmation": {
-    "base_sha": "b149019da843f28ae3be863ade4f5bec2cb62fac",
+    "base_sha": "027d246a484326cefb74845ec1a421ae6388f0a7",
     "build_id": "sse-steam-1-7-104",
     "compiler_pins_sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf",
     "conclusion": "success",
@@ -52,7 +54,7 @@
       "machine": "homelab-podman",
       "os": "linux"
     },
-    "head_sha": "6ce3afd16f3fcfe448e214bcf81700c04861be1c",
+    "head_sha": "f2f8f5fd4d3d3d59ac4fac5e90ed6780c603b50c",
     "host_id": "github-windows-native",
     "job": "hash",
     "kind": "pr-check-hash",
@@ -65,10 +67,10 @@
     "recipe_sha256": "923a7ef7ea6d9792a66669014f059f40af29e111b065f2ae6b0a6835d7f4e838",
     "result": "hash-match",
     "run_attempt": 1,
-    "run_id": 52894404806,
+    "run_id": 53046805953,
     "rva": "0x3663b0",
     "schema": 2,
-    "source_sha256": "13ce1a9570c0914dadbe1defea317c5540ae1a4f578c65f07125cf55cbe69dab",
+    "source_sha256": "455a6098c3e42a76cd8e6cf11e34f59efcb6a9474167efe747819ee9a98cfdc3",
     "status": "pass",
     "symbols": [
       "?RecvAnimEvent@ConsoleFunctions@@SA_NPEBUSCRIPT_PARAMETER@@PEAVScriptData@@PEAVTESObjectREFR@@2PEAVScript@@PEAVScriptLocals@@AEANAEAI@Z"
@@ -104,7 +106,7 @@
         "candidate": {
           "code_section_sha256": "27ec9a093861478b966c7f6abc5ee1fb9da1794f504582a6c0abc89455c757ab",
           "code_sections": 2,
-          "object_sha256": "abc7a3b1a28b74e1afad76ca3126f8127b6a6174b16267158e44d215e6511b0b"
+          "object_sha256": "6d0547b3adada8d08b196ceeeb56403457c15cb42864fdf67e86675335fa5fd5"
         },
         "comparator": {
           "source_sha256": "6bf71d89b21ea1da2659302269501becec45984942f017f52a1b71d339d08e46",
@@ -180,7 +182,7 @@
         "result": "pass",
         "source": {
           "path": "reconstruction/bsscript/ConsoleFunctions_3663b0.cpp",
-          "source_revision": "13ce1a9570c0914dadbe1defea317c5540ae1a4f578c65f07125cf55cbe69dab"
+          "source_revision": "455a6098c3e42a76cd8e6cf11e34f59efcb6a9474167efe747819ee9a98cfdc3"
         },
         "symbol_map_sha256": "0d8377c845fcc62a0ddac1ebdd24842084c927530ee67e2a3d8812f74c9e5438",
         "target": {
@@ -193,13 +195,15 @@
   ],
   "source": {
     "compiled": "reconstruction/bsscript/ConsoleFunctions_3663b0.cpp",
-    "digest": "13ce1a9570c0914dadbe1defea317c5540ae1a4f578c65f07125cf55cbe69dab",
+    "digest": "455a6098c3e42a76cd8e6cf11e34f59efcb6a9474167efe747819ee9a98cfdc3",
     "digest_method": "tu-sha256-v2",
     "translation_unit": [
       "reconstruction/bscore/BSTArray_301750.h",
       "reconstruction/bscore/BSTSmartPointer.h",
+      "reconstruction/bsscript/ConsoleFunctions.h",
       "reconstruction/bsscript/ConsoleFunctions_3663b0.cpp",
       "reconstruction/bsscript/ConsoleFunctions_3663b0.h",
+      "reconstruction/bsscript/GameFunctions_36abf0.h",
       "reconstruction/gamebryo/nianimation/IAnimationGraphManagerHolder_6b6920.h",
       "reconstruction/skyrim/interface/ConsoleLog_90f1b0.h",
       "reconstruction/skyrim_shared/refs/BSHandleRefObject.h"

@@ -26,6 +26,7 @@
 // Function2ff700, Function3020c0, AsActor, MakeRefHandle, a_newCell, a_newSpace, a_stage, a_saveData, a_worldObject, a_visitorData, a_ref, unk90, unk9C, Slot*: GUESS(low)
 // BSHandleRefObject, BSPointerHandle, BSPointerHandleManagerInterface, BSPointerHandleSmartPointer, BSTEventSink, ExtraDataList, FormID, HandleManager17ebe0, IAnimationGraphManagerHolder, NiPoint3, OBJ_REFR, TESForm: from the included headers, labelled there
 // TESObjectREFR::Function2f56e0: GUESS(low); as in the merged TESObjectREFR_2f56e0.cpp
+// Load3D, a_backgroundLoading, GetLinearVelocity, a_velocity: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 #pragma once
 
 #include <cstddef>
@@ -116,7 +117,7 @@ public:
     virtual void Slot67();  // 67
     virtual void Slot68();  // 68
     virtual void Slot69();  // 69
-    virtual void Slot6A();  // 6A
+    virtual NiAVObject* Load3D(bool a_backgroundLoading);  // 6A
     virtual void Slot6B();  // 6B
     virtual void Slot6C();  // 6C
     virtual void Slot6D();  // 6D
@@ -144,7 +145,7 @@ public:
     virtual void Slot83();  // 83
     virtual void Slot84();  // 84
     virtual void Slot85();  // 85
-    virtual void Slot86();  // 86
+    virtual void GetLinearVelocity(NiPoint3& a_velocity) const;  // 86
     virtual void Slot87();  // 87
     virtual void Slot88();  // 88
     virtual void Slot89();  // 89

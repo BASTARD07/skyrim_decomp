@@ -1,30 +1,21 @@
-// Source exposure: mixed (the pinned image listing; adapted from the Fallout 4 sibling decompilation f4_decomp; CommonLibSSE-NG declarations).
+// Source exposure: mixed (CrashLogger PDB names through bshavok/hkMemoryRouter_c467a0.h; the pinned image listing; adapted from the Fallout 4 sibling decompilation f4_decomp; CommonLibSSE-NG declarations).
 // Code origin: the swizzleObjectMember body is adapted from the Fallout 4 decompilation; layout, offsets and the constructor from the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1417d0000_8_o2.cpp:232
 // ArrayOfTuplesImplementation: STANDIN EXE_RTTI
 // hkDataRefCounted, hkDataArrayImpl, addExternalReference, removeExternalReference, swizzleObjectMember, setImpl, impl, tupleCount: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // hkMemoryAllocator, BlockAlloc: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// hkMemoryRouter, allocator58, g_hkMemoryRouterTlsSlot, TlsGetValue: GUESS(low) STANDIN
-// memSizeAndFlags, referenceCount, externalCount, Unk_01-Unk_07, unk00, a_name, a_impl, a_tupleCount, a_size, a_ptr: GUESS(low); slot names unknown, placeholders by slot
+// g_hkMemoryRouterTlsSlot, TlsGetValue: GUESS(low)
+// memSizeAndFlags, referenceCount, externalCount, Unk_01-Unk_07, a_name, a_impl, a_tupleCount, a_size, a_ptr: GUESS(low); slot names unknown, placeholders by slot
 // swizzle: GUESS(low); not declared under this name and scope in the cited sources
+// hkMemoryRouter, hkMemoryRouter::heap: CRASHLOGGER_PDB(59818@2026.10.24); the PDB names the member at 0x58 Heap
+// hkMemoryRouter: GUESS(low); for the draft of this unit
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
 
-#include "hkMemoryAllocator_aaa830.h"
-
-extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long a_index);
-
-// A partial view of hkMemoryRouter: only the block allocator at 0x58 is reached here.
-struct hkMemoryRouter
-{
-    std::uint8_t       unk00[0x58];  // 00
-    hkMemoryAllocator* allocator58;  // 58
-};
-
-extern std::uint32_t g_hkMemoryRouterTlsSlot;
+#include "hkMemoryRouter_c467a0.h"
 
 class hkDataRefCounted
 {
@@ -47,10 +38,9 @@ public:
     }
 
     // The class allocator: a block from the calling thread's memory router, tagged with its size.
-    static void* operator new(std::size_t a_size)
+    static inline void* operator new(std::size_t a_size)
     {
-        auto* router = static_cast<hkMemoryRouter*>(TlsGetValue(g_hkMemoryRouterTlsSlot));
-        auto* object = static_cast<hkDataRefCounted*>(router->allocator58->BlockAlloc(static_cast<int>(a_size)));
+        auto* object = static_cast<hkDataRefCounted*>(GetThreadHeapc467a0().BlockAlloc(static_cast<int>(a_size)));
         object->memSizeAndFlags = static_cast<std::uint16_t>(a_size);
         return object;
     }

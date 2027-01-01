@@ -6,10 +6,10 @@
 // Adapted bodies: none
 #include "TES_1a03e0.h"
 
-// Guess: finishes a cell that is neither attaching nor already loaded once it is ready, and marks it loaded.
+// Guess: finishes a cell that is neither attached nor already loaded once it is ready, and marks it loaded.
 bool TES::TryFinishCellLoad(TESObjectCELL* cell)
 {
-    if (cell && cell->cellState != TESObjectCELL::kAttachingState && cell->cellState != TESObjectCELL::kLoadedState) {
+    if (cell && cell->cellState != TESObjectCELL::kAttached && cell->cellState != TESObjectCELL::kLoadedState) {
         if (cell->IsReadyToFinish2c52d0()) {
             cell->FinishAttach(true);
             Function1ab460(cell);

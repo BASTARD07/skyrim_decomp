@@ -7,13 +7,13 @@
 #include "BeamProjectile_7e0420.h"
 
 // Handles a procedural geometry event by querying the projectile's 3D object and forwarding it to the update helper.
-// CrashLogger PDB lists this as BSTEventSink_BSProceduralGeomEvent_::Handle; named ProcessEvent per CommonLibSSE-NG.
+// BSTEventSink_BSProceduralGeomEvent_::Handle: CRASHLOGGER_PDB(59818@2026.10.24); the name for ProcessEvent
 BSEventNotifyControl BeamProjectile::ProcessEvent(
     const BSProceduralGeomEvent* a_event,
     BSTEventSource<BSProceduralGeomEvent>* a_eventSource)
 {
     (void)a_event;
     (void)a_eventSource;
-    OnProceduralGeomEvent(Get3D());
+    OnProceduralGeomEvent(Get3D2());
     return BSEventNotifyControl::kContinue;
 }

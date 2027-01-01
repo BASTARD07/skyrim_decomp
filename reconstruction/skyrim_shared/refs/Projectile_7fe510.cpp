@@ -9,7 +9,7 @@
 // collision command is issued over the node, and the node is pinned to a keyframed motion.
 void Projectile::Function7fe510(NiAVObject* a_node)
 {
-    unkE8->Function1047f70(a_node, false);
+    shapePhantom->Function1047f70(a_node, false);
     RunCollisionCommandE(a_node, false, true, false);
     a_node->SetMotionType(kKeyframedMotion, true, false, true);
 }

@@ -4,17 +4,11 @@
 // BGSApparatus, BGSDefaultObjectManager, BSTSingletonImplicit, TESForm, BGSKeyword: EXE_RTTI
 // BGSDefaultObjectManager::objects, BGSDefaultObjectManager::objectInit, GetSingleton, BGSApparatus::GetDefaultKeyword: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // BGSDefaultObjectManager::ObjectIfReady, kApparatusKeywordSlot, kDefaultObjectSlots, slot, singleton, unk*: GUESS(low)
+// TESForm::~TESForm: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 #pragma once
 
 #include <cstdint>
-
-class TESForm
-{
-public:
-    virtual ~TESForm();
-
-    std::uint8_t unk08[0x18];
-};
+#include "TESForm_333dd0.h"
 
 class BGSKeyword : public TESForm
 {

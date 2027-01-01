@@ -1,0 +1,29 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/6ccbf6a951df6e5c2ccca495290497e7b8ab53a37b2864d182e52a053060decb.json",
+  "versions": [
+    {
+      "sha256": "6ccbf6a951df6e5c2ccca495290497e7b8ab53a37b2864d182e52a053060decb",
+      "base": null,
+      "added": [
+        "__imp_TlsGetValue",
+        "??1hkpDisableEntityCollisionFilter@@UEAA@XZ",
+        "??_7hkpDisableEntityCollisionFilter@@6BhkReferencedObject@@@",
+        "??_7hkpDisableEntityCollisionFilter@@6BhkpCollidableCollidableFilter@@@",
+        "??_7hkpDisableEntityCollisionFilter@@6BhkpShapeCollectionFilter@@@",
+        "??_7hkpDisableEntityCollisionFilter@@6BhkpRayShapeCollectionFilter@@@",
+        "??_7hkpDisableEntityCollisionFilter@@6BhkpRayCollidableFilter@@@",
+        "??_7hkpDisableEntityCollisionFilter@@6B@",
+        "?g_hkMemoryRouterTlsSlot@@3IA",
+        "?RemoveEntityListener@hkpEntity@@QEAAXPEAVhkpEntityListener@@@Z",
+        "?s_alloc@hkContainerHeapAllocator@@2UAllocator@1@A",
+        "??_7hkpEntityListener@@6B@",
+        "??_7hkpRayCollidableFilter@@6B@",
+        "??_7hkpRayShapeCollectionFilter@@6B@",
+        "??_7hkpShapeCollectionFilter@@6B@",
+        "??_7hkpCollidableCollidableFilter@@6B@",
+        "??_7hkBaseObject@@6B@"
+      ]
+    }
+  ]
+}

@@ -1,25 +1,12 @@
 // Source exposure: mixed (community declarations and the pinned image listing).
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Code origin: minimal layout declarations for the locally observed function, with community names and signatures.
-// FavoritesHandler, FavoritesHandler::CanProcess, InputEvent, InputEvent::HasIDCode, InputEvent::QUserEvent, BSFixedString, BSFixedString::_data, UserEvents, UserEvents::favorites: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// FavoritesHandler, FavoritesHandler::CanProcess, InputEvent, InputEvent::HasIDCode, InputEvent::QUserEvent, BSFixedString, UserEvents, UserEvents::favorites: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // UserEvents::unk00, gUserEvents, gFavoritesBlocked, FindFavoriteHotkey: GUESS(low)
+// BSFixedString::_data: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); for the draft of this unit
 #pragma once
 
-#include <cstddef>
-#include <cstdint>
-
-struct BSFixedString
-{
-    const char* _data;
-};
-
-class InputEvent
-{
-public:
-    virtual ~InputEvent();
-    virtual bool HasIDCode() const;
-    virtual const BSFixedString& QUserEvent() const;
-};
+#include "InputEvent_961dd0.h"
 
 struct UserEvents
 {

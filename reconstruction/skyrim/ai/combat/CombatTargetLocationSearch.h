@@ -3,8 +3,6 @@
 // Licence: fo4-private reused with author permission conditional on anonymity.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
-// BSFixedString: STANDIN GUESS(low)
-// data: GUESS(low)
 // Sibling source: fo4-private@1b765c70 src/Game/AI/Combat/CombatTargetMap.cpp:19
 // CombatTargetLocationSearch, GetClassType: SIBLING(fo4-private@1b765c70, author-permission)
 // Function859fe0, Function199fa0, LockGuard, unknown00, field10, unknown18, lock: GUESS(low) STANDIN
@@ -17,7 +15,7 @@
 
 #include "bscore/BSSpinLock.h"
 
-class CombatObjectBase { public: static unsigned int GenerateClassType(const char*); };
+#include "CombatTargetSelector.h"
 
 struct LockGuard
 {

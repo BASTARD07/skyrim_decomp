@@ -7,36 +7,13 @@
 // BSString::data, ::size, ::capacity: GUESS(low)
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e src/fallout_shared/bgsvoicetype.cpp:61 resembles BGSVoiceType::~BGSVoiceType (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // TESForm::sourceFiles, TESForm::formFlags, TESForm::formID, TESForm::inGameFormFlags, TESForm::formType: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// TESForm::unk1B, TESForm::unk1C: GUESS(low)
+// TESForm::~TESForm, TESForm::ClearData: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); slots 00 and 05, callees at 0x1e3350 and 0x1e36b0
 #pragma once
+#include "../forms/TESForm_333dd0.h"
 
 #include <cstdint>
 #include <cstddef>
 
-class BaseFormComponent
-{
-public:
-    virtual ~BaseFormComponent() {}                       // 00
-    virtual void InitializeDataComponent() {}             // 01
-    virtual void ClearDataComponent() {}                  // 02
-    virtual void CopyComponent(BaseFormComponent*) {}     // 03
-};
-
-class TESForm : public BaseFormComponent
-{
-public:
-    ~TESForm() override;            // 00; callee at 0x1e3350
-    virtual void InitializeData();  // 04
-    virtual void ClearData();       // 05; callee at 0x1e36b0
-
-    void*         sourceFiles;      // 08
-    std::uint32_t formFlags;        // 10
-    std::uint32_t formID;           // 14
-    std::uint16_t inGameFormFlags;  // 18
-    std::uint8_t  formType;         // 1A
-    std::uint8_t  unk1B;            // 1B
-    std::uint32_t unk1C;            // 1C
-};
 static_assert(sizeof(TESForm) == 0x20, "TESForm size");
 
 class BSString

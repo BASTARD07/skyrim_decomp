@@ -13,7 +13,7 @@
 // BGSSaveLoadManager::Function6231f0, BGSSaveLoadManager::Function623310, BGSSaveLoadManager::Function625850, a_arg1, a_flags: GUESS(low); placeholder names, the last one as in the merged unit skyrim/interface/UISaveLoadManager_990270.h
 // g_userEvents32048d0, g_ui219e5c0, g_saveLoadManager3223e60: GUESS(low); the globals as most merged units name them
 // kQuickSaveRequest, kQuickLoadRequest: GUESS(low); request codes the handler passes on
-// InputEvent::unk0C, IDEvent::unk24, MenuEventHandler::unk08, UserEvents::unk00, UI::unk00: GUESS(low)
+// IDEvent::unk24, MenuEventHandler::unk08, UserEvents::unk00, UI::unk00: GUESS(low)
 // operator==, a_lhs, a_rhs: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the string comparison NG declares as a friend of BSFixedString
 // BSFixedString, BSFixedString::value: from bscore/BSFixedString.h, labelled there
 #pragma once
@@ -21,40 +21,11 @@
 #include <cstddef>
 #include <cstdint>
 
-#include "../../bscore/BSFixedString.h"
-
-// Pooled strings are equal when they share their text.
-inline bool operator==(const BSFixedString& a_lhs, const BSFixedString& a_rhs)
-{
-    return a_lhs.value == a_rhs.value;
-}
+#include "InputEvent_961dd0.h"
 
 class KinectEvent;
 class ThumbstickEvent;
 class MouseMoveEvent;
-
-class InputEvent
-{
-public:
-    virtual ~InputEvent();                            // 00
-    virtual bool                 HasIDCode() const;   // 01
-    virtual const BSFixedString& QUserEvent() const;  // 02
-
-    std::uint32_t device;     // 08
-    std::uint32_t eventType;  // 0C
-    InputEvent*   next;       // 10
-};
-static_assert(sizeof(InputEvent) == 0x18, "InputEvent size");
-
-class IDEvent : public InputEvent
-{
-public:
-    BSFixedString userEvent;  // 18
-    std::uint32_t idCode;     // 20
-    std::uint32_t unk24;      // 24
-};
-static_assert(offsetof(IDEvent, idCode) == 0x20, "IDEvent::idCode offset");
-static_assert(sizeof(IDEvent) == 0x28, "IDEvent size");
 
 class ButtonEvent : public IDEvent
 {

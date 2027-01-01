@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/407037b63c3bf0285102a4e0ca1366b1e8e517df320769a5e551289977e99148.json",
+  "versions": [
+    {
+      "sha256": "407037b63c3bf0285102a4e0ca1366b1e8e517df320769a5e551289977e99148",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "_Init_thread_header",
+        "_Init_thread_footer",
+        "_Init_thread_abort",
+        "_Init_thread_epoch",
+        "?GetClassType@CombatInventoryItemShield@@SAIXZ",
+        "?$TSS0@?1??GetClassType@CombatInventoryItemShield@@SAIXZ@4HA",
+        "?uiclassType@?1??GetClassType@CombatInventoryItemShield@@SAIXZ@4IA",
+        "??_C@_0BK@JHDMIDLB@CombatInventoryItemShield@",
+        "?GenerateClassType@CombatObjectBase@@SAIPEBD@Z"
+      ]
+    }
+  ]
+}

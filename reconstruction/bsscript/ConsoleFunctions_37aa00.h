@@ -8,7 +8,7 @@
 // SCRIPT_PARAMETER, ScriptData, ScriptLocals, TESObjectREFR: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the parameter types of SCRIPT_FUNCTION::Execute_t (RE/S/SCRIPT_FUNCTION.h)
 // a_paramInfo, a_scriptData, a_thisObj, a_containingObj, a_scriptObj, a_locals, a_opcodeOffsetPtr: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the parameter names of Script::ParseParameters there
 // a_result: GUESS(low); named after the parameter of CommonLibSSE-NG's SCRIPT_FUNCTION::Execute_t
-// Script::ParseParameters: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) OBSERVED; called as in the merged unit bsscript/Script_351170.h, with the script-data pointer CommonLibSSE-NG declares
+// Script::ParseParameters: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) OBSERVED; the script-data pointer follows CommonLibSSE-NG
 // Script: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through bsscript/GameFunctions.h
 // ConsoleLog, ConsoleLog::Function90f1b0: from skyrim/interface/ConsoleLog_90f1b0.h, labelled there
 // g_31dfb70: GUESS(low); the console log pointer, as named in the merged unit skyrim_shared/conditions/Script.h
@@ -17,7 +17,10 @@
 // GetEvent_5331e0, BGSRegisteredStoryEvent::GetName_532f30, kNameLength, kAllEvents, a_manager, a_index, typeName, type, index, event, length, name, enabled, log: GUESS(low)
 // g_setting20b3b10, g_setting20b3b28: GUESS(low); the values of the settings that turn the logging on and choose the event, named by their addresses
 // g_format18424f0, g_format1842520, g_string1837680, g_string1837688: GUESS(low); message formats and the two words of the second one, named by their addresses
+// ConsoleFunctions::EnableStoryManagerLogging: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); body only
 #pragma once
+
+#include "ConsoleFunctions.h"
 
 #include <cstddef>
 #include <cstdint>
@@ -53,11 +56,3 @@ extern const char   g_string1837688[];
 extern ConsoleLog* g_31dfb70;
 extern const char  g_format18424f0[];
 extern const char  g_format1842520[];
-
-class ConsoleFunctions
-{
-public:
-    static bool EnableStoryManagerLogging(const SCRIPT_PARAMETER* a_paramInfo, ScriptData* a_scriptData, TESObjectREFR* a_thisObj,
-                                          TESObjectREFR* a_containingObj, Script* a_scriptObj, ScriptLocals* a_locals, double& a_result,
-                                          std::uint32_t& a_opcodeOffsetPtr);  // compared: 0x37aa00
-};

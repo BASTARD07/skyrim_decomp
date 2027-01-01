@@ -4,15 +4,18 @@
 // CraftingMenu, CraftingSubMenus, CraftingSubMenus::CraftingSubMenu: EXE_RTTI
 // CraftingMenu::subMenu, ControlMap: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // UIBlurManager, UIBlurManager::DecrementBlurCount, SendHUDMessage, SendHUDMessage::PopHUDMode: CRASHLOGGER_PDB(59818@2026.10.24); names of the callees
-// ControlMap::RestoreStoredControls, g_controlMap, g_blurManager, kModeName196f478, a_modeName, a_ptr, operator delete: GUESS(low)
+// ControlMap::RestoreStoredControls, g_controlMap, kModeName196f478, a_modeName, a_ptr, operator delete: GUESS(low)
 // The class of 0x91d350 comes from the run-time type information of the function table that holds its address, in slot 00.
+// UIBlurManager, UIBlurManager::DecrementBlurCount: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); in skyrim/interface/UIBlurManager.h, callee at 0x98caa0
+// g_uiBlurManagerInstance: GUESS(low); through skyrim/interface/UIBlurManager.h at RVA 0x3230018
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
 
+#include "UIBlurManager.h"
 #include "bsscaleform/GMemoryHeap.h"
-#include "skyrim/interface/IMenu.h"
+#include "IMenu.h"
 
 // The game's input bindings and which controls are on.
 class ControlMap
@@ -22,19 +25,12 @@ public:
     void RestoreStoredControls();  // external: 0xcefb50
 };
 
-class UIBlurManager
-{
-public:
-    void DecrementBlurCount();  // external: 0x98caa0
-};
-
 namespace SendHUDMessage
 {
     void PopHUDMode(const char* a_modeName);  // external: 0x9350a0
 }
 
 extern ControlMap* g_controlMap;       // external: 0x31a5690
-extern UIBlurManager* g_blurManager;   // external: 0x3230018
 extern const char kModeName196f478[];  // constant text in the image, not copied here
 
 namespace CraftingSubMenus

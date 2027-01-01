@@ -1,4 +1,4 @@
-// Source exposure: mixed (community declarations; pinned-image observations).
+// Source exposure: mixed (community declarations; pinned-image observations; through the form header, the executable's run-time type information, sibling sources and a sibling symbol map).
 // Code origin: original reconstruction from the pinned-image listing and CrashLogger PDB layout
 // Recipe: reconstruction/recipes/o2-fpfast.json
 // 0x41fc60 Projectile::GetDeathForce

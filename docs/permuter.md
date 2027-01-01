@@ -11,6 +11,8 @@ branch, a helper body the unit could not see. So it is a hint generator, not a c
 running it, check argument-register roles, store placement relative to branches and which callee
 bodies the unit defines (the matcher skill's levers). A short run (at most 150 s) is worth it only
 when those checks are done and its best states may point at a spelling to try by hand.
+Contributors and drafters both run it at most once, with `--budget 150 --outage 0` (the command's 600 s
+default is not the recommendation), and releasing the function without a run is always fine.
 A permuter result is a draft like any other. It is evidence of nothing until `attempt` passes on
 the winning source, the lint passes, and a Reviewer approves it under the rule in
 [verification.md](verification.md).

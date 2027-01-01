@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x10a5a50",
+  "records": [
+    {
+      "category": "other",
+      "tried": [
+        "plain members in the collision input: right structure, wrong registers, whatever the loop, swap or declaration wording"
+      ],
+      "still_differs": "Nothing is known to differ. A local draft compared equal, but it was not submitted.",
+      "suspected_cause": "While the draft was being finished, sibling headers were seen of which one credits an SDK, and the choice of which input members are wrapped came after that. A new draft should start from the listing alone, without the sibling headers for the collision input.",
+      "best_similarity": 100.0,
+      "similarity_basis": "aligned matching bytes of the last compare",
+      "model": "claude-opus-5-6",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}
