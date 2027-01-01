@@ -47,6 +47,7 @@ struct Key60bd20
     Text60bd20 second;
 
     Key60bd20();
+    // Copy both text fields into independently owned storage.
     Key60bd20(const Key60bd20&) = default;
     ~Key60bd20();
 };
