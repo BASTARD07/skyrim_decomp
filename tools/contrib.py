@@ -5961,7 +5961,7 @@ def cmd_self_review(ctx, args):
     try:
         body = result = None
         if args.post is not None:
-            post_text = args.post.read_text(encoding='utf-8')
+            post_text = args.post.read_text(encoding='utf-8-sig')
             # Validate format/model/syntax and scan locally before making any GitHub API call.
             body, result = self_review.build_comment(post_text, args.model)
             hits = self_review.leak_hits(body, result.head, ctx.local / 'leakgrep-private.txt')

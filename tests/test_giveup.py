@@ -80,9 +80,58 @@ class Tool(Repo):
         self.assertIn('Earlier give-ups for 0x1004350', shown)
         self.assertIn('best 96%', shown)
         self.assertIn('tried: reordered the two locals; moved the null test', shown)
-        self.assertEqual(giveup.brief(self.root, '0x1004350'), '2 earlier give-ups: register-schedule (best 96%)')
+        self.assertEqual(giveup.brief(self.root, '0x1004350'),
+                         '2 earlier give-ups: register-schedule (best 96% aligned shape similarity)')
         self.assertEqual(giveup.brief(self.root, '0x2000'), '')
         self.assertEqual(giveup.lines_for(self.root, ['0x2000']), [])
+
+    def test_mixed_scores_keep_their_own_bases(self):
+        share = 'share of equal instructions, from 0 to 1'
+        for score, basis in [(98, 'matching instruction lines'), (80, 'aligned matching bytes'), (0.91, share)]:
+            giveup.add(self.root, '0x1000', record(model=f'm-{score}', best_similarity=score, similarity_basis=basis))
+        self.assertNotIn('best', giveup.brief(self.root, '0x1000'))
+        shown = '\n'.join(giveup.lines_for(self.root, ['0x1000']))
+        self.assertIn('reported 98 (basis: matching instruction lines)', shown)
+        self.assertIn('best 80% (basis: aligned matching bytes)', shown)
+        self.assertIn(f'reported 0.91 (basis: {share})', shown)
+        self.assertNotIn('0.91%', shown)
+
+    def test_unknown_scale_and_distance_are_not_percentages(self):
+        for i, basis in enumerate([None, 'share of equal instructions', 'aligned shape similarity']):
+            giveup.add(self.root, '0x1000', record(model=f'm-{i}', best_similarity=0.5, similarity_basis=basis))
+        giveup.add(self.root, '0x1000', record(best_similarity=None, similarity_basis=None, best_distance=0))
+        self.assertNotIn('%', giveup.brief(self.root, '0x1000'))
+        shown = '\n'.join(giveup.lines_for(self.root, ['0x1000']))
+        self.assertNotIn('%', shown)
+        self.assertIn('reported 0.5 (basis: unspecified)', shown)
+        self.assertIn('best alignment distance 0', shown)
+
+    def test_compare_labels_and_ambiguous_units(self):
+        for basis in ('aligned matching bytes', 'best aligned matching bytes over the task compares',
+                      'aligned matching bytes of the shared draft, from a fresh compare',
+                      'aligned matching bytes of the best compare', 'aligned matching bytes of compare --draft',
+                      '1/200 aligned matching bytes'):
+            self.assertEqual(giveup.percent_basis(record(best_similarity=0.5, similarity_basis=basis)),
+                             'aligned matching bytes', basis)
+        for basis in ('aligned matching bytes, share from 0 to 1', '1/200 unaligned matching bytes',
+                      '1/200 aligned matching bytes (unverified)', '1/2 aligned matching bytes'):
+            self.assertIsNone(giveup.percent_basis(record(best_similarity=0.5, similarity_basis=basis)), basis)
+
+    def test_list_ranks_only_aligned_percentages_after_filtering(self):
+        for rva, score, basis in [('0x1000', 99, 'aligned shape similarity'),
+                                  ('0x1000', 60, 'aligned matching bytes of the last compare'),
+                                  ('0x2000', 80, '8 of 10 aligned matching bytes'),
+                                  ('0x3000', 97, 'aligned matching bytes (unverified)'),
+                                  ('0x4000', 90, None)]:
+            giveup.add(self.root, rva, record(model=f'm-{score}', best_similarity=score, similarity_basis=basis))
+        giveup.add(self.root, '0x1000', record(category='other', best_similarity=95,
+                                             similarity_basis='aligned matching bytes'))
+        with mock.patch('builtins.print') as output:
+            self.assertEqual(giveup.main(['--root', str(self.root), 'list', '--category', 'register-schedule']), 0)
+        rows = [c.args[0] for c in output.call_args_list]
+        self.assertEqual(rows[:-1], ['0x2000\t1\t80\tregister-schedule', '0x1000\t2\t60\tregister-schedule',
+                                    '0x3000\t1\t\tregister-schedule', '0x4000\t1\t\tregister-schedule'])
+        self.assertIn('aligned matching bytes', rows[-1])
 
     def test_an_invalid_record_is_not_written(self):
         with self.assertRaises(ValueError):
