@@ -26,5 +26,7 @@ extern const char kText1af0ab8[];  // data at 0x1af0ab8
 extern const char kText1af0af0[];  // data at 0x1af0af0
 extern const char kText1af0b38[];  // data at 0x1af0b38
 
-// Maps a commerce service code to a result. a_status decides between two results for code 5001 and goes to the log.
+// The name of the service comes from the log texts.
+// Maps a commerce service code to a result. For code 5001 a_status decides: 403 and 404
+// have results of their own, any other status gives kResultNotKnown. It also goes to the log.
 std::uint64_t Function1340fe0(std::int32_t a_status, std::int32_t a_serviceCode);  // compared: 0x1340fe0

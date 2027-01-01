@@ -6,7 +6,9 @@
 // Adapted bodies: none
 #include "FreeFunction_13401a0.h"
 
-// Returns the result that stands for a code of the entitlements service, and logs the failures that the caller cannot act on.
+// The names of the services in this file come from the log texts.
+
+// Returns the result that stands for a code of the entitlements service, and logs some of the failures.
 inline std::uint64_t EntitlementsResult(std::int32_t a_status, std::int32_t a_serviceCode)
 {
     switch (a_serviceCode) {
@@ -109,7 +111,7 @@ inline std::uint64_t EntitlementsResult(std::int32_t a_status, std::int32_t a_se
     }
 }
 
-// Returns the result that stands for a code of the presence service, and logs the failures that the caller cannot act on.
+// Returns the result that stands for a code of the presence service, and logs some of the failures.
 inline std::uint64_t PresenceResult(std::int32_t a_status, std::int32_t a_serviceCode)
 {
     switch (a_serviceCode) {

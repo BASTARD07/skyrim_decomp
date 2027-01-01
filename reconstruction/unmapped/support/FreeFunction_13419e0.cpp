@@ -6,7 +6,7 @@
 // Adapted bodies: none
 #include "FreeFunction_13419e0.h"
 
-// Returns the result that stands for a code of the friends service, and logs the failures that the caller cannot act on.
+// Returns the result that stands for a code of the friends service, and logs some of the failures.
 std::uint64_t Function13419e0(std::int32_t a_status, std::int32_t a_serviceCode)
 {
     switch (a_serviceCode) {

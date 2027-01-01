@@ -33,5 +33,6 @@ extern const char kText1af0660[];  // data at 0x1af0660
 extern const char kText1af06a0[];  // data at 0x1af06a0
 extern const char kText1af06e0[];  // data at 0x1af06e0
 
+// The name of the service comes from the log texts.
 // Maps a BEAM service code to a result. a_status decides the results for codes 2002 and 9000 and goes to the log.
 std::uint64_t Function13407b0(std::int32_t a_status, std::int32_t a_serviceCode);  // compared: 0x13407b0

@@ -6,8 +6,8 @@
 // Adapted bodies: none
 #include "FreeFunction_1341ed0.h"
 
-// Gives the result for a status of its own, else the one for its class (success, client or server error). Logs server
-// errors and statuses it cannot place.
+// The service codes -101 and -102 have a result of their own. Otherwise gives the result for the status itself, else the one
+// for its class (success, client or server error). Logs server errors and statuses it cannot place.
 std::uint64_t Function1341ed0(std::int32_t a_status, std::int32_t a_serviceCode, std::size_t a_bodyLength)
 {
     switch (a_serviceCode) {

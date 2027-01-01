@@ -5,7 +5,7 @@
 // Obj13fadc0, Maybe13fadc0, MovedText13fadc0: GUESS(low) STANDIN; the original owner is unknown
 // Name13fadc0, Text40_13fadc0, QuietText40_13fadc0, Text80_13fadc0, Text100_13fadc0, NameList13fadc0, Text80List13fadc0, ShortTextList13fadc0: GUESS(low)
 // T, value, hasValue, a_other, text000, unk048, unk050, unk058, items060, fixed0C8, text1D8, text238, text358, text478, text4D8, text5F8, unk658, text660, text6A8, maybe6F0, maybe740, unk790, unk798, maybe7A0, maybe7B0, unk7C0, unk7C1, unk7C2, unk7C3, unk7C4, unk7C5, unk7C6, unk7C7, unk7C8, unk7C9, unk7CA, unk7CB, unk7CC, unk7CD, unk7CE, unk7CF, unk7D0, items7D8, items918, itemsBB8, itemsD58, partDC0, unk1368, unk1370, text1378, items1418, numbers5438, unk5748: GUESS(low); as in Obj134f4e0
-// InlineText130c6e0, FixedText1259dd0, MovableVector1390360, FixedVector13fa000, MovedText13f9db0, Element13fb480, Numbers134f9d0: from the included headers, labelled there
+// InlineText130c6e0, FixedText1259dd0, MovableVector1390360, FixedVector13fa000, MovedText13f9db0, List13fa000, Vector13fa300, Vector13fa3f0, Element13fb480, Numbers134f9d0: from the included headers, labelled there
 // Text1270500, Text1270740, Text1270a00, Text1270cc0, Text1271510: GUESS(low); names of text types, as in InlineText130c6e0.cpp
 #pragma once
 
@@ -34,11 +34,16 @@ using Text80_13fadc0 = InlineText130c6e0<0x7F, Text1271510>;
 using Text100_13fadc0 = InlineText130c6e0<0xFF, Text1270500>;
 
 // The image has the moves of the texts as functions of their own.
-extern template Name13fadc0::InlineText130c6e0(InlineText130c6e0&&) noexcept;          // callee at 0x130c6e0
-extern template Text40_13fadc0::InlineText130c6e0(InlineText130c6e0&&) noexcept;       // callee at 0x137c470
+// noinline: the target calls this move at 0x130c6e0 out of line.
+extern template Name13fadc0::InlineText130c6e0(InlineText130c6e0&&) noexcept;  // callee at 0x130c6e0
+// noinline: the target calls this move at 0x137c470 out of line.
+extern template Text40_13fadc0::InlineText130c6e0(InlineText130c6e0&&) noexcept;  // callee at 0x137c470
+// noinline: the target calls this move at 0x13f9910 out of line.
 extern template QuietText40_13fadc0::InlineText130c6e0(InlineText130c6e0&&) noexcept;  // callee at 0x13f9910
-extern template Text80_13fadc0::InlineText130c6e0(InlineText130c6e0&&) noexcept;       // callee at 0x13f99c0
-extern template Text100_13fadc0::InlineText130c6e0(InlineText130c6e0&&) noexcept;      // callee at 0x13f9700
+// noinline: the target calls this move at 0x13f99c0 out of line.
+extern template Text80_13fadc0::InlineText130c6e0(InlineText130c6e0&&) noexcept;  // callee at 0x13f99c0
+// noinline: the target calls this move at 0x13f9700 out of line.
+extern template Text100_13fadc0::InlineText130c6e0(InlineText130c6e0&&) noexcept;  // callee at 0x13f9700
 
 // Three of the lists. The merged units of their moves, InlineArray13f9c80 and InlineArray13f9db0, leave out the room for more than one item,
 // so this record uses the merged template that has it.
@@ -47,12 +52,18 @@ using Text80List13fadc0 = FixedVector13fa000<Text80_13fadc0, 4>;
 using ShortTextList13fadc0 = FixedVector13fa000<MovedText13f9db0, 4>;
 
 // The moves of the lists are functions of their own as well.
-extern template NameList13fadc0::FixedVector13fa000(FixedVector13fa000&&) noexcept;       // callee at 0x13f9c80
-extern template Text80List13fadc0::FixedVector13fa000(FixedVector13fa000&&) noexcept;     // callee at 0x13f9ed0
+// noinline: the target calls this move at 0x13f9c80 out of line.
+extern template NameList13fadc0::FixedVector13fa000(FixedVector13fa000&&) noexcept;  // callee at 0x13f9c80
+// noinline: the target calls this move at 0x13f9ed0 out of line.
+extern template Text80List13fadc0::FixedVector13fa000(FixedVector13fa000&&) noexcept;  // callee at 0x13f9ed0
+// noinline: the target calls this move at 0x13f9db0 out of line.
 extern template ShortTextList13fadc0::FixedVector13fa000(FixedVector13fa000&&) noexcept;  // callee at 0x13f9db0
-extern template List13fa000::FixedVector13fa000(FixedVector13fa000&&) noexcept;           // callee at 0x13fa000
-extern template Vector13fa300::MovableVector1390360(MovableVector1390360&&) noexcept;     // callee at 0x13fa300
-extern template Vector13fa3f0::MovableVector1390360(MovableVector1390360&&) noexcept;     // callee at 0x13fa3f0
+// noinline: the target calls this move at 0x13fa000 out of line.
+extern template List13fa000::FixedVector13fa000(FixedVector13fa000&&) noexcept;  // callee at 0x13fa000
+// noinline: the target calls this move at 0x13fa300 out of line.
+extern template Vector13fa300::MovableVector1390360(MovableVector1390360&&) noexcept;  // callee at 0x13fa300
+// noinline: the target calls this move at 0x13fa3f0 out of line.
+extern template Vector13fa3f0::MovableVector1390360(MovableVector1390360&&) noexcept;  // callee at 0x13fa3f0
 
 // The merged text with room for 255 characters, with a move. BoundedText13fb1e0 is the same, but its header does not go together with
 // MovableVector1390360.h.
