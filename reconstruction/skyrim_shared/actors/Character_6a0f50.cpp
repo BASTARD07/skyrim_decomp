@@ -2,7 +2,9 @@
 // Code origin: original reconstruction from the pinned image listing; names as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // 0x6a0f50 Character::Function6a0f50
+// 0x679330 Character::Function679330
 // CI hash: 0x6a0f50 ?Function6a0f50@Character@@QEBAIXZ
+// CI hash: 0x679330 ?Function679330@Character@@QEBA_NI@Z
 // Adapted bodies: none.
 #include "Character_6a0f50.h"
 
@@ -22,6 +24,18 @@ std::uint32_t Character::Function6a0f50() const
             } else if (furniture->HasSit28()) {
                 result = 4;
             }
+        }
+    }
+    return result;
+}
+
+// True when the actor has finished sitting down or lying down and Function6a0f50 returns a_kind.
+bool Character::Function679330(std::uint32_t a_kind) const
+{
+    bool result = false;
+    if (CompareState(GetSitSleepState(), kNormal) != 0 && !Function6a1120()) {
+        if (Function6a0f50() == a_kind) {
+            result = true;
         }
     }
     return result;
