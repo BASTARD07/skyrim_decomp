@@ -14,7 +14,7 @@
 #include <cstddef>
 #include <cstdint>
 
-// A picture in memory: rows from top to bottom, four bytes for each pixel.
+// A picture in memory: rows one after the other (guess: from top to bottom), four bytes for each pixel.
 struct Picture59fc90
 {
     std::int32_t  width;   // 00

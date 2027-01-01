@@ -59,7 +59,7 @@ static_assert(offsetof(BSWin32SaveDataSystemUtility, unk210) == 0x210, "BSWin32S
 
 extern const char g_string1842808[];  // data at 0x1842808, the member name "disabled"
 
-// Turns a script value into a truth value.
+// Gives a script value a truth value; what it held before is released.
 inline void SetBoolean(GFxValue& a_target, bool a_boolean)
 {
     if (a_target.IsManaged()) {
