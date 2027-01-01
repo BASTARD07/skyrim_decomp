@@ -34,6 +34,22 @@
       "best_code": {
         "kind": "none"
       }
+    },
+    {
+      "category": "register-schedule",
+      "tried": [
+        "the entry types and map of merged 0x15e3b50 with find, count and a cached iterator"
+      ],
+      "still_differs": "the find-against-end test and the home slots of saved registers",
+      "suspected_cause": "form of the map lookup not found",
+      "best_similarity": 91.0,
+      "similarity_basis": "share of equal instructions in a local variant checker",
+      "model": "claude-sonnet-5-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
     }
   ]
 }

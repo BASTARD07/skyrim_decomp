@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/6befd2cdae13323af3693c6489a7f402dc3233e0b08a9d7fe6916d9bbddb418d.json",
+  "versions": [
+    {
+      "sha256": "6befd2cdae13323af3693c6489a7f402dc3233e0b08a9d7fe6916d9bbddb418d",
+      "base": null,
+      "added": [
+        "?PickFilteredRigidBodyAtIndex@@YAXPEAVNiCollisionObject@@PEAUFilteredRigidBodyVisitorData@@@Z",
+        "?g_excludedCollisionType@@3VNiRTTI@@B",
+        "?g_rtti_4aa630@@3URtti_4aa630@@B",
+        "??_C@_05OLOIDPAB@Arrow@"
+      ]
+    }
+  ]
+}
