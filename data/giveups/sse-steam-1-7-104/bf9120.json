@@ -1,0 +1,25 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0xbf9120",
+  "records": [
+    {
+      "category": "other",
+      "tried": [
+        "the unit on main (reconstruction/bshavok/JobQueue_bf9120): all bytes agree",
+        "the lock function only declared: the last call is no longer a jump",
+        "the lock function without noinline: it is inlined"
+      ],
+      "still_differs": "Nothing in the compiled result. The unit on main passes the address of a local queue data object to the lock function, which ignores it.",
+      "suspected_cause": "The original does pass the address of a local there, as the merged JobQueue_bf9b90 unit also shows, but the lock function at 0xbf9f60 does not read it. Its body has to be visible for the last call to come out as a jump, so the source shows that the object is never used.",
+      "best_similarity": 100.0,
+      "similarity_basis": "aligned matching bytes of the last compare",
+      "model": "claude-opus-5-6",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}
