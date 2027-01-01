@@ -1,4 +1,4 @@
-// Source exposure: mixed (the pinned image listing, its run-time type information and the texts of its timers; through the header, the sources named there).
+// Source exposure: mixed (the pinned image listing, its run-time type information and the texts of its timers; a location in the FNV sibling, reported by the origin check and not opened; through the header, the sources named there).
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Recipe: reconstruction/recipes/msvc-19.00.23918-o2-noeh-root-includes.json
