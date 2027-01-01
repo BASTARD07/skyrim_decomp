@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x1129f10",
+  "records": [
+    {
+      "category": "control-flow",
+      "tried": [
+        "Swept sorted items with a ranked overlap list, common insertion path, split penalties and a separate active endpoint fallback."
+      ],
+      "still_differs": "The best loop shared the fallback scoring block, but its saved registers, endpoint bounds and shallow-depth scaling differed.",
+      "suspected_cause": "The active endpoint likely joins the descending search inside a smaller helper with a different set of live scalar values.",
+      "best_similarity": 35.91,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

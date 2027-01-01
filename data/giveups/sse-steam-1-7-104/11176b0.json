@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x11176b0",
+  "records": [
+    {
+      "category": "control-flow",
+      "tried": [
+        "Built a MOPP compiler with a scoped splitter, a shared code buffer and an offset table for jumps across chunks."
+      ],
+      "still_differs": "The assembler dispatch and stack size matched, but the jump loop saved its index over both calls and spilled the chunk pointer.",
+      "suspected_cause": "The two jump operations may be visible to the compiler in the same unit. An inline combine helper was emitted separately.",
+      "best_similarity": 46.92,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

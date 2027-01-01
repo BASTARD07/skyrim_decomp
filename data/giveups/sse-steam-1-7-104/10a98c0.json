@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x10a98c0",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "Compared direct material resizing, a typed array helper and a cached source count for the copy loop."
+      ],
+      "still_differs": "The stack frame and vector register saves differ around the visitor and mesh settings.",
+      "suspected_cause": "The original settings initialization may have kept a unit scale vector alive across the mesh calls.",
+      "best_similarity": 57.6,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

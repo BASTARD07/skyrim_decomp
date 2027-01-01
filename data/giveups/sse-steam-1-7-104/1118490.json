@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x1118490",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "Used local point buffers, output parameters for validation and a small helper to scope the count returned by thinning."
+      ],
+      "still_differs": "The final 1171-byte version matched 1053 bytes. Loading the two tolerance vectors was reordered around the mode test.",
+      "suspected_cause": "Scoping the output count corrected the stack layout. Setting distance and threshold after construction still leaves a different initialization order.",
+      "best_similarity": 89.92,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

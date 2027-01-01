@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x11333d0",
+  "records": [
+    {
+      "category": "control-flow",
+      "tried": [
+        "Built a 16-bit ordering array and split bounds on a 64-range local stack, with indexed and advancing leaf cursors."
+      ],
+      "still_differs": "The caller kept a different tree pointer live, based its first leaf pair on the loop index and used a smaller stack.",
+      "suspected_cause": "The pool lookup and the two leaf initialization paths likely share more work across the split in the original.",
+      "best_similarity": 35.96,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

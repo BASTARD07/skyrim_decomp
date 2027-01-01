@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x10e70c0",
+  "records": [
+    {
+      "category": "control-flow",
+      "tried": [
+        "Tried shared transform and plane helpers, tree placement construction and an allocator-aware cleanup helper."
+      ],
+      "still_differs": "Record initialization and index expansion differ in their loop shapes and register use.",
+      "suspected_cause": "The original growth helper may construct new records before publishing the updated array size.",
+      "best_similarity": 47.88,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

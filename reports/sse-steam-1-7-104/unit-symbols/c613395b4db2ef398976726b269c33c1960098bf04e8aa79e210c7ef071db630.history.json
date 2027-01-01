@@ -1,0 +1,29 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/c613395b4db2ef398976726b269c33c1960098bf04e8aa79e210c7ef071db630.json",
+  "versions": [
+    {
+      "sha256": "c613395b4db2ef398976726b269c33c1960098bf04e8aa79e210c7ef071db630",
+      "base": null,
+      "added": [
+        "__ImageBase",
+        "__CxxFrameHandler3",
+        "?Function10cf960@Obj10cf960@@SAPEAUhkConstraintCinfo@@I@Z",
+        "??2@YAPEAX_K@Z",
+        "??_7hkBallAndSocketConstraintCinfo@@6B@",
+        "??_7hkHingeConstraintCinfo@@6B@",
+        "??_7hkLimitedHingeConstraintCinfo@@6B@",
+        "??_7hkPointToPathConstraintCinfo@@6B@",
+        "??_7hkPrismaticConstraintCinfo@@6B@",
+        "??_7hkRagdollConstraintCinfo@@6B@",
+        "??_7hkStiffSpringConstraintCinfo@@6B@",
+        "??_7hkWheelConstraintCinfo@@6B@",
+        "??_7hkGenericConstraintCinfo@@6B@",
+        "??_7hkBreakableConstraintCinfo@@6B@",
+        "??_7hkMalleableConstraintCinfo@@6B@",
+        "??1MemoryContextScope@@QEAA@XZ",
+        "?t_memoryContext@@3IA"
+      ]
+    }
+  ]
+}

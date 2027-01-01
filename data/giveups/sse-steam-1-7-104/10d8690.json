@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x10d8690",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "Compared the descriptor selection loop under both compilers using shared slab allocation and threshold helpers."
+      ],
+      "still_differs": "Saving the solver velocities and partitioning the selected entries use different registers and store order.",
+      "suspected_cause": "The original accumulator accessor may expose aliasing between the velocity update and the body time scale.",
+      "best_similarity": 26.1,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

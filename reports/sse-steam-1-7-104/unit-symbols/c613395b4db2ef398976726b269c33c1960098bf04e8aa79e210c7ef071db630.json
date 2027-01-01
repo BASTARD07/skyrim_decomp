@@ -1,0 +1,200 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "__ImageBase": {
+      "rva": 0,
+      "size": null
+    },
+    "__CxxFrameHandler3": {
+      "rva": 22714324,
+      "size": null
+    },
+    "?Function10cf960@Obj10cf960@@SAPEAUhkConstraintCinfo@@I@Z": {
+      "rva": 17627488,
+      "size": 808
+    },
+    "??2@YAPEAX_K@Z": {
+      "rva": 1096176,
+      "size": null
+    },
+    "??_7hkBallAndSocketConstraintCinfo@@6B@": {
+      "rva": 27777864,
+      "size": null
+    },
+    "??_7hkHingeConstraintCinfo@@6B@": {
+      "rva": 26482000,
+      "size": null
+    },
+    "??_7hkLimitedHingeConstraintCinfo@@6B@": {
+      "rva": 27798536,
+      "size": null
+    },
+    "??_7hkPointToPathConstraintCinfo@@6B@": {
+      "rva": 27865600,
+      "size": null
+    },
+    "??_7hkPrismaticConstraintCinfo@@6B@": {
+      "rva": 25579832,
+      "size": null
+    },
+    "??_7hkRagdollConstraintCinfo@@6B@": {
+      "rva": 27829496,
+      "size": null
+    },
+    "??_7hkStiffSpringConstraintCinfo@@6B@": {
+      "rva": 27777368,
+      "size": null
+    },
+    "??_7hkWheelConstraintCinfo@@6B@": {
+      "rva": 27851912,
+      "size": null
+    },
+    "??_7hkGenericConstraintCinfo@@6B@": {
+      "rva": 27777912,
+      "size": null
+    },
+    "??_7hkBreakableConstraintCinfo@@6B@": {
+      "rva": 27853048,
+      "size": null
+    },
+    "??_7hkMalleableConstraintCinfo@@6B@": {
+      "rva": 27810560,
+      "size": null
+    },
+    "??1MemoryContextScope@@QEAA@XZ": {
+      "rva": 1340448,
+      "size": null
+    },
+    "?t_memoryContext@@3IA": {
+      "kind": "thread-local",
+      "tls_offset": 1896,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "__ImageBase",
+        "rva": "0x0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "__CxxFrameHandler3",
+        "rva": "0x15a97d4",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Function10cf960@Obj10cf960@@SAPEAUhkConstraintCinfo@@I@Z",
+        "rva": "0x10cf960",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??2@YAPEAX_K@Z",
+        "rva": "0x10b9f0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??_7hkBallAndSocketConstraintCinfo@@6B@",
+        "rva": "0x1a7db48",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??_7hkHingeConstraintCinfo@@6B@",
+        "rva": "0x1941550",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??_7hkLimitedHingeConstraintCinfo@@6B@",
+        "rva": "0x1a82c08",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??_7hkPointToPathConstraintCinfo@@6B@",
+        "rva": "0x1a93200",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??_7hkPrismaticConstraintCinfo@@6B@",
+        "rva": "0x1865138",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??_7hkRagdollConstraintCinfo@@6B@",
+        "rva": "0x1a8a4f8",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??_7hkStiffSpringConstraintCinfo@@6B@",
+        "rva": "0x1a7d958",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??_7hkWheelConstraintCinfo@@6B@",
+        "rva": "0x1a8fc88",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??_7hkGenericConstraintCinfo@@6B@",
+        "rva": "0x1a7db78",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??_7hkBreakableConstraintCinfo@@6B@",
+        "rva": "0x1a900f8",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??_7hkMalleableConstraintCinfo@@6B@",
+        "rva": "0x1a85b00",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??1MemoryContextScope@@QEAA@XZ",
+        "rva": "0x147420",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?t_memoryContext@@3IA",
+        "tls_offset": "0x768",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from a tls: bind hint or the tls_0x<offset> name; the offset is the one the target code adds to the TLS block, the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}
