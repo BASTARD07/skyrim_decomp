@@ -1,4 +1,4 @@
-// Source exposure: mixed (community declarations and the contributor-owned pack).
+// Source exposure: mixed (community declarations, CrashLogger PDB names and the contributor-owned pack).
 // Code origin: original reconstruction from the pinned image listing
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Base form: shared header declarations/TESForm.h for TESForm.
@@ -11,10 +11,7 @@
 
 #include <cstdint>
 #include <cstddef>
-#include "declarations/TESForm.h"
-
-class TESWaterForm;
-class NiAVObject;
+#include "BGSDualCastData.h"
 
 struct NiUpdateData
 {
@@ -45,25 +42,3 @@ public:
 
     std::uint32_t oldContext;
 };
-
-class TESObject : public TESForm
-{
-public:
-    virtual ~TESObject() ;  // 00
-    virtual bool IsObject() const ;  // 28
-    virtual std::uint32_t GetRefCount() const ;  // 2D
-    virtual void Unk_3B(void);  // 3B
-    virtual bool IsBoundAnimObject();  // 3C
-    virtual TESWaterForm* GetWaterType() const;  // 3D
-    virtual bool IsAutoCalc() const;  // 3E
-    virtual void SetAutoCalc(bool a_autoCalc);  // 3F
-    virtual NiAVObject* Clone3D(TESObjectREFR* a_ref, bool a_arg3);  // 40
-    virtual void UnClone3D(TESObjectREFR* a_ref);  // 41
-    virtual bool IsMarker();  // 42
-    virtual bool IsOcclusionMarker();  // 43
-    virtual bool ReplaceModel();  // 44; compared: 0x275f10
-    virtual std::uint32_t IncRef();  // 45
-    virtual std::uint32_t DecRef();  // 46
-    virtual NiAVObject* LoadGraphics(TESObjectREFR* a_ref);  // 47
-};
-static_assert(sizeof(TESObject) == 0x20, "TESObject size");

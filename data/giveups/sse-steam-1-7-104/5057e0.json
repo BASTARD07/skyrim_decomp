@@ -16,6 +16,38 @@
       "best_code": {
         "kind": "none"
       }
+    },
+    {
+      "category": "register-schedule",
+      "tried": [
+        "Used a shared scope guard, direct visitor argument, pointer and reference members and a free visit helper."
+      ],
+      "still_differs": "167/179. The second manager load follows the visitor pointer setup.",
+      "suspected_cause": "Scheduling depends on whether the pointer argument may alias the global manager.",
+      "best_similarity": 93.3,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    },
+    {
+      "category": "register-schedule",
+      "tried": [
+        "17 forms with locals, references and helpers around the manager"
+      ],
+      "still_differs": "the place of one load",
+      "suspected_cause": "the visitor and the manager are set up by one helper",
+      "best_similarity": 97.0,
+      "similarity_basis": "share of equal instructions in a local variant checker",
+      "model": "claude-code",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
     }
   ]
 }

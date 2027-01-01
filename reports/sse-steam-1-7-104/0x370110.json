@@ -1,0 +1,212 @@
+{
+  "build": {
+    "added_flags": [
+      "/showIncludes"
+    ],
+    "claim": "Build facts are self-reported by each compile host (tools/verifier/unit_build.py build record). tools/check.py verifies only that they are present and consistent with the runs and the translation unit.",
+    "cleared_environment": [
+      "CL",
+      "EXTERNAL_INCLUDE",
+      "INCLUDE",
+      "LIB",
+      "LIBPATH",
+      "_CL_"
+    ],
+    "hosts": {
+      "homelab-wine": {
+        "command_flags": [
+          "/nologo",
+          "/c",
+          "/O2",
+          "/MD",
+          "/GS-",
+          "/EHsc",
+          "/GR",
+          "/fp:fast",
+          "/Gy",
+          "/showIncludes"
+        ],
+        "object_sha256": "85a7bbf3670e9a68bd4c77d0a89e45dab7886e9686b915999ed49d0d6a516d73",
+        "opened_equals_closure": true,
+        "repository_files_opened": [
+          "reconstruction/bscore/BSFixedString.h",
+          "reconstruction/bscore/BSSpinLock.h",
+          "reconstruction/bscore/MemoryManager.h",
+          "reconstruction/bsscript/ConsoleFunctions.h",
+          "reconstruction/bsscript/ConsoleFunctions_370110.cpp",
+          "reconstruction/bsscript/ConsoleFunctions_370110.h",
+          "reconstruction/bsscript/GameFunctions.h",
+          "reconstruction/gamebryo/nimain/NiCamera_eefae0.h",
+          "reconstruction/skyrim/interface/ConsoleLog_90f1b0.h",
+          "reconstruction/skyrim_shared/refs/BSHandleRefObject.h",
+          "reconstruction/skyrim_shared/refs/BSPointerHandleLookup.h"
+        ]
+      }
+    }
+  },
+  "ci_confirmation": {
+    "base_sha": "027d246a484326cefb74845ec1a421ae6388f0a7",
+    "build_id": "sse-steam-1-7-104",
+    "compiler_pins_sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf",
+    "conclusion": "success",
+    "event": "pull_request",
+    "first_host": {
+      "host_id": "homelab-wine",
+      "loader": "wine",
+      "machine": "homelab-podman",
+      "os": "linux"
+    },
+    "head_sha": "f2f8f5fd4d3d3d59ac4fac5e90ed6780c603b50c",
+    "host_id": "github-windows-native",
+    "job": "hash",
+    "kind": "pr-check-hash",
+    "layout_sha256": "f3798a339aa1bd81b5246583d8ec9096530f08ba0512bdec1fd5b1f4ba61d7ad",
+    "loader": "native",
+    "machine": "github-hosted-windows",
+    "map_status": "pass",
+    "normalized_sha256": "e574ce6a8b85a1313274c821b165ef628f1d81fa141a5aa56fe9002523a57e86",
+    "os": "windows",
+    "recipe_sha256": "82cadfcb4415b21c1f923d1c9f2f49e7a72cf49fbb5c4765d3fe6f78ad23c4a3",
+    "result": "hash-match",
+    "run_attempt": 1,
+    "run_id": 53046805953,
+    "rva": "0x370110",
+    "schema": 2,
+    "source_sha256": "ea549126060026704ed6e84ad9d0874433ac44fb3e872eb4aeabecf11b5d825b",
+    "status": "pass",
+    "symbols": [
+      "?SetClipDist@ConsoleFunctions@@SA_NPEBUSCRIPT_PARAMETER@@PEAVScriptData@@PEAVTESObjectREFR@@2PEAVScript@@PEAVScriptLocals@@AEANAEAI@Z"
+    ],
+    "target": {
+      "extraction": "linked-reference-inference",
+      "layout_sha256": "f3798a339aa1bd81b5246583d8ec9096530f08ba0512bdec1fd5b1f4ba61d7ad",
+      "normalized_sha256": "e574ce6a8b85a1313274c821b165ef628f1d81fa141a5aa56fe9002523a57e86",
+      "rva": 3604752,
+      "size": 299
+    },
+    "toolset": "MATCH",
+    "unit": "reconstruction/bsscript/ConsoleFunctions_370110.cpp",
+    "workflow": ".github/workflows/pr-check.yml"
+  },
+  "drafter_model": "claude-opus-5-5",
+  "function_id": "sse-steam-1-7-104-0x370110",
+  "match_record_schema": 2,
+  "notes": [
+    "Second host: the pr-check hash job (target-hash commitments, no game bytes in CI); the first host's comparator report is verbatim."
+  ],
+  "recipe": {
+    "path": "reconstruction/recipes/o2-fpfast.json",
+    "sha256": "82cadfcb4415b21c1f923d1c9f2f49e7a72cf49fbb5c4765d3fe6f78ad23c4a3"
+  },
+  "reproduction": "Compile with the pinned recipe and compare with tools/verifier/attempt on a registered first host; the second host is the pr-check.yml hash job of the recorded run, which compiles the same source and checks the published target hashes.",
+  "runs": [
+    {
+      "compared_on": "homelab-wine",
+      "compiled_on": "homelab-wine",
+      "report": {
+        "acceptance": "not-evaluated",
+        "candidate": {
+          "code_section_sha256": "b66cb36affd9d5ea4e53efaba84be5305efe1d05318eeaf7c6fee3917e9c4259",
+          "code_sections": 1,
+          "object_sha256": "85a7bbf3670e9a68bd4c77d0a89e45dab7886e9686b915999ed49d0d6a516d73"
+        },
+        "comparator": {
+          "source_sha256": "6bf71d89b21ea1da2659302269501becec45984942f017f52a1b71d339d08e46",
+          "version": "0.6.1-runtime"
+        },
+        "contract_version": 2,
+        "coverage": {
+          "aliases_declared": [],
+          "code_bytes_by_reference": 24,
+          "code_bytes_exact": 275,
+          "code_bytes_total": 299,
+          "eh": {
+            "bytes": 16,
+            "handlers": {},
+            "int_fields": 0,
+            "ref_fields": 0,
+            "structures": {},
+            "type_names_compared": 0
+          },
+          "funclet_bytes_by_reference": 0,
+          "funclet_bytes_exact": 0,
+          "funclet_bytes_total": 0,
+          "funclet_end_evidence": {},
+          "funclet_ranges": [],
+          "funclet_sections": 0,
+          "relocations_by_type": {
+            "REL32": 6
+          },
+          "self_rva_fields": 0,
+          "unwind": "covered",
+          "unwind_bytes_exact": 16,
+          "unwind_chained_entries": 0,
+          "unwind_entries": 1
+        },
+        "detail": "all contract v2 checks passed",
+        "function": {
+          "build_id": "sse-steam-1-7-104",
+          "rva": 3604752,
+          "size": 299,
+          "symbol": "?SetClipDist@ConsoleFunctions@@SA_NPEBUSCRIPT_PARAMETER@@PEAVScriptData@@PEAVTESObjectREFR@@2PEAVScript@@PEAVScriptLocals@@AEANAEAI@Z"
+        },
+        "reason": "all-checks-passed",
+        "recipe": {
+          "compiler_binary_sha256": "5d118b3d66dd574616ea5be3b74d20793a4f37a0fa067cf09c52388a8c492e7e",
+          "compiler_version": "19.16.27054 for x64 (toolset dir 14.16.27023, VS 2017 15.9.85 manifest)",
+          "flags": [
+            "/nologo",
+            "/c",
+            "/O2",
+            "/MD",
+            "/GS-",
+            "/EHsc",
+            "/GR",
+            "/fp:fast",
+            "/Gy"
+          ],
+          "recipe_sha256": "82cadfcb4415b21c1f923d1c9f2f49e7a72cf49fbb5c4765d3fe6f78ad23c4a3"
+        },
+        "report_schema": 1,
+        "result": "pass",
+        "source": {
+          "path": "reconstruction/bsscript/ConsoleFunctions_370110.cpp",
+          "source_revision": "ea549126060026704ed6e84ad9d0874433ac44fb3e872eb4aeabecf11b5d825b"
+        },
+        "symbol_map_sha256": "2443140d3f78735ce41718a7beb77567129995301bfca55b1558b6044fe57a33",
+        "target": {
+          "expected_image_sha256": "846efccf0c1374d71f892907f46549560f2fcb0a75cb87a3eed438baa0f1402f",
+          "image_sha256": "846efccf0c1374d71f892907f46549560f2fcb0a75cb87a3eed438baa0f1402f"
+        },
+        "task_id": "sse-steam-1-7-104-0x370110"
+      }
+    }
+  ],
+  "source": {
+    "compiled": "reconstruction/bsscript/ConsoleFunctions_370110.cpp",
+    "digest": "ea549126060026704ed6e84ad9d0874433ac44fb3e872eb4aeabecf11b5d825b",
+    "digest_method": "tu-sha256-v2",
+    "translation_unit": [
+      "reconstruction/bscore/BSFixedString.h",
+      "reconstruction/bscore/BSSpinLock.h",
+      "reconstruction/bscore/MemoryManager.h",
+      "reconstruction/bsscript/ConsoleFunctions.h",
+      "reconstruction/bsscript/ConsoleFunctions_370110.cpp",
+      "reconstruction/bsscript/ConsoleFunctions_370110.h",
+      "reconstruction/bsscript/GameFunctions.h",
+      "reconstruction/gamebryo/nimain/NiCamera_eefae0.h",
+      "reconstruction/skyrim/interface/ConsoleLog_90f1b0.h",
+      "reconstruction/skyrim_shared/refs/BSHandleRefObject.h",
+      "reconstruction/skyrim_shared/refs/BSPointerHandleLookup.h"
+    ]
+  },
+  "submitter": "computergiraffics",
+  "symbol_map": {
+    "path": "reports/sse-steam-1-7-104/unit-symbols/2443140d3f78735ce41718a7beb77567129995301bfca55b1558b6044fe57a33.json",
+    "sha256": "2443140d3f78735ce41718a7beb77567129995301bfca55b1558b6044fe57a33"
+  },
+  "toolchain_pin": {
+    "path": "tools/verifier/pinned.sha256",
+    "sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf"
+  }
+}

@@ -1,4 +1,4 @@
-// Source exposure: mixed (pinned image and public declarations).
+// Source exposure: mixed (CrashLogger PDB names through gamebryo/nimain/NiPoint3_edbd10.h; pinned image and public declarations).
 // Code origin: original partial layout for BSMultiBoundAABB construction and sphere test.
 // BSMultiBoundAABB, BSMultiBoundShape, NiPoint3, x, y, z, Unk_28: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
@@ -6,14 +6,8 @@
 #pragma once
 
 #include "BSMultiBoundShape.h"
+#include "NiPoint3_edbd10.h"
 
-class NiPoint3
-{
-public:
-    float x;
-    float y;
-    float z;
-};
 static_assert(sizeof(NiPoint3) == 0xC, "NiPoint3 size");
 
 class BSMultiBoundAABB : public BSMultiBoundShape

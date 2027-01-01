@@ -4,7 +4,7 @@ from pathlib import Path
 
 STUCK_MINUTES = 5
 PERMUTE_MIN_PERCENT = 90
-PERMUTE_BUDGET_SECONDS = 300
+PERMUTE_BUDGET_SECONDS = 150  # docs/permuter.md
 
 
 def measure(report, alignment=None):
@@ -67,7 +67,8 @@ def stuck_advice(rva, metric, patience, now, *, permute_dirs=()):
            for name in ('history.jsonl', 'run.log', 'result.json')):
         route = 'permuter exhausted; use wall-identifier to pick a structural change'
     elif 100 * metric['best'] >= PERMUTE_MIN_PERCENT * metric['total']:
-        route = f'permute (one run, {PERMUTE_BUDGET_SECONDS}s search budget)'
+        route = (f'permute (one run, optional, {PERMUTE_BUDGET_SECONDS}s search budget, --outage 0; '
+                 'see docs/permuter.md)')
     else:
         route = 'park in the near-miss pool'
     return f'stuck {rva}: no gain in {reason} → {route}'

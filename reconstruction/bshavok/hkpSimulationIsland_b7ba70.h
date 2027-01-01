@@ -2,16 +2,17 @@
 // Code origin: original reconstruction from the pinned image listing; declarations as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // hkpSimulationIsland, hkpConstraintOwner, hkpConstraintInfo, hkMultiThreadCheck, hkpAgentNnTrack, hkpAgentNnTrackType, hkInplaceArray, storage: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); with their virtual functions, parameters and members
-// kInvalidIndex, kNoMark, kSectorSize, Clear, a_type, a_world: GUESS(low); values from the listing
-// EmptyArray, hkArray, hkReferencedObject: from hkbAnimationBindingWithTriggers_af9940.h, labelled there
+// kInvalidIndex, kNoMark, kSectorSize, a_type, a_world: GUESS(low); values from the listing
+// EmptyArray, hkReferencedObject: from bshavok/hkbAnimationBindingWithTriggers_af9940.h, labelled there
+// hkArray: from bshavok/hkArray.h, labelled there
 #pragma once
+
+#include "hkpConstraintInfo.h"
 
 #include <cstddef>
 #include <cstdint>
 
 #include "hkbAnimationBindingWithTriggers_af9940.h"
-
-// Partial declarations for this unit: other units of these classes still keep their own.
 
 class hkClass;
 class hkStatisticsCollector;
@@ -34,22 +35,6 @@ public:
     }
 
     T storage[N];  // 10
-};
-
-struct hkpConstraintInfo
-{
-    void Clear()
-    {
-        maxSizeOfSchema = 0;
-        sizeOfSchemas = 0;
-        numSolverResults = 0;
-        numSolverElemTemps = 0;
-    }
-
-    std::int32_t maxSizeOfSchema;     // 00
-    std::int32_t sizeOfSchemas;       // 04
-    std::int32_t numSolverResults;    // 08
-    std::int32_t numSolverElemTemps;  // 0C
 };
 
 class hkMultiThreadCheck

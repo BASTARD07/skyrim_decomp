@@ -1,27 +1,14 @@
-// Source exposure: mixed (pinned image listing and CrashLogger PDB names).
+// Source exposure: mixed (pinned image listing and CrashLogger PDB names). Community declarations come from the included headers.
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
 // ConsoleOpenHandler, ConsoleOpenHandler::CanProcess, InputEvent, UserEvents: CRASHLOGGER_PDB(59818@2026.10.24)
-// BSFixedString, QUserEvent, consoleEvent, gUserEvents, unknown00: GUESS(low)
+// consoleEvent, gUserEvents, unknown00: GUESS(low)
+// InputEvent: from skyrim/controls/InputEvent_961dd0.h, labelled there
+// Adapted bodies: none in this file. String equality is defined and credited in skyrim/controls/InputEvent_961dd0.h.
+// BSFixedString, QUserEvent: GUESS(low); for the draft of this unit
 #pragma once
 
-#include <cstddef>
-#include <cstdint>
-
-struct BSFixedString
-{
-    bool operator==(const BSFixedString& a_rhs) const { return data == a_rhs.data; }
-
-    const char* data;
-};
-
-class InputEvent
-{
-public:
-    virtual ~InputEvent();
-    virtual void Slot01();
-    virtual const BSFixedString& QUserEvent() const;  // slot 02 (+0x10)
-};
+#include "InputEvent_961dd0.h"
 
 class UserEvents
 {

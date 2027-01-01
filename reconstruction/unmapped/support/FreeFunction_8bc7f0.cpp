@@ -3,6 +3,7 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Licence note: GPL-3.0 declarations are only included via CombatBehaviorThread.h; nothing here is adapted from them.
 // 0x8bc7f0 Function8bc7f0
+// CI hash: 0x8bc7f0 ?Function8bc7f0@@YAXPEAV?$NiPointer@VCombatPath_8bc7f0@@@@@Z
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2.json
 #include "FreeFunction_8bc7f0.h"
 

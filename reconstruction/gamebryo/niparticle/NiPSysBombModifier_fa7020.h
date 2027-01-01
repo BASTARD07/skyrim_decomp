@@ -4,7 +4,7 @@
 // NiPSysBombModifier, NiPSysModifier: EXE_RTTI
 // NiObject, MemoryManager, Allocate: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // Instance: SYMBOLS(fo4-pdb)
-// NiPSysModifier::unk10, a_size: GUESS(low) STANDIN; the base, whose constructor is out of line
+// a_size: GUESS(low); allocation size
 // CreateObject, CreateStreamObject: GUESS(low); named after the matched pair 0xf7c030 / 0xf7c3d0, whose names are guesses too
 // NiPSysBombModifier::unk30, ::unk34, ::unk38, ::unk3C, ::unk40, ::unk44, ::unk48, ::unk4C, ::unk50: GUESS(low); members the constructor sets, named for their offsets
 // g_unk20ced48, g_unk20ced4c, g_unk20ced50: GUESS(low); read-only values the constructor copies, named for their addresses
@@ -14,19 +14,11 @@
 #include <cstdint>
 
 #include "bscore/MemoryManager.h"
-#include "gamebryo/nimain/NiObject.h"
+#include "NiPSysModifier_fa12b0.h"
 
 extern const float g_unk20ced48;
 extern const float g_unk20ced4c;
 extern const float g_unk20ced50;
-
-class NiPSysModifier : public NiObject
-{
-public:
-    NiPSysModifier();
-
-    std::uint8_t unk10[0x20];  // 10
-};
 
 class NiPSysBombModifier : public NiPSysModifier
 {

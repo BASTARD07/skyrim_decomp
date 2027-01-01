@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/b2b8bc2c95b9ccf1243728545c5ef16e84c6844d54ef914e0f57baf1411e389a.json",
+  "versions": [
+    {
+      "sha256": "b2b8bc2c95b9ccf1243728545c5ef16e84c6844d54ef914e0f57baf1411e389a",
+      "base": null,
+      "added": [
+        "__real@7f7fffee",
+        "?GetSensorPosition@hkbSenseHandleModifier@@QEAAXAEBVhkbContext@@AEBVhkbGeneratorOutput@@AEAUhkVector4@@@Z",
+        "?Functionad8a40@@YAXHAEBVhkbGeneratorOutput@@PEBUhkaSkeleton@@AEAUhkQsTransform@@@Z",
+        "?StoreTransformed@@YAXAEAUhkVector4@@AEBUhkQsTransform@@AEBU1@@Z",
+        "?GetRagdoll@hkbRagdollDriver@@QEBAPEAVhkaRagdollInstance@@XZ",
+        "?SetTransformedPosition@@YAXAEAUhkVector4@@AEBUhkTransform@@AEBU1@@Z",
+        "??0hkbClosestLocalFrameCollector@@QEAA@PEAX@Z",
+        "?Functionb27b50@hkbClosestLocalFrameCollector@@QEAAXPEAVhkpRigidBody@@@Z",
+        "?GetTransform@hkLocalFrame@@QEBAXAEAUhkTransform@@@Z"
+      ]
+    }
+  ]
+}

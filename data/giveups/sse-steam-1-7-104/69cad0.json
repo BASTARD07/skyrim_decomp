@@ -1,0 +1,28 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x69cad0",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "faction fight reaction, 1042 of 1052 bytes: early returns; result variable; single exit (right)",
+        "player check as helper; combining helper forms; own search flag (right)",
+        "loop condition or break (right); conditional or default plus if (right)",
+        "storage flag by sign, mask, word and bit field",
+        "const begin: best score, not kept, no reason for it (93.4 percent without it)",
+        "relationship by if/else; declaration order; fast float recipe"
+      ],
+      "still_differs": "the object pointer and the loop offset swap registers; one test for inline storage is a bit test in one version and a sign test in the other",
+      "suspected_cause": "not known",
+      "best_similarity": 94.1,
+      "similarity_basis": "instruction or byte similarity of the best local variant",
+      "model": "claude-opus-5-6",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

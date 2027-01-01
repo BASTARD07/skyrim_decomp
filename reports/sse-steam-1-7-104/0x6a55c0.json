@@ -27,7 +27,7 @@
           "/Ireconstruction",
           "/showIncludes"
         ],
-        "object_sha256": "c86a9ec5f3e4f1fed484859dbd17d8b94f68a5ad284d55608e25893111298bd2",
+        "object_sha256": "97e43f2da7254781860767ab37f843bf7f890ecc846bfc67be1605be64ab98d3",
         "opened_equals_closure": true,
         "repository_files_opened": [
           "reconstruction/bscore/AutoMemContext.h",
@@ -36,9 +36,12 @@
           "reconstruction/gamebryo/nianimation/IAnimationGraphManagerHolder_194880.h",
           "reconstruction/gamebryo/nimain/NiPoint3_f23b90.h",
           "reconstruction/skyrim/ai/movement/IMovementState_122cb80.h",
+          "reconstruction/skyrim_shared/actors/AIProcess_66fc60.h",
           "reconstruction/skyrim_shared/actors/Actor_6d32c0.h",
+          "reconstruction/skyrim_shared/actors/Character_674d70.h",
           "reconstruction/skyrim_shared/actors/Character_6a55c0.cpp",
           "reconstruction/skyrim_shared/actors/Character_6a55c0.h",
+          "reconstruction/skyrim_shared/actors/Character_6a57e0.h",
           "reconstruction/skyrim_shared/forms/BaseFormComponent.h",
           "reconstruction/skyrim_shared/forms/ExtraDataList_1e1fd0.h",
           "reconstruction/skyrim_shared/forms/TESForm.h",
@@ -52,7 +55,7 @@
     }
   },
   "ci_confirmation": {
-    "base_sha": "9e615f69f5f9ec1cb01dd8ea65022a48418226de",
+    "base_sha": "89c1f9ed968ce773c13ad1aa1d98c66de4e778aa",
     "build_id": "sse-steam-1-7-104",
     "compiler_pins_sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf",
     "conclusion": "success",
@@ -63,7 +66,7 @@
       "machine": "homelab-podman",
       "os": "linux"
     },
-    "head_sha": "26766b416298b2da8c32628b4dfff47109dbc8f4",
+    "head_sha": "cfd32a50a5f492e7163d8bd1b5dec8523dd353d5",
     "host_id": "github-windows-native",
     "job": "hash",
     "kind": "pr-check-hash",
@@ -76,10 +79,10 @@
     "recipe_sha256": "b1119bb6d7e96bcd776dd4e4ac598fb74441d25e055ecd1c733a71482655bcfc",
     "result": "hash-match",
     "run_attempt": 1,
-    "run_id": 52909523950,
+    "run_id": 53044687511,
     "rva": "0x6a55c0",
     "schema": 2,
-    "source_sha256": "c8f8aa88eb40b59703110b05a5c4f5be10fc801f1ffa697db24588ba5d3d0f13",
+    "source_sha256": "6bbcabf6bef71b60cfd3969ead2e3a21bb7b487d98931842a621527dee38d98f",
     "status": "pass",
     "symbols": [
       "?Function6a55c0@Character@@QEAAXPEAXM0@Z"
@@ -122,7 +125,7 @@
         "candidate": {
           "code_section_sha256": "0571f62a5f2fb6a8554e895721a14a41bb9de2932bbcc7ccefbf5049e872b365",
           "code_sections": 2,
-          "object_sha256": "c86a9ec5f3e4f1fed484859dbd17d8b94f68a5ad284d55608e25893111298bd2"
+          "object_sha256": "97e43f2da7254781860767ab37f843bf7f890ecc846bfc67be1605be64ab98d3"
         },
         "comparator": {
           "source_sha256": "6bf71d89b21ea1da2659302269501becec45984942f017f52a1b71d339d08e46",
@@ -200,7 +203,7 @@
         "result": "pass",
         "source": {
           "path": "reconstruction/skyrim_shared/actors/Character_6a55c0.cpp",
-          "source_revision": "c8f8aa88eb40b59703110b05a5c4f5be10fc801f1ffa697db24588ba5d3d0f13"
+          "source_revision": "6bbcabf6bef71b60cfd3969ead2e3a21bb7b487d98931842a621527dee38d98f"
         },
         "symbol_map_sha256": "72f65a0ab2b40165fec6de26a48b3f4cc3f898604dc99baed767e2c472e1e44c",
         "target": {
@@ -213,7 +216,7 @@
   ],
   "source": {
     "compiled": "reconstruction/skyrim_shared/actors/Character_6a55c0.cpp",
-    "digest": "c8f8aa88eb40b59703110b05a5c4f5be10fc801f1ffa697db24588ba5d3d0f13",
+    "digest": "6bbcabf6bef71b60cfd3969ead2e3a21bb7b487d98931842a621527dee38d98f",
     "digest_method": "tu-sha256-v2",
     "translation_unit": [
       "reconstruction/bscore/AutoMemContext.h",
@@ -222,9 +225,12 @@
       "reconstruction/gamebryo/nianimation/IAnimationGraphManagerHolder_194880.h",
       "reconstruction/gamebryo/nimain/NiPoint3_f23b90.h",
       "reconstruction/skyrim/ai/movement/IMovementState_122cb80.h",
+      "reconstruction/skyrim_shared/actors/AIProcess_66fc60.h",
       "reconstruction/skyrim_shared/actors/Actor_6d32c0.h",
+      "reconstruction/skyrim_shared/actors/Character_674d70.h",
       "reconstruction/skyrim_shared/actors/Character_6a55c0.cpp",
       "reconstruction/skyrim_shared/actors/Character_6a55c0.h",
+      "reconstruction/skyrim_shared/actors/Character_6a57e0.h",
       "reconstruction/skyrim_shared/forms/BaseFormComponent.h",
       "reconstruction/skyrim_shared/forms/ExtraDataList_1e1fd0.h",
       "reconstruction/skyrim_shared/forms/TESForm.h",

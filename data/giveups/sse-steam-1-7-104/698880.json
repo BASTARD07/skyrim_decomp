@@ -1,0 +1,30 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x698880",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "clearing of dismembered limbs, 1031 of 1036 bytes, 226 of 256 instructions: nested ifs, continue, enclosing tests in place of early returns",
+        "declaration order of count and mask; name and head before the loop; conditional name",
+        "mask and count in 16 and 32 bits; mask by shift, copied, narrowed by a cast, compared with zero",
+        "signed and unsigned limb, count and counter in several mixes; shared counter or child",
+        "signed count and counter in the first loop: 235 of 256, but that loop then counts in another width than the image",
+        "child accessor with signed and 64-bit index; process through the getter",
+        "head attach helper; parts as helpers; root pointer types; local node copy; limb node by conditional; casted or-assign",
+        "fast float recipe"
+      ],
+      "still_differs": "counter and name pointer of the first loop swap registers; the target keeps a zero over the limb loop",
+      "suspected_cause": "suspected: the registers of the limb loop follow from the first loop",
+      "best_similarity": 88.0,
+      "similarity_basis": "instruction or byte similarity of the best local variant",
+      "model": "claude-opus-5-6",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

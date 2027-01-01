@@ -6,18 +6,11 @@
 // reserved, userEvents: GUESS(low); unused span and singleton binding.
 // 0x7b4ee0 AutoMoveHandler::CanProcess
 // BSFixedString: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); declared and labelled in the included bscore/BSFixedString.h
+// InputEvent::HasIDCode, InputEvent::QUserEvent: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); in skyrim/controls/InputEvent_961dd0.h
 #pragma once
-#include <cstddef>
-#include <cstdint>
-#include "../../bscore/BSFixedString.h"
 
-class InputEvent
-{
-public:
-    virtual ~InputEvent();
-    virtual bool HasIDCode() const;
-    virtual const BSFixedString& QUserEvent() const;
-};
+#include "InputEvent_961dd0.h"
+
 struct UserEvents
 {
     std::uint8_t reserved[0xC0];

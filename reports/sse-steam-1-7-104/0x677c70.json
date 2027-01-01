@@ -26,12 +26,16 @@
           "/Gy",
           "/showIncludes"
         ],
-        "object_sha256": "36fecf29f15014120b5f92e37a1a3e3b66822a65c0946032f8ae7a0f018a4678",
+        "object_sha256": "3e0c365f77f2fa54b694ea90bbfc3b0455f1866dec407599dfee80ea82a79c19",
         "opened_equals_closure": true,
         "repository_files_opened": [
           "reconstruction/gamebryo/nianimation/IAnimationGraphManagerHolder_194880.h",
           "reconstruction/gamebryo/nimain/NiPoint3_2dfa60.h",
+          "reconstruction/skyrim_shared/actors/ActorValueOwner_675110.h",
+          "reconstruction/skyrim_shared/actors/Actor_6754e0.h",
           "reconstruction/skyrim_shared/actors/Actor_69f9c0.h",
+          "reconstruction/skyrim_shared/actors/IPostAnimationChannelUpdateFunctor_73c5c0.h",
+          "reconstruction/skyrim_shared/actors/MagicTarget_73c5c0.h",
           "reconstruction/skyrim_shared/actors/Owner677c70.cpp",
           "reconstruction/skyrim_shared/actors/Owner677c70.h"
         ]
@@ -39,7 +43,7 @@
     }
   },
   "ci_confirmation": {
-    "base_sha": "b149019da843f28ae3be863ade4f5bec2cb62fac",
+    "base_sha": "7d4ddaa1cd46e0db266c2dae0b7ae2e5001247b2",
     "build_id": "sse-steam-1-7-104",
     "compiler_pins_sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf",
     "conclusion": "success",
@@ -50,7 +54,7 @@
       "machine": "homelab-podman",
       "os": "linux"
     },
-    "head_sha": "6ce3afd16f3fcfe448e214bcf81700c04861be1c",
+    "head_sha": "8c5b281dd365b714d5006dd06ec5a287201f62f0",
     "host_id": "github-windows-native",
     "job": "hash",
     "kind": "pr-check-hash",
@@ -63,10 +67,10 @@
     "recipe_sha256": "923a7ef7ea6d9792a66669014f059f40af29e111b065f2ae6b0a6835d7f4e838",
     "result": "hash-match",
     "run_attempt": 1,
-    "run_id": 52894404806,
+    "run_id": 53032532249,
     "rva": "0x677c70",
     "schema": 2,
-    "source_sha256": "f33df1b7153f9c4d00477e588efedca682802ca56e7eaf69286cb3e80aabfe07",
+    "source_sha256": "a02f26c963d62f450f4f8e6ae1084847451d45f39ef31d9948afa19ee6dfd8c8",
     "status": "pass",
     "symbols": [
       "?Function677c70@Owner677c70@@QEBAXEAEAVPerkEntryVisitor@@@Z"
@@ -101,7 +105,7 @@
         "candidate": {
           "code_section_sha256": "4d39dc4e6545c648c34ee6dfdfcda20623ef2b2879492310c8d61f455973274c",
           "code_sections": 1,
-          "object_sha256": "36fecf29f15014120b5f92e37a1a3e3b66822a65c0946032f8ae7a0f018a4678"
+          "object_sha256": "3e0c365f77f2fa54b694ea90bbfc3b0455f1866dec407599dfee80ea82a79c19"
         },
         "comparator": {
           "source_sha256": "6bf71d89b21ea1da2659302269501becec45984942f017f52a1b71d339d08e46",
@@ -164,7 +168,7 @@
         "result": "pass",
         "source": {
           "path": "reconstruction/skyrim_shared/actors/Owner677c70.cpp",
-          "source_revision": "f33df1b7153f9c4d00477e588efedca682802ca56e7eaf69286cb3e80aabfe07"
+          "source_revision": "a02f26c963d62f450f4f8e6ae1084847451d45f39ef31d9948afa19ee6dfd8c8"
         },
         "symbol_map_sha256": "f331bd683b292efaccd2ae497cefc468b3923948f6791a3f4dc8a50bf85072ca",
         "target": {
@@ -177,12 +181,16 @@
   ],
   "source": {
     "compiled": "reconstruction/skyrim_shared/actors/Owner677c70.cpp",
-    "digest": "f33df1b7153f9c4d00477e588efedca682802ca56e7eaf69286cb3e80aabfe07",
+    "digest": "a02f26c963d62f450f4f8e6ae1084847451d45f39ef31d9948afa19ee6dfd8c8",
     "digest_method": "tu-sha256-v2",
     "translation_unit": [
       "reconstruction/gamebryo/nianimation/IAnimationGraphManagerHolder_194880.h",
       "reconstruction/gamebryo/nimain/NiPoint3_2dfa60.h",
+      "reconstruction/skyrim_shared/actors/ActorValueOwner_675110.h",
+      "reconstruction/skyrim_shared/actors/Actor_6754e0.h",
       "reconstruction/skyrim_shared/actors/Actor_69f9c0.h",
+      "reconstruction/skyrim_shared/actors/IPostAnimationChannelUpdateFunctor_73c5c0.h",
+      "reconstruction/skyrim_shared/actors/MagicTarget_73c5c0.h",
       "reconstruction/skyrim_shared/actors/Owner677c70.cpp",
       "reconstruction/skyrim_shared/actors/Owner677c70.h"
     ]

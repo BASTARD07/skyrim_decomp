@@ -16,6 +16,26 @@
       "best_code": {
         "kind": "none"
       }
+    },
+    {
+      "category": "other",
+      "tried": [
+        "explosion of a limb, 850 of 846 bytes, 191 of 191 instructions, 152 agree: debris values through accessors (worse); effects as a helper",
+        "order of arguments and temporaries; arguments as temporary and local, with written constructor and empty destructor",
+        "loader as inline method: bool, error code, pointer out, by value, clone inside",
+        "struct that pairs pointer and arguments: 99 percent, unnatural, not kept; wrapper struct",
+        "model at outer scope and in a conditional scope; local node pointer; cloning process outside",
+        "count as byte, number and reference, at function scope and early; constant arguments written as a list",
+        "model part as its own method, alone and with the effects helper: not inlined"
+      ],
+      "still_differs": "the smart pointer of the model lies in another stack place than in the image (frame against the home slot of a parameter)",
+      "suspected_cause": "not known",
+      "model": "claude-opus-5-6",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
     }
   ]
 }

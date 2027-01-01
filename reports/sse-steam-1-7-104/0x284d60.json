@@ -26,20 +26,28 @@
           "/Gy",
           "/showIncludes"
         ],
-        "object_sha256": "c3cb07b50c7204db25229a5a830ff714ffe67e1ff0679fb6ff70b764599bf98e",
+        "object_sha256": "07f57b3bbec22b32d949d6f342fc359dada7c9c10169ad79d5f247ba113c0d8e",
         "opened_equals_closure": true,
         "repository_files_opened": [
-          "reconstruction/skyrim_shared/forms/BaseFormComponent.h",
-          "reconstruction/skyrim_shared/forms/TESForm.h",
+          "reconstruction/bscore/BSReadWriteLock.h",
+          "reconstruction/bscore/BSSpinLock.h",
+          "reconstruction/bscore/BSTArray_73c7e0.h",
+          "reconstruction/bscore/MemoryManager.h",
+          "reconstruction/declarations/BSTEventSink.h",
+          "reconstruction/declarations/BaseFormComponent.h",
+          "reconstruction/gamebryo/nimain/NiPoint3_331c458.h",
+          "reconstruction/gamebryo/nimain/NiPointer_194880.h",
+          "reconstruction/skyrim_shared/extradata/ExtraDataList_2ff700.h",
+          "reconstruction/skyrim_shared/forms/TESForm_154440.h",
           "reconstruction/skyrim_shared/world/FreeFunction_284d60.cpp",
           "reconstruction/skyrim_shared/world/FreeFunction_284d60.h",
-          "reconstruction/skyrim_shared/world/TESObjectCELL_2bf840.h"
+          "reconstruction/skyrim_shared/world/TESObjectCELL_2bf630.h"
         ]
       }
     }
   },
   "ci_confirmation": {
-    "base_sha": "ce3b07005028a8cee37dee159f386e8010b12f47",
+    "base_sha": "decf8e16b1114745f1f52a5431e411ddfbe1e08e",
     "build_id": "sse-steam-1-7-104",
     "compiler_pins_sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf",
     "conclusion": "success",
@@ -50,7 +58,7 @@
       "machine": "homelab-podman",
       "os": "linux"
     },
-    "head_sha": "455bf0fc6e28f8317d0ea070f04892d892bca0a4",
+    "head_sha": "da5e6bf1b2cc043bcc7e9fb38dea4867cf1d74e6",
     "host_id": "github-windows-native",
     "job": "hash",
     "kind": "pr-check-hash",
@@ -63,10 +71,10 @@
     "recipe_sha256": "923a7ef7ea6d9792a66669014f059f40af29e111b065f2ae6b0a6835d7f4e838",
     "result": "hash-match",
     "run_attempt": 1,
-    "run_id": 52876103914,
+    "run_id": 53048015473,
     "rva": "0x284d60",
     "schema": 2,
-    "source_sha256": "9dd4f63f8da14b825be0d1b4443bb7960d1f957cea34037daf2d188f7a406d74",
+    "source_sha256": "71865018acf57340c6826ce000a43f22e523636da94e3b8e4f12b3dc725902ff",
     "status": "pass",
     "symbols": [
       "?FreeFunction_284d60@@YA_NPEBVTESForm@@@Z"
@@ -102,7 +110,7 @@
         "candidate": {
           "code_section_sha256": "777702566a3560606654983b5e7b854bece301b8e448abfb0e701173246b3924",
           "code_sections": 1,
-          "object_sha256": "c3cb07b50c7204db25229a5a830ff714ffe67e1ff0679fb6ff70b764599bf98e"
+          "object_sha256": "07f57b3bbec22b32d949d6f342fc359dada7c9c10169ad79d5f247ba113c0d8e"
         },
         "comparator": {
           "source_sha256": "6bf71d89b21ea1da2659302269501becec45984942f017f52a1b71d339d08e46",
@@ -163,7 +171,7 @@
         "result": "pass",
         "source": {
           "path": "reconstruction/skyrim_shared/world/FreeFunction_284d60.cpp",
-          "source_revision": "9dd4f63f8da14b825be0d1b4443bb7960d1f957cea34037daf2d188f7a406d74"
+          "source_revision": "71865018acf57340c6826ce000a43f22e523636da94e3b8e4f12b3dc725902ff"
         },
         "symbol_map_sha256": "b3274403dddf4940e28ac2ce62e9a92933012bc8f605b98662102a731ecf36da",
         "target": {
@@ -176,14 +184,22 @@
   ],
   "source": {
     "compiled": "reconstruction/skyrim_shared/world/FreeFunction_284d60.cpp",
-    "digest": "9dd4f63f8da14b825be0d1b4443bb7960d1f957cea34037daf2d188f7a406d74",
+    "digest": "71865018acf57340c6826ce000a43f22e523636da94e3b8e4f12b3dc725902ff",
     "digest_method": "tu-sha256-v2",
     "translation_unit": [
-      "reconstruction/skyrim_shared/forms/BaseFormComponent.h",
-      "reconstruction/skyrim_shared/forms/TESForm.h",
+      "reconstruction/bscore/BSReadWriteLock.h",
+      "reconstruction/bscore/BSSpinLock.h",
+      "reconstruction/bscore/BSTArray_73c7e0.h",
+      "reconstruction/bscore/MemoryManager.h",
+      "reconstruction/declarations/BSTEventSink.h",
+      "reconstruction/declarations/BaseFormComponent.h",
+      "reconstruction/gamebryo/nimain/NiPoint3_331c458.h",
+      "reconstruction/gamebryo/nimain/NiPointer_194880.h",
+      "reconstruction/skyrim_shared/extradata/ExtraDataList_2ff700.h",
+      "reconstruction/skyrim_shared/forms/TESForm_154440.h",
       "reconstruction/skyrim_shared/world/FreeFunction_284d60.cpp",
       "reconstruction/skyrim_shared/world/FreeFunction_284d60.h",
-      "reconstruction/skyrim_shared/world/TESObjectCELL_2bf840.h"
+      "reconstruction/skyrim_shared/world/TESObjectCELL_2bf630.h"
     ]
   },
   "submitter": "computergiraffics",

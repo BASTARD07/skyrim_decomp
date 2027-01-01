@@ -1,9 +1,11 @@
-// Source exposure: mixed (community declarations through bscore/BSTArray_ce0cb0.h, bscore/MemoryManager.h and skyrim_shared/refs/BSPointerHandleLookup.h; the pinned image listing).
+// Source exposure: mixed (community declarations through bscore/BSTArray_ce0cb0.h, bscore/MemoryManager.h and skyrim_shared/refs/BSPointerHandleLookup.h; the pinned image listing; the public Fallout 4 sibling, for a resemblance only).
 // Code origin: original reconstruction from the pinned image listing; CombatActorRef_8b7a60, CombatActorLock_8b7a60 and CombatController_8b7a60::GetAttackerRef follow skyrim/ai/combat/CombatActorRef.h.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Adapted bodies: CombatActorLock_8b7a60::CombatActorLock_8b7a60 and CombatController_8b7a60::GetAttackerRef, from skyrim/ai/combat/CombatActorRef.h (MIT).
 // AttackContext_8b7a60, CombatAimController_8b7a60, CombatMeleeAimController_8b7a60, EquipItem_8b7a60, FixedString_8b7a60, FixedStrings_8b7a60, Form_8b7a60, EventSink_8b7a60, AnimGraphHolder_8b7a60, Actor_8b7a60, CombatActorRef_8b7a60, CombatActorLock_8b7a60, CombatController_8b7a60, CombatBehaviorController_8b7a60, CombatThread_8b7a60, GetCurrentCombatController_8b7a60, Function1544f0, g_currentThread_tls_0x6a0_8b7a60, g_bashReach20a57b0, g_minRangeOffset20a1978, g_maxRangeOffset20a1990: GUESS(low) STANDIN
-// BGSDefaultObjectManager, BGSDefaultObjectManager::GetLeftHandEquip: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN
+// BGSDefaultObjectManager: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN
+// BGSDefaultObjectManager::GetLeftHandEquip: COMMUNITY(meh321/AddressLibraryDatabase@0379cb6, permission); as in bsscript/Actor_a03560.h
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_1400872f0.cpp:10 resembles operatornew (found by the similarity check, which measures likeness and not origin; a one-line helper that asks the engine allocator; CC0-1.0)
 #pragma once
 
 #include <cstddef>

@@ -4,17 +4,12 @@
 // TESTexture, TESForm: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // BGSMessageIcon: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // GetFormTexturePath, LookupTexturePath, gEmptyTexturePath, unk08, unk10: GUESS(low)
+// TESForm::~TESForm: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 #pragma once
 
 #include <cstdint>
+#include "TESForm_333dd0.h"
 #include <cstddef>
-
-class TESForm
-{
-public:
-    virtual ~TESForm();
-    std::uint8_t unk08[0x18];  // 08
-};
 
 class BGSMessageIcon
 {

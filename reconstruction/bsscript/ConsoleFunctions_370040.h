@@ -6,7 +6,7 @@
 // SCRIPT_PARAMETER, ScriptData, ScriptLocals, TESObjectREFR: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the parameter types of SCRIPT_FUNCTION::Execute_t (RE/S/SCRIPT_FUNCTION.h)
 // a_paramInfo, a_scriptData, a_thisObj, a_containingObj, a_scriptObj, a_locals, a_opcodeOffsetPtr: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the parameter names of Script::ParseParameters there
 // a_result: GUESS(low); named after the parameter of CommonLibSSE-NG's SCRIPT_FUNCTION::Execute_t
-// Script::ParseParameters: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) OBSERVED; called as in the merged unit bsscript/Script_351170.h, with the script-data pointer CommonLibSSE-NG declares
+// Script::ParseParameters: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) OBSERVED; the script-data pointer follows CommonLibSSE-NG
 // Script: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through bsscript/GameFunctions.h
 // TES, Sky, Atmosphere, BSFogProperty: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); only the members the compared code uses are declared
 // TES::sky, Sky::atmosphere, Atmosphere::updateFogDistance: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); at 0x100, 0x70 and 0x30 (RE/T/TES.h, RE/S/Sky.h, RE/A/Atmosphere.h), as in the merged unit bsscript/ConsoleFunctions_370110.h
@@ -15,6 +15,8 @@
 // g_tes32303b8: GUESS(low); declared as in the merged unit bsmain/TES_1a2520.h
 // TES::unk000, Sky::unk000, Atmosphere::unk00, BSFogProperty::unk00, fogNear, fogFar, newNear, newFar, fog: GUESS(low)
 #pragma once
+
+#include "ConsoleFunctions.h"
 
 #include <cstddef>
 #include <cstdint>
@@ -57,11 +59,3 @@ public:
 static_assert(offsetof(TES, sky) == 0x100, "TES::sky offset");
 
 extern TES* g_tes32303b8;
-
-class ConsoleFunctions
-{
-public:
-    static bool SetFog(const SCRIPT_PARAMETER* a_paramInfo, ScriptData* a_scriptData, TESObjectREFR* a_thisObj,
-                       TESObjectREFR* a_containingObj, Script* a_scriptObj, ScriptLocals* a_locals, double& a_result,
-                       std::uint32_t& a_opcodeOffsetPtr);
-};

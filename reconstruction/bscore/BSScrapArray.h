@@ -6,6 +6,7 @@
 // Adapted bodies: BSIntrusiveRefCounted::IncRef and DecRef, with the atomic_ref they use (SKSE/Impl/PCH.h there), the BSTSmartPointer constructors, get, operator-> and operator bool, and BSTArrayBase::size and empty, BSTArray::capacity, data, begin, end, operator[] and back and BSTSmallArray::front follow CharmedBaryon/CommonLibSSE-NG@b93280e include/RE/B/BSIntrusiveRefCounted.h, BSTSmartPointer.h and BSTArray.h (MIT); the BSTSmartPointer destructor has the body of the one in bscore/BSTSmartPointer.h; clear has the body of BSTArray::clear in bscore/BSTArray_78be20.h, which is solved there at 0x78be20, and the BSScrapArray destructor calls it; ForEach follows OwnedPointerArray_2f7390::ForEach in bscore/OwnedPointerArray_2f7390.h; BSTSmartPointer::operator= follows NiPointer::operator= in bscore/BSPointerHandleManagerInterface.h; Add follows bscore/BSTArray_3aa130.h, which adapted it from fo4-private@1b765c70 src/BSCore/BSTArray.h:332 (author-permission), here with constructor arguments taken by reference; Insert follows skyrim/ai/combat/CombatInventory_824bb0.h; BSScrapArray's sized constructor follows skyrim_shared/actors/Character_3b9a20.h; ReserveMore follows gamebryo/nimain/BSFurnitureMarkerArray29bc20_29bc20.cpp, and Reserve makes the same call without the test
 // Sibling source: fo4-private@1b765c70 src/BSCore/BSTArray.h:332 (BSTArray::Add, by way of the solved unit bscore/BSTArray_3aa130.h; the file itself was not used)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_14124b860.cpp:63 resembles BSTSmartPointer::BSTSmartPointer (not opened while drafting; nothing was adapted from it; CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_14124dd50.cpp:65 resembles BSTSmartPointer::BSTSmartPointer (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140d80000_9_o2.cpp:154 resembles BSTSmartPointer::~BSTSmartPointer (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140820000_e_o2.cpp:524 resembles BSTSmartPointer::operator= (found by the origin check; not opened for this file; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_1403f9830.cpp:70 resembles BSTSmartPointer::operator= (found by the origin check; not opened for this file; CC0-1.0)
@@ -37,12 +38,14 @@
 // atomic_ref, myRefCount: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial view, the operators are written out here
 // Args, a_args: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); names as in BSTArray::emplace_back
 // BSTArrayAllocatorFunctor: EXE_RTTI
-// BSTArrayBase::InitialReserve, BSScrapArrayAllocator::Deallocate: CRASHLOGGER_PDB(59818@2026.10.24)
+// BSTArrayBase::InitialReserve, BSScrapArrayAllocator::Deallocate, BSScrapArrayAllocator::Allocate: CRASHLOGGER_PDB(59818@2026.10.24)
 // Add, AddUninitialized: SIBLING(fo4-private@1b765c70, author-permission); by way of bscore/BSTArray_3aa130.h. The solved unit bscore/BSTArrayAppendBase.h has 0xce0a20 under the guessed name AppendIndex, with a functor that is not const
 // BSTArrayBase::InsertUninitialized, Insert: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); as in the merged skyrim/ai/combat/CombatInventory_824bb0.h
 // a_data, inserted: GUESS(low)
 // BSTArrayHeapAllocator::Free: GUESS(low); as in bscore/BSTArray.h. The merged unit skyrim_shared/forms/BGSTypedKeywordValueArray_ce0ed0.h defines the function as Clear of a keyword array
 // BSTSmartPointer::operator=, Functionce0c10, ForEach, Visitor, a_visitor, a_deallocate, Reserve, ReserveMore, Resize, GetData, kNoRoom, storage, a_storage, _target, a_target, functor, a_functor, a_capacity, a_wanted, a_room, a_items, a_item: GUESS(low)
+// BSScrapArray::ConstructItems, BSScrapArray::DestroyItems, a_count, allocated: GUESS(low)
+// BSScrapArrayAllocator::Reallocate: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); the name as in the merged bscore/BSScrapArrayAllocator_ce10a0.h
 #pragma once
 
 #include <cstddef>
@@ -115,6 +118,15 @@ public:
         }
     }
 
+    // Takes a reference to the object of a pointer to a derived type.
+    template <class Y>
+    BSTSmartPointer(const BSTSmartPointer<Y>& a_rhs) : _ptr(a_rhs.get())
+    {
+        if (a_rhs.get()) {
+            a_rhs.get()->IncRef();
+        }
+    }
+
     // Gives the reference back; the last holder deletes the object.
     ~BSTSmartPointer()
     {
@@ -177,6 +189,9 @@ public:
     BSScrapArrayAllocator() : _allocator(nullptr), _data(nullptr), _capacity(0) {}
 
     void Deallocate();  // callee at 0xce11f0
+    bool Allocate(std::uint32_t a_num, std::uint32_t a_elemSize);  // callee at 0xce1010
+    bool Reallocate(std::uint32_t a_minNewSizeInItems, std::uint32_t a_frontCopyCount, std::uint32_t a_shiftCount,
+        std::uint32_t a_backCopyCount, std::uint32_t a_elemSize);  // callee at 0xce10a0
 
     ScrapHeap*    _allocator;  // 00
     void*         _data;       // 08
@@ -395,6 +410,31 @@ public:
             }
             _size = 0;
         }
+    }
+
+    // Builds default elements in a run of slots, and destroys the elements of a run.
+    void ConstructItems(std::uint32_t a_pos, std::uint32_t a_count);  // callee at 0x148d390 for BSScript::BoundScript::SimpleValue
+    void DestroyItems(std::uint32_t a_pos, std::uint32_t a_count);    // callee at 0x148d420 for BSScript::BoundScript::SimpleValue
+
+    // Grows or shrinks the array to a number of elements; it stays as it was when there is no memory.
+    void Resize(std::uint32_t a_items)
+    {
+        if (a_items == 0) {
+            clear(false);
+        } else if (a_items != _size) {
+            if (a_items > _capacity) {
+                const bool allocated = _capacity == 0 ? Allocate(a_items, sizeof(T)) : Reallocate(a_items, _size, 0, 0, sizeof(T));
+                if (!allocated) {
+                    return;
+                }
+                ConstructItems(_size, a_items - _size);
+            } else if (a_items < _size) {
+                DestroyItems(a_items, _size - a_items);
+            } else {
+                ConstructItems(_size, a_items - _size);
+            }
+        }
+        _size = a_items;
     }
 
     // guess: makes room for a number of elements on top of those already held.

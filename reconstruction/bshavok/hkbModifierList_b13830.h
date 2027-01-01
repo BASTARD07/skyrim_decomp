@@ -1,12 +1,15 @@
-// Source exposure: mixed (the pinned image listing and its run-time type information; CommonLibSSE-NG declarations; through hkpCdBody_b3fce0.h, community declarations).
+// Source exposure: mixed (the pinned image listing and its run-time type information; CommonLibSSE-NG declarations; through bshavok/hkpCdBody_b3fce0.h, community declarations).
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // hkbModifier, hkbBehaviorGraph, hkbCharacter, hkbModifierList: EXE_RTTI STANDIN; only what these functions need is declared
 // hkbCharacter::behaviorGraph, hkbContext::character: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // hkbContext: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN; only what these functions need is declared
-// hkbGeneratorOutput, GetClassType, Unk02, Unk03, Unk04, Unk05, Unk06, Unk07, Unk08, Unk09, Unk0A, Unk0B, Unk0C, Unk0D, Unk0E, Unk0F, Unk10, Unk11, Unk12, Unk13, Unk14, Unk15, Unk16, Unk17, Modify, unk10, enable, unk49, GetEvaluateHandleModifierClass, Functionace3b0, unk00, modifiers: GUESS(low); offsets and sizes are from the listing
+// hkbGeneratorOutput, GetClassType, Unk02, Unk03, Unk04, Unk05, Unk06, Unk07, Unk08, Unk09, Unk0A, Unk0B, Unk0C, Unk0D, Unk0E, Unk0F, Unk10, Unk11, Unk12, Unk13, Unk14, Unk15, Unk16, Unk17, Modify, unk10, enable, unk49, GetEvaluateHandleModifierClass, Functionace3b0, modifiers: GUESS(low); offsets and sizes are from the listing
 // Bases left out: hkbModifier (hkbNode, hkbBindable); hkbBehaviorGraph (hkbGenerator); hkbCharacter (hkReferencedObject)
 #pragma once
+
+#include "hkbCharacter.h"
+#include "hkbContext.h"
 
 #include <cstddef>
 #include <cstdint>
@@ -55,19 +58,6 @@ class hkbBehaviorGraph
 {
 public:
     hkbModifier* Functionace3b0(hkbModifier* a_node) const;  // callee at 0xace3b0
-};
-
-class hkbCharacter
-{
-public:
-    std::uint8_t      unk00[0x58];    // 00
-    hkbBehaviorGraph* behaviorGraph;  // 58
-};
-
-class hkbContext
-{
-public:
-    hkbCharacter* character;  // 00
 };
 
 class hkbModifierList : public hkbModifier

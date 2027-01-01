@@ -26,7 +26,7 @@
           "/Gy",
           "/showIncludes"
         ],
-        "object_sha256": "c714c5ae21672eda6e81d2f74259e018055b88685b1f316d81f6ead09ce448d2",
+        "object_sha256": "292049357dd10e8c7860068d013d75d28e5b87d5a4ebadd6b8251bdee4ab8163",
         "opened_equals_closure": true,
         "repository_files_opened": [
           "reconstruction/bsaudio/BSSoundHandle_164a40.h",
@@ -36,8 +36,10 @@
           "reconstruction/bscore/BSTEventSink.h",
           "reconstruction/bscore/BSTEventSource_771060.h",
           "reconstruction/bscore/BSTSmartPointer.h",
+          "reconstruction/bsscript/ConsoleFunctions.h",
           "reconstruction/bsscript/ConsoleFunctions_361470.cpp",
           "reconstruction/bsscript/ConsoleFunctions_361470.h",
+          "reconstruction/bsscript/GameFunctions_36abf0.h",
           "reconstruction/gamebryo/nianimation/IAnimationGraphManagerHolder_194880.h",
           "reconstruction/gamebryo/nimain/NiPoint3_f23b90.h",
           "reconstruction/skyrim/ai/movement/IMovementState_122cb80.h",
@@ -56,7 +58,7 @@
     }
   },
   "ci_confirmation": {
-    "base_sha": "ab79dcf9ab96bb37d6aa64302611365e9c9ff66b",
+    "base_sha": "027d246a484326cefb74845ec1a421ae6388f0a7",
     "build_id": "sse-steam-1-7-104",
     "compiler_pins_sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf",
     "conclusion": "success",
@@ -67,7 +69,7 @@
       "machine": "homelab-podman",
       "os": "linux"
     },
-    "head_sha": "e563de85d2d8fe874f91103114797702d964a2b8",
+    "head_sha": "f2f8f5fd4d3d3d59ac4fac5e90ed6780c603b50c",
     "host_id": "github-windows-native",
     "job": "hash",
     "kind": "pr-check-hash",
@@ -80,10 +82,10 @@
     "recipe_sha256": "923a7ef7ea6d9792a66669014f059f40af29e111b065f2ae6b0a6835d7f4e838",
     "result": "hash-match",
     "run_attempt": 1,
-    "run_id": 52926502525,
+    "run_id": 53046805953,
     "rva": "0x361470",
     "schema": 2,
-    "source_sha256": "145c007ab9e61005be4f69e2a2741a7d4558a0b672cd67633f1a22749342fe35",
+    "source_sha256": "ee9d208a5eb00541bcc487a642575c3cd8828ef771bb44f1a272da3bfc4f29da",
     "status": "pass",
     "symbols": [
       "?PlaceLocationMarker@ConsoleFunctions@@SA_NPEBUSCRIPT_PARAMETER@@PEAVScriptData@@PEAVTESObjectREFR@@2PEAVScript@@PEAVScriptLocals@@AEANAEAI@Z"
@@ -119,7 +121,7 @@
         "candidate": {
           "code_section_sha256": "78bec52365fb635081824ab9363a39c34c1403585e143d330b9a8a9984426a78",
           "code_sections": 1,
-          "object_sha256": "c714c5ae21672eda6e81d2f74259e018055b88685b1f316d81f6ead09ce448d2"
+          "object_sha256": "292049357dd10e8c7860068d013d75d28e5b87d5a4ebadd6b8251bdee4ab8163"
         },
         "comparator": {
           "source_sha256": "6bf71d89b21ea1da2659302269501becec45984942f017f52a1b71d339d08e46",
@@ -182,7 +184,7 @@
         "result": "pass",
         "source": {
           "path": "reconstruction/bsscript/ConsoleFunctions_361470.cpp",
-          "source_revision": "145c007ab9e61005be4f69e2a2741a7d4558a0b672cd67633f1a22749342fe35"
+          "source_revision": "ee9d208a5eb00541bcc487a642575c3cd8828ef771bb44f1a272da3bfc4f29da"
         },
         "symbol_map_sha256": "fc58944056af1ceeb6eb6178825a0c0dcc418903f60647be82cce686997c07cd",
         "target": {
@@ -195,7 +197,7 @@
   ],
   "source": {
     "compiled": "reconstruction/bsscript/ConsoleFunctions_361470.cpp",
-    "digest": "145c007ab9e61005be4f69e2a2741a7d4558a0b672cd67633f1a22749342fe35",
+    "digest": "ee9d208a5eb00541bcc487a642575c3cd8828ef771bb44f1a272da3bfc4f29da",
     "digest_method": "tu-sha256-v2",
     "translation_unit": [
       "reconstruction/bsaudio/BSSoundHandle_164a40.h",
@@ -205,8 +207,10 @@
       "reconstruction/bscore/BSTEventSink.h",
       "reconstruction/bscore/BSTEventSource_771060.h",
       "reconstruction/bscore/BSTSmartPointer.h",
+      "reconstruction/bsscript/ConsoleFunctions.h",
       "reconstruction/bsscript/ConsoleFunctions_361470.cpp",
       "reconstruction/bsscript/ConsoleFunctions_361470.h",
+      "reconstruction/bsscript/GameFunctions_36abf0.h",
       "reconstruction/gamebryo/nianimation/IAnimationGraphManagerHolder_194880.h",
       "reconstruction/gamebryo/nimain/NiPoint3_f23b90.h",
       "reconstruction/skyrim/ai/movement/IMovementState_122cb80.h",

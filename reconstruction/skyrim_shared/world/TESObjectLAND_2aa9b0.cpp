@@ -2,7 +2,7 @@
 // Code origin: original reconstruction from the pinned image listing; names as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // 0x2aa9b0 TESObjectLAND::Function2aa9b0
-// Adapted bodies: none
+// Adapted bodies: none in this file. The point operations are in gamebryo/nimain/NiPoint3_2dfa60.h, credited there.
 #include "TESObjectLAND_2aa9b0.h"
 
 // Set the land flag only when the reader succeeds.

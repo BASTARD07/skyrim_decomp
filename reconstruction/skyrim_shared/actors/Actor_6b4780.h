@@ -24,6 +24,8 @@
 // TESForm: from skyrim_shared/forms/TESForm_2e1810.h; BSHandleRefObject: from skyrim_shared/refs/BSHandleRefObject.h; SettingT, GameSettingCollection: from bsmain/Setting_86b5d0.h; labelled there
 #pragma once
 
+#include "IPostAnimationChannelUpdateFunctor_73c5c0.h"
+#include "../../gamebryo/nimain/NiPoint3_fe54f0.h"
 #include <cstddef>
 #include <cstdint>
 
@@ -77,13 +79,6 @@ enum class Mood_6b4780 : std::int32_t
 enum class ActorValue : std::int32_t
 {
     kMood = 4
-};
-
-struct NiPoint3
-{
-    float x;  // 0
-    float y;  // 4
-    float z;  // 8
 };
 
 // Moves the face of a character. Only its functions are used here.
@@ -263,12 +258,6 @@ public:
 
     std::uint32_t actorState1;  // 08
     std::uint32_t actorState2;  // 0C
-};
-
-class IPostAnimationChannelUpdateFunctor
-{
-public:
-    virtual ~IPostAnimationChannelUpdateFunctor();  // 00
 };
 
 // Partial view: the actor up to its voice timer.

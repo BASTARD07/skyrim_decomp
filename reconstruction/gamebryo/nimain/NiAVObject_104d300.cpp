@@ -1,4 +1,4 @@
-// Source exposure: mixed (CrashLogger PDB names; FNV sibling body shape; pinned-image observations).
+// Source exposure: mixed (community declarations through gamebryo/nimain/BSXFlags.h; CrashLogger PDB names; FNV sibling body shape; pinned-image observations).
 // Code origin: adapted from the cited sibling body; checked against the pinned-image listing; CrashLogger PDB names
 // SPDX-License-Identifier: CC0-1.0
 // 0x104d300 NiAVObject::PropagateActiveRigidBodyFlagRecursive
@@ -12,7 +12,7 @@
 bool NiAVObject::PropagateActiveRigidBodyFlagRecursive(NiAVObject* top, bool active, bool includeChildren, bool force)
 {
     bool walked = false;
-    if (top && (force || top->HasHavokFlag())) {
+    if (top && (force || BSXFlags::HasHavokFlag(top->GetBSXFlags()))) {
         walked = true;
         ActiveFlagWalkParams params;
         params.context = nullptr;

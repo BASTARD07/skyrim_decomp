@@ -2,11 +2,15 @@
 // Code origin: original reconstruction from the pinned image listing; names as labelled below.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // PlayerCharacter, NiAVObject, NiNode, BSFixedString: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// Function6b2330, ItemData6b2330, NodeNameTable6b2330, GlobalState6b2330, Function1544f0, Function2887e0, Function288950, Function64e180, Function665980, Functioneb12c0, GetBoneFromName, AsNode, DetachChildAt, Slot00..Slot39, data, g_state219e5d0, unk08, unkB0, unkD8, unkF4, unk110, unk118, unk120, unk122, unk19D, unk270, a_item, a_equip, a_root, a_sheath, a_name, a_arg2, a_kind, a_flag, a_other, a_child, a_index, a_dst, a_src, kind, table, obj, node, i, child, primary, secondary: GUESS(low)
+// Function6b2330, ItemData6b2330, NodeNameTable6b2330, GlobalState6b2330, Function1544f0, Function2887e0, Function288950, Function665980, Functioneb12c0, GetBoneFromName, AsNode, DetachChildAt, Slot00..Slot39, data, g_state219e5d0, refCount, unk0C, unkB0, unkD8, unkF4, unk110, unk118, unk120, unk122, unk19D, unk270, a_item, a_equip, a_root, a_sheath, a_name, a_arg2, a_kind, a_flag, a_other, a_child, a_index, a_dst, a_src, kind, table, obj, node, i, child, primary, secondary: GUESS(low)
+// IncRefCount: from unmapped/support/NiPointer.h, labelled there
+// GarbageCollector_64e070, Function64e180: from skyrim_shared/world/GarbageCollector_64e070.h, labelled there
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
+
+#include "../world/GarbageCollector_64e070.h"
 
 struct BSFixedString
 {
@@ -80,10 +84,14 @@ public:
 
     NiAVObject* GetBoneFromName(const BSFixedString* a_name, bool a_arg2);  // callee at 0xFDDAC0
 
-    std::uint8_t  unk08[0xEC];  // 08
+    void IncRefCount();
+
+    long          refCount;     // 08
+    std::uint8_t  unk0C[0xE8];  // 0C
     std::uint32_t unkF4;        // F4
     std::uint8_t  unkF8[0x18];  // F8
 };
+static_assert(offsetof(NiAVObject, refCount) == 0x08, "NiAVObject::refCount offset");
 static_assert(offsetof(NiAVObject, unkF4) == 0xF4, "NiAVObject::unkF4 offset");
 static_assert(sizeof(NiAVObject) == 0x110, "NiAVObject size");
 
@@ -118,11 +126,7 @@ static_assert(offsetof(NodeNameTable6b2330, unkB0) == 0xB0, "NodeNameTable6b2330
 static_assert(offsetof(NodeNameTable6b2330, unkD8) == 0xD8, "NodeNameTable6b2330::unkD8 offset");
 static_assert(offsetof(NodeNameTable6b2330, unk270) == 0x270, "NodeNameTable6b2330::unk270 offset");
 
-class GlobalState6b2330
-{
-public:
-    void Function64e180(NiAVObject* a_child);  // callee at 0x64E180
-};
+using GlobalState6b2330 = GarbageCollector_64e070;
 
 NodeNameTable6b2330* Function1544f0();  // callee at 0x1544F0
 const BSFixedString* Function2887e0(std::int32_t a_kind);  // callee at 0x2887E0

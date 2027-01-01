@@ -1,9 +1,11 @@
-// Source exposure: mixed (the pinned image listing and its run-time type information; through hkVector4_b06940.h, CommonLibSSE-NG declarations).
+// Source exposure: mixed (the pinned image listing and its run-time type information; through bshavok/hkVector4_b06940.h, CommonLibSSE-NG declarations).
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
 // hkpCollidableCollidableFilter, hkpRayCollidableFilter, hkpRayShapeCollectionFilter, hkpShapeCollectionFilter, hkReferencedObject, hkpCollisionFilter, hkpEntityListener, hkpDisableEntityCollisionFilter: EXE_RTTI
 // unk08, unk30, unk50: GUESS(low); offsets and sizes are from the listing
 #pragma once
+
+#include "hkpEntityListener.h"
 
 #include <cstddef>
 #include <cstdint>
@@ -50,12 +52,6 @@ public:
     ~hkpCollisionFilter() override;
 
     std::uint8_t unk30[0x18];  // 30
-};
-
-class hkpEntityListener
-{
-public:
-    virtual ~hkpEntityListener();
 };
 
 class hkpDisableEntityCollisionFilter : public hkpCollisionFilter, public hkpEntityListener

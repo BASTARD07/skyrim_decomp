@@ -32,6 +32,23 @@
       "best_code": {
         "kind": "none"
       }
+    },
+    {
+      "category": "register-schedule",
+      "tried": [
+        "Scaled two corners per iteration, loaded both factors before storing, then advanced the factors before the products. The last version regressed."
+      ],
+      "still_differs": "The best version matched the length but exchanged the vector temporaries for the two corners. The buffer receives eight spheres and the original buffer pointer is returned.",
+      "suspected_cause": "The nearby count-method name is misleading here. Check how a pair of centers and radii is written before changing the box dimensions or the corner table.",
+      "best_similarity": 77.53,
+      "similarity_basis": "69/89 aligned matching bytes in the best local comparison",
+      "model": "gpt-6.3-astra",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "note",
+        "ref": "docs/cookbook-notes/b37130-box-collision-spheres.md"
+      }
     }
   ]
 }

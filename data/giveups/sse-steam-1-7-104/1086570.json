@@ -1,0 +1,24 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x1086570",
+  "records": [
+    {
+      "category": "layout-unknown",
+      "tried": [
+        "Tried secondary-base downcasts through both a reference and a pointer. The two forms tied with a typed part table and inclusive vertex sum."
+      ],
+      "still_differs": "Both forms added a conditional adjustment before loading the packed data. The main summation loop lined up, including the eight-part reduction and its tail.",
+      "suspected_cause": "Check the receiver of the packed shape override before changing the sum. The neighboring packed shape constructor and destructor support a secondary container and a shared data member.",
+      "best_similarity": 91.71,
+      "similarity_basis": "387/422 aligned matching bytes in the best local comparison",
+      "model": "gpt-6.3-astra",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "note",
+        "ref": "docs/cookbook-notes/1086570-shape-container-key.md"
+      }
+    }
+  ]
+}

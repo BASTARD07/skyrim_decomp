@@ -1,4 +1,4 @@
-// Source exposure: mixed (the executable's run-time type information; CrashLogger PDB names; community declarations; names from the 2013 linker map; the pinned image listing; through BSEventNotifyControl.h, BSReadWriteLock.h and BSTEventSink.h, community declarations; through BSFixedString.h, community declarations and Address Library names; through TESObjectREFR_36a570.h, community declarations, CrashLogger PDB names and a sibling body; through BSTSingletonSDM.h, the executable's run-time type information and a sibling body)
+// Source exposure: mixed (the executable's run-time type information; CrashLogger PDB names; community declarations; names from the 2013 linker map; the pinned image listing; through bscore/BSEventNotifyControl.h, BSReadWriteLock.h and BSTEventSink.h, community declarations; through bscore/BSFixedString.h, community declarations and Address Library names; through skyrim_shared/refs/TESObjectREFR_36a570.h, community declarations, CrashLogger PDB names and a sibling body; through bscore/BSTSingletonSDM.h, the executable's run-time type information and a sibling body)
 // Code origin: original reconstruction from the pinned image listing, except the inline helper named under Adapted bodies; names as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Adapted bodies: SkyrimVM::SendAndRelayEvent, treated as adapted from CharmedBaryon/CommonLibSSE-NG@b93280e src/RE/S/SkyrimVM.cpp, MIT.
@@ -19,8 +19,8 @@
 // Partial declarations for this unit: other units of these classes still keep their own.
 #pragma once
 
+#include "ScriptEventName.h"
 #include "../bscore/BSEventNotifyControl.h"
-#include "../bscore/BSFixedString.h"
 #include "../bscore/BSTSingletonSDM.h"
 #include "../skyrim_shared/refs/TESObjectREFR_36a570.h"
 
@@ -82,21 +82,6 @@ class BSTEventSource
 {
 public:
     std::uint8_t unk00[0x58];  // 00
-};
-
-void ReportMissingEventName();
-
-// A script event name. The constructor reports a missing text, for callers that pass a pointer; the callers here pass arrays.
-// The guard and what it calls are guesses taken over from the merged script event units (SkyrimVM_9dbf40.h).
-class ScriptEventName : public BSFixedString
-{
-public:
-    explicit ScriptEventName(const char* a_name) : BSFixedString(a_name)
-    {
-        if (!a_name) {
-            ReportMissingEventName();
-        }
-    }
 };
 
 struct TESActorLocationChangeEvent

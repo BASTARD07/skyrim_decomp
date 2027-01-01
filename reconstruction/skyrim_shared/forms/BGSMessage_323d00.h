@@ -11,6 +11,8 @@
 // BSFixedString, BSFixedString::~BSFixedString: from bscore/BSFixedString.h, labelled there
 #pragma once
 
+#include "TESCondition_4a6810.h"
+
 #include <cstddef>
 #include <cstdint>
 
@@ -20,14 +22,6 @@
 
 class BGSMenuIcon;
 class TESQuest;
-
-class TESCondition
-{
-public:
-    ~TESCondition();  // compared callee: 0x4a6810
-
-    void* head;  // 00
-};
 
 class TESFullName : public BaseFormComponent
 {

@@ -1,32 +1,22 @@
 // Source exposure: mixed (the executable's run-time type information; community declarations; the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing; names as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// LockpickingMenu, IMenu, MenuEventHandler: EXE_RTTI; the bases below IMenu and the event sink at 0x40 are left out
-// BSFixedString, BSFixedString::_data, IDEvent, IDEvent::QUserEvent, MouseMoveEvent, MouseMoveEvent::mouseInputX, MenuEventHandler::ProcessMouseMove: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); that the event is a mouse move is a guess from the whole number at 0x28
+// LockpickingMenu, IMenu, MenuEventHandler: EXE_RTTI; the event sink at 0x40 is left out
+// BSFixedString, IDEvent, MouseMoveEvent, MouseMoveEvent::mouseInputX, MenuEventHandler::ProcessMouseMove: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); that the event is a mouse move is a guess from the whole number at 0x28
 // g_lockpickEventA3258008: the name of the merged header LockpickingMenu_94d640.h
-// IDEvent::Slot00, IDEvent::Slot01, IDEvent::unk08, MouseMoveEvent::mouseInputY, MenuEventHandler::Slot01 to MenuEventHandler::Slot05, MenuEventHandler::unk08, IMenu::unk08, LockpickingMenu::unk040, LockpickingMenu::unk11E, LockpickingMenu::RotatePick94fad0, g_mouseSensitivity20baf98, g_frameTime327560c, a_event, a_amount: GUESS(low)
+// MouseMoveEvent::mouseInputY, MenuEventHandler::Slot01, MenuEventHandler::Slot02 to MenuEventHandler::Slot05, MenuEventHandler::unk08, LockpickingMenu::unk040, LockpickingMenu::unk11E, LockpickingMenu::RotatePick94fad0, g_mouseSensitivity20baf98, g_frameTime327560c, a_event, a_amount: GUESS(low)
+// IMenu, IMenu::~IMenu: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); in skyrim/interface/IMenu.h
+// BSFixedString::_data, IDEvent::QUserEvent: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); for the draft of this unit
+// InputEvent::QUserEvent: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); slot 02 in skyrim/controls/InputEvent_961dd0.h
+// Adapted bodies: none in this file. String equality is defined and credited in skyrim/controls/InputEvent_961dd0.h.
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
 
-class BSFixedString
-{
-public:
-    bool operator==(const BSFixedString& a_rhs) const { return _data == a_rhs._data; }
+#include "../controls/InputEvent_961dd0.h"
+#include "IMenu.h"
 
-    const char* _data;  // 00
-};
-
-class IDEvent
-{
-public:
-    virtual void Slot00();                           // 00
-    virtual void Slot01();                           // 01
-    virtual const BSFixedString& QUserEvent() const;  // 02
-
-    std::uint8_t unk08[0x20];  // 08
-};
 static_assert(sizeof(IDEvent) == 0x28, "IDEvent size");
 
 class MouseMoveEvent : public IDEvent
@@ -41,13 +31,6 @@ extern BSFixedString g_lockpickEventA3258008;    // rva: 0x3258008
 extern float         g_mouseSensitivity20baf98;  // rva: 0x20baf98
 extern float         g_frameTime327560c;         // rva: 0x327560c
 
-class IMenu
-{
-public:
-    virtual ~IMenu();  // 00
-
-    std::uint8_t unk08[0x28];  // 08
-};
 static_assert(sizeof(IMenu) == 0x30, "IMenu size");
 
 class MenuEventHandler

@@ -1,4 +1,4 @@
-// Source exposure: mixed (the pinned image listing and its run-time type information; CommonLibSSE-NG declarations; through TimerCommand_b03500.h, hkpCdBody_b3fce0.h, the sources named there).
+// Source exposure: mixed (the pinned image listing and its run-time type information; CommonLibSSE-NG declarations; through bshavok/TimerCommand_b03500.h, hkpCdBody_b3fce0.h, the sources named there).
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // hkbBehaviorGraph, hkbCharacter, hkbManualSelectorGenerator: EXE_RTTI STANDIN; only what these functions need is declared
@@ -7,6 +7,8 @@
 // RequestUpdate, unk010, needsUpdateOfActiveNodes, unk00, behavior, Update, GetSelectedIndex, unk10, generators, selectedGeneratorIndex, currentGeneratorIndex, g_updateTimerName, g_timerEnd: GUESS(low); offsets and sizes are from the listing
 // Bases left out: hkbBehaviorGraph (hkbGenerator, hkbNode, hkbBindable); hkbCharacter (hkReferencedObject); hkbManualSelectorGenerator (hkbGenerator, hkbNode, hkbBindable)
 #pragma once
+
+#include "hkbContext.h"
 
 #include <cstddef>
 #include <cstdint>
@@ -32,12 +34,6 @@ class hkbCharacter
 public:
     std::uint8_t      unk00[0x58];  // 00
     hkbBehaviorGraph* behavior;     // 58
-};
-
-class hkbContext
-{
-public:
-    hkbCharacter* character;  // 00
 };
 
 class hkbManualSelectorGenerator : public hkReferencedObject

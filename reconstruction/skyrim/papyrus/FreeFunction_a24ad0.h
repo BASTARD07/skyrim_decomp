@@ -4,18 +4,12 @@
 // GetGameSettingFloat: CRASHLOGGER_PDB(59818@2026.10.24); papyrus::Game::GetGameSettingFloat
 // GameSettingCollection: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // GameSettingCollection::GetSetting: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// ScriptLogger, ScriptLogger: :Slot01, ScriptLogger::Log, GameSetting, GameSetting::floatValue, GameSetting::name, GetGameSettingCollection, GetSettingType, FormatBuffer, g_typeFloat199f810, g_msgWrongType19a19d0, g_msgNotFound19a19f0, vm, stackId, self, settingName, name, result, buf, size, fmt, message, severity, unk00, unk0C: GUESS(low)
+// ScriptLogger, ScriptLogger::Slot01, ScriptLogger::Log, GameSetting, GameSetting::floatValue, GameSetting::name, GetGameSettingCollection, GetSettingType, FormatBuffer, g_typeFloat199f810, g_msgWrongType19a19d0, g_msgNotFound19a19f0, vm, stackId, self, settingName, name, result, buf, size, fmt, message, severity, unk00, unk0C: GUESS(low)
 // Adapted bodies: none
 #pragma once
 #include <cstddef>
 #include <cstdint>
-
-class ScriptLogger {
-public:
-    virtual ~ScriptLogger() = default;
-    virtual void Slot01();
-    virtual void Log(const char* message, std::uint32_t stackId, std::uint32_t severity);
-};
+#include "ScriptLogger.h"
 
 struct GameSetting {
     std::uint8_t unk00[0x08];

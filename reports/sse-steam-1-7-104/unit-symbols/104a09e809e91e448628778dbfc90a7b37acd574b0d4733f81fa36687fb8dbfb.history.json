@@ -1,0 +1,14 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/104a09e809e91e448628778dbfc90a7b37acd574b0d4733f81fa36687fb8dbfb.json",
+  "versions": [
+    {
+      "sha256": "104a09e809e91e448628778dbfc90a7b37acd574b0d4733f81fa36687fb8dbfb",
+      "base": null,
+      "added": [
+        "?FinishLoadGame@LightEffect@@UEAAXPEAVBGSLoadFormBuffer@@@Z",
+        "?FinishLoadGame@ActiveEffect@@UEAAXPEAVBGSLoadFormBuffer@@@Z"
+      ]
+    }
+  ]
+}

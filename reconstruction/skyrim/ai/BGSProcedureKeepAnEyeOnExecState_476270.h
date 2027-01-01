@@ -1,4 +1,4 @@
-// Source exposure: mixed (the executable's run-time type information; CrashLogger PDB names; the pinned image listing).
+// Source exposure: mixed (the executable's run-time type information; CrashLogger PDB names; the pinned image listing, community and sibling names through the execution state header).
 // Code origin: the release step follows the merged unit unmapped/support/BGSProcedureKeepAnEyeOnExecState_476340.h; the rest is written from the pinned image listing
 // SPDX-License-Identifier: CC0-1.0
 // Adapted bodies: BGSProcedureKeepAnEyeOnExecState::ReleaseState, after ReleaseTarget in unmapped/support/BGSProcedureKeepAnEyeOnExecState_476340.h
@@ -9,30 +9,12 @@
 // PooledState, StatePool, StatePools: from skyrim/ai/PooledState.h, labelled there
 #pragma once
 
+#include "BGSTypedItem.h"
+
 #include <cstddef>
 #include <cstdint>
 
 #include "skyrim/ai/PooledState.h"
-
-class BGSProcedureKeepAnEyeOnExecState;
-
-class IProcedureTreeExecState
-{
-public:
-    // Lets a state be destroyed through its base.
-    virtual ~IProcedureTreeExecState() {}
-};
-
-template <class, class>
-class BGSTypedItem;
-
-template <>
-class BGSTypedItem<BGSProcedureKeepAnEyeOnExecState, IProcedureTreeExecState> : public IProcedureTreeExecState
-{
-public:
-    // Adds nothing to the base destructor.
-    virtual ~BGSTypedItem() = default;
-};
 
 class BGSProcedureKeepAnEyeOnExecState : public BGSTypedItem<BGSProcedureKeepAnEyeOnExecState, IProcedureTreeExecState>
 {

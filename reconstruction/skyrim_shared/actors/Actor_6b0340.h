@@ -6,6 +6,10 @@
 // BSHandleRefObject: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through skyrim_shared/refs/BSHandleRefObject.h
 // BSFixedString: from bscore/BSFixedString.h; BSFixedStringCI: from unmapped/support/FreeFunction_549640.h; BSTSmartPointer: from bscore/BSTSmartPointer_8f9eb0.h; labelled there
 // BShkbAnimationGraph::SetGraphVariableBool, SetGraphVariableFloat, SetGraphVariableInt: CRASHLOGGER_PDB(59818@2026.10.24); as in the merged gamebryo/nianimation/BShkbAnimationGraph_bd2ff0.h
+// Actor::PopulateGraphProjectsToLoad: CRASHLOGGER_PDB(59818@2026.10.24)
+// a_unk, a_projects, unk3C, unk100: GUESS(low)
+// Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_00560000_o2.cpp:34532 -- Setting::GetBool; overlap reported by the origin check, CC0-1.0.
+// TESRace, TESNPC::race, Actor::race: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); TESRace is only named here
 // projectName: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // BSTEventSource, BSEventNotifyControl, a_variableName, a_in: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // TESObjectREFR::HasKeywordHelper, TESObjectREFR::GetScale, TESObjectREFR::data, OBJ_REFR, OBJ_REFR::objectReference, Actor::currentProcess, a_keyword: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); members at the offsets of the listing
@@ -31,12 +35,15 @@
 #include <cstdint>
 
 #include "../../bscore/BSFixedString.h"
+#include "../../bscore/BSStaticStringT_2fc9e0.h"
+#include "../../bscore/BSTArray_301750.h"
 #include "../../bscore/BSTSmartPointer_8f9eb0.h"
 #include "../../unmapped/support/FreeFunction_549640.h"
 #include "../../declarations/BSTEventSink.h"
 #include "../refs/BSHandleRefObject.h"
 
 class Actor;
+class TESRace;
 
 enum class BSEventNotifyControl : std::int32_t;
 
@@ -250,8 +257,11 @@ public:
 
     std::uint64_t   unk20[3];   // 20
     ACTOR_BASE_DATA actorData;  // 38
+    std::uint8_t    unk3C[0x11C];  // 3C
+    TESRace*        race;       // 158
 };
 static_assert(offsetof(TESNPC, actorData) == 0x38, "TESNPC::actorData offset");
+static_assert(offsetof(TESNPC, race) == 0x158, "TESNPC::race offset");
 
 static_assert(sizeof(BSHandleRefObject) == 0x10, "BSHandleRefObject size");
 
@@ -319,6 +329,9 @@ public:
     // Gives a new animation graph the values that describe this actor.
     bool InitializeGraphVariables(const BSTSmartPointer<BShkbAnimationGraph>& a_graph) override;  // compared: 0x6b0340
 
+    // Slot 72 of the table; not declared virtual, because this view leaves the slots before it out.
+    bool PopulateGraphProjectsToLoad(void* a_unk, BSScrapArray<BSStaticStringT<260>>& a_projects);  // compared: 0x6b6600
+
     // The sex whose animations the actor uses: its own, unless the base record asks for those of the other sex.
     SEX GetAnimationSex() const
     {
@@ -336,7 +349,10 @@ public:
 
     std::uint64_t unk0A0[11];      // 0A0
     AIProcess*    currentProcess;  // 0F8
+    std::uint64_t unk100[31];      // 100
+    TESRace*      race;            // 1F8
 };
+static_assert(offsetof(Actor, race) == 0x1F8, "Actor::race offset");
 static_assert(offsetof(Actor, currentProcess) == 0xF8, "Actor::currentProcess offset");
 
 enum ENTRY_POINT : std::uint32_t

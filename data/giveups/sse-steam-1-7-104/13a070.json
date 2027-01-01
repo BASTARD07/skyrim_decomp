@@ -35,6 +35,22 @@
       "best_code": {
         "kind": "none"
       }
+    },
+    {
+      "category": "register-schedule",
+      "tried": [
+        "Shared search callee, separate accessors for the repeated pointer, cached length before and after the data, standard string member."
+      ],
+      "still_differs": "Loading the size first matches the length but swaps how the string and its size are kept.",
+      "suspected_cause": "Whether the compiler knows the third parameter is unused.",
+      "best_similarity": 79.37,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
     }
   ]
 }

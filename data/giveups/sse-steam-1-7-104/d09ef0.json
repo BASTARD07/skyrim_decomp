@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0xd09ef0",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "Tested separate buffer and node acquisition, a shared fallback, and a by-value insertion wrapper for the two fragments."
+      ],
+      "still_differs": "The chain search keeps the table alive across the comparison and the insertion path merges two checks.",
+      "suspected_cause": "The comparison declaration affects alias analysis and the lifetime of the node passed into the set.",
+      "best_similarity": 62.26,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

@@ -6,32 +6,15 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140d20000_3_o2.cpp:817 (the same function; read after drafting)
 // Obj64d610, Obj64d610::Function64d610, Obj64d620, Obj64d620::Function64d620, GlobalPush_153890: GUESS(low); named as in their merged units
 // GetReasonId, TextGetter, kNoReasonId, g_noWeaponReason20b5788, g_enchantedReason20b578c, IsApplied::a_caster, a_arg2, a_arg3, a_reason, a_id, a_text: GUESS(low)
-// Slot01 to Slot0B of MagicCaster: GUESS(low); virtual slots that are not used here
+// Slot01 to Slot0B of MagicCaster: GUESS(low); for the draft of this unit
 // The types of the included headers are declared and labelled there
 #pragma once
+
+#include "MagicCaster_5cd200.h"
 
 #include <cstdint>
 
 #include "../../skyrim_shared/refs/HandleManager18ff80_18ff80.h"
-
-// Partial view: the slots up to the one used.
-class MagicCaster
-{
-public:
-    virtual ~MagicCaster();                   // 00
-    virtual void Slot01();                    // 01
-    virtual void Slot02();                    // 02
-    virtual void Slot03();                    // 03
-    virtual void Slot04();                    // 04
-    virtual void Slot05();                    // 05
-    virtual void Slot06();                    // 06
-    virtual void Slot07();                    // 07
-    virtual void Slot08();                    // 08
-    virtual void Slot09();                    // 09
-    virtual void Slot0A();                    // 0A
-    virtual void Slot0B();                    // 0B
-    virtual Actor* GetCasterAsActor() const;  // 0C
-};
 
 // Each gives a text of the game settings.
 class Obj64d610

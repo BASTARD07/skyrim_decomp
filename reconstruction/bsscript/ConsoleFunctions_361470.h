@@ -6,7 +6,7 @@
 // SCRIPT_PARAMETER, ScriptData, ScriptLocals: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the parameter types of SCRIPT_FUNCTION::Execute_t (RE/S/SCRIPT_FUNCTION.h)
 // a_paramInfo, a_scriptData, a_thisObj, a_containingObj, a_scriptObj, a_locals, a_opcodeOffsetPtr: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the parameter names of Script::ParseParameters there
 // a_result: GUESS(low); named after the parameter of CommonLibSSE-NG's SCRIPT_FUNCTION::Execute_t
-// Script, Script::ParseParameters: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) OBSERVED; called as in the merged unit bsscript/Script_351170.h, with the script-data pointer CommonLibSSE-NG declares
+// Script, Script::ParseParameters: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) OBSERVED; the script-data pointer follows CommonLibSSE-NG
 // TESObjectCELL, NiColorA: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); only the members the compared code uses are declared
 // NiColorA::red, NiColorA::green, NiColorA::blue, NiColorA::alpha: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // TESObjectCELL::Function2c1210: GUESS(low); named as declared in the merged header skyrim_shared/world/TESObjectCELL.h; places a map marker with a position, a name and a color, a guess
@@ -20,14 +20,13 @@
 // NiPoint3: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); through gamebryo/nimain/NiPoint3_f23b90.h
 #pragma once
 
+#include "ConsoleFunctions.h"
+#include "GameFunctions_36abf0.h"
+
 #include "../skyrim_shared/actors/PlayerCharacter_741580.h"
 
 #include <cstddef>
 #include <cstdint>
-
-struct SCRIPT_PARAMETER;
-class ScriptData;
-class ScriptLocals;
 
 static_assert(sizeof(NiPoint3) == 0xC, "NiPoint3 size");
 
@@ -52,19 +51,3 @@ static_assert(offsetof(PlayerCharacter, parentCell) == 0x60, "PlayerCharacter::p
 constexpr std::uint32_t kColorCount = 10;
 
 extern const NiColorA   g_colors20cf830[kColorCount];
-
-class Script
-{
-public:
-    static bool ParseParameters(const SCRIPT_PARAMETER* a_paramInfo, ScriptData* a_scriptData, std::uint32_t& a_opcodeOffsetPtr,
-                                TESObjectREFR* a_thisObj, TESObjectREFR* a_containingObj, Script* a_scriptObj,
-                                ScriptLocals* a_locals, ...);  // compared callee: 0x344ca0
-};
-
-class ConsoleFunctions
-{
-public:
-    static bool PlaceLocationMarker(const SCRIPT_PARAMETER* a_paramInfo, ScriptData* a_scriptData, TESObjectREFR* a_thisObj,
-                                    TESObjectREFR* a_containingObj, Script* a_scriptObj, ScriptLocals* a_locals,
-                                    double& a_result, std::uint32_t& a_opcodeOffsetPtr);
-};

@@ -1,0 +1,122 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "?Detach@hkbAttachmentModifier@@QEAAXAEBVhkbContext@@@Z": {
+      "rva": 11557808,
+      "size": 437
+    },
+    "?ForgetBody@hkbRagdollDriver@@QEAAXPEAVhkpRigidBody@@@Z": {
+      "rva": 11308992,
+      "size": null
+    },
+    "?MarkForWrite@hkpWorld@@QEAAXXZ": {
+      "rva": 11897680,
+      "size": null
+    },
+    "?SetMotionType@hkpRigidBody@@QEAAXHHH@Z": {
+      "rva": 11850736,
+      "size": null
+    },
+    "?GetWorld@hkbContext@@QEBAPEAVhkpWorld@@XZ": {
+      "rva": 11316848,
+      "size": null
+    },
+    "?UpdateCollisionFilterOnEntity@hkpWorld@@QEAAXPEAVhkpRigidBody@@HH@Z": {
+      "rva": 11890640,
+      "size": null
+    },
+    "?UnmarkForWrite@hkpWorld@@QEAAXXZ": {
+      "rva": 11897728,
+      "size": null
+    },
+    "?DispatchEvent@hkbContext@@QEBAXAEAUhkbEvent@@PEAVhkbCharacter@@PEBVhkbSymbolIdMap@@@Z": {
+      "rva": 11317136,
+      "size": null
+    },
+    "?GetAttachments@hkbContext@@QEBAPEAVhkbAttachmentManager@@XZ": {
+      "rva": 11316928,
+      "size": null
+    },
+    "?Remove@hkbAttachmentManager@@QEAAXPEAVhkpWorld@@PEAUAttachment@@@Z": {
+      "rva": 11518624,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "?Detach@hkbAttachmentModifier@@QEAAXAEBVhkbContext@@@Z",
+        "rva": "0xb05bb0",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?ForgetBody@hkbRagdollDriver@@QEAAXPEAVhkpRigidBody@@@Z",
+        "rva": "0xac8fc0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?MarkForWrite@hkpWorld@@QEAAXXZ",
+        "rva": "0xb58b50",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?SetMotionType@hkpRigidBody@@QEAAXHHH@Z",
+        "rva": "0xb4d3f0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?GetWorld@hkbContext@@QEBAPEAVhkpWorld@@XZ",
+        "rva": "0xacae70",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?UpdateCollisionFilterOnEntity@hkpWorld@@QEAAXPEAVhkpRigidBody@@HH@Z",
+        "rva": "0xb56fd0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?UnmarkForWrite@hkpWorld@@QEAAXXZ",
+        "rva": "0xb58b80",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?DispatchEvent@hkbContext@@QEBAXAEAUhkbEvent@@PEAVhkbCharacter@@PEBVhkbSymbolIdMap@@@Z",
+        "rva": "0xacaf90",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?GetAttachments@hkbContext@@QEBAPEAVhkbAttachmentManager@@XZ",
+        "rva": "0xacaec0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Remove@hkbAttachmentManager@@QEAAXPEAVhkpWorld@@PEAUAttachment@@@Z",
+        "rva": "0xafc2a0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

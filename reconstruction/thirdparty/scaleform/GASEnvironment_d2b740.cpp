@@ -10,5 +10,5 @@
 // inferred from the body and is a guess.
 bool GASEnvironment::IsVerboseActionErrors() const
 {
-    return (target->GetMovieRoot()->flags25E0 & (1u << 6)) == 0;
+    return (target->GetMovieRoot()->flags & (1u << 6)) == 0;
 }

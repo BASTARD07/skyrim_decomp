@@ -1,5 +1,5 @@
 // Source exposure: mixed (the pinned image listing; community declarations; list helper bodies read from the fnv_decomp sibling).
-// Code origin: original reconstruction from the pinned image listing; the list template follows the merged skyrim_shared/quest/TESQuest_3daf90.h, the sibling bodies are cited below.
+// Code origin: stage code from the pinned image listing, with three list helpers adapted from the FNV sibling; skyrim_shared/quest/TESQuest_3daf90.h has the same RemoveHead, a destructor that calls the cleanup at 0x3e0760 where this one calls 0x385470, and only a declaration of IsEmpty.
 // Adapted bodies: BSSimpleList::RemoveHead, BSSimpleList::IsEmpty and BSSimpleList::~BSSimpleList follow momusdigital/fnv_decomp@2b07cb3e src/bscore/bssimplelist.inl (CC0-1.0).
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e src/bscore/bssimplelist.inl:54 (IsEmpty; adapted; CC0-1.0)
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e src/bscore/bssimplelist.inl:75 (~BSSimpleList; adapted; CC0-1.0)
@@ -11,13 +11,14 @@
 // TESQuestStage::Function3e1820, TESQuestStage::unk00, TESQuestStage::items, BSSimpleList::Function385470, BSSimpleList::Remove, a_deleter, a_userData, a_item: GUESS(low)
 #pragma once
 
+#include "../forms/TESCondition_4a6810.h"
+
 #include <cstddef>
 #include <cstdint>
 
 class TESQuest;
 
 // A singly linked list whose first element is stored in the head itself: the empty list has neither an item nor a next node.
-// The merged bscore/BSSimpleList_30a880.h has none of the members that take elements out.
 template <class T>
 class BSSimpleList
 {
@@ -70,16 +71,6 @@ public:
     BSSimpleList* next;  // 08
 };
 static_assert(sizeof(BSSimpleList<int>) == 0x10, "BSSimpleList size");
-
-// Declared here because the merged conditions/TESCondition.h leaves the destructor out.
-class TESCondition
-{
-public:
-    ~TESCondition();  // callee at 0x4a6810
-
-    void* head;  // 00
-};
-static_assert(sizeof(TESCondition) == 0x8, "TESCondition size");
 
 class TESQuestStage;
 

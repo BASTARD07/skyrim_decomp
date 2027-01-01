@@ -6,9 +6,11 @@
 // currentGridX, currentGridY, currentQueuedX, currentQueuedY: CRASHLOGGER_PDB(59818@2026.10.24)
 // TES::PromoteBufferedCellsNearQueuedGrid, g_exteriorBufferSize2077768, g_gridsToLoad2079eb0, cellX, cellY, slot, half, insertAt, cell, offsetX, offsetY, unk000: GUESS(low)
 // cellState, kAttached, a_cell: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// kAttaching, IsVisible, unk00: GUESS(low)
+// kAttaching, IsVisible: GUESS(low)
 // TES::AddToExteriorBuffer: SYMBOLS(tesv-2013-map)
 #pragma once
+
+#include "../skyrim_shared/world/TESObjectCELL_2bf630.h"
 
 #include <cstddef>
 #include <cstdint>
@@ -18,21 +20,6 @@
 extern std::int32_t g_exteriorBufferSize2077768;
 // Guess: the width of the loaded exterior grid, in cells.
 extern std::uint32_t g_gridsToLoad2079eb0;
-
-class TESObjectCELL
-{
-public:
-    void GetCoordinates(std::int32_t& cellX, std::int32_t& cellY);
-
-    // guess: whether the cell belongs to the shown world, or is about to.
-    bool IsVisible() const { return cellState == kAttaching || cellState == kAttached; }
-
-    static constexpr std::uint8_t kAttaching = 6;
-    static constexpr std::uint8_t kAttached = 7;
-
-    std::uint8_t unk00[0x44];  // 00
-    std::uint8_t cellState;    // 44
-};
 
 class TES
 {

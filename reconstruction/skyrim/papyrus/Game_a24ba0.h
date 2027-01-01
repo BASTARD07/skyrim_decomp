@@ -5,28 +5,16 @@
 // Setting, Setting::Type, Setting::Type::kSignedInteger, Setting::Data, Setting::Data::i, Setting::data, Setting::name, a_name, Severity, Severity::kError, StaticFunctionTag: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); only the members the compared code uses are declared
 // VM, VM::TraceStack: GUESS(low) STANDIN; the script machine, under the short name other papyrus units here use; TraceStack is slot 02
 // Function118990: GUESS(low); the free-function name most merged units use for this formatter
-// VM::Slot00, VM::Slot01, kFormat19a19d0, kFormat19a19f0, kText1843680, a_vm, a_stackId, a_tag, a_str, a_stackID, a_severity, a_buffer, a_size, a_format, a_setting, settingName, setting, result, text: GUESS(low)
+// VM::Slot01, kFormat19a19d0, kFormat19a19f0, kText1843680, a_vm, a_stackId, a_tag, a_str, a_stackID, a_severity, a_buffer, a_size, a_format, a_setting, settingName, setting, result, text: GUESS(low)
 // BSFixedString: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); declared and labelled in the included bscore/BSFixedString.h
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
+#include "VM.h"
 #include "../../bscore/BSFixedString.h"
 
 struct StaticFunctionTag;
-
-enum class Severity : std::uint32_t
-{
-    kError = 2
-};
-
-class VM
-{
-public:
-    virtual void Slot00();                                                                    // 00
-    virtual void Slot01();                                                                    // 01
-    virtual void TraceStack(const char* a_str, std::uint32_t a_stackID, Severity a_severity);  // 02
-};
 
 static_assert(sizeof(BSFixedString) == 0x8, "BSFixedString size");
 

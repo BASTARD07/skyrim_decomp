@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0xf22a20",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "Tried the sibling shape switch with shared records and helpers, then direct calls, a common result and an early triangle fallback."
+      ],
+      "still_differs": "Most operations agree. The two bounding tests share the first path and the return moves into the box fallback.",
+      "suspected_cause": "Inlining changes which equivalent tail survives. The comparable source places the shared path after the triangle cases.",
+      "best_similarity": 15.03,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

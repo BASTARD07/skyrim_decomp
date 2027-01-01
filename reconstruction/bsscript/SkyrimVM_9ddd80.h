@@ -1,6 +1,7 @@
 // Source exposure: mixed (pinned image listing, CrashLogger PDB names and community declarations; 2013 map names; sibling source f4_decomp, only named by the origin check).
-// Code origin: original declaration view; name sources are labelled below.
-// Adapted bodies: the copy constructor and Attach of NiPointer follow AttachedReference of the merged bscore/CountedReference.h; no other is known. The origin check reports NiPointer::NiPointer, NiPointer::~NiPointer, AutoMemContext::AutoMemContext as similar to the sibling bodies cited below (CC0-1.0); the unit was drafted from the pinned image listing, and no reuse of that body is known.
+// Code origin: declarations from the pinned image and labelled sources, with the inline adaptations listed below.
+// Adapted bodies: the copy constructor and Attach of NiPointer follow AttachedReference in bscore/CountedReference.h.
+// Origin note: NiPointer::NiPointer, NiPointer::~NiPointer and AutoMemContext::AutoMemContext resemble the cited sibling bodies (CC0-1.0). No reuse of those bodies is known.
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e src/bsmenu/debugtext_ob1_variant.cpp:1535
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1400e0000_1_f4.cpp:19 resembles NiPointer::NiPointer (found by the origin check after drafting; not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/bsshader/tallgrassshaderproperty_decls.h:106
@@ -18,9 +19,9 @@
 // BSFixedString: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); declared and labelled in the included bscore/BSFixedString.h
 #pragma once
 
+#include "ScriptEventName.h"
 #include <cstdint>
 #include <intrin.h>
-#include "../bscore/BSFixedString.h"
 
 // g_text_1845b68, g_text_1845b88, g_text_1845be0: GUESS(low) STANDIN; the names of the start, end and change events
 extern const char g_text_1845b68[];
@@ -28,24 +29,6 @@ extern const char g_text_1845b88[];
 extern const char g_text_1845be0[];
 
 using VMHandle = std::uint64_t;
-
-void ReportMissingEventName();
-
-// A script event name. The constructor reports a missing text, for callers that pass a pointer; the callers here pass arrays.
-// The report is a guess taken over from the merged script event units (SkyrimVM_9db370.h). That there was a call after the
-// string was made is seen in the target: its unwind map keeps the step that destroys the string there.
-class ScriptEventName :
-    public BSFixedString
-{
-public:
-    explicit ScriptEventName(const char* a_name) :
-        BSFixedString(a_name)
-    {
-        if (!a_name) {
-            ReportMissingEventName();
-        }
-    }
-};
 
 namespace BSScript
 {

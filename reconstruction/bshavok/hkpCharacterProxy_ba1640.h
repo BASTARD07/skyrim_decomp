@@ -1,4 +1,4 @@
-// Source exposure: mixed (the pinned image listing and its run-time type information; through hkpCdBody_b3fce0.h, the sources named there).
+// Source exposure: mixed (CommonLibSSE-NG declarations through bshavok/hkpEntityListener.h; CrashLogger PDB names through bshavok/hkpPhantomListener.h; the pinned image listing and its run-time type information; through bshavok/hkpCdBody_b3fce0.h, the sources named there).
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
 // hkpEntityListener, hkpPhantomListener, hkpRigidBody, hkpPhantom, hkpCharacterProxy: EXE_RTTI STANDIN; only what these functions need is declared
@@ -6,22 +6,13 @@
 // Adapted bodies: none
 #pragma once
 
+#include "hkpEntityListener.h"
+#include "hkpPhantomListener.h"
+
 #include <cstddef>
 #include <cstdint>
 
 #include "hkpCdBody_b3fce0.h"
-
-class hkpEntityListener
-{
-public:
-    virtual ~hkpEntityListener();
-};
-
-class hkpPhantomListener
-{
-public:
-    virtual ~hkpPhantomListener();
-};
 
 class hkpRigidBody
 {

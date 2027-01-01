@@ -8,16 +8,18 @@
 // UIMessage::menu, UIMessage::type, UIMessage::data, UIMessage::isPooled, IUIMessageData: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // class UIMessage, UIMessageQueue, UIMessageQueue::AddMessage, UIMessageQueue::kPoolSize, UIMessageQueue::messages, UIMessageQueue::unk348, UIMessageQueue::poolUsed, UIMessageQueue::messagePool, a_menuName, a_type, a_data: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); unk000 stands for its first members
 // BSTMessageQueue, BSTMessageQueue::Push, BSTMessageQueue::TryPush, BSTMessageQueue::Pop, BSTMessageQueue::TryPop, a_obj, BSTCommonStaticMessageQueue, BSTCommonStaticMessageQueue::numEntries, BSTCommonStaticMessageQueue::pushIdx, BSTCommonStaticMessageQueue::popIdx: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views, the class between the two is left out
-// InterfaceStrings, InterfaceStrings::kinectMenu: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); 8 bytes further on in this build, as the merged skyrim/interface/LoadWaitSpinner_5b91b0.h has the string after it
+// InterfaceStrings, InterfaceStrings::kinectMenu: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // KinectMenu::sub_14053BBA0: CRASHLOGGER_PDB(59818@2026.10.24)
 // GetEmptyString17eed0: GUESS(low); as in the merged skyrim_shared/forms/BGSRefAlias_39ef00.h
-// UI_MESSAGE_TYPE::kUnk0E, UIMessage::Set, KinectMenu::Function5b8770, BSTCommonStaticMessageQueue::lockWords, BSTCommonStaticMessageQueue::queueSlots, InterfaceStrings::unk00, g_kinectOff20b47c8, g_uiMessageQueue21a05c0, g_interfaceStrings21a05c8, a_menu, a_pooled, a_update, context, result, message, kMenuMemoryContext: GUESS(low)
+// UI_MESSAGE_TYPE::kUnk0E, UIMessage::Set, KinectMenu::Function5b8770, BSTCommonStaticMessageQueue::lockWords, BSTCommonStaticMessageQueue::queueSlots, g_kinectOff20b47c8, g_uiMessageQueue21a05c0, a_menu, a_pooled, a_update, context, result, message, kMenuMemoryContext: GUESS(low)
 // AutoMemContext, BSFixedString, Setting, MemoryManager, GFxValue, BSTEventSink, BSTEventSource, BSEventNotifyControl: declared and labelled in the included headers
 // UIMessage::unk0C, UIMessage::unk19, UIMessage::unk1A, UIMessage::unk1C, UIMessageQueue::unk37C, UIMessageQueue::unk000: GUESS(low); filler words, called pad there in the community headers
 // Adapted bodies: none
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140c00000_1_f4.cpp:183 resembles UIMessage::operatornew, the allocation operator (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // UIMessage::operator new: GUESS(low); the allocation operator of a heap message
 #pragma once
+
+#include "InterfaceStrings_660a60.h"
 
 #include <cstddef>
 #include <cstdint>
@@ -148,17 +150,9 @@ public:
 static_assert(offsetof(UIMessageQueue, poolUsed) == 0x378, "UIMessageQueue::poolUsed offset");
 static_assert(sizeof(UIMessageQueue) == 0xB80, "UIMessageQueue size");
 
-// Partial view: the names of the menus as pooled strings.
-class InterfaceStrings
-{
-public:
-    BSFixedString unk00[56];   // 000
-    BSFixedString kinectMenu;  // 1C0
-};
 static_assert(offsetof(InterfaceStrings, kinectMenu) == 0x1C0, "InterfaceStrings::kinectMenu offset");
 
 extern UIMessageQueue*   g_uiMessageQueue21a05c0;    // data at 0x21a05c0
-extern InterfaceStrings* g_interfaceStrings21a05c8;  // data at 0x21a05c8
 extern Setting           g_kinectOff20b47c8;         // a setting, data at 0x20b47c8; guess: on while the menu must stay as it is
 
 class GRefCountImplCore

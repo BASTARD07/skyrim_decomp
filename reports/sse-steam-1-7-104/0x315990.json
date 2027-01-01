@@ -26,19 +26,20 @@
           "/Gy",
           "/showIncludes"
         ],
-        "object_sha256": "ae126c2277af5a4b5c78214f7911a85b0b94558dd97c5f0717498cb52397dafb",
+        "object_sha256": "847c399267f88676f2796536ae88ebd2c8e3cc39bd54f7f1770eec648b3a80e7",
         "opened_equals_closure": true,
         "repository_files_opened": [
           "reconstruction/skyrim_shared/audio/BGSAcousticSpace.cpp",
           "reconstruction/skyrim_shared/audio/BGSAcousticSpace.h",
           "reconstruction/skyrim_shared/forms/BaseFormComponent.h",
+          "reconstruction/skyrim_shared/forms/TESBoundAnimObject.h",
           "reconstruction/skyrim_shared/forms/TESForm.h"
         ]
       }
     }
   },
   "ci_confirmation": {
-    "base_sha": "ce3b07005028a8cee37dee159f386e8010b12f47",
+    "base_sha": "6226dea01b1b808bdbe072e4bea862e013284503",
     "build_id": "sse-steam-1-7-104",
     "compiler_pins_sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf",
     "conclusion": "success",
@@ -49,7 +50,7 @@
       "machine": "homelab-podman",
       "os": "linux"
     },
-    "head_sha": "455bf0fc6e28f8317d0ea070f04892d892bca0a4",
+    "head_sha": "33c3b9afaa13291a7cea09cb0419bdcf3519316a",
     "host_id": "github-windows-native",
     "job": "hash",
     "kind": "pr-check-hash",
@@ -62,10 +63,10 @@
     "recipe_sha256": "923a7ef7ea6d9792a66669014f059f40af29e111b065f2ae6b0a6835d7f4e838",
     "result": "hash-match",
     "run_attempt": 1,
-    "run_id": 52876103914,
+    "run_id": 53051346502,
     "rva": "0x315990",
     "schema": 2,
-    "source_sha256": "a9ba698f2c6d135666791790df93c3e2d3b3ca5578bfaac372e4eeb95731fd39",
+    "source_sha256": "3c4e68cce4a59be5b69dbeb26aaa6bac296e7297df9917402d4467a667c918f4",
     "status": "pass",
     "symbols": [
       "?InitializeData@BGSAcousticSpace@@UEAAXXZ"
@@ -100,7 +101,7 @@
         "candidate": {
           "code_section_sha256": "cc1dd1693e7ff2a835bc3356b5de625fcddaab11f1caac0605d2a7718b7faf3c",
           "code_sections": 1,
-          "object_sha256": "ae126c2277af5a4b5c78214f7911a85b0b94558dd97c5f0717498cb52397dafb"
+          "object_sha256": "847c399267f88676f2796536ae88ebd2c8e3cc39bd54f7f1770eec648b3a80e7"
         },
         "comparator": {
           "source_sha256": "6bf71d89b21ea1da2659302269501becec45984942f017f52a1b71d339d08e46",
@@ -161,7 +162,7 @@
         "result": "pass",
         "source": {
           "path": "reconstruction/skyrim_shared/audio/BGSAcousticSpace.cpp",
-          "source_revision": "a9ba698f2c6d135666791790df93c3e2d3b3ca5578bfaac372e4eeb95731fd39"
+          "source_revision": "3c4e68cce4a59be5b69dbeb26aaa6bac296e7297df9917402d4467a667c918f4"
         },
         "symbol_map_sha256": "8f3aaaa983ec91dd9e7aebf396fcc735e63ce301ceb96a823f6c50c619755791",
         "target": {
@@ -174,12 +175,13 @@
   ],
   "source": {
     "compiled": "reconstruction/skyrim_shared/audio/BGSAcousticSpace.cpp",
-    "digest": "a9ba698f2c6d135666791790df93c3e2d3b3ca5578bfaac372e4eeb95731fd39",
+    "digest": "3c4e68cce4a59be5b69dbeb26aaa6bac296e7297df9917402d4467a667c918f4",
     "digest_method": "tu-sha256-v2",
     "translation_unit": [
       "reconstruction/skyrim_shared/audio/BGSAcousticSpace.cpp",
       "reconstruction/skyrim_shared/audio/BGSAcousticSpace.h",
       "reconstruction/skyrim_shared/forms/BaseFormComponent.h",
+      "reconstruction/skyrim_shared/forms/TESBoundAnimObject.h",
       "reconstruction/skyrim_shared/forms/TESForm.h"
     ]
   },

@@ -9,7 +9,7 @@
 // Rounds the requested size to alignment and granularity boundaries, allocates blocks, and records the result.
 void* Function1194a80(Context_1194a80* a_ctx, std::uint64_t a_size, std::uint64_t a_align, std::uint64_t a_granularity, std::uint64_t a_arg5)
 {
-    AutoLock_1194a80 lock(&g_mgr_1194a80->unk888);
+    AutoLock_1194a80 lock(&g_mgr333fdf0->unk888);
 
     std::uint64_t minAlign = a_ctx->unk20 + 1;
     if (a_align > minAlign) {

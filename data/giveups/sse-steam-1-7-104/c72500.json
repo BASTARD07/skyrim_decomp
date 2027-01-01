@@ -1,0 +1,39 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0xc72500",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "Cached indentation before formatting and simplified the two ordered type thresholds to a single lower bound."
+      ],
+      "still_differs": "A single lower bound left 328/643 bytes. The full match needed a second type lookup with overlapping ranges.",
+      "suspected_cause": "The higher threshold is redundant for stable member types. Set aside unless a reason for both lookups is established.",
+      "best_similarity": 100.0,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    },
+    {
+      "category": "other",
+      "tried": [
+        "9 forms: one lookup, else-if chain, flag tests, closed ranges, a helper that returns the tag"
+      ],
+      "still_differs": "with tests that all count, the second type lookup or a branch is missing",
+      "suspected_cause": "the type tests of the original are inline functions with ranges that overlap",
+      "best_similarity": 100.0,
+      "similarity_basis": "aligned matching bytes of the last compare",
+      "model": "claude-code",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

@@ -27,7 +27,7 @@
           "/Ireconstruction",
           "/showIncludes"
         ],
-        "object_sha256": "2a564cd312dfc74722dd4ab28c49ae13ca5b43062c2d09c641db9b0f57259d60",
+        "object_sha256": "c0fdd16f8f1e8b94dadfd4e822163f321e1c7eed9920d844adb121db5bb29309",
         "opened_equals_closure": true,
         "repository_files_opened": [
           "reconstruction/gamebryo/nimain/NiPoint3_8fcd50.h",
@@ -35,6 +35,7 @@
           "reconstruction/skyrim/ai/SpectatorThreatInfo_7c0430.h",
           "reconstruction/skyrim/ai/combat/Setting.h",
           "reconstruction/skyrim_shared/forms/BaseFormComponent.h",
+          "reconstruction/skyrim_shared/forms/TESBoundAnimObject.h",
           "reconstruction/skyrim_shared/forms/TESForm.h",
           "reconstruction/skyrim_shared/forms/TESObjectWEAP.h",
           "reconstruction/skyrim_shared/refs/BSHandleRefObject.h",
@@ -45,7 +46,7 @@
     }
   },
   "ci_confirmation": {
-    "base_sha": "ce3b07005028a8cee37dee159f386e8010b12f47",
+    "base_sha": "6226dea01b1b808bdbe072e4bea862e013284503",
     "build_id": "sse-steam-1-7-104",
     "compiler_pins_sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf",
     "conclusion": "success",
@@ -56,7 +57,7 @@
       "machine": "homelab-podman",
       "os": "linux"
     },
-    "head_sha": "455bf0fc6e28f8317d0ea070f04892d892bca0a4",
+    "head_sha": "33c3b9afaa13291a7cea09cb0419bdcf3519316a",
     "host_id": "github-windows-native",
     "job": "hash",
     "kind": "pr-check-hash",
@@ -69,10 +70,10 @@
     "recipe_sha256": "b1119bb6d7e96bcd776dd4e4ac598fb74441d25e055ecd1c733a71482655bcfc",
     "result": "hash-match",
     "run_attempt": 1,
-    "run_id": 52876103914,
+    "run_id": 53051346502,
     "rva": "0x7c0430",
     "schema": 2,
-    "source_sha256": "0fd0b859a32d6a678c6836a1027f9214096b6d6f0b4f68e85acb1c084e480d61",
+    "source_sha256": "b7c7065aaa8aad2b6d5c9631ea89254c16556039da42b6b7831e72f9b286c7a2",
     "status": "pass",
     "symbols": [
       "?Update@SpectatorThreatInfo_7c0430@@QEAAXXZ"
@@ -108,7 +109,7 @@
         "candidate": {
           "code_section_sha256": "b30996bd5b5415b5937870504d661d007b903ff47b2e8b24dec4f98a70f97f5a",
           "code_sections": 5,
-          "object_sha256": "2a564cd312dfc74722dd4ab28c49ae13ca5b43062c2d09c641db9b0f57259d60"
+          "object_sha256": "c0fdd16f8f1e8b94dadfd4e822163f321e1c7eed9920d844adb121db5bb29309"
         },
         "comparator": {
           "source_sha256": "6bf71d89b21ea1da2659302269501becec45984942f017f52a1b71d339d08e46",
@@ -208,7 +209,7 @@
         "result": "pass",
         "source": {
           "path": "reconstruction/skyrim/ai/SpectatorThreatInfo_7c0430.cpp",
-          "source_revision": "0fd0b859a32d6a678c6836a1027f9214096b6d6f0b4f68e85acb1c084e480d61"
+          "source_revision": "b7c7065aaa8aad2b6d5c9631ea89254c16556039da42b6b7831e72f9b286c7a2"
         },
         "symbol_map_sha256": "d2c52a9e9e4522c689d22a17e6cf431bda95a581f139fd34e2c34fbc939abba9",
         "target": {
@@ -221,7 +222,7 @@
   ],
   "source": {
     "compiled": "reconstruction/skyrim/ai/SpectatorThreatInfo_7c0430.cpp",
-    "digest": "0fd0b859a32d6a678c6836a1027f9214096b6d6f0b4f68e85acb1c084e480d61",
+    "digest": "b7c7065aaa8aad2b6d5c9631ea89254c16556039da42b6b7831e72f9b286c7a2",
     "digest_method": "tu-sha256-v2",
     "translation_unit": [
       "reconstruction/gamebryo/nimain/NiPoint3_8fcd50.h",
@@ -229,6 +230,7 @@
       "reconstruction/skyrim/ai/SpectatorThreatInfo_7c0430.h",
       "reconstruction/skyrim/ai/combat/Setting.h",
       "reconstruction/skyrim_shared/forms/BaseFormComponent.h",
+      "reconstruction/skyrim_shared/forms/TESBoundAnimObject.h",
       "reconstruction/skyrim_shared/forms/TESForm.h",
       "reconstruction/skyrim_shared/forms/TESObjectWEAP.h",
       "reconstruction/skyrim_shared/refs/BSHandleRefObject.h",

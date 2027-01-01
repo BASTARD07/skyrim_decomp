@@ -1,23 +1,18 @@
-// Source exposure: mixed (community headers; the pinned image listing; a permitted sibling body).
+// Source exposure: mixed (community headers; CrashLogger PDB; the pinned image listing; a permitted sibling body).
 // Code origin: statement shape adapted from a sibling body, offsets and names checked against the pinned image listing
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // BSFadeNode::SetControllerFloatFieldRecursive: CRASHLOGGER_PDB(59818@2026.10.24)
-// BSFadeNode, NiNode, NiRTTI, NiTimeController, NiTObjectArray: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); header-gap NiNode, NiObjectNET (children and controllers sit in padding of the declaration kit)
+// BSFadeNode, NiNode, NiRTTI, NiTimeController, NiTObjectArray: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // NiRTTI::baseRTTI, NiTimeController::phase, NiTimeController::next, NiNode::controllers, NiNode::children, NiNode::GetRTTI, NiNode::DeleteThis: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // NiTObjectArray::_data, NiTObjectArray::_capacity, NiTObjectArray::_freeIdx, NiTObjectArray::_size, NiTObjectArray::_growthSize: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // NiRTTI_BSFadeNode: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) OBSERVED; the image address is bound by hint, the NG offset is for another build
 // unknown08, unknown1c, unknown20: GUESS(low)
+// NiRTTI, name, baseRTTI: CRASHLOGGER_PDB(59818@2026.10.24); through gamebryo/nimain/NiRTTI_805e0.h
+// BSFadeNode::SetControllerFloatFieldRecursive: SIBLING(momusdigital/f3_decomp@f5bac1b5, CC0-1.0); controller traversal
 #pragma once
 
 #include <cstdint>
-
-class NiRTTI
-{
-public:
-    const char* name;           // 00
-    const NiRTTI* baseRTTI;     // 08
-};
-static_assert(sizeof(NiRTTI) == 0x10, "NiRTTI size");
+#include "NiRTTI_805e0.h"
 
 class NiTimeController
 {

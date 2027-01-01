@@ -1,23 +1,17 @@
 // Source exposure: mixed (community declarations; the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing; names as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// IMenu, IMenu::~IMenu, FaderMenu, FaderMenu::~FaderMenu: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// FaderMenu, FaderMenu::~FaderMenu: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // FaderRef, FaderRef::DecRefCount, refCount, FaderMenu::fader: GUESS(low) STANDIN
+// IMenu, IMenu::~IMenu: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); in skyrim/interface/IMenu.h
 #pragma once
 
 #include <cstdint>
 #include <cstddef>
 #include <intrin.h>
 
-// The menu base. Only its vtable and its size are needed here: its destructor lives in another
-// unit, so the derived destructor reaches it with a tail call instead of inlining it.
-class IMenu
-{
-public:
-    virtual ~IMenu();  // 00
+#include "IMenu.h"
 
-    std::uint8_t unk08[0x28];  // 08
-};
 static_assert(sizeof(IMenu) == 0x30, "IMenu size");
 
 // A reference-counted object the fader menu holds; the last release runs its deleting destructor.

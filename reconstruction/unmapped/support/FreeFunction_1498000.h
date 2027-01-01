@@ -2,6 +2,7 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Code origin: original reconstruction from the pinned image listing; map layout and iteration follow the cited declarations.
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140750000_9_f4.cpp:763
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1407f0000_9_o2.cpp:129 -- Iterator::operator++; overlap reported by the origin check, CC0-1.0.
 // Map_1498000, MapEntry_1498000: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN
 // Value_1498000, Variable_1498000, Object_1498000, Pointer_1498000, Release_1498000, Function1498000: GUESS(low) STANDIN
 #pragma once

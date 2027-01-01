@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/7031c49d8f377263462656882c506bc63b7c403af27b7f468eb312123b6b31eb.json",
+  "versions": [
+    {
+      "sha256": "7031c49d8f377263462656882c506bc63b7c403af27b7f468eb312123b6b31eb",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "__std_terminate",
+        "?Update02@CellNavigation@@QEAAXAEBQEAVPathingEvent@@@Z",
+        "?g_lock31ecc68@@3VBSReadWriteLock@@A",
+        "?LockForRead@BSReadWriteLock@@QEAAXXZ",
+        "??$SetAtImpl@UNoOpPreviousValueFunctor@@@?$BSTScatterTable@UNavMeshTable@@@@QEAA_NAEBIAEBV?$BSTSmartPointer@VBSNavmesh@@@@AEAUNoOpPreviousValueFunctor@@@Z",
+        "?UnlockForRead@BSReadWriteLock@@QEAAXXZ",
+        "??1BSReadLockGuard@@QEAA@XZ",
+        "??1?$BSTSmartPointer@VBSNavmesh@@@@QEAA@XZ"
+      ]
+    }
+  ]
+}

@@ -1,15 +1,17 @@
-// Source exposure: mixed (CrashLogger PDB names; FNV sibling body shape; pinned-image observations).
+// Source exposure: mixed (community declarations through gamebryo/nimain/BSXFlags.h; CrashLogger PDB names; FNV sibling body shape; pinned-image observations).
 // Code origin: adapted from the cited sibling body; checked against the pinned-image listing; CrashLogger PDB names
 // SPDX-License-Identifier: CC0-1.0
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e src/fallout_shared/globalfunc_o2_variant.cpp:1261
 // NiAVObject, BSXFlags, NiIntegerExtraData: EXE_RTTI
 // GetBSXFlags, VisitCollisionObjectTree: CRASHLOGGER_PDB(59818@2026.10.24)
-// Function104d080, Walk104d080Params, Walk104d080Callback, g_walkCallback20d1718, context, recurse, mode, setting, gap09, gap14, flagWord, kHasHavokBit, gap08, top, includeChildren, force, bsx, params, HasHavokFlag, walked: GUESS(low)
+// Function104d080, Walk104d080Params, Walk104d080Callback, g_walkCallback20d1718, context, recurse, mode, setting, gap09, gap14, top, includeChildren, force, params, HasHavokFlag, walked: GUESS(low)
 // NiAVObject::Function104d080 (body shape only; no names taken): SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0)
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
+
+#include "BSXFlags.h"
 
 class bhkWorldObject;
 
@@ -35,31 +37,10 @@ using Walk104d080Callback = void (*)(bhkWorldObject*, Walk104d080Params*);
 // callback this walk installs; a writable data pointer, tested before use
 extern Walk104d080Callback g_walkCallback20d1718;
 
-class NiIntegerExtraData
-{
-public:
-    std::uint8_t  gap08[0x18];
-    // 18
-    std::uint32_t flagWord;
-};
-
-class BSXFlags : public NiIntegerExtraData
-{
-public:
-    static constexpr std::uint32_t kHasHavokBit = 0x2;
-};
-
 class NiAVObject
 {
 public:
     BSXFlags* GetBSXFlags();
-
-    // whether the object's BSX flags carry the Havok bit
-    bool HasHavokFlag()
-    {
-        BSXFlags* bsx = GetBSXFlags();
-        return bsx && (bsx->flagWord & BSXFlags::kHasHavokBit);
-    }
 
     static void VisitCollisionObjectTree(NiAVObject* top, Walk104d080Params* params, Walk104d080Callback callback);
 

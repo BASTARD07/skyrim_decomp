@@ -20,6 +20,23 @@
       "best_code": {
         "kind": "none"
       }
+    },
+    {
+      "category": "control-flow",
+      "tried": [
+        "start and end of a scene, full match exists, not offered: answer read only if there are actors, by a test or a result of the loop: matches",
+        "answer read after a plain loop, or returned by a method: 728 of 698 bytes",
+        "answer read after every actor: 698 bytes, one load stands before the compare instead of after it",
+        "loop on the last answer, by index or iterator: 730 and 755 bytes"
+      ],
+      "still_differs": "the answer starts as yes, so asking whether there were actors never matters",
+      "suspected_cause": "the sibling body reads the answer on both exits of the loop",
+      "model": "claude-opus-5-6",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
     }
   ]
 }

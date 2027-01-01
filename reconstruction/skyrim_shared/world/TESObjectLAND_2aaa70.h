@@ -1,8 +1,8 @@
-// Source exposure: mixed (community headers; CrashLogger PDB names and layout sizes; the image's run-time type information; the pinned image listing; merged units of this project; the Fallout 4 sibling only as a resemblance the origin check reports, not opened).
+// Source exposure: mixed (community headers; CrashLogger PDB names and layout sizes; the image's run-time type information; the pinned image listing; merged units of this project; public Fallout 4 sibling bodies through the point header, and a resemblance reported for GetTexturePercent).
 // Code origin: original reconstruction from the pinned image listing; names as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140390000_e_f4.cpp:236 resembles TESObjectLAND::GetTexturePercent (not opened while drafting; nothing was adapted from it; CC0-1.0)
-// Adapted bodies: none
+// Adapted bodies: none in this header. The point operations are in gamebryo/nimain/NiPoint3_f274e0.h, credited there.
 // Labels: v2
 // TESObjectLAND, TESObjectLAND::data, TESLandTexture, TESObjectLAND::parentCell, TESObjectLAND::queuedTextures, TESObjectLAND::loadedData, TESObjectLAND::LoadedLandData, LoadedLandData::mesh, LoadedLandData::heights, LoadedLandData::percents, LoadedLandData::defQuadTextures, LoadedLandData::quadTextures, TESChildCell, TESObjectCELL, QueuedFile, NiNode, NiPoint3, OBJ_LAND, OBJ_LAND::flags: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // TESObjectLAND::GetLandCoords: CRASHLOGGER_PDB(59818@2026.10.24); CrashLogger files GetLandCoords under TESObjectCELL, the image calls it with the land as the first argument
@@ -13,6 +13,8 @@
 // TESForm: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); this class and the types declared with it are labelled in the included skyrim_shared/forms/TESForm.h
 #pragma once
 
+#include "../../gamebryo/nimain/NiPoint3_f274e0.h"
+
 #include <cstddef>
 #include <cstdint>
 #include "../forms/TESForm.h"
@@ -20,14 +22,6 @@
 class NiAVObject;
 class NiNode;
 class QueuedFile;
-
-class NiPoint3
-{
-public:
-    float x;
-    float y;
-    float z;
-};
 
 class TESObjectCELL;
 class TESLandTexture;

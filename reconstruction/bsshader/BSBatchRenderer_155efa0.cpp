@@ -1,30 +1,15 @@
-// Source exposure: mixed (pinned-image analysis and community-generated names and layouts).
-// Code origin: original reconstruction from local observations.
-// Adapted bodies: AutoMemContext ctor/dtor (sibling similarity noted below).
-// Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_005e0000_o2.cpp:27019 (allocation-context save and install).
-// Sibling source: momusdigital/f3_decomp@f5bac1b5 src/fallout/ai/combat/explosion_o2_variant.cpp:386 (allocation-context restore).
+// Source exposure: mixed (pinned-image analysis and community-generated names and layouts, Fallout 3 sibling guard in the draft).
+// Code origin: reconstructed from local observations with the shared allocation context guard.
+// Adapted bodies: none in this file. The allocation context guard is in bscore/AutoMemContext.h, credited there.
+// AutoMemContext::AutoMemContext, AutoMemContext::~AutoMemContext: SIBLING(momusdigital/f3_decomp@f5bac1b5, CC0-1.0); for the draft of this unit; the guard is in bscore/AutoMemContext.h, credited there
+// Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_005e0000_o2.cpp:27019 (allocation context guard in the draft, CC0-1.0)
+// Sibling source: momusdigital/f3_decomp@f5bac1b5 src/fallout/ai/combat/explosion_o2_variant.cpp:386 (allocation context guard in the draft, CC0-1.0)
 // SPDX-License-Identifier: CC0-1.0
 // BSBatchRenderer, RegisterPass, GetOrCreateRenderPassIndex, PassGroup, BSRenderPass, passes, validPassBits, renderPass, passGroupNext, AutoMemContext: CRASHLOGGER_PDB(59818@2026.10.24)
-// g_memoryContext, renderMemoryContext: GUESS(low)
+// renderMemoryContext: GUESS(low)
 // 0x155efa0 BSBatchRenderer::RegisterPass
 #include "BSBatchRenderer_155efa0.h"
-
-class AutoMemContext
-{
-public:
-    explicit AutoMemContext(unsigned int context) : previous(g_memoryContext)
-    {
-        g_memoryContext = context;
-    }
-
-    ~AutoMemContext()
-    {
-        g_memoryContext = previous;
-    }
-
-private:
-    unsigned int previous;
-};
+#include "../bscore/AutoMemContext.h"
 
 // Insert a render pass at the head of its pass-group slot list and mark that slot active.
 void BSBatchRenderer::RegisterPass(BSRenderPass* pass, unsigned int technique)

@@ -1,4 +1,4 @@
-// Source exposure: mixed (Fallout 4 sibling decompilation; community declarations; the pinned image listing).
+// Source exposure: mixed (Fallout 4 sibling decompilation; community declarations; the pinned image listing; community declarations, image RTTI and CrashLogger size through skyrim/ai/IPackageData.h).
 // Code origin: the body is adapted from the Fallout 4 decompilation; layout, offsets and callees come from the pinned image listing.
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1406c0000_4_o2.cpp:717
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
@@ -22,6 +22,8 @@
 // BSFixedString: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); declared and labelled in the included bscore/BSFixedString.h
 // TESForm: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); this class and the types declared with it are labelled in the included skyrim_shared/forms/TESForm.h
 #pragma once
+
+#include "IPackageData.h"
 
 #include <cstddef>
 #include <cstdint>
@@ -91,12 +93,6 @@ public:
 static_assert(offsetof(AIWorldLocationFactory, capacity) == 0xC, "AIWorldLocationFactory::capacity offset");
 static_assert(offsetof(AIWorldLocationFactory, sentinel) == 0x18, "AIWorldLocationFactory::sentinel offset");
 static_assert(offsetof(AIWorldLocationFactory, entries) == 0x1A0, "AIWorldLocationFactory::entries offset");
-
-class IPackageData
-{
-public:
-    virtual ~IPackageData();  // 00
-};
 
 class BGSPackageDataList
 {

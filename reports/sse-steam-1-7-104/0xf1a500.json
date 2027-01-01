@@ -27,7 +27,7 @@
           "/Ireconstruction",
           "/showIncludes"
         ],
-        "object_sha256": "4fe61b09a29e9a0a391ae140c28934139ae84a8a2c799d7802e5fa5f1a185715",
+        "object_sha256": "0323c1543147c12d57c40e8aa86600cacafef1fa72e74a93098a7c4967b92876",
         "opened_equals_closure": true,
         "repository_files_opened": [
           "reconstruction/bscore/AllocationInterface.h",
@@ -38,6 +38,7 @@
           "reconstruction/bscore/Unlockeac790.h",
           "reconstruction/bscore/Unlockeaca30.h",
           "reconstruction/bsshader/ImageSpaceEffectDepthOfField_1550840.h",
+          "reconstruction/bsshader/ImageSpaceEffectParam.h",
           "reconstruction/gamebryo/nimain/NiGlobalStringTable_f1ab10.h",
           "reconstruction/unmapped/support/FreeFunction_f1aa30.h",
           "reconstruction/unmapped/support/Ownerf1a830_f1a500.cpp",
@@ -48,7 +49,7 @@
     }
   },
   "ci_confirmation": {
-    "base_sha": "dda789d4e58d544b18d1ba802dc9c2d5a813ef6e",
+    "base_sha": "56b5bc1855a305d960d5d390a37faa59ddde3533",
     "build_id": "sse-steam-1-7-104",
     "compiler_pins_sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf",
     "conclusion": "success",
@@ -59,7 +60,7 @@
       "machine": "homelab-podman",
       "os": "linux"
     },
-    "head_sha": "fabb3923520e642a05504565cdd4b8059fef9184",
+    "head_sha": "a339b79457a52631df32aeed1f650c86dc465beb",
     "host_id": "github-windows-native",
     "job": "hash",
     "kind": "pr-check-hash",
@@ -72,10 +73,10 @@
     "recipe_sha256": "b1119bb6d7e96bcd776dd4e4ac598fb74441d25e055ecd1c733a71482655bcfc",
     "result": "hash-match",
     "run_attempt": 1,
-    "run_id": 52943860467,
+    "run_id": 53027920739,
     "rva": "0xf1a500",
     "schema": 2,
-    "source_sha256": "09076a0258af20c069b8d3a88723185d54e92af9c7cfdd3caaf25c21744758c4",
+    "source_sha256": "c3cbfbe648d12e6f0d55697b7384d983198d79131b8bdbb767ed70465f25afc8",
     "status": "pass",
     "symbols": [
       "?AddString@Ownerf1a830@@SAPEADPEBD@Z"
@@ -111,7 +112,7 @@
         "candidate": {
           "code_section_sha256": "0e9e627928b046a280df183997f9c6c10b2cd196cd56edc0d1435635c3ec91c6",
           "code_sections": 3,
-          "object_sha256": "4fe61b09a29e9a0a391ae140c28934139ae84a8a2c799d7802e5fa5f1a185715"
+          "object_sha256": "0323c1543147c12d57c40e8aa86600cacafef1fa72e74a93098a7c4967b92876"
         },
         "comparator": {
           "source_sha256": "6bf71d89b21ea1da2659302269501becec45984942f017f52a1b71d339d08e46",
@@ -194,7 +195,7 @@
         "result": "pass",
         "source": {
           "path": "reconstruction/unmapped/support/Ownerf1a830_f1a500.cpp",
-          "source_revision": "09076a0258af20c069b8d3a88723185d54e92af9c7cfdd3caaf25c21744758c4"
+          "source_revision": "c3cbfbe648d12e6f0d55697b7384d983198d79131b8bdbb767ed70465f25afc8"
         },
         "symbol_map_sha256": "ed742d749c3067f2ba138025ca2afb813b9887b7650bfbd8eb872cae8d7f50f1",
         "target": {
@@ -207,7 +208,7 @@
   ],
   "source": {
     "compiled": "reconstruction/unmapped/support/Ownerf1a830_f1a500.cpp",
-    "digest": "09076a0258af20c069b8d3a88723185d54e92af9c7cfdd3caaf25c21744758c4",
+    "digest": "c3cbfbe648d12e6f0d55697b7384d983198d79131b8bdbb767ed70465f25afc8",
     "digest_method": "tu-sha256-v2",
     "translation_unit": [
       "reconstruction/bscore/AllocationInterface.h",
@@ -218,6 +219,7 @@
       "reconstruction/bscore/Unlockeac790.h",
       "reconstruction/bscore/Unlockeaca30.h",
       "reconstruction/bsshader/ImageSpaceEffectDepthOfField_1550840.h",
+      "reconstruction/bsshader/ImageSpaceEffectParam.h",
       "reconstruction/gamebryo/nimain/NiGlobalStringTable_f1ab10.h",
       "reconstruction/unmapped/support/FreeFunction_f1aa30.h",
       "reconstruction/unmapped/support/Ownerf1a830_f1a500.cpp",

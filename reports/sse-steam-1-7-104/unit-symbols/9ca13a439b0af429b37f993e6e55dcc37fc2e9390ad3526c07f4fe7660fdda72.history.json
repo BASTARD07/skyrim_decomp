@@ -1,0 +1,34 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/9ca13a439b0af429b37f993e6e55dcc37fc2e9390ad3526c07f4fe7660fdda72.json",
+  "versions": [
+    {
+      "sha256": "9ca13a439b0af429b37f993e6e55dcc37fc2e9390ad3526c07f4fe7660fdda72",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "__std_terminate",
+        "??0LocalMapCullingProcess2482b0@@QEAA@XZ",
+        "?g_memoryContext_tls_0x768@@3IA",
+        "??0BSCullingProcess2482b0@@QEAA@PEAX@Z",
+        "??0CullDescriptor2482b0@@QEAA@XZ",
+        "??0LocalMapCamera2482b0@@QEAA@XZ",
+        "??0ImageSpaceShaderParam@@QEAA@XZ",
+        "?g_memoryManagerState@@3IA",
+        "?g_memoryManager@@3VMemoryManager@@A",
+        "?SetUpOnce@MemoryManager@@QEAAXPEAI@Z",
+        "?Allocate@MemoryManager@@QEAAPEAX_KH_N@Z",
+        "??0BSShaderAccumulator2482b0@@QEAA@I@Z",
+        "?Deallocate@MemoryManager@@QEAAXPEAX_N@Z",
+        "??1BSCullingProcess2482b0@@UEAA@XZ",
+        "??1CullDescriptor2482b0@@QEAA@XZ",
+        "??1LocalMapCamera2482b0@@QEAA@XZ",
+        "??1?$NiPointer2482b0@VBSShaderAccumulator2482b0@@@@QEAA@XZ",
+        "??1ImageSpaceShaderParam@@UEAA@XZ",
+        "??1?$NiPointer2482b0@VNiRefObject2482b0@@@@QEAA@XZ",
+        "??3@YAXPEAX_K@Z",
+        "??1AutoMemContext@@QEAA@XZ"
+      ]
+    }
+  ]
+}

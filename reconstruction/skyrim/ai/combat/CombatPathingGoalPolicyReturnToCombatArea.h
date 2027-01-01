@@ -3,7 +3,7 @@
 // SPDX-License-Identifier: CC0-1.0
 // CombatArea, CombatPathingGoalPolicyReturnToCombatArea, CombatPathingGoalPolicyExitWater: EXE_RTTI
 // GetClassType: SIBLING(fo4-private@1b765c70, author-permission)
-// Contains, Init, SaveGame, LoadGame, IsGoal, GetGoalPosition, area, goalPosition, GetHeuristic, Slot*, unk*: GUESS(low)
+// Contains, Init, SaveGame, LoadGame, IsGoal, GetGoalPosition, area, search, goalPosition, GetHeuristic, Slot*, unk*: GUESS(low)
 #pragma once
 
 #include "CombatPathingGoalPolicyStandard.h"
@@ -82,7 +82,8 @@ public:
         return true;
     }
 
-    std::uint64_t unk00;    // 00
-    NiPoint3 goalPosition;  // 08
+    CombatNavmeshSearch* search;  // 00, set by the merged constructor 0x8bd370; the empty Init of the base class does not set it
+    NiPoint3 goalPosition;        // 08
 };
+static_assert(offsetof(CombatPathingGoalPolicyExitWater, goalPosition) == 0x08, "exit-water goal offset");
 static_assert(sizeof(CombatPathingGoalPolicyExitWater) == 0x18, "CombatPathingGoalPolicyExitWater size");

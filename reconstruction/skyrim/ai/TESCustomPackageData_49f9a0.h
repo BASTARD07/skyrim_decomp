@@ -1,4 +1,4 @@
-// Source exposure: mixed (community declarations; the image's run-time type information; the public Fallout 4 sibling decompilation; CrashLogger PDB names; 2013 map names; the pinned image listing).
+// Source exposure: mixed (community declarations; the image's run-time type information; the public Fallout 4 sibling decompilation; CrashLogger PDB names; 2013 map names; the pinned image listing; community declarations, image RTTI and CrashLogger size through skyrim/ai/IPackageData.h).
 // Code origin: adapted from the Fallout 4 decompilation, the function cited below, with offsets, sizes and calls corrected to the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140720000_1_o2.cpp:622
@@ -15,6 +15,8 @@
 // followTo, procedure, item, target, location, targetData, destination, process, package, instance, context, minRadius, maxRadius, flag4, rideHorse, flag6: GUESS(low)
 // BSFixedString: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); declared and labelled in the included bscore/BSFixedString.h
 #pragma once
+
+#include "IPackageData.h"
 
 #include <cstddef>
 #include <cstdint>
@@ -51,13 +53,6 @@ public:
     AIProcess*   currentProcess;  // F8
 };
 static_assert(offsetof(Actor, currentProcess) == 0xF8, "Actor::currentProcess offset");
-
-// One value of a package. Partial view: only the destructor; the templates between it and the value classes are left out.
-class IPackageData
-{
-public:
-    virtual ~IPackageData();  // 00
-};
 
 class BGSPackageDataFloat : public IPackageData
 {

@@ -7,6 +7,7 @@
 // 0x287460 TESObjectSTAT::TESObjectSTAT
 // CI hash: 0x287460 ??0TESObjectSTAT@@QEAA@XZ
 // Adapted bodies: none
+// FormType: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through skyrim_shared/forms/TESForm_2636c0.h
 #include "TESObjectSTAT_287460.h"
 
 // Sets a new object to its starting values.
@@ -16,5 +17,5 @@ TESObjectSTAT::TESObjectSTAT() :
     unk78(0),
     unk79()
 {
-    formType = 0x22;
+    formType = static_cast<FormType>(0x22);
 }

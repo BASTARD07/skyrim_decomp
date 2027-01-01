@@ -1,5 +1,5 @@
 // Source exposure: mixed (community headers; CrashLogger PDB names; the pinned image listing).
-// Code origin: original reconstruction from the pinned image listing; the shape follows the merged twin 0x6f6400.
+// Code origin: adapted from the project twin 0x6f6400.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // 0x6f6500 ActorProcess::Function6f6500
 // CI hash: 0x6f6500 ?Function6f6500@ActorProcess@@QEAAXE@Z

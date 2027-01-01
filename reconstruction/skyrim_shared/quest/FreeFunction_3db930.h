@@ -4,13 +4,14 @@
 // TESQuest::GetAliasedHandle resembles TESQuest::GetAliasedRef of powerof3/CommonLibSSE@654e55f src/RE/T/TESQuest.cpp:42 (GPL-3.0; named by the origin check after the code was written; not opened; nothing was adapted from it)
 // BSExtraData, ExtraTextDisplayData, ExtraDataList, ExtraDataList::GetExtraTextDisplayData, TESForm, TESObjectREFR, extraList, next, displayName, displayNameText, ownerQuest, ownerInstance, temperFactor, customNameLength, PresenceBitfield, data, presence, lock: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN
 // TESQuest, refAliasMap, aliasAccessLock, BGSBaseAlias, BGSRefAlias, aliasName, owningQuest, aliasID, flags: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN
-// ExtraTextDisplayData::sub: GUESS(low); as in the merged skyrim_shared/extradata/ExtraTextDisplayData_189840.h
+// ExtraTextDisplayData::sub: COMMUNITY(meh321/AddressLibraryDatabase@0379cb6, permission) GUESS(low); as in skyrim_shared/extradata/ExtraTextDisplayData_189840.h
 // Function2fb870, PtrTableEntry2fb870, PtrTable2fb870, HashKeyce25f0, gPtrTable2fb870, hashOut, key, value, unk00, capacity, unk08, sentinel, unk18, entries: GUESS(low); as in the merged skyrim_shared/forms/BGSRefAlias_2fb870.h
 // ForEachAlias_3db930, ClearCachedText, a_aliases, a_functor: GUESS(low); as in the merged skyrim_shared/quest/TESQuest_3d3000.h, which declares no result
 // g_refAliasTypeName31e0290: GUESS(low); as in the merged bsscript/SingleRefAliasFunctionArguments_9ef1f0.h
 // GetAliasedHandle, UsesNames, kUsesNamesBit, QType, Slot01, Slot02, g_invalidHandle219e55c, a_aliasID, a_alias, alias, guard, handle, reference, refAlias, text, result, hash, entry, found, table, unk000, unk0A0, unk30: GUESS(low)
 // ObjectRefHandle, ObjectRefHandlePtr, BSPointerHandle, BSHandleRefObject, BSReadWriteLock, BSReadLockGuard, BSFixedString, BSTArray, BSTHashMap, Find, ForEachResult: from the included headers, labelled there
 #pragma once
+#include "../forms/TESForm_333dd0.h"
 
 #include <cstddef>
 #include <cstdint>
@@ -69,14 +70,6 @@ public:
 };
 static_assert(sizeof(ExtraDataList) == 0x20, "ExtraDataList size");
 
-// The first base of a reference.
-class TESForm
-{
-public:
-    virtual ~TESForm();  // 00
-
-    std::uint8_t unk08[0x18];  // 08
-};
 static_assert(sizeof(TESForm) == 0x20, "TESForm size");
 
 // A placed reference.

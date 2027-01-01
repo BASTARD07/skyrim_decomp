@@ -11,15 +11,10 @@
 #include <cstddef>
 #include <cstdint>
 
+#include "NiRTTI_805e0.h"
+
 class NiNode;
 
-class NiRTTI
-{
-public:
-    const char*   name;
-    // 08
-    const NiRTTI* baseRTTI;
-};
 static_assert(0x10 == sizeof(NiRTTI), "runtime type record size");
 
 class NiAVObject

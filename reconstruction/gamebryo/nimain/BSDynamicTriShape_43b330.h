@@ -1,4 +1,4 @@
-// Source exposure: mixed (community headers; the pinned image listing).
+// Source exposure: mixed (CrashLogger PDB names through gamebryo/nimain/NiRTTI_805e0.h; community headers; the pinned image listing).
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Code origin: original; the listing and community declarations only
 // BSDynamicTriShape, NiObject, NiAVObject: EXE_RTTI; the owner of this function and the class of the compared type descriptor are not known
@@ -6,14 +6,9 @@
 // BSDynamicTriShape::FindGeometryByName, NamedGeometry, NamedGeometry::ms_RTTI, FindObjectByName, ExactCast: GUESS(low)
 #pragma once
 
-class NiAVObject;
+#include "NiRTTI_805e0.h"
 
-class NiRTTI
-{
-public:
-    const char*   name;      // 00
-    const NiRTTI* baseRTTI;  // 08
-};
+class NiAVObject;
 
 class NiObject
 {

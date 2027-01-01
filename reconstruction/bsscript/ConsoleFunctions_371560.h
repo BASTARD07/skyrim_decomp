@@ -11,16 +11,12 @@
 // ConsoleLog, ConsoleLog::Function90f1b0: from skyrim/interface/ConsoleLog_90f1b0.h, labelled there
 #pragma once
 
+#include "ConsoleFunctions.h"
+
 #include <cstddef>
 #include <cstdint>
 
 #include "../skyrim/interface/ConsoleLog_90f1b0.h"
-
-struct SCRIPT_PARAMETER;
-class ScriptData;
-class ScriptLocals;
-class TESObjectREFR;
-class Script;
 
 // The object holding the emotion flag, reduced to that flag.
 struct Global219e5e0
@@ -35,11 +31,3 @@ extern ConsoleLog*    g_31dfb70;
 extern const char     g_format18415d8[];
 extern const char     g_string18414f0[];
 extern const char     g_string1841500[];
-
-class ConsoleFunctions
-{
-public:
-    static bool ToggleEmotions(const SCRIPT_PARAMETER*, ScriptData*, TESObjectREFR*,
-                               TESObjectREFR*, Script*, ScriptLocals*, double&,
-                               std::uint32_t&);
-};

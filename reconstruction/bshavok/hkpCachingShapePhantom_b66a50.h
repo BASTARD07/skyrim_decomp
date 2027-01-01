@@ -1,23 +1,25 @@
-// Source exposure: mixed (the pinned image listing and its run-time type information; CrashLogger PDB names and layouts; CommonLibSSE-NG declarations; names from the 2013 linker map; through hkReferencedObject_aac9a0.h, the sources named there).
+// Source exposure: mixed (the pinned image listing and its run-time type information; CrashLogger PDB names and layouts; CommonLibSSE-NG declarations; names from the 2013 linker map; through bshavok/hkReferencedObject_aac9a0.h, the sources named there).
 // Code origin: the body follows hkpSimpleShapePhantom::RemoveOverlappingCollidable (bshavok/hkpSimpleShapePhantom_b629d0.cpp), with the cleanup of the agent added; the helpers follow bshavok/hkpAabbPhantom_b4ec60.h and bshavok/ContainerArray.h.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// hkpCachingShapePhantom_b66a50: STANDIN EXE_RTTI; hkpCachingShapePhantom, whose table has the function in slot 0x0A; declared again because no merged view with typed agents has the overlap listeners and the orderDirty member
-// RemoveOverlappingCollidable, a_collidable: from bshavok/hkpPhantom_b6f4f0.h, labelled there
+// hkpCachingShapePhantom_b66a50: STANDIN EXE_RTTI; hkpCachingShapePhantom, whose table has the function in slot 0x0A
+// RemoveOverlappingCollidable, a_collidable: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); as in bshavok/hkpPhantom_b6f4f0.h
 // world, collidable, overlapListeners, collisionDetails, orderDirty: CRASHLOGGER_PDB(59818@2026.10.24)
-// hkpCollidableRemovedEvent, phantom, hkpCollidableRemovedEvent::collidable, collidableWasAdded: STANDIN CRASHLOGGER_PDB(59818@2026.10.24); declared again because bshavok/hkpAabbPhantom_b4ec60.h cannot be included here: it declares hkReferencedObject on another base header
-// hkpPhantomOverlapListener: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); declared again because bshavok/hkpAabbPhantom_b4ec60.h cannot be included here, as above
+// hkpCollidableRemovedEvent, phantom, hkpCollidableRemovedEvent::collidable, collidableWasAdded: STANDIN CRASHLOGGER_PDB(59818@2026.10.24)
+// hkpPhantomOverlapListener: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // hkpCollidableAddedEvent, collidableAddedCallback, collidableRemovedCallback: CRASHLOGGER_PDB(59818@2026.10.24); as in bshavok/hkpAabbPhantom_b4ec60.h
 // RemoveAt: SYMBOLS(tesv-2013-map); hkArrayBase::removeAt there, as in bshavok/hkpAabbPhantom_b4ec60.h; the word copy is as in bshavok/ContainerArray.h
 // Slot01, Slot02, Slot03, Slot04, Slot05, Slot06, Slot07, Slot08, Slot09: GUESS(low); virtual slots before the one compared here
 // unk18, unk50, unkE0, FireCollidableRemoved, a_phantom, a_listeners, CopyWords, a_event, a_wasAdded, removed, a_array, a_index, a_to, a_from, i, owner: GUESS(low)
-// CollisionDetail, CollisionDetail::agent, CollisionDetail::collidable: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); declared again because bshavok/hkpConstraintOwner_b660e0.h also declares the smaller hkpConstraintOwner
+// CollisionDetail, CollisionDetail::agent, CollisionDetail::collidable: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // unk08, Cleanup, a_owner, a_numBytes: GUESS(low)
 // hkpWorld, hkpCollidable, shape: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial view of hkpCollidable, only its shape is read
 // hkpCollisionAgent: STANDIN EXE_RTTI; partial view, the slots up to the one called here
-// hkpConstraintOwner: STANDIN EXE_RTTI; declared again because bshavok/hkpConstraintOwner_b660e0.h gives it 0x18 bytes without the constraint sums; the object here is 0x20 bytes
-// hkpConstraintInfo, constraintInfo, maxSizeOfSchema, sizeOfSchemas, numSolverResults, numSolverElemTemps: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); declared again because bshavok/hkpSimulationIsland_b7c160.h includes another hkReferencedObject
+// hkpConstraintOwner: STANDIN EXE_RTTI
+// hkpConstraintInfo, constraintInfo, maxSizeOfSchema, sizeOfSchemas, numSolverResults, numSolverElemTemps: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // hkArray, hkBool, hkReferencedObject: from bshavok/hkReferencedObject_aac9a0.h and bshavok/hkBool.h, labelled there
 #pragma once
+
+#include "hkpConstraintInfo.h"
 
 #include <cstddef>
 #include <cstdint>
@@ -36,16 +38,6 @@ struct hkpCollidable
     std::uint8_t unk08[40];  // 08
 };
 static_assert(sizeof(hkpCollidable) == 0x30, "hkpCollidable size");
-
-// The sums over all constraints of an owner.
-struct hkpConstraintInfo
-{
-    std::int32_t maxSizeOfSchema;     // 00
-    std::int32_t sizeOfSchemas;       // 04
-    std::int32_t numSolverResults;    // 08
-    std::int32_t numSolverElemTemps;  // 0C
-};
-static_assert(sizeof(hkpConstraintInfo) == 0x10, "hkpConstraintInfo size");
 
 // The owner that agents report their contact constraints to. This one belongs to no island; its sums are not set.
 class hkpConstraintOwner : public hkReferencedObject

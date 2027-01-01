@@ -1,29 +1,17 @@
-// Source exposure: mixed (community declarations and the contributor-owned pack).
+// Source exposure: mixed (community declarations, CrashLogger names and the contributor-owned pack).
 // Code origin: original; the listing and community declarations only
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // ExtraFollowerSwimBreadcrumbs, ExtraFollowerSwimBreadcrumbs::~ExtraFollowerSwimBreadcrumbs, ::leaderState, ::leaderLocation, ::leaderNavMeshID, ::pad24, ::crumbs, ExtraFollowerSwimBreadcrumb, ExtraFollowerSwimBreadcrumb::startLocation, ExtraFollowerSwimBreadcrumb::startNavMeshID, ExtraFollowerSwimBreadcrumb::endLocation, ExtraFollowerSwimBreadcrumb::endNavMeshID, ExtraFollowerSwimBreadcrumb::enteringWater, ExtraFollowerSwimBreadcrumb::pad21, ExtraFollowerSwimBreadcrumb::pad22: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // BSExtraData, BSExtraData::next, BSSimpleList, BSSimpleList::Node, ::item, ::next, BSSimpleList::_listHead, NiPoint3: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// NiPoint3: CRASHLOGGER_PDB(59818@2026.10.24); through gamebryo/nimain/NiPoint3_edbd10.h
 // BSSimpleList::~BSSimpleList: GUESS(low); called out of line in the listing
 #pragma once
 
 #include <cstdint>
 #include <cstddef>
 
-class NiPoint3
-{
-public:
-    float x;  // 00
-    float y;  // 04
-    float z;  // 08
-};
-
-class BSExtraData
-{
-public:
-    virtual ~BSExtraData() {}
-
-    BSExtraData* next;  // 08
-};
+#include "BSExtraData_185420.h"
+#include "../../gamebryo/nimain/NiPoint3_edbd10.h"
 
 template <class T>
 class BSSimpleList

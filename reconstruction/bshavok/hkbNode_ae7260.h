@@ -1,4 +1,4 @@
-// Source exposure: mixed (the pinned image listing and its run-time type information; CommonLibSSE-NG declarations; through hkpCdBody_b3fce0.h, hkPointerMapStorage_b08ae0.h, community declarations).
+// Source exposure: mixed (the pinned image listing and its run-time type information; CommonLibSSE-NG declarations; through bshavok/hkpCdBody_b3fce0.h, hkPointerMapStorage_b08ae0.h, community declarations).
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // hkbNode, hkbBehaviorGraph, hkbCharacter: EXE_RTTI STANDIN; only what these functions need is declared
@@ -7,6 +7,9 @@
 // unk10, hkbNodeInfo, unk00, forwardIndex, unk6C, isForwarded, unk8A, GetNodeClone, GetNodeIndex, nodeInfos, nodeToIndexMap: GUESS(low); offsets and sizes are from the listing
 // Bases left out: hkbNode (hkbBindable); hkbBehaviorGraph (hkbGenerator, hkbNode, hkbBindable); hkbCharacter (hkReferencedObject)
 #pragma once
+
+#include "hkbCharacter.h"
+#include "hkbContext.h"
 
 #include <cstddef>
 #include <cstdint>
@@ -48,17 +51,4 @@ public:
     std::uint8_t          unk10[0x88];     // 10
     hkArray<hkbNodeInfo>* nodeInfos;       // 98
     hkPointerMapStorage*  nodeToIndexMap;  // A0
-};
-
-class hkbCharacter
-{
-public:
-    std::uint8_t      unk00[0x58];    // 00
-    hkbBehaviorGraph* behaviorGraph;  // 58
-};
-
-class hkbContext
-{
-public:
-    hkbCharacter* character;  // 00
 };

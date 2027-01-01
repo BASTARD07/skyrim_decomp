@@ -1,4 +1,4 @@
-// Source exposure: mixed (the pinned image listing and its run-time type information; through bscore/AutoMemContext.h, hkReferencedObject_aac9a0.h, the sources named there).
+// Source exposure: mixed (CommonLibSSE-NG declarations through bshavok/hkpEntityListener.h; CrashLogger PDB names through bshavok/hkpPhantomListener.h; the pinned image listing and its run-time type information; through bscore/AutoMemContext.h, hkReferencedObject_aac9a0.h, the sources named there).
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
 // AhkpCharacterProxy: EXE_RTTI
@@ -8,24 +8,15 @@
 // Bases left out: hkpRigidBody (hkpEntity); hkpPhantom (hkpWorldObject)
 #pragma once
 
+#include "hkpEntityListener.h"
+#include "hkpPhantomListener.h"
+
 #include <cstddef>
 #include <cstdint>
 #include <intrin.h>
 
 #include "hkReferencedObject_aac9a0.h"
 #include "bscore/AutoMemContext.h"
-
-class hkpEntityListener
-{
-public:
-    virtual ~hkpEntityListener();
-};
-
-class hkpPhantomListener
-{
-public:
-    virtual ~hkpPhantomListener();
-};
 
 class hkpRigidBody
 {

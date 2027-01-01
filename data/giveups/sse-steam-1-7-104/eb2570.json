@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0xeb2570",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "Used a typed header before the pooled payload, the shared spin guard and two ways to walk a pointer chain."
+      ],
+      "still_differs": "The final reference path still schedules the link removal and the retry differently.",
+      "suspected_cause": "The lifetime of the guarded entry and the shared count may affect whether the search result is reloaded.",
+      "best_similarity": 36.89,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

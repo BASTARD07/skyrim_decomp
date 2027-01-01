@@ -1,7 +1,7 @@
-// Source exposure: mixed (community headers; CrashLogger PDB names and layout sizes; the pinned image listing; merged units of this project).
+// Source exposure: mixed (community headers, public Fallout 4 sibling bodies through the point header, CrashLogger PDB names and layout sizes; the pinned image listing; merged units of this project).
 // Code origin: original reconstruction from the pinned image listing; names as labelled in the header
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// Adapted bodies: none
+// Adapted bodies: none in this file. The point operations are in gamebryo/nimain/NiPoint3_f274e0.h, credited there.
 // Labels: v2
 // 0x2aaa70 TESObjectLAND::Function2aaa70
 #include "TESObjectLAND_2aaa70.h"

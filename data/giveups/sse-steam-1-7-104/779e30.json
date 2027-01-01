@@ -30,6 +30,22 @@
       "best_code": {
         "kind": "none"
       }
+    },
+    {
+      "category": "register-schedule",
+      "tried": [
+        "Used shared actor casting, a direct controller copy, raw-pointer construction, a by-value visit helper and an actor predicate."
+      ],
+      "still_differs": "110/196. The actor check changes length or the controller, visitor and count exchange saved registers.",
+      "suspected_cause": "Different lifetimes of the controller owner and visitor across destruction.",
+      "best_similarity": 56.12,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
     }
   ]
 }

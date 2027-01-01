@@ -6,7 +6,7 @@
 // SCRIPT_PARAMETER, ScriptData, ScriptLocals, TESObjectREFR: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the parameter types of SCRIPT_FUNCTION::Execute_t (RE/S/SCRIPT_FUNCTION.h)
 // a_paramInfo, a_scriptData, a_thisObj, a_containingObj, a_scriptObj, a_locals, a_opcodeOffsetPtr: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the parameter names of Script::ParseParameters there
 // a_result: GUESS(low); named after the parameter of CommonLibSSE-NG's SCRIPT_FUNCTION::Execute_t
-// Script::ParseParameters: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) OBSERVED; called as in the merged unit bsscript/Script_351170.h, with the script-data pointer CommonLibSSE-NG declares
+// Script::ParseParameters: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) OBSERVED; the script-data pointer follows CommonLibSSE-NG
 // Script: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through bsscript/GameFunctions.h
 // NiCamera, NiFrustum, NiCamera::SetViewFrustum and their members: from gamebryo/nimain/NiCamera_eefae0.h, labelled there
 // TES, Sky, Atmosphere: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); only the members the compared code uses are declared
@@ -16,6 +16,8 @@
 // CameraOwner3230740::unk000, TES::unk000, Sky::unk000, Atmosphere::unk00, distance, updateFog, camera, frustum, kMaxClipDistance: GUESS(low)
 // Recipe: reconstruction/recipes/o2-fpfast.json
 #pragma once
+
+#include "ConsoleFunctions.h"
 
 #include <cstddef>
 #include <cstdint>
@@ -56,11 +58,3 @@ static_assert(offsetof(TES, sky) == 0x100, "TES::sky offset");
 
 extern CameraOwner3230740* g_cameraOwner3230740;
 extern TES*                g_tes32303b8;
-
-class ConsoleFunctions
-{
-public:
-    static bool SetClipDist(const SCRIPT_PARAMETER* a_paramInfo, ScriptData* a_scriptData, TESObjectREFR* a_thisObj,
-                       TESObjectREFR* a_containingObj, Script* a_scriptObj, ScriptLocals* a_locals, double& a_result,
-                       std::uint32_t& a_opcodeOffsetPtr);
-};

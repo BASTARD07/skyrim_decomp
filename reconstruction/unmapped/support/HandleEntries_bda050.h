@@ -1,15 +1,15 @@
-// Source exposure: mixed (the pinned image listing; through QueuedEntryHandle_beaf00.h, the sources named there).
+// Source exposure: mixed (the pinned image listing; through FreeFunction_be24f0.h, the sources named there).
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
 // HandleRecordFor_bdc160, Handle: GUESS(low) STANDIN
 // HandleRecord, unk00, unk04, unk08, handle, unk18, HandleEntries, DestroyRange, entries: GUESS(low); offsets and sizes are from the listing
-// QueuedEntryHandle: from QueuedEntryHandle_beaf00.h, labelled there
+// EntryHandle51a180: from FreeFunction_51a180.h, labelled there. Databasebe24f0: from FreeFunction_be24f0.h, labelled there
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
 
-#include "QueuedEntryHandle_beaf00.h"
+#include "FreeFunction_be24f0.h"
 
 template <class Handle>
 struct HandleRecordFor_bdc160
@@ -23,7 +23,7 @@ struct HandleRecordFor_bdc160
     Handle        handle;  // 10
     std::uint32_t unk18;   // 18
 };
-using HandleRecord = HandleRecordFor_bdc160<QueuedEntryHandle>;
+using HandleRecord = HandleRecordFor_bdc160<EntryHandle51a180<Databasebe24f0>>;
 static_assert(offsetof(HandleRecord, handle) == 0x10, "HandleRecord::handle offset");
 static_assert(offsetof(HandleRecord, unk18) == 0x18, "HandleRecord::unk18 offset");
 static_assert(sizeof(HandleRecord) == 0x20, "HandleRecord size");

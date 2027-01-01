@@ -3,11 +3,13 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // ExtraActorCause, BSExtraData: EXE_RTTI
 // ExtraActorCause::actorCause, BSExtraData::next: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// ActorCause, ActorCause::Function441f30, ActorCauseRef, _ptr: GUESS(low); the release routine of the cause object is not named anywhere
+// ActorCause, ActorCause::Function441f30, ActorCauseRef, _ptr: GUESS(low); the release routine is named by address
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
+
+#include "BSExtraData_185420.h"
 
 class ActorCause
 {
@@ -26,14 +28,6 @@ public:
     }
 
     ActorCause* _ptr;
-};
-
-class BSExtraData
-{
-public:
-    virtual ~BSExtraData() {}
-
-    BSExtraData* next;
 };
 
 class ExtraActorCause : public BSExtraData

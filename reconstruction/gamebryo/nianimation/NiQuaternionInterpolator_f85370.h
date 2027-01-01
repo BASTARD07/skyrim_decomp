@@ -1,4 +1,4 @@
-// Source exposure: mixed (the pinned image listing and its RTTI; community declarations, sibling symbol-file names and sibling sources through the included shared headers).
+// Source exposure: mixed (the pinned image listing and its RTTI; community declarations, CrashLogger PDB layout, sibling symbol-file names and sibling sources through the included shared headers).
 // Code origin: original reconstruction from the pinned image listing; the member copy has the form of the compared out-of-line NiFloatInterpolator::CopyMembers 0xf612d0 (NiFloatInterpolator_f612d0.cpp); the factory form follows the matched pair 0xf7c030 / 0xf7c3d0 (reconstruction/gamebryo/nianimation/NiColorExtraDataController_f7c030.cpp) and the matched CreateClone 0xf7bf00 (NiColorExtraDataController_f7bf00.cpp), with the constructor inline.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // NiQuaternionInterpolator, NiKeyBasedInterpolator: EXE_RTTI
@@ -6,14 +6,17 @@
 // Instance: SYMBOLS(fo4-pdb)
 // NiKeyBasedInterpolator::unk10, a_size, a_dest: GUESS(low) STANDIN; the base, whose constructor and CopyMembers are out of line
 // NiQuaternion, ::w, ::x, ::y, ::z: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// NiQuaternionInterpolator::value, ::rotData, ::lastIndex, NiRotData, g_unsetQuaternion: GUESS(low); as in NiQuaternionInterpolator_f856a0.h, where the members sit as NiColorInterpolator keeps its value, data and index
+// NiQuaternionInterpolator::value, ::rotData, ::lastIndex, NiRotData, g_unsetQuaternion: GUESS(low); as in NiQuaternionInterpolator_f856a0.h, with the value, data pointer and index in that order
 // rotation, old, data, count: GUESS(low); locals of the reference-counted replace, as in the compared NiFloatInterpolator::CopyMembers 0xf612d0
 // a_cloning: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// CreateClone, CopyMembers: GUESS(low)
+// CreateClone: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through gamebryo/nimain/NiObject.h
+// CopyMembers: GUESS(low)
+// NiQuaternion layout: CRASHLOGGER_PDB(59818@2026.10.24); through gamebryo/nimain/NiQuaternion_ef8d30.h
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
+#include "../nimain/NiQuaternion_ef8d30.h"
 #include <intrin.h>
 
 #include "bscore/MemoryManager.h"
@@ -21,14 +24,6 @@
 
 class NiRotData : public NiObject
 {
-};
-
-struct NiQuaternion
-{
-    float w;  // 00
-    float x;  // 04
-    float y;  // 08
-    float z;  // 0C
 };
 
 // The value a quaternion interpolator reports before it has keys; set up at startup.

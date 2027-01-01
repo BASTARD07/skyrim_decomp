@@ -1,7 +1,7 @@
 // Source exposure: mixed (the pinned image listing; declarations of the included header, labelled there).
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// Function12a020, Entry_12a020, g_enabled_12a020, g_entries_12a020, g_memMgr_12a020, g_memMgrState_12a020, EnsureMemMgr_12a020, AllocateMemMgr_12a020: GUESS(low)
+// Function129ee0, Function12a020, Entry_12a020, g_enabled_12a020, g_entries_12a020, g_memMgr_12a020, g_memMgrState_12a020, EnsureMemMgr_12a020, AllocateMemMgr_12a020: GUESS(low)
 #pragma once
 
 #include <cstddef>
@@ -50,3 +50,6 @@ static_assert(offsetof(Entry_12a020, next) == 0x58, "Entry_12a020::next offset")
 extern BSTArray<Entry_12a020*, BSTArrayHeapAllocator> g_entries_12a020;  // rva: 0x369ae78
 
 void Function12a020(std::int32_t a_key, std::function<void()> a_callback, std::int32_t a_priority, std::uint64_t a_owner);  // compared: 0x12a020
+
+// Tells whether an owner has registered a callback for a key.
+bool Function129ee0(std::int32_t a_key, std::uint64_t a_owner);  // compared: 0x129ee0

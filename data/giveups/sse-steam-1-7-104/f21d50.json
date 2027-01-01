@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0xf21d50",
+  "records": [
+    {
+      "category": "control-flow",
+      "tried": [
+        "Tried a shared smart pointer, a local owning reference, a dispatch helper and separate selection and fallback decisions."
+      ],
+      "still_differs": "The callback search retains different arguments. The selected child path and reference release use different branches.",
+      "suspected_cause": "The original likely returns a retained callback through a visitor and updates the hit flag by reference.",
+      "best_similarity": 32.64,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

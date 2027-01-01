@@ -1,0 +1,14 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/5be258bba22ed2ac9f5f3883d26f1b5615907ca5a50d032c02d4fbcf38ea9ee4.json",
+  "versions": [
+    {
+      "sha256": "5be258bba22ed2ac9f5f3883d26f1b5615907ca5a50d032c02d4fbcf38ea9ee4",
+      "base": null,
+      "added": [
+        "?Find@MapInterface@?$SynchronizedMap@_JV?$NiPointer@VBSTask@@@@@@QEAA_NIAEB_J@Z",
+        "?ScanForDeletedNodes@MapInterface@?$SynchronizedMap@_JV?$NiPointer@VBSTask@@@@@@QEAAXXZ"
+      ]
+    }
+  ]
+}

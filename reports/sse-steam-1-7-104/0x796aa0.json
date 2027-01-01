@@ -1,0 +1,194 @@
+{
+  "build": {
+    "added_flags": [
+      "/showIncludes"
+    ],
+    "claim": "Build facts are self-reported by each compile host (tools/verifier/unit_build.py build record). tools/check.py verifies only that they are present and consistent with the runs and the translation unit.",
+    "cleared_environment": [
+      "CL",
+      "EXTERNAL_INCLUDE",
+      "INCLUDE",
+      "LIB",
+      "LIBPATH",
+      "_CL_"
+    ],
+    "hosts": {
+      "homelab-wine": {
+        "command_flags": [
+          "/nologo",
+          "/c",
+          "/O2",
+          "/MD",
+          "/GS-",
+          "/EHsc",
+          "/GR",
+          "/fp:precise",
+          "/Gy",
+          "/showIncludes"
+        ],
+        "object_sha256": "4a7f1e24a7f7c4aad56de944b9d5ccb8c838f023ec124714f2b7004bec99e126",
+        "opened_equals_closure": true,
+        "repository_files_opened": [
+          "reconstruction/skyrim/ai/movement/MovementControllerNPC.h",
+          "reconstruction/skyrim/ai/movement/MovementControllerNPC_796aa0.cpp",
+          "reconstruction/skyrim/ai/movement/MovementControllerNPC_796aa0.h"
+        ]
+      }
+    }
+  },
+  "ci_confirmation": {
+    "base_sha": "301129285ce7953575bdb10260b4b3aa2c86c68d",
+    "build_id": "sse-steam-1-7-104",
+    "compiler_pins_sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf",
+    "conclusion": "success",
+    "event": "pull_request",
+    "first_host": {
+      "host_id": "homelab-wine",
+      "loader": "wine",
+      "machine": "homelab-podman",
+      "os": "linux"
+    },
+    "head_sha": "8047aea0b9e6a596b63ead6403be5c507d01b928",
+    "host_id": "github-windows-native",
+    "job": "hash",
+    "kind": "pr-check-hash",
+    "layout_sha256": "1357db38f41a49a158ea3ba22d0c6b8acc5474b7e79411eb87262af47b1b3491",
+    "loader": "native",
+    "machine": "github-hosted-windows",
+    "map_status": "pass",
+    "normalized_sha256": "a4ad447c7aa85124aa6bc2f3a8ddb0c78fe5708a86a8286003ec0503a2c15e27",
+    "os": "windows",
+    "recipe_sha256": "923a7ef7ea6d9792a66669014f059f40af29e111b065f2ae6b0a6835d7f4e838",
+    "result": "hash-match",
+    "run_attempt": 1,
+    "run_id": 53026331186,
+    "rva": "0x796aa0",
+    "schema": 2,
+    "source_sha256": "b3e30ebb62f703763bd8b4bca24b1107d855728cd8921a52a651ded050724570",
+    "status": "pass",
+    "symbols": [
+      "?Unk_0E@MovementControllerNPC@@UEAA_NXZ"
+    ],
+    "target": {
+      "extraction": "linked-reference-inference",
+      "layout_sha256": "1357db38f41a49a158ea3ba22d0c6b8acc5474b7e79411eb87262af47b1b3491",
+      "normalized_sha256": "a4ad447c7aa85124aa6bc2f3a8ddb0c78fe5708a86a8286003ec0503a2c15e27",
+      "rva": 7957152,
+      "size": 11
+    },
+    "toolset": "MATCH",
+    "unit": "reconstruction/skyrim/ai/movement/MovementControllerNPC_796aa0.cpp",
+    "workflow": ".github/workflows/pr-check.yml"
+  },
+  "drafter_model": "GPT-6",
+  "function_id": "sse-steam-1-7-104-0x796aa0",
+  "match_record_schema": 2,
+  "notes": [
+    "Second host: the pr-check hash job (target-hash commitments, no game bytes in CI); the first host's comparator report is verbatim."
+  ],
+  "recipe": {
+    "path": "reconstruction/recipes/msvc-19.16.27054-o2.json",
+    "sha256": "923a7ef7ea6d9792a66669014f059f40af29e111b065f2ae6b0a6835d7f4e838"
+  },
+  "reproduction": "Compile with the pinned recipe and compare with tools/verifier/attempt on a registered first host; the second host is the pr-check.yml hash job of the recorded run, which compiles the same source and checks the published target hashes.",
+  "runs": [
+    {
+      "compared_on": "homelab-wine",
+      "compiled_on": "homelab-wine",
+      "report": {
+        "acceptance": "not-evaluated",
+        "candidate": {
+          "code_section_sha256": "5af52cb3d53bbf172f8432c653217d7f72bd17ccd72812e16ebb371a2fe0d591",
+          "code_sections": 1,
+          "object_sha256": "4a7f1e24a7f7c4aad56de944b9d5ccb8c838f023ec124714f2b7004bec99e126"
+        },
+        "comparator": {
+          "source_sha256": "6bf71d89b21ea1da2659302269501becec45984942f017f52a1b71d339d08e46",
+          "version": "0.6.1-runtime"
+        },
+        "contract_version": 2,
+        "coverage": {
+          "aliases_declared": [],
+          "code_bytes_by_reference": 0,
+          "code_bytes_exact": 11,
+          "code_bytes_total": 11,
+          "eh": {
+            "bytes": 0,
+            "handlers": {},
+            "int_fields": 0,
+            "ref_fields": 0,
+            "structures": {},
+            "type_names_compared": 0
+          },
+          "funclet_bytes_by_reference": 0,
+          "funclet_bytes_exact": 0,
+          "funclet_bytes_total": 0,
+          "funclet_end_evidence": {},
+          "funclet_ranges": [],
+          "funclet_sections": 0,
+          "relocations_by_type": {},
+          "self_rva_fields": 0,
+          "unwind": "none-in-range",
+          "unwind_bytes_exact": 0,
+          "unwind_chained_entries": 0,
+          "unwind_entries": 0
+        },
+        "detail": "all contract v2 checks passed",
+        "function": {
+          "build_id": "sse-steam-1-7-104",
+          "rva": 7957152,
+          "size": 11,
+          "symbol": "?Unk_0E@MovementControllerNPC@@UEAA_NXZ"
+        },
+        "reason": "all-checks-passed",
+        "recipe": {
+          "compiler_binary_sha256": "5d118b3d66dd574616ea5be3b74d20793a4f37a0fa067cf09c52388a8c492e7e",
+          "compiler_version": "19.16.27054 for x64 (toolset dir 14.16.27023, VS 2017 15.9.85 manifest)",
+          "flags": [
+            "/nologo",
+            "/c",
+            "/O2",
+            "/MD",
+            "/GS-",
+            "/EHsc",
+            "/GR",
+            "/fp:precise",
+            "/Gy"
+          ],
+          "recipe_sha256": "923a7ef7ea6d9792a66669014f059f40af29e111b065f2ae6b0a6835d7f4e838"
+        },
+        "report_schema": 1,
+        "result": "pass",
+        "source": {
+          "path": "reconstruction/skyrim/ai/movement/MovementControllerNPC_796aa0.cpp",
+          "source_revision": "b3e30ebb62f703763bd8b4bca24b1107d855728cd8921a52a651ded050724570"
+        },
+        "symbol_map_sha256": "20353368896e1b5be92792b333a646d52e6ee5653eb3c33aeaeada097de98039",
+        "target": {
+          "expected_image_sha256": "846efccf0c1374d71f892907f46549560f2fcb0a75cb87a3eed438baa0f1402f",
+          "image_sha256": "846efccf0c1374d71f892907f46549560f2fcb0a75cb87a3eed438baa0f1402f"
+        },
+        "task_id": "sse-steam-1-7-104-0x796aa0"
+      }
+    }
+  ],
+  "source": {
+    "compiled": "reconstruction/skyrim/ai/movement/MovementControllerNPC_796aa0.cpp",
+    "digest": "b3e30ebb62f703763bd8b4bca24b1107d855728cd8921a52a651ded050724570",
+    "digest_method": "tu-sha256-v2",
+    "translation_unit": [
+      "reconstruction/skyrim/ai/movement/MovementControllerNPC.h",
+      "reconstruction/skyrim/ai/movement/MovementControllerNPC_796aa0.cpp",
+      "reconstruction/skyrim/ai/movement/MovementControllerNPC_796aa0.h"
+    ]
+  },
+  "submitter": "moreirapenna2",
+  "symbol_map": {
+    "path": "reports/sse-steam-1-7-104/unit-symbols/20353368896e1b5be92792b333a646d52e6ee5653eb3c33aeaeada097de98039.json",
+    "sha256": "20353368896e1b5be92792b333a646d52e6ee5653eb3c33aeaeada097de98039"
+  },
+  "toolchain_pin": {
+    "path": "tools/verifier/pinned.sha256",
+    "sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf"
+  }
+}

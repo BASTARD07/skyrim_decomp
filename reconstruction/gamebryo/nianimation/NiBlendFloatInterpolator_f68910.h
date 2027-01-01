@@ -1,11 +1,11 @@
-// Source exposure: mixed (the pinned image listing and its RTTI; community declarations, sibling symbol-file names and sibling sources through the included shared headers).
+// Source exposure: mixed (the pinned image listing and its RTTI; community declarations, CrashLogger PDB layouts, sibling symbol-file names and sibling sources through the included shared headers).
 // Code origin: original reconstruction from the pinned image listing; the factory form follows the matched pair 0xf7c030 / 0xf7c3d0 (reconstruction/gamebryo/nianimation/NiColorExtraDataController_f7c030.cpp), with the constructor inline.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // NiBlendFloatInterpolator, NiBlendInterpolator: EXE_RTTI
 // NiObject, MemoryManager, Allocate: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // Instance: SYMBOLS(fo4-pdb)
 // CreateObject, CreateStreamObject: GUESS(low); named after the matched pair 0xf7c030 / 0xf7c3d0, whose names are guesses too
-// NiBlendInterpolator::unk10, a_size: GUESS(low) STANDIN; the base, whose constructor is out of line
+// a_size: GUESS(low); allocation size
 // NiBlendFloatInterpolator::value, g_unsetFloat: GUESS(low); the value starts as a read-only float shared with the other float interpolators
 #pragma once
 
@@ -13,18 +13,10 @@
 #include <cstdint>
 
 #include "bscore/MemoryManager.h"
-#include "gamebryo/nimain/NiObject.h"
+#include "NiBlendInterpolator_f72bc0.h"
 
 // The value a float interpolator reports before it has keys.
 extern const float g_unsetFloat;
-
-class NiBlendInterpolator : public NiObject
-{
-public:
-    NiBlendInterpolator();
-
-    std::uint8_t unk10[0x38];  // 10
-};
 
 class NiBlendFloatInterpolator : public NiBlendInterpolator
 {

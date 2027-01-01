@@ -1,27 +1,25 @@
-// Source exposure: mixed (the pinned image listing and its RTTI; community declarations; names from sibling sources and PDB facts).
+// Source exposure: mixed (CrashLogger PDB names through gamebryo/nimain/NiPoint3_edbd10.h; the pinned image listing and its RTTI; community declarations; names from sibling sources and PDB facts).
 // Code origin: original reconstruction from the pinned image listing; the form follows the matched 0x213b70 (reconstruction/gamebryo/nimain/BSPortal_213b70.cpp).
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // NiPSysCollider, NiPSysColliderManager, NiPSysSpawnModifier: EXE_RTTI
 // NiPSysCollider::dtor_deleting: CRASHLOGGER_PDB(59818@2026.10.24)
 // NiPoint3, x, y, z: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // m_fBounce, m_bSpawnOnCollide, m_bDieOnCollide, m_pkSpawnModifier, m_kCollisionPoint, m_fCollisionTime, m_pkManager, m_spNext: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0)
-// Partial declarations for this unit: other units of these classes still keep their own (open R1 work).
 #pragma once
+
+#include <cstddef>
 
 #include "gamebryo/nianimation/NiInterpolator.h"
 #include "gamebryo/nimain/NiPointer_f15600.h"
+#include "../nimain/NiPoint3_edbd10.h"
 
 // Not used by value here: the modifier that spawns on collision and the manager that owns the collider.
 class NiPSysSpawnModifier;
 class NiPSysColliderManager;
 
-class NiPoint3
-{
-public:
-    float x;  // 00
-    float y;  // 04
-    float z;  // 08
-};
+static_assert(offsetof(NiPoint3, x) == 0, "NiPoint3::x offset");
+static_assert(offsetof(NiPoint3, y) == 4, "NiPoint3::y offset");
+static_assert(offsetof(NiPoint3, z) == 8, "NiPoint3::z offset");
 
 class NiPSysCollider : public NiObject
 {

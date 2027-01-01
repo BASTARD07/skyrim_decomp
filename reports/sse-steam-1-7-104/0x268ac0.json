@@ -26,19 +26,20 @@
           "/Gy",
           "/showIncludes"
         ],
-        "object_sha256": "1b7171fe0b0cc32eb6bce9f3669c886b5ff13a21371db5af74309c4518a2ec7f",
+        "object_sha256": "83cf4fdf904361e630509f718423e345e14146ac9ebc2c54f521444f222c1cd9",
         "opened_equals_closure": true,
         "repository_files_opened": [
           "reconstruction/skyrim_shared/forms/BaseFormComponent.h",
           "reconstruction/skyrim_shared/forms/TESAmmo.cpp",
           "reconstruction/skyrim_shared/forms/TESAmmo.h",
+          "reconstruction/skyrim_shared/forms/TESBoundAnimObject.h",
           "reconstruction/skyrim_shared/forms/TESForm.h"
         ]
       }
     }
   },
   "ci_confirmation": {
-    "base_sha": "ce3b07005028a8cee37dee159f386e8010b12f47",
+    "base_sha": "6226dea01b1b808bdbe072e4bea862e013284503",
     "build_id": "sse-steam-1-7-104",
     "compiler_pins_sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf",
     "conclusion": "success",
@@ -49,7 +50,7 @@
       "machine": "homelab-podman",
       "os": "linux"
     },
-    "head_sha": "455bf0fc6e28f8317d0ea070f04892d892bca0a4",
+    "head_sha": "33c3b9afaa13291a7cea09cb0419bdcf3519316a",
     "host_id": "github-windows-native",
     "job": "hash",
     "kind": "pr-check-hash",
@@ -62,10 +63,10 @@
     "recipe_sha256": "923a7ef7ea6d9792a66669014f059f40af29e111b065f2ae6b0a6835d7f4e838",
     "result": "hash-match",
     "run_attempt": 1,
-    "run_id": 52876103914,
+    "run_id": 53051346502,
     "rva": "0x268ac0",
     "schema": 2,
-    "source_sha256": "7d9d3699cd5fe6088d90081979939c3d426e1de9dea730c8cb46410e7a84f5ec",
+    "source_sha256": "168a8c331941ef1918bc650c0f8fcea8362c5300b6dabc05494163dc8b4355e0",
     "status": "pass",
     "symbols": [
       "?InitializeData@TESAmmo@@UEAAXXZ"
@@ -100,7 +101,7 @@
         "candidate": {
           "code_section_sha256": "27866804610c21e5538308c37c80cd123f1984c249f1b16643cfb9b8cabda857",
           "code_sections": 1,
-          "object_sha256": "1b7171fe0b0cc32eb6bce9f3669c886b5ff13a21371db5af74309c4518a2ec7f"
+          "object_sha256": "83cf4fdf904361e630509f718423e345e14146ac9ebc2c54f521444f222c1cd9"
         },
         "comparator": {
           "source_sha256": "6bf71d89b21ea1da2659302269501becec45984942f017f52a1b71d339d08e46",
@@ -163,7 +164,7 @@
         "result": "pass",
         "source": {
           "path": "reconstruction/skyrim_shared/forms/TESAmmo.cpp",
-          "source_revision": "7d9d3699cd5fe6088d90081979939c3d426e1de9dea730c8cb46410e7a84f5ec"
+          "source_revision": "168a8c331941ef1918bc650c0f8fcea8362c5300b6dabc05494163dc8b4355e0"
         },
         "symbol_map_sha256": "3875ae995d4d0688eca948c57a2d243e2f8637b77e20532ecf606adee8be095e",
         "target": {
@@ -176,12 +177,13 @@
   ],
   "source": {
     "compiled": "reconstruction/skyrim_shared/forms/TESAmmo.cpp",
-    "digest": "7d9d3699cd5fe6088d90081979939c3d426e1de9dea730c8cb46410e7a84f5ec",
+    "digest": "168a8c331941ef1918bc650c0f8fcea8362c5300b6dabc05494163dc8b4355e0",
     "digest_method": "tu-sha256-v2",
     "translation_unit": [
       "reconstruction/skyrim_shared/forms/BaseFormComponent.h",
       "reconstruction/skyrim_shared/forms/TESAmmo.cpp",
       "reconstruction/skyrim_shared/forms/TESAmmo.h",
+      "reconstruction/skyrim_shared/forms/TESBoundAnimObject.h",
       "reconstruction/skyrim_shared/forms/TESForm.h"
     ]
   },

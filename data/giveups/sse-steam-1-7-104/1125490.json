@@ -1,0 +1,26 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x1125490",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "all six orders of the three array stores as assignments, helpers and constructors, with signed and unsigned capacity",
+        "pointer and reference parameters, inline wrappers and return types of the query call; scope, alignment, constructor and destructor of the machine",
+        "forms of the loop and of the command access, and several origins of the code pointer"
+      ],
+      "still_differs": "In the loop the code argument of the query call is set up after the capacity of the key array instead of before it; everything else agrees.",
+      "suspected_cause": "The key array is set up by another form of constructor, or the query call goes through an inline function that is not known.",
+      "best_similarity": 99.4,
+      "similarity_basis": "aligned matching bytes over target size, from compare (unverified)",
+      "model": "claude-opus-5-6",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "draft",
+        "ref": "drafts/sse-steam-1-7-104/1125490.cpp"
+      }
+    }
+  ]
+}

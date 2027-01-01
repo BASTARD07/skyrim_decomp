@@ -1,5 +1,5 @@
-// Source exposure: mixed (the pinned image listing; community headers; CrashLogger PDB names; the public Fallout 4, Fallout 3, and FNV sibling decompilations; run-time type information; merged units).
-// Code origin: original reconstruction from the pinned image listing; names and prototypes as labelled below
+// Source exposure: mixed (the pinned image listing; community headers; CrashLogger PDB names; the public Fallout 4, Fallout 3, and FNV sibling decompilations; run-time type information; sibling symbol map, for one name; merged units).
+// Code origin: reconstruction from the pinned image listing; names and prototypes as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Actor, PlayerCharacter, TESObjectREFR, TESForm, MagicTarget, ActorValueOwner, ActorState, TESPackage, DialoguePackage: EXE_RTTI STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views, only what the code uses is declared
 // ExtraDataList: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); non-polymorphic partial views
@@ -12,21 +12,26 @@
 // MagicTarget::postUpdateDispelList, MagicTarget::flags: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // PACKAGE_DATA, packFlags, packType, packData: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN; partial views
 // PACKAGE_TYPE, kInGameDialogue: CRASHLOGGER_PDB(59818@2026.10.24)
-// Actor::IsInDialogue: CRASHLOGGER_PDB(59818@2026.10.24); as in the merged skyrim/ai/ActorProcess_6f70a0.h
+// Actor::IsInDialogue: CRASHLOGGER_PDB(59818@2026.10.24); named IsInDialogue on Actor6f70a0 in skyrim/ai/ActorProcess_6f70a0.h
 // TESPackage::GetDialogueDoNotControlTarget: CRASHLOGGER_PDB(59818@2026.10.24)
 // DialoguePackage::GetActorStartedConversation, DialoguePackage::GetTargetOfConversation: GUESS(low); as in the merged skyrim/ai/AIProcess_7146e0.h
 // ActorProcess, ActorProcess::ClearRunOncePackage, ActorProcess::StopCurrentIdle: CRASHLOGGER_PDB(59818@2026.10.24) STANDIN; partial view
 // ActorProcess::GetPackageThatIsRunning: COMMUNITY(meh321/AddressLibraryDatabase@0379cb6, permission)
 // ActorProcess::GetHeadtrackTarget, HeadtrackType, kDialogue, SetDefaultHeadtrackTarget: GUESS(low); after the merged units of these addresses
 // ClearLipAnim: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
-// ActorProcess::GetRunOncePackage, RestorePackage, ClearDialogueHeadtrackTarget, Function6f51e0, package: GUESS(low); the first two after the merged skyrim_shared/actors/Actor_687080.h
+// ActorProcess::GetRunOncePackage: SYMBOLS(tesv-2013-map); named on AIProcess in skyrim_shared/actors/Actor_687080.h
+// ActorProcess::RestorePackage: GUESS(low); named on AIProcess in skyrim_shared/actors/Actor_687080.h
+// ClearDialogueHeadtrackTarget, Function6f51e0, package: GUESS(low)
 // TESPackage::IsDialogue, Actor::LeaveRandomScene, Actor::ClearDialogueHeadtrack, headtrackTarget, ActorPtr18ff80, ObjectRefPtr17ed00, TestBit, g_player3230778, SlotNN, unkNN: GUESS(low)
 // a_actor, a_target, a_type, a_value, a_defaultHold, a_forceIdleStop, a_flags, a_bit: GUESS(low)
 // BSHandleRefObject, NiPointer, BSPointerHandle, BSPointerHandleManagerInterface, HandleManager18ff80, BSPointerHandleSmartPointer, AutoMemContext: declared and labelled in the included headers
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_004e0000_o2.cpp:49422 (similar body: TestBit, CC0-1.0; found by the origin check after drafting; the body was not changed)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_140d95240.cpp:1117 (similar body: TestBit, CC0-1.0; found by the origin check after drafting; the body was not changed)
+// Actor::EndDialogue: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0) SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0); similarity and exposure described in Actor_68f730.cpp
 #pragma once
 
+#include "ActorValueOwner_675110.h"
+#include "MagicTarget_73c5c0.h"
 #include <cstddef>
 #include <cstdint>
 
@@ -164,24 +169,7 @@ public:
 };
 static_assert(sizeof(TESObjectREFR) == 0xA0, "TESObjectREFR size");
 
-class MagicTarget
-{
-public:
-    virtual ~MagicTarget();  // 00
-
-    void*         postUpdateDispelList;  // 08
-    std::uint8_t  flags;                 // 10
-    std::uint8_t  unk11;                 // 11
-    std::uint16_t unk12;                 // 12
-    std::uint32_t unk14;                 // 14
-};
 static_assert(sizeof(MagicTarget) == 0x18, "MagicTarget size");
-
-class ActorValueOwner
-{
-public:
-    virtual ~ActorValueOwner();  // 00
-};
 
 class ActorState
 {

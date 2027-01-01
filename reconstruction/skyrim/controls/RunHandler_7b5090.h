@@ -6,16 +6,9 @@
 // unknown, unknown98: GUESS(low) STANDIN; unaccessed layout extent before the declared field.
 // BSFixedString: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); declared and labelled in the included bscore/BSFixedString.h
 #pragma once
-#include <cstdint>
-#include <cstddef>
-#include "../../bscore/BSFixedString.h"
 
-class InputEvent {
-public:
-    virtual ~InputEvent();
-    virtual bool HasIDCode() const;
-    virtual const BSFixedString& QUserEvent() const;
-};
+#include "InputEvent_961dd0.h"
+
 struct UserEvents {
     std::uint8_t unknown[0x90];
     BSFixedString sneak;

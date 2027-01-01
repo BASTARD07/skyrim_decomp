@@ -1,4 +1,4 @@
-// Source exposure: mixed (the pinned image listing; through LoadTaskData_d827e0.h, CommonLibSSE-NG declarations and CrashLogger PDB names; community headers through the included header).
+// Source exposure: mixed (the pinned image listing; CommonLibSSE-NG declarations and CrashLogger PDB names through thirdparty/scaleform/GLock_e6ec80.h).
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-noeh-reconstruction.json

@@ -4,8 +4,11 @@
 // BGSAcousticSpace, BGSAcousticSpace::ctor, TESObject, TESBoundObject, TESForm: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // BGSAcousticSpace::ctor: CRASHLOGGER_PDB(59818@2026.10.24)
 // loopingSound, soundRegion, reverbType: CRASHLOGGER_PDB(59818@2026.10.24)
-// formType, pad08, pad1B, unknown20: GUESS(low)
+// unknown20: GUESS(low)
+// formType: GUESS(low); for the draft of this unit
+// TESForm::formType: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 #pragma once
+#include "../forms/TESForm_333dd0.h"
 
 #include <cstdint>
 #include <cstddef>
@@ -21,19 +24,6 @@ class BGSVoiceType;
 class BSString;
 class Actor;
 
-class BaseFormComponent
-{
-public:
-    virtual ~BaseFormComponent();
-};
-
-class TESForm : public BaseFormComponent
-{
-public:
-    std::uint8_t pad08[0x12];  // 08
-    std::uint8_t formType;     // 1A
-    std::uint8_t pad1B[0x05];  // 1B
-};
 static_assert(offsetof(TESForm, formType) == 0x1A, "TESForm::formType offset");
 static_assert(sizeof(TESForm) == 0x20, "TESForm size");
 

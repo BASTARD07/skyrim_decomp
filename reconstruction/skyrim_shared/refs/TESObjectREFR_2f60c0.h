@@ -1,4 +1,4 @@
-// Source exposure: mixed (community declarations; the executable's run-time type information; sibling sources; CrashLogger PDB names; the pinned image listing).
+// Source exposure: mixed (community declarations; the executable's run-time type information; sibling sources; CrashLogger PDB names; the 2013 Skyrim symbol map; the pinned image listing).
 // Code origin: shared declarations of the units that include this file (through HandleManager18ff80_18ff80.h or BSHandleRefObject_3bfd30.h, which declare the handle types first); names as labelled below
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140d50000_9_f2.cpp:192 (the names of the death force and kill queue members)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1400b0000_9_f4.cpp:179 (the name Actor::GetActorHandle)
@@ -51,6 +51,10 @@
 template <class T>
 class NiPointer;
 class ActiveEffect;
+// Projectile, runesCast, ProjectileHandle: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// TrackRune: SYMBOLS(tesv-2013-map)
+class Projectile;
+using ProjectileHandle = BSPointerHandle<Projectile>;
 class ActorMagicCaster;
 class ActorMover;
 class BGSDialogueBranch;
@@ -482,6 +486,7 @@ public:
         bool         unk2_7 : 1;  // 2:7
     };
 
+    void TrackRune(Projectile* a_ref);
     void  RemoveActorFromPlayercombatList(Actor* a_actor);  // callee at 0x776890
     bool  Function756bf0() const;                           // callee at 0x756bf0
     bool  Function756b80() const;                           // callee at 0x756b80
@@ -507,7 +512,9 @@ public:
 
     std::uint8_t unk2B8[0x1DC];  // 2B8
     NiPoint3     bulletAutoAim;  // 494
-    std::uint8_t unk4A0[0x488];  // 4A0
+    std::uint8_t unk4A0[0x98];
+    BSTArray<ProjectileHandle> runesCast;
+    std::uint8_t unk550[0x3D8];
     ActorHandle  lightTarget;    // 928
     std::uint8_t unk92C[0x9C];   // 92C
     ActorHandle  autoAimActor;   // 9C8

@@ -10,6 +10,8 @@
 // location, unknown00, unknown05, unknown08, unknown10, unknown2C, a_context, a_useData, distance, reference, dataBlock, type, kFurnitureDistance, g_defaultDistance20a0280: GUESS(low)
 #pragma once
 
+#include "TESPackageData_7bbaf0.h"
+
 #include <cstddef>
 #include <cstdint>
 
@@ -18,22 +20,13 @@ class TESObjectREFR
 public:
     bool Function2ffa40() const;  // compared callee: 0x2ffa40
 
-    // The merged Character_2eeba0.h puts this on Character; it only reads the reference's base object, and the caller
-    // here has a plain reference.
     float Function2eeba0();  // compared callee: 0x2eeba0
 };
 
 class PackageLocation
 {
 public:
-    // The merged TESPackage_49a450.h leaves the parameter out; the image passes the caller's context on.
     TESObjectREFR* Function4a4c30(const void* a_context);  // callee at 0x4a4c30
-};
-
-class TESPackageData
-{
-public:
-    virtual ~TESPackageData();
 };
 
 // Package data blocks that carry a location, each with the pointer at its own offset.
@@ -78,7 +71,6 @@ struct PACKAGE_DATA
 };
 static_assert(sizeof(PACKAGE_DATA) == 0xC, "package data header size");
 
-// The merged TESPackage_49e750.h leaves the pointer at 0x38 out, and TESPackage_49a450.h leaves the package data out.
 class TESPackage
 {
 public:

@@ -1,0 +1,39 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x208cc0",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "Extended the merged paged queue with append, used the locked cursor and tried a queue destructor to publish the records."
+      ],
+      "still_differs": "The frame has different save slots and the two resource IDs use opposite locations.",
+      "suspected_cause": "A different context lifetime may change exception cleanup and stack packing.",
+      "best_similarity": 89.72,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    },
+    {
+      "category": "register-schedule",
+      "tried": [
+        "5 forms with a paged queue whose append is an inline member"
+      ],
+      "still_differs": "two stack places, one zero and one saved register",
+      "suspected_cause": "not known",
+      "best_similarity": 90.0,
+      "similarity_basis": "share of equal instructions in a local variant checker",
+      "model": "claude-code",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

@@ -1,8 +1,9 @@
-// Source exposure: mixed (the pinned image listing; CommonLibSSE-NG declarations through bscore/BSReadWriteLock.h; unmapped/support/FreeFunction_863860.h).
+// Source exposure: mixed (the pinned image listing; CommonLibSSE-NG declarations through bscore/BSReadWriteLock.h; unmapped/support/FreeFunction_863860.h; the public Fallout 4 sibling, for a resemblance only).
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2.json
 // 0x864b70 Function864b70
+// CI hash: 0x864b70 ?Function864b70@@YAMPEAVThreatMap_864b70@@PEAVActor_864b70@@PEAXMAEAVThreatList_864b70@@@Z
 // Adapted bodies: none
 // total, guard, i: GUESS(low)
 #include "FreeFunction_864b70.h"

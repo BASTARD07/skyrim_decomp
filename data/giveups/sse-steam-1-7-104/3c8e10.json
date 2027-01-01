@@ -23,6 +23,20 @@
       "best_code": {
         "kind": "none"
       }
+    },
+    {
+      "category": "register-schedule",
+      "tried": [
+        "5 forms of the map and the array of values"
+      ],
+      "still_differs": "the home places of the key and of the hash, a worse form than the earlier record",
+      "suspected_cause": "the map helper takes the key by reference",
+      "model": "claude-code",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
     }
   ]
 }

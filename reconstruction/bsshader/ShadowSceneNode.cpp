@@ -1,8 +1,9 @@
-// Source exposure: mixed (community headers; the pinned image listing).
+// Source exposure: mixed (community headers, sibling containers and the pinned image listing).
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
 // Code origin: original; the listing and community declarations, BSTArray and NiPointer shapes after the sibling
-// Adapted bodies: BSSpinLock::Unlock (CharmedBaryon/CommonLibSSE-NG@b93280e src/RE/B/BSAtomic.cpp, MIT) inlined
+// Adapted bodies: none in this file. The lock implementation is in bscore/BSSpinLock.h.
+// BSSpinLock::Unlock: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); for the draft of this unit, src/RE/B/BSAtomic.cpp, body in bscore/BSSpinLock.h
 // 0x150ff00 ShadowSceneNode::ClearShadowCasterArray
 // 0x150fee0 ShadowSceneNode::GetShadowCasterLightArrayEntry
 // 0x150f830 ShadowSceneNode::GetActiveLightAt
@@ -115,24 +116,6 @@ std::uint16_t ShadowSceneNode::CountLitShadowLights()
         }
     }
     return count;
-}
-
-void BSSpinLock::Unlock()
-{
-    _mm_lfence();  // ordering: serialise earlier loads before reading the owner
-    std::uint32_t myThreadID = GetCurrentThreadId();
-
-    if (owningThread == myThreadID) {
-        if (lockCount == 1) {
-            owningThread = 0;
-            _mm_mfence();  // ordering: publish the cleared owner before releasing the count
-            // atomic release: other threads spin on this count
-            _InterlockedCompareExchange(reinterpret_cast<volatile long*>(&lockCount), 0, 1);
-        } else {
-            // atomic release: other threads spin on this count
-            _InterlockedDecrement(reinterpret_cast<volatile long*>(&lockCount));
-        }
-    }
 }
 
 BSLight* ShadowSceneNode::AddLight(NiLight* a_light, bool a_flag)

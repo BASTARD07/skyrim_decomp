@@ -1,0 +1,122 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "?AddListeners@BSRagdollContactListenerModifier@@QEAAXAEBVhkbContext@@@Z": {
+      "rva": 12264704,
+      "size": 436
+    },
+    "?RemoveListeners@BSRagdollContactListenerModifier@@QEAAXAEBVhkbContext@@@Z": {
+      "rva": 12265152,
+      "size": null
+    },
+    "?GetRagdoll@hkbRagdollDriver@@QEBAPEAVhkaRagdollInstance@@XZ": {
+      "rva": 11300016,
+      "size": null
+    },
+    "?GetWorld@hkbContext@@QEBAPEAVhkpWorld@@XZ": {
+      "rva": 11316848,
+      "size": null
+    },
+    "?s_alloc@hkContainerHeapAllocator@@2UAllocator@1@A": {
+      "rva": 34328072,
+      "size": null
+    },
+    "?_reserve@hkArrayUtil@@SAXAEAVhkMemoryAllocator@@PEAXHH@Z": {
+      "rva": 11155184,
+      "size": null
+    },
+    "?UpdateCollisionFilterOnEntity@hkpWorld@@QEAAXPEAVhkpRigidBody@@HH@Z": {
+      "rva": 11890640,
+      "size": null
+    },
+    "?AddContactListener@hkpRigidBody@@QEAAXPEAVhkpContactListener@@@Z": {
+      "rva": 11841184,
+      "size": null
+    },
+    "?addReference@hkReferencedObject@@QEBAXXZ": {
+      "rva": 11151024,
+      "size": null
+    },
+    "?_reserveMore@hkArrayUtil@@SAXAEAVhkMemoryAllocator@@PEAXH@Z": {
+      "rva": 11155328,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "?AddListeners@BSRagdollContactListenerModifier@@QEAAXAEBVhkbContext@@@Z",
+        "rva": "0xbb2500",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?RemoveListeners@BSRagdollContactListenerModifier@@QEAAXAEBVhkbContext@@@Z",
+        "rva": "0xbb26c0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?GetRagdoll@hkbRagdollDriver@@QEBAPEAVhkaRagdollInstance@@XZ",
+        "rva": "0xac6cb0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?GetWorld@hkbContext@@QEBAPEAVhkpWorld@@XZ",
+        "rva": "0xacae70",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?s_alloc@hkContainerHeapAllocator@@2UAllocator@1@A",
+        "rva": "0x20bce08",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?_reserve@hkArrayUtil@@SAXAEAVhkMemoryAllocator@@PEAXHH@Z",
+        "rva": "0xaa36f0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?UpdateCollisionFilterOnEntity@hkpWorld@@QEAAXPEAVhkpRigidBody@@HH@Z",
+        "rva": "0xb56fd0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?AddContactListener@hkpRigidBody@@QEAAXPEAVhkpContactListener@@@Z",
+        "rva": "0xb4aea0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?addReference@hkReferencedObject@@QEBAXXZ",
+        "rva": "0xaa26b0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?_reserveMore@hkArrayUtil@@SAXAEAVhkMemoryAllocator@@PEAXH@Z",
+        "rva": "0xaa3780",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

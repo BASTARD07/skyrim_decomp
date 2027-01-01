@@ -1,5 +1,5 @@
 // Source exposure: mixed (community declarations and names; CrashLogger PDB names; the executable's run-time type information; names from a 2013 linker map and a Fallout 4 symbol file; sibling f4_decomp names; the pinned image listing).
-// Code origin: original reconstruction from the pinned image listing; names as labelled below
+// Code origin: the handler follows the pinned image listing; the adapted BSTArray bodies are in bsscript/GameFunctions.h; names as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // ConsoleFunctions::SyncCharacterFromSaveFile: CRASHLOGGER_PDB(59818@2026.10.24); CrashLogger names it ConsoleFunc::handler::SyncCharacterFromSaveFile
 // LookupFormByID: CRASHLOGGER_PDB(59818@2026.10.24); CrashLogger names it TESForm::LookupFormById
@@ -8,6 +8,7 @@
 #pragma once
 
 #include "ConsoleFunctions.h"
+#include "GameFunctions.h"
 
 class BGSSaveLoadFileEntry;
 

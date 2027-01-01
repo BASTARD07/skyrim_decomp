@@ -5,6 +5,8 @@
 // Character::Function685290, ActorState::GetSpanRadius685290, ActorRow685290, ActorRow685290::members, ActorRow685290::capacity, ActorRow685290::count: GUESS(low); unk*, Slot*
 #pragma once
 
+#include "ActorValueOwner_675110.h"
+#include "MagicTarget_73c5c0.h"
 #include <cstdint>
 
 class TESObjectREFR
@@ -14,22 +16,6 @@ public:
 
     // 08
     std::uint8_t unk08[0x98];
-};
-
-class MagicTarget
-{
-public:
-    virtual ~MagicTarget();
-
-    // 08
-    std::uint64_t unk08;  // 08
-    std::uint64_t unk10;  // 10
-};
-
-class ActorValueOwner
-{
-public:
-    virtual ~ActorValueOwner();
 };
 
 class ActorState

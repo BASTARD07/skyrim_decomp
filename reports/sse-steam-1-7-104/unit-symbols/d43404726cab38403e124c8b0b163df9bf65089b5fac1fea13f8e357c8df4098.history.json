@@ -1,0 +1,25 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/d43404726cab38403e124c8b0b163df9bf65089b5fac1fea13f8e357c8df4098.json",
+  "versions": [
+    {
+      "sha256": "d43404726cab38403e124c8b0b163df9bf65089b5fac1fea13f8e357c8df4098",
+      "base": null,
+      "added": [
+        "__imp_TlsGetValue",
+        "?MergeCollisionResults110c490@@YAHPEAUJobOwner110c490@@PEAVJobQueue110c490@@PEAUCollisionJob110c490@@@Z",
+        "?g_hkMonitorStreamTlsIndex@@3IA",
+        "?g_timerListNarrowPhase@@3QBDB",
+        "?g_timerPostCollide@@3QBDB",
+        "?EnterForChange@World110c490@@QEAAXPEAUResultTotals110c490@@@Z",
+        "?g_timerNumCommands@@3QBDB",
+        "?ReplayCommands@World110c490@@QEAAXPEBEH@Z",
+        "?g_memoryRouterTlsSlot@@3IA",
+        "?Destroy@ResultSet110c490@@QEAAXXZ",
+        "?LeaveAfterChange@World110c490@@QEAAXPEAUResultTotals110c490@@@Z",
+        "?g_timerListEnd@@3QBDB",
+        "?FinishAndGetNext@JobQueue110c490@@QEAAHPEAUCollisionJob110c490@@0H@Z"
+      ]
+    }
+  ]
+}

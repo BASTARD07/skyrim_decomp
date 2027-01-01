@@ -9,7 +9,7 @@
 
 #include <cstddef>
 
-class NiCamera;
+#include "BSShaderAccumulator_15206a0.h"
 
 struct RendererShadowState
 {
@@ -71,39 +71,7 @@ extern unsigned int g_renderModeState;
 extern float g_alphaFactor;
 extern char g_passIndexPool;
 
-struct PassIndexNode
-{
-    unsigned int pass;
-    PassIndexNode* next;
-};
-
 void FreePassIndexNode(PassIndexNode* node, void* pool);
-
-struct GeometryGroup
-{
-    unsigned char unrecovered000[0x26];
-    unsigned char flags;
-
-    void RenderGroup(unsigned int renderFlags);
-};
-static_assert(offsetof(GeometryGroup, flags) == 0x26, "flags offset");
-
-class BSBatchRenderer
-{
-public:
-    unsigned char unrecovered000[0x58];
-    PassIndexNode activePassIndexList;
-    unsigned char unrecovered068[0x4];
-    bool autoClearPasses;
-    unsigned char unrecovered06D[0x3];
-    GeometryGroup* geometryGroups[16];
-
-    void SortAlphaPasses(NiCamera* camera, bool sortByClosestPoint);
-    void ResetQueuedPassCounts();
-};
-static_assert(offsetof(BSBatchRenderer, activePassIndexList) == 0x58, "activePassIndexList offset");
-static_assert(offsetof(BSBatchRenderer, autoClearPasses) == 0x6C, "autoClearPasses offset");
-static_assert(offsetof(BSBatchRenderer, geometryGroups) == 0x70, "geometryGroups offset");
 
 struct RenderTargetManager
 {
@@ -140,26 +108,3 @@ static_assert(offsetof(ImageSpaceManager, unk168) == 0x168, "unk168 offset");
 static_assert(offsetof(ImageSpaceManager, unk1F0) == 0x1F0, "unk1F0 offset");
 
 extern ImageSpaceManager* g_imageSpaceManager;
-
-class BSShaderAccumulator
-{
-public:
-    unsigned char unrecovered000[0x10];
-    NiCamera* camera;
-    unsigned char unrecovered018[0x39];
-    bool sortByClosestPoint;
-    unsigned char unrecovered052[0xDE];
-    BSBatchRenderer* batchRenderer;
-
-    void RenderBatches(unsigned int first, unsigned int last, unsigned int flags, int group);
-    void RenderDecalPasses(unsigned int renderFlags);
-    void RenderDecalPassesAlt(unsigned int renderFlags);
-    void RenderEffects(unsigned int renderFlags);
-    void FinishAccumulatingMode22_BloodDecalPass(unsigned int renderFlags);
-
-private:
-    void RenderGeometryGroup(int index, unsigned int renderFlags);
-};
-static_assert(offsetof(BSShaderAccumulator, camera) == 0x10, "camera offset");
-static_assert(offsetof(BSShaderAccumulator, sortByClosestPoint) == 0x51, "sortByClosestPoint offset");
-static_assert(offsetof(BSShaderAccumulator, batchRenderer) == 0x130, "batchRenderer offset");

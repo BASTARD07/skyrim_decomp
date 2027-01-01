@@ -18,7 +18,7 @@ void GFxEditTextCharacter::Functiond9cce0(std::ptrdiff_t arg1, std::ptrdiff_t ar
         const std::ptrdiff_t limit = static_cast<std::ptrdiff_t>(document->styledText->Functione40800());
         document->editorKit->Functione538b0(limit < arg1 ? limit : arg1, limit < arg2 ? limit : arg2);
         if (GFxMovieRoot* const root = OwningRoot()) {
-            root->rootFlags |= kRootTextDirty;
+            root->flags |= kRootTextDirty;
         }
     }
 }

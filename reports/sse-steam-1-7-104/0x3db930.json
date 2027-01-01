@@ -13,7 +13,7 @@
       "_CL_"
     ],
     "hosts": {
-      "mac-wine": {
+      "homelab-wine": {
         "command_flags": [
           "/nologo",
           "/c",
@@ -26,7 +26,7 @@
           "/Gy",
           "/showIncludes"
         ],
-        "object_sha256": "cd52c9a68d96c3c46890cd33ea678ad0d2f01a8675d6a86fc2446779a7de4e3b",
+        "object_sha256": "a971b9bb36368f3b8004ab11eedb619619444b89fd86ced4e2d539761bed24e9",
         "opened_equals_closure": true,
         "repository_files_opened": [
           "reconstruction/bscore/BSFixedString.h",
@@ -36,6 +36,8 @@
           "reconstruction/bscore/BSTScatterTable.h",
           "reconstruction/bscore/BSTScatterTableKernel_12b7770.h",
           "reconstruction/bscore/MemoryManager.h",
+          "reconstruction/skyrim_shared/forms/BaseFormComponent.h",
+          "reconstruction/skyrim_shared/forms/TESForm_333dd0.h",
           "reconstruction/skyrim_shared/quest/FreeFunction_3db930.cpp",
           "reconstruction/skyrim_shared/quest/FreeFunction_3db930.h",
           "reconstruction/skyrim_shared/refs/BSHandleRefObject.h",
@@ -45,18 +47,18 @@
     }
   },
   "ci_confirmation": {
-    "base_sha": "790f6d79a3ba8e905fffe614a603d164ddf44b93",
+    "base_sha": "6226dea01b1b808bdbe072e4bea862e013284503",
     "build_id": "sse-steam-1-7-104",
     "compiler_pins_sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf",
     "conclusion": "success",
     "event": "pull_request",
     "first_host": {
-      "host_id": "mac-wine",
+      "host_id": "homelab-wine",
       "loader": "wine",
-      "machine": "maintainer-mac",
-      "os": "macos"
+      "machine": "homelab-podman",
+      "os": "linux"
     },
-    "head_sha": "ebdd47f75af6a75c336f4c4f12f3c005f717fe8f",
+    "head_sha": "33c3b9afaa13291a7cea09cb0419bdcf3519316a",
     "host_id": "github-windows-native",
     "job": "hash",
     "kind": "pr-check-hash",
@@ -69,10 +71,10 @@
     "recipe_sha256": "923a7ef7ea6d9792a66669014f059f40af29e111b065f2ae6b0a6835d7f4e838",
     "result": "hash-match",
     "run_attempt": 1,
-    "run_id": 52893394900,
+    "run_id": 53051346502,
     "rva": "0x3db930",
     "schema": 2,
-    "source_sha256": "2c1ea183693711fed5f233eab44a7e7b7aa6f992c9a39e8a7b6f4ba4fca68a41",
+    "source_sha256": "05fe469bdfd3aa09a0cdb6e1b2bb9197b997d1e4f8ea28980c8d407bb44d38e5",
     "status": "pass",
     "symbols": [
       "?ForEachAlias_3db930@@YA?AW4ForEachResult@BSContainer@@AEBV?$BSTArray@PEAVBGSBaseAlias@@VBSTArrayHeapAllocator@@@@AEBUClearCachedText@@@Z"
@@ -101,14 +103,14 @@
   "reproduction": "Compile with the pinned recipe and compare with tools/verifier/attempt on a registered first host; the second host is the pr-check.yml hash job of the recorded run, which compiles the same source and checks the published target hashes.",
   "runs": [
     {
-      "compared_on": "mac-wine",
-      "compiled_on": "mac-wine",
+      "compared_on": "homelab-wine",
+      "compiled_on": "homelab-wine",
       "report": {
         "acceptance": "not-evaluated",
         "candidate": {
           "code_section_sha256": "1f024d11ff6c82b4d15481efd8a153fc213fd5c228504632b376897c5f8800a4",
           "code_sections": 4,
-          "object_sha256": "cd52c9a68d96c3c46890cd33ea678ad0d2f01a8675d6a86fc2446779a7de4e3b"
+          "object_sha256": "a971b9bb36368f3b8004ab11eedb619619444b89fd86ced4e2d539761bed24e9"
         },
         "comparator": {
           "source_sha256": "6bf71d89b21ea1da2659302269501becec45984942f017f52a1b71d339d08e46",
@@ -202,7 +204,7 @@
         "result": "pass",
         "source": {
           "path": "reconstruction/skyrim_shared/quest/FreeFunction_3db930.cpp",
-          "source_revision": "2c1ea183693711fed5f233eab44a7e7b7aa6f992c9a39e8a7b6f4ba4fca68a41"
+          "source_revision": "05fe469bdfd3aa09a0cdb6e1b2bb9197b997d1e4f8ea28980c8d407bb44d38e5"
         },
         "symbol_map_sha256": "7f7486fb7ec187d3763e03dd65d04b515d50df72debe9bd0093a2402e2fa1a0b",
         "target": {
@@ -215,7 +217,7 @@
   ],
   "source": {
     "compiled": "reconstruction/skyrim_shared/quest/FreeFunction_3db930.cpp",
-    "digest": "2c1ea183693711fed5f233eab44a7e7b7aa6f992c9a39e8a7b6f4ba4fca68a41",
+    "digest": "05fe469bdfd3aa09a0cdb6e1b2bb9197b997d1e4f8ea28980c8d407bb44d38e5",
     "digest_method": "tu-sha256-v2",
     "translation_unit": [
       "reconstruction/bscore/BSFixedString.h",
@@ -225,6 +227,8 @@
       "reconstruction/bscore/BSTScatterTable.h",
       "reconstruction/bscore/BSTScatterTableKernel_12b7770.h",
       "reconstruction/bscore/MemoryManager.h",
+      "reconstruction/skyrim_shared/forms/BaseFormComponent.h",
+      "reconstruction/skyrim_shared/forms/TESForm_333dd0.h",
       "reconstruction/skyrim_shared/quest/FreeFunction_3db930.cpp",
       "reconstruction/skyrim_shared/quest/FreeFunction_3db930.h",
       "reconstruction/skyrim_shared/refs/BSHandleRefObject.h",

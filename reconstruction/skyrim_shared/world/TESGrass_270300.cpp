@@ -5,12 +5,13 @@
 // 0x270300 TESGrass::TESGrass
 // CI hash: 0x270300 ??0TESGrass@@QEAA@XZ
 // Adapted bodies: none.
+// FormType: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through skyrim_shared/forms/TESForm_2636c0.h
 #include "TESGrass_270300.h"
 
 // Sets a new object to its starting values.
 TESGrass::TESGrass()
 {
-    formType = 0x25;
+    formType = static_cast<FormType>(0x25);
     unk58 = 0x1E;
     unk59 = 0;
     unk5A = 0x5A;

@@ -1,11 +1,11 @@
-// Source exposure: mixed (the pinned image listing and its run-time type information; CrashLogger PDB names and layouts; older versions of this function in the FNV and FO3 siblings, read while drafting; through hkpCdBody_b3fce0.h and hkpPairCollisionFilter_b70cc0.h, the sources named there).
+// Source exposure: mixed (CommonLibSSE-NG declarations through bshavok/hkpEntityListener.h; the pinned image listing and its run-time type information; CrashLogger PDB names and layouts; older versions of this function in the FNV and FO3 siblings, read while drafting; through bshavok/hkpCdBody_b3fce0.h and hkpPairCollisionFilter_b70cc0.h, the sources named there).
 // Code origin: the pinned image listing, with UpdateManifold and the array helpers adapted from older versions in the FNV and FO3 siblings.
 // SPDX-License-Identifier: CC0-1.0
 // hkpCharacterProxy, hkpEntityListener, hkpPhantomListener, hkpEntity, hkpRigidBody, hkpPhantom, hkLifoAllocator, hkpAllCdPointCollector: EXE_RTTI STANDIN; only what this function needs is declared
 // hkpAllCdPointCollector::hits: CRASHLOGGER_PDB(59818@2026.10.24)
 // hkArray_b9f720, hkpRootCdPoint_b9f720, contact, rootCollidableB, shapeKeyB, AddCdPoint, linearVelocity, angularVelocity: CRASHLOGGER_PDB(59818@2026.10.24); suffixed stand-in types follow the PDB hkArray and hkpRootCdPoint names
 // contactAngleSensitivity, maxCharacterSpeedForSolver, GetEntity, _data, _size, _capacityAndFlags: GUESS(low)
-// slabSize, current, end, firstNonLifoEnd: GUESS(low); members of the allocator, after the CrashLogger PDB members SlabSize, Cur, End and FirstNonLifoEnd
+// slabSize, current, end, firstNonLifoEnd: CRASHLOGGER_PDB(59818@2026.10.24); SlabSize, Cur, End and FirstNonLifoEnd in hkLifoAllocator
 // RemoveEntityListener, RemovePhantomListener, AddListeners, ContactPointAdded, ContactPointRemoved, FindClosestContact, GetContactDifference, AllocateFromNewSlab, BlockFree: GUESS(low); callees named after what they do
 // FastAlloc, FastFree, unk00, unk14, GetStackAllocator, GetBlockSize, localCapacity, WasReallocated, hkArrayBase, DestroyElements, ConstructElements, CopyElements, CopyWords, GetDistance, GetPointVelocity, Sum3: GUESS(low)
 // kDontFree, kCapacityMask, kNoDistance, kMaxMatchDifference, kMaxDuplicateDifference, kVelocityWeight, kAngleWeight: GUESS(low); constants whose values are from the listing
@@ -21,6 +21,9 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_1415e6240.cpp:9 resembles hkArrayBase::operator[] (reported by the origin check, not opened while drafting; nothing was adapted from it; CC0-1.0)
 // ConstructCopies, localMemory: GUESS(low)
 #pragma once
+
+#include "hkpEntityListener.h"
+#include "hkpPhantomListener.h"
 
 #include <cstddef>
 #include <cstdint>
@@ -231,18 +234,6 @@ public:
 
     T*           localMemory;    // 10
     std::int32_t localCapacity;  // 18
-};
-
-class hkpEntityListener
-{
-public:
-    virtual ~hkpEntityListener();
-};
-
-class hkpPhantomListener
-{
-public:
-    virtual ~hkpPhantomListener();
 };
 
 // A body that moves.

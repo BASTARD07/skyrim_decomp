@@ -1,4 +1,4 @@
-// Source exposure: mixed (community declarations; CrashLogger PDB names; the executable's run-time type information; the pinned image listing, sibling symbol files, sibling sources).
+// Source exposure: mixed (community declarations; CrashLogger PDB names; 2013 map symbol names; the executable's run-time type information; the pinned image listing, sibling symbol files, sibling sources).
 // Code origin: original reconstruction from the pinned image listing; names as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // TESBoundObject, MagicItem, IngredientItem, AlchemyItem: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views; the run-time type information has the class names too
@@ -9,9 +9,10 @@
 // TESObjectREFR: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) EXE_RTTI; through skyrim_shared/refs/TESObjectREFR_2e6f30.h
 // TESObjectREFR::GetContainer: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through skyrim_shared/refs/TESObjectREFR_2e6f30.h
 // TESForm: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through skyrim_shared/forms/TESForm.h
-// MemoryManager: from bscore/MemoryManager.h, labelled there
-// AutoMemContext: from bscore/AutoMemContext.h, labelled there
-// TESContainer, ContainerObject: from skyrim_shared/forms/TESContainer_1e0a10.h, labelled there
+// MemoryManager, AutoMemContext, TESContainer, ContainerObject: from bscore/MemoryManager.h, bscore/AutoMemContext.h and skyrim_shared/forms/TESContainer_1e0a10.h, labelled there
+// FindEntryWithEffect, a_effect: GUESS(low)
+// MagicItemTraversalFunctor, MagicItem::Traverse, a_functor: from skyrim/magic/MagicSystem_153980.h, labelled there
+// EffectSetting: EXE_RTTI
 #pragma once
 
 #include "../refs/TESObjectREFR_2e6f30.h"
@@ -58,6 +59,9 @@ public:
     std::uint8_t unk20[0x10];  // 20
 };
 
+class MagicItemTraversalFunctor;
+class EffectSetting;
+
 class MagicItem : public TESBoundObject
 {
 public:
@@ -72,6 +76,8 @@ public:
     virtual void MagicSlot5B();  // 5B
     virtual void MagicSlot5C();  // 5C
     virtual bool IsFood() const;  // 5D
+
+    void Traverse(MagicItemTraversalFunctor& a_functor) const;  // external: 0x151d10
 };
 
 class IngredientItem : public MagicItem
@@ -139,6 +145,7 @@ public:
         return nullptr;
     }
 
+    InventoryEntryData* FindEntryWithEffect(EffectSetting* a_effect);  // compared: 0x234fc0
     InventoryEntryData* GetFirstFoodEntry();  // compared: 0x2398b0
 
     SimpleListNode_234120<InventoryEntryData*>* entryList;  // 00

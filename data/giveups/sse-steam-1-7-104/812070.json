@@ -43,6 +43,22 @@
       "best_code": {
         "kind": "none"
       }
+    },
+    {
+      "category": "register-schedule",
+      "tried": [
+        "Factored out the distance helper, tested early termination by sign, cached count and slot bounds and tried an early return."
+      ],
+      "still_differs": "68/149. The time argument is copied early and the chosen slot uses a different register.",
+      "suspected_cause": "Lifetime of the two time arguments across the distance and duration tests.",
+      "best_similarity": 45.64,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
     }
   ]
 }

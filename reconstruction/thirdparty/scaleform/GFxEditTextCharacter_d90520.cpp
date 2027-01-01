@@ -3,7 +3,7 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // 0xd90520 GFxEditTextCharacter::Functiond90520
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-noeh.json
-// Adapted bodies: none
+// Adapted bodies: none in this file. GRefCountNTSImpl.h supplies AddRef and credits the declarations.
 #include "GFxEditTextCharacter_d90520.h"
 
 // When the document has an editor kit: replaces the kit's shared text, passes it the owned object if one
@@ -19,8 +19,8 @@ void GFxEditTextCharacter::Functiond90520()
         }
         text->AssignText(kEmptyWideText1a273a8, static_cast<std::size_t>(-1));
         text->Functione538a0(document->GetEditorKit()->Functione51d30());
-        if (GFxMovieRoot* const root = OwningRoot()) {
-            root->rootFlags |= kRootTextDirty;
+        if (GFxMovieRoot* const root = GetMovieRoot()) {
+            root->flags |= kRootTextDirty;
         }
     }
 }

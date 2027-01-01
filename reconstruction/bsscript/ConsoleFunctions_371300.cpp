@@ -1,8 +1,8 @@
 // Source exposure: mixed (community declarations and names; CrashLogger PDB names; the executable's run-time type information; names from a 2013 linker map and a Fallout 4 symbol file; sibling f4_decomp names; a sibling body of f3_decomp through bscore/AutoMemContext.h; the pinned image listing).
-// Code origin: original reconstruction from the pinned image listing; names as labelled in the header
+// Code origin: original reconstruction from the pinned image listing; the allocation guard is in bscore/AutoMemContext.h, which credits it; names as labelled in the header
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // 0x371300 ConsoleFunctions::RefreshINI
-// Adapted bodies: AutoMemContext in bscore/AutoMemContext.h, similar to momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_005e0000_o2.cpp:27019 (CC0-1.0).
+// Adapted bodies: AutoMemContext::AutoMemContext in bscore/AutoMemContext.h, similar to momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_005e0000_o2.cpp:27019 (CC0-1.0).
 #include "ConsoleFunctions_371300.h"
 
 // Reads the settings again from up to three setting files in the settings folder and prints that it is done.

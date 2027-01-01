@@ -4,33 +4,14 @@
 // LookHandler, LookHandler::CanProcess: CRASHLOGGER_PDB(59818@2026.10.24)
 // BSFixedString, InputEvent, UserEvents, gUserEvents, HasIDCode, QUserEvent, look, device, eventType: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // IsThumbstickLook, kLookInputEventType, unk00: GUESS(low)
+// InputEvent::HasIDCode, InputEvent::QUserEvent: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); in skyrim/controls/InputEvent_961dd0.h
+// Adapted bodies: none in this file. String equality is defined and credited in skyrim/controls/InputEvent_961dd0.h.
 #pragma once
 
-#include <cstdint>
-#include <cstddef>
+#include "InputEvent_961dd0.h"
 
-struct BSFixedString
-{
-    const char* data;  // 00
-
-    // Interned strings are equal when their data pointers are equal.
-    bool operator==(const BSFixedString& a_rhs) const
-    {
-        return data == a_rhs.data;
-    }
-};
 static_assert(sizeof(BSFixedString) == 0x08, "BSFixedString size");
 
-class InputEvent
-{
-public:
-    virtual ~InputEvent();  // 00
-    virtual bool HasIDCode() const;  // 01
-    virtual const BSFixedString& QUserEvent() const;  // 02 (0x10)
-
-    std::uint32_t device;  // 08
-    std::uint32_t eventType;  // 0C
-};
 static_assert(offsetof(InputEvent, eventType) == 0x0C, "eventType offset");
 
 struct UserEvents

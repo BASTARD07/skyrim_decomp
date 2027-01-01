@@ -1,9 +1,9 @@
-// Source exposure: mixed (community headers; CrashLogger PDB names; the pinned image listing; the public Fallout 4 sibling, named by the origin check only).
+// Source exposure: mixed (community headers; CrashLogger PDB names; the pinned image listing; sibling sources through the cell header).
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // 0x2bee00 TESObjectCELL::GetExteriorWaterHeight
 // CI hash: 0x2bee00 ?GetExteriorWaterHeight@TESObjectCELL@@QEBAMXZ
-// Adapted bodies: none
+// Adapted bodies: none in this file. The cell accessors are in TESObjectCELL_2bf630.h, credited there.
 #include "TESObjectCELL_2bee00.h"
 
 // Returns kNoWaterHeight for a cell without water, for an interior, and for a height at or above kOwnWaterHeightLimit

@@ -1,4 +1,4 @@
-// Source exposure: mixed (the pinned image listing; CrashLogger PDB names; community member names).
+// Source exposure: mixed (the pinned image listing; CrashLogger PDB names; community member names; Fallout 3 sibling resemblance only).
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // 0xd36b90 GFxASCharacter::Functiond36b90

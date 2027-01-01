@@ -1,22 +1,17 @@
-// Source exposure: mixed (the executable's run-time type information; the pinned image listing; community declarations through the included shared headers).
+// Source exposure: mixed (the executable's run-time type information; the pinned image listing; community declarations through the included shared headers, community and sibling names through the execution state header).
 // Code origin: original reconstruction from the pinned image listing; names as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // PooledState45d070, PooledState45d070::GetKind, PooledState45d070::Slot00, PooledState45d070::Slot01, PooledState45d070::Slot02, PooledState45d070::Slot03, PooledState45d070::Slot04, StatePool45d070, StatePool45d070::Slot00, StatePool45d070::Slot01, StatePool45d070::Give, StatePools45d070, StatePools45d070::Get45adc0, StatePools45d070::Find45d070: GUESS(low) STANDIN
-// IProcedureTreeExecState, BGSTypedItem, BGSProcedureSitSleepExecState: EXE_RTTI; class names as the image's type descriptors give them; other bases may be left out, and their storage and members are then declared on the class here
+// IProcedureTreeExecState, BGSTypedItem, BGSProcedureSitSleepExecState: EXE_RTTI
 // BGSProcedureSitSleepExecState::unk08, BGSProcedureSitSleepExecState::unk10, BGSProcedureSitSleepExecState::unk18, BGSProcedureSitSleepExecState::unk20, BGSProcedureSitSleepExecState::unk21: GUESS(low); offsets from the image, purposes unknown
 #pragma once
+
+#include "BGSTypedItem.h"
 
 #include <cstddef>
 #include <cstdint>
 
 #include "bscore/BSTSmartPointer.h"
-
-class BGSProcedureSitSleepExecState;
-
-class IProcedureTreeExecState;
-
-template <class, class>
-class BGSTypedItem;
 
 // An execution state that goes back to the pool its kind came from; only the slot that names the kind is known.
 class PooledState45d070
@@ -44,19 +39,6 @@ class StatePools45d070
 public:
     static StatePools45d070* Get45adc0();              // callee at 0x45adc0
     StatePool45d070* Find45d070(const void* const& a_kind);  // callee at 0x45d070
-};
-
-class IProcedureTreeExecState
-{
-public:
-    virtual ~IProcedureTreeExecState() {}
-};
-
-template <>
-class BGSTypedItem<BGSProcedureSitSleepExecState, IProcedureTreeExecState> : public IProcedureTreeExecState
-{
-public:
-    virtual ~BGSTypedItem() = default;
 };
 
 class BGSProcedureSitSleepExecState : public BGSTypedItem<BGSProcedureSitSleepExecState, IProcedureTreeExecState>

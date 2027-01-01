@@ -12,7 +12,7 @@
 // TESIdleManager::GetLooseIdleArray: CRASHLOGGER_PDB(59818@2026.10.24)
 // TESIdleForm::parentIdle, TESIdleForm::previousIdle, TESIdleForm::childIdles: CRASHLOGGER_PDB(59818@2026.10.24)
 // IDLE_DATA, loopMin, loopMax, flags, replayDelay, kParent, conditions: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// kInitializedBit, unk00, kDeletedBit, kIdleMemoryContext, g_idleManager21a05f0, a_array, a_idle, IndexBehind, a_form, unk03: GUESS(low)
+// kInitializedBit, unk00, kDeletedBit, kIdleMemoryContext, g_idleManager21a05f0, a_array, a_idle, IndexBehind, a_form, unk03, Contains, GetChildCount, GetChild, a_index: GUESS(low)
 // NiFormArray, TESForm, AutoMemContext: from gamebryo/nimain/NiFormArray.h, TESForm_262b20.h and bscore/AutoMemContext.h, labelled there; BSTArray: from bscore/BSTArray_ce0980.h, labelled there
 #pragma once
 
@@ -52,11 +52,24 @@ public:
 
     bool InitParents();  // compared: 0x3b7390
 
+    bool Contains(const TESIdleForm* a_idle) const;  // compared: 0x3b7f50
+
     NiFormArray* CreateChildArray();                // callee at 0x3b8240
     void         FixNextIdles(NiFormArray* a_array);  // callee at 0x3b74c0
 
     bool GetInitialized() const { return (formFlags >> kInitializedBit) & 1; }
     bool IsDeleted() const { return (formFlags >> kDeletedBit) & 1; }
+
+    // The children; none without a child array.
+    std::uint32_t GetChildCount() const
+    {
+        std::uint32_t count = 0;
+        if (childIdles) {
+            count = childIdles->used;
+        }
+        return count;
+    }
+    TESIdleForm*  GetChild(std::uint32_t a_index) const { return childIdles ? static_cast<TESIdleForm*>(childIdles->GetFormAt(a_index)) : nullptr; }
 
     void*        conditions;    // 20
     IDLE_DATA    data;          // 28

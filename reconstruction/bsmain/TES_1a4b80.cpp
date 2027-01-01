@@ -11,10 +11,10 @@ void TES::SaveHavokWorld1a4b80(const char* baseName)
         return;
     }
     bhkWorld* world;
-    if (g_tes32303b8->interiorCell) {
-        world = g_tes32303b8->interiorCell->GetbhkWorld();
+    if (gTES->interiorCell) {
+        world = gTES->interiorCell->GetbhkWorld();
     } else {
-        world = *g_exteriorHavokWorld21a0598;
+        world = *gExteriorbhkWorld;
     }
     if (world) {
         char path[0x104];

@@ -1,4 +1,4 @@
-// Source exposure: mixed (community declarations; sibling sources; merged units; the image's run-time type information; the pinned image listing; the sources of the included headers).
+// Source exposure: mixed (CrashLogger PDB layouts through bshavok/hkStepInfo.h; community declarations; sibling sources; merged units; the image's run-time type information; the pinned image listing; the sources of the included headers).
 // Code origin: declarations; GetWorld and GetState only pass on the result of one call; the base classes are those of the image's run-time type information
 // SPDX-License-Identifier: GPL-3.0-or-later (powerof3/CommonLibSSE declarations; full text: licenses/CommonLibSSE-GPL-3.0.txt)
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
@@ -13,6 +13,8 @@
 // kCenterOffset: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); the offset from the pinned image listing; the community header calls this member direction
 // bhkWorld, hkpRigidBody: EXE_RTTI
 #pragma once
+
+#include "hkStepInfo.h"
 
 #include <cstddef>
 #include <cstdint>
@@ -29,16 +31,6 @@ class bhkWorld;
 class hkpCharacterStateManager;
 class hkpRigidBody;
 struct bhkCharacterMoveFinishEvent;
-
-// The time span of a physics step.
-class hkStepInfo
-{
-public:
-    float startTime;     // 00
-    float endTime;       // 04
-    float deltaTime;     // 08
-    float invDeltaTime;  // 0C
-};
 
 // How a character moves; the kinds between are not named here.
 enum hkpCharacterStateType : std::uint32_t

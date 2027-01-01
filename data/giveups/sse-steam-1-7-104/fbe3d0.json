@@ -1,0 +1,24 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0xfbe3d0",
+  "records": [
+    {
+      "category": "control-flow",
+      "tried": [
+        "Named the interior turn angle and tried keeping the incoming normals by reference or by value before rotating the final point."
+      ],
+      "still_differs": "The target builds a rotation separately for the final and interior points. Naming the interior angle produced the best alignment here, but the two paths still shared the rotation call. That body was 1853 bytes against 2268.",
+      "suspected_cause": "Copying the incoming normals before building the final rotation produced two calls and a length of 2188, yet alignment fell from 479 to 361. Check when those normals are read. The target reads them after building the final rotation.",
+      "best_similarity": 21.12,
+      "similarity_basis": "479/2268 aligned matching bytes in the best local comparison",
+      "model": "gpt-6.3-astra",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "note",
+        "ref": "docs/cookbook-notes/fbe3d0-particle-strip-vertices.md"
+      }
+    }
+  ]
+}

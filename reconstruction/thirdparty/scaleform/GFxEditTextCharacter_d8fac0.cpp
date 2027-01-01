@@ -18,6 +18,6 @@ void GFxEditTextCharacter::ResetDocumentText()
         text.held->SetEditable(false);
     }
     if (GFxMovieRoot* const root = OwningRoot()) {
-        root->rootFlags |= kRootTextDirty;
+        root->flags |= kRootTextDirty;
     }
 }

@@ -13,14 +13,12 @@
 // TESObjectREFR, Script, ConsoleLog, ConsoleLog::Function90f1b0, Script_tls_0x600, g_31dfb70: from skyrim_shared/conditions/Script.h and skyrim/interface/ConsoleLog_90f1b0.h, labelled there
 #pragma once
 
+#include "ConsoleFunctions.h"
+
 #include <cstddef>
 #include <cstdint>
 
 #include "../skyrim_shared/conditions/Script.h"
-
-struct SCRIPT_PARAMETER;
-class ScriptData;
-class ScriptLocals;
 
 class ProcessLists
 {
@@ -36,10 +34,3 @@ extern ProcessLists* g_processLists219e570;
 extern const char    g_format1840a28[];
 extern const char    g_string17f40fc[];
 extern const char    g_string17f4100[];
-
-class ConsoleFunctions
-{
-public:
-    static bool ToggleHighProcess(const SCRIPT_PARAMETER*, ScriptData*, TESObjectREFR*, TESObjectREFR*, Script*, ScriptLocals*,
-                                  double&, std::uint32_t&);
-};

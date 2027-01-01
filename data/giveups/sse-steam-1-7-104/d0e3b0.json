@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0xd0e3b0",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "Used a tag switch, a counted function result and recursive conversion of a getter result."
+      ],
+      "still_differs": "The generated conversion and cleanup paths are shorter than the reference.",
+      "suspected_cause": "The lifetime of the property result and the call object may be split across separate helpers.",
+      "best_similarity": 20.1,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

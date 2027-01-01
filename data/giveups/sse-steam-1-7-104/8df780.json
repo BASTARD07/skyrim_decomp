@@ -1,0 +1,26 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x8df780",
+  "records": [
+    {
+      "category": "other",
+      "tried": [
+        "builds a combat path, 339 of 344 instructions, exception states agree: default recipe (float compares go wrong, the fast one is right)",
+        "compound or; plain read and write through a node reference; node pointer; element looked up twice",
+        "get and set accessors with byte and 32-bit types in all mixes, by reference, returning a reference",
+        "masked setter in five spellings; on/off setters by ternary, if/else and accessors; bit-numbered setters",
+        "bit fields as whole word and flag byte; local byte; byte reference; signed byte; struct by value",
+        "byte enum with its own or operator and with or-assign by reference; setter that hands back the old data"
+      ],
+      "still_differs": "one statement that sets a bit in the client data of the last node: the image reads, sets and writes in separate steps, ours does it in one; a scratch register of the loop condition differs too",
+      "suspected_cause": "suspected: an accessor pair in the original that these forms do not reproduce",
+      "model": "claude-opus-5-6",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

@@ -3,15 +3,15 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Character, bhkCharacterController, Setting: EXE_RTTI
 // AIProcess::ProcessLevel, AIProcess::GetCharacterController: CRASHLOGGER_PDB(59818@2026.10.24); the PDB name of the accessor carries an address suffix, dropped here
-// bhkCharacterController::lodDistance: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); IsDead is virtual slot 0x99
-// Character::Function6a5f80, kHighProcess, Setting::floatValue, g_landingSpeed20b6a40, g_hardLandingSpeed20b6a28, g_unitsPerCell18215d4, g_farLodFraction191c7b0, Slot*, unk*: GUESS(low)
+// bhkCharacterController::lodDistance: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// Character::Function6a5f80, kHighProcess, Setting::floatValue, g_landingSpeed20b6a40, g_hardLandingSpeed20b6a28, g_unitsPerCell18215d4, g_farLodFraction191c7b0, unk*: GUESS(low)
 // AIProcess: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); defined here under the name used in skyrim_shared/actors/Actor_6d32c0.h
 // TESObjectREFR::IsDead: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through skyrim_shared/refs/TESObjectREFR_2e6f30.h
 // Actor::currentProcess: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through skyrim_shared/actors/Actor_6d32c0.h
 // Actor: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) EXE_RTTI; through skyrim_shared/actors/Actor_6d32c0.h
 #pragma once
 
-#include "Actor_6d32c0.h"
+#include "Character_674d70.h"
 
 #include <cstdint>
 
@@ -57,10 +57,4 @@ public:
     std::uint8_t unk00[0x137];
     // 137
     std::uint8_t ProcessLevel;
-};
-
-class Character : public Actor
-{
-public:
-    std::uint32_t Function6a5f80(float speed);
 };

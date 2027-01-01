@@ -1,0 +1,26 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/e867bb2dbb9e5263272b3bc761ce9f95a3979baff548173803f1cd8e335532f4.json",
+  "versions": [
+    {
+      "sha256": "e867bb2dbb9e5263272b3bc761ce9f95a3979baff548173803f1cd8e335532f4",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "__std_terminate",
+        "?ReadButtonLabels@@YA_NPEBUSCRIPT_PARAMETER@@PEBDPEAVTESObjectREFR@@2PEAVScript@@PEAVScriptLocals@@AEANAEAIPEAVBSString@@@Z",
+        "?g_className_183dd78@@3QBDB",
+        "?ParseParameters@Script@@SA_NPEBUSCRIPT_PARAMETER@@PEBDAEAIPEAVTESObjectREFR@@3PEAV1@PEAVScriptLocals@@ZZ",
+        "?g_memoryManagerState@@3IA",
+        "?g_memoryManager@@3VMemoryManager@@A",
+        "?SetUpOnce@MemoryManager@@QEAAXPEAI@Z",
+        "?Allocate@MemoryManager@@QEAAPEAX_KH_N@Z",
+        "?Function10c1d0@@YAHPEAX_KPEBX1@Z",
+        "?Function10c240@@YAXPEAX_KPEBX1@Z",
+        "?Deallocate@MemoryManager@@QEAAXPEAX_N@Z",
+        "?g_okText20abc78@@3PEBDEB",
+        "??$CopyText@$1?EndAt@BSString@@QEAAXI@Z@BSString@@AEAA_NPEBDI@Z"
+      ]
+    }
+  ]
+}
