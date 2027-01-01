@@ -23,13 +23,16 @@ bool Obje9b180::Functione9b180(int a_start)
             return true;
         }
         current = Across(other);
-        if (current == a_start || current < 0)
+        if (current == a_start || current < 0) {
             break;
-        stop = path.At(index++);
+        }
+        stop = path.At(index);
+        ++index;
     }
     path.Reverse();
-    if (current == a_start)
+    if (current == a_start) {
         return true;
+    }
     current = Across(a_start);
     while (current >= 0) {
         path.Append(current);
@@ -39,7 +42,8 @@ bool Obje9b180::Functione9b180(int a_start)
             path.unk00 = 0;
             return true;
         }
-        stop = path.At(index++);
+        stop = path.At(index);
+        ++index;
         current = Across(other);
     }
     return false;

@@ -15,8 +15,9 @@ struct Obje9b180 : Tessellator_e9b050
         void Append(int a_value)
         {
             std::size_t page = unk00 >> 6;
-            if (page >= pageCount)
+            if (page >= pageCount) {
                 Functione9aae0(page);
+            }
             static_cast<int*>(pages[page])[unk00 & 63] = a_value;
             ++unk00;
         }
@@ -31,8 +32,10 @@ struct Obje9b180 : Tessellator_e9b050
             std::ptrdiff_t first = 0;
             std::ptrdiff_t last = unk00 - 1;
             while (first < last) {
-                int& right = At(last--);
-                int& left = At(first++);
+                int& right = At(last);
+                --last;
+                int& left = At(first);
+                ++first;
                 int temp = left;
                 left = right;
                 right = temp;

@@ -14,19 +14,24 @@ bool Obje78a20::Functione78a20(const GPointF& point, bool precise, HitCharacter*
     TransformRef ref{};
     if (character && (character->flags & 1)) {
         ref.value = character->GetTransform(1.0f);
-        if (ref.value)
+        if (ref.value) {
             ref.value->Update();
+        }
     }
     HitBounds box;
     box = shape.bounds;
-    if (!(shape.flags & 0x10))
+    if (!(shape.flags & 0x10)) {
         shape.GetBounds(&box);
-    if (ref.value)
+    }
+    if (ref.value) {
         box = ref.value->Transform(box);
-    if (!box.Contains(point))
+    }
+    if (!box.Contains(point)) {
         return false;
-    if (!precise)
+    }
+    if (!precise) {
         return true;
+    }
 
     auto buffer = GPtr<HitPathBuffer>::Adopt(new HitPathBuffer);
     // The caller assumes allocation succeeds and uses the path unconditionally.
@@ -35,16 +40,19 @@ bool Obje78a20::Functione78a20(const GPointF& point, bool precise, HitCharacter*
     for (unsigned i = 0; i < count; ++i) {
         auto& group = groups[i];
         if (group.boundary) {
-            if (ref.value)
+            if (ref.value) {
                 path.Apply(ref.value);
-            if (path.Hit(point.x, point.y, false))
+            }
+            if (path.Hit(point.x, point.y, false)) {
                 return true;
+            }
             path.Reset();
         } else {
             Functione784b0(&group, &path);
         }
     }
-    if (ref.value)
+    if (ref.value) {
         path.Apply(ref.value);
+    }
     return path.Hit(point.x, point.y, false);
 }

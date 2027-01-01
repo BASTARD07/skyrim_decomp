@@ -11,7 +11,7 @@
 
 ## What differed
 
-The compiler added the name offset before testing version 11. The image computes it separately in the two branches. One indexed load swapped operands.
+The compiler added the name offset before testing version 11. The image computes it separately in the two branches.
 
 ## Spellings tried that did not help
 
