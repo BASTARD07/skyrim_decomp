@@ -6,7 +6,7 @@
 // CI hash: 0x9a6510 ?Function9a6510@@YAXAEBVFxDelegateArgs@@@Z
 #include "FreeFunction_9a6510.h"
 
-// Sets the member "disabled" of the six menu entries that the movie passes; the seventh argument is a flag of the movie.
+// Sets the member "disabled" of the six values that the movie passes, by the guess in the header its menu entries; the seventh argument is a flag of the movie.
 void Function9a6510(const FxDelegateArgs& a_params)
 {
     GFxValue   firstEntry(a_params[0]);

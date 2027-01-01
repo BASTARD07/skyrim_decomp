@@ -24,7 +24,7 @@ inline int Max(int first, int second)
 }
 
 // Fills the target with the source, scaled about its centre without changing its proportions.
-// Every target pixel takes the nearest source pixel; parts of the source that do not fit are cut off.
+// Every target pixel takes one source pixel, whose position is cut to whole numbers; parts of the source that do not fit are cut off.
 void ScaleToCover59fc90(Picture59fc90* target, const Picture59fc90* source)
 {
     const float targetCentreX = target->width * 0.5f;

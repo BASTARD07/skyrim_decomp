@@ -9,8 +9,8 @@
 // CI hash: 0xce2a40 ?Functionce2a40@@YAXXZ
 #include "FreeFunction_ce2a40.h"
 
-// Tries the operations of a small array on a few numbers; the comments give the elements after each step. Nothing is
-// done with the result.
+// Tries the operations of a small array on a few numbers; the comments give the elements after the steps before them.
+// NOTE: original never checks the elements; a self-test whose outcome nobody reads.
 void Functionce2a40()
 {
     BSTSmallArray<float, 3> numbers;

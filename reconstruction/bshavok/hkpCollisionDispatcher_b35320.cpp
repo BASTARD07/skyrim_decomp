@@ -9,7 +9,7 @@
 
 #include <cmath>
 
-// Computes the limits of every collision quality and says which quality each pair of motion qualities gets.
+// Computes the limits of every collision quality except kQualityNone and says which quality each pair of motion qualities gets.
 void hkpCollisionDispatcher::InitCollisionQualityInfo(const QualitySettings& a_settings)
 {
     expectedMinPsiDeltaTime = a_settings.minDeltaTime;
@@ -141,13 +141,22 @@ void hkpCollisionDispatcher::InitCollisionQualityInfo(const QualitySettings& a_s
             collisionQualityTable[i][j] = kQualityPsi;
         }
     }
-    SetQualities(0, 0, 0, 1, 2, 4, 5, 4, 6, 3);
-    SetQualities(1, 0, 0, 1, 1, 3, 3, 3, 3, 3);
-    SetQualities(9, 3, 3, 1, 1, 3, 3, 3, 3, 3);
-    SetQualities(2, 1, 1, 1, 1, 1, 1, 3, 1, 1);
-    SetQualities(3, 2, 1, 1, 1, 1, 1, 3, 1, 1);
-    SetQualities(4, 4, 3, 1, 1, 1, 3, 3, 3, 3);
-    SetQualities(5, 5, 3, 1, 1, 3, 3, 3, 3, 3);
-    SetQualities(6, 4, 3, 3, 3, 3, 3, 3, 3, 3);
-    SetQualities(8, 6, 3, 1, 1, 3, 3, 3, 3, 3);
+    SetQualities(0, kQualityNone, kQualityNone, kQualityPsi, kQualityToi,
+        kQualityToiHighest, kQualityCharacter, kQualityToiHighest, kQualityContactOnly, kQualityToiHigher);
+    SetQualities(1, kQualityNone, kQualityNone, kQualityPsi, kQualityPsi,
+        kQualityToiHigher, kQualityToiHigher, kQualityToiHigher, kQualityToiHigher, kQualityToiHigher);
+    SetQualities(9, kQualityToiHigher, kQualityToiHigher, kQualityPsi, kQualityPsi,
+        kQualityToiHigher, kQualityToiHigher, kQualityToiHigher, kQualityToiHigher, kQualityToiHigher);
+    SetQualities(2, kQualityPsi, kQualityPsi, kQualityPsi, kQualityPsi,
+        kQualityPsi, kQualityPsi, kQualityToiHigher, kQualityPsi, kQualityPsi);
+    SetQualities(3, kQualityToi, kQualityPsi, kQualityPsi, kQualityPsi,
+        kQualityPsi, kQualityPsi, kQualityToiHigher, kQualityPsi, kQualityPsi);
+    SetQualities(4, kQualityToiHighest, kQualityToiHigher, kQualityPsi, kQualityPsi,
+        kQualityPsi, kQualityToiHigher, kQualityToiHigher, kQualityToiHigher, kQualityToiHigher);
+    SetQualities(5, kQualityCharacter, kQualityToiHigher, kQualityPsi, kQualityPsi,
+        kQualityToiHigher, kQualityToiHigher, kQualityToiHigher, kQualityToiHigher, kQualityToiHigher);
+    SetQualities(6, kQualityToiHighest, kQualityToiHigher, kQualityToiHigher, kQualityToiHigher,
+        kQualityToiHigher, kQualityToiHigher, kQualityToiHigher, kQualityToiHigher, kQualityToiHigher);
+    SetQualities(8, kQualityContactOnly, kQualityToiHigher, kQualityPsi, kQualityPsi,
+        kQualityToiHigher, kQualityToiHigher, kQualityToiHigher, kQualityToiHigher, kQualityToiHigher);
 }

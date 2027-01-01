@@ -69,5 +69,5 @@ inline void SetBoolean(GFxValue& a_target, bool a_boolean)
     a_target.boolean = a_boolean;
 }
 
-// Tells the movie which of the save and load entries of the system page cannot be used now.
+// Sets the member "disabled" of six values that the movie passes. guess: the save and load entries of the system page.
 void Function9a6510(const FxDelegateArgs& a_params);  // 0x9a6510

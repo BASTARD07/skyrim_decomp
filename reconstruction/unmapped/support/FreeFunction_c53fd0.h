@@ -64,5 +64,6 @@ inline void PlaceEntry(SortEntryc53fd0** a_places, std::uint8_t a_digit, const S
     place++;
 }
 
-// Sorts entries by rising key. The work is done in groups of four, so both arrays need room for a multiple of four entries.
+// Sorts entries by rising key. The work is done in groups of four: a count that is not a multiple of four is rounded up, and
+// the entries beyond it are sorted in with the rest, so both arrays need room for them.
 void RadixSortc53fd0(SortEntryc53fd0* a_entries, std::int32_t a_count, SortEntryc53fd0* a_buffer);  // 0xc53fd0

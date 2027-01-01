@@ -14,5 +14,5 @@ inline std::uint8_t& Channel(const Picture59fc90* a_picture, int a_pixel, int a_
     return a_picture->pixels[a_pixel + a_channel];
 }
 
-// Copies the source into the middle of the target and darkens the target beside it.
+// Copies the source to the top of the target, centred from left to right, and darkens the target on both sides of it.
 void PasteCentred5a0680(Picture59fc90* target, const Picture59fc90* source);  // 0x5a0680
