@@ -1,9 +1,9 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Source exposure: mixed (community headers, CrashLogger PDB names and layouts and 2013 map names through InventoryEntryData_22a570.h; sibling names as in saveload/BGSSaveFormBuffer_6397e0.h; the pinned image listing).
 // Code origin: written for this project from the pinned image listing over the shared headers.
-// InventoryChanges, entryList, BGSSaveFormBuffer, form: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// InventoryChanges, entryList, BGSSaveFormBuffer, form: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // Sibling source: fo4-private@1b765c70 src/Game/SaveGame/Buffers/BGSSaveFormBuffer.cpp:55
-// BGSChangeFlags, SaveFormHeader: GUESS(low); the names are the ones the sibling body uses, as in skyrim_shared/saveload/BGSSaveFormBuffer_6397e0.h
+// BGSChangeFlags, SaveFormHeader: SIBLING(fo4-private@1b765c70, author-permission) STANDIN; the names the sibling body uses, as in skyrim_shared/saveload/BGSSaveFormBuffer_6397e0.h
 // EntryNode_23ea40, item, next, header, formID, flags, changeFlags, formInfo, version, kChangeFlag400, Function23ea40: GUESS(low)
 // BGSSaveFormBuffer_6397e0.h is not included: its class of this name has no save-buffer base and no form member
 #pragma once

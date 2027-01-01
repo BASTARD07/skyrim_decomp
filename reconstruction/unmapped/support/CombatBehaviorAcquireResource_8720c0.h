@@ -1,16 +1,17 @@
-// Source exposure: mixed (the executable's run-time type information; CrashLogger PDB names; sibling decompilation names; the pinned image listing).
-// Code origin: original reconstruction from the pinned image listing; the layouts follow reconstruction/skyrim/ai/combat/CombatBehaviorAcquireResource_871f40.h and CombatBehaviorThread.h
+// Source exposure: mixed (the executable's run-time type information; CrashLogger PDB names; sibling decompilation names and code; the pinned image listing).
+// Code origin: original reconstruction from the pinned image listing; the layout of the class follows reconstruction/skyrim/ai/combat/CombatBehaviorAcquireResource_871f40.h, the thread's fields are those of the CrashLogger PDB; SetOwner is adapted, see Sibling source
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
+// Sibling source: fo4-private@1b765c70 src/Game/AI/Combat/CombatBehaviorResource.cpp:161
 // CombatBehaviorAcquireResource: CRASHLOGGER_PDB(59818@2026.10.24) STANDIN; declared again because the merged headers do not declare this function
-// CombatBehaviorAcquireResource::Update, resource, priority, flags, request, thread, Flag, kFailWhenLost, kActive, Status, kFailed, kDone: GUESS(low)
+// CombatBehaviorAcquireResource::Update, resource, count, CombatBehaviorAcquireResource::flags, request, thread, Flag, kFailWhenAborted, kActive: GUESS(low)
 // CombatBehaviorAccessors, CombatBehaviorAccessors::Fail: CRASHLOGGER_PDB(59818@2026.10.24) STANDIN; the function uses no object, as in reconstruction/skyrim/ai/combat/CombatBehaviorContextMagic.h
 // CombatBehavior, CombatBehavior::CreateChildThread: CRASHLOGGER_PDB(59818@2026.10.24) STANDIN; as in reconstruction/unmapped/support/CombatBehavior_86d770.h
 // a_child, a_register: GUESS(low)
 // CombatBehaviorResource: STANDIN EXE_RTTI; only what the compared code uses
-// CombatBehaviorResource::ReleaseOwner, CombatBehaviorResource::unk00, CombatBehaviorResource::owner, a_thread, left: GUESS(low)
-// CombatBehaviorResource::SetOwner: SIBLING(fo4-private@1b765c70, author-permission); as in reconstruction/unmapped/leaves/CombatBehaviorResource_871a70.h
-// CombatBehaviorThread, CombatBehaviorThread::Ascend, CombatBehaviorThread::CheckParent: CRASHLOGGER_PDB(59818@2026.10.24) STANDIN; declared again because the merged CombatBehaviorThread.h has no CheckParent
-// CombatBehaviorThread::~CombatBehaviorThread, SetFailed, unk000, status, unk14C, unk154, g_currentThread_tls_0x6a0: GUESS(low)
+// CombatBehaviorResource::ReleaseOwner, CombatBehaviorResource::unk00, a_thread, left: GUESS(low)
+// CombatBehaviorResource::SetOwner, CombatBehaviorResource::owner: SIBLING(fo4-private@1b765c70, author-permission); owner is pOwner there; as in reconstruction/unmapped/leaves/CombatBehaviorResource_871a70.h
+// CombatBehaviorThread, SetFailed, FailState, kFailed, kAborted, failState, state, CombatBehaviorThread::flags, CombatBehaviorThread::Ascend, CombatBehaviorThread::CheckParent: CRASHLOGGER_PDB(59818@2026.10.24) STANDIN; declared again because the merged CombatBehaviorThread.h has no CheckParent
+// CombatBehaviorThread::~CombatBehaviorThread, unk000, unk154, g_currentThread_tls_0x6a0: GUESS(low)
 #pragma once
 
 #include <cstddef>
@@ -20,10 +21,10 @@
 class CombatBehaviorThread
 {
 public:
-    enum Status : std::int32_t
+    enum FailState : std::int32_t
     {
         kFailed = 1,
-        kDone = 2
+        kAborted = 2
     };
 
     ~CombatBehaviorThread();  // callee at 0x872c20
@@ -33,12 +34,12 @@ public:
     bool CheckParent(const CombatBehaviorThread* a_parent) const;  // callee at 0x8730a0
 
     std::uint8_t  unk000[0x148];  // 000
-    std::int32_t  status;         // 148
-    std::int32_t  unk14C;         // 14C
+    std::int32_t  failState;      // 148
+    std::int32_t  state;          // 14C
     std::uint32_t flags;          // 150
     std::uint8_t  unk154[0x44];   // 154
 };
-static_assert(offsetof(CombatBehaviorThread, status) == 0x148, "CombatBehaviorThread::status offset");
+static_assert(offsetof(CombatBehaviorThread, failState) == 0x148, "CombatBehaviorThread::failState offset");
 static_assert(offsetof(CombatBehaviorThread, flags) == 0x150, "CombatBehaviorThread::flags offset");
 static_assert(sizeof(CombatBehaviorThread) == 0x198, "CombatBehaviorThread size");
 
@@ -82,14 +83,14 @@ class CombatBehaviorAcquireResource : public CombatBehavior
 public:
     enum Flag : std::uint32_t
     {
-        kFailWhenLost = 0x5,  // either of two bits
+        kFailWhenAborted = 0x5,  // either of two bits
         kActive = 0x80000000
     };
 
     void Update();  // compared: 0x8720c0
 
     CombatBehaviorResource* resource;  // 00
-    std::uint32_t           priority;  // 08
+    std::uint32_t           count;     // 08
     std::uint32_t           flags;     // 0C
     CombatBehaviorThread*   request;   // 10
 };

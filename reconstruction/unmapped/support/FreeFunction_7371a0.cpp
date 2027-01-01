@@ -5,7 +5,7 @@
 // Adapted bodies: none
 #include "FreeFunction_7371a0.h"
 
-// Records the name of every loaded footstep; the recording function could end the walk early.
+// Records the name of every loaded footstep; the walk would end early if the recording function asked for it, which it never does.
 void Function7371a0(Obj737040*)
 {
     AutoMemContext context(kFootstepContext);

@@ -5,6 +5,7 @@
 // TESForm, BGSSoundDescriptorForm, BGSSoundCategory, BSISoundDescriptor, BSISoundCategory: EXE_RTTI
 // BSSoundHandle, BSSoundHandle::IsValid, BSSoundHandle::Stop, BSSoundHandle::Play, BSSoundHandle::soundID, BSSoundHandle::assumeSuccess, BSSoundHandle::state: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // BSAudioManager, BSAudioManager::GetSingleton, BSAudioManager::BuildSoundDataFromDescriptor, TESDataHandler, formArrays, BGSSoundCategory::flags: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// TESFullName, fullName: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN
 // SoundCategoryHandle, SoundCategoryHandle::FadeOut, SoundCategoryHandle::FadeIn: GUESS(low); the merged Unlockcd48e0.h, FreeFunction_cd49d0.h and FreeFunction_cd4a20.h have the functions under their addresses
 // SetReverb, ResetReverb: GUESS(low); the merged Obj5e9970.h and FreeFunction_5e99c0.h have the functions under their addresses
 // GetDefaultObject, kUnderwaterSound, kUnderwaterReverb, kBuildFlags, kWaterContext, kCategoryFadeTime, kMutedUnderwater, kSoundCategoryFormType, kFormTypeCount: GUESS(low)
