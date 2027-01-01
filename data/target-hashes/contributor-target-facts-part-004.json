@@ -3041,12 +3041,6 @@
     "size": 536
    }
   },
-  "0x1101cc0": {
-   "crashlogger": {
-    "label": "CRASHLOGGER_PDB(59818@2026.10.24)",
-    "size": 745
-   }
-  },
   "0x1101fb0": {
    "crashlogger": {
     "label": "CRASHLOGGER_PDB(59818@2026.10.24)",
@@ -6684,16 +6678,22 @@
     "size": 155
    }
   },
-  "0xeac71e": {
+  "0x1220410": {
    "crashlogger": {
     "label": "CRASHLOGGER_PDB(59818@2026.10.24)",
-    "name": "thunk_WS2_32.DLL::bind"
+    "size": 162
    }
   },
-  "0xeac724": {
+  "0x12209b0": {
    "crashlogger": {
     "label": "CRASHLOGGER_PDB(59818@2026.10.24)",
-    "name": "thunk_WS2_32.DLL::closesocket"
+    "size": 155
+   }
+  },
+  "0x1220c10": {
+   "crashlogger": {
+    "label": "CRASHLOGGER_PDB(59818@2026.10.24)",
+    "size": 162
    }
   },
   "0xeac72a": {

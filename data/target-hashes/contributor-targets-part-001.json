@@ -1,13 +1,6 @@
 {
   "functions": [
     {
-      "rva": 8798832,
-      "size": 536,
-      "extent_source": "local-function-table",
-      "class": "CombatThreat",
-      "window": true
-    },
-    {
       "rva": 8799568,
       "size": 155,
       "extent_source": "local-function-table",
@@ -18239,6 +18232,12 @@
     {
       "rva": 14927664,
       "size": 853,
+      "extent_source": "local-function-table",
+      "window": true
+    },
+    {
+      "rva": 14929088,
+      "size": 352,
       "extent_source": "local-function-table",
       "window": true
     }

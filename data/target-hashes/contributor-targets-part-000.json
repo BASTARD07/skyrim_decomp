@@ -14459,13 +14459,6 @@
       "window": true
     },
     {
-      "rva": 6787888,
-      "size": 292,
-      "extent_source": "local-function-table",
-      "class": "PlayerCharacter",
-      "window": true
-    },
-    {
       "rva": 6790480,
       "size": 2694,
       "extent_source": "local-function-table",
@@ -18972,6 +18965,13 @@
       "rva": 8796864,
       "size": 1147,
       "extent_source": "local-function-table",
+      "window": true
+    },
+    {
+      "rva": 8798832,
+      "size": 536,
+      "extent_source": "local-function-table",
+      "class": "CombatThreat",
       "window": true
     }
   ]
