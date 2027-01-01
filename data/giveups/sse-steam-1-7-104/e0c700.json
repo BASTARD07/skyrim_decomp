@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0xe0c700",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "Used the stream reader, a bump allocator, a binding list and a queued action. Kept the symbol id and count as unsigned short."
+      ],
+      "still_differs": "The entry and most calls now agree. The two saved values for the count and symbol id use different registers. The list shrink path is longer.",
+      "suspected_cause": "A common array destructor helper may walk backwards from the last element. The exact lifetime of the short id before the lookup is unclear.",
+      "best_similarity": 73.04,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

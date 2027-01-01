@@ -1,0 +1,44 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/17f6305f0b522269f5b21d85aa34e00281dcd346dddb7aaa185e61ca0c8a0df8.json",
+  "versions": [
+    {
+      "sha256": "17f6305f0b522269f5b21d85aa34e00281dcd346dddb7aaa185e61ca0c8a0df8",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "?WriteBody@CreateContentRequest134f820@@QEAAXAEBUContentParams134f820@@@Z",
+        "?BeginObject@WebRequestResult@@QEAAXXZ",
+        "?g_name18eecdc@@3QBDB",
+        "?Add@WebRequestResult@@QEAAXPEBD0@Z",
+        "?g_name18f48f0@@3QBDB",
+        "?g_name1aed590@@3QBDB",
+        "?g_name1af2cf8@@3QBDB",
+        "?g_notePlatforms136fd30@@3QBDB",
+        "?BeginArray@WebRequestResult@@QEAAXPEBD@Z",
+        "?GetPlatformName@@YAPEBD_K@Z",
+        "?AddElement@WebRequestResult@@QEAAXPEBD@Z",
+        "?EndArray@WebRequestResult@@QEAAXXZ",
+        "?g_name1aed608@@3QBDB",
+        "?g_name1af2ce8@@3QBDB",
+        "?AddRaw@WebRequestResult@@QEAAXPEBD0@Z",
+        "?GetLanguageName@@YAPEBDH@Z",
+        "?g_name1af31c0@@3QBDB",
+        "??0?$vector@IV?$HookAllocator1281c90@I@@@std@@QEAA@AEBV01@@Z",
+        "??4?$vector@IV?$HookAllocator1281c90@I@@@std@@QEAAAEAV01@AEBV01@@Z",
+        "memcpy",
+        "?g_name1af31d0@@3QBDB",
+        "?end@?$ContentList134f820@I$0BC@@@QEBAPEBIXZ",
+        "??1?$ContentList134f820@I$0BC@@@QEAA@XZ",
+        "?g_name1ae0c78@@3QBDB",
+        "?end@CategoryList136d180@@QEBAPEBU?$FixedText136d180@$0FA@@@XZ",
+        "?g_name1af31e8@@3QBDB",
+        "?end@?$ContentList134f820@V?$FixedString@$0IA@@@$03@@QEBAPEBV?$FixedString@$0IA@@@XZ",
+        "?g_name1af31f8@@3QBDB",
+        "?end@?$ContentList134f820@V?$FixedString@$0CI@@@$03@@QEBAPEBV?$FixedString@$0CI@@@XZ",
+        "?EndObject@WebRequestResult@@QEAAXXZ",
+        "??1?$vector@IV?$HookAllocator1281c90@I@@@std@@QEAA@XZ"
+      ]
+    }
+  ]
+}

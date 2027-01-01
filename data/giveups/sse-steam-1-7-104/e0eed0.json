@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0xe0eed0",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "Copied the image into a padded byte array. Averaged a three by three neighborhood below the alpha cutoff and used reciprocals otherwise."
+      ],
+      "still_differs": "Scaling each channel contribution separately brought the size closer. The allocation and the lifetimes of the two row pointers still differ.",
+      "suspected_cause": "How the scratch buffer owns its size and how the pixel pointers advance appear to affect both loops.",
+      "best_similarity": 21.96,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

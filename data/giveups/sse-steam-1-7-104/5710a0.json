@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x5710a0",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "Tried shared script values, shared pointer choices, a callback passed by value and by reference, and named status values."
+      ],
+      "still_differs": "The status and index values occupy different frame slots and the callback lifetime changes the release sequence.",
+      "suspected_cause": "The exact types and declaration order of the callback and temporary script values influence local slot allocation.",
+      "best_similarity": 68.88,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

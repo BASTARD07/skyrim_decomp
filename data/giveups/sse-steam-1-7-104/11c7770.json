@@ -33,6 +33,22 @@
       "best_code": {
         "kind": "none"
       }
+    },
+    {
+      "category": "register-schedule",
+      "tried": [
+        "merged SetSize of the shared array header on a scratch array of a 0x38 element, with and without an explicit instantiation of the construction helper"
+      ],
+      "still_differs": "the original keeps the success flag in a volatile register across the call of the construction helper and returns early when the size is unchanged",
+      "suspected_cause": "the helper looks like it was compiled in the same unit as a non-shared definition; an out-of-line specialization only to force that would be a steering form",
+      "best_similarity": 69.6,
+      "similarity_basis": "share of equal instructions in a local variant checker",
+      "model": "claude-sonnet-5-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
     }
   ]
 }

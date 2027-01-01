@@ -1,0 +1,122 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "?CreateInputLayout1011750@@YAPEAUID3D11InputLayout@@_K@Z": {
+      "rva": 16848720,
+      "size": 1292
+    },
+    "?g_positionSemantic@@3QBDB": {
+      "rva": 27739120,
+      "size": null
+    },
+    "?g_texCoordSemantic@@3QBDB": {
+      "rva": 27739144,
+      "size": null
+    },
+    "?g_normalSemantic@@3QBDB": {
+      "rva": 27739132,
+      "size": null
+    },
+    "?g_binormalSemantic@@3QBDB": {
+      "rva": 27739224,
+      "size": null
+    },
+    "?g_colorSemantic@@3QBDB": {
+      "rva": 27521652,
+      "size": null
+    },
+    "?g_blendWeightSemantic@@3QBDB": {
+      "rva": 27739240,
+      "size": null
+    },
+    "?g_blendIndicesSemantic@@3QBDB": {
+      "rva": 27739256,
+      "size": null
+    },
+    "?g_currentVertexShader@@3PEAUVertexShader@BSGraphics@@EA": {
+      "rva": 34406216,
+      "size": null
+    },
+    "?g_device@BSGraphics@@3PEAUID3D11Device@@EA": {
+      "rva": 53674384,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "?CreateInputLayout1011750@@YAPEAUID3D11InputLayout@@_K@Z",
+        "rva": "0x1011750",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_positionSemantic@@3QBDB",
+        "rva": "0x1a743f0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_texCoordSemantic@@3QBDB",
+        "rva": "0x1a74408",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_normalSemantic@@3QBDB",
+        "rva": "0x1a743fc",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_binormalSemantic@@3QBDB",
+        "rva": "0x1a74458",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_colorSemantic@@3QBDB",
+        "rva": "0x1a3f274",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_blendWeightSemantic@@3QBDB",
+        "rva": "0x1a74468",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_blendIndicesSemantic@@3QBDB",
+        "rva": "0x1a74478",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_currentVertexShader@@3PEAUVertexShader@BSGraphics@@EA",
+        "rva": "0x20cff48",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_device@BSGraphics@@3PEAUID3D11Device@@EA",
+        "rva": "0x3330190",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

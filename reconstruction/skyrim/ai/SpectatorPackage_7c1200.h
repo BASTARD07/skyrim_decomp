@@ -4,7 +4,7 @@
 // Adapted bodies: SpectatorThreatInfo::GetTarget from momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140f50000_9_f4.cpp (CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140f50000_9_f4.cpp:510 SpectatorThreatInfo::GetTarget
 // SpectatorPackage: CRASHLOGGER_PDB(59818@2026.10.24) EXE_RTTI STANDIN; declared again because the merged SpectatorPackage_7c08a0.h, SpectatorPackage_7c1f40.h and SpectatorPackage_7c2210.h bring a TESPackage, NiPoint3, NiPointer or handle class that differs from the one of skyrim/ai/Actor.h
-// SpectatorThreatInfo, MakeCombatComment, GetTarget: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
+// SpectatorThreatInfo, MakeCombatComment, GetTarget, ComputeCenterPoint: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // lastPathRequestTime, timer, conversationTimer, eventRadius, completed, eventCenter, threatInfoList, debugGeometry: GUESS(low); the names of the merged SpectatorPackage_7c08a0.h
 // source, target, unk08, unk48: GUESS(low); Fallout 4 has hSource and hTarget
 // DIALOGUE_TYPE, kMiscellaneous: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); only the value used here
@@ -72,6 +72,7 @@ class SpectatorPackage : public TESPackage
 public:
     void MakeCombatComment(Actor* a_actor, bool a_flag);  // compared: 0x7c1200
     BSPathingAvoidNodeArray* CreateAvoidNodeArray() const;  // compared: 0x7c1aa0
+    void ComputeCenterPoint();  // compared: 0x7c23f0
 
     std::uint32_t                                        unk48[38];            // 48, the rest of TESPackage
     std::uint32_t                                        lastPathRequestTime;  // E0

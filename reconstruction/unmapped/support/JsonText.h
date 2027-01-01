@@ -194,7 +194,8 @@ inline FixedBuffer13a06d0* GetBuffer(JsonErrorText* a_message)
 }
 
 // Records and logs that there is nothing at a_path. a_name is the name of the function that looked.
-inline void ReportMissing(JsonErrorState* a_state, JsonErrorText* a_message, const char* a_name, const char* a_path)
+// __forceinline: guess; a macro in the original, since a function that looks for several paths repeats these calls.
+__forceinline void ReportMissing(JsonErrorState* a_state, JsonErrorText* a_message, const char* a_name, const char* a_path)
 {
     GetBuffer(a_message)->Format(Text_1b01760, a_name, a_path);
     a_state->code = kMissingError;

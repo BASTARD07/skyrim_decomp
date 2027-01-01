@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x88e140",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "Tried shared combat actor locks, path goal constructors, automatic controller ownership and a saved avoidance margin."
+      ],
+      "still_differs": "Controller and target handling are close but search temporaries have different frame offsets and goal initialization uses a different load order.",
+      "suspected_cause": "The exact path policy types and construction order affect temporary storage and how the avoidance margin stays live.",
+      "best_similarity": 63.67,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

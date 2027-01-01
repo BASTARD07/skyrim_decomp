@@ -33,6 +33,25 @@
       "best_code": {
         "kind": "none"
       }
+    },
+    {
+      "category": "other",
+      "tried": [
+        "walk template of the 4294b0 family with a terrain chunk database and the model printer of fc9ec0",
+        "release push declared noexcept",
+        "raw and counted data pointer",
+        "several ways to read the object out of the chunk"
+      ],
+      "still_differs": "only the null test on the held entry in the handle destructor, which the original keeps and the draft drops",
+      "suspected_cause": "unknown; the same template keeps the test in the fc9ec0 unit, where the printer copies the data pointer directly from the entry",
+      "best_similarity": 91.8,
+      "similarity_basis": "share of equal instructions in a local variant checker",
+      "model": "claude-sonnet-5-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
     }
   ]
 }

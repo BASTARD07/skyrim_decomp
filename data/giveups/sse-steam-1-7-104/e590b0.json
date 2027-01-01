@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0xe590b0",
+  "records": [
+    {
+      "category": "control-flow",
+      "tried": [
+        "Combined the scalar counters, merged profiles by id and events by name, and appended unique identifiers with the shared array growth policy."
+      ],
+      "still_differs": "The target appears to take the event to append from the destination list. This version copies the incoming event. The outer loop also saves a different index.",
+      "suspected_cause": "The list roles during growth are unclear. Reading the destination at the incoming index would require an extra invariant about both lists.",
+      "best_similarity": 56.64,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

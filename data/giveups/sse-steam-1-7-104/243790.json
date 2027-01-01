@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x243790",
+  "records": [
+    {
+      "category": "control-flow",
+      "tried": [
+        "Tried a shared delay helper, explicit frame rate, checked copy and separate weight clamps with fast floating point."
+      ],
+      "still_differs": "The comparison passes, but the normal time range already puts the scale at or above the clamp limit. No convincing use of the scaled copy was found.",
+      "suspected_cause": "The scale may normally come from a general sampling helper. Look for another caller that exercises the fade before accepting the branch.",
+      "best_similarity": 100.0,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

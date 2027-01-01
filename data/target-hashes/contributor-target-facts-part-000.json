@@ -2213,12 +2213,6 @@
     "size": 176
    }
   },
-  "0x1dfa30": {
-   "crashlogger": {
-    "label": "CRASHLOGGER_PDB(59818@2026.10.24)",
-    "size": 487
-   }
-  },
   "0x1e1160": {
    "crashlogger": {
     "class": "TESContainer",
@@ -3054,22 +3048,6 @@
    "crashlogger": {
     "label": "CRASHLOGGER_PDB(59818@2026.10.24)",
     "size": 246
-   }
-  },
-  "0x225d30": {
-   "crashlogger": {
-    "label": "CRASHLOGGER_PDB(59818@2026.10.24)",
-    "size": 219
-   }
-  },
-  "0x225e20": {
-   "crashlogger": {
-    "class": "InventoryChanges",
-    "convention": "thiscall",
-    "label": "CRASHLOGGER_PDB(59818@2026.10.24)",
-    "name": "InventoryChanges::GetItemCount",
-    "prototype": "short (InventoryChanges*, TESBoundObject*)",
-    "size": 80
    }
   },
   "0x2279f0": {
@@ -9619,6 +9597,26 @@
    "crashlogger": {
     "label": "CRASHLOGGER_PDB(59818@2026.10.24)",
     "size": 827
+   }
+  },
+  "0x4b5300": {
+   "crashlogger": {
+    "label": "CRASHLOGGER_PDB(59818@2026.10.24)",
+    "size": 157
+   }
+  },
+  "0x4b5de0": {
+   "crashlogger": {
+    "label": "CRASHLOGGER_PDB(59818@2026.10.24)",
+    "size": 327
+   }
+  },
+  "0x4b6b90": {
+   "crashlogger": {
+    "class": "BSTerrainEffect",
+    "label": "CRASHLOGGER_PDB(59818@2026.10.24)",
+    "name": "BSTerrainEffect::AlignInstanceToLandNormal",
+    "size": 806
    }
   },
   "0x4b70": {
