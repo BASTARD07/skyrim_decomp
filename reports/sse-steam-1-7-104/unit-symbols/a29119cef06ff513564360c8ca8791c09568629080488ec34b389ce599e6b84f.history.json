@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/a29119cef06ff513564360c8ca8791c09568629080488ec34b389ce599e6b84f.json",
+  "versions": [
+    {
+      "sha256": "a29119cef06ff513564360c8ca8791c09568629080488ec34b389ce599e6b84f",
+      "base": null,
+      "added": [
+        "?CreateInputLayout1011750@@YAPEAUID3D11InputLayout@@_K@Z",
+        "?g_positionSemantic@@3QBDB",
+        "?g_texCoordSemantic@@3QBDB",
+        "?g_normalSemantic@@3QBDB",
+        "?g_binormalSemantic@@3QBDB",
+        "?g_colorSemantic@@3QBDB",
+        "?g_blendWeightSemantic@@3QBDB",
+        "?g_blendIndicesSemantic@@3QBDB",
+        "?g_currentVertexShader@@3PEAUVertexShader@BSGraphics@@EA",
+        "?g_device@BSGraphics@@3PEAUID3D11Device@@EA"
+      ]
+    }
+  ]
+}

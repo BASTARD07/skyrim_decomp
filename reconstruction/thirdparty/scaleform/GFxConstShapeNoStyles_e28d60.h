@@ -3,7 +3,7 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // GFxConstShapeNoStyles, GFxConstShapeNoStyles::HitTest, GFxConstShapeNoStyles::Unk_04, GFxConstShapeNoStyles::Unk_05, GFxConstShapeNoStyles::Unk_06, GFxConstShapeNoStyles::Unk_07, GFxConstShapeNoStyles::Unk_08, GFxConstShapeNoStyles::Unk_0F, GFxConstShapeNoStyles::Unk_10, GFxConstShapeNoStyles::Unk_12: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // GFxShapeBase, GPointF, GRectF: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// GetShapeAndPathCounts, pathData, unk08: GUESS(low); slot 11 is unnamed in the community header
+// GetShapeAndPathCounts, pathData, flags, unk08, unk39: GUESS(low); slot 11 is unnamed in the community header
 #pragma once
 
 #include <cstdint>
@@ -34,7 +34,9 @@ public:
     virtual std::int32_t Unk_10() = 0;  // 10
     virtual void GetShapeAndPathCounts(std::int32_t* a_shapeCount, std::int32_t* a_pathCount) = 0;  // 11
     virtual void* Unk_12() = 0;  // 12
-    std::uint8_t unk08[0x38];  // 08
+    std::uint8_t unk08[0x30];  // 08
+    std::uint8_t flags;        // 38
+    std::uint8_t unk39[0x07];  // 39
 };
 static_assert(sizeof(GFxShapeBase) == 0x40, "GFxShapeBase size");
 
