@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x11884f0",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "Tried a named matrix constructor, explicit multiply temporaries and a shared affine matrix for the fallback."
+      ],
+      "still_differs": "The first matrix assignment feeds the next multiply directly from registers while the reference reloads the stored rows.",
+      "suspected_cause": "The matrix copy or append helpers likely exposed a different alias relationship to the optimizer.",
+      "best_similarity": 83.88,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

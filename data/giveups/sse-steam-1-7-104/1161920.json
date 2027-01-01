@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x1161920",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "Tried a shared stack array, direction estimates, a separate group count, float profiles and a by-value array view for output."
+      ],
+      "still_differs": "Best match was 607 of 948 bytes. The local array and output view used separate stack locations and cleanup differed.",
+      "suspected_cause": "The original may preserve the allocation across the output call without exposing the owning array.",
+      "best_similarity": 64.03,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

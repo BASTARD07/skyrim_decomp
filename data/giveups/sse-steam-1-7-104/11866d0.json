@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x11866d0",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "Used library declarations, a scoped image handle and a shared switch branch for native formats with exception handling disabled."
+      ],
+      "still_differs": "The image reference and row pointer use different spill slots, and the cleanup is emitted later. The image release binding is unresolved.",
+      "suspected_cause": "The original wrapper likely keeps different local values live across the three nonlocal error checks.",
+      "best_similarity": 42.72,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

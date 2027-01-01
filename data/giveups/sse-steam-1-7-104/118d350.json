@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x118d350",
+  "records": [
+    {
+      "category": "control-flow",
+      "tried": [
+        "Tried a shared loop, separate stride loops and a switch over the three fixed strides."
+      ],
+      "still_differs": "The local comparison passed, but the generic stride loop copies three sources to the same destination. Held under the dead-statement rule.",
+      "suspected_cause": "The import table identifies the callee as memcpy, so the final copy overwrites two earlier results.",
+      "best_similarity": 100.0,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

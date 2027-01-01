@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x1161ce0",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "Tried octant filtering by three sign bits, independent segment cursors, a stack array and a by-value output view."
+      ],
+      "still_differs": "Best match was 596 of 1060 bytes. The octant comparison aligned but the choice of saved registers and local array lifetime differed.",
+      "suspected_cause": "A common group builder with a different array interface may change how the compiler keeps segment and group state alive.",
+      "best_similarity": 56.23,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

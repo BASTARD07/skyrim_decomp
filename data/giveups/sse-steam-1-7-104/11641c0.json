@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x11641c0",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "Tried a shared transform, support arrays, a packed solver state, explicit support differences and a cached seed for filling spare slots."
+      ],
+      "still_differs": "At best 333 of 1043 bytes aligned. The frame pointer was omitted, changing stack offsets and the addressing of the paired support arrays.",
+      "suspected_cause": "The solver may declare its own temporary storage or have a different arrangement of local vectors.",
+      "best_similarity": 31.93,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

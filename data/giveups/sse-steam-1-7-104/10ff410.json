@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x10ff410",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "Used the shared convex hull mesh, master edges, a temporary outline, separate dimension cases and both float profiles."
+      ],
+      "still_differs": "The best version matched 382 of 650 bytes. The plane comparison kept a register and the outline expansion loaded the count differently.",
+      "suspected_cause": "An inlined face accessor and a vector copy operator may affect register pressure in the edge and polygon paths.",
+      "best_similarity": 58.77,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x10d5280",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "Used a bottom-tested sector index, fast floating point and both explicit and scoped monitoring."
+      ],
+      "still_differs": "All but eight aligned bytes agree. The closing timer event increments its existing cursor instead of computing a new pointer in a separate register.",
+      "suspected_cause": "The timer stream inline helper may have kept the current entry alive while advancing to the next one.",
+      "best_similarity": 98.71,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x115cc00",
+  "records": [
+    {
+      "category": "control-flow",
+      "tried": [
+        "Tried a shared stack array with explicit push construction, a separate node copy and both scalar and paired child counts."
+      ],
+      "still_differs": "The best version matched 947 of 1190 bytes. The local weight pointer and child counts occupied different slots and the push loop used other registers.",
+      "suspected_cause": "The array expansion helper may use a pointer and a signed difference for the new range. The two output counts may be fields of a larger result.",
+      "best_similarity": 79.58,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

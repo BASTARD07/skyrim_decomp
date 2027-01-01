@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x114bae0",
+  "records": [
+    {
+      "category": "control-flow",
+      "tried": [
+        "Tried a mesh query collector, two packed edge representations, cached corner indices and both floating point profiles."
+      ],
+      "still_differs": "The best version matched 511 of 1054 bytes. The outer loop used different saved registers for the current edge, face and mesh.",
+      "suspected_cause": "The source may keep a typed edge iterator live across the query and split calls.",
+      "best_similarity": 48.48,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

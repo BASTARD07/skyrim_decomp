@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x10e31d0",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "Separated heap growth, used the shared block header and tested a flag helper and a bottom-tested tree search."
+      ],
+      "still_differs": "The allocator still saves different registers and shares exits from block reuse and commit failures differently.",
+      "suspected_cause": "The split between tree selection and growing a free end block probably changes how long the selected pointer stays live.",
+      "best_similarity": 42.42,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

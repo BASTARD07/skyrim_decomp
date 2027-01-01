@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x10ca150",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "Tested explicit horizontal projection with the Havok compiler and both standard and fast floating point on the newer compiler."
+      ],
+      "still_differs": "The two normalization paths use extra vector registers and a larger stack frame. The range and half constants also lacked bindings.",
+      "suspected_cause": "The vector helpers may have been inlined with different by-reference parameters and scalar conversions.",
+      "best_similarity": 19.49,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

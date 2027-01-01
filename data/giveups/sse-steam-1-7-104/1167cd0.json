@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x1167cd0",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "Tried a shared direction buffer, both floating point profiles, explicit tangent lengths and the order of the cross-product terms."
+      ],
+      "still_differs": "The best version matched 954 of 968 bytes. Two shuffles and their products were scheduled in the opposite order for the second tangent.",
+      "suspected_cause": "The vector helper may compute its two cyclic products in a different expression context.",
+      "best_similarity": 98.55,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

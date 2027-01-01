@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x1055410",
+  "records": [
+    {
+      "category": "eh-frame",
+      "tried": [
+        "Tried a shared owner pointer and separate shape reference, then an entry destructor releasing the shape before the owner."
+      ],
+      "still_differs": "The highest score used the wrong cleanup order. The corrected draft has the right size but different register saves and unwind information.",
+      "suspected_cause": "Reference ownership across the recursive visit and the two queue entry paths likely changes exception handling.",
+      "best_similarity": 51.5,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x105ce50",
+  "records": [
+    {
+      "category": "eh-frame",
+      "tried": [
+        "Tried a shared type check, output references with one reusable vector and named doubled quaternion components."
+      ],
+      "still_differs": "The body now has the right length, but register saves and scheduling of the rotation products differ. Unwind coverage also failed.",
+      "suspected_cause": "The original getter return convention or quaternion conversion helper may change scheduling and stack lifetimes.",
+      "best_similarity": 34.79,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

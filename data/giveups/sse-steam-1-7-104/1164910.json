@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x1164910",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "Tried six explicit edge vectors, shared transpose and dot products, sorted squared projections and a 64-bit loop index."
+      ],
+      "still_differs": "Best match was 793 of 910 bytes with the correct size. The first two vertex registers and several common-edge products differed.",
+      "suspected_cause": "The original may use a helper for the competing projections that keeps different displacement vectors live.",
+      "best_similarity": 87.14,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}
