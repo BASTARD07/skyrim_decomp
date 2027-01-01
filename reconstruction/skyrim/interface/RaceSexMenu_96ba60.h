@@ -1,4 +1,4 @@
-// Source exposure: mixed (the pinned image listing; community declarations; CrashLogger PDB names; solved units of this project; the sources named in the included headers).
+// Source exposure: mixed (the pinned image listing; community declarations; CrashLogger PDB names; the executable's run-time type information; solved units of this project; the sources named in the included headers).
 // Code origin: written from the pinned image listing; the view of the menu follows the merged skyrim/interface/RaceSexMenu_96d6d0.h
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Adapted bodies: RaceSexMenu::Current from the merged skyrim/interface/RaceSexMenu_96d6d0.h; VisitElements follows BSTArray::ForEach in the merged bscore/BSTArray_ce0980.h
