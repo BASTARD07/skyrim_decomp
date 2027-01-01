@@ -1,0 +1,197 @@
+{
+  "build": {
+    "added_flags": [
+      "/showIncludes"
+    ],
+    "claim": "Build facts are self-reported by each compile host (tools/verifier/unit_build.py build record). tools/check.py verifies only that they are present and consistent with the runs and the translation unit.",
+    "cleared_environment": [
+      "CL",
+      "EXTERNAL_INCLUDE",
+      "INCLUDE",
+      "LIB",
+      "LIBPATH",
+      "_CL_"
+    ],
+    "hosts": {
+      "homelab-wine": {
+        "command_flags": [
+          "/nologo",
+          "/c",
+          "/O2",
+          "/MD",
+          "/GS-",
+          "/EHsc",
+          "/GR",
+          "/fp:precise",
+          "/Gy",
+          "/showIncludes"
+        ],
+        "object_sha256": "60267aafc5f3b817b023723ed6cf18ef3d60c2f8b7514a1cb238404a62d025b8",
+        "opened_equals_closure": true,
+        "repository_files_opened": [
+          "reconstruction/bsshader/FreeFunction_1589240.cpp",
+          "reconstruction/bsshader/FreeFunction_1589240.h",
+          "reconstruction/bsshader/ShaderMacro.h"
+        ]
+      }
+    }
+  },
+  "ci_confirmation": {
+    "base_sha": "b81c06c38d1d9b5261f4de6f06c5a4eec3478a55",
+    "build_id": "sse-steam-1-7-104",
+    "compiler_pins_sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf",
+    "conclusion": "success",
+    "event": "pull_request",
+    "first_host": {
+      "host_id": "homelab-wine",
+      "loader": "wine",
+      "machine": "homelab-podman",
+      "os": "linux"
+    },
+    "head_sha": "bd56ee2981db9e37d6bd3e23c4d01a13d38a4428",
+    "host_id": "github-windows-native",
+    "job": "hash",
+    "kind": "pr-check-hash",
+    "layout_sha256": "c0ae357b42cebb52ca296c13385b03debde488a3214312163008edaac14ace06",
+    "loader": "native",
+    "machine": "github-hosted-windows",
+    "map_status": "pass",
+    "normalized_sha256": "70ee638a474df2c37f72ea99f0dd92be770e2f87c4ca04a49562384d8b600fe9",
+    "os": "windows",
+    "recipe_sha256": "923a7ef7ea6d9792a66669014f059f40af29e111b065f2ae6b0a6835d7f4e838",
+    "result": "hash-match",
+    "run_attempt": 1,
+    "run_id": 53204948789,
+    "rva": "0x1589240",
+    "schema": 2,
+    "source_sha256": "a79e8849037ae4e14cffc31efadee7f1c8d6ce793ad5686e3b2e90904f7d11f7",
+    "status": "pass",
+    "symbols": [
+      "?GetLightingShaderDefines@@YAPEAUShaderMacro@@IPEAU1@@Z"
+    ],
+    "target": {
+      "extraction": "linked-reference-inference",
+      "layout_sha256": "c0ae357b42cebb52ca296c13385b03debde488a3214312163008edaac14ace06",
+      "normalized_sha256": "70ee638a474df2c37f72ea99f0dd92be770e2f87c4ca04a49562384d8b600fe9",
+      "rva": 22581824,
+      "size": 1108
+    },
+    "toolset": "MATCH",
+    "unit": "reconstruction/bsshader/FreeFunction_1589240.cpp",
+    "workflow": ".github/workflows/pr-check.yml"
+  },
+  "drafter_model": "claude-opus-5-6",
+  "function_id": "sse-steam-1-7-104-0x1589240",
+  "match_record_schema": 2,
+  "notes": [
+    "Second host: the pr-check hash job (target-hash commitments, no game bytes in CI); the first host's comparator report is verbatim."
+  ],
+  "recipe": {
+    "path": "reconstruction/recipes/msvc-19.16.27054-o2.json",
+    "sha256": "923a7ef7ea6d9792a66669014f059f40af29e111b065f2ae6b0a6835d7f4e838"
+  },
+  "reproduction": "Compile with the pinned recipe and compare with tools/verifier/attempt on a registered first host; the second host is the pr-check.yml hash job of the recorded run, which compiles the same source and checks the published target hashes.",
+  "runs": [
+    {
+      "compared_on": "homelab-wine",
+      "compiled_on": "homelab-wine",
+      "report": {
+        "acceptance": "not-evaluated",
+        "candidate": {
+          "code_section_sha256": "311ce5563cdb7d5a8b64bfca2adbeea2664e3871528a63fba238dbc575254375",
+          "code_sections": 1,
+          "object_sha256": "60267aafc5f3b817b023723ed6cf18ef3d60c2f8b7514a1cb238404a62d025b8"
+        },
+        "comparator": {
+          "source_sha256": "6bf71d89b21ea1da2659302269501becec45984942f017f52a1b71d339d08e46",
+          "version": "0.6.1-runtime"
+        },
+        "contract_version": 2,
+        "coverage": {
+          "aliases_declared": [],
+          "code_bytes_by_reference": 264,
+          "code_bytes_exact": 844,
+          "code_bytes_total": 1108,
+          "eh": {
+            "bytes": 8,
+            "handlers": {},
+            "int_fields": 0,
+            "ref_fields": 0,
+            "structures": {},
+            "type_names_compared": 0
+          },
+          "funclet_bytes_by_reference": 0,
+          "funclet_bytes_exact": 0,
+          "funclet_bytes_total": 0,
+          "funclet_end_evidence": {},
+          "funclet_ranges": [],
+          "funclet_sections": 0,
+          "relocations_by_type": {
+            "ADDR32NB": 20,
+            "REL32": 46
+          },
+          "self_rva_fields": 20,
+          "unwind": "covered",
+          "unwind_bytes_exact": 8,
+          "unwind_chained_entries": 0,
+          "unwind_entries": 1
+        },
+        "detail": "all contract v2 checks passed",
+        "function": {
+          "build_id": "sse-steam-1-7-104",
+          "rva": 22581824,
+          "size": 1108,
+          "symbol": "?GetLightingShaderDefines@@YAPEAUShaderMacro@@IPEAU1@@Z"
+        },
+        "reason": "all-checks-passed",
+        "recipe": {
+          "compiler_binary_sha256": "5d118b3d66dd574616ea5be3b74d20793a4f37a0fa067cf09c52388a8c492e7e",
+          "compiler_version": "19.16.27054 for x64 (toolset dir 14.16.27023, VS 2017 15.9.85 manifest)",
+          "flags": [
+            "/nologo",
+            "/c",
+            "/O2",
+            "/MD",
+            "/GS-",
+            "/EHsc",
+            "/GR",
+            "/fp:precise",
+            "/Gy"
+          ],
+          "recipe_sha256": "923a7ef7ea6d9792a66669014f059f40af29e111b065f2ae6b0a6835d7f4e838"
+        },
+        "report_schema": 1,
+        "result": "pass",
+        "source": {
+          "path": "reconstruction/bsshader/FreeFunction_1589240.cpp",
+          "source_revision": "a79e8849037ae4e14cffc31efadee7f1c8d6ce793ad5686e3b2e90904f7d11f7"
+        },
+        "symbol_map_sha256": "d19b780c7eb0649e3178ee3e914fb8684bdcfc58a0e039d62e2e80c154e857c3",
+        "target": {
+          "expected_image_sha256": "846efccf0c1374d71f892907f46549560f2fcb0a75cb87a3eed438baa0f1402f",
+          "image_sha256": "846efccf0c1374d71f892907f46549560f2fcb0a75cb87a3eed438baa0f1402f"
+        },
+        "task_id": "sse-steam-1-7-104-0x1589240"
+      }
+    }
+  ],
+  "source": {
+    "compiled": "reconstruction/bsshader/FreeFunction_1589240.cpp",
+    "digest": "a79e8849037ae4e14cffc31efadee7f1c8d6ce793ad5686e3b2e90904f7d11f7",
+    "digest_method": "tu-sha256-v2",
+    "translation_unit": [
+      "reconstruction/bsshader/FreeFunction_1589240.cpp",
+      "reconstruction/bsshader/FreeFunction_1589240.h",
+      "reconstruction/bsshader/ShaderMacro.h"
+    ]
+  },
+  "submitter": "camerongbell",
+  "symbol_map": {
+    "path": "reports/sse-steam-1-7-104/unit-symbols/d19b780c7eb0649e3178ee3e914fb8684bdcfc58a0e039d62e2e80c154e857c3.json",
+    "sha256": "d19b780c7eb0649e3178ee3e914fb8684bdcfc58a0e039d62e2e80c154e857c3"
+  },
+  "toolchain_pin": {
+    "path": "tools/verifier/pinned.sha256",
+    "sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf"
+  }
+}

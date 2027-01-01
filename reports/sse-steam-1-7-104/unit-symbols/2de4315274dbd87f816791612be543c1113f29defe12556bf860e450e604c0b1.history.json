@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/2de4315274dbd87f816791612be543c1113f29defe12556bf860e450e604c0b1.json",
+  "versions": [
+    {
+      "sha256": "2de4315274dbd87f816791612be543c1113f29defe12556bf860e450e604c0b1",
+      "base": null,
+      "added": [
+        "?SwapMessageEndian15970d0@@YAXPEAUSystemMonitorHeader1597b50@@@Z",
+        "__ImageBase",
+        "?SwapEndian@SystemMonitorMessage1598720@@QEAAXXZ",
+        "?SwapEndian@SystemMonitorMessage1598930@@QEAAXXZ",
+        "?SwapEndian@SystemMonitorMessage1598b80@@QEAAXXZ",
+        "?SwapEndian@SystemMonitorMessage1597cd0@@QEAAXXZ",
+        "?SwapEndian@SystemMonitorMessage1598020@@QEAAXXZ",
+        "?SwapEndian@SystemMonitorMessage1598120@@QEAAXXZ",
+        "?SwapEndian@SystemMonitorMessage1598d40@@QEAAXXZ"
+      ]
+    }
+  ]
+}
