@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x116bbf0",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "Tried a standard reverse iterator and a backward walk from the shared end position with explicit and scoped locking."
+      ],
+      "still_differs": "The reverse scan uses a different sentinel and register assignment, and the menu reference is reloaded during cleanup.",
+      "suspected_cause": "The original may use a dedicated reverse iterator and a shorter lived lookup result.",
+      "best_similarity": 34.12,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}
