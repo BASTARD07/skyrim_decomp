@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x1486c70",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "Compared a shared reply callback, a named receive span and direct buffer slicing with a saved operation handle."
+      ],
+      "still_differs": "The best version calls a span helper where the original builds the span in place.",
+      "suspected_cause": "The compiler may need the inline buffer's actual iterator type and the original span constructor.",
+      "best_similarity": 60.72,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

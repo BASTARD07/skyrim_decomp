@@ -16,6 +16,22 @@
       "best_code": {
         "kind": "none"
       }
+    },
+    {
+      "category": "register-schedule",
+      "tried": [
+        "Transposed pairs of packed vectors using a member helper, four value arguments, and snapshots of each column before writing."
+      ],
+      "still_differs": "The snapshots recover both vector saves. Two input vectors still exchange registers and the second transpose restores one register earlier.",
+      "suspected_cause": "The time at which the last of the four rows becomes live constrains the allocation of both middle rows.",
+      "best_similarity": 73.71,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
     }
   ]
 }

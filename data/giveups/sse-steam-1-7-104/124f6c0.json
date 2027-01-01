@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x124f6c0",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "Used the shared mesh and obstacle views, then tested direct return, early exit from the loop and a separate blocked flag."
+      ],
+      "still_differs": "At 455/545 the center calculation largely matches. The compiler tests the entry count at the bottom and loads the tolerance later.",
+      "suspected_cause": "The explicit overlap flag adds a saved register. Direct returns still leave the loop test at the bottom.",
+      "best_similarity": 83.49,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

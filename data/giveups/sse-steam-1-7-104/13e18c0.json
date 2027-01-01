@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x13e18c0",
+  "records": [
+    {
+      "category": "control-flow",
+      "tried": [
+        "Tried a vector with inline entries, shared text ordering, trimmed views and separate or combined failure exits."
+      ],
+      "still_differs": "The loop starts earlier and saves fewer values on the stack before parsing each line.",
+      "suspected_cause": "A different cursor abstraction and call boundary may explain the extra branch after each inserted entry.",
+      "best_similarity": 46.95,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}
