@@ -27,14 +27,14 @@
 // HashNode, NodeHashF, First, Second, HashsetNodeEntry, NextInChain, Value, HashSetBase, TableType, EntryCount, SizeMask, ConstIterator, Iterator, IsEnd, pHash, Index, pTable, E, End, FindAlt, findIndexAlt, findIndexCore, Hash, mHash, Find: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // Resource: STANDIN SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); partial view
 // AddRef, Release: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// GLock: from thirdparty/scaleform/GFxMovieDataDef_d80be0.h, labelled there
+// GLock: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through thirdparty/scaleform/GLock_e6ec80.h
 // unk000, unk0D8, a_handle, a_id, a_src, a_loadData, a_node, a_hash, a_index, a_other, a_key, a_hashValue, lock, found, IsEmpty, id, index, entry, hashValue: GUESS(low)
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
 
-#include "GFxMovieDataDef_d80be0.h"
+#include "GLock_e6ec80.h"
 
 namespace Scaleform
 {

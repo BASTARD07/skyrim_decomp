@@ -1,7 +1,8 @@
-// Source exposure: binary-analysis (the pinned image listing).
+// Source exposure: mixed (the pinned image listing and CrashLogger PDB names and layouts).
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
-// LockedValued80600, LockedValuede9f00, LockedValuede9f40, LockedValuedea630, LockedValuedea670, CriticalSection, LockScope: GUESS(low) STANDIN; CrashLogger has a getter of a movie's load data at 0xd80600
+// LockedValued80600, LockedValuede9f00, LockedValuede9f40, LockedValuedea630, LockedValuedea670, CriticalSection, LockScope: GUESS(low) STANDIN
+// Scaleform::GFx::MovieDataDef::LoadTaskData::GetInitActionListSize: CRASHLOGGER_PDB(59818@2026.10.24); public name at 0xd80600
 // debugInfo, lockCount, recursionCount, owningThread, semaphore, spinCount: GUESS(high); the fields of the documented system structure
 // Get, lock, value, a_lock, a_section: GUESS(low)
 // EnterCriticalSection, LeaveCriticalSection: OBSERVED; imports of the program
@@ -10,20 +11,9 @@
 
 #include <cstddef>
 #include <cstdint>
+#include "../../bscore/CriticalSection_e6ec80.h"
 
-// The system's lock, as its documentation describes it.
-struct CriticalSection
-{
-    void*         debugInfo;       // 00
-    std::int32_t  lockCount;       // 08
-    std::int32_t  recursionCount;  // 0C
-    void*         owningThread;    // 10
-    void*         semaphore;       // 18
-    std::uint64_t spinCount;       // 20
-};
 static_assert(sizeof(CriticalSection) == 0x28, "CriticalSection size");
-extern "C" __declspec(dllimport) void EnterCriticalSection(CriticalSection* a_section);
-extern "C" __declspec(dllimport) void LeaveCriticalSection(CriticalSection* a_section);
 
 // Holds a lock until the end of the block.
 class LockScope
