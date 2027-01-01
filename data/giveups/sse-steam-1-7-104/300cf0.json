@@ -35,6 +35,23 @@
       "best_code": {
         "kind": "none"
       }
+    },
+    {
+      "category": "register-schedule",
+      "tried": [
+        "Adapted the recorded owner getter and tested a named actor, nested returns, an early owner exit and a cached player.",
+        "Compared the split player check from 513 permutation candidates."
+      ],
+      "still_differs": "Caching the player recovers the order around the value call but the owner and actor tests still share a different branch.",
+      "suspected_cause": "Inlined form conversion may change the lifetimes of the faction and actor temporaries.",
+      "best_similarity": 66.67,
+      "similarity_basis": "312 of 468 aligned matching bytes",
+      "model": "openai/gpt-6.3-astra",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
     }
   ]
 }

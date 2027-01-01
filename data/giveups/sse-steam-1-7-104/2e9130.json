@@ -38,6 +38,23 @@
       "best_code": {
         "kind": "none"
       }
+    },
+    {
+      "category": "register-schedule",
+      "tried": [
+        "Adapted the project water removal draft with signed and unsigned missing indices, an explicit sentinel and a wider child index.",
+        "Tested a wider index suggested by a 769-candidate permutation search."
+      ],
+      "still_differs": "Signed indices restore the function length but the zero and missing-index constants occupy opposite registers. Unsigned comparisons shorten the function.",
+      "suspected_cause": "The child lookup and array search may share a different index type.",
+      "best_similarity": 72.39,
+      "similarity_basis": "367 of 507 aligned matching bytes",
+      "model": "openai/gpt-6.3-astra",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
     }
   ]
 }

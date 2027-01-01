@@ -53,6 +53,23 @@
       "best_code": {
         "kind": "none"
       }
+    },
+    {
+      "category": "control-flow",
+      "tried": [
+        "Compared early returns, a common allowed result, cached destination owner, nested actor guard and inverted null branch.",
+        "Independently compared the inverted branch from 449 permutation candidates."
+      ],
+      "still_differs": "The common result restores the destination cell fallback but changes the first flag test and duplicates the return path. The inverted variant changes call placement.",
+      "suspected_cause": "The higher-level access test may be split into another helper for the teleport case.",
+      "best_similarity": 52.29,
+      "similarity_basis": "183 of 350 aligned matching bytes",
+      "model": "openai/gpt-6.3-astra",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
     }
   ]
 }

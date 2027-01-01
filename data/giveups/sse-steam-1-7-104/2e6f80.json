@@ -38,6 +38,23 @@
       "best_code": {
         "kind": "none"
       }
+    },
+    {
+      "category": "register-schedule",
+      "tried": [
+        "Adapted the project SetScale draft with explicit update fields and a controller lookup before saving pitch, roll and fall height.",
+        "Compared separate clamp branches, absolute value after clamping and reversed field initialization. The permuter tested 481 candidates without improvement."
+      ],
+      "still_differs": "Saving pitch and roll before height restored the controller values. The first-person scale assignment and the update setup remain out of order.",
+      "suspected_cause": "A transform setter may handle the absolute value and clamp together.",
+      "best_similarity": 98.69,
+      "similarity_basis": "527 of 534 aligned matching bytes",
+      "model": "openai/gpt-6.3-astra",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
     }
   ]
 }

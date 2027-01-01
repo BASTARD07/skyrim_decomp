@@ -18,6 +18,23 @@
       "best_code": {
         "kind": "none"
       }
+    },
+    {
+      "category": "register-schedule",
+      "tried": [
+        "Compared the fast float recipe, a planar helper, separate coordinate deltas and several ways to return an invalid distance.",
+        "The search tested 481 candidates on the nested distance test."
+      ],
+      "still_differs": "With the sentinel returned early the code reaches the expected length, with a different shared exit and return scheduling. Nesting the valid case trades two floating point registers.",
+      "suspected_cause": "An inline distance helper could change the lifetime of the return value at the exit.",
+      "best_similarity": 98.25,
+      "similarity_basis": "617 of 628 aligned matching bytes",
+      "model": "openai/gpt-6.3-astra",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
     }
   ]
 }

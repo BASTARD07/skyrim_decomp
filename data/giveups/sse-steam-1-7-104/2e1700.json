@@ -40,6 +40,23 @@
       "best_code": {
         "kind": "none"
       }
+    },
+    {
+      "category": "register-schedule",
+      "tried": [
+        "Adapted the existing project draft using a conditional mask, conditional OR expressions, a byte local and reversed branches.",
+        "The permuter exhausted its pool after 465 candidates."
+      ],
+      "still_differs": "Separate flag updates have the correct size but swap the root and zero registers. A byte local restores those registers while folding the branches.",
+      "suspected_cause": "The visit context or the actor lookup may be an inline helper.",
+      "best_similarity": 85.66,
+      "similarity_basis": "221 of 258 aligned matching bytes",
+      "model": "openai/gpt-6.3-astra",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
     }
   ]
 }

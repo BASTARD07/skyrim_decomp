@@ -18,6 +18,23 @@
       "best_code": {
         "kind": "none"
       }
+    },
+    {
+      "category": "control-flow",
+      "tried": [
+        "Compared a scoped target reference, two combat branches and global allocation.",
+        "Tried independent deletion and disability tests and 481 permutations."
+      ],
+      "still_differs": "Withdrew a local pass that tested deletion twice. Separate deletion and disability tests align 601 of 607 bytes.",
+      "suspected_cause": "A general reference validity check may also test deletion, but there is no independent use for the repeated check here.",
+      "best_similarity": 100.0,
+      "similarity_basis": "607 of 607 aligned matching bytes",
+      "model": "openai/gpt-6.3-astra",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
     }
   ]
 }

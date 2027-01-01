@@ -20,6 +20,22 @@
       "best_code": {
         "kind": "none"
       }
+    },
+    {
+      "category": "control-flow",
+      "tried": [
+        "Compared a fallback flag declared before the branch, a single animation result, independent change calls and short-circuit evaluation."
+      ],
+      "still_differs": "A local pass required explicitly clearing a second flag on a path where the graph result already guarantees a change. I withdrew that version. The short-circuit version aligned 502 of 542 bytes.",
+      "suspected_cause": "The original fallback may return a status from an inlined animation routine.",
+      "best_similarity": 100.0,
+      "similarity_basis": "542 of 542 aligned matching bytes",
+      "model": "openai/gpt-6.3-astra",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
     }
   ]
 }

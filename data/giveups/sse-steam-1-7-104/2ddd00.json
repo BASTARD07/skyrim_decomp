@@ -35,6 +35,23 @@
       "best_code": {
         "kind": "none"
       }
+    },
+    {
+      "category": "register-schedule",
+      "tried": [
+        "Compared separate and common lock scopes, a list reference, an explicit base restoration decision and a physics helper.",
+        "The four-worker permutation search tried 481 candidates."
+      ],
+      "still_differs": "Separate lock guards and a short lifetime for the retained records recover the length and branch layout, but the thread flags offset and reference use opposite registers.",
+      "suspected_cause": "The placement of the thread state accessor inside a larger helper may decide which value gets the first register.",
+      "best_similarity": 83.66,
+      "similarity_basis": "553 of 661 aligned matching bytes",
+      "model": "openai/gpt-6.3-astra",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
     }
   ]
 }

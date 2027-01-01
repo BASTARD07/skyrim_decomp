@@ -18,6 +18,23 @@
       "best_code": {
         "kind": "none"
       }
+    },
+    {
+      "category": "register-schedule",
+      "tried": [
+        "Compared a smart pointer assignment with a raw pointer, a separate node test and early visitor construction.",
+        "Tested component stores and fast floating point. The permuter tried 481 candidates."
+      ],
+      "still_differs": "The compiler reuses the first node read instead of loading the node again after testing its flags. The root, visitor and race also have different lifetimes.",
+      "suspected_cause": "An accessor that separates the node query from the ownership transfer may explain the extra load.",
+      "best_similarity": 40.17,
+      "similarity_basis": "235 of 585 aligned matching bytes",
+      "model": "openai/gpt-6.3-astra",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
     }
   ]
 }
