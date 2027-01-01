@@ -5995,13 +5995,6 @@
       "window": true
     },
     {
-      "rva": 3142256,
-      "size": 671,
-      "extent_source": "local-function-table",
-      "class": "TESObjectREFR",
-      "window": true
-    },
-    {
       "rva": 3147328,
       "size": 232,
       "extent_source": "local-function-table",
@@ -6011,13 +6004,6 @@
     {
       "rva": 3149040,
       "size": 468,
-      "extent_source": "local-function-table",
-      "class": "TESObjectREFR",
-      "window": true
-    },
-    {
-      "rva": 3150320,
-      "size": 358,
       "extent_source": "local-function-table",
       "class": "TESObjectREFR",
       "window": true
@@ -18974,6 +18960,18 @@
     {
       "rva": 8771776,
       "size": 1925,
+      "extent_source": "local-function-table",
+      "window": true
+    },
+    {
+      "rva": 8777872,
+      "size": 482,
+      "extent_source": "local-function-table",
+      "window": true
+    },
+    {
+      "rva": 8778368,
+      "size": 482,
       "extent_source": "local-function-table",
       "window": true
     }
