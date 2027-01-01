@@ -1,66 +1,6 @@
 {
   "functions": [
     {
-      "rva": 14964336,
-      "size": 1386,
-      "extent_source": "local-function-table",
-      "window": true
-    },
-    {
-      "rva": 14966624,
-      "size": 493,
-      "extent_source": "local-function-table",
-      "window": true
-    },
-    {
-      "rva": 14967120,
-      "size": 1402,
-      "extent_source": "local-function-table",
-      "window": true
-    },
-    {
-      "rva": 14971808,
-      "size": 251,
-      "extent_source": "local-function-table",
-      "window": true
-    },
-    {
-      "rva": 14972064,
-      "size": 503,
-      "extent_source": "local-function-table",
-      "window": true
-    },
-    {
-      "rva": 14973312,
-      "size": 414,
-      "extent_source": "local-function-table",
-      "window": true
-    },
-    {
-      "rva": 14976128,
-      "size": 397,
-      "extent_source": "local-function-table",
-      "window": true
-    },
-    {
-      "rva": 14977248,
-      "size": 557,
-      "extent_source": "local-function-table",
-      "window": true
-    },
-    {
-      "rva": 14977968,
-      "size": 73,
-      "extent_source": "local-function-table",
-      "on_demand": true
-    },
-    {
-      "rva": 14978336,
-      "size": 440,
-      "extent_source": "local-function-table",
-      "window": true
-    },
-    {
       "rva": 14978784,
       "size": 641,
       "extent_source": "local-function-table",
@@ -1726,12 +1666,6 @@
       "size": 1379,
       "extent_source": "local-function-table",
       "class": "BSScaleformTranslator",
-      "window": true
-    },
-    {
-      "rva": 15409952,
-      "size": 63,
-      "extent_source": "local-function-table",
       "window": true
     },
     {
@@ -10838,12 +10772,6 @@
       "window": true
     },
     {
-      "rva": 18916384,
-      "size": 69,
-      "extent_source": "local-function-table",
-      "window": true
-    },
-    {
       "rva": 18917616,
       "size": 362,
       "extent_source": "local-function-table",
@@ -11890,12 +11818,6 @@
     {
       "rva": 19287008,
       "size": 276,
-      "extent_source": "local-function-table",
-      "window": true
-    },
-    {
-      "rva": 19288912,
-      "size": 665,
       "extent_source": "local-function-table",
       "window": true
     },
@@ -18281,6 +18203,85 @@
     {
       "rva": 22236912,
       "size": 674,
+      "extent_source": "local-function-table",
+      "window": true
+    },
+    {
+      "rva": 22237600,
+      "size": 1030,
+      "extent_source": "local-function-table",
+      "window": true
+    },
+    {
+      "rva": 22240880,
+      "size": 264,
+      "extent_source": "local-function-table",
+      "class": "BSParticleShaderCollisionEmitter",
+      "window": true
+    },
+    {
+      "rva": 22245552,
+      "size": 601,
+      "extent_source": "local-function-table",
+      "window": true
+    },
+    {
+      "rva": 22246496,
+      "size": 584,
+      "extent_source": "local-function-table",
+      "window": true
+    },
+    {
+      "rva": 22259376,
+      "size": 1271,
+      "extent_source": "local-function-table",
+      "window": true
+    },
+    {
+      "rva": 22260736,
+      "size": 548,
+      "extent_source": "local-function-table",
+      "window": true
+    },
+    {
+      "rva": 22263424,
+      "size": 4699,
+      "extent_source": "local-function-table",
+      "window": true
+    },
+    {
+      "rva": 22270240,
+      "size": 1802,
+      "extent_source": "local-function-table",
+      "window": true
+    },
+    {
+      "rva": 22272096,
+      "size": 975,
+      "extent_source": "local-function-table",
+      "window": true
+    },
+    {
+      "rva": 22273888,
+      "size": 1158,
+      "extent_source": "local-function-table",
+      "window": true
+    },
+    {
+      "rva": 22283584,
+      "size": 556,
+      "extent_source": "local-function-table",
+      "window": true
+    },
+    {
+      "rva": 22296240,
+      "size": 1572,
+      "extent_source": "local-function-table",
+      "window": true
+    },
+    {
+      "rva": 22298256,
+      "size": 1890,
       "extent_source": "local-function-table",
       "window": true
     }

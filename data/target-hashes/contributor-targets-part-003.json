@@ -1,85 +1,6 @@
 {
   "functions": [
     {
-      "rva": 22237600,
-      "size": 1030,
-      "extent_source": "local-function-table",
-      "window": true
-    },
-    {
-      "rva": 22240880,
-      "size": 264,
-      "extent_source": "local-function-table",
-      "class": "BSParticleShaderCollisionEmitter",
-      "window": true
-    },
-    {
-      "rva": 22245552,
-      "size": 601,
-      "extent_source": "local-function-table",
-      "window": true
-    },
-    {
-      "rva": 22246496,
-      "size": 584,
-      "extent_source": "local-function-table",
-      "window": true
-    },
-    {
-      "rva": 22259376,
-      "size": 1271,
-      "extent_source": "local-function-table",
-      "window": true
-    },
-    {
-      "rva": 22260736,
-      "size": 548,
-      "extent_source": "local-function-table",
-      "window": true
-    },
-    {
-      "rva": 22263424,
-      "size": 4699,
-      "extent_source": "local-function-table",
-      "window": true
-    },
-    {
-      "rva": 22270240,
-      "size": 1802,
-      "extent_source": "local-function-table",
-      "window": true
-    },
-    {
-      "rva": 22272096,
-      "size": 975,
-      "extent_source": "local-function-table",
-      "window": true
-    },
-    {
-      "rva": 22273888,
-      "size": 1158,
-      "extent_source": "local-function-table",
-      "window": true
-    },
-    {
-      "rva": 22283584,
-      "size": 556,
-      "extent_source": "local-function-table",
-      "window": true
-    },
-    {
-      "rva": 22296240,
-      "size": 1572,
-      "extent_source": "local-function-table",
-      "window": true
-    },
-    {
-      "rva": 22298256,
-      "size": 1890,
-      "extent_source": "local-function-table",
-      "window": true
-    },
-    {
       "rva": 22302112,
       "size": 1377,
       "extent_source": "local-function-table",
@@ -6852,12 +6773,6 @@
     {
       "rva": 24711904,
       "size": 154,
-      "extent_source": "local-function-table",
-      "on_demand": true
-    },
-    {
-      "rva": 24712576,
-      "size": 52,
       "extent_source": "local-function-table",
       "on_demand": true
     },
