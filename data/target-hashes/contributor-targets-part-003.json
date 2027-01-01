@@ -1,54 +1,6 @@
 {
   "functions": [
     {
-      "rva": 21690272,
-      "size": 285,
-      "extent_source": "local-function-table",
-      "window": true
-    },
-    {
-      "rva": 21690576,
-      "size": 1497,
-      "extent_source": "local-function-table",
-      "window": true
-    },
-    {
-      "rva": 21692960,
-      "size": 1630,
-      "extent_source": "local-function-table",
-      "window": true
-    },
-    {
-      "rva": 21695248,
-      "size": 280,
-      "extent_source": "local-function-table",
-      "window": true
-    },
-    {
-      "rva": 21695536,
-      "size": 520,
-      "extent_source": "local-function-table",
-      "window": true
-    },
-    {
-      "rva": 21697968,
-      "size": 655,
-      "extent_source": "local-function-table",
-      "window": true
-    },
-    {
-      "rva": 21698784,
-      "size": 406,
-      "extent_source": "local-function-table",
-      "window": true
-    },
-    {
-      "rva": 21699872,
-      "size": 175,
-      "extent_source": "local-function-table",
-      "window": true
-    },
-    {
       "rva": 21700592,
       "size": 616,
       "extent_source": "local-function-table",

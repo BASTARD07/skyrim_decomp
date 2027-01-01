@@ -1,18 +1,6 @@
 {
   "functions": [
     {
-      "rva": 8533424,
-      "size": 149,
-      "extent_source": "local-function-table",
-      "window": true
-    },
-    {
-      "rva": 8534944,
-      "size": 327,
-      "extent_source": "local-function-table",
-      "window": true
-    },
-    {
       "rva": 8535792,
       "size": 868,
       "extent_source": "local-function-table",
@@ -2353,13 +2341,6 @@
       "rva": 9702656,
       "size": 322,
       "extent_source": "local-function-table",
-      "window": true
-    },
-    {
-      "rva": 9703360,
-      "size": 358,
-      "extent_source": "local-function-table",
-      "class": "PlayerCharacter",
       "window": true
     },
     {
@@ -8508,12 +8489,6 @@
       "window": true
     },
     {
-      "rva": 12158432,
-      "size": 441,
-      "extent_source": "local-function-table",
-      "window": true
-    },
-    {
       "rva": 12163648,
       "size": 772,
       "extent_source": "local-function-table",
@@ -12661,12 +12636,6 @@
     {
       "rva": 13061920,
       "size": 126,
-      "extent_source": "local-function-table",
-      "window": true
-    },
-    {
-      "rva": 13063280,
-      "size": 429,
       "extent_source": "local-function-table",
       "window": true
     },
@@ -18274,6 +18243,36 @@
     {
       "rva": 14783744,
       "size": 314,
+      "extent_source": "local-function-table",
+      "window": true
+    },
+    {
+      "rva": 14784064,
+      "size": 637,
+      "extent_source": "local-function-table",
+      "window": true
+    },
+    {
+      "rva": 14784944,
+      "size": 713,
+      "extent_source": "local-function-table",
+      "window": true
+    },
+    {
+      "rva": 14786176,
+      "size": 133,
+      "extent_source": "local-function-table",
+      "window": true
+    },
+    {
+      "rva": 14786368,
+      "size": 500,
+      "extent_source": "local-function-table",
+      "window": true
+    },
+    {
+      "rva": 14787952,
+      "size": 269,
       "extent_source": "local-function-table",
       "window": true
     }
