@@ -17,7 +17,7 @@
 #include "GFxConstShapeNoStyles_e28d60.h"
 
 // Reads numbers of a given bit count out of a block of bytes, highest bit first.
-// Forced inline: 0xe24b00 and 0xe2a5f0 hold the steps of these readers themselves and call only 0xd79ac0.
+// __forceinline: guess; the original marks the readers of one, four, five and sixteen bits, since a shape is read piece by piece through them.
 struct ShapeBitStreame24b00
 {
     ShapeBitStreame24b00(const std::uint8_t* a_data, std::size_t a_size) :
@@ -196,7 +196,7 @@ constexpr std::uint8_t kWideCounts = 0x04;
 constexpr std::uint8_t kSkipShift = 3;
 constexpr std::uint8_t kSkipMask = 0x03;
 
-// A style count of one byte with this value is followed by the real count in two bytes.
+// A style count of one byte with this value is followed by the real count in two bytes; for fills only with kWideCounts set.
 constexpr std::uint32_t kWideCountMark = 0xFF;
 
 // The changes a record without an edge can make.

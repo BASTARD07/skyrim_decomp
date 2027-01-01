@@ -1,8 +1,10 @@
-// Source exposure: mixed (the pinned image listing; the sources of bsshader/Renderer_100c980.h, labelled there).
+// Source exposure: mixed (the pinned image listing; the sources of bsshader/Renderer_100c980.h, labelled there; the vertex attributes of CommonLibSSE-NG).
 // Code origin: original reconstruction from the pinned image listing; the graphics types come from the included header.
+// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // SPDX-License-Identifier: GPL-3.0-or-later (powerof3/CommonLibSSE declarations; full text: licenses/CommonLibSSE-GPL-3.0.txt)
 // CreateInputLayout1011750: GUESS(low)
-// VertexAttribute, kPosition, kTexCoord0, kTexCoord1, kNormal, kBinormal, kColor, kSkinning, kLandData, kEyeData, kInstanceData: GUESS(low); the order of the attributes follows the vertex description of CommonLibSSE-NG
+// VA_POSITION, VA_TEXCOORD0, VA_TEXCOORD1, VA_NORMAL, VA_BINORMAL, VA_COLOR, VA_SKINNING, VA_LANDDATA, VA_EYEDATA: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the members of VertexDesc::Attribute
+// VertexAttribute, kInstanceData: GUESS(low)
 // GetInputSlot, GetAttributeOffset, kFirstStreamBit, kSecondStreamBit, kNoInputSlot: GUESS(low)
 // g_currentVertexShader, g_positionSemantic, g_normalSemantic, g_texCoordSemantic, g_binormalSemantic, g_blendWeightSemantic, g_blendIndicesSemantic, g_colorSemantic: GUESS(low)
 // AddElement, a_elements, a_count, a_semanticName, a_semanticIndex, a_format, a_inputSlot, a_offset, a_inputSlotClass, a_stepRate, a_desc, a_attribute, count, elements, inputSlot, layout, offset: GUESS(low)
@@ -16,15 +18,15 @@
 // The attributes a vertex can have, in the order of their offsets and flags in the vertex description.
 enum VertexAttribute : std::uint32_t
 {
-    kPosition = 0,
-    kTexCoord0 = 1,
-    kTexCoord1 = 2,
-    kNormal = 3,
-    kBinormal = 4,
-    kColor = 5,
-    kSkinning = 6,
-    kLandData = 7,
-    kEyeData = 8,
+    VA_POSITION = 0,
+    VA_TEXCOORD0 = 1,
+    VA_TEXCOORD1 = 2,
+    VA_NORMAL = 3,
+    VA_BINORMAL = 4,
+    VA_COLOR = 5,
+    VA_SKINNING = 6,
+    VA_LANDDATA = 7,
+    VA_EYEDATA = 8,
     kInstanceData = 9
 };
 

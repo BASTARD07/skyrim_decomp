@@ -113,6 +113,7 @@ void ShapeReadere24b00::ReadRecord()
                 newFills = stream.ReadUInt16();
             }
             std::uint32_t newLines = stream.ReadUInt8();
+            // NOTE: original tests the flag for wide counts only for the fills.
             if (newLines == kWideCountMark) {
                 newLines = stream.ReadUInt16();
             }
