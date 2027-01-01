@@ -128,8 +128,8 @@ public:
 
     bool Function232330(bool* a_handled, TESBoundObject* a_wornObject, std::int32_t a_number, Actor* a_owner, ExtraDataList* a_extra, bool a_left);  // callee at 0x232330
 
-    // Takes the stacks of one item off the wearer, hand by hand, and tells whether the entry has left the list. The function at
-    // 0x23f770 does the same and hands that answer out through a pointer.
+    // Takes the stacks of one item off the wearer, hand by hand, and tells whether the entry has left the list. The
+    // function at 0x23f770 does the same and hands that answer out through a pointer.
     bool TakeOffWornStacks(InventoryEntryData* a_entry, TESObjectREFR* a_ref)
     {
         bool entryGone = false;
