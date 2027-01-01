@@ -9,6 +9,9 @@
 // BGSLocalizedString: GUESS(low); BGSLocalizedStringDL in the community headers; as in the merged skyrim_shared/forms/BGSMessage_3237c0.h
 // BGSDebris, BGSExplosion, BGSImpactDataSet: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); forward-declared only
 // unk24, BGSLocalizedString::value, InitializeModel, a_component, g_zeroPoint331c458, kDefaultHealthPercent, kNoActorValue, kCertain: GUESS(low)
+// TESFile: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); forward-declared only
+// BGSLocalizedString::LoadLocalizedString, TESModel::LoadModelSubrecord, TESModel::LoadTextures, BGSBodyPart::Load, a_file: GUESS(low); the first three as in the merged headers BGSMessage_3237c0.h, TESModelTextureSwap_1ecf20.h and BGSProjectile_265790.h of this folder
+// PART_DATA::Function389910: GUESS(low); the placeholder of the merged unmapped/support/FreeFunction_389910.h, there a free function
 // BaseFormComponent: from declarations/BaseFormComponent.h; BSFixedString: from bscore/BSFixedString.h; NiPoint3: from gamebryo/nimain/NiPoint3_2dfa60.h; all labelled there
 #pragma once
 
@@ -23,6 +26,7 @@
 class BGSDebris;
 class BGSExplosion;
 class BGSImpactDataSet;
+class TESFile;
 class TESModelTextureSwap;
 
 extern const NiPoint3 g_zeroPoint331c458;  // data at 0x331c458
@@ -33,6 +37,8 @@ class BGSLocalizedString
 public:
     BGSLocalizedString();   // callee at 0x20d030
     ~BGSLocalizedString();  // callee at 0x14c670
+
+    void LoadLocalizedString(TESFile* a_file);  // callee at 0x20d450
 
     const char* value;  // 00
 };
@@ -49,6 +55,9 @@ public:
     virtual const char* GetModel() const;                   // 04
     virtual void SetModel(const char* a_model);             // 05
     virtual TESModelTextureSwap* GetAsModelTextureSwap();   // 06
+
+    void LoadModelSubrecord(TESFile* a_file);  // callee at 0x1eade0
+    void LoadTextures(TESFile* a_file);        // callee at 0x1eaf00
 
     BSFixedString  model;        // 08
     void*          textures;     // 10
@@ -101,6 +110,8 @@ struct PART_DATA
         explosionDecalCount = 0;
     }
 
+    void Function389910(TESFile* a_file);  // callee at 0x389910; reads the data from a file
+
     float             damageMult;                   // 00
     std::uint8_t      flags;                        // 04
     std::uint8_t      type;                         // 05
@@ -140,6 +151,9 @@ class BGSBodyPart
 {
 public:
     BGSBodyPart();  // compared: 0x389c40
+
+    // Reads the part from a file, from the parts of the record that the file stands at.
+    bool Load(TESFile* a_file);  // compared: 0x389ed0
 
     BSFixedString      nodeName;                   // 00
     BSFixedString      targetName;                 // 08
