@@ -5,7 +5,8 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_142110000_d_o2.cpp:185
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_142110000_d_o2.cpp:504
 // DecodeNextCharacterd048a0, kMalformedd048a0, PayloadBits, a_text: GUESS(low) STANDIN
-// DecodeStringd04c20, GetByteIndexd05260: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); DecodeString and GetByteIndex there, with the address added here
+// DecodeStringd04c20, GetByteIndexd05260: GUESS(low); the names of the two sibling functions in the next line, with the address added here
+// DecodeString, GetByteIndex: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); their bodies were adapted
 // kZeroTerminatedd048a0, a_buffer, a_length, a_index, begin, character, position: GUESS(low); names chosen here
 #pragma once
 

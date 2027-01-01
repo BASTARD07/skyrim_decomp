@@ -2,7 +2,8 @@
 // Code origin: adapted from the sibling decompilation; adapted bodies are named in the .cpp.
 // SPDX-License-Identifier: CC0-1.0
 // UnlinkTree_ce04e0, a_span: GUESS(low); the name under which the merged PageHeap_ce0040.h declares it
-// RotateLeft, RotateRight, RepairLeft, RepairRight: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); bodies adapted from the files named in the .cpp, where they are RotateInner, RotateOuter and FixupTaggedRBDeleteLeft; these names are chosen here
+// RotateLeft, RotateRight, RepairLeft, RepairRight: GUESS(low); names chosen here
+// RotateInner, RotateOuter, FixupTaggedRBDeleteLeft: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); their bodies were adapted for the four functions above, see the .cpp
 // a_root, a_parent, child, parent, moved, sibling, inner, outer, done, black, left, root, right, successor, childParent, successorBlack: GUESS(low)
 // FreeSpan_ce0040: from PageHeap_ce0040.h, labelled there
 #pragma once
