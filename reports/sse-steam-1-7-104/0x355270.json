@@ -26,7 +26,7 @@
           "/Gy",
           "/showIncludes"
         ],
-        "object_sha256": "30c35823e4e299f03c71d573e1c59d63b981d7f698f8952db2675297547ce27d",
+        "object_sha256": "ea5c22c205462b812f3d9afa8786d02e90f40e910011d91061064a67ecb31cc2",
         "opened_equals_closure": true,
         "repository_files_opened": [
           "reconstruction/bsaudio/BSSoundHandle_164a40.h",
@@ -37,6 +37,7 @@
           "reconstruction/bscore/BSTEventSource_771060.h",
           "reconstruction/bscore/BSTSmartPointer.h",
           "reconstruction/bsscript/GameFunctions_368890.h",
+          "reconstruction/bsscript/GameFunctions_36abf0.h",
           "reconstruction/gamebryo/nianimation/IAnimationGraphManagerHolder_194880.h",
           "reconstruction/gamebryo/nimain/NiPoint3_f23b90.h",
           "reconstruction/skyrim/ai/movement/IMovementState_122cb80.h",
@@ -57,7 +58,7 @@
     }
   },
   "ci_confirmation": {
-    "base_sha": "38be15dbd88c86104093839353501b6866e33e2a",
+    "base_sha": "027d246a484326cefb74845ec1a421ae6388f0a7",
     "build_id": "sse-steam-1-7-104",
     "compiler_pins_sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf",
     "conclusion": "success",
@@ -68,7 +69,7 @@
       "machine": "homelab-podman",
       "os": "linux"
     },
-    "head_sha": "a19e823e05966febc4059d8746a1ac8bc25b65cf",
+    "head_sha": "f2f8f5fd4d3d3d59ac4fac5e90ed6780c603b50c",
     "host_id": "github-windows-native",
     "job": "hash",
     "kind": "pr-check-hash",
@@ -81,10 +82,10 @@
     "recipe_sha256": "923a7ef7ea6d9792a66669014f059f40af29e111b065f2ae6b0a6835d7f4e838",
     "result": "hash-match",
     "run_attempt": 1,
-    "run_id": 52957656635,
+    "run_id": 53046805953,
     "rva": "0x355270",
     "schema": 2,
-    "source_sha256": "7bc031a7d6d443fab5c609f11fe9946253665f3a88a6d5c653a1bf078abf2b03",
+    "source_sha256": "67ab5d79fac9d6b3e82d304f611efdffdf6d8d09531527525312d2051d7d0113",
     "status": "pass",
     "symbols": [
       "?Function355270@@YA_NPEBUSCRIPT_PARAMETER@@PEAVScriptData@@PEAVTESObjectREFR@@2PEAVScript@@PEAVScriptLocals@@AEANAEAI@Z"
@@ -120,7 +121,7 @@
         "candidate": {
           "code_section_sha256": "938ac0615523df38dda84f6d787f875c340da17e23aaff25b52ea96860c41552",
           "code_sections": 1,
-          "object_sha256": "30c35823e4e299f03c71d573e1c59d63b981d7f698f8952db2675297547ce27d"
+          "object_sha256": "ea5c22c205462b812f3d9afa8786d02e90f40e910011d91061064a67ecb31cc2"
         },
         "comparator": {
           "source_sha256": "6bf71d89b21ea1da2659302269501becec45984942f017f52a1b71d339d08e46",
@@ -183,7 +184,7 @@
         "result": "pass",
         "source": {
           "path": "reconstruction/unmapped/support/FreeFunction_355270.cpp",
-          "source_revision": "7bc031a7d6d443fab5c609f11fe9946253665f3a88a6d5c653a1bf078abf2b03"
+          "source_revision": "67ab5d79fac9d6b3e82d304f611efdffdf6d8d09531527525312d2051d7d0113"
         },
         "symbol_map_sha256": "c155aacabfed8ff04ed198b7d769e6bbdcc712db48ed0c2e8a4809b525ced6ea",
         "target": {
@@ -196,7 +197,7 @@
   ],
   "source": {
     "compiled": "reconstruction/unmapped/support/FreeFunction_355270.cpp",
-    "digest": "7bc031a7d6d443fab5c609f11fe9946253665f3a88a6d5c653a1bf078abf2b03",
+    "digest": "67ab5d79fac9d6b3e82d304f611efdffdf6d8d09531527525312d2051d7d0113",
     "digest_method": "tu-sha256-v2",
     "translation_unit": [
       "reconstruction/bsaudio/BSSoundHandle_164a40.h",
@@ -207,6 +208,7 @@
       "reconstruction/bscore/BSTEventSource_771060.h",
       "reconstruction/bscore/BSTSmartPointer.h",
       "reconstruction/bsscript/GameFunctions_368890.h",
+      "reconstruction/bsscript/GameFunctions_36abf0.h",
       "reconstruction/gamebryo/nianimation/IAnimationGraphManagerHolder_194880.h",
       "reconstruction/gamebryo/nimain/NiPoint3_f23b90.h",
       "reconstruction/skyrim/ai/movement/IMovementState_122cb80.h",

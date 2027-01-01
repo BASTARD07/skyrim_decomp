@@ -7,7 +7,7 @@
 // GameFunctions::SetRelationshipRank: CRASHLOGGER_PDB(59818@2026.10.24); CrashLogger name without its old-build address suffix
 // SCRIPT_PARAMETER, ScriptData, ScriptLocals, TESObjectREFR: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the parameter types of SCRIPT_FUNCTION::Execute_t (RE/S/SCRIPT_FUNCTION.h)
 // a_paramInfo, a_scriptData, a_thisObj, a_containingObj, a_scriptObj, a_locals, a_opcodeOffsetPtr: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the parameter names of Script::ParseParameters there
-// Script, Script::ParseParameters: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) OBSERVED; called as in the merged unit bsscript/Script_351170.h, with the script-data pointer CommonLibSSE-NG declares
+// Script, Script::ParseParameters: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) OBSERVED; the script-data pointer follows CommonLibSSE-NG
 // FormType, FormType::ActorCharacter, TESObjectREFR::formType: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the TESForm member at 0x1A
 // TESObjectREFR::AsActor: GUESS(low); a form-type checked cast to Actor
 // Actor, TESNPC, BGSRelationship, BGSRelationship::RELATIONSHIP_LEVEL, kLover, kAlly, kConfidant, kFriend, kAcquaintance, kRival, kFoe, kEnemy, kArchnemesis, BGSStoryEventManager: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); only the members the compared code uses are declared
@@ -23,13 +23,11 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1403c0000_3_f4.cpp:1096 resembles BGSStoryEventManager::AddEvent (found by the origin check after drafting; not opened; nothing was adapted from it; CC0-1.0)
 #pragma once
 
+#include "GameFunctions_36abf0.h"
+
 #include <cstddef>
 #include <cstdint>
 
-struct SCRIPT_PARAMETER;
-class ScriptData;
-class ScriptLocals;
-class TESObjectREFR;
 class TESNPC;
 class Actor;
 
@@ -113,20 +111,4 @@ public:
     }
 
     std::uint32_t AddEvent_Impl(std::uint32_t a_index, const void* a_event);  // compared callee: 0x5339b0
-};
-
-class Script
-{
-public:
-    static bool ParseParameters(const SCRIPT_PARAMETER* a_paramInfo, ScriptData* a_scriptData, std::uint32_t& a_opcodeOffsetPtr,
-                                TESObjectREFR* a_thisObj, TESObjectREFR* a_containingObj, Script* a_scriptObj,
-                                ScriptLocals* a_locals, ...);  // compared callee: 0x344ca0
-};
-
-class GameFunctions
-{
-public:
-    static bool SetRelationshipRank(const SCRIPT_PARAMETER* a_paramInfo, ScriptData* a_scriptData, TESObjectREFR* a_thisObj,
-                                    TESObjectREFR* a_containingObj, Script* a_scriptObj, ScriptLocals* a_locals, double&,
-                                    std::uint32_t& a_opcodeOffsetPtr);
 };

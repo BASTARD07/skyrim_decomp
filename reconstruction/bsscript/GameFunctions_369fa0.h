@@ -8,7 +8,8 @@
 // SCRIPT_PARAMETER, ScriptData, ScriptLocals: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the parameter types of SCRIPT_FUNCTION::Execute_t (RE/S/SCRIPT_FUNCTION.h)
 // TESObjectREFR::AsActor: GUESS(low); a form-type checked cast to Actor
 // g_format183f0f0: GUESS(low); the format the console line is printed with
-// a_thisObj, a_result, found: GUESS(low)
+// a_thisObj: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the parameter name of Script::ParseParameters there
+// a_result, found: GUESS(low)
 // Script_tls_0x600, g_31dfb70: GUESS(low); declared as in the merged unit skyrim_shared/conditions/Script.h (the console-mode flag and the console log pointer)
 // TESForm, FormType::ActorCharacter, TESForm::formType, FormType: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through skyrim_shared/forms/TESForm.h
 // TESObjectREFR: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) EXE_RTTI; through skyrim_shared/refs/TESObjectREFR_2e6f30.h
@@ -16,17 +17,14 @@
 // ConsoleLog, ConsoleLog::Function90f1b0: from skyrim/interface/ConsoleLog_90f1b0.h, labelled there
 #pragma once
 
+#include "GameFunctions_36abf0.h"
+
 #include "../skyrim_shared/actors/Actor_6d32c0.h"
 
 #include <cstddef>
 #include <cstdint>
 
 #include "../skyrim/interface/ConsoleLog_90f1b0.h"
-
-struct SCRIPT_PARAMETER;
-class ScriptData;
-class ScriptLocals;
-class Script;
 
 static_assert(offsetof(TESForm, formType) == 0x1A, "TESForm::formType offset");
 static_assert(sizeof(TESForm) == 0x20, "TESForm size");
@@ -47,11 +45,4 @@ class ConditionFunctions
 {
 public:
     static bool GetActivationHeight(TESObjectREFR*, void*, void*, double&);  // compared callee: 0x33eac0
-};
-
-class GameFunctions
-{
-public:
-    static bool GetActivationHeight(const SCRIPT_PARAMETER*, ScriptData*, TESObjectREFR* a_thisObj, TESObjectREFR*, Script*,
-                                    ScriptLocals*, double& a_result, std::uint32_t&);
 };

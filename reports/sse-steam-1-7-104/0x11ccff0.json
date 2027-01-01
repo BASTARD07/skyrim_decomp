@@ -26,13 +26,14 @@
           "/Gy",
           "/showIncludes"
         ],
-        "object_sha256": "79572f3b86160008b18abbf2693e2af041f85d0d8da0c031bc73ec7d48fb96ee",
+        "object_sha256": "fea82e3e4bf16acc64d6acf13ecc4a17e9755e5649a126d150b65d344bee3306",
         "opened_equals_closure": true,
         "repository_files_opened": [
           "reconstruction/skyrim/ai/movement/IMovementInterface.h",
           "reconstruction/skyrim/ai/movement/IMovementPlannerAgent.h",
           "reconstruction/skyrim/ai/movement/IMovementSetPathFollowing.h",
           "reconstruction/skyrim/ai/movement/IPipelineStageInterface.h",
+          "reconstruction/skyrim/ai/movement/MovementAgentPathFollowerStandard_11ccfa0.h",
           "reconstruction/skyrim/ai/movement/MovementAgentPathFollowerStandard_11ccff0.cpp",
           "reconstruction/skyrim/ai/movement/MovementAgentPathFollowerStandard_11ccff0.h"
         ]
@@ -40,7 +41,7 @@
     }
   },
   "ci_confirmation": {
-    "base_sha": "301129285ce7953575bdb10260b4b3aa2c86c68d",
+    "base_sha": "edb65493118907930e88245d00cb88b4561e9498",
     "build_id": "sse-steam-1-7-104",
     "compiler_pins_sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf",
     "conclusion": "success",
@@ -51,7 +52,7 @@
       "machine": "homelab-podman",
       "os": "linux"
     },
-    "head_sha": "8047aea0b9e6a596b63ead6403be5c507d01b928",
+    "head_sha": "718492b5da49de5b8fb7cf0df4cf03c5538499b4",
     "host_id": "github-windows-native",
     "job": "hash",
     "kind": "pr-check-hash",
@@ -64,10 +65,10 @@
     "recipe_sha256": "923a7ef7ea6d9792a66669014f059f40af29e111b065f2ae6b0a6835d7f4e838",
     "result": "hash-match",
     "run_attempt": 1,
-    "run_id": 53026331186,
+    "run_id": 53058199048,
     "rva": "0x11ccff0",
     "schema": 2,
-    "source_sha256": "8ff33a00fbd7d4bd9686b81c5393931e316839f81ca482a953c0c132b6fe8326",
+    "source_sha256": "463c7f10277859bbbb7c084537ca5fc192cd32d7146e5c80bc9e5a4cd9dbb3f3",
     "status": "pass",
     "symbols": [
       "?UnregisterInterfaces@MovementAgentPathFollowerStandard@@QEAAXXZ"
@@ -103,7 +104,7 @@
         "candidate": {
           "code_section_sha256": "b84b992d71adb4cf8570edaefaa3e2959ea318d9fa9c1c658ec4a2f00fea9e10",
           "code_sections": 1,
-          "object_sha256": "79572f3b86160008b18abbf2693e2af041f85d0d8da0c031bc73ec7d48fb96ee"
+          "object_sha256": "fea82e3e4bf16acc64d6acf13ecc4a17e9755e5649a126d150b65d344bee3306"
         },
         "comparator": {
           "source_sha256": "6bf71d89b21ea1da2659302269501becec45984942f017f52a1b71d339d08e46",
@@ -166,7 +167,7 @@
         "result": "pass",
         "source": {
           "path": "reconstruction/skyrim/ai/movement/MovementAgentPathFollowerStandard_11ccff0.cpp",
-          "source_revision": "8ff33a00fbd7d4bd9686b81c5393931e316839f81ca482a953c0c132b6fe8326"
+          "source_revision": "463c7f10277859bbbb7c084537ca5fc192cd32d7146e5c80bc9e5a4cd9dbb3f3"
         },
         "symbol_map_sha256": "029c375e46d1a4d514e6cb4f286e686a53b70ca6f17fa5c0e25c2f320d521fc4",
         "target": {
@@ -179,13 +180,14 @@
   ],
   "source": {
     "compiled": "reconstruction/skyrim/ai/movement/MovementAgentPathFollowerStandard_11ccff0.cpp",
-    "digest": "8ff33a00fbd7d4bd9686b81c5393931e316839f81ca482a953c0c132b6fe8326",
+    "digest": "463c7f10277859bbbb7c084537ca5fc192cd32d7146e5c80bc9e5a4cd9dbb3f3",
     "digest_method": "tu-sha256-v2",
     "translation_unit": [
       "reconstruction/skyrim/ai/movement/IMovementInterface.h",
       "reconstruction/skyrim/ai/movement/IMovementPlannerAgent.h",
       "reconstruction/skyrim/ai/movement/IMovementSetPathFollowing.h",
       "reconstruction/skyrim/ai/movement/IPipelineStageInterface.h",
+      "reconstruction/skyrim/ai/movement/MovementAgentPathFollowerStandard_11ccfa0.h",
       "reconstruction/skyrim/ai/movement/MovementAgentPathFollowerStandard_11ccff0.cpp",
       "reconstruction/skyrim/ai/movement/MovementAgentPathFollowerStandard_11ccff0.h"
     ]

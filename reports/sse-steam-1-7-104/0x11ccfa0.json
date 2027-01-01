@@ -26,7 +26,7 @@
           "/Gy",
           "/showIncludes"
         ],
-        "object_sha256": "45487f7a32ed05b9c1a48722e2f3de8352efe65cdddfb10a5c32403c3cfac1dc",
+        "object_sha256": "57d616aa1ff05e2721fa043002a406cc10bc43564f8d56eaad402c660e6fca88",
         "opened_equals_closure": true,
         "repository_files_opened": [
           "reconstruction/skyrim/ai/movement/IMovementInterface.h",
@@ -40,7 +40,7 @@
     }
   },
   "ci_confirmation": {
-    "base_sha": "301129285ce7953575bdb10260b4b3aa2c86c68d",
+    "base_sha": "edb65493118907930e88245d00cb88b4561e9498",
     "build_id": "sse-steam-1-7-104",
     "compiler_pins_sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf",
     "conclusion": "success",
@@ -51,7 +51,7 @@
       "machine": "homelab-podman",
       "os": "linux"
     },
-    "head_sha": "8047aea0b9e6a596b63ead6403be5c507d01b928",
+    "head_sha": "718492b5da49de5b8fb7cf0df4cf03c5538499b4",
     "host_id": "github-windows-native",
     "job": "hash",
     "kind": "pr-check-hash",
@@ -64,10 +64,10 @@
     "recipe_sha256": "923a7ef7ea6d9792a66669014f059f40af29e111b065f2ae6b0a6835d7f4e838",
     "result": "hash-match",
     "run_attempt": 1,
-    "run_id": 53026331186,
+    "run_id": 53058199048,
     "rva": "0x11ccfa0",
     "schema": 2,
-    "source_sha256": "a7f022a2312827525226d1cd7abaf4df02298616374273de62b58f82b56e4aed",
+    "source_sha256": "16d63c87b87241f49e1077692fd9e814a6edfcbfee7e11ab7458a1304edb21dc",
     "status": "pass",
     "symbols": [
       "?RegisterInterfaces@MovementAgentPathFollowerStandard@@QEAAXPEAVIMovementControllerRegisterInterface@@@Z"
@@ -103,7 +103,7 @@
         "candidate": {
           "code_section_sha256": "5795ec9fdf2af9f6683a1c1d745a25a5b8631ed089ba76530468ed691c55b4b4",
           "code_sections": 1,
-          "object_sha256": "45487f7a32ed05b9c1a48722e2f3de8352efe65cdddfb10a5c32403c3cfac1dc"
+          "object_sha256": "57d616aa1ff05e2721fa043002a406cc10bc43564f8d56eaad402c660e6fca88"
         },
         "comparator": {
           "source_sha256": "6bf71d89b21ea1da2659302269501becec45984942f017f52a1b71d339d08e46",
@@ -166,7 +166,7 @@
         "result": "pass",
         "source": {
           "path": "reconstruction/skyrim/ai/movement/MovementAgentPathFollowerStandard_11ccfa0.cpp",
-          "source_revision": "a7f022a2312827525226d1cd7abaf4df02298616374273de62b58f82b56e4aed"
+          "source_revision": "16d63c87b87241f49e1077692fd9e814a6edfcbfee7e11ab7458a1304edb21dc"
         },
         "symbol_map_sha256": "c762f79004af3ca92d1e2a1888c1283807514aeb4914be8c8102f155baa9de9f",
         "target": {
@@ -179,7 +179,7 @@
   ],
   "source": {
     "compiled": "reconstruction/skyrim/ai/movement/MovementAgentPathFollowerStandard_11ccfa0.cpp",
-    "digest": "a7f022a2312827525226d1cd7abaf4df02298616374273de62b58f82b56e4aed",
+    "digest": "16d63c87b87241f49e1077692fd9e814a6edfcbfee7e11ab7458a1304edb21dc",
     "digest_method": "tu-sha256-v2",
     "translation_unit": [
       "reconstruction/skyrim/ai/movement/IMovementInterface.h",

@@ -26,13 +26,14 @@
           "/Gy",
           "/showIncludes"
         ],
-        "object_sha256": "2bc6146ee776c6c790b237beb00497d1a6692c0553473d4c6889983c59d1f35e",
+        "object_sha256": "8e16443439d20b9d07f630742e8468b4ca213026365adfcdc1f70f4a8391538c",
         "opened_equals_closure": true,
         "repository_files_opened": [
           "reconstruction/skyrim/ai/movement/IMovementInterface.h",
           "reconstruction/skyrim/ai/movement/IMovementPlannerAgent.h",
           "reconstruction/skyrim/ai/movement/IMovementSetPathFollowing.h",
           "reconstruction/skyrim/ai/movement/IPipelineStageInterface.h",
+          "reconstruction/skyrim/ai/movement/MovementAgentPathFollowerStandard_11ccfa0.h",
           "reconstruction/skyrim/ai/movement/MovementAgentPathFollowerStandard_11ccff0.h",
           "reconstruction/skyrim/ai/movement/Owner1227f60.cpp",
           "reconstruction/skyrim/ai/movement/Owner1227f60.h"
@@ -41,7 +42,7 @@
     }
   },
   "ci_confirmation": {
-    "base_sha": "301129285ce7953575bdb10260b4b3aa2c86c68d",
+    "base_sha": "edb65493118907930e88245d00cb88b4561e9498",
     "build_id": "sse-steam-1-7-104",
     "compiler_pins_sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf",
     "conclusion": "success",
@@ -52,7 +53,7 @@
       "machine": "homelab-podman",
       "os": "linux"
     },
-    "head_sha": "8047aea0b9e6a596b63ead6403be5c507d01b928",
+    "head_sha": "718492b5da49de5b8fb7cf0df4cf03c5538499b4",
     "host_id": "github-windows-native",
     "job": "hash",
     "kind": "pr-check-hash",
@@ -65,10 +66,10 @@
     "recipe_sha256": "923a7ef7ea6d9792a66669014f059f40af29e111b065f2ae6b0a6835d7f4e838",
     "result": "hash-match",
     "run_attempt": 1,
-    "run_id": 53026331186,
+    "run_id": 53058199048,
     "rva": "0x1227f60",
     "schema": 2,
-    "source_sha256": "bb526f5e1111999ee3426ebb8be1ca8e387d4d26abf19e27824168e3b9485c31",
+    "source_sha256": "63713061c8f46f0df4f7cc737f41ad55f8b74c5e49247d9b5e70f6fa6ce46504",
     "status": "pass",
     "symbols": [
       "?Function1227f60@Owner1227f60@@QEAAXXZ"
@@ -103,7 +104,7 @@
         "candidate": {
           "code_section_sha256": "7493f9b6a4091fce511ba0a5e2b3b196637967af5e68dcfdaa3ce59ba98bd6a0",
           "code_sections": 1,
-          "object_sha256": "2bc6146ee776c6c790b237beb00497d1a6692c0553473d4c6889983c59d1f35e"
+          "object_sha256": "8e16443439d20b9d07f630742e8468b4ca213026365adfcdc1f70f4a8391538c"
         },
         "comparator": {
           "source_sha256": "6bf71d89b21ea1da2659302269501becec45984942f017f52a1b71d339d08e46",
@@ -166,7 +167,7 @@
         "result": "pass",
         "source": {
           "path": "reconstruction/skyrim/ai/movement/Owner1227f60.cpp",
-          "source_revision": "bb526f5e1111999ee3426ebb8be1ca8e387d4d26abf19e27824168e3b9485c31"
+          "source_revision": "63713061c8f46f0df4f7cc737f41ad55f8b74c5e49247d9b5e70f6fa6ce46504"
         },
         "symbol_map_sha256": "22c40bce2ca429f66e8b5d92065da0c46309b14053f691a690a333e374fc658e",
         "target": {
@@ -179,13 +180,14 @@
   ],
   "source": {
     "compiled": "reconstruction/skyrim/ai/movement/Owner1227f60.cpp",
-    "digest": "bb526f5e1111999ee3426ebb8be1ca8e387d4d26abf19e27824168e3b9485c31",
+    "digest": "63713061c8f46f0df4f7cc737f41ad55f8b74c5e49247d9b5e70f6fa6ce46504",
     "digest_method": "tu-sha256-v2",
     "translation_unit": [
       "reconstruction/skyrim/ai/movement/IMovementInterface.h",
       "reconstruction/skyrim/ai/movement/IMovementPlannerAgent.h",
       "reconstruction/skyrim/ai/movement/IMovementSetPathFollowing.h",
       "reconstruction/skyrim/ai/movement/IPipelineStageInterface.h",
+      "reconstruction/skyrim/ai/movement/MovementAgentPathFollowerStandard_11ccfa0.h",
       "reconstruction/skyrim/ai/movement/MovementAgentPathFollowerStandard_11ccff0.h",
       "reconstruction/skyrim/ai/movement/Owner1227f60.cpp",
       "reconstruction/skyrim/ai/movement/Owner1227f60.h"

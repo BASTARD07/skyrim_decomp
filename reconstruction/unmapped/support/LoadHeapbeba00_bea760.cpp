@@ -8,6 +8,9 @@
 
 #include "bscore/BinaryHeap9f1520.h"
 
+// noinline: compared callee 0xbeb3b0, the append that FinishedCollector_bea760 calls and BSTArray_beb3b0.cpp compiles.
+extern template std::uint32_t BSTArray<BSTSmartPointer<Recordbebc80>, BSTArrayHeapAllocator>::Add(const BSTSmartPointer<Recordbebc80>& item);
+
 // guess: Remove the first load that has finished and move its replacement down the heap.
 // NOTE: original moves the replacement only down, so one with a higher priority than its parent stays below it.
 bool LoadHeapbeba00::RemoveFinished(const FinishedCollector_bea760& a_collector)

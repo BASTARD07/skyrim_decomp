@@ -1,0 +1,254 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "__real@3f000000": {
+      "rva": 28687892,
+      "size": null
+    },
+    "__real@3e4ccccd": {
+      "rva": 28687864,
+      "size": null
+    },
+    "__xmm@000000003d4ccccd3e4ccccd3e4ccccd": {
+      "rva": 27882032,
+      "size": null
+    },
+    "__imp_TlsGetValue": {
+      "rva": 24937496,
+      "size": null
+    },
+    "?BuildMoppCode@@YAPEAVhkpMoppCode@@PEAVhkpMoppMediator@@PEBVhkpShapeContainer@@AEBVMoppSettings10ec770@@PEAUChunkArray10ec770@@@Z": {
+      "rva": 17745776,
+      "size": 748
+    },
+    "??0MoppBuilder10ec770@@QEAA@H@Z": {
+      "rva": 17921392,
+      "size": null
+    },
+    "??0CostParams10ec770@@QEAA@H@Z": {
+      "rva": 17920992,
+      "size": null
+    },
+    "?SetCostParams@MoppBuilder10ec770@@QEAAXAEBUCostParams10ec770@@@Z": {
+      "rva": 17921552,
+      "size": null
+    },
+    "?GetError@MoppSettings10ec770@@QEBAMXZ": {
+      "rva": 17745552,
+      "size": null
+    },
+    "?GetWeightA@MoppSettings10ec770@@QEBAMXZ": {
+      "rva": 17745584,
+      "size": null
+    },
+    "?GetWeightB@MoppSettings10ec770@@QEBAMXZ": {
+      "rva": 17745472,
+      "size": null
+    },
+    "?GetTolerance@MoppSettings10ec770@@QEBA?AUhkVector4@@XZ": {
+      "rva": 17745504,
+      "size": null
+    },
+    "?SetFitParams@MoppBuilder10ec770@@QEAAXAEBUFitParams10ec770@@@Z": {
+      "rva": 17921584,
+      "size": null
+    },
+    "??0SplitterParams10ec770@@QEAA@H@Z": {
+      "rva": 17921312,
+      "size": null
+    },
+    "?SetSplitterParams@MoppBuilder10ec770@@QEAAXAEBUSplitterParams10ec770@@@Z": {
+      "rva": 17921520,
+      "size": null
+    },
+    "?GetBufferSize@MoppBuilder10ec770@@QEBAHPEAVhkpMoppMediator@@@Z": {
+      "rva": 17921648,
+      "size": null
+    },
+    "?g_hkMemoryRouterTlsSlot@@3IA": {
+      "rva": 52799556,
+      "size": null
+    },
+    "?g_hkError@@3PEAVhkError@@EA": {
+      "rva": 52799640,
+      "size": null
+    },
+    "?Build@MoppBuilder10ec770@@QEAAPEAVhkpMoppCode@@PEAVhkpMoppMediator@@PEAXH@Z": {
+      "rva": 17921712,
+      "size": null
+    },
+    "?s_alloc@hkContainerHeapAllocator@@2UAllocator@1@A": {
+      "rva": 34328072,
+      "size": null
+    },
+    "?InsertAt@ChunkArray10ec770@@QEAAXAEAVhkMemoryAllocator@@HPEBUMoppChunk10ec770@@H@Z": {
+      "rva": 17746528,
+      "size": null
+    },
+    "??1MoppBuilder10ec770@@QEAA@XZ": {
+      "rva": 17921504,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "__real@3f000000",
+        "rva": "0x1b5be14",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "__real@3e4ccccd",
+        "rva": "0x1b5bdf8",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "__xmm@000000003d4ccccd3e4ccccd3e4ccccd",
+        "rva": "0x1a97230",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "__imp_TlsGetValue",
+        "rva": "0x17c8418",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?BuildMoppCode@@YAPEAVhkpMoppCode@@PEAVhkpMoppMediator@@PEBVhkpShapeContainer@@AEBVMoppSettings10ec770@@PEAUChunkArray10ec770@@@Z",
+        "rva": "0x10ec770",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??0MoppBuilder10ec770@@QEAA@H@Z",
+        "rva": "0x1117570",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??0CostParams10ec770@@QEAA@H@Z",
+        "rva": "0x11173e0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?SetCostParams@MoppBuilder10ec770@@QEAAXAEBUCostParams10ec770@@@Z",
+        "rva": "0x1117610",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?GetError@MoppSettings10ec770@@QEBAMXZ",
+        "rva": "0x10ec690",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?GetWeightA@MoppSettings10ec770@@QEBAMXZ",
+        "rva": "0x10ec6b0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?GetWeightB@MoppSettings10ec770@@QEBAMXZ",
+        "rva": "0x10ec640",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?GetTolerance@MoppSettings10ec770@@QEBA?AUhkVector4@@XZ",
+        "rva": "0x10ec660",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?SetFitParams@MoppBuilder10ec770@@QEAAXAEBUFitParams10ec770@@@Z",
+        "rva": "0x1117630",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??0SplitterParams10ec770@@QEAA@H@Z",
+        "rva": "0x1117520",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?SetSplitterParams@MoppBuilder10ec770@@QEAAXAEBUSplitterParams10ec770@@@Z",
+        "rva": "0x11175f0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?GetBufferSize@MoppBuilder10ec770@@QEBAHPEAVhkpMoppMediator@@@Z",
+        "rva": "0x1117670",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_hkMemoryRouterTlsSlot@@3IA",
+        "rva": "0x325a844",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_hkError@@3PEAVhkError@@EA",
+        "rva": "0x325a898",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Build@MoppBuilder10ec770@@QEAAPEAVhkpMoppCode@@PEAVhkpMoppMediator@@PEAXH@Z",
+        "rva": "0x11176b0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?s_alloc@hkContainerHeapAllocator@@2UAllocator@1@A",
+        "rva": "0x20bce08",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?InsertAt@ChunkArray10ec770@@QEAAXAEAVhkMemoryAllocator@@HPEBUMoppChunk10ec770@@H@Z",
+        "rva": "0x10eca60",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??1MoppBuilder10ec770@@QEAA@XZ",
+        "rva": "0x11175e0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

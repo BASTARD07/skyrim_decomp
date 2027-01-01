@@ -13,18 +13,16 @@
 // TESObjectREFR::Slot01 to TESObjectREFR::Slot6F, FadeNodeOf, a_object, node, object, g_isolatedFadeNode: GUESS(low)
 #pragma once
 
+#include "ConsoleFunctions.h"
+
 #include <cstdint>
 #include "TESObjectREFR_359250.h"
 #include "../gamebryo/nimain/NiAVObject.h"
 
-struct SCRIPT_PARAMETER;
 class BSFadeNode;
 class NiNode;
 class NiRTTI;
 class NiSwitchNode;
-class Script;
-class ScriptData;
-class ScriptLocals;
 
 // The only fade node that is still drawn, or null when everything is.
 extern BSFadeNode* g_isolatedFadeNode;  // data at 0x33d3ca8
@@ -38,9 +36,3 @@ inline BSFadeNode* FadeNodeOf(NiAVObject* a_object)
     }
     return node;
 }
-
-class ConsoleFunctions
-{
-public:
-    static bool IsolateRendering(const SCRIPT_PARAMETER* a_paramInfo, ScriptData* a_scriptData, TESObjectREFR* a_thisObj, TESObjectREFR* a_containingObj, Script* a_scriptObj, ScriptLocals* a_locals, double& a_result, std::uint32_t& a_opcodeOffsetPtr);  // compared: 0x37b530
-};

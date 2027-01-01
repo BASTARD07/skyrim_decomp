@@ -1,21 +1,19 @@
-// Source exposure: binary-analysis (the pinned image listing).
+// Source exposure: mixed (community declarations, run-time type information and the pinned image listing).
 // Code origin: original, from the pinned image listing.
-// ExtraDataList, BSExtraData, ExtraForcedTarget, ObjectRefHandle, GetByType, Function172410, g_nullHandle: GUESS(low)
+// ExtraDataList, ExtraForcedTarget, ObjectRefHandle, GetByType, Function172410, g_nullHandle: GUESS(low)
+// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
+// BSExtraData: EXE_RTTI; through skyrim_shared/extradata/BSExtraData_185420.h
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
 
+#include "BSExtraData_185420.h"
+
 struct ObjectRefHandle {
     std::uint32_t value;
 
     ObjectRefHandle() : value(0) {}
-};
-
-class BSExtraData {
-public:
-    virtual ~BSExtraData();
-    BSExtraData* next; // 08
 };
 
 class ExtraForcedTarget : public BSExtraData {

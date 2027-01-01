@@ -5,7 +5,7 @@
 // hkpCapsuleShape::Unk_0E, hkpCapsuleShape::vertexA, hkpCapsuleShape::vertexB, hkVector4, hkVector4::quad: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // hkpCapsuleShape::unk00, VertexWithID, a_direction, a_vertex, kVertexB, kIDBits: GUESS(low); declared non-virtual here, because the other slots are not declared
 // Dot3, a_left, a_right: GUESS(low)
-// Adapted bodies: Dot3 is similar to the helper in the sibling files cited below (CC0-1.0), which were not opened; the compared body is original
+// Adapted bodies: none. Dot3 is similar to the helper in the sibling files cited below (CC0-1.0), which were not opened; the compared body is original
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e src/staging/blk_00dc0000_od_o2_gs_nood_nogs_variant.cpp:114
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/staging/blk_00dc0000_od_o2_gs_nood_nogs_variant.cpp:173
 #pragma once
@@ -13,12 +13,7 @@
 #include <cstddef>
 #include <cstdint>
 
-#include <intrin.h>
-
-struct hkVector4
-{
-    __m128 quad;  // 00
-};
+#include "hkVector4_1081450.h"
 
 // A vertex whose fourth number carries its ID.
 struct VertexWithID

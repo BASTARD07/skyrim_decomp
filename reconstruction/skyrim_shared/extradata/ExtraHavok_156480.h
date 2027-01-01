@@ -1,4 +1,4 @@
-// Source exposure: mixed (community headers; the pinned image listing).
+// Source exposure: mixed (CrashLogger names; community headers; the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing; names and prototypes as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // ExtraHavok: EXE_RTTI
@@ -11,14 +11,7 @@
 #include <cstdint>
 #include <intrin.h>
 
-class BSExtraData
-{
-public:
-    virtual ~BSExtraData() {}
-
-    BSExtraData* next;
-};
-static_assert(sizeof(BSExtraData) == 0x10, "BSExtraData size");
+#include "BSExtraData_185420.h"
 
 class HavokRefObject
 {

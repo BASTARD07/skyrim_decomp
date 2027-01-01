@@ -16855,13 +16855,6 @@
       "window": true
     },
     {
-      "rva": 7714352,
-      "size": 481,
-      "extent_source": "local-function-table",
-      "class": "PlayerCharacter",
-      "window": true
-    },
-    {
       "rva": 7715904,
       "size": 262,
       "extent_source": "local-function-table",
@@ -19024,6 +19017,12 @@
     {
       "rva": 8528848,
       "size": 949,
+      "extent_source": "local-function-table",
+      "window": true
+    },
+    {
+      "rva": 8532848,
+      "size": 238,
       "extent_source": "local-function-table",
       "window": true
     }

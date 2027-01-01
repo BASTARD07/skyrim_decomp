@@ -18,16 +18,12 @@
 // ConsoleLog, ConsoleLog::Function90f1b0: from skyrim/interface/ConsoleLog_90f1b0.h, labelled there
 #pragma once
 
+#include "ConsoleFunctions.h"
+
 #include <cstddef>
 #include <cstdint>
 
 #include "../skyrim/interface/ConsoleLog_90f1b0.h"
-
-struct SCRIPT_PARAMETER;
-class ScriptData;
-class ScriptLocals;
-class TESObjectREFR;
-class Script;
 
 class BSVolumetricLightingRenderData
 {
@@ -93,11 +89,3 @@ extern const char  g_format1842f80[];
 extern const char  g_format1842f98[];
 extern const char  g_string1840898[];
 extern const char  g_string184089c[];
-
-class ConsoleFunctions
-{
-public:
-    static bool PrintVolumetricLightingParameters(const SCRIPT_PARAMETER*, ScriptData*, TESObjectREFR*, TESObjectREFR*,
-                                                  Script*, ScriptLocals*, double&,
-                                                  std::uint32_t&);  // compared: 0x37c9f0
-};

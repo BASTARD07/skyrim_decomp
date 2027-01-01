@@ -6,7 +6,7 @@
 // SCRIPT_PARAMETER, ScriptData, ScriptLocals: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the parameter types of SCRIPT_FUNCTION::Execute_t (RE/S/SCRIPT_FUNCTION.h)
 // a_paramInfo, a_scriptData, a_thisObj, a_containingObj, a_scriptObj, a_locals, a_opcodeOffsetPtr: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the parameter names of Script::ParseParameters there
 // a_result: GUESS(low); named after the parameter of CommonLibSSE-NG's SCRIPT_FUNCTION::Execute_t
-// Script, Script::ParseParameters: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) OBSERVED; called as in the merged unit bsscript/Script_351170.h, with the script-data pointer CommonLibSSE-NG declares
+// Script, Script::ParseParameters: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) OBSERVED; the script-data pointer follows CommonLibSSE-NG
 // TESObjectCELL: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); forward-declared only
 // ConditionFunctions: GUESS(low); the static container as the merged units ConditionFunctions_330290.h and ConditionFunctions_32ffc0.h name it
 // ConditionFunctions::IsCellOwner: CRASHLOGGER_PDB(59818@2026.10.24); CrashLogger name without its old-build address suffix; called with the cell and the owner form
@@ -20,6 +20,8 @@
 // PlayerCharacter: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the name this unit was drafted with; declared in the included skyrim_shared/actors/PlayerCharacter_741580.h, which names its own source
 #pragma once
 
+#include "GameFunctions_36abf0.h"
+
 #include "../skyrim_shared/forms/TESContainer.h"
 
 #include "../skyrim_shared/actors/PlayerCharacter_741580.h"
@@ -27,31 +29,12 @@
 #include <cstddef>
 #include <cstdint>
 
-struct SCRIPT_PARAMETER;
-class ScriptData;
-class ScriptLocals;
 class TESObjectCELL;
 
 static_assert(offsetof(TESObjectREFR, data) == 0x40, "TESObjectREFR::data offset");
-
-class Script
-{
-public:
-    static bool ParseParameters(const SCRIPT_PARAMETER* a_paramInfo, ScriptData* a_scriptData, std::uint32_t& a_opcodeOffsetPtr,
-                                TESObjectREFR* a_thisObj, TESObjectREFR* a_containingObj, Script* a_scriptObj,
-                                ScriptLocals* a_locals, ...);  // compared callee: 0x344ca0
-};
 
 class ConditionFunctions
 {
 public:
     static bool IsCellOwner(TESObjectREFR*, void*, void*, double&);  // compared callee: 0x337910
-};
-
-class GameFunctions
-{
-public:
-    static bool IsCellOwner(const SCRIPT_PARAMETER* a_paramInfo, ScriptData* a_scriptData, TESObjectREFR* a_thisObj,
-                            TESObjectREFR* a_containingObj, Script* a_scriptObj, ScriptLocals* a_locals, double& a_result,
-                            std::uint32_t& a_opcodeOffsetPtr);
 };

@@ -1,34 +1,16 @@
-// Source exposure: mixed (the executable's run-time type information; the pinned image listing).
+// Source exposure: mixed (the executable's run-time type information; the pinned image listing, community and sibling names through the execution state header).
 // Code origin: original reconstruction from the pinned image listing; names as labelled below
 // SPDX-License-Identifier: CC0-1.0
-// IProcedureTreeExecState, BGSTypedItem, BGSProcedureLockUnlockExecState: EXE_RTTI; class names as the image's type descriptors give them; other bases may be left out, and their storage and members are then declared on the class here
+// IProcedureTreeExecState, BGSTypedItem, BGSProcedureLockUnlockExecState: EXE_RTTI
 // BGSProcedureLockUnlockExecState::unk08, BGSProcedureLockUnlockExecState::unk10: GUESS(low); offsets from the image, purposes unknown
 #pragma once
+
+#include "BGSTypedItem.h"
 
 #include <cstddef>
 #include <cstdint>
 
 #include "skyrim/ai/PooledState.h"
-
-class BGSProcedureLockUnlockExecState;
-
-class IProcedureTreeExecState;
-
-template <class, class>
-class BGSTypedItem;
-
-class IProcedureTreeExecState
-{
-public:
-    virtual ~IProcedureTreeExecState() {}
-};
-
-template <>
-class BGSTypedItem<BGSProcedureLockUnlockExecState, IProcedureTreeExecState> : public IProcedureTreeExecState
-{
-public:
-    virtual ~BGSTypedItem() = default;
-};
 
 class BGSProcedureLockUnlockExecState : public BGSTypedItem<BGSProcedureLockUnlockExecState, IProcedureTreeExecState>
 {

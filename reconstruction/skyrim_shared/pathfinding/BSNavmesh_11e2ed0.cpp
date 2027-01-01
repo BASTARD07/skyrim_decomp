@@ -25,7 +25,7 @@ unsigned short BSNavmesh::Function11e2ed0(const BSNavmeshPoint* a_point, const B
         const unsigned candidateCount = candidates->count;
         for (unsigned i = 0; i < candidateCount && !close; ++i) {
             const unsigned short index = candidates->indices[i];
-            if (BSNavmeshTestBit(triangles[index].triangleFlags, kOverlapping)) {
+            if (BSNavmeshTestBit(triangles[index].flags, kOverlapping)) {
                 continue;
             }
 

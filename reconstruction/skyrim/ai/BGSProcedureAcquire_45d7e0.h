@@ -1,4 +1,4 @@
-// Source exposure: mixed (the pinned image listing; community declarations; address library names; CrashLogger PDB names and layouts; the public Fallout 4 sibling decompilation; the New Vegas sibling decompilation; sibling bodies that the origin check or an index names, not opened; run-time type names).
+// Source exposure: mixed (the pinned image listing; community declarations; address library names; CrashLogger PDB names and layouts; the public Fallout 4 sibling decompilation; the New Vegas sibling decompilation; sibling bodies that the origin check or an index names, not opened; run-time type names; community declarations, image RTTI and CrashLogger size through skyrim/ai/IPackageData.h, sibling and symbol-file names through skyrim/ai/IProcedureTreeExecState.h).
 // Code origin: adapted from the cited sibling body and checked against the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1406c0000_1_f4.cpp:240
@@ -14,6 +14,9 @@
 // Adapted bodies: the steps of InitExecState, from momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1406c0000_1_f4.cpp:240 (CC0-1.0)
 // TESObjectREFR: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) EXE_RTTI; through skyrim_shared/refs/TESObjectREFR_2e6f30.h
 #pragma once
+
+#include "IPackageData.h"
+#include "IProcedureTreeExecState.h"
 
 #include "../../skyrim_shared/refs/TESObjectREFR_2e6f30.h"
 
@@ -43,12 +46,6 @@ public:
 
     Actor* pActor;   // 00
     void*  pTarget;  // 08
-};
-
-class IPackageData
-{
-public:
-    virtual ~IPackageData();  // 00
 };
 
 class IAITarget
@@ -87,12 +84,6 @@ public:
 
     std::uint8_t unk08_0 : 1;  // 08
     std::uint8_t bValue : 1;   // 08
-};
-
-class IProcedureTreeExecState
-{
-public:
-    virtual ~IProcedureTreeExecState();  // 00
 };
 
 // One step of a running procedure.

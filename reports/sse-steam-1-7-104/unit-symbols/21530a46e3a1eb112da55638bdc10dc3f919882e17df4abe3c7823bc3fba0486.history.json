@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/21530a46e3a1eb112da55638bdc10dc3f919882e17df4abe3c7823bc3fba0486.json",
+  "versions": [
+    {
+      "sha256": "21530a46e3a1eb112da55638bdc10dc3f919882e17df4abe3c7823bc3fba0486",
+      "base": null,
+      "added": [
+        "??0NiPSysRotationModifier@@QEAA@XZ",
+        "??0NiPSysModifier@@QEAA@XZ",
+        "??_7NiPSysRotationModifier@@6B@",
+        "?kAxisDefaultfb8f90@@3UNiPoint3@@A"
+      ]
+    }
+  ]
+}

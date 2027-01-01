@@ -20,26 +20,28 @@
           "/O2",
           "/MD",
           "/GS-",
-          "/EHsc",
           "/GR",
           "/fp:precise",
           "/Gy",
-          "/I",
-          "reconstruction",
           "/showIncludes"
         ],
-        "object_sha256": "fb8aba40ed4ccbffb72e9c6fa9c63efe2101b71144280f7a3c71eb3c60cdde6d",
+        "object_sha256": "cbdef8fb3b3e93a0fd80d3bd0603ed00091589134647eebbc6a2d74082718e20",
         "opened_equals_closure": true,
         "repository_files_opened": [
+          "reconstruction/unmapped/support/FreeFunction_509980.h",
+          "reconstruction/unmapped/support/FreeFunction_51a180.h",
+          "reconstruction/unmapped/support/FreeFunction_bc8780.h",
+          "reconstruction/unmapped/support/FreeFunction_be24f0.h",
+          "reconstruction/unmapped/support/Global31eeb80.h",
+          "reconstruction/unmapped/support/Global32045f0.h",
           "reconstruction/unmapped/support/HandleEntries_bda050.cpp",
-          "reconstruction/unmapped/support/HandleEntries_bda050.h",
-          "reconstruction/unmapped/support/QueuedEntryHandle_beaf00.h"
+          "reconstruction/unmapped/support/HandleEntries_bda050.h"
         ]
       }
     }
   },
   "ci_confirmation": {
-    "base_sha": "fa92988997103abc31808a23820f20a1c369afcb",
+    "base_sha": "da06505d6c9a46493f24065c943162bee5f5bf49",
     "build_id": "sse-steam-1-7-104",
     "compiler_pins_sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf",
     "conclusion": "success",
@@ -50,7 +52,7 @@
       "machine": "maintainer-mac",
       "os": "macos"
     },
-    "head_sha": "fc3af4eefc53010373255b47ae0414ac7977e2d5",
+    "head_sha": "22ae4d9a4168370685a9d14b93428f2f21544aaa",
     "host_id": "github-windows-native",
     "job": "hash",
     "kind": "pr-check-hash",
@@ -60,13 +62,13 @@
     "map_status": "pass",
     "normalized_sha256": "ac7288bdc641e38ac9e80f94d16b4531127ad8f745a881b7305b524083e321b8",
     "os": "windows",
-    "recipe_sha256": "1698d9007b615136ca0b49cc9429352698c68e3ff6b29a322f01b867d3d843d2",
+    "recipe_sha256": "2d2e80cb1fbe24617771a680f7cc57ee8bc35e8e5f3ba4aa4028efbec0de121e",
     "result": "hash-match",
     "run_attempt": 1,
-    "run_id": 52925747793,
+    "run_id": 53066322874,
     "rva": "0xbda050",
     "schema": 2,
-    "source_sha256": "93f96f12b3a84d625583e974db7eb78ff45486de73e2646e223562cb05093add",
+    "source_sha256": "82a669c57253c53d6631032086d304c84d72ce979e0933cb1a0119998c34a9b6",
     "status": "pass",
     "symbols": [
       "?DestroyRange@HandleEntries@@QEAAXII@Z"
@@ -89,8 +91,8 @@
     "Second host: the pr-check hash job (target-hash commitments, no game bytes in CI); the first host's comparator report is verbatim."
   ],
   "recipe": {
-    "path": "reconstruction/recipes/msvc-19.16.27054-o2-reconstruction.json",
-    "sha256": "1698d9007b615136ca0b49cc9429352698c68e3ff6b29a322f01b867d3d843d2"
+    "path": "reconstruction/recipes/msvc-19.16.27054-o2-noeh.json",
+    "sha256": "2d2e80cb1fbe24617771a680f7cc57ee8bc35e8e5f3ba4aa4028efbec0de121e"
   },
   "reproduction": "Compile with the pinned recipe and compare with tools/verifier/attempt on a registered first host; the second host is the pr-check.yml hash job of the recorded run, which compiles the same source and checks the published target hashes.",
   "runs": [
@@ -100,9 +102,9 @@
       "report": {
         "acceptance": "not-evaluated",
         "candidate": {
-          "code_section_sha256": "522d2c3e004eb048e0c732444e0ffd9e6e0fc34a166cf7338e4e961244a07503",
+          "code_section_sha256": "f963f6a2c2d289a1a5a8602f59c217e0b19066884724b49382b6bb74b62466bc",
           "code_sections": 1,
-          "object_sha256": "fb8aba40ed4ccbffb72e9c6fa9c63efe2101b71144280f7a3c71eb3c60cdde6d"
+          "object_sha256": "cbdef8fb3b3e93a0fd80d3bd0603ed00091589134647eebbc6a2d74082718e20"
         },
         "comparator": {
           "source_sha256": "6bf71d89b21ea1da2659302269501becec45984942f017f52a1b71d339d08e46",
@@ -154,22 +156,19 @@
             "/O2",
             "/MD",
             "/GS-",
-            "/EHsc",
             "/GR",
             "/fp:precise",
-            "/Gy",
-            "/I",
-            "reconstruction"
+            "/Gy"
           ],
-          "recipe_sha256": "1698d9007b615136ca0b49cc9429352698c68e3ff6b29a322f01b867d3d843d2"
+          "recipe_sha256": "2d2e80cb1fbe24617771a680f7cc57ee8bc35e8e5f3ba4aa4028efbec0de121e"
         },
         "report_schema": 1,
         "result": "pass",
         "source": {
           "path": "reconstruction/unmapped/support/HandleEntries_bda050.cpp",
-          "source_revision": "93f96f12b3a84d625583e974db7eb78ff45486de73e2646e223562cb05093add"
+          "source_revision": "82a669c57253c53d6631032086d304c84d72ce979e0933cb1a0119998c34a9b6"
         },
-        "symbol_map_sha256": "ba704496743e6a55836d2fe1c42c84a582453c4d3327fdd782c73bdd194d347e",
+        "symbol_map_sha256": "4dc29b674ae9f9c7e94328e05fb67ebb4431d22fee6e9fe13d1b98fc514ce008",
         "target": {
           "expected_image_sha256": "846efccf0c1374d71f892907f46549560f2fcb0a75cb87a3eed438baa0f1402f",
           "image_sha256": "846efccf0c1374d71f892907f46549560f2fcb0a75cb87a3eed438baa0f1402f"
@@ -180,18 +179,23 @@
   ],
   "source": {
     "compiled": "reconstruction/unmapped/support/HandleEntries_bda050.cpp",
-    "digest": "93f96f12b3a84d625583e974db7eb78ff45486de73e2646e223562cb05093add",
+    "digest": "82a669c57253c53d6631032086d304c84d72ce979e0933cb1a0119998c34a9b6",
     "digest_method": "tu-sha256-v2",
     "translation_unit": [
+      "reconstruction/unmapped/support/FreeFunction_509980.h",
+      "reconstruction/unmapped/support/FreeFunction_51a180.h",
+      "reconstruction/unmapped/support/FreeFunction_bc8780.h",
+      "reconstruction/unmapped/support/FreeFunction_be24f0.h",
+      "reconstruction/unmapped/support/Global31eeb80.h",
+      "reconstruction/unmapped/support/Global32045f0.h",
       "reconstruction/unmapped/support/HandleEntries_bda050.cpp",
-      "reconstruction/unmapped/support/HandleEntries_bda050.h",
-      "reconstruction/unmapped/support/QueuedEntryHandle_beaf00.h"
+      "reconstruction/unmapped/support/HandleEntries_bda050.h"
     ]
   },
   "submitter": "nathanhikarov",
   "symbol_map": {
-    "path": "reports/sse-steam-1-7-104/unit-symbols/ba704496743e6a55836d2fe1c42c84a582453c4d3327fdd782c73bdd194d347e.json",
-    "sha256": "ba704496743e6a55836d2fe1c42c84a582453c4d3327fdd782c73bdd194d347e"
+    "path": "reports/sse-steam-1-7-104/unit-symbols/4dc29b674ae9f9c7e94328e05fb67ebb4431d22fee6e9fe13d1b98fc514ce008.json",
+    "sha256": "4dc29b674ae9f9c7e94328e05fb67ebb4431d22fee6e9fe13d1b98fc514ce008"
   },
   "toolchain_pin": {
     "path": "tools/verifier/pinned.sha256",

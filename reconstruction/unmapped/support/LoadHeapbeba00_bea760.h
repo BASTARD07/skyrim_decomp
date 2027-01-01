@@ -11,9 +11,6 @@
 
 #include "LoadHeapbeba00_beba00.h"
 
-// noinline: 0xbeb3b0 is called out of line in the image
-extern template std::uint32_t BSTArray<BSTSmartPointer<Recordbebc80>, BSTArrayHeapAllocator>::Add(const BSTSmartPointer<Recordbebc80>& item);
-
 // Picks a load that has finished and keeps it.
 struct FinishedCollector_bea760
 {

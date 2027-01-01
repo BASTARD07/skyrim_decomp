@@ -1,4 +1,4 @@
-// Source exposure: mixed (the pinned image listing and its run-time type information; CommonLibSSE-NG declarations; through bhkWorld_109b0c0.h, hkpCharacterRigidBody_109aa20.h, the sources named there).
+// Source exposure: mixed (the pinned image listing and its run-time type information; CommonLibSSE-NG declarations; through bshavok/bhkWorld_109b0c0.h, bshavok/hkpCharacterRigidBody_109aa20.h, the sources named there).
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // hkpRigidBody, bhkCharRigidBodyController: EXE_RTTI STANDIN; only what these functions need is declared
@@ -10,15 +10,10 @@
 
 #include <cstddef>
 #include <cstdint>
-#include <intrin.h>
 
+#include "hkVector4_1081450.h"
 #include "hkpCharacterRigidBody_109aa20.h"
 #include "bhkWorld_109b0c0.h"
-
-struct hkVector4
-{
-    __m128 quad;  // 00
-};
 
 class hkpRigidBody
 {

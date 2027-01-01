@@ -5,7 +5,7 @@
 // ConsoleFunctions::SetFormKnown: CRASHLOGGER_PDB(59818@2026.10.24); CrashLogger name without its old-build address suffix
 // SCRIPT_PARAMETER, ScriptData, ScriptLocals, TESObjectREFR: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the parameter types of SCRIPT_FUNCTION::Execute_t (RE/S/SCRIPT_FUNCTION.h)
 // a_paramInfo, a_scriptData, a_thisObj, a_containingObj, a_scriptObj, a_locals, a_opcodeOffsetPtr: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the parameter names of Script::ParseParameters there
-// Script, Script::ParseParameters: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) OBSERVED; called as in the merged unit bsscript/Script_351170.h, with the script-data pointer CommonLibSSE-NG declares
+// Script, Script::ParseParameters: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) OBSERVED; the script-data pointer follows CommonLibSSE-NG
 // TESForm: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); reduced to the calls this command makes (RE/T/TESForm.h)
 // TESForm::LookupByID, a_formID: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); declared static on TESForm as in the merged unit skyrim/magic/CommandEffect_5c4b10.h
 // TESForm::Function1e6150, a_markKnown: GUESS(low); a placeholder for the callee, which presumably sets or clears the known flag of the form (record flag bit 6, a guess); CrashLogger only gives it a placeholder name on TESForm, and the merged unit unmapped/support/Unit1e6150.h calls it SetFlagBit6 on a placeholder owner
@@ -19,16 +19,14 @@
 // formName, knownValue, formNumber, form: GUESS(low)
 #pragma once
 
+#include "ConsoleFunctions.h"
+#include "GameFunctions_36abf0.h"
+
 #include <cstddef>
 #include <cstdint>
 
 #include "../skyrim/interface/ConsoleLog_90f1b0.h"
 #include "../unmapped/support/Obj2d6b20.h"
-
-struct SCRIPT_PARAMETER;
-class ScriptData;
-class ScriptLocals;
-class TESObjectREFR;
 
 // A form, reduced to the lookup and the known flag setter.
 class TESForm
@@ -48,19 +46,3 @@ extern const char  g_string1842548[];
 extern const char  g_string1842554[];
 extern const char  g_format1842560[];
 extern const char  g_format1842578[];
-
-class Script
-{
-public:
-    static bool ParseParameters(const SCRIPT_PARAMETER* a_paramInfo, ScriptData* a_scriptData, std::uint32_t& a_opcodeOffsetPtr,
-                                TESObjectREFR* a_thisObj, TESObjectREFR* a_containingObj, Script* a_scriptObj,
-                                ScriptLocals* a_locals, ...);  // compared callee: 0x344ca0
-};
-
-class ConsoleFunctions
-{
-public:
-    static bool SetFormKnown(const SCRIPT_PARAMETER* a_paramInfo, ScriptData* a_scriptData, TESObjectREFR* a_thisObj,
-                             TESObjectREFR* a_containingObj, Script* a_scriptObj, ScriptLocals* a_locals, double&,
-                             std::uint32_t& a_opcodeOffsetPtr);
-};

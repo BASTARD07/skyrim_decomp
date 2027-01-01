@@ -28,21 +28,22 @@
           "reconstruction",
           "/showIncludes"
         ],
-        "object_sha256": "9aebe4d0d4d1650a420f68908a7608214f57fa4367a637990219d28067ab8743",
+        "object_sha256": "cec3df89c3bae620a11e9b784bd3b874f92db730c0e70f98370a6fea0901dbb9",
         "opened_equals_closure": true,
         "repository_files_opened": [
           "reconstruction/bscore/AutoMemContext.h",
           "reconstruction/bscore/MemoryManager.h",
+          "reconstruction/gamebryo/nianimation/NiInterpolator.h",
+          "reconstruction/gamebryo/nianimation/NiKeyBasedInterpolator.h",
           "reconstruction/gamebryo/nianimation/NiQuaternionInterpolator_f856a0.cpp",
           "reconstruction/gamebryo/nianimation/NiQuaternionInterpolator_f856a0.h",
-          "reconstruction/gamebryo/nimain/NiObject.h",
-          "reconstruction/gamebryo/nimain/NiRefObject.h"
+          "reconstruction/gamebryo/nimain/NiQuaternion_ef8d30.h"
         ]
       }
     }
   },
   "ci_confirmation": {
-    "base_sha": "3aac4d9ee9c24f84df6fd2162c5200e2a84b2b9a",
+    "base_sha": "decf8e16b1114745f1f52a5431e411ddfbe1e08e",
     "build_id": "sse-steam-1-7-104",
     "compiler_pins_sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf",
     "conclusion": "success",
@@ -53,7 +54,7 @@
       "machine": "homelab-podman",
       "os": "linux"
     },
-    "head_sha": "f7c185347608cfd6c4c4dcfcd70d62cd82c5c65c",
+    "head_sha": "b9d1cc3ecc661d7d9bd8df9336c819bf968ee75b",
     "host_id": "github-windows-native",
     "job": "hash",
     "kind": "pr-check-hash",
@@ -66,10 +67,10 @@
     "recipe_sha256": "1698d9007b615136ca0b49cc9429352698c68e3ff6b29a322f01b867d3d843d2",
     "result": "hash-match",
     "run_attempt": 1,
-    "run_id": 52974725336,
+    "run_id": 53051073629,
     "rva": "0xf856a0",
     "schema": 2,
-    "source_sha256": "63ed3601bbbd271e8d78cab70c6f19987dd7fc3a4fbb1ebb1505f28364e93670",
+    "source_sha256": "f8c11addd9b63d7e7f95b7d00b1de344b64ab38dae2909aecae3558a850a383c",
     "status": "pass",
     "symbols": [
       "?CreateObject@NiQuaternionInterpolator@@SAPEAVNiObject@@XZ"
@@ -105,7 +106,7 @@
         "candidate": {
           "code_section_sha256": "f57175a6ac1933e2974e7b7db9bc76bb16a07c09eb3e5a00c87bc3aec104c574",
           "code_sections": 3,
-          "object_sha256": "9aebe4d0d4d1650a420f68908a7608214f57fa4367a637990219d28067ab8743"
+          "object_sha256": "cec3df89c3bae620a11e9b784bd3b874f92db730c0e70f98370a6fea0901dbb9"
         },
         "comparator": {
           "source_sha256": "6bf71d89b21ea1da2659302269501becec45984942f017f52a1b71d339d08e46",
@@ -190,7 +191,7 @@
         "result": "pass",
         "source": {
           "path": "reconstruction/gamebryo/nianimation/NiQuaternionInterpolator_f856a0.cpp",
-          "source_revision": "63ed3601bbbd271e8d78cab70c6f19987dd7fc3a4fbb1ebb1505f28364e93670"
+          "source_revision": "f8c11addd9b63d7e7f95b7d00b1de344b64ab38dae2909aecae3558a850a383c"
         },
         "symbol_map_sha256": "588c336a6c72611e23b1c897707b27c00cfb0af8199e37b304ec49ba7dfa3af5",
         "target": {
@@ -203,15 +204,16 @@
   ],
   "source": {
     "compiled": "reconstruction/gamebryo/nianimation/NiQuaternionInterpolator_f856a0.cpp",
-    "digest": "63ed3601bbbd271e8d78cab70c6f19987dd7fc3a4fbb1ebb1505f28364e93670",
+    "digest": "f8c11addd9b63d7e7f95b7d00b1de344b64ab38dae2909aecae3558a850a383c",
     "digest_method": "tu-sha256-v2",
     "translation_unit": [
       "reconstruction/bscore/AutoMemContext.h",
       "reconstruction/bscore/MemoryManager.h",
+      "reconstruction/gamebryo/nianimation/NiInterpolator.h",
+      "reconstruction/gamebryo/nianimation/NiKeyBasedInterpolator.h",
       "reconstruction/gamebryo/nianimation/NiQuaternionInterpolator_f856a0.cpp",
       "reconstruction/gamebryo/nianimation/NiQuaternionInterpolator_f856a0.h",
-      "reconstruction/gamebryo/nimain/NiObject.h",
-      "reconstruction/gamebryo/nimain/NiRefObject.h"
+      "reconstruction/gamebryo/nimain/NiQuaternion_ef8d30.h"
     ]
   },
   "submitter": "computergiraffics",

@@ -1,0 +1,27 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/05f82ae2e98d982d3ed25ff4849dc48a2327ca63ce7adca45b580ece00f19a7e.json",
+  "versions": [
+    {
+      "sha256": "05f82ae2e98d982d3ed25ff4849dc48a2327ca63ce7adca45b580ece00f19a7e",
+      "base": null,
+      "added": [
+        "__real@bf800000",
+        "__CxxFrameHandler3",
+        "__std_terminate",
+        "?TrackRune@PlayerCharacter@@QEAAXPEAVProjectile@@@Z",
+        "?g_invalidHandle219e55c@@3IB",
+        "?GetProjectileHandle@@YAXAEAV?$BSPointerHandle@VProjectile@@@@PEAVProjectile@@@Z",
+        "?GetMaxPlayerPlaceableRunes@@YAHXZ",
+        "??_7?$BSTArrayAllocatorFunctor@VBSTArrayHeapAllocator@@@@6B@",
+        "?AddUninitialized@BSTArrayBase@@QEAAIAEBVIAllocatorFunctor@1@II@Z",
+        "?GetSmartPointer@?$BSPointerHandleManagerInterface@VProjectile@@@@SA_NAEBV?$BSPointerHandle@VProjectile@@@@AEAV?$NiPointer@VProjectile@@@@@Z",
+        "?GetSmartPointer@?$HandleManager5d03f0@VProjectile@@@@SA_NAEBV?$BSPointerHandle@VProjectile@@@@AEAV?$NiPointer@VProjectile@@@@@Z",
+        "?Kill@Projectile@@QEAAXXZ",
+        "??1?$BSPointerHandleSmartPointer@V?$HandleManager5d03f0@VProjectile@@@@@@QEAA@XZ",
+        "??1?$BSTArrayAllocatorFunctor@VBSTArrayHeapAllocator@@@@UEAA@XZ",
+        "??1?$NiPointer@VProjectile@@@@QEAA@XZ"
+      ]
+    }
+  ]
+}

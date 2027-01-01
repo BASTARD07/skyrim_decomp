@@ -18,6 +18,23 @@
       "best_code": {
         "kind": "none"
       }
+    },
+    {
+      "category": "register-schedule",
+      "tried": [
+        "Compared matrices declared together and separately, a returned pitch matrix, a named product and a column output reference.",
+        "Changed the three position components individually and used the fast floating-point recipe."
+      ],
+      "still_differs": "Component updates fixed the camera offset, but the heading and pitch matrices exchange stack slots. The final column copy and call shape still differ.",
+      "suspected_cause": "The result of matrix multiplication may be consumed through an inlined column accessor with a different temporary lifetime.",
+      "best_similarity": 74.08,
+      "similarity_basis": "303 of 409 aligned matching bytes",
+      "model": "openai/gpt-6.3-astra",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
     }
   ]
 }

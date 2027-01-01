@@ -13,7 +13,7 @@ bool GameFunctions::PayCrimeGold(const SCRIPT_PARAMETER* a_paramInfo, ScriptData
                                  std::uint32_t& a_opcodeOffsetPtr)
 {
     if (a_thisObj) {
-        Character* const actor = a_thisObj->AsCharacter();
+        Character* const actor = a_thisObj->formType == FormType::ActorCharacter ? static_cast<Character*>(a_thisObj) : nullptr;
         if (actor) {
             TESFaction*   faction = nullptr;
             std::uint32_t removeStolenItems = 0;
@@ -21,7 +21,7 @@ bool GameFunctions::PayCrimeGold(const SCRIPT_PARAMETER* a_paramInfo, ScriptData
             Script::ParseParameters(a_paramInfo, a_scriptData, a_opcodeOffsetPtr, a_thisObj, a_containingObj, a_scriptObj,
                                     a_locals, &removeStolenItems, &goToJail, &faction);
             if (!faction) {
-                faction = actor->GetCrimeFaction_1405DA660();
+                faction = actor->GetCrimeFaction();
             }
             if (faction) {
                 g_player3230778->PayFine(faction, goToJail > 0, removeStolenItems > 0);

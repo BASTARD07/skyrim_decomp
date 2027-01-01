@@ -27,11 +27,12 @@
           "/Ireconstruction",
           "/showIncludes"
         ],
-        "object_sha256": "5c0f5faf2b816bc9aa9f15354857bb3c7697d9b1e8945ca43326d29a01fa0095",
+        "object_sha256": "5436e24a5c76cf4330c2e006d13e3d9a032893d623c0355604d1157f83e23da4",
         "opened_equals_closure": true,
         "repository_files_opened": [
           "reconstruction/bscore/MemoryManager.h",
           "reconstruction/skyrim/ai/GuardPackageData_7bbaf0.h",
+          "reconstruction/skyrim/ai/TESPackageData_7bbaf0.h",
           "reconstruction/skyrim/ai/TESUseWeaponPackageData_4a18e0.cpp",
           "reconstruction/skyrim/ai/TESUseWeaponPackageData_4a18e0.h",
           "reconstruction/skyrim_shared/forms/BaseFormComponent.h",
@@ -42,7 +43,7 @@
     }
   },
   "ci_confirmation": {
-    "base_sha": "ce3b07005028a8cee37dee159f386e8010b12f47",
+    "base_sha": "edb65493118907930e88245d00cb88b4561e9498",
     "build_id": "sse-steam-1-7-104",
     "compiler_pins_sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf",
     "conclusion": "success",
@@ -53,7 +54,7 @@
       "machine": "homelab-podman",
       "os": "linux"
     },
-    "head_sha": "455bf0fc6e28f8317d0ea070f04892d892bca0a4",
+    "head_sha": "718492b5da49de5b8fb7cf0df4cf03c5538499b4",
     "host_id": "github-windows-native",
     "job": "hash",
     "kind": "pr-check-hash",
@@ -66,10 +67,10 @@
     "recipe_sha256": "b1119bb6d7e96bcd776dd4e4ac598fb74441d25e055ecd1c733a71482655bcfc",
     "result": "hash-match",
     "run_attempt": 1,
-    "run_id": 52876103914,
+    "run_id": 53058199048,
     "rva": "0x4a18e0",
     "schema": 2,
-    "source_sha256": "4edf5e473227237dda2347fc7d81c627912314ff1c673b8d5d2690b02871ee3d",
+    "source_sha256": "497d70c2dc3156720ad1aebf2ee3eb8773b1c0c541d905e51de69301826e502c",
     "status": "pass",
     "symbols": [
       "?Copy@TESUseWeaponPackageData@@UEAAXPEAVTESPackageData@@PEAVTESForm@@@Z"
@@ -105,7 +106,7 @@
         "candidate": {
           "code_section_sha256": "389e1b9deae7f6400ad9703da7198592fbb7342ec0475b8850018122dec31f16",
           "code_sections": 3,
-          "object_sha256": "5c0f5faf2b816bc9aa9f15354857bb3c7697d9b1e8945ca43326d29a01fa0095"
+          "object_sha256": "5436e24a5c76cf4330c2e006d13e3d9a032893d623c0355604d1157f83e23da4"
         },
         "comparator": {
           "source_sha256": "6bf71d89b21ea1da2659302269501becec45984942f017f52a1b71d339d08e46",
@@ -187,7 +188,7 @@
         "result": "pass",
         "source": {
           "path": "reconstruction/skyrim/ai/TESUseWeaponPackageData_4a18e0.cpp",
-          "source_revision": "4edf5e473227237dda2347fc7d81c627912314ff1c673b8d5d2690b02871ee3d"
+          "source_revision": "497d70c2dc3156720ad1aebf2ee3eb8773b1c0c541d905e51de69301826e502c"
         },
         "symbol_map_sha256": "64d49c3f0516c344dee847f160938ce05adb001a9207a71819775c2662caa82f",
         "target": {
@@ -200,11 +201,12 @@
   ],
   "source": {
     "compiled": "reconstruction/skyrim/ai/TESUseWeaponPackageData_4a18e0.cpp",
-    "digest": "4edf5e473227237dda2347fc7d81c627912314ff1c673b8d5d2690b02871ee3d",
+    "digest": "497d70c2dc3156720ad1aebf2ee3eb8773b1c0c541d905e51de69301826e502c",
     "digest_method": "tu-sha256-v2",
     "translation_unit": [
       "reconstruction/bscore/MemoryManager.h",
       "reconstruction/skyrim/ai/GuardPackageData_7bbaf0.h",
+      "reconstruction/skyrim/ai/TESPackageData_7bbaf0.h",
       "reconstruction/skyrim/ai/TESUseWeaponPackageData_4a18e0.cpp",
       "reconstruction/skyrim/ai/TESUseWeaponPackageData_4a18e0.h",
       "reconstruction/skyrim_shared/forms/BaseFormComponent.h",

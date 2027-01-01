@@ -145,16 +145,16 @@ The PR bot refreshes this block and the tracking and task issue bodies during ho
 
 <!-- inventory:start -->
 
-Build `sse-steam-1-7-104`. The published queue lists 18868 of 18868 ready functions. Matched functions come from `data/progress.json`, and functions under 359 open claim issues are counted as claimed.
+Build `sse-steam-1-7-104`. The published queue lists 18868 of 18868 ready functions. Matched functions come from `data/progress.json`, and functions under 356 open claim issues are counted as claimed.
 
 | Workstream | Known | Matched | Matched % | Claimed | Ready | Waiting | Unlisted | Open bytes |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|
-| A: Foundation | 523 | 503 | 96.2% | 6 | 0 | 14 | 0 | 5702 |
+| A: Foundation | 523 | 504 | 96.4% | 5 | 0 | 14 | 0 | 5702 |
 | B: Shaders and materials | 561 | 538 | 95.9% | 5 | 0 | 18 | 0 | 22074 |
 | C: Batching, passes, camera, culling | 380 | 364 | 95.8% | 9 | 0 | 7 | 0 | 4226 |
 | D: Image space, sky, water system | 875 | 845 | 96.6% | 13 | 0 | 17 | 0 | 25761 |
 | E: Shadows | 137 | 126 | 92.0% | 9 | 0 | 2 | 0 | 2240 |
-| **Total A-E** | 2476 | 2376 | 96.0% | 42 | 0 | 58 | 0 | 60003 |
+| **Total A-E** | 2476 | 2377 | 96.0% | 41 | 0 | 58 | 0 | 60003 |
 | Adjacent, not assigned | 1396 | 1340 | 96.0% | 30 | 0 | 26 | 0 | 41762 |
 
 Known counts functions named in the CrashLogger tables or `data/progress.json`. Ready counts available functions in the published queue. Waiting covers give-ups, functions of unknown size and functions absent from the portion of the queue with complete coverage. Unlisted marks unknown readiness when the queue has incomplete coverage or is unavailable. Open bytes sum the sizes of the Ready, Waiting and Unlisted functions.
@@ -168,7 +168,7 @@ Scope: BSGraphics state, render targets, buffers, textures and resources, render
 | A1 BSGraphics renderer and state | 74 | 66 | 1 | 0 | 7 | 0 | absent from the ready queue (5) | bsshader |
 | A2 Render targets, buffers and depth-stencil | 9 | 9 | 0 | 0 | 0 | 0 |  | bsshader |
 | A3 Shader manager, shader resources and textures | 79 | 77 | 0 | 0 | 2 | 0 | absent from the ready queue (2) | bsshader |
-| A4 Lights | 93 | 88 | 2 | 0 | 3 | 0 | give-up record, register-schedule (2) | gamebryo |
+| A4 Lights | 93 | 89 | 1 | 0 | 3 | 0 | give-up record, register-schedule (2) | gamebryo |
 | A5 Render geometry (shapes, skin instances) | 268 | 263 | 3 | 0 | 2 | 0 | give-up record, register-schedule (2) | gamebryo |
 
 <details><summary>Classes of workstream A with unmatched functions</summary>
@@ -179,7 +179,7 @@ Scope: BSGraphics state, render targets, buffers, textures and resources, render
 | BSGraphics::State | A1 | 3 | 1 | 0 | 0 | 2 | 0 | 0 |
 | BSScaleformExternalTexture | A3 | 6 | 5 | 0 | 0 | 1 | 0 | 0 |
 | BSShaderManager | A3 | 5 | 4 | 0 | 0 | 1 | 0 | 0 |
-| BSLight | A4 | 23 | 19 | 2 | 0 | 2 | 0 | 105 |
+| BSLight | A4 | 23 | 20 | 1 | 0 | 2 | 0 | 105 |
 | CalculateActiveNonShadowCasterLights | A4 | 1 | 0 | 0 | 0 | 1 | 0 | 0 |
 | BSGeometry | A5 | 29 | 27 | 1 | 0 | 1 | 0 | 52 |
 | NiGeometryData | A5 | 13 | 11 | 1 | 0 | 1 | 0 | 84 |

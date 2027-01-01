@@ -26,10 +26,12 @@
           "/Gy",
           "/showIncludes"
         ],
-        "object_sha256": "7d366112470f796fae2205a6db946778cfe59a6490d9e5733c11931428487e6a",
+        "object_sha256": "9b49eeb2a66b67cf51a85851645e021ab31ddddb8b74af2724f146b0046a4114",
         "opened_equals_closure": true,
         "repository_files_opened": [
+          "reconstruction/bsscript/ConsoleFunctions.h",
           "reconstruction/bsscript/ConsoleFunctions_353760.h",
+          "reconstruction/bsscript/GameFunctions_36abf0.h",
           "reconstruction/skyrim/papyrus/Faction_a34b50.h",
           "reconstruction/skyrim/papyrus/VM.h",
           "reconstruction/skyrim_shared/actors/PlayerCharacter_74b6a0.h",
@@ -43,7 +45,7 @@
     }
   },
   "ci_confirmation": {
-    "base_sha": "ac55350ec10686a387fce166d7adcb2135267f93",
+    "base_sha": "027d246a484326cefb74845ec1a421ae6388f0a7",
     "build_id": "sse-steam-1-7-104",
     "compiler_pins_sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf",
     "conclusion": "success",
@@ -54,7 +56,7 @@
       "machine": "homelab-podman",
       "os": "linux"
     },
-    "head_sha": "7fc082e0a6e224ed21c9833783714da8897cdb6d",
+    "head_sha": "f2f8f5fd4d3d3d59ac4fac5e90ed6780c603b50c",
     "host_id": "github-windows-native",
     "job": "hash",
     "kind": "pr-check-hash",
@@ -67,10 +69,10 @@
     "recipe_sha256": "923a7ef7ea6d9792a66669014f059f40af29e111b065f2ae6b0a6835d7f4e838",
     "result": "hash-match",
     "run_attempt": 1,
-    "run_id": 53016512784,
+    "run_id": 53046805953,
     "rva": "0x356aa0",
     "schema": 2,
-    "source_sha256": "fd9fd851760570ab6250d00e3b26f035c33130e6ecdc70fa3153e9239b19c5a2",
+    "source_sha256": "14bb68bce6aa9c7f5e7fbb8fb1fbfaed2cc72bc5b4707d24252b4b58e5e80787",
     "status": "pass",
     "symbols": [
       "?Function356aa0@@YA_NPEBUSCRIPT_PARAMETER@@PEAVScriptData@@PEAVTESObjectREFR@@2PEAVScript@@PEAVScriptLocals@@AEANAEAI@Z"
@@ -106,7 +108,7 @@
         "candidate": {
           "code_section_sha256": "ca6e5da2a79c837aaed0227bac21bf9d85e84ba1a70b5f97d84b5a49f098dfda",
           "code_sections": 3,
-          "object_sha256": "7d366112470f796fae2205a6db946778cfe59a6490d9e5733c11931428487e6a"
+          "object_sha256": "9b49eeb2a66b67cf51a85851645e021ab31ddddb8b74af2724f146b0046a4114"
         },
         "comparator": {
           "source_sha256": "6bf71d89b21ea1da2659302269501becec45984942f017f52a1b71d339d08e46",
@@ -197,7 +199,7 @@
         "result": "pass",
         "source": {
           "path": "reconstruction/unmapped/support/FreeFunction_356aa0.cpp",
-          "source_revision": "fd9fd851760570ab6250d00e3b26f035c33130e6ecdc70fa3153e9239b19c5a2"
+          "source_revision": "14bb68bce6aa9c7f5e7fbb8fb1fbfaed2cc72bc5b4707d24252b4b58e5e80787"
         },
         "symbol_map_sha256": "a484033f8809e609772d995234beeef732a68b749db8b7196816f0927125303c",
         "target": {
@@ -210,10 +212,12 @@
   ],
   "source": {
     "compiled": "reconstruction/unmapped/support/FreeFunction_356aa0.cpp",
-    "digest": "fd9fd851760570ab6250d00e3b26f035c33130e6ecdc70fa3153e9239b19c5a2",
+    "digest": "14bb68bce6aa9c7f5e7fbb8fb1fbfaed2cc72bc5b4707d24252b4b58e5e80787",
     "digest_method": "tu-sha256-v2",
     "translation_unit": [
+      "reconstruction/bsscript/ConsoleFunctions.h",
       "reconstruction/bsscript/ConsoleFunctions_353760.h",
+      "reconstruction/bsscript/GameFunctions_36abf0.h",
       "reconstruction/skyrim/papyrus/Faction_a34b50.h",
       "reconstruction/skyrim/papyrus/VM.h",
       "reconstruction/skyrim_shared/actors/PlayerCharacter_74b6a0.h",
