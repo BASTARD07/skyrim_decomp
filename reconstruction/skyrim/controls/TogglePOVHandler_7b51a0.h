@@ -1,27 +1,14 @@
-// Source exposure: mixed (CrashLogger layouts; pinned-image observations).
+// Source exposure: mixed (CrashLogger layouts; pinned-image observations). Community declarations come from the included headers.
 // Code origin: original reconstruction from pinned-image observations.
 // SPDX-License-Identifier: CC0-1.0
 // TogglePOVHandler, TogglePOVHandler::CanProcess, UserEvents, togglePOV: CRASHLOGGER_PDB(59818@2026.10.24)
-// InputEvent, BSFixedString, HasIDCode, QUserEvent, gUserEvents: GUESS(low) STANDIN
+// gUserEvents: GUESS(low) STANDIN
+// InputEvent: from skyrim/controls/InputEvent_961dd0.h, labelled there
+// Adapted bodies: none in this file. String equality is defined and credited in skyrim/controls/InputEvent_961dd0.h.
+// InputEvent, BSFixedString, QUserEvent: GUESS(low); for the draft of this unit
 #pragma once
 
-#include <cstddef>
-#include <cstdint>
-
-struct BSFixedString
-{
-    bool operator==(const BSFixedString& a_rhs) const { return data == a_rhs.data; }
-
-    const char* data;
-};
-
-class InputEvent
-{
-public:
-    virtual ~InputEvent();
-    virtual bool HasIDCode() const;
-    virtual const BSFixedString& QUserEvent() const;
-};
+#include "InputEvent_961dd0.h"
 
 struct UserEvents
 {

@@ -26,7 +26,7 @@
           "/Ireconstruction",
           "/showIncludes"
         ],
-        "object_sha256": "91c4361513daed734d54e3cc81922012364df59cd09ee960ba3d9dedd713dc28",
+        "object_sha256": "6b8fd07aa3fccfae8b72366293b97e655d9297c2346b431bc95628bbb9d4a5b4",
         "opened_equals_closure": true,
         "repository_files_opened": [
           "reconstruction/bshavok/hkBool.h",
@@ -41,7 +41,7 @@
     }
   },
   "ci_confirmation": {
-    "base_sha": "1aeb9a0edf24dc64a566cf2d86e3864c45d406f5",
+    "base_sha": "4ac2ce96242b2a9a9824fd630a7dd6dc8c4c7484",
     "build_id": "sse-steam-1-7-104",
     "compiler_pins_sha256": "084cfde04a6f5e00b99382c90d8121d5c3f6a5be4cb11a2cae6252c3b356db84",
     "conclusion": "success",
@@ -52,7 +52,7 @@
       "machine": "maintainer-mac",
       "os": "macos"
     },
-    "head_sha": "0d55f266c8e5a3ff00248b7f4e31bd42a91bd519",
+    "head_sha": "806c1699cb38e20b3e52374e7f9c9c9fdde84615",
     "host_id": "github-windows-native",
     "job": "hash",
     "kind": "pr-check-hash",
@@ -65,10 +65,10 @@
     "recipe_sha256": "5572f5fe875a414aa3a0948aa5afbd8d7acb71e5bcba2c0b9e01d79b0f42eb9f",
     "result": "hash-match",
     "run_attempt": 1,
-    "run_id": 53023568260,
+    "run_id": 53049408195,
     "rva": "0xb5a740",
     "schema": 2,
-    "source_sha256": "97c3c767596c95caea35d0a9c103801a3359deff3b035b896af6b338b8fda0a8",
+    "source_sha256": "7b1e9ab685955db5e19c6e9de87c3f60d29560b5f0f043ebb81bfda0faed9337",
     "status": "pass",
     "symbols": [
       "?GetClosestPointsMultithreaded@hkpWorld_b5a740@@QEAAXPEAUClosestPointsCommand_b5a740@@HPEAVObjbf96b0@@PEAUPoolb59f30@@PEAVhkSemaphore@@H@Z"
@@ -104,7 +104,7 @@
         "candidate": {
           "code_section_sha256": "98156048fc1f76c0d50b05c0385de25c44cdbe905210c472facc007b97bb70bc",
           "code_sections": 1,
-          "object_sha256": "91c4361513daed734d54e3cc81922012364df59cd09ee960ba3d9dedd713dc28"
+          "object_sha256": "6b8fd07aa3fccfae8b72366293b97e655d9297c2346b431bc95628bbb9d4a5b4"
         },
         "comparator": {
           "source_sha256": "6bf71d89b21ea1da2659302269501becec45984942f017f52a1b71d339d08e46",
@@ -167,7 +167,7 @@
         "result": "pass",
         "source": {
           "path": "reconstruction/bshavok/hkpWorld_b5a740.cpp",
-          "source_revision": "97c3c767596c95caea35d0a9c103801a3359deff3b035b896af6b338b8fda0a8"
+          "source_revision": "7b1e9ab685955db5e19c6e9de87c3f60d29560b5f0f043ebb81bfda0faed9337"
         },
         "symbol_map_sha256": "f4294b220d00732ea28da93fba89a7ba5b7868f283c06b0546b1ad551be6479f",
         "target": {
@@ -180,7 +180,7 @@
   ],
   "source": {
     "compiled": "reconstruction/bshavok/hkpWorld_b5a740.cpp",
-    "digest": "97c3c767596c95caea35d0a9c103801a3359deff3b035b896af6b338b8fda0a8",
+    "digest": "7b1e9ab685955db5e19c6e9de87c3f60d29560b5f0f043ebb81bfda0faed9337",
     "digest_method": "tu-sha256-v2",
     "translation_unit": [
       "reconstruction/bshavok/hkBool.h",

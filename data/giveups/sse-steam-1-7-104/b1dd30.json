@@ -17,6 +17,20 @@
       "best_code": {
         "kind": "none"
       }
+    },
+    {
+      "category": "register-schedule",
+      "tried": [
+        "4 forms: destroy, copy and construct steps written out and as a helper"
+      ],
+      "still_differs": "the walks over the arrays, a worse form than the earlier record",
+      "suspected_cause": "one assign member of the array class",
+      "model": "claude-code",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
     }
   ]
 }

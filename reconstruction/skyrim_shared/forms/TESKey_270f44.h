@@ -4,19 +4,14 @@
 // TESKey, TESKey::dtor: CRASHLOGGER_PDB(59818@2026.10.24)
 // TESForm: CRASHLOGGER_PDB(59818@2026.10.24)
 // TESObjectMISC, TESBoundObject, TESFullName, TESModelTextureSwap, TESIcon, TESValueForm, TESWeightForm, BGSDestructibleObjectForm, BGSMessageIcon, BGSPickupPutdownSounds, BGSKeywordForm: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// unk08, unk10, unk18, unk20, unk28, unk30: GUESS(low)
+// unk08, unk10, unk20, unk28: GUESS(low)
+// TESForm::~TESForm: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 #pragma once
 
 #include <cstdint>
+#include "TESObjectDOOR_28577c.h"
+#include "TESForm_333dd0.h"
 
-class TESForm
-{
-public:
-    virtual ~TESForm();        // 00
-    std::uint64_t unk08;       // 08
-    std::uint64_t unk10;       // 10
-    std::uint64_t unk18;       // 18
-};
 static_assert(sizeof(TESForm) == 0x20, "TESForm size");
 
 class TESBoundObject : public TESForm
@@ -26,27 +21,6 @@ public:
     std::uint64_t unk28;  // 28
 };
 static_assert(sizeof(TESBoundObject) == 0x30, "TESBoundObject size");
-
-class TESFullName
-{
-public:
-    virtual ~TESFullName();  // 00
-    std::uint64_t unk08;     // 08
-};
-static_assert(sizeof(TESFullName) == 0x10, "TESFullName size");
-
-class TESModelTextureSwap
-{
-public:
-    virtual ~TESModelTextureSwap();  // 00
-    std::uint64_t unk08;             // 08
-    std::uint64_t unk10;             // 10
-    std::uint64_t unk18;             // 18
-    std::uint64_t unk20;             // 20
-    std::uint64_t unk28;             // 28
-    std::uint64_t unk30;             // 30
-};
-static_assert(sizeof(TESModelTextureSwap) == 0x38, "TESModelTextureSwap size");
 
 class TESIcon
 {
@@ -71,14 +45,6 @@ public:
     std::uint64_t unk08;       // 08
 };
 static_assert(sizeof(TESWeightForm) == 0x10, "TESWeightForm size");
-
-class BGSDestructibleObjectForm
-{
-public:
-    virtual ~BGSDestructibleObjectForm();  // 00
-    std::uint64_t unk08;                   // 08
-};
-static_assert(sizeof(BGSDestructibleObjectForm) == 0x10, "BGSDestructibleObjectForm size");
 
 class BGSMessageIcon
 {

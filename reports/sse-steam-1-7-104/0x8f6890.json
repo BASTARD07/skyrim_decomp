@@ -26,11 +26,13 @@
           "/Gy",
           "/showIncludes"
         ],
-        "object_sha256": "8423c72ba4738c804d47826039c2795662bb1b4fa37549a1a67d50a2881075f6",
+        "object_sha256": "0bf31c97d599c2a56445d4a969b6da24fe723eaec340a826aeb76c19c4c0d653",
         "opened_equals_closure": true,
         "repository_files_opened": [
+          "reconstruction/bscore/BSTSmartPointer_122f8f0.h",
           "reconstruction/skyrim/camera/FurnitureCameraState_8f6890.cpp",
           "reconstruction/skyrim/camera/FurnitureCameraState_8f6890.h",
+          "reconstruction/skyrim/camera/TESCameraState_8f3810.h",
           "reconstruction/skyrim/camera/TESObjectREFR_8f3770.h",
           "reconstruction/skyrim_shared/forms/BaseFormComponent.h",
           "reconstruction/skyrim_shared/forms/TESForm.h"
@@ -39,7 +41,7 @@
     }
   },
   "ci_confirmation": {
-    "base_sha": "b149019da843f28ae3be863ade4f5bec2cb62fac",
+    "base_sha": "da37b17f147b4f419924968f9818709faaf53786",
     "build_id": "sse-steam-1-7-104",
     "compiler_pins_sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf",
     "conclusion": "success",
@@ -50,7 +52,7 @@
       "machine": "homelab-podman",
       "os": "linux"
     },
-    "head_sha": "6ce3afd16f3fcfe448e214bcf81700c04861be1c",
+    "head_sha": "1af95e254674fa1f25fd7c657f1641cb9c6f2682",
     "host_id": "github-windows-native",
     "job": "hash",
     "kind": "pr-check-hash",
@@ -63,10 +65,10 @@
     "recipe_sha256": "923a7ef7ea6d9792a66669014f059f40af29e111b065f2ae6b0a6835d7f4e838",
     "result": "hash-match",
     "run_attempt": 1,
-    "run_id": 52894404806,
+    "run_id": 53037137710,
     "rva": "0x8f6890",
     "schema": 2,
-    "source_sha256": "db17450654e72e98f3c60398bdd155c3e4a0f8d8cbef4fe97020c4556011715e",
+    "source_sha256": "eb9ccd0a1d81dba4bff1462899c244c18d6e24b1f307e5871e536ad345ffb4b8",
     "status": "pass",
     "symbols": [
       "?GetRotation@FurnitureCameraState@@UEAAXAEAVNiQuaternion@@@Z"
@@ -102,7 +104,7 @@
         "candidate": {
           "code_section_sha256": "6f4ace64f3ef78485d55bcb3b593aea4746c82ceaf495f85e579d9c35a194691",
           "code_sections": 2,
-          "object_sha256": "8423c72ba4738c804d47826039c2795662bb1b4fa37549a1a67d50a2881075f6"
+          "object_sha256": "0bf31c97d599c2a56445d4a969b6da24fe723eaec340a826aeb76c19c4c0d653"
         },
         "comparator": {
           "source_sha256": "6bf71d89b21ea1da2659302269501becec45984942f017f52a1b71d339d08e46",
@@ -188,7 +190,7 @@
         "result": "pass",
         "source": {
           "path": "reconstruction/skyrim/camera/FurnitureCameraState_8f6890.cpp",
-          "source_revision": "db17450654e72e98f3c60398bdd155c3e4a0f8d8cbef4fe97020c4556011715e"
+          "source_revision": "eb9ccd0a1d81dba4bff1462899c244c18d6e24b1f307e5871e536ad345ffb4b8"
         },
         "symbol_map_sha256": "d6aeba9278883f48fdde785730a1a278325b1dd370877be9234724add2cc07f6",
         "target": {
@@ -201,11 +203,13 @@
   ],
   "source": {
     "compiled": "reconstruction/skyrim/camera/FurnitureCameraState_8f6890.cpp",
-    "digest": "db17450654e72e98f3c60398bdd155c3e4a0f8d8cbef4fe97020c4556011715e",
+    "digest": "eb9ccd0a1d81dba4bff1462899c244c18d6e24b1f307e5871e536ad345ffb4b8",
     "digest_method": "tu-sha256-v2",
     "translation_unit": [
+      "reconstruction/bscore/BSTSmartPointer_122f8f0.h",
       "reconstruction/skyrim/camera/FurnitureCameraState_8f6890.cpp",
       "reconstruction/skyrim/camera/FurnitureCameraState_8f6890.h",
+      "reconstruction/skyrim/camera/TESCameraState_8f3810.h",
       "reconstruction/skyrim/camera/TESObjectREFR_8f3770.h",
       "reconstruction/skyrim_shared/forms/BaseFormComponent.h",
       "reconstruction/skyrim_shared/forms/TESForm.h"

@@ -12,9 +12,10 @@ void hkCpuJobThreadPool_10e5130::AddThread()
     auto& worker = workerThreads[shared.numThreads];
     worker.shared = &shared;
     worker.index = shared.numThreads + 1;
-    worker.unk30 = nullptr;
-    worker.unk38 = nullptr;
-    worker.flags = 0;
+    worker.timerStart = nullptr;
+    worker.timerEnd = nullptr;
+    worker.isStopping = false;
+    worker.clearTimers = false;
 
     HkpSysInfo_ab37d0 info;
     GetSystemInfo(&info);

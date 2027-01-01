@@ -29,6 +29,8 @@
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/havok/animation/animation/rig/hkaskeletonutils.cpp:608 resembles hkVector4::operator= (not opened while drafting; nothing was adapted from it; CC0-1.0)
 #pragma once
 
+#include "hkStepInfo.h"
+
 #include <cstddef>
 #include <cstdint>
 #include <intrin.h>
@@ -135,16 +137,6 @@ class bhkWorld
 public:
     const hkVector4* GetGravityVector();  // callee at 0x1049b50
 };
-
-class hkStepInfo
-{
-public:
-    float startTime;     // 00
-    float endTime;       // 04
-    float deltaTime;     // 08
-    float invDeltaTime;  // 0C
-};
-static_assert(sizeof(hkStepInfo) == 0x10, "step info size");
 
 // What the surface under a character does.
 struct hkpSurfaceInfo

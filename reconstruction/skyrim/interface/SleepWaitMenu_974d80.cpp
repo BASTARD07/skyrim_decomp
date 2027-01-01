@@ -9,6 +9,6 @@
 // Does its own cleanup, then destroys the member at 0x38, then hands over to IMenu.
 SleepWaitMenu::~SleepWaitMenu()
 {
-    g_global3230018->DecrementBlurCount();
+    g_uiBlurManagerInstance->DecrementBlurCount();
     SendHUDMessage::PopHUDMode(kModeName197f558);
 }

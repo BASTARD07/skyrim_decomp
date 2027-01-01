@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/46b633d887fd7a0a8dee8fc7353cf0a0121168950adf5343ce022a3bf91ca705.json",
+  "versions": [
+    {
+      "sha256": "46b633d887fd7a0a8dee8fc7353cf0a0121168950adf5343ce022a3bf91ca705",
+      "base": null,
+      "added": [
+        "?AttachNodeChildren@BSLight@@QEAAXPEAVNiNode@@PEAVBSCullingProcess@@_N@Z",
+        "?g_shadowSceneNodeRTTI33d4100@@3VNiRTTI@@B",
+        "?g_renderMode@@3IA",
+        "?g_zeroPoint@@3UNiPoint3@@B",
+        "?g_posAdjustState@@3PEAUPosAdjustState@@EA",
+        "?AttachSubtree@BSLight@@QEAAXPEAVNiAVObject@@PEAVBSCullingProcess@@_N@Z",
+        "?AttachGeometry@BSLight@@QEAAXPEAVBSGeometry@@@Z"
+      ]
+    }
+  ]
+}

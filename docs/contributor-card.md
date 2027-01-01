@@ -210,6 +210,10 @@ pinned build, not of its caller and not an address from another build. `bind` do
 `compare` and `preflight` print a `name advisory` line when the ending is another known function than the
 bound one. It changes no verdict; check which function the source means.
 
+A failed `compare` prints a `binding advisory` line when a reference was bound by position alone and two or
+more aligned instructions, all agreeing, point to another target that the pack lists. Check both the source
+and the binding; the alignment can be wrong. It changes no hint and no verdict.
+
 ## Static initialisers and teardowns
 
 `./sr sheet <rva>` says when the table marks a function as a compiler-made static initialiser (`??__E<global>@@YAXXZ`)

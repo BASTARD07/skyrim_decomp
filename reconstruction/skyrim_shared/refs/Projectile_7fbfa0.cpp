@@ -7,6 +7,6 @@
 
 float Projectile::Function7fbfa0()
 {
-    float scale = source->scale;
-    return GetFactorA() * scale * GetFactorB() * multiplier;
+    float baseSpeed = GetBaseProjectile()->data.speed;
+    return GetPowerSpeedMult() * baseSpeed * GetWeaponSpeedMult() * speedMult;
 }

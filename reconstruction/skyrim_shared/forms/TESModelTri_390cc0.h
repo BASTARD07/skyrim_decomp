@@ -1,4 +1,4 @@
-// Origin: original reconstruction; declarations adapted from CommonLibSSE-NG@b93280e832f263dbef44e44cbe2936622a02f91a include/RE/T/TESModel.h and TESModelTri.h.
+// Code origin: original reconstruction; declarations adapted from CommonLibSSE-NG@b93280e832f263dbef44e44cbe2936622a02f91a include/RE/T/TESModel.h and TESModelTri.h.
 // Source exposure: mixed (binary-analysis and community headers).
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // TESModelTri, TESModel, BaseFormComponent: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) EXE_RTTI
@@ -6,13 +6,7 @@
 // TESModel, BaseFormComponent: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // model, textures, addons, numTextures, numAddons: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 #pragma once
-class BaseFormComponent {
-public:
-    virtual ~BaseFormComponent();
-    virtual void InitializeDataComponent() = 0;
-    virtual void ClearDataComponent() = 0;
-    virtual void CopyComponent(BaseFormComponent*);
-};
+#include "BaseFormComponent.h"
 class TESModel : public BaseFormComponent {
 public:
     TESModel();

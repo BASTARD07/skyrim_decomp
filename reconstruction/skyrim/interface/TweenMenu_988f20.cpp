@@ -8,6 +8,6 @@
 
 TweenMenu::~TweenMenu()
 {
-    g_global3230018->DecrementBlurCount();
+    g_uiBlurManagerInstance->DecrementBlurCount();
     SendHUDMessage::PopHUDMode(kModeName1981910);
 }

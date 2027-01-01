@@ -1,0 +1,100 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "__imp_strcpy_s": {
+      "rva": 24941040,
+      "size": null
+    },
+    "__imp_strcat_s": {
+      "rva": 24941016,
+      "size": null
+    },
+    "?SaveHavokWorld1a4b80@TES@@QEAAXPEBD@Z": {
+      "rva": 1723264,
+      "size": 144
+    },
+    "?GetbhkWorld@TESObjectCELL@@QEBAPEAVbhkWorld@@XZ": {
+      "rva": 2877872,
+      "size": null
+    },
+    "?g_havokFileSuffix17f40f4@@3QBDB": {
+      "rva": 25116916,
+      "size": null
+    },
+    "?Function104dea0@bhkWorld@@QEAAXPEBD@Z": {
+      "rva": 17096352,
+      "size": null
+    },
+    "?gTES@@3PEAVTES@@EA": {
+      "rva": 52626360,
+      "size": null
+    },
+    "?gExteriorbhkWorld@@3PEAPEAVbhkWorld@@EA": {
+      "rva": 35259800,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "__imp_strcpy_s",
+        "rva": "0x17c91f0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "__imp_strcat_s",
+        "rva": "0x17c91d8",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?SaveHavokWorld1a4b80@TES@@QEAAXPEBD@Z",
+        "rva": "0x1a4b80",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?GetbhkWorld@TESObjectCELL@@QEBAPEAVbhkWorld@@XZ",
+        "rva": "0x2be9b0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_havokFileSuffix17f40f4@@3QBDB",
+        "rva": "0x17f40f4",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Function104dea0@bhkWorld@@QEAAXPEBD@Z",
+        "rva": "0x104dea0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?gTES@@3PEAVTES@@EA",
+        "rva": "0x32303b8",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?gExteriorbhkWorld@@3PEAPEAVbhkWorld@@EA",
+        "rva": "0x21a0598",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

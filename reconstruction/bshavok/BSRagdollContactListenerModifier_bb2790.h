@@ -1,4 +1,4 @@
-// Source exposure: mixed (the pinned image listing; CommonLibSSE-NG declarations; adapted from the Fallout 4 sibling decompilation f4_decomp; sibling bodies named by the origin check only, not opened).
+// Source exposure: mixed (CrashLogger PDB names through bshavok/hkMemoryRouter_c467a0.h; the pinned image listing; CommonLibSSE-NG declarations; adapted from the Fallout 4 sibling decompilation f4_decomp; sibling bodies named by the origin check only, not opened, with FNV and F3 sibling references for resemblance only).
 // Code origin: the constructor body and the reference and event helpers are adapted from the Fallout 4 decompilation; layout and offsets from the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141f70000_2_f4.cpp:179
@@ -7,7 +7,7 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed include/hkPlanarPrelude.h:4942 resembles hkRefPtr::setAndDontIncrementRefCount (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // BSRagdollContactListenerModifier: EXE_RTTI
 // hkReferencedObject, ~hkReferencedObject, AddReference, RemoveReference, memSizeAndFlags, referenceCount: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// hkMemoryRouter, unk00, allocator58, g_hkMemoryRouterTlsSlot, TlsGetValue: GUESS(low) STANDIN
+// g_hkMemoryRouterTlsSlot, TlsGetValue: GUESS(low)
 // hkMemoryAllocator, BlockAlloc: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // hkRefPtr, setAndDontIncrementRefCount, hkbVariableBindingSet, hkbBoneIndexArray, hkbEventProperty: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // id: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
@@ -17,23 +17,16 @@
 // hkbNode, hkbModifier: EXE_RTTI
 // userData: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // payload: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// hkMemoryRouter, hkMemoryRouter::heap: CRASHLOGGER_PDB(59818@2026.10.24); the PDB names the member at 0x58 Heap
+// hkMemoryRouter: GUESS(low); for the draft of this unit
+// Sibling source: momusdigital/fnv_decomp@2b07cb3e src/havok/physics/dynamics/constraint/motor/velocity/hkpvelocityconstraintmotor.cpp:29 resembles hkReferencedObject::operator new (not opened while drafting, nothing adapted from it, CC0-1.0)
+// Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_00960000_od.cpp:7464 resembles hkReferencedObject::operator new (not opened while drafting, nothing adapted from it, CC0-1.0)
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
 
-#include "hkMemoryAllocator_aaa830.h"
-
-extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long a_index);
-
-// A partial view of hkMemoryRouter: only the block allocator at 0x58 is reached here.
-struct hkMemoryRouter
-{
-    std::uint8_t       unk00[0x58];  // 00
-    hkMemoryAllocator* allocator58;  // 58
-};
-
-extern std::uint32_t g_hkMemoryRouterTlsSlot;
+#include "hkMemoryRouter_c467a0.h"
 
 class hkReferencedObject
 {
@@ -44,10 +37,9 @@ public:
     void RemoveReference();  // callee at 0xaa2770
 
     // The class allocator: a block from the calling thread's memory router, tagged with its size.
-    static void* operator new(std::size_t a_size)
+    static inline void* operator new(std::size_t a_size)
     {
-        auto* router = static_cast<hkMemoryRouter*>(TlsGetValue(g_hkMemoryRouterTlsSlot));
-        auto* object = static_cast<hkReferencedObject*>(router->allocator58->BlockAlloc(static_cast<int>(a_size)));
+        auto* object = static_cast<hkReferencedObject*>(GetThreadHeapc467a0().BlockAlloc(static_cast<int>(a_size)));
         object->memSizeAndFlags = static_cast<std::uint16_t>(a_size);
         return object;
     }

@@ -8,20 +8,12 @@
 // hkReferencedObject: from bshavok/hkReferencedObject.h, labelled there
 #pragma once
 
+#include "hkpConstraintInfo.h"
+
 #include <cstddef>
 #include <cstdint>
 
 #include "hkReferencedObject.h"
-
-// What the solver needs to know about a group of constraints.
-struct hkpConstraintInfo
-{
-    std::int32_t maxSizeOfSchema;     // 00
-    std::int32_t sizeOfSchemas;       // 04
-    std::int32_t numSolverResults;    // 08
-    std::int32_t numSolverElemTemps;  // 0C
-};
-static_assert(sizeof(hkpConstraintInfo) == 0x10, "hkpConstraintInfo size");
 
 class hkpConstraintOwner : public hkReferencedObject
 {

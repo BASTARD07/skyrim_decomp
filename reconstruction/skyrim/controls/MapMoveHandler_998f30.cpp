@@ -8,5 +8,5 @@
 bool MapMoveHandler::Function998f30(InputEvent* event)
 {
     UserEvents* events = gUserEvents;
-    return events->cursor.data == event->QUserEvent().data;
+    return events->cursor.value == event->QUserEvent().value;
 }

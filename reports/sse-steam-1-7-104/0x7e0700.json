@@ -27,25 +27,35 @@
           "/Ireconstruction",
           "/showIncludes"
         ],
-        "object_sha256": "c73ac24297a862e4eb36a1b1bb4f43aa855e560ecbb17973e2e648f4a5dcfdbc",
+        "object_sha256": "47a029367cb1341092cd244337e343b890b2d14681f3fafa554e2105ca53f4be",
         "opened_equals_closure": true,
         "repository_files_opened": [
+          "reconstruction/bsaudio/BSSoundHandle_164a40.h",
           "reconstruction/bscore/BSFixedString.h",
           "reconstruction/bscore/BSReadWriteLock.h",
-          "reconstruction/skyrim_shared/forms/BaseFormComponent.h",
-          "reconstruction/skyrim_shared/forms/ExtraDataList_1e1fd0.h",
-          "reconstruction/skyrim_shared/forms/TESContainer.h",
-          "reconstruction/skyrim_shared/forms/TESForm.h",
-          "reconstruction/skyrim_shared/refs/BSHandleRefObject.h",
+          "reconstruction/bscore/BSSimpleList_183090.h",
+          "reconstruction/bscore/BSSpinLock.h",
+          "reconstruction/bscore/BSTEventSink.h",
+          "reconstruction/bscore/BSTSmartPointer_194880.h",
+          "reconstruction/bscore/MemoryManager.h",
+          "reconstruction/gamebryo/nianimation/IAnimationGraphManagerHolder_194880.h",
+          "reconstruction/gamebryo/nimain/NiObject_150ed00.h",
+          "reconstruction/gamebryo/nimain/NiPointer_194880.h",
+          "reconstruction/gamebryo/nimain/NiTransform_73c5c0.h",
+          "reconstruction/skyrim_shared/extradata/ExtraDataList_2ff700.h",
+          "reconstruction/skyrim_shared/forms/TESForm_2e1810.h",
+          "reconstruction/skyrim_shared/refs/BSPointerHandle_194880.h",
           "reconstruction/skyrim_shared/refs/BeamProjectile_7e0700.cpp",
           "reconstruction/skyrim_shared/refs/BeamProjectile_7e0700.h",
-          "reconstruction/skyrim_shared/refs/TESObjectREFR.h"
+          "reconstruction/skyrim_shared/refs/OBJ_REFR_2e1810.h",
+          "reconstruction/skyrim_shared/refs/Projectile_7e1e60.h",
+          "reconstruction/skyrim_shared/refs/TESObjectREFR_194880.h"
         ]
       }
     }
   },
   "ci_confirmation": {
-    "base_sha": "ce3b07005028a8cee37dee159f386e8010b12f47",
+    "base_sha": "decf8e16b1114745f1f52a5431e411ddfbe1e08e",
     "build_id": "sse-steam-1-7-104",
     "compiler_pins_sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf",
     "conclusion": "success",
@@ -56,7 +66,7 @@
       "machine": "homelab-podman",
       "os": "linux"
     },
-    "head_sha": "455bf0fc6e28f8317d0ea070f04892d892bca0a4",
+    "head_sha": "da5e6bf1b2cc043bcc7e9fb38dea4867cf1d74e6",
     "host_id": "github-windows-native",
     "job": "hash",
     "kind": "pr-check-hash",
@@ -69,10 +79,10 @@
     "recipe_sha256": "b1119bb6d7e96bcd776dd4e4ac598fb74441d25e055ecd1c733a71482655bcfc",
     "result": "hash-match",
     "run_attempt": 1,
-    "run_id": 52876103914,
+    "run_id": 53048015473,
     "rva": "0x7e0700",
     "schema": 2,
-    "source_sha256": "306c8b4d7df1b5ec0ce2f7f24c0b54454b5c46d33676a5f4562d2a2b60b5b9d3",
+    "source_sha256": "95442aef213c6227f7d72bf81cc99b6308d08dac3ed36afa195358e2f28ec678",
     "status": "pass",
     "symbols": [
       "?OnProceduralGeomEvent@BeamProjectile@@QEAAXPEAVNiAVObject@@@Z"
@@ -108,7 +118,7 @@
         "candidate": {
           "code_section_sha256": "2cb30ab217ccfe3dd6a03b86d47f1f88699403b424e44595481f56d48ac06fd6",
           "code_sections": 2,
-          "object_sha256": "c73ac24297a862e4eb36a1b1bb4f43aa855e560ecbb17973e2e648f4a5dcfdbc"
+          "object_sha256": "47a029367cb1341092cd244337e343b890b2d14681f3fafa554e2105ca53f4be"
         },
         "comparator": {
           "source_sha256": "6bf71d89b21ea1da2659302269501becec45984942f017f52a1b71d339d08e46",
@@ -187,7 +197,7 @@
         "result": "pass",
         "source": {
           "path": "reconstruction/skyrim_shared/refs/BeamProjectile_7e0700.cpp",
-          "source_revision": "306c8b4d7df1b5ec0ce2f7f24c0b54454b5c46d33676a5f4562d2a2b60b5b9d3"
+          "source_revision": "95442aef213c6227f7d72bf81cc99b6308d08dac3ed36afa195358e2f28ec678"
         },
         "symbol_map_sha256": "4224b7a7e110962b880ad8f97318dcd83da042ec04358a89d0cdd7fb3ee54fe5",
         "target": {
@@ -200,19 +210,29 @@
   ],
   "source": {
     "compiled": "reconstruction/skyrim_shared/refs/BeamProjectile_7e0700.cpp",
-    "digest": "306c8b4d7df1b5ec0ce2f7f24c0b54454b5c46d33676a5f4562d2a2b60b5b9d3",
+    "digest": "95442aef213c6227f7d72bf81cc99b6308d08dac3ed36afa195358e2f28ec678",
     "digest_method": "tu-sha256-v2",
     "translation_unit": [
+      "reconstruction/bsaudio/BSSoundHandle_164a40.h",
       "reconstruction/bscore/BSFixedString.h",
       "reconstruction/bscore/BSReadWriteLock.h",
-      "reconstruction/skyrim_shared/forms/BaseFormComponent.h",
-      "reconstruction/skyrim_shared/forms/ExtraDataList_1e1fd0.h",
-      "reconstruction/skyrim_shared/forms/TESContainer.h",
-      "reconstruction/skyrim_shared/forms/TESForm.h",
-      "reconstruction/skyrim_shared/refs/BSHandleRefObject.h",
+      "reconstruction/bscore/BSSimpleList_183090.h",
+      "reconstruction/bscore/BSSpinLock.h",
+      "reconstruction/bscore/BSTEventSink.h",
+      "reconstruction/bscore/BSTSmartPointer_194880.h",
+      "reconstruction/bscore/MemoryManager.h",
+      "reconstruction/gamebryo/nianimation/IAnimationGraphManagerHolder_194880.h",
+      "reconstruction/gamebryo/nimain/NiObject_150ed00.h",
+      "reconstruction/gamebryo/nimain/NiPointer_194880.h",
+      "reconstruction/gamebryo/nimain/NiTransform_73c5c0.h",
+      "reconstruction/skyrim_shared/extradata/ExtraDataList_2ff700.h",
+      "reconstruction/skyrim_shared/forms/TESForm_2e1810.h",
+      "reconstruction/skyrim_shared/refs/BSPointerHandle_194880.h",
       "reconstruction/skyrim_shared/refs/BeamProjectile_7e0700.cpp",
       "reconstruction/skyrim_shared/refs/BeamProjectile_7e0700.h",
-      "reconstruction/skyrim_shared/refs/TESObjectREFR.h"
+      "reconstruction/skyrim_shared/refs/OBJ_REFR_2e1810.h",
+      "reconstruction/skyrim_shared/refs/Projectile_7e1e60.h",
+      "reconstruction/skyrim_shared/refs/TESObjectREFR_194880.h"
     ]
   },
   "submitter": "computergiraffics",

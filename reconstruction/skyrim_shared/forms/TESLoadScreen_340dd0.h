@@ -7,19 +7,9 @@
 // TESConditionItem: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 #pragma once
 
+#include "TESCondition_4a6810.h"
+
 #include "BGSColorForm_31b4c0.h"
-
-struct TESConditionItem;
-
-class TESCondition
-{
-public:
-    TESCondition();   // callee at 0x4a67f0
-    ~TESCondition();
-
-    TESConditionItem* head;  // 0
-};
-static_assert(sizeof(TESCondition) == 0x8, "TESCondition size");
 
 class TESLoadScreen : public TESForm
 {

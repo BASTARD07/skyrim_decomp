@@ -3,13 +3,14 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // 0x6b5430 Actor::ShouldRespondToActorCollision
 // Adapted bodies: none
+// AIProcess::processLevel: CRASHLOGGER_PDB(59818@2026.10.24); through skyrim_shared/actors/AIProcess_66fc60.h
 #include "Actor_6b5430.h"
 
 // Determines whether this actor should respond to a collision with *a_otherPtr, resetting process state on early reject.
 bool Actor::ShouldRespondToActorCollision(void* a_arg1, Actor** a_otherPtr)
 {
     (void)a_arg1;
-    if (currentProcess && !currentProcess->unk137 && !g_singleton31df408_6b5430->unkB1 &&
+    if (currentProcess && !currentProcess->processLevel && !g_singleton31df408_6b5430->unkB1 &&
         !IsRunning() && !IsGhost() && !IsInCombat() && *a_otherPtr &&
         (!race || race->size < 2)) {
         if ((*a_otherPtr)->DoGetMoveModeBits(0x100) || !IsMoving()) {

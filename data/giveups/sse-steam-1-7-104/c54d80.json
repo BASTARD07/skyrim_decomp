@@ -18,6 +18,20 @@
       "best_code": {
         "kind": "none"
       }
+    },
+    {
+      "category": "register-schedule",
+      "tried": [
+        "25 forms of the vector loop"
+      ],
+      "still_differs": "the stack frame, the loads and the loop counter, a worse form than the earlier record",
+      "suspected_cause": "not known",
+      "model": "claude-code",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
     }
   ]
 }

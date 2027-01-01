@@ -18,6 +18,20 @@
       "best_code": {
         "kind": "none"
       }
+    },
+    {
+      "category": "register-schedule",
+      "tried": [
+        "10 forms of the array insert and the found loop with the merged array"
+      ],
+      "still_differs": "one store after the insert, and the two handles cleared in one step, a worse form than the earlier record",
+      "suspected_cause": "the insert takes the functor by value",
+      "model": "claude-code",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
     }
   ]
 }

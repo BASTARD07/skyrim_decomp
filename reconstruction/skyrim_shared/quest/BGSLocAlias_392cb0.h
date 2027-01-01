@@ -9,20 +9,13 @@
 // BGSBaseAlias, AliasMemberCleanupStub, PointerTable4b4c10: from skyrim_shared/quest/BGSBaseAlias.h and bscore/PointerTable4b4c10.h, labelled there
 #pragma once
 
+#include "../forms/TESCondition_4a6810.h"
+
 #include <cstddef>
 #include <cstdint>
 
 #include "bscore/PointerTable4b4c10.h"
 #include "skyrim_shared/quest/BGSBaseAlias.h"
-
-class TESCondition
-{
-public:
-    ~TESCondition();  // callee at 0x4a6810
-
-    void* head;  // 00
-};
-static_assert(sizeof(TESCondition) == 0x8, "TESCondition size");
 
 class BGSLocAlias : public BGSBaseAlias
 {

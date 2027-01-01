@@ -1,10 +1,10 @@
-// Source exposure: mixed.
+// Source exposure: mixed (community declarations, fo4-private sibling source and the pinned image listing).
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// Origin: original reconstruction from independently decoded target and anonymous sibling.
+// Code origin: declarations for the sibling adaptation credited below.
 // BGSSoundOutput::DoGetAudibility: SIBLING(fo4-private@1b765c70, author-permission); adapted to observed target behavior.
 // Sibling source: fo4-private@1b765c70 src/Shared/TESForms/Gameplay/BGSSoundOutput.cpp:129
 // BGSSoundOutput: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e832f263dbef44e44cbe2936622a02f91a, MIT); declarations adapted from include/RE/B/BGSSoundOutput.h, include/RE/B/BSISoundOutputModel.h and include/RE/T/TESForm.h.
-// names: GUESS(low); signatures and global interpretation remain provisional.
+// Uncredited names: GUESS(low); signatures are tentative.
 /*
 MIT License
 
@@ -29,9 +29,10 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 
 */
+// TESForm, BaseFormComponent: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 #pragma once
-class BaseFormComponent { public: virtual ~BaseFormComponent(); };
-class TESForm : public BaseFormComponent { public: void* files; unsigned flags, id; unsigned short inGameFlags; unsigned char type, pad; unsigned pad2; };
+#include "../forms/TESForm_333dd0.h"
+
 class BSISoundOutputModel { public:
  struct BSIAttenuationCharacteristics { virtual ~BSIAttenuationCharacteristics(); virtual float GetMaxDistance() const = 0; virtual float GetMinDistance() const = 0; virtual unsigned char GetCurveValue(unsigned) const = 0; };
  virtual ~BSISoundOutputModel();

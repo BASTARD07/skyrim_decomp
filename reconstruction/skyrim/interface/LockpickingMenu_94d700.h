@@ -2,13 +2,14 @@
 // Code origin: adapted in part; ProcessThumbstick follows the sibling function cited below, fitted to the pinned image listing; the partial views follow the merged units LockpickingMenu_94d7d0.h and LockpickingMenu_94d840.h, which handle the mouse and button events of the same menu.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141290000_c_o2.cpp:336 (CC0-1.0; read while drafting)
-// IMenu, BSFixedString, g_lockpickEventA3258008, g_frameTime327560c: declared and labelled in the included merged header
+// g_lockpickEventA3258008, g_frameTime327560c: from skyrim/interface/LockpickingMenu_94d7d0.h, labelled there
 // HasIDCode, QUserEvent, xValue, CanProcess, ProcessMotionGesture, ProcessSixaxis, ProcessKinect, ProcessThumbstick, pickAngle, pickBreakSeconds, unk0F8: CRASHLOGGER_PDB(59818@2026.10.24)
 // LockpickingMenu_94d700, MenuEventHandler_94d700, ThumbstickEvent_94d700: STANDIN GUESS(low); partial views of LockpickingMenu, its input handler base and the thumbstick event
 // _refCount, registered, unk0D: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // RotateLockpick: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); taken from the merged unit skyrim/interface/LockpickingMenu.h
 // Function9502f0, g_lockpickEventB3258010: GUESS(low); named as in skyrim/interface/LockpickingMenu_94d840.h
 // unkF6, unk11E, g_thumbstickSpeed20baf80, a_event, a_value, a_angleDelta: GUESS(low)
+// IMenu, BSFixedString, InputEvent: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 #pragma once
 
 #include <cstddef>
@@ -16,7 +17,6 @@
 
 #include "skyrim/interface/LockpickingMenu_94d7d0.h"
 
-struct InputEvent;
 struct MotionGestureEvent;
 struct SixaxisEvent;
 struct KinectEvent;
@@ -52,7 +52,7 @@ static_assert(sizeof(MenuEventHandler_94d700) == 0x10, "MenuEventHandler_94d700 
 extern BSFixedString g_lockpickEventB3258010;   // rva: 0x3258010
 extern float         g_thumbstickSpeed20baf80;  // rva: 0x20baf80
 
-// The merged LockpickingMenu views lack the thumbstick handler or one of the members it sets.
+// The thumbstick handler changes the pick angle and the time until the pick breaks.
 class LockpickingMenu_94d700 : public IMenu, public MenuEventHandler_94d700
 {
 public:

@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/6405c44b64872ebf439c30ada35acad1d8c9ff34521e9f4c045d8bf5e827a88a.json",
+  "versions": [
+    {
+      "sha256": "6405c44b64872ebf439c30ada35acad1d8c9ff34521e9f4c045d8bf5e827a88a",
+      "base": null,
+      "added": [
+        "__imp_TlsGetValue",
+        "?Build@hkpMoppDefaultSplitter@@UEAAPEAUMoppTreeNode@@PEAVhkpMoppMediator@@PEAVhkpMoppCostFunction@@PEAVhkpMoppAssembler@@AEBUSplitterParams@@AEAUSplitterScratch@@@Z",
+        "?g_memoryRouterTlsSlot@@3IA",
+        "?Allocate@hkMemoryAllocator@@QEAAPEAXH@Z",
+        "?CutPrimitives@hkpMoppDefaultSplitter@@QEAAPEAUMoppTreeNode@@PEAUMoppInnerNode@@PEAUMoppPrimitiveList@@HH@Z",
+        "?Free@hkMemoryAllocator@@QEAAXPEAX@Z"
+      ]
+    }
+  ]
+}

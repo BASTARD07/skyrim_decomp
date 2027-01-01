@@ -4,8 +4,12 @@
 // BGSConstructibleObject, BGSConstructibleObject::~BGSConstructibleObject, ::requiredItems, ::conditions, ::createdItem, ::benchKeyword, ::data, ::pad52, ::unk54, BGSKeyword: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // TESContainer, TESContainer::~TESContainer, TESContainer::ClearDataComponent, ::containerObjects, ::numContainerObjects, TESCondition, TESCondition::~TESCondition, TESCondition::head: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // BaseFormComponent, BaseFormComponent::~BaseFormComponent, ::InitializeDataComponent, ::ClearDataComponent, ::CopyComponent, TESForm, TESForm::~TESForm: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// TESForm::unk08, ContainerObject, TESConditionItem, TESContainer::pad14, TESCondition::ClearAllConditionItems: GUESS(low)
+// TESForm::unk08, ContainerObject, TESContainer::pad14, TESCondition::ClearAllConditionItems: GUESS(low)
+// TESConditionItem: GUESS(low); for the draft of this unit
+// TESConditionItem: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 #pragma once
+
+#include "TESCondition_4a6810.h"
 
 #include <cstdint>
 #include <cstddef>
@@ -38,17 +42,6 @@ public:
     ContainerObject** containerObjects;  // 08
     std::uint32_t numContainerObjects;   // 10
     std::uint32_t pad14;                 // 14
-};
-
-struct TESConditionItem;
-
-class TESCondition
-{
-public:
-    ~TESCondition();  // out of line
-    void ClearAllConditionItems();
-
-    TESConditionItem* head;  // 00
 };
 
 class BGSKeyword;

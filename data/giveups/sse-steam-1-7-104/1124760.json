@@ -18,6 +18,22 @@
       "best_code": {
         "kind": "none"
       }
+    },
+    {
+      "category": "control-flow",
+      "tried": [
+        "25 forms of the block copy"
+      ],
+      "still_differs": "the block copy and the pointer updates of two kinds",
+      "suspected_cause": "The type of the block and its assignment.",
+      "best_similarity": 34.0,
+      "similarity_basis": "share of equal instructions in a local variant checker",
+      "model": "claude-code",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
     }
   ]
 }

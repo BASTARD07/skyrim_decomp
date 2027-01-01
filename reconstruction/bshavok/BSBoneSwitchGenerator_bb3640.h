@@ -1,9 +1,9 @@
-// Source exposure: mixed (the pinned image listing; CommonLibSSE-NG declarations; CrashLogger PDB names through hkArrayUtil.h).
+// Source exposure: mixed (the pinned image listing; CommonLibSSE-NG declarations; CrashLogger PDB names through bshavok/hkArrayUtil.h and hkMemoryRouter_c467a0.h, with FNV and F3 sibling references for resemblance only).
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // BSBoneSwitchGenerator, BSBoneSwitchGeneratorBoneData: EXE_RTTI
 // hkReferencedObject, ~hkReferencedObject, AddReference, RemoveReference, memSizeAndFlags, referenceCount: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// hkMemoryRouter, unk00, allocator58, g_hkMemoryRouterTlsSlot, TlsGetValue: GUESS(low) STANDIN
+// g_hkMemoryRouterTlsSlot, TlsGetValue: GUESS(low)
 // unk08, unk38: GUESS(low) STANDIN; a partial view
 // PointerArray, data, size, capacityAndFlags, GetCapacity, Reserve, PushBack, a_index, a_count, a_item: GUESS(low) STANDIN
 // unk10, unk48, defaultGenerator, children, unk68, kUserDataFlag: GUESS(low)
@@ -11,6 +11,10 @@
 // userData: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // variableBindingSet, cachedBindables, areBindablesCached: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); members of the base hkbBindable
 // cachedBindablesSize, cachedBindablesCapacityAndFlags, unk30: GUESS(low)
+// hkMemoryRouter, hkMemoryRouter::heap: CRASHLOGGER_PDB(59818@2026.10.24); the PDB names the member at 0x58 Heap
+// hkMemoryRouter: GUESS(low); for the draft of this unit
+// Sibling source: momusdigital/fnv_decomp@2b07cb3e src/havok/physics/dynamics/constraint/motor/velocity/hkpvelocityconstraintmotor.cpp:29 resembles hkReferencedObject::operator new (not opened while drafting, nothing adapted from it, CC0-1.0)
+// Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_00960000_od.cpp:7464 resembles hkReferencedObject::operator new (not opened while drafting, nothing adapted from it, CC0-1.0)
 #pragma once
 
 #include <cstddef>
@@ -19,16 +23,7 @@
 #include "hkArrayUtil.h"
 #include "hkContainerHeapAllocator.h"
 
-extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long a_index);
-
-// A partial view of hkMemoryRouter: only the block allocator at 0x58 is reached here.
-struct hkMemoryRouter
-{
-    std::uint8_t       unk00[0x58];  // 00
-    hkMemoryAllocator* allocator58;  // 58
-};
-
-extern std::uint32_t g_hkMemoryRouterTlsSlot;
+#include "hkMemoryRouter_c467a0.h"
 
 class hkReferencedObject
 {
@@ -39,10 +34,9 @@ public:
     void RemoveReference();  // callee at 0xaa2770
 
     // The class allocator: a block from the calling thread's memory router, tagged with its size.
-    static void* operator new(std::size_t a_size)
+    static inline void* operator new(std::size_t a_size)
     {
-        auto* router = static_cast<hkMemoryRouter*>(TlsGetValue(g_hkMemoryRouterTlsSlot));
-        auto* object = static_cast<hkReferencedObject*>(router->allocator58->BlockAlloc(static_cast<int>(a_size)));
+        auto* object = static_cast<hkReferencedObject*>(GetThreadHeapc467a0().BlockAlloc(static_cast<int>(a_size)));
         object->memSizeAndFlags = static_cast<std::uint16_t>(a_size);
         return object;
     }

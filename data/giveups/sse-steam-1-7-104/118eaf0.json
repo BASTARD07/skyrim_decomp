@@ -34,6 +34,22 @@
       "best_code": {
         "kind": "none"
       }
+    },
+    {
+      "category": "register-schedule",
+      "tried": [
+        "23 forms with the resize, destroy and construct steps of the library array"
+      ],
+      "still_differs": "only the padding before the join",
+      "suspected_cause": "guess: a loop of the array class that goes away later",
+      "best_similarity": 92.0,
+      "similarity_basis": "share of equal instructions in a local variant checker",
+      "model": "claude-code",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
     }
   ]
 }

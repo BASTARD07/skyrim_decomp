@@ -1,17 +1,19 @@
-// Source exposure: mixed (the pinned image listing, its RTTI and its reflection data; through hkbNode.h, CommonLibSSE-NG declarations and CrashLogger PDB layouts; a Fallout 4 sibling declaration through hkbEventQueue_bd0690.h; a name from momusdigital/f4_decomp@ac7151ed).
+// Source exposure: mixed (the pinned image listing, its RTTI and its reflection data; through bshavok/hkbNode.h, CommonLibSSE-NG declarations and CrashLogger PDB layouts; a Fallout 4 sibling declaration through bshavok/hkbEventQueue_bd0690.h; a name from momusdigital/f4_decomp@ac7151ed).
 // Code origin: original reconstruction from the pinned image listing; the declaration of hkbClipGenerator is that of bshavok/hkbClipGenerator_ae9b60.h, cut down.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// hkbClipGenerator, hkbClipTriggerArray: EXE_RTTI STANDIN; declared again because bshavok/hkbClipTriggerArray_add830.h, which the merged views use, has an hkbEventProperty that cannot stand beside the event queue's
-// hkClipTrigger: STANDIN CRASHLOGGER_PDB(59818@2026.10.24); declared again for the same reason
+// hkbClipGenerator, hkbClipTriggerArray: EXE_RTTI STANDIN
+// hkClipTrigger: STANDIN CRASHLOGGER_PDB(59818@2026.10.24)
 // localTime, event, relativeToEndOfClip, acyclic, isAnnotation, triggers, animationName: OBSERVED; member names and offsets in the image's reflection data
 // processAcyclicTriggers: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); the name as in bshavok/hkbClipGenerator_ae8210.h
-// hkbBehaviorGraph, hkbCharacter, hkbContext, character, behavior, eventQueue, behaviorGraph, data: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN; declared again because bshavok/hkbBehaviorGraph.h has no GetNodeClone and bshavok/hkbEventQueue.h no graph in its context
+// hkbBehaviorGraph, hkbCharacter, hkbContext, character, behavior, eventQueue, behaviorGraph, data: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN
 // GetNodeClone: GUESS(low); as in bshavok/hkbEventQueue.h
-// hkbEventInfo: STANDIN CRASHLOGGER_PDB(59818@2026.10.24); the element type of eventInfos; declared again because the merged hkbBehaviorGraphData_b005c0.h leaves its one member unnamed and without a start value
+// hkbEventInfo: STANDIN CRASHLOGGER_PDB(59818@2026.10.24); the element type of eventInfos
 // flags: CRASHLOGGER_PDB(59818@2026.10.24)
 // a_context: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// kFlagSilent, IsSilent, GetEventInfo, info, a_data, unk00, unk10, unk48, a_node, a_id, a_beginTime, a_endTime, a_eventQueue: GUESS(low)
+// kFlagSilent, IsSilent, GetEventInfo, info, a_data, unk10, unk48, a_node, a_id, a_beginTime, a_endTime, a_eventQueue: GUESS(low)
 #pragma once
+
+#include "hkbCharacter.h"
 
 #include <cstddef>
 #include <cstdint>
@@ -57,14 +59,6 @@ public:
     hkRefPtr<hkbBehaviorGraphData> data;         // 88
 };
 static_assert(offsetof(hkbBehaviorGraph, data) == 0x88, "hkbBehaviorGraph::data offset");
-
-class hkbCharacter
-{
-public:
-    std::uint8_t      unk00[0x58];    // 00
-    hkbBehaviorGraph* behaviorGraph;  // 58
-};
-static_assert(offsetof(hkbCharacter, behaviorGraph) == 0x58, "hkbCharacter::behaviorGraph offset");
 
 class hkbContext
 {

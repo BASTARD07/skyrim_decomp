@@ -1,12 +1,14 @@
-// Source exposure: mixed (names and declarations from community headers; base classes, sizes and
+// Code origin: community declarations and project stand-ins for the bases.
+// Source exposure: mixed (community headers and the pinned image listing).
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // TESAmmo: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) EXE_RTTI
 // TESObject, TESBoundObject: STANDIN EXE_RTTI
 // TESAmmo::GetPlayable, TESAmmo::InitializeData, TESAmmo::SaveGame: COMMUNITY(powerof3/CommonLibSSE@654e55f, GPL-3.0)
+// SPDX-License-Identifier: GPL-3.0-or-later (powerof3/CommonLibSSE declarations; full text: licenses/CommonLibSSE-GPL-3.0.txt)
 #pragma once
 
 #include <cstdint>
-#include "TESForm.h"
+#include "TESBoundAnimObject.h"
 
 // ammoDefault: GUESS(low); the float global at RVA 0x207a998, bound by the unit's bind-hints.json
 extern "C" float ammoDefault;
@@ -15,16 +17,6 @@ void InitializeSubobject(void* a_obj, bool a_flag);
 void SaveSubobject(void* a_obj, BGSSaveFormBuffer* a_buf);
 // TestBit: GUESS(low)
 inline bool TestBit(std::uint32_t a_flags, std::uint32_t a_bit) { return ((a_flags >> a_bit) & 1) != 0; }
-
-class TESObject : public TESForm
-{
-public:
-};
-
-class TESBoundObject : public TESObject
-{
-public:
-};
 
 class TESAmmo : public TESBoundObject
 {

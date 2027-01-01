@@ -1,0 +1,14 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/eb07d05f5f5f04a966999cb26fe6886d0ef3f2b3d2946af131bcee6facc38bdc.json",
+  "versions": [
+    {
+      "sha256": "eb07d05f5f5f04a966999cb26fe6886d0ef3f2b3d2946af131bcee6facc38bdc",
+      "base": null,
+      "added": [
+        "?DoGetAudibility@BGSSoundOutput@@UEBA_NM@Z",
+        "?MaxSoundDistance@@3MB"
+      ]
+    }
+  ]
+}

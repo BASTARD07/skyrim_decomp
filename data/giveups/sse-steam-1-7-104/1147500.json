@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x1147500",
+  "records": [
+    {
+      "category": "other",
+      "tried": [
+        "the Update 2 compiler with the static left as a call and forced inline"
+      ],
+      "still_differs": "With the Update 2 compiler only the last block differs, which sets up a guarded local static.",
+      "suspected_cause": "The function wants the 19.00.23506 compiler, like the merged unit of the same class at 0x1147420. The draft was not submitted: the sibling file it leaned on attributes the helpers beside the function to an SDK, so a new draft should start from the listing alone.",
+      "best_similarity": 86.4,
+      "similarity_basis": "aligned matching bytes over target size, from compare with 19.00.23918",
+      "model": "claude-opus-5-6",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

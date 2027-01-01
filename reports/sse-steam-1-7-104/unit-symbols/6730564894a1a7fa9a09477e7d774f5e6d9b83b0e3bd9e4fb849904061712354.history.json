@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/6730564894a1a7fa9a09477e7d774f5e6d9b83b0e3bd9e4fb849904061712354.json",
+  "versions": [
+    {
+      "sha256": "6730564894a1a7fa9a09477e7d774f5e6d9b83b0e3bd9e4fb849904061712354",
+      "base": null,
+      "added": [
+        "?Function987210@TutorialMenu@@SAXXZ",
+        "?g_uiMessageQueue@@3PEAVUIMessageQueue@@EA",
+        "?liveInstance@?$BSTSingletonSDM@VInterfaceStrings@@UBSTSingletonSDMOpStaticBuffer@@@@2PEAVInterfaceStrings@@EA",
+        "?AddMessage@UIMessageQueue@@QEAAXAEBVBSFixedString@@IPEAX@Z"
+      ]
+    }
+  ]
+}

@@ -26,7 +26,7 @@
           "/Gy",
           "/showIncludes"
         ],
-        "object_sha256": "26091d9a68b7dbfbad5551095fd6b68cb933412b97d82ac66d720909ee327d8f",
+        "object_sha256": "9c03eaccf6c87bd52b93ea799f121f855581aa710460d93939f6fc99a5ad4fdd",
         "opened_equals_closure": true,
         "repository_files_opened": [
           "reconstruction/bsaudio/BSSoundHandle_164a40.h",
@@ -63,7 +63,7 @@
     }
   },
   "ci_confirmation": {
-    "base_sha": "7d4ddaa1cd46e0db266c2dae0b7ae2e5001247b2",
+    "base_sha": "decf8e16b1114745f1f52a5431e411ddfbe1e08e",
     "build_id": "sse-steam-1-7-104",
     "compiler_pins_sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf",
     "conclusion": "success",
@@ -74,7 +74,7 @@
       "machine": "homelab-podman",
       "os": "linux"
     },
-    "head_sha": "8c5b281dd365b714d5006dd06ec5a287201f62f0",
+    "head_sha": "da5e6bf1b2cc043bcc7e9fb38dea4867cf1d74e6",
     "host_id": "github-windows-native",
     "job": "hash",
     "kind": "pr-check-hash",
@@ -87,10 +87,10 @@
     "recipe_sha256": "923a7ef7ea6d9792a66669014f059f40af29e111b065f2ae6b0a6835d7f4e838",
     "result": "hash-match",
     "run_attempt": 1,
-    "run_id": 53032532249,
+    "run_id": 53048015473,
     "rva": "0x8f4340",
     "schema": 2,
-    "source_sha256": "0c24803e6d0e39444608b777d73f3a3fb0734473e91e4d28c1b5717890fc58bb",
+    "source_sha256": "fa33d6211e3934da31c24d4e70104cb6f35f67e9fe345f85da2abf16baedb63b",
     "status": "pass",
     "symbols": [
       "?GetRotationMatrix@@YAXAEBVBleedoutCameraState@@AEAVNiMatrix3@@@Z"
@@ -126,7 +126,7 @@
         "candidate": {
           "code_section_sha256": "65822cf948e09817c46774ecb27a7385553ee92426558828975b042f94f72ec7",
           "code_sections": 1,
-          "object_sha256": "26091d9a68b7dbfbad5551095fd6b68cb933412b97d82ac66d720909ee327d8f"
+          "object_sha256": "9c03eaccf6c87bd52b93ea799f121f855581aa710460d93939f6fc99a5ad4fdd"
         },
         "comparator": {
           "source_sha256": "6bf71d89b21ea1da2659302269501becec45984942f017f52a1b71d339d08e46",
@@ -187,7 +187,7 @@
         "result": "pass",
         "source": {
           "path": "reconstruction/unmapped/support/FreeFunction_8f4340.cpp",
-          "source_revision": "0c24803e6d0e39444608b777d73f3a3fb0734473e91e4d28c1b5717890fc58bb"
+          "source_revision": "fa33d6211e3934da31c24d4e70104cb6f35f67e9fe345f85da2abf16baedb63b"
         },
         "symbol_map_sha256": "899ae6f7ecf5a5d23aea792fd1068cdd9e90d02b4f7e1632d17ee3341d48d727",
         "target": {
@@ -200,7 +200,7 @@
   ],
   "source": {
     "compiled": "reconstruction/unmapped/support/FreeFunction_8f4340.cpp",
-    "digest": "0c24803e6d0e39444608b777d73f3a3fb0734473e91e4d28c1b5717890fc58bb",
+    "digest": "fa33d6211e3934da31c24d4e70104cb6f35f67e9fe345f85da2abf16baedb63b",
     "digest_method": "tu-sha256-v2",
     "translation_unit": [
       "reconstruction/bsaudio/BSSoundHandle_164a40.h",

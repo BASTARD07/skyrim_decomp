@@ -1,13 +1,17 @@
-// Source exposure: mixed (the pinned image listing and its RTTI; CrashLogger PDB names; community declarations).
+// Source exposure: mixed (the pinned image listing and its RTTI; CrashLogger PDB names; community declarations; Fallout 3 sibling resemblance noted below, body not opened).
 // Code origin: original reconstruction from the pinned image listing; names as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// Adapted bodies: none known. The origin check reports TestBit as similar to momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_004e0000_o2.cpp:49422 (CC0-1.0); those files were not opened while drafting; nothing was adapted from them.
-// Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_004e0000_o2.cpp:49422 (TestBit resembles it; found by the author's similarity scan after drafting; the body was not opened while drafting; nothing was adapted from it; CC0-1.0)
+// Adapted bodies: none known. TestBit resembles momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_004e0000_o2.cpp:49422 (CC0-1.0); those files were not opened while drafting; nothing was adapted from them.
+// Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_004e0000_o2.cpp:49422 (TestBit resembles it; the body was not opened while drafting; nothing was adapted from it; CC0-1.0)
 // PlayerCharacter, Actor, ActorValueOwner: EXE_RTTI
+// PlayerCharacter::UpdateCachedValueData, PlayerCharacter::UpdateMovementSpeed: GUESS(low); for the draft of this unit
+// PlayerCharacter::UpdateCachedValueData, PlayerCharacter::UpdateMovementSpeed: CRASHLOGGER_PDB(59818@2026.10.24); the PDB calls the owner Character
 // Character::UpdateCachedValueData, Character::UpdateMovementSpeed: CRASHLOGGER_PDB(59818@2026.10.24); the listing places both callees on this object; they are called here as members of the unit's class
 // ActorValueOwner, ActorValueOwner::GetActorValue: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// PlayerCharacter::Function6c67c0, PlayerCharacter::UpdateCachedValueData, PlayerCharacter::UpdateMovementSpeed, PlayerCharacter::Function74ce20, PlayerCharacter::unk00Block, PlayerCharacter::actorValueOwner, kInventoryWeight6c67c0, TestBit, SettingsHolder3223e18, SettingsHolder3223e18::unk00, SettingsHolder3223e18::flags340, g_settingsHolder3223e18, g_actor31df300, g_player3230778, SlotNN: GUESS(low)
+// PlayerCharacter::Function6c67c0, PlayerCharacter::Function74ce20, PlayerCharacter::unk00Block, PlayerCharacter::actorValueOwner, kInventoryWeight6c67c0, TestBit, SettingsHolder3223e18, SettingsHolder3223e18::unk00, SettingsHolder3223e18::flags340, g_settingsHolder3223e18, g_actor31df300, g_player3230778: GUESS(low)
 #pragma once
+
+#include "ActorValueOwner_420980.h"
 
 #include <cstdint>
 
@@ -16,13 +20,6 @@ inline bool TestBit(std::uint32_t a_flags, std::uint32_t a_bit)
 {
     return ((a_flags >> a_bit) & 1) != 0;
 }
-
-class ActorValueOwner
-{
-public:
-    virtual ~ActorValueOwner();
-    virtual float GetActorValue(std::int32_t a_value);  // 01
-};
 
 struct SettingsHolder3223e18
 {
