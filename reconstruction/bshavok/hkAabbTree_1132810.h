@@ -40,7 +40,7 @@ struct hkAabbTree<Aabb, Index>::Node
         Index         children[2];  // 20; of any other node
     };
     Index parentAndFlag;  // 28
-    Index next;           // 2C; the node that follows this one's subtree
+    Index next;           // 2C, or 2A with 16-bit numbers; the node that follows this one's subtree
 };
 static_assert(sizeof(hkAabbTree<hkAabbTreeData::hkAabbTreeAabb, std::uint32_t>::Node) == 0x30, "node size with full boxes");
 

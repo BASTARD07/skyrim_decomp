@@ -3,8 +3,8 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // hkAabbTreeRayCaster_113b210, CastRays, GetNode, GetNodes, a_start, a_end, a_rays, a_collectors, a_fractions, a_index, a_lane, a_point: GUESS(low) STANDIN
 // NodeLookup_113b210: GUESS(low) STANDIN; the node manager with a function that the included header does not declare
-// FourVectors_113b210, lanes, SetAll, GetLargest, GetSmallest, FourRays_113b210, from, inverseDirection, activeRays, FourRanges_113b210, enter, leave: GUESS(low) STANDIN
-// LaneMask_113b210, mask, GetBits, IsSet: GUESS(low) STANDIN; as hkVector4Comparison in hkpMoppBvTreeShape_b413f0.h, which brings another hkVector4
+// FourVectors_113b210, lanes, SetAll, GetLargest, GetSmallest, FourRays_113b210, from, inverseDirection, activeRays, FourRanges_113b210, enter, leave, GetEntry, GetExit: GUESS(low) STANDIN
+// LaneMask_113b210, mask, GetBits, IsSet, AnyIsSet, a_lanes: GUESS(low) STANDIN; as hkVector4Comparison in hkpMoppBvTreeShape_b413f0.h, which brings another hkVector4
 // g_laneBits, g_masks_325b810: GUESS(low); as in hkpMoppBvTreeShape_b413f0.h and hkpShape_b36930.h
 // g_zero19ba670: GUESS(low); as in hkgpMesh_1141ea0.h
 // low, high, toLow, toHigh, ranges, node, next, minimum, maximum, fractions, first, last, hits, i: GUESS(low)
@@ -16,11 +16,11 @@
 #include <cstdint>
 #include <intrin.h>
 
-#include "hkAabbTreeQueryUtils.h"
-#include "hkAabbTree_11370b0.h"
+#include "../../../../reconstruction/bshavok/hkAabbTreeQueryUtils.h"
+#include "../../../../reconstruction/bshavok/hkAabbTree_11370b0.h"
 
 extern const __m128       g_zero19ba670;       // external: 0x19ba670, four zeros
-extern const __m128       g_masks_325b810[];   // data at 0x325b810; a mask for each choice of the four lanes
+extern const __m128       g_masks_325b810[];   // data at 0x325b810; entry n sets the lanes whose bits are set in n; filled at start
 extern const std::int32_t g_laneBits[4];       // data at 0x19bee50; 1, 2, 4 and 8
 
 // A node as the queries see it: the one of the tree.
@@ -59,9 +59,15 @@ struct FourRays_113b210
 static_assert(offsetof(FourRays_113b210, inverseDirection) == 0x30, "FourRays_113b210::inverseDirection offset");
 static_assert(offsetof(FourRays_113b210, activeRays) == 0x60, "FourRays_113b210::activeRays offset");
 
-// Where four rays enter and leave the three slabs of a box, as fractions of their length.
+// The parts of four rays that lie in the three slabs of a box, as fractions of their length. A ray is in the box from its entry to its exit.
 struct FourRanges_113b210
 {
+    // Where each ray has entered all three slabs.
+    __m128 GetEntry() const { return enter.GetLargest(); }
+
+    // Where each ray leaves the first slab.
+    __m128 GetExit() const { return leave.GetSmallest(); }
+
     FourVectors_113b210 enter;  // 00
     FourVectors_113b210 leave;  // 30
 };
@@ -73,6 +79,9 @@ struct LaneMask_113b210
     std::int32_t GetBits() const { return _mm_movemask_ps(mask); }
 
     bool IsSet(std::int32_t a_lane) const { return (g_laneBits[a_lane] & GetBits()) != 0; }
+
+    // Whether one of the chosen lanes is set; a_lanes has one bit for each of them.
+    bool AnyIsSet(std::int32_t a_lanes) const { return (a_lanes & GetBits()) != 0; }
 
     __m128 mask;  // 00
 };
@@ -129,12 +138,13 @@ void hkAabbTreeRayCaster_113b210<Aabb, Index>::CastRays(const Node* a_start, con
         }
 
         // A ray hits when it enters all slabs before it leaves one of them or ends.
-        const __m128 first = _mm_max_ps(ranges.enter.GetLargest(), g_zero19ba670);                  // not before the start
-        const __m128 last = _mm_min_ps(ranges.leave.GetSmallest(), _mm_load_ps(fractions.quad));  // not behind the largest fraction
+        const __m128 first = _mm_max_ps(ranges.GetEntry(), g_zero19ba670);                  // not before the start
+        const __m128 last = _mm_min_ps(ranges.GetExit(), _mm_load_ps(fractions.quad));  // not behind the largest fraction
         LaneMask_113b210 hits;
         hits.mask = _mm_and_ps(_mm_cmplt_ps(first, last), g_masks_325b810[a_rays.activeRays]);  // only the rays in use
 
-        if (a_rays.activeRays & hits.GetBits()) {
+        // NOTE: original tests the rays in use again, although the mask has already cleared the others.
+        if (hits.AnyIsSet(a_rays.activeRays)) {
             if (!(node->parentAndFlag & hkAabbTree<Aabb, Index>::kLeafFlag)) {
                 node = GetNodes().GetNode(node->children[0]);
                 continue;
