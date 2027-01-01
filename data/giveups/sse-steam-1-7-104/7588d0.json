@@ -22,6 +22,24 @@
       "best_code": {
         "kind": "none"
       }
+    },
+    {
+      "category": "other",
+      "tried": [
+        "reconstructed camera selection, ray offset, cell/world choice, pathing query and mount notification",
+        "modeled the pick data and filter layouts locally"
+      ],
+      "still_differs": "candidate is longer with different local stack layout, register allocation and call alignment",
+      "suspected_cause": "stack object layout and local lifetime reconstruction",
+      "best_similarity": 26.72,
+      "similarity_basis": "aligned_matching_bytes (unverified)",
+      "model": "openrouter/deepseek/deepseek-v4.1-flash-1214",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "draft",
+        "ref": "drafts/sse-steam-1-7-104/7588d0.cpp"
+      }
     }
   ]
 }

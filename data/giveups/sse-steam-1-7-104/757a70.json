@@ -19,6 +19,24 @@
       "best_code": {
         "kind": "none"
       }
+    },
+    {
+      "category": "register-schedule",
+      "tried": [
+        "full reconstruction with AutoMemContext, BSStringT locals, ObjectRefPtr target lookup and crosshair entry update",
+        "explicit bit-test ternary and integer-zero unused local",
+        "uint32 length and branched ternary text selection"
+      ],
+      "still_differs": "extra parity branch after the float zero test, extra alignment nop, and r12/r13 plus eax/ecx register assignment differences; candidate 13 bytes longer",
+      "suspected_cause": "float comparison was emitted with a NaN parity check where the target has a single jne, and local/register allocation differs on the crosshair handle and boolean secondary flag",
+      "best_distance": 12.25,
+      "model": "openrouter/deepseek/deepseek-v4.1-flash-1214",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "draft",
+        "ref": "drafts/sse-steam-1-7-104/757a70.cpp"
+      }
     }
   ]
 }

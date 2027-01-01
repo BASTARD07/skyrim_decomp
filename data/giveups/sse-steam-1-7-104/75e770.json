@@ -37,6 +37,24 @@
       "best_code": {
         "kind": "none"
       }
+    },
+    {
+      "category": "control-flow",
+      "tried": [
+        "scoped smart pointer releases before result tests",
+        "implicit, explicit and helper base conversions of this",
+        "free function parameter and holder pointer forms"
+      ],
+      "still_differs": "the two transform sink conversions lack the target test and conditional move on this",
+      "suspected_cause": "the original source delays the base conversion through a form the compiler treats as nullable",
+      "best_similarity": 83.51,
+      "similarity_basis": "aligned matching bytes of the last compare",
+      "model": "openrouter/deepseek/deepseek-v4.1-flash-1214",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
     }
   ]
 }

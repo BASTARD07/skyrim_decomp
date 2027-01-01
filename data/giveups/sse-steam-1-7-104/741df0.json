@@ -53,6 +53,25 @@
       "best_code": {
         "kind": "none"
       }
+    },
+    {
+      "category": "register-schedule",
+      "tried": [
+        "switched the unit to o2-fpfast-root-includes so sqrtf is the inline sqrtss form",
+        "tested union/bit representation, bound snapshot, center copies, field copies and BSSimpleList::AddTail against the frame and spill layout",
+        "recovered the c20fae94 source snapshot that produced the 329 compare for publication"
+      ],
+      "still_differs": "The radius stays in an XMM register with the XMM saves one 16-byte slot lower; the frame is 0x50 instead of 0x60, and the late column copy and allocation epilogues differ",
+      "suspected_cause": "Target spills the radius into a 16-byte local slot and uses the RDX home slot for the BSSimpleList node allocation spill; the source shape that produces that split was not found",
+      "best_similarity": 64.26,
+      "similarity_basis": "explicit value (unverified)",
+      "model": "openrouter/deepseek/deepseek-v4.1-flash-1214",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "draft",
+        "ref": "drafts/sse-steam-1-7-104/741df0.cpp"
+      }
     }
   ]
 }

@@ -22,6 +22,24 @@
       "best_code": {
         "kind": "none"
       }
+    },
+    {
+      "category": "other",
+      "tried": [
+        "used the fallout 4 PickpocketAlarm sibling for flow and mapped the opening Skyrim offsets from the decompiler hint",
+        "scored 19 of 1674 aligned bytes on the first compare; prior give-up remains far ahead"
+      ],
+      "still_differs": "The full pickpocket alarm creation, faction and crime handling, witness scan, alert and cleanup paths are absent",
+      "suspected_cause": "The function is a large inlined PickpocketAlarm twin with many typed helpers; only the opening guard segment fit the time stop",
+      "best_similarity": 1.14,
+      "similarity_basis": "explicit value (unverified)",
+      "model": "openrouter/deepseek/deepseek-v4.1-flash-1214",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "draft",
+        "ref": "drafts/sse-steam-1-7-104/6827e0.cpp"
+      }
     }
   ]
 }

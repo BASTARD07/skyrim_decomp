@@ -37,6 +37,20 @@
       "best_code": {
         "kind": "none"
       }
+    },
+    {
+      "category": "other",
+      "tried": [
+        "Inspected the listing and the prior give-up; checked the dead write and static stores against the rules"
+      ],
+      "still_differs": "the dead sprintf-style buffer write and two file-static flag clears are absent from an honest body",
+      "suspected_cause": "the original carries a removed debug report path, so the match needs dead statements (set aside)",
+      "model": "openrouter/deepseek/deepseek-v4.1-flash-1214",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
     }
   ]
 }

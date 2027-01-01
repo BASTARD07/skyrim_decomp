@@ -19,6 +19,24 @@
       "best_code": {
         "kind": "none"
       }
+    },
+    {
+      "category": "register-schedule",
+      "tried": [
+        "plain float rotation with sine and cosine lanes",
+        "intrinsic scalar multiply forms with varied declaration orders",
+        "bool local for the shifted flag test"
+      ],
+      "still_differs": "the rotation copies the sine-cosine vector instead of the sine and cosine scalars, so registers xmm0 to xmm5 differ from the target",
+      "suspected_cause": "the original rotation expression uses an inline helper whose operand order fixes the temporary allocation",
+      "best_similarity": 53.27,
+      "similarity_basis": "aligned matching bytes of the last compare",
+      "model": "openrouter/deepseek/deepseek-v4.1-flash-1214",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
     }
   ]
 }

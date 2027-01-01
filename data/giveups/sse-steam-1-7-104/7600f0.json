@@ -20,6 +20,34 @@
       "best_code": {
         "kind": "none"
       }
+    },
+    {
+      "category": "register-schedule",
+      "tried": [
+        "reviewed the prior record and the listing shape only in this pass"
+      ],
+      "still_differs": "no candidate was compiled for this pass",
+      "suspected_cause": "how the state is declared in the actor remains the open question",
+      "model": "openrouter/deepseek/deepseek-v4.1-flash-1214",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    },
+    {
+      "category": "register-schedule",
+      "tried": [
+        "read pack and decomp; mapped flag, mount and package-state branches"
+      ],
+      "still_differs": "No candidate compiled in this pass; prior residue is the actor state declaration and one-byte size difference.",
+      "suspected_cause": "How the state member is declared in the actor header.",
+      "model": "openrouter/deepseek/deepseek-v4.1-flash-1214",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
     }
   ]
 }

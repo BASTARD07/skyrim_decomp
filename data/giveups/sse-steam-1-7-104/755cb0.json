@@ -1,0 +1,35 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x755cb0",
+  "records": [
+    {
+      "category": "other",
+      "tried": [
+        "reviewed the pack and listing shape only in this pass"
+      ],
+      "still_differs": "no candidate was compiled for this pass",
+      "suspected_cause": "the full body is too large for this pass; no cause isolated",
+      "model": "openrouter/deepseek/deepseek-v4.1-flash-1214",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    },
+    {
+      "category": "other",
+      "tried": [
+        "read pack metadata and give-up record only"
+      ],
+      "still_differs": "No candidate compiled in this pass; the full body remains unreconstructed.",
+      "suspected_cause": "Full body too large to draft within the per-function budget.",
+      "model": "openrouter/deepseek/deepseek-v4.1-flash-1214",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

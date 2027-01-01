@@ -1,0 +1,25 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x777c00",
+  "records": [
+    {
+      "category": "other",
+      "tried": [
+        "wrote a partial typed draft with the matching eight-parameter signature and opening handle/manager calls",
+        "scored 1 of 3355 aligned bytes on the first compare"
+      ],
+      "still_differs": "The full auto-aim trajectory, projectile targeting, handle updates, angle computation and cleanup paths are absent",
+      "suspected_cause": "The 3355-byte routine is a large inlined auto-aim solver; only the opening call sequence fit the time stop",
+      "best_similarity": 0.03,
+      "similarity_basis": "explicit value (unverified)",
+      "model": "openrouter/deepseek/deepseek-v4.1-flash-1214",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "draft",
+        "ref": "drafts/sse-steam-1-7-104/777c00.cpp"
+      }
+    }
+  ]
+}

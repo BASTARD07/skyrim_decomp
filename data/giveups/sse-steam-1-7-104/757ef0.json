@@ -67,6 +67,24 @@
       "best_code": {
         "kind": "none"
       }
+    },
+    {
+      "category": "control-flow",
+      "tried": [
+        "reconstructed entry roll, rounding clamp, posture checks, bone rotation transform and direct output path",
+        "used the fast floating point recipe to match the scale adjustment"
+      ],
+      "still_differs": "the four sit/sleep posture checks are folded into one predicate and the bone rotation copy is scheduled differently",
+      "suspected_cause": "the compiler folds the four posture value checks into one predicate instead of keeping four separate comparisons",
+      "best_similarity": 81.35,
+      "similarity_basis": "aligned_matching_bytes (unverified)",
+      "model": "openrouter/deepseek/deepseek-v4.1-flash-1214",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "draft",
+        "ref": "drafts/sse-steam-1-7-104/757ef0.cpp"
+      }
     }
   ]
 }

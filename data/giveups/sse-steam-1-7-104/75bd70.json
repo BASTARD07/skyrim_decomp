@@ -53,6 +53,23 @@
       "best_code": {
         "kind": "none"
       }
+    },
+    {
+      "category": "register-schedule",
+      "tried": [
+        "reconstructed both flag paths with a local BSTArray removal helper and the two callee helpers",
+        "matched the array indexing, count decrement and removal formulas"
+      ],
+      "still_differs": "the draft is 25 bytes shorter, keeps the not-found sentinel and loop counter in different registers, and reloads the counted array size from memory instead of keeping it in a saved register",
+      "suspected_cause": "local declaration order and loop guard spelling still change register caching and block layout",
+      "best_similarity": 34.19,
+      "similarity_basis": "aligned matching bytes of the last compare",
+      "model": "openrouter/deepseek/deepseek-v4.1-flash-1214",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
     }
   ]
 }

@@ -53,6 +53,22 @@
       "best_code": {
         "kind": "none"
       }
+    },
+    {
+      "category": "register-schedule",
+      "tried": [
+        "lean typed header with cell owner, package, location and story event calls"
+      ],
+      "still_differs": "candidate duplicates the epilogue, orders the flag and cell loads differently and uses other registers for this and the saved flag",
+      "suspected_cause": "exact original local and call-nesting order is still unknown",
+      "best_similarity": 19.65,
+      "similarity_basis": "aligned matching bytes of the last compare",
+      "model": "openrouter/deepseek/deepseek-v4.1-flash-1214",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
     }
   ]
 }

@@ -20,6 +20,34 @@
       "best_code": {
         "kind": "none"
       }
+    },
+    {
+      "category": "other",
+      "tried": [
+        "reviewed the prior record and the listing shape only in this pass"
+      ],
+      "still_differs": "no candidate was compiled for this pass; the prior residue is the address of the size field and the size reload on one path",
+      "suspected_cause": "the element container's grow and remove helpers remain uncertain",
+      "model": "openrouter/deepseek/deepseek-v4.1-flash-1214",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    },
+    {
+      "category": "other",
+      "tried": [
+        "read pack, listing and give-up record; mapped instanced quest objective array updates, hash-table lookup and BSScrapArray scratch path"
+      ],
+      "still_differs": "No candidate compiled in this pass; prior residue is the separately formed address of the array size field and a size reload on one path.",
+      "suspected_cause": "The inlined BSTArray and BSScrapArray helpers and the scatter-table path need the original helper boundaries.",
+      "model": "openrouter/deepseek/deepseek-v4.1-flash-1214",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
     }
   ]
 }

@@ -20,6 +20,24 @@
       "best_code": {
         "kind": "none"
       }
+    },
+    {
+      "category": "other",
+      "tried": [
+        "wrote a partial typed draft with TESObjectREFR form/flag guards and a Functionce0970 call to keep the guards observable",
+        "scored 6 of 1607 aligned bytes on the first compare"
+      ],
+      "still_differs": "The draft stops after the opening guards; the inventory handle loop, pickup flow, cleanup and tail calls are absent",
+      "suspected_cause": "The function is a large inlined pickup/cleanup flow that needs a full typed translation before meaningful byte matching",
+      "best_similarity": 0.37,
+      "similarity_basis": "explicit value (unverified)",
+      "model": "openrouter/deepseek/deepseek-v4.1-flash-1214",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "draft",
+        "ref": "drafts/sse-steam-1-7-104/74c560.cpp"
+      }
     }
   ]
 }

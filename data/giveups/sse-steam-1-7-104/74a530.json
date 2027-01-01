@@ -35,6 +35,24 @@
       "best_code": {
         "kind": "none"
       }
+    },
+    {
+      "category": "register-schedule",
+      "tried": [
+        "scoped matrix block and inline helper, which matched the camera condition and Unitize tail call",
+        "declaration and construction order, field assignments, combined declarations, inline wrappers, references and temporary matrices",
+        "aligned local pair used only as a diagnostic to confirm the stack layout, not kept"
+      ],
+      "still_differs": "The heading and pitch matrix locals trade stack slots; every other instruction, tail jump and return copy matches",
+      "suspected_cause": "The original source shape that makes the compiler place the heading matrix below the pitch matrix is not known; operand order always puts the left matrix higher",
+      "best_similarity": 79.46,
+      "similarity_basis": "aligned matching bytes of the last compare",
+      "model": "openrouter/deepseek/deepseek-v4.1-flash-1214",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
     }
   ]
 }

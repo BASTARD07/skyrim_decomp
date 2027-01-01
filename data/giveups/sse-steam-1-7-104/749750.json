@@ -51,6 +51,23 @@
       "best_code": {
         "kind": "none"
       }
+    },
+    {
+      "category": "register-schedule",
+      "tried": [
+        "reconstructed the activation path with the PackageLocation scope, ActorEquipManager call, package setup and pointer-handle release helper",
+        "used the shared NiPointer and handle manager types for the actor lookup"
+      ],
+      "still_differs": "candidate is one byte shorter and picks a different scratch register for the final virtual delete inside the handle release; the only structural delta is a missing single-byte no-op after the smart pointer lookup call",
+      "suspected_cause": "compiler register allocation and call padding inside the shared handle-release sequence",
+      "best_similarity": 86.27,
+      "similarity_basis": "aligned matching bytes of the last compare",
+      "model": "openrouter/deepseek/deepseek-v4.1-flash-1214",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
     }
   ]
 }

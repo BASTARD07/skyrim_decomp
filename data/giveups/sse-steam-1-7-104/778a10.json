@@ -65,6 +65,23 @@
       "best_code": {
         "kind": "none"
       }
+    },
+    {
+      "category": "register-schedule",
+      "tried": [
+        "named the three VATS depth-of-field game settings and used the fpfast recipe",
+        "differenced the VATS distance, strength ramp and clamp branches"
+      ],
+      "still_differs": "the prologue tests the instance member in memory and reloads the pointer after the merge rather than reusing the entry load, and the draft is five bytes longer than the target",
+      "suspected_cause": "value numbering kept the member load live from the guard into the merge block, changing the prologue and one saved move",
+      "best_similarity": 85.82,
+      "similarity_basis": "aligned matching bytes of the last compare",
+      "model": "openrouter/deepseek/deepseek-v4.1-flash-1214",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
     }
   ]
 }

@@ -38,6 +38,24 @@
       "best_code": {
         "kind": "none"
       }
+    },
+    {
+      "category": "other",
+      "tried": [
+        "re-copied the published near-miss draft and compared it against the pinned listing",
+        "checked the objective loop store, mount path and load-object condition against the target"
+      ],
+      "still_differs": "candidate is five bytes shorter with shifted callee-saved registers and reference alignment across the load, objective and mount paths",
+      "suspected_cause": "source lifetimes choose different callee-saved temporaries; cause not established",
+      "best_similarity": 48.81,
+      "similarity_basis": "aligned_matching_bytes (unverified)",
+      "model": "openrouter/deepseek/deepseek-v4.1-flash-1214",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "draft",
+        "ref": "drafts/sse-steam-1-7-104/750450.cpp"
+      }
     }
   ]
 }

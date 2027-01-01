@@ -1,4 +1,4 @@
-// Near miss: 45.75 alignment distance | other
+// Near miss: 48.81% | other
 // Source exposure: mixed (community declarations; the pinned image listing; accepted project units used as references).
 // Code origin: original reconstruction from the pinned image listing; names as labelled in the header.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)

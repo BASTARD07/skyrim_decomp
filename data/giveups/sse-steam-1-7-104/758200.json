@@ -50,6 +50,26 @@
       "best_code": {
         "kind": "none"
       }
+    },
+    {
+      "category": "control-flow",
+      "tried": [
+        "scoped entry-point value",
+        "boolean eligibility local",
+        "unsigned category test",
+        "helper function for eligibility"
+      ],
+      "still_differs": "one extra return path from the shared tail, parameter and loop-counter saved registers swapped, loop base starts eight bytes early",
+      "suspected_cause": "source shape around result assignment and early exit; compiler duplicates the epilogue and swaps register roles",
+      "best_similarity": 73.2,
+      "similarity_basis": "explicit value (unverified)",
+      "model": "openrouter/deepseek/deepseek-v4.1-flash-1214",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "draft",
+        "ref": "drafts/sse-steam-1-7-104/758200.cpp"
+      }
     }
   ]
 }

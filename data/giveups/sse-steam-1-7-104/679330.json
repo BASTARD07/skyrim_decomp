@@ -70,6 +70,24 @@
       "best_code": {
         "kind": "none"
       }
+    },
+    {
+      "category": "control-flow",
+      "tried": [
+        "switch over the sit-sleep state with an unscoped enum and a plain uint bitfield, body inside the sitting/sleeping case",
+        "raw masked comparisons, if-else chains and an inlined seated-or-in-bed helper",
+        "many return expression spellings for the final kind comparison"
+      ],
+      "still_differs": "The state gate now emits the same separate mask test and two equality compares as the target; the tail still materializes the comparison with a smaller epilogue that differs from the target's saved constants.",
+      "suspected_cause": "The original boolean return and constant use across the calls come from a source shape not yet found.",
+      "best_similarity": 46.58,
+      "similarity_basis": "aligned matching bytes of the last compare",
+      "model": "openrouter/deepseek/deepseek-v4.1-flash-1214:high",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
     }
   ]
 }

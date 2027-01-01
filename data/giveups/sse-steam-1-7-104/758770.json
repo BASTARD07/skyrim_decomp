@@ -21,6 +21,25 @@
       "best_code": {
         "kind": "none"
       }
+    },
+    {
+      "category": "register-schedule",
+      "tried": [
+        "inverted if/else layout matching target branch order",
+        "float literals (1/24 and 4.0) in place of extern constants",
+        "several cast and local-variable forms for the equal-branch subtraction",
+        "named year and month locals, compound assignment, shared result local"
+      ],
+      "still_differs": "same size and instructions except the equal-branch conversion uses eax instead of ecx and the second branch tail-merges its subtract",
+      "suspected_cause": "the original source shape that makes the allocator pick ecx for the equal-branch conversion is still unknown",
+      "best_similarity": 93.96,
+      "similarity_basis": "aligned matching bytes of the last compare",
+      "model": "openrouter/deepseek/deepseek-v4.1-flash-1214",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
     }
   ]
 }

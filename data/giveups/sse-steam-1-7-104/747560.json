@@ -20,6 +20,26 @@
       "best_code": {
         "kind": "none"
       }
+    },
+    {
+      "category": "control-flow",
+      "tried": [
+        "scoped local flag booleans for bit extraction",
+        "local manager flag load and local path pointer",
+        "local copy and setter forms for the movement-byte bit",
+        "separate and ordered fade flag updates"
+      ],
+      "still_differs": "ten-byte length shortfall from flag-update code shape, saved-register assignment, and three virtual lookups scheduled differently",
+      "suspected_cause": "source spelling of the bitfield update and two flag updates drives instruction selection and register allocation",
+      "best_similarity": 57.91,
+      "similarity_basis": "explicit value (unverified)",
+      "model": "openrouter/deepseek/deepseek-v4.1-flash-1214",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "draft",
+        "ref": "drafts/sse-steam-1-7-104/747560.cpp"
+      }
     }
   ]
 }

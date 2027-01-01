@@ -21,6 +21,24 @@
       "best_code": {
         "kind": "none"
       }
+    },
+    {
+      "category": "register-schedule",
+      "tried": [
+        "reconstructed DOF creation, field distance checks, transition blend and grade reset",
+        "used struct locals and the fast floating point recipe to recover the field registers"
+      ],
+      "still_differs": "the position components are written after the rotation components and the final blend uses a different temporary register",
+      "suspected_cause": "compiler scheduling and register choice for the blend and the two vector copies",
+      "best_similarity": 92.3,
+      "similarity_basis": "aligned_matching_bytes (unverified)",
+      "model": "openrouter/deepseek/deepseek-v4.1-flash-1214",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "draft",
+        "ref": "drafts/sse-steam-1-7-104/757090.cpp"
+      }
     }
   ]
 }

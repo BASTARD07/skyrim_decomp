@@ -23,6 +23,23 @@
       "best_code": {
         "kind": "none"
       }
+    },
+    {
+      "category": "register-schedule",
+      "tried": [
+        "reconstructed the actor guard, pickpocket roll, value lookup, detection result, static generator and caught path from the listing",
+        "used the matched generator, handle and message symbols for bindings"
+      ],
+      "still_differs": "the draft is 16 bytes shorter, saves the count and reference in different home slots, and lays out the actor guard and item-value branches differently",
+      "suspected_cause": "source shape of the actor guard and local declaration order changes register allocation and block layout",
+      "best_similarity": 26.94,
+      "similarity_basis": "aligned matching bytes of the last compare",
+      "model": "openrouter/deepseek/deepseek-v4.1-flash-1214",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
     }
   ]
 }

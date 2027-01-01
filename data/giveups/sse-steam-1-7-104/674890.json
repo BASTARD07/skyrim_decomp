@@ -42,6 +42,24 @@
       "best_code": {
         "kind": "none"
       }
+    },
+    {
+      "category": "register-schedule",
+      "tried": [
+        "nested if with bool flag, const member, virtual member, polymorphic base",
+        "comparison and multiplication operand orders, named limit and speed locals",
+        "extra parameter variants to reserve home slot 1 and xmm1"
+      ],
+      "still_differs": "the callee-saved save lands in the first home slot instead of the second and the velocity product lands in xmm1 instead of xmm2",
+      "suspected_cause": "an unknown source shape reserves the first home slot and one vector register in the original",
+      "best_similarity": 75.36,
+      "similarity_basis": "aligned matching bytes of the last compare",
+      "model": "openrouter/deepseek/deepseek-v4.1-flash-1214",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
     }
   ]
 }

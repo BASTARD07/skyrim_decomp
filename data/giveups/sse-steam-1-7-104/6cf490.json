@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x6cf490",
+  "records": [
+    {
+      "category": "other",
+      "tried": [
+        "read the pack metadata, 804-line listing and 612-line decompiler hint",
+        "confirmed no published draft or prior give-up seed exists"
+      ],
+      "still_differs": "no source draft was produced",
+      "suspected_cause": "function size and missing seed draft make a five-minute first draft infeasible",
+      "model": "openrouter/deepseek/deepseek-v4.1-flash-1214",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

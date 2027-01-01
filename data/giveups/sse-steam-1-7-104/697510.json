@@ -36,6 +36,23 @@
       "best_code": {
         "kind": "none"
       }
+    },
+    {
+      "category": "register-schedule",
+      "tried": [
+        "full reconstruction with body part lookup, explosion/debris spawn, model load via Functionfc92c0, cloning and local transform setup",
+        "debris scale loaded into a local before GetScale and single-precision mask for fabs"
+      ],
+      "still_differs": "candidate frame is 0x20 smaller (rbp-0x128 vs rbp-0x148), model smart pointer lands in the parameter home slot instead of rsp+0x30, and callee-saved registers are permuted",
+      "suspected_cause": "stack-slot assignment pushed the model NiPointer into the incoming home slot and the local transform temporaries occupy different frame slots, shifting the frame and register allocation",
+      "best_distance": 73.5,
+      "model": "openrouter/deepseek/deepseek-v4.1-flash-1214",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "draft",
+        "ref": "drafts/sse-steam-1-7-104/697510.cpp"
+      }
     }
   ]
 }

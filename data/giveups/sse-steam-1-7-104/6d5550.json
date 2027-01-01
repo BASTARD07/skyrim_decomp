@@ -1,0 +1,24 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x6d5550",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "reconstructed entry-point roll, rounding clamp, discovery loop, ingredient use update, modifier cache and magic calls",
+        "used matched callee and data symbols for ingredient and magic paths"
+      ],
+      "still_differs": "draft is 36 bytes short, uses a different saved-register set and frame size, and lays out value initialization and rounding differently",
+      "suspected_cause": "local declaration order and count spill shape change register allocation and frame layout",
+      "best_similarity": 30.47,
+      "similarity_basis": "aligned matching bytes of the last compare",
+      "model": "openrouter/deepseek/deepseek-v4.1-flash-1214",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

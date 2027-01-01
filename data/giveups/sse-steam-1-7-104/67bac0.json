@@ -74,6 +74,24 @@
       "best_code": {
         "kind": "none"
       }
+    },
+    {
+      "category": "register-schedule",
+      "tried": [
+        "existing near-miss draft with fpfast recipe",
+        "aggregate and empty initialization of the move options",
+        "operator arrow versus get on the mount pointer"
+      ],
+      "still_differs": "mount and controller values switch rax and rcx, and the saved target coordinate takes xmm6 instead of xmm8",
+      "suspected_cause": "the original expression order fixes which temporaries outrank the mount and controller values",
+      "best_similarity": 82.95,
+      "similarity_basis": "aligned matching bytes of the last compare",
+      "model": "openrouter/deepseek/deepseek-v4.1-flash-1214",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
     }
   ]
 }

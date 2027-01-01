@@ -1,0 +1,25 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x67c380",
+  "records": [
+    {
+      "category": "other",
+      "tried": [
+        "wrote a partial typed draft for the opening conditions and first helper calls",
+        "scored 9 of 4001 aligned bytes on the first compare"
+      ],
+      "still_differs": "The full mount/flight animation graph handling, movement integration, body-part and cleanup flow are absent",
+      "suspected_cause": "The 4001-byte routine is dominated by inlined flight/mount state and animation graph logic; only the opening guards fit the time stop",
+      "best_similarity": 0.22,
+      "similarity_basis": "explicit value (unverified)",
+      "model": "openrouter/deepseek/deepseek-v4.1-flash-1214",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "draft",
+        "ref": "drafts/sse-steam-1-7-104/67c380.cpp"
+      }
+    }
+  ]
+}

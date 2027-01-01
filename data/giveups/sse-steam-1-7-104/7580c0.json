@@ -24,6 +24,24 @@
         "kind": "draft",
         "ref": "drafts/sse-steam-1-7-104/7580c0.cpp"
       }
+    },
+    {
+      "category": "register-schedule",
+      "tried": [
+        "64-bit loop index with sign-extended copy",
+        "32-bit and 64-bit index pair with entry pointer",
+        "bool local for the shifted flag test"
+      ],
+      "still_differs": "the index copy, entry pointer and constant zero occupy different callee-saved registers and the early save of a callee-saved register moves ahead of the first call",
+      "suspected_cause": "the original loop form keeps the index in two widths so the allocator picks a different register set",
+      "best_similarity": 41.08,
+      "similarity_basis": "aligned matching bytes of the last compare",
+      "model": "openrouter/deepseek/deepseek-v4.1-flash-1214",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
     }
   ]
 }

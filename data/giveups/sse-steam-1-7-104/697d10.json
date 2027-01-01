@@ -23,6 +23,24 @@
       "best_code": {
         "kind": "none"
       }
+    },
+    {
+      "category": "other",
+      "tried": [
+        "wrote a partial typed draft for the opening dismemberment sequence with explicit allocation and constructor calls",
+        "scored 10 of 1904 aligned bytes on the first compare"
+      ],
+      "still_differs": "The cloned gore node, blood effect, weapon and killer handling, visitor scan, throwing and cleanup paths are absent",
+      "suspected_cause": "The 1904-byte dismemberment routine has many inlined object and visitor lifetimes; only the opening guard/call sequence fit the time stop",
+      "best_similarity": 0.53,
+      "similarity_basis": "explicit value (unverified)",
+      "model": "openrouter/deepseek/deepseek-v4.1-flash-1214",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "draft",
+        "ref": "drafts/sse-steam-1-7-104/697d10.cpp"
+      }
     }
   ]
 }

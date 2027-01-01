@@ -34,6 +34,39 @@
       "best_code": {
         "kind": "none"
       }
+    },
+    {
+      "category": "eh-frame",
+      "tried": [
+        "reviewed the prior record and the unwind state table only in this pass",
+        "confirmed the table has four cleanup states with matching destructor funclets"
+      ],
+      "still_differs": "no candidate was compiled for this pass; the prior residue is the state boundary before the actor-base sex query",
+      "suspected_cause": "the collection constructor state must start at the sex query call, after that query is evaluated",
+      "model": "openrouter/deepseek/deepseek-v4.1-flash-1214",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    },
+    {
+      "category": "eh-frame",
+      "tried": [
+        "kept the collection constructed before the base-NPC sex query through an inline accessor",
+        "named the female flag as a local and built the request from it",
+        "hoisted the container pointer and used a 64-bit remaining counter"
+      ],
+      "still_differs": "code bytes are identical at all 645 bytes; the exception map's collection cleanup state starts one instruction before the query call rather than at the call",
+      "suspected_cause": "the state transition for the queued collection attaches to the actor-base load instead of the query call in this source shape",
+      "best_distance": 0.0,
+      "model": "openrouter/deepseek/deepseek-v4.1-flash-1214",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "draft",
+        "ref": "drafts/sse-steam-1-7-104/6b72c0.cpp"
+      }
     }
   ]
 }

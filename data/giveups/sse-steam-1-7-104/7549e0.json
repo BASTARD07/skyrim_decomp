@@ -53,6 +53,20 @@
         "kind": "note",
         "ref": "docs/cookbook-notes/7549e0-pending-handles.md"
       }
+    },
+    {
+      "category": "control-flow",
+      "tried": [
+        "reviewed the prior record and the list walk only in this pass"
+      ],
+      "still_differs": "no candidate was compiled for this pass; the entrance guard before the list walk remains the open difference",
+      "suspected_cause": "a genuine list traversal helper accounts for the initial guard",
+      "model": "openrouter/deepseek/deepseek-v4.1-flash-1214",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
     }
   ]
 }

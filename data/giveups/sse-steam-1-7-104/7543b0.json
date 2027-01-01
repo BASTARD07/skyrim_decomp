@@ -52,6 +52,23 @@
       "best_code": {
         "kind": "none"
       }
+    },
+    {
+      "category": "register-schedule",
+      "tried": [
+        "Reconstructed the actor-base spell list loop over ActorEffects and the player singleton spell array loop with the matched SpellItem and Unit1f1bb0 helpers",
+        "Top-tested for and while loop spellings, a cached singleton pointer, and observed-loop alignment attempts"
+      ],
+      "still_differs": "The first loop is rotated by the candidate compiler where the target keeps a top-tested loop with an alignment pad, and the target saves one more callee-saved register around it.",
+      "suspected_cause": "The original loop iteration and container helpers are not yet spelled the way the target compiler saw them.",
+      "best_similarity": 43.78,
+      "similarity_basis": "aligned matching bytes of the last compare",
+      "model": "openrouter/deepseek/deepseek-v4.1-flash-1214:high",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
     }
   ]
 }

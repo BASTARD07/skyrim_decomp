@@ -1,0 +1,25 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x753580",
+  "records": [
+    {
+      "category": "other",
+      "tried": [
+        "wrote a partial typed draft for the opening Function17ebe0 handle fetch",
+        "scored 6 of 2939 aligned bytes on the first compare"
+      ],
+      "still_differs": "The full cell/bhkWorld collision query, movement/velocity handling, mouse springs and collision cleanup flow are absent",
+      "suspected_cause": "The 2939-byte routine is dominated by large inline collision and movement blocks; only the opening handle fetch fit the time stop",
+      "best_similarity": 0.2,
+      "similarity_basis": "explicit value (unverified)",
+      "model": "openrouter/deepseek/deepseek-v4.1-flash-1214",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "draft",
+        "ref": "drafts/sse-steam-1-7-104/753580.cpp"
+      }
+    }
+  ]
+}
