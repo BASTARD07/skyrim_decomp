@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0xbde7b0",
+  "records": [
+    {
+      "category": "eh-frame",
+      "tried": [
+        "Tried both animation paths, a local symbol map, an entry handle and successive adopted references for graph symbols."
+      ],
+      "still_differs": "The frame size agreed but the unwind states and saved register for the path fallback differed. The map construction used no saved array pointer.",
+      "suspected_cause": "The local symbol map may need an independently unwound owner for its first array. Changing the element type alone did not affect the frame.",
+      "best_similarity": 54.71,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

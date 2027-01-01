@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x533310",
+  "records": [
+    {
+      "category": "control-flow",
+      "tried": [
+        "Separated the form cases and compared a handle lookup with a smart pointer return."
+      ],
+      "still_differs": "The compiler keeps the fallback label across the loop and materializes the handle separately.",
+      "suspected_cause": "The lookup may create the owning reference from a temporary handle in the same expression.",
+      "best_similarity": 54.43,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

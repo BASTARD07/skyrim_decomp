@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0xb13000",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "Tried a shared pose read, weighted axis-angle alignment, a normalized quaternion product and both floating-point modes."
+      ],
+      "still_differs": "The angle clamp and normalization were close. The compiler kept extra shuffled copies of the input rotation and saved fewer vectors around the turn.",
+      "suspected_cause": "The joint's local axis and the target direction may be read through separate wrappers. Changing the scalar broadcasts only affected the final product.",
+      "best_similarity": 47.23,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

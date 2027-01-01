@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0xbab320",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "Assembled a powered chain with swapped pivots, relative orientation, optional motor cloning and shared or scoped error buffers."
+      ],
+      "still_differs": "The compiler merged three warning paths through one stream slot. Keeping the motors in an array improved the frame but did not separate the gap warning.",
+      "suspected_cause": "The lifetime of the pivot swap and motor outputs may limit reuse of the warning stream storage. Both floating-point modes shared that cleanup.",
+      "best_similarity": 35.08,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}
