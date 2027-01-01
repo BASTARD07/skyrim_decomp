@@ -21,6 +21,9 @@
 
 #include "bshavok/hkaRagdollInstance_bf34e0.h"
 
+// The classes of the world, the body, the character and the output are declared again: the merged views lack members
+// that this function uses, or bring a second definition of a type in the included headers.
+
 struct hkTransform
 {
     hkVector4 rotation[3];  // 00

@@ -12,7 +12,7 @@
 // data, count, stack, GetBlockSize, a_count: GUESS(low)
 // hkBitField: SYMBOLS(tesv-2013-map) STANDIN; as in bshavok/hkBitField_bec9c0.h, which declares the storage as single members and no destructor
 // words, numBits, Get, kBitsPerWord, a_words, a_numBits, a_index: GUESS(low)
-// hkbPoseUtil, ExpandPose, a_pose, a_numPoses, a_skeleton, a_weights, a_out: GUESS(low) STANDIN; as in bshavok/hkbPoseUtil_ad8720.h, which declares a second hkaSkeleton and hkQsTransform
+// hkbPoseUtil, ExpandPose, a_pose, a_numPoses, a_skeleton, a_isWritten, a_out: GUESS(low) STANDIN; as in bshavok/hkbPoseUtil_ad8720.h, which declares a second hkaSkeleton and hkQsTransform
 // hkArray, ContainerArray, hkMemoryAllocator, hkbGeneratorOutput, hkaSkeleton_bf2d40, hkQsTransform, hkReferencedObject: from the included headers, labelled there
 #pragma once
 
@@ -156,8 +156,8 @@ public:
 class hkbPoseUtil
 {
 public:
-    // Copies the given bones, blends them with the reference pose by the weights, and fills the rest from the reference pose.
-    static void ExpandPose(const hkQsTransform* a_pose, std::int32_t a_numPoses, const hkaSkeleton_bf2d40& a_skeleton, const hkBitField* a_weights,
+    // Copies the given bones whose bit is set and takes all others from the reference pose.
+    static void ExpandPose(const hkQsTransform* a_pose, std::int32_t a_numPoses, const hkaSkeleton_bf2d40& a_skeleton, const hkBitField* a_isWritten,
         hkQsTransform* a_out);  // callee at 0xad8720
 };
 
