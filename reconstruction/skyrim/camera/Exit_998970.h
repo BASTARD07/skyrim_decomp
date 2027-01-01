@@ -6,7 +6,10 @@
 // TESCameraState::Begin, TESCameraState::End, TESCameraState::Update, TESCameraState::GetRotation, TESCameraState::camera, TESCameraState::id: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // MapCameraStates::Exit::GetRotation, a_rotation: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) CRASHLOGGER_PDB(59818@2026.10.24); CrashLogger calls it GetCurrentRotation, and the community name of the base method is kept
 // MapCamera::unk00, TESCameraState::unk1C, Function15a8050, kDegreesToHalfAngle, a_angle: GUESS(low)
+// NiQuaternion: CRASHLOGGER_PDB(59818@2026.10.24); layout through gamebryo/nimain/NiQuaternion_ef8d30.h
 #pragma once
+
+#include "../../gamebryo/nimain/NiQuaternion_ef8d30.h"
 
 #include <cstddef>
 #include <cstdint>
@@ -14,14 +17,6 @@
 
 #include "../../bscore/BSIntrusiveRefCounted.h"
 #include "../../skyrim_shared/world/TESWorldSpace_30e0c0.h"
-
-struct NiQuaternion
-{
-    float w;  // 00
-    float x;  // 04
-    float y;  // 08
-    float z;  // 0C
-};
 
 // The camera of the world map. Only its world is declared.
 class MapCamera
@@ -48,7 +43,7 @@ public:
 };
 static_assert(sizeof(TESCameraState) == 0x20, "TESCameraState size");
 
-// guess: the sine of an angle in the first lane and its cosine in the second. The function is not reconstructed.
+// guess: the sine of an angle in the first lane and its cosine in the second.
 __m128 Function15a8050(float a_angle);  // callee at 0x15a8050, declared only
 
 // Turns a pitch in degrees into the half angle, in radians, that a quaternion holds. Its sign is reversed.

@@ -3,14 +3,14 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Actor, Actor::boolFlags, TESObjectREFR::IsAnOwner, BSHandleRefObject, ProcessLists: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e8, MIT)
 // TESObjectREFR::IsAnOwner, TESObjectREFR::GetDistanceBetweenSquared: CRASHLOGGER_PDB(59818@2026.10.24)
-// BSPointerHandleLookup, BSPointerHandleSmartPointer, HandleManager18ff80: from skyrim_shared/refs/BSPointerHandleLookup.h and skyrim_shared/saveload/HandleManager18ff80_442be0.h
+// BSPointerHandleLookup, BSPointerHandleSmartPointer, HandleManager18ff80: from skyrim_shared/refs/BSPointerHandleLookup.h and skyrim_shared/refs/HandleManager18ff80.h
 // Actor::Function6b5f30, Actor::Function6be200, Owner1c8530, BSTArrayHeapAllocator_6b5f30, BSTArrayBase_6b5f30, BSTArray_6b5f30, g_float20a0fa0, g_processLists: GUESS(low)
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
 
-#include "../refs/BSPointerHandleLookup.h"
+#include "../refs/HandleManager18ff80.h"
 
 class TESForm
 {
@@ -95,7 +95,7 @@ public:
     virtual void Unk_Refr069();
     virtual void Unk_Refr070();
     virtual void Unk_Refr071();
-    virtual bool VFunc240(TESObjectREFR* a_ref);  // 72 (0x240)
+    virtual bool VFunc240(TESObjectREFR* a_ref);  // 48 (0x240)
 };
 
 class Actor : public TESObjectREFR
@@ -113,19 +113,6 @@ public:
 static_assert(offsetof(Actor, boolFlags) == 516, "Actor::boolFlags offset");
 
 using ActorHandle = BSPointerHandle<Actor>;
-
-template <class T>
-class HandleManager18ff80
-{
-public:
-    using value_type = T;
-
-    // noinline: own body at 0x18ff80; kept visible so callers know a_out does not escape
-    __declspec(noinline) static bool GetSmartPointer(const BSPointerHandle<T>& a_handle, NiPointer<T>& a_out)
-    {
-        return BSPointerHandleLookup::Lookup(a_handle, a_out);
-    }
-};
 
 using ActorPointer18ff80 = BSPointerHandleSmartPointer<HandleManager18ff80<Actor>>;
 

@@ -41,6 +41,7 @@
 #include <cstdint>
 #include <intrin.h>
 
+#include "../../../skyrim_shared/actors/ActorValueOwner_675110.h"
 #include "bscore/AutoMemContext.h"
 #include "bscore/BSFixedString.h"
 #include "bscore/MemoryManager.h"
@@ -365,12 +366,6 @@ public:
     virtual ~MagicTarget();
 
     std::uint64_t unk08[2];  // 08
-};
-
-class ActorValueOwner
-{
-public:
-    virtual ~ActorValueOwner();
 };
 
 enum class FLY_STATE : std::uint32_t

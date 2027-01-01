@@ -27,13 +27,14 @@
           "/Ireconstruction",
           "/showIncludes"
         ],
-        "object_sha256": "92608a26de2e6cf84cb580dd377481a8ab431e56beadeb88f8eee615b930fdfb",
+        "object_sha256": "8cc768c048504d916c8e3095a0547ae6f5e382a50912254b14bf566085a78437",
         "opened_equals_closure": true,
         "repository_files_opened": [
           "reconstruction/bscore/BSTArray_ce0a20.h",
           "reconstruction/bsscript/ConditionFunctions_332000.cpp",
           "reconstruction/bsscript/ConditionFunctions_332000.h",
           "reconstruction/bsscript/GameFunctions_354070.h",
+          "reconstruction/bsscript/Script_344ca0.h",
           "reconstruction/gamebryo/nimain/NiPointer.h",
           "reconstruction/gamebryo/nimain/NiRefObject.h",
           "reconstruction/skyrim/ai/BSPointerHandleManagerInterface.h",
@@ -46,7 +47,7 @@
     }
   },
   "ci_confirmation": {
-    "base_sha": "d424d72facf3e75bc3d4c88045ca648c909e2582",
+    "base_sha": "3cc1c885f39aea2a20666522891f1997773544ce",
     "build_id": "sse-steam-1-7-104",
     "compiler_pins_sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf",
     "conclusion": "success",
@@ -57,7 +58,7 @@
       "machine": "homelab-podman",
       "os": "linux"
     },
-    "head_sha": "cde55d1b97772e835591fd6ae0d79e30b62bba6e",
+    "head_sha": "ed0eb3867bf83f25d58dc10b72e7d34508de5427",
     "host_id": "github-windows-native",
     "job": "hash",
     "kind": "pr-check-hash",
@@ -70,10 +71,10 @@
     "recipe_sha256": "b1119bb6d7e96bcd776dd4e4ac598fb74441d25e055ecd1c733a71482655bcfc",
     "result": "hash-match",
     "run_attempt": 1,
-    "run_id": 53107706625,
+    "run_id": 53140657100,
     "rva": "0x332000",
     "schema": 2,
-    "source_sha256": "66aa67bb7c2cae968e78a63bc34da15fef1dd24af477a6a2cf3962fd45a13d32",
+    "source_sha256": "4238c5671b116f899e46e3a3297d831728cc90f2bf2bbd49b8ece97400a45cd9",
     "status": "pass",
     "symbols": [
       "?GetTalkedToPCParam@ConditionFunctions@@SA_NPEAVTESObjectREFR@@PEAX1AEAN@Z"
@@ -109,7 +110,7 @@
         "candidate": {
           "code_section_sha256": "98f11a8f531fe6e7244479431d24f418e9b02cc8b64505623627783f18d5503e",
           "code_sections": 1,
-          "object_sha256": "92608a26de2e6cf84cb580dd377481a8ab431e56beadeb88f8eee615b930fdfb"
+          "object_sha256": "8cc768c048504d916c8e3095a0547ae6f5e382a50912254b14bf566085a78437"
         },
         "comparator": {
           "source_sha256": "6bf71d89b21ea1da2659302269501becec45984942f017f52a1b71d339d08e46",
@@ -174,7 +175,7 @@
         "result": "pass",
         "source": {
           "path": "reconstruction/bsscript/ConditionFunctions_332000.cpp",
-          "source_revision": "66aa67bb7c2cae968e78a63bc34da15fef1dd24af477a6a2cf3962fd45a13d32"
+          "source_revision": "4238c5671b116f899e46e3a3297d831728cc90f2bf2bbd49b8ece97400a45cd9"
         },
         "symbol_map_sha256": "e1ceaab6a8d695fd84c34f66dd7aa3dfae8d136061bcce29edf3ed07c49a7f60",
         "target": {
@@ -187,13 +188,14 @@
   ],
   "source": {
     "compiled": "reconstruction/bsscript/ConditionFunctions_332000.cpp",
-    "digest": "66aa67bb7c2cae968e78a63bc34da15fef1dd24af477a6a2cf3962fd45a13d32",
+    "digest": "4238c5671b116f899e46e3a3297d831728cc90f2bf2bbd49b8ece97400a45cd9",
     "digest_method": "tu-sha256-v2",
     "translation_unit": [
       "reconstruction/bscore/BSTArray_ce0a20.h",
       "reconstruction/bsscript/ConditionFunctions_332000.cpp",
       "reconstruction/bsscript/ConditionFunctions_332000.h",
       "reconstruction/bsscript/GameFunctions_354070.h",
+      "reconstruction/bsscript/Script_344ca0.h",
       "reconstruction/gamebryo/nimain/NiPointer.h",
       "reconstruction/gamebryo/nimain/NiRefObject.h",
       "reconstruction/skyrim/ai/BSPointerHandleManagerInterface.h",

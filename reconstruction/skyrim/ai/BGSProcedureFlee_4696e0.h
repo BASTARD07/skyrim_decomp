@@ -10,7 +10,7 @@
 // BGSPackageDataList: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // BGSNamedPackageData::data: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // BGSProcedureFlee::ProcessHigh, BGSProcedureFlee::UpdateExecState, BGSProcessContext::GetDataList, pData, pActor, pPackage, pDataList, pExecState, pFleeLocation, pTravelExecState, Params, pTypes, ParameterArray, ProcessContextData, IAIWorldLocation::IsAt, IAIWorldLocation::IsValid: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
-// IsInSameSpaceAs: from skyrim/ai/BGSProcessContext.h, labelled there
+// IsInSameSpaceAs: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); as in skyrim/ai/BGSProcessContext.h
 // BGSProcedureTravelExecState::Init, BGSProcedureFleeExecState::ProcessHigh: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // BGSProcedureTravelExecState::Process: CRASHLOGGER_PDB(59818@2026.10.24)
 // BGSProcedureBase::Process, BGSProcedureFlee::Process: CRASHLOGGER_PDB(59818@2026.10.24); the name it gives the functions in slot 0C of other procedures (merged skyrim/ai/BGSProcedureAcquire.h); its name for this address does not fit
@@ -24,6 +24,7 @@
 #include <cstddef>
 #include <cstdint>
 
+#include "IPackageData.h"
 #include "bscore/BSFixedString.h"
 #include "skyrim_shared/refs/TESObjectREFR_6b2000.h"
 
@@ -132,13 +133,6 @@ public:
 
     ProcessContextData*      pData;       // 00
     IProcedureTreeExecState* pExecState;  // 08
-};
-
-// One value in the data of a package. Partial view: the slots after the destructor are left out.
-class IPackageData
-{
-public:
-    virtual ~IPackageData();  // 00
 };
 
 template <class Base>

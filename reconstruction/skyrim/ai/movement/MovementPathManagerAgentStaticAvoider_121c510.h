@@ -5,7 +5,7 @@
 // MovementPathManagerAgentStaticAvoider::~MovementPathManagerAgentStaticAvoider: CRASHLOGGER_PDB(59818@2026.10.24)
 // MovementAgent, movementState, IMovementState, refCount: CRASHLOGGER_PDB(59818@2026.10.24) STANDIN; a partial view, only the destructor slot is declared
 // IMovementPathManagerAgent: EXE_RTTI STANDIN; its own base is left out
-// IMovementInterface: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN; only the destructor is declared
+// IMovementInterface: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN; the destructor occupies slot 00
 // InterfaceName, InterfaceRegistry, InterfaceRegistry::RemoveInterface, Slot01, Slot02, Slot03, registry: GUESS(low) STANDIN; the names the merged unmapped/support/MovementTweenerArbiter_1232e90.h gives this kind of object
 // g_interfaceName3350b10, g_interfaceName3350b18, AvoiderArray, AvoiderEntry, a_name, unk00, unk30, unk40, unk58, unk70, unkA8, unkB0: GUESS(low) STANDIN
 // BSTSmallArray, BSTArrayBase, BSTSmartPointer, CountedObject: from bscore/BSTSmallArray_19aa30.h and bscore/BSTSmartPointer.h, labelled there
@@ -14,6 +14,8 @@
 #include <cstddef>
 #include <cstdint>
 
+// virtual IMovementInterface::~IMovementInterface(), slot 00, callee at 0x1215fa0
+#include "IMovementInterface.h"
 #include "bscore/BSTSmallArray_19aa30.h"
 #include "bscore/BSTSmartPointer.h"
 
@@ -60,11 +62,6 @@ public:
     ~MovementPathManagerAgent() override;  // callee at 0x11d3130
 };
 static_assert(sizeof(MovementPathManagerAgent) == 0x20, "MovementPathManagerAgent size");
-
-struct IMovementInterface
-{
-    virtual ~IMovementInterface();  // 00; callee at 0x1215fa0
-};
 
 class IMovementQueryStaticAvoider : public IMovementInterface
 {

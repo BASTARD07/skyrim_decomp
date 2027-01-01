@@ -11,8 +11,10 @@
 // CountObjectsWithKeywordFunctor::Visit: COMMUNITY(meh321/AddressLibraryDatabase@0379cb6, permission)
 // InventoryChanges::GetItemCountWithKeyword, InventoryChanges::VisitItems: SYMBOLS(tesv-2013-map)
 // InventoryChanges::entryList, FormType, FormType::None, FormType::Armor: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// BSSimpleList, BSSimpleList::item, BSSimpleList::next: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the list head node only
+// BSSimpleList, BSSimpleList::item, BSSimpleList::next: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 #pragma once
+
+#include "../../bscore/BSSimpleList_197260.h"
 #include <cstdint>
 
 class InventoryEntryData;
@@ -24,13 +26,6 @@ enum class FormType : std::uint8_t
 {
     None = 0,
     Armor = 26
-};
-
-template <class T>
-struct BSSimpleList
-{
-    T             item;  // 00
-    BSSimpleList* next;  // 08
 };
 
 class InventoryChanges

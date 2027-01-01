@@ -1,17 +1,16 @@
-// Source exposure: mixed (community PDB declarations; compared functions from the pinned image).
+// Source exposure: mixed (community PDB declarations; compared functions from the pinned image; CrashLogger PDB layout).
 // Code origin: original implementation based on the pinned game build.
 // SPDX-License-Identifier: CC0-1.0
 // UI3DSceneManager, UI3DSceneManager::SetCameraRotate_1408d3990: CRASHLOGGER_PDB(59818@2026.10.24)
-// NiMatrix3, NiUpdateData, NiCamera98b180, Update, localRotate, camera, time, flags: GUESS(low)
+// NiUpdateData, NiCamera98b180, Update, localRotate, camera, time, flags: GUESS(low)
+// NiMatrix3: CRASHLOGGER_PDB(59818@2026.10.24); layout through gamebryo/nimain/NiMatrix3_edd880.h
 #pragma once
+
+#include "../../gamebryo/nimain/NiMatrix3_edd880.h"
 
 #include <cstdint>
 #include <cstddef>
 
-struct NiMatrix3
-{
-    float entry[3][3];  // 00
-};
 static_assert(sizeof(NiMatrix3) == 0x24, "NiMatrix3 size");
 
 struct NiUpdateData

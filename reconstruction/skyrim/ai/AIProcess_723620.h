@@ -14,6 +14,8 @@
 #include <cstddef>
 #include <cstdint>
 
+#include "../../skyrim_shared/actors/ActorValueOwner_675110.h"
+#include "../../skyrim_shared/actors/IPostAnimationChannelUpdateFunctor_73c5c0.h"
 #include "bscore/BSFixedString.h"
 #include "bscore/BSTEventSink.h"
 #include "skyrim_shared/forms/TESForm_2e1810.h"
@@ -172,12 +174,6 @@ public:
 };
 static_assert(sizeof(MagicTarget) == 0x18, "MagicTarget size");
 
-class ActorValueOwner
-{
-public:
-    virtual ~ActorValueOwner();  // 00
-};
-
 // The word that tells the physics what a body collides with.
 struct CollisionFilterInfo
 {
@@ -187,13 +183,6 @@ struct CollisionFilterInfo
     std::uint16_t GetGroup() const { return static_cast<std::uint16_t>(value >> 16); }
 
     std::uint32_t value;  // 00
-};
-
-// Called after the animation has moved the bones. Partial view: the slot after the destructor is left out.
-class IPostAnimationChannelUpdateFunctor
-{
-public:
-    virtual ~IPostAnimationChannelUpdateFunctor();  // 00
 };
 
 // Partial view: the members after the last one here are left out.

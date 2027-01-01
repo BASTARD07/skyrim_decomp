@@ -5,16 +5,12 @@
 // MultiBoundMarkerData::IsNotEqual, MultiBoundMarkerData::halfExtents: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // MultiBoundMarkerData::unk1C: GUESS(low); unused tail
 // NiPoint3, NiPoint3::x, NiPoint3::y, NiPoint3::z: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// NiPoint3: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); layout through gamebryo/nimain/NiPoint3_fe54f0.h
 #pragma once
 
-#include "BSExtraData.h"
+#include "../../gamebryo/nimain/NiPoint3_fe54f0.h"
 
-struct NiPoint3
-{
-    float x;  // 0
-    float y;  // 4
-    float z;  // 8
-};
+#include "BSExtraData.h"
 
 class MultiBoundMarkerData : public BSExtraData
 {

@@ -21,6 +21,7 @@
 #include <cstddef>
 #include <cstdint>
 
+#include "IMovementInterface.h"
 #include "../../../bscore/BSFixedString.h"
 #include "../../../bscore/BSIntrusiveRefCounted.h"
 #include "../../../bscore/BSReadWriteLock.h"
@@ -222,11 +223,6 @@ public:
     IMovementState* movementState;  // 10
 };
 static_assert(sizeof(MovementAgent) == 0x18, "MovementAgent size");
-
-struct IMovementInterface
-{
-    virtual ~IMovementInterface();  // 00
-};
 
 struct IPipelineStageInterface
 {

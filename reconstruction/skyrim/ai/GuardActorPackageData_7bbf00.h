@@ -3,10 +3,11 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // GuardActorPackageData_7bbf00: STANDIN EXE_RTTI; the class is GuardActorPackageData, whose merged header leaves these members open
 // SetHandle0C, handle0C, unk08, unk10, unk28, unk30, a_handle: GUESS(low)
-// HandleManager18ff80, HandleManager18ff80::GetSmartPointer, ActorPointer18ff80, a_out: GUESS(low); as in the merged unit skyrim_shared/saveload/HandleManager18ff80_442be0.h, whose reference class lacks the function called here
+// HandleManager18ff80, HandleManager18ff80::GetSmartPointer, ActorPointer18ff80, a_out: GUESS(low); the lookup at 0x18ff80 is in skyrim_shared/refs/HandleManager18ff80.h
 // Actor: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) EXE_RTTI; through skyrim_shared/actors/Actor_6d32c0.h
 #pragma once
 
+#include "../../skyrim_shared/refs/HandleManager18ff80.h"
 #include "../../skyrim_shared/actors/Actor_6d32c0.h"
 
 #include <cstddef>
@@ -15,19 +16,6 @@
 #include "skyrim/ai/GuardActorPackageData_7bbb90.h"
 
 using ActorHandle = BSPointerHandle<Actor>;
-
-template <class T>
-class HandleManager18ff80
-{
-public:
-    using value_type = T;
-
-    // noinline: own body at 0x18ff80; declared the same way in the merged unit HandleManager18ff80_442be0.h
-    __declspec(noinline) static bool GetSmartPointer(const BSPointerHandle<T>& a_handle, NiPointer<T>& a_out)
-    {
-        return BSPointerHandleLookup::Lookup(a_handle, a_out);
-    }
-};
 
 using ActorPointer18ff80 = BSPointerHandleSmartPointer<HandleManager18ff80<Actor>>;
 

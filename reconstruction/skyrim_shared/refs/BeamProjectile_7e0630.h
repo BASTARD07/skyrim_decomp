@@ -5,25 +5,17 @@
 // ObjectRefHandlePtr: STANDIN GUESS(low); from the shared header
 // BeamProjectile: EXE_RTTI
 // BeamProjectile::ShouldUseDesiredTarget: CRASHLOGGER_PDB(59818@2026.10.24); virtual slot 0xC1, declared here as a plain member
-// Projectile, Projectile::shooter, Projectile::flags, Projectile::Flags, Projectile::Flags::kUseOrigin, VATS, VATS::VATSMode, VATS::VATS_MODE, VATS::VATS_MODE::kKillCam, TESForm, TESObjectREFR, Actor: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); only the members the compared code uses are declared; the projectile members sit 8 bytes later than the community header's base layout, as its relocation for this runtime gives
+// Projectile, Projectile::shooter, Projectile::flags, Projectile::Flags, Projectile::Flags::kUseOrigin, VATS, VATS::VATSMode, VATS::VATS_MODE, VATS::VATS_MODE::kKillCam, TESForm, TESObjectREFR, Actor: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views; the projectile members sit 8 bytes later than the community header's base layout, as its relocation for this runtime gives
 // VATS::unk48, VATS::unk50: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); typed here as the projectiles the kill camera follows, which the compared code compares against
 // g_vats31a5720, g_actor31df300, VATS::unk00, VATS::unk24: GUESS(low); the globals as the merged units ActorProcess_724450.h and MagicCaster_5ceea0.h name them
-// TESForm::unk08, Projectile::unk30, Projectile::unk12C, Projectile::unk1D8, BeamProjectile::unk240: GUESS(low)
+// Projectile::unk30, Projectile::unk12C, Projectile::unk1D8, BeamProjectile::unk240: GUESS(low)
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
 
+#include "../actors/TESForm_2b67f0.h"
 #include "BSPointerHandleSmartPointer.h"
-
-class TESForm
-{
-public:
-    virtual ~TESForm();
-
-    std::uint8_t unk08[0x18];  // 08
-};
-static_assert(sizeof(TESForm) == 0x20, "TESForm size");
 
 class TESObjectREFR : public TESForm, public BSHandleRefObject
 {

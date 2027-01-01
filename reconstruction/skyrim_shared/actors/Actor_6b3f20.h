@@ -29,6 +29,9 @@
 #include <cstddef>
 #include <cstdint>
 
+#include "ActorValueOwner_675110.h"
+#include "IPostAnimationChannelUpdateFunctor_73c5c0.h"
+#include "MagicTarget_73c5c0.h"
 #include "bscore/BSTArray_ce0a20.h"
 #include "bscore/BSTEventSink.h"
 #include "bsmain/Setting_86b5d0.h"
@@ -254,26 +257,7 @@ public:
 static_assert(offsetof(TESObjectREFR, data) == 0x40, "TESObjectREFR::data offset");
 static_assert(sizeof(TESObjectREFR) == 0xA0, "TESObjectREFR size");
 
-// What magic can act on.
-class MagicTarget
-{
-public:
-    virtual ~MagicTarget();  // 00
-
-    void*         postUpdateDispelList;  // 08
-    std::uint8_t  flags;                 // 10
-    std::uint8_t  unk11;                 // 11
-    std::uint16_t unk12;                 // 12
-    std::uint32_t unk14;                 // 14
-};
 static_assert(sizeof(MagicTarget) == 0x18, "MagicTarget size");
-
-// The actor values of an object.
-class ActorValueOwner
-{
-public:
-    virtual ~ActorValueOwner();  // 00
-};
 
 struct IMovementState
 {
@@ -317,12 +301,6 @@ public:
     ActorState2 actorState2;  // 0C
 };
 static_assert(sizeof(ActorState) == 0x10, "ActorState size");
-
-class IPostAnimationChannelUpdateFunctor
-{
-public:
-    virtual ~IPostAnimationChannelUpdateFunctor();  // 00
-};
 
 // A person or creature.
 class Actor :

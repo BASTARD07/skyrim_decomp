@@ -13,6 +13,8 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_141b5cbe0.cpp:35 resembles NiRefObject::NiRefObject (found by the origin check after drafting; not opened while drafting; nothing was adapted from it; CC0-1.0)
 #pragma once
 
+#include "AITimer.h"
+
 #include <cstddef>
 #include <cstdint>
 
@@ -22,12 +24,6 @@ class TESForm;
 
 extern "C" long niRefObjectTotalCount;
 extern float    gCombatAreaStandardRadius;
-
-struct AITimer
-{
-    float aiTimer;  // 00
-    float timer;    // 04
-};
 
 struct NiPoint3
 {

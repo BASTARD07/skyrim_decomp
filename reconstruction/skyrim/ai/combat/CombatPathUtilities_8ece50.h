@@ -2,7 +2,7 @@
 // Code origin: CombatPathUtilities::CreatePath is adapted from the cited sibling body and checked against the pinned image listing; the path classes follow the solved CombatPathT_8e8f40.h, with offsets from the listing; names are labelled below.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_1411f7bd0.cpp:274 (CombatPathUtilities::CreatePath, the overload for several locations)
-// Adapted bodies: none in this header; CombatPathUtilities::CreatePath in the .cpp follows the cited sibling. The constructor of CombatPathT, which CombatPathT_8e8f40.h does not declare, was written for this unit.
+// Adapted bodies: none in this header; CombatPathUtilities::CreatePath in the .cpp follows the cited sibling. The CombatPathT constructor initializes the destination from the supplied locations.
 // CombatPathUtilities, CreatePath, BSTTuple, First, Second, BGSWorldLocation, Point, pSpace, apActor (a_actor here), arDestination (a_destination here), afRadius (a_radius here), aParameters (a_parameters here), arLocationArray (a_locations here): SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // CombatPath, CombatPathT, CombatPathRequest, CombatPathRequestMultiGoal, CombatPathDestination, CombatPathDestinationLocations, CombatPathingRequestMultiGoal: EXE_RTTI; as in the solved CombatPathT_8e8f40.h
 // CombatPath::CombatPath: CRASHLOGGER_PDB(59818@2026.10.24)
@@ -15,6 +15,7 @@
 #include <cstddef>
 #include <cstdint>
 
+#include "AITimer.h"
 #include "../../../bscore/BSTSmartPointer_4adbf0.h"
 #include "../../../gamebryo/nimain/NiObject_eeae90.h"
 #include "../../../skyrim_shared/refs/HandleManager18ff80_18ff80.h"
@@ -40,13 +41,6 @@ struct BSTTuple
 // A location with its radius.
 using LocationTuple = BSTTuple<BGSWorldLocation, float>;
 static_assert(offsetof(LocationTuple, Second) == 0x18, "the radius follows the location");
-
-struct AITimer
-{
-    float aiTimer;  // 00
-    float timer;    // 04
-};
-static_assert(sizeof(AITimer) == 0x8, "AITimer size");
 
 enum class STATE : std::int32_t;
 

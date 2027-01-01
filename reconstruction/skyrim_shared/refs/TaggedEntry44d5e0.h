@@ -1,4 +1,4 @@
-// Source exposure: mixed (binary-analysis of the pinned image listing, CrashLogger PDB names).
+// Source exposure: mixed (binary-analysis of the pinned image listing, CrashLogger PDB names; the sources credited in IPackageData.h).
 // Code origin: original reconstruction from the pinned image listing; names as labelled below
 // Adapted bodies: none
 // TaggedEntry44d5e0, DiffersFrom, field08: GUESS(low) STANDIN; TaggedEntry44d5e0 is a view of the cast target, the owner class of the method is not established
@@ -7,25 +7,10 @@
 // PolymorphicBase: GUESS(low) STANDIN; a view of IPackageData that keeps the signature type of this unit
 #pragma once
 
+#include "BGSNamedPackageData_44d5e0.h"
+
 #include <cstddef>
 #include <cstdint>
-
-class IPackageData
-{
-public:
-    virtual ~IPackageData();
-};
-
-class PolymorphicBase : public IPackageData
-{
-};
-
-template <class T>
-class BGSNamedPackageData : public T
-{
-public:
-    std::uint64_t field08;  // 08
-};
 
 class TaggedEntry44d5e0 : public BGSNamedPackageData<IPackageData>
 {

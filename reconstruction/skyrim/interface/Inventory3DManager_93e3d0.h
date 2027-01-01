@@ -1,4 +1,4 @@
-// Source exposure: mixed (community headers; the in-tree unit Inventory3DManager_93e430; the pinned image listing).
+// Source exposure: mixed (community headers; the in-tree unit Inventory3DManager_93e430; the pinned image listing; CrashLogger PDB layout).
 // Code origin: original reconstruction from the pinned image listing; the model array declarations follow the in-tree unit Inventory3DManager_93e430
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Inventory3DManager, NiMatrix3: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
@@ -6,15 +6,13 @@
 // ModelNode, ModelNode::unk00, ModelNode::worldRotate, LoadedModel, LoadedModel::unk00, LoadedModel::unk08, LoadedModel::model, LoadedModel::unk18: GUESS(low)
 // SmallModelArray, capacity, local, unk04, data, heap, localData, size, GetData, Empty, Back: GUESS(low)
 // Inventory3DManager::Function93e3d0, Inventory3DManager::unk00, Inventory3DManager::unk150, identityRotation: GUESS(low)
+// NiMatrix3: CRASHLOGGER_PDB(59818@2026.10.24); layout through gamebryo/nimain/NiMatrix3_edd880.h
 #pragma once
+
+#include "../../gamebryo/nimain/NiMatrix3_edd880.h"
 
 #include <cstddef>
 #include <cstdint>
-
-struct NiMatrix3
-{
-    float entry[3][3];
-};
 
 // identityRotation: GUESS(low); fallback matrix in the pinned image
 extern const NiMatrix3 identityRotation;

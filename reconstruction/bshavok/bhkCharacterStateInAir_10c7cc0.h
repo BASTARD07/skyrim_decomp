@@ -36,6 +36,12 @@
 #include <intrin.h>
 
 #include "hkVector4_b06940.h"
+#include "../generated/crashlogger_pdb/types/hkStepInfo.h"
+
+static_assert(offsetof(hkStepInfo, startTime) == 0x00, "hkStepInfo::startTime offset");
+static_assert(offsetof(hkStepInfo, endTime) == 0x04, "hkStepInfo::endTime offset");
+static_assert(offsetof(hkStepInfo, deltaTime) == 0x08, "hkStepInfo::deltaTime offset");
+static_assert(offsetof(hkStepInfo, invDeltaTime) == 0x0C, "hkStepInfo::invDeltaTime offset");
 
 enum class hkpCharacterStateType : std::int32_t
 {
@@ -167,14 +173,6 @@ inline void AddScaled(hkVector4& a_sum, const hkVector4& a_vector, const hkSimdR
     // the factor applies to all four lanes
     a_sum.quad = _mm_add_ps(_mm_mul_ps(a_scale.GetBroadcast(), a_vector.quad), a_sum.quad);
 }
-
-struct hkStepInfo
-{
-    float startTime;     // 00
-    float endTime;       // 04
-    float deltaTime;     // 08
-    float invDeltaTime;  // 0C
-};
 
 // What the surface under a character does.
 struct hkpSurfaceInfo_10c7cc0

@@ -3,7 +3,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later (powerof3/CommonLibSSE declarations; full text: licenses/CommonLibSSE-GPL-3.0.txt)
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Adapted bodies: TestBit from the merged skyrim_shared/refs/TESObjectREFR.h; the flag tests of Actor are single calls of it
-// TESObjectREFR::GetReferencePositionInSpace, ReferencePositionInSpace, position, space, a_ref: GUESS(low); as in the merged skyrim_shared/refs/TESObjectREFR_2f0b70.h, which defines the function
+// TESObjectREFR::GetReferencePositionInSpace, ReferencePositionInSpace, position, space, a_ref: GUESS(low); as in the merged skyrim_shared/refs/TESObjectREFR_2f0b70.h, which declares the function
 // TESObjectREFR, Actor, MagicTarget, ActorState, IMovementState, IMovementInterface, IPostAnimationChannelUpdateFunctor, Character: STANDIN EXE_RTTI; partial views with their full base lists
 // PlayerCharacter: STANDIN EXE_RTTI; partial view, only its first base is declared
 // OBJ_REFR, objectReference, angle, location, BSAnimationGraphEvent, LOADED_REF_DATA: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
@@ -31,6 +31,7 @@
 #include <cstddef>
 #include <cstdint>
 
+#include "IPostAnimationChannelUpdateFunctor_73c5c0.h"
 #include "bscore/BSReadWriteLock.h"
 #include "declarations/BSTEventSink.h"
 #include "gamebryo/nianimation/IAnimationGraphManagerHolder_675110.h"
@@ -185,13 +186,6 @@ public:
     ActorState2   actorState2;  // 0C
 };
 static_assert(sizeof(ActorState) == 0x10, "ActorState size");
-
-// Partial view: only the destructor is declared.
-class IPostAnimationChannelUpdateFunctor
-{
-public:
-    virtual ~IPostAnimationChannelUpdateFunctor();  // 00
-};
 
 // Partial view: the members after boolFlags are not declared.
 class Actor :

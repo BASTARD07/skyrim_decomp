@@ -27,7 +27,7 @@
           "/Ireconstruction",
           "/showIncludes"
         ],
-        "object_sha256": "bd5c38df491a5783ef3ed88b15f1dae543d3deb0c56f2d87ff8e9c14f6e951c2",
+        "object_sha256": "c1927e8b8796d35d8af113b10408855c9c94bc540a73c587433651b54324f92c",
         "opened_equals_closure": true,
         "repository_files_opened": [
           "reconstruction/bscore/AutoMemContext.h",
@@ -41,7 +41,9 @@
           "reconstruction/gamebryo/nimain/NiPointer.h",
           "reconstruction/gamebryo/nimain/NiRefObject.h",
           "reconstruction/skyrim/ai/BSPointerHandleManagerInterface.h",
+          "reconstruction/skyrim/ai/movement/IMovementInterface.h",
           "reconstruction/skyrim/ai/movement/IMovementSetSprinting_7a63f0.h",
+          "reconstruction/skyrim/ai/movement/IPipelineStageInterface.h",
           "reconstruction/skyrim/ai/movement/MovementHandlerAgentSprintActionTrigger_7a5d00.cpp",
           "reconstruction/skyrim/ai/movement/MovementHandlerAgentSprintActionTrigger_7a5d00.h",
           "reconstruction/skyrim_shared/forms/TESForm_3f2180.h",
@@ -51,7 +53,7 @@
     }
   },
   "ci_confirmation": {
-    "base_sha": "d424d72facf3e75bc3d4c88045ca648c909e2582",
+    "base_sha": "3cc1c885f39aea2a20666522891f1997773544ce",
     "build_id": "sse-steam-1-7-104",
     "compiler_pins_sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf",
     "conclusion": "success",
@@ -62,7 +64,7 @@
       "machine": "homelab-podman",
       "os": "linux"
     },
-    "head_sha": "cde55d1b97772e835591fd6ae0d79e30b62bba6e",
+    "head_sha": "ed0eb3867bf83f25d58dc10b72e7d34508de5427",
     "host_id": "github-windows-native",
     "job": "hash",
     "kind": "pr-check-hash",
@@ -75,10 +77,10 @@
     "recipe_sha256": "a6df3f3f1af44ec7ba9c6e181357718ee3fa4577d33abb58c3176ae33fd52d2c",
     "result": "hash-match",
     "run_attempt": 1,
-    "run_id": 53107706625,
+    "run_id": 53140657100,
     "rva": "0x7a5d00",
     "schema": 2,
-    "source_sha256": "c024f502421b78663c2b9cb35ebbf0b93ce1c41fac8fd2737069558a21e78228",
+    "source_sha256": "0b87ae05dcffec640443d9094e9ca5d4631517d9a6cffc1a223874d06eadcc5e",
     "status": "pass",
     "symbols": [
       "?UpdateSmallDelta@MovementHandlerAgentSprintActionTrigger@@UEAAXAEAUMovementHandlerAgentUpdateDataSmallDelta@@@Z"
@@ -114,7 +116,7 @@
         "candidate": {
           "code_section_sha256": "a1d60b835c5a856356a20c995d5441edc20adce844035091aa175864d7bf9414",
           "code_sections": 4,
-          "object_sha256": "bd5c38df491a5783ef3ed88b15f1dae543d3deb0c56f2d87ff8e9c14f6e951c2"
+          "object_sha256": "c1927e8b8796d35d8af113b10408855c9c94bc540a73c587433651b54324f92c"
         },
         "comparator": {
           "source_sha256": "6bf71d89b21ea1da2659302269501becec45984942f017f52a1b71d339d08e46",
@@ -210,7 +212,7 @@
         "result": "pass",
         "source": {
           "path": "reconstruction/skyrim/ai/movement/MovementHandlerAgentSprintActionTrigger_7a5d00.cpp",
-          "source_revision": "c024f502421b78663c2b9cb35ebbf0b93ce1c41fac8fd2737069558a21e78228"
+          "source_revision": "0b87ae05dcffec640443d9094e9ca5d4631517d9a6cffc1a223874d06eadcc5e"
         },
         "symbol_map_sha256": "0fcc2738c35089771eb6d2ad3668e9aa729b397bd196e069d1788dd4bf1d47ee",
         "target": {
@@ -223,7 +225,7 @@
   ],
   "source": {
     "compiled": "reconstruction/skyrim/ai/movement/MovementHandlerAgentSprintActionTrigger_7a5d00.cpp",
-    "digest": "c024f502421b78663c2b9cb35ebbf0b93ce1c41fac8fd2737069558a21e78228",
+    "digest": "0b87ae05dcffec640443d9094e9ca5d4631517d9a6cffc1a223874d06eadcc5e",
     "digest_method": "tu-sha256-v2",
     "translation_unit": [
       "reconstruction/bscore/AutoMemContext.h",
@@ -237,7 +239,9 @@
       "reconstruction/gamebryo/nimain/NiPointer.h",
       "reconstruction/gamebryo/nimain/NiRefObject.h",
       "reconstruction/skyrim/ai/BSPointerHandleManagerInterface.h",
+      "reconstruction/skyrim/ai/movement/IMovementInterface.h",
       "reconstruction/skyrim/ai/movement/IMovementSetSprinting_7a63f0.h",
+      "reconstruction/skyrim/ai/movement/IPipelineStageInterface.h",
       "reconstruction/skyrim/ai/movement/MovementHandlerAgentSprintActionTrigger_7a5d00.cpp",
       "reconstruction/skyrim/ai/movement/MovementHandlerAgentSprintActionTrigger_7a5d00.h",
       "reconstruction/skyrim_shared/forms/TESForm_3f2180.h",

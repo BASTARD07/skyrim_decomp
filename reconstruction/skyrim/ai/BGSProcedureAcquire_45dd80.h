@@ -17,6 +17,7 @@
 // Adapted bodies: none known. The origin check reports AITargetContext::AITargetContext as similar to momusdigital/f4_decomp@ac7151ed src/f4global/f4g_1406f7dc0.cpp:173, AIWorldLocationContext::AIWorldLocationContext as similar to src/f4staging/f4blk_140e50000_5_f4.cpp:436 and BGSProcessContext::BGSProcessContext as similar to src/f4global/f4g_1406ca460.cpp:229 of the same revision (CC0-1.0); all trivial member-wise constructors; those files were not opened while drafting; nothing was adapted from them.
 #pragma once
 
+#include "IPackageData.h"
 #include "../../skyrim_shared/refs/TESObjectREFR_194880.h"
 
 #include <cstddef>
@@ -59,12 +60,6 @@ public:
     virtual const IAIWorldLocation* AllocateLocation(AIWorldLocationContext& a_context) const = 0;    // 01
     virtual void Slot02();                                                                            // 02
     virtual bool IsRefAtLocation(AIWorldLocationContext& a_context, TESObjectREFR* a_ref) const = 0;  // 03
-};
-
-class IPackageData
-{
-public:
-    virtual ~IPackageData();  // 00
 };
 
 class IPackageDataAIWorldLocationHandle : public IAIWorldLocationHandle, public IPackageData

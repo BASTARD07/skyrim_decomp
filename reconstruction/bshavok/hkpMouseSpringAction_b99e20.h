@@ -1,4 +1,4 @@
-// Source exposure: mixed (the pinned image listing and its run-time type information; CrashLogger PDB names and layouts; CommonLibSSE-NG declarations; through hkpCdBody_b3fce0.h, the sources named there).
+// Source exposure: mixed (the pinned image listing and its run-time type information; CrashLogger PDB names and layouts; CommonLibSSE-NG declarations; through bshavok/hkpCdBody_b3fce0.h, the sources named there).
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // hkpMouseSpringAction_b99e20: STANDIN EXE_RTTI CRASHLOGGER_PDB(59818@2026.10.24); hkpMouseSpringAction, the function is in slot 3 of its vftable
@@ -26,16 +26,15 @@
 #include <intrin.h>
 
 #include "hkpCdBody_b3fce0.h"
+#include "../generated/crashlogger_pdb/types/hkStepInfo.h"
+
+static_assert(offsetof(hkStepInfo, startTime) == 0x00, "hkStepInfo::startTime offset");
+static_assert(offsetof(hkStepInfo, endTime) == 0x04, "hkStepInfo::endTime offset");
+static_assert(offsetof(hkStepInfo, deltaTime) == 0x08, "hkStepInfo::deltaTime offset");
+static_assert(offsetof(hkStepInfo, invDeltaTime) == 0x0C, "hkStepInfo::invDeltaTime offset");
 
 extern const __m128 g_signMask;  // data at 0x1864da0, only the sign bit in every lane
 
-struct hkStepInfo
-{
-    float startTime;     // 00
-    float endTime;       // 04
-    float deltaTime;     // 08
-    float invDeltaTime;  // 0C
-};
 static_assert(sizeof(hkStepInfo) == 0x10, "hkStepInfo size");
 
 // Three columns, each stored as a whole vector.

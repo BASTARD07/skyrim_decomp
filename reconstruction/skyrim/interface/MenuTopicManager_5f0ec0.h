@@ -1,13 +1,15 @@
 // Source exposure: mixed (community declarations, CrashLogger PDB names and layout, and the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing; class declarations and layout names from community headers and CrashLogger PDB.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// Base form: local stand-ins (no ancestor has a shared header).
 // MenuTopicManager, MenuTopicManager::~MenuTopicManager, TESTopic, BSSimpleList, BSTArray, BSTSingletonSDM: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // dialogueList, topicHistory, Dialogue: CRASHLOGGER_PDB(59818@2026.10.24)
-// PDB note: CrashLogger PDB names 0x5f0ec0 as MenuTopicManager::ClearBranches, which disagrees with this read-only search returning a dialogue list index.
+// MenuTopicManager::ClearBranches: CRASHLOGGER_PDB(59818@2026.10.24); listed for 0x5f0ec0, which searches for a dialogue index
 // TESTopic, BSTSingletonSDM: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// MenuTopicManager::FindLastSelectedDialogueIndex, Iterator, rbegin, rend, parentTopic, item, next, ptr, data, capacity, size, unk00, unk08, unk0C, unk14, unk28: GUESS(low)
+// MenuTopicManager::FindLastSelectedDialogueIndex, Iterator, rbegin, rend, parentTopic, ptr, data, capacity, size, unk00, unk08, unk0C, unk14, unk28: GUESS(low)
+// BSSimpleList::item, BSSimpleList::next: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through bscore/BSSimpleList_197260.h
 #pragma once
+
+#include "../../bscore/BSSimpleList_197260.h"
 
 #include <cstddef>
 #include <cstdint>
@@ -18,12 +20,6 @@ class BSTSingletonSDM
 {
 };
 
-template <class T>
-struct BSSimpleList
-{
-    T item;                 // 00
-    BSSimpleList<T>* next;  // 08
-};
 static_assert(sizeof(BSSimpleList<void*>) == 0x10, "BSSimpleList size");
 
 template <class T>

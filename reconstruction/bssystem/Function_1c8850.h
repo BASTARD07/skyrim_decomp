@@ -9,12 +9,7 @@
 #include <cstdint>
 #include <cstring>
 
-struct BSCRC32
-{
-    explicit BSCRC32(std::uint32_t a_key);
-
-    std::uint32_t hashValue;
-};
+#include "BSCRC32.h"
 
 struct Allocator1c8850
 {

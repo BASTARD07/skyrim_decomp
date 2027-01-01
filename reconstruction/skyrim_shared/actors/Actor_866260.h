@@ -30,6 +30,7 @@
 // Setting::Data::f, Setting::data: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through skyrim/ai/combat/Setting.h
 #pragma once
 
+#include "../../skyrim/ai/movement/IMovementInterface.h"
 #include "IPostAnimationChannelUpdateFunctor_73c5c0.h"
 #include "ActorValueOwner_675110.h"
 #include <cstddef>
@@ -132,11 +133,6 @@ public:
     std::uint32_t    unk14;                 // 14
 };
 static_assert(sizeof(MagicTarget) == 0x18, "MagicTarget size");
-
-struct IMovementInterface
-{
-    virtual ~IMovementInterface();  // 00
-};
 
 // Partial view: its own virtual functions are left out.
 struct IMovementState : public IMovementInterface

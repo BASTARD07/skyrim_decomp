@@ -4,8 +4,8 @@
 // GameFunctions: GUESS(low); a static container for script command handlers; the original owner is unverified
 // GameFunctions::ResurrectActor: CRASHLOGGER_PDB(59818@2026.10.24); CrashLogger name without its old-build address suffix
 // SCRIPT_PARAMETER, ScriptData, ScriptLocals, TESObjectREFR: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the parameter types of SCRIPT_FUNCTION::Execute_t (RE/S/SCRIPT_FUNCTION.h)
-// a_paramInfo, a_scriptData, a_thisObj, a_containingObj, a_scriptObj, a_locals, a_opcodeOffsetPtr: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the parameter names of Script::ParseParameters there
-// Script, Script::ParseParameters: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) OBSERVED; called as in the merged unit bsscript/Script_351170.h, with the script-data pointer CommonLibSSE-NG declares
+// a_paramInfo, a_scriptData, a_thisObj, a_containingObj, a_scriptObj, a_locals, a_opcodeOffsetPtr: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); parameter names from Script::ParseParameters
+// Script, Script::ParseParameters: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) OBSERVED; the ScriptData pointer signature in Script_344ca0.h
 // TESForm, TESObjectREFR, Actor: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); polymorphic classes for the run-time checked cast; only the members the compared code uses are named
 // Actor::Resurrect, a_resetInventory, a_attach3D: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the virtual at slot 0xAB (RE/A/Actor.h)
 // TESObjectREFR::GetNiNode: CRASHLOGGER_PDB(59818@2026.10.24); CrashLogger name without its old-build address suffix, as the merged unit skyrim/controls/GetUpEndHandler_7cec80.h declares it (callee at 0x2ebce0)
@@ -15,9 +15,8 @@
 
 #include <cstdint>
 
-struct SCRIPT_PARAMETER;
-class ScriptData;
-class ScriptLocals;
+#include "Script_344ca0.h"
+
 class NiAVObject;
 
 class TESForm
@@ -206,20 +205,4 @@ public:
     virtual void SlotA9();  // A9
     virtual void SlotAA();  // AA
     virtual void Resurrect(bool a_resetInventory, bool a_attach3D);  // AB
-};
-
-class Script
-{
-public:
-    static bool ParseParameters(const SCRIPT_PARAMETER* a_paramInfo, ScriptData* a_scriptData, std::uint32_t& a_opcodeOffsetPtr,
-                                TESObjectREFR* a_thisObj, TESObjectREFR* a_containingObj, Script* a_scriptObj,
-                                ScriptLocals* a_locals, ...);  // compared callee: 0x344ca0
-};
-
-class GameFunctions
-{
-public:
-    static bool ResurrectActor(const SCRIPT_PARAMETER* a_paramInfo, ScriptData* a_scriptData, TESObjectREFR* a_thisObj,
-                               TESObjectREFR* a_containingObj, Script* a_scriptObj, ScriptLocals* a_locals, double&,
-                               std::uint32_t& a_opcodeOffsetPtr);
 };

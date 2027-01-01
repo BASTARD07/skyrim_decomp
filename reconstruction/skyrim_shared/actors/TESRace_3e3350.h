@@ -3,13 +3,14 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Part1c6510, Part1c6510::unk00, Element3eb630, Element3eb630::unk00, Element1473f0, Element1473f0::unk00, Element3eb2c0, Element3eb2c0::unk00, Element3eb690, Element3eb690::unk00, Element3eb6a0, Element3eb6a0::unk00: GUESS(low) STANDIN
 // TESModel, TESForm, BaseFormComponent, TESFullName, TESDescription, TESSpellList, BGSSkinForm, BGSBipedObjectForm, BGSKeywordForm, BGSAttackDataForm, TESRace: EXE_RTTI; class names as the image's type descriptors give them; other bases may be left out, and their storage and members are then declared on the class here
-// TESModel::unk08, TESFullName::unk08, TESRace::unk98, TESRace::unkE8, TESRace::unk198, TESRace::unk1E8, TESRace::unk238, TESRace::unk248, TESRace::unk258, TESRace::unk280, TESRace::unk2B0, TESRace::unk2D0, TESRace::unk2E0, TESRace::unk2E8, TESRace::unk310, TESRace::unk410, TESRace::unk428, TESRace::unk448, TESRace::unk460, TESRace::unk468, TESForm::unk08, TESDescription::unk08, TESSpellList::unk08, BGSSkinForm::unk08, BGSBipedObjectForm::unk08, BGSKeywordForm::unk08, BGSAttackDataForm::unk08: GUESS(low); offsets from the image, purposes unknown
+// TESModel::unk08, TESFullName::unk08, TESRace::unk98, TESRace::unkE8, TESRace::unk198, TESRace::unk1E8, TESRace::unk238, TESRace::unk248, TESRace::unk258, TESRace::unk280, TESRace::unk2B0, TESRace::unk2D0, TESRace::unk2E0, TESRace::unk2E8, TESRace::unk310, TESRace::unk410, TESRace::unk428, TESRace::unk448, TESRace::unk460, TESRace::unk468, TESDescription::unk08, TESSpellList::unk08, BGSSkinForm::unk08, BGSBipedObjectForm::unk08, BGSKeywordForm::unk08, BGSAttackDataForm::unk08: GUESS(low); offsets from the image, purposes unknown
 // TESRace::ClearData: CRASHLOGGER_PDB(59818@2026.10.24)
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
 
+#include "TESForm_2b67f0.h"
 #include "bscore/BSFixedString.h"
 #include "bscore/BSTArray.h"
 
@@ -79,14 +80,6 @@ public:
     virtual ~TESModel();  // callee at 0x1ea9e0
 
     std::uint8_t unk08[0x20];  // 08
-};
-
-class TESForm
-{
-public:
-    virtual ~TESForm();  // callee at 0x1e3350
-
-    std::uint8_t unk08[0x18];  // 08
 };
 
 class BaseFormComponent

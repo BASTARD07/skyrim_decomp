@@ -1,4 +1,4 @@
-// Source exposure: mixed (community headers; sibling decompilation code; CrashLogger PDB names and layouts through DetectionState_7c6510.h; the pinned image listing).
+// Source exposure: mixed (community headers; sibling decompilation code; CrashLogger PDB names and layouts through skyrim/ai/DetectionState_7c6510.h; the pinned image listing).
 // Code origin: original declarations from the pinned image listing; names as labelled below.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Community source: CharmedBaryon/CommonLibSSE-NG@b93280e include/RE/B/BSTArray.h:469 resembles BSTArray::operator[] (found by the origin check after drafting; not opened while drafting, nothing was adapted from it; MIT)
@@ -12,7 +12,7 @@
 #include <cstddef>
 #include <cstdint>
 
-#include "../../../skyrim_shared/refs/BSPointerHandleLookup.h"
+#include "../../../skyrim_shared/refs/HandleManager18ff80.h"
 #include "declarations/TESForm.h"
 #include "skyrim/ai/DetectionState_7c6510.h"
 
@@ -38,20 +38,6 @@ public:
     std::uint32_t boolBits;      // 0E8
 };
 static_assert(offsetof(Actor, boolBits) == 0xE8, "Actor::boolBits offset");
-
-// Looks handles up like the manager of the included header; this copy of the function stands at 0x18ff80.
-template <class T>
-class HandleManager18ff80
-{
-public:
-    using value_type = T;
-
-    // noinline: own body at 0x18ff80; the image calls it out of line from every function that uses this manager
-    __declspec(noinline) static bool GetSmartPointer(const BSPointerHandle<T>& a_handle, NiPointer<T>& a_out)
-    {
-        return BSPointerHandleLookup::Lookup(a_handle, a_out);
-    }
-};
 
 using ActorHandle = BSPointerHandle<Actor>;
 using ActorPtr18ff80 = BSPointerHandleSmartPointer<HandleManager18ff80<Actor>>;

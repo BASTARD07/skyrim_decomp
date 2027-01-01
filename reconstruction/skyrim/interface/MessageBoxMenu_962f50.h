@@ -3,7 +3,6 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1413a0000_5_f4.cpp:44; BSTSmartPointer::~BSTSmartPointer resembles it (CC0-1.0; found by the project's origin check during review)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1411d0000_e_f4_mbstarray.cpp:127; BSTSmartPointer::operator= resembles it (CC0-1.0; found by the project's origin check during review)
-// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1400c0000_a_o2.cpp:324; BSTArray::back resembles it (CC0-1.0; found by the project's origin check during review)
 // MessageBoxMenu, MessageBoxMenu::ProcessButtonPress, MessageBoxMenu::RemoveMessageFromQueue: CRASHLOGGER_PDB(59818@2026.10.24)
 // MessageBoxMenu::unk30, a_params: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); RE/M/MessageBoxMenu.h and the callback type of RE/F/FxDelegateHandler.h
 // MessageBoxMenu::ShowNextMessage, a_box: GUESS(low); the method as in the merged unit skyrim/interface/MessageBoxMenu_963050.h
@@ -14,9 +13,8 @@
 // BSTSmartPointer::BSTSmartPointer, BSTSmartPointer::~BSTSmartPointer, BSTSmartPointer::operator=, BSTSmartPointer::operator->, BSTSmartPointer::operator bool, a_rhs: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the bodies follow the listing
 // MessageBoxData, MessageBoxData::unk38, MessageBoxData::callback, MessageBoxData::unk4C: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); RE/M/MessageBoxData.h
 // InterfaceStrings, InterfaceStrings::uiMenuOK: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); RE/I/InterfaceStrings.h, 8 bytes later in this build than NG gives
-// BSTArray: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); RE/B/BSTArray.h, reduced to its members
-// BSTArray::data, BSTArray::capacity, BSTArray::size, BSTArray::back: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the members without the leading underscore
-// BSTArray::unk0C, BSTArray::unk14: GUESS(low)
+// BSTArray: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); RE/B/BSTArray.h
+// BSTArrayHeapAllocator::data, BSTArrayHeapAllocator::capacity, BSTArrayBase::size: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through bscore/BSTArray.h
 // PlaySound, a_name: CRASHLOGGER_PDB(59818@2026.10.24); declared as in the merged unit skyrim/interface/BookMenu_908800.h
 // g_queuedMessages3258408, g_interfaceStrings21a05c8: GUESS(low); the globals as merged units name them
 // g_messageBoxValue20bb3f8: GUESS(low); receives a value of the message that was answered
@@ -24,6 +22,8 @@
 // IMessageBoxCallback::refCount, GFxValue::unk00, IMenu::unk10, MessageBoxMenu::unk31, MessageBoxData::unk00, InterfaceStrings::unk00, FxDelegateHandler::~FxDelegateHandler, FxDelegateHandler::unk08: GUESS(low)
 // old, next, menu, pressedButton, message, soundName: GUESS(low)
 // BSFixedString, BSFixedString::value: from bscore/BSFixedString.h, labelled there
+// BSTArray::data, BSTArray::capacity, BSTArray::size, BSTArray::back: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); names of the fields and last-element accessor in the draft
+// Adapted bodies: none in this file. The array subscript is defined in bscore/BSTArray.h.
 #pragma once
 
 #include <cstddef>
@@ -32,6 +32,7 @@
 #include <intrin.h>
 
 #include "../../bscore/BSFixedString.h"
+#include "../../bscore/BSTArray.h"
 
 class GFxMovieView;
 
@@ -136,19 +137,6 @@ static_assert(offsetof(MessageBoxData, callback) == 0x40, "MessageBoxData::callb
 static_assert(offsetof(MessageBoxData, unk4C) == 0x4C, "MessageBoxData::unk4C offset");
 static_assert(sizeof(MessageBoxData) == 0x50, "MessageBoxData size");
 
-template <class T>
-class BSTArray
-{
-public:
-    // The newest element.
-    T& back() { return data[size - 1]; }
-
-    T*            data;      // 00
-    std::uint32_t capacity;  // 08
-    std::uint32_t unk0C;     // 0C
-    std::uint32_t size;      // 10
-    std::uint32_t unk14;     // 14
-};
 static_assert(sizeof(BSTArray<MessageBoxData*>) == 0x18, "BSTArray size");
 
 class InterfaceStrings

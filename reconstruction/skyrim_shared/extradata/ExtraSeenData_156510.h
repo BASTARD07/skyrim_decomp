@@ -3,14 +3,11 @@
 // Code origin: minimal declarations from community headers; layout checked against the assigned local pack.
 // ExtraSeenData, BSExtraData, SeenData, seenData, next: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 #pragma once
+
+#include "BSExtraData_185420.h"
 #include <cstddef>
 
 class SeenData { public: virtual ~SeenData(); };
-class BSExtraData {
-public:
-    virtual ~BSExtraData() {}
-    BSExtraData* next;
-};
 class ExtraSeenData : public BSExtraData {
 public:
     // 0x156510 ExtraSeenData::~ExtraSeenData

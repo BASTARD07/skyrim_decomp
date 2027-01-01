@@ -17,6 +17,8 @@
 #include <cstddef>
 #include <cstdint>
 
+#include "BSNavmeshFlagCosts.h"
+
 #include "../../bscore/BSTSmallArray_670c60.h"
 #include "../../gamebryo/nimain/NiPoint3_7ab700.h"
 
@@ -82,14 +84,6 @@ struct NavmeshSearchBadNodeFilter
 {
     const BSScrapArray<BSFastNavmeshEdgeHandle>& rBadNodes;               // 00
     float                                        fBadNodeCostMultiplier;  // 08
-};
-
-struct BSNavmeshFlagCosts
-{
-    std::uint32_t uiFlag;               // 0
-    float         fHasFlagCost;         // 4
-    float         fDoesntHaveFlagCost;  // 8
-    float         fChangedFlagCost;     // C
 };
 
 struct BSNavmeshFlagFilters

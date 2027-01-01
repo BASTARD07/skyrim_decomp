@@ -10,6 +10,7 @@
 #pragma once
 
 #include <cstdint>
+#include "IPipelineStageInterface.h"
 #include "../../../bscore/BSIntrusiveRefCounted.h"
 
 struct NiPoint3
@@ -65,12 +66,6 @@ struct MovementStageData
 
 // Applies the per-step limit to one turn angle; its role is guessed from this call site only.
 float StepAngle120e1e0(float current, float limit, float timeStep);
-
-class IPipelineStageInterface
-{
-public:
-    virtual ~IPipelineStageInterface();
-};
 
 class IMovementHandlerAgent : public IPipelineStageInterface
 {

@@ -3,8 +3,8 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // CombatGroup, CombatGroup::groupID, CombatGroup::groupIndex, CombatGroup::targets, CombatGroup::members, CombatMember, CombatMember::memberHandle, CombatMember::groupStrengthUpdateTimer, CombatMember::threatValue: CRASHLOGGER_PDB(59818@2026.10.24); the layout follows reconstruction/generated/crashlogger_pdb/types/CombatGroup.h and CombatMember.h
 // CombatGroup::detectionListener, CombatGroupDetectionListener: CRASHLOGGER_PDB(59818@2026.10.24)
-// TESForm, TESObjectREFR, Actor, ActorHandle: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); only the members used here are declared
-// CombatGroup::Function821260, TESForm::unk08, a_arg, a_listener, a_mode: GUESS(low)
+// TESForm, TESObjectREFR, Actor, ActorHandle: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views
+// CombatGroup::Function821260, a_arg, a_listener, a_mode: GUESS(low)
 // Actor::Function6af250, Actor::Function6a2350: GUESS(low); the names the merged units skyrim_shared/actors/Character_6af250.h and Character_6a2350.h give the callees, there on Character
 // ActorPtr2676c0: STANDIN GUESS(low); a local name for the shared smart pointer over the lookup at 0x2676c0
 // BSPointerHandleManagerInterface, BSPointerHandleSmartPointer, NiPointer, BSPointerHandle, BSHandleRefObject: from skyrim_shared/refs/BSPointerHandleLookup.h, labelled there
@@ -14,17 +14,9 @@
 #include <cstddef>
 #include <cstdint>
 
+#include "../../../skyrim_shared/actors/TESForm_2b67f0.h"
 #include "../../../skyrim_shared/refs/BSPointerHandleLookup.h"
 #include "../../../bscore/BSTArray.h"
-
-class TESForm
-{
-public:
-    virtual ~TESForm();  // 00
-
-    std::uint8_t unk08[0x18];  // 08
-};
-static_assert(sizeof(TESForm) == 0x20, "TESForm size");
 
 class TESObjectREFR : public TESForm, public BSHandleRefObject
 {

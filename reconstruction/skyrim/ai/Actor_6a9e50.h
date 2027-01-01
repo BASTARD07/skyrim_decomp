@@ -46,6 +46,7 @@
 // BSFixedString: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); declared and labelled in the included bscore/BSFixedString.h
 #pragma once
 
+#include "../../skyrim_shared/actors/MagicTarget_73c5c0.h"
 #include "BSPointerHandleManagerInterface.h"
 #include "bscore/BSSpinLockGuard_199fa0.h"
 
@@ -759,17 +760,6 @@ public:
 };
 static_assert(offsetof(AIProcess, processLevel) == 0x137, "AIProcess::processLevel offset");
 
-class MagicTarget
-{
-public:
-    virtual ~MagicTarget();  // 00
-
-    void*         postUpdateDispelList;  // 08
-    std::uint8_t  flags;                 // 10
-    std::uint8_t  unk11;                 // 11
-    std::uint16_t unk12;                 // 12
-    std::uint32_t unk14;                 // 14
-};
 static_assert(sizeof(MagicTarget) == 0x18, "MagicTarget size");
 
 enum class ActorValue : std::int32_t

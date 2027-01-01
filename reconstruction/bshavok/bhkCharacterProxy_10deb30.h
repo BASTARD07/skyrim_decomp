@@ -13,7 +13,7 @@
 #include <cstdint>
 
 #include "hkReferencedObject_aa26b0.h"
-#include "gamebryo/nimain/NiObject.h"
+#include "bhkRefObject.h"
 
 class hkpWorld;
 class ahkpWorld;
@@ -36,16 +36,6 @@ class hkpCharacterProxy : public hkReferencedObject
 public:
     hkpShapePhantom* getShapePhantom();
 };
-
-class bhkRefObject : public NiObject
-{
-public:
-    virtual void SetReferencedObject(hkReferencedObject* a_object);  // 25
-    virtual void AdjustRefCount(bool a_increment);                   // 26
-
-    hkReferencedObject* referencedObject;  // 10
-};
-static_assert(offsetof(bhkRefObject, referencedObject) == 0x10, "referencedObject offset");
 
 class bhkSerializable : public bhkRefObject
 {

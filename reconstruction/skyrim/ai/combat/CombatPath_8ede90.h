@@ -19,6 +19,7 @@
 #include <cstddef>
 #include <cstdint>
 
+#include "AITimer.h"
 #include "skyrim/ai/combat/CombatObject.h"
 
 struct BSNavmeshInfo;
@@ -148,13 +149,6 @@ public:
 };
 static_assert(offsetof(CombatPathingRequestAdapter, wrappedRequest) == 0x118, "CombatPathingRequestAdapter::wrappedRequest offset");
 static_assert(sizeof(CombatPathingRequestAdapter) == 0x120, "CombatPathingRequestAdapter size");
-
-struct AITimer
-{
-    float aiTimer;  // 0
-    float timer;    // 4
-};
-static_assert(sizeof(AITimer) == 0x8, "AITimer size");
 
 class CombatPath : public CombatObject
 {

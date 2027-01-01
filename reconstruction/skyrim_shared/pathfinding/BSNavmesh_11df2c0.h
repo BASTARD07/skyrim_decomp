@@ -34,13 +34,21 @@
 // IAllocatorFunctor::Allocate, IAllocatorFunctor::Reallocate, IAllocatorFunctor::Deallocate: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // BSTArrayAllocatorFunctor::allocator: GUESS(low)
 // unk00, unk08, unk0C, unk40: GUESS(low); members not used here
+// BSNavmeshTriangle, BSNavmeshTriangle::vertices, BSNavmeshTriangle::triangles, BSNavmeshTriangle::triangleFlags, BSNavmeshTriangle::traversalFlags: CRASHLOGGER_PDB(59818@2026.10.24)
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
 #include <intrin.h>
 #include <new>
+
 #include "../../gamebryo/nimain/NiPoint3_2dfa60.h"
+#include "../../generated/crashlogger_pdb/types/BSNavmeshTriangle.h"
+
+static_assert(offsetof(BSNavmeshTriangle, vertices) == 0x00, "BSNavmeshTriangle::vertices offset");
+static_assert(offsetof(BSNavmeshTriangle, triangles) == 0x06, "BSNavmeshTriangle::triangles offset");
+static_assert(offsetof(BSNavmeshTriangle, triangleFlags) == 0x0C, "BSNavmeshTriangle::triangleFlags offset");
+static_assert(offsetof(BSNavmeshTriangle, traversalFlags) == 0x0E, "BSNavmeshTriangle::traversalFlags offset");
 
 extern __declspec(thread) std::uint32_t g_memoryContext_tls_0x768;
 
@@ -204,13 +212,6 @@ struct BSNavmeshVertex
 };
 static_assert(sizeof(BSNavmeshVertex) == 0xC, "vertex size");
 
-struct BSNavmeshTriangle
-{
-    std::uint16_t vertices[3];     // 00
-    std::uint16_t triangles[3];    // 06
-    std::uint16_t triangleFlags;   // 0C
-    std::uint16_t traversalFlags;  // 0E
-};
 static_assert(sizeof(BSNavmeshTriangle) == 0x10, "triangle size");
 
 struct BSNavmeshTriangleDoorPortal

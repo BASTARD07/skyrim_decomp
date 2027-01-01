@@ -21,6 +21,8 @@
 #include <cstddef>
 #include <cstdint>
 
+#include "BSNavmeshFlagCosts.h"
+
 #include "bscore/BSTArray_ce0a20.h"
 #include "bscore/BSTSmartPointer.h"
 
@@ -122,15 +124,6 @@ struct NavmeshSearchHighLevelSolutionFilter
 
     const BSTArray<const BSNavmeshInfo*, BSScrapArrayAllocator>& rHighLevelSolution;  // 000
     std::uint8_t                                                 LockMeshes[0x110];   // 008; not used here
-};
-
-// What it costs to enter a triangle that has a flag or lacks it.
-struct BSNavmeshFlagCosts
-{
-    std::uint32_t uiFlag;               // 00
-    float         fHasFlagCost;         // 04
-    float         fDoesntHaveFlagCost;  // 08
-    float         fChangedFlagCost;     // 0C
 };
 
 struct BSNavmeshFlagFilters

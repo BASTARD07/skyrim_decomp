@@ -41,6 +41,8 @@
 #include <cstdint>
 #include <type_traits>
 
+#include "BSNavmeshFlagCosts.h"
+
 #include "bscore/AutoMemContext.h"
 #include "bscore/BSReadWriteLock_ef20.h"
 #include "bscore/BSScrapArray.h"
@@ -249,7 +251,7 @@ struct MovementActorAvoidanceParameters
 };
 static_assert(sizeof(MovementActorAvoidanceParameters) == 0x20, "MovementActorAvoidanceParameters size");
 
-// What a path search is asked for. The class of BSPathingLocation.h keeps the places to avoid as a plain pointer; here they are counted.
+// What a path search is asked for. The search holds a reference to the places to avoid.
 class BSPathingRequest : public BSIntrusiveRefCounted
 {
 public:
@@ -348,14 +350,6 @@ struct NavmeshSearchBadNodeFilter
 {
     const BSScrapArray<BSFastNavmeshEdgeHandle>& rBadNodes;               // 00
     float                                        fBadNodeCostMultiplier;  // 08
-};
-
-struct BSNavmeshFlagCosts
-{
-    std::uint32_t uiFlag;               // 00
-    float         fHasFlagCost;         // 04
-    float         fDoesntHaveFlagCost;  // 08
-    float         fChangedFlagCost;     // 0C
 };
 
 struct BSNavmeshFlagFilters

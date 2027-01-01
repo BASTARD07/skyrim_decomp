@@ -1,15 +1,15 @@
-// Source exposure: mixed
+// Source exposure: mixed (community declarations, pinned image analysis, sibling and CrashLogger names through skyrim_shared/forms/TESForm.h).
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// Origin: reduced copy of the declarations needed from reconstruction/forms/TESQuest.h, source file SHA-256 3e1011e2ce64211f971c7c32affc5c14e125b4f4e0ee59a6a405e579b5372eb4, with the member layouts of the base classes and of TESQuest up to the quest data block restored; members after the data block and the virtual slots this unit does not call are left out.
+// Code origin: project declarations from the draft reconstruction/forms/TESQuest.h at SHA-256 3e1011e2ce64211f971c7c32affc5c14e125b4f4e0ee59a6a405e579b5372eb4, with shared TESForm declarations.
 // BaseFormComponent, BaseFormComponent::InitializeDataComponent, ::ClearDataComponent, ::CopyComponent: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// TESForm, TESForm::sourceFiles, ::formFlags, ::formID, ::inGameFormFlags, ::formType, ::pad1B, ::pad1C: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the TESForm slots 04 and up are not declared, this unit calls none
+// TESForm, TESForm::sourceFiles, ::formFlags, ::formID, ::inGameFormFlags, ::formType, ::pad1B, ::pad1C: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through skyrim_shared/forms/TESForm.h
 // TESFileContainer, TESFileContainer::array, TESFileArray, TESFileArray::data, ::size: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); layout read as in the shared TESForm header
 // TESFile, BGSQuestInstanceText, ObjectRefHandle: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); opaque or a 32-bit integer, only used by pointer or by value
 // BGSStoryManagerTreeForm, BGSStoryManagerTreeForm::lastVisitorID, ::pad24: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); its slots 3B to 3E are not declared, this unit calls none
 // TESFullName, TESFullName::GetFullNameLength, ::GetFullName, ::fullName: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // BSFixedString, BSFixedString::_data: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); one pooled string pointer
 // BGSBaseAlias: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); opaque, only used by pointer
-// BSTArray, BSTArray::data, ::capacity, ::size: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); layout (data, capacity, size) read from the shared quest header, NG wraps it in an allocator
+// BSTArray, BSTArray::data, ::capacity, ::size: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); data, capacity and size with the allocator fields in place
 // BSTArray::pad0C, BSTArray::pad14: GUESS(low); alignment padding after the 32-bit capacity and size
 // BSTScatterTable, BSTScatterTable::_pad00, ::_pad08, ::_capacity, ::_free, ::_good, ::_sentinel: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the members of the community table with the allocator flattened into its two fields, key and value types are not modelled
 // BSTHashMap: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); an alias of the table stand-in, NG's is a template over key and value
@@ -19,47 +19,14 @@
 // QUEST_DATA, QUEST_DATA::questDelayTime, ::flags, ::priority, ::questType: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); plain integers for the stl::enumeration members
 #pragma once
 
+#include "../forms/TESForm.h"
+
 #include <cstddef>
 #include <cstdint>
 
-class TESFile;
 class BGSBaseAlias;
 class BGSQuestInstanceText;
 
-class BaseFormComponent {
-public:
-    virtual ~BaseFormComponent();                          // 00
-    virtual void InitializeDataComponent() = 0;            // 01
-    virtual void ClearDataComponent() = 0;                 // 02
-    virtual void CopyComponent(BaseFormComponent* a_rhs);  // 03
-};
-
-struct TESFileArray {
-    TESFile**     data;  // 00
-    std::uint32_t size;  // 08
-};
-
-class TESFileContainer {
-public:
-    TESFileArray* array;  // 00
-};
-
-class TESForm : public BaseFormComponent {
-public:
-    ~TESForm() override;                                    // 00
-    void InitializeDataComponent() override;                // 01
-    void ClearDataComponent() override;                     // 02
-    void CopyComponent(BaseFormComponent* a_rhs) override;  // 03
-
-    // members
-    TESFileContainer sourceFiles;      // 08
-    std::uint32_t    formFlags;        // 10
-    std::uint32_t    formID;           // 14
-    std::uint16_t    inGameFormFlags;  // 18
-    std::uint8_t     formType;         // 1A
-    std::uint8_t     pad1B;            // 1B
-    std::uint32_t    pad1C;            // 1C
-};
 static_assert(sizeof(TESForm) == 0x20, "layout");
 
 class BGSStoryManagerTreeForm : public TESForm {

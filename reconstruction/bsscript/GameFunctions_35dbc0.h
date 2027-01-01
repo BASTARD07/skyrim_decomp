@@ -4,8 +4,8 @@
 // GameFunctions: GUESS(low); a static container for script command handlers; the original owner is unverified
 // GameFunctions::PlayMagicEffectVisuals: CRASHLOGGER_PDB(59818@2026.10.24); CrashLogger name without its old-build address suffix
 // SCRIPT_PARAMETER, ScriptData, ScriptLocals, TESObjectREFR: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the parameter types of SCRIPT_FUNCTION::Execute_t (RE/S/SCRIPT_FUNCTION.h)
-// a_paramInfo, a_scriptData, a_thisObj, a_containingObj, a_scriptObj, a_locals, a_opcodeOffsetPtr: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the parameter names of Script::ParseParameters there
-// Script, Script::ParseParameters: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) OBSERVED; called as in the merged unit bsscript/Script_351170.h, with the script-data pointer CommonLibSSE-NG declares
+// a_paramInfo, a_scriptData, a_thisObj, a_containingObj, a_scriptObj, a_locals, a_opcodeOffsetPtr: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); parameter names from Script::ParseParameters
+// Script, Script::ParseParameters: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) OBSERVED; the ScriptData pointer signature in Script_344ca0.h
 // TESForm, TESObjectREFR, PlayerCharacter, EffectSetting, EffectSetting::EffectSettingData, BGSReferenceEffect, BGSReferenceEffect::Data: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); only the members the compared code uses are declared; PlayerCharacter derives from TESObjectREFR through Actor (RE/P/PlayerCharacter.h), with the Actor level folded in
 // TESObjectCELL, NiAVObject, BGSArtObject, TESEffectShader: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); forward-declared forms and scene objects (RE/T/TESObjectCELL.h, RE/N/NiAVObject.h, RE/B/BGSArtObject.h, RE/T/TESEffectShader.h)
 // EffectSetting::data, EffectSetting::EffectSettingData::effectShader, EffectSetting::EffectSettingData::hitEffectArt, EffectSetting::EffectSettingData::hitVisuals, BGSReferenceEffect::data, BGSReferenceEffect::Data::artObject, BGSReferenceEffect::Data::effectShader: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); data at 0x68 and the hit art, shader and visuals at 0x88, 0x30 and 0xB8 in it (RE/E/EffectSetting.h, RE/B/BGSReferenceEffect.h)
@@ -13,7 +13,7 @@
 // TES, TES::Function1a2200, a_loadedCell, a_flag, g_tes32303b8: GUESS(low); declared as in the merged unit skyrim/papyrus/VisualEffect_a1c850.h
 // AutoMemContext: SYMBOLS(fo4-pdb); declared in the shared header bscore/AutoMemContext.h, which carries its own labels
 // kShaderMemoryContext: GUESS(low); the allocation context the visuals are applied under
-// g_player3230778: GUESS(low); the player reference, named and typed as most merged units do
+// g_player3230778: GUESS(low); the player reference
 // TESForm::unk08, TESObjectREFR::unk20, TESObjectREFR::Slot01 to TESObjectREFR::Slot6F, EffectSetting::unk20, EffectSetting::EffectSettingData::unk00, EffectSetting::EffectSettingData::unk38, EffectSetting::EffectSettingData::unk90, effect, duration, target, context, art, shader: GUESS(low); Slot01 to Slot6F are virtual slots whose names are unknown
 #pragma once
 
@@ -22,9 +22,8 @@
 
 #include "../bscore/AutoMemContext.h"
 
-struct SCRIPT_PARAMETER;
-class ScriptData;
-class ScriptLocals;
+#include "Script_344ca0.h"
+
 class TESEffectShader;
 class TESObjectCELL;
 class NiAVObject;
@@ -213,19 +212,3 @@ public:
 
 extern TES*             g_tes32303b8;
 extern PlayerCharacter* g_player3230778;
-
-class Script
-{
-public:
-    static bool ParseParameters(const SCRIPT_PARAMETER* a_paramInfo, ScriptData* a_scriptData, std::uint32_t& a_opcodeOffsetPtr,
-                                TESObjectREFR* a_thisObj, TESObjectREFR* a_containingObj, Script* a_scriptObj,
-                                ScriptLocals* a_locals, ...);  // compared callee: 0x344ca0
-};
-
-class GameFunctions
-{
-public:
-    static bool PlayMagicEffectVisuals(const SCRIPT_PARAMETER* a_paramInfo, ScriptData* a_scriptData, TESObjectREFR* a_thisObj,
-                                       TESObjectREFR* a_containingObj, Script* a_scriptObj, ScriptLocals* a_locals, double&,
-                                       std::uint32_t& a_opcodeOffsetPtr);
-};

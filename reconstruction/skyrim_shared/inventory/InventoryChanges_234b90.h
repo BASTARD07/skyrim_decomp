@@ -6,7 +6,10 @@
 // InventoryEntryData::AnyListHasExtra: CRASHLOGGER_PDB(59818@2026.10.24)
 // InventoryChanges::Function234b90: GUESS(low); name is a placeholder, no PDB/symbol name found
 // Adapted bodies: none
+// BSSimpleList::item, BSSimpleList::next: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through bscore/BSSimpleList_197260.h
 #pragma once
+
+#include "../../bscore/BSSimpleList_197260.h"
 
 #include <cstdint>
 
@@ -33,14 +36,6 @@ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 */
-
-// BSSimpleList: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-template <class T>
-struct BSSimpleList
-{
-	T item;  // 00
-	BSSimpleList* next;  // 08
-};
 
 // ExtraDataType: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 enum class ExtraDataType : std::uint8_t

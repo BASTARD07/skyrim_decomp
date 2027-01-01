@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/fce5272674e64f6f4141f674a81c9aa392912e923f03230c5b659e0739de1ff5.json",
+  "versions": [
+    {
+      "sha256": "fce5272674e64f6f4141f674a81c9aa392912e923f03230c5b659e0739de1ff5",
+      "base": null,
+      "added": [
+        "__real@3ff0000000000000",
+        "?LogCondition@@YAXPEAXPEBDZZ",
+        "?conditionLogger@@3PEAXEA",
+        "?questCompletedLogFormat@@3QBDB",
+        "_tls_index",
+        "?conditionLoggingEnabled@@3_NA",
+        "?GetQuestCompleted@ConditionFunctions@@SA_NPEAVTESObjectREFR@@PEAVTESQuest@@PEAXPEAN@Z"
+      ]
+    }
+  ]
+}

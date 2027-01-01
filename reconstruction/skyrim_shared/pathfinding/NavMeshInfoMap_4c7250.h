@@ -8,12 +8,7 @@
 #include <cstddef>
 #include <cstdint>
 
-struct BSCRC32
-{
-    explicit BSCRC32(std::uint32_t a_key);
-
-    std::uint32_t hashValue;
-};
+#include "../../bssystem/BSCRC32.h"
 
 struct Entry4c7250
 {

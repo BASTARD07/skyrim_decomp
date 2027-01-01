@@ -1,4 +1,4 @@
-// Source exposure: mixed (the image's run-time type information; CrashLogger PDB names; the pinned image listing).
+// Source exposure: mixed (community declarations through skyrim/ai/movement/IMovementInterface.h; the image's run-time type information; CrashLogger PDB names; the pinned image listing).
 // Code origin: original declarations; slot places come from the virtual tables and offsets from the pinned image listing.
 // SPDX-License-Identifier: CC0-1.0
 // Adapted bodies: none.
@@ -6,6 +6,8 @@
 // refCount, movementState, SaveGame, LoadGame: CRASHLOGGER_PDB(59818@2026.10.24)
 // ReadFloat, SlotNN, unk0C, a_*: GUESS(low)
 #pragma once
+
+#include "IMovementInterface.h"
 
 #include <cstddef>
 #include <cstdint>
@@ -21,12 +23,7 @@ public:
     virtual bool ReadFloat(float& a_value);  // 01
 };
 
-struct IMovementInterface
-{
-    virtual ~IMovementInterface();  // 00
-};
-
-// The base of the movement agents. The merged headers have it without the slots for save games or without its constructor.
+// The movement agent base exposes the save and load slots.
 class MovementAgent
 {
 public:

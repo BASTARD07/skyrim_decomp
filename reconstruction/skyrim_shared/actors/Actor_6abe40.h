@@ -22,6 +22,8 @@
 #include <cstddef>
 #include <cstdint>
 
+#include "ActorValueOwner_675110.h"
+#include "MagicTarget_73c5c0.h"
 #include "bscore/AutoMemContext.h"
 #include "bscore/BSTSmartPointer_73cb60.h"
 #include "bscore/MemoryManager.h"
@@ -275,24 +277,7 @@ public:
 static_assert(offsetof(TESObjectREFR, extraList) == 0x70, "extra data offset");
 static_assert(sizeof(TESObjectREFR) == 0xA0, "reference size");
 
-class MagicTarget
-{
-public:
-    virtual ~MagicTarget();  // 00
-
-    void*         postUpdateDispelList;  // 08
-    std::uint8_t  flags;                 // 10
-    std::uint8_t  unk11;                 // 11
-    std::uint16_t unk12;                 // 12
-    std::uint32_t unk14;                 // 14
-};
 static_assert(sizeof(MagicTarget) == 0x18, "magic target size");
-
-class ActorValueOwner
-{
-public:
-    virtual ~ActorValueOwner();  // 00
-};
 
 class ActorState
 {
