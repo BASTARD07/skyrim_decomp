@@ -78,6 +78,7 @@ MovementPathManagerAgentAvoidBox::AGENT_RESULT MovementPathManagerAgentAvoidBox:
                     if (!lockData || lockData->CanTraverse(found.door)) {
                         BSTSmartPointer<BSPathingDoor> otherSide;
                         if (!found.door->GetOtherSideDoor(otherSide)) {
+                            // NOTE: original: only this one of the three uses tests registerInterface.
                             if (registerInterface) {
                                 IMovementMessageInterface* const messages =
                                     static_cast<IMovementMessageInterface*>(registerInterface->GetInterface(g_messageInterfaceName3350a40));

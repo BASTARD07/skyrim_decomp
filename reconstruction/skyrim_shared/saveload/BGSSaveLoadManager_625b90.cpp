@@ -93,6 +93,7 @@ inline bool BGSSaveLoadManager::sub_140589070()
 
         delete unk258;
         unk258 = nullptr;
+        // NOTE: original: the second argument is always null here; what the callee does with it is not known.
         Functioncdd6d0(MemoryManager::Instance(), nullptr);
         return true;
     }

@@ -36,6 +36,7 @@ void HUDNotifications::Update()
                     arguments[1] = notification.status.c_str();
                     arguments[2] = notification.sound.value;
                     arguments[3] = objectiveCount;
+                    char title[0x104];
                     switch (notification.type) {
                     case kSkillIncrease: {
                         arguments[4] = 1.0;
@@ -50,7 +51,6 @@ void HUDNotifications::Update()
                         break;
                     }
                     case kWordOfPower1: {
-                        char title[0x104];
                         FormatText118990(title, sizeof(title), g_textFormat1976da8, g_setting20abf58.data.s,
                             notification.word->translation.data(), notification.text.c_str());
                         arguments[0] = static_cast<const char*>(title);

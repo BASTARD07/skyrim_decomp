@@ -34,7 +34,7 @@ public:
     void DecRefCount()
     {
         // the count is shared between threads
-        const long count = _InterlockedDecrement(reinterpret_cast<volatile long*>(&_refCount));
+        const long count = _InterlockedDecrement(reinterpret_cast<long*>(&_refCount));
         if ((count & kRefCountMask) == 0) {
             DeleteThis();
         }

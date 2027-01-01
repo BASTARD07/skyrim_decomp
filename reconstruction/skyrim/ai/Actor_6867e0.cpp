@@ -34,6 +34,7 @@ void Actor::InitPackageLocations(bool a_useInitialPackage, BSTSmartPointer<Pathi
     if (!g_main3230530->onIdle) {
         initialPackage = package;
     }
+    // NOTE: original: when the line above has just run, this gives back the same package.
     if (a_useInitialPackage) {
         package = initialPackage;
         currentProcess->SetCurrentPackage(package, this);
