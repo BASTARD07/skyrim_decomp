@@ -3,7 +3,7 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // GFxPlaceObjectUnpackedData, GFxPlaceObjectUnpackedData::Filter, GRenderer, GRenderer::BlurFilterParams, GRenderer::Cxform, GPoint, GPointF, GColor, GColor::RGB32, GColor::ColorData: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the function has no recorded name, the type follows from the size and the kinds of the members it copies and from the 0x9C stride one caller uses
 // filterType, angle, distance, blurFilterParams, colorMatrix, mode, blurX, blurY, passes, offset, color, color2, strength, cxform, matrix, x, y, colorData, channels, raw, blue, green, red, alpha: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// GFxPlaceObjectUnpackedData::Filter::operator=, GPoint::operator=, GPoint::SetPoint, unk01, unk06, a_other, a_x, a_y, i: GUESS(low)
+// GFxPlaceObjectUnpackedData::Filter::operator=, GPoint::GPoint, GPoint::operator=, GPoint::SetPoint, a_other, a_x, a_y, i: GUESS(low)
 #pragma once
 
 #include <cstddef>
@@ -14,6 +14,12 @@ template <class T>
 class GPoint
 {
 public:
+    // Leaves the coordinates unset.
+    GPoint() {}
+
+    // Copies through SetPoint.
+    GPoint(const GPoint& a_other) { SetPoint(a_other.x, a_other.y); }
+
     // Sets both coordinates.
     void SetPoint(T a_x, T a_y)
     {
@@ -93,10 +99,8 @@ struct GFxPlaceObjectUnpackedData
         Filter& operator=(const Filter& a_other);  // compared: 0xdde680
 
         std::uint8_t                filterType;        // 00
-        std::uint8_t                unk01;             // 01
         std::uint16_t               angle;             // 02
         std::uint16_t               distance;          // 04
-        std::uint16_t               unk06;             // 06
         GRenderer::BlurFilterParams blurFilterParams;  // 08
         float                       colorMatrix[20];   // 4C
     };
