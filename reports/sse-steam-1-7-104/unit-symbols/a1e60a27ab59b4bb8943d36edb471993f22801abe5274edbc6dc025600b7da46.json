@@ -1,0 +1,155 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "__CxxFrameHandler3": {
+      "rva": 22714324,
+      "size": null
+    },
+    "__std_terminate": {
+      "rva": 22714318,
+      "size": 6
+    },
+    "?SetAccelerationDecelerationMult@CombatPath@@QEAAXMM@Z": {
+      "rva": 9279824,
+      "size": 542
+    },
+    "?GetSmartPointer@?$HandleManager18ff80@VActor@@@@SA_NAEBV?$BSPointerHandle@VActor@@@@AEAV?$NiPointer@VActor@@@@@Z": {
+      "rva": 1638272,
+      "size": null
+    },
+    "?g_movementParametersType31ec808@@3IA": {
+      "rva": 52348936,
+      "size": null
+    },
+    "?kText18cc570@@3QBDB": {
+      "rva": 26002800,
+      "size": null
+    },
+    "?GenerateCRC@BSCRC32@@YAXAEAIPEBDI@Z": {
+      "rva": 13509184,
+      "size": null
+    },
+    "?GetNormalizedAcceleration@Actor@@QEBAMXZ": {
+      "rva": 6840736,
+      "size": null
+    },
+    "?GetNormalizedDeceleration@Actor@@QEBAMXZ": {
+      "rva": 6840800,
+      "size": null
+    },
+    "??1?$BSTSmartPointer@VCombatPathingRequest@@UBSTSmartPointerIntrusiveRefCount@@@@QEAA@XZ": {
+      "rva": 8784096,
+      "size": null
+    },
+    "??1?$BSPointerHandleSmartPointer@V?$HandleManager18ff80@VActor@@@@@@QEAA@XZ": {
+      "rva": 1632656,
+      "size": null
+    },
+    "??1?$BSTSmartPointer@VIMovementParameters@@UBSTSmartPointerIntrusiveRefCount@@@@QEAA@XZ": {
+      "rva": 4640736,
+      "size": null
+    },
+    "??1?$NiPointer@VActor@@@@QEAA@XZ": {
+      "rva": 1633056,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "__CxxFrameHandler3",
+        "rva": "0x15a97d4",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "__std_terminate",
+        "rva": "0x15a97ce",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?SetAccelerationDecelerationMult@CombatPath@@QEAAXMM@Z",
+        "rva": "0x8d9950",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?GetSmartPointer@?$HandleManager18ff80@VActor@@@@SA_NAEBV?$BSPointerHandle@VActor@@@@AEAV?$NiPointer@VActor@@@@@Z",
+        "rva": "0x18ff80",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_movementParametersType31ec808@@3IA",
+        "rva": "0x31ec808",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?kText18cc570@@3QBDB",
+        "rva": "0x18cc570",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?GenerateCRC@BSCRC32@@YAXAEAIPEBDI@Z",
+        "rva": "0xce2240",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?GetNormalizedAcceleration@Actor@@QEBAMXZ",
+        "rva": "0x6861a0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?GetNormalizedDeceleration@Actor@@QEBAMXZ",
+        "rva": "0x6861e0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??1?$BSTSmartPointer@VCombatPathingRequest@@UBSTSmartPointerIntrusiveRefCount@@@@QEAA@XZ",
+        "rva": "0x8608e0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??1?$BSPointerHandleSmartPointer@V?$HandleManager18ff80@VActor@@@@@@QEAA@XZ",
+        "rva": "0x18e990",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??1?$BSTSmartPointer@VIMovementParameters@@UBSTSmartPointerIntrusiveRefCount@@@@QEAA@XZ",
+        "rva": "0x46cfe0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??1?$NiPointer@VActor@@@@QEAA@XZ",
+        "rva": "0x18eb20",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

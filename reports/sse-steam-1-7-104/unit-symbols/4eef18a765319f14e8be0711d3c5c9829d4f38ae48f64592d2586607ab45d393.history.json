@@ -1,0 +1,25 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/4eef18a765319f14e8be0711d3c5c9829d4f38ae48f64592d2586607ab45d393.json",
+  "versions": [
+    {
+      "sha256": "4eef18a765319f14e8be0711d3c5c9829d4f38ae48f64592d2586607ab45d393",
+      "base": null,
+      "added": [
+        "__real@3c8efa35",
+        "__real@3f800000",
+        "?Update@TESWaterNormals@@QEAAXXZ",
+        "?Function3070b0@TESWaterForm@@QEAAII@Z",
+        "?GetNoisePathBySlot@TESWaterForm@@QEAAPEBDI@Z",
+        "?RequestTexture@@YA?AW4TextureResult_fd6990@@PEBDAEAVTextureEntryHolder_fd6990@@_N2HI2@Z",
+        "?Function307010@TESWaterForm@@QEBA_NXZ",
+        "?Function307060@TESWaterForm@@QEBA_NXZ",
+        "??4?$NiPointer@VNiTexture@@@@QEAAAEAV0@PEAVNiTexture@@@Z",
+        "?g_defaultTexture3336448@@3PEAVNiSourceTexture@@EA",
+        "__libm_sse2_sincosf_",
+        "?g_accum529370@@3NA",
+        "fmodf"
+      ]
+    }
+  ]
+}

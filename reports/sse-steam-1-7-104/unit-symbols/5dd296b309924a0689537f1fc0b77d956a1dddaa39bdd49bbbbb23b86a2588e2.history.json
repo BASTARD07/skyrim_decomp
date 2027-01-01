@@ -1,0 +1,37 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/5dd296b309924a0689537f1fc0b77d956a1dddaa39bdd49bbbbb23b86a2588e2.json",
+  "versions": [
+    {
+      "sha256": "5dd296b309924a0689537f1fc0b77d956a1dddaa39bdd49bbbbb23b86a2588e2",
+      "base": null,
+      "added": [
+        "__real@7f7fffff",
+        "__real@42b40000",
+        "__real@41c00000",
+        "__real@42700000",
+        "__real@43b40000",
+        "__real@c3b40000",
+        "__real@43340000",
+        "__real@3f800000",
+        "__real@bc8efa35",
+        "__xmm@80000000800000008000000080000000",
+        "__real@3c8efa35",
+        "__CxxFrameHandler3",
+        "__std_terminate",
+        "?Update@Moon@@UEAAXPEAVSky@@M@Z",
+        "?g_memoryContext_tls_0x768@@3IA",
+        "?Update@SkyObject@@UEAAXPEAVSky@@M@Z",
+        "?g_moonPhase31e0b88@@3HA",
+        "?EMPTY@BSStringT@@2QBDB",
+        "?Functionfd39a0@@YAHPEBDAEAV?$NiPointer@VNiTexture@@@@_N2I22@Z",
+        "?GetTexture@BSShaderManager@@SAXPEBD_NAEAV?$NiPointer@VNiTexture@@@@1@Z",
+        "__libm_sse2_sincosf_",
+        "?g_color331d6f0@@3UNiColor@@B",
+        "?g_skyShaderPropertyType3436648@@3VNiRTTI@@B",
+        "??1AutoMemContext@@QEAA@XZ",
+        "??1?$NiPointer@VNiTexture@@@@QEAA@XZ"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,35 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/fa37d8f0f702558950d28359c2303bc32d31544612f59a8a74da4e778fd923b5.json",
+  "versions": [
+    {
+      "sha256": "fa37d8f0f702558950d28359c2303bc32d31544612f59a8a74da4e778fd923b5",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "?AddObjectsAsLeveledItem@InventoryChanges@@QEAAXAEBV?$BSScrapArray@UCALCED_OBJECT@@@@HPEBVBGSOutfit@@@Z",
+        "?g_memoryContext_tls_0x768@@3IA",
+        "?GetEntry@InventoryChanges@@QEAAPEAVInventoryEntryData@@PEAVTESBoundObject@@I@Z",
+        "?HasExtra@InventoryEntryData@@QEBA_NE@Z",
+        "?GetOutfitID@InventoryEntryData@@QEBAIXZ",
+        "?IsDefault@ContainerItemExtra@@QEBA_NXZ",
+        "?AddToExtraDataList@ContainerItemExtra@@QEBAXPEAVExtraDataList@@PEBVTESForm@@@Z",
+        "?g_memoryManagerState@@3IA",
+        "?g_memoryManager@@3VMemoryManager@@A",
+        "?SetUpOnce@MemoryManager@@QEAAXPEAI@Z",
+        "?Allocate@MemoryManager@@QEAAPEAX_KH_N@Z",
+        "??0ExtraDataList@@QEAA@XZ",
+        "?SetOutfitItemExtra@ExtraDataList@@QEAAXPEBVBGSOutfit@@@Z",
+        "?AddItem@InventoryChanges@@QEAAXPEAVTESBoundObject@@PEAVExtraDataList@@HPEAX@Z",
+        "??1InventoryEntryData@@QEAA@XZ",
+        "??3@YAXPEAX_K@Z",
+        "?SetLeveledItem@ExtraDataList@@QEAAXI@Z",
+        "?SetCount@ExtraDataList@@QEAAXG@Z",
+        "?g_main3230530@@3PEAVMain@@EA",
+        "?g_saveLoadGame3223e18@@3PEAVBGSSaveLoadGame@@EA",
+        "?ForceChange@TESForm@@QEAAXI@Z",
+        "??1AutoMemContext@@QEAA@XZ"
+      ]
+    }
+  ]
+}

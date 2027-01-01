@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/2545b8d4937ee47cef7d203c0275660e134764cb9ef4d8519beda5fc51effac4.json",
+  "versions": [
+    {
+      "sha256": "2545b8d4937ee47cef7d203c0275660e134764cb9ef4d8519beda5fc51effac4",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "?DispatchInputEvent@PlayerControls@@QEAAXPEAVInputEvent@@@Z",
+        "?g_memoryContext_tls_0x768@@3IA",
+        "??1AutoMemContext@@QEAA@XZ"
+      ]
+    }
+  ]
+}

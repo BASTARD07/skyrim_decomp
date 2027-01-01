@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/5b7b81c84085507059e0097958616e504c6bd2b3fb9a41fc6c9f1daf3920d004.json",
+  "versions": [
+    {
+      "sha256": "5b7b81c84085507059e0097958616e504c6bd2b3fb9a41fc6c9f1daf3920d004",
+      "base": null,
+      "added": [
+        "?ProcessEvent@BGSImpactManager@@UEAA?AW4BSEventNotifyControl@@PEBUBGSCollisionSoundEvent@@PEAV?$BSTEventSource@UBGSCollisionSoundEvent@@@@@Z",
+        "?GetMaterialType@BGSMaterialType@@SAPEAV1@I@Z",
+        "?g_counterValue3275610@@3IA",
+        "?g_iCollisionSoundTimeDelta20b56f0@@3VSetting@@A",
+        "?PlayCollisionSound@@YA_NAEBVBGSMaterialType@@AEAV1@AEBUBGSCollisionSoundEvent@@@Z",
+        "?g_memoryManagerState@@3IA",
+        "?g_memoryManager@@3VMemoryManager@@A",
+        "?SetUpOnce@MemoryManager@@QEAAXPEAI@Z",
+        "?Allocate@MemoryManager@@QEAAPEAX_KH_N@Z"
+      ]
+    }
+  ]
+}

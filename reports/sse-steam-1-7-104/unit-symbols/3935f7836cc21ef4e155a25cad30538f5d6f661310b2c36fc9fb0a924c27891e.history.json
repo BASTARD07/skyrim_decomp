@@ -1,0 +1,48 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/3935f7836cc21ef4e155a25cad30538f5d6f661310b2c36fc9fb0a924c27891e.json",
+  "versions": [
+    {
+      "sha256": "3935f7836cc21ef4e155a25cad30538f5d6f661310b2c36fc9fb0a924c27891e",
+      "base": null,
+      "added": [
+        "__real@40a00000",
+        "__real@3f000000",
+        "__real@3f4ccccd",
+        "__real@3e800000",
+        "__CxxFrameHandler3",
+        "?Update@MovementPathManagerAgentAvoidBox@@QEAA?AW4AGENT_RESULT@1@AEBUMovementPathManagerUpdateData@@@Z",
+        "?g_bAvoidBoxTriggersFailure20d49f0@@3VSetting@@A",
+        "?g_messageInterfaceName3350a40@@3VBSFixedString@@B",
+        "??2MovementMessage@@SAPEAX_K@Z",
+        "??0MovementMessageActivateDoor@@QEAA@AEBV?$BSTSmartPointer@VBSPathingDoor@@UBSTSmartPointerIntrusiveRefCount@@@@@Z",
+        "?g_pathFollowingName3350950@@3VBSFixedString@@B",
+        "??_7IsTeleportDoorOnPath@@6B@",
+        "??1INodeVisitor@IMovementQueryPathFollowing@@UEAA@XZ",
+        "??0BSPathingLocation@@QEAA@XZ",
+        "?GetPathingCell@BSPathingLocation@@QEBAAEBV?$BSTSmartPointer@VBSPathingCell@@UBSTSmartPointerIntrusiveRefCount@@@@XZ",
+        "?DenormalizeAcceleration@IMovementState@@QEBAMM@Z",
+        "?Function_120ff20@@YAXMMAEAM0@Z",
+        "??4BSPathingLocation@@QEAAAEAV0@AEBV0@@Z",
+        "?g_zeroPoint331c458@@3UNiPoint3@@B",
+        "??0BSPathingLocation@@QEAA@AEBUNiPoint3@@AEBV0@@Z",
+        "??1BSPathingLocation@@QEAA@XZ",
+        "??_7SkipJumpNode@@6B@",
+        "?g_pathing31ec8d8@@3PEAVPathing@@EA",
+        "?Function11bcfb0@Pathing@@QEAA_NAEAVBSPathingLocation@@AEAM@Z",
+        "?Function11b6bf0@BSPathingLocation@@QEAAXAEBUNiPoint3@@@Z",
+        "?GetPolarAngle@NiPoint3@@QEBAMXZ",
+        "?g_avoidBoxManager3230010@@3PEAVMovementAvoidBoxManager@@EA",
+        "?AddOperation@MovementAvoidBoxManager@@QEAA_NIAEBVMovementAvoidBoxQuery@@AEAVMovementAvoidBoxResultSignal@@@Z",
+        "??1?$BSTSmartPointer@VBSPathingCell@@UBSTSmartPointerIntrusiveRefCount@@@@QEAA@XZ",
+        "??1SkipJumpNode@@UEAA@XZ",
+        "??1MovementAvoidBoxResult@@QEAA@XZ",
+        "??1?$BSTSmartPointer@VBSPathingDoor@@UBSTSmartPointerIntrusiveRefCount@@@@QEAA@XZ",
+        "??3@YAXPEAX_K@Z",
+        "??1?$BSTSmartPointer@VMovementMessageActivateDoor@@UBSTSmartPointerIntrusiveRefCount@@@@QEAA@XZ",
+        "??1?$BSTSmartPointer@VMovementMessage@@UBSTSmartPointerIntrusiveRefCount@@@@QEAA@XZ",
+        "??1IsTeleportDoorOnPath@@UEAA@XZ"
+      ]
+    }
+  ]
+}

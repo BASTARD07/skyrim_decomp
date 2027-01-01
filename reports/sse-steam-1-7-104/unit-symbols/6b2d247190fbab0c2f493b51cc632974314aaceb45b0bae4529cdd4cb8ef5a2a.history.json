@@ -1,0 +1,17 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/6b2d247190fbab0c2f493b51cc632974314aaceb45b0bae4529cdd4cb8ef5a2a.json",
+  "versions": [
+    {
+      "sha256": "6b2d247190fbab0c2f493b51cc632974314aaceb45b0bae4529cdd4cb8ef5a2a",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "?Function4cd090@NavMeshObstacleManager_4cd090@@QEAAXXZ",
+        "?GetNavmesh4d6320@ObstacleTaskData@@QEBA_NAEAV?$BSTSmartPointer@VBSNavmesh@@UBSTSmartPointerIntrusiveRefCount@@@@@Z",
+        "?CompactExtraEdgeInfo@BSNavmesh@@QEAAXXZ",
+        "??1?$BSTSmartPointer@VBSNavmesh@@UBSTSmartPointerIntrusiveRefCount@@@@QEAA@XZ"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/77a2f8f8e32da2fbc2403ae5dbbc8c8da6d85bc607d7da5588909d01754b2953.json",
+  "versions": [
+    {
+      "sha256": "77a2f8f8e32da2fbc2403ae5dbbc8c8da6d85bc607d7da5588909d01754b2953",
+      "base": null,
+      "added": [
+        "?Function7a4a70@MovementHandlerAgentPlayerControls@@QEAA_NXZ",
+        "?g_selectIdleName3350a30@@3VBSFixedString@@B",
+        "?g_fControllerBufferDepth20b80c0@@3VSetting@@A",
+        "?g_zeroPoint331c458@@3UNiPoint3@@B",
+        "?ComputeDirectionFromEulerAngles@MovementUtils@@YAXAEBUNiPoint3@@AEAU2@@Z",
+        "?Function1234f40@MovementSelectIdleUtils@@YA_NAEBUIMovementState@@AEAVIMovementSelectIdle@@AEBUNiPoint3@@222@Z"
+      ]
+    }
+  ]
+}

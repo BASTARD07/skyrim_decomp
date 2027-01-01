@@ -1,0 +1,43 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/2886aafe00eaebdad345135cf5b6206d4bc608ca04d08a635ca2cc2c0ddb6ed4.json",
+  "versions": [
+    {
+      "sha256": "2886aafe00eaebdad345135cf5b6206d4bc608ca04d08a635ca2cc2c0ddb6ed4",
+      "base": null,
+      "added": [
+        "__real@4008000000000000",
+        "__real@3ff0000000000000",
+        "__CxxFrameHandler3",
+        "__std_terminate",
+        "?Update@HUDNotifications@@UEAAXXZ",
+        "?g_functionName1976d90@@3QBDB",
+        "?Invoke@ObjectInterface@GFxValue@@QEAA_NPEAXPEAV2@PEBDPEBV2@_K_N@Z",
+        "?g_counterValue3275610@@3IA",
+        "?RemoveElements@ObjectInterface@GFxValue@@QEAA_NPEAXIH@Z",
+        "??_C@_00CNPNBAHC@@",
+        "?SetElement@ObjectInterface@GFxValue@@QEAA_NPEAXIAEBV2@@Z",
+        "?ObjectRelease@ObjectInterface@GFxValue@@QEAAXPEAV2@PEAX@Z",
+        "??1GFxValue@@QEAA@XZ",
+        "??0GFxValue@@QEAA@XZ",
+        "??_L@YAXPEAX_K1P6AX0@Z2@Z",
+        "?data@BSFixedString@@QEBAPEBDXZ",
+        "?g_setting20abf58@@3V?$SettingT@VGameSettingCollection@@@@A",
+        "?g_textFormat1976da8@@3QBDB",
+        "?FormatText118990@@YAHPEAD_KPEBDZZ",
+        "?g_player3230778@@3PEAVPlayerCharacter@@EA",
+        "?Function78dc60@PlayerSkills@@QEAAXPEAM0@Z",
+        "?GetLevel@PlayerCharacter@@QEBAGXZ",
+        "?g_functionName1976db8@@3QBDB",
+        "??_M@YAXPEAX_K1P6AX0@Z@Z",
+        "??1?$BSTArray@UObjective@@VBSTArrayHeapAllocator@@@@QEAA@XZ",
+        "??1BSFixedString@@QEAA@XZ",
+        "??1BSString@@QEAA@XZ",
+        "?MoveItems@BSTArrayBase@@QEAAXPEAXIIII@Z",
+        "?g_setting20aee80@@3V?$SettingT@VGameSettingCollection@@@@A",
+        "?g_setting20aee98@@3V?$SettingT@VGameSettingCollection@@@@A",
+        "?ShowNotification991a30@@YAXPEBD0_N@Z"
+      ]
+    }
+  ]
+}

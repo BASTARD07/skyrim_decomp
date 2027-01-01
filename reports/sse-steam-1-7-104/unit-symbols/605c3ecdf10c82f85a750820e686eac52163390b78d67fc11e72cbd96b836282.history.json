@@ -1,0 +1,31 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/605c3ecdf10c82f85a750820e686eac52163390b78d67fc11e72cbd96b836282.json",
+  "versions": [
+    {
+      "sha256": "605c3ecdf10c82f85a750820e686eac52163390b78d67fc11e72cbd96b836282",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "__std_terminate",
+        "?ReleaseData@ObjectTypeInfo@BSScript@@QEAAX_N@Z",
+        "?g_memoryContext_tls_0x768@@3IA",
+        "??1BSFixedString@@QEAA@XZ",
+        "?Cleanup@Variable@BSScript@@QEAAXXZ",
+        "??1PropertyTypeInfo@BSScript@@QEAA@XZ",
+        "?g_memoryManagerState@@3IA",
+        "?g_memoryManager@@3VMemoryManager@@A",
+        "?SetUpOnce@MemoryManager@@QEAAXPEAI@Z",
+        "?Allocate@MemoryManager@@QEAAPEAX_KH_N@Z",
+        "?Deallocate@MemoryManager@@QEAAXPEAX_N@Z",
+        "??3@YAXPEAX_K@Z",
+        "?QClassType@ClassTypeLeaf17eed0@@SAAEBVBSFixedString@@XZ",
+        "?Copy@BSFixedString@@QEAAXAEBV1@@Z",
+        "?QClassType@ClassTypeLeaf545380@@SAAEBVBSFixedString@@XZ",
+        "??4BSFixedString@@QEAAAEAV0@AEBV0@@Z",
+        "?TryRelease@?$BSTSmartPointer@VObjectTypeInfo@BSScript@@@@SAXPEAVObjectTypeInfo@BSScript@@@Z",
+        "??1AutoMemContext@@QEAA@XZ"
+      ]
+    }
+  ]
+}
