@@ -1,0 +1,25 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x1086720",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "about 6,000 wordings of the setters, first-lane helper, multiply, constructor and memory scope: the frame stays different",
+        "precise maths: the test of the scale differs"
+      ],
+      "still_differs": "The layout of the stack frame and the operand order of the first vertex scaling.",
+      "suspected_cause": "The original source probably has one more small temporary. Some wordings fix the scaling, none fixes the frame.",
+      "best_similarity": 85.5,
+      "similarity_basis": "aligned matching bytes over target size, from compare (unverified)",
+      "model": "claude-opus-5-6",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "draft",
+        "ref": "drafts/sse-steam-1-7-104/1086720.cpp"
+      }
+    }
+  ]
+}
