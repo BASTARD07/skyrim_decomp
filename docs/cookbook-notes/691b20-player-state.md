@@ -1,13 +1,13 @@
-# 0x691b20 PlayerCharacter::Function691b20
+# 0x691b20 Actor::UpdateTrespass
 
-<!-- tags: wall/register-schedule -->
+<!-- tags: wall/inlining -->
 
-- Function: 0x691b20 PlayerCharacter::Function691b20
+- Function: 0x691b20 Actor::UpdateTrespass
 - Label: GUESS(low)
-- Outcome: unsolved
-- Cause: register-allocation
-- Best score: 334/397 (aligned_matching_bytes)
-- Attempts: 5
+- Outcome: fixed
+- Cause: inlining
+- Best score: 397/397 (aligned_matching_bytes)
+- Attempts: 22
 
 ## What differed
 
@@ -19,4 +19,4 @@ Used a record kind accessor, a named new result, a proxy flag reader and a refer
 
 ## Spelling that fixed it
 
-Unsolved. The compiler keeps the cell live across record creation and dispatch.
+A condition moved into a small inline function. See 691b20-trespass-package.md.

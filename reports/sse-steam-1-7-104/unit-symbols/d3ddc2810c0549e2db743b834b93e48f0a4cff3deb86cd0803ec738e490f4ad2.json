@@ -1,0 +1,265 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "__CxxFrameHandler3": {
+      "rva": 22714324,
+      "size": null
+    },
+    "?UpdateTrespass@Actor@@QEAAXXZ": {
+      "rva": 6888224,
+      "size": 397
+    },
+    "?g_actor31df300@@3PEAVActor@@EA": {
+      "rva": 52294400,
+      "size": null
+    },
+    "?g_player3230778@@3V?$NiPointer@VPlayerCharacter@@@@A": {
+      "rva": 52627320,
+      "size": null
+    },
+    "?IsOffLimitsTo@TESObjectCELL@@QEAA_NPEAVActor@@@Z": {
+      "rva": 2865120,
+      "size": null
+    },
+    "?GetTrespassPackage@ExtraDataList@@QEAAPEAVTrespassPackage@@XZ": {
+      "rva": 1461584,
+      "size": null
+    },
+    "?g_memoryManagerState@@3IA": {
+      "rva": 57257112,
+      "size": null
+    },
+    "?g_memoryManager@@3VMemoryManager@@A": {
+      "rva": 57255952,
+      "size": null
+    },
+    "?SetUpOnce@MemoryManager@@QEAAXPEAI@Z": {
+      "rva": 13494288,
+      "size": null
+    },
+    "?Allocate@MemoryManager@@QEAAPEAX_KH_N@Z": {
+      "rva": 13492816,
+      "size": null
+    },
+    "?g_trespassState20a0778@@3IA": {
+      "rva": 34211704,
+      "size": null
+    },
+    "?GetOwner@TESObjectCELL@@QEAAPEAVTESForm@@XZ": {
+      "rva": 2876720,
+      "size": null
+    },
+    "??0TrespassPackage@@QEAA@PEAVActor@@PEAVTESForm@@I@Z": {
+      "rva": 8138336,
+      "size": null
+    },
+    "?SetTrespassPackage@ExtraDataList@@QEAAXPEAVTrespassPackage@@@Z": {
+      "rva": 1448752,
+      "size": null
+    },
+    "?GetLocation@TESObjectCELL@@QEBAPEAVBGSLocation@@XZ": {
+      "rva": 2863488,
+      "size": null
+    },
+    "??0TrespassStoryEvent683c70@@QEAA@PEAVTESObjectREFR@@PEAVActor@@PEAVBGSLocation@@_N@Z": {
+      "rva": 5442768,
+      "size": null
+    },
+    "?GetSingleton@BGSStoryEventManager@@SAPEAV1@XZ": {
+      "rva": 3595408,
+      "size": null
+    },
+    "?g_trespassEventIndex20b3ac8@@3IA": {
+      "rva": 34290376,
+      "size": null
+    },
+    "?AddEvent_Impl@BGSStoryEventManager@@QEAAIIPEBX@Z": {
+      "rva": 5454256,
+      "size": null
+    },
+    "?EndAlarm@ActorProcess@@QEAAX_N@Z": {
+      "rva": 7255280,
+      "size": null
+    },
+    "?Function7c2de0@PlayerCharacter@@QEAAPEAXXZ": {
+      "rva": 8138208,
+      "size": null
+    },
+    "?RemoveTrespassPackage@ExtraDataList@@QEAAXXZ": {
+      "rva": 1501792,
+      "size": null
+    },
+    "??3@YAXPEAX_K@Z": {
+      "rva": 22705212,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "__CxxFrameHandler3",
+        "rva": "0x15a97d4",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?UpdateTrespass@Actor@@QEAAXXZ",
+        "rva": "0x691b20",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_actor31df300@@3PEAVActor@@EA",
+        "rva": "0x31df300",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_player3230778@@3V?$NiPointer@VPlayerCharacter@@@@A",
+        "rva": "0x3230778",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?IsOffLimitsTo@TESObjectCELL@@QEAA_NPEAVActor@@@Z",
+        "rva": "0x2bb7e0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?GetTrespassPackage@ExtraDataList@@QEAAPEAVTrespassPackage@@XZ",
+        "rva": "0x164d50",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_memoryManagerState@@3IA",
+        "rva": "0x369ac98",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_memoryManager@@3VMemoryManager@@A",
+        "rva": "0x369a810",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?SetUpOnce@MemoryManager@@QEAAXPEAI@Z",
+        "rva": "0xcde810",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Allocate@MemoryManager@@QEAAPEAX_KH_N@Z",
+        "rva": "0xcde250",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_trespassState20a0778@@3IA",
+        "rva": "0x20a0778",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?GetOwner@TESObjectCELL@@QEAAPEAVTESForm@@XZ",
+        "rva": "0x2be530",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??0TrespassPackage@@QEAA@PEAVActor@@PEAVTESForm@@I@Z",
+        "rva": "0x7c2e60",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?SetTrespassPackage@ExtraDataList@@QEAAXPEAVTrespassPackage@@@Z",
+        "rva": "0x161b30",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?GetLocation@TESObjectCELL@@QEBAPEAVBGSLocation@@XZ",
+        "rva": "0x2bb180",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??0TrespassStoryEvent683c70@@QEAA@PEAVTESObjectREFR@@PEAVActor@@PEAVBGSLocation@@_N@Z",
+        "rva": "0x530cd0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?GetSingleton@BGSStoryEventManager@@SAPEAV1@XZ",
+        "rva": "0x36dc90",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_trespassEventIndex20b3ac8@@3IA",
+        "rva": "0x20b3ac8",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?AddEvent_Impl@BGSStoryEventManager@@QEAAIIPEBX@Z",
+        "rva": "0x5339b0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?EndAlarm@ActorProcess@@QEAAX_N@Z",
+        "rva": "0x6eb4f0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Function7c2de0@PlayerCharacter@@QEAAPEAXXZ",
+        "rva": "0x7c2de0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?RemoveTrespassPackage@ExtraDataList@@QEAAXXZ",
+        "rva": "0x16ea60",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??3@YAXPEAX_K@Z",
+        "rva": "0x15a743c",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

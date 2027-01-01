@@ -26,7 +26,7 @@
           "/Gy",
           "/showIncludes"
         ],
-        "object_sha256": "b3b4193b83a26619975b52de68e2889d756224b8ce01e8a3bde49db47d89da2e",
+        "object_sha256": "b7a396cc5d92de86456a2f16229adbfce6a5ce8c4e57752dd61bfefe6a054c2a",
         "opened_equals_closure": true,
         "repository_files_opened": [
           "reconstruction/bsaudio/BSSoundHandle_164a40.h",
@@ -66,7 +66,7 @@
     }
   },
   "ci_confirmation": {
-    "base_sha": "3a71275c436c900e4184f64a2a1c74d1f60f215a",
+    "base_sha": "c39e0385daba6f3af5e85c7edfa45074cada4cb7",
     "build_id": "sse-steam-1-7-104",
     "compiler_pins_sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf",
     "conclusion": "success",
@@ -77,7 +77,7 @@
       "machine": "homelab-podman",
       "os": "linux"
     },
-    "head_sha": "fbf7b4a343292e9f84ee6eaf1735cd8584b9fe16",
+    "head_sha": "fe7053f27c5f8facb73239cfde6033807d0047c2",
     "host_id": "github-windows-native",
     "job": "hash",
     "kind": "pr-check-hash",
@@ -90,10 +90,10 @@
     "recipe_sha256": "923a7ef7ea6d9792a66669014f059f40af29e111b065f2ae6b0a6835d7f4e838",
     "result": "hash-match",
     "run_attempt": 1,
-    "run_id": 53095778659,
+    "run_id": 53194786118,
     "rva": "0x623da0",
     "schema": 2,
-    "source_sha256": "c52cf12181c1651f00be73c9d89b7be3df28de4a0cc309e50caccb010e77ab15",
+    "source_sha256": "34a2b91e3072c57072fccca2f70776a8aec286f341fca08de294eb2109fdcf52",
     "status": "pass",
     "symbols": [
       "?GenerateSaveFileName@BGSSaveLoadManager@@QEAAXPEADW4SaveCategory@@@Z"
@@ -129,7 +129,7 @@
         "candidate": {
           "code_section_sha256": "6a1110f874a1dd7b0fd39f46c86211a9f8dea0454c437ca92d5427854d1d6a64",
           "code_sections": 3,
-          "object_sha256": "b3b4193b83a26619975b52de68e2889d756224b8ce01e8a3bde49db47d89da2e"
+          "object_sha256": "b7a396cc5d92de86456a2f16229adbfce6a5ce8c4e57752dd61bfefe6a054c2a"
         },
         "comparator": {
           "source_sha256": "6bf71d89b21ea1da2659302269501becec45984942f017f52a1b71d339d08e46",
@@ -221,7 +221,7 @@
         "result": "pass",
         "source": {
           "path": "reconstruction/skyrim_shared/saveload/BGSSaveLoadManager_623da0.cpp",
-          "source_revision": "c52cf12181c1651f00be73c9d89b7be3df28de4a0cc309e50caccb010e77ab15"
+          "source_revision": "34a2b91e3072c57072fccca2f70776a8aec286f341fca08de294eb2109fdcf52"
         },
         "symbol_map_sha256": "a19801f322d8220af9868030bd59c9ff1adaa4618be170f988cc0a6b72b500e3",
         "target": {
@@ -234,7 +234,7 @@
   ],
   "source": {
     "compiled": "reconstruction/skyrim_shared/saveload/BGSSaveLoadManager_623da0.cpp",
-    "digest": "c52cf12181c1651f00be73c9d89b7be3df28de4a0cc309e50caccb010e77ab15",
+    "digest": "34a2b91e3072c57072fccca2f70776a8aec286f341fca08de294eb2109fdcf52",
     "digest_method": "tu-sha256-v2",
     "translation_unit": [
       "reconstruction/bsaudio/BSSoundHandle_164a40.h",

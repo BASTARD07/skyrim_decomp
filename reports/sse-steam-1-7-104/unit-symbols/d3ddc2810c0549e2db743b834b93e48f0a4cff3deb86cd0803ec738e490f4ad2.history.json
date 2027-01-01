@@ -1,0 +1,35 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/d3ddc2810c0549e2db743b834b93e48f0a4cff3deb86cd0803ec738e490f4ad2.json",
+  "versions": [
+    {
+      "sha256": "d3ddc2810c0549e2db743b834b93e48f0a4cff3deb86cd0803ec738e490f4ad2",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "?UpdateTrespass@Actor@@QEAAXXZ",
+        "?g_actor31df300@@3PEAVActor@@EA",
+        "?g_player3230778@@3V?$NiPointer@VPlayerCharacter@@@@A",
+        "?IsOffLimitsTo@TESObjectCELL@@QEAA_NPEAVActor@@@Z",
+        "?GetTrespassPackage@ExtraDataList@@QEAAPEAVTrespassPackage@@XZ",
+        "?g_memoryManagerState@@3IA",
+        "?g_memoryManager@@3VMemoryManager@@A",
+        "?SetUpOnce@MemoryManager@@QEAAXPEAI@Z",
+        "?Allocate@MemoryManager@@QEAAPEAX_KH_N@Z",
+        "?g_trespassState20a0778@@3IA",
+        "?GetOwner@TESObjectCELL@@QEAAPEAVTESForm@@XZ",
+        "??0TrespassPackage@@QEAA@PEAVActor@@PEAVTESForm@@I@Z",
+        "?SetTrespassPackage@ExtraDataList@@QEAAXPEAVTrespassPackage@@@Z",
+        "?GetLocation@TESObjectCELL@@QEBAPEAVBGSLocation@@XZ",
+        "??0TrespassStoryEvent683c70@@QEAA@PEAVTESObjectREFR@@PEAVActor@@PEAVBGSLocation@@_N@Z",
+        "?GetSingleton@BGSStoryEventManager@@SAPEAV1@XZ",
+        "?g_trespassEventIndex20b3ac8@@3IA",
+        "?AddEvent_Impl@BGSStoryEventManager@@QEAAIIPEBX@Z",
+        "?EndAlarm@ActorProcess@@QEAAX_N@Z",
+        "?Function7c2de0@PlayerCharacter@@QEAAPEAXXZ",
+        "?RemoveTrespassPackage@ExtraDataList@@QEAAXXZ",
+        "??3@YAXPEAX_K@Z"
+      ]
+    }
+  ]
+}
