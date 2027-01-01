@@ -5,7 +5,7 @@
 // GameFunctions::SetVATSTarget: CRASHLOGGER_PDB(59818@2026.10.24); CrashLogger name without its old-build address suffix
 // SCRIPT_PARAMETER, ScriptData, ScriptLocals, TESObjectREFR: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the parameter types of SCRIPT_FUNCTION::Execute_t (RE/S/SCRIPT_FUNCTION.h)
 // a_paramInfo, a_scriptData, a_thisObj, a_containingObj, a_scriptObj, a_locals, a_opcodeOffsetPtr: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the parameter names of Script::ParseParameters there
-// Script, Script::ParseParameters: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) OBSERVED; called as in the merged unit bsscript/Script_351170.h, with the script-data pointer CommonLibSSE-NG declares
+// Script, Script::ParseParameters: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) OBSERVED; the script-data pointer follows CommonLibSSE-NG
 // TESObjectREFR, TESBoundObject, BGSDestructibleObjectForm, DestructibleObjectData: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); only the members the compared code uses are declared
 // TESObjectREFR::formFlags, TESObjectREFR::objectReference, TESBoundObject::GetDestructibleForm: CRASHLOGGER_PDB(59818@2026.10.24); named as in the merged unit skyrim_shared/refs/TESObjectREFR_2e8f10.h, formFlags at 0x10 and objectReference at 0x40
 // BGSDestructibleObjectForm::data, DestructibleObjectData::flags, DestructibleObjectData::Flag::kVatsTargetable: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); data at 0x8, flags at 0x5 with the VATS-targetable bit 0 (RE/B/BGSDestructibleObjectForm.h)
@@ -21,12 +21,10 @@
 // TESObjectREFR::refCount: GUESS(low); the count of the base BSHandleRefObject in CommonLibSSE-NG
 #pragma once
 
+#include "GameFunctions_36abf0.h"
+
 #include <cstddef>
 #include <cstdint>
-
-struct SCRIPT_PARAMETER;
-class ScriptData;
-class ScriptLocals;
 
 // A flag-word bit test by bit index, taking the word by value.
 inline bool TestBit(std::uint32_t a_flags, std::uint32_t a_bit)
@@ -84,19 +82,3 @@ public:
 };
 static_assert(offsetof(TESObjectREFR, formFlags) == 0x10, "TESObjectREFR::formFlags offset");
 static_assert(offsetof(TESObjectREFR, objectReference) == 0x40, "TESObjectREFR::objectReference offset");
-
-class Script
-{
-public:
-    static bool ParseParameters(const SCRIPT_PARAMETER* a_paramInfo, ScriptData* a_scriptData, std::uint32_t& a_opcodeOffsetPtr,
-                                TESObjectREFR* a_thisObj, TESObjectREFR* a_containingObj, Script* a_scriptObj,
-                                ScriptLocals* a_locals, ...);  // compared callee: 0x344ca0
-};
-
-class GameFunctions
-{
-public:
-    static bool SetVATSTarget(const SCRIPT_PARAMETER* a_paramInfo, ScriptData* a_scriptData, TESObjectREFR* a_thisObj,
-                              TESObjectREFR* a_containingObj, Script* a_scriptObj, ScriptLocals* a_locals, double&,
-                              std::uint32_t& a_opcodeOffsetPtr);
-};

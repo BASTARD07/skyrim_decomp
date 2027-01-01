@@ -13,7 +13,7 @@
       "_CL_"
     ],
     "hosts": {
-      "mac-wine": {
+      "homelab-wine": {
         "command_flags": [
           "/nologo",
           "/c",
@@ -26,7 +26,7 @@
           "/Gy",
           "/showIncludes"
         ],
-        "object_sha256": "cfe0d747c2bded4a3a49885ab07a9efd8336b2f01c4b201fa42b8f0cfd865798",
+        "object_sha256": "37b4063d9717c54e4a9f36c56e05437d23412485e182487c3620f229defcf175",
         "opened_equals_closure": true,
         "repository_files_opened": [
           "reconstruction/bscore/BSStringT_10d660.h",
@@ -34,24 +34,25 @@
           "reconstruction/bscore/MemoryManager.h",
           "reconstruction/bsscript/Actor_a00040.h",
           "reconstruction/bsscript/GameFunctions_35c2d0.cpp",
-          "reconstruction/bsscript/GameFunctions_35c2d0.h"
+          "reconstruction/bsscript/GameFunctions_35c2d0.h",
+          "reconstruction/bsscript/GameFunctions_36abf0.h"
         ]
       }
     }
   },
   "ci_confirmation": {
-    "base_sha": "22f7775305e9a4e133000b62a6d6a808c3669f44",
+    "base_sha": "027d246a484326cefb74845ec1a421ae6388f0a7",
     "build_id": "sse-steam-1-7-104",
     "compiler_pins_sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf",
     "conclusion": "success",
     "event": "pull_request",
     "first_host": {
-      "host_id": "mac-wine",
+      "host_id": "homelab-wine",
       "loader": "wine",
-      "machine": "maintainer-mac",
-      "os": "macos"
+      "machine": "homelab-podman",
+      "os": "linux"
     },
-    "head_sha": "cd35c83045ecbe0320b2e001727e6a31494cccea",
+    "head_sha": "f2f8f5fd4d3d3d59ac4fac5e90ed6780c603b50c",
     "host_id": "github-windows-native",
     "job": "hash",
     "kind": "pr-check-hash",
@@ -64,10 +65,10 @@
     "recipe_sha256": "923a7ef7ea6d9792a66669014f059f40af29e111b065f2ae6b0a6835d7f4e838",
     "result": "hash-match",
     "run_attempt": 1,
-    "run_id": 52979580090,
+    "run_id": 53046805953,
     "rva": "0x35c2d0",
     "schema": 2,
-    "source_sha256": "50ba5aacbd36b797859a761c23241fe9dc42aa943d11493c08bf28de9de70718",
+    "source_sha256": "fe26f72998dac5ccbf80571518144882c0e014e1d910ba06b67381bada97803c",
     "status": "pass",
     "symbols": [
       "?EquipItem@GameFunctions@@SA_NPEBUSCRIPT_PARAMETER@@PEAVScriptData@@PEAVTESObjectREFR@@2PEAVScript@@PEAVScriptLocals@@AEANAEAI@Z"
@@ -96,14 +97,14 @@
   "reproduction": "Compile with the pinned recipe and compare with tools/verifier/attempt on a registered first host; the second host is the pr-check.yml hash job of the recorded run, which compiles the same source and checks the published target hashes.",
   "runs": [
     {
-      "compared_on": "mac-wine",
-      "compiled_on": "mac-wine",
+      "compared_on": "homelab-wine",
+      "compiled_on": "homelab-wine",
       "report": {
         "acceptance": "not-evaluated",
         "candidate": {
           "code_section_sha256": "eaebd0cdfe34b2a10e0a93fc122581205cea96899633f89fead9fe87a0093b92",
           "code_sections": 2,
-          "object_sha256": "cfe0d747c2bded4a3a49885ab07a9efd8336b2f01c4b201fa42b8f0cfd865798"
+          "object_sha256": "37b4063d9717c54e4a9f36c56e05437d23412485e182487c3620f229defcf175"
         },
         "comparator": {
           "source_sha256": "6bf71d89b21ea1da2659302269501becec45984942f017f52a1b71d339d08e46",
@@ -190,7 +191,7 @@
         "result": "pass",
         "source": {
           "path": "reconstruction/bsscript/GameFunctions_35c2d0.cpp",
-          "source_revision": "50ba5aacbd36b797859a761c23241fe9dc42aa943d11493c08bf28de9de70718"
+          "source_revision": "fe26f72998dac5ccbf80571518144882c0e014e1d910ba06b67381bada97803c"
         },
         "symbol_map_sha256": "e3699091aa7ec80f37d0383b1f7df0b5924caca90aa1ccc63b833892a6ec1152",
         "target": {
@@ -203,7 +204,7 @@
   ],
   "source": {
     "compiled": "reconstruction/bsscript/GameFunctions_35c2d0.cpp",
-    "digest": "50ba5aacbd36b797859a761c23241fe9dc42aa943d11493c08bf28de9de70718",
+    "digest": "fe26f72998dac5ccbf80571518144882c0e014e1d910ba06b67381bada97803c",
     "digest_method": "tu-sha256-v2",
     "translation_unit": [
       "reconstruction/bscore/BSStringT_10d660.h",
@@ -211,7 +212,8 @@
       "reconstruction/bscore/MemoryManager.h",
       "reconstruction/bsscript/Actor_a00040.h",
       "reconstruction/bsscript/GameFunctions_35c2d0.cpp",
-      "reconstruction/bsscript/GameFunctions_35c2d0.h"
+      "reconstruction/bsscript/GameFunctions_35c2d0.h",
+      "reconstruction/bsscript/GameFunctions_36abf0.h"
     ]
   },
   "submitter": "fullclogdestroyer",

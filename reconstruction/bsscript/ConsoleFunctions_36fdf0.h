@@ -8,7 +8,7 @@
 // SCRIPT_PARAMETER, ScriptData, ScriptLocals, TESObjectREFR: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the parameter types of SCRIPT_FUNCTION::Execute_t (RE/S/SCRIPT_FUNCTION.h)
 // a_paramInfo, a_scriptData, a_thisObj, a_containingObj, a_scriptObj, a_locals, a_opcodeOffsetPtr: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the parameter names of Script::ParseParameters there
 // a_result: GUESS(low); named after the parameter of CommonLibSSE-NG's SCRIPT_FUNCTION::Execute_t
-// Script, Script::ParseParameters: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) OBSERVED; called as in the merged unit bsscript/Script_351170.h, with the script-data pointer CommonLibSSE-NG declares
+// Script, Script::ParseParameters: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) OBSERVED; the script-data pointer follows CommonLibSSE-NG
 // ConsoleLog, ConsoleLog::Function90f1b0: from skyrim/interface/ConsoleLog_90f1b0.h, labelled there
 // g_31dfb70: GUESS(low); the console log pointer, as named in the merged unit skyrim_shared/conditions/Script.h
 // Script_tls_0x600: GUESS(low); the per-thread flag that asks commands to report on the console, named by its offset as in the merged console units
@@ -19,17 +19,16 @@
 // ReportPickedRef, a_reference: GUESS(low)
 // TESForm: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); this class and the types declared with it are labelled in the included skyrim_shared/forms/TESForm.h
 // TESForm::formType, TESForm::formID, TESForm::GetFormEditorID, FormType, FormType::Reference, FormType::PlacedHazard: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through skyrim_shared/forms/TESForm.h
+// ConsoleFunctions::PickRefByID: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); body only
 #pragma once
+
+#include "ConsoleFunctions.h"
+#include "GameFunctions_36abf0.h"
 
 #include <cstdint>
 
 #include "skyrim/interface/ConsoleLog_90f1b0.h"
 #include "../skyrim_shared/forms/TESForm.h"
-
-struct SCRIPT_PARAMETER;
-class ScriptData;
-class ScriptLocals;
-class TESObjectREFR;
 
 // A reference handle.
 struct ObjectRefHandle
@@ -74,19 +73,3 @@ inline void ReportPickedRef(const TESObjectREFR* a_reference)
     }
     g_31dfb70->Function90f1b0(g_format1840d80, name, formID);
 }
-
-class Script
-{
-public:
-    static bool ParseParameters(const SCRIPT_PARAMETER* a_paramInfo, ScriptData* a_scriptData, std::uint32_t& a_opcodeOffsetPtr,
-                                TESObjectREFR* a_thisObj, TESObjectREFR* a_containingObj, Script* a_scriptObj,
-                                ScriptLocals* a_locals, ...);  // compared callee: 0x344ca0
-};
-
-class ConsoleFunctions
-{
-public:
-    static bool PickRefByID(const SCRIPT_PARAMETER* a_paramInfo, ScriptData* a_scriptData, TESObjectREFR* a_thisObj,
-                            TESObjectREFR* a_containingObj, Script* a_scriptObj, ScriptLocals* a_locals, double& a_result,
-                            std::uint32_t& a_opcodeOffsetPtr);  // compared: 0x36fdf0
-};

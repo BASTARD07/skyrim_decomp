@@ -10,6 +10,7 @@
 #pragma once
 
 #include "ConsoleFunctions.h"
+#include "GameFunctions.h"
 #include "../unmapped/support/FreeFunction_549640.h"
 
 class BGSAction : public TESForm

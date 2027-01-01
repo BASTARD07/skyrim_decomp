@@ -19,17 +19,15 @@
 // ImageSpaceTexture::unk0C: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // g_setting20d7d08, g_setting20d7cf0, g_setting20d7630, g_setting20d7cd8, g_setting20d7d80, g_setting20d7d98: GUESS(low); the values of the global boost and scale settings, named by their addresses
 // g_format1841850, g_format1841888, g_format18418c8, g_format18418e8, g_format1841918, g_format1841958, g_format1841988, g_format18419b0, g_format1841a00: GUESS(low); message formats, named by their addresses
+// ConsoleFunctions::PrintHDRParam: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); body only
 #pragma once
+
+#include "ConsoleFunctions.h"
 
 #include <cstddef>
 #include <cstdint>
 
 #include "skyrim/interface/ConsoleLog_90f1b0.h"
-
-struct SCRIPT_PARAMETER;
-class ScriptData;
-class ScriptLocals;
-class TESObjectREFR;
 
 // One set of image space values.
 struct ImageSpaceBaseData
@@ -144,13 +142,3 @@ extern const char  g_format1841958[];
 extern const char  g_format1841988[];
 extern const char  g_format18419b0[];
 extern const char  g_format1841a00[];
-
-class Script;
-
-class ConsoleFunctions
-{
-public:
-    static bool PrintHDRParam(const SCRIPT_PARAMETER* a_paramInfo, ScriptData* a_scriptData, TESObjectREFR* a_thisObj,
-                              TESObjectREFR* a_containingObj, Script* a_scriptObj, ScriptLocals* a_locals, double& a_result,
-                              std::uint32_t& a_opcodeOffsetPtr);  // compared: 0x3769c0
-};

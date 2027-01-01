@@ -1,8 +1,8 @@
-// Source exposure: mixed (community declarations; CrashLogger PDB names; the executable's RTTI; the pinned image listing).
-// Code origin: original reconstruction from the pinned image listing; names as labelled in the header
+// Source exposure: mixed (sibling f4_decomp and 2013 symbol names through skyrim/papyrus/DelayFunctor_a48340.h; community declarations; CrashLogger PDB names; the executable's RTTI; the pinned image listing).
+// Code origin: the native follows the pinned image listing; skyrim/papyrus/DelayFunctor_a48340.h credits the adapted pointer code; names as labelled in the header
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // 0xa34c40 papyrus::Faction::SendPlayerToJail
-// Adapted bodies: none
+// Adapted bodies: none in this file. The pointer code is in skyrim/papyrus/DelayFunctor_a48340.h, credited there.
 #include "Faction_a34c40.h"
 
 // Latent native: queues a functor that sends the player to the faction's jail after rendering, with the two options
