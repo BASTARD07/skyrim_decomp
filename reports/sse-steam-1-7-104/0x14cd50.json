@@ -1,0 +1,219 @@
+{
+  "build": {
+    "added_flags": [
+      "/showIncludes"
+    ],
+    "claim": "Build facts are self-reported by each compile host (tools/verifier/unit_build.py build record). tools/check.py verifies only that they are present and consistent with the runs and the translation unit.",
+    "cleared_environment": [
+      "CL",
+      "EXTERNAL_INCLUDE",
+      "INCLUDE",
+      "LIB",
+      "LIBPATH",
+      "_CL_"
+    ],
+    "hosts": {
+      "homelab-wine": {
+        "command_flags": [
+          "/nologo",
+          "/c",
+          "/O2",
+          "/MD",
+          "/GS-",
+          "/EHsc",
+          "/GR",
+          "/fp:precise",
+          "/Gy",
+          "/I",
+          "reconstruction",
+          "/showIncludes"
+        ],
+        "object_sha256": "daac259b604e0a5edf21c74e737952382c9f56d52307016c1f802897ef49823b",
+        "opened_equals_closure": true,
+        "repository_files_opened": [
+          "reconstruction/bscore/BSReadWriteLock.h",
+          "reconstruction/bscore/BSSimpleList_2409f0.h",
+          "reconstruction/skyrim_shared/forms/BGSLoadFormBuffer_1e5770.h",
+          "reconstruction/skyrim_shared/forms/BGSSaveFormBuffer_1e5700.h",
+          "reconstruction/skyrim_shared/forms/BaseFormComponent.h",
+          "reconstruction/skyrim_shared/forms/ExtraDataList_1e1fd0.h",
+          "reconstruction/skyrim_shared/forms/MagicItem_1f3560.h",
+          "reconstruction/skyrim_shared/forms/TESDataHandler_1e6010.h",
+          "reconstruction/skyrim_shared/forms/TESForm.h",
+          "reconstruction/skyrim_shared/magic/EffectSetting.h",
+          "reconstruction/unmapped/support/Owner14cd50_14cd50.cpp",
+          "reconstruction/unmapped/support/Owner14cd50_14cd50.h"
+        ]
+      }
+    }
+  },
+  "ci_confirmation": {
+    "base_sha": "d424d72facf3e75bc3d4c88045ca648c909e2582",
+    "build_id": "sse-steam-1-7-104",
+    "compiler_pins_sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf",
+    "conclusion": "success",
+    "event": "pull_request",
+    "first_host": {
+      "host_id": "homelab-wine",
+      "loader": "wine",
+      "machine": "homelab-podman",
+      "os": "linux"
+    },
+    "head_sha": "cde55d1b97772e835591fd6ae0d79e30b62bba6e",
+    "host_id": "github-windows-native",
+    "job": "hash",
+    "kind": "pr-check-hash",
+    "layout_sha256": "b76802816d8c0cd7781fc2705396ee673544ab522f39583c683139b8810794e7",
+    "loader": "native",
+    "machine": "github-hosted-windows",
+    "map_status": "pass",
+    "normalized_sha256": "b6d27835fce389b95da556d1578c5a3522c2f2b9269185fedc78a85c0d292581",
+    "os": "windows",
+    "recipe_sha256": "1698d9007b615136ca0b49cc9429352698c68e3ff6b29a322f01b867d3d843d2",
+    "result": "hash-match",
+    "run_attempt": 1,
+    "run_id": 53107706625,
+    "rva": "0x14cd50",
+    "schema": 2,
+    "source_sha256": "e1b1560187f5f819bd53d7d33205ff8fd812c27ed453b179719d058a1efa1afe",
+    "status": "pass",
+    "symbols": [
+      "?Function14cd50@Owner14cd50@@SAPEAV?$BSSimpleList@PEAVEffectSetting@@@@AEBV2@_N@Z"
+    ],
+    "target": {
+      "extraction": "linked-reference-inference",
+      "layout_sha256": "b76802816d8c0cd7781fc2705396ee673544ab522f39583c683139b8810794e7",
+      "normalized_sha256": "b6d27835fce389b95da556d1578c5a3522c2f2b9269185fedc78a85c0d292581",
+      "rva": 1363280,
+      "size": 770
+    },
+    "toolset": "MATCH",
+    "unit": "reconstruction/unmapped/support/Owner14cd50_14cd50.cpp",
+    "workflow": ".github/workflows/pr-check.yml"
+  },
+  "drafter_model": "claude-sonnet-5-6 and claude-opus-5-6",
+  "function_id": "sse-steam-1-7-104-0x14cd50",
+  "match_record_schema": 2,
+  "notes": [
+    "Second host: the pr-check hash job (target-hash commitments, no game bytes in CI); the first host's comparator report is verbatim."
+  ],
+  "recipe": {
+    "path": "reconstruction/recipes/msvc-19.16.27054-o2-reconstruction.json",
+    "sha256": "1698d9007b615136ca0b49cc9429352698c68e3ff6b29a322f01b867d3d843d2"
+  },
+  "reproduction": "Compile with the pinned recipe and compare with tools/verifier/attempt on a registered first host; the second host is the pr-check.yml hash job of the recorded run, which compiles the same source and checks the published target hashes.",
+  "runs": [
+    {
+      "compared_on": "homelab-wine",
+      "compiled_on": "homelab-wine",
+      "report": {
+        "acceptance": "not-evaluated",
+        "candidate": {
+          "code_section_sha256": "d34bb603a99e7e747d747507b7d641b2a15a9f891515ae8b69a1f32332df30b8",
+          "code_sections": 1,
+          "object_sha256": "daac259b604e0a5edf21c74e737952382c9f56d52307016c1f802897ef49823b"
+        },
+        "comparator": {
+          "source_sha256": "6bf71d89b21ea1da2659302269501becec45984942f017f52a1b71d339d08e46",
+          "version": "0.6.1-runtime"
+        },
+        "contract_version": 2,
+        "coverage": {
+          "aliases_declared": [],
+          "code_bytes_by_reference": 124,
+          "code_bytes_exact": 646,
+          "code_bytes_total": 770,
+          "eh": {
+            "bytes": 24,
+            "handlers": {},
+            "int_fields": 0,
+            "ref_fields": 0,
+            "structures": {},
+            "type_names_compared": 0
+          },
+          "funclet_bytes_by_reference": 0,
+          "funclet_bytes_exact": 0,
+          "funclet_bytes_total": 0,
+          "funclet_end_evidence": {},
+          "funclet_ranges": [],
+          "funclet_sections": 0,
+          "relocations_by_type": {
+            "REL32": 26,
+            "REL32_1": 5
+          },
+          "self_rva_fields": 0,
+          "unwind": "covered",
+          "unwind_bytes_exact": 24,
+          "unwind_chained_entries": 0,
+          "unwind_entries": 1
+        },
+        "detail": "all contract v2 checks passed",
+        "function": {
+          "build_id": "sse-steam-1-7-104",
+          "rva": 1363280,
+          "size": 770,
+          "symbol": "?Function14cd50@Owner14cd50@@SAPEAV?$BSSimpleList@PEAVEffectSetting@@@@AEBV2@_N@Z"
+        },
+        "reason": "all-checks-passed",
+        "recipe": {
+          "compiler_binary_sha256": "5d118b3d66dd574616ea5be3b74d20793a4f37a0fa067cf09c52388a8c492e7e",
+          "compiler_version": "19.16.27054 for x64 (toolset dir 14.16.27023, VS 2017 15.9.85 manifest)",
+          "flags": [
+            "/nologo",
+            "/c",
+            "/O2",
+            "/MD",
+            "/GS-",
+            "/EHsc",
+            "/GR",
+            "/fp:precise",
+            "/Gy",
+            "/I",
+            "reconstruction"
+          ],
+          "recipe_sha256": "1698d9007b615136ca0b49cc9429352698c68e3ff6b29a322f01b867d3d843d2"
+        },
+        "report_schema": 1,
+        "result": "pass",
+        "source": {
+          "path": "reconstruction/unmapped/support/Owner14cd50_14cd50.cpp",
+          "source_revision": "e1b1560187f5f819bd53d7d33205ff8fd812c27ed453b179719d058a1efa1afe"
+        },
+        "symbol_map_sha256": "b3e17ec8772c72965ee6b42aa8ca228531353b4542fb40ba31e3f71aeb519514",
+        "target": {
+          "expected_image_sha256": "846efccf0c1374d71f892907f46549560f2fcb0a75cb87a3eed438baa0f1402f",
+          "image_sha256": "846efccf0c1374d71f892907f46549560f2fcb0a75cb87a3eed438baa0f1402f"
+        },
+        "task_id": "sse-steam-1-7-104-0x14cd50"
+      }
+    }
+  ],
+  "source": {
+    "compiled": "reconstruction/unmapped/support/Owner14cd50_14cd50.cpp",
+    "digest": "e1b1560187f5f819bd53d7d33205ff8fd812c27ed453b179719d058a1efa1afe",
+    "digest_method": "tu-sha256-v2",
+    "translation_unit": [
+      "reconstruction/bscore/BSReadWriteLock.h",
+      "reconstruction/bscore/BSSimpleList_2409f0.h",
+      "reconstruction/skyrim_shared/forms/BGSLoadFormBuffer_1e5770.h",
+      "reconstruction/skyrim_shared/forms/BGSSaveFormBuffer_1e5700.h",
+      "reconstruction/skyrim_shared/forms/BaseFormComponent.h",
+      "reconstruction/skyrim_shared/forms/ExtraDataList_1e1fd0.h",
+      "reconstruction/skyrim_shared/forms/MagicItem_1f3560.h",
+      "reconstruction/skyrim_shared/forms/TESDataHandler_1e6010.h",
+      "reconstruction/skyrim_shared/forms/TESForm.h",
+      "reconstruction/skyrim_shared/magic/EffectSetting.h",
+      "reconstruction/unmapped/support/Owner14cd50_14cd50.cpp",
+      "reconstruction/unmapped/support/Owner14cd50_14cd50.h"
+    ]
+  },
+  "submitter": "schmuck176",
+  "symbol_map": {
+    "path": "reports/sse-steam-1-7-104/unit-symbols/b3e17ec8772c72965ee6b42aa8ca228531353b4542fb40ba31e3f71aeb519514.json",
+    "sha256": "b3e17ec8772c72965ee6b42aa8ca228531353b4542fb40ba31e3f71aeb519514"
+  },
+  "toolchain_pin": {
+    "path": "tools/verifier/pinned.sha256",
+    "sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf"
+  }
+}

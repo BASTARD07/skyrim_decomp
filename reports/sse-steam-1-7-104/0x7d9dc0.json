@@ -28,12 +28,13 @@
           "reconstruction",
           "/showIncludes"
         ],
-        "object_sha256": "4ce694648b581d2b24a7bb1da47079367aa75a8ae6b51179e65d8bc92b392119",
+        "object_sha256": "770bc46f71bd72902bcb08d084dfd0cec42070b87a3af12159d7bac8d17ab4bb",
         "opened_equals_closure": true,
         "repository_files_opened": [
           "reconstruction/bscore/BSFixedString.h",
           "reconstruction/bscore/BSTArray.h",
           "reconstruction/bscore/BSTArray_ce0cb0.h",
+          "reconstruction/bscore/BSTSmartPointer_73cb60.h",
           "reconstruction/bscore/MemoryManager.h",
           "reconstruction/skyrim/ai/movement/MovementMessagePlayIdle_121a590.h",
           "reconstruction/unmapped/support/FreeFunction_7d9dc0.cpp",
@@ -45,7 +46,7 @@
     }
   },
   "ci_confirmation": {
-    "base_sha": "637012ad66b86d2c3888274b93046569f4b7fbf3",
+    "base_sha": "d424d72facf3e75bc3d4c88045ca648c909e2582",
     "build_id": "sse-steam-1-7-104",
     "compiler_pins_sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf",
     "conclusion": "success",
@@ -56,7 +57,7 @@
       "machine": "homelab-podman",
       "os": "linux"
     },
-    "head_sha": "b0cb2d65993432c91c398067ae1fe51254b00d97",
+    "head_sha": "cde55d1b97772e835591fd6ae0d79e30b62bba6e",
     "host_id": "github-windows-native",
     "job": "hash",
     "kind": "pr-check-hash",
@@ -69,10 +70,10 @@
     "recipe_sha256": "1698d9007b615136ca0b49cc9429352698c68e3ff6b29a322f01b867d3d843d2",
     "result": "hash-match",
     "run_attempt": 1,
-    "run_id": 53097808661,
+    "run_id": 53107706625,
     "rva": "0x7d9dc0",
     "schema": 2,
-    "source_sha256": "befdd7ffb9e70cf0280ae4ee4f6de52dd5e3c3134ad2a4ecd95eeb17dbcff19b",
+    "source_sha256": "d3264657f805056b0401feec33d2c9c30bb2a87bb72fce074cef0dd5e8011860",
     "status": "pass",
     "symbols": [
       "?RequestAnimation7d9dc0@@YAPEAXPEAUAnimationActor7d9dc0@@PEBHPEAUAnimationGraph7d9dc0@@IIPEAX3_N@Z"
@@ -108,7 +109,7 @@
         "candidate": {
           "code_section_sha256": "86157b3d0291e58bb74bfadbf889e30f25807aaf192362ccac1c0c79abe75ef6",
           "code_sections": 4,
-          "object_sha256": "4ce694648b581d2b24a7bb1da47079367aa75a8ae6b51179e65d8bc92b392119"
+          "object_sha256": "770bc46f71bd72902bcb08d084dfd0cec42070b87a3af12159d7bac8d17ab4bb"
         },
         "comparator": {
           "source_sha256": "6bf71d89b21ea1da2659302269501becec45984942f017f52a1b71d339d08e46",
@@ -207,7 +208,7 @@
         "result": "pass",
         "source": {
           "path": "reconstruction/unmapped/support/FreeFunction_7d9dc0.cpp",
-          "source_revision": "befdd7ffb9e70cf0280ae4ee4f6de52dd5e3c3134ad2a4ecd95eeb17dbcff19b"
+          "source_revision": "d3264657f805056b0401feec33d2c9c30bb2a87bb72fce074cef0dd5e8011860"
         },
         "symbol_map_sha256": "58191ec1cea96b307bd6570bc9ae8e796e17cb116bdc0c59a690a175f74d2d74",
         "target": {
@@ -220,12 +221,13 @@
   ],
   "source": {
     "compiled": "reconstruction/unmapped/support/FreeFunction_7d9dc0.cpp",
-    "digest": "befdd7ffb9e70cf0280ae4ee4f6de52dd5e3c3134ad2a4ecd95eeb17dbcff19b",
+    "digest": "d3264657f805056b0401feec33d2c9c30bb2a87bb72fce074cef0dd5e8011860",
     "digest_method": "tu-sha256-v2",
     "translation_unit": [
       "reconstruction/bscore/BSFixedString.h",
       "reconstruction/bscore/BSTArray.h",
       "reconstruction/bscore/BSTArray_ce0cb0.h",
+      "reconstruction/bscore/BSTSmartPointer_73cb60.h",
       "reconstruction/bscore/MemoryManager.h",
       "reconstruction/skyrim/ai/movement/MovementMessagePlayIdle_121a590.h",
       "reconstruction/unmapped/support/FreeFunction_7d9dc0.cpp",

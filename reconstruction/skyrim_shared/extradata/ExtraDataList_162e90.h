@@ -4,16 +4,19 @@
 // ExtraDataList::GetExtraTextDisplayData, ExtraTextDisplayData: CRASHLOGGER_PDB(59818@2026.10.24)
 // ExtraDataList::GetByType: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the merged unit leaves/ExtraDataListMore_01.h declares 0x17e840 under this name
 // ExtraDataType, ExtraDataType::kReferenceHandle, ExtraDataType::kTextDisplayData, ExtraReferenceHandle, ExtraReferenceHandle::containerRef, TESForm::formFlags, TESObjectREFR::extraList: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); types 0x1C and 0x99 there
-// BSExtraData, ExtraDataList, TESForm, TESObjectREFR, ObjectRefHandle: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); only the members the compared code uses are declared
+// BSExtraData: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) EXE_RTTI; through skyrim_shared/extradata/BSExtraData.h
+// ExtraDataList, TESForm, TESObjectREFR, ObjectRefHandle: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // TESForm::RecordFlags, TESForm::RecordFlags::RecordFlag, TESForm::RecordFlags::kDeleted: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// BSExtraData::unk00, ExtraReferenceHandle::unk14, ExtraDataList::unk00, TESForm::unk08, TESForm::unk14, TESObjectREFR::unk30, ObjectRefHandlePtr, g_invalidHandle219e55c: STANDIN GUESS(low); the merged unit bsscript/GlobalRefs3d8900_3d8900.h uses the same global name
+// ExtraReferenceHandle::unk14, ExtraDataList::unk00, TESForm::unk08, TESForm::unk14, TESObjectREFR::unk30, ObjectRefHandlePtr, g_invalidHandle219e55c: STANDIN GUESS(low); the merged unit bsscript/GlobalRefs3d8900_3d8900.h uses the same global name
 // BSPointerHandleManagerInterface, BSPointerHandleSmartPointer, NiPointer, BSPointerHandle, BSHandleRefObject: from skyrim_shared/refs/BSPointerHandleLookup.h, labelled there
+// BSExtraData, PresenceBitfield, data, presence: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the BaseExtraList fields in skyrim_shared/forms/ExtraDataList_1e1fd0.h
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
 
 #include "../refs/BSPointerHandleLookup.h"
+#include "BSExtraData.h"
 
 enum class ExtraDataType : std::uint32_t
 {
@@ -21,13 +24,10 @@ enum class ExtraDataType : std::uint32_t
     kTextDisplayData = 0x99
 };
 
-class BSExtraData
-{
-public:
-    std::uint8_t unk00[0x10];  // 00
-};
-
 class ExtraTextDisplayData;
+
+class BSExtraData;
+struct PresenceBitfield;
 
 class ExtraDataList
 {
@@ -35,7 +35,9 @@ public:
     BSExtraData* GetByType(ExtraDataType a_type) const;  // compared callee: 0x17e840
     ExtraTextDisplayData* GetExtraTextDisplayData() const;
 
-    std::uint8_t unk00[0x18];  // 00
+    std::uint8_t      unk00[8];  // 00
+    BSExtraData*      data;      // 08
+    PresenceBitfield* presence;  // 10
 };
 
 class TESForm

@@ -2,14 +2,17 @@
 // Code origin: original reconstruction from the pinned image listing; names as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // papyrus::ObjectReference::InterruptCast, Actor::InterruptCast_140631C80: CRASHLOGGER_PDB(59818@2026.10.24); the merged units skyrim_shared/actors/Actor_6d6690.h and skyrim/controls/InterruptCastHandler_7ce0e0.h use the same name
-// MagicCaster, MagicCaster::InterruptCast, ExtraMagicCaster, BSExtraData, ExtraDataList, TESObjectREFR::extraList, TESForm::formType, FormType, FormType::ActorCharacter, ExtraDataType, ExtraDataType::kMagicCaster, a_refund, a_type: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); ExtraMagicCaster puts its MagicCaster base at 0x10 there
+// BSExtraData: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) EXE_RTTI; through skyrim_shared/extradata/BSExtraData.h
+// MagicCaster, MagicCaster::InterruptCast, ExtraMagicCaster, ExtraDataList, TESObjectREFR::extraList, TESForm::formType, FormType, FormType::ActorCharacter, ExtraDataType, ExtraDataType::kMagicCaster, a_refund, a_type: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the MagicCaster base of ExtraMagicCaster starts at 0x10
 // TESForm, TESObjectREFR, Actor: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); only the members the compared code uses are declared
 // VM: GUESS(low) STANDIN; the script machine, under the short name other papyrus units here use
-// ExtraDataList::Function17e840, BSExtraData::unk08, MagicCaster::unk00, TESForm::unk08, TESForm::unk1B, TESObjectREFR::unk20, a_vm, a_stackId, a_self: GUESS(low); the merged units bsscript/Actor_686570.h and bsscript/TESObjectREFR_300390.h name the call at 0x17e840 Function17e840
+// ExtraDataList::Function17e840, TESForm::unk08, TESForm::unk1B, TESObjectREFR::unk20, a_vm, a_stackId, a_self: GUESS(low); the merged units bsscript/Actor_686570.h and bsscript/TESObjectREFR_300390.h name the call at 0x17e840 Function17e840
+// MagicCaster::~MagicCaster: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); as in skyrim/magic/MagicCaster_5cd1b0.h
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
+#include "../../skyrim_shared/extradata/BSExtraData.h"
 
 class VM;
 
@@ -23,13 +26,6 @@ enum class ExtraDataType : std::uint32_t
     kMagicCaster = 0x31
 };
 
-class BSExtraData
-{
-public:
-    virtual ~BSExtraData();  // 00
-
-    std::uint8_t unk08[0x08];  // 08
-};
 static_assert(sizeof(BSExtraData) == 0x10, "BSExtraData size");
 
 class MagicCaster
@@ -37,7 +33,7 @@ class MagicCaster
 public:
     void InterruptCast(bool a_refund);  // compared callee: 0x5caae0
 
-    std::uint8_t unk00[0x08];  // 00
+    virtual ~MagicCaster();  // 00
 };
 
 class ExtraMagicCaster : public BSExtraData, public MagicCaster

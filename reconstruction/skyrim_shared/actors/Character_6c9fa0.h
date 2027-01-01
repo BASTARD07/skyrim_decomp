@@ -1,20 +1,15 @@
 // Source exposure: mixed (community headers; the pinned image listing).
 // Code origin: original, from the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// Character::Function6c9fa0, Character::Unk_70, Character::Unk_7F, FixedStrings1544f0, FixedStrings1544f0::GetSingleton, FixedStrings1544f0::unkB0, FixedStrings1544f0::unkD8, NiAVObject, NiAVObject::GetBoneFromName, NiAVObject::unkA0, NiPoint3, g_331c458, AIProcess, AIProcess::Function721400, AIProcess::Function7214c0, unk00, unk08, unkB8: STANDIN GUESS(low)
+// NiPoint3: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through gamebryo/nimain/NiPoint3_2dfa60.h
+// Character::Function6c9fa0, Character::Unk_70, Character::Unk_7F, FixedStrings1544f0, FixedStrings1544f0::GetSingleton, FixedStrings1544f0::unkB0, FixedStrings1544f0::unkD8, NiAVObject, NiAVObject::GetBoneFromName, NiAVObject::unkA0, g_331c458, AIProcess, AIProcess::Function721400, AIProcess::Function7214c0, unk00, unk08, unkB8: STANDIN GUESS(low)
 // Character::currentProcess, Character: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
 #include "../../bscore/BSFixedString.h"
-
-struct NiPoint3
-{
-    float x;  // 00
-    float y;  // 04
-    float z;  // 08
-};
+#include "../../gamebryo/nimain/NiPoint3_2dfa60.h"
 
 extern NiPoint3 g_331c458;
 

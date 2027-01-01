@@ -1,0 +1,36 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/8c94ca26b8d3ed3e913f6963d9f9431b22ac5b3997dc607c99b947450a692a2a.json",
+  "versions": [
+    {
+      "sha256": "8c94ca26b8d3ed3e913f6963d9f9431b22ac5b3997dc607c99b947450a692a2a",
+      "base": null,
+      "added": [
+        "local-lr5rqne2-ygsogpjc-5qevfbao-yatszctg-zvw2auei-nothbf6n-npgq",
+        "local-cwpnffhr-yoy6lznp-ycgyct2w-4zbsejud-rzhng3lb-ihzqk6b2-uk3q",
+        "?NiRotKeyautoloaderresult@@3HA",
+        "?CreateFromStream@NiRotKey_f6f3f0@@KAPEAVNiAnimationKey@@AEAVNiStream@@I@Z",
+        "?createFunctions_331de00@NiAnimationKey_331de00@@0PAP6APEAVNiAnimationKey@@AEAVNiStream@@I@ZA",
+        "?Interpolate@NiRotKey_f6f3f0@@KAXMPEBX0PEAX@Z",
+        "?SaveToStream@NiRotKey_f6f3f0@@KAXAEAVNiStream@@PEAVNiAnimationKey@@I@Z",
+        "?interpFunctions_331e040@NiAnimationKey_331de00@@0PAP6AXMPEBX0PEAX@ZA",
+        "?saveFunctions_331e940@NiAnimationKey_331de00@@0PAP6AXAEAVNiStream@@PEAVNiAnimationKey@@I@ZA",
+        "?Equal@NiRotKey_f6f3f0@@KA_NPEBX0@Z",
+        "?Copy@NiRotKey_f6f3f0@@KAXPEAVNiAnimationKey@@PEBX@Z",
+        "?equalFunctions_331e3a0@NiAnimationKey_331de00@@0PAP6A_NPEBX0@ZA",
+        "?copyFunctions_331e4c0@NiAnimationKey_331de00@@0PAP6AXPEAVNiAnimationKey@@PEBX@ZA",
+        "?FillDerivedVals@NiRotKey_f6f3f0@@KAXPEAVNiAnimationKey@@IE@Z",
+        "?CreateArray@NiRotKey_f6f3f0@@KAPEAVNiAnimationKey@@I@Z",
+        "?keySizes_331eb80@NiAnimationKey_331de00@@0PAEA",
+        "?arrayFunctions_331e5e0@NiAnimationKey_331de00@@0PAP6APEAVNiAnimationKey@@I@ZA",
+        "?DeleteArray@NiRotKey_f6f3f0@@KAXPEAVNiAnimationKey@@@Z",
+        "?deleteFunctions_331e700@NiAnimationKey_331de00@@0PAP6AXPEAVNiAnimationKey@@@ZA",
+        "?curvatureFunctions_331df20@NiAnimationKey_331de00@@0PAP6AMPEAVNiAnimationKey@@I@ZA",
+        "?interpD1Functions_331e160@NiAnimationKey_331de00@@0PAP6AXMPEBX0PEAX@ZA",
+        "?interpD2Functions_331e280@NiAnimationKey_331de00@@0PAP6AXMPEBX0PEAX@ZA",
+        "?insertFunctions_331e820@NiAnimationKey_331de00@@0PAP6A_NMPEAPEAVNiAnimationKey@@PEAI@ZA",
+        "?fillDerivedValsFunctions_331ea60@NiAnimationKey_331de00@@0PAP6AXPEAVNiAnimationKey@@IE@ZA"
+      ]
+    }
+  ]
+}

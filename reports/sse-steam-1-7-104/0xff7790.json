@@ -27,19 +27,20 @@
           "/Ireconstruction",
           "/showIncludes"
         ],
-        "object_sha256": "5bf214d7c776478299b0112b529caa9c27150758ec2fa1b805b801975c4eb4b6",
+        "object_sha256": "5f872e531c702393c3018563cde0c700a01405960f2ecd11638fc86cf380f682",
         "opened_equals_closure": true,
         "repository_files_opened": [
           "reconstruction/bscore/BSTArray.h",
           "reconstruction/gamebryo/nimain/BSCompoundFrustum_ff7790.cpp",
           "reconstruction/gamebryo/nimain/BSCompoundFrustum_ff7790.h",
+          "reconstruction/gamebryo/nimain/NiPoint3_2dfa60.h",
           "reconstruction/generated/crashlogger_pdb/types/BSCompoundFrustumOperatorType.h"
         ]
       }
     }
   },
   "ci_confirmation": {
-    "base_sha": "637012ad66b86d2c3888274b93046569f4b7fbf3",
+    "base_sha": "d424d72facf3e75bc3d4c88045ca648c909e2582",
     "build_id": "sse-steam-1-7-104",
     "compiler_pins_sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf",
     "conclusion": "success",
@@ -50,7 +51,7 @@
       "machine": "homelab-podman",
       "os": "linux"
     },
-    "head_sha": "b0cb2d65993432c91c398067ae1fe51254b00d97",
+    "head_sha": "cde55d1b97772e835591fd6ae0d79e30b62bba6e",
     "host_id": "github-windows-native",
     "job": "hash",
     "kind": "pr-check-hash",
@@ -63,10 +64,10 @@
     "recipe_sha256": "a6df3f3f1af44ec7ba9c6e181357718ee3fa4577d33abb58c3176ae33fd52d2c",
     "result": "hash-match",
     "run_attempt": 1,
-    "run_id": 53097808661,
+    "run_id": 53107706625,
     "rva": "0xff7790",
     "schema": 2,
-    "source_sha256": "df30832043b79b7f093b479f8f5c9fb38fb1ffaaed71074906aaa0ba47ba1b77",
+    "source_sha256": "efe1466a6f4b9b628e8b080972cfc03b84c030615f735b445a0b711beb496f4f",
     "status": "pass",
     "symbols": [
       "?Process@BSCompoundFrustum@@QEAA_NAEBVNiAVObject@@@Z"
@@ -109,7 +110,7 @@
         "candidate": {
           "code_section_sha256": "af607319342dbf6c175a36e0603c2c9917d2a22a87b676e63dfc5889524fcf05",
           "code_sections": 1,
-          "object_sha256": "5bf214d7c776478299b0112b529caa9c27150758ec2fa1b805b801975c4eb4b6"
+          "object_sha256": "5f872e531c702393c3018563cde0c700a01405960f2ecd11638fc86cf380f682"
         },
         "comparator": {
           "source_sha256": "6bf71d89b21ea1da2659302269501becec45984942f017f52a1b71d339d08e46",
@@ -173,7 +174,7 @@
         "result": "pass",
         "source": {
           "path": "reconstruction/gamebryo/nimain/BSCompoundFrustum_ff7790.cpp",
-          "source_revision": "df30832043b79b7f093b479f8f5c9fb38fb1ffaaed71074906aaa0ba47ba1b77"
+          "source_revision": "efe1466a6f4b9b628e8b080972cfc03b84c030615f735b445a0b711beb496f4f"
         },
         "symbol_map_sha256": "fb878dc43fca8f02e6c240060d086070b88e546cc9308287c1bfe8f988f0f0f3",
         "target": {
@@ -186,12 +187,13 @@
   ],
   "source": {
     "compiled": "reconstruction/gamebryo/nimain/BSCompoundFrustum_ff7790.cpp",
-    "digest": "df30832043b79b7f093b479f8f5c9fb38fb1ffaaed71074906aaa0ba47ba1b77",
+    "digest": "efe1466a6f4b9b628e8b080972cfc03b84c030615f735b445a0b711beb496f4f",
     "digest_method": "tu-sha256-v2",
     "translation_unit": [
       "reconstruction/bscore/BSTArray.h",
       "reconstruction/gamebryo/nimain/BSCompoundFrustum_ff7790.cpp",
       "reconstruction/gamebryo/nimain/BSCompoundFrustum_ff7790.h",
+      "reconstruction/gamebryo/nimain/NiPoint3_2dfa60.h",
       "reconstruction/generated/crashlogger_pdb/types/BSCompoundFrustumOperatorType.h"
     ]
   },

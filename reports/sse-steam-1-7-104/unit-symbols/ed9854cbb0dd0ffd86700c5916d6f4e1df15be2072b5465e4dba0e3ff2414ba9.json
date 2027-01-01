@@ -1,0 +1,45 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "?Function2cb6e0@TESObjectCELL@@QEBA?AVNiPoint3@@XZ": {
+      "rva": 2930400,
+      "size": 65
+    },
+    "?Function174210@ExtraDataList@@QEBAXAEAVNiPoint3@@@Z": {
+      "rva": 1524240,
+      "size": null
+    },
+    "?g_pointOrigin331c458@@3VNiPoint3@@B": {
+      "rva": 53593176,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "?Function2cb6e0@TESObjectCELL@@QEBA?AVNiPoint3@@XZ",
+        "rva": "0x2cb6e0",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Function174210@ExtraDataList@@QEBAXAEAVNiPoint3@@@Z",
+        "rva": "0x174210",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_pointOrigin331c458@@3VNiPoint3@@B",
+        "rva": "0x331c458",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

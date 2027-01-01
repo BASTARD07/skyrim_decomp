@@ -1,13 +1,14 @@
 // Source exposure: mixed (pinned image listing, sibling hint, community declarations).
 // Code origin: existing sibling-adapted methods plus original reconstruction of Function5564e0.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
+// BSTEventSink: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through bscore/BSTEventSink.h
 // SimpleAnimationGraphManagerHolder, IAnimationGraphManagerHolder, BSAnimationGraphManager, BSTSmartPointer, animationGraphManager, loadingTask: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // refCount, Function5564e0, unknown10, state2C8: GUESS(low)
 #pragma once
 #include <cstdint>
 #include <intrin.h>
+#include "../../bscore/BSTEventSink.h"
 struct BSAnimationGraphEvent;
-template<class T> class BSTEventSink { public: virtual ~BSTEventSink(); };
 struct BSIntrusiveRefCounted { volatile long refCount; };
 class BSAnimationGraphManager : public BSTEventSink<BSAnimationGraphEvent>, public BSIntrusiveRefCounted {
 public:

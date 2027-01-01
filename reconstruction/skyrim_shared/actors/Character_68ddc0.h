@@ -1,7 +1,8 @@
 // Source exposure: mixed (the pinned image listing; community declarations; names in merged units of this repository; CrashLogger PDB names; the Fallout 4 sibling decompilation only as a resemblance the origin check reports, not opened).
 // Code origin: original reconstruction from the pinned image listing; isolated partial type declarations; names as labelled below.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// Character, Actor, TESObjectREFR, TESForm, TESTopic, TESTopicInfo, DialogueItem, DialogueResponse, BGSSoundDescriptorForm, BGSSoundOutput, BSISoundOutputModel, AIProcess, SubtitleManager, NiAVObject, NiPoint3, ObjectRefHandle: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views, only what this function uses is declared
+// NiPoint3: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through gamebryo/nimain/NiPoint3_2dfa60.h
+// Character, Actor, TESObjectREFR, TESForm, TESTopic, TESTopicInfo, DialogueItem, DialogueResponse, BGSSoundDescriptorForm, BGSSoundOutput, BSISoundOutputModel, AIProcess, SubtitleManager, NiAVObject, ObjectRefHandle: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views, only what this function uses is declared
 // TESForm::formID, TESObjectREFR::PauseCurrentDialogue, TESObjectREFR::Get3D1, TESObjectREFR::Get3D2, TESObjectREFR::CreateRefHandle, Actor::boolBits, Actor::currentProcess, Actor::voiceTimer, DialogueItem::responses, DialogueResponse::text, DialogueResponse::voice, DialogueResponse::voiceSound, TESTopicInfo::parentTopic, TESTopicInfo::data, BGSSoundOutput::data, BGSSoundOutput::Data, BSAudioManager, BSAudioManager::GetSingleton, BSAudioManager::BuildSoundDataFromFile, BSSoundHandle, BSSoundHandle::soundID, BSSoundHandle::assumeSuccess, BSSoundHandle::state, BSResource, BSResource::ID, BGSDefaultObjectManager: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // kSoundFileDone, kVoiceFileDone, kDoNotPadVoice, kAttenuatesWithDistance: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); bit numbers checked against the listing
 // TESTopicInfo::kForceSubtitle, TESTopicInfo::kCustomSoundOutput: GUESS(low); the community spells these bits of the line's data flags so, in another type
@@ -24,6 +25,7 @@
 
 #include "../../bscore/BSFixedString.h"
 #include "../../bsmain/Setting_24ebc0.h"
+#include "../../gamebryo/nimain/NiPoint3_2dfa60.h"
 
 // The empty text.
 extern const char kEmptyString[];
@@ -33,12 +35,6 @@ class TESObjectREFR;
 class TESQuest;
 class TESTopic;
 
-struct NiPoint3
-{
-    float x;  // 0
-    float y;  // 4
-    float z;  // 8
-};
 static_assert(sizeof(NiPoint3) == 0x0C, "a point is three floats");
 
 // The handle of a reference; returned by value through the caller's slot.

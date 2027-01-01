@@ -1,9 +1,11 @@
 // Source exposure: mixed (community declarations; CrashLogger PDB names; the 2013 map's names; the pinned image listing; NG, FNV sibling and F3 sibling bodies named by the origin check only, not opened).
-// Code origin: original reconstruction from the pinned image listing; names as labelled below
+// Code origin: local code reconstructed from the pinned image listing; names as labelled below. Setting::GetFloat is defined in bsmain/Setting_116fda0.h.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // AIProcess, AIProcess::KnockExplosion, AIProcess::ClearMuzzleFlashes, AIProcess::middleLow, AIProcess::middleHigh, AIProcess::high, MiddleLowProcessData, MiddleHighProcessData, MiddleHighProcessData::penetrationDetectUtil, HighProcessData: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// TaskQueueInterface, TaskQueueInterface::GetSingleton, TaskQueueInterface::ShouldUseTaskQueue, FixedStrings, FixedStrings::GetSingleton, FixedStrings::iGetUpType, Setting, Setting::GetFloat, Setting::data, Actor::StopInteractingQuick, Actor::currentProcess, Actor::race, TESObjectREFR::Get3D2, TESObjectREFR::parentCell, TESObjectCELL::GetbhkWorld: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// TESObjectREFR, Actor, PlayerCharacter, TESRace, MagicTarget, ActorValueOwner, BSHandleRefObject, IAnimationGraphManagerHolder, IAnimationGraphManagerHolder::SetGraphVariableInt: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// BSHandleRefObject: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through skyrim_shared/refs/BSHandleRefObject.h
+// Setting: EXE_RTTI COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through bsmain/Setting_116fda0.h
+// TaskQueueInterface, TaskQueueInterface::GetSingleton, TaskQueueInterface::ShouldUseTaskQueue, FixedStrings, FixedStrings::GetSingleton, FixedStrings::iGetUpType, Setting::GetFloat, Setting::data, Actor::StopInteractingQuick, Actor::currentProcess, Actor::race, TESObjectREFR::Get3D2, TESObjectREFR::parentCell, TESObjectCELL::GetbhkWorld: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// TESObjectREFR, Actor, PlayerCharacter, TESRace, MagicTarget, ActorValueOwner, IAnimationGraphManagerHolder, IAnimationGraphManagerHolder::SetGraphVariableInt: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // ActorState, ActorState::actorState1, ActorState::actorState2, ActorState1, ActorState1::sitSleepState, ActorState1::flyState, ActorState1::lifeState, ActorState1::knockState, ActorState1::meleeAttackState, SIT_SLEEP_STATE::kNormal, KNOCK_STATE_ENUM::kExplodeLeadIn: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // NiPoint3, NiAVObject, NiAVObject::SetCollisionLayer, NiUpdateData, NiUpdateData::time, NiUpdateData::flags, COL_LAYER::kDeadBip, MotionType::kDynamic, hkVector4, bhkWorld, bhkCharacterController, bhkCharacterController::GetPositionImpl: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // AIProcess::KnockExplosion, Actor::GetCollisionFilterInfo, NiAVObject::SetMotionType, NiAVObject::UpdateObjectUpwards, TESHavokUtilities::AddExplosionImpulse: CRASHLOGGER_PDB(59818@2026.10.24)
@@ -45,6 +47,8 @@
 #include <intrin.h>
 #include "../../skyrim_shared/forms/TESForm.h"
 #include "../../bscore/BSFixedString.h"
+#include "../../bsmain/Setting_116fda0.h"
+#include "../../skyrim_shared/refs/BSHandleRefObject.h"
 
 class hkVector4;
 
@@ -199,33 +203,11 @@ public:
     BSFixedString iGetUpType;
 };
 
-class Setting
-{
-public:
-    std::uint8_t unk00[0x08];  // 00
-    float        data;         // 08
-
-    // The setting's value read as a float.
-    float GetFloat() const { return this->data; }
-};
-
 extern Setting g_setting20aae90;
 extern Setting g_setting20aaef0;
 extern Setting g_setting20aaf08;
 
 static_assert(sizeof(TESForm) == 0x20, "TESForm spans 0x20 bytes");
-
-class BSHandleRefObject
-{
-public:
-    virtual ~BSHandleRefObject();
-    virtual void DeleteThis();
-
-    // 08
-    std::uint32_t refCount;
-    // 0C
-    std::uint32_t unk0C;
-};
 
 class BSTEventSinkAnimationGraph
 {

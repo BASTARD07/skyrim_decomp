@@ -1,0 +1,242 @@
+{
+  "build": {
+    "added_flags": [
+      "/showIncludes"
+    ],
+    "claim": "Build facts are self-reported by each compile host (tools/verifier/unit_build.py build record). tools/check.py verifies only that they are present and consistent with the runs and the translation unit.",
+    "cleared_environment": [
+      "CL",
+      "EXTERNAL_INCLUDE",
+      "INCLUDE",
+      "LIB",
+      "LIBPATH",
+      "_CL_"
+    ],
+    "hosts": {
+      "homelab-wine": {
+        "command_flags": [
+          "/nologo",
+          "/c",
+          "/O2",
+          "/MD",
+          "/GS-",
+          "/EHsc",
+          "/GR",
+          "/fp:precise",
+          "/Gy",
+          "/showIncludes"
+        ],
+        "object_sha256": "ddfba4c7bd2322d963b2227e3067ad5d06010e2b865e6bdf7dbcddfe8da24812",
+        "opened_equals_closure": true,
+        "repository_files_opened": [
+          "reconstruction/bscore/MemoryManager.h",
+          "reconstruction/declarations/BaseFormComponent.h",
+          "reconstruction/gamebryo/nimain/NiTransform_73c5c0.h",
+          "reconstruction/skyrim_shared/inventory/InventoryChanges_23c380.h",
+          "reconstruction/skyrim_shared/refs/OBJ_REFR_2e1810.h",
+          "reconstruction/unmapped/support/FreeFunction_23fa80.cpp",
+          "reconstruction/unmapped/support/FreeFunction_23fa80.h"
+        ]
+      }
+    }
+  },
+  "ci_confirmation": {
+    "base_sha": "d424d72facf3e75bc3d4c88045ca648c909e2582",
+    "build_id": "sse-steam-1-7-104",
+    "compiler_pins_sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf",
+    "conclusion": "success",
+    "event": "pull_request",
+    "first_host": {
+      "host_id": "homelab-wine",
+      "loader": "wine",
+      "machine": "homelab-podman",
+      "os": "linux"
+    },
+    "head_sha": "cde55d1b97772e835591fd6ae0d79e30b62bba6e",
+    "host_id": "github-windows-native",
+    "job": "hash",
+    "kind": "pr-check-hash",
+    "layout_sha256": "416d46f6fe38c9a6365e0fce26f9258818e427bdaf8988cb0bb5f587c7221d26",
+    "loader": "native",
+    "machine": "github-hosted-windows",
+    "map_status": "pass",
+    "normalized_sha256": "5f31f8d86823213e6ec3e93f90ba7f3c3dd0cd1cac3c55bd2bc47864effa66ed",
+    "os": "windows",
+    "recipe_sha256": "923a7ef7ea6d9792a66669014f059f40af29e111b065f2ae6b0a6835d7f4e838",
+    "result": "hash-match",
+    "run_attempt": 1,
+    "run_id": 53107706625,
+    "rva": "0x23fa80",
+    "schema": 2,
+    "source_sha256": "9d15fc691395eba243c8bcf0976d371221f9a53b619c3e8d8b0504b3fecfe736",
+    "status": "pass",
+    "symbols": [
+      "?Function23fa80@@YA?AW4ForEachResult23fa80@@AEBV?$BSTArray@PEAVTESForm@@VBSTArrayHeapAllocator@@@@AEBUOutfitItemVisitor23fa80@@@Z"
+    ],
+    "target": {
+      "extraction": "linked-reference-inference",
+      "layout_sha256": "416d46f6fe38c9a6365e0fce26f9258818e427bdaf8988cb0bb5f587c7221d26",
+      "normalized_sha256": "5f31f8d86823213e6ec3e93f90ba7f3c3dd0cd1cac3c55bd2bc47864effa66ed",
+      "rva": 2357888,
+      "size": 521
+    },
+    "toolset": "MATCH",
+    "unit": "reconstruction/unmapped/support/FreeFunction_23fa80.cpp",
+    "workflow": ".github/workflows/pr-check.yml"
+  },
+  "drafter_model": "claude-opus-5-6, claude-sonnet-5-6 and claude-haiku-5-5",
+  "function_id": "sse-steam-1-7-104-0x23fa80",
+  "match_record_schema": 2,
+  "notes": [
+    "Second host: the pr-check hash job (target-hash commitments, no game bytes in CI); the first host's comparator report is verbatim."
+  ],
+  "recipe": {
+    "path": "reconstruction/recipes/msvc-19.16.27054-o2.json",
+    "sha256": "923a7ef7ea6d9792a66669014f059f40af29e111b065f2ae6b0a6835d7f4e838"
+  },
+  "reproduction": "Compile with the pinned recipe and compare with tools/verifier/attempt on a registered first host; the second host is the pr-check.yml hash job of the recorded run, which compiles the same source and checks the published target hashes.",
+  "runs": [
+    {
+      "compared_on": "homelab-wine",
+      "compiled_on": "homelab-wine",
+      "report": {
+        "acceptance": "not-evaluated",
+        "candidate": {
+          "code_section_sha256": "00b6055ae58541ad9dee054ec58cc3422b1a19c6d998d93c71abdfcc6750b5de",
+          "code_sections": 5,
+          "object_sha256": "ddfba4c7bd2322d963b2227e3067ad5d06010e2b865e6bdf7dbcddfe8da24812"
+        },
+        "comparator": {
+          "source_sha256": "6bf71d89b21ea1da2659302269501becec45984942f017f52a1b71d339d08e46",
+          "version": "0.6.1-runtime"
+        },
+        "contract_version": 2,
+        "coverage": {
+          "aliases_declared": [],
+          "code_bytes_by_reference": 92,
+          "code_bytes_exact": 429,
+          "code_bytes_total": 521,
+          "eh": {
+            "bytes": 180,
+            "handlers": {
+              "__CxxFrameHandler3": 1
+            },
+            "int_fields": 18,
+            "ref_fields": 18,
+            "structures": {
+              "funcinfo": 1,
+              "ip_to_state": 7,
+              "unwind_map_entry": 5
+            },
+            "type_names_compared": 0
+          },
+          "funclet_bytes_by_reference": 16,
+          "funclet_bytes_exact": 56,
+          "funclet_bytes_total": 72,
+          "funclet_end_evidence": {
+            "compared-code": 1,
+            "int3-padding": 2,
+            "pdata-end": 1
+          },
+          "funclet_ranges": [
+            [
+              23306816,
+              16
+            ],
+            [
+              23306832,
+              12
+            ],
+            [
+              23306768,
+              12
+            ],
+            [
+              23306784,
+              32
+            ]
+          ],
+          "funclet_sections": 4,
+          "relocations_by_type": {
+            "REL32": 26,
+            "REL32_1": 1
+          },
+          "runtime_actions": [
+            {
+              "iat_rva": 24939104,
+              "import": "__std_terminate",
+              "module": "vcruntime140.dll",
+              "rva": 22714318,
+              "size": 6,
+              "symbol": "__std_terminate"
+            }
+          ],
+          "self_rva_fields": 0,
+          "unwind": "covered",
+          "unwind_bytes_exact": 36,
+          "unwind_chained_entries": 0,
+          "unwind_entries": 2
+        },
+        "detail": "all contract v2 checks passed",
+        "function": {
+          "build_id": "sse-steam-1-7-104",
+          "rva": 2357888,
+          "size": 521,
+          "symbol": "?Function23fa80@@YA?AW4ForEachResult23fa80@@AEBV?$BSTArray@PEAVTESForm@@VBSTArrayHeapAllocator@@@@AEBUOutfitItemVisitor23fa80@@@Z"
+        },
+        "reason": "all-checks-passed",
+        "recipe": {
+          "compiler_binary_sha256": "5d118b3d66dd574616ea5be3b74d20793a4f37a0fa067cf09c52388a8c492e7e",
+          "compiler_version": "19.16.27054 for x64 (toolset dir 14.16.27023, VS 2017 15.9.85 manifest)",
+          "flags": [
+            "/nologo",
+            "/c",
+            "/O2",
+            "/MD",
+            "/GS-",
+            "/EHsc",
+            "/GR",
+            "/fp:precise",
+            "/Gy"
+          ],
+          "recipe_sha256": "923a7ef7ea6d9792a66669014f059f40af29e111b065f2ae6b0a6835d7f4e838"
+        },
+        "report_schema": 1,
+        "result": "pass",
+        "source": {
+          "path": "reconstruction/unmapped/support/FreeFunction_23fa80.cpp",
+          "source_revision": "9d15fc691395eba243c8bcf0976d371221f9a53b619c3e8d8b0504b3fecfe736"
+        },
+        "symbol_map_sha256": "5f81d5877840fe10fbb26924849c712bae4203b66cbca403dca10cd2ef95dcdf",
+        "target": {
+          "expected_image_sha256": "846efccf0c1374d71f892907f46549560f2fcb0a75cb87a3eed438baa0f1402f",
+          "image_sha256": "846efccf0c1374d71f892907f46549560f2fcb0a75cb87a3eed438baa0f1402f"
+        },
+        "task_id": "sse-steam-1-7-104-0x23fa80"
+      }
+    }
+  ],
+  "source": {
+    "compiled": "reconstruction/unmapped/support/FreeFunction_23fa80.cpp",
+    "digest": "9d15fc691395eba243c8bcf0976d371221f9a53b619c3e8d8b0504b3fecfe736",
+    "digest_method": "tu-sha256-v2",
+    "translation_unit": [
+      "reconstruction/bscore/MemoryManager.h",
+      "reconstruction/declarations/BaseFormComponent.h",
+      "reconstruction/gamebryo/nimain/NiTransform_73c5c0.h",
+      "reconstruction/skyrim_shared/inventory/InventoryChanges_23c380.h",
+      "reconstruction/skyrim_shared/refs/OBJ_REFR_2e1810.h",
+      "reconstruction/unmapped/support/FreeFunction_23fa80.cpp",
+      "reconstruction/unmapped/support/FreeFunction_23fa80.h"
+    ]
+  },
+  "submitter": "unwit1",
+  "symbol_map": {
+    "path": "reports/sse-steam-1-7-104/unit-symbols/5f81d5877840fe10fbb26924849c712bae4203b66cbca403dca10cd2ef95dcdf.json",
+    "sha256": "5f81d5877840fe10fbb26924849c712bae4203b66cbca403dca10cd2ef95dcdf"
+  },
+  "toolchain_pin": {
+    "path": "tools/verifier/pinned.sha256",
+    "sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf"
+  }
+}

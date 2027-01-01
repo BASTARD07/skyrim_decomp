@@ -2,8 +2,9 @@
 // Code origin: original reconstruction from the pinned image listing; declarations shared by the units that include this header.
 // The types here are stand-ins shared by the units that include this header, not the project's owner definitions.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// TESForm, TESObjectREFR, TESObjectREFR::Get3D1, MagicTarget, ActorValueOwner, ActorValueOwner::GetActorValue, ActorValue, ActorValue::kHealth, ActorState, ActorState::actorState1, ActorState::actorState2, IAnimationGraphManagerHolder, IAnimationGraphManagerHolder::GetGraphVariableImpl3, BSTEventSink, BSTEventSink::ProcessEvent, BSTEventSource, BSEventNotifyControl, BSEventNotifyControl::kContinue, BSAnimationGraphEvent, NiAVObject: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// Slot01 to Slot6E, HolderSlot01 to HolderSlot11, TESForm::gap08, TESObjectREFR::gap40, MagicTarget::gap08, event, eventSrc, variableName, outValue, firstPerson, value: GUESS(low)
+// BSTEventSink, BSEventNotifyControl: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through bscore/BSTEventSink.h
+// TESForm, TESObjectREFR, TESObjectREFR::Get3D1, MagicTarget, ActorValueOwner, ActorValueOwner::GetActorValue, ActorValue, ActorValue::kHealth, ActorState, ActorState::actorState1, ActorState::actorState2, IAnimationGraphManagerHolder, IAnimationGraphManagerHolder::GetGraphVariableImpl3, BSAnimationGraphEvent, NiAVObject: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// Slot01 to Slot6E, HolderSlot01 to HolderSlot11, TESForm::gap08, TESObjectREFR::gap40, MagicTarget::gap08, variableName, outValue, firstPerson, value: GUESS(low)
 // BSFixedString: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); declared and labelled in the included bscore/BSFixedString.h
 #pragma once
 
@@ -12,13 +13,9 @@
 
 #include "../refs/BSPointerHandleLookup.h"
 #include "../../bscore/BSFixedString.h"
+#include "../../bscore/BSTEventSink.h"
 
 class NiAVObject;
-
-enum class BSEventNotifyControl : std::uint32_t
-{
-    kContinue = 0
-};
 
 enum class ActorValue : std::uint32_t
 {
@@ -27,16 +24,6 @@ enum class ActorValue : std::uint32_t
 
 static_assert(sizeof(BSFixedString) == 0x8, "BSFixedString size");
 
-template <class Event>
-class BSTEventSource;
-
-template <class Event>
-class BSTEventSink
-{
-public:
-    virtual ~BSTEventSink();                                                                        // 00
-    virtual BSEventNotifyControl ProcessEvent(const Event* event, BSTEventSource<Event>* eventSrc);   // 01
-};
 static_assert(sizeof(BSTEventSink<void>) == 0x8, "BSTEventSink size");
 
 class IAnimationGraphManagerHolder
@@ -193,7 +180,6 @@ public:
     virtual void Slot6D();
     virtual void Slot6E();
     virtual NiAVObject* Get3D1(bool firstPerson) const;  // 6F
-
 
     std::uint8_t gap40[0x60];  // 40
 };

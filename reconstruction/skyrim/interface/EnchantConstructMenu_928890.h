@@ -1,15 +1,17 @@
-// Source exposure: mixed (community declarations; CrashLogger PDB names; the executable's run-time type information; the pinned image listing). The included GFxValue header records sibling comparisons of its own.
-// Code origin: written from the pinned image listing; the class layouts are declarations from CommonLibSSE-NG; names as labelled below
+// Source exposure: mixed (community declarations; CrashLogger PDB names; the executable's run-time type information; the pinned image listing). The GFxValue header records sibling comparisons. The smart pointer header credits sibling code.
+// Code origin: written from the pinned image listing; the class layouts are declarations from CommonLibSSE-NG; names as labelled below. BSTSmartPointer is defined in bscore/BSTSmartPointer_739a40.h.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// CraftingSubMenus::CraftingSubMenu, CraftingSubMenus::EnchantConstructMenu, CategoryListEntry: EXE_RTTI STANDIN; only the members the compared code uses are declared; declared again because the merged headers name neither the button texts nor the list of entries of the menu
-// craftingMenu, buttonText, listEntries, selected, craftItemPreview, createEffectFunctor, highlightIndex, currentCategory, hasHighlightedEntry, filterFlag, CategoryListEntry::selected, CategoryListEntry::enabled, BSSimpleList::next, BSTSmartPointer::_ptr: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// CraftingSubMenus::CraftingSubMenu, CraftingSubMenus::EnchantConstructMenu, CategoryListEntry: EXE_RTTI STANDIN
+// BSSimpleList: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through bscore/BSSimpleList_183090.h
+// BSTSmartPointer: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through bscore/BSTSmartPointer_739a40.h
+// craftingMenu, buttonText, listEntries, selected, craftItemPreview, createEffectFunctor, highlightIndex, currentCategory, hasHighlightedEntry, filterFlag, CategoryListEntry::selected, CategoryListEntry::enabled: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // ShowInItemCard, Selections, Selections::item, Selections::soulGem, Selections::effects, Selections::numEnchantmentsAllowed, CreateEffectFunctor, CreateEffectFunctor::createdEnchantment, Category, Category::Disenchant, Category::SoulGem, Category::Item, Category::Enchantment, FilterFlag, FilterFlag::DisenchantWeapon, FilterFlag::DisenchantArmor: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // EnchantConstructMenu::UpdateInterface: CRASHLOGGER_PDB(59818@2026.10.24); declared under this name by the merged unit skyrim/interface/EnchantConstructMenu_924080.h
-// InventoryEntryData, InventoryEntryData::object, InventoryEntryData::extraLists, BSSimpleList, EnchantmentItem, ItemChangeEntry, EnchantmentEntry, BSTSmartPointer: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// InventoryEntryData, InventoryEntryData::object, InventoryEntryData::extraLists, EnchantmentItem, ItemChangeEntry, EnchantmentEntry: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // ExtraDataList, ExtraDataList::GetExtraTextDisplayData: CRASHLOGGER_PDB(59818@2026.10.24) STANDIN
 // CraftingSubMenu::Function9174d0, CraftingSubMenu::Function917610, EnchantConstructMenu::Function9280e0, a_item: GUESS(low)
 // g_setting20abe68, g_setting20aff78, g_setting20afa50, g_setting20affa8, g_string19739a8: GUESS(low)
-// CategoryListEntry::unk12, unk000, unk050, unk0F8, unk100, unk130, Selections::unk2C, CreateEffectFunctor::unk00, CreateEffectFunctor::unk40, unk200, unk20C, unk210: GUESS(low)
+// CategoryListEntry::unk12, unk000, unk050, unk0F8, unk100, unk130, Selections::unk2C, CreateEffectFunctor::unk00, CreateEffectFunctor::unk40, unk200, unk210: GUESS(low)
 // a_menu: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 #pragma once
 
@@ -21,6 +23,8 @@
 #include "../../bsmain/SettingT.h"
 #include "../../skyrim_shared/extradata/ExtraTextDisplayData.h"
 #include "GFxValue_9a8880.h"
+#include "../../bscore/BSSimpleList_183090.h"
+#include "../../bscore/BSTSmartPointer_739a40.h"
 
 class EnchantmentItem;
 class GameSettingCollection;
@@ -40,44 +44,12 @@ public:
     ExtraTextDisplayData* GetExtraTextDisplayData() const;  // callee at 0x162e90
 };
 
-// A linked list of the engine; only the first node is read.
-template <class T>
-class BSSimpleList
-{
-public:
-    T item;                // 00
-    BSSimpleList<T>* next;  // 08
-};
-
 // A stack of items in an inventory.
 class InventoryEntryData
 {
 public:
     TESBoundObject* object;                        // 00
     BSSimpleList<ExtraDataList*>* extraLists;      // 08
-};
-
-// An engine array with the access to its elements, which the merged bscore/BSTArray.h does not declare.
-template <class T>
-class BSTArrayWithAccess : public BSTArray<T>
-{
-public:
-    // The elements.
-    T* GetData() { return static_cast<T*>(this->data); }
-
-    // The element at a place that the caller has checked.
-    T& operator[](std::uint32_t a_index) { return GetData()[a_index]; }
-};
-
-// Holds a reference to a shared object; the counting is left out because the compared code only looks at the object.
-template <class T>
-class BSTSmartPointer
-{
-public:
-    // The object, or null.
-    T* get() const { return _ptr; }
-
-    T* _ptr;  // 00
 };
 
 namespace CraftingSubMenus
@@ -165,7 +137,7 @@ namespace CraftingSubMenus
         static_assert(sizeof(CreateEffectFunctor) == 0x58, "CreateEffectFunctor size");
 
         std::uint8_t                                 unk100[0x18];         // 100
-        BSTArrayWithAccess<BSTSmartPointer<CategoryListEntry>> listEntries; // 118
+        BSTArray<BSTSmartPointer<CategoryListEntry>> listEntries;          // 118
         std::uint8_t                                 unk130[0x40];         // 130
         Selections                                   selected;             // 170
         InventoryEntryData*                          craftItemPreview;     // 1A0

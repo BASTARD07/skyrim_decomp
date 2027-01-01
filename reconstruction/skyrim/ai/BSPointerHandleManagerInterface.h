@@ -1,17 +1,13 @@
 // Source exposure: mixed (the pinned image listing; community declarations; CrashLogger PDB names and layouts; Fallout 4 sibling names and code; merged units).
-// Code origin: original; the handle lookup has the steps of the merged skyrim_shared/refs/BSPointerHandleLookup.h, declared again because that header's smart pointer has no constructor from a pointer or from another smart pointer, which the units of this folder need
+// Code origin: BSPointerHandle::operator= follows CommonLibSSE-NG. The handle lookup has the steps of the merged skyrim_shared/refs/BSPointerHandleLookup.h, declared again because that header defines a NiPointer of its own, which cannot be included together with the one in gamebryo/nimain/NiPointer.h that this header includes. Reference counting for BSHandleRefObject is defined in skyrim_shared/refs/BSHandleRefObject.h.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_1403754a0.cpp:53 resembles BSHandleRefObject::IncRefCount (found by the similarity check after the draft; nothing was adapted from it; CC0-1.0)
-// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140000000_9_f4.cpp:18 resembles BSHandleRefObject::DecRefCount (found by the similarity check after the draft; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_1406f7dc0.cpp:75 resembles BSPointerHandleManagerInterface::GetSmartPointer (found by the similarity check after the draft; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_140e67e10.cpp:73 resembles BSPointerHandleManagerInterface::GetSmartPointer (found by the similarity check after the draft; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_1401c0040.cpp:458 resembles BSPointerHandleSmartPointer::BSPointerHandleSmartPointer (found by the similarity check after the draft; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140010000_9_f4_mbstarray.cpp:35 resembles BSPointerHandle::operator= (found by the origin check after drafting; not opened; nothing was adapted from it; CC0-1.0)
 // Adapted bodies: BSPointerHandle::operator= from a handle of another class, from CharmedBaryon/CommonLibSSE-NG@b93280e include/RE/B/BSPointerHandle.h:146 (MIT)
-// BSHandleRefObject, BSHandleRefObject::IncRefCount, BSHandleRefObject::DecRefCount, BSHandleRefObject::kRefCountMask: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN; only what the compared code uses is declared
-// BSHandleRefObject::DeleteThis: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
-// BSHandleRefObject::refCount: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); declared there in src/f4global/f4g_140d78810.cpp:103
-// BSHandleRefObject::unk0C: GUESS(low); purpose unknown
+// BSHandleRefObject: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through skyrim_shared/refs/BSHandleRefObject.h
+// BSHandleRefObject::refCount: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); the sibling supports the name in src/f4global/f4g_140d78810.cpp:103, the member compiled here is declared and labelled in skyrim_shared/refs/BSHandleRefObject.h
 // g_nullHandle219e55c: GUESS(low); the handle without a reference
 // BSPointerHandle, BSPointerHandle::operator=, BSPointerHandle::operator==, BSPointerHandle::operator bool: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // BSPointerHandle::handle: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); declared there in src/f4staging/f4blk_140de0000_6_f2.cpp:54
@@ -26,43 +22,18 @@
 // BSPointerHandleSmartPointer: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // a_rhs: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // a_handle, a_out, a_array, a_index, a_count, a_object: GUESS(low)
+// BSHandleRefObject::DeleteThis: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 #pragma once
 
 #include "../../bscore/BSTArray_ce0a20.h"
 #include "../../gamebryo/nimain/NiPointer.h"
 #include <cstddef>
 #include <cstdint>
-#include <intrin.h>
+#include "../../skyrim_shared/refs/BSHandleRefObject.h"
 
 class Actor;
 class TESObjectREFR;
 
-// The counted base of every placed object. The count shares its word with the object's place in the handle table.
-class BSHandleRefObject
-{
-public:
-    virtual ~BSHandleRefObject();  // 00
-    virtual void DeleteThis();     // 01
-
-    void IncRefCount()
-    {
-        // the count is shared across threads
-        _InterlockedIncrement(&refCount);
-    }
-
-    void DecRefCount()
-    {
-        // the count is shared across threads
-        if ((_InterlockedDecrement(&refCount) & kRefCountMask) == 0) {
-            DeleteThis();
-        }
-    }
-
-    static constexpr std::uint32_t kRefCountMask = 0x3FF;
-
-    long          refCount;  // 08
-    std::uint32_t unk0C;     // 0C
-};
 static_assert(sizeof(BSHandleRefObject) == 0x10, "BSHandleRefObject size");
 
 extern const std::uint32_t g_nullHandle219e55c;

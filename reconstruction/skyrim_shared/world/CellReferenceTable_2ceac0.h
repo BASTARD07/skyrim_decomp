@@ -1,7 +1,5 @@
 // Source exposure: mixed (community headers; CrashLogger PDB names; 2013 symbol map names; sibling-build symbol names; permitted sibling game code, through a merged header; names of the public Fallout 4 sibling f4_decomp, through a merged header; sibling source f3_decomp and fnv_decomp, cited for a resemblance only; the pinned image listing). The resemblance to the Fallout 4 sibling was identified by the origin check.
 // Code origin: written from the pinned image listing; the table walk follows the merged header bsscript/SkyrimVM_9e5540.h, the counted pointer skyrim/ai/combat/CombatGroup_81f390.h and the list insertion bscore/BSSimpleList_2409f0.h, as the Adapted bodies line says.
-// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_1403754a0.cpp:53 resembles BSHandleRefObject::IncRefCount (CC0-1.0, comparison only, nothing adapted in this revision).
-// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140000000_9_f4.cpp:18 resembles BSHandleRefObject::DecRefCount (CC0-1.0, comparison only, nothing adapted in this revision).
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1400e0000_1_f4.cpp:19 resembles NiPointer::NiPointer (CC0-1.0, comparison only, nothing adapted in this revision).
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1403b0000_a_f4.cpp:78 resembles NiPointer::~NiPointer (CC0-1.0, comparison only, nothing adapted in this revision).
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140f00000_6_o2.cpp:134 resembles BSSimpleList::operatornew (CC0-1.0, comparison only, nothing adapted in this revision).
@@ -9,26 +7,29 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140120000_0_o2.cpp:327 resembles ConstIterator::operator* (CC0-1.0, comparison only, nothing adapted in this revision).
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140d10000_3_o2.cpp:921 resembles ConstIterator::operator++ (CC0-1.0, comparison only, nothing adapted in this revision).
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// Adapted bodies: GetOccupied, BeginImpl, EndImpl, ForEach, ForEachImpl, the iterator and the shim from reconstruction/bsscript/SkyrimVM_9e5540.h; BSHandleRefObject::IncRefCount, BSHandleRefObject::DecRefCount and the NiPointer constructors, destructor and accessors from reconstruction/skyrim/ai/combat/CombatGroup_81f390.h, which follow CharmedBaryon/CommonLibSSE-NG@b93280e (MIT); BSSimpleList::AddHead from reconstruction/bscore/BSSimpleList_2409f0.h, adapted there from fo4-private@1b765c70 src/BSCore/BSSimpleList.h:112 (author-permission)
-// CellReferenceTable, CellReferenceTable::Entry, CellReferenceTable::Entry::key, capacity, entries, current, end, Shim, visit, a_visit, a_start, a_end, a_current, a_other, it, last, first, start, occupied, unk00, unk08, unk0C, unk10, unk18: GUESS(low) STANDIN; the reference set of a cell from its counters on, the part its walks receive. Declared again because the merged views of this set have entries of plain pointers (skyrim_shared/world/ForEachReferenceFunc_1abd40.h, skyrim_shared/world/TESObjectCELL_2c4f50.h) or of an unnamed object that is not a TESObjectREFR (unmapped/support/TESObjectCELL_2db8a0.h, unmapped/support/TESObjectCELL_2dbec0.h); the merged unmapped/support/FreeFunction_2d00d0.h calls the walk at 0x2cf840 through a placeholder without a result
+// Adapted bodies: GetOccupied, BeginImpl, EndImpl, ForEach, ForEachImpl, the iterator and the shim from reconstruction/bsscript/SkyrimVM_9e5540.h; the NiPointer constructors, destructor and accessors from reconstruction/skyrim/ai/combat/CombatGroup_81f390.h, which follow CharmedBaryon/CommonLibSSE-NG@b93280e (MIT); BSSimpleList::AddHead from reconstruction/bscore/BSSimpleList_2409f0.h, adapted there from fo4-private@1b765c70 src/BSCore/BSSimpleList.h:112 (author-permission).
+// BSHandleRefObject::IncRefCount, BSHandleRefObject::DecRefCount: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); for the draft via skyrim/ai/combat/CombatGroup_81f390.h. The compiled bodies are in skyrim_shared/refs/BSHandleRefObject.h.
+// CellReferenceTable, CellReferenceTable::Entry, CellReferenceTable::Entry::key, capacity, entries, current, end, Shim, visit, a_visit, a_start, a_end, a_current, a_other, it, last, first, start, occupied, unk00, unk08, unk0C, unk10, unk18: GUESS(low) STANDIN; the reference set of a cell from its counters on, the part its walks receive.
 // GetOccupied, BeginImpl, EndImpl, ForEach, ForEachImpl, ConstIterator: SYMBOLS(tesv-2013-map); as the merged header bsscript/SkyrimVM_9e5540.h names them
 // CellReferenceTable::Entry::next: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the member of the BSTScatterTable entry
 // BSContainer, BSContainer::ForEachResult, kStop, kContinue: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// BSHandleRefObject, BSHandleRefObject::DeleteThis, BSHandleRefObject::IncRefCount, BSHandleRefObject::DecRefCount, BSHandleRefObject::kRefCountMask, NiPointer, NiPointer::get, a_rhs: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); declared again because the shared header skyrim_shared/refs/BSPointerHandleLookup.h has a NiPointer without a copy constructor, and the merged CombatGroup_81f390.h, which has one, also declares TESForm without its flags and type
+// BSHandleRefObject: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through skyrim_shared/refs/BSHandleRefObject.h
+// OBJ_REFR: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through skyrim_shared/refs/OBJ_REFR_2e1810.h
+// NiPointer, NiPointer::get, a_rhs: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // BSHandleRefObject::refCount, BSHandleRefObject::unk0C, NiPointer::ptr, NiPointer::Retain, a_object: STANDIN GUESS(low); as in the merged header skyrim/ai/combat/CombatGroup_81f390.h
-// TESForm, TESBoundObject, TESObjectREFR, OBJ_REFR, FormType, FormType::Door, formFlags, formID, formType, data, objectReference, TESObjectREFR::Get3D2, TESObjectREFR::IsPersistent, TESForm::RecordFlags, TESForm::RecordFlags::RecordFlag, kDeleted, kDisabled: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); only the members the compared code uses are declared. Declared again because the shared skyrim_shared/refs/TESObjectREFR.h has a BSHandleRefObject without DeleteThis and no IsPersistent or GetFile
+// TESForm, TESBoundObject, TESObjectREFR, FormType, FormType::Door, formFlags, formID, formType, data, objectReference, TESObjectREFR::Get3D2, TESObjectREFR::IsPersistent, TESForm::RecordFlags, TESForm::RecordFlags::RecordFlag, kDeleted, kDisabled: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); only the members the compared code uses are declared.
 // kFlagBit24, HasRecordFlag, a_bit: GUESS(low); CommonLibSSE-NG lists this record flag without a meaning
 // TESForm::GetFile, a_idx: CRASHLOGGER_PDB(59818@2026.10.24) COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); as the merged header bsscript/GameFunctions_3629b0.h declares it
 // TESFile, TESFile::IsESM: CRASHLOGGER_PDB(59818@2026.10.24); CrashLogger name without its old-build address suffix, as the merged header skyrim_shared/forms/TESFile_1cb700.h declares it; declared again because that header also defines a TESObjectCELL and brings another BSTArray
 // TESObjectREFR::GetTeleportData: COMMUNITY(meh321/AddressLibraryDatabase@0379cb6, permission); the name the merged header skyrim_shared/refs/TESObjectREFR.h gives the callee at RVA 0x301090
 // DoorTeleportData, NiAVObject: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// TESObjectREFR::Slot01 to TESObjectREFR::Slot6F, TESForm::unk08, TESForm::unk18, TESForm::unk1B, TESObjectREFR::unk30, OBJ_REFR::unk08, g_door31df298: GUESS(low); virtual slots whose names are unknown here, members without a known use, and a door object that the door walk leaves out
-// BSTArray, push_back, a_value: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); only the callee at 0x2d3d80 is declared; declared again because no merged header declares that callee
+// TESObjectREFR::Slot01 to TESObjectREFR::Slot6F, TESForm::unk08, TESForm::unk18, TESForm::unk1B, TESObjectREFR::unk30, g_door31df298: GUESS(low); virtual slots whose names are unknown here, members without a known use, and a door object that the door walk leaves out
+// BSTArray, push_back, a_value: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); only the callee at 0x2d3d80 is declared
 // TESObjectREFR::GetVisibleDistant, TESObjectREFR::InitFromLeveledItemBase: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); as labelled in the merged skyrim_shared/refs/TESObjectREFR_180a90.h
 // TESObjectREFR::ResetInventory, a_leveledOnly: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); as in the merged bsscript/GameFunctions_364b00.h
 // TESObjectREFR::Function2e3c90, TESObjectREFR::Function2f3830, TESObjectREFR::Function2ee6d0, TESObjectREFR::Slot71 to TESObjectREFR::Slot89: GUESS(low); the first two as in the merged skyrim_shared/actors/Actor_676210.h
 // TESObjectREFR::Function17fcd0, TESObjectREFR::GetNiNode, a_arg1, a_arg2: GUESS(low); two callees, at 0x17fcd0 and 0x2ebce0
-// LoadedReferenceCollector, LinkedDoorCollector, RemovableReferenceFilter, RemovableReferenceCollector, list, removed, accepted, result, filter, pending, a_ref, a_accepted: GUESS(low) STANDIN; the visitors have no names in any source
+// LoadedReferenceCollector, LinkedDoorCollector, RemovableReferenceFilter, RemovableReferenceCollector, list, removed, accepted, result, filter, pending, a_ref, a_accepted: GUESS(low) STANDIN; local names for the visitors
 // BSSimpleList, m_item, m_pkNext, AddHead, a_item: STANDIN SIBLING(fo4-private@1b765c70, author-permission); declared again because the merged bscore/BSSimpleList_2409f0.h, whose AddHead this one follows without the node factory, allocates through C functions, and the exception data of 0x2ceac0 and 0x2cf380 shows that the allocation may throw
 // added, a_size: GUESS(low)
 // MemoryManager: from bscore/MemoryManager.h, labelled there
@@ -41,9 +42,10 @@
 
 #include <cstddef>
 #include <cstdint>
-#include <intrin.h>
 
 #include "bscore/MemoryManager.h"
+#include "../refs/BSHandleRefObject.h"
+#include "../refs/OBJ_REFR_2e1810.h"
 
 namespace BSContainer
 {
@@ -54,31 +56,6 @@ namespace BSContainer
     };
 }
 
-class BSHandleRefObject
-{
-public:
-    virtual ~BSHandleRefObject();  // 00
-    virtual void DeleteThis();     // 01
-
-    void IncRefCount()
-    {
-        // the count is shared across threads
-        _InterlockedIncrement(&refCount);
-    }
-
-    void DecRefCount()
-    {
-        // the count is shared across threads
-        if ((_InterlockedDecrement(&refCount) & kRefCountMask) == 0) {
-            DeleteThis();
-        }
-    }
-
-    static constexpr std::uint32_t kRefCountMask = 0x3FF;
-
-    long          refCount;  // 08
-    std::uint32_t unk0C;     // 0C
-};
 static_assert(offsetof(BSHandleRefObject, refCount) == 0x08, "BSHandleRefObject::refCount offset");
 
 // A reference-counting pointer.
@@ -164,12 +141,6 @@ static_assert(sizeof(TESForm) == 0x20, "TESForm size");
 
 class TESBoundObject : public TESForm
 {
-};
-
-struct OBJ_REFR
-{
-    TESBoundObject* objectReference;  // 00
-    std::uint64_t   unk08[3];         // 08
 };
 
 struct DoorTeleportData;

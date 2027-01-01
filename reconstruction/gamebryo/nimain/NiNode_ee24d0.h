@@ -1,6 +1,6 @@
 // Build id: sse-steam-1-7-104. Source exposure: mixed (community headers, sibling sources cited below and the pinned image).
 // Labels: v2
-// Code origin: original reconstruction from the pinned image listing; names and prototypes as labelled below
+// Code origin: reconstruction from the pinned image listing with the adaptations credited in this unit; names and prototypes as labelled below
 // Licence: the class chain and slot names derive from CharmedBaryon/CommonLibSSE-NG (MIT) and
 // powerof3/CommonLibSSE (GPL-3.0, docs/authorizations.md); this header is GPL-3.0 as a result.
 // SPDX-License-Identifier: GPL-3.0-or-later (powerof3/CommonLibSSE declarations; full text: licenses/CommonLibSSE-GPL-3.0.txt)
@@ -32,6 +32,10 @@
 #pragma once
 
 #include <cstdint>
+#include "NiRefObject.h"
+
+// NiRefObject::~NiRefObject: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); slot 0, target 0x213be0
+// NiRefObject::DeleteThis: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); slot 1, target 0xeebf20
 
 class NiNode;
 class NiAVObject;
@@ -169,22 +173,8 @@ public:
 	NiTimeController* next;         // 40
 };
 
-
-// NiRefObject: STANDIN EXE_RTTI; class name and base from the image RTTI, 2 primary vftable slots
+// NiRefObject: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) EXE_RTTI; through gamebryo/nimain/NiRefObject.h
 // sizeof NiRefObject 0x10: OBSERVED; size argument of operator delete in the deleting destructor (slot 0)
-class NiRefObject
-{
-public:
-	// NiRefObject::~NiRefObject: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); slot 0, target 0x213be0
-	// community declaration: virtual ~NiRefObject();
-	virtual ~NiRefObject();  // 00
-	// NiRefObject::DeleteThis: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); slot 1, target 0xeebf20
-	// community declaration: virtual void DeleteThis();
-	virtual void DeleteThis();  // 01
-
-	// unk08: GUESS(low); members not recovered yet, sized so the static_assert holds
-	std::uint8_t unk08[0x8];  // 08
-};
 static_assert(sizeof(NiRefObject) == 0x10, "layout");
 
 // NiObject: STANDIN EXE_RTTI; class name and base from the image RTTI, 37 primary vftable slots

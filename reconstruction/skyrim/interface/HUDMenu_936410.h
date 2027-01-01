@@ -1,32 +1,22 @@
 // Source exposure: mixed (community headers; CrashLogger PDB names; the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing; names as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// HUDMenu, IMenu, BSTEventSink, UserEventEnabledEvent, BSRemoteGamepadEvent: EXE_RTTI
-// BSEventNotifyControl, kContinue, BSTEventSource, ProcessEvent, InterfaceStrings, InterfaceStrings::dialogueMenu, kMovement: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// BSTEventSink, BSEventNotifyControl: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through bscore/BSTEventSink.h
+// HUDMenu, IMenu, UserEventEnabledEvent, BSRemoteGamepadEvent: EXE_RTTI
+// kContinue, BSTEventSource, ProcessEvent, InterfaceStrings, InterfaceStrings::dialogueMenu, kMovement: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // MenuManager, MenuManager::IsMenuOpen, SendHUDMessage, SendHUDMessage::PushHUDMode: CRASHLOGGER_PDB(59818@2026.10.24)
 // Slot01, Slot02, Slot03, Slot04, Slot05, Slot06, Slot07, Slot08, unk08, unk10, unk18, unk20, unk28, gap00, currentFlags, previousFlags, modeName, entering, menuName, notice, sender: GUESS(low)
 // g_menuManager219e5c0, g_interfaceStrings21a05c8, g_movementDisabledMode1976bb8: GUESS(low)
 // BSFixedString: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); declared and labelled in the included bscore/BSFixedString.h
+// BSTEventSink: EXE_RTTI
 #pragma once
 
 #include <cstdint>
 #include "../../bscore/BSFixedString.h"
-
-enum class BSEventNotifyControl : std::uint32_t
-{
-    kContinue = 0
-};
+#include "../../bscore/BSTEventSink.h"
 
 template <class Event>
 class BSTEventSource;
-
-template <class Event>
-class BSTEventSink
-{
-public:
-    virtual ~BSTEventSink();
-    virtual BSEventNotifyControl ProcessEvent(const Event* notice, BSTEventSource<Event>* sender) = 0;
-};
 
 class UserEventEnabledEvent
 {

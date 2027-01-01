@@ -13,7 +13,7 @@
       "_CL_"
     ],
     "hosts": {
-      "mac-wine": {
+      "homelab-wine": {
         "command_flags": [
           "/nologo",
           "/c",
@@ -27,11 +27,12 @@
           "/Ireconstruction",
           "/showIncludes"
         ],
-        "object_sha256": "4f8efd81977073c5e4336e5e92a9d205ae975bbc4054d1fff82c214b4d6abf00",
+        "object_sha256": "bf1e76feca6dcacedc611e0585767ec44829da6953e8469099c84ebf8d37a551",
         "opened_equals_closure": true,
         "repository_files_opened": [
           "reconstruction/bscore/BSScrapArray.h",
           "reconstruction/bscore/MemoryManager.h",
+          "reconstruction/bsmain/Setting_116fda0.h",
           "reconstruction/skyrim/ai/combat/CombatPathBuilderStandard_8e0a50.h",
           "reconstruction/skyrim/ai/combat/CombatPathBuilder_8def00.cpp",
           "reconstruction/skyrim/ai/combat/CombatPathBuilder_8def00.h",
@@ -43,18 +44,18 @@
     }
   },
   "ci_confirmation": {
-    "base_sha": "89ad3f3965b4b0037591169738770bef1d5df89e",
+    "base_sha": "d424d72facf3e75bc3d4c88045ca648c909e2582",
     "build_id": "sse-steam-1-7-104",
     "compiler_pins_sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf",
     "conclusion": "success",
     "event": "pull_request",
     "first_host": {
-      "host_id": "mac-wine",
+      "host_id": "homelab-wine",
       "loader": "wine",
-      "machine": "maintainer-mac",
-      "os": "macos"
+      "machine": "homelab-podman",
+      "os": "linux"
     },
-    "head_sha": "5d74503c7ca513c1489289286ac0481a6e4bb08e",
+    "head_sha": "cde55d1b97772e835591fd6ae0d79e30b62bba6e",
     "host_id": "github-windows-native",
     "job": "hash",
     "kind": "pr-check-hash",
@@ -67,10 +68,10 @@
     "recipe_sha256": "b1119bb6d7e96bcd776dd4e4ac598fb74441d25e055ecd1c733a71482655bcfc",
     "result": "hash-match",
     "run_attempt": 1,
-    "run_id": 53104017107,
+    "run_id": 53107706625,
     "rva": "0x8def00",
     "schema": 2,
-    "source_sha256": "e8b039f229a20b63b74ccac24c49195b68404722065d975d0bdbe62d77f3a328",
+    "source_sha256": "2acad8c2c8b3dc4a684a1778978cfe0fa2afdc4aa1a4c265c968a56dc55ac352",
     "status": "pass",
     "symbols": [
       "?Function8def00@CombatPathBuilder@@QEAA_NAEAVBSPathingLocation@@MAEAV?$BSScrapArray@UBSNavmeshEdgeLocation@@@@@Z"
@@ -99,14 +100,14 @@
   "reproduction": "Compile with the pinned recipe and compare with tools/verifier/attempt on a registered first host; the second host is the pr-check.yml hash job of the recorded run, which compiles the same source and checks the published target hashes.",
   "runs": [
     {
-      "compared_on": "mac-wine",
-      "compiled_on": "mac-wine",
+      "compared_on": "homelab-wine",
+      "compiled_on": "homelab-wine",
       "report": {
         "acceptance": "not-evaluated",
         "candidate": {
           "code_section_sha256": "5743d0c053f30acc5fe77b072035f6389f290608817a52e822a569293598748f",
           "code_sections": 3,
-          "object_sha256": "4f8efd81977073c5e4336e5e92a9d205ae975bbc4054d1fff82c214b4d6abf00"
+          "object_sha256": "bf1e76feca6dcacedc611e0585767ec44829da6953e8469099c84ebf8d37a551"
         },
         "comparator": {
           "source_sha256": "6bf71d89b21ea1da2659302269501becec45984942f017f52a1b71d339d08e46",
@@ -198,7 +199,7 @@
         "result": "pass",
         "source": {
           "path": "reconstruction/skyrim/ai/combat/CombatPathBuilder_8def00.cpp",
-          "source_revision": "e8b039f229a20b63b74ccac24c49195b68404722065d975d0bdbe62d77f3a328"
+          "source_revision": "2acad8c2c8b3dc4a684a1778978cfe0fa2afdc4aa1a4c265c968a56dc55ac352"
         },
         "symbol_map_sha256": "5cfa4f13109c3bf0bde7f946f2dd435afc9381a1aac38cbedbb34cf0d83ec850",
         "target": {
@@ -211,11 +212,12 @@
   ],
   "source": {
     "compiled": "reconstruction/skyrim/ai/combat/CombatPathBuilder_8def00.cpp",
-    "digest": "e8b039f229a20b63b74ccac24c49195b68404722065d975d0bdbe62d77f3a328",
+    "digest": "2acad8c2c8b3dc4a684a1778978cfe0fa2afdc4aa1a4c265c968a56dc55ac352",
     "digest_method": "tu-sha256-v2",
     "translation_unit": [
       "reconstruction/bscore/BSScrapArray.h",
       "reconstruction/bscore/MemoryManager.h",
+      "reconstruction/bsmain/Setting_116fda0.h",
       "reconstruction/skyrim/ai/combat/CombatPathBuilderStandard_8e0a50.h",
       "reconstruction/skyrim/ai/combat/CombatPathBuilder_8def00.cpp",
       "reconstruction/skyrim/ai/combat/CombatPathBuilder_8def00.h",

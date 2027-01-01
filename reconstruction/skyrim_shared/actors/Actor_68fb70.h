@@ -5,14 +5,15 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140d80000_7_f4.cpp:484 resembles Actor::GetCurrentPackage (CC0-1.0; reported by the origin check; the body here follows the merged unit named above)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_140d95240.cpp:1117 resembles TestBit (CC0-1.0; reported by the origin check; the body here follows the merged unit named above)
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_004e0000_o2.cpp:49422 resembles TestBit (CC0-1.0; reported by the origin check; the body here follows the merged unit named above)
-// TESObjectREFR, Actor, PlayerCharacter, TESPackage, AlarmPackage, FleePackage, BGSScene, Setting: STANDIN EXE_RTTI COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views, only what this function uses is declared
+// Setting: EXE_RTTI COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through bsmain/SettingT.h
+// TESObjectREFR, Actor, PlayerCharacter, TESPackage, AlarmPackage, FleePackage, BGSScene: STANDIN EXE_RTTI COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views, only what this function uses is declared
 // ActorProcess: STANDIN CRASHLOGGER_PDB(59818@2026.10.24); partial view
 // ExtraDataList, Crime, PACKAGE_DATA, PackageLocation, ActorState1, TESFaction, TESObjectCELL: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views
 // PackageTarget: STANDIN CRASHLOGGER_PDB(59818@2026.10.24); partial view
 // ActorHandle, ObjectRefHandle: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // Actor::ModCrimeGoldValue, Actor::RemoveCrimeGoldValue, Actor::InitiateFlee, Actor::InitiateGetUpPackage, Actor::PutCreatedPackage, Actor::IsInCombat, Actor::IsDead, Actor::GetLifeState, Actor::GetSitSleepState, TESObjectREFR::GetCurrentScene: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); with their parameter names
 // a_faction, a_violent, a_amount, a_notEssential, a_fleeRef, a_runOnce, a_knows, a_combatMode, a_cell, a_ref, a_fleeFromDist, a_fleeToDist, a_package, a_tempPackage, a_createdPackage, a_crime, a_type, a_delta: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// Setting::Data, Setting::data, Setting::Unk_01, Setting::name: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// Setting::data: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // ACTOR_LIFE_STATE, kUnconcious, kRestrained, SIT_SLEEP_STATE, kIsSleeping, lifeState, sitSleepState, actorState1, boolBits, boolFlags, currentProcess, extraList, IsGuard, BGSScene::flags: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // kMustComplete, packData, packFlags, packType, packTarg, procedureType, Crime::crimeFaction: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // PACKAGE_PROCEDURE_TYPE_ba5a54aa: from generated/crashlogger_pdb/types, labelled there
@@ -39,6 +40,7 @@
 #include "generated/crashlogger_pdb/types/PACKAGE_PROCEDURE_TYPE_ba5a54aa.h"
 #include "skyrim_shared/refs/BSPointerHandle_5e4540.h"
 #include "../forms/TESForm.h"
+#include "../../bsmain/SettingT.h"
 
 class Actor;
 class TESFaction;
@@ -59,22 +61,6 @@ inline bool TestBit(std::uint32_t a_flags, std::uint32_t a_bit)
     return ((a_flags >> a_bit) & 1) != 0;
 }
 
-// One named whole number of the game's settings files.
-class Setting
-{
-public:
-    union Data
-    {
-        std::int32_t i;
-        float        f;
-    };
-
-    virtual ~Setting();     // 00
-    virtual bool Unk_01();  // 01
-
-    Data  data;  // 08
-    char* name;  // 10
-};
 static_assert(sizeof(Setting) == 0x18, "Setting size");
 
 extern Setting g_maxGuardsCrimeResponseSetting;  // rva: 0x209fd98

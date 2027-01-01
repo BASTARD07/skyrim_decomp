@@ -7,11 +7,10 @@
 // CombatGroup, groupID, groupIndex, targets, CombatTarget, targetHandle: CRASHLOGGER_PDB(59818@2026.10.24)
 // CombatGroup::RemoveTarget: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // RemoveTarget821480: GUESS(medium); the overload by index that the sibling body calls, with an address added
-// ActorHandle, BSHandleRefObject, kRefCountMask: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// BSHandleRefObject: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through skyrim_shared/refs/BSHandleRefObject.h
+// ActorHandle, kRefCountMask: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // g_invalidHandle219e55c, CreateRefHandle17e4b0: GUESS(low); as in other merged units, the second creates the handle of a reference
 // refCount, unk04: GUESS(low)
-// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140540000_0_f4.cpp:398 resembles BSTArray::operator[] (found by the origin check after drafting; not opened while drafting; nothing was adapted from it; CC0-1.0); the array is in the included bscore/BSTArray.h
-// Resembles CharmedBaryon/CommonLibSSE-NG@b93280e include/RE/B/BSTArray.h:469 in BSTArray::operator[] (found by the origin check after drafting; not opened while drafting; nothing was adapted from it; MIT); the array is in the included bscore/BSTArray.h
 // TESObjectREFR, Actor: STANDIN EXE_RTTI; partial views, only what the compared function reads is declared
 // CombatTarget, CombatGroup: STANDIN CRASHLOGGER_PDB(59818@2026.10.24); partial views, only what the compared function reads is declared
 // TESForm: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); this class and the types declared with it are labelled in the included skyrim_shared/forms/TESForm.h
@@ -22,16 +21,7 @@
 #include <cstdint>
 #include "../../../skyrim_shared/forms/TESForm.h"
 #include "../../../bscore/BSTArray.h"
-
-class BSHandleRefObject
-{
-public:
-    static constexpr std::uint32_t kRefCountMask = 0x3FF;
-
-    virtual ~BSHandleRefObject();  // 00
-
-    std::uint32_t refCount;  // 08
-};
+#include "../../../skyrim_shared/refs/BSHandleRefObject.h"
 
 static_assert(sizeof(TESForm) == 0x20, "TESForm size");
 

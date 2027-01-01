@@ -2,7 +2,8 @@
 // Code origin: original reconstruction from the pinned image listing; the member layout follows the merged skyrim_shared/actors/Actor_785fe0.h, names as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // The declarations of the included headers are labelled there.
-// TESObjectREFR, Actor, MagicTarget, Setting: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) EXE_RTTI; partial views
+// Setting: EXE_RTTI COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through bsmain/SettingT.h
+// TESObjectREFR, Actor, MagicTarget: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) EXE_RTTI; partial views
 // ExtraDataList, OBJ_REFR, AITimeStamp: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // ActorMagicCaster, ActorMover, BGSDialogueBranch, BGSLocation, CombatController, MagicItem, MovementControllerNPC, TESBoundObject, TESFaction, TESObjectCELL, TESPackage, TESRace: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // Actor::ConstructorInitialize, ProcessLists::AddActorToTempChangeList: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
@@ -18,7 +19,7 @@
 // PROCESS_TYPE, PROCESS_TYPE::kHigh, PROCESS_TYPE::kMiddleHigh, PROCESS_TYPE::kLow: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // ProcessLists: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) EXE_RTTI
 // ProcessLists::Function77a890, g_processLists219e570: GUESS(low); named as in the merged units skyrim/ai/ProcessLists_219e570.h and skyrim_shared/actors/Actor_688ba0.h
-// Setting::Data, Setting::data, Setting::name, Setting::Unk_01, Setting::Data::b, Setting::Data::i, Setting::Data::f: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// Setting::data, Setting::Data::i, Setting::Data::f: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // IsTaskPoolRequired, CreateRefHandleId, GetRandomNumber: CRASHLOGGER_PDB(59818@2026.10.24)
 // Single_1ea850, StaticSingleton, StaticSingleton::Op1ea850: GUESS(low); named as in the merged unit skyrim/ai/combat/CombatPath.h
 // g_updateTargetTimerMin20b6ab8, g_updateTargetTimerMax20b6ad0: GUESS(low)
@@ -38,6 +39,7 @@
 #include "../refs/BSPointerHandle_4792c0.h"
 #include "ActorState_785fe0.h"
 #include "../forms/TESForm.h"
+#include "../../bsmain/SettingT.h"
 
 class ActorMagicCaster;
 class ActorMover;
@@ -61,23 +63,6 @@ constexpr float kNeverTime = -3.402823466e+38f;
 // A day that never comes.
 constexpr std::uint32_t kNoDayStamp = 0x7FFFFFFF;
 
-// One named value of the game's settings files.
-class Setting
-{
-public:
-    union Data
-    {
-        bool         b;
-        std::int32_t i;
-        float        f;
-    };
-
-    virtual ~Setting();     // 00
-    virtual bool Unk_01();  // 01
-
-    Data  data;  // 08
-    char* name;  // 10
-};
 static_assert(sizeof(Setting) == 0x18, "Setting size");
 
 extern Setting g_updateTargetTimerMin20b6ab8;  // data at 0x20b6ab8

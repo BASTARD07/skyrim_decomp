@@ -6,7 +6,7 @@
 // CombatObject::GetObjectType, CombatObject::SaveGame, CombatObject::LoadGame, AITimer::aiTimer, AITimer::timer: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); slots 2 to 4, in the order of the merged unit CombatArea_80e7f0.h
 // CombatArea::unk10, CombatArea::areaForm, CombatArea::unk20, CombatArea::unk28, CombatArea::unk2C, CombatArea::unk2D: GUESS(low); the names of the merged unit CombatArea_80e7f0.h
 // CombatArea::SaveGame, CombatAreaRadius::SaveGame, CombatAreaRadius::location, CombatAreaRadius::radius, CombatAreaReference::SaveGame, CombatAreaReference::reference, CombatAreaReference::unk54, AreaLocation, AreaLocation::position, AreaLocation::unk0C, AreaLocation::space, AreaLocation::SaveGame, a_buffer: GUESS(low); guess: each class saves its base first and the bases' saves are inlined; 0x80e750 is an out-of-line copy of CombatArea::SaveGame
-// NiPoint3, NiPoint3::x, NiPoint3::y, NiPoint3::z: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// NiPoint3: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through gamebryo/nimain/NiPoint3_2dfa60.h
 // NiRefObject: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) EXE_RTTI; through gamebryo/nimain/NiRefObject.h
 #pragma once
 
@@ -15,6 +15,7 @@
 
 #include "../../../skyrim_shared/saveload/BGSSaveGameBuffer_17ad80.h"
 #include "../../../gamebryo/nimain/NiRefObject.h"
+#include "../../../gamebryo/nimain/NiPoint3_2dfa60.h"
 
 struct AITimer
 {
@@ -22,13 +23,6 @@ struct AITimer
 
     float aiTimer;  // 00
     float timer;    // 04
-};
-
-struct NiPoint3
-{
-    float x;  // 00
-    float y;  // 04
-    float z;  // 08
 };
 
 // A position and the space that holds it.

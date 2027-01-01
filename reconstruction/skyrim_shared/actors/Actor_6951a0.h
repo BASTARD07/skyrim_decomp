@@ -10,7 +10,8 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1403b0000_a_f4.cpp:61 resembles BSHandleRefObject::DecRefCount (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140d90000_b_f4.cpp:300 resembles Actor::GetProcessLevel (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // AutoMemContext, BSSpinLock: from the included bscore headers, labelled there; BSFixedString, BSFixedStringCI: from unmapped/support/FreeFunction_549640.h, labelled there
-// Actor, ActorState, ActorValueOwner, ProcessLists, PlayerCharacter, TESObjectCELL, TESPackage, PACKAGE_DATA, TESDataHandler, BGSSaveLoadGame, Calendar, ExtraDataList, BSExtraData, MagicTarget, MagicTarget::SpellDispelData, IAnimationGraphManagerHolder, MovementControllerNPC, IMovementMotionDrivenControl, TESBoundObject, BSHandleRefObject, TESObjectREFR, ActorPackage, NiPointer, BSPointerHandle, BSPointerHandleManagerInterface, ActorHandle, ObjectRefHandle, BSSpinLockGuard: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views, only what this function uses is declared
+// OBJ_REFR: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through skyrim_shared/refs/OBJ_REFR_2e1810.h
+// Actor, ActorState, ActorValueOwner, ProcessLists, PlayerCharacter, TESObjectCELL, TESPackage, PACKAGE_DATA, TESDataHandler, BGSSaveLoadGame, Calendar, ExtraDataList, BSExtraData, MagicTarget, MagicTarget::SpellDispelData, IAnimationGraphManagerHolder, MovementControllerNPC, IMovementMotionDrivenControl, BSHandleRefObject, TESObjectREFR, ActorPackage, NiPointer, BSPointerHandle, BSPointerHandleManagerInterface, ActorHandle, ObjectRefHandle, BSSpinLockGuard: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views, only what this function uses is declared
 // ActorProcess: STANDIN CRASHLOGGER_PDB(59818@2026.10.24); CommonLibSSE-NG calls it AIProcess
 // BSTAnimationEventSink: STANDIN GUESS(low); the event sink base of a reference, BSTEventSink of animation graph events in CommonLibSSE-NG
 // Actor::MoveToLow, IAnimationGraphManagerHolder::SetGraphVariable, ActorState::DoClearMoveModeBits, Actor::RestoreActorValue, Actor::InterruptCast, ProcessLists::StopCombatAndAlarmOnActor, ActorProcess::SetProcessLevelLow, ActorProcess::ClearFurniture, ActorProcess::IsArrested, TESPackage::IsInterruptPackage, Calendar::GetHour: CRASHLOGGER_PDB(59818@2026.10.24); the virtual slot of MoveToLow is the one CommonLibSSE-NG gives MovetoLow
@@ -20,7 +21,7 @@
 // boolBits, boolFlags, currentProcess, voiceTimer, movementController, middleLow, middleHigh, high, currentPackage, hourLastProcessed, dateLastProcessed, processLevel, globalFlags, grassCreateLock, grassTaskLock, cellFlags, postUpdateDispelList: CRASHLOGGER_PDB(59818@2026.10.24)
 // packageLock, package, data, target, currentProcedureIndex, packageStartTime, modifiedPackageFlag, modifiedInterruptFlag, actorPackageFlags, preferredSpeed: CRASHLOGGER_PDB(59818@2026.10.24); ActorPackage, and data also of BaseExtraList
 // parentCell, loadedData, extraList, refScale, modelState, preDestroyed: CRASHLOGGER_PDB(59818@2026.10.24); TESObjectREFR
-// OBJ_REFR, OBJ_REFR::objectReference, OBJ_REFR::angle, OBJ_REFR::location, TESObjectREFR::data, TESPackage::packData, PACKAGE_DATA::packFlags, PACKAGE_DATA::packType, ActorState::sitSleepState, ActorState::flyState, ActorState::lifeState, ActorState::knockState, ActorState::meleeAttackState: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// TESObjectREFR::data, TESPackage::packData, PACKAGE_DATA::packFlags, PACKAGE_DATA::packType, ActorState::sitSleepState, ActorState::flyState, ActorState::lifeState, ActorState::knockState, ActorState::meleeAttackState: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // ActorState::movingFlags, ExtraDataList::presence: GUESS(low)
 // ACTOR_LIFE_STATE, kAlive, kDying, kEssentialDown, SIT_SLEEP_STATE, kNormal, ActorValue, kHealth: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // TESObjectREFR::PauseCurrentDialogue, TESObjectREFR::IsDead, Actor::IsInCombat, Actor::GetHandle, Actor::GetActorValueModifier, Actor::SetLifeState, NiPointer::_ptr, BSPointerHandle::_handle, BSSpinLockGuard::_lock, BSHandleRefObject::DeleteThis, BSHandleRefObject::DecRefCount, BSHandleRefObject::QRefCount, kRefCountMask, ProcessLists::GetSingleton, ActorState::Unk_14, ActorState::Unk_15, TESObjectCELL::IsInteriorCell, BSPointerHandleManagerInterface::GetSmartPointer, a_smartPointerOut: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
@@ -37,6 +38,7 @@
 // TESForm: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); this class and the types declared with it are labelled in the included skyrim_shared/forms/TESForm.h
 // TESForm::formFlags: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) CRASHLOGGER_PDB(59818@2026.10.24); through skyrim_shared/forms/TESForm.h
 // TESForm::RemoveChange: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through skyrim_shared/forms/TESForm.h
+// TESBoundObject: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 #pragma once
 
 #include <cstddef>
@@ -47,6 +49,7 @@
 #include "../../bscore/BSSpinLock.h"
 #include "../../unmapped/support/FreeFunction_549640.h"
 #include "../forms/TESForm.h"
+#include "../refs/OBJ_REFR_2e1810.h"
 
 extern "C" __declspec(dllimport) void __stdcall Sleep(unsigned long a_milliseconds);
 
@@ -293,15 +296,6 @@ public:
 };
 static_assert(sizeof(ExtraDataList) == 0x18, "extra data list size");
 
-class TESBoundObject;
-
-// What a reference shows and where it stands.
-struct OBJ_REFR
-{
-    TESBoundObject* objectReference;  // 00
-    float           angle[3];         // 08
-    float           location[3];      // 14
-};
 static_assert(sizeof(OBJ_REFR) == 0x20, "reference data size");
 
 class TESObjectREFR :

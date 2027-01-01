@@ -5,7 +5,9 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140d70000_f_f4.cpp:529 declares AIProcess::ClearCurrentPackage (name only; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140580000_d_f4.cpp:390 declares ACTOR_ACTION_TYPE (name only; CC0-1.0)
 // AutoMemContext: from bscore/AutoMemContext.h; BSReadWriteLock: from bscore/BSReadWriteLock.h; BSSimpleList: from bscore/BSSimpleList.h; labelled there
-// AIProcess, Actor, ActorMover, BGSScene, BaseExtraList, BSExtraData, Crime, ExtraDataList, ExtraFactionChanges, OBJ_REFR, PACKAGE_DATA, PlayerCharacter, TESBoundObject, TESDataHandler, TESFaction, TESNPC, TESObjectREFR, TESPackage: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views, only what this function uses is declared
+// BSExtraData: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) EXE_RTTI; through skyrim_shared/extradata/BSExtraData_185420.h
+// OBJ_REFR: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through skyrim_shared/refs/OBJ_REFR_2e1810.h
+// AIProcess, Actor, ActorMover, BGSScene, BaseExtraList, Crime, ExtraDataList, ExtraFactionChanges, PACKAGE_DATA, PlayerCharacter, TESBoundObject, TESDataHandler, TESFaction, TESNPC, TESObjectREFR, TESPackage: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views, only what this function uses is declared
 // MenuTopicManager, TrespassPackage, ActorPackage: STANDIN CRASHLOGGER_PDB(59818@2026.10.24); partial views
 // PACKAGE_TYPE, kTrespass, kSpectator, kGetUpFromChairBed, kInGameDialogue, kStealWarning, kVampireFeed, kCannibal, kLanding, kMountActor: CRASHLOGGER_PDB(59818@2026.10.24)
 // CRIME_TYPE, kSteal, kPickpocket: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
@@ -36,6 +38,8 @@
 #include "../../bscore/BSReadWriteLock.h"
 #include "../../bscore/BSSimpleList.h"
 #include "../forms/TESForm.h"
+#include "../extradata/BSExtraData_185420.h"
+#include "../refs/OBJ_REFR_2e1810.h"
 
 class Actor;
 class BGSScene;
@@ -115,14 +119,6 @@ struct Crime
     TESFaction*   crimeFaction;  // 60
 };
 static_assert(offsetof(Crime, crimeFaction) == 0x60, "Crime::crimeFaction offset");
-
-class BSExtraData
-{
-public:
-    virtual ~BSExtraData();  // 00
-
-    BSExtraData* unk08;  // 08
-};
 
 class ExtraFactionChanges : public BSExtraData
 {
@@ -206,11 +202,6 @@ public:
     bool IsClearingData() const;  // callee at 0x1c2280
 };
 
-struct OBJ_REFR
-{
-    TESBoundObject* objectReference;  // 00
-    float           unk08[6];         // 08
-};
 static_assert(sizeof(OBJ_REFR) == 0x20, "OBJ_REFR size");
 
 class TESObjectREFR : public TESForm

@@ -13,7 +13,7 @@
       "_CL_"
     ],
     "hosts": {
-      "mac-wine": {
+      "homelab-wine": {
         "command_flags": [
           "/nologo",
           "/c",
@@ -27,7 +27,7 @@
           "/Ireconstruction",
           "/showIncludes"
         ],
-        "object_sha256": "1697dc26b5f77d187d3dfad8a99c5c2881789d3fad0832cc622a18e51e498a65",
+        "object_sha256": "93c9276fa100d36e725740af384f77c1c5d1310599075e05e1ff08f2d6548294",
         "opened_equals_closure": true,
         "repository_files_opened": [
           "reconstruction/bscore/BSTArray_ce0a20.h",
@@ -41,24 +41,25 @@
           "reconstruction/skyrim_shared/forms/TESFaction_3b5830.h",
           "reconstruction/skyrim_shared/forms/TESForm.h",
           "reconstruction/skyrim_shared/magic/MagicTarget_5d2750.cpp",
-          "reconstruction/skyrim_shared/magic/MagicTarget_5d2750.h"
+          "reconstruction/skyrim_shared/magic/MagicTarget_5d2750.h",
+          "reconstruction/skyrim_shared/refs/BSHandleRefObject.h"
         ]
       }
     }
   },
   "ci_confirmation": {
-    "base_sha": "89ad3f3965b4b0037591169738770bef1d5df89e",
+    "base_sha": "d424d72facf3e75bc3d4c88045ca648c909e2582",
     "build_id": "sse-steam-1-7-104",
     "compiler_pins_sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf",
     "conclusion": "success",
     "event": "pull_request",
     "first_host": {
-      "host_id": "mac-wine",
+      "host_id": "homelab-wine",
       "loader": "wine",
-      "machine": "maintainer-mac",
-      "os": "macos"
+      "machine": "homelab-podman",
+      "os": "linux"
     },
-    "head_sha": "5d74503c7ca513c1489289286ac0481a6e4bb08e",
+    "head_sha": "cde55d1b97772e835591fd6ae0d79e30b62bba6e",
     "host_id": "github-windows-native",
     "job": "hash",
     "kind": "pr-check-hash",
@@ -71,10 +72,10 @@
     "recipe_sha256": "a6df3f3f1af44ec7ba9c6e181357718ee3fa4577d33abb58c3176ae33fd52d2c",
     "result": "hash-match",
     "run_attempt": 1,
-    "run_id": 53104017107,
+    "run_id": 53107706625,
     "rva": "0x5d2750",
     "schema": 2,
-    "source_sha256": "65d10727f170d90dfd645bcf2224bc0f2211b53ebd6400928ab2f24c5660a61f",
+    "source_sha256": "c76836bdc70530d7b7d234dcf62bb6019d0fe78a018298b6193d5bcf5beb15c1",
     "status": "pass",
     "symbols": [
       "?CheckAddiction@MagicTarget@@QEAA_NPEAVAlchemyItem@@@Z"
@@ -103,14 +104,14 @@
   "reproduction": "Compile with the pinned recipe and compare with tools/verifier/attempt on a registered first host; the second host is the pr-check.yml hash job of the recorded run, which compiles the same source and checks the published target hashes.",
   "runs": [
     {
-      "compared_on": "mac-wine",
-      "compiled_on": "mac-wine",
+      "compared_on": "homelab-wine",
+      "compiled_on": "homelab-wine",
       "report": {
         "acceptance": "not-evaluated",
         "candidate": {
           "code_section_sha256": "7bbcd951f0f236f5c6ae76889d32b87f4a0d80203172d23fcc6ebe6e5dce7a40",
           "code_sections": 3,
-          "object_sha256": "1697dc26b5f77d187d3dfad8a99c5c2881789d3fad0832cc622a18e51e498a65"
+          "object_sha256": "93c9276fa100d36e725740af384f77c1c5d1310599075e05e1ff08f2d6548294"
         },
         "comparator": {
           "source_sha256": "6bf71d89b21ea1da2659302269501becec45984942f017f52a1b71d339d08e46",
@@ -194,7 +195,7 @@
         "result": "pass",
         "source": {
           "path": "reconstruction/skyrim_shared/magic/MagicTarget_5d2750.cpp",
-          "source_revision": "65d10727f170d90dfd645bcf2224bc0f2211b53ebd6400928ab2f24c5660a61f"
+          "source_revision": "c76836bdc70530d7b7d234dcf62bb6019d0fe78a018298b6193d5bcf5beb15c1"
         },
         "symbol_map_sha256": "062c05d07d2ac6db06362898d86fea0dcd2c9ca75446bf34d3839dc223d55021",
         "target": {
@@ -207,7 +208,7 @@
   ],
   "source": {
     "compiled": "reconstruction/skyrim_shared/magic/MagicTarget_5d2750.cpp",
-    "digest": "65d10727f170d90dfd645bcf2224bc0f2211b53ebd6400928ab2f24c5660a61f",
+    "digest": "c76836bdc70530d7b7d234dcf62bb6019d0fe78a018298b6193d5bcf5beb15c1",
     "digest_method": "tu-sha256-v2",
     "translation_unit": [
       "reconstruction/bscore/BSTArray_ce0a20.h",
@@ -221,7 +222,8 @@
       "reconstruction/skyrim_shared/forms/TESFaction_3b5830.h",
       "reconstruction/skyrim_shared/forms/TESForm.h",
       "reconstruction/skyrim_shared/magic/MagicTarget_5d2750.cpp",
-      "reconstruction/skyrim_shared/magic/MagicTarget_5d2750.h"
+      "reconstruction/skyrim_shared/magic/MagicTarget_5d2750.h",
+      "reconstruction/skyrim_shared/refs/BSHandleRefObject.h"
     ]
   },
   "submitter": "bastard07",

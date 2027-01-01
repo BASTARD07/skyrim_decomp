@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/85339f44f2f7cfeae1650b98e7013b9a5fb9229aaeb87c8ddf5af4637c14c633.json",
+  "versions": [
+    {
+      "sha256": "85339f44f2f7cfeae1650b98e7013b9a5fb9229aaeb87c8ddf5af4637c14c633",
+      "base": null,
+      "added": [
+        "?Function2cb730@TESObjectCELL@@QEBA?AVNiPoint3@@XZ",
+        "?Function1742a0@ExtraDataList@@QEBAXAEAVNiPoint3@@@Z",
+        "?g_pointOrigin331c458@@3VNiPoint3@@B"
+      ]
+    }
+  ]
+}

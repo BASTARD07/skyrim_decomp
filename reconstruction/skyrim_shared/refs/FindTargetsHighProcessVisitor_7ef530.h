@@ -4,13 +4,15 @@
 // FindTargetsHighProcessVisitor: CRASHLOGGER_PDB(59818@2026.10.24)
 // FindTargetsHighProcessVisitor::operator(), IsSpellTarget: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // sourceActor, radiusSquared: GUESS(low); as in the merged Hazard_7ee0a0.h, whose visitor has the call operator as Function7ef530
-// TESObjectREFR, Actor, Hazard, BGSHazard, BSExtraData, MagicCaster, ExtraMagicCaster, NonActorMagicCaster, MagicTarget: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views, the merged ones leave out GetMagicCaster, the location, the spell or CastSpellImmediate
+// BSExtraData: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) EXE_RTTI; through skyrim_shared/extradata/BSExtraData_185420.h
+// TESObjectREFR, Actor, Hazard, BGSHazard, MagicCaster, ExtraMagicCaster, NonActorMagicCaster, MagicTarget: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views, the merged ones leave out GetMagicCaster, the location, the spell or CastSpellImmediate
 // IsHostileToActor: CRASHLOGGER_PDB(59818@2026.10.24)
-// MagicItem, CastingSource, kInstant, GetMagicCaster, CastSpellImmediate, angle, location, magnitude, hazard, spell, next, blameActor, DeleteThis, a_spell, a_noHitEffectArt, a_target, a_effectiveness, a_hostileEffectivenessOnly, a_magnitudeOverride, a_blameActor: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// MagicItem, CastingSource, kInstant, GetMagicCaster, CastSpellImmediate, angle, location, magnitude, hazard, spell, blameActor, DeleteThis, a_spell, a_noHitEffectArt, a_target, a_effectiveness, a_hostileEffectivenessOnly, a_magnitudeOverride, a_blameActor: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // NiPoint3: from skyrim_shared/pathfinding/BSPathingLocation.h; BSHandleRefObject, BSPointerHandle, BSPointerHandleManagerInterface, BSPointerHandleSmartPointer: from skyrim_shared/refs/BSPointerHandleLookup.h
 // ActorHandle, ActorPointer, a_actor, a_source, a_item, unk<offset>, Slot<number>: GUESS(low)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140fb0000_c_f5_mbstarrayheap-bsuntypedpointerhandle.cpp:565
 // TESForm: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); this class and the types declared with it are labelled in the included skyrim_shared/forms/TESForm.h
+// next: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 #pragma once
 
 #include <cstddef>
@@ -19,6 +21,7 @@
 #include "skyrim_shared/pathfinding/BSPathingLocation.h"
 #include "skyrim_shared/refs/BSPointerHandleLookup.h"
 #include "../forms/TESForm.h"
+#include "../extradata/BSExtraData_185420.h"
 
 class Actor;
 class MagicItem;
@@ -27,15 +30,6 @@ class TESObjectREFR;
 enum class CastingSource : std::int32_t
 {
     kInstant = 3
-};
-
-// The base of the data that hangs on a reference.
-class BSExtraData
-{
-public:
-    virtual ~BSExtraData();  // 00
-
-    BSExtraData* next;  // 08
 };
 
 // Casts spells.

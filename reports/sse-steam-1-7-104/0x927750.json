@@ -27,12 +27,14 @@
           "/Ireconstruction",
           "/showIncludes"
         ],
-        "object_sha256": "6336e8e1a6f22f9aa4941b8452a78e2623e2a471e7b1b8f123e75ba20b11d4ed",
+        "object_sha256": "98ab67558b0612da4210f3921aede17f44ce0ff157f22567b7df8e5472548531",
         "opened_equals_closure": true,
         "repository_files_opened": [
           "reconstruction/bscore/AutoMemContext.h",
           "reconstruction/bscore/BSIntrusiveRefCounted.h",
+          "reconstruction/bscore/BSSimpleList_183090.h",
           "reconstruction/bscore/BSTArray.h",
+          "reconstruction/bscore/BSTSmartPointer_739a40.h",
           "reconstruction/bsmain/INIPrefSettingCollection_cede70.h",
           "reconstruction/bsmain/SettingT.h",
           "reconstruction/bsscript/ConsoleFunctions_372510.h",
@@ -48,7 +50,7 @@
     }
   },
   "ci_confirmation": {
-    "base_sha": "637012ad66b86d2c3888274b93046569f4b7fbf3",
+    "base_sha": "d424d72facf3e75bc3d4c88045ca648c909e2582",
     "build_id": "sse-steam-1-7-104",
     "compiler_pins_sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf",
     "conclusion": "success",
@@ -59,7 +61,7 @@
       "machine": "homelab-podman",
       "os": "linux"
     },
-    "head_sha": "b0cb2d65993432c91c398067ae1fe51254b00d97",
+    "head_sha": "cde55d1b97772e835591fd6ae0d79e30b62bba6e",
     "host_id": "github-windows-native",
     "job": "hash",
     "kind": "pr-check-hash",
@@ -72,10 +74,10 @@
     "recipe_sha256": "b1119bb6d7e96bcd776dd4e4ac598fb74441d25e055ecd1c733a71482655bcfc",
     "result": "hash-match",
     "run_attempt": 1,
-    "run_id": 53097808661,
+    "run_id": 53107706625,
     "rva": "0x927750",
     "schema": 2,
-    "source_sha256": "4c4c303a986c109614c3ffd45d83bbbec71cf65804c2e8bd230a93a06c9bbfb7",
+    "source_sha256": "2c4f3d75f5967bd25d990c4e06b1df0a649853a9200662c033f75208f81eb17d",
     "status": "pass",
     "symbols": [
       "?Function927750@EnchantConstructMenu_927750@CraftingSubMenus@@QEAAXI_N@Z"
@@ -111,7 +113,7 @@
         "candidate": {
           "code_section_sha256": "f1cc921a1748973c34b759a0ede1ee3b85d6831a70bec9747511daf339e5bc38",
           "code_sections": 2,
-          "object_sha256": "6336e8e1a6f22f9aa4941b8452a78e2623e2a471e7b1b8f123e75ba20b11d4ed"
+          "object_sha256": "98ab67558b0612da4210f3921aede17f44ce0ff157f22567b7df8e5472548531"
         },
         "comparator": {
           "source_sha256": "6bf71d89b21ea1da2659302269501becec45984942f017f52a1b71d339d08e46",
@@ -198,7 +200,7 @@
         "result": "pass",
         "source": {
           "path": "reconstruction/skyrim/interface/EnchantConstructMenu_927750.cpp",
-          "source_revision": "4c4c303a986c109614c3ffd45d83bbbec71cf65804c2e8bd230a93a06c9bbfb7"
+          "source_revision": "2c4f3d75f5967bd25d990c4e06b1df0a649853a9200662c033f75208f81eb17d"
         },
         "symbol_map_sha256": "783b3b488844095645baa026830b7f8583cef8aefb60a135c252a3b00cf3d89a",
         "target": {
@@ -211,12 +213,14 @@
   ],
   "source": {
     "compiled": "reconstruction/skyrim/interface/EnchantConstructMenu_927750.cpp",
-    "digest": "4c4c303a986c109614c3ffd45d83bbbec71cf65804c2e8bd230a93a06c9bbfb7",
+    "digest": "2c4f3d75f5967bd25d990c4e06b1df0a649853a9200662c033f75208f81eb17d",
     "digest_method": "tu-sha256-v2",
     "translation_unit": [
       "reconstruction/bscore/AutoMemContext.h",
       "reconstruction/bscore/BSIntrusiveRefCounted.h",
+      "reconstruction/bscore/BSSimpleList_183090.h",
       "reconstruction/bscore/BSTArray.h",
+      "reconstruction/bscore/BSTSmartPointer_739a40.h",
       "reconstruction/bsmain/INIPrefSettingCollection_cede70.h",
       "reconstruction/bsmain/SettingT.h",
       "reconstruction/bsscript/ConsoleFunctions_372510.h",

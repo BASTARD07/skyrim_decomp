@@ -8,14 +8,15 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1401f0000_b_f4.cpp:275 resembles TESObjectREFR::AsActor (found by the origin check after drafting; not opened while drafting; nothing was adapted from it; CC0-1.0)
 // InventoryChanges, entryList, owner, totalWeight, armorWeight, changed, TESForm, formType, TESBoundObject, TESObjectREFR, Actor, TESNPC, defaultOutfit, sleepOutfit, BGSOutfit, outfitItems, TESLevItem: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // TESLeveledList, entries, chanceNone, llFlags, numEntries, unk13, unk18, chanceGlobal, LEVELED_OBJECT, TESGlobal, CALCED_OBJECT, form, count, containerItem, CalculateCurrentFormList, a_level, a_count, a_calcedObjects, a_arg5, a_usePlayerLevel: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// BaseFormComponent, ContainerItemExtra, ContainerItemExtra::owner, conditional, healthMult, TESContainer, containerObjects, numContainerObjects, ContainerObject, obj, itemExtra: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// OBJ_REFR: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through skyrim_shared/refs/OBJ_REFR_2e1810.h
+// BaseFormComponent: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through declarations/BaseFormComponent.h
+// ContainerItemExtra, ContainerItemExtra::owner, conditional, healthMult, TESContainer, containerObjects, numContainerObjects, ContainerObject, obj, itemExtra: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // ACTOR_BASE_DATA, actorBaseFlags, magickaOffset, staminaOffset, level, calcLevelMin, calcLevelMax, speedMult, baseDisposition, templateUseFlags, healthOffset, bleedoutOverride, actorData, deathItem, voiceType, BGSVoiceType, baseTemplateForm, FACTION_RANK, factions: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // sourceFiles, formFlags, formID, inGameFormFlags: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // InventoryEntryData, object, extraLists, countDelta, ExtraDataList, BSSimpleList, item, next, BSTArray, BSScrapArray, BSTArrayHeapAllocator, BSTArrayHeapAllocator::_data, BSTArrayHeapAllocator::_capacity, BSTArray::a_capacity: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // BSTArrayBase, IAllocatorFunctor, Allocate, Reallocate, Deallocate, BSScrapArrayAllocator, _allocator, _data, _capacity, size: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // TESObjectREFR::GetCalcLevel, TESObjectREFR::GetContainer, TESObjectREFR::GetBaseObject, a_adjustLevel: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// TESObjectREFR::data, OBJ_REFR, OBJ_REFR::objectReference: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// OBJ_REFR::angle, OBJ_REFR::location: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); NG declares them as NiPoint3, held here as three floats each
+// TESObjectREFR::data, OBJ_REFR::objectReference: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // InventoryChanges::InitLeveledItems, InventoryChanges::unk19, unk1A, unk1B, unk1C, TESActorBaseData, TESActorBaseData::GetLevel, changeFlags, BSTArrayBase::InitialReserve: CRASHLOGGER_PDB(59818@2026.10.24)
 // BSTArrayAllocatorFunctor: EXE_RTTI; the vftable the inlined array constructor stores is the one the image's type information names BSTArrayAllocatorFunctor<BSScrapArrayAllocator>
 // OutfitItemCapture, OutfitItemCapture::outfit, OutfitItemCapture::self, OutfitItemCapture::level, ForEachOutfitItemGuess: GUESS(low); the names of reconstruction/skyrim_shared/inventory/InventoryChanges.h
@@ -27,6 +28,8 @@
 #include <cstddef>
 #include <cstdint>
 #include <cstdlib>
+#include "../../declarations/BaseFormComponent.h"
+#include "../refs/OBJ_REFR_2e1810.h"
 
 // A singly linked list whose head node is stored in place.
 template <class T>
@@ -139,12 +142,6 @@ public:
 // An array whose storage comes from the scratch heap.
 template <class T>
 using BSScrapArray = BSTArray<T, BSScrapArrayAllocator>;
-
-class BaseFormComponent
-{
-public:
-    virtual ~BaseFormComponent();
-};
 
 class TESForm : public BaseFormComponent
 {
@@ -292,13 +289,6 @@ constexpr std::uint8_t kLeveledItemFormType = 0x35;
 
 class Actor;
 
-// The base object and placement of a reference.
-struct OBJ_REFR
-{
-    TESBoundObject* objectReference;  // 00
-    float           angle[3];         // 08
-    float           location[3];      // 14
-};
 static_assert(sizeof(OBJ_REFR) == 0x20, "OBJ_REFR size");
 
 class TESObjectREFR : public TESForm  // partial view: the members after data are left out

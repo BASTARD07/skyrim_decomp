@@ -1,30 +1,20 @@
-// Source exposure: mixed (community headers; the pinned image listing).
-// Code origin: original reconstruction from the pinned image listing; names as labelled below
+// Source exposure: mixed (community headers; the pinned image listing; the public Fallout 4 sibling decompilation through the included gamebryo/nimain/NiPoint3_f23b90.h).
+// Code origin: local code reconstructed from the pinned image listing; names as labelled below. The NiPoint3 copy constructor is adapted in gamebryo/nimain/NiPoint3_f23b90.h.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // TESObjectCELL, TESFullName, ExtraDataList: EXE_RTTI
-// NiPoint3, x, y, z, fullName, grassCreateLock, grassTaskLock, cellFlags, cellGameFlags, cellState, autoWaterLoaded, cellDetached, pad047, extraList: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// NiPoint3: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0) COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through gamebryo/nimain/NiPoint3_f23b90.h
+// fullName, grassCreateLock, grassTaskLock, cellFlags, cellGameFlags, cellState, autoWaterLoaded, cellDetached, pad047, extraList: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // BSSpinLock: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); declared in the included bscore/BSSpinLock.h
-// TESObjectCELL::Function2cb730, ExtraDataList::Function1742a0, niPointZero, a_out, a_source, result: GUESS(low)
+// TESObjectCELL::Function2cb730, ExtraDataList::Function1742a0, a_out, result: GUESS(low)
 // TESForm: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); this class and the types declared with it are labelled in the included skyrim_shared/forms/TESForm.h
+// g_pointOrigin331c458: GUESS(low); through gamebryo/nimain/NiPoint3_f23b90.h
+// x, y, z: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 #pragma once
 
 #include <cstdint>
 #include "../../bscore/BSSpinLock.h"
 #include "../forms/TESForm.h"
-
-class NiPoint3
-{
-public:
-    NiPoint3() = default;
-    NiPoint3(const NiPoint3& a_source) : x(a_source.x), y(a_source.y), z(a_source.z) {}
-
-    float x;  // 0
-    float y;  // 4
-    float z;  // 8
-};
-
-// The shared zero point.
-extern NiPoint3 niPointZero;
+#include "../../gamebryo/nimain/NiPoint3_f23b90.h"
 
 class ExtraDataList
 {

@@ -1,23 +1,26 @@
 // Source exposure: mixed (community declarations; CrashLogger PDB names; the executable's RTTI; the pinned image listing).
-// Code origin: original reconstruction from the pinned image listing; names as labelled below.
+// Code origin: original reconstruction from the pinned image listing; names as labelled below. The BSTEventSink destructor is defined in bscore/BSTEventSink.h.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // DialogueMenu, IMenu: EXE_RTTI
 // DialogueMenu::Ctor, IMenu::IMenu, IMenu::uiMovie, IMenu::depthPriority, IMenu::menuFlags, IMenu::inputContext: CRASHLOGGER_PDB(59818@2026.10.24)
 // BSScaleformManager, BSScaleformManager::LoadMovie, ScaleModeType, GFxMovieView, GPtr: CRASHLOGGER_PDB(59818@2026.10.24)
 // BSTArrayHeapAllocator, SendHUDMessage::PushHUDMode, DialogueMenu::Data, DialogueMenu::unk38: CRASHLOGGER_PDB(59818@2026.10.24)
-// BSTEventSink, BSTEventSource, BSTEventSource::AddEventSink, MenuOpenCloseEvent: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// BSEventNotifyControl, BSEventNotifyControl::kContinue, ProcessEvent, BSTArray, BSTArrayBase, UI: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// BSTEventSink, BSEventNotifyControl: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through bscore/BSTEventSink.h
+// BSTEventSource, BSTEventSource::AddEventSink, MenuOpenCloseEvent: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// ProcessEvent, BSTArray, BSTArrayBase, UI: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // kUpdateUsesCursor, kDontHideCursorWhenTopmost, ScaleModeType::kExactFit: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // GPtr::object, kMenuContext, g_scaleformManager369b060, g_ui219e5c0, g_dialogueMenuMovieName19749f8: GUESS(low)
 // g_dialogueHudMode1974a08, g_dialogueMenuFlag32563f9, menuOpenCloseEventSource, menuGap08, gap19, gap1A: GUESS(low)
-// spare24, delegate28, dataBytes, sourceBytes, gap00, gap04, gap0C: GUESS(low)
+// spare24, delegate28, dataBytes, sourceBytes, gap51, gap00, gap04, gap0C: GUESS(low)
 // BSTArrayHeapAllocator::data, BSTArrayHeapAllocator::capacity, BSTArrayBase::size: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // DialogueMenu::Accept, CallbackProcessor, a_processor, FxDelegateArgs, a_params: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // DialogueMenu::SkipTextCallback, DialogueMenu::TopicClickedCallback, DialogueMenu::Function92ac00, DialogueMenu::Function92ac70: GUESS(low); the first two are named after the text they are registered under, the other two as in the merged units DialogueMenu_92ac00 and DialogueMenu_92ac70
+// BSTEventSource::notifying: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); as in bscore/BSTEventSource_cf2b60.h
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
+#include "../../bscore/BSTEventSink.h"
 
 class GFxMovieView;
 
@@ -77,23 +80,10 @@ public:
     static void PushHUDMode(const char* a_mode);  // external
 };
 
-enum class BSEventNotifyControl : std::uint32_t
-{
-    kContinue = 0,
-};
-
 class MenuOpenCloseEvent;
 
 template <class Event>
 class BSTEventSource;
-
-template <class Event>
-class BSTEventSink
-{
-public:
-    virtual ~BSTEventSink() {}
-    virtual BSEventNotifyControl ProcessEvent(const Event* a_event, BSTEventSource<Event>* a_source) = 0;
-};
 
 template <class Event>
 class BSTEventSource
@@ -101,7 +91,9 @@ class BSTEventSource
 public:
     void AddEventSink(BSTEventSink<Event>* a_sink);  // external
 
-    std::uint8_t sourceBytes[0x58];
+    std::uint8_t sourceBytes[0x50];
+    bool         notifying;    // 50
+    std::uint8_t gap51[0x7];  // 51
 };
 
 class UI

@@ -1,11 +1,12 @@
 // Source exposure: mixed (community declarations; the pinned image listing and its RTTI names).
 // Code origin: original reconstruction from the pinned image listing; names as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// BaseFormComponent, TESModel, TESModelTextureSwap: EXE_RTTI
+// BaseFormComponent: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) EXE_RTTI; through declarations/BaseFormComponent.h
+// TESModel, TESModelTextureSwap: EXE_RTTI
 // BGSTextureSet, AlternateTexture: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views
-// InitializeDataComponent, ClearDataComponent, CopyComponent, model, textures, alternateTextures, numAlternateTextures, textureSet, index3D, name3D: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// model, textures, alternateTextures, numAlternateTextures, textureSet, index3D, name3D: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // AutoMemContext: from bscore/AutoMemContext.h, labelled there
-// TESModel::unk18, TESModel::unk20, TESModelTextureSwap::unk34, BaseFormComponent::Slot04 to BaseFormComponent::Slot06: GUESS(low)
+// TESModel::unk18, TESModel::unk20, TESModelTextureSwap::unk34, TESModel::Slot04 to TESModel::Slot06: GUESS(low)
 // TESModelTextureSwap::AddAlternateTexture, kMemoryContextModels, kNoIndex3D: GUESS(low)
 // Adapted bodies: none known.
 // BSFixedString: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); declared and labelled in the included bscore/BSFixedString.h
@@ -16,17 +17,9 @@
 
 #include "../../bscore/AutoMemContext.h"
 #include "../../bscore/BSFixedString.h"
+#include "../../declarations/BaseFormComponent.h"
 
 class BGSTextureSet;
-
-class BaseFormComponent
-{
-public:
-    virtual ~BaseFormComponent();                                  // 00
-    virtual void InitializeDataComponent();                        // 01
-    virtual void ClearDataComponent();                             // 02
-    virtual void CopyComponent(BaseFormComponent* a_other);        // 03
-};
 
 class TESModel : public BaseFormComponent
 {

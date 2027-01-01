@@ -13,7 +13,7 @@
       "_CL_"
     ],
     "hosts": {
-      "mac-wine": {
+      "homelab-wine": {
         "command_flags": [
           "/nologo",
           "/c",
@@ -27,7 +27,7 @@
           "/Ireconstruction",
           "/showIncludes"
         ],
-        "object_sha256": "f233201b533c1cd6ee5fdd9c48fec10eeffeb95b4f5e574c59a15de38237b48d",
+        "object_sha256": "1670adbc9eea2349c2a5147c2f3ebedc7bd375b5900c3be50ca9f74d4c16fcc7",
         "opened_equals_closure": true,
         "repository_files_opened": [
           "reconstruction/bscore/BSTArray_ce0a20.h",
@@ -40,24 +40,25 @@
           "reconstruction/skyrim/ai/combat/CombatTargetLocationSearch_85a3c0.h",
           "reconstruction/skyrim_shared/forms/BaseFormComponent.h",
           "reconstruction/skyrim_shared/forms/TESForm.h",
+          "reconstruction/skyrim_shared/refs/BSHandleRefObject.h",
           "reconstruction/skyrim_shared/saveload/BGSLoadGameBuffer_532c50.h"
         ]
       }
     }
   },
   "ci_confirmation": {
-    "base_sha": "89ad3f3965b4b0037591169738770bef1d5df89e",
+    "base_sha": "d424d72facf3e75bc3d4c88045ca648c909e2582",
     "build_id": "sse-steam-1-7-104",
     "compiler_pins_sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf",
     "conclusion": "success",
     "event": "pull_request",
     "first_host": {
-      "host_id": "mac-wine",
+      "host_id": "homelab-wine",
       "loader": "wine",
-      "machine": "maintainer-mac",
-      "os": "macos"
+      "machine": "homelab-podman",
+      "os": "linux"
     },
-    "head_sha": "5d74503c7ca513c1489289286ac0481a6e4bb08e",
+    "head_sha": "cde55d1b97772e835591fd6ae0d79e30b62bba6e",
     "host_id": "github-windows-native",
     "job": "hash",
     "kind": "pr-check-hash",
@@ -70,10 +71,10 @@
     "recipe_sha256": "b1119bb6d7e96bcd776dd4e4ac598fb74441d25e055ecd1c733a71482655bcfc",
     "result": "hash-match",
     "run_attempt": 1,
-    "run_id": 53104017107,
+    "run_id": 53107706625,
     "rva": "0x85a3c0",
     "schema": 2,
-    "source_sha256": "7d69d0cd86347d3a6a85688175fa37de302a9fff54d314a9b3b5318504520e98",
+    "source_sha256": "c767e84c4d1a698b696f7721dbdfe198e54cfcb26faa6df3daf303fcd9b7ea10",
     "status": "pass",
     "symbols": [
       "?LoadGame@CombatTargetLocationSearch@@UEAAXPEAVBGSLoadGameBuffer@@@Z"
@@ -102,14 +103,14 @@
   "reproduction": "Compile with the pinned recipe and compare with tools/verifier/attempt on a registered first host; the second host is the pr-check.yml hash job of the recorded run, which compiles the same source and checks the published target hashes.",
   "runs": [
     {
-      "compared_on": "mac-wine",
-      "compiled_on": "mac-wine",
+      "compared_on": "homelab-wine",
+      "compiled_on": "homelab-wine",
       "report": {
         "acceptance": "not-evaluated",
         "candidate": {
           "code_section_sha256": "fc8711ec5884bb2ed364a30ae0cf603b6bdcd8d7fe84384fda4e8d925ce68112",
           "code_sections": 1,
-          "object_sha256": "f233201b533c1cd6ee5fdd9c48fec10eeffeb95b4f5e574c59a15de38237b48d"
+          "object_sha256": "1670adbc9eea2349c2a5147c2f3ebedc7bd375b5900c3be50ca9f74d4c16fcc7"
         },
         "comparator": {
           "source_sha256": "6bf71d89b21ea1da2659302269501becec45984942f017f52a1b71d339d08e46",
@@ -173,7 +174,7 @@
         "result": "pass",
         "source": {
           "path": "reconstruction/skyrim/ai/combat/CombatTargetLocationSearch_85a3c0.cpp",
-          "source_revision": "7d69d0cd86347d3a6a85688175fa37de302a9fff54d314a9b3b5318504520e98"
+          "source_revision": "c767e84c4d1a698b696f7721dbdfe198e54cfcb26faa6df3daf303fcd9b7ea10"
         },
         "symbol_map_sha256": "def80f34ec8024fcf82a6b2a94879e156aefb7718cc663e4a0cc2fbe96dbbfcc",
         "target": {
@@ -186,7 +187,7 @@
   ],
   "source": {
     "compiled": "reconstruction/skyrim/ai/combat/CombatTargetLocationSearch_85a3c0.cpp",
-    "digest": "7d69d0cd86347d3a6a85688175fa37de302a9fff54d314a9b3b5318504520e98",
+    "digest": "c767e84c4d1a698b696f7721dbdfe198e54cfcb26faa6df3daf303fcd9b7ea10",
     "digest_method": "tu-sha256-v2",
     "translation_unit": [
       "reconstruction/bscore/BSTArray_ce0a20.h",
@@ -199,6 +200,7 @@
       "reconstruction/skyrim/ai/combat/CombatTargetLocationSearch_85a3c0.h",
       "reconstruction/skyrim_shared/forms/BaseFormComponent.h",
       "reconstruction/skyrim_shared/forms/TESForm.h",
+      "reconstruction/skyrim_shared/refs/BSHandleRefObject.h",
       "reconstruction/skyrim_shared/saveload/BGSLoadGameBuffer_532c50.h"
     ]
   },

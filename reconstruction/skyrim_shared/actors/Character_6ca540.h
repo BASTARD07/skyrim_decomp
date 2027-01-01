@@ -1,7 +1,8 @@
 // Source exposure: mixed (community headers; the pinned image listing).
 // Code origin: original, from the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// ActionInput, ActionInput::source, ActionInput::target, ActionInput::action, ActionInput::unk20, ActionOutput, ActionOutput::animEvent, ActionOutput::targetAnimEvent, ActionOutput::result, ActionOutput::sequence, ActionOutput::animObjIdle, ActionOutput::sequenceIndex, BGSActionData, BGSActionData::flags, TESActionData, BGSAction, TESObjectREFR, TESIdleForm, BGSDefaultObjectManager, BGSActionData::Clone, BGSActionData::Process, TESActionData::Process, BGSDefaultObjectManager::objects, Character, NiPoint3: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// NiPoint3: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through gamebryo/nimain/NiPoint3_2dfa60.h
+// ActionInput, ActionInput::source, ActionInput::target, ActionInput::action, ActionInput::unk20, ActionOutput, ActionOutput::animEvent, ActionOutput::targetAnimEvent, ActionOutput::result, ActionOutput::sequence, ActionOutput::animObjIdle, ActionOutput::sequenceIndex, BGSActionData, BGSActionData::flags, TESActionData, BGSAction, TESObjectREFR, TESIdleForm, BGSDefaultObjectManager, BGSActionData::Clone, BGSActionData::Process, TESActionData::Process, BGSDefaultObjectManager::objects, Character: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // ActionInput::ActionInput, ActionInput::~ActionInput: STANDIN CRASHLOGGER_PDB(59818@2026.10.24)
 // Character::Function6ca540, Character::Function6aef60, Character::Function867ca0, Character::unk54, ActionInput::Unk_01, ActionInput::Unk_02, ActionInput::Unk_03, BGSDefaultObjectManager::initFlags, ActionOutput::ActionOutput, BGSDefaultObjectManager::GetDefaultObject, unk00, unk08, unk50, unkC08: STANDIN GUESS(low)
 // BSFixedString: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); declared and labelled in the included bscore/BSFixedString.h
@@ -12,6 +13,7 @@
 #include <cstdint>
 #include "../../bscore/BSFixedString.h"
 #include "../forms/TESForm.h"
+#include "../../gamebryo/nimain/NiPoint3_2dfa60.h"
 
 class BGSAction : public TESForm
 {
@@ -98,13 +100,6 @@ public:
     bool Process() override;  // 05
 };
 static_assert(sizeof(TESActionData) == 0x60, "TESActionData size");
-
-struct NiPoint3
-{
-    float x;  // 00
-    float y;  // 04
-    float z;  // 08
-};
 
 class Character : public TESObjectREFR
 {

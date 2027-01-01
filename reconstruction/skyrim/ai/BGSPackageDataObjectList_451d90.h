@@ -5,7 +5,8 @@
 // ObjectRefHandlePtr: STANDIN GUESS(low); from the shared header
 // BGSPackageDataObjectList: EXE_RTTI
 // ObjectListEntry, ObjectListEntry::unk00, ObjectListEntry::handle, ObjectListEntry::unk14, ObjectListEntry::object, BGSPackageDataObjectList::Function451d90, BGSPackageDataObjectList::unk00, BGSPackageDataObjectList::items: GUESS(low); slot 5, declared here as a plain member; the entries sit in the array by value
-// TESForm, TESObjectREFR, TESObjectREFR::data, OBJ_REFR, OBJ_REFR::objectReference, TESBoundObject: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); only the members the compared code uses are declared
+// OBJ_REFR: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through skyrim_shared/refs/OBJ_REFR_2e1810.h
+// TESForm, TESObjectREFR, TESObjectREFR::data, OBJ_REFR::objectReference, TESBoundObject: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); only the members the compared code uses are declared
 // TESForm::unk08, TESObjectREFR::unk30: GUESS(low)
 // BSTArray: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); declared and labelled in the included bscore/BSTArray.h
 #pragma once
@@ -15,6 +16,7 @@
 
 #include "../../skyrim_shared/refs/BSPointerHandleSmartPointer.h"
 #include "../../bscore/BSTArray.h"
+#include "../../skyrim_shared/refs/OBJ_REFR_2e1810.h"
 
 class TESForm
 {
@@ -26,11 +28,6 @@ public:
 static_assert(sizeof(TESForm) == 0x20, "TESForm size");
 
 class TESBoundObject;
-
-struct OBJ_REFR
-{
-    TESBoundObject* objectReference;  // 00
-};
 
 class TESObjectREFR : public TESForm, public BSHandleRefObject
 {

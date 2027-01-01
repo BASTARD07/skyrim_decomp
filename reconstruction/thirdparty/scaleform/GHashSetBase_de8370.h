@@ -1,43 +1,20 @@
 // Source exposure: mixed (community headers; the pinned image listing).
 // Code origin: adapted (GHashSetBase::Clear, GetEntry, GHashsetEntry::IsEmpty and GHashsetEntry::Clear) and checked against the pinned image listing; the set's Clear also follows the matched 0xd07a40 (reconstruction/thirdparty/scaleform/GFxResourceWeakLib_d07a40.h).
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// GHashSetBase, TableType, entryCount, sizeMask, table, GHashsetEntry, nextInChain, value, GMemoryHeap, Free, Clear, IsEmpty, SPInt, UPInt: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// GMemory: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); only the global heap pointer is declared
-// pGlobalHeap, GetEntry, Slot01 to Slot0B: GUESS(low)
+// GMemoryHeap, GMemory: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through thirdparty/scaleform/GArrayDataBase_e5f480.h
+// GHashSetBase, TableType, entryCount, sizeMask, table, GHashsetEntry, nextInChain, value, Free, Clear, IsEmpty, SPInt, UPInt: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// pGlobalHeap, GetEntry, Slot01 to Slot09: GUESS(low)
 // Valuede8370, Valuedfb0c0, Valuee2c8a0, Valuee6e8c0, Valuee6e920, Valuee6e980, Valuee7db30, Valuee9ebb0, unk00: STANDIN GUESS(low); what each set stores is not known, only the size of an entry
-// C, Slot02, Slot03, Slot04, Slot05, Slot06, Slot07, Slot08, Slot09, Slot0A, lastIndex: GUESS(low); the slots are not known by name
-// Entry, a_index, a_ptr, i: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// C, lastIndex: GUESS(low)
+// Entry, a_index, i: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // Adapted bodies: GHashSetBase::Clear and GetEntry (E there) from CharmedBaryon/CommonLibSSE-NG@b93280e include/RE/G/GHashSetBase.h:220 and :570 (MIT); GHashsetEntry::IsEmpty and GHashsetEntry::Clear from include/RE/G/GHashsetEntry.h:23 and :41 (MIT). The same bodies also appear in powerof3/CommonLibSSE@654e55f (GPL-3.0). No code was adapted from the fork.
 #pragma once
 
 #include <cstdint>
+#include "GArrayDataBase_e5f480.h"
 
 using SPInt = std::int64_t;
 using UPInt = std::uint64_t;
-
-class GMemoryHeap
-{
-public:
-    virtual ~GMemoryHeap();  // 00
-    virtual void Slot01();
-    virtual void Slot02();
-    virtual void Slot03();
-    virtual void Slot04();
-    virtual void Slot05();
-    virtual void Slot06();
-    virtual void Slot07();
-    virtual void Slot08();
-    virtual void Slot09();
-    virtual void Slot0A();
-    virtual void Slot0B();
-    virtual void Free(void* a_ptr);  // 0C
-};
-
-class GMemory
-{
-public:
-    static GMemoryHeap* pGlobalHeap;
-};
 
 // One place in a set's table: a link to the next entry of the same chain and the value.
 template <class T>

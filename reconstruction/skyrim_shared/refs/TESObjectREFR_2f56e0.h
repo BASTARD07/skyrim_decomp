@@ -2,13 +2,15 @@
 // Code origin: original reconstruction from the pinned image listing; names as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // TESObjectREFR, TESBoundObject, TESObjectACTI, TESWaterSystem, TESWaterForm, NiAVObject: EXE_RTTI
-// TESObjectREFR::Get3D2, ::data, ::loadedData, OBJ_REFR, OBJ_REFR::objectReference, LOADED_REF_DATA, LOADED_REF_DATA::flags, TESObjectACTI::flags: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// OBJ_REFR: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through skyrim_shared/refs/OBJ_REFR_2e1810.h
+// TESObjectREFR::Get3D2, ::data, ::loadedData, OBJ_REFR::objectReference, LOADED_REF_DATA, LOADED_REF_DATA::flags, TESObjectACTI::flags: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // TESForm::IsWater, TESBoundObject::GetWaterType: CRASHLOGGER_PDB(59818@2026.10.24)
 // TESObjectREFR::Function2f56e0, TESObjectREFR::IsProceduralWaterRef, TESWaterSystem::Function52af60, g_waterSystem21a05e8, FlagBitOf, kWaterAddedBit, ActiFlagBit, kNoDisplacementBit, kProceduralWaterBit, word, bitIndex, root, waterType, range, owner, noDisplacement, procedural, activator, waterSystem, SlotNN, unkNN: GUESS(low)
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
+#include "OBJ_REFR_2e1810.h"
 
 // True when the given bit of a flag word is set; the word is taken by value.
 inline bool FlagBitOf(std::uint32_t word, std::uint32_t bitIndex)
@@ -114,12 +116,6 @@ struct LOADED_REF_DATA
     std::uint8_t unk00[0x28];
     // 28
     std::uint16_t flags;
-};
-
-struct OBJ_REFR
-{
-    TESBoundObject* objectReference;
-    std::uint8_t unk08[0x18];
 };
 
 class TESObjectREFR

@@ -3,15 +3,19 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // CursorMenu, IMenu, MenuEventHandler: STANDIN EXE_RTTI
 // CursorMenu::CursorMenu, CursorMenu::CreateMenu, IMenu::IMenu, IMenu::uiMovie, IMenu::depthPriority, IMenu::menuFlags, IMenu::inputContext, BSScaleformManager, BSScaleformManager::LoadMovie, ScaleModeType, GFxMovieView, GPtr, ControlMap, ControlMap::PopInputContext, ControlMap::PushInputContext: STANDIN CRASHLOGGER_PDB(59818@2026.10.24)
-// UI_MENU_FLAGS, kAllowSaving, kCustomRendering, ScaleModeType::kShowAll, GFxMovieView::SetMouseCursorCount, GMemoryHeap, GMemoryHeap::Alloc, UserEvents, UserEvents::cursor, UserEvents::INPUT_CONTEXT_ID, kCursor, MenuEventHandler::registered, MenuEventHandler::unk0D: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// GMemoryHeap: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through thirdparty/scaleform/GArrayDataBase_e5f480.h
+// UI_MENU_FLAGS, kAllowSaving, kCustomRendering, ScaleModeType::kShowAll, GFxMovieView::SetMouseCursorCount, GMemoryHeap::Alloc, UserEvents, UserEvents::cursor, UserEvents::INPUT_CONTEXT_ID, kCursor, MenuEventHandler::registered, MenuEventHandler::unk0D: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // GPtr::object, menuGap08, gap19, gap1A, spare24, delegate28, MenuEventHandler::unk08, UserEvents::unk000: GUESS(low)
-// GFxMovieView Slot01 to Slot37, GMemoryHeap Slot01 to Slot09: GUESS(low); virtual slots this function does not use, numbered in hex
+// GFxMovieView Slot01 to Slot37: GUESS(low); virtual slots this function does not use, numbered in hex
 // ControlMap::Functioncefbe0: GUESS(low); named after the address
-// a_count, a_menu, a_viewOut, a_fileName, a_mode, a_backGroundAlpha, a_context, a_size, a_align: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// a_count, a_menu, a_viewOut, a_fileName, a_mode, a_backGroundAlpha, a_context, a_size: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // a_eventName, a_block, context, kMenuMemoryContext: GUESS(low)
-// g_scaleformManager369b060, g_controlMap31a5690, g_userEvents32048d0, g_globalHeap3275ae0, g_movieName1974618: GUESS(low); the constant text of the image is not copied here
+// g_scaleformManager369b060, g_controlMap31a5690, g_userEvents32048d0, g_movieName1974618: GUESS(low); the constant text of the image is not copied here
+// GMemory: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through thirdparty/scaleform/GArrayDataBase_e5f480.h
+// GMemory::pGlobalHeap: GUESS(low); RVA 0x3275ae0, through thirdparty/scaleform/GArrayDataBase_e5f480.h
 // AutoMemContext: from bscore/AutoMemContext.h, labelled there
 // BSFixedString: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); declared and labelled in the included bscore/BSFixedString.h
+// a_align: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); for the draft of this unit; the included header names no such parameter
 #pragma once
 
 #include <cstddef>
@@ -19,6 +23,7 @@
 
 #include "bscore/AutoMemContext.h"
 #include "../../bscore/BSFixedString.h"
+#include "../../thirdparty/scaleform/GArrayDataBase_e5f480.h"
 
 class GFxMovieView
 {
@@ -158,23 +163,6 @@ public:
 
 extern ControlMap* g_controlMap31a5690;
 
-class GMemoryHeap
-{
-public:
-    virtual ~GMemoryHeap();  // 00
-    virtual void Slot01();
-    virtual void Slot02();
-    virtual void Slot03();
-    virtual void Slot04();
-    virtual void Slot05();
-    virtual void Slot06();
-    virtual void Slot07();
-    virtual void Slot08();
-    virtual void Slot09();
-    virtual void* Alloc(std::size_t a_size, std::uint32_t a_align);  // 0A
-};
-
-extern GMemoryHeap* g_globalHeap3275ae0;
 
 extern const char g_movieName1974618[];
 
@@ -213,7 +201,7 @@ public:
     ~CursorMenu() override;
 
     // Menus live in the heap of the script engine.
-    static void* operator new(std::size_t a_size) { return g_globalHeap3275ae0->Alloc(a_size, 0); }
+    static void* operator new(std::size_t a_size) { return GMemory::pGlobalHeap->Alloc(a_size, 0); }
     static void  operator delete(void* a_block);
 
     // Makes the cursor menu.

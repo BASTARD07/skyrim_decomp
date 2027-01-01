@@ -26,10 +26,12 @@
           "/Gy",
           "/showIncludes"
         ],
-        "object_sha256": "d9c82177e1fc99e913e036f20c50bd37f476983a59e743f6d8e1031bee9e4690",
+        "object_sha256": "5d544f2514557d29b1e95ba15b6be182b27596166a90996d0ab34e71a79c00c6",
         "opened_equals_closure": true,
         "repository_files_opened": [
           "reconstruction/bscore/BSTArray.h",
+          "reconstruction/skyrim_shared/forms/BaseFormComponent.h",
+          "reconstruction/skyrim_shared/forms/TESForm.h",
           "reconstruction/skyrim_shared/refs/BSHandleRefObject.h",
           "reconstruction/skyrim_shared/refs/BSPointerHandleLookup.h",
           "reconstruction/skyrim_shared/world/BGSWaterUpdateI_525740.cpp",
@@ -39,7 +41,7 @@
     }
   },
   "ci_confirmation": {
-    "base_sha": "637012ad66b86d2c3888274b93046569f4b7fbf3",
+    "base_sha": "d424d72facf3e75bc3d4c88045ca648c909e2582",
     "build_id": "sse-steam-1-7-104",
     "compiler_pins_sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf",
     "conclusion": "success",
@@ -50,7 +52,7 @@
       "machine": "homelab-podman",
       "os": "linux"
     },
-    "head_sha": "b0cb2d65993432c91c398067ae1fe51254b00d97",
+    "head_sha": "cde55d1b97772e835591fd6ae0d79e30b62bba6e",
     "host_id": "github-windows-native",
     "job": "hash",
     "kind": "pr-check-hash",
@@ -63,10 +65,10 @@
     "recipe_sha256": "923a7ef7ea6d9792a66669014f059f40af29e111b065f2ae6b0a6835d7f4e838",
     "result": "hash-match",
     "run_attempt": 1,
-    "run_id": 53097808661,
+    "run_id": 53107706625,
     "rva": "0x525740",
     "schema": 2,
-    "source_sha256": "0ed55b097608c40adea46d63bb24363b774a191fc7fbc6c405819c8ec4cd0838",
+    "source_sha256": "6c26e752b3cbe442ea599a7b54fd88f835da192f020bf4025d1ec3975b7d6fdd",
     "status": "pass",
     "symbols": [
       "?ClearTrackedRefs@BGSWaterUpdateI@BGSWaterCollisionManager@@QEAAXXZ"
@@ -109,7 +111,7 @@
         "candidate": {
           "code_section_sha256": "c8c791ba3525c8b3b1a11776c0d10e6afd791c12b0d555de27d3ddf312347985",
           "code_sections": 2,
-          "object_sha256": "d9c82177e1fc99e913e036f20c50bd37f476983a59e743f6d8e1031bee9e4690"
+          "object_sha256": "5d544f2514557d29b1e95ba15b6be182b27596166a90996d0ab34e71a79c00c6"
         },
         "comparator": {
           "source_sha256": "6bf71d89b21ea1da2659302269501becec45984942f017f52a1b71d339d08e46",
@@ -195,7 +197,7 @@
         "result": "pass",
         "source": {
           "path": "reconstruction/skyrim_shared/world/BGSWaterUpdateI_525740.cpp",
-          "source_revision": "0ed55b097608c40adea46d63bb24363b774a191fc7fbc6c405819c8ec4cd0838"
+          "source_revision": "6c26e752b3cbe442ea599a7b54fd88f835da192f020bf4025d1ec3975b7d6fdd"
         },
         "symbol_map_sha256": "f61230b457ac5b8396259fd524d32b89fcf4a5c0ad63ffb80c94d2972f12c07b",
         "target": {
@@ -208,10 +210,12 @@
   ],
   "source": {
     "compiled": "reconstruction/skyrim_shared/world/BGSWaterUpdateI_525740.cpp",
-    "digest": "0ed55b097608c40adea46d63bb24363b774a191fc7fbc6c405819c8ec4cd0838",
+    "digest": "6c26e752b3cbe442ea599a7b54fd88f835da192f020bf4025d1ec3975b7d6fdd",
     "digest_method": "tu-sha256-v2",
     "translation_unit": [
       "reconstruction/bscore/BSTArray.h",
+      "reconstruction/skyrim_shared/forms/BaseFormComponent.h",
+      "reconstruction/skyrim_shared/forms/TESForm.h",
       "reconstruction/skyrim_shared/refs/BSHandleRefObject.h",
       "reconstruction/skyrim_shared/refs/BSPointerHandleLookup.h",
       "reconstruction/skyrim_shared/world/BGSWaterUpdateI_525740.cpp",

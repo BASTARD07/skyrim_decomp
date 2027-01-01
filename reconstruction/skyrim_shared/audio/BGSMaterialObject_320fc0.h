@@ -1,5 +1,5 @@
 // Source exposure: mixed (community headers, CrashLogger PDB names, and the pinned image listing; through bscore/AutoMemContext.h, FO4 PDB hints and sibling sources).
-// Code origin: original reconstruction from the pinned image listing; declarations as labelled below.
+// Code origin: original reconstruction from the pinned image listing; declarations as labelled below. The NiPointer destructor is defined in skyrim_shared/refs/BSPointerHandleLookup.h.
 // Adapted bodies: none in this unit; the shared header it includes names its own.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // BGSMaterialObject, BGSMaterialObject::~BGSMaterialObject, BGSMaterialObject::ClearData, BGSMaterialObject::Load, BGSMaterialObject::EnsureLoaded, BGSMaterialObject::FILE_DATA, BGSMaterialObject::FILE_DATA::buffer, BGSMaterialObject::FILE_DATA::bufferSize, BGSMaterialObject::fileData: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
@@ -7,8 +7,10 @@
 // BSMaterialObject, BSMaterialObject::~BSMaterialObject, BSMaterialObject::EnsureLoaded, BSMaterialObject::directionalData, BSMaterialObject::properties: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // BSMaterialObject::DIRECTIONAL_DATA, ::falloffScale, ::falloffBias, ::noiseUVScale, ::materialUVScale, ::ProjectionDir, ::normalDampener, ::singlePassColor, ::singlePass, ::flags: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) OBSERVED; NG's flags enumeration is a plain 32-bit word here
 // NiPoint3, NiPoint3::x, ::y, ::z, NiColor, NiColor::red, ::green, ::blue: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// NiProperty, NiPointer, NiPointer::_ptr, NiPointer::~NiPointer: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// BaseFormComponent, BaseFormComponent::~BaseFormComponent, ::InitializeDataComponent, ::ClearDataComponent, ::CopyComponent: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// BaseFormComponent: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through declarations/BaseFormComponent.h
+// NiPointer: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through skyrim_shared/refs/BSPointerHandleLookup.h
+// NiProperty: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// BaseFormComponent::InitializeDataComponent, BaseFormComponent::ClearDataComponent, BaseFormComponent::CopyComponent: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // TESModel, TESModel::~TESModel, TESModel::GetModel, TESModel::SetModel, TESModel::GetAsModelTextureSwap, TESModelTextureSwap: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // TESForm, TESForm::~TESForm, TESForm::InitializeData, TESForm::ClearData, TESForm::Load, TESForm::LoadPartial, TESForm::LoadEdit, TESForm::CreateDuplicateForm, TESForm::AddChange, TESForm::RemoveChange, TESForm::FindInFileFast, TESForm::CheckSaveGame, TESForm::SaveGame, TESForm::LoadGame, TESForm::InitLoadGame, TESForm::FinishLoadGame, TESForm::Revert, TESForm::InitItemImpl, TESForm::GetDescriptionOwnerFile, TESForm::GetSavedFormType, TESForm::GetFormDetailedString, TESForm::GetKnown, TESForm::GetRandomAnim, TESForm::GetPlayable, TESForm::IsHeadingMarker, TESForm::GetDangerous, TESForm::QHasCurrents, TESForm::GetObstacle, TESForm::QIsLODLandObject, TESForm::GetOnLocalMap, TESForm::GetMustUpdate, TESForm::SetOnLocalMap, TESForm::GetIgnoredBySandbox, TESForm::SetDelete, TESForm::SetAltered, TESForm::SaveObjectBound, TESForm::LoadObjectBound, TESForm::IsBoundObject, TESForm::IsObject, TESForm::IsMagicItem, TESForm::IsWater, TESForm::AsReference1, TESForm::AsReference2, TESForm::GetRefCount, TESForm::GetTextForParsedSubTag, TESForm::Copy, TESForm::BelongsInGroup, TESForm::CreateGroupData, TESForm::GetFormEditorID, TESForm::SetFormEditorID, TESForm::sourceFiles, TESForm::formFlags, TESForm::formID, TESForm::inGameFormFlags, TESForm::formType: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // BGSLoadFormBuffer, BGSSaveFormBuffer, BSFixedString, FORM, FORM_GROUP, FormType, TESObjectREFR: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
@@ -19,11 +21,16 @@
 // AutoScrapBuffer::QPtr, AutoScrapBuffer::ptr_, BSTArrayBase::~BSTArrayBase, BSTArrayBase::PreparePush, BSTArrayHeapAllocator::~BSTArrayHeapAllocator, BSTArrayHeapAllocator::Free, BSTArrayHeapAllocator::unk0C: GUESS(low)
 // PropertyArray, PropertyArray::Clear, FileDataArray, FileDataArray::Clear, FileDataArray::PushBack, FileDataArray::Functor, Functor::array: GUESS(low) STANDIN
 // MemoryManager::EnsureInit, g_memoryManager, g_memoryManagerState, GetMemoryManager, AllocMem: GUESS(low)
-// TESForm::PrepareLoad, TESForm::LoadScriptData, TESForm::SetInitialized, TESModel::LoadModelChunk, ReadDirectionalData, BGSMaterialObject::LoadFileChunk, BSMaterialObject::DIRECTIONAL_DATA::unk34, TESFile::chunkSize, TESModel::unk08, TESForm::unk1B, TESForm::unk1C, TESFile::unk000, TESFile::unk2A4, kNoSlot: GUESS(low)
+// TESForm::PrepareLoad, TESForm::LoadScriptData, TESForm::SetInitialized, TESModel::LoadModelChunk, ReadDirectionalData, BGSMaterialObject::LoadFileChunk, BSMaterialObject::DIRECTIONAL_DATA::unk34, TESFile::chunkSize, TESForm::unk1B, TESForm::unk1C, TESFile::unk000, TESFile::unk2A4, kNoSlot: GUESS(low)
 // NiRefObject: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) EXE_RTTI; through gamebryo/nimain/NiRefObject.h
 // NiRefObject::DecRefCount: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through gamebryo/nimain/NiRefObject.h
+// TESModel::model, TESModel::textures: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); as in skyrim_shared/forms/TESModelTextureSwap_1ecf20.h
+// TESModel::unk18: GUESS(low)
+// NiPointer::~NiPointer: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); declared in the included skyrim_shared/refs/BSPointerHandleLookup.h
+// NiPointer::_ptr: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); for the draft of this unit; the included header names the member differently
 #pragma once
 
+#include "../../bscore/BSFixedString.h"
 #include <cstddef>
 #include <cstdint>
 #include <intrin.h>
@@ -31,6 +38,8 @@
 
 #include "bscore/AutoMemContext.h"
 #include "gamebryo/nimain/NiRefObject.h"
+#include "../../declarations/BaseFormComponent.h"
+#include "../refs/BSPointerHandleLookup.h"
 
 class BGSLoadFormBuffer;
 class BGSSaveFormBuffer;
@@ -97,22 +106,6 @@ static_assert(sizeof(AutoScrapBuffer) == 0x8, "AutoScrapBuffer size");
 
 class NiProperty : public NiRefObject
 {
-};
-
-template <class T>
-class NiPointer
-{
-public:
-    // Decrements the reference count and deletes the target on the last release.
-    ~NiPointer()
-    {
-        if (_ptr == nullptr) {
-            return;
-        }
-        _ptr->DecRefCount();
-    }
-
-    T* _ptr;  // 00
 };
 
 struct NiPoint3
@@ -230,15 +223,6 @@ public:
 };
 static_assert(sizeof(BSMaterialObject) == 0x58, "BSMaterialObject size");
 
-class BaseFormComponent
-{
-public:
-    virtual ~BaseFormComponent();                           // 00
-    virtual void InitializeDataComponent() = 0;             // 01
-    virtual void ClearDataComponent() = 0;                  // 02
-    virtual void CopyComponent(BaseFormComponent* a_rhs);   // 03
-};
-
 class TESModel : public BaseFormComponent
 {
 public:
@@ -253,7 +237,9 @@ public:
 
     void LoadModelChunk(TESFile* a_mod);
 
-    std::uint8_t unk08[0x20];  // 08
+    BSFixedString model;        // 08
+    void*         textures;     // 10
+    std::uint8_t  unk18[0x10];  // 18
 };
 static_assert(sizeof(TESModel) == 0x28, "TESModel size");
 

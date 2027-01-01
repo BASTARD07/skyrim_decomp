@@ -5,12 +5,13 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141240000_c_o2.cpp:343 resembles GetActorHandle (found by the origin check after drafting; not opened while drafting; nothing was adapted from it; CC0-1.0)
 // CombatApproachTargetSpeedController, CombatPathSpeedController, CombatObject: EXE_RTTI; the class table of the image has the compared function in slot 04
 // CombatApproachTargetSpeedController::LoadGame, a_buf: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the name CombatObject declares for this slot
-// BSHandleRefObject, TESObjectREFR, Actor, ActorHandle: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views
+// BSHandleRefObject: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through skyrim_shared/refs/BSHandleRefObject.h
+// TESObjectREFR, Actor, ActorHandle: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views
 // BSHandleRefObject::kRefCountMask: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // BSHandleRefObject::refCount, ActorHandle::handle: GUESS(low)
 // targetHandle, unk14, unk18, unk1C, unk20, timer, unk2C, formID, a_handle, a_actor, a_rhs: GUESS(low)
 // LookupFormByID, CreateRefHandle17e4b0, GetActorHandle, LoadActorHandle, g_invalidHandle219e55c: GUESS(low); named as in merged units
-// CombatObject, AITimer: from CombatObject_80a0b0.h; BGSLoadGameBuffer: from skyrim_shared/saveload/BGSLoadGameBuffer_532c50.h; labelled there
+// CombatObject, AITimer: from skyrim/ai/combat/CombatObject_80a0b0.h; BGSLoadGameBuffer: from skyrim_shared/saveload/BGSLoadGameBuffer_532c50.h; labelled there
 // TESForm: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); this class and the types declared with it are labelled in the included skyrim_shared/forms/TESForm.h
 #pragma once
 
@@ -20,17 +21,8 @@
 #include "CombatObject_80a0b0.h"
 #include "skyrim_shared/saveload/BGSLoadGameBuffer_532c50.h"
 #include "../../../skyrim_shared/forms/TESForm.h"
+#include "../../../skyrim_shared/refs/BSHandleRefObject.h"
 
-// The part of a reference that counts its holders. The low bits of the word are the count, the others belong to the handle.
-class BSHandleRefObject
-{
-public:
-    static constexpr std::uint32_t kRefCountMask = 0x3FF;
-
-    virtual ~BSHandleRefObject();  // 00
-
-    std::uint32_t refCount;  // 08
-};
 static_assert(sizeof(BSHandleRefObject) == 0x10, "BSHandleRefObject size");
 
 class TESObjectREFR : public TESForm, public BSHandleRefObject

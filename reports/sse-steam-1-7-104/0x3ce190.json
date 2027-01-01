@@ -28,9 +28,10 @@
           "reconstruction",
           "/showIncludes"
         ],
-        "object_sha256": "b0d31c60d07851e16f602b53a90c7b0b27b482f5421e54e96f86025b94ec5bf4",
+        "object_sha256": "e32709836e871e8b6f855d4bb2492163c334425564b48f3c8a3296fded2cbaa7",
         "opened_equals_closure": true,
         "repository_files_opened": [
+          "reconstruction/bscore/BSReadWriteLock.h",
           "reconstruction/bscore/BSTArray.h",
           "reconstruction/skyrim_shared/quest/TESQuest_3ce190.cpp",
           "reconstruction/skyrim_shared/quest/TESQuest_3ce190.h"
@@ -39,7 +40,7 @@
     }
   },
   "ci_confirmation": {
-    "base_sha": "637012ad66b86d2c3888274b93046569f4b7fbf3",
+    "base_sha": "d424d72facf3e75bc3d4c88045ca648c909e2582",
     "build_id": "sse-steam-1-7-104",
     "compiler_pins_sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf",
     "conclusion": "success",
@@ -50,7 +51,7 @@
       "machine": "homelab-podman",
       "os": "linux"
     },
-    "head_sha": "b0cb2d65993432c91c398067ae1fe51254b00d97",
+    "head_sha": "cde55d1b97772e835591fd6ae0d79e30b62bba6e",
     "host_id": "github-windows-native",
     "job": "hash",
     "kind": "pr-check-hash",
@@ -63,10 +64,10 @@
     "recipe_sha256": "1698d9007b615136ca0b49cc9429352698c68e3ff6b29a322f01b867d3d843d2",
     "result": "hash-match",
     "run_attempt": 1,
-    "run_id": 53097808661,
+    "run_id": 53107706625,
     "rva": "0x3ce190",
     "schema": 2,
-    "source_sha256": "09f24bdd47dd7c6ba071b03fd1cfb1272ddde783181306a701294c3b3b7b2eb1",
+    "source_sha256": "e076ce8c871d849796700c8f6e4d6207ca334d7dbaeda4105c8812f58aa0a142",
     "status": "pass",
     "symbols": [
       "??1TESQuest@@UEAA@XZ"
@@ -102,7 +103,7 @@
         "candidate": {
           "code_section_sha256": "09e8b5853ec857b083a290fd353e3bed3b431a091ed3ef937d203f6af1a8ade6",
           "code_sections": 1,
-          "object_sha256": "b0d31c60d07851e16f602b53a90c7b0b27b482f5421e54e96f86025b94ec5bf4"
+          "object_sha256": "e32709836e871e8b6f855d4bb2492163c334425564b48f3c8a3296fded2cbaa7"
         },
         "comparator": {
           "source_sha256": "6bf71d89b21ea1da2659302269501becec45984942f017f52a1b71d339d08e46",
@@ -183,7 +184,7 @@
         "result": "pass",
         "source": {
           "path": "reconstruction/skyrim_shared/quest/TESQuest_3ce190.cpp",
-          "source_revision": "09f24bdd47dd7c6ba071b03fd1cfb1272ddde783181306a701294c3b3b7b2eb1"
+          "source_revision": "e076ce8c871d849796700c8f6e4d6207ca334d7dbaeda4105c8812f58aa0a142"
         },
         "symbol_map_sha256": "5eb7804a9afb06d95dcc77fa37fdf70a8b8741d197c911b36179c492f3f2b35a",
         "target": {
@@ -196,9 +197,10 @@
   ],
   "source": {
     "compiled": "reconstruction/skyrim_shared/quest/TESQuest_3ce190.cpp",
-    "digest": "09f24bdd47dd7c6ba071b03fd1cfb1272ddde783181306a701294c3b3b7b2eb1",
+    "digest": "e076ce8c871d849796700c8f6e4d6207ca334d7dbaeda4105c8812f58aa0a142",
     "digest_method": "tu-sha256-v2",
     "translation_unit": [
+      "reconstruction/bscore/BSReadWriteLock.h",
       "reconstruction/bscore/BSTArray.h",
       "reconstruction/skyrim_shared/quest/TESQuest_3ce190.cpp",
       "reconstruction/skyrim_shared/quest/TESQuest_3ce190.h"
