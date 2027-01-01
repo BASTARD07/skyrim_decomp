@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x14b40e0",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "Tried inline and external query allocation, a cached stack pointer and alternative success conditions."
+      ],
+      "still_differs": "The VM and script registers are reversed, and failure handling reloads the stack at another point in cleanup.",
+      "suspected_cause": "The stack owner lifetime and the success flag across the scheduling call may affect register pressure.",
+      "best_similarity": 84.45,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

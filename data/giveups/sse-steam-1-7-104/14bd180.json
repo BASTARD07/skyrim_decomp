@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x14bd180",
+  "records": [
+    {
+      "category": "eh-frame",
+      "tried": [
+        "Tried shared script types, a query base, cached stack access, a scoped stack owner and a task creation helper."
+      ],
+      "still_differs": "The best build has a different exception cleanup boundary and reloads the stack around cancellation.",
+      "suspected_cause": "The registration call may have exposed a different lifetime for the stack reference to the compiler.",
+      "best_similarity": 91.16,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

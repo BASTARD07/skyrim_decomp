@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x14a2e40",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "Tried a packed tagged union, scoped string construction and a factory assigning a named temporary."
+      ],
+      "still_differs": "The text cases use a different local layout, and scalar payload initialization uses a different zero register.",
+      "suspected_cause": "Return value construction and exception cleanup for the string payload likely control the temporary layout.",
+      "best_similarity": 10.07,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

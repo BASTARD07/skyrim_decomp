@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0xd0d0d0",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "Tried a switch with recursive numeric coercion, separate object conversion and temporary string references or named strings."
+      ],
+      "still_differs": "The null comparison and tag dispatch aligned but the switch body and stack size varied. The best reported alignment was 87 of 808 bytes.",
+      "suspected_cause": "The compiler may need a shared conversion path for several cases and one temporary slot for both recursive calls.",
+      "best_similarity": 10.77,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

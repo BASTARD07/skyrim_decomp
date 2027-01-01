@@ -78036,6 +78036,8 @@ integrated source (`docs/verification.md`, "Stale acceptances and delta reviews"
 | `unmapped/support/FreeFunction_dfe430` | `Functiondfe430` (GUESS) | `sse-steam-1-7-104` / `0xdfe430` / 87 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0xdfe430.json` | matched | full | - |
 | `unmapped/support/FreeFunction_dfe490` | `Functiondfe490` (GUESS) | `sse-steam-1-7-104` / `0xdfe490` / 104 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0xdfe490.json` | matched | full | - |
 | `unmapped/support/FreeFunction_dfe500` | `Functiondfe500` (GUESS) | `sse-steam-1-7-104` / `0xdfe500` / 171 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0xdfe500.json` | matched | full | - |
+| `unmapped/support/Objdfe5b0` | `Functiondfe5b0` (GUESS) | `sse-steam-1-7-104` / `0xdfe5b0` / 701 | `msvc-19.16.27054-o2-noeh-root-includes` | `reports/sse-steam-1-7-104/0xdfe5b0.json` | matched | full | - |
+| `unmapped/support/Objdfe870` | `Functiondfe870` (GUESS) | `sse-steam-1-7-104` / `0xdfe870` / 634 | `msvc-19.16.27054-o2-noeh-root-includes` | `reports/sse-steam-1-7-104/0xdfe870.json` | matched | full | - |
 | `unmapped/support/Objdfeaf0` | `Functiondfeaf0` (GUESS) | `sse-steam-1-7-104` / `0xdfeaf0` / 40 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0xdfeaf0.json` | matched | full | - |
 | `unmapped/support/Ownerdfebb0_dfebb0` | `Functiondfebb0` (GUESS) | `sse-steam-1-7-104` / `0xdfebb0` / 132 | `msvc-19.16.27054-o2-noeh` | `reports/sse-steam-1-7-104/0xdfebb0.json` | matched | full | - |
 | `leaves/FieldQueries` | `Functiondff010` (GUESS) | `sse-steam-1-7-104` / `0xdff010` / 28 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0xdff010.json` | matched | full | - |

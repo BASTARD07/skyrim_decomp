@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0xa49cf0",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "Used the translation helper pattern with a spline tangent, temporary vectors and a manager notification helper."
+      ],
+      "still_differs": "The spline startup aligns, but the parent cell spill and failure event pointer reloads differ as in the other translation path.",
+      "suspected_cause": "The two translation routines may share a smart pointer conversion for event construction.",
+      "best_similarity": 81.6,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

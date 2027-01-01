@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x14b4840",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "Tried a copied diagnostic ID, a separate lookup key and caching the running stack before and after the waiting lookup."
+      ],
+      "still_differs": "The ID, running stack and object references use different registers, with extra reloads when releasing both stacks.",
+      "suspected_cause": "The original stack map and smart pointer operations may expose different aliasing around removal and cleanup.",
+      "best_similarity": 53.52,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

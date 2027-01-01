@@ -1,0 +1,67 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "?Functiondfe870@Objdfe870@@QEAA_N_N@Z": {
+      "rva": 14674032,
+      "size": 634
+    },
+    "?Functiondfdb70@Hashe00b00@@QEBA_KPEBVObjecte00b00@@@Z": {
+      "rva": 14670704,
+      "size": null
+    },
+    "?Equal@Objdfe870@@SA_NPEBVObjecte00b00@@0@Z": {
+      "rva": 14669728,
+      "size": null
+    },
+    "?ReleaseSlot@Objdfe870@@SAXPEAV?$GHashsetCachedEntry_d559e0@UFormatRef@Objdfe870@@UHashe00b00@@@@@Z": {
+      "rva": 14672944,
+      "size": null
+    },
+    "?SetRawCapacity@?$FormatSet_dfe870@V?$GHashsetCachedEntry_d559e0@UFormatRef@Objdfe870@@UHashe00b00@@@@@@QEAAXPEAX_K@Z": {
+      "rva": 14682880,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "?Functiondfe870@Objdfe870@@QEAA_N_N@Z",
+        "rva": "0xdfe870",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Functiondfdb70@Hashe00b00@@QEBA_KPEBVObjecte00b00@@@Z",
+        "rva": "0xdfdb70",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Equal@Objdfe870@@SA_NPEBVObjecte00b00@@0@Z",
+        "rva": "0xdfd7a0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?ReleaseSlot@Objdfe870@@SAXPEAV?$GHashsetCachedEntry_d559e0@UFormatRef@Objdfe870@@UHashe00b00@@@@@Z",
+        "rva": "0xdfe430",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?SetRawCapacity@?$FormatSet_dfe870@V?$GHashsetCachedEntry_d559e0@UFormatRef@Objdfe870@@UHashe00b00@@@@@@QEAAXPEAX_K@Z",
+        "rva": "0xe00b00",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}
