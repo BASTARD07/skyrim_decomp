@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x1488570",
+  "records": [
+    {
+      "category": "control-flow",
+      "tried": [
+        "Queried bindings for a handle and its parent, testing both termination orders and constructing the result from counted pointers."
+      ],
+      "still_differs": "Both lookup loops came close. Keeping the original handle for the parent query moved the thread context and the hidden result pointer.",
+      "suspected_cause": "The smart pointer pair may be assembled by a different constructor with two holders living across the lock cleanup.",
+      "best_similarity": 68.06,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

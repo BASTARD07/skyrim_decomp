@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x148f770",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "Walked object variables with shared type checks, scoped visited trees and separate null smart pointers for arrays and objects."
+      ],
+      "still_differs": "The node construction now uses one zeroed pair and initializes the child before publishing the root, but the first type test and frame still differ.",
+      "suspected_cause": "The type query appears to use both a reference and a copied type in the same expression. Moving the copy changes how the low bit is tested.",
+      "best_similarity": 52.99,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

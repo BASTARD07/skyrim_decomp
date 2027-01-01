@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x1499850",
+  "records": [
+    {
+      "category": "eh-frame",
+      "tried": [
+        "Used the shared conditional insertion, a signed mode switch, cached local counts, a named inherited setting and a swap of five table fields."
+      ],
+      "still_differs": "All 701 code bytes match. Both temporary property maps still lack one nested exception state with no cleanup action.",
+      "suspected_cause": "Returning from each case and using the table as a second base did not add the two states. A lifetime in the common property loop remains unresolved.",
+      "best_similarity": 100.0,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

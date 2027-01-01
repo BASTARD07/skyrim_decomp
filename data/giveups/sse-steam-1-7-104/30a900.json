@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x30a900",
+  "records": [
+    {
+      "category": "control-flow",
+      "tried": [
+        "Tried pointer-width Shell sort indices and several ways to construct and link the sorted nodes."
+      ],
+      "still_differs": "The comparison loop uses different saved registers and node allocation has a separate head path.",
+      "suspected_cause": "The original list likely combined the first node and allocation paths through an inline constructor.",
+      "best_similarity": 60.81,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

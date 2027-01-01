@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x1952c0",
+  "records": [
+    {
+      "category": "eh-frame",
+      "tried": [
+        "Tried a real constructor, separate lock members, shared queue templates, and destructors for owned groups."
+      ],
+      "still_differs": "The frame is smaller and allocation temporaries use different stack slots for exception handling.",
+      "suspected_cause": "Constructor cleanup lifetimes likely differ from the original queue and group types.",
+      "best_similarity": 82.96,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x1488ad0",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "Normalized bound scripts into a scratch hash map and compared them to a collected list by interned name and value."
+      ],
+      "still_differs": "The compiler reloaded the map fields after the list read instead of carrying the capacity, sentinel and entry pointer across it.",
+      "suspected_cause": "The reference may have more alias information about the table and list helpers. Changing the loop exits only affected the final comparison.",
+      "best_similarity": 18.14,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x23a5a0",
+  "records": [
+    {
+      "category": "control-flow",
+      "tried": [
+        "Tried shared inventory and transfer helpers, a flag bit accessor, and an early null entry exit."
+      ],
+      "still_differs": "Stack slots for the entry and cursor differ, as do the bit test and skip branches.",
+      "suspected_cause": "The list cursor and item filter likely used inline helpers with different lifetime boundaries.",
+      "best_similarity": 43.42,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}
