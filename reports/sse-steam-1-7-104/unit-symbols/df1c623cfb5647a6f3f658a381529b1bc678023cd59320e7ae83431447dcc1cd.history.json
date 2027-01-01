@@ -1,0 +1,20 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/df1c623cfb5647a6f3f658a381529b1bc678023cd59320e7ae83431447dcc1cd.json",
+  "versions": [
+    {
+      "sha256": "df1c623cfb5647a6f3f658a381529b1bc678023cd59320e7ae83431447dcc1cd",
+      "base": null,
+      "added": [
+        "__real@3f800000",
+        "__xmm@00000010000000000000000000000000",
+        "__real@4b800000",
+        "??$RunPlanes@$1?Functionb8e440@MoppPlaneMachine_b8dc50@@QEAAXAEBUMoppCursor_b8e250@@PEBEAEBUMoppBounds_b8e250@@@Z@@YAXPEBUMoppCode_b8e250@@AEBUPlaneList_b8dc50@@PEAX2@Z",
+        "??$RunPlanes@$1?Functionb8efc0@MoppPlaneMachine_b8dc50@@QEAAXAEBUMoppCursor_b8e250@@PEBEAEBUMoppBounds_b8e250@@@Z@@YAXPEBUMoppCode_b8e250@@AEBUPlaneList_b8dc50@@PEAX2@Z",
+        "?g_absolute17f3db0@@3T__m128@@B",
+        "?Functionb8e440@MoppPlaneMachine_b8dc50@@QEAAXAEBUMoppCursor_b8e250@@PEBEAEBUMoppBounds_b8e250@@@Z",
+        "?Functionb8efc0@MoppPlaneMachine_b8dc50@@QEAAXAEBUMoppCursor_b8e250@@PEBEAEBUMoppBounds_b8e250@@@Z"
+      ]
+    }
+  ]
+}

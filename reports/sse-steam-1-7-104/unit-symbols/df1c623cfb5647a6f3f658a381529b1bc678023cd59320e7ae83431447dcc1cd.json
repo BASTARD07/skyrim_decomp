@@ -1,0 +1,100 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "__real@3f800000": {
+      "rva": 28687912,
+      "size": null
+    },
+    "__xmm@00000010000000000000000000000000": {
+      "rva": 27224192,
+      "size": null
+    },
+    "__real@4b800000": {
+      "rva": 26503488,
+      "size": null
+    },
+    "??$RunPlanes@$1?Functionb8e440@MoppPlaneMachine_b8dc50@@QEAAXAEBUMoppCursor_b8e250@@PEBEAEBUMoppBounds_b8e250@@@Z@@YAXPEBUMoppCode_b8e250@@AEBUPlaneList_b8dc50@@PEAX2@Z": {
+      "rva": 12115024,
+      "size": 760
+    },
+    "??$RunPlanes@$1?Functionb8efc0@MoppPlaneMachine_b8dc50@@QEAAXAEBUMoppCursor_b8e250@@PEBEAEBUMoppBounds_b8e250@@@Z@@YAXPEBUMoppCode_b8e250@@AEBUPlaneList_b8dc50@@PEAX2@Z": {
+      "rva": 12115792,
+      "size": 760
+    },
+    "?g_absolute17f3db0@@3T__m128@@B": {
+      "rva": 25116080,
+      "size": null
+    },
+    "?Functionb8e440@MoppPlaneMachine_b8dc50@@QEAAXAEBUMoppCursor_b8e250@@PEBEAEBUMoppBounds_b8e250@@@Z": {
+      "rva": 12117056,
+      "size": null
+    },
+    "?Functionb8efc0@MoppPlaneMachine_b8dc50@@QEAAXAEBUMoppCursor_b8e250@@PEBEAEBUMoppBounds_b8e250@@@Z": {
+      "rva": 12120000,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "__real@3f800000",
+        "rva": "0x1b5be28",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "__xmm@00000010000000000000000000000000",
+        "rva": "0x19f6880",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "__real@4b800000",
+        "rva": "0x1946940",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??$RunPlanes@$1?Functionb8e440@MoppPlaneMachine_b8dc50@@QEAAXAEBUMoppCursor_b8e250@@PEBEAEBUMoppBounds_b8e250@@@Z@@YAXPEBUMoppCode_b8e250@@AEBUPlaneList_b8dc50@@PEAX2@Z",
+        "rva": "0xb8dc50",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??$RunPlanes@$1?Functionb8efc0@MoppPlaneMachine_b8dc50@@QEAAXAEBUMoppCursor_b8e250@@PEBEAEBUMoppBounds_b8e250@@@Z@@YAXPEBUMoppCode_b8e250@@AEBUPlaneList_b8dc50@@PEAX2@Z",
+        "rva": "0xb8df50",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_absolute17f3db0@@3T__m128@@B",
+        "rva": "0x17f3db0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Functionb8e440@MoppPlaneMachine_b8dc50@@QEAAXAEBUMoppCursor_b8e250@@PEBEAEBUMoppBounds_b8e250@@@Z",
+        "rva": "0xb8e440",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Functionb8efc0@MoppPlaneMachine_b8dc50@@QEAAXAEBUMoppCursor_b8e250@@PEBEAEBUMoppBounds_b8e250@@@Z",
+        "rva": "0xb8efc0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

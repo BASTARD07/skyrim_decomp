@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "?SetBitsBasedOnXInterval@hkp3AxisSweep@@QEBAXHHAEBVhkpBpNode@1@GPEAI@Z": {
+      "rva": 12654176,
+      "size": 516
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "?SetBitsBasedOnXInterval@hkp3AxisSweep@@QEBAXHHAEBVhkpBpNode@1@GPEAI@Z",
+        "rva": "0xc11660",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}
