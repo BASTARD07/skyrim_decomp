@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0xd84620",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "Built a typed entry table and used script value and string helpers for the two integer properties."
+      ],
+      "still_differs": "The property temporaries use a different stack layout, with no frame pointer and several different register assignments.",
+      "suspected_cause": "The original argument helpers may create different temporary scopes for the values and their property flags.",
+      "best_similarity": 30.09,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

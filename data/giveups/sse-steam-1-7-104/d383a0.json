@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0xd383a0",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "Compared two renderer ownership transfers and used a shared matrix allocation method for the two outputs."
+      ],
+      "still_differs": "The two matrix destinations are addressed directly, omitting a conditional choice of the default transform slot.",
+      "suspected_cause": "An optional transform destination in the underlying matrix API could account for the additional selection.",
+      "best_similarity": 77.78,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0xe54a10",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "Used GASFnCall and a const iterator adapted from the MIT GHashSetBase_e5aca0.h traversal. Appended class names to a script array."
+      ],
+      "still_differs": "Returning a const iterator through the mutable iterator restored the stack copies. The comparison still materialized a boolean and the frame was larger.",
+      "suspected_cause": "The compiler kept the address of the style manager in a register across the loop, reducing the registers available for the array and selector.",
+      "best_similarity": 32.58,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

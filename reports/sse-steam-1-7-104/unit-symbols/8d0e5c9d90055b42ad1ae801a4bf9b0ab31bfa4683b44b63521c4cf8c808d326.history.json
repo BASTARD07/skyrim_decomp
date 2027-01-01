@@ -1,0 +1,28 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/8d0e5c9d90055b42ad1ae801a4bf9b0ab31bfa4683b44b63521c4cf8c808d326.json",
+  "versions": [
+    {
+      "sha256": "8d0e5c9d90055b42ad1ae801a4bf9b0ab31bfa4683b44b63521c4cf8c808d326",
+      "base": null,
+      "added": [
+        "__real@3f800000",
+        "__real@41200000",
+        "?Functione78a20@Obje78a20@@QEAA_NAEBVGPointF@@_NPEAUHitCharacter@@@Z",
+        "?GetTransform@HitCharacter@@QEAAPEAUHitTransform@@M@Z",
+        "?Update@HitTransform@@QEAAXXZ",
+        "?Transform@HitTransform@@QEAA?AUHitBounds@@AEBU2@@Z",
+        "?g_globalHeap@@3PEAVGMemoryHeap@@EA",
+        "??_7GRefCountImplCore@@6B@",
+        "??_7HitPathBuffer@Obje78a20@@6B@",
+        "?SetTolerance@Path@Obje78a20@@QEAAXM@Z",
+        "?Apply@Path@Obje78a20@@QEAAXPEAUHitTransform@@@Z",
+        "?Hit@Path@Obje78a20@@QEAA_NMM_N@Z",
+        "?Reset@Path@Obje78a20@@QEAAXXZ",
+        "?Functione784b0@@YAXPEBUGridE784b0@@PEAX@Z",
+        "?Release@GRefCountNTSImpl@@QEAAXXZ",
+        "?Release@HitTransform@@QEAAXXZ"
+      ]
+    }
+  ]
+}

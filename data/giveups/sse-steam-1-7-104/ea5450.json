@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0xea5450",
+  "records": [
+    {
+      "category": "eh-frame",
+      "tried": [
+        "Used wide string comparisons for both search directions and a predecessor check before unique insertion. Tried a constructed iterator."
+      ],
+      "still_differs": "The 2017 library expanded the two comparisons. The tree search saved a different set of registers and the caller lacked the exception state.",
+      "suspected_cause": "An owning insertion argument or a guarded allocation may be needed. A plain key reference and an iterator have no cleanup to emit.",
+      "best_similarity": 49.43,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}
