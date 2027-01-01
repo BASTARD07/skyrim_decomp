@@ -1,0 +1,38 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/bed71a5bdab724820b789dbf75da051069e313e6a8c4871eea1ca59c002dc597.json",
+  "versions": [
+    {
+      "sha256": "bed71a5bdab724820b789dbf75da051069e313e6a8c4871eea1ca59c002dc597",
+      "base": null,
+      "added": [
+        "__imp_TlsGetValue",
+        "__CxxFrameHandler3",
+        "__std_terminate",
+        "?Functionbe4800@Objbe4800@@QEAA_NAEAVhkbBehaviorGraph@@PEAUContext@1@@Z",
+        "?GetSlots@Objbe4800@@SAPEAUSlots@1@AEAVhkbBehaviorGraph@@@Z",
+        "??0hkbNodeWalker@@QEAA@IPEAVGraphNode_be5b10@@@Z",
+        "??0BSTObjectArenaScrapAlloc@@QEAA@XZ",
+        "?Next@hkbNodeWalker@@QEAAPEAVGraphNode_be5b10@@XZ",
+        "?NodeType@Objbe4800@@SAPEBVhkClass@@XZ",
+        "?allocate_bytes@BSTObjectArenaScrapAlloc@@QEAAPEAX_K@Z",
+        "?g_hkMemoryRouterTlsSlot@@3IA",
+        "??0NodeSlotbe4800@Objbe4800@@QEAA@XZ",
+        "?s_alloc@hkContainerHeapAllocator@@2UAllocator@1@A",
+        "?_reserveMore@hkArrayUtil@@SAXAEAVhkMemoryAllocator@@PEAXH@Z",
+        "??0Visitor@Objbe4800@@QEAA@XZ",
+        "??_7NodeBindingbe4800@Objbe4800@@6B@",
+        "?Bind@Objbe4800@@SAXAEAVhkbBehaviorGraph@@PEAUNode@1@AEAUVisitor@1@@Z",
+        "??1Visitor@Objbe4800@@UEAA@XZ",
+        "?deallocate_bytes@BSTObjectArenaScrapAlloc@@QEAAXPEAX@Z",
+        "??1BSTObjectArenaScrapAlloc@@QEAA@XZ",
+        "??1AutoScrapBuffer@@QEAA@XZ",
+        "??1MetNodeQueue@@QEAA@XZ",
+        "??1hkbNodeWalker@@QEAA@XZ",
+        "??1?$BSTObjectArena@PEAUNode@Objbe4800@@VBSTObjectArenaScrapAlloc@@$0CA@@@QEAA@XZ",
+        "??3NodeSlotbe4800@Objbe4800@@SAXPEAX_K@Z",
+        "??1NodeBindingbe4800@Objbe4800@@UEAA@XZ"
+      ]
+    }
+  ]
+}

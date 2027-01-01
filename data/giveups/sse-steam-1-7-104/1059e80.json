@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x1059e80",
+  "records": [
+    {
+      "category": "control-flow",
+      "tried": [
+        "Compared scrap array growth, an embedded collision filter view and two shared allocation context guards."
+      ],
+      "still_differs": "The type check and list updates use different branch targets and save different values across calls.",
+      "suspected_cause": "The original reference wrapper and inlined type test may have kept the source and converted constraint alive for different intervals.",
+      "best_similarity": 48.95,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

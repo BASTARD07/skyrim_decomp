@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x10c4340",
+  "records": [
+    {
+      "category": "control-flow",
+      "tried": [
+        "Compared indexed triangle searches, wider indices, a boolean search flag, both compilers and vector constants."
+      ],
+      "still_differs": "The triple loop and normal calculation still use different saved registers, and a vector threshold remains unbound.",
+      "suspected_cause": "The compiler may need the original plane builder and dot product helper boundaries to keep the loop values live in the same order.",
+      "best_similarity": 21.86,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

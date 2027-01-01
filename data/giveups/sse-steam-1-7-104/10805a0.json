@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x10805a0",
+  "records": [
+    {
+      "category": "control-flow",
+      "tried": [
+        "Tried a shared type check, column conversion helpers, fast floating point and direct assignment of quaternion components."
+      ],
+      "still_differs": "The two link queries share early branches differently. The transform and quaternion conversion also use different temporaries.",
+      "suspected_cause": "The original conversion between scene and physics vectors may use separate setters for each lane.",
+      "best_similarity": 49.22,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0xb757f0",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "Tried wheel steering and suspension frames with both vector helpers, local basis vectors and a separate cross product selector."
+      ],
+      "still_differs": "At 888/1024 the first perpendicular shuffles use a different load order and the two final axis loads trade places.",
+      "suspected_cause": "Inlining the first basis construction changes the reuse of both constant vectors before the second basis is formed.",
+      "best_similarity": 86.72,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

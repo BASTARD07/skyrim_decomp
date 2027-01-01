@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x10ceb70",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "Compared shared mapping helpers, both compiler generations, scalar zero construction and ordered end rotations."
+      ],
+      "still_differs": "The relative quaternion product uses different registers and interleaves pose indexing with its vector operations.",
+      "suspected_cause": "The two pose pointers compete with the signed end indices for registers. The original quaternion helper boundaries remain unknown.",
+      "best_similarity": 68.16,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

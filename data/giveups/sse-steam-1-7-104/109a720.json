@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x109a720",
+  "records": [
+    {
+      "category": "eh-frame",
+      "tried": [
+        "Compared counted part references, a saved object pointer and a write guard that acquires its world in the constructor."
+      ],
+      "still_differs": "The entire code range agrees. The verifier reports a target unwind entry crossing its boundary and an unresolved cleanup deallocation.",
+      "suspected_cause": "The published range appears to end inside the target unwind record. The cleanup binding also needs verification.",
+      "best_similarity": 100.0,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

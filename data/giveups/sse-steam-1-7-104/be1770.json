@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0xbe1770",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "Tried a paged cache, conditional model selection and pointer hashing, then modeled path cleanup and the local entry release."
+      ],
+      "still_differs": "1114/1142 with the table index computed in a different temporary, but this version lacked both fixed-path cleanups.",
+      "suspected_cause": "The two path lifetimes and a queue release inside their outer scope affect allocation throughout the fast lookup.",
+      "best_similarity": 97.55,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}
