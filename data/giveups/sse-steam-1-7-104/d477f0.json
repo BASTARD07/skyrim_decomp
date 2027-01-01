@@ -18,6 +18,22 @@
       "best_code": {
         "kind": "none"
       }
+    },
+    {
+      "category": "register-schedule",
+      "tried": [
+        "neighbour body with the free unpack helper and mode byte; sprite local placed before and after the helper call; default and no-EH recipes"
+      ],
+      "still_differs": "pushes instead of home-slot saves and two registers exchanged for tag and mode; rest of the shape agrees",
+      "suspected_cause": "unknown",
+      "best_similarity": 60.6,
+      "similarity_basis": "share of equal instructions in a local variant checker",
+      "model": "claude-sonnet-5-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
     }
   ]
 }
