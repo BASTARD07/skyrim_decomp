@@ -7827,12 +7827,6 @@
     "size": 667
    }
   },
-  "0xb81c60": {
-   "crashlogger": {
-    "label": "CRASHLOGGER_PDB(59818@2026.10.24)",
-    "size": 470
-   }
-  },
   "0xb82800": {
    "crashlogger": {
     "class": "ahkpWorld",
@@ -9871,6 +9865,12 @@
    "crashlogger": {
     "label": "CRASHLOGGER_PDB(59818@2026.10.24)",
     "size": 501
+   }
+  },
+  "0xbf9330": {
+   "crashlogger": {
+    "label": "CRASHLOGGER_PDB(59818@2026.10.24)",
+    "size": 756
    }
   }
  }
