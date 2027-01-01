@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/ee210a616604b1ee388a1c6104fc72d2c04bb765619019b8873525991de56ee4.json",
+  "versions": [
+    {
+      "sha256": "ee210a616604b1ee388a1c6104fc72d2c04bb765619019b8873525991de56ee4",
+      "base": null,
+      "added": [
+        "??1BSFadeNode@@UEAA@XZ",
+        "??_7BSFadeNode@@6B@",
+        "??1NiNode@@UEAA@XZ"
+      ]
+    }
+  ]
+}

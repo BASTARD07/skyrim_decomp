@@ -1,0 +1,17 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/dfa8501d17a9f19b9aca9404ab3e52a349df83345e73109522728b04b2454d33.json",
+  "versions": [
+    {
+      "sha256": "dfa8501d17a9f19b9aca9404ab3e52a349df83345e73109522728b04b2454d33",
+      "base": null,
+      "added": [
+        "?RegisterStreamables@BSLeafAnimNode@@QEAA_NAEAVNiStream@@@Z",
+        "?RegisterStreamables@NiNode@@QEAA_NAEAVNiStream@@@Z",
+        "??1BSFadeNode@@UEAA@XZ",
+        "??1BSLeafAnimNode@@UEAA@XZ",
+        "??_7BSLeafAnimNode@@6B@"
+      ]
+    }
+  ]
+}
