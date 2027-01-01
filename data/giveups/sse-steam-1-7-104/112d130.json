@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x112d130",
+  "records": [
+    {
+      "category": "eh-frame",
+      "tried": [
+        "Tried a recursive two-child traversal with shared split state, explicit result storage, a per-axis tolerance and a typed flag."
+      ],
+      "still_differs": "The best version had the full length and matched 509 of 642 bytes. Stack slots and leaf calculations differed. Unwind coverage also failed.",
+      "suspected_cause": "The original temporary passed by reference may share storage with the child list, and the threshold expression may have a different evaluation order.",
+      "best_similarity": 79.28,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

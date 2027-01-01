@@ -18,6 +18,22 @@
       "best_code": {
         "kind": "none"
       }
+    },
+    {
+      "category": "control-flow",
+      "tried": [
+        "Tried a shared four-column matrix, separate masked column locals and the shared transform type with an explicit translation shuffle."
+      ],
+      "still_differs": "The 112-byte candidate matched 43 of 109 bytes. Three column loads stayed separate from the mask operations.",
+      "suspected_cause": "The source vector accessors may fold each load into the expression that clears its last component.",
+      "best_similarity": 39.45,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
     }
   ]
 }

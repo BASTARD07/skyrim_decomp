@@ -18,6 +18,22 @@
       "best_code": {
         "kind": "none"
       }
+    },
+    {
+      "category": "register-schedule",
+      "tried": [
+        "Tried an append helper returning a record reference, separate pair member assignments and two forms of the path result."
+      ],
+      "still_differs": "The outer index and owners occupy different saved registers, and alignment changes at both append sites.",
+      "suspected_cause": "The compiler may give the owners and loop counters different lifetimes through the path checks.",
+      "best_similarity": 70.83,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
     }
   ]
 }

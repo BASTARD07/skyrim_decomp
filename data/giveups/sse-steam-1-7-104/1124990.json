@@ -18,6 +18,22 @@
       "best_code": {
         "kind": "none"
       }
+    },
+    {
+      "category": "register-schedule",
+      "tried": [
+        "Used a typed job header with a union of command pointers, then tested block copies and separate word loads before the stores."
+      ],
+      "still_differs": "Block copies became vector operations. Explicit word loads reached 206 of 208 bytes in length but allocated different registers.",
+      "suspected_cause": "The shared copy routine may have different cursor types and the second subtype may clear its extra field through a helper.",
+      "best_similarity": 18.75,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
     }
   ]
 }

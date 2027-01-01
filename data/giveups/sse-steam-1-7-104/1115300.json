@@ -18,6 +18,22 @@
       "best_code": {
         "kind": "none"
       }
+    },
+    {
+      "category": "control-flow",
+      "tried": [
+        "Packed absolute coordinates with a zero lane, then tested an indexed reduction, scalar selections and reference maxima under VC14."
+      ],
+      "still_differs": "The indexed reduction matched 57 of 131 bytes but used scalar maximum instructions instead of comparisons and branches.",
+      "suspected_cause": "The original may preserve the packed value in memory by passing its components by reference across the reduction.",
+      "best_similarity": 43.51,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
     }
   ]
 }

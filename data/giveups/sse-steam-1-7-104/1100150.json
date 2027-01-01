@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x1100150",
+  "records": [
+    {
+      "category": "control-flow",
+      "tried": [
+        "Tried a signed grid conversion helper, reordered integer products and shared hull reporting under fast floating point."
+      ],
+      "still_differs": "The scalar clamp branches and lower bound registers differ, shifting the integer plane walk.",
+      "suspected_cause": "The original clamp may have used a different expression for out of range values and rounding.",
+      "best_similarity": 49.46,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}
