@@ -4,8 +4,7 @@
 // 0x744320 PlayerCharacter::CanFastTravel
 // CI hash: 0x744320 ?CanFastTravel@PlayerCharacter@@QEAA_N_N@Z
 // Target: sse-steam-1-7-104, 719 bytes
-// Adapted bodies: ActorState::GetFlyState in the header follows CharmedBaryon/CommonLibSSE-NG@b93280e (MIT).
-// BSHandleRefObject::DecRefCount: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); for the draft. The compiled body is in skyrim_shared/refs/BSHandleRefObject.h.
+// Adapted bodies: CharmedBaryon/CommonLibSSE-NG@b93280e (BSHandleRefObject::DecRefCount, ActorState::GetFlyState)
 #include "Actor_744320.h"
 
 // Whether the cell and the world space allow fast travel and no package drives the player. The refusal for a driven

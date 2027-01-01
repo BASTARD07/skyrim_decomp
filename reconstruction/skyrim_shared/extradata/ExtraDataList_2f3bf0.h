@@ -5,9 +5,8 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140400000_f_f4.cpp:92 (names only; CC0-1.0)
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_00480000_o2.cpp:40617 resembles ExtraDataList::IsEmpty (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e src/fallout_shared/extradatalist.cpp:408 (names only; CC0-1.0)
-// BSExtraData: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) EXE_RTTI; through skyrim_shared/extradata/BSExtraData_185420.h
-// BaseExtraList: EXE_RTTI
-// BaseExtraList::data, BaseExtraList::presence, ExtraDataList, ExtraDataList::_extraData, ExtraDataList::_lock, ExtraDataList::GetByType, ExtraDataType, kStartingPosition, a_type: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// BSExtraData, BaseExtraList: EXE_RTTI
+// BSExtraData::GetType, BSExtraData::IsNotEqual, BSExtraData::next, a_rhs, BaseExtraList::data, BaseExtraList::presence, ExtraDataList, ExtraDataList::_extraData, ExtraDataList::_lock, ExtraDataList::GetByType, ExtraDataType, kStartingPosition, a_type: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // ExtraDataList::GetExtraDataUnsafe, ExtraDataList::GetLocation, ExtraDataList::RemoveExtraDataUnsafe: CRASHLOGGER_PDB(59818@2026.10.24)
 // ExtraDataList::GetEditorLocation: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // ExtraDataList::RemoveExtra, ExtraDataList::IsEmpty: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0)
@@ -19,21 +18,19 @@
 // BGSLocation: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); only named
 // a_extra, a_destroy, guard: GUESS(low)
 // BSReadWriteLock, BSReadLockGuard, BSWriteLockGuard: from bscore/BSReadWriteLock.h, labelled there
-// BSExtraData::next, a_rhs: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
 
 #include "bscore/BSReadWriteLock.h"
-#include "BSExtraData_185420.h"
 
 class BGSLoadFormBuffer;
 class BGSLocation;
 class TESForm;
 class TESObjectREFR;
 
-enum class ExtraDataType : std::uint32_t
+enum class ExtraDataType
 {
     kStartingPosition = 0x0E,
     kPackage = 0x19,
@@ -43,6 +40,16 @@ enum class ExtraDataType : std::uint32_t
     kPackageData = 0x6C
 };
 
+// One record of a list.
+class BSExtraData
+{
+public:
+    virtual ~BSExtraData();                                   // 00
+    virtual ExtraDataType GetType() const;                    // 01
+    virtual bool IsNotEqual(const BSExtraData* a_rhs) const;  // 02
+
+    BSExtraData* next;  // 08
+};
 static_assert(sizeof(BSExtraData) == 0x10, "BSExtraData size");
 
 // The records, and a bit for each kind of record that is there.

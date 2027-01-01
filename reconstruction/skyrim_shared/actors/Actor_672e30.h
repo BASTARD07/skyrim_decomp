@@ -1,18 +1,21 @@
-// Source exposure: mixed (community declarations; CrashLogger PDB names; New Vegas and Fallout 3 sibling code through gamebryo/nimain/NiPointer.h; sibling declarations of momusdigital/f4_decomp@ac7151ed through merged units; the pinned image listing). The bodies of momusdigital/f4_decomp@ac7151ed, momusdigital/fnv_decomp@2b07cb3e and momusdigital/f3_decomp@f5bac1b5 that the header cites were not opened while drafting.
-// Code origin: reconstructed from the pinned image listing; the inline helpers of the header adapted as listed there under Adapted bodies; isolated partial type declarations; names as labelled in the header. Reference counting for BSHandleRefObject is defined in skyrim_shared/refs/BSHandleRefObject.h.
+// Source exposure: mixed (community declarations; CrashLogger PDB names; sibling declarations of momusdigital/f4_decomp@ac7151ed through merged units; the pinned image listing). The bodies of momusdigital/f4_decomp@ac7151ed, momusdigital/fnv_decomp@2b07cb3e and momusdigital/f3_decomp@f5bac1b5 that the header cites were not opened while drafting.
+// Code origin: reconstructed from the pinned image listing; the inline helpers of the header adapted as listed there under Adapted bodies; isolated partial type declarations; names as labelled in the header.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Labels: v2
-// Adapted bodies: GetSmartPointer for actors and HandleEntry_672e30::IsCurrent from the merged unit skyrim_shared/refs/BSPointerHandle_2676c0.cpp and its header; Actor::IsSittingOrSleeping from the merged unit skyrim_shared/actors/Actor_679460.cpp; BGSDefaultObjectManager::GetObject from the merged unit bsscript/Actor_675110.h (resembles CharmedBaryon/CommonLibSSE-NG@b93280e include/RE/B/BGSDefaultObjectManager.h:1028, MIT). The draft of NiPointer::operator= follows skyrim_shared/refs/BSPointerHandle_2676c0.h. The assignment operators and destructor are adapted in gamebryo/nimain/NiPointer.h from the New Vegas and Fallout 3 siblings.
+// Adapted bodies: GetSmartPointer for actors, HandleEntry_672e30::IsCurrent and NiPointer::operator= from the merged unit skyrim_shared/refs/BSPointerHandle_2676c0.cpp and its header; Actor::IsSittingOrSleeping from the merged unit skyrim_shared/actors/Actor_679460.cpp; BGSDefaultObjectManager::GetObject from the merged unit bsscript/Actor_675110.h (resembles CharmedBaryon/CommonLibSSE-NG@b93280e include/RE/B/BGSDefaultObjectManager.h:1028, MIT)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_1403754a0.cpp:53 resembles BSHandleRefObject::IncRefCount (not opened while drafting; nothing was adapted from it; CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140000000_9_f4.cpp:18 resembles BSHandleRefObject::DecRefCount (not opened while drafting; nothing was adapted from it; CC0-1.0)
+// Sibling source: momusdigital/fnv_decomp@2b07cb3e src/bsmenu/debugtext_ob1_variant.cpp:1535 resembles NiPointer::~NiPointer (not opened while drafting; nothing was adapted from it; CC0-1.0)
+// Sibling source: momusdigital/f3_decomp@f5bac1b5 src/bsshader/imagespaceshadermenuunpack.cpp:36 resembles NiPointer::~NiPointer (not opened while drafting; nothing was adapted from it; CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1403b0000_a_f4.cpp:78 resembles NiPointer::~NiPointer (not opened while drafting; nothing was adapted from it; CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140020000_3_o2.cpp:861 resembles NiPointer::operator= (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140870000_b_f4.cpp:24 resembles BSTSmartPointer::BSTSmartPointer (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140bd0000_a_f4.cpp:112 resembles BSTSmartPointer::~BSTSmartPointer (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140850000_3_o2.cpp:357 resembles MovementControllerNPC::IncRef (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140f20000_0_o2.cpp:441 resembles MovementControllerNPC::DecRef (not opened while drafting; nothing was adapted from it; CC0-1.0)
-// NiPointer::~NiPointer, NiPointer::operator=: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0) SIBLING(momusdigital/f3_decomp@f5bac1b5, CC0-1.0); through gamebryo/nimain/NiPointer.h
-// BSHandleRefObject: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through skyrim_shared/refs/BSHandleRefObject.h
-// TESBoundObject: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through skyrim_shared/forms/TESContainer.h
-// NiPointer, BSTSmartPointer, MovementControllerNPC, TESForm, TESFullName, TESFurniture, TESObjectREFR, Actor, PlayerCharacter, AIProcess, CombatController, TESPackage, TESTopic, TESTopicInfo, BGSScene, BGSStoryTeller, BGSDefaultObjectManager, BGSSoundCategory, BSISoundCategory, BGSDialogueBranch, NiAVObject, BSSoundHandle, Setting: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views, only what this function uses is declared
+// BSHandleRefObject, NiPointer, BSTSmartPointer, MovementControllerNPC, TESForm, TESFullName, TESBoundObject, TESFurniture, TESObjectREFR, Actor, PlayerCharacter, AIProcess, CombatController, TESPackage, TESTopic, TESTopicInfo, BGSScene, BGSStoryTeller, BGSDefaultObjectManager, BGSSoundCategory, BSISoundCategory, BGSDialogueBranch, NiAVObject, BSSoundHandle, Setting: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views, only what this function uses is declared
 // ActorHandle_672e30, ObjectRefHandle_672e30: GUESS(low) STANDIN; handle wrappers
-// IncRefCount, DecRefCount, IncRef, DecRef, operator=: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// IncRefCount, DecRefCount, DeleteThis, IncRef, DecRef, operator=: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // GetCurrentScene, GetExclusiveBranch, PauseCurrentDialogue, Get3D2, InitiateGetUpPackage, IsOnMount, GetBaseObject, GetSitSleepState, GetObject, objects, objectInit, IsValid, soundID, assumeSuccess, state, GetFloat, GetSingleton, data: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // sourceFiles, formFlags, formID, inGameFormFlags, formType, sitSleepState, SIT_SLEEP_STATE, kNormal, kIsSitting, kIsSleeping, boolBits, currentProcess, voiceTimer, movementController, combatController, emotionType, emotionValue, parentTopic: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the offsets come from the listing
 // SetDialogueWithPlayer, MenuTopicManager, BeginDialogueWithPlayer, GetSpeaker, IsOnFlyingMount, DispelAlteredStates, StopMovement6a61f0, InterruptCast6d6690: CRASHLOGGER_PDB(59818@2026.10.24); some with the address appended
@@ -22,18 +25,15 @@
 // t_memoryContext672e30_tls_0x768, MemoryContextScope_672e30, kDialogueContext, saved: GUESS(low); a value kept per thread, as in merged units
 // HandleEntry_672e30, kAgeMask, kInUseBit, kIndexMask, kIndexShift, IsCurrent, g_handleTable21a4280, GetSmartPointer: GUESS(low); as in the merged units above
 // Function98e450, Function756b80, Function755cb0, Function6f4b40, Function702600, Function562710, Function3efe60, Function6f6ba0, Function6fe850, Function67ded0, Function1e5f10, GetOccupiedFurniture725300, GetMount6d3120: GUESS(low); callees named by address or by their use here
-// HandlePointer_672e30, OnDialogueStart50, IsAlarmPackage, IsVoiceActive, IsExclusive, AreBothHello, SetBoolBit, TestBit672e30, kVoiceBits, kNoArchetype, kDialogueVoiceCategory, kObjectCount, kAlarmedBit, kUnk12, refCount, ptr, objectReference, PackageType_672e30, kAlarm, kHello, package, packType, topicSubtype, ActorAction_672e30, kPlayerDialogue, DialogueType_672e30, kMiscDialogue: GUESS(low); descriptive names for observed values, fields and tests
+// HandlePointer_672e30, OnDialogueStart50, IsAlarmPackage, IsVoiceActive, IsExclusive, AreBothHello, SetBoolBit, TestBit672e30, kVoiceBits, kNoArchetype, kDialogueVoiceCategory, kObjectCount, kAlarmedBit, kUnk12, kMaskRefCount, refCount, ptr, objectReference, PackageType_672e30, kAlarm, kHello, package, packType, topicSubtype, ActorAction_672e30, kPlayerDialogue, DialogueType_672e30, kMiscDialogue: GUESS(low); descriptive names for observed values, fields and tests
 // g_player3230778, g_menuTopicManager31df408, g_storyTeller21a36e8: GUESS(low); as in merged units
 // IsSittingOrSleeping, ignoreMount: GUESS(low); as in the merged unit skyrim_shared/actors/Actor_679460.h
-// handle, other, enabled, alarmedDialogue, bit, infoFlags, category, SlotNN, unkNN, remaining parameters: GUESS(low); fields, unknown ranges and roles
+// handle, other, next, enabled, alarmedDialogue, bit, infoFlags, category, SlotNN, unkNN, remaining parameters: GUESS(low); fields, unknown ranges and roles
 #pragma once
-#include "../../gamebryo/nimain/NiPointer.h"
 #include <cstddef>
 #include <cstdint>
 #include <intrin.h>
 #include "../refs/TESForm_384070.h"
-#include "../forms/TESContainer.h"
-#include "../refs/BSHandleRefObject.h"
 
 class Actor;
 class BGSDialogueBranch;
@@ -77,6 +77,27 @@ struct Setting
     float         data;   // 08
 };
 
+class BSHandleRefObject
+{
+public:
+    static constexpr std::uint32_t kMaskRefCount = 0x3FF;
+
+    virtual ~BSHandleRefObject();  // 00
+    virtual void DeleteThis();     // 01
+
+    // The count is shared across threads, so it is changed by interlocked operations.
+    void IncRefCount() { _InterlockedIncrement(&refCount); }
+    void DecRefCount()
+    {
+        // atomic: the count is shared across threads
+        if ((_InterlockedDecrement(&refCount) & kMaskRefCount) == 0) {
+            DeleteThis();
+        }
+    }
+
+    long          refCount;  // 08
+    std::uint32_t unk0C;     // 0C
+};
 static_assert(sizeof(BSHandleRefObject) == 0x10, "BSHandleRefObject size");
 
 template <class T>
@@ -116,6 +137,40 @@ static_assert(sizeof(HandleEntry_672e30) == 0x10, "HandleEntry size");
 
 extern HandleEntry_672e30 g_handleTable21a4280[];  // data at 0x21a4280
 
+template <class T>
+class NiPointer
+{
+public:
+    ~NiPointer()
+    {
+        if (ptr) {
+            ptr->DecRefCount();
+        }
+    }
+
+    NiPointer() : ptr(nullptr) {}
+    // Takes the new reference before it drops the old one.
+    NiPointer& operator=(T* next)
+    {
+        if (ptr != next) {
+            T* const old = ptr;
+            if (next) {
+                next->IncRefCount();
+            }
+            ptr = next;
+            if (old) {
+                old->DecRefCount();
+            }
+        }
+        return *this;
+    }
+
+    explicit operator bool() const { return ptr != nullptr; }
+    T*       operator->() const { return ptr; }
+
+private:
+    T* ptr;  // 00
+};
 
 // Holds the object that a handle names, for as long as the pointer lives.
 template <class T>
@@ -154,6 +209,7 @@ private:
     T* ptr;  // 00
 };
 
+
 // Partial view: the movement controller that is told when a dialogue starts.
 class MovementControllerNPC
 {
@@ -176,6 +232,10 @@ public:
     long DecRef() { return _InterlockedDecrement(&refCount); }
 
     long refCount;  // 08
+};
+
+class TESBoundObject : public TESForm
+{
 };
 
 class TESFurniture : public TESBoundObject

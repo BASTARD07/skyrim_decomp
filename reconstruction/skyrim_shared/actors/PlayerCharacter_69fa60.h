@@ -1,8 +1,7 @@
 // Source exposure: mixed (community headers; the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing; names as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// TESObjectREFR: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through skyrim_shared/refs/TESObjectREFR_2e6f30.h
-// ActionInput, ActionOutput, BGSActionData, TESActionData, BGSAction, BGSDefaultObjectManager, ActionProcessor, Function1c8530, Function6dfbc0, Function1f3a20, Function23fea0, Functioneb1100, Function1f3900, g_3230a38: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// ActionInput, ActionOutput, BGSActionData, TESActionData, BGSAction, TESObjectREFR, BGSDefaultObjectManager, ActionProcessor, Function1c8530, Function6dfbc0, Function1f3a20, Function23fea0, Functioneb1100, Function1f3900, g_3230a38: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // PlayerCharacter, PlayerCharacter::Function69fa60, flagC09, action268, unk00, unk270, unk20, unk24, unk5C: GUESS(low)
 // BSFixedString: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); declared and labelled in the included bscore/BSFixedString.h
 #pragma once
@@ -10,7 +9,10 @@
 #include <cstdint>
 #include <cstddef>
 #include "../../bscore/BSFixedString.h"
-#include "../refs/TESObjectREFR_2e6f30.h"
+
+class TESObjectREFR
+{
+};
 
 class BGSAction
 {

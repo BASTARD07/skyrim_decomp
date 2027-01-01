@@ -1,10 +1,9 @@
 // Source exposure: mixed (community headers; the pinned image listing).
 // Code origin: original, from the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// TESObjectREFR: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through skyrim_shared/refs/TESObjectREFR_2e6f30.h
-// ActionInput, ActionInput::source, ActionInput::target, ActionInput::action, ActionInput::unk20, ActionOutput, ActionOutput::animEvent, ActionOutput::targetAnimEvent, ActionOutput::result, ActionOutput::sequence, ActionOutput::animObjIdle, ActionOutput::sequenceIndex, BGSActionData, BGSActionData::flags, TESActionData, BGSAction, TESIdleForm, BGSDefaultObjectManager, BGSDefaultObjectManager::GetSingleton, BGSDefaultObjectManager::objects, Character: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// ActionInput, ActionInput::source, ActionInput::target, ActionInput::action, ActionInput::unk20, ActionOutput, ActionOutput::animEvent, ActionOutput::targetAnimEvent, ActionOutput::result, ActionOutput::sequence, ActionOutput::animObjIdle, ActionOutput::sequenceIndex, BGSActionData, BGSActionData::flags, TESActionData, BGSAction, TESObjectREFR, TESIdleForm, BGSDefaultObjectManager, BGSDefaultObjectManager::GetSingleton, BGSDefaultObjectManager::objects, Character: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // ActionInput::ActionInput, ActionInput::~ActionInput: STANDIN CRASHLOGGER_PDB(59818@2026.10.24)
-// Character::Function69fb20, BGSDefaultObjectManager::initFlags, ActionOutput::ActionOutput, ActionProcessor, ActionProcessor::Function6dfbc0, g_3230a38, unk00, unkC08: STANDIN GUESS(low)
+// Character::Function69fb20, BGSDefaultObjectManager::initFlags, ActionOutput::ActionOutput, ActionProcessor, ActionProcessor::Function6dfbc0, g_3230a38, unk00, unk08, unkC08: STANDIN GUESS(low)
 // BSFixedString: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); declared and labelled in the included bscore/BSFixedString.h
 // TESForm: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); this class and the types declared with it are labelled in the included skyrim_shared/forms/TESForm.h
 #pragma once
@@ -13,13 +12,20 @@
 #include <cstdint>
 #include "../../bscore/BSFixedString.h"
 #include "../forms/TESForm.h"
-#include "../refs/TESObjectREFR_2e6f30.h"
 
 class BGSAction : public TESForm
 {
 };
 
 class TESIdleForm;
+
+class TESObjectREFR
+{
+public:
+    virtual void Unk_00();  // 00
+
+    std::uint8_t unk08[0xF0];  // 08
+};
 
 class BGSDefaultObjectManager
 {

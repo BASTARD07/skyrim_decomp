@@ -1,5 +1,5 @@
 // Source exposure: mixed (pinned image listing, RTTI, community declarations, CrashLogger PDB, 2013 map names through merged headers, project units and drafts, momusdigital/fnv_decomp, momusdigital/f3_decomp and momusdigital/f4_decomp names or resemblance reports).
-// Code origin: reconstruction from the pinned image listing with the adaptations credited in this unit with declarations and names labelled below; the array destructor and indexing helpers follow bscore/BSTArray.h and bscore/BSTArray_ce0a20.h as noted under Adapted bodies
+// Code origin: original reconstruction from the pinned image listing with declarations and names labelled below; the array destructor and indexing helpers follow bscore/BSTArray.h and bscore/BSTArray_ce0a20.h as noted under Adapted bodies
 // Adapted bodies: BSTArray::~BSTArray follows the merged bscore/BSTArray.h, shaped like CharmedBaryon/CommonLibSSE-NG@b93280e include/RE/B/BSTArray.h:427 (MIT), which powerof3/CommonLibSSE@654e55f include/RE/B/BSTArray.h:451 (GPL-3.0) also carries (nothing adapted from the fork); BSTArray::operator[] follows CharmedBaryon/CommonLibSSE-NG@b93280e include/RE/B/BSTArray.h:469 (MIT), which powerof3/CommonLibSSE@654e55f include/RE/B/BSTArray.h:493 (GPL-3.0) also carries (nothing adapted from the fork)
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_1403cae20.cpp:125 resembles BSTArray::~BSTArray (found by the origin check; not opened while drafting; nothing was adapted from it; CC0-1.0)
@@ -12,13 +12,8 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1403b0000_e_f4.cpp:167 resembles NavMesh::GetTriangle (found by the origin check; not opened while drafting; nothing was adapted from it; CC0-1.0)
 // NavMesh::DeleteTriangle: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); the name only, its body there was not opened
 // NavMesh::GetTriangle: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0); the name only
-// OBJ_REFR: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through skyrim_shared/refs/OBJ_REFR_2e1810.h
-// NiPoint3: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through gamebryo/nimain/NiTransform_73c5c0.h
-// BSExtraData: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) EXE_RTTI; through skyrim_shared/extradata/BSExtraData_185420.h
-// BSReadWriteLock: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through bscore/BSReadWriteLock.h
-// BSIntrusiveRefCounted: EXE_RTTI COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through bscore/BSIntrusiveRefCounted.h
-// NavMesh, BSNavmesh, TESChildCell, PathingDoor, BSPathingDoor, BaseExtraList, ExtraNavMeshPortal: EXE_RTTI STANDIN; partial views
-// BSTArray, BSTArrayBase, BSTArrayHeapAllocator: EXE_RTTI STANDIN; declared here because the merged bscore/BSTArray_ce0a20.h omits ~BSTArray while bscore/BSTArray_ce0980.h omits BSTArrayHeapAllocator::QBuffer
+// NavMesh, BSNavmesh, TESChildCell, PathingDoor, BSPathingDoor, BSExtraData, BaseExtraList, ExtraNavMeshPortal: EXE_RTTI STANDIN; partial views
+// BSTArray, BSTArrayBase, BSTArrayHeapAllocator: EXE_RTTI STANDIN; declared here because the merged bscore/BSTArray_ce0a20.h omits Free and ~BSTArray while bscore/BSTArray_ce0980.h omits BSTArrayHeapAllocator::QBuffer
 // BSTArrayBase::MoveItems, BSTArrayBase::QSize, BSTArray::Clear, BSTArray::DestructItems: SYMBOLS(tesv-2013-map); as in the merged bscore/BSTArray_ce0a20.h
 // BSTArrayHeapAllocator::QBuffer: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); also in the merged bscore/BSTArray_ce0a20.h
 // BSTArray::operator[], BSTArray::~BSTArray, a_start, a_count: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
@@ -26,13 +21,14 @@
 // BSHandleRefObject, BSPointerHandle, BSPointerHandleManagerInterface, BSPointerHandleSmartPointer: declared and labelled in the included skyrim_shared/refs/BSPointerHandleLookup.h
 // RemoveUnordered, ObjectRefHandle, ObjectRefPtr: GUESS(low); as in the merged skyrim/ai/BSPointerHandleManagerInterface.h
 // BSTSmartPointer: declared and labelled in the included bscore/BSTSmartPointer_194880.h
+// BSIntrusiveRefCounted, _refCount: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // BSNavmesh::~BSNavmesh, TESChildCell::~TESChildCell, BSPathingDoor::~BSPathingDoor, QNavmeshID, GetSaveParentCell: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// BSNavmeshVertex, location, BSNavmeshTriangle, BSNavmeshTriangle::vertices, BSNavmeshTriangle::triangles, triangleFlags: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the flags are read here as one 32-bit word
+// NiPoint3, x, y, z, BSNavmeshVertex, location, BSNavmeshTriangle, BSNavmeshTriangle::vertices, BSNavmeshTriangle::triangles, triangleFlags: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the flags are read here as one 32-bit word
 // BSNavmeshEdgeExtraInfo, BSNavmeshTriangleEdgePortal, type, portal, otherMeshID, edgeIndex, BSNavmeshTriangleEdgePortal::triangle: CRASHLOGGER_PDB(59818@2026.10.24)
 // BSNavmeshTriangleDoorPortal, door, owningTriangleIndex: CRASHLOGGER_PDB(59818@2026.10.24)
 // BSNavmesh::vertices, BSNavmesh::triangles, extraEdgeInfo, doorPortals: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// OBJ_REFR::location, TESObjectCELL, TESObjectREFR, TESObjectREFR::data, parentCell, loadedData, extraList: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views
-// ExtraDataList, _extraData, BaseExtraList::data, presence, ExtraDataType, _lock: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); as in the merged NavMesh_4b9810.h
+// OBJ_REFR, objectReference, angle, OBJ_REFR::location, TESBoundObject, TESObjectCELL, TESObjectREFR, TESObjectREFR::data, parentCell, loadedData, extraList: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views
+// ExtraDataList, _extraData, BaseExtraList::data, presence, next, GetType, IsNotEqual, a_rhs, ExtraDataType, BSReadWriteLock, _writerThread, _lock: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); as in the merged NavMesh_4b9810.h, with the evidence there for the volatile word
 // ExtraDataList::Function16fc10: GUESS(low); as in the merged skyrim_shared/refs/TESObjectREFR_301030.h
 // PathingDoor::GetDoorHandle: GUESS(low); as in the merged PathingDoor_4e1950.h
 // NavMesh::RemoveDoorPortal, UpdateLinksToTriangle: GUESS(low)
@@ -48,7 +44,6 @@
 // HasExtraInfo, SetExtraInfoFlag, SetExtraInfo, HasDoor, SetNeighbour, FindExtraInfoEdge, kEdgeCount, kAllEdgesExtraInfo, kDoorFlag, kNoTriangle, HeapArray: GUESS(low)
 // a_array, a_buffer, a_to, a_from, a_itemSize, a_index, a_edge, a_set, a_infoIndex, a_triangle, a_mesh, unk04, unk07, unk0A, unk0C, unk30, unk38: GUESS(low)
 // TESForm: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); this class and the types declared with it are labelled in the included skyrim_shared/forms/TESForm.h
-// TESBoundObject, next: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 #pragma once
 
 #include <cstddef>
@@ -57,10 +52,6 @@
 #include "bscore/BSTSmartPointer_194880.h"
 #include "skyrim_shared/refs/BSPointerHandleLookup.h"
 #include "../forms/TESForm.h"
-#include "../../bscore/BSIntrusiveRefCounted.h"
-#include "../../bscore/BSReadWriteLock.h"
-#include "../extradata/BSExtraData_185420.h"
-#include "../refs/OBJ_REFR_2e1810.h"
 
 class TESObjectREFR;
 
@@ -100,7 +91,7 @@ public:
 };
 static_assert(sizeof(BSTArrayHeapAllocator) == 0x10, "BSTArrayHeapAllocator size");
 
-// An array of T in the storage A. Declared here because bscore/BSTArray_ce0a20.h omits
+// An array of T in the storage A. Declared here because bscore/BSTArray_ce0a20.h omits Free and
 // ~BSTArray, while bscore/BSTArray_ce0980.h omits BSTArrayHeapAllocator::QBuffer.
 template <class T, class A = BSTArrayHeapAllocator>
 class BSTArray : public A, public BSTArrayBase
@@ -158,9 +149,31 @@ void RemoveUnordered(BSTArray<T, A>& a_array, std::uint32_t a_index, std::uint32
     a_array.iSize -= a_count;
 }
 
+struct BSIntrusiveRefCounted
+{
+    std::uint32_t _refCount;  // 00
+};
+
+struct NiPoint3
+{
+    float x;  // 00
+    float y;  // 04
+    float z;  // 08
+};
 static_assert(sizeof(NiPoint3) == 0xC, "NiPoint3 size");
 
+enum class ExtraDataType;
 
+// A record of additional data on a reference.
+class BSExtraData
+{
+public:
+    virtual ~BSExtraData();                                   // 00
+    virtual ExtraDataType GetType() const;                    // 01
+    virtual bool IsNotEqual(const BSExtraData* a_rhs) const;  // 02
+
+    BSExtraData* next;  // 08
+};
 static_assert(sizeof(BSExtraData) == 0x10, "BSExtraData size");
 
 struct NavMeshPortalData
@@ -181,6 +194,14 @@ public:
 };
 static_assert(sizeof(ExtraNavMeshPortal) == 0x20, "ExtraNavMeshPortal size");
 
+// Many readers or one writer.
+class BSReadWriteLock
+{
+private:
+    std::uint32_t _writerThread;  // 00
+    // volatile: every thread that takes or releases the lock changes this word with interlocked operations
+    volatile std::uint32_t _lock;  // 04
+};
 static_assert(sizeof(BSReadWriteLock) == 0x8, "BSReadWriteLock size");
 
 // The records, and a bit for each kind of record that is there.
@@ -205,8 +226,16 @@ public:
 };
 static_assert(sizeof(ExtraDataList) == 0x20, "ExtraDataList size");
 
+class TESBoundObject;
 class TESObjectCELL;
 
+// What the game's files store of a placed object.
+struct OBJ_REFR
+{
+    TESBoundObject* objectReference;  // 00
+    NiPoint3        angle;            // 08
+    NiPoint3        location;         // 14
+};
 static_assert(sizeof(OBJ_REFR) == 0x20, "OBJ_REFR size");
 
 class TESObjectREFR : public TESForm, public BSHandleRefObject

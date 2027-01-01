@@ -1,25 +1,21 @@
 // Source exposure: mixed (community headers; CrashLogger PDB names; the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing; names as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// OBJ_REFR: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through skyrim_shared/refs/OBJ_REFR_2e1810.h
-// TESObjectREFR, ExtraDataList: EXE_RTTI
-// TESObjectREFR::GetFormEditorID, TESObjectREFR::data, OBJ_REFR::objectReference, TESObjectREFR::extraList: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// TESBoundObject, TESObjectREFR, ExtraDataList: EXE_RTTI
+// TESObjectREFR::GetFormEditorID, OBJ_REFR, TESObjectREFR::data, OBJ_REFR::objectReference, TESObjectREFR::extraList: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); slot 0x32 as the merged Actor units place it
 // ExtraDataList::GetLeveledNPC: CRASHLOGGER_PDB(59818@2026.10.24); its return type is guessed
 // unk*, EditorIdGate2f0670, g_editorIdLookupBusy2f0670, g_editorIdGate2f0670, EditorIdGate2f0670::IsClosed1c2280, g_editorIdResult2f0670: GUESS(low)
 // TESForm: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); this class and the types declared with it are labelled in the included skyrim_shared/forms/TESForm.h
 // TESForm::GetFormEditorID: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through skyrim_shared/forms/TESForm.h
-// BSExtraData, PresenceBitfield, data, presence: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the BaseExtraList fields in skyrim_shared/forms/ExtraDataList_1e1fd0.h
-// TESBoundObject: EXE_RTTI
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
 #include "../forms/TESForm.h"
-#include "../forms/TESContainer.h"
-#include "OBJ_REFR_2e1810.h"
 
-class BSExtraData;
-struct PresenceBitfield;
+class TESBoundObject : public TESForm
+{
+};
 
 class ExtraDataList
 {
@@ -27,9 +23,7 @@ public:
     TESForm* GetLeveledNPC();
 
     // 00
-    std::uint8_t      unk00[8];  // 00
-    BSExtraData*      data;      // 08
-    PresenceBitfield* presence;  // 10
+    std::uint8_t unk00[0x18];
 };
 
 // Guess: the object whose query below suppresses base editor ids.
@@ -48,10 +42,18 @@ extern EditorIdGate2f0670* g_editorIdGate2f0670;
 // or the query above holds; its contents and purpose are not established (a guess).
 extern const char g_editorIdResult2f0670[];
 
+struct OBJ_REFR
+{
+    // 00
+    TESBoundObject* objectReference;
+    // 08
+    std::uint8_t unk08[0x18];
+};
+
 class TESObjectREFR : public TESForm
 {
 public:
-    const char* GetFormEditorID() const override;  // 32
+    const char* GetFormEditorID() const override;
 
     // 20
     std::uint8_t unk20[0x20];
