@@ -18,6 +18,22 @@
       "best_code": {
         "kind": "none"
       }
+    },
+    {
+      "category": "register-schedule",
+      "tried": [
+        "Tried a typed collection, a shared shape lookup and separate vertical and projected comparisons for both contact directions."
+      ],
+      "still_differs": "The closest size was 287/290. The orientation flag and wrapper occupy different registers and the saves move.",
+      "suspected_cause": "Keeping the collection and the offset-derived owner live for the child lookup changes register allocation.",
+      "best_similarity": 46.9,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
     }
   ]
 }

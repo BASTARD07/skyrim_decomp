@@ -18,6 +18,22 @@
       "best_code": {
         "kind": "none"
       }
+    },
+    {
+      "category": "eh-frame",
+      "tried": [
+        "Used the standard wide string with a shared allocation hook and a loop that carries the retiring node independently."
+      ],
+      "still_differs": "The best loop has equal instructions but the first exception state boundary differs.",
+      "suspected_cause": "The string destructor may use another version of the standard library or of the compiler.",
+      "best_similarity": 97.18,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
     }
   ]
 }

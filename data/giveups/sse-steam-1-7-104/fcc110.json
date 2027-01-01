@@ -20,6 +20,22 @@
       "best_code": {
         "kind": "none"
       }
+    },
+    {
+      "category": "register-schedule",
+      "tried": [
+        "Tried SDK vector operations with raw unaligned position loads, integer lane setters and construction from individual components."
+      ],
+      "still_differs": "The closest size was 341/348. The comparison flags and direction lane copies have different schedules.",
+      "suspected_cause": "The SDK setters favor register shuffles while scalar component assembly uses a temporary for the result.",
+      "best_similarity": 43.97,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
     }
   ]
 }

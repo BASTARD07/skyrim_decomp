@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/d52bcf71cb304f6964e847e90169465fad863a760a4e27f59bd696840dc61d83.json",
+  "versions": [
+    {
+      "sha256": "d52bcf71cb304f6964e847e90169465fad863a760a4e27f59bd696840dc61d83",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "__std_terminate",
+        "?Function13f89a0@Obj13f89a0@@SAPEAUContent@1@PEAU21@00AEAV?$GrowthAllocator@UContent@Obj13f89a0@@@@@Z",
+        "??1?$vector@DV?$StdAllocator@D@impl@bnet@@@std@@QEAA@XZ",
+        "??0?$vector@DV?$StdAllocator@D@impl@bnet@@@std@@QEAA@$$QEAV01@@Z",
+        "??0RecordBody1403c00@@QEAA@$$QEAU0@@Z",
+        "??0PartB13f5260@@QEAA@$$QEAU0@@Z",
+        "??0PartC13f5260@@QEAA@$$QEAU0@@Z",
+        "??0PartD13f5260@@QEAA@$$QEAU0@@Z",
+        "??__C@YAXPEAX0_K1P6AX00@ZP6AX0@Z@Z",
+        "??$_Destroy_range@V?$GrowthAllocator@UContent@Obj13f89a0@@@@@std@@YAXPEAUContent@Obj13f89a0@@0AEAV?$GrowthAllocator@UContent@Obj13f89a0@@@@@Z"
+      ]
+    }
+  ]
+}

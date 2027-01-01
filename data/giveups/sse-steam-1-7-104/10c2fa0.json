@@ -18,6 +18,22 @@
       "best_code": {
         "kind": "none"
       }
+    },
+    {
+      "category": "control-flow",
+      "tried": [
+        "Reused the array and reference-count destructors. Compared direct deallocation, a typed release function, local capture and a pose list."
+      ],
+      "still_differs": "The direct call reads the pointer after manager setup. Capturing it earlier shares the original load with the empty loop path.",
+      "suspected_cause": "MSVC reuses the pointer through the zero-count path when the deallocation argument is captured before manager setup.",
+      "best_similarity": 84.82,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
     }
   ]
 }
