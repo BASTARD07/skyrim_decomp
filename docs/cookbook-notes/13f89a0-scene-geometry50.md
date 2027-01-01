@@ -7,16 +7,16 @@
 - Outcome: fixed
 - Cause: other
 - Best score: 360/360 (aligned_matching_bytes)
-- Attempts: 4
+- Attempts: 7
 
 ## What differed
 
-Before grouping the twelve buffers, the closest range move was two bytes too short.
+The first range moves differed by twelve and two bytes. A standard array of custom buffers without a move guarantee was twelve bytes too long.
 
 ## Spellings tried that did not help
 
-Compared the standard allocator-aware move with the shared content parts before introducing the release note group.
+The custom buffer declarations needed a move guarantee that could not be established from the individual call.
 
 ## Spelling that fixed it
 
-Group the twelve note buffers in a type with a defaulted nonthrowing move so its exception boundary covers just the array.
+Use the shared TextBuffer in a standard array of twelve elements, as in the catalog layout. The library types supply the move guarantees.

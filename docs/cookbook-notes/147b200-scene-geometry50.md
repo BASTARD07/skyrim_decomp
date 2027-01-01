@@ -7,11 +7,11 @@
 - Outcome: fixed
 - Cause: other
 - Best score: 310/310 (aligned_matching_bytes)
-- Attempts: 5
+- Attempts: 8
 
 ## What differed
 
-The intermediate version matched the code but had a different number of exception states.
+An intermediate version matched the code but had a different number of exception states. Type erasure added an extra ownership conversion.
 
 ## Spellings tried that did not help
 
@@ -19,4 +19,4 @@ Forwarded the operation arguments in one scope, then separated the callback repl
 
 ## Spelling that fixed it
 
-Construct the callback copy and proxy in the submission helper, forwarding the host and port there by reference.
+Keep the typed callback owner, reuse the existing socket close query, and forward the host and port by reference to the submission helper.

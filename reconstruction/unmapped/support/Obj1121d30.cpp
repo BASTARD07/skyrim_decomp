@@ -7,12 +7,14 @@
 // CI hash: 0x1121d30 ?Function1121d30@Obj1121d30@@SAMAEBUhkVector4@@00AEAM_N@Z
 #include "Obj1121d30.h"
 
+// Shift a vector to coordinates relative to the given base.
 static inline void Subtract(hkVector4& value, const hkVector4& base)
 {
     // Subtract the matching coordinates of the two vectors.
     value.quad = _mm_sub_ps(value.quad, base.quad);
 }
 
+// Sum the first three components into the low lane.
 static inline __m128 Sum3(__m128 products)
 {
     // Start the dot product with the x and y terms.
@@ -21,6 +23,7 @@ static inline __m128 Sum3(__m128 products)
     return _mm_add_ss(_mm_shuffle_ps(products, products, 0xaa), xy);
 }
 
+// Return the squared distance to the line or segment and report the fraction along it.
 float Obj1121d30::Function1121d30(const hkVector4& point, const hkVector4& start,
     const hkVector4& end, float& fraction, bool clamp)
 {

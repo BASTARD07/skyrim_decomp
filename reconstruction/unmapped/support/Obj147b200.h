@@ -2,7 +2,8 @@
 // Code origin: original reconstruction using the shared callback and job declarations.
 // SPDX-License-Identifier: CC0-1.0
 // The included project headers give the provenance of the job bases and callback declarations.
-// Obj147b200, Function147b200, Connection, Destroy, operation, Create, socket, host, port, queue, reply, Job, Start, listener, completion, context, closed, job, proxy, Handle, handle, Submit, Connect, callback: GUESS(low) STANDIN; job and child views inferred from the callback exchange and operation ownership transfer
+// Obj147b200, Function147b200, Connection, Destroy, operation, Create, socket, host, port, queue, reply, Job, Start, listener, completion, context, closedFlag, IsClosed, job, proxy, Handle, handle, Submit, Connect, callback: GUESS(low) STANDIN; job and child views inferred from the callback exchange and operation ownership transfer
+// Adapted bodies: Handle::IsClosed from SocketHandle147b8a0::IsClosed in Socket147b8a0.h (CC0-1.0).
 #pragma once
 
 #include "OnlineClient1319670.h"
@@ -30,7 +31,7 @@ struct Obj147b200
         bnet::UniquePtr<ConnectCallback1479180> listener;
         bnet::UniquePtr<bnet::BaseCallback> completion;
         void* context;
-        std::atomic<bool> closed;
+        std::atomic<bool> closedFlag;
 
         // Keep the new operation alive until the composite takes over.
         bnet::AsyncOperationProxy Submit(const wchar_t* const& host, const std::uint16_t& port, void* const& queue,
@@ -53,21 +54,26 @@ struct Obj147b200
     };
 
     static_assert(offsetof(Job, listener) == 0x1A8, "Job callback offset");
-    static_assert(offsetof(Job, closed) == 0x1D0, "Job flag offset");
+    static_assert(offsetof(Job, closedFlag) == 0x1D0, "Job flag offset");
 
+    // SocketJob147b8a0 erases the callback type to void. Connect needs the
+    // typed owner for Clone and the matching deleter, so this handle refers
+    // to the job view above. The close query is unchanged.
     struct Handle
     {
         Job* job;
 
+        // Check for an absent job or a closed socket, as in the recorded query at 0x147b3c0.
+        bool IsClosed() const { return job == nullptr || job->closedFlag; }
+
+        // Query socket state and start the operation on the current job.
         bnet::AsyncOperationProxy Connect(const wchar_t* host, std::uint16_t port, void* const& queue,
             const ConnectCallback1479180& callback)
         {
-            // NOTE: original guards the flag read only and expects a live job for Start.
-            // Guess: this is the shared close flag in Socket147b8a0.h. The acquire
-            // can synchronize with closure even though the value does not select a path.
-            if (job) {
-                job->closed.load(std::memory_order_acquire);
-            }
+            // NOTE: original evaluates the same query as SocketHandle147b8a0::Send.
+            // Submission expects a live job. The atomic read can synchronize
+            // even when the caller ignores the result of the query.
+            IsClosed();
             return job->Start(host, port, queue, callback);
         }
     };
