@@ -10,8 +10,8 @@
 void ProcessLists::MarkShaderEffectsFinished(TESObjectREFR* a_target, TESEffectShader* a_shader)
 {
     BSSpinLockGuard guard(&magicEffectsLock);
-    for (std::uint32_t index = 0; index < magicEffects.size(); ++index) {
-        NiPointer<BSTempEffect>* items = magicEffects._data;
+    for (std::uint32_t index = 0; index < magicEffects.size; ++index) {
+        NiPointer<BSTempEffect>* items = magicEffects.GetData();
         BSTempEffect* effect = items[index]._ptr;
         if (effect && effect->IsKindOf(g_NiRTTI_ShaderReferenceEffect3211960)) {
             ShaderReferenceEffect* shaderEffect = static_cast<ShaderReferenceEffect*>(effect);

@@ -10,12 +10,12 @@
 // Finds the first alias with the given ID, else null.
 BGSBaseAlias* TESQuest::GetAlias(std::uint32_t a_aliasID) const
 {
-    std::uint32_t n = aliases._size;
+    std::uint32_t n = aliases.size;
     std::uint32_t i = 0;
     while (i < n) {
-        BGSBaseAlias* a = aliases._data[i];
+        BGSBaseAlias* a = aliases[i];
         if (a == nullptr) { ++i; continue; }
-        if (aliases._data[i]->aliasID == a_aliasID) return a;
+        if (aliases[i]->aliasID == a_aliasID) return a;
         ++i;
     }
     return nullptr;

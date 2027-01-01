@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/0dcb99231ea8fb30e6dc4996f430a2ca516d5fbc8114373cfe8f0702b5bc1c15.json",
+  "versions": [
+    {
+      "sha256": "0dcb99231ea8fb30e6dc4996f430a2ca516d5fbc8114373cfe8f0702b5bc1c15",
+      "base": null,
+      "added": [
+        "__std_terminate",
+        "local-imbe6yhr-okq3wzdf-h3wfuwgn-ecavjj2t-2krwtxwd-tm7qvhaa-2l3a",
+        "local-qm5plbwt-jpmr5phf-hkkxjta5-oizovzaj-qtf3ijlz-vuoap27z-brsq",
+        "??0BSTArrayHeapAllocator_ce0cb0@@QEAA@XZ",
+        "??0BSTArrayBase_ce0970@@QEAA@XZ",
+        "local-7iwlsnx3-rki3bxbt-eg5cnchf-zdcio3bn-bassucvv-xhq5xuxl-v3fa",
+        "atexit",
+        "??1BSTArrayHeapAllocator_ce0cb0@@QEAA@XZ",
+        "__CxxFrameHandler3"
+      ]
+    }
+  ]
+}

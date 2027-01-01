@@ -2,14 +2,16 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Code origin: original reconstruction from the pinned image listing; names as labelled below
 // ExtraDataList, BSExtraData, ExtraLargeRefOwnerCells, TESForm: EXE_RTTI
-// ExtraDataList::GetByType, ExtraDataType, BSReadWriteLock, LockForWrite, UnlockForWrite, BSWriteLockGuard, _lock, next, ownerCells, BSTArray, empty, capacity: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// ExtraDataList::RemoveOwnerCell1633b0, ExtraDataList::RemoveExtra17fa30, ExtraLargeRefOwnerCells::RemoveCell17fb50, recordKind, list, writerOwner, readerCount, held, owner, kind, record, destroy, ownerCell, entries, count, gap0C, cells, kOwnerCellContext: GUESS(low)
+// ExtraDataList::GetByType, ExtraDataType, BSReadWriteLock, LockForWrite, UnlockForWrite, BSWriteLockGuard, _lock, next, ownerCells: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// ExtraDataList::RemoveOwnerCell1633b0, ExtraDataList::RemoveExtra17fa30, ExtraLargeRefOwnerCells::RemoveCell17fb50, recordKind, list, writerOwner, readerCount, held, owner, kind, record, destroy, ownerCell, cells, kOwnerCellContext: GUESS(low)
+// BSTArray: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); declared and labelled in the included bscore/BSTArray.h
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
 
 #include "../../bscore/AutoMemContext.h"
+#include "../../bscore/BSTArray.h"
 
 // Extra data kinds; the enumerator names are not needed here.
 enum class ExtraDataType : std::uint32_t
@@ -26,23 +28,6 @@ public:
 
 class TESForm;
 
-// Only the parts of the engine's growable array this unit reads.
-template <class T>
-class BSTArray
-{
-public:
-    bool empty() const { return count == 0; }
-
-    // 00
-    T* entries;
-    // 08
-    std::uint32_t capacity;
-    // 0C
-    std::uint32_t gap0C;
-    // 10
-    std::uint32_t count;
-};
-
 class ExtraLargeRefOwnerCells : public BSExtraData
 {
 public:
@@ -55,7 +40,7 @@ public:
     // 10
     BSTArray<TESForm*> ownerCells;
 };
-static_assert(0x20 == offsetof(ExtraLargeRefOwnerCells, ownerCells) + offsetof(BSTArray<TESForm*>, count), "the owner cell count");
+static_assert(0x20 == offsetof(ExtraLargeRefOwnerCells, ownerCells) + offsetof(BSTArray<TESForm*>, size), "the owner cell count");
 
 class BSReadWriteLock
 {

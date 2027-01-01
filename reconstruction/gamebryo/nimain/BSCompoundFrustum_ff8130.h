@@ -1,19 +1,20 @@
 // Source exposure: mixed (the public Fallout 4 sibling decompilation; CrashLogger PDB names and layouts; community declarations; the merged units the labels name; the pinned image listing).
 // Code origin: declarations after the CrashLogger types and the merged units; the member functions after the cited sibling.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// BSCompoundFrustum, AddPortal, BSPortal, BSOcclusionPlane, GetJoinedPlaneType, GetCorners, CopyFrustumPlanes, NiFrustumPlanes, NiPlane, NiPoint3, BSCompoundFrustumOperator, BSCompoundFrustumOperatorType, ActivePlane, BSTArray, BSTArrayHeapAllocator, BSTArrayBase: CRASHLOGGER_PDB(59818@2026.10.24)
+// BSCompoundFrustum, AddPortal, BSPortal, BSOcclusionPlane, GetJoinedPlaneType, GetCorners, CopyFrustumPlanes, NiFrustumPlanes, NiPlane, NiPoint3, BSCompoundFrustumOperator, BSCompoundFrustumOperatorType, ActivePlane: CRASHLOGGER_PDB(59818@2026.10.24)
 // planes, functionOperators, viewFrustum, viewPosition, camera, freePlane, freeOp, firstOp, skipViewFrustum, prethreaded, cullingPlanes, activePlanes, basePlaneStates, unk68, unk6C, type, onPass, onFail, visibilityState: CRASHLOGGER_PDB(59818@2026.10.24)
-// normal, constant, x, y, z, NiCamera, data, capacity, size, a_newSize: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// a_portal, a_point, a_point0, a_point1, a_point2, a_other, a_corners, a_position, a_result, a_plane, a_index: GUESS(low)
-// planeIndex, Resize, SignedDistance: GUESS(low); as in the merged gamebryo/nimain/BSCompoundFrustum_ff7df0.h
+// normal, constant, x, y, z, NiCamera: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// a_portal, a_point, a_point0, a_point1, a_point2, a_other, a_corners, a_position, a_result, a_plane: GUESS(low)
+// planeIndex, SignedDistance: GUESS(low); as in gamebryo/nimain/BSCompoundFrustum_ff7df0.h
 // Side, kOnPlane, kPositiveSide, kNegativeSide, WhichSide, distance, kAllPlanes, DisablePlane: GUESS(low); names chosen here
 // joinedPlanes, kVisible, AddInsideTest, AddPlanes, Reserve, a_operators, a_operatorGrowth, a_planes, planeGrowth: GUESS(low); names chosen here
 // SideIndex, EndIndex: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_008e0000_o2.cpp:22380 resembles NiPoint3::operator= (found by the origin check after drafting; not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed include/NiPoint3.h:54 resembles NiPoint3::operator= (found by the origin check after drafting; not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_141cc81d0.cpp:48 resembles NiPlane::WhichSide (found by the origin check after drafting; not opened while drafting; nothing was adapted from it; CC0-1.0)
-// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_14009bfa0.cpp:539 resembles BSTArray::operator[] (found by the origin check after drafting; not opened while drafting; nothing was adapted from it; CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_14009bfa0.cpp:539 resembles BSTArray::operator[] (found by the origin check after drafting; not opened while drafting; nothing was adapted from it; CC0-1.0); the array is in the included bscore/BSTArray.h
 // unk00, unk44, unk118: GUESS(low); bytes this function does not use
+// BSTArray: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); declared and labelled in the included bscore/BSTArray.h; Resize is 0xff9a30 for NiFrustumPlanes and 0xff99b0 for BSCompoundFrustumOperator
 #pragma once
 
 #include <cstddef>
@@ -21,6 +22,7 @@
 
 #include "generated/crashlogger_pdb/types/ActivePlane.h"
 #include "generated/crashlogger_pdb/types/BSCompoundFrustumOperatorType.h"
+#include "../../bscore/BSTArray.h"
 
 class NiCamera;
 
@@ -122,28 +124,6 @@ struct BSCompoundFrustumOperator
 };
 static_assert(sizeof(BSCompoundFrustumOperator) == 0xC, "BSCompoundFrustumOperator size");
 
-// The storage of an array.
-struct BSTArrayHeapAllocator
-{
-    void*         data;      // 00
-    std::uint32_t capacity;  // 08
-};
-
-// The number of entries of an array.
-struct BSTArrayBase
-{
-    int size;  // 00
-};
-
-// A growing array.
-template <class T>
-struct BSTArray : BSTArrayHeapAllocator, BSTArrayBase
-{
-    void Resize(int a_newSize);  // external: 0xff9a30 for NiFrustumPlanes, 0xff99b0 for BSCompoundFrustumOperator
-
-    // The entry at an index, without a check.
-    T& operator[](std::uint32_t a_index) { return static_cast<T*>(data)[a_index]; }
-};
 static_assert(sizeof(BSTArray<NiFrustumPlanes>) == 0x18, "BSTArray size");
 
 // A rectangle that takes part in the visibility tests, such as a portal or a plane that hides what is behind it.
@@ -189,11 +169,11 @@ private:
     void Reserve(int a_operators, int a_operatorGrowth, int a_planes)
     {
         const int planeGrowth = 4;
-        if (freeOp + a_operators >= functionOperators.size) {
-            functionOperators.Resize(functionOperators.size + a_operatorGrowth);
+        if (freeOp + a_operators >= static_cast<int>(functionOperators.size)) {
+            functionOperators.Resize(static_cast<int>(functionOperators.size) + a_operatorGrowth);
         }
-        if (freePlane + a_planes >= planes.size) {
-            planes.Resize(planes.size + planeGrowth);
+        if (freePlane + a_planes >= static_cast<int>(planes.size)) {
+            planes.Resize(static_cast<int>(planes.size) + planeGrowth);
         }
     }
 

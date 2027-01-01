@@ -1,0 +1,56 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "local-a3rnrjvb-btashwy5-dnk7xh4d-eb6mw3yr-i5omuisk-clla3drw-ymlq": {
+      "rva": 24705792,
+      "size": 12
+    },
+    "?g_playerRemoveItemMembers@@3VStoryEventMemberArray@@A": {
+      "rva": 52445544,
+      "size": null
+    },
+    "??1StoryEventMemberArray@@QEAA@XZ": {
+      "rva": 5439552,
+      "size": null
+    },
+    "__CxxFrameHandler3": {
+      "rva": 22714324,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "local-a3rnrjvb-btashwy5-dnk7xh4d-eb6mw3yr-i5omuisk-clla3drw-ymlq",
+        "rva": "0x178fb00",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_playerRemoveItemMembers@@3VStoryEventMemberArray@@A",
+        "rva": "0x3204168",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??1StoryEventMemberArray@@QEAA@XZ",
+        "rva": "0x530040",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "__CxxFrameHandler3",
+        "rva": "0x15a97d4",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

@@ -1,4 +1,4 @@
-// Source exposure: mixed (the pinned image listing; community headers).
+// Source exposure: mixed (the pinned image listing; community headers; the Fallout 4 sibling, only the resemblances named below).
 // Code origin: original, except the BSTArray destructor, which is treated as adapted (see below); the release order follows the pinned image listing
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // BSTArray, BSTArray::~BSTArray, BSTSmallArray, BSScrapArray, BSScrapArrayAllocator, BSTArrayBase, BSTArrayHeapAllocator, BSTArrayHeapAllocator::data, BSTArrayHeapAllocator::capacity, BSTArrayBase::size, BSTSmallArrayHeapAllocator, BSTSmallArrayHeapAllocator::local, heap: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
@@ -6,6 +6,11 @@
 // BSTSmallArrayHeapAllocator::Free, BSTSmallArrayHeapAllocator::GetData, BSTSmallArrayHeapAllocator::unk04, BSTSmallArray::~BSTSmallArray, BSScrapArrayAllocator::Free, BSScrapArrayAllocator::allocator, BSScrapArrayAllocator::unk14, BSScrapArray::~BSScrapArray: GUESS(low)
 // BSTSmallArrayHeapAllocator::capacity, BSScrapArrayAllocator::data, BSScrapArrayAllocator::capacity: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // Adapted bodies: BSTArray::~BSTArray, treated as adapted: shaped like BSTArray::~BSTArray (CharmedBaryon/CommonLibSSE-NG@b93280e include/RE/B/BSTArray.h:427, MIT). The same BSTArray::~BSTArray body also appears in powerof3/CommonLibSSE@654e55f include/RE/B/BSTArray.h:451 (GPL-3.0). No code was adapted from the fork.
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_140184800.cpp:169 (similar body: BSTArray::GetData, CC0-1.0; found by the origin check, nothing adapted from it)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_14058c080.cpp:53 (similar body: BSTArray::operator[], CC0-1.0; found by the origin check, nothing adapted from it)
+// BSTArray::operator[]: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// BSTArray::Resize, newSize: GUESS(low)
+// BSTArray::GetData, index: GUESS(low)
 #pragma once
 
 #include <cstdint>
@@ -40,6 +45,15 @@ class BSTArray : public BSTArrayHeapAllocator, public BSTArrayBase
 {
 public:
     ~BSTArray() { Clear(); }
+
+    // The first element of the heap block.
+    T* GetData() const { return static_cast<T*>(data); }
+
+    // Accesses an element by its position.
+    T& operator[](std::uint32_t index) const { return GetData()[index]; }
+
+    // Changes the number of elements.
+    void Resize(int newSize);
 
     void Clear()
     {

@@ -1,0 +1,42 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/3d6f241ae6b5f9af8009869b69f2bce67c3b11eb200b6f983c8b2532d33fd09d.json",
+  "versions": [
+    {
+      "sha256": "3d6f241ae6b5f9af8009869b69f2bce67c3b11eb200b6f983c8b2532d33fd09d",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "__std_terminate",
+        "?g_assaultActorMembers@@3VStoryEventMemberArray@@A",
+        "??0StoryArrayHeap@@QEAA@XZ",
+        "??0StoryArrayCount@@QEAA@XZ",
+        "atexit",
+        "??1StoryArrayHeap@@QEAA@XZ",
+        "?g_killActorMembers@@3VStoryEventMemberArray@@A",
+        "?g_playerAddItemMembers@@3VStoryEventMemberArray@@A",
+        "?g_arrestMembers@@3VStoryEventMemberArray@@A",
+        "?g_bribeMembers@@3VStoryEventMemberArray@@A",
+        "?g_castMagicMembers@@3VStoryEventMemberArray@@A",
+        "?g_changeLocationMembers@@3VStoryEventMemberArray@@A",
+        "?g_craftItemMembers@@3VStoryEventMemberArray@@A",
+        "?g_crimeGoldMembers@@3VStoryEventMemberArray@@A",
+        "?g_playerCuredMembers@@3VStoryEventMemberArray@@A",
+        "?g_actorDialogueMembers@@3VStoryEventMemberArray@@A",
+        "?g_deadBodyMembers@@3VStoryEventMemberArray@@A",
+        "?g_escapeJailMembers@@3VStoryEventMemberArray@@A",
+        "?g_playerActivateActorMembers@@3VStoryEventMemberArray@@A",
+        "?g_flatterMembers@@3VStoryEventMemberArray@@A",
+        "?g_actorHelloMembers@@3VStoryEventMemberArray@@A",
+        "??1StoryEventMemberArray@@QEAA@XZ",
+        "?g_memoryManagerState@@3IA",
+        "?g_memoryManager@@3VMemoryManager@@A",
+        "?SetUpOnce@MemoryManager@@QEAAXPEAI@Z",
+        "?Deallocate@MemoryManager@@QEAAXPEAX_N@Z",
+        "?Free@BSTArrayHeapAllocator@@QEAAXXZ",
+        "??1BSTArrayBase@@QEAA@XZ",
+        "??1BSTArrayHeapAllocator@@QEAA@XZ"
+      ]
+    }
+  ]
+}

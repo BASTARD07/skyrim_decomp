@@ -3,17 +3,19 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // CombatGroup, CombatGroup::groupID, CombatGroup::groupIndex, CombatGroup::targets, CombatGroup::members, CombatMember, CombatMember::memberHandle, CombatMember::groupStrengthUpdateTimer, CombatMember::threatValue: CRASHLOGGER_PDB(59818@2026.10.24); the layout follows reconstruction/generated/crashlogger_pdb/types/CombatGroup.h and CombatMember.h
 // CombatGroup::detectionListener, CombatGroupDetectionListener: CRASHLOGGER_PDB(59818@2026.10.24)
-// TESForm, TESObjectREFR, Actor, ActorHandle, BSTArray, data, capacity, size: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); only the members used here are declared
-// CombatGroup::Function821260, TESForm::unk08, BSTArray::unk0C, BSTArray::unk14, a_arg, a_listener, a_mode: GUESS(low)
+// TESForm, TESObjectREFR, Actor, ActorHandle: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); only the members used here are declared
+// CombatGroup::Function821260, TESForm::unk08, a_arg, a_listener, a_mode: GUESS(low)
 // Actor::Function6af250, Actor::Function6a2350: GUESS(low); the names the merged units skyrim_shared/actors/Character_6af250.h and Character_6a2350.h give the callees, there on Character
 // ActorPtr2676c0: STANDIN GUESS(low); a local name for the shared smart pointer over the lookup at 0x2676c0
 // BSPointerHandleManagerInterface, BSPointerHandleSmartPointer, NiPointer, BSPointerHandle, BSHandleRefObject: from skyrim_shared/refs/BSPointerHandleLookup.h, labelled there
+// BSTArray: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); declared and labelled in the included bscore/BSTArray.h
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
 
 #include "../../../skyrim_shared/refs/BSPointerHandleLookup.h"
+#include "../../../bscore/BSTArray.h"
 
 class TESForm
 {
@@ -39,17 +41,6 @@ public:
 
 using ActorHandle = BSPointerHandle<Actor>;
 using ActorPtr2676c0 = BSPointerHandleSmartPointer<BSPointerHandleManagerInterface<Actor>>;
-
-template <class T>
-class BSTArray
-{
-public:
-    T*            data;      // 00
-    std::uint32_t capacity;  // 08
-    std::uint32_t unk0C;     // 0C
-    std::uint32_t size;      // 10
-    std::uint32_t unk14;     // 14
-};
 
 struct CombatMember
 {

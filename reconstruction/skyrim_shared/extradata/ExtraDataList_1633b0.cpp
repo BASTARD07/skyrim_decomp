@@ -14,7 +14,7 @@ void ExtraDataList::RemoveOwnerCell1633b0(TESForm* ownerCell)
         auto* cells = static_cast<ExtraLargeRefOwnerCells*>(GetByType(ExtraLargeRefOwnerCells::recordKind));
         if (cells) {
             cells->RemoveCell17fb50(ownerCell);
-            if (cells->ownerCells.empty()) {
+            if (cells->ownerCells.size == 0) {
                 RemoveExtra17fa30(cells, true);
             }
         }

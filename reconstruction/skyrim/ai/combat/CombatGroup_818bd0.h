@@ -7,19 +7,21 @@
 // CombatGroup, groupID, groupIndex, targets, CombatTarget, targetHandle: CRASHLOGGER_PDB(59818@2026.10.24)
 // CombatGroup::RemoveTarget: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // RemoveTarget821480: GUESS(medium); the overload by index that the sibling body calls, with an address added
-// ActorHandle, BSHandleRefObject, BSTArray, data, capacity, size, kRefCountMask: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// ActorHandle, BSHandleRefObject, kRefCountMask: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // g_invalidHandle219e55c, CreateRefHandle17e4b0: GUESS(low); as in other merged units, the second creates the handle of a reference
-// refCount, operator[], unk04, unk0C, unk14: GUESS(low)
-// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140540000_0_f4.cpp:398 resembles BSTArray::operator[] (found by the origin check after drafting; not opened while drafting; nothing was adapted from it; CC0-1.0)
-// Resembles CharmedBaryon/CommonLibSSE-NG@b93280e include/RE/B/BSTArray.h:469 in BSTArray::operator[] (found by the origin check after drafting; not opened while drafting; nothing was adapted from it; MIT)
+// refCount, unk04: GUESS(low)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140540000_0_f4.cpp:398 resembles BSTArray::operator[] (found by the origin check after drafting; not opened while drafting; nothing was adapted from it; CC0-1.0); the array is in the included bscore/BSTArray.h
+// Resembles CharmedBaryon/CommonLibSSE-NG@b93280e include/RE/B/BSTArray.h:469 in BSTArray::operator[] (found by the origin check after drafting; not opened while drafting; nothing was adapted from it; MIT); the array is in the included bscore/BSTArray.h
 // TESObjectREFR, Actor: STANDIN EXE_RTTI; partial views, only what the compared function reads is declared
 // CombatTarget, CombatGroup: STANDIN CRASHLOGGER_PDB(59818@2026.10.24); partial views, only what the compared function reads is declared
 // TESForm: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); this class and the types declared with it are labelled in the included skyrim_shared/forms/TESForm.h
+// BSTArray: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); declared and labelled in the included bscore/BSTArray.h
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
 #include "../../../skyrim_shared/forms/TESForm.h"
+#include "../../../bscore/BSTArray.h"
 
 class BSHandleRefObject
 {
@@ -57,19 +59,6 @@ struct CombatTarget
     std::uint8_t  unk04[0xA4];   // 04
 };
 static_assert(sizeof(CombatTarget) == 0xA8, "CombatTarget size");
-
-template <class T>
-class BSTArray
-{
-public:
-    T& operator[](std::uint32_t a_index) { return data[a_index]; }
-
-    T*            data;      // 00
-    std::uint32_t capacity;  // 08
-    std::uint32_t unk0C;     // 0C
-    std::uint32_t size;      // 10
-    std::uint32_t unk14;     // 14
-};
 
 class CombatGroup
 {

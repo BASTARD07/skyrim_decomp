@@ -14,7 +14,7 @@ void ActorProcess::Function6f6130(Actor* a_actor)
         if (data->lipTask && a_actor) {
             const TESRace* const race = a_actor->race;
             if (!race->data.HasFaceGenHead()) {
-                const std::uint32_t count = race->phonemeTargets.size();
+                const std::uint32_t count = race->phonemeTargets.size;
                 data->unk3C0 += g_secondsSinceLastFrame3275608;
                 for (std::uint32_t i = count; i-- > 0;) {
                     const GraphVariableName6f6130 variable{ race->phonemeTargets[i] };

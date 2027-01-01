@@ -1,0 +1,17 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/14446911445afc002b062cdbdc2ca53c4ddd456cfd91f5fdf89bd305d94cb3ac.json",
+  "versions": [
+    {
+      "sha256": "14446911445afc002b062cdbdc2ca53c4ddd456cfd91f5fdf89bd305d94cb3ac",
+      "base": null,
+      "added": [
+        "__std_terminate",
+        "local-dresow5a-i7ulw4mr-33ntaeox-den3mzae-vwekdmks-axinnzly-3q3q",
+        "?g_crimeGoldMembers@@3VStoryEventMemberArray@@A",
+        "??1StoryEventMemberArray@@QEAA@XZ",
+        "__CxxFrameHandler3"
+      ]
+    }
+  ]
+}

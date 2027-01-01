@@ -27,7 +27,7 @@
           "/Ireconstruction",
           "/showIncludes"
         ],
-        "object_sha256": "9355c101ca7e11e4377cafa875c2dcb256d462c9e76278de00a88e3b444dbd20",
+        "object_sha256": "aca9a405d22b0fedd00c039392ccbebee43c30820a2606e98f96ea129ac37b75",
         "opened_equals_closure": true,
         "repository_files_opened": [
           "reconstruction/bscore/AutoMemContext.h",
@@ -51,7 +51,7 @@
     }
   },
   "ci_confirmation": {
-    "base_sha": "3a71275c436c900e4184f64a2a1c74d1f60f215a",
+    "base_sha": "637012ad66b86d2c3888274b93046569f4b7fbf3",
     "build_id": "sse-steam-1-7-104",
     "compiler_pins_sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf",
     "conclusion": "success",
@@ -62,7 +62,7 @@
       "machine": "homelab-podman",
       "os": "linux"
     },
-    "head_sha": "fbf7b4a343292e9f84ee6eaf1735cd8584b9fe16",
+    "head_sha": "b0cb2d65993432c91c398067ae1fe51254b00d97",
     "host_id": "github-windows-native",
     "job": "hash",
     "kind": "pr-check-hash",
@@ -75,10 +75,10 @@
     "recipe_sha256": "a6df3f3f1af44ec7ba9c6e181357718ee3fa4577d33abb58c3176ae33fd52d2c",
     "result": "hash-match",
     "run_attempt": 1,
-    "run_id": 53095778659,
+    "run_id": 53097808661,
     "rva": "0x95fcd0",
     "schema": 2,
-    "source_sha256": "fd672a9abfbbfc0a0b3eb67ccef612b52081415bd52a61e9852d9fd1721e4ed3",
+    "source_sha256": "bea0b525b9024849aba48a5957527ec0def7082f72a48dfa27d7d3e1ec04373b",
     "status": "pass",
     "symbols": [
       "?Function95fcd0@MenuControls@@QEAAPEAXPEAVInputEvent@@@Z"
@@ -114,7 +114,7 @@
         "candidate": {
           "code_section_sha256": "cc4b07e03b56b22cc5a01926bd40ef2f0a9c6c446c6159b7cbdf102ae2dfb99a",
           "code_sections": 2,
-          "object_sha256": "9355c101ca7e11e4377cafa875c2dcb256d462c9e76278de00a88e3b444dbd20"
+          "object_sha256": "aca9a405d22b0fedd00c039392ccbebee43c30820a2606e98f96ea129ac37b75"
         },
         "comparator": {
           "source_sha256": "6bf71d89b21ea1da2659302269501becec45984942f017f52a1b71d339d08e46",
@@ -193,7 +193,7 @@
         "result": "pass",
         "source": {
           "path": "reconstruction/skyrim/interface/MenuControls_95fcd0.cpp",
-          "source_revision": "fd672a9abfbbfc0a0b3eb67ccef612b52081415bd52a61e9852d9fd1721e4ed3"
+          "source_revision": "bea0b525b9024849aba48a5957527ec0def7082f72a48dfa27d7d3e1ec04373b"
         },
         "symbol_map_sha256": "a68b2af54af6acba33b778b91e7c9a79eeac59abb1c343c6a1a5a34fe4618f0c",
         "target": {
@@ -206,7 +206,7 @@
   ],
   "source": {
     "compiled": "reconstruction/skyrim/interface/MenuControls_95fcd0.cpp",
-    "digest": "fd672a9abfbbfc0a0b3eb67ccef612b52081415bd52a61e9852d9fd1721e4ed3",
+    "digest": "bea0b525b9024849aba48a5957527ec0def7082f72a48dfa27d7d3e1ec04373b",
     "digest_method": "tu-sha256-v2",
     "translation_unit": [
       "reconstruction/bscore/AutoMemContext.h",

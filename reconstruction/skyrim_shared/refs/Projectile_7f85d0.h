@@ -1,18 +1,20 @@
 // Source exposure: mixed (community declarations; the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing; names as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// Projectile, Projectile::Manager, BSTArray, ObjectRefHandle: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); only the members the compared code uses are named
+// Projectile, Projectile::Manager, ObjectRefHandle: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); only the members the compared code uses are named
 // Projectile::Manager::unlimited, Projectile::Manager::limited, Projectile::Manager::pending, Projectile::Manager::projectileLock: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // BSSpinLockGuard, BSSpinLockGuard::BSSpinLockGuard, BSSpinLockGuard::~BSSpinLockGuard, BSSpinLockGuard::_lock, a_lock: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the merged header bscore/BSSpinLockGuard_199fa0.h declares the class without the destructor this function needs
-// Projectile::Manager::Function7f85d0, Projectile::Manager::Function804040, Projectile::Manager::Function804210, Projectile::Manager::unk00, BSTArray::unk00, ObjectRefHandle::unk00, a_handles, a_functor, a_mode, guard, managerFunctor: GUESS(low)
+// Projectile::Manager::Function7f85d0, Projectile::Manager::Function804040, Projectile::Manager::Function804210, Projectile::Manager::unk00, ObjectRefHandle::unk00, a_handles, a_functor, a_mode, guard, managerFunctor: GUESS(low)
 // PendingFunctor, ManagerFunctor, ManagerFunctor::manager: GUESS(low) STANDIN; the first functor carries nothing, the second one the manager
 // BSSpinLock: from bscore/BSSpinLock.h, labelled there
+// BSTArray: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); declared and labelled in the included bscore/BSTArray.h
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
 
 #include "bscore/BSSpinLock.h"
+#include "../../bscore/BSTArray.h"
 
 // Holds a lock for its scope.
 class BSSpinLockGuard
@@ -39,12 +41,6 @@ struct ObjectRefHandle
     std::uint32_t unk00;  // 00
 };
 
-template <class T>
-class BSTArray
-{
-public:
-    std::uint64_t unk00[3];  // 00
-};
 static_assert(sizeof(BSTArray<ObjectRefHandle>) == 0x18, "BSTArray size");
 
 class Projectile

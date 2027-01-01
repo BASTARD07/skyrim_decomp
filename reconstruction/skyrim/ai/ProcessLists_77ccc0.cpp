@@ -9,7 +9,7 @@
 void ProcessLists::UpdateHighActorMovement(float a_delta)
 {
     if (runMovement) {
-        for (std::uint32_t i = 0; i < highActorHandles.size(); ++i) {
+        for (std::uint32_t i = 0; i < highActorHandles.size; ++i) {
             const ActorRefPtr actor(highActorHandles[i]);
             if (actor) {
                 actor->Function67be00(a_delta);

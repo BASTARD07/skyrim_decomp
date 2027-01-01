@@ -4,27 +4,18 @@
 // CombatBehaviorSpawnParallel: EXE_RTTI
 // CombatBehaviorSpawnParallel::SaveGame, CombatBehaviorThread: CRASHLOGGER_PDB(59818@2026.10.24)
 // BGSSaveGameBuffer, BGSSaveGameBuffer::SaveValue, BGSSaveGameBuffer::SaveVariable: from the merged header BGSSaveGameBuffer.h, labelled there
-// BSTArray, BSTArray::data, BSTArray::capacity, BSTArray::size: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// SaveThread8732f0, SaveThreads, CombatBehaviorSpawnParallel::threads, CombatBehaviorSpawnParallel::flags, CombatBehaviorSpawnParallel::unk1C, CombatBehaviorSpawnParallel::child, BSTArray::unk0C, BSTArray::unk14, a_buffer, a_thread, a_threads: GUESS(low)
+// SaveThread8732f0, SaveThreads, CombatBehaviorSpawnParallel::threads, CombatBehaviorSpawnParallel::flags, CombatBehaviorSpawnParallel::unk1C, CombatBehaviorSpawnParallel::child, a_buffer, a_thread, a_threads: GUESS(low)
+// BSTArray: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); declared and labelled in the included bscore/BSTArray.h
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
 
 #include "../../../skyrim_shared/saveload/BGSSaveGameBuffer.h"
+#include "../../../bscore/BSTArray.h"
 
 class CombatBehaviorThread;
 
-template <class T>
-class BSTArray
-{
-public:
-    T*            data;      // 00
-    std::uint32_t capacity;  // 08
-    std::uint32_t unk0C;     // 0C
-    std::uint32_t size;      // 10
-    std::uint32_t unk14;     // 14
-};
 static_assert(offsetof(BSTArray<CombatBehaviorThread*>, size) == 0x10, "BSTArray::size offset");
 
 // Writes one thread with its stack.
@@ -37,7 +28,7 @@ inline void SaveThreads(BGSSaveGameBuffer* a_buffer, const BSTArray<CombatBehavi
     const std::uint32_t count = a_threads ? a_threads->size : 0;
     a_buffer->SaveVariable(count);
     for (std::uint32_t i = 0; i < count; ++i) {
-        SaveThread8732f0(a_buffer, a_threads->data[i]);
+        SaveThread8732f0(a_buffer, (*a_threads)[i]);
     }
 }
 

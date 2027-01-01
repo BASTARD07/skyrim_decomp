@@ -6,12 +6,13 @@
 // UpdateAttackerCounts: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141020000_5_f5.cpp:103 declares CombatGroup::UpdateAttackerCounts, which CombatGroup::Update calls there (CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141030000_0_o2.cpp:698 resembles CombatGroup::UpdateAttackerCounts (found by the review after drafting; not opened while drafting; nothing was adapted from it; a comment in that block credits Gamebryo for another declaration)
-// TESObjectREFR, Actor, ActorHandle, PlayerCharacter, currentCombatTarget, BSTArray, data, capacity, size: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views
+// TESObjectREFR, Actor, ActorHandle, PlayerCharacter, currentCombatTarget: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views
 // GetCurrentCombatTarget: from skyrim/ai/Actor.h, labelled there
 // gPlayerCharacter: from skyrim_shared/actors/Character_6a01c0.h, labelled there
 // BSHandleRefObject, BSPointerHandle, BSPointerHandleManagerInterface, BSPointerHandleSmartPointer: from skyrim_shared/refs/BSPointerHandleSmartPointer.h, labelled there
-// ActorHandlePtr, unk030, unk10, BSTArray::unk0C, unk14, a_lhs, a_rhs: GUESS(low)
+// ActorHandlePtr, unk030, unk10, a_lhs, a_rhs: GUESS(low)
 // TESForm: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); this class and the types declared with it are labelled in the included skyrim_shared/forms/TESForm.h
+// BSTArray: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); declared and labelled in the included bscore/BSTArray.h
 #pragma once
 
 #include <cstddef>
@@ -19,6 +20,7 @@
 
 #include "skyrim_shared/refs/BSPointerHandleSmartPointer.h"
 #include "../../../skyrim_shared/forms/TESForm.h"
+#include "../../../bscore/BSTArray.h"
 
 // Whether two handles name the same object.
 template <class T>
@@ -55,18 +57,6 @@ class PlayerCharacter : public Actor
 };
 
 extern PlayerCharacter* gPlayerCharacter;  // external: 0x3230778
-
-// The engine's array. Partial view.
-template <class T>
-class BSTArray
-{
-public:
-    T*            data;      // 00
-    std::uint32_t capacity;  // 08
-    std::uint32_t unk0C;     // 0C
-    std::uint32_t size;      // 10
-    std::uint32_t unk14;     // 14
-};
 
 // What a combat group knows about one actor it fights. The merged CombatGroup_821330.h splits up the part that is
 // left out here.

@@ -8,7 +8,7 @@
 // Calls the per-actor setter with zero on every high-process actor whose handle is live.
 void ProcessLists::Function783a30()
 {
-    for (std::uint32_t i = 0; i < highActorHandles.size(); ++i) {
+    for (std::uint32_t i = 0; i < highActorHandles.size; ++i) {
         const ActorRefPtr actor(highActorHandles[i]);
         if (actor) {
             actor->Function6d7850(0.0f);

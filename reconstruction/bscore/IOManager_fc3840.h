@@ -3,11 +3,12 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // IOManager, BSTEventSource, BSTaskManagerWaitAction, events: STANDIN CRASHLOGGER_PDB(59818@2026.10.24)
 // BSTEventSource::SendEvent: CRASHLOGGER_PDB(59818@2026.10.24)
-// BSTArray, BSTEventSink, data, capacity, size, sinks, pendingRegisters, pendingUnregisters, lock, notifying: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// BSTEventSink, sinks, pendingRegisters, pendingUnregisters, lock, notifying: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // a_event: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // BSTaskThread: SYMBOLS(fo4-pdb)
 // Sleep, SetEvent, ReleaseSemaphore: OBSERVED; the kernel32 imports
-// ResumeThreads, kPauseThreads, taskEvent, pauseSemaphore, threads, pausedCount, pauseRequests, threadCount, unk00, unk0C, unk14: GUESS(low)
+// ResumeThreads, kPauseThreads, taskEvent, pauseSemaphore, threads, pausedCount, pauseRequests, threadCount, unk00: GUESS(low)
+// BSTArray: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); declared and labelled in the included bscore/BSTArray.h
 #pragma once
 
 #include <cstddef>
@@ -15,6 +16,7 @@
 #include <intrin.h>
 
 #include "BSSpinLock.h"
+#include "../bscore/BSTArray.h"
 
 extern "C" {
 __declspec(dllimport) void __stdcall Sleep(unsigned long a_milliseconds);
@@ -25,16 +27,6 @@ __declspec(dllimport) int __stdcall ReleaseSemaphore(void* a_semaphore, long a_c
 enum class BSTaskManagerWaitAction : std::uint32_t
 {
     kPauseThreads = 3
-};
-
-template <class T>
-struct BSTArray
-{
-    T*            data;      // 00
-    std::uint32_t capacity;  // 08
-    std::uint32_t unk0C;     // 0C
-    std::uint32_t size;      // 10
-    std::uint32_t unk14;     // 14
 };
 
 template <class Event>

@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/609bb62f03c2b73a1e5b2d63dfa711b82d42b1e033c883632254bef64a0c1e2a.json",
+  "versions": [
+    {
+      "sha256": "609bb62f03c2b73a1e5b2d63dfa711b82d42b1e033c883632254bef64a0c1e2a",
+      "base": null,
+      "added": [
+        "__std_terminate",
+        "local-6rytl2id-tblk5g6m-fkry2xlb-bgrs5ykg-5q6eojgr-yfoxwodb-wegq",
+        "??_7FavoriteWeaponHandler@@6B@",
+        "local-mu6r2ubj-cx5zkmaf-ppjza5xn-w74c4tne-l3h5ilmo-owlxwfmb-eawa",
+        "?Function73e450@FavoriteWeaponHandler@@QEAAXXZ",
+        "?Free@BSTArrayHeapAllocator@@QEAAXXZ",
+        "??1BSTArrayBase@@QEAA@XZ",
+        "??1BSTArrayHeapAllocator@@QEAA@XZ",
+        "??_7?$BSTEventSink@UEvent@WeaponAttack@@@@6B@",
+        "__CxxFrameHandler3"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/e5d1e500ee68b7de0ed8e87852dd2f885833d72ff8301772f016a643ad8f7dc6.json",
+  "versions": [
+    {
+      "sha256": "e5d1e500ee68b7de0ed8e87852dd2f885833d72ff8301772f016a643ad8f7dc6",
+      "base": null,
+      "added": [
+        "local-qwrlnmfb-jyaijtx5-a7mognqh-tm4locln-ywnwdowf-ifzlwebv-sisa",
+        "?g_playerRemoveItemMembers@@3VStoryEventMemberArray@@A",
+        "??0StoryArrayHeap@@QEAA@XZ",
+        "??0StoryArrayCount@@QEAA@XZ",
+        "local-a3rnrjvb-btashwy5-dnk7xh4d-eb6mw3yr-i5omuisk-clla3drw-ymlq",
+        "atexit",
+        "??1StoryArrayHeap@@QEAA@XZ",
+        "__CxxFrameHandler3"
+      ]
+    }
+  ]
+}

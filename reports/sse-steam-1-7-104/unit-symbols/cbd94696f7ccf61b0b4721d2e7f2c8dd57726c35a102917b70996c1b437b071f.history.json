@@ -1,0 +1,24 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/cbd94696f7ccf61b0b4721d2e7f2c8dd57726c35a102917b70996c1b437b071f.json",
+  "versions": [
+    {
+      "sha256": "cbd94696f7ccf61b0b4721d2e7f2c8dd57726c35a102917b70996c1b437b071f",
+      "base": null,
+      "added": [
+        "local-hon3wvie-mbagrb2n-woeqevpq-pq6n62z6-e4n2uzd7-2zxnr7dk-tlza",
+        "local-yr2ybca3-73s45wb2-rmcvzafj-ehlzrq76-76co5p75-tgt4koy2-brgq",
+        "??0BSTArrayHeapAllocator_ce0cb0@@QEAA@XZ",
+        "??0BSTArrayBase_930d0@@QEAA@XZ",
+        "??_7?$BSTArrayAllocatorFunctor@VBSTArrayHeapAllocator_ce0cb0@@@array_reserve@@6B@",
+        "?InitialReserve@BSTArrayBase_930d0@@QEAA_NAEAUIAllocatorFunctor@array_reserve@@II@Z",
+        "local-2b6vnqxo-cg2o3g52-zwqlgmrt-jlsjteti-ztje4qis-mzwxmr7v-axla",
+        "atexit",
+        "??1BSTArrayHeapAllocator_ce0cb0@@QEAA@XZ",
+        "??1BSTArrayBase_930d0@@QEAA@XZ",
+        "??1?$BSTArrayAllocatorFunctor@VBSTArrayHeapAllocator_ce0cb0@@@array_reserve@@UEAA@XZ",
+        "__CxxFrameHandler3"
+      ]
+    }
+  ]
+}

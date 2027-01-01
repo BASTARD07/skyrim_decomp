@@ -1,0 +1,201 @@
+{
+  "build": {
+    "added_flags": [
+      "/showIncludes"
+    ],
+    "claim": "Build facts are self-reported by each compile host (tools/verifier/unit_build.py build record). tools/check.py verifies only that they are present and consistent with the runs and the translation unit.",
+    "cleared_environment": [
+      "CL",
+      "EXTERNAL_INCLUDE",
+      "INCLUDE",
+      "LIB",
+      "LIBPATH",
+      "_CL_"
+    ],
+    "hosts": {
+      "homelab-wine": {
+        "command_flags": [
+          "/nologo",
+          "/c",
+          "/O2",
+          "/MD",
+          "/GS-",
+          "/EHsc",
+          "/GR",
+          "/fp:precise",
+          "/Gy",
+          "/showIncludes"
+        ],
+        "object_sha256": "f7f6b701d44f6b679e835b1f0d931ec97bb8b64af221506e3e7a5328d7caf74e",
+        "opened_equals_closure": true,
+        "repository_files_opened": [
+          "reconstruction/bscore/BSTArray.h",
+          "reconstruction/gamebryo/nimain/BSCompoundFrustum_ff8e30.cpp",
+          "reconstruction/gamebryo/nimain/BSCompoundFrustum_ff8e30.h",
+          "reconstruction/gamebryo/nimain/NiFrustumPlanes_fe8200.h",
+          "reconstruction/generated/crashlogger_pdb/types/BSCompoundFrustumOperatorType.h",
+          "reconstruction/generated/crashlogger_pdb/types/NiPoint3.h"
+        ]
+      }
+    }
+  },
+  "ci_confirmation": {
+    "base_sha": "637012ad66b86d2c3888274b93046569f4b7fbf3",
+    "build_id": "sse-steam-1-7-104",
+    "compiler_pins_sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf",
+    "conclusion": "success",
+    "event": "pull_request",
+    "first_host": {
+      "host_id": "homelab-wine",
+      "loader": "wine",
+      "machine": "homelab-podman",
+      "os": "linux"
+    },
+    "head_sha": "b0cb2d65993432c91c398067ae1fe51254b00d97",
+    "host_id": "github-windows-native",
+    "job": "hash",
+    "kind": "pr-check-hash",
+    "layout_sha256": "a11897123fcf4077a2e2c710e3465dd39db782f42fa229e399c52e129957386f",
+    "loader": "native",
+    "machine": "github-hosted-windows",
+    "map_status": "pass",
+    "normalized_sha256": "4ba96de2718756ef2de95f80552a1f107dfed0cb9ebedc9be573b54e6bb98650",
+    "os": "windows",
+    "recipe_sha256": "923a7ef7ea6d9792a66669014f059f40af29e111b065f2ae6b0a6835d7f4e838",
+    "result": "hash-match",
+    "run_attempt": 1,
+    "run_id": 53097808661,
+    "rva": "0xff8e30",
+    "schema": 2,
+    "source_sha256": "b79d4aae67777686154e38c35ea9d81ee9891658b277cf604d6e2a8edcec6395",
+    "status": "pass",
+    "symbols": [
+      "?CopyForPortal@BSCompoundFrustum@@QEAAXPEBV1@PEAUBSPortal@@@Z"
+    ],
+    "target": {
+      "extraction": "linked-reference-inference",
+      "layout_sha256": "a11897123fcf4077a2e2c710e3465dd39db782f42fa229e399c52e129957386f",
+      "normalized_sha256": "4ba96de2718756ef2de95f80552a1f107dfed0cb9ebedc9be573b54e6bb98650",
+      "rva": 16748080,
+      "size": 851
+    },
+    "toolset": "MATCH",
+    "unit": "reconstruction/gamebryo/nimain/BSCompoundFrustum_ff8e30.cpp",
+    "workflow": ".github/workflows/pr-check.yml"
+  },
+  "function_id": "sse-steam-1-7-104-0xff8e30",
+  "match_record_schema": 2,
+  "notes": [
+    "Second host: the pr-check hash job (target-hash commitments, no game bytes in CI); the first host's comparator report is verbatim."
+  ],
+  "recipe": {
+    "path": "reconstruction/recipes/msvc-19.16.27054-o2.json",
+    "sha256": "923a7ef7ea6d9792a66669014f059f40af29e111b065f2ae6b0a6835d7f4e838"
+  },
+  "reproduction": "Compile with the pinned recipe and compare with tools/verifier/attempt on a registered first host; the second host is the pr-check.yml hash job of the recorded run, which compiles the same source and checks the published target hashes.",
+  "runs": [
+    {
+      "compared_on": "homelab-wine",
+      "compiled_on": "homelab-wine",
+      "report": {
+        "acceptance": "not-evaluated",
+        "candidate": {
+          "code_section_sha256": "4217fde9ccbe4cf475754c2e658662950011bf97681001c95e585aaaf6699a05",
+          "code_sections": 1,
+          "object_sha256": "f7f6b701d44f6b679e835b1f0d931ec97bb8b64af221506e3e7a5328d7caf74e"
+        },
+        "comparator": {
+          "source_sha256": "6bf71d89b21ea1da2659302269501becec45984942f017f52a1b71d339d08e46",
+          "version": "0.6.1-runtime"
+        },
+        "contract_version": 2,
+        "coverage": {
+          "aliases_declared": [],
+          "code_bytes_by_reference": 12,
+          "code_bytes_exact": 839,
+          "code_bytes_total": 851,
+          "eh": {
+            "bytes": 96,
+            "handlers": {},
+            "int_fields": 0,
+            "ref_fields": 12,
+            "structures": {},
+            "type_names_compared": 0
+          },
+          "funclet_bytes_by_reference": 0,
+          "funclet_bytes_exact": 0,
+          "funclet_bytes_total": 0,
+          "funclet_end_evidence": {},
+          "funclet_ranges": [],
+          "funclet_sections": 0,
+          "relocations_by_type": {
+            "REL32": 3
+          },
+          "self_rva_fields": 0,
+          "unwind": "covered",
+          "unwind_bytes_exact": 48,
+          "unwind_chained_entries": 4,
+          "unwind_entries": 5
+        },
+        "detail": "all contract v2 checks passed",
+        "function": {
+          "build_id": "sse-steam-1-7-104",
+          "rva": 16748080,
+          "size": 851,
+          "symbol": "?CopyForPortal@BSCompoundFrustum@@QEAAXPEBV1@PEAUBSPortal@@@Z"
+        },
+        "reason": "all-checks-passed",
+        "recipe": {
+          "compiler_binary_sha256": "5d118b3d66dd574616ea5be3b74d20793a4f37a0fa067cf09c52388a8c492e7e",
+          "compiler_version": "19.16.27054 for x64 (toolset dir 14.16.27023, VS 2017 15.9.85 manifest)",
+          "flags": [
+            "/nologo",
+            "/c",
+            "/O2",
+            "/MD",
+            "/GS-",
+            "/EHsc",
+            "/GR",
+            "/fp:precise",
+            "/Gy"
+          ],
+          "recipe_sha256": "923a7ef7ea6d9792a66669014f059f40af29e111b065f2ae6b0a6835d7f4e838"
+        },
+        "report_schema": 1,
+        "result": "pass",
+        "source": {
+          "path": "reconstruction/gamebryo/nimain/BSCompoundFrustum_ff8e30.cpp",
+          "source_revision": "b79d4aae67777686154e38c35ea9d81ee9891658b277cf604d6e2a8edcec6395"
+        },
+        "symbol_map_sha256": "31fd2cab7c7ecf93821c180fda50a93ab67c86347242648f411bedf87313f1d4",
+        "target": {
+          "expected_image_sha256": "846efccf0c1374d71f892907f46549560f2fcb0a75cb87a3eed438baa0f1402f",
+          "image_sha256": "846efccf0c1374d71f892907f46549560f2fcb0a75cb87a3eed438baa0f1402f"
+        },
+        "task_id": "sse-steam-1-7-104-0xff8e30"
+      }
+    }
+  ],
+  "source": {
+    "compiled": "reconstruction/gamebryo/nimain/BSCompoundFrustum_ff8e30.cpp",
+    "digest": "b79d4aae67777686154e38c35ea9d81ee9891658b277cf604d6e2a8edcec6395",
+    "digest_method": "tu-sha256-v2",
+    "translation_unit": [
+      "reconstruction/bscore/BSTArray.h",
+      "reconstruction/gamebryo/nimain/BSCompoundFrustum_ff8e30.cpp",
+      "reconstruction/gamebryo/nimain/BSCompoundFrustum_ff8e30.h",
+      "reconstruction/gamebryo/nimain/NiFrustumPlanes_fe8200.h",
+      "reconstruction/generated/crashlogger_pdb/types/BSCompoundFrustumOperatorType.h",
+      "reconstruction/generated/crashlogger_pdb/types/NiPoint3.h"
+    ]
+  },
+  "submitter": "aivv73",
+  "symbol_map": {
+    "path": "reports/sse-steam-1-7-104/unit-symbols/31fd2cab7c7ecf93821c180fda50a93ab67c86347242648f411bedf87313f1d4.json",
+    "sha256": "31fd2cab7c7ecf93821c180fda50a93ab67c86347242648f411bedf87313f1d4"
+  },
+  "toolchain_pin": {
+    "path": "tools/verifier/pinned.sha256",
+    "sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf"
+  }
+}

@@ -9,8 +9,8 @@
 CombatTarget* CombatGroup::Function821390(const ActorHandle& a_handle)
 {
     CombatTarget* result = nullptr;
-    for (std::uint32_t i = 0; i < targets.count; ++i) {
-        CombatTarget* const entry = &targets.entries[i];
+    for (std::uint32_t i = 0; i < targets.size; ++i) {
+        CombatTarget* const entry = &targets[i];
         if (entry->targetHandle.handle == a_handle.handle) {
             result = entry;
             break;

@@ -18,11 +18,12 @@
 // g_player3230778, g_playerHandle3230774: GUESS(low); the names other merged units give these globals
 // DestroyItems_905220: as the merged unit bsscaleform/FreeFunction_905220.h names it
 // g_methodName196f5b8: GUESS(low); as the merged unit skyrim/interface/InventoryMenu_945050.h names it
-// GiftMenu::Function930100, Function9404e0, a_name, a_otherOwner, BSTArray::unk0C, BSTArray::unk14, GFxValue::IsManaged, GFxValue::kManagedShift, GArray::storage, GiftMenu::unk79, GiftMenu::unk7A, GiftMenu::unk7C, GFxValue::unk0C, GiftMenu930100Array, GiftMenu930100Array::data, GiftMenu930100Array::size, GiftMenu930100Array::capacity: GUESS(low)
+// GiftMenu::Function930100, Function9404e0, a_name, a_otherOwner, GFxValue::IsManaged, GFxValue::kManagedShift, GArray::storage, GiftMenu::unk79, GiftMenu::unk7A, GiftMenu::unk7C, GFxValue::unk0C, GiftMenu930100Array, GiftMenu930100Array::data, GiftMenu930100Array::size, GiftMenu930100Array::capacity: GUESS(low)
 // FxDelegateHandler::unk08, IMenu::unk19, IMenu::unk1A, IMenu::unk24, ActorHandle, ActorPointer930100, a_heapAddr, a_newCapacity, a_item, a_items, a_count, a_object, a_other: GUESS(low)
-// a_args, a_newSize, a_params, a_movieView, a_methodName, a_value, GiftMenu::unk58, BSTArray, BSTArray::data, BSTArray::capacity, BSTArray::size: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// a_args, a_newSize, a_params, a_movieView, a_methodName, a_value, GiftMenu::unk58: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // GiftMenu::unk74: CRASHLOGGER_PDB(59818@2026.10.24)
 // TESForm: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); this class and the types declared with it are labelled in the included skyrim_shared/forms/TESForm.h
+// BSTArray: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); declared and labelled in the included bscore/BSTArray.h
 #pragma once
 
 #include <cstddef>
@@ -32,6 +33,7 @@
 #include "../../bsscaleform/GMemoryHeap.h"
 #include "../../skyrim_shared/refs/BSPointerHandleLookup.h"
 #include "../../skyrim_shared/forms/TESForm.h"
+#include "../../bscore/BSTArray.h"
 
 // A script value; a managed one holds a reference that its object interface gives back.
 class GFxValue
@@ -255,20 +257,6 @@ void Function9404e0(FxResponseArgsList* a_args, const char* a_name, bool a_other
 
 class ItemList;
 class ItemCard;
-
-// The engine's growing array of pointers; not used here.
-template <class T>
-class BSTArray
-{
-public:
-    // 00
-    T*            data;
-    std::uint32_t capacity;
-    std::uint32_t unk0C;
-    // 10
-    std::uint32_t size;
-    std::uint32_t unk14;
-};
 
 class GiftMenu : public IMenu
 {

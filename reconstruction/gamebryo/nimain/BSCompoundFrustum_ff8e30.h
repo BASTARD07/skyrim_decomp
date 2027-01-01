@@ -2,16 +2,17 @@
 // Code origin: original reconstruction from local observations.
 // Adapted bodies: none.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// BSCompoundFrustum, CopyForPortal, RemoveEmptyGroups, BSPortal, BSOcclusionPlane, InsidePlanes, BSCompoundFrustumOperator, BSCompoundFrustumOperatorType, BSTArray, BSTArrayHeapAllocator, BSTArrayBase, NiFrustumPlanes: CRASHLOGGER_PDB(59818@2026.10.24)
+// BSCompoundFrustum, CopyForPortal, RemoveEmptyGroups, BSPortal, BSOcclusionPlane, InsidePlanes, BSCompoundFrustumOperator, BSCompoundFrustumOperatorType, NiFrustumPlanes: CRASHLOGGER_PDB(59818@2026.10.24)
 // planes, functionOperators, freePlane, freeOp, type, edgeFlags: CRASHLOGGER_PDB(59818@2026.10.24)
-// data, capacity, size: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// planeIndex, Resize, unrecovered00, unrecovered04, unrecovered30: GUESS(low)
+// planeIndex, unrecovered00, unrecovered04, unrecovered30: GUESS(low)
+// BSTArray: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); declared and labelled in the included bscore/BSTArray.h
 #pragma once
 
 #include "../../generated/crashlogger_pdb/types/BSCompoundFrustumOperatorType.h"
 #include "NiFrustumPlanes_fe8200.h"
 #include <cstddef>
 #include <cstdint>
+#include "../../bscore/BSTArray.h"
 
 struct BSCompoundFrustumOperator
 {
@@ -24,32 +25,6 @@ struct BSCompoundFrustumOperator
 };
 static_assert(sizeof(BSCompoundFrustumOperator) == 0x0C, "BSCompoundFrustumOperator size");
 
-struct BSTArrayHeapAllocator
-{
-    void* data;
-    std::uint32_t capacity;
-};
-
-struct BSTArrayBase
-{
-    std::uint32_t size;
-};
-
-template <typename T>
-struct BSTArray : BSTArrayHeapAllocator, BSTArrayBase
-{
-    void Resize(int a_newSize);
-
-    T& operator[](std::uint32_t a_index)
-    {
-        return static_cast<T*>(data)[a_index];
-    }
-
-    const T& operator[](std::uint32_t a_index) const
-    {
-        return static_cast<const T*>(data)[a_index];
-    }
-};
 static_assert(sizeof(BSTArray<NiFrustumPlanes>) == 0x18, "BSTArray size");
 
 struct BSOcclusionPlane

@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/0c8a62ae42e32bb0663765bc7e814f7e9f28ce2fc23b82f6bf5aa510649d307f.json",
+  "versions": [
+    {
+      "sha256": "0c8a62ae42e32bb0663765bc7e814f7e9f28ce2fc23b82f6bf5aa510649d307f",
+      "base": null,
+      "added": [
+        "local-hcbbklvm-s6zuccfy-wlbswis5-yeq4umdh-5h6mxtia-b5hqxrcy-ywca",
+        "?g_payFineMembers@@3VStoryEventMemberArray@@A",
+        "??1StoryEventMemberArray@@QEAA@XZ",
+        "__CxxFrameHandler3"
+      ]
+    }
+  ]
+}

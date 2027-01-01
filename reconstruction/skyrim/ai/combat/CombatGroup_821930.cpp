@@ -15,10 +15,10 @@ void CombatGroup::UpdateAttackerCounts()
     const std::uint32_t targetCount = targets.size;
     const std::uint32_t memberCount = members.size;
     for (std::uint32_t targetIndex = 0; targetIndex < targetCount; ++targetIndex) {
-        CombatTarget& target = targets.data[targetIndex];
+        CombatTarget& target = targets[targetIndex];
         target.attackerCount = 0;
         for (std::uint32_t memberIndex = 0; memberIndex < memberCount; ++memberIndex) {
-            const ActorHandle    handle = members.data[memberIndex].memberHandle;
+            const ActorHandle    handle = members[memberIndex].memberHandle;
             const ActorHandlePtr member(handle);
             if (!member || member.get() == gPlayerCharacter) {
                 continue;

@@ -79,20 +79,20 @@ bool BSCompoundFrustum::Process(const NiAVObject& a_target)
     if (bound.radiusAsInt != 0) {
         if (freeOp > 0) {
             std::uint32_t currentOp = firstOp;
-            while (functionOperators.data[currentOp].type != BSCompoundFrustumOperatorType::kAccept &&
-                   functionOperators.data[currentOp].type != BSCompoundFrustumOperatorType::kReject) {
+            while (functionOperators[currentOp].type != BSCompoundFrustumOperatorType::kAccept &&
+                   functionOperators[currentOp].type != BSCompoundFrustumOperatorType::kReject) {
                 bool passed = false;
-                switch (functionOperators.data[currentOp].type) {
+                switch (functionOperators[currentOp].type) {
                 case BSCompoundFrustumOperatorType::kTestIntersects:
-                    passed = OverlapsActivePlanes(bound, planes.data[functionOperators.data[currentOp + 1].planeIndex]);
+                    passed = OverlapsActivePlanes(bound, planes[functionOperators[currentOp + 1].planeIndex]);
                     break;
                 case BSCompoundFrustumOperatorType::kTestInside:
-                    passed = IsNotInside(bound, planes.data[functionOperators.data[currentOp + 1].planeIndex]);
+                    passed = IsNotInside(bound, planes[functionOperators[currentOp + 1].planeIndex]);
                     break;
                 }
-                currentOp = passed ? functionOperators.data[currentOp].onPass : functionOperators.data[currentOp].onFail;
+                currentOp = passed ? functionOperators[currentOp].onPass : functionOperators[currentOp].onFail;
             }
-            return functionOperators.data[currentOp].type == BSCompoundFrustumOperatorType::kAccept;
+            return functionOperators[currentOp].type == BSCompoundFrustumOperatorType::kAccept;
         }
         return true;
     }

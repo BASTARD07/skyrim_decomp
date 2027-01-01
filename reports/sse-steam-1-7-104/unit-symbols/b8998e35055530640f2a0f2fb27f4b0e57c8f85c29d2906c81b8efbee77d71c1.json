@@ -1,0 +1,210 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "local-q6fie3om-zzm4lyck-sj5tkmbw-tubvwvua-n3b7rfzi-noxwa6wo-jvdq": {
+      "rva": 798416,
+      "size": 162
+    },
+    "local-acdouc6g-sr3bhcts-dyjx5hek-retv5h4b-wfcri2ey-iv6kpuu5-nvea": {
+      "rva": 34326232,
+      "size": null
+    },
+    "??0BSTArrayHeapAllocator_ce0cb0@@QEAA@XZ": {
+      "rva": 13503664,
+      "size": null
+    },
+    "??0BSTArrayBase_c2ed0@@QEAA@XZ": {
+      "rva": 13502832,
+      "size": null
+    },
+    "??_7?$BSTArrayAllocatorFunctor@VBSTArrayHeapAllocator_ce0cb0@@@array_reserve@@6B@": {
+      "rva": 25040616,
+      "size": null
+    },
+    "?g_favoriteItemCapacity_20bc688@@3IA": {
+      "rva": 34326152,
+      "size": null
+    },
+    "?SetCapacity@BSTArrayBase_c2ed0@@QEAA_NAEAUIAllocatorFunctor@array_reserve@@III@Z": {
+      "rva": 13503504,
+      "size": null
+    },
+    "??_7IAllocatorFunctor@array_reserve@@6B@": {
+      "rva": 25039880,
+      "size": null
+    },
+    "??_7FavoriteShoutHandler_c2ed0@@6B@": {
+      "rva": 26771760,
+      "size": null
+    },
+    "?Function73e480@FavoriteShoutHandler_c2ed0@@QEAAXXZ": {
+      "rva": 7595136,
+      "size": null
+    },
+    "local-yovh6van-s7januxc-silapm2v-gtj7zwp2-eb63gtcx-72glfpgi-b2iq": {
+      "rva": 24824752,
+      "size": null
+    },
+    "atexit": {
+      "rva": 22706480,
+      "size": null
+    },
+    "??1?$FavoriteItemHandler_c2ed0@VTESShout@@UEvent@ShoutAttack@@@@UEAA@XZ": {
+      "rva": 10111280,
+      "size": null
+    },
+    "??1?$BSTEventSink@UEvent@ShoutAttack@@@@UEAA@XZ": {
+      "rva": 6747232,
+      "size": null
+    },
+    "??1?$BSTArray_c2ed0@PEAVTESShout@@@@QEAA@XZ": {
+      "rva": 10110544,
+      "size": null
+    },
+    "??1BSTArrayHeapAllocator_ce0cb0@@QEAA@XZ": {
+      "rva": 13504304,
+      "size": null
+    },
+    "??1?$BSTArrayAllocatorFunctor@VBSTArrayHeapAllocator_ce0cb0@@@array_reserve@@UEAA@XZ": {
+      "rva": 1113344,
+      "size": null
+    },
+    "__CxxFrameHandler3": {
+      "rva": 22714324,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "local-q6fie3om-zzm4lyck-sj5tkmbw-tubvwvua-n3b7rfzi-noxwa6wo-jvdq",
+        "rva": "0xc2ed0",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "local-acdouc6g-sr3bhcts-dyjx5hek-retv5h4b-wfcri2ey-iv6kpuu5-nvea",
+        "rva": "0x20bc6d8",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??0BSTArrayHeapAllocator_ce0cb0@@QEAA@XZ",
+        "rva": "0xce0cb0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??0BSTArrayBase_c2ed0@@QEAA@XZ",
+        "rva": "0xce0970",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??_7?$BSTArrayAllocatorFunctor@VBSTArrayHeapAllocator_ce0cb0@@@array_reserve@@6B@",
+        "rva": "0x17e16e8",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_favoriteItemCapacity_20bc688@@3IA",
+        "rva": "0x20bc688",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?SetCapacity@BSTArrayBase_c2ed0@@QEAA_NAEAUIAllocatorFunctor@array_reserve@@III@Z",
+        "rva": "0xce0c10",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??_7IAllocatorFunctor@array_reserve@@6B@",
+        "rva": "0x17e1408",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??_7FavoriteShoutHandler_c2ed0@@6B@",
+        "rva": "0x1988130",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Function73e480@FavoriteShoutHandler_c2ed0@@QEAAXXZ",
+        "rva": "0x73e480",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "local-yovh6van-s7januxc-silapm2v-gtj7zwp2-eb63gtcx-72glfpgi-b2iq",
+        "rva": "0x17acbb0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "atexit",
+        "rva": "0x15a7930",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??1?$FavoriteItemHandler_c2ed0@VTESShout@@UEvent@ShoutAttack@@@@UEAA@XZ",
+        "rva": "0x9a4930",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??1?$BSTEventSink@UEvent@ShoutAttack@@@@UEAA@XZ",
+        "rva": "0x66f460",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??1?$BSTArray_c2ed0@PEAVTESShout@@@@QEAA@XZ",
+        "rva": "0x9a4650",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??1BSTArrayHeapAllocator_ce0cb0@@QEAA@XZ",
+        "rva": "0xce0f30",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??1?$BSTArrayAllocatorFunctor@VBSTArrayHeapAllocator_ce0cb0@@@array_reserve@@UEAA@XZ",
+        "rva": "0x10fd00",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "__CxxFrameHandler3",
+        "rva": "0x15a97d4",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

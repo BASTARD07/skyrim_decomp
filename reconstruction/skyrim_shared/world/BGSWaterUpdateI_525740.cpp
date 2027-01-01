@@ -11,7 +11,7 @@ constexpr float kNoWaterHeight = -3.402823466e+38F;
 // Takes every tracked reference out of the water: no water type and the lowest water height.
 void BGSWaterCollisionManager::BGSWaterUpdateI::ClearTrackedRefs()
 {
-    for (std::uint32_t i = 0; i < trackedBodies.size(); ++i) {
+    for (std::uint32_t i = 0; i < trackedBodies.size; ++i) {
         TrackedBody* const body = trackedBodies[i];
         ObjectRefHandlePtr refr(body->handle);
         TESObjectREFR* const ref = refr.get();

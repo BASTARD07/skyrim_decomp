@@ -14,9 +14,9 @@ BSPathingLocation::BSPathingLocation(const NiPoint3& point, const BSTSmartPointe
 {
     if (cell) {
         navMeshInfoArray = g_navmeshInfoSource31ec8d8->FindCellNavmeshes(cell._ptr);
-        if (navMeshInfoArray && navMeshInfoArray->_size == 1) {
+        if (navMeshInfoArray && navMeshInfoArray->size == 1) {
             // a single navmesh is kept directly and the array is dropped
-            navMeshInfo = navMeshInfoArray->_data[0];
+            navMeshInfo = (*navMeshInfoArray)[0];
             navMeshInfoArray = nullptr;
             flags |= kSingleNavmesh;
         } else {

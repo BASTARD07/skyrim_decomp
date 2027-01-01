@@ -13,7 +13,7 @@ float SpellItem::GetChargeTime() const
     if (IsAutoCalc())
     {
         float slowest = 0.0f;
-        for (std::uint32_t i = 0; i < effects.size(); i = i + 1)
+        for (std::uint32_t i = 0; i < effects.size; i = i + 1)
         {
             if (!effects[i]->baseEffect->data.flagBit24)
             {

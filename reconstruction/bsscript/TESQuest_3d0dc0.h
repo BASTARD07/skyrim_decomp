@@ -4,13 +4,15 @@
 // TESQuest, TESQuestStage: EXE_RTTI
 // TESQuest::SetStage: CRASHLOGGER_PDB(59818@2026.10.24)
 // TESQuest::currentStage, TESQuest::data, TESQuest::executedStages, TESForm::AddChange, TESQuestStage::data, QUEST_STAGE_DATA, QUEST_STAGE_DATA::index, QUEST_STAGE_DATA::flags, QUEST_DATA, QUEST_DATA::questDelayTime, QUEST_DATA::flags, QUEST_DATA::priority, QUEST_DATA::questType, BSSimpleList: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// TESQuestStage::Function3e19b0, QUEST_STAGE_DATA::unk03, QUEST_DATA::Flag, QUEST_DATA::kEnabled, BSSimpleList::value, BSSimpleList::link, TESForm::Slot00, Slot01, Slot02, Slot03, Slot04, Slot05, Slot06, Slot07, Slot08, Slot09, TESForm::unk18, TESForm::unk1B, TESQuest::unk24, TESQuest::unk28, TESQuest::unk54, TESQuest::unk70, BSTArray::unk0C, BSTArray::unk14, TESQuest::unkE0, TESQuest::unk0F8, TESQuest::unk22A: GUESS(low)
-// TESQuest::lastVisitorID, TESQuest::instanceData, TESQuest::currentInstanceID, TESQuest::aliases, BSTArray, BSTArray::data, BSTArray::capacity, BSTArray::size: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// TESQuestStage::Function3e19b0, QUEST_STAGE_DATA::unk03, QUEST_DATA::Flag, QUEST_DATA::kEnabled, BSSimpleList::value, BSSimpleList::link, TESForm::Slot00, Slot01, Slot02, Slot03, Slot04, Slot05, Slot06, Slot07, Slot08, Slot09, TESForm::unk18, TESForm::unk1B, TESQuest::unk24, TESQuest::unk28, TESQuest::unk54, TESQuest::unk70, TESQuest::unkE0, TESQuest::unk0F8, TESQuest::unk22A: GUESS(low)
+// TESQuest::lastVisitorID, TESQuest::instanceData, TESQuest::currentInstanceID, TESQuest::aliases: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // TESForm::sourceFiles, TESForm::formFlags, TESForm::formID, TESForm::formType: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// BSTArray: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); declared and labelled in the included bscore/BSTArray.h
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
+#include "../bscore/BSTArray.h"
 
 class TESQuest;
 
@@ -83,20 +85,6 @@ struct QUEST_DATA
     std::uint8_t questType;
 };
 
-template <class T>
-struct BSTArray
-{
-    // 00
-    T* data;
-    // 08
-    std::uint32_t capacity;
-    // 0C
-    std::uint32_t unk0C;
-    // 10
-    std::uint32_t size;
-    // 14
-    std::uint32_t unk14;
-};
 static_assert(sizeof(BSTArray<void*>) == 0x18, "array size");
 
 class TESQuest : public TESForm

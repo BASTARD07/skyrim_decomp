@@ -4,17 +4,17 @@
 // BSPointerHandleSmartPointer, BSPointerHandleManagerInterface::GetSmartPointer, BSPointerHandle::BSPointerHandle, ObjectRefHandle: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); from the shared header
 // ObjectRefHandlePtr: STANDIN GUESS(low); from the shared header
 // BGSPackageDataObjectList: EXE_RTTI
-// BSTArray, BSTArray::_size, BSTArray::empty, BSTArray::front: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// BSTArray::_data, BSTArray::_capacity: GUESS(low); the community headers keep these two in the array's allocator base, folded in here
-// BSTArray::unk0C, ObjectListEntry, ObjectListEntry::unk00, ObjectListEntry::handle, ObjectListEntry::unk14, ObjectListEntry::object, BGSPackageDataObjectList::Function451d90, BGSPackageDataObjectList::unk00, BGSPackageDataObjectList::items: GUESS(low); slot 5, declared here as a plain member; the entries sit in the array by value
+// ObjectListEntry, ObjectListEntry::unk00, ObjectListEntry::handle, ObjectListEntry::unk14, ObjectListEntry::object, BGSPackageDataObjectList::Function451d90, BGSPackageDataObjectList::unk00, BGSPackageDataObjectList::items: GUESS(low); slot 5, declared here as a plain member; the entries sit in the array by value
 // TESForm, TESObjectREFR, TESObjectREFR::data, OBJ_REFR, OBJ_REFR::objectReference, TESBoundObject: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); only the members the compared code uses are declared
 // TESForm::unk08, TESObjectREFR::unk30: GUESS(low)
+// BSTArray: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); declared and labelled in the included bscore/BSTArray.h
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
 
 #include "../../skyrim_shared/refs/BSPointerHandleSmartPointer.h"
+#include "../../bscore/BSTArray.h"
 
 class TESForm
 {
@@ -39,19 +39,6 @@ public:
     OBJ_REFR     data;         // 40
 };
 static_assert(offsetof(TESObjectREFR, data) == 0x40, "TESObjectREFR data offset");
-
-template <class T>
-class BSTArray
-{
-public:
-    bool     empty() const { return _size == 0; }
-    const T& front() const { return _data[0]; }
-
-    T*            _data;      // 00
-    std::uint32_t _capacity;  // 08
-    std::uint32_t unk0C;      // 0C
-    std::uint32_t _size;      // 10
-};
 
 struct ObjectListEntry
 {

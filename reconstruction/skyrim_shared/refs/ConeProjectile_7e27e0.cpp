@@ -30,5 +30,5 @@ void ConeProjectile::Handle3DLoaded()
     }
     coneAngleTangent = tangent;
     initialCollisionSphereRadius = base->collisionRadius;
-    collisions.clear();
+    collisions.Clear();
 }

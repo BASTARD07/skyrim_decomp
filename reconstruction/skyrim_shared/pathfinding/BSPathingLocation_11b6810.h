@@ -2,12 +2,14 @@
 // Code origin: original reconstruction from the pinned image listing; names as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // BSPathingLocation, BSPathingLocation::location, BSPathingLocation::navMeshInfo, BSPathingLocation::navMeshInfoArray, BSPathingLocation::pathingCell, BSPathingLocation::triangle, BSPathingLocation::flags, BSPathingLocation::clientData, BSNavmeshInfo, BSPathingCell: CRASHLOGGER_PDB(59818@2026.10.24)
-// NiPoint3, NiPoint3::x, NiPoint3::y, NiPoint3::z, BSTSmartPointer, BSTSmartPointer::_ptr, BSTSmartPointer::~BSTSmartPointer, BSTArray, BSTArray::_size, BSPathingCell::IncRef: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// BSPathingLocation::NavmeshInfoList, BSPathingLocation::unk0C, BSPathingLocation::unk2C, BSTArray::_data, BSTArray::_capacity, BSPathingCell::vtable, BSPathingCell::refCount, BSTArray::unk0C, BSTArray::unk14, NavmeshInfoSource, NavmeshInfoSource::FindCellNavmeshes, g_navmeshInfoSource31ec8d8, kNoTriangle, kSingleNavmesh: GUESS(low)
+// NiPoint3, NiPoint3::x, NiPoint3::y, NiPoint3::z, BSTSmartPointer, BSTSmartPointer::_ptr, BSTSmartPointer::~BSTSmartPointer, BSPathingCell::IncRef: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// BSPathingLocation::NavmeshInfoList, BSPathingLocation::unk0C, BSPathingLocation::unk2C, BSPathingCell::vtable, BSPathingCell::refCount, NavmeshInfoSource, NavmeshInfoSource::FindCellNavmeshes, g_navmeshInfoSource31ec8d8, kNoTriangle, kSingleNavmesh: GUESS(low)
+// BSTArray: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); declared and labelled in the included bscore/BSTArray.h
 #pragma once
 
 #include <cstdint>
 #include <intrin.h>
+#include "../../bscore/BSTArray.h"
 
 class NiPoint3
 {
@@ -54,22 +56,6 @@ public:
 
     // 00
     T* _ptr;
-};
-
-template <class T>
-class BSTArray
-{
-public:
-    // 00
-    T* _data;
-    // 08
-    std::uint32_t _capacity;
-    // 0C
-    std::uint32_t unk0C;
-    // 10
-    std::uint32_t _size;
-    // 14
-    std::uint32_t unk14;
 };
 
 class BSNavmeshInfo;

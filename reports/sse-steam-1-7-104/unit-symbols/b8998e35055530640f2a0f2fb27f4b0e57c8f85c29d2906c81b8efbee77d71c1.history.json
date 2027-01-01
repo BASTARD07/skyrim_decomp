@@ -1,0 +1,30 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/b8998e35055530640f2a0f2fb27f4b0e57c8f85c29d2906c81b8efbee77d71c1.json",
+  "versions": [
+    {
+      "sha256": "b8998e35055530640f2a0f2fb27f4b0e57c8f85c29d2906c81b8efbee77d71c1",
+      "base": null,
+      "added": [
+        "local-q6fie3om-zzm4lyck-sj5tkmbw-tubvwvua-n3b7rfzi-noxwa6wo-jvdq",
+        "local-acdouc6g-sr3bhcts-dyjx5hek-retv5h4b-wfcri2ey-iv6kpuu5-nvea",
+        "??0BSTArrayHeapAllocator_ce0cb0@@QEAA@XZ",
+        "??0BSTArrayBase_c2ed0@@QEAA@XZ",
+        "??_7?$BSTArrayAllocatorFunctor@VBSTArrayHeapAllocator_ce0cb0@@@array_reserve@@6B@",
+        "?g_favoriteItemCapacity_20bc688@@3IA",
+        "?SetCapacity@BSTArrayBase_c2ed0@@QEAA_NAEAUIAllocatorFunctor@array_reserve@@III@Z",
+        "??_7IAllocatorFunctor@array_reserve@@6B@",
+        "??_7FavoriteShoutHandler_c2ed0@@6B@",
+        "?Function73e480@FavoriteShoutHandler_c2ed0@@QEAAXXZ",
+        "local-yovh6van-s7januxc-silapm2v-gtj7zwp2-eb63gtcx-72glfpgi-b2iq",
+        "atexit",
+        "??1?$FavoriteItemHandler_c2ed0@VTESShout@@UEvent@ShoutAttack@@@@UEAA@XZ",
+        "??1?$BSTEventSink@UEvent@ShoutAttack@@@@UEAA@XZ",
+        "??1?$BSTArray_c2ed0@PEAVTESShout@@@@QEAA@XZ",
+        "??1BSTArrayHeapAllocator_ce0cb0@@QEAA@XZ",
+        "??1?$BSTArrayAllocatorFunctor@VBSTArrayHeapAllocator_ce0cb0@@@array_reserve@@UEAA@XZ",
+        "__CxxFrameHandler3"
+      ]
+    }
+  ]
+}

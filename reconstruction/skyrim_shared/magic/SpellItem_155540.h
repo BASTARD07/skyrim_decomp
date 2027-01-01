@@ -4,14 +4,17 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140070000_d_o2.cpp:1559
 // Adapted bodies: SpellItem::GetSkillUsageData from momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140070000_d_o2.cpp:1559 (CC0-1.0)
 // SpellItem, SpellItem::~SpellItem, SpellItem::InitializeData, SpellItem::ClearData, SpellItem::InitItemImpl, SpellItem::GetSpellType, SpellItem::SetCastingType, SpellItem::GetCastingType, SpellItem::SetDelivery, SpellItem::GetDelivery, SpellItem::GetFixedCastDuration, SpellItem::GetRange, SpellItem::IgnoresResistance, SpellItem::IgnoreLOS, SpellItem::GetNoAbsorb, SpellItem::GetNoDualCastModifications, SpellItem::GetSkillUsageData, SpellItem::AdjustCost, SpellItem::GetChargeTime, SpellItem::GetAssociatedSkill, SpellItem::IsTwoHanded, SpellItem::GetChunkID, SpellItem::CopyMagicItemData, SpellItem::LoadMagicItemChunk, SpellItem::LoadChunkDataPostProcess, SpellItem::GetData1, SpellItem::GetData2, SpellItem::GetDataSize, SpellItem::InitFromChunk, SpellItem::InitChunk, TESObject::~TESObject, TESObject::IsObject, TESObject::GetRefCount, TESObject::Unk_3B, TESObject::IsBoundAnimObject, TESObject::GetWaterType, TESObject::IsAutoCalc, TESObject::SetAutoCalc, TESObject::Clone3D, TESObject::UnClone3D, TESObject::IsMarker, TESObject::IsOcclusionMarker, TESObject::ReplaceModel, TESObject::IncRef, TESObject::DecRef, TESObject::LoadGraphics, TESBoundObject::~TESBoundObject, TESBoundObject::LoadObjectBound, TESBoundObject::IsBoundObject, TESBoundObject::Activate, TESBoundObject::Clone3D, TESBoundObject::ReplaceModel, TESBoundObject::SetObjectVoiceType, TESBoundObject::GetObjectVoiceType, TESBoundObject::GetActivateText, TESBoundObject::CalculateDoFavor, TESBoundObject::HandleRemoveItemFromContainer, TESBoundObject::OnRemove3D, TESBoundObject::OnCheckModels, TESBoundObject::OnCopyReference, TESBoundObject::OnFinishScale, MagicItem::~MagicItem, MagicItem::InitializeData, MagicItem::Load, MagicItem::InitItemImpl, MagicItem::IsMagicItem, MagicItem::Copy, MagicItem::IsAutoCalc, MagicItem::GetSpellType, MagicItem::SetCastingType, MagicItem::GetCastingType, MagicItem::SetDelivery, MagicItem::GetDelivery, MagicItem::IsValidDelivery, MagicItem::GetFixedCastDuration, MagicItem::GetRange, MagicItem::IgnoresResistance, MagicItem::IgnoreLOS, MagicItem::IsFood, MagicItem::GetNoAbsorb, MagicItem::GetNoDualCastModifications, MagicItem::GetSkillUsageData, MagicItem::IsPoison, MagicItem::IsMedicine, MagicItem::AdjustCost, MagicItem::GetChargeTime, MagicItem::GetMaxEffectCount, MagicItem::GetAssociatedSkill, MagicItem::IsTwoHanded, MagicItem::GetChunkID, MagicItem::CopyMagicItemData, MagicItem::LoadMagicItemChunk, MagicItem::LoadChunkDataPostProcess, MagicItem::GetData1, MagicItem::GetData2, MagicItem::GetDataSize, MagicItem::InitFromChunk, MagicItem::InitChunk: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// Actor, TESWaterForm, NiAVObject, BGSVoiceType, BSString, BGSKeyword, Effect, BSTArray, EffectSetting, Data, MagicSystem, _size, size, a_pos, associatedSkill, archetype, skillUsageMult, baseEffect, effect, skill, magnitude, custom, TESForm, a_autoCalc, a_ref, a_arg3, a_mod, a_targetRef, a_activatorRef, a_object, a_targetCount, a_voiceType, a_str, a_activator, a_dst, a_arg2, a_toActivate, a_container, a_obj3D, costOverride, flags, a_srcForm, a_delivery, a_positiveArea, a_type, a_data, a_cost, a_actor, a_src, a_chunkID, effects, spellType, chargeTime, data: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// SkillUsageData, ActorValue, SpellType, CastingType, Delivery, _data, _capacity, unk0C, unk14, unk00, unk7C, unkC4, GetCost_148a60, a_caster, unknown20, GetCostliestEffectItem_151a00, unk30, unk70, tailData, unk90: GUESS(low)
-// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_1410a86e0.cpp:375 resembles BSTArray::operator[] (not opened while drafting; nothing was adapted from it; CC0-1.0)
+// Actor, TESWaterForm, NiAVObject, BGSVoiceType, BSString, BGSKeyword, Effect, EffectSetting, Data, MagicSystem, associatedSkill, archetype, skillUsageMult, baseEffect, effect, skill, magnitude, custom, TESForm, a_autoCalc, a_ref, a_arg3, a_mod, a_targetRef, a_activatorRef, a_object, a_targetCount, a_voiceType, a_str, a_activator, a_dst, a_arg2, a_toActivate, a_container, a_obj3D, costOverride, flags, a_srcForm, a_delivery, a_positiveArea, a_type, a_data, a_cost, a_actor, a_src, a_chunkID, effects, spellType, chargeTime, data: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// SkillUsageData, ActorValue, SpellType, CastingType, Delivery, unk00, unk7C, unkC4, GetCost_148a60, a_caster, unknown20, GetCostliestEffectItem_151a00, unk30, unk70, tailData, unk90: GUESS(low)
+// SpellItem::GetSkillUsageData: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); the body
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_1410a86e0.cpp:375 resembles BSTArray::operator[] (not opened while drafting; nothing was adapted from it; CC0-1.0); the array is in the included bscore/BSTArray.h
+// BSTArray: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); declared and labelled in the included bscore/BSTArray.h
 #pragma once
 
 #include <cstdint>
 #include <cstddef>
 #include "declarations/TESForm.h"
+#include "../../bscore/BSTArray.h"
 
 struct SkillUsageData;
 class Actor;
@@ -31,21 +34,6 @@ namespace MagicSystem
     enum class Delivery : std::int32_t;
 }
 
-// BSTArray: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the layout with the default heap allocator
-template <class T>
-class BSTArray
-{
-public:
-    T* _data;  // 00
-    std::uint32_t _capacity;  // 08
-    std::uint32_t unk0C;  // 0C
-    std::uint32_t _size;  // 10
-    std::uint32_t unk14;  // 14
-
-    std::uint32_t size() const { return _size; }
-    T& operator[](std::uint32_t a_pos) { return _data[a_pos]; }
-    const T& operator[](std::uint32_t a_pos) const { return _data[a_pos]; }
-};
 static_assert(sizeof(BSTArray<Effect*>) == 0x18, "BSTArray size");
 
 class EffectSetting

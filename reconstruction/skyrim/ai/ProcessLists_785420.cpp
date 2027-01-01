@@ -10,8 +10,8 @@
 void ProcessLists::MarkModelEffectsFinished(TESObjectREFR* a_target, BGSArtObject* a_art)
 {
     BSSpinLockGuard guard(&magicEffectsLock);
-    for (std::uint32_t index = 0; index < magicEffects.size(); ++index) {
-        NiPointer<BSTempEffect>* items = magicEffects._data;
+    for (std::uint32_t index = 0; index < magicEffects.size; ++index) {
+        NiPointer<BSTempEffect>* items = magicEffects.GetData();
         BSTempEffect* effect = items[index]._ptr;
         if (effect && effect->IsKindOf(g_NiRTTI_ModelReferenceEffect32118f8)) {
             ModelReferenceEffect* modelEffect = static_cast<ModelReferenceEffect*>(effect);

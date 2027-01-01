@@ -10,8 +10,8 @@
 BGSRefAlias* Owner3d32d0::Function3d32d0(std::uint32_t a_aliasID) const
 {
     BGSBaseAlias* found = nullptr;
-    for (std::uint32_t index = 0; index < aliases._size; ++index) {
-        BGSBaseAlias* alias = aliases._data[index];
+    for (std::uint32_t index = 0; index < aliases.size; ++index) {
+        BGSBaseAlias* alias = aliases[index];
         if (alias && alias->aliasID == a_aliasID) {
             found = alias;
             break;

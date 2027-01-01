@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/67e239fc4310afd03b78d45ce8437cc55c5aab1f195e67daa45039800eab37e8.json",
+  "versions": [
+    {
+      "sha256": "67e239fc4310afd03b78d45ce8437cc55c5aab1f195e67daa45039800eab37e8",
+      "base": null,
+      "added": [
+        "local-vqupcxos-vwneieof-r4k6ogo4-jcya7fyg-vcqbl6r4-xwxh2sa5-d4yq",
+        "?g_playerInfectedMembers@@3VStoryEventMemberArray@@A",
+        "??1StoryEventMemberArray@@QEAA@XZ",
+        "__CxxFrameHandler3"
+      ]
+    }
+  ]
+}

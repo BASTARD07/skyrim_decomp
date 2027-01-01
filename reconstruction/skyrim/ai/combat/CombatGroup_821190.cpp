@@ -11,7 +11,7 @@ void CombatGroup_821190::Function821190(Actor* a_actor)
 {
     if (a_actor->Function6af250() == 0) {
         for (std::uint32_t i = 0; i < targets.size; ++i) {
-            const CombatTarget_821190* const first = targets.data;
+            const CombatTarget_821190* const first = targets.GetData();
             const ActorHandle                handle = first[i].targetHandle;
             const ActorPtr2676c0             target(handle);
             if (target) {

@@ -54,7 +54,6 @@ struct BGSDecalGroup;
 enum class BSEventNotifyControl : int {};
 template <class T> class BSTEventSource;
 template <class T> class BSTSmartPointer { T* ptr; };
-template <class T> class BSScrapArray { T* data; std::uint32_t capacity; std::uint32_t size; };
 class BSAnimationGraphManager;
 class BShkbAnimationGraph;
 class BipedAnim;

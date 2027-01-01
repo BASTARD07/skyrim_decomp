@@ -1,0 +1,30 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/23066c577941da4c516bfd848d4bf176858d895d04451b4452cd4dea3ae2d17f.json",
+  "versions": [
+    {
+      "sha256": "23066c577941da4c516bfd848d4bf176858d895d04451b4452cd4dea3ae2d17f",
+      "base": null,
+      "added": [
+        "local-bhg4wgv5-4aweg2nd-zijjjsfu-2vk5ufz2-3j242c47-jzrsint7-ockq",
+        "local-ctaidqt4-6crpzzgl-ojn6do6i-5umqyrod-244oyt6n-b4ykprhb-4c5a",
+        "??0BSTArrayHeapAllocator_ce0cb0@@QEAA@XZ",
+        "??0BSTArrayBase_c2ed0@@QEAA@XZ",
+        "??_7?$BSTArrayAllocatorFunctor@VBSTArrayHeapAllocator_ce0cb0@@@array_reserve@@6B@",
+        "?g_favoriteItemCapacity_20bc688@@3IA",
+        "?SetCapacity@BSTArrayBase_c2ed0@@QEAA_NAEAUIAllocatorFunctor@array_reserve@@III@Z",
+        "??_7IAllocatorFunctor@array_reserve@@6B@",
+        "??_7FavoriteWeaponHandler_c3030@@6B@",
+        "?Function73e420@FavoriteWeaponHandler_c3030@@QEAAXXZ",
+        "local-723o7uje-yhtyqelm-nik3bv6g-djqltjfv-pree3quq-wdtsogmj-p6ka",
+        "atexit",
+        "??1?$FavoriteItemHandler_c2ed0@VTESObjectWEAP@@UEvent@WeaponAttack@@@@UEAA@XZ",
+        "??1?$BSTEventSink@UEvent@WeaponAttack@@@@UEAA@XZ",
+        "??1?$BSTArray_c2ed0@PEAVTESObjectWEAP@@@@QEAA@XZ",
+        "??1BSTArrayHeapAllocator_ce0cb0@@QEAA@XZ",
+        "??1?$BSTArrayAllocatorFunctor@VBSTArrayHeapAllocator_ce0cb0@@@array_reserve@@UEAA@XZ",
+        "__CxxFrameHandler3"
+      ]
+    }
+  ]
+}
