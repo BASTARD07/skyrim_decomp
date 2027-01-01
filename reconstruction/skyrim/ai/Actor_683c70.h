@@ -13,7 +13,12 @@
 // Crime, Crime::Crime, Crime::operator new, ExtraDataList::data, ExtraDataList::presence, TrespassPackage, TESObjectREFR::GetHandle, Actor::GetHandle: STANDIN CRASHLOGGER_PDB(59818@2026.10.24); the two handle makers are members of BSPointerHandleManagerInterface there
 // Actor::CalculateCrimeGold, ProcessLists::GetActorRefInHigh, ProcessLists::ForHighProcessArray: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); as the merged units of the callees name them
 // ActorProcess::CallforHelpQueued, ActorProcess::SetCrimeToReactTo, FindActorsToRespondToCrimeinHighListVisitor, responders, criminal, victim: from the merged units skyrim/ai/ActorProcess_6f5820.h, skyrim/ai/ActorProcess_700020.h and skyrim/ai/ProcessLists_6b8570.h, labelled there
-// ExtraDataList::GetTrespassPackage: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0)
+// ExtraDataList::GetTrespassPackage, ExtraDataList::SetTrespassPackage: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0)
+// TESObjectREFR::parentCell, TESObjectCELL, Actor::boolFlags, Actor::kIsTrespassing: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); boolFlags sits 8 bytes later in this version than in RE/A/Actor.h, and the flag is a constant of Actor here
+// ActorProcess::EndAlarm, a_force: GUESS(low); as the merged header Actor.h names the callee
+// Actor::UpdateTrespass, ExtraDataList::RemoveTrespassPackage, TrespassPackage::TrespassPackage, TrespassPackage::operator new, a_package, a_state: GUESS(low)
+// PlayerCharacter::Function7c2de0: GUESS(low); as the merged unit skyrim_shared/actors/PlayerCharacter_7c2de0.cpp names it
+// Actor::GetAnswerableActor: GUESS(low); the merged unit skyrim/ai/Actor_6a9e50.cpp puts the player in the place of an attacking teammate in the same way
 // ProcessLists::GetCrimeByID, Actor::ReportCrime69d730, Crime::refCount, Crime::type, Crime::crimeID, Crime::amount, Crime::reported, TestBit: GUESS(low); the first two and the members as merged units name them
 // ExtraDataList::lockOwner, ExtraDataList::lockCount, TESFaction::ModCrimeGoldValue, TrespassPackage::crimeID, Actor::FindOwner683c70, Actor::kPlayerTeammateBit, PlayerCharacter::trespassCount, Crime::GetValue7b7de0, Crime::AddActorToKnowList, Crime::GetVictim, Crime::GetCriminal, Crime::GetType, Crime::GetCrimeID, Crime::IsReported, ProcessLists::AddCrime781c50: GUESS(low)
 // ScrapStorage683c70, ScrapStorage683c70::Deallocate, ScrapStorage683c70::QBuffer, pHeap, pBuffer, iAllocSize, ResponderArray683c70: STANDIN GUESS(low); the scrap heap array of BSTArray_ce0a20.h with its release visible
@@ -35,6 +40,7 @@
 class BGSLocation;
 class Crime;
 class TESDataHandler;
+class TESObjectCELL;
 
 // Tells whether bit a_bit of a_flags is set.
 inline bool TestBit(std::uint32_t a_flags, std::uint32_t a_bit)
@@ -67,15 +73,22 @@ static_assert(offsetof(TESNPC, crimeFaction) == 0x230, "TESNPC::crimeFaction off
 class TrespassPackage
 {
 public:
+    TrespassPackage(Actor* a_actor, TESForm* a_ownership, std::uint32_t a_state);  // callee at 0x7c2e60
+    static void* operator new(std::size_t a_size);
+
     std::uint8_t unk00[0xF0];  // 00
     std::int32_t crimeID;      // F0
+    std::uint8_t unkF4[0xC];   // F4
 };
 static_assert(offsetof(TrespassPackage, crimeID) == 0xF0, "TrespassPackage::crimeID offset");
+static_assert(sizeof(TrespassPackage) == 0x100, "TrespassPackage size");
 
 class ExtraDataList
 {
 public:
-    TrespassPackage* GetTrespassPackage();  // callee at 0x164d50
+    TrespassPackage* GetTrespassPackage();                            // callee at 0x164d50
+    void             SetTrespassPackage(TrespassPackage* a_package);  // callee at 0x161b30
+    void             RemoveTrespassPackage();                         // callee at 0x16ea60
 
     void*         data;       // 00
     void*         presence;   // 08
@@ -91,16 +104,20 @@ public:
 
     BGSLocation* GetCurrentLocation() const;  // callee at 0x2f3b70
 
-    std::uint8_t  unk30[0x40];  // 30
+    std::uint8_t   unk30[0x30];  // 30
+    TESObjectCELL* parentCell;   // 60
+    std::uint8_t   unk68[8];     // 68
     ExtraDataList extraList;    // 70
     std::uint8_t  unk88[0x18];  // 88
 };
 static_assert(offsetof(TESObjectREFR, extraList) == 0x70, "TESObjectREFR::extraList offset");
+static_assert(offsetof(TESObjectREFR, parentCell) == 0x60, "TESObjectREFR::parentCell offset");
 static_assert(sizeof(TESObjectREFR) == 0xA0, "TESObjectREFR size");
 
 class ActorProcess
 {
 public:
+    void EndAlarm(bool a_force);                             // callee at 0x6eb4f0
     void CallforHelpQueued(Actor* a_actor, Crime* a_crime);  // callee at 0x6f5820
     void SetCrimeToReactTo(Crime* a_crime);                  // callee at 0x701320
 };
@@ -110,6 +127,8 @@ class Actor : public TESObjectREFR
 public:
     // Bit of boolBits, by number.
     static constexpr std::uint32_t kPlayerTeammateBit = 26;
+    // Flag in boolFlags.
+    static constexpr std::uint32_t kIsTrespassing = 1 << 12;
 
     static ActorHandle GetHandle(Actor* a_actor);  // callee at 0x36d8a0
 
@@ -124,18 +143,27 @@ public:
 
     bool IsPlayerTeammate() const { return TestBit(boolBits, kPlayerTeammateBit); }
 
+    inline Actor* GetAnswerableActor();
+
+    void UpdateTrespass();  // compared: 0x691b20
+
     std::uint8_t  unkA0[0x48];     // A0
     std::uint32_t boolBits;        // E8
     std::uint8_t  unkEC[0xC];      // EC
     ActorProcess* currentProcess;  // F8
+    std::uint8_t  unk100[0x104];   // 100
+    std::uint32_t boolFlags;       // 204
 };
 static_assert(offsetof(Actor, boolBits) == 0xE8, "Actor::boolBits offset");
 static_assert(offsetof(Actor, currentProcess) == 0xF8, "Actor::currentProcess offset");
+static_assert(offsetof(Actor, boolFlags) == 0x204, "Actor::boolFlags offset");
 
 class PlayerCharacter : public Actor
 {
 public:
-    std::uint8_t  unk100[0x860];       // 100
+    void* Function7c2de0();  // callee at 0x7c2de0
+
+    std::uint8_t  unk208[0x758];       // 208
     std::uint32_t trespassCount;       // 960
     std::uint8_t  unk964[0x288];       // 964
     std::uint8_t           : 2;        // BEC
@@ -288,6 +316,10 @@ extern NiPointer<PlayerCharacter> g_player3230778;        // data at 0x3230778
 extern Actor*                     g_actor31df300;         // data at 0x31df300, the player's actor
 extern ProcessLists*              g_processLists219e570;  // data at 0x219e570
 extern TESDataHandler*            g_dataHandler219ded8;   // data at 0x219ded8
+
+// Not only for the player: 0x6a9e50 makes this choice for an attacker, and 0x68c170 for both sides of a fight.
+// Who answers for what this actor does: the player for a teammate, otherwise the actor.
+inline Actor* Actor::GetAnswerableActor() { return IsPlayerTeammate() ? g_player3230778.get() : this; }
 
 inline Actor* Actor::FindOwner683c70(TESForm* a_ownership, Crime* a_crime)
 {
