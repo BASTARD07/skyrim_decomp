@@ -23,6 +23,8 @@ void TESObjectCELL::UpdateSeenData(const NiPoint3& a_coord)
             NiPoint3     starts[9];
             IntSeenData* sections[9];
             std::memset(sections, 0, sizeof(sections));
+            // NOTE: original clears the places too, as the New Vegas body does, although the constructor of a place zeroes it. The same
+            // holds for the smaller arrays below.
             std::memset(starts, 0, sizeof(starts));
             const std::int8_t sectionX = SectionIndex(shiftCoord.x);
             const std::int8_t sectionY = SectionIndex(shiftCoord.y);

@@ -3,6 +3,7 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Adapted bodies: VisitedCellList::AddTail, VisitedCellList::Clear (momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1403b0000_a_f5_mbsscraparray-bstarray-nipoint3copy-nipoint3.cpp:51
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140280000_e_o2.cpp:506 resembles Node::operator new (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // VisitedCellList, AddTail, Clear: GUESS(low)
 // TeleportDoorCollector, exitRadius, exitWorld, exitPosition, doors, visited, g_zeroPoint331c458: GUESS(low)
 #pragma once
@@ -22,6 +23,9 @@ class VisitedCellList
 public:
     struct Node
     {
+        // Nodes live on the game heap.
+        static void* operator new(std::size_t a_size) { return MemoryManager::Instance().Allocate(a_size, 0, false); }
+
         Node*          next;      // 00
         Node*          previous;  // 08
         TESObjectCELL* cell;      // 10
@@ -31,7 +35,7 @@ public:
 
     void AddTail(TESObjectCELL* a_cell)
     {
-        Node* const node = static_cast<Node*>(MemoryManager::Instance().Allocate(sizeof(Node), 0, false));
+        Node* const node = new Node;
         node->cell = a_cell;
         node->next = nullptr;
         node->previous = tail;

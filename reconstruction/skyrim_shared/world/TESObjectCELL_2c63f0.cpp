@@ -55,6 +55,8 @@ bool TESObjectCELL::RenderTestPosRot(TESObjectCELL* a_cell, const NiPoint3& a_po
     failure.renderData.triangleCount = accumulator->triangleCount;
     failure.renderData.activeLights = g_shaderState.shadowSceneNode[0]->CountLitShadowLights();
 
+    // NOTE: original compares the count of new render passes and the time to accumulate although nothing measures them; both keep their
+    // initial values, as in the cited siblings.
     bool failed = false;
     if (failure.renderData.geometryCount > a_testData->thresholds.geometryCount) {
         failed = true;

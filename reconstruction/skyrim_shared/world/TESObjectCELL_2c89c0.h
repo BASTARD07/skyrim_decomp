@@ -17,6 +17,7 @@
 #include <cstddef>
 #include <cstdint>
 
+#include "../../bscore/MemoryManager.h"
 #include "../../bsmain/Setting_24ebc0.h"
 #include "TESObjectCELL_2d94b0.h"
 

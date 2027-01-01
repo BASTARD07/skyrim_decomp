@@ -38,7 +38,7 @@ void TESObjectCELL::AttachToWorldRefHelper(ObjectRefHandle a_ref)
             ref->parentCell->AttachObjectToMultibounds(ref, true, false);
         }
         ref->AddLight(false);
-        if (ref->ShouldPlaySound() && ref->Function2f5210() && (ref->Get3D2() || ref->GetObjectReference()->formType == kSoundForm)) {
+        if (ref->ShouldPlaySound() && ref->IsUsableLight() && (ref->Get3D2() || ref->GetObjectReference()->formType == kSoundForm)) {
             ref->AttachSound(true);
         }
 

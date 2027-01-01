@@ -1,9 +1,7 @@
 // Source exposure: mixed (community declarations; CrashLogger PDB names; symbol names of sibling builds; a sibling source; the pinned image listing).
 // Code origin: original declarations
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1401a0000_6_o2.cpp:1487 resembles BSTSmartPointer::BSTSmartPointer (found by the origin check; nothing was adapted from it; CC0-1.0)
-// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_142796430.cpp:121 resembles BSTSmartPointer::~BSTSmartPointer (found by the origin check; nothing was adapted from it; CC0-1.0)
-// BSTSmartPointer: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// BSTSmartPointer, BSIntrusiveRefCounted: from the included bscore/BSTSmartPointer_73cb60.h, labelled there
 // TESObjectLAND, TESChildCell, GetSaveParentCell, BSNavmesh, NavMesh, NavMeshArray: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); views of the classes
 // GarbageCollector, GarbageCollector::Add: CRASHLOGGER_PDB(59818@2026.10.24)
 // BGSChangeFlags: SIBLING(fo4-private@1b765c70, author-permission)
@@ -14,37 +12,11 @@
 
 #include <cstddef>
 #include <cstdint>
-#include <intrin.h>
 
 #include "../../bscore/BSScrapArray_2c5890.h"
+#include "../../bscore/BSTSmartPointer_73cb60.h"
 #include "TESWorldSpace_2bfe20.h"
 #include "TESObjectCELL_2d94b0.h"
-
-// Holds one reference to a shared object.
-template <class T>
-class BSTSmartPointer
-{
-public:
-    explicit BSTSmartPointer(T* a_object) : ptr(a_object)
-    {
-        if (ptr) {
-            _InterlockedIncrement(&ptr->refCount);  // the count is shared between threads
-        }
-    }
-
-    ~BSTSmartPointer()
-    {
-        T* const held = ptr;
-        // the count is shared between threads
-        if (held && _InterlockedDecrement(&held->refCount) == 0) {
-            delete held;
-        }
-    }
-
-    T* get() const { return ptr; }
-
-    T* ptr;  // 00
-};
 
 // The ground of an exterior cell.
 class TESObjectLAND : public TESForm
@@ -60,19 +32,17 @@ public:
 };
 
 // A navigation mesh. Partial view up to the count of its holders.
-class BSNavmesh
+class BSNavmesh : public BSIntrusiveRefCounted
 {
 public:
     virtual ~BSNavmesh();  // 00
-
-    long refCount;  // 08
 };
 
 // A navigation mesh as a form of the game.
 class NavMesh : public TESForm, public TESChildCell, public BSNavmesh
 {
 };
-static_assert(offsetof(NavMesh, refCount) == 0x30, "NavMesh::refCount offset");
+static_assert(offsetof(NavMesh, _refCount) == 0x30, "NavMesh::_refCount offset");
 
 // The navigation meshes of a cell.
 class NavMeshArray

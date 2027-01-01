@@ -28,7 +28,7 @@ bool SetAllocSize_ce0c10(std::uint32_t* a_size, const array_reserve::IAllocatorF
 
 // Appends copies of a value; returns the index of the first, or -1 when there is no memory.
 template <class T>
-// noinline: own body at 0x2d3e00; the image calls it out of line from UpdateGrassFade
+// noinline: own body at 0x2d3e00, compared in bscore/BSTArray2d3e00.cpp; the image calls it out of line from UpdateGrassFade
 __declspec(noinline) std::uint32_t BSTArray<T>::AddN(const T& a_value, std::uint32_t a_count)
 {
     const std::uint32_t oldSize = size;

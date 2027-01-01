@@ -21,6 +21,8 @@ void TESObjectCELL::UnLoadAllTempData()
     }
 
     spinLock.Lock(0);
+    // The first flag of the thread is set while the references go and gets its old value back. NOTE: original keeps whether the flag was
+    // clear, not whether it was set, as in the cited sibling and the merged skyrim_shared/world/TESObjectCELL_2bd4b0.cpp.
     const bool wasClear = !(gFlags_tls_0x670 & 1);
     gFlags_tls_0x670 |= 1;
     Function2c04e0();

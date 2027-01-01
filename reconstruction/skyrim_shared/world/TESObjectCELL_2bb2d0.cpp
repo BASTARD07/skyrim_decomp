@@ -5,7 +5,7 @@
 // 0x2bb2d0 TESObjectCELL::SetLowestProcessToMiddleLow
 // Adapted bodies: TESObjectCELL::SetLowestProcessToMiddleLow (momusdigital/fnv_decomp@2b07cb3e, CC0-1.0)
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e src/fallout_shared/tesobjectcell_rtti_variant.cpp:422
-// TESObjectCELL::SetLowestProcessToMiddleLow: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0)
+// TESObjectCELL::SetLowestProcessToMiddleLow: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0); TESObjectCELL_SetLowestProcessToMiddleLow there
 #include "TESObjectCELL_2bb2d0.h"
 
 // Asks for the actors of the cell to stay at the middle low process level at least, or takes one such request back.

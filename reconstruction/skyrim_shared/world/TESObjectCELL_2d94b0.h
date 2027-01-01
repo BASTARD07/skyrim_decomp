@@ -7,8 +7,6 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_141ace260.cpp:158 resembles BSTArray::QItems (found by the origin check; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_00540000_o2.cpp:42464 resembles TESObjectREFR::IsTemporary (found by the origin check; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_140e31650.cpp:181 resembles TESObjectREFR::IsTemporary (found by the origin check; nothing was adapted from it; CC0-1.0)
-// Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_00420000_o2.cpp:39882 resembles TESObjectREFR::IsDeleted (found by the origin check; nothing was adapted from it; CC0-1.0)
-// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1403f0000_5_o2.cpp:854 resembles TESObjectREFR::IsDeleted (found by the origin check; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140370000_9_o2.cpp:1069 resembles GetHandle (found by the origin check; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/gamebryo2.2/corelibs/nimain/nitmapbase.inl:46 resembles NiTMapBase::SetAt (found by the origin check; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1407e0000_6_o2.cpp:69 resembles NiTMapBase::SetAt (found by the origin check; nothing was adapted from it; CC0-1.0)
@@ -31,10 +29,10 @@
 // Function14ebfd0, kCellMemoryContext, kStaticColor, kLightForm, kRegionForm, kTemporaryBit, IsTemporary, firstReference, HashKey, ReferenceTable, ReferenceTableTraits, Count: GUESS(low)
 // SetEntry, AddElement: SIBLING(fo4-private@1b765c70, author-permission); a set is a table from a key to itself there
 // ReferenceTable::RemoveElement: SYMBOLS(tesv-2013-map); the name of the set's member there
-// GetOcclusionPlaneLinkedRefData, RemoveSkyStaticRef, TESObjectCELL::kAttaching, kDeletedBit: GUESS(low)
+// GetOcclusionPlaneLinkedRefData, RemoveSkyStaticRef, TESObjectCELL::kAttaching: GUESS(low)
 // OcclusionPlaneLinkedRefData, IsSkyCell: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); by their place in the sibling's body
 // RemoveActivatingRef, RemoveAnimatedRef, RemoveEmittanceRef, IsActivatingChildren, TESObjectREFR::SetEncounterZone, TESObjectREFR::GetEncounterZone: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0); by their place in the sibling's body
-// IsInteriorCell, TESObjectREFR::GetHandle, TESObjectCELL::kAttached: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// IsInteriorCell, TESObjectREFR::GetHandle, TESObjectCELL::GetLocation, TESObjectCELL::kAttached: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // TESObjectREFR::GetEditorLocation2, a_outPos, a_outRot, a_outWorldOrCell, a_fallback: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // TESObjectCELL::GetGroundPoint: GUESS(low)
 // TESObjectCELL::GetbhkWorld: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
@@ -44,8 +42,6 @@
 // TESObjectREFR::GetTeleportData: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0)
 // GetByType: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // GetOcclusionShape, AddLinkedRefChild, GetExtraDataLocked: GUESS(low); the names of the merged units
-// CreateLoadedData, GetMultiBoundNode, GetMultiBoundRef: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); by their place in the sibling's bodies
-// IsDeleted, ExtraDataList::GetEncounterZone: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // UpdateGrassFade: CRASHLOGGER_PDB(59818@2026.10.24)
 // TESObjectCELL::GetIntSeenSection, ExtraDataList::GetNorthRotation, ExtraDataList::GetSeenData, ExtraDataList::SetSeenData: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); by their place in the sibling's UpdateSeenData
 // TESObjectCELL::LoadAllTempData: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0)
@@ -59,7 +55,7 @@
 // TESObjectREFR::GetLight, TESObjectLIGH::Update, TESObjectCELL::UpdateManagedNodeTransforms: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0); by their place in the sibling's bodies
 // ExtraDataList::GetHavokWorld: CRASHLOGGER_PDB(59818@2026.10.24)
 // SetPosition, AddExtraDataUnsafe, RemoveExtraDataUnsafe, RemoveExtraDataByTypeUnsafe: CRASHLOGGER_PDB(59818@2026.10.24)
-// SetLowestProcessToMiddleLow: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); by its place among the callers
+// SetLowestProcessToMiddleLow: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0); TESObjectCELL_SetLowestProcessToMiddleLow there
 // AddExtraData: GUESS(low); the names of the merged units
 // RemoveExtraDataByType, RemoveExtraData: GUESS(low)
 // ForEach, GetOccupied, BeginImpl, EndImpl, ConstIterator: SYMBOLS(tesv-2013-map); as named in the merged unmapped/support/PositionCheck2cff30.h
@@ -72,7 +68,6 @@
 // ReferenceTableHead, RemoveLoadedEntry2d9010, RemoveSkyActor, RemoveDecalRef, PlacesDecal, IsTemporaryFormID, kPersistentFlag, kSkyCellBit, kInteriorFlag: GUESS(low)
 // TESObjectCELL::RENDER_DATA, RENDER_FAILURE_DATA, RENDER_TEST_DATA, RenderTestPos, RenderTestPosRot, UpdateSeenDataForPlayerLoc: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // TESObjectCELL::UpdateSeenData: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0)
-// TESObjectCELL::RemoveDuplicateReferences: SIBLING(fo4-private@1b765c70, author-permission)
 // GetDataDirectionalAmbientColors, Sky::GetDirectionalAmbientColorsFromTemplate, CheckShouldReset: SYMBOLS(tesv-2013-map)
 // UnLoadAllTempData, HandleExpiredReferences, EnumReferencesCloseToPointFromInterior: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // TESObjectREFR::MoveToEditorLocation: SYMBOLS(tesv-2013-map)
@@ -84,6 +79,11 @@
 // Sky::FillColorBlend, Sky::FillColorBlendColors, Sky::SetColor, Sky::GetFlash, TESObjectCELL::UpdateAllRefsLoaded: SYMBOLS(tesv-2013-map)
 // windSpeed, windAngle, fogNear, fogFar, fogPower, fogClamp, currentGameHour, lastWeatherUpdate, currentWeatherPct, mode, skySoundList, flash: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // UpdateEmittance, colors, weights: GUESS(low)
+// ExtraDataList::GetDetachTime, ExtraDataList::SetDetachTime: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0); with ExtraDataList_ in front there
+// TESObjectREFR::GetNiNode: CRASHLOGGER_PDB(59818@2026.10.24); without the address that the name ends with there
+// TESObjectREFR::IsUsableLight: GUESS(low); the name of the merged skyrim_shared/refs/TESObjectREFR_2f5210.cpp
+// TESObjectREFR::Function17fcd0, TESObjectCELL::Function2cb090: GUESS(low); placeholder names
+// OBJ_LIGH, TESIcon, BGSMessageIcon, TESWeightForm, TESValueForm, BGSEquipType: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); their virtual functions are left out
 #pragma once
 
 #include <cstddef>
@@ -93,7 +93,6 @@
 #include "../../bscore/BSSpinLockGuard_2bb2d0.h"
 #include "../../bscore/BSReadWriteLock.h"
 #include "../../bscore/BSTScatterTable.h"
-#include "../../bscore/MemoryManager.h"
 #include "../../gamebryo/nimain/NiColor.h"
 #include "../../gamebryo/nimain/NiPoint3_2dfa60.h"
 #include "../forms/TESForm_6b3a20.h"
@@ -224,7 +223,6 @@ public:
     BGSLightingTemplate* GetRoomLightingTemplate() const;                         // callee at 0x16bb70
     void                 SetRoomLightingTemplate(BGSLightingTemplate* a_template);  // callee at 0x16bbf0
     BGSPrimitive*        GetPrimitive() const;                                    // callee at 0x16d850
-    BGSEncounterZone*    GetEncounterZone() const;                                // callee at 0x16a0a0
     std::uint32_t GetDetachTime() const;                     // callee at 0x1697f0
     void          SetDetachTime(std::uint32_t a_time);       // callee at 0x169820
 
@@ -278,7 +276,6 @@ class TESObjectREFR :
     public BSHandleRefObject  // 20
 {
 public:
-    static constexpr std::uint32_t kDeletedBit = 5;
     static constexpr std::uint32_t kTemporaryBit = 14;
 
     virtual void Slot3B();  // 3B
@@ -386,7 +383,6 @@ public:
     virtual void SlotA1();  // A1
 
     void                     FreeMultiBound();                          // callee at 0x301bc0
-    TESObjectREFR*           GetMultiBoundRef() const;                  // callee at 0x301da0
     static BSMultiBound*     GetMultiBound(ObjectRefHandle a_ref);      // callee at 0x301b00
     static BSMultiBoundRoom* GetMultiBoundRoom(ObjectRefHandle a_ref);  // callee at 0x301be0
 
@@ -396,7 +392,7 @@ public:
     bool     IsPersistent() const;       // callee at 0x2e4ac0
     void     AddLight(bool a_magicLight);  // callee at 0x2e7860
     bool     ShouldPlaySound() const;    // callee at 0x2f51b0
-    bool     Function2f5210() const;     // callee at 0x2f5210
+    bool     IsUsableLight() const;      // callee at 0x2f5210
     void     AttachSound(bool a_attach);  // callee at 0x2f4cc0
     void     AddWaterRefToWaterSystem();       // callee at 0x2f56e0
     bool     IsTemporaryFormID() const;  // callee at 0x1e6010
@@ -419,7 +415,6 @@ public:
     TESBoundObject* GetObjectReference() const { return objectReference; }
     // Whether the reference has no place in the game's data.
     bool IsTemporary() const { return (formFlags >> kTemporaryBit) & 1; }
-    bool IsDeleted() const { return (formFlags >> kDeletedBit) & 1; }
 
     std::uint64_t    unk30;            // 30
     std::uint64_t    unk38;            // 38
@@ -753,10 +748,7 @@ static_assert(sizeof(NiTMap<TESForm*, ObjectRefHandle>) == 0x20, "NiTMap size");
 // What a cell keeps while it is loaded.
 struct LOADED_CELL_DATA
 {
-    LOADED_CELL_DATA();   // callee at 0x2d06c0
     ~LOADED_CELL_DATA();  // callee at 0x2d1700
-
-    static void* operator new(std::size_t a_size) { return MemoryManager::Instance().Allocate(a_size, 0, false); }
 
     NiPointer<BSPortalGraph>                             portalGraph;             // 000
     NiPointer<NiNode>                                    cell3D;                  // 008
@@ -959,6 +951,7 @@ public:
 };
 static_assert(sizeof(ReferenceTable) == 0x30, "ReferenceTable size");
 
+// No unit compares this body; the same member of a set of plain pointers is compared in bscore/BSTSetBase_641700.cpp.
 // noinline: own body at 0x2d5e60; the image calls it out of line from RemoveReference
 __declspec(noinline) inline bool ReferenceTable::RemoveElement(const NiPointer<TESObjectREFR>& a_key)
 {
@@ -1028,8 +1021,6 @@ public:
     void AddReferenceSimple(TESObjectREFR* a_ref);  // compared: 0x2dafa0
     // Gives a multibound reference its node and its bound and enters both in the cell's maps; no node for a room that belongs to another.
     BSMultiBoundNode* AddMultiBoundRef(ObjectRefHandle a_ref, bool a_isOverlapped);  // compared: 0x2da3d0
-    // The node that a multibound reference has in this cell, or nothing.
-    BSMultiBoundNode* GetMultiBoundNode(ObjectRefHandle a_ref);  // callee at 0x2da8d0
     // Puts an object below the nodes of the multibound references that it lies in.
     void AttachObjectToMultibounds(TESObjectREFR* a_ref, bool a_forceRoomTest, bool a_multipleRoomTest);  // callee at 0x2ca230
 
@@ -1047,10 +1038,6 @@ public:
 
     EXTERIOR_DATA* GetExteriorData() const;                            // expanded in 0x2c89c0
     void           GetWorldCoordinates(float& a_x, float& a_y) const;  // own body at 0x2bc6d0, expanded in 0x2c89c0
-
-    // Removes references that the cell holds more than once; returns how many.
-    std::int32_t RemoveDuplicateReferences();                       // compared: 0x2db4f0
-    std::int32_t RemoveDuplicateReferences(NiPointer<TESObjectREFR> a_ref);
 
     struct RENDER_DATA;
     struct RENDER_FAILURE_DATA;
@@ -1078,7 +1065,6 @@ public:
     void Function2c04e0();           // callee at 0x2c04e0
     TESObjectLAND* GetLand();        // callee at 0x2bcbf0
     void UpdateGrassFade();          // compared: 0x2cb300
-    void CreateLoadedData();         // compared: 0x2cbf50
     void FreeLoadedData();           // compared: 0x2cc340
 
     // Whether a cell that was last seen at a time is due for a reset; one that was cleared waits longer.

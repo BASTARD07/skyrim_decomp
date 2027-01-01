@@ -19,9 +19,9 @@
 #include "TESObjectCELL_2b9750.h"
 #include "TESObjectCELL_2d94b0.h"
 
-// A place in an array. The copy constructor and the destructor are written out as in the merged
-// unmapped/support/BGSSynchronizedAnimationInstance_54e8c0.h: with them a place is handed over in memory and not in a register, which is
-// how the image's bodies that take one, such as the removal at 0x202ba0, get it.
+// A place in an array, with the members that the merged bscore/BSTArray_ce0a20.h gives it. With a copy constructor and a destructor of
+// its own a place is handed over in memory and not in a register, which is how the image's bodies that take one, such as the removal at
+// 0x202ba0, get it.
 template <class T>
 class BSTArrayIterator
 {

@@ -10,7 +10,8 @@
 #include "TESObjectCELL_2bfe20.h"
 
 // Takes a reference out of the cell and out of everything that the loaded cell keeps about it. A persistent reference also leaves the
-// list of its world space; any other one loses its parent cell, and the planes joined to it lose their link.
+// list of its world space; any other one loses its parent cell. For a plane, the planes joined to it are searched for their link back to
+// it, with the mistake noted at that search.
 void TESObjectCELL::RemoveReference(TESObjectREFR* a_ref)
 {
     if (!a_ref) {

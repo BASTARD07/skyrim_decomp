@@ -270,7 +270,8 @@ inline hkpRigidBody* GetRigidBody(const hkpCollidable* a_collidable)
     return nullptr;
 }
 
-// The game's owner of a body of the physics engine.
+// The game's owner of a body of the physics engine, or null without a body. The merged bshavok/RagdollOwner_1060370.h (GetBody) and
+// bshavok/bhkUnaryAction_1090df0.h (GetWrapper) look it up with the same test.
 inline bhkRigidBody* GetBhkRigidBody(const hkpRigidBody* a_body)
 {
     return a_body ? static_cast<bhkRigidBody*>(a_body->userData) : nullptr;

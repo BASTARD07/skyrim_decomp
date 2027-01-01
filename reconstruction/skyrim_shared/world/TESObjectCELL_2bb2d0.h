@@ -43,7 +43,7 @@ public:
     }
 };
 
-// noinline: own body at 0x2cbef0; the image calls it out of line from SetLowestProcessToMiddleLow
+// noinline: own body at 0x2cbef0, compared in skyrim_shared/world/TESObjectCELL.cpp; the image calls it out of line from SetLowestProcessToMiddleLow
 __declspec(noinline) inline void TESObjectCELL::ExitReferenceListLock()
 {
     spinLock.Unlock();
