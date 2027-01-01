@@ -3,7 +3,7 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
 // 0x940fc0 PlayerCharacter::Function940fc0
-// Adapted bodies: none
+// Adapted bodies: the header inlines the project's recorded TESForm::Function1d7470.
 #include "PlayerCharacter_940fc0.h"
 
 // Classifies a form as unequipped, equipped, left, right or both.
@@ -29,9 +29,8 @@ unsigned PlayerCharacter::Function940fc0(PlayerCharacter* a_player, TESForm* a_f
                 if (a_left) {
                     result = 4;
                 } else {
-                    auto* type = FindEquipType1d7310(a_form);
-                    auto* slot = type ? static_cast<HandSlot*>(type->GetEquipSlot()) : nullptr;
-                    // This path assumes the equipped weapon has a slot.
+                    // Weapons inherit BGSEquipType. An equipped weapon must have a valid slot.
+                    const auto* slot = a_form->Function1d7470();
                     const bool both = (slot->flags & 1) && slot->ContainsSlot(BGSDefaultObjectManager::GetLeftHandEquip()) &&
                         slot->ContainsSlot(BGSDefaultObjectManager::GetRightHandEquip());
                     result = both ? 4 : 3;

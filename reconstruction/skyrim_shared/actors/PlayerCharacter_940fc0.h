@@ -1,20 +1,33 @@
 // Source exposure: mixed (pinned image and project headers with community and CrashLogger declarations).
 // Code origin: original reconstruction using the project's form, equip type and slot declarations.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// PlayerCharacter, HandSlot, AIProcess, Function940fc0, Function6d7070, process, left, right, voice, flags: STANDIN GUESS(low)
-// a_player, a_form, a_right, a_left, current, result, type, slot, both, unknown00, unknown100, unknown1D8: GUESS(low)
+// PlayerCharacter, AIProcess, Function940fc0, Function6d7070, process, left, right, voice: STANDIN GUESS(low)
+// a_player, a_form, a_right, a_left, current, result, equipType, slot, both, unknown00, unknown100, unknown1D8, ContainsSlot: GUESS(low)
+// BGSEquipSlot, flags: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); BGSEquipSlot.h includes a conflicting TESForm.
+// Adapted bodies: inline TESForm::Function1d7470 from skyrim_shared/forms/TESForm_1d7470.cpp at 6f9a478862.
 // BGSDefaultObjectManager: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the world header also defines a different TESForm.
 // GetLeftHandEquip, GetRightHandEquip: COMMUNITY(meh321/AddressLibraryDatabase@0379cb6, permission); via skyrim_shared/world/BGSDefaultObjectManager.h
 #pragma once
 #include "skyrim_shared/forms/TESForm_1d7470.h"
-#include "skyrim_shared/forms/BGSEquipSlot_38f910.h"
 
-class HandSlot : public BGSEquipSlot
+// Forms without an equip type have no slot.
+inline BGSEquipSlot* TESForm::Function1d7470()
+{
+    BGSEquipSlot* slot = nullptr;
+    if (const BGSEquipType* equipType = FindEquipType1d7310(this)) {
+        slot = equipType->GetEquipSlot();
+    }
+    return slot;
+}
+
+class BGSEquipSlot
 {
 public:
+    bool ContainsSlot(const BGSEquipSlot*) const;
+    unsigned char unknown00[0x38];
     unsigned flags;
 };
-static_assert(offsetof(HandSlot, flags) == 0x38, "equip slot flags");
+static_assert(offsetof(BGSEquipSlot, flags) == 0x38, "equip slot flags");
 class BGSDefaultObjectManager
 {
 public:

@@ -7,7 +7,7 @@
 - Outcome: fixed
 - Cause: branch-layout
 - Best score: 358/358 (aligned_matching_bytes)
-- Attempts: 7
+- Attempts: 9
 
 ## What differed
 
@@ -21,6 +21,8 @@ With the result initialized first, MSVC sent a missing player directly to the fi
 ## Spelling that fixed it
 
 The permuter swapped two independent declarations. Initializing the result between the lookup and its use kept the pointer as a separate value. The full local comparison then passed.
+
+On review, reusing the recorded generic slot getter from TESForm_1d7470.cpp also passed. It handles forms without an equip type. The caller uses it only for an equipped weapon and assumes a valid slot there. See the BGSEquipType base in TESObjectWEAP_28b110.h.
 
 ```cpp
 AIProcess* const current = a_player ? a_player->process : nullptr;

@@ -9,6 +9,7 @@
 
 struct AnimationProperty
 {
+    // Pair the animation property name with the selected hand value.
     AnimationProperty(const BSFixedString& a_name, int a_value) : name(a_name), value(a_value) {}
     BSFixedString name;
     int value;
