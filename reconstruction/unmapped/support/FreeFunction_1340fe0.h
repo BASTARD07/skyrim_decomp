@@ -2,14 +2,15 @@
 // Code origin: original reconstruction from the pinned image listing
 // SPDX-License-Identifier: CC0-1.0
 // Function1340fe0, a_status, a_serviceCode: GUESS(low); as in FreeFunction_133fbb0.h
-// kResult2000000010003, kResult8000000000000, kResult8000000000001, kResult8000000000002, kResult8000000040000, kResult8000000040001, kResult22000000000000, kResult22000000000001, kResult22000000000002, kResult22000000000003, kResult22000000000004, kText1af0a78, kText1af0ab8, kText1af0af0, kText1af0b38: GUESS(low); the results are named after their numbers
+// kResult8000000000000, kResult8000000000001, kResult8000000000002, kResult8000000040000, kResult8000000040001, kResult22000000000000, kResult22000000000001, kResult22000000000002, kResult22000000000003, kResult22000000000004, kText1af0a78, kText1af0ab8, kText1af0af0, kText1af0b38: GUESS(low); the results are named after their numbers
+// kResult2000000010003: from FreeFunction_1341ed0.h, labelled there
 #pragma once
 
 #include <cstdint>
 
 #include "FreeFunction_1341550.h"
+#include "FreeFunction_1341ed0.h"
 
-constexpr std::uint64_t kResult2000000010003 = 0x2000000010003;
 constexpr std::uint64_t kResult8000000000000 = 0x8000000000000;
 constexpr std::uint64_t kResult8000000000001 = 0x8000000000001;
 constexpr std::uint64_t kResult8000000000002 = 0x8000000000002;

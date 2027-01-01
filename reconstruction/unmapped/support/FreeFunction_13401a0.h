@@ -28,5 +28,6 @@ extern const char kText1af09f0[];  // data at 0x1af09f0
 extern const char kText1af0a38[];  // data at 0x1af0a38
 extern const char kText1af0cb0[];  // data at 0x1af0cb0
 
-// Maps the status and the service code of a reply to a result, whichever service the code belongs to.
+// Maps the status and the service code of a reply to a result. Knows the codes of the BEAM, entitlements, friends and presence
+// services and those of 0x1341550; the commerce codes have a lookup of their own (0x1340fe0), which is not asked here.
 std::uint64_t Function13401a0(std::int32_t a_status, std::int32_t a_serviceCode, std::size_t a_bodyLength);  // compared: 0x13401a0

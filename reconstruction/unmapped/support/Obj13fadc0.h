@@ -116,12 +116,12 @@ public:
 static_assert(sizeof(Maybe13fadc0<Name13fadc0>) == 0x50, "Maybe13fadc0<Name13fadc0> size");
 static_assert(sizeof(Maybe13fadc0<std::uint64_t>) == 0x10, "Maybe13fadc0<std::uint64_t> size");
 
-// A large record of texts, lists and numbers. It is the record that the merged Obj134f4e0
-// (Obj134d980_134d980.h) sets up and Owner126eab0 (Owner126eab0_126eab0.h) destroys; the members there have no moves.
+// A large record of texts, lists and numbers. guess: the same record as the merged Obj134f4e0
+// (Obj134d980_134d980.h) and Owner126eab0 (Owner126eab0_126eab0.h), judged by the same size and members; the members there have no moves.
 class Obj13fadc0
 {
 public:
-    // Takes over everything that a_other holds.
+    // Takes over what a_other holds, member by member; the first member of fixed0C8 is not moved.
     // noexcept: the exception data of 0x13fadc0 marks it as a function that cannot throw.
     Obj13fadc0(Obj13fadc0&& a_other) noexcept;  // compared: 0x13fadc0
 
