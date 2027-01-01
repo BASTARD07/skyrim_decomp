@@ -13,7 +13,8 @@
 // ObjectCopier, LayoutCache: GUESS(low) STANDIN; only named here
 // objectPlaces, objectWriter, sections, kByteOrderRule, a_options: GUESS(low)
 // g_hostLayoutRules20c2888, LayoutRules_c75470: GUESS(low) STANDIN; the variable and the type of the merged Freec3cf70_c3cf70.h
-// pointerSize, littleEndian, reusePadding, emptyBaseClass: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0); as in the merged Freec3cf70_c3cf70.h
+// pointerSize, littleEndian, reusePadding: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0); as in the merged Freec3cf70_c3cf70.h
+// emptyBaseClass: GUESS(low); as in the merged Freec3cf70_c3cf70.h
 // Unk01, Unk02, Unk03, Unk04, Unk05, Unk06, Save, WriteContents, WriteSectionHeaders, GetSizeInBytes, a_context, a_headers, a_headersStart: GUESS(low)
 // hkCachedHashMap, hkStringMapOperations, hkPackfileWriter_c768d0, PackfileSections_c768d0, PackfileOptions_c768d0, hkArray, hkBool, hkReferencedObject: from the included headers, labelled there; hkResult: from generated/crashlogger_pdb/types/hkResult.h, labelled there
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1417d0000_f_f5.cpp:216 resembles hkSubStreamWriter::hkSubStreamWriter (found by a similarity scan after drafting; that file was not opened while drafting; nothing was adapted from it; CC0-1.0)
@@ -155,7 +156,7 @@ public:
         hkArray<hkPackfileSectionHeader> m_sectionHeaders;      // 08
         hkArray<std::uint64_t>           objectPlaces;          // 18, one for each object; what an element holds is not known
         hkStreamWriter*                  m_stream;              // 28
-        hkPlatformObjectWriter             objectWriter;          // 30
+        hkPlatformObjectWriter           objectWriter;          // 30
         hkCachedHashMap                  m_usedClassNames;      // 50
         hkArray<PackfileSections_c768d0> sections;              // 68, one for each header
         hkBool                           m_endianSwapRequired;  // 78

@@ -6,6 +6,7 @@
 // 0x11250b0 RunClosestPointsJob11250b0
 // CI hash: 0x11250b0 ?RunClosestPointsJob11250b0@@YAHPEAVJobQueue11250b0@@PEAUClosestPointsJob11250b0@@@Z
 // Adapted bodies: none
+// Sibling source: momusdigital/fnv_decomp@2b07cb3e src/havok/physics/collide/query/multithreaded/collisionquery/cpu/hkpcpuworldgetclosestpointsjob_gs_ehsc_nogs_noehsc_variant.cpp:822 resembles RunClosestPointsJob11250b0 (reported by the origin check and a review after drafting; that file was not opened while drafting; nothing was adapted from it; CC0-1.0)
 // output, collector, command, collidable, shape, tolerance, aabb, broadPhase, boxTree, bodyTree, i: GUESS(low)
 #include "FreeFunction_11250b0.h"
 
@@ -22,6 +23,7 @@ std::int32_t RunClosestPointsJob11250b0(JobQueue11250b0* a_queue, ClosestPointsJ
     const BodyTree11250b0* const bodyTree = a_job->bodyTree;
     for (std::int32_t i = 0; i < a_job->numCommands; ++i) {
         ClosestPointsCommand11250b0& command = a_job->commands[i];
+        // NOTE: original builds the collector anew in the same place for every command.
         new (&output) hkpFixedBufferCdPointCollector(command.points, command.capacity);
 
         const hkpShape* const shape = command.collidable->shape;
