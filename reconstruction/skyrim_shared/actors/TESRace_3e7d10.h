@@ -85,8 +85,8 @@ public:
         float* values;              // 10
         std::uint32_t count;        // 18
         bool isUpdated;             // 1C
-        std::uint8_t pad1D;         // 1D
-        std::uint16_t pad1E;        // 1E
+        std::uint8_t unk1D;         // 1D
+        std::uint16_t unk1E;        // 1E
     };
     struct SpinLock {
         std::uint32_t owningThread; // 00
@@ -117,7 +117,7 @@ public:
     std::uint32_t unk1B8;                               // 1B8
     float eyesHeading;                                  // 1BC
     float eyesPitch;                                    // 1C0
-    std::uint32_t pad1C4;                               // 1C4
+    std::uint32_t unk1C4;                               // 1C4
     std::uint64_t unk1C8;                               // 1C8
     std::uint8_t unk1D0;                                // 1D0
     std::uint8_t unk1D1;                                // 1D1
