@@ -1466,13 +1466,6 @@
       "window": true
     },
     {
-      "rva": 1345120,
-      "size": 21,
-      "extent_source": "local-function-table",
-      "class": "Effect",
-      "window": true
-    },
-    {
       "rva": 1348624,
       "size": 15,
       "extent_source": "local-function-table",
@@ -13261,12 +13254,6 @@
       "window": true
     },
     {
-      "rva": 6339872,
-      "size": 972,
-      "extent_source": "local-function-table",
-      "window": true
-    },
-    {
       "rva": 6341968,
       "size": 979,
       "extent_source": "local-function-table",
@@ -18956,6 +18943,18 @@
     {
       "rva": 8838896,
       "size": 256,
+      "extent_source": "local-function-table",
+      "window": true
+    },
+    {
+      "rva": 8840048,
+      "size": 258,
+      "extent_source": "local-function-table",
+      "window": true
+    },
+    {
+      "rva": 8840368,
+      "size": 276,
       "extent_source": "local-function-table",
       "window": true
     }

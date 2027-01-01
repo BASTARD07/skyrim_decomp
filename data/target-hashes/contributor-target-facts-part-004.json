@@ -1614,12 +1614,6 @@
     "size": 2695
    }
   },
-  "0x109e250": {
-   "crashlogger": {
-    "label": "CRASHLOGGER_PDB(59818@2026.10.24)",
-    "size": 909
-   }
-  },
   "0x109fab0": {
    "crashlogger": {
     "label": "CRASHLOGGER_PDB(59818@2026.10.24)",
@@ -6846,19 +6840,22 @@
     "size": 382
    }
   },
-  "0xeb2360": {
+  "0x1234370": {
    "crashlogger": {
-    "convention": "thiscall",
     "label": "CRASHLOGGER_PDB(59818@2026.10.24)",
-    "name": "BSStringPool::Release",
-    "prototype": "void (GFxMovieRoot*)",
-    "size": 515
+    "size": 439
    }
   },
-  "0xeb2570": {
+  "0x1235850": {
    "crashlogger": {
     "label": "CRASHLOGGER_PDB(59818@2026.10.24)",
-    "size": 515
+    "size": 967
+   }
+  },
+  "0x1235c30": {
+   "crashlogger": {
+    "label": "CRASHLOGGER_PDB(59818@2026.10.24)",
+    "size": 1173
    }
   },
   "0xeb2950": {
