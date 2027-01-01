@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0xe81b20",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "Used the shared page allocator, packed short coordinates and a scratch path to rotate the points and skip duplicate endpoints."
+      ],
+      "still_differs": "Taking a reference to the input array brought the size within four bytes. The selected path is still spilled during the scratch copy.",
+      "suspected_cause": "The path pointer has to live across page growth for both the scratch sequence and the final copy.",
+      "best_similarity": 65.64,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

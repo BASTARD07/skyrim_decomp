@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/9ea9ca70f633ba40ae33fc13ffd4675974ab6e6472ba63a1a653bcc5d4f86381.json",
+  "versions": [
+    {
+      "sha256": "9ea9ca70f633ba40ae33fc13ffd4675974ab6e6472ba63a1a653bcc5d4f86381",
+      "base": null,
+      "added": [
+        "?Functiondd9260@Objdd9260@@QEAA_NAEBUKeyEventdd9260@@PEAI@Z",
+        "?Name@KeyEventdd9260@@QEBA?AVGASString@@PEAVGASStringContext@@@Z",
+        "?HasFocus@Moviedd9260@@QEAA_NPEBVGRefCountNTSImpl@@I@Z",
+        "?AddAction@Queuedd9260@@QEAAPEAUActiondd9260@@H@Z",
+        "?Release@GRefCountNTSImpl@@QEAAXXZ",
+        "??1GASValue@@QEAA@XZ",
+        "?ReleaseNode@GASStringNode@@QEAAXXZ"
+      ]
+    }
+  ]
+}

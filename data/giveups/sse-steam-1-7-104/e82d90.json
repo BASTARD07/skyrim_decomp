@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0xe82d90",
+  "records": [
+    {
+      "category": "eh-frame",
+      "tried": [
+        "Offset both segments, used the shared paged vertices, then factored the near-parallel test and intersection into a helper."
+      ],
+      "still_differs": "The inline calculation matched the total size but not the unwind information. Factoring it out shortened the bevel case.",
+      "suspected_cause": "The order of evaluating adjacent normals affects which values stay live across the distance calculation.",
+      "best_similarity": 70.0,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

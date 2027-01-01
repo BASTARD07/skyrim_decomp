@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0xe86560",
+  "records": [
+    {
+      "category": "control-flow",
+      "tried": [
+        "Split horizontal, vertical and general segments. Used shared page storage and a full-row append for nonzero vertical coverage."
+      ],
+      "still_differs": "The row stepping improved after expanding the first cell transition. The start still saves an extra argument and the vertical loop reloads the step.",
+      "suspected_cause": "Inlining the cell change depends on whether the row has partial or full coverage. The compiler shares different saves across those paths.",
+      "best_similarity": 46.61,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0xe875c0",
+  "records": [
+    {
+      "category": "control-flow",
+      "tried": [
+        "Separated the two output lists from the current chain, skipped mismatched line styles and appended points after checking the previous edge."
+      ],
+      "still_differs": "The count and output clears agree. The outer loop still reloads its index from a stack slot and the point replacement uses a different set of registers.",
+      "suspected_cause": "The point page lookup follows both calls that can finish a chain. A shorter lifetime for the owner pointer could free a register for the path index.",
+      "best_similarity": 54.91,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}
