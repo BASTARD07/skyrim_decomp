@@ -1,0 +1,131 @@
+// Source exposure: mixed (the pinned image listing and its run-time type information; through hkDataClassDict_c60a60.h, hkDataWorldDict_c5c580.h and hkpCdBody_b3fce0.h, community declarations).
+// Code origin: original reconstruction from the pinned image listing.
+// SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
+// StructArrayImplementation, hkDataArrayImpl: EXE_RTTI STANDIN; only what this function needs is declared; the merged headers of the two classes leave out the slots and members that it uses
+// MemberValues, ElementClass, ObjectWorld: GUESS(low) STANDIN; only what this function needs is declared
+// AddMember, ExpandOneConstructed, a_array, NewElementObject, CreateArray, name, values, members, elementClass, unk28, allocator, GetWorld, NewObject, classes, unk00, a_class, a_allocator, a_kind, a_tupleSize, a_count, a_member, a_size, a_index, a_value, AddReference, world: GUESS(low)
+// SetSize, SetText, SetVector, SetReal, SetInt, SetObject: GUESS(low); named after the kind of default value that AddMember gives them
+// Unk01, Unk02, Unk03, Unk05, Unk06, Unk07, Unk08, Unk09, Unk0B, Unk0D, Unk0F, Unk10, Unk11, Unk12, Unk13, Unk15: GUESS(low) STANDIN; slots whose use is not shown here, numbered in hex
+// MemberKind and its values: GUESS(low); the numbers and the vector widths as in the merged unit unmapped/support/Objc612a0 that makes the arrays; 5 is a guess, as no array is made for it
+#pragma once
+
+#include <cstddef>
+#include <cstdint>
+#include <new>
+
+#include "hkDataClassDict_c60a60.h"
+#include "hkDataWorldDict_c5c580.h"
+
+// What a member of a class holds. The vectors are named after their number of floats.
+enum MemberKind : std::int32_t
+{
+    kNone = 0,
+    kByte = 1,
+    kInt = 2,
+    kReal = 3,
+    kVector4 = 4,
+    kVector8 = 5,
+    kVector12 = 6,
+    kVector16 = 7,
+    kStruct = 9,
+    kText = 10
+};
+
+// An array of values of one kind.
+class hkDataArrayImpl : public hkDataRefCounted
+{
+public:
+    virtual void Unk01();
+    virtual void Unk02();
+    virtual void Unk03();
+    virtual void SetSize(std::int32_t a_size);  // 04
+    virtual void Unk05();
+    virtual void Unk06();
+    virtual void Unk07();
+    virtual void Unk08();
+    virtual void Unk09();
+    virtual void SetVector(std::int32_t a_index, const float* a_value);  // 0A
+    virtual void Unk0B();
+    virtual void SetText(std::int32_t a_index, const char* a_value);  // 0C
+    virtual void Unk0D();
+    virtual void SetReal(std::int32_t a_index, float a_value);  // 0E
+    virtual void Unk0F();
+    virtual void Unk10();
+    virtual void Unk11();
+    virtual void Unk12();
+    virtual void Unk13();
+    virtual void SetInt(std::int32_t a_index, std::int64_t a_value);  // 14
+    virtual void Unk15();
+    virtual void SetObject(std::int32_t a_index, hkDataObjectImpl* a_value);  // 16
+
+    void AddReference() { ++externalReferenceCount; }
+};
+
+// The world that keeps classes and makes objects of them.
+class ObjectWorld : public hkReferencedObject
+{
+public:
+    virtual void              Unk01();
+    virtual void              Unk02();
+    virtual void              Unk03();
+    virtual hkDataObjectImpl* NewObject(const hkDataClass& a_class);  // 04
+
+    WorldClasses* classes;  // 10
+};
+
+// The class of the structures in an array.
+class ElementClass : public hkDataClassImpl
+{
+public:
+    virtual ObjectWorld* GetWorld() const;  // 01
+
+    ObjectWorld* world;  // 10
+};
+
+// Makes the array that fits a kind of value. Callee at 0xc612a0, declared only.
+hkDataArrayImpl* CreateArray(hkMemoryAllocator* a_allocator, std::int32_t a_kind, const hkDataClassImpl* a_class, std::int32_t a_tupleSize, std::int32_t a_count);
+
+// Adds a constructed element at the end. hkArray::ExpandOne of the shared header leaves out the construction.
+template <class T>
+inline T& ExpandOneConstructed(hkArray<T>& a_array, hkMemoryAllocator& a_allocator)
+{
+    if (a_array._size == (a_array._capacityAndFlags & 0x3FFFFFFF)) {
+        ReserveOneMore(a_allocator, &a_array, sizeof(T));
+    }
+    new (a_array._data + a_array._size) T;
+    return a_array._data[a_array._size++];
+}
+
+// An array of structures, kept as one array of values for each member.
+class StructArrayImplementation : public hkDataArrayImpl
+{
+public:
+    struct MemberValues
+    {
+        // Starts without a name; the original does not set the array here.
+        MemberValues() : name(nullptr) {}
+
+        const char*      name;    // 00
+        hkDataArrayImpl* values;  // 08
+    };
+
+    // Adds the values of one more member and gives them its default. Returns the number of the member, or -1 when it holds nothing.
+    std::int32_t AddMember(const DeclaredMember& a_member, std::int32_t a_size);  // compared: 0xc5e990
+
+    // A new object of a class, from the world of the element class.
+    hkDataObject NewElementObject(hkDataClassImpl* a_class) const
+    {
+        hkDataClass objectClass(a_class);
+        return hkDataObject(elementClass->world->NewObject(objectClass));
+    }
+
+    hkArray<MemberValues> members;       // 10
+    ElementClass*         elementClass;  // 20
+    std::uint64_t         unk28;         // 28
+    hkMemoryAllocator*    allocator;     // 30
+};
+static_assert(offsetof(DeclaredMember, defaultValue) == 0x20, "DeclaredMember::defaultValue offset");
+static_assert(sizeof(StructArrayImplementation::MemberValues) == 0x10, "MemberValues size");
+static_assert(offsetof(StructArrayImplementation, members) == 0x10, "members offset");
+static_assert(offsetof(StructArrayImplementation, elementClass) == 0x20, "elementClass offset");
+static_assert(offsetof(StructArrayImplementation, allocator) == 0x30, "allocator offset");
