@@ -1,22 +1,14 @@
-// Source exposure: mixed (community declarations; the pinned image listing).
+// Source exposure: mixed (community declarations, CrashLogger PDB names and the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing; names as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// BSNavmesh, BSNavmeshTriangle, BSNavmesh::triangles, BSNavmeshTriangle::vertices, BSNavmeshTriangle::triangles: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); as in the merged BSNavmesh_11df560.h
-// BSNavmesh::CountNeighbors, BSNavmesh::unk00, BSNavmeshTriangle::unk0C, BSNavmeshTriangle::kNoNeighbor, a_triangle: GUESS(low); the owner follows from the triangle array at 28
+// BSNavmesh, BSNavmeshTriangle, BSNavmesh::triangles, BSNavmeshTriangle::vertices, BSNavmeshTriangle::triangles: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// BSNavmesh::CountNeighbors, BSNavmesh::unk00, BSNavmeshTriangle::kNoNeighbor, a_triangle: GUESS(low); the owner follows from the triangle array at 28
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
 
-struct BSNavmeshTriangle
-{
-    static constexpr std::uint16_t kNoNeighbor = 0xFFFF;
-
-    std::uint16_t vertices[3];   // 00
-    std::uint16_t triangles[3];  // 06
-    std::uint32_t unk0C;         // 0C
-};
-static_assert(sizeof(BSNavmeshTriangle) == 0x10, "BSNavmeshTriangle size");
+#include "BSNavmeshTriangle_11fdf90.h"
 
 class BSNavmesh
 {

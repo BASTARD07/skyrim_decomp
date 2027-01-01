@@ -1,4 +1,4 @@
-// Source exposure: mixed (the pinned image listing and its run-time type information; CommonLibSSE-NG declarations; through hkpCdBody_b3fce0.h, the sources named there).
+// Source exposure: mixed (the pinned image listing and its run-time type information; CommonLibSSE-NG declarations; through bshavok/hkpCdBody_b3fce0.h, the sources named there).
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // hkaMirroredSkeleton: EXE_RTTI STANDIN; only what these functions need is declared
@@ -11,14 +11,8 @@
 #include <cstddef>
 #include <cstdint>
 
-#include "hkpCdBody_b3fce0.h"
+#include "hkQsTransform_aa83c0.h"
 
-struct hkQsTransform
-{
-    hkVector4 translation;  // 00
-    hkVector4 rotation;     // 10
-    hkVector4 scale;        // 20
-};
 class hkaMirroredSkeleton
 {
 public:

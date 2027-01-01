@@ -4,7 +4,7 @@
 // NiPoint3Interpolator, NiKeyBasedInterpolator: EXE_RTTI
 // NiObject, MemoryManager, Allocate: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // Instance: SYMBOLS(fo4-pdb)
-// NiKeyBasedInterpolator::unk10, a_size: GUESS(low) STANDIN; the base, whose constructor is out of line
+// a_size: GUESS(low); allocation size
 // CreateObject, CreateStreamObject: GUESS(low); named after the matched pair 0xf7c030 / 0xf7c3d0, whose names are guesses too
 // NiPoint3Interpolator::unk18, ::unk1C, ::unk20, ::unk28, ::unk30: GUESS(low); members the constructor sets, named for their offsets
 // g_unk20cf2c0, g_unk20cf2c4, g_unk20cf2c8: GUESS(low); read-only values the constructor copies, named for their addresses
@@ -14,19 +14,11 @@
 #include <cstdint>
 
 #include "bscore/MemoryManager.h"
-#include "gamebryo/nimain/NiObject.h"
+#include "NiKeyBasedInterpolator.h"
 
 extern const float g_unk20cf2c0;
 extern const float g_unk20cf2c4;
 extern const float g_unk20cf2c8;
-
-class NiKeyBasedInterpolator : public NiObject
-{
-public:
-    NiKeyBasedInterpolator();
-
-    std::uint8_t unk10[0x8];  // 10
-};
 
 class NiPoint3Interpolator : public NiKeyBasedInterpolator
 {

@@ -3,30 +3,16 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // NiPSysRotationModifier, NiPSysModifier: EXE_RTTI
 // NiPSysRotationModifier::NiPSysRotationModifier: CRASHLOGGER_PDB(59818@2026.10.24)
-// NiRefObject: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through declarations/NiRefObject.h
-// NiPoint3Stand, kAxisDefaultfb8f90, unk10, speed, speedVariation, angle, angleVariation, axis, flagA, flagB: GUESS(low); the global holds the axis the constructor copies
-// NiPoint3Stand::x, NiPoint3Stand::y, NiPoint3Stand::z: GUESS(low); names not taken from a source
+// NiRefObject: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through gamebryo/nimain/NiRefObject.h
+// kAxisDefaultfb8f90, speed, speedVariation, angle, angleVariation, axis, flagA, flagB: GUESS(low); the global holds the axis the constructor copies
+// NiPoint3, x, y, z: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through gamebryo/nimain/NiPoint3_fe54f0.h
 #pragma once
 
 #include <cstdint>
-#include "../../declarations/NiRefObject.h"
+#include "NiPSysModifier_fa12b0.h"
+#include "../nimain/NiPoint3_fe54f0.h"
 
-struct NiPoint3Stand
-{
-    float x;
-    float y;
-    float z;
-};
-
-extern NiPoint3Stand kAxisDefaultfb8f90;
-
-class NiPSysModifier : public NiRefObject
-{
-public:
-    NiPSysModifier();
-
-    std::uint8_t unk10[0x20];
-};
+extern NiPoint3 kAxisDefaultfb8f90;
 
 class NiPSysRotationModifier : public NiPSysModifier
 {
@@ -37,7 +23,7 @@ public:
     float         speedVariation;
     float         angle;
     float         angleVariation;
-    NiPoint3Stand axis;
+    NiPoint3      axis;
     bool          flagA;
     bool          flagB;
     std::uint16_t unk4E;

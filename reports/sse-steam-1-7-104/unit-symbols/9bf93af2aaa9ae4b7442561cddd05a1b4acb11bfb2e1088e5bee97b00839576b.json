@@ -1,0 +1,353 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "__CxxFrameHandler3": {
+      "rva": 22714324,
+      "size": null
+    },
+    "__std_terminate": {
+      "rva": 22714318,
+      "size": 6
+    },
+    "?Function75a660@PlayerCharacter@@QEAAXPEAVTESFaction@@_N1@Z": {
+      "rva": 7710304,
+      "size": 546
+    },
+    "?ResolveFavorActor@PlayerCharacter@@QEAAPEAVActor@@XZ": {
+      "rva": 7712240,
+      "size": null
+    },
+    "?SetDoingFavor@@YAXPEAVActor@@_N@Z": {
+      "rva": 6847696,
+      "size": null
+    },
+    "?SetFlag@AIProcess@@QEAAX_N@Z": {
+      "rva": 7331168,
+      "size": null
+    },
+    "?g_dialogue@@3PEAUDialogueState@@EA": {
+      "rva": 52294664,
+      "size": null
+    },
+    "?GetSmartPointer@?$BSPointerHandleManagerInterface@VTESObjectREFR@@@@SA_NAEBV?$BSPointerHandle@VTESObjectREFR@@@@AEAV?$NiPointer@VTESObjectREFR@@@@@Z": {
+      "rva": 1568000,
+      "size": null
+    },
+    "??0CrimeEvent@@QEAA@PEAVActor@@PEAVTESObjectREFR@@PEAVTESFaction@@I@Z": {
+      "rva": 5442432,
+      "size": null
+    },
+    "?Instance@CrimeEvents@@SAPEAV1@XZ": {
+      "rva": 3595408,
+      "size": null
+    },
+    "?g_eventType@@3IA": {
+      "rva": 34290360,
+      "size": null
+    },
+    "?Dispatch@CrimeEvents@@QEAAIIAEBUCrimeEvent@@@Z": {
+      "rva": 5454256,
+      "size": null
+    },
+    "?Instance@CrimeListener@@SAPEAV1@XZ": {
+      "rva": 7793344,
+      "size": null
+    },
+    "?Notify@CrimeListener@@QEAAXAEBI@Z": {
+      "rva": 7781200,
+      "size": null
+    },
+    "?Function68a930@PlayerCharacter@@QEAAXPEAXI@Z": {
+      "rva": 6859056,
+      "size": null
+    },
+    "?DoGetMoveModeBits@ActorState@@QEBA_NG@Z": {
+      "rva": 7214384,
+      "size": null
+    },
+    "?g_controls@@3PEAVPlayerControls@@EA": {
+      "rva": 52057752,
+      "size": null
+    },
+    "?NotifyState@PlayerControls@@QEAAXII@Z": {
+      "rva": 8053824,
+      "size": null
+    },
+    "?SetSneaking@PlayerCharacter@@QEAA_N_N@Z": {
+      "rva": 7007808,
+      "size": null
+    },
+    "?UpdateCachedValueData@PlayerCharacter@@QEAAXXZ": {
+      "rva": 6890880,
+      "size": null
+    },
+    "?GetChanges@@YAPEAVInventoryChanges@@AEAVExtraDataList@@@Z": {
+      "rva": 1461280,
+      "size": null
+    },
+    "?g_player@@3PEAVActor@@EA": {
+      "rva": 52627320,
+      "size": null
+    },
+    "?TakeItems@InventoryChanges@@QEAAXPEAVActor@@PEAVTESObjectREFR@@I_N2@Z": {
+      "rva": 2339392,
+      "size": null
+    },
+    "?StopInteractingQuick@PlayerCharacter@@QEAAX_N@Z": {
+      "rva": 7154240,
+      "size": null
+    },
+    "?IsOnMount@Actor@@QEBA_NXZ": {
+      "rva": 2644528,
+      "size": null
+    },
+    "?Function6d3660@PlayerCharacter@@QEAA_NI@Z": {
+      "rva": 7157344,
+      "size": null
+    },
+    "?ReleaseTracked@PlayerCharacter@@QEAAXXZ": {
+      "rva": 7722112,
+      "size": null
+    },
+    "?g_processLists@@3PEAVProcessLists@@EA": {
+      "rva": 35251568,
+      "size": null
+    },
+    "?StopCombatAndAlarmOnActor@ProcessLists@@QEAAXPEAVActor@@_N@Z": {
+      "rva": 7868368,
+      "size": null
+    },
+    "??1?$BSPointerHandleSmartPointer@V?$BSPointerHandleManagerInterface@VTESObjectREFR@@@@@@QEAA@XZ": {
+      "rva": 1553952,
+      "size": null
+    },
+    "??1?$NiPointer@VTESObjectREFR@@@@QEAA@XZ": {
+      "rva": 1555616,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "__CxxFrameHandler3",
+        "rva": "0x15a97d4",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "__std_terminate",
+        "rva": "0x15a97ce",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Function75a660@PlayerCharacter@@QEAAXPEAVTESFaction@@_N1@Z",
+        "rva": "0x75a660",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?ResolveFavorActor@PlayerCharacter@@QEAAPEAVActor@@XZ",
+        "rva": "0x75adf0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?SetDoingFavor@@YAXPEAVActor@@_N@Z",
+        "rva": "0x687cd0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?SetFlag@AIProcess@@QEAAX_N@Z",
+        "rva": "0x6fdd60",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_dialogue@@3PEAUDialogueState@@EA",
+        "rva": "0x31df408",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?GetSmartPointer@?$BSPointerHandleManagerInterface@VTESObjectREFR@@@@SA_NAEBV?$BSPointerHandle@VTESObjectREFR@@@@AEAV?$NiPointer@VTESObjectREFR@@@@@Z",
+        "rva": "0x17ed00",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??0CrimeEvent@@QEAA@PEAVActor@@PEAVTESObjectREFR@@PEAVTESFaction@@I@Z",
+        "rva": "0x530b80",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Instance@CrimeEvents@@SAPEAV1@XZ",
+        "rva": "0x36dc90",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_eventType@@3IA",
+        "rva": "0x20b3ab8",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Dispatch@CrimeEvents@@QEAAIIAEBUCrimeEvent@@@Z",
+        "rva": "0x5339b0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Instance@CrimeListener@@SAPEAV1@XZ",
+        "rva": "0x76eac0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Notify@CrimeListener@@QEAAXAEBI@Z",
+        "rva": "0x76bb50",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Function68a930@PlayerCharacter@@QEAAXPEAXI@Z",
+        "rva": "0x68a930",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?DoGetMoveModeBits@ActorState@@QEBA_NG@Z",
+        "rva": "0x6e1530",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_controls@@3PEAVPlayerControls@@EA",
+        "rva": "0x31a5698",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?NotifyState@PlayerControls@@QEAAXII@Z",
+        "rva": "0x7ae440",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?SetSneaking@PlayerCharacter@@QEAA_N_N@Z",
+        "rva": "0x6aee40",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?UpdateCachedValueData@PlayerCharacter@@QEAAXXZ",
+        "rva": "0x692580",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?GetChanges@@YAPEAVInventoryChanges@@AEAVExtraDataList@@@Z",
+        "rva": "0x164c20",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_player@@3PEAVActor@@EA",
+        "rva": "0x3230778",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?TakeItems@InventoryChanges@@QEAAXPEAVActor@@PEAVTESObjectREFR@@I_N2@Z",
+        "rva": "0x23b240",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?StopInteractingQuick@PlayerCharacter@@QEAAX_N@Z",
+        "rva": "0x6d2a40",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?IsOnMount@Actor@@QEBA_NXZ",
+        "rva": "0x285a30",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Function6d3660@PlayerCharacter@@QEAA_NI@Z",
+        "rva": "0x6d3660",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?ReleaseTracked@PlayerCharacter@@QEAAXXZ",
+        "rva": "0x75d480",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_processLists@@3PEAVProcessLists@@EA",
+        "rva": "0x219e570",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?StopCombatAndAlarmOnActor@ProcessLists@@QEAAXPEAVActor@@_N@Z",
+        "rva": "0x780fd0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??1?$BSPointerHandleSmartPointer@V?$BSPointerHandleManagerInterface@VTESObjectREFR@@@@@@QEAA@XZ",
+        "rva": "0x17b620",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??1?$NiPointer@VTESObjectREFR@@@@QEAA@XZ",
+        "rva": "0x17bca0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

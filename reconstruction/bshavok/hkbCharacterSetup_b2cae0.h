@@ -1,34 +1,29 @@
-// Source exposure: mixed (the pinned image listing, its run-time type information and its reflection data; CommonLibSSE-NG declarations; CrashLogger PDB names; names from momusdigital/f4_decomp@ac7151ed; through hkbAssetLoader_b2c290.h, the sources named there).
+// Source exposure: mixed (the pinned image listing, its run-time type information and its reflection data; CommonLibSSE-NG declarations; CrashLogger PDB names; names from momusdigital/f4_decomp@ac7151ed; through bshavok/hkbAssetLoader_b2c290.h, the sources named there).
 // Code origin: original reconstruction from the pinned image listing; the loop over the files follows AnimationLoader::LoadAnimations of AnimationLoader_b2c290.cpp in outline.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // hkbCharacterSetup, hkbCharacterData, hkbCharacterStringData: EXE_RTTI STANDIN; declared again because the views in BehaviorFileLoader_be5c80.h leave out the array of mappers and the list of mapper files
 // LoadRetargetingMappers, a_setup, a_loader, a_folder: GUESS(low); BehaviorFileLoader_be5c80.h calls the function LoadAnimations and declares it as a member; the body loads skeleton mappers, and it is static here because it tests the setup for null
 // retargetingSkeletonMappers, animationSkeleton, ragdollToAnimationSkeletonMapper, animationToRagdollSkeletonMapper, animationBindingSet, data, retargetingSkeletonMapperFilenames, mapping, skeletonA, skeletonB: OBSERVED; member names and offsets in the image's reflection data
 // stringData: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// hkaSkeletonMapper, hkaSkeleton: EXE_RTTI STANDIN; declared again because hkaDefaultAnimationControl_bf6460.h, which has the same members, brings many classes of its own
-// hkaSkeletonMapperData: STANDIN CRASHLOGGER_PDB(59818@2026.10.24); as in that header, declared again together with the mapper
-// hkRootLevelContainer_b2ef70: STANDIN GUESS(low); the name of the merged header with an address added
-// findObjectByType: STANDIN SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); as in unmapped/support/hkRootLevelContainer_b2ef70.h, declared again because that header brings its own hkReferencedObject
-// hkClass, GetName: GUESS(low) STANDIN; as in hkbNode_adbdd0.h, declared again as only its name is asked for here
+// hkaSkeletonMapper, hkaSkeleton: EXE_RTTI STANDIN; declared again because hkaDefaultAnimationControl_bf6460.h, which declares the mapper, also includes the animation control types
+// hkaSkeletonMapperData: STANDIN CRASHLOGGER_PDB(59818@2026.10.24); as in hkaDefaultAnimationControl_bf6460.h
+// hkRootLevelContainer_b2ef70, findObjectByType: STANDIN SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); as in unmapped/support/hkRootLevelContainer_b2ef70.h
+// GetName: GUESS(low)
 // hkString::strCmp: CRASHLOGGER_PDB(59818@2026.10.24)
 // g_class32612d0, g_class3270100, name, namedVariants, numNamedVariants, unk10, typeName, prevObject, a_lhs, a_rhs, skeleton, strings, count, filename, container, mapper, i: GUESS(low)
-// hkbAssetLoader, Load, GetText: from hkbAssetLoader_b2c290.h, labelled there
+// hkbAssetLoader: EXE_RTTI; through bshavok/hkbAssetLoader_b2c290.h
+// Load, GetText: GUESS(low); through bshavok/hkbAssetLoader_b2c290.h
 // hkbCharacterData::scale, GetMirroredSkeleton: CRASHLOGGER_PDB(59818@2026.10.24)
 // unkA0, mapExtractedMotion, a_motion, a_motionOut: GUESS(low)
 // hkaMirroredSkeleton: EXE_RTTI
+// hkClass: CRASHLOGGER_PDB(59818@2026.10.24); through bshavok/hkClass.h
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
 
+#include "hkClass.h"
 #include "hkbAssetLoader_b2c290.h"
-
-// The reflection record of a class.
-class hkClass
-{
-public:
-    const char* GetName() const;  // callee at 0xab16c0
-};
 
 extern const hkClass g_class32612d0;  // data at 0x32612d0; guess: describes the top object of a file
 extern const hkClass g_class3270100;  // data at 0x3270100; guess: describes hkaSkeletonMapper

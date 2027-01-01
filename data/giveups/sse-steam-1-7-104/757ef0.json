@@ -50,6 +50,23 @@
       "best_code": {
         "kind": "none"
       }
+    },
+    {
+      "category": "control-flow",
+      "tried": [
+        "Used a four-bit posture, named local, separate sit and rest predicates and a switch.",
+        "Compared the fast and default floating point recipes, matrix initialization and assignment."
+      ],
+      "still_differs": "The fast floating point recipe matched the horizontal scale adjustment. All four even posture cases still collapsed into one test, and the rotation copy was scheduled differently.",
+      "suspected_cause": "The original posture predicates may use separate inlined state accessors.",
+      "best_similarity": 79.78,
+      "similarity_basis": "355 of 445 aligned matching bytes",
+      "model": "openai/gpt-6.3-astra",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
     }
   ]
 }

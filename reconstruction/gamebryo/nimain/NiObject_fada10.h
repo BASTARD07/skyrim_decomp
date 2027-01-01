@@ -1,23 +1,15 @@
-// Source exposure: mixed (community headers; compared functions from the pinned image).
+// Source exposure: mixed (community headers, CrashLogger PDB names and compared functions from the pinned image).
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Code origin: original reconstruction from the pinned image listing; names and prototypes as labelled below
-// NiObject: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); constructor, destructor and the 0x10 byte header only
-// NiPSysEmitterCtlrData::NiPSysEmitterCtlrData: CRASHLOGGER_PDB(59818@2026.10.24); tier C: the unit renames the placeholder class to this class
+// NiObject: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through gamebryo/nimain/NiObject.h
+// NiPSysEmitterCtlrData::NiPSysEmitterCtlrData: CRASHLOGGER_PDB(59818@2026.10.24)
 // NiPSysEmitterCtlrData: CRASHLOGGER_PDB(59818@2026.10.24); the class name, the members are unnamed
 // unknown10 to unknown3C, pad14, pad25, pad2C, pad3D: GUESS(low); offsets read from the listing
 #pragma once
 
 #include <cstdint>
 
-class NiObject
-{
-public:
-    NiObject();
-    virtual ~NiObject();
-
-    std::uint32_t refCount;  // 08
-    std::uint32_t pad0C;     // 0C
-};
+#include "NiObject.h"
 
 class NiPSysEmitterCtlrData : public NiObject
 {

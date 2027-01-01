@@ -21,6 +21,23 @@
       "best_code": {
         "kind": "none"
       }
+    },
+    {
+      "category": "register-schedule",
+      "tried": [
+        "Tried two shared array definitions, a history wrapper, and direct prefix removal.",
+        "Compared point copying, an explicit sample constructor, named time and age values and both floating point modes."
+      ],
+      "still_differs": "The shared guard reproduced the lock and release. The sample timestamp was loaded after the velocity, and the prefix removal reused a different array base and count.",
+      "suspected_cause": "The history may build the sample through an inlined array insertion overload.",
+      "best_similarity": 62.03,
+      "similarity_basis": "392 of 632 aligned matching bytes",
+      "model": "openai/gpt-6.3-astra",
+      "harness": "sr",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
     }
   ]
 }

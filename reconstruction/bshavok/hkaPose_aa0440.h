@@ -1,4 +1,4 @@
-// Source exposure: mixed (the pinned image listing and its run-time type information; CommonLibSSE-NG declarations; sibling declarations through hkBool.h; through hkpCdBody_b3fce0.h, the sources named there).
+// Source exposure: mixed (the pinned image listing and its run-time type information; CommonLibSSE-NG declarations; sibling declarations through bshavok/hkBool.h; CrashLogger PDB names; through bshavok/hkpCdBody_b3fce0.h, the sources named there).
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // hkaSkeleton: EXE_RTTI STANDIN; only what these functions need is declared
@@ -17,15 +17,9 @@
 #include <cstddef>
 #include <cstdint>
 
-#include "hkpCdBody_b3fce0.h"
+#include "hkQsTransform_aa83c0.h"
 #include "hkBool.h"
 
-struct hkQsTransform
-{
-    hkVector4 translation;  // 00
-    hkVector4 rotation;     // 10
-    hkVector4 scale;        // 20
-};
 class hkaSkeleton
 {
 public:
@@ -45,7 +39,6 @@ public:
     std::int32_t floatCount;   // 60
 };
 // Sets the count of a float array, after making room when needed, and fills the new places.
-// force-inline, as the enqueue functions in bshavok/hkbEventQueue_bd0690.h: Havok marks its small array helpers that way.
 __forceinline void SetArraySize(hkArray<float>& a_array, std::int32_t a_size, float a_fill)
 {
     const std::int32_t capacity = a_array._capacityAndFlags & 0x3FFFFFFF;
@@ -65,8 +58,7 @@ class hkaPose
 {
 public:
     // Makes room for every bone and float channel of the skeleton; the transforms are left unset.
-    // As the merged bshavok/hkbBlenderGenerator_b01500.h has it for node classes:
-    // hot path: Havok makes a pose for a single calculation and inlines its constructor there.
+    // A pose lasts for one calculation, with the constructor inlined in the caller.
     __forceinline explicit hkaPose(const hkaSkeleton* a_skeleton) :
         skeleton(a_skeleton),
         localPose{ nullptr, 0, kDontDeallocate },

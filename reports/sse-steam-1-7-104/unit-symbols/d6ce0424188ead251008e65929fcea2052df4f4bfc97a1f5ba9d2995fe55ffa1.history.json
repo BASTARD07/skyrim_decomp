@@ -1,0 +1,20 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/d6ce0424188ead251008e65929fcea2052df4f4bfc97a1f5ba9d2995fe55ffa1.json",
+  "versions": [
+    {
+      "sha256": "d6ce0424188ead251008e65929fcea2052df4f4bfc97a1f5ba9d2995fe55ffa1",
+      "base": null,
+      "added": [
+        "?ModCrimeGold@GameFunctions@@SA_NPEBUSCRIPT_PARAMETER@@PEAVScriptData@@PEAVTESObjectREFR@@2PEAVScript@@PEAVScriptLocals@@AEANAEAI@Z",
+        "?Script_tls_0x600@@3_NA",
+        "?ParseParameters@Script@@SA_NPEBUSCRIPT_PARAMETER@@PEAVScriptData@@AEAIPEAVTESObjectREFR@@3PEAV1@PEAVScriptLocals@@ZZ",
+        "?g_player3230778@@3PEAVPlayerCharacter@@EA",
+        "?g_31dfb70@@3PEAVConsoleLog@@EA",
+        "?g_format183edd0@@3QBDB",
+        "?Function90f1b0@ConsoleLog@@QEAAHPEBDZZ",
+        "?GetCrimeFaction@Actor@@QEAAPEAVTESFaction@@XZ"
+      ]
+    }
+  ]
+}

@@ -8,44 +8,18 @@
 // BSTSmartPointer, BSTEventSource, ProcessEvent, IVirtualMachine, SendEvent, BSScrapArray, Variable, IFunctionArguments, its call operator, RelayEvent, SendAndRelayEvent, kContinue, ISendEventFilter, TESObjectREFR, formType, ref, grabbed, IObjectHandlePolicy, GetHandleForObject, GetObjectHandlePolicy: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // BSTEventSink: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through bscore/BSTEventSink.h
 // BSEventNotifyControl: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through bscore/BSTEventSink.h
-// unmodelled ranges, slot placeholders, SkyrimVMEventPrefix, local event-name identifiers, ScriptEventName, ReportMissingEventName: GUESS(low)
+// local event-name identifiers, ScriptEventName, ReportMissingEventName: GUESS(low)
 // ZeroFunctionArguments: EXE_RTTI
 #pragma once
 
 #include "ScriptEventName.h"
+#include "TESObjectREFR_9dbf40.h"
+#include "ZeroFunctionArguments.h"
 #include "SkyrimVM.h"
 #include <cstdint>
-
-class TESObjectREFR
-{
-public:
-    std::uint8_t unk000[0x1a];
-    std::uint8_t formType;  // 01A
-};
 
 struct TESGrabReleaseEvent
 {
     TESObjectREFR* ref;  // 000
     bool grabbed;       // 008
 };
-
-template <class T> class BSScrapArray;
-
-namespace BSScript
-{
-    class Variable;
-
-    class IFunctionArguments
-    {
-    public:
-        virtual ~IFunctionArguments();
-        virtual bool operator()(BSScrapArray<Variable>& destination) const = 0;
-    };
-
-    class ZeroFunctionArguments : public IFunctionArguments
-    {
-    public:
-        ~ZeroFunctionArguments() override;
-        bool operator()(BSScrapArray<Variable>& destination) const override;
-    };
-}

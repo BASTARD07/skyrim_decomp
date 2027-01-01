@@ -1,0 +1,43 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/9bf93af2aaa9ae4b7442561cddd05a1b4acb11bfb2e1088e5bee97b00839576b.json",
+  "versions": [
+    {
+      "sha256": "9bf93af2aaa9ae4b7442561cddd05a1b4acb11bfb2e1088e5bee97b00839576b",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "__std_terminate",
+        "?Function75a660@PlayerCharacter@@QEAAXPEAVTESFaction@@_N1@Z",
+        "?ResolveFavorActor@PlayerCharacter@@QEAAPEAVActor@@XZ",
+        "?SetDoingFavor@@YAXPEAVActor@@_N@Z",
+        "?SetFlag@AIProcess@@QEAAX_N@Z",
+        "?g_dialogue@@3PEAUDialogueState@@EA",
+        "?GetSmartPointer@?$BSPointerHandleManagerInterface@VTESObjectREFR@@@@SA_NAEBV?$BSPointerHandle@VTESObjectREFR@@@@AEAV?$NiPointer@VTESObjectREFR@@@@@Z",
+        "??0CrimeEvent@@QEAA@PEAVActor@@PEAVTESObjectREFR@@PEAVTESFaction@@I@Z",
+        "?Instance@CrimeEvents@@SAPEAV1@XZ",
+        "?g_eventType@@3IA",
+        "?Dispatch@CrimeEvents@@QEAAIIAEBUCrimeEvent@@@Z",
+        "?Instance@CrimeListener@@SAPEAV1@XZ",
+        "?Notify@CrimeListener@@QEAAXAEBI@Z",
+        "?Function68a930@PlayerCharacter@@QEAAXPEAXI@Z",
+        "?DoGetMoveModeBits@ActorState@@QEBA_NG@Z",
+        "?g_controls@@3PEAVPlayerControls@@EA",
+        "?NotifyState@PlayerControls@@QEAAXII@Z",
+        "?SetSneaking@PlayerCharacter@@QEAA_N_N@Z",
+        "?UpdateCachedValueData@PlayerCharacter@@QEAAXXZ",
+        "?GetChanges@@YAPEAVInventoryChanges@@AEAVExtraDataList@@@Z",
+        "?g_player@@3PEAVActor@@EA",
+        "?TakeItems@InventoryChanges@@QEAAXPEAVActor@@PEAVTESObjectREFR@@I_N2@Z",
+        "?StopInteractingQuick@PlayerCharacter@@QEAAX_N@Z",
+        "?IsOnMount@Actor@@QEBA_NXZ",
+        "?Function6d3660@PlayerCharacter@@QEAA_NI@Z",
+        "?ReleaseTracked@PlayerCharacter@@QEAAXXZ",
+        "?g_processLists@@3PEAVProcessLists@@EA",
+        "?StopCombatAndAlarmOnActor@ProcessLists@@QEAAXPEAVActor@@_N@Z",
+        "??1?$BSPointerHandleSmartPointer@V?$BSPointerHandleManagerInterface@VTESObjectREFR@@@@@@QEAA@XZ",
+        "??1?$NiPointer@VTESObjectREFR@@@@QEAA@XZ"
+      ]
+    }
+  ]
+}

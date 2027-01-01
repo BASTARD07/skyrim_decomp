@@ -1,4 +1,4 @@
-// Source exposure: mixed (sibling sources, for resemblance only; community headers; CrashLogger PDB names; the pinned image listing; through AutoMemContext.h, sibling sources and FO4 PDB hints; the sources of the included shared headers).
+// Source exposure: mixed (sibling sources, for resemblance only; community headers; CrashLogger PDB names; the pinned image listing; through bscore/AutoMemContext.h, sibling sources and FO4 PDB hints; the sources of the included shared headers).
 // Code origin: drafted from the pinned image listing; names as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Adapted bodies: none in this file; skyrim/interface/IMenu_945050.h names those of its script value and argument helpers
@@ -10,8 +10,10 @@
 // LocalMapMenu::unk00018, unk00030, unk00034, unk00038, unk0003C, unk303A0: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the size is the one there, unk303A0 is a plain region here
 // LocalMapMenu::unk00040: GUESS(low); the region of localCullingProcess in the community header
 // From the included headers, labelled there: AutoMemContext (bscore/AutoMemContext.h); BSTArray (bscore/BSTArray_3c39c0.h); TimeManager (unmapped/support/TimeManager_ce3a50.h); BSFixedString (bscore/BSFixedString.h); IMenu, GFxValue, GFxMovieView (skyrim/interface/IMenu_945050.h)
-// MapMenu::Function99e640, a_showLocalMap, LocalMapMenu::Function9933a0, a_show, a_unk1, a_unk2, kMenuContext, g_uiMessageQueue21a05c0, g_interfaceStrings21a05c8, g_timer_3258d50, g_methodName1987380, unk*: GUESS(low)
+// MapMenu::Function99e640, a_showLocalMap, LocalMapMenu::Function9933a0, a_show, a_unk1, a_unk2, kMenuContext, g_uiMessageQueue21a05c0, g_timer_3258d50, g_methodName1987380, unk*: GUESS(low)
 #pragma once
+
+#include "InterfaceStrings_660a60.h"
 
 #include <cstddef>
 #include <cstdint>
@@ -35,17 +37,9 @@ public:
     void AddMessage(const BSFixedString& a_menuName, UI_MESSAGE_TYPE a_type, IUIMessageData* a_data);  // callee at 0x1b47f0
 };
 
-// Partial view: the name of the cursor menu.
-class InterfaceStrings
-{
-public:
-    std::uint8_t  unk00[0xB8];  // 00
-    BSFixedString cursorMenu;   // B8
-};
 static_assert(offsetof(InterfaceStrings, cursorMenu) == 0xB8, "InterfaceStrings::cursorMenu offset");
 
 extern UIMessageQueue*   g_uiMessageQueue21a05c0;    // data at 0x21a05c0
-extern InterfaceStrings* g_interfaceStrings21a05c8;  // data at 0x21a05c8
 extern TimeManager       g_timer_3258d50;            // data at 0x3258d50
 extern const char        g_methodName1987380[];      // rva: 0x1987380
 

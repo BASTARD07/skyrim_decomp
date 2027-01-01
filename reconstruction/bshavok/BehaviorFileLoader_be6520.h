@@ -3,29 +3,24 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // BehaviorFileLoader, LoadSkeletonFile, a_folder, a_rigName, a_loader, a_character: GUESS(low) STANDIN; the names of BehaviorFileLoader_be5c80.h, declared again because its hkbCharacterSetup leaves out the mappers
 // hkaSkeletonMapper, hkbCharacterSetup: EXE_RTTI STANDIN; as in hkbCharacterSetup_b2cae0.h, declared again because that header and hkaRagdollInstance_bf34e0.h each declare hkaSkeleton
-// hkaSkeletonMapperData: CRASHLOGGER_PDB(59818@2026.10.24) STANDIN; as in that header
+// hkaSkeletonMapperData: CRASHLOGGER_PDB(59818@2026.10.24) STANDIN; as in hkbCharacterSetup_b2cae0.h
 // mapping, skeletonA, skeletonB, ragdollToAnimationSkeletonMapper, animationToRagdollSkeletonMapper: OBSERVED; names and offsets as in the class descriptions in the image
-// hkRootLevelContainer_b2ef70, hkClass, GetName, g_class32612d0, g_class3270100: GUESS(low) STANDIN; as in that header
-// findObjectByType: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0) STANDIN; as in unmapped/support/hkRootLevelContainer_b2ef70.h
+// GetName, g_class32612d0, g_class3270100: GUESS(low)
+// hkRootLevelContainer_b2ef70, findObjectByType: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0) STANDIN; as in unmapped/support/hkRootLevelContainer_b2ef70.h
 // hkbRagdollDriver, hkbCharacter: EXE_RTTI STANDIN; only what this function needs is declared
 // ragdollDriver, setup: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // SetRagdoll, GetRagdoll, SetDriverBytes, a_unk1C, a_unk1D, unk1C, unk1D, unk38: GUESS(low); hkbRagdollDriver_ac6a00.h calls the first SetWorld, but this function hands it a ragdoll
 // AnimationContainer_be6520, skeletons, numSkeletons, unk00, unk10, g_class32705e0, g_class3270700, typeName, prevObject: GUESS(low) STANDIN
 // hkaRagdollInstance, hkaSkeleton: declared and labelled in hkaRagdollInstance_bf34e0.h; hkbAssetLoader: in hkbAssetLoader_b2c290.h
+// hkClass: CRASHLOGGER_PDB(59818@2026.10.24); through bshavok/hkClass.h
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
 
+#include "hkClass.h"
 #include "hkaRagdollInstance_bf34e0.h"
 #include "hkbAssetLoader_b2c290.h"
-
-// The reflection record of a class.
-class hkClass
-{
-public:
-    const char* GetName() const;  // callee at 0xab16c0
-};
 
 extern const hkClass g_class32612d0;  // data at 0x32612d0; guess: describes the top object of a file
 extern const hkClass g_class32705e0;  // data at 0x32705e0; guess: describes the object that holds the skeletons of a file

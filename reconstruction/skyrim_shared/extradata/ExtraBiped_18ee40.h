@@ -9,6 +9,8 @@
 #include <cstddef>
 #include <intrin.h>
 
+#include "BSExtraData_185420.h"
+
 class BSIntrusiveRefCounted
 {
 public:
@@ -40,14 +42,6 @@ public:
     }
 
     T* _ptr;  // 00
-};
-
-class BSExtraData
-{
-public:
-    virtual ~BSExtraData() {}
-
-    BSExtraData* next;  // 08
 };
 
 class ExtraBiped : public BSExtraData
