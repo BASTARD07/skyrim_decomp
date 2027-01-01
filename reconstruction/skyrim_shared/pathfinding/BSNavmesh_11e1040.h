@@ -6,14 +6,17 @@
 // BSNavmesh, CreateGrid, ComputeLogicalBounds, IsPointInsideTriangle, BSNavmeshMath, Find2DIntersection, NiPoint2: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // BSNavmeshGrid, Clear, SetBoundingExtents, GetGridPosition, GetCell, aiColumn, aiRow, Accept: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // FindTriangleForLocationFilter, FindTriangleForLocationFilterCheckDeltaZ: EXE_RTTI
-// BSNavmeshTriangle, triangleFlags, vertices, triangles, meshGrid, gridSize, columnSectionLen, rowSectionLen, gridBoundsMin, gridBoundsMax, gridData: CRASHLOGGER_PDB(59818@2026.10.24)
+// BSNavmeshTriangle, vertices, triangles, meshGrid, gridSize, columnSectionLen, rowSectionLen, gridBoundsMin, gridBoundsMax, gridData: CRASHLOGGER_PDB(59818@2026.10.24)
 // maxDeltaUp, maxDeltaDown, unk0C, unk24, unk40, unkD0, a_location, a_navmesh, a_triangle, a_hitPoint, a_grid, a_filter, a_deltaZ, a_boundsMin, a_boundsMax, a_triangleCount, a_start0, a_end0, a_start1, a_end1: GUESS(low)
 // Declared and labelled in the included headers: AutoMemContext in bscore/AutoMemContext.h; BSTArray, BSTArrayHeapAllocator in bscore/BSTArray_ce0a20.h; BSIntrusiveRefCounted in generated/crashlogger_pdb/types/BSIntrusiveRefCounted.h; NiPoint3 in unmapped/support/NiPoint3_11ec460.h
 // QNavmeshID, a_x, a_y: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// triangleFlags: CRASHLOGGER_PDB(59818@2026.10.24); the low half of BSNavmeshTriangle::flags
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
+
+#include "BSNavmeshTriangle_11fdf90.h"
 
 #include "bscore/AutoMemContext.h"
 #include "bscore/BSTArray_ce0a20.h"
@@ -57,15 +60,6 @@ public:
     // Tells whether two segments in the plane cross.
     static bool Find2DIntersection(const NiPoint2& a_start0, const NiPoint2& a_end0, const NiPoint2& a_start1, const NiPoint2& a_end1);  // callee at 0x11facd0
 };
-
-// One triangle of a navigation mesh: its corners and its neighbours.
-struct BSNavmeshTriangle
-{
-    std::uint16_t vertices[3];    // 00
-    std::uint16_t triangles[3];   // 06
-    std::uint32_t triangleFlags;  // 0C
-};
-static_assert(sizeof(BSNavmeshTriangle) == 0x10, "BSNavmeshTriangle size");
 
 // A square grid laid over the mesh; each cell lists the triangles that touch it.
 class BSNavmeshGrid

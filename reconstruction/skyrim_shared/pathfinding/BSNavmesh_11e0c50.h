@@ -1,30 +1,24 @@
-// Source exposure: mixed (community declarations; CrashLogger PDB names; the pinned image listing).
-// Code origin: original reconstruction from the pinned image listing; names as labelled below
+// Source exposure: mixed (community declarations; CrashLogger PDB names; sibling sources, symbol files and run-time type information through bscore/BSTArray_ce0a20.h; the pinned image listing).
+// Code origin: reconstructed from the pinned image listing with array insertion credited in bscore/BSTArray_ce0a20.h.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // BSNavmesh, BSNavmeshTriangle, BSNavmesh::~BSNavmesh, BSNavmesh::QNavmeshID, vertices, triangles: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// triangleFlags: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) OBSERVED; one packed word spans NG's two flag halves.
+// triangleFlags: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) OBSERVED; the low half of BSNavmeshTriangle::flags
 // BSIntrusiveRefCounted: CRASHLOGGER_PDB(59818@2026.10.24)
 // BSTArray, BSTArrayHeapAllocator, BSScrapArrayAllocator: EXE_RTTI; declared in bscore/BSTArray_ce0a20.h
 // QSize, AddUnchecked: from bscore/BSTArray_ce0a20.h, labelled there
-// BSNavmesh::Function11e0c50, unk10, unk40, a_list, a_out, i, edge: GUESS(low)
+// BSNavmesh::Function11e0c50, unk10, unk40, a_list, a_out, i, edge, extraEdge: GUESS(low)
+// BSNavmeshTriangle::flags: GUESS(low); the triangle and traversal flags read as one word
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
 
+#include "BSNavmeshTriangle_11fdf90.h"
+
 #include "bscore/BSTArray_ce0a20.h"
 #include "generated/crashlogger_pdb/types/BSIntrusiveRefCounted.h"
 
-// One triangle entry in a navigation mesh.
-struct BSNavmeshTriangle
-{
-    std::uint16_t vertices[3];    // 00
-    std::uint16_t triangles[3];   // 06
-    std::uint32_t triangleFlags;  // 0C
-};
-static_assert(sizeof(BSNavmeshTriangle) == 0x10, "BSNavmeshTriangle size");
-
-// A navigation mesh. Adds the neighbours of the edges that lead through an edge portal.
+// A navigation mesh. Its triangles store an extra edge index in place of a neighbour for an edge whose link bit is set.
 class BSNavmesh : public BSIntrusiveRefCounted
 {
 public:

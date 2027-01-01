@@ -1,0 +1,196 @@
+{
+  "build": {
+    "added_flags": [
+      "/showIncludes"
+    ],
+    "claim": "Build facts are self-reported by each compile host (tools/verifier/unit_build.py build record). tools/check.py verifies only that they are present and consistent with the runs and the translation unit.",
+    "cleared_environment": [
+      "CL",
+      "EXTERNAL_INCLUDE",
+      "INCLUDE",
+      "LIB",
+      "LIBPATH",
+      "_CL_"
+    ],
+    "hosts": {
+      "homelab-wine": {
+        "command_flags": [
+          "/nologo",
+          "/c",
+          "/O2",
+          "/MD",
+          "/GS-",
+          "/EHsc",
+          "/GR",
+          "/fp:fast",
+          "/Gy",
+          "/showIncludes"
+        ],
+        "object_sha256": "5064185f2650ffb610023220d7177fc0230e03a6008924d9ee46938bb248ed7b",
+        "opened_equals_closure": true,
+        "repository_files_opened": [
+          "reconstruction/skyrim_shared/pathfinding/BSNavmeshTriangle_11fdf90.h",
+          "reconstruction/skyrim_shared/pathfinding/NavMesh_11e3200.cpp",
+          "reconstruction/skyrim_shared/pathfinding/NavMesh_11e3200.h"
+        ]
+      }
+    }
+  },
+  "ci_confirmation": {
+    "base_sha": "decf8e16b1114745f1f52a5431e411ddfbe1e08e",
+    "build_id": "sse-steam-1-7-104",
+    "compiler_pins_sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf",
+    "conclusion": "success",
+    "event": "pull_request",
+    "first_host": {
+      "host_id": "homelab-wine",
+      "loader": "wine",
+      "machine": "homelab-podman",
+      "os": "linux"
+    },
+    "head_sha": "b9d1cc3ecc661d7d9bd8df9336c819bf968ee75b",
+    "host_id": "github-windows-native",
+    "job": "hash",
+    "kind": "pr-check-hash",
+    "layout_sha256": "85bd0320b48bb2633e005b0603f0ece48ef2c3660b211e7bbc3167244d57f2f7",
+    "loader": "native",
+    "machine": "github-hosted-windows",
+    "map_status": "pass",
+    "normalized_sha256": "b339451e52d49f76336170e2ac6eea454e777f448c16a7c1305e2e611e5638b6",
+    "os": "windows",
+    "recipe_sha256": "82cadfcb4415b21c1f923d1c9f2f49e7a72cf49fbb5c4765d3fe6f78ad23c4a3",
+    "result": "hash-match",
+    "run_attempt": 1,
+    "run_id": 53051073629,
+    "rva": "0x11e3200",
+    "schema": 2,
+    "source_sha256": "03063e94a830a83ea69217f98a472c76508d679920dd6fc53539d25ba17c22ba",
+    "status": "pass",
+    "symbols": [
+      "?FindTriangle@NavMesh_11e3200@@QEBA_NAEBUNiPoint3_11e3200@@PEBUNavMeshFilter_11e3200@@AEAGAEA_N@Z"
+    ],
+    "target": {
+      "extraction": "linked-reference-inference",
+      "layout_sha256": "85bd0320b48bb2633e005b0603f0ece48ef2c3660b211e7bbc3167244d57f2f7",
+      "normalized_sha256": "b339451e52d49f76336170e2ac6eea454e777f448c16a7c1305e2e611e5638b6",
+      "rva": 18756096,
+      "size": 861
+    },
+    "toolset": "MATCH",
+    "unit": "reconstruction/skyrim_shared/pathfinding/NavMesh_11e3200.cpp",
+    "workflow": ".github/workflows/pr-check.yml"
+  },
+  "drafter_model": "claude-opus-5-6",
+  "function_id": "sse-steam-1-7-104-0x11e3200",
+  "match_record_schema": 2,
+  "notes": [
+    "Second host: the pr-check hash job (target-hash commitments, no game bytes in CI); the first host's comparator report is verbatim."
+  ],
+  "recipe": {
+    "path": "reconstruction/recipes/o2-fpfast.json",
+    "sha256": "82cadfcb4415b21c1f923d1c9f2f49e7a72cf49fbb5c4765d3fe6f78ad23c4a3"
+  },
+  "reproduction": "Compile with the pinned recipe and compare with tools/verifier/attempt on a registered first host; the second host is the pr-check.yml hash job of the recorded run, which compiles the same source and checks the published target hashes.",
+  "runs": [
+    {
+      "compared_on": "homelab-wine",
+      "compiled_on": "homelab-wine",
+      "report": {
+        "acceptance": "not-evaluated",
+        "candidate": {
+          "code_section_sha256": "bc17e761ddc6acfb6268103f662b41c36533076063cca96bd749d18714434b9c",
+          "code_sections": 1,
+          "object_sha256": "5064185f2650ffb610023220d7177fc0230e03a6008924d9ee46938bb248ed7b"
+        },
+        "comparator": {
+          "source_sha256": "6bf71d89b21ea1da2659302269501becec45984942f017f52a1b71d339d08e46",
+          "version": "0.6.1-runtime"
+        },
+        "contract_version": 2,
+        "coverage": {
+          "aliases_declared": [],
+          "code_bytes_by_reference": 28,
+          "code_bytes_exact": 833,
+          "code_bytes_total": 861,
+          "eh": {
+            "bytes": 80,
+            "handlers": {},
+            "int_fields": 0,
+            "ref_fields": 6,
+            "structures": {},
+            "type_names_compared": 0
+          },
+          "funclet_bytes_by_reference": 0,
+          "funclet_bytes_exact": 0,
+          "funclet_bytes_total": 0,
+          "funclet_end_evidence": {},
+          "funclet_ranges": [],
+          "funclet_sections": 0,
+          "relocations_by_type": {
+            "REL32": 7
+          },
+          "self_rva_fields": 0,
+          "unwind": "covered",
+          "unwind_bytes_exact": 56,
+          "unwind_chained_entries": 2,
+          "unwind_entries": 3
+        },
+        "detail": "all contract v2 checks passed",
+        "function": {
+          "build_id": "sse-steam-1-7-104",
+          "rva": 18756096,
+          "size": 861,
+          "symbol": "?FindTriangle@NavMesh_11e3200@@QEBA_NAEBUNiPoint3_11e3200@@PEBUNavMeshFilter_11e3200@@AEAGAEA_N@Z"
+        },
+        "reason": "all-checks-passed",
+        "recipe": {
+          "compiler_binary_sha256": "5d118b3d66dd574616ea5be3b74d20793a4f37a0fa067cf09c52388a8c492e7e",
+          "compiler_version": "19.16.27054 for x64 (toolset dir 14.16.27023, VS 2017 15.9.85 manifest)",
+          "flags": [
+            "/nologo",
+            "/c",
+            "/O2",
+            "/MD",
+            "/GS-",
+            "/EHsc",
+            "/GR",
+            "/fp:fast",
+            "/Gy"
+          ],
+          "recipe_sha256": "82cadfcb4415b21c1f923d1c9f2f49e7a72cf49fbb5c4765d3fe6f78ad23c4a3"
+        },
+        "report_schema": 1,
+        "result": "pass",
+        "source": {
+          "path": "reconstruction/skyrim_shared/pathfinding/NavMesh_11e3200.cpp",
+          "source_revision": "03063e94a830a83ea69217f98a472c76508d679920dd6fc53539d25ba17c22ba"
+        },
+        "symbol_map_sha256": "1ae2f11984bd06ac4de5da9ba318add708ad1389905184a46943973a750813a6",
+        "target": {
+          "expected_image_sha256": "846efccf0c1374d71f892907f46549560f2fcb0a75cb87a3eed438baa0f1402f",
+          "image_sha256": "846efccf0c1374d71f892907f46549560f2fcb0a75cb87a3eed438baa0f1402f"
+        },
+        "task_id": "sse-steam-1-7-104-0x11e3200"
+      }
+    }
+  ],
+  "source": {
+    "compiled": "reconstruction/skyrim_shared/pathfinding/NavMesh_11e3200.cpp",
+    "digest": "03063e94a830a83ea69217f98a472c76508d679920dd6fc53539d25ba17c22ba",
+    "digest_method": "tu-sha256-v2",
+    "translation_unit": [
+      "reconstruction/skyrim_shared/pathfinding/BSNavmeshTriangle_11fdf90.h",
+      "reconstruction/skyrim_shared/pathfinding/NavMesh_11e3200.cpp",
+      "reconstruction/skyrim_shared/pathfinding/NavMesh_11e3200.h"
+    ]
+  },
+  "submitter": "tooandrew",
+  "symbol_map": {
+    "path": "reports/sse-steam-1-7-104/unit-symbols/1ae2f11984bd06ac4de5da9ba318add708ad1389905184a46943973a750813a6.json",
+    "sha256": "1ae2f11984bd06ac4de5da9ba318add708ad1389905184a46943973a750813a6"
+  },
+  "toolchain_pin": {
+    "path": "tools/verifier/pinned.sha256",
+    "sha256": "af2c665cb3fc79c2b267bb1a72f0555412e7e22b8d74bb7d13e19539b5aaebcf"
+  }
+}

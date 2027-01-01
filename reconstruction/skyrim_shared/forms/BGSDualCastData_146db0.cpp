@@ -5,11 +5,12 @@
 // 0x146db0 BGSDualCastData::BGSDualCastData
 // CI hash: 0x146db0 ??0BGSDualCastData@@QEAA@XZ
 // Adapted bodies: none.
+// FormType: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through skyrim_shared/forms/TESForm_2636c0.h
 #include "BGSDualCastData_146db0.h"
 
 // Starts without any of its forms.
 BGSDualCastData::BGSDualCastData() :
     data()
 {
-    formType = 0x81;
+    formType = static_cast<FormType>(0x81);
 }

@@ -1,5 +1,5 @@
 // Source exposure: mixed (a sibling body named by the origin check and not opened; the pinned image listing and its run-time type information; CommonLibSSE-NG declarations, and CrashLogger PDB names through the included headers).
-// Code origin: original reconstruction from the pinned image listing.
+// Code origin: reconstructed from the pinned image listing with Assign and GPtr::operator-> credited below.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Recipe: reconstruction/recipes/o2-fpfast-root-includes.json
 // 0x92c240 FaderMenu::RunFade
@@ -55,9 +55,9 @@ void FaderMenu::RunFade(FaderData* a_data, bool a_isShown)
             }
         } else {
             if (a_data->pausesGame) {
-                g_ui219e5c0->SetPausesGame116b5f0(g_interfaceStrings21a05c8->faderMenu, true);
+                g_ui219e5c0->SetPausesGame116b5f0(InterfaceStrings::liveInstance->faderMenu, true);
             } else {
-                g_ui219e5c0->SetPausesGame116b5f0(g_interfaceStrings21a05c8->faderMenu, false);
+                g_ui219e5c0->SetPausesGame116b5f0(InterfaceStrings::liveInstance->faderMenu, false);
             }
         }
         unk38 = a_data->fadeDuration > 0.0f;

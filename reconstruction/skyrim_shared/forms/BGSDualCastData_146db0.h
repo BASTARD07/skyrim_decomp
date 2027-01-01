@@ -2,14 +2,14 @@
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // BGSDualCastData, TESBoundObject: EXE_RTTI
-// unk08: GUESS(low); the members are named by offset
 // BGSDualCastDataDEF, BGSProjectile, BGSExplosion, TESEffectShader, BGSArtObject, BGSImpactDataSet, data, pProjectile, pExplosion, pEffectShader, pHitEffectArt, pImpactDataSet, flags: CRASHLOGGER_PDB(59818@2026.10.24)
-// formType: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// unk1B: GUESS(low)
+// TESForm::formType: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
+
+#include "TESForm_2636c0.h"
 
 class BGSProjectile;
 class BGSExplosion;
@@ -37,20 +37,6 @@ struct BGSDualCastDataDEF
     BGSImpactDataSet* pImpactDataSet;  // 20
     std::uint32_t     flags;           // 28
 };
-
-
-// The base; its own layout is not spelled out.
-class TESBoundObject
-{
-public:
-    TESBoundObject();
-    virtual ~TESBoundObject();
-
-    std::uint8_t unk08[0x12];  // 08
-    std::uint8_t formType;     // 1A
-    std::uint8_t unk1B[0x15];  // 1B
-};
-static_assert(sizeof(TESBoundObject) == 0x30, "TESBoundObject size");
 
 // What a dual cast looks like.
 class BGSDualCastData : public TESBoundObject
