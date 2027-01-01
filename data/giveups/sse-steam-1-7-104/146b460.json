@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x146b460",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "Tried shared-pointer reset under a guard, a typed error wrapper, named logging arguments and a disconnect helper."
+      ],
+      "still_differs": "The logger arguments and control block use different saved registers, and the moved callback sits earlier in the frame.",
+      "suspected_cause": "A different inline lock or callback wrapper could account for the stack slot and register allocation.",
+      "best_similarity": 66.67,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

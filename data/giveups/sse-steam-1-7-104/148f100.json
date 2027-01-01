@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x148f100",
+  "records": [
+    {
+      "category": "control-flow",
+      "tried": [
+        "Tried tagged values with separate array and type helpers, a shared visited tree and counted pointer loops."
+      ],
+      "still_differs": "The initial type conversion and null checks use additional branches and move the register saves earlier.",
+      "suspected_cause": "The original tagged-value accessor may split the scalar range and pointer-tag checks across different helper calls.",
+      "best_similarity": 53.47,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

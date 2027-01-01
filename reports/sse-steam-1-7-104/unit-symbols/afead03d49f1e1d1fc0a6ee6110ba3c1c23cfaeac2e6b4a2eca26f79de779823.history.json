@@ -1,0 +1,28 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/afead03d49f1e1d1fc0a6ee6110ba3c1c23cfaeac2e6b4a2eca26f79de779823.json",
+  "versions": [
+    {
+      "sha256": "afead03d49f1e1d1fc0a6ee6110ba3c1c23cfaeac2e6b4a2eca26f79de779823",
+      "base": null,
+      "added": [
+        "?RemoveLeaf@?$hkAabbTree@UhkAabbTreeAabb16@hkAabbTreeData@@G@@QEAAXG@Z",
+        "?RemoveLeaf@?$hkAabbTree@UhkAabbTreeAabb16@hkAabbTreeData@@I@@QEAAXI@Z",
+        "?RemoveLeaf@?$hkAabbTree@UhkAabbTreeAabb@hkAabbTreeData@@G@@QEAAXG@Z",
+        "?RemoveLeaf@?$hkAabbTree@UhkAabbTreeAabb@hkAabbTreeData@@I@@QEAAXI@Z",
+        "?Release@NodeManager@?$hkAabbTree@UhkAabbTreeAabb16@hkAabbTreeData@@G@@QEAAXG@Z",
+        "?Release@NodeManager@?$hkAabbTree@UhkAabbTreeAabb16@hkAabbTreeData@@I@@QEAAXI@Z",
+        "?Release@NodeManager@?$hkAabbTree@UhkAabbTreeAabb@hkAabbTreeData@@G@@QEAAXG@Z",
+        "?Release@NodeManager@?$hkAabbTree@UhkAabbTreeAabb@hkAabbTreeData@@I@@QEAAXI@Z",
+        "?UnlinkLeaf@?$hkAabbTree@UhkAabbTreeAabb16@hkAabbTreeData@@G@@QEAAPEAUNode@1@GPEAG@Z",
+        "?UnlinkLeaf@?$hkAabbTree@UhkAabbTreeAabb16@hkAabbTreeData@@I@@QEAAPEAUNode@1@IPEAI@Z",
+        "?UnlinkLeaf@?$hkAabbTree@UhkAabbTreeAabb@hkAabbTreeData@@G@@QEAAPEAUNode@1@GPEAG@Z",
+        "?UnlinkLeaf@?$hkAabbTree@UhkAabbTreeAabb@hkAabbTreeData@@I@@QEAAPEAUNode@1@IPEAI@Z",
+        "?GetLeaf@NodeManager@?$hkAabbTree@UhkAabbTreeAabb16@hkAabbTreeData@@G@@QEAAPEAUNode@2@G@Z",
+        "?GetNode@NodeManager@?$hkAabbTree@UhkAabbTreeAabb16@hkAabbTreeData@@G@@QEAAPEAUNode@2@G@Z",
+        "?GetLeaf@NodeManager@?$hkAabbTree@UhkAabbTreeAabb16@hkAabbTreeData@@I@@QEAAPEAUNode@2@I@Z",
+        "?GetNode@NodeManager@?$hkAabbTree@UhkAabbTreeAabb16@hkAabbTreeData@@I@@QEAAPEAUNode@2@H@Z"
+      ]
+    }
+  ]
+}

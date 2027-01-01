@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/f4543f405be42567cd88db5b40f13525918251a942154d4c19d948dbf6dca1ea.json",
+  "versions": [
+    {
+      "sha256": "f4543f405be42567cd88db5b40f13525918251a942154d4c19d948dbf6dca1ea",
+      "base": null,
+      "added": [
+        "?UpdateLeaf@hkAabbTree16_1138490@@QEAAXIAEBUAabb_113bc40@@@Z",
+        "?GetNode@?$hkAabbTreeNodePool_1137d80@UhkAabbTreeAabb16@hkAabbTreeData@@I@@QEAAPEAUNode@?$hkAabbTree@UhkAabbTreeAabb16@hkAabbTreeData@@I@@H@Z",
+        "?g_quantMax_113bc40@@3T__m128@@B",
+        "?g_quantZero_113bc40@@3T__m128@@B",
+        "?LinkLeaf@hkAabbTree16_1138490@@AEAAXIII@Z",
+        "?UnlinkLeaf@?$hkAabbTree@UhkAabbTreeAabb16@hkAabbTreeData@@I@@QEAAPEAUNode@1@IPEAI@Z"
+      ]
+    }
+  ]
+}

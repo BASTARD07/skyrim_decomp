@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x113d7e0",
+  "records": [
+    {
+      "category": "eh-frame",
+      "tried": [
+        "Tried grouped corners and alternative root leaf tests with fast floating point and an end-relative stack pop."
+      ],
+      "still_differs": "The best body kept the root test after stack initialization. Unwind coverage is missing at the expected boundary.",
+      "suspected_cause": "The timing of the root classification changes the first unwind-covered region.",
+      "best_similarity": 98.46,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

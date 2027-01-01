@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x141bae0",
+  "records": [
+    {
+      "category": "eh-frame",
+      "tried": [
+        "Tried vector erase with the shared allocator, a separate inline move, and several ways to compute the returned position."
+      ],
+      "still_differs": "The final candidate has the correct length, but register use around the heap result and unwind coverage differ.",
+      "suspected_cause": "An earlier data accessor and how it relates to the heap iterator may affect common subexpressions after erasure.",
+      "best_similarity": 87.35,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

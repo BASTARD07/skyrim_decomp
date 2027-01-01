@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x148f420",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "Tried a retained type chain, pooled strings, explicit flag updates and a named index for the packed state table."
+      ],
+      "still_differs": "The best build has the same length but swaps flag registers and reassociates the state table index calculation.",
+      "suspected_cause": "The original type may use field accessors that group the packed counts and parent retain operations differently.",
+      "best_similarity": 78.55,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

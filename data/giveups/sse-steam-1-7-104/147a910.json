@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x147a910",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "Tried a shared callback with a transfer result, staged receive counts, a completion helper and a common disconnect path."
+      ],
+      "still_differs": "The final error report remains a call and return, and the readiness check keeps the received count in another register.",
+      "suspected_cause": "Control flow around error handling may affect tail-call selection and the lifetime of the progress argument.",
+      "best_similarity": 71.18,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}
