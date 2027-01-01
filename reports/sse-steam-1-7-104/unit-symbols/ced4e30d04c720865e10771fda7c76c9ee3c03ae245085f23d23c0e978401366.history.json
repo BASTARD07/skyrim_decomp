@@ -1,0 +1,34 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/ced4e30d04c720865e10771fda7c76c9ee3c03ae245085f23d23c0e978401366.json",
+  "versions": [
+    {
+      "sha256": "ced4e30d04c720865e10771fda7c76c9ee3c03ae245085f23d23c0e978401366",
+      "base": null,
+      "added": [
+        "__ImageBase",
+        "__CxxFrameHandler3",
+        "?Load@TESWaterForm@@UEAA_NPEAVTESFile@@@Z",
+        "?g_memoryContext_tls_0x768@@3IA",
+        "?GetFormType@TESFile@@QEAAEXZ",
+        "?LoadFormFlags_1e6900@@YAXPEAVTESForm@@PEAVTESFile@@@Z",
+        "?SetFormFlag@TESForm@@QEAAX_N@Z",
+        "?GetTESChunkID@TESFile@@QEAAHXZ",
+        "?ReadTexture1f3100@@YAXPEAVTESTexture@@PEAVTESFile@@@Z",
+        "?ReadData@TESFile@@QEAA_NPEAXI@Z",
+        "??0AutoScrapBuffer@@QEAA@_KI@Z",
+        "??1AutoScrapBuffer@@QEAA@XZ",
+        "?LoadScripts1e6640@TESWaterForm@@QEAAXPEAVTESFile@@@Z",
+        "?GetDataSize1e50c0@TESWaterForm@@QEAAIXZ",
+        "?LoadData@TESForm@@QEAAXPEAVTESFile@@PEAXG@Z",
+        "?SwapData307920@@YAXPEAVWaterShaderData@@@Z",
+        "?Function1df190@TESAttackDamageForm@@QEAAXG@Z",
+        "?LoadFullName1e83d0@@YAXPEAVTESFullName@@PEAVTESFile@@@Z",
+        "??0FormChunkReader29ec80@@QEAA@PEAVTESFile@@@Z",
+        "??1FormChunkReader29ec80@@QEAA@XZ",
+        "?SeekNextSubrecord@TESFile@@QEAA_NXZ",
+        "??1AutoMemContext@@QEAA@XZ"
+      ]
+    }
+  ]
+}

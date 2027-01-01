@@ -1,0 +1,41 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/de9de4a5d47a77fd1151118e132721d83c8353ab2820fb77479d698400896bfc.json",
+  "versions": [
+    {
+      "sha256": "de9de4a5d47a77fd1151118e132721d83c8353ab2820fb77479d698400896bfc",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "?Load_150390@MagicItem_150390@@QEAA_NPEAVTESFile@@@Z",
+        "?g_memoryContext_tls_0x768@@3IA",
+        "?InitLoad1e6900@MagicItem_150390@@QEAAXPEAVTESFile@@@Z",
+        "?GetTESChunkID@TESFile@@QEAAHXZ",
+        "??0AutoScrapBuffer@@QEAA@_KI@Z",
+        "?ReadData@TESFile@@QEAA_NPEAXI@Z",
+        "??1AutoScrapBuffer@@QEAA@XZ",
+        "?LoadScripts1e6640@MagicItem_150390@@QEAAXPEAVTESFile@@@Z",
+        "?AddCompileIndex_1e6d00@@YAXPEAIPEAVTESFile@@@Z",
+        "?LookupByID_1e5860@@YAPEAVTESForm@@I@Z",
+        "??_R0?AVEffectSetting@@@8",
+        "??_R0?AVTESForm@@@8",
+        "__RTDynamicCast",
+        "?g_memoryManagerState@@3IA",
+        "?g_memoryManager@@3VMemoryManager@@A",
+        "?SetUpOnce@MemoryManager@@QEAAXPEAI@Z",
+        "?Allocate@MemoryManager@@QEAAPEAX_KH_N@Z",
+        "??0Effect_150390@@QEAA@PEAVEffectSetting@@MII@Z",
+        "?SeekNextSubrecord@TESFile@@QEAA_NXZ",
+        "?Load_1483b0@Effect_150390@@QEAA_NPEAVTESFile@@PEBD@Z",
+        "?AddEffect_151140@MagicItem_150390@@QEAAXPEAVEffect_150390@@@Z",
+        "?g_loadingEffect219def8@@3PEAVEffect_150390@@EA",
+        "??1Effect_150390@@QEAA@XZ",
+        "??3@YAXPEAX_K@Z",
+        "?IsHostile_1489c0@Effect_150390@@QEAA_NXZ",
+        "?LoadKeywords1d87b0@BGSKeywordForm@@QEAAXPEAVTESFile@@@Z",
+        "?LoadFullName1e83d0@TESFullName@@QEAAXPEAVTESFile@@@Z",
+        "??1AutoMemContext@@QEAA@XZ"
+      ]
+    }
+  ]
+}
