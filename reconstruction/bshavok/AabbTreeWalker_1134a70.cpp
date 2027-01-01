@@ -3,9 +3,9 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Recipe: reconstruction/recipes/msvc-19.00.23918-o2-noeh-root-includes.json
 // 0x1134a70 AabbTreeWalker_1134a70<hkAabbTreeData::hkAabbTreeAabb16>::Walk
-// CI hash: 0x1134a70 ?Walk@?$AabbTreeWalker_1134a70@UhkAabbTreeAabb16@hkAabbTreeData@@@@QEAAXPEAUNode@?$hkAabbTree@UhkAabbTreeAabb16@hkAabbTreeData@@I@@@Z
+// CI hash: 0x1134a70 ?Walk@?$AabbTreeWalker_1134a70@UhkAabbTreeAabb16@hkAabbTreeData@@@@QEAAXPEBUNode@?$hkAabbTree@UhkAabbTreeAabb16@hkAabbTreeData@@I@@@Z
 // 0x1134cf0 AabbTreeWalker_1134a70<hkAabbTreeData::hkAabbTreeAabb>::Walk
-// CI hash: 0x1134cf0 ?Walk@?$AabbTreeWalker_1134a70@UhkAabbTreeAabb@hkAabbTreeData@@@@QEAAXPEAUNode@?$hkAabbTree@UhkAabbTreeAabb@hkAabbTreeData@@I@@@Z
+// CI hash: 0x1134cf0 ?Walk@?$AabbTreeWalker_1134a70@UhkAabbTreeAabb@hkAabbTreeData@@@@QEAAXPEBUNode@?$hkAabbTree@UhkAabbTreeAabb@hkAabbTreeData@@I@@@Z
 // 0x11351a0 AabbTreeWalker_1134a70<hkAabbTreeData::hkAabbTreeAabb16>::CollectNodes
 // CI hash: 0x11351a0 ?CollectNodes@?$AabbTreeWalker_1134a70@UhkAabbTreeAabb16@hkAabbTreeData@@@@QEAAXIPEAU?$hkArray@I@@0@Z
 // 0x1135590 AabbTreeWalker_1134a70<hkAabbTreeData::hkAabbTreeAabb>::CollectNodes
@@ -15,12 +15,12 @@
 
 // Walk down first children and defer their siblings on a local stack.
 template <class Aabb>
-void AabbTreeWalker_1134a70<Aabb>::Walk(Node* node)
+void AabbTreeWalker_1134a70<Aabb>::Walk(const Node* node)
 {
     if (!node) {
         return;
     }
-    NodeStack<Node> stack;
+    NodeStack<const Node> stack;
     for (;;) {
         if (node->parentAndFlag & Tree::kLeafFlag) {
             if (stack.size == 0) {
@@ -29,9 +29,9 @@ void AabbTreeWalker_1134a70<Aabb>::Walk(Node* node)
             node = stack.Back();
             stack.PopBack();
         } else {
-            node = Get(this->m_nodeManager, node->children[0]);
+            node = Lookup::GetNode(this->m_nodeManager, node->children[0]);
             // The first child's successor is the other child of the same parent.
-            Node* sibling = node->next != Tree::kNoNode ? Get(this->m_nodeManager, node->next) : nullptr;
+            const Node* sibling = Lookup::GetNext(this->m_nodeManager, node->next);
             stack.PushBack(sibling);
         }
     }
@@ -47,7 +47,7 @@ void AabbTreeWalker_1134a70<Aabb>::CollectNodes(std::uint32_t a_index, hkArray<s
         while (stack._size != 0) {
             const std::uint32_t index = (stack._data + stack._size)[-1];
             --stack._size;
-            Node* node = Get(this->m_nodeManager, index);
+            const Node* node = Lookup::GetNode(this->m_nodeManager, index);
             if ((node->parentAndFlag & Tree::kLeafFlag) != 0) {
                 if (a_leaves) {
                     hkArrayOps::PushBack(*a_leaves, index);
@@ -66,7 +66,7 @@ void AabbTreeWalker_1134a70<Aabb>::CollectNodes(std::uint32_t a_index, hkArray<s
     }
 }
 
-template void AabbTreeWalker_1134a70<hkAabbTreeData::hkAabbTreeAabb16>::Walk(Node*);
-template void AabbTreeWalker_1134a70<hkAabbTreeData::hkAabbTreeAabb>::Walk(Node*);
+template void AabbTreeWalker_1134a70<hkAabbTreeData::hkAabbTreeAabb16>::Walk(const Node*);
+template void AabbTreeWalker_1134a70<hkAabbTreeData::hkAabbTreeAabb>::Walk(const Node*);
 template void AabbTreeWalker_1134a70<hkAabbTreeData::hkAabbTreeAabb16>::CollectNodes(std::uint32_t, hkArray<std::uint32_t>*, hkArray<std::uint32_t>*);
 template void AabbTreeWalker_1134a70<hkAabbTreeData::hkAabbTreeAabb>::CollectNodes(std::uint32_t, hkArray<std::uint32_t>*, hkArray<std::uint32_t>*);

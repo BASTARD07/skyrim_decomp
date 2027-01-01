@@ -57,7 +57,7 @@ void hkAabbTreeRayCaster_113a3d0<Aabb, Index>::CastRay(const hkAabbTreeRayCaster
         const Vector_113a3d0 zero(g_zero19ba670);
         const __m128 high = _mm_sub_ps(_mm_mul_ps(GetGridPoint(node->m_volume.m_max), gridStep), offset);  // from the grid to the world
         const __m128 low = _mm_sub_ps(_mm_mul_ps(GetGridPoint(node->m_volume.m_min), gridStep), offset);   // from the grid to the world
-        const Node* const next = node->next != hkAabbTree<Aabb, Index>::kNoNode ? a_tree->GetNodes().GetNode(node->next) : nullptr;
+        const Node* const next = Lookup::GetNext(a_tree->m_nodeManager, node->next);
 
         // For each axis the fractions of the way at which the ray enters and leaves the box.
         const Vector_113a3d0 toLow(_mm_mul_ps(_mm_sub_ps(low, from), inverseDirection));    // lane by lane
@@ -78,7 +78,7 @@ void hkAabbTreeRayCaster_113a3d0<Aabb, Index>::CastRay(const hkAabbTreeRayCaster
         if (_mm_movemask_ps(_mm_cmplt_ps(enter.quad, leave.quad)) & 1) {  // only the first lane counts
             // Go down to the first child; its own next node leads on to the second one.
             if (!(node->parentAndFlag & hkAabbTree<Aabb, Index>::kLeafFlag)) {
-                node = a_tree->GetNodes().GetNode(node->children[0]);
+                node = Lookup::GetNode(a_tree->m_nodeManager, node->children[0]);
                 continue;
             }
             fraction = _mm_set1_ps(a_collector->Slot01(node));  // in all lanes
@@ -112,7 +112,7 @@ void hkAabbTreeRayCaster_113a3d0<Aabb, Index>::CastWorldRay(const hkAabbTreeRayC
         const Vector_113a3d0 zero(g_zero19ba670);
         const __m128 low = _mm_load_ps(node->m_volume.m_min.quad);  // all lower bounds
         const __m128 high = _mm_load_ps(node->m_volume.m_max.quad);  // all upper bounds
-        const Node* const next = node->next != hkAabbTree<Aabb, Index>::kNoNode ? a_tree->GetNodes().GetNode(node->next) : nullptr;
+        const Node* const next = Lookup::GetNext(a_tree->m_nodeManager, node->next);
 
         // For each axis the fractions of the way at which the ray enters and leaves the box.
         const Vector_113a3d0 toLow(_mm_mul_ps(_mm_sub_ps(low, from), inverseDirection));    // lane by lane
@@ -133,7 +133,7 @@ void hkAabbTreeRayCaster_113a3d0<Aabb, Index>::CastWorldRay(const hkAabbTreeRayC
         if (_mm_movemask_ps(_mm_cmplt_ps(enter.quad, leave.quad)) & 1) {  // only the first lane counts
             // Go down to the first child; its own next node leads on to the second one.
             if (!(node->parentAndFlag & hkAabbTree<Aabb, Index>::kLeafFlag)) {
-                node = a_tree->GetNodes().GetNode(node->children[0]);
+                node = Lookup::GetNode(a_tree->m_nodeManager, node->children[0]);
                 continue;
             }
             fraction = _mm_set1_ps(a_collector->Slot01(node));  // in all lanes
@@ -173,7 +173,7 @@ int hkAabbTreeRayCaster_113a3d0<Aabb, Index>::CastBox(const hkAabbTreeRayCaster_
         const Vector_113a3d0 zero(g_zero19ba670);
         const __m128 low = _mm_sub_ps(_mm_load_ps(node->m_volume.m_min.quad), extent);  // lower each bound by its extent
         const __m128 high = _mm_add_ps(_mm_load_ps(node->m_volume.m_max.quad), extent);  // raise each bound by its extent
-        const Node* const next = node->next != hkAabbTree<Aabb, Index>::kNoNode ? a_tree->GetNodes().GetNode(node->next) : nullptr;
+        const Node* const next = Lookup::GetNext(a_tree->m_nodeManager, node->next);
 
         // For each axis the fractions of the way at which the ray enters and leaves the box.
         const Vector_113a3d0 toLow(_mm_mul_ps(_mm_sub_ps(low, from), inverseDirection));    // lane by lane
@@ -194,7 +194,7 @@ int hkAabbTreeRayCaster_113a3d0<Aabb, Index>::CastBox(const hkAabbTreeRayCaster_
         if (_mm_movemask_ps(_mm_cmplt_ps(enter.quad, leave.quad)) & 1) {  // only the first lane counts
             // Go down to the first child; its own next node leads on to the second one.
             if (!(node->parentAndFlag & hkAabbTree<Aabb, Index>::kLeafFlag)) {
-                node = a_tree->GetNodes().GetNode(node->children[0]);
+                node = Lookup::GetNode(a_tree->m_nodeManager, node->children[0]);
                 continue;
             }
             if (a_collector) {
