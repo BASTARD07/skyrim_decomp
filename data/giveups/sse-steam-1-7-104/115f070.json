@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x115f070",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "Specialized the overlap policy, passed bounds by value to min and max helpers and advanced a pointer in both counting loops."
+      ],
+      "still_differs": "Two bound loads and a pointer increment move, and the final split is copied through temporary storage.",
+      "suspected_cause": "The split result may have used its own assignment helper and a different order of bounds initialization.",
+      "best_similarity": 94.98,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

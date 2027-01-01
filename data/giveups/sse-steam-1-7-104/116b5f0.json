@@ -18,6 +18,22 @@
       "best_code": {
         "kind": "none"
       }
+    },
+    {
+      "category": "register-schedule",
+      "tried": [
+        "Tried transferring the lookup reference to a counted pointer, a typed flag predicate and a single dispatch after a zero crossing."
+      ],
+      "still_differs": "The transition logic agrees but extra ownership bookkeeping survives around lookup and release.",
+      "suspected_cause": "The original lookup result may have transferred ownership without exposing a second counted pointer.",
+      "best_similarity": 57.39,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
     }
   ]
 }

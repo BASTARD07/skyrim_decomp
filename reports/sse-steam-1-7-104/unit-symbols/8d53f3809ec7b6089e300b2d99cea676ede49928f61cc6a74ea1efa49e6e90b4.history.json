@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/8d53f3809ec7b6089e300b2d99cea676ede49928f61cc6a74ea1efa49e6e90b4.json",
+  "versions": [
+    {
+      "sha256": "8d53f3809ec7b6089e300b2d99cea676ede49928f61cc6a74ea1efa49e6e90b4",
+      "base": null,
+      "added": [
+        "__imp_GetCurrentThreadId",
+        "__imp_Sleep",
+        "?Function116ba60@Obj116ba60@@QEAA_NPEAVIMenu@@AEAV?$BSTArrayIterator@V?$GPtr@VIMenu@@@@@@@Z",
+        "?g_spinLock333b050@@3VBSSpinLock@@A"
+      ]
+    }
+  ]
+}

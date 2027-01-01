@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x11437e0",
+  "records": [
+    {
+      "category": "control-flow",
+      "tried": [
+        "Tried the shared pool allocator, list copy, address maps, indexed vertex rewrites and a packed edge class with a link reference."
+      ],
+      "still_differs": "Best match was 761 of 853 bytes. The first large block matched apart from a branch distance, but the link decode was one byte longer.",
+      "suspected_cause": "The constructor or link-key helper likely decodes the signed corner before masking the triangle pointer.",
+      "best_similarity": 89.21,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

@@ -18,6 +18,22 @@
       "best_code": {
         "kind": "none"
       }
+    },
+    {
+      "category": "register-schedule",
+      "tried": [
+        "Compared packed edge projections with separate cross products, typed vector helpers and a shared transpose."
+      ],
+      "still_differs": "The sign test and swaps are close but the compiler schedules the edge products differently and saves fewer vectors.",
+      "suspected_cause": "The lifetime of the point offsets likely changes how many vectors stay live across the three products.",
+      "best_similarity": 33.54,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
     }
   ]
 }

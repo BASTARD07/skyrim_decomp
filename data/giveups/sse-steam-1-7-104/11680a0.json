@@ -18,6 +18,22 @@
       "best_code": {
         "kind": "none"
       }
+    },
+    {
+      "category": "control-flow",
+      "tried": [
+        "Used the shared inverse rotation, a packed support pair, explicit lane packing and different result store orders."
+      ],
+      "still_differs": "Only the winning branch differs in the order of its first point store and the lane shuffles.",
+      "suspected_cause": "The support pair may have been assigned through a helper that packs the direction and writes the result in a different order.",
+      "best_similarity": 92.98,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
     }
   ]
 }
