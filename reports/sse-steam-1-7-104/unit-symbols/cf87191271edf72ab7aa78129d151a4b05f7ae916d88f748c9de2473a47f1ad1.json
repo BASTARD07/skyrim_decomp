@@ -1,0 +1,166 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "symbols": {
+    "__real@3a83126f": {
+      "rva": 28687812,
+      "size": null
+    },
+    "__imp_TlsGetValue": {
+      "rva": 24937496,
+      "size": null
+    },
+    "?Function1101cc0@Obj1101cc0@@QEAAPEAU1@AEBUhkTransform@@@Z": {
+      "rva": 17833152,
+      "size": 745
+    },
+    "?g_identity1101cc0@@3UhkTransform@@B": {
+      "rva": 52799568,
+      "size": null
+    },
+    "?IsApproximatelyEqual@hkTransform@@QEBA?AUhkBool@@AEBU1@M@Z": {
+      "rva": 11158192,
+      "size": null
+    },
+    "?addReference@hkReferencedObject@@QEBAXXZ": {
+      "rva": 11151024,
+      "size": null
+    },
+    "?Compose1101cc0@@YAXAEAUhkTransform@@AEBU1@1@Z": {
+      "rva": 11158432,
+      "size": null
+    },
+    "?g_hkMemoryRouterTlsSlot@@3IA": {
+      "rva": 52799556,
+      "size": null
+    },
+    "??0Transformed@Obj1101cc0@@QEAA@PEAUConvex@1@AEBUhkTransform@@H@Z": {
+      "rva": 11802752,
+      "size": null
+    },
+    "?IsApproximatelyEqual@hkRotation@@QEBA?AUhkBool@@AEBU1@M@Z": {
+      "rva": 11184720,
+      "size": null
+    },
+    "??0Offset@Obj1101cc0@@QEAA@W4Kind@1@MPEAUConvex@1@H@Z": {
+      "rva": 11761712,
+      "size": null
+    },
+    "??_7Translated@Obj1101cc0@@6B@": {
+      "rva": 27172776,
+      "size": null
+    },
+    "?g_xyzMask1101cc0@@3T__m128@@B": {
+      "rva": 26126240,
+      "size": null
+    },
+    "??0General@Obj1101cc0@@QEAA@PEAU1@AEBUhkTransform@@@Z": {
+      "rva": 11822704,
+      "size": null
+    }
+  },
+  "folds": [],
+  "_provenance": {
+    "entries": [
+      {
+        "name": "__real@3a83126f",
+        "rva": "0x1b5bdc4",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "__imp_TlsGetValue",
+        "rva": "0x17c8418",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Function1101cc0@Obj1101cc0@@QEAAPEAU1@AEBUhkTransform@@@Z",
+        "rva": "0x1101cc0",
+        "size_from": "task",
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_identity1101cc0@@3UhkTransform@@B",
+        "rva": "0x325a850",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?IsApproximatelyEqual@hkTransform@@QEBA?AUhkBool@@AEBU1@M@Z",
+        "rva": "0xaa42b0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?addReference@hkReferencedObject@@QEBAXXZ",
+        "rva": "0xaa26b0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?Compose1101cc0@@YAXAEAUhkTransform@@AEBU1@1@Z",
+        "rva": "0xaa43a0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_hkMemoryRouterTlsSlot@@3IA",
+        "rva": "0x325a844",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??0Transformed@Obj1101cc0@@QEAA@PEAUConvex@1@AEBUhkTransform@@H@Z",
+        "rva": "0xb41880",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?IsApproximatelyEqual@hkRotation@@QEBA?AUhkBool@@AEBU1@M@Z",
+        "rva": "0xaaaa50",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??0Offset@Obj1101cc0@@QEAA@W4Kind@1@MPEAUConvex@1@H@Z",
+        "rva": "0xb37830",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??_7Translated@Obj1101cc0@@6B@",
+        "rva": "0x19e9fa8",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "?g_xyzMask1101cc0@@3T__m128@@B",
+        "rva": "0x18ea7a0",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      },
+      {
+        "name": "??0General@Obj1101cc0@@QEAA@PEAU1@AEBUhkTransform@@@Z",
+        "rva": "0xb46670",
+        "size_from": null,
+        "community_name": null,
+        "note": "bound by tools/verifier/bind.py (unknown) from the task pack; the decorated name is the reconstruction's"
+      }
+    ],
+    "note": "Unit reference namespace from the task and candidate object"
+  }
+}

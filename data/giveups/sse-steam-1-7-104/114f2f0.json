@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x114f2f0",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "Tried a mesh cursor with a saved successor, a fan of inline edges, plane counting and distinct start edges by reference or value."
+      ],
+      "still_differs": "The best shape aligned 417 of 1278 bytes. The iterator copy and the restart of the pass used different stack slots and a longer prologue.",
+      "suspected_cause": "The original iterator may return the current edge by value and expose the next position separately when faces are removed.",
+      "best_similarity": 32.63,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

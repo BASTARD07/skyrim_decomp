@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x110c9a0",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "Computed packed edge lengths and normals, compared reference parameters and used a narrow side mask."
+      ],
+      "still_differs": "The compiler assigns the distance and cross-product vectors differently, affecting register saves.",
+      "suspected_cause": "The original vector helper boundaries likely change the lifetime of the edge differences.",
+      "best_similarity": 49.75,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

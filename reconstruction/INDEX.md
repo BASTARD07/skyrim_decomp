@@ -91003,6 +91003,7 @@ integrated source (`docs/verification.md`, "Stale acceptances and delta reviews"
 | `unmapped/support/Obj11018d0` | `Function11018d0` (GUESS) | `sse-steam-1-7-104` / `0x11018d0` / 10 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x11018d0.json` | matched | full | - |
 | `unmapped/support/FreeFunction_11018e0` | `Function11018e0` (GUESS) | `sse-steam-1-7-104` / `0x11018e0` / 178 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x11018e0.json` | matched | full | - |
 | `bshavok/HkpObj_1101bc0` | `Function1101bc0` (GUESS) | `sse-steam-1-7-104` / `0x1101bc0` / 238 | `msvc-19.00.23918-o2-noeh` | `reports/sse-steam-1-7-104/0x1101bc0.json` | matched | full | - |
+| `unmapped/support/Obj1101cc0` | `Function1101cc0` (GUESS) | `sse-steam-1-7-104` / `0x1101cc0` / 745 | `msvc-19.00.23918-o2-fpfast-noeh-root-includes` | `reports/sse-steam-1-7-104/0x1101cc0.json` | matched | full | - |
 | `bshavok/HkpObj_1103010` | `Function1103010` (GUESS) | `sse-steam-1-7-104` / `0x1103010` / 248 | `msvc-19.00.23918-o2-noeh` | `reports/sse-steam-1-7-104/0x1103010.json` | matched | full | - |
 | `unmapped/support/FreeFunction_1103110` | `Function1103110` (GUESS) | `sse-steam-1-7-104` / `0x1103110` / 65 | `msvc-19.00.23918-o2-root-includes` | `reports/sse-steam-1-7-104/0x1103110.json` | matched | full | - |
 | `bshavok/FreeFunction_1103160` | `Function1103160` (GUESS) | `sse-steam-1-7-104` / `0x1103160` / 195 | `msvc-19.00.23918-o2-noeh` | `reports/sse-steam-1-7-104/0x1103160.json` | matched | full | - |

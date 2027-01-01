@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x1152840",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "Tried a 64-bit circumcircle determinant, tagged triangle links and one constraint check with either an edge return or owner out parameters."
+      ],
+      "still_differs": "The out parameters reduced the frame and lifted the score to 241/1654. The listing repeats the ownership check before flipping the edge.",
+      "suspected_cause": "The flip may belong to a separate reusable routine that checks constraints itself. A duplicate test in this pass alone would be redundant.",
+      "best_similarity": 14.57,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

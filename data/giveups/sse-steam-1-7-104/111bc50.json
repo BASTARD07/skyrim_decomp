@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x111bc50",
+  "records": [
+    {
+      "category": "control-flow",
+      "tried": [
+        "Compared value and reference maximum helpers, cached edge counts and separated direction normalization."
+      ],
+      "still_differs": "The endpoint selection and segment calls use different branches and temporaries.",
+      "suspected_cause": "The original may use a wider index type for the segment setter and combine success paths.",
+      "best_similarity": 27.1,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x10f1410",
+  "records": [
+    {
+      "category": "control-flow",
+      "tried": [
+        "Used pointer-width indices and separated the signed-distance test from the triple intersection loop."
+      ],
+      "still_differs": "The compiler spills fewer outer loop values and the temporary array occupies a different location.",
+      "suspected_cause": "The lifetime of the first plane reference likely changes allocation in the deepest loop.",
+      "best_similarity": 63.08,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}
