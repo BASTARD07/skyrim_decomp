@@ -18,6 +18,20 @@
       "best_code": {
         "kind": "none"
       }
+    },
+    {
+      "category": "register-schedule",
+      "tried": [
+        "Compared the shared actor state getter against four named transitions under two compiler versions."
+      ],
+      "still_differs": "The compiler combines the four state checks into a single test.",
+      "suspected_cause": "The original getter may read a bit field with a different storage type.",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
     }
   ]
 }

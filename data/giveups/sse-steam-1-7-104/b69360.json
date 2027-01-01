@@ -18,6 +18,22 @@
       "best_code": {
         "kind": "none"
       }
+    },
+    {
+      "category": "register-schedule",
+      "tried": [
+        "Tried a shared box motion and inertia matrix, scalar divisions before the stores, explicit scalar SIMD, and a diagonal setter."
+      ],
+      "still_differs": "The diagonal helper matches the complete arithmetic tail but the load of one is still scheduled after the vector maximum.",
+      "suspected_cause": "Only the independent setup operations differ. The lane accessor and the numerator's representation may affect instruction scheduling.",
+      "best_similarity": 70.0,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
     }
   ]
 }

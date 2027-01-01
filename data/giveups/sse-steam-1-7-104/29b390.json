@@ -18,6 +18,20 @@
       "best_code": {
         "kind": "none"
       }
+    },
+    {
+      "category": "register-schedule",
+      "tried": [
+        "Used a typed key, a value parameter, the shared table declaration and a loop that starts at the first occupied slot."
+      ],
+      "still_differs": "Temporary storage differs, and the copy path omits a link clear immediately overwritten by the copy.",
+      "suspected_cause": "The original table may end the old entry lifetime separately from copying its successor.",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
     }
   ]
 }

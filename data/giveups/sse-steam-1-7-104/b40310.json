@@ -18,6 +18,22 @@
       "best_code": {
         "kind": "none"
       }
+    },
+    {
+      "category": "control-flow",
+      "tried": [
+        "Tried the shared shape and bit field, a word temporary, separate count and word accessors, and a single count expression."
+      ],
+      "still_differs": "Only the mask copy loop differs in the strongest form. The word address and the index trade registers, adding one byte.",
+      "suspected_cause": "The original bit field may supply the copy loop as a member with different argument order.",
+      "best_similarity": 61.11,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
     }
   ]
 }

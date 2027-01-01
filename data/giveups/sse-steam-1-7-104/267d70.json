@@ -18,6 +18,20 @@
       "best_code": {
         "kind": "none"
       }
+    },
+    {
+      "category": "register-schedule",
+      "tried": [
+        "Separated the owner lookup from the cell check and compared nested returns with a shared result."
+      ],
+      "still_differs": "One failure exit clears the return value instead of copying the saved flag.",
+      "suspected_cause": "The original may preserve the result through a different arrangement of ownership checks.",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
     }
   ]
 }

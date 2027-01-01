@@ -18,6 +18,20 @@
       "best_code": {
         "kind": "none"
       }
+    },
+    {
+      "category": "register-schedule",
+      "tried": [
+        "Compared a refreshed size with direct size reads and a guarded loop over adjacent keys."
+      ],
+      "still_differs": "The running total and count use different registers, and the range calls remain unbound.",
+      "suspected_cause": "The array accessor may expose its size in a different type or update it at another point.",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
     }
   ]
 }
