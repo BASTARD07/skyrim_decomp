@@ -4,7 +4,7 @@
     python3 tools/giveup.py add 0x1004350 --category register-schedule --tried "..." --still-differs "..." \\
         --suspected-cause "..." --best-similarity 92.7 --model <id> --harness <name> [--best-from FILE...]
     python3 tools/giveup.py show 0x1004350        # every earlier give-up for the function, in words
-    python3 tools/giveup.py list [--category C]   # functions with give-ups, best similarity first
+    python3 tools/giveup.py list [--category C]   # best aligned matching byte percentage first
     python3 tools/giveup.py check [FILE...]       # validate the committed records (or the named ones)
 
 A drafter that stops on a function used to lose everything it learned. A record keeps the words and the
@@ -263,9 +263,29 @@ def all_records(root):
     return out
 
 
-def best(records):
-    sims = [r['best_similarity'] for r in records if r.get('best_similarity') is not None]
-    return max(sims) if sims else None
+def percent_basis(rec):
+    """Recognize percentages we can compare. A free-text similarity basis may even describe a 0-to-1 share."""
+    sim = rec.get('best_similarity')
+    basis = (rec.get('similarity_basis') or '').strip().casefold()
+    if sim is None or 'unverified' in basis:
+        return None
+    if basis == 'aligned shape similarity' and sim > 1:
+        return basis
+    if basis == 'compared code bytes of the last compare':
+        return basis
+    # Keep known compare labels. Free text needs matching byte counts to support a percentage.
+    if ALIGNED_BASIS.fullmatch(basis) or basis in (
+            'aligned matching bytes of the last compare',
+            'best aligned matching bytes over the task compares',
+            'aligned matching bytes of the shared draft, from a fresh compare',
+            'aligned matching bytes of the best compare',
+            'aligned matching bytes of compare --draft'):
+        return 'aligned matching bytes'
+    if re.search(r'\baligned[ _]matching[ _]bytes\b', basis):
+        for n, t in COUNT_PAIR.findall(basis):
+            if 0 < int(t) and int(n) <= int(t) and abs(100 * int(n) / int(t) - sim) <= SCORE_SLACK:
+                return 'aligned matching bytes'
+    return None
 
 
 def brief(root, rva):
@@ -273,9 +293,16 @@ def brief(root, rva):
     records = load(root, rva)
     if not records:
         return ''
-    sim = best(records)
     cats = ', '.join(dict.fromkeys(r['category'] for r in records))
-    return f'{len(records)} earlier give-up{"s" if len(records) != 1 else ""}: {cats}' + (f' (best {sim:g}%)' if sim is not None else '')
+    text = f'{len(records)} earlier give-up{"s" if len(records) != 1 else ""}: {cats}'
+    scored = [r for r in records if r.get('best_similarity') is not None]
+    if not scored:
+        return text
+    bases = {percent_basis(r) for r in scored}
+    if len(bases) == 1 and None not in bases and not any(r.get('best_distance') is not None for r in records):
+        sim = max(r['best_similarity'] for r in scored)
+        return f'{text} (best {sim:g}% {bases.pop()})'
+    return text + ' (see individual scores)'
 
 
 def lines_for(root, rvas, cli='python3 tools/giveup.py'):
@@ -287,10 +314,14 @@ def lines_for(root, rvas, cli='python3 tools/giveup.py'):
             continue
         out.append(f'Earlier give-ups for {norm_rva(rva)} (read these before drafting; they are words, not evidence):')
         for i, rec in enumerate(records, 1):
-            sim = f', best {rec["best_similarity"]:g}%' if rec.get('best_similarity') is not None else ''
+            scores = ''
+            if rec.get('best_similarity') is not None:
+                sim = rec['best_similarity']
+                value = f'best {sim:g}%' if percent_basis(rec) else f'reported {sim:g}'
+                scores = f', {value} (basis: {rec.get("similarity_basis") or "unspecified"})'
             if rec.get('best_distance') is not None:
-                sim = f', best alignment distance {rec["best_distance"]:g}'
-            out.append(f'  {i}. {rec["category"]}{sim}; {rec["model"]} via {rec["harness"]}')
+                scores += f', best alignment distance {rec["best_distance"]:g}'
+            out.append(f'  {i}. {rec["category"]}{scores}; {rec["model"]} via {rec["harness"]}')
             out.append('     tried: ' + '; '.join(rec['tried']))
             out.append('     still differs: ' + rec['still_differs'])
             out.append('     suspected cause: ' + rec['suspected_cause'])
@@ -665,11 +696,12 @@ def command_list(a):
     for rva, records in all_records(a.root).items():
         records = [r for r in records if not a.category or r['category'] == a.category]
         if records:
-            rows.append((best(records) if best(records) is not None else -1, rva, records))
+            aligned = (r['best_similarity'] for r in records if percent_basis(r) == 'aligned matching bytes')
+            rows.append((max(aligned, default=-1), rva, records))
     for sim, rva, records in sorted(rows, key=lambda r: (-r[0], r[1]))[:a.limit]:
         cats = ', '.join(dict.fromkeys(r['category'] for r in records))
         print(f'{rva}\t{len(records)}\t{"" if sim < 0 else f"{sim:g}"}\t{cats}')
-    print(f'{len(rows)} function(s) with give-ups')
+    print(f'{len(rows)} function(s) with give-ups (score: best aligned matching bytes, %)')
     return 0
 
 
@@ -731,7 +763,8 @@ def main(argv=None):
     s = sub.add_parser('show')
     s.add_argument('rva')
     s.set_defaults(func=command_show)
-    s = sub.add_parser('list')
+    s = sub.add_parser('list', description='RVA, record count, best aligned matching byte percentage, categories. '
+                       'The score is blank without a recognized aligned percentage. Unverified scores are excluded.')
     s.add_argument('--category', choices=CATEGORIES)
     s.add_argument('--limit', type=int, default=50)
     s.set_defaults(func=command_list)
