@@ -5,7 +5,7 @@
 // ShapeRecordOwner_e64fe0, AddShape, GetShapes, ShapeIndex_e64fe0, ShapeRecord_e64fe0, ShapePoint_e64fe0, ShapeEdge_e64fe0, GrowingArray_e64fe0: GUESS(low) STANDIN
 // Resize, PushBack, shapes, indices, isLocked, needsUpdate, index, unk00, unk04, unk08, unk0C, unk20, unk98, kind, first, second, x, y, z, edges, unk144, unk148, unk14C, unk150: GUESS(low)
 // oldSize: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the local of GArrayDataBase::ResizeNoConstruct, used in Resize
-// a_shape, a_size, a_value, a_index, a_other, added, list, info, memory: GUESS(low)
+// Set, a_unk00, a_x, a_y, a_z, a_shape, a_size, a_value, a_index, a_other, added, list, info, memory: GUESS(low)
 // GArrayDataBase, AutoHeapAllocator, GMemory, AllocInfo: from GArrayDataBase_e5f480.h, labelled there
 #pragma once
 
@@ -46,8 +46,20 @@ struct GrowingArray_e64fe0 : GArrayDataBase<T, AutoHeapAllocator>
     }
 };
 
+// One end of an edge. A copy goes through Set, which takes the four values.
 struct ShapePoint_e64fe0
 {
+    ShapePoint_e64fe0(const ShapePoint_e64fe0& a_other) { Set(a_other.unk00, a_other.x, a_other.y, a_other.z); }
+
+    // Sets all members.
+    void Set(std::uint32_t a_unk00, float a_x, float a_y, float a_z)
+    {
+        unk00 = a_unk00;
+        x = a_x;
+        y = a_y;
+        z = a_z;
+    }
+
     std::uint32_t unk00;  // 00
     float         x;      // 04
     float         y;      // 08
@@ -65,7 +77,7 @@ static_assert(sizeof(ShapeEdge_e64fe0) == 0x24, "ShapeEdge_e64fe0 size");
 // The record that is stored; its copy is made member by member.
 struct ShapeRecord_e64fe0
 {
-    ShapeRecord_e64fe0(const ShapeRecord_e64fe0& a_other);  // callee at 0xe63be0
+    ShapeRecord_e64fe0(const ShapeRecord_e64fe0& a_other);  // compared: 0xe63be0
 
     ShapeEdge_e64fe0 edges[9];  // 000
     std::uint32_t    unk144;    // 144

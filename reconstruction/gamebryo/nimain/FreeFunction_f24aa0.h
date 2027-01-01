@@ -1,6 +1,6 @@
 // Source exposure: mixed (names and code from momusdigital/f4_decomp@ac7151ed, a sibling decompilation; the pinned image listing; gamebryo/nimain/NiAVObject_f23b90.h, gamebryo/nimain/NiCollisionData_f23b90.h and unmapped/leaves/ReturnLeaff241c0.h, labelled there).
 // SPDX-License-Identifier: CC0-1.0
-// Code origin: both bodies adapted from momusdigital/f4_decomp@ac7151ed; the members of NiTriIntersect from the pinned image listing.
+// Code origin: the bodies of both searches adapted from momusdigital/f4_decomp@ac7151ed; the constructor and the members of NiTriIntersect from the pinned image listing.
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141be0000_1_o2.cpp:463
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141be0000_1_o2.cpp:609
 // NiCollisionData, CollisionPair, RunCallbacks, m_kWorldVelocity, m_ePropagationMode, m_usNumTriangles, time, point, normal0, normal1, shape0, shape1: from gamebryo/nimain/NiCollisionData_f23b90.h, labelled there
@@ -11,7 +11,8 @@
 // fTime, pkGeom1, pkGeom2, bCollision, bCalcNormals, kIntr, apkP, apkQ, usTriangle, pkP0, pkP1, pkP2, rkV0, rkV1, fTMax, pkNormal0, pkNormal1: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // TriTriTestIntersect_f24aa0, TriTriFindIntersect_f24be0, CollisionAnswer_f24aa0: GUESS(low)
 // corners0, velocity0, corners1, velocity1, relativeVelocity, timeLimit, contactTime, contactPoint, pkData: GUESS(low); names chosen here
-// unk40, unk58, unk64, unk68, unk98, unkE0, unk128, unk17C, unk1C4: GUESS(low); each is named by its offset
+// unk40, unk58, unk64, unk68, unk98, unkE0, unk128, unk140, unk17C, unk1C4, unk1DC, unk218, unk21C: GUESS(low); each is named by its offset
+// CopyPoint_f262f0, a_dest, a_source, dest, source: GUESS(low); names chosen here
 #pragma once
 
 #include <cstdint>
@@ -31,7 +32,7 @@ enum CollisionAnswer_f24aa0
 class NiTriIntersect
 {
 public:
-    NiTriIntersect(NiPoint3* apkP[3], const NiPoint3& rkV0, NiPoint3* apkQ[3], const NiPoint3& rkV1);  // callee at 0xf262f0, declared only
+    NiTriIntersect(NiPoint3* apkP[3], const NiPoint3& rkV0, NiPoint3* apkQ[3], const NiPoint3& rkV1);  // compared: 0xf262f0
     bool Test(float fTMax);  // callee at 0xf26950, declared only
     bool Find(float fTMax, float& fTime, NiPoint3& kIntr, bool bCalcNormals, NiPoint3* pkNormal0, NiPoint3* pkNormal1);  // callee at 0xf274e0, declared only
 
@@ -44,11 +45,15 @@ public:
     NiPoint3        unk58;             // 58
     float           unk64;             // 64
     NiPoint3        unk68[4];          // 68
-    float           unk98[18];         // 98
+    float           unk98[6][3];       // 98
     NiPoint3        unkE0[6];          // E0
-    float           unk128[21];        // 128
+    float           unk128[6];         // 128
+    float           unk140[5][3];      // 140
     NiPoint3        unk17C[6];         // 17C
-    float           unk1C4[34];        // 1C4
+    float           unk1C4[6];         // 1C4
+    float           unk1DC[5][3];      // 1DC
+    float           unk218;            // 218
+    float           unk21C[12];        // 21C
     float           timeLimit;         // 24C
     float           contactTime;       // 250
     NiPoint3        contactPoint;      // 254
@@ -69,3 +74,14 @@ int TriTriTestIntersect_f24aa0(float fTime, NiAVObject* pkGeom1, NiAVObject* pkG
 // Finds every pair of triangles that meets within fTime, fills kIntr for it and lets the callbacks of the two objects
 // decide whether the search goes on.
 int TriTriFindIntersect_f24be0(float fTime, NiAVObject* pkGeom1, NiAVObject* pkGeom2, bool bCalcNormals, CollisionPair& kIntr, bool& bCollision);
+
+// Copies a point one coordinate after the other and returns the copy.
+inline NiPoint3& CopyPoint_f262f0(NiPoint3& a_dest, const NiPoint3& a_source)
+{
+    float*       dest = &a_dest.x;
+    const float* source = &a_source.x;
+    for (int i = 0; i < 3; ++i) {
+        dest[i] = source[i];
+    }
+    return a_dest;
+}
