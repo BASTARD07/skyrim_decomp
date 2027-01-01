@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0xe7a410",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "Tried paired morph fills using the shared gradient class, two stream readers and signed fixed-point focal coordinates."
+      ],
+      "still_differs": "At 487/975 the two-byte stream reads are called out of line for gradient positions and resource lookup.",
+      "suspected_cause": "The shared unsigned and signed read helpers likely exceed this caller's inline budget with two matrices and two gradient allocations.",
+      "best_similarity": 49.95,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

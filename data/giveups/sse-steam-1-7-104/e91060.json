@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0xe91060",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "Tried a farthest-pair walk using shared vertex pages, two wrapped indices, four local references and three candidate distances."
+      ],
+      "still_differs": "At 218/689 the dispatch on the best move agreed, but the count stayed in a register rather than being reloaded after the two output stores.",
+      "suspected_cause": "The point lookup lifetimes and potential aliasing between the indices and output parameters may affect which registers survive the loop.",
+      "best_similarity": 31.64,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0xe6af40",
+  "records": [
+    {
+      "category": "control-flow",
+      "tried": [
+        "Tried a DDS header reader using shared image and heap classes, word or byte cursor arithmetic and conditional channel masks."
+      ],
+      "still_differs": "At 222/605 the constructor orders the reference count and palette differently. The header cursor folds into offsets instead of advancing.",
+      "suspected_cause": "The pixel fields and palette likely live in a separate image-data base initialized before the final virtual table is installed.",
+      "best_similarity": 36.69,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

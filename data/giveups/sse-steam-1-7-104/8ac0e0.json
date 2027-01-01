@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x8ac0e0",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "Tried both reset and null assignment, a narrow state accessor and a direct failure call with the original receiver."
+      ],
+      "still_differs": "Smart pointer reset remains out of line in the best draft. The actor lock and timer checks also use different registers.",
+      "suspected_cause": "Different inlining of the repeated action releases may change registers across polling and handle resolution.",
+      "best_similarity": 59.38,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}
