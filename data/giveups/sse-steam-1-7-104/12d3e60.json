@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x12d3e60",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "Used the shared callback and operation proxy with a shared response argument. Compared a named proxy, an early return and a progress update method."
+      ],
+      "still_differs": "The cancellation path expands the shared pointer cleanup instead of calling its destructor. The request type descriptor remains unbound.",
+      "suspected_cause": "The request subtype is still a partial view and the original may have a separate cancellation scope.",
+      "best_similarity": 85.57,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

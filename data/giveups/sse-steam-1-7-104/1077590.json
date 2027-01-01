@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x1077590",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "Tried quaternion products by value and by reference, separate scalar and vector results, and two widths for bone indices."
+      ],
+      "still_differs": "The hinge path computes its dot product early, keeps two more vectors across calls, and changes the frame size.",
+      "suspected_cause": "The order of the cross and dot product helpers and the return type of the bone lookup may affect register lifetimes.",
+      "best_similarity": 35.45,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

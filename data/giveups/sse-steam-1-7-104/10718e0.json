@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x10718e0",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "Tried a shared quaternion, normalizing the components before setting them, and staging rotation and translation separately."
+      ],
+      "still_differs": "The full transform gave the expected frame size. Three saves are one slot off and translation shuffles use different temporaries.",
+      "suspected_cause": "The representation of the translation vector and the lifetime of the rotation result may affect register saves.",
+      "best_similarity": 78.41,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

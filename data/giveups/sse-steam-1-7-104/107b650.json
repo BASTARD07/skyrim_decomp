@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x107b650",
+  "records": [
+    {
+      "category": "control-flow",
+      "tried": [
+        "Tried a typed body lookup, a separate RTTI test, and reporting through a helper with shared mapping and stream types."
+      ],
+      "still_differs": "The report helper reproduced both conditional moves and the result flag. Two extra stack saves and loop alignment remain.",
+      "suspected_cause": "The size and lifetime of the error stream and its backing buffer may change which home slots can be used.",
+      "best_similarity": 72.58,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}
