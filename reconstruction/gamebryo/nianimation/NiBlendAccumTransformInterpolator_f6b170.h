@@ -1,7 +1,9 @@
-// Source exposure: mixed (FO4 sibling names; community declarations; the merged NiBlendAccumTransformInterpolator_f6b230.h; the pinned image listing).
+// Source exposure: mixed (CrashLogger layout and sibling declaration through the quaternion header; FO4 sibling names; community declarations; the merged NiBlendAccumTransformInterpolator_f6b230.h; the pinned image listing).
 // Code origin: original reconstruction from the pinned image listing; layout and names as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// NiObject, NiPoint3, NiMatrix3: from gamebryo/nimain/NiAVObject_fd90b0.h, labelled there
+// NiObject: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through gamebryo/nimain/NiAVObject_fd90b0.h
+// NiPoint3: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through gamebryo/nimain/NiPoint3_7fe600.h
+// NiMatrix3: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through gamebryo/nimain/NiMatrix3_ede280.h
 // NiInterpolator, NiInterpolator::lastTime: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // NiInterpolator::unk14, NiInterpolator::Slot25 to NiInterpolator::Slot38: GUESS(low)
 // NiBlendAccumTransformInterpolator, NiBlendInterpolator: EXE_RTTI
@@ -11,21 +13,16 @@
 // InterpArrayItem: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0); as in the merged NiBlendInterpolator_f5cba0.h
 // translate, rotate, scale, kInvalid, unk24, unk44, Functionf6b170, a_out: GUESS(low)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141c20000_7_f2.cpp:87 resembles NiQuatTransform::IsTransformInvalid (not opened while drafting; nothing was adapted from it; CC0-1.0)
+// NiQuaternion: CRASHLOGGER_PDB(59818@2026.10.24); through gamebryo/nimain/NiQuaternion_ef8d30.h
 #pragma once
+
+#include "../nimain/NiQuaternion_ef8d30.h"
 
 #include <cfloat>
 #include <cstddef>
 #include <cstdint>
 
 #include "gamebryo/nimain/NiAVObject_fd90b0.h"
-
-struct NiQuaternion
-{
-    float w;  // 00
-    float x;  // 04
-    float y;  // 08
-    float z;  // 0C
-};
 
 // A position, a rotation and a scale. One number of each part says whether the part is set.
 class NiQuatTransform

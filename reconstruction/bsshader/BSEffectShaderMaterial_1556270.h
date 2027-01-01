@@ -13,6 +13,8 @@
 // NiPointer, BSFixedString: from unmapped/support/NiPointer.h and bscore/BSFixedString.h, labelled there
 #pragma once
 
+#include "../gamebryo/nimain/NiColorA.h"
+
 #include <cstddef>
 #include <cstdint>
 #include <intrin.h>
@@ -52,14 +54,6 @@ static_assert(sizeof(NiRefObject) == 0x10, "NiRefObject size");
 
 class NiSourceTexture : public NiRefObject
 {
-};
-
-struct NiColorA
-{
-    float red;    // 00
-    float green;  // 04
-    float blue;   // 08
-    float alpha;  // 0C
 };
 
 // How the effect fades with the viewing angle.

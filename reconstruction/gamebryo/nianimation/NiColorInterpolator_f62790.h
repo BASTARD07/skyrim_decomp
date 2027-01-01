@@ -4,22 +4,17 @@
 // NiColorInterpolator: EXE_RTTI STANDIN; slot 0x26 of the class's vftable holds the function
 // NiColorInterpolator::Update2, NiColorInterpolator::lastTime, NiColorInterpolator::colorValue, NiColorInterpolator::colorData, NiColorInterpolator::lastIndex, a_time, a_value, NiObjectNET: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); NG declares lastTime in the base NiInterpolator
 // NiColorA, NiColorA::red, NiColorA::green, NiColorA::blue, NiColorA::alpha, operator==, NiColorData, NiColorData::numKeys, NiColorData::keys, NiColorData::keySize: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// NiColorData::keyType: GUESS(low); named as in the merged NiColorInterpolator_f62a10.h
+// NiColorData::keyType: GUESS(low); the interpolation type called type in NiColorInterpolator_f62a10.h
 // NiColorInterpolator::unk00, NiColorInterpolator::unk14, NiColorData::unk00, NiColorData::unk14, g_invalidColorA, InterpolateColorKeyf6f150, a_keys, a_keyType, a_numKeys, a_lastIndex, a_keySize, a_left, a_right, keyCount, keyKind, keyStride, keyArray: GUESS(low)
 #pragma once
+
+#include "../nimain/NiColorA.h"
 
 #include <cstddef>
 #include <cstdint>
 
 class NiObjectNET;
 
-struct NiColorA
-{
-    float red;    // 00
-    float green;  // 04
-    float blue;   // 08
-    float alpha;  // 0C
-};
 static_assert(sizeof(NiColorA) == 0x10, "NiColorA size");
 
 // True when every component is equal.

@@ -3,22 +3,17 @@
 // SPDX-License-Identifier: CC0-1.0
 // BSPSysSimpleColorModifier, NiPSysModifier: EXE_RTTI
 // NiPSysModifier::CopyMembers, name, order, target, active: CRASHLOGGER_PDB(59818@2026.10.24)
-// BSPSysSimpleColorModifier::CopyMembers, NiColorA, red, green, blue, alpha, colors, fadeInPercent, fadeOutPercent, color1EndPercent, color2StartPercent, color2EndPercent, color3StartPercent, usesStripData, refCount, pad1C, pad29, pad2C: GUESS(low)
+// BSPSysSimpleColorModifier::CopyMembers, colors, fadeInPercent, fadeOutPercent, color1EndPercent, color2StartPercent, color2EndPercent, color3StartPercent, usesStripData, refCount, pad1C, pad29, pad2C: GUESS(low)
+// NiColorA, red, green, blue, alpha: CRASHLOGGER_PDB(59818@2026.10.24); through gamebryo/nimain/NiColorA.h
 #pragma once
+
+#include "../nimain/NiColorA.h"
 
 #include <cstddef>
 #include <cstdint>
 
 class NiCloningProcess;
 class NiParticleSystem;
-
-struct NiColorA
-{
-    float red;    // 0
-    float green;  // 4
-    float blue;   // 8
-    float alpha;  // C
-};
 
 class NiPSysModifier
 {

@@ -8,7 +8,7 @@
 #pragma once
 
 #include <cstdint>
-#include "NiPoint3_fe54f0.h"
+#include "NiBound.h"
 #include "NiMatrix3_ede280.h"
 
 struct NiTransform
@@ -18,13 +18,6 @@ struct NiTransform
     float scale;
 };
 static_assert(sizeof(NiTransform) == 0x34, "NiTransform size");
-
-struct NiBound
-{
-    NiPoint3 center;
-    float radius;
-};
-static_assert(sizeof(NiBound) == 0x10, "NiBound size");
 
 struct NiUpdateData
 {

@@ -12,7 +12,7 @@
 
 #include <cstddef>
 #include <cstdint>
-#include "NiPoint3_fe54f0.h"
+#include "NiBound.h"
 #include "NiObject.h"
 #include "NiPointer_194880.h"
 #include "NiTArray_150ed00.h"
@@ -33,14 +33,6 @@ struct NiTransform
     float scale;
 };
 static_assert(sizeof(NiTransform) == 0x34, "transform size");
-
-struct NiBound
-{
-    // 00
-    NiPoint3 center;
-    // 0C
-    float radius;
-};
 
 class NiAVObject;
 

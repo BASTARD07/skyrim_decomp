@@ -3,19 +3,15 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // BSLight, BSLight::luminance, BSLight::pointLight, BSLight::light, NiLight, NiAVObject, NiColor: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views
 // NiPoint3: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through gamebryo/nimain/NiPoint3_2dfa60.h
-// UpdateLuminance, GetLargest, Limit, a_color, a_maximum, a_minimum, a_object, a_value, ambient, blue, diffuse, distance, fraction, green, largest, position, radius, raised, red, unk00, unk14, unk45, unkAC: GUESS(low)
+// UpdateLuminance, GetLargest, Limit, a_color, a_maximum, a_minimum, a_object, a_value, ambient, diffuse, distance, fraction, largest, position, radius, raised, unk00, unk14, unk45, unkAC: GUESS(low)
+// red, green, blue: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through gamebryo/nimain/NiColor.h
 #pragma once
+
+#include "../gamebryo/nimain/NiColor.h"
 
 #include <cstddef>
 #include <cstdint>
 #include "../gamebryo/nimain/NiPoint3_2dfa60.h"
-
-struct NiColor
-{
-    float red;    // 00
-    float green;  // 04
-    float blue;   // 08
-};
 
 class NiAVObject
 {

@@ -1,4 +1,4 @@
-// Source exposure: mixed (sibling sources; community declarations through the included header; CrashLogger PDB names; the pinned image listing and its run-time type information).
+// Source exposure: mixed (CrashLogger layout and sibling declaration through the quaternion header; sibling sources; community declarations through the included header; CrashLogger PDB names; the pinned image listing and its run-time type information).
 // Code origin: adapted from the cited sibling body and corrected to the pinned image listing; names as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141c20000_7_f2.cpp:210
@@ -12,8 +12,13 @@
 // translate, rotate, scale: GUESS(low); as in the merged NiQuatTransform_f60100.h
 // g_identityRotation20ced98, Invalidate, kInvalid, g_noIndex1a52960, unk24, unk44: GUESS(low)
 // Adapted bodies: AddInterpInfo, IsTranslateValid, IsRotateValid, IsScaleValid and IsTransformInvalid from the cited sibling
-// NiObject, NiPoint3, NiMatrix3: from gamebryo/nimain/NiAVObject_fd90b0.h, labelled there
+// NiObject: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through gamebryo/nimain/NiAVObject_fd90b0.h
+// NiPoint3: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through gamebryo/nimain/NiPoint3_7fe600.h
+// NiMatrix3: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through gamebryo/nimain/NiMatrix3_ede280.h
+// NiQuaternion: CRASHLOGGER_PDB(59818@2026.10.24); through gamebryo/nimain/NiQuaternion_ef8d30.h
 #pragma once
+
+#include "../nimain/NiQuaternion_ef8d30.h"
 
 #include <cfloat>
 #include <cstddef>
@@ -23,14 +28,6 @@
 
 extern const NiMatrix3    g_identityRotation20ced98;  // rva: 0x20ced98
 extern const std::uint8_t g_noIndex1a52960;           // rva: 0x1a52960; the index that stands for no entry
-
-struct NiQuaternion
-{
-    float w;  // 00
-    float x;  // 04
-    float y;  // 08
-    float z;  // 0C
-};
 
 // A position, a rotation and a scale. One number of each part says whether the part is set.
 class NiQuatTransform

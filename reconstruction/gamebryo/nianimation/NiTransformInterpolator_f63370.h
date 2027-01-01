@@ -1,4 +1,4 @@
-// Source exposure: mixed (community declarations; sibling sources and community headers through the included NiPointer.h; the pinned image listing; the public Fallout 3 sibling decompilation).
+// Source exposure: mixed (CrashLogger layout and sibling declaration through the quaternion header; community declarations; sibling sources and community headers through the included unmapped/support/NiPointer.h; the pinned image listing; the public Fallout 3 sibling decompilation).
 // Code origin: original reconstruction from the pinned image listing; names as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_141c1b240.cpp:29 resembles NiRefObject::IncRefCount (found by the origin check after drafting; not opened for this note, and the unit records no body adapted from it; CC0-1.0)
@@ -10,7 +10,10 @@
 // NiRefObject, DeleteThis, IncRefCount, DecRefCount, _refCount, lastTime: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) STANDIN
 // NiTransformInterpolator::CopyMembers, NiKeyBasedInterpolator::CopyMembers: GUESS(low); named by what they do
 // NiQuatTransform, translate, rotate, scale, transformValue, data, lastTranslateIndex, lastRotateIndex, lastScaleIndex, unk14, remaining, a_copy, a_cloning: GUESS(low)
+// NiQuaternion: CRASHLOGGER_PDB(59818@2026.10.24); through gamebryo/nimain/NiQuaternion_ef8d30.h
 #pragma once
+
+#include "../nimain/NiQuaternion_ef8d30.h"
 
 #include <cstddef>
 #include <cstdint>
@@ -49,14 +52,6 @@ static_assert(sizeof(NiRefObject) == 0x10, "NiRefObject size");
 // The keys the interpolator reads; copies share them.
 class NiTransformData : public NiRefObject
 {
-};
-
-struct NiQuaternion
-{
-    float w;  // 0
-    float x;  // 4
-    float y;  // 8
-    float z;  // C
 };
 
 struct NiQuatTransform

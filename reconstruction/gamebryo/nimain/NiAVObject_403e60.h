@@ -1,39 +1,15 @@
-// Source exposure: mixed (community headers; the pinned image listing).
-// Code origin: twin of the matched 0x1061340 (reconstruction/gamebryo/nimain/NiAVObject_1061340.cpp): source copied with names replaced; only the names differ from the exemplar.
+// Source exposure: mixed (community headers and sibling sources through the shared array and pointer; the pinned image listing).
+// Code origin: scene graph walk from NiAVObject_1061340.cpp with a distinct visitor and result type.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // NiObject, NiAVObject, NiNode: EXE_RTTI
 // NiPointer: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through gamebryo/nimain/NiPointer.h
-// NiTArray: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// NiTArray: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through gamebryo/nimain/NiTArray_150ed00.h
 // AsNode, children, _data, _capacity, _freeIdx: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// WalkResult403e60, kContinue, kStop, NiAVObject::Visit403e60, SceneVisitor403e60, SceneVisitor403e60::operator(), kSkipChildren, arrayVtable, Slot01, Slot02, unk00, unk0C, unk14, unk28, unk38, unk104, flags108, refCount08, unkF4: GUESS(low)
+// WalkResult403e60, kContinue, kStop, NiAVObject::Visit403e60, SceneVisitor403e60, SceneVisitor403e60::operator(), kSkipChildren, unk00: GUESS(low)
 // NiPoint3::x, NiPoint3::y, NiPoint3::z, NiTransform::rotate, NiObjectNET::name, NiObjectNET::controllers, NiObjectNET::extra, NiAVObject::parent, NiAVObject::collisionObject, NiAVObject::local, NiAVObject::world, NiAVObject::previousWorld, NiAVObject::worldBound, NiAVObject::userData, NiAVObject::fadeAmount, NiTransform, NiTransform::translate, NiTransform::scale, NiBound, NiBound::center, NiBound::radius: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 #pragma once
 
-#include <cstddef>
-#include <cstdint>
-#include "NiPoint3_fe54f0.h"
-#include "NiObject_201d80.h"
-#include "NiPointer.h"
-
-struct NiBound
-{
-    // 00
-    NiPoint3 center;
-    // 0C
-    float radius;
-};
-
-// An engine array; its used length is kept in _freeIdx.
-template <class T>
-class NiTArray
-{
-public:
-    void*         arrayVtable;
-    T*            _data;
-    std::uint16_t _capacity;
-    std::uint16_t _freeIdx;
-    std::uint8_t  unk14[0x4];
-};
+#include "NiAVObject_1068b20.h"
 
 enum class WalkResult403e60 : std::uint32_t
 {
@@ -42,8 +18,6 @@ enum class WalkResult403e60 : std::uint32_t
     kSkipChildren = 2
 };
 
-class NiAVObject;
-
 // Per-object callback of a scene graph walk.
 struct SceneVisitor403e60
 {
@@ -51,52 +25,3 @@ struct SceneVisitor403e60
 
     void* unk00;
 };
-
-class NiAVObject : public NiObject
-{
-public:
-    // Walks a scene graph depth first, letting the visitor stop the walk or skip the children of an object.
-    static WalkResult403e60 Visit403e60(NiAVObject* object, SceneVisitor403e60& visitor);
-
-    // 10
-    void* name;
-    // 18
-    void* controllers;
-    // 20
-    void* extra;
-    // 28
-    std::uint8_t unk28[0x8];
-    // 30
-    NiNode* parent;
-    // 38
-    std::uint8_t unk38[0x8];
-    // 40
-    void* collisionObject;
-    // 48
-    NiTransform local;
-    // 7C
-    NiTransform world;
-    // B0
-    NiTransform previousWorld;
-    // E4
-    NiBound worldBound;
-    // F4
-    float unkF4;
-    // F8
-    void* userData;
-    // 100
-    float fadeAmount;
-    // 104
-    std::uint32_t unk104;
-    // 108
-    std::uint64_t flags108;
-};
-static_assert(0x110 == sizeof(NiAVObject), "scene object part ends at 0x110");
-
-class NiNode : public NiAVObject
-{
-public:
-    // 110
-    NiTArray<NiPointer<NiAVObject>> children;
-};
-static_assert(0x122 == offsetof(NiNode, children) + offsetof(NiTArray<NiPointer<NiAVObject>>, _freeIdx), "child count sits at 0x122");

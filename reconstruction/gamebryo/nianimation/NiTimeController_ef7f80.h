@@ -1,21 +1,23 @@
 // Source exposure: mixed (pinned image, sibling spelling and cited declarations; sibling symbol-file names).
-// Code origin: Stand-in declarations and intrusive reference helpers adapted for the pinned image.
+// Code origin: declarations for the pinned image with the adapted assignment from gamebryo/nimain/NiPointer.h.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // NiTimeController, NiTimeController::LinkObject, next, target, _ptr: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // NiObjectNET, NiStream: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // NiStream::ReadLinkID: SYMBOLS(tesv-2013-map)
 // unk10: GUESS(low)
-// NiRefObject::IncRefCount, NiRefObject::DecRefCount: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through gamebryo/nimain/NiRefObject.h
 // NiObject: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT) EXE_RTTI; through gamebryo/nimain/NiObject.h
-// Adapted bodies: NiPointer::operator= follows momusdigital/fnv_decomp@91e1b6e8 src/gamebryo2.2/corelibs/niconsolerenderer/nid3dshaderconstantmap.cpp
+// Adapted bodies: none in this file. NiPointer::operator= is defined and credited in gamebryo/nimain/NiPointer.h.
 // Sibling source: momusdigital/fnv_decomp@91e1b6e8 src/gamebryo2.2/corelibs/niconsolerenderer/nid3dshaderconstantmap.cpp:248
+// NiPointer: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through gamebryo/nimain/NiPointer.h
+// NiPointer::operator=: SIBLING(momusdigital/fnv_decomp@91e1b6e8, no-licence); for the draft of this unit. The assignment compiled here is credited in gamebryo/nimain/NiPointer.h
+// NiRefObject::IncRefCount, NiRefObject::DecRefCount: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); through gamebryo/nimain/NiRefObject.h
+// NiPointer::operator=: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0); through gamebryo/nimain/NiPointer.h
+// NiPointer::operator=: SIBLING(momusdigital/f3_decomp@f5bac1b5, CC0-1.0); through gamebryo/nimain/NiPointer.h
 #pragma once
 
 #include <cstdint>
-#include <intrin.h>
 #include "../nimain/NiObject.h"
-
-class NiStream;
+#include "../nimain/NiPointer.h"
 
 class NiStream
 {
@@ -25,29 +27,6 @@ public:
 
 class NiObjectNET : public NiObject
 {
-};
-
-// NiPointer: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-template <class T>
-class NiPointer
-{
-public:
-    NiPointer& operator=(T* object)
-    {
-        T* old = _ptr;
-        if (old != object)
-        {
-            if (object)
-                object->IncRefCount();
-            _ptr = object;
-            if (old)
-                old->DecRefCount();
-        }
-        return *this;
-    }
-
-private:
-    T* _ptr;
 };
 
 class NiTimeController : public NiObject

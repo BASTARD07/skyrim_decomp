@@ -9,6 +9,8 @@
 // BSEffectShaderMaterial::Function1556200, MemoryManager, g_memoryManager369a810, g_memoryManagerState369ac98, InitMemoryManager1556200, BSEffectShaderMaterial::unk82, BSEffectShaderMaterial::unk84: GUESS(low)
 #pragma once
 
+#include "../gamebryo/nimain/NiColorA.h"
+
 #include <cstddef>
 #include <cstdint>
 #include "../bscore/BSIntrusiveRefCounted.h"
@@ -19,7 +21,7 @@ public:
     void* Allocate(std::size_t size, std::uint32_t alignment, std::uint32_t flags);
 };
 
-// The engine memory manager and its once-init state; each unit declares only the members it uses.
+// The engine memory manager and its initialization state.
 extern MemoryManager g_memoryManager369a810;
 extern std::uint32_t  g_memoryManagerState369ac98;
 
@@ -29,14 +31,6 @@ struct NiPoint2
 {
     float x;
     float y;
-};
-
-struct NiColorA
-{
-    float red;
-    float green;
-    float blue;
-    float alpha;
 };
 
 class NiSourceTexture;
