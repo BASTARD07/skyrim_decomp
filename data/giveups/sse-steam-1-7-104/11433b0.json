@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x11433b0",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "Tried a mesh copy using pooled lists, two pointer maps, an unsigned edge offset and a separate boundary test on two toolsets."
+      ],
+      "still_differs": "With an unsigned edge offset the best alignment reached 563 of 1063 bytes. The local static initialization and the edge iteration differed.",
+      "suspected_cause": "The edge wrapper may compute links from a face and an edge number on demand. Keeping an unpacked neighbor changed several pointer lifetimes.",
+      "best_similarity": 52.96,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

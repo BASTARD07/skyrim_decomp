@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x1131c00",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "Adapted quantized leaf insertion with separate corner vectors, reversed addition order and direct or copied box fields."
+      ],
+      "still_differs": "The best shape aligned 663 of 1201 bytes. It loaded coordinates as words and used different registers for the node manager and new parent.",
+      "suspected_cause": "The compiler may need to propagate a packed copy of the bounds through the midpoint calculation and ancestor comparisons.",
+      "best_similarity": 55.2,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

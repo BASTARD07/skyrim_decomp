@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x11259e0",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "Split broad-phase and tree sweeps, used shared box-caster types and copied the query settings field by field."
+      ],
+      "still_differs": "The collector initialization, sweep temporaries and motion length calculation differ.",
+      "suspected_cause": "The original collector likely constructed multiple interfaces and initialized the hit buffer before processing commands.",
+      "best_similarity": 28.95,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

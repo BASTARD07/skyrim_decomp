@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x11493a0",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "Tried a stack of cubic cells with inline corner selection, explicit subdivision depth, a default hull config and two stack pop forms."
+      ],
+      "still_differs": "The best alignment was 610 of 1380 bytes. The local hull and configuration were placed differently and the depth extraction used a wider load.",
+      "suspected_cause": "An owning hull wrapper or the box copy constructor may change temporary reuse in the subdivision loop.",
+      "best_similarity": 44.2,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

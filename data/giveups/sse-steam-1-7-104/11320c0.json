@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x11320c0",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "Tried insertion with a loop or explicit axis merges, scalar coordinate conversion, vector construction and both midpoint evaluation orders."
+      ],
+      "still_differs": "The best result aligned 723 of 1169 bytes. Initial corner coordinates were read from stack slots instead of extracted from two packed values.",
+      "suspected_cause": "The leaf volume copy or corner accessors may determine whether the words are extracted with shifts.",
+      "best_similarity": 61.85,
+      "similarity_basis": "best aligned matching bytes over the task compares",
+      "model": "gpt-6",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}
