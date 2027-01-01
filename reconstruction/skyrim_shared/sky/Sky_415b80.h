@@ -1,22 +1,18 @@
 // Source exposure: mixed (community headers; the public Fallout 4 sibling decompilation; run-time type information; CrashLogger PDB names; merged headers; the pinned image listing).
 // Code origin: declarations as labelled below; the inline bodies are written from the pinned image listing
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_14064da60.cpp:421 (names of the update steps of Sky)
 // Sky, Moon, TESWeather: EXE_RTTI STANDIN; partial views, the merged views lack members or functions that are used here
 // SkyObject, Stars, BSVolumetricLightingRenderData, BGSVolumetricLighting: EXE_RTTI STANDIN; the merged headers with the last two classes bring another TESForm
 // CustomColor, Density, PhaseFunction, SamplingRepartition, contribution, size, windSpeed, fallingSpeed, scattering, rangeFactor, intensity, customColor, red, green, blue, density, phaseFunction, samplingRepartition: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // BSVolumetricLightingRenderData::BSVolumetricLightingRenderData: GUESS(low); the merged bsshader/FreeFunction_15308a0.h has it as a free function, bsshader/VolumetricLightingRenderData_ffb30.h as a constructor
 // Clear, AddWeighted, a_other, a_weight, Function14ebf80: GUESS(low); the last is a member of Obj14ebf80 in the merged unmapped/support/Obj14ebf80.h
-// Data, windDirection, windDirectionRange, volumetricLighting: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the two directions are read as unsigned here
+// Data, windDirection, windDirectionRange, volumetricLighting: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // NiColor, operator==, a_rhs, BSStringT, EMPTY, c_str, _data, _size, _capacity, ObjectRefHandle, BSSimpleList: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // GetRoot, Init, Update, a_root, a_sky, root, stars, alpha: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // moonNode, shadowNode, moonMesh, shadowMesh, stateTextures, angleFadeStart, angleFadeEnd, angleShadowEarlyFade, speed, zOffset, updateMoonTexture, UpdateStatus, kNotRequired, kWhenCulled, kInitialize: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // GetMoonVisibility, GetMoonShadowVisibility: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0)
-// GetSingleton, Mode, kNone, kInterior, kSkyDomeOnly, kFull, kUpdateWind, moonsRoot, auroraRoot, auroraDBHandle, extLightingOverride, currentRoom, previousRoom, lightingTransition, lightingTransitionTimer, currentClimate, currentWeather, lastWeather, defaultWeather, overrideWeather, region, atmosphere, sun, clouds, masser, secunda, precip, skyColor, unk174, windAngle, currentGameHour, lastWeatherUpdate, currentWeatherPct, mode, skySoundList, flash, flashTime, lastMoonPhaseUpdate, flags: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the listing puts flashTime at 1CC and lastMoonPhaseUpdate at 1D0
-// UpdateWeather: CRASHLOGGER_PDB(59818@2026.10.24)
-// HandleClimateChange, UpdateSound, UpdateAurora: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
-// Function412df0, Function413a30, Function4182d0, Function40d370, kSkyColor12: GUESS(low); as in the merged units; CrashLogger calls 0x40d370 Moon_UpdatePhase and 0x414780 UpdateClouds
-// Function415b80, a_startTime, a_endTime, a_blendTimes, a_startShare, a_delta, Flag, kUpdateAll, kResetLighting, kUpdateMoonPhase, kKeepLightingTransition, kMoonColor, kPhaseCount, angle, lastUpdateHour, lighting, endShare, defaults, blended, GetVolumetricLighting, a_weather, a_time, unkNN: GUESS(low)
+// Mode, kNone, kInterior, kSkyDomeOnly, kFull, moonsRoot, auroraRoot, auroraDBHandle, extLightingOverride, currentRoom, previousRoom, lightingTransition, lightingTransitionTimer, currentClimate, currentWeather, lastWeather, defaultWeather, overrideWeather, region, atmosphere, sun, clouds, masser, secunda, precip, skyColor, unk174, windAngle, currentGameHour, lastWeatherUpdate, currentWeatherPct, mode, skySoundList, flash, flashTime, lastMoonPhaseUpdate, flags: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the listing puts flashTime at 1CC and lastMoonPhaseUpdate at 1D0
+// Function415b80, a_startTime, a_endTime, a_blendTimes, a_startShare, a_delta, Flag, kKeepLightingTransition, kMoonColor, kPhaseCount, angle, lastUpdateHour, lighting, endShare, defaults, blended, GetVolumetricLighting, a_weather, a_time, unkNN: GUESS(low)
 // TESForm, NiPointer, BSPointerHandle: from the included headers, labelled there
 #pragma once
 
@@ -223,38 +219,21 @@ public:
         kFull = 3
     };
 
-    // The bits of flags that are used here.
+    // The bit of flags that is used by name.
     enum Flag : std::uint32_t
     {
-        kUpdateAll = 3,
-        kResetLighting = 1 << 1,
-        kUpdateMoonPhase = 1 << 5,
-        kKeepLightingTransition = 1 << 8,
-        kUpdateWind = 1 << 20
+        kKeepLightingTransition = 1 << 8
     };
 
-    // The places of colours in skyColor that are used by name.
-    static constexpr std::size_t kSkyColor12 = 12;
+    // The place of the colour of the moon in skyColor.
     static constexpr std::size_t kMoonColor = 16;
 
     virtual ~Sky();  // 00
 
-    static Sky* GetSingleton();  // callee at 0x1c7d00
-
     void Update(float a_delta);  // callee at 0x411ec0
-
-    void HandleClimateChange();  // callee at 0x414fe0
-    void UpdateWeather();        // callee at 0x412810
-    void Function412df0();       // callee at 0x412df0; the colours
-    void Function413a30();       // callee at 0x413a30; the fog
-    void UpdateSound();          // callee at 0x414180
-    void UpdateAurora();         // callee at 0x414780
-    void Function4182d0();       // callee at 0x4182d0; the effects
-    bool Function40d370();       // callee at 0x40d370; tells whether the moons have a new phase
 
     // Blends the volumetric lighting of both weathers between two times of day.
     void Function415b80(std::uint32_t a_startTime, std::uint32_t a_endTime, bool a_blendTimes, float a_startShare);  // compared: 0x415b80
-
 
     NiPointer<NiNode>         root;                     // 008
     NiPointer<NiNode>         moonsRoot;                // 010

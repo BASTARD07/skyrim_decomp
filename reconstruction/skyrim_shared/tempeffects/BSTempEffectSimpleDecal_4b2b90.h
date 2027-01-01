@@ -13,7 +13,7 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed include/NiPoint3.h:59 resembles NiPoint3::Length (found by the origin check; not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Resemblance: the origin check reports NiPoint3::Dot and NiPoint3::Length as similar to CharmedBaryon/CommonLibSSE-NG@b93280e src/RE/N/NiPoint3.cpp:111 and :129 (MIT); the file was not opened while drafting
 // BSTempEffectSimpleDecal: EXE_RTTI
-// direction2, avShape: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// direction2, avShape: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); avShape is declared as the base type here, because the code asks it for the shape it may be
 // BSTempEffectSimpleDecal::AddDecalGeometry, DecalPointRecord, iDecalVertexCount, iDecalTriangleCount, pTempVertexArray, pTempNormalArray, pTempTexcoordArray, pTempColorArray, pTempIndexArray, pOldToNewIndexArray, pNewIndexMap, fVertexColor, position, index: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0)
 // NiPoint3, NiPoint3::Dot, NiPoint3::Length, NiPoint3::operator=, x, y, z, BSTriShape, triangleCount, NiColor, NiColorA, red, green, blue, alpha: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views
 // g_decalAngleCos20b2f14: GUESS(low); as in the merged BSTempEffectSimpleDecal_4b2960.h
@@ -145,7 +145,7 @@ public:
     std::int16_t*                                             pOldToNewIndexArray;  // 150
     BSTArray<DecalPointRecord*, BSTArrayHeapAllocator>        pNewIndexMap;         // 158
     std::uint64_t                                             unk170;               // 170
-    BSTriShape*                                               avShape;              // 178
+    NiAVObject*                                               avShape;              // 178
     std::uint8_t                                              unk180[0x48];         // 180
     NiColor                                                   fVertexColor;         // 1C8
 };

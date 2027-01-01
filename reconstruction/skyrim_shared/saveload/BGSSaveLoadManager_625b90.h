@@ -1,4 +1,4 @@
-// Source exposure: mixed (community declarations; CrashLogger PDB names; run-time type information; the public Fallout 4 sibling, named by the origin check only; merged units of this project; the pinned image listing).
+// Source exposure: mixed (community declarations; CrashLogger PDB names; run-time type information; the public Fallout 4 sibling, for the name IsEmpty and by the origin check; merged units of this project; the pinned image listing).
 // Code origin: written from the pinned image listing; the message queue, its lock and the load functions follow the merged units named below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Adapted bodies: BSTCommonMessageQueue::TryLock and Unlock after the merged bsscript/BSTCommonLLMessageQueue_9ec440.h (this project, MIT); SaveFileReader6149f0::GetText and BGSSaveLoadManager::GetText after the merged BGSSaveLoadManager_624ec0.h and BGSSaveLoadManager_624de0.h; IsEmpty after the merged skyrim/interface/FreeFunction_90e190.h (this project)
