@@ -5,7 +5,7 @@
 // GArrayDataBase::Reserve, GArrayDataBase::data, GArrayDataBase::size, GArrayDataBase::policy: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the NG names, used here for the same method and members of Arrayd301c0
 // GArrayDefaultPolicy: declared in Arrayd36d40.h
 // GFxPlaceObjectUnpackedData, GFxPlaceObjectUnpackedData::Filter: declared in GFxPlaceObjectUnpackedData_dde680.h; the element, as the function at 0xe01360 fills the same settings and the function at 0xd53f60 adds what it filled to such an array
-// Append, Resize, a_heapAddr, a_newCapacity, a_newSize, a_values, a_count, a_dest, a_first, a_src, oldSize: GUESS(low)
+// Append, Resize, a_heapAddr, a_newCapacity, a_newSize, a_values, a_count, a_dest, a_first, a_src, oldSize, dest: GUESS(low)
 #pragma once
 
 #include "Arrayd36d40.h"
@@ -33,13 +33,14 @@ void DestroyBackwardd301c0(T* a_first, UPInt a_count)
 template <class T>
 void CopyElementsd301c0(T* a_dest, UPInt a_count, const T* a_values)
 {
-    for (UPInt i = 0; i < a_count; ++i, ++a_values, ++a_dest) {
-        new (a_dest) T(*a_values);
+    T* dest = a_dest;
+    for (UPInt i = 0; i < a_count; ++i, ++dest) {
+        new (dest) T(*a_values++);
     }
 }
 
-// noinline: the target calls this instantiation out of line at 0xd31650 from the constructor at 0xd301c0; no merged unit compares it yet.
-extern template void CopyElementsd301c0<GFxPlaceObjectUnpackedData::Filter>(GFxPlaceObjectUnpackedData::Filter* a_dest, UPInt a_count, const GFxPlaceObjectUnpackedData::Filter* a_values);  // callee at 0xd31650
+// noinline: the target calls this instantiation out of line at 0xd31650 from the constructor at 0xd301c0; Arrayd301c0.cpp instantiates it.
+extern template void CopyElementsd301c0<GFxPlaceObjectUnpackedData::Filter>(GFxPlaceObjectUnpackedData::Filter* a_dest, UPInt a_count, const GFxPlaceObjectUnpackedData::Filter* a_values);  // compared: 0xd31650
 
 // A growing array.
 template <class T>

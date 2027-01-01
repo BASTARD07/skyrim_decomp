@@ -1,0 +1,14 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/18adf02b7b29e3c26c9d7758151ef9b76c118c2209fb63d049c5419f15c76064.json",
+  "versions": [
+    {
+      "sha256": "18adf02b7b29e3c26c9d7758151ef9b76c118c2209fb63d049c5419f15c76064",
+      "base": null,
+      "added": [
+        "?MovePoints@Obj15736d0@@QEAAXPEAVNiPoint3@@IAEBV2@AEBVNiMatrix3@@@Z",
+        "?g_identityMatrix20ced98@@3VNiMatrix3@@B"
+      ]
+    }
+  ]
+}
