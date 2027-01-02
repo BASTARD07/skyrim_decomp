@@ -1,0 +1,26 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/000ec3980522d97537c75bf3aa6ca5cc743d519035b5bbedc4dcd5c1fe82af47.json",
+  "versions": [
+    {
+      "sha256": "000ec3980522d97537c75bf3aa6ca5cc743d519035b5bbedc4dcd5c1fe82af47",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "??$?0URequestUrl@@@?$DocumentRequestBase@Uvoid_t@bnet_std@@@@QEAA@AEBU?$RequestSettings@URequestUrl@@@@$$QEAV?$UniquePtr@V?$Callback@Uvoid_t@bnet_std@@VHttpResponseInfo@bnet@@@bnet@@@bnet@@@Z",
+        "??$?0URequestUrl@@@?$DocumentRequestBase@V?$UniquePtr@VResponseSink@@@bnet@@@@QEAA@AEBU?$RequestSettings@URequestUrl@@@@$$QEAV?$UniquePtr@V?$Callback@V?$UniquePtr@VResponseSink@@@bnet@@VHttpResponseInfo@2@@bnet@@@bnet@@@Z",
+        "??0?$ServiceRequest@V?$Callback@Uvoid_t@bnet_std@@VHttpResponseInfo@bnet@@@bnet@@@@QEAA@PEBDG0I$$QEAV?$UniquePtr@V?$Callback@Uvoid_t@bnet_std@@VHttpResponseInfo@bnet@@@bnet@@@bnet@@_N22@Z",
+        "??_7?$DocumentRequestBase@Uvoid_t@bnet_std@@@@6B@",
+        "?AddHeaders@ServiceRequestBase_13d3800@@QEAAXAEBVHeaderList13772d0@@@Z",
+        "?HideRequestValue@ServiceRequestBase_13d3800@@QEAAXPEBD@Z",
+        "?HideRequestList@ServiceRequestBase_13d3800@@QEAAXPEBD@Z",
+        "?HideResponseValue@ServiceRequestBase_13d3800@@QEAAXPEBD@Z",
+        "?HideResponseList@ServiceRequestBase_13d3800@@QEAAXPEBD@Z",
+        "??1?$ServiceRequest@V?$Callback@Uvoid_t@bnet_std@@VHttpResponseInfo@bnet@@@bnet@@@@UEAA@XZ",
+        "??0?$ServiceRequest@V?$Callback@V?$UniquePtr@VResponseSink@@@bnet@@VHttpResponseInfo@2@@bnet@@@@QEAA@PEBDG0I$$QEAV?$UniquePtr@V?$Callback@V?$UniquePtr@VResponseSink@@@bnet@@VHttpResponseInfo@2@@bnet@@@bnet@@_N22@Z",
+        "??_7?$DocumentRequestBase@V?$UniquePtr@VResponseSink@@@bnet@@@@6B@",
+        "??1?$ServiceRequest@V?$Callback@V?$UniquePtr@VResponseSink@@@bnet@@VHttpResponseInfo@2@@bnet@@@@UEAA@XZ"
+      ]
+    }
+  ]
+}

@@ -1,7 +1,7 @@
 // Source exposure: mixed (pinned image listing; CrashLogger PDB function boundaries through included headers).
 // Code origin: original reconstruction from the pinned image listing; the text buffer follows the merged FreeFunction_1383a40.h.
 // SPDX-License-Identifier: CC0-1.0
-// Owner_13838e0, kEntryCount, entries, count, room, Function13838e0, NameAt1413090, FixedText_13838e0, Entry_13838e0, Set, kCapacity, unk00, length08, text10, text, unk000, unk920, a_index, a_text: GUESS(low)
+// Owner_13838e0, kEntryCount, entries, count, needed, room, Function13838e0, NameAt1413090, FixedText_13838e0, Entry_13838e0, Set, kCapacity, unk00, length08, text10, text, unk000, unk920, a_index, a_text: GUESS(low)
 #pragma once
 
 #include "../../leaves/RecordUpdates.h"
@@ -30,7 +30,8 @@ struct FixedText_13838e0
         if (count == 0) {
             return;
         }
-        GuardedLogEmitters1::Wrap125a220(this, length08 + count <= kCapacity, InlineTextShared::text1acd350);
+        const std::uint64_t needed = length08 + count;
+        GuardedLogEmitters1::Wrap125a220(this, needed <= kCapacity, InlineTextShared::text1acd350);
         std::uint64_t room = kCapacity - length08;
         if (count < room) {
             room = count;

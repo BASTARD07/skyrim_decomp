@@ -1,7 +1,11 @@
-// Source exposure: binary-analysis (the pinned image listing).
+// Source exposure: mixed (the pinned image listing and its run-time type information; the included headers).
 // Code origin: original reconstruction from the pinned image listing; names as labelled in the header.
 // SPDX-License-Identifier: CC0-1.0
 // 0x8e5cd0 Function8e5cd0
+// 0x8e4b50 AutoRegisterPathBuilderFactory<CombatPathingRequestStandard, CombatPathingRequestBuilder>::Build
+// CI hash: 0x8e4b50 ?Build@?$AutoRegisterPathBuilderFactory@VCombatPathingRequestStandard@@VCombatPathingRequestBuilder@@@@UEAA_NAEBV?$RequestPtr@VPathingRequest@@@@VPathingSolutionPtr@@@Z
+// 0x8e4c70 AutoRegisterPathBuilderFactory<CombatPathingRequestMultiGoal, CombatPathingRequestBuilder>::Build
+// CI hash: 0x8e4c70 ?Build@?$AutoRegisterPathBuilderFactory@VCombatPathingRequestMultiGoal@@VCombatPathingRequestBuilder@@@@UEAA_NAEBV?$RequestPtr@VPathingRequest@@@@VPathingSolutionPtr@@@Z
 // Adapted bodies: none
 #include "FreeFunction_8e5cd0.h"
 
@@ -29,3 +33,8 @@ bool Function8e5cd0(void*, const SmartPtr_8e5cd0<Request_8e5cd0>& a_request, Sol
     delete result;
     return ok;
 }
+
+// The factories for the two plain requests; Build stands in slot 1 of each table, and its body is in the template. guess:
+// the original has them in one file with the function above.
+template bool AutoRegisterPathBuilderFactory<CombatPathingRequestStandard, CombatPathingRequestBuilder>::Build(const RequestPtr<PathingRequest>&, PathingSolutionPtr);
+template bool AutoRegisterPathBuilderFactory<CombatPathingRequestMultiGoal, CombatPathingRequestBuilder>::Build(const RequestPtr<PathingRequest>&, PathingSolutionPtr);
