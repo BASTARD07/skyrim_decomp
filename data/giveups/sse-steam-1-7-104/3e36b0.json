@@ -1,0 +1,39 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x3e36b0",
+  "records": [
+    {
+      "category": "other",
+      "tried": [
+        "no compare run"
+      ],
+      "still_differs": "not compared",
+      "suspected_cause": "drafting not started",
+      "model": "openrouter/deepseek/deepseek-v4.1-flash-1214",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    },
+    {
+      "category": "other",
+      "tried": [
+        "translated the straight-line initializer stores from the listing",
+        "added destructor/cleanup loops and BSFixedString copy loop"
+      ],
+      "still_differs": "candidate 933 bytes vs target 1131; first blocks match, remaining global/static/array teardown differ",
+      "suspected_cause": "global referents and member types for RARA_DATA and array helpers unknown",
+      "best_similarity": 40.85,
+      "similarity_basis": "aligned matching bytes of the last compare (unverified)",
+      "model": "openrouter/deepseek/deepseek-v4.1-flash-1214",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "draft",
+        "ref": "drafts/sse-steam-1-7-104/3e36b0.cpp"
+      }
+    }
+  ]
+}

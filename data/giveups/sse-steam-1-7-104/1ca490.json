@@ -1,0 +1,39 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x1ca490",
+  "records": [
+    {
+      "category": "other",
+      "tried": [
+        "no compare run"
+      ],
+      "still_differs": "not compared",
+      "suspected_cause": "drafting not started",
+      "model": "openrouter/deepseek/deepseek-v4.1-flash-1214",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    },
+    {
+      "category": "layout-unknown",
+      "tried": [
+        "translated parameter null checks and path copy head",
+        "extended the relative path handling"
+      ],
+      "still_differs": "candidate 277 bytes vs target 1955; only the prefix path checks match",
+      "suspected_cause": "TESFile buffer fields and helper signatures unknown",
+      "best_similarity": 2.46,
+      "similarity_basis": "aligned matching bytes of the last compare (unverified)",
+      "model": "openrouter/deepseek/deepseek-v4.1-flash-1214",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "draft",
+        "ref": "drafts/sse-steam-1-7-104/1ca490.cpp"
+      }
+    }
+  ]
+}

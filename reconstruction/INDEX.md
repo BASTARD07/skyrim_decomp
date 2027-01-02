@@ -31212,6 +31212,7 @@ integrated source (`docs/verification.md`, "Stale acceptances and delta reviews"
 | `unmapped/support/FreeFunction_3e7460` | `Function3e7460` (GUESS) | `sse-steam-1-7-104` / `0x3e7460` / 34 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x3e7460.json` | matched | full | - |
 | `unmapped/support/Obj3e7bd0` | `TESRace::Function3e7bd0` (GUESS) | `sse-steam-1-7-104` / `0x3e7bd0` / 214 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x3e7bd0.json` | matched | full | - |
 | `skyrim_shared/actors/TESRace_3e7cb0` | `TESRace::Function3e7cb0` (GUESS) | `sse-steam-1-7-104` / `0x3e7cb0` / 81 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x3e7cb0.json` | matched | full | - |
+| `skyrim_shared/actors/TESRace_3e7d10` | `TESRace::Function3e7d10` (GUESS) | `sse-steam-1-7-104` / `0x3e7d10` / 973 | `msvc-19.16.27054-o2-root-includes` | `reports/sse-steam-1-7-104/0x3e7d10.json` | matched | full | - |
 | `skyrim_shared/actors/TESRace_3e80f0` | `TESRace::Function3e80f0` (GUESS) | `sse-steam-1-7-104` / `0x3e80f0` / 42 | `msvc-19.16.27054-o2` | `reports/sse-steam-1-7-104/0x3e80f0.json` | matched | full | - |
 | `skyrim_shared/actors/TESRace_3e8120` | `Function3e8120` (GUESS) | `sse-steam-1-7-104` / `0x3e8120` / 19 | `msvc-19.16.27054-o2-root-includes` | `reports/sse-steam-1-7-104/0x3e8120.json` | matched | full | - |
 | `skyrim_shared/actors/TESRace_3e8140` | `TESRace::Function3e8140` (GUESS) | `sse-steam-1-7-104` / `0x3e8140` / 156 | `msvc-19.16.27054-o2-root-includes` | `reports/sse-steam-1-7-104/0x3e8140.json` | matched | full | - |

@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x2ee6d0",
+  "records": [
+    {
+      "category": "register-schedule",
+      "tried": [
+        "one full draft written from the listing and community declarations"
+      ],
+      "still_differs": "candidate is 882 bytes vs 963; missing a second inlined 3D lookup, duplicated extra-data call, and register roles swapped",
+      "suspected_cause": "source-level structure around the local reference handle and the 3D lookup helper drives the remaining inlining and register allocation",
+      "best_similarity": 49.4,
+      "similarity_basis": "aligned matching bytes of the last compare",
+      "model": "openrouter/deepseek/deepseek-v4.1-flash-1214",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

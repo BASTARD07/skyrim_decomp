@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x6ca640",
+  "records": [
+    {
+      "category": "layout-unknown",
+      "tried": [
+        "read facts, sheet, decomp and listing",
+        "checked sibling x64 leads (none)"
+      ],
+      "still_differs": "no matching draft; skeleton left without a compared body",
+      "suspected_cause": "4557-byte combat path with many Actor/Character callees and no sibling body or rebuilt helper types",
+      "model": "openrouter/deepseek/deepseek-v4.1-flash-1214",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

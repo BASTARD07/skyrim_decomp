@@ -1,0 +1,39 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x5282a0",
+  "records": [
+    {
+      "category": "other",
+      "tried": [
+        "no compare run"
+      ],
+      "still_differs": "not compared",
+      "suspected_cause": "drafting not started",
+      "model": "openrouter/deepseek/deepseek-v4.1-flash-1214",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    },
+    {
+      "category": "layout-unknown",
+      "tried": [
+        "translated the flag test and timer branches from the listing",
+        "added fall-through condition"
+      ],
+      "still_differs": "candidate 102 bytes vs target 1540; only the entry flag handling matches",
+      "suspected_cause": "global world/camera/player references and helper signatures unknown",
+      "best_similarity": 0.45,
+      "similarity_basis": "aligned matching bytes of the last compare (unverified)",
+      "model": "openrouter/deepseek/deepseek-v4.1-flash-1214",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "draft",
+        "ref": "drafts/sse-steam-1-7-104/5282a0.cpp"
+      }
+    }
+  ]
+}

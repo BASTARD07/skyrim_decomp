@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x1a0630",
+  "records": [
+    {
+      "category": "control-flow",
+      "tried": [
+        "Read decomp and listing; many global grid lookups and coordinate math"
+      ],
+      "still_differs": "No candidate drafted",
+      "suspected_cause": "Huge inlined world-grid logic",
+      "model": "openrouter/deepseek/deepseek-v4.1-flash-1214",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

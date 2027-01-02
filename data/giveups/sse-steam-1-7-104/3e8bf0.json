@@ -1,0 +1,39 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x3e8bf0",
+  "records": [
+    {
+      "category": "other",
+      "tried": [
+        "skeleton only; no draft written"
+      ],
+      "still_differs": "whole function differs (skeleton placeholder body)",
+      "suspected_cause": "not investigated",
+      "model": "openrouter/deepseek/deepseek-v4.1-flash-1214",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    },
+    {
+      "category": "layout-unknown",
+      "tried": [
+        "translated hash cache lookup and object creation head from the listing",
+        "added scratch-array setup"
+      ],
+      "still_differs": "candidate 316 bytes vs target 1106; only the leading cache lookup matches",
+      "suspected_cause": "class member layout and helper/container types unknown",
+      "best_similarity": 5.52,
+      "similarity_basis": "aligned matching bytes of the last compare (unverified)",
+      "model": "openrouter/deepseek/deepseek-v4.1-flash-1214",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "draft",
+        "ref": "drafts/sse-steam-1-7-104/3e8bf0.cpp"
+      }
+    }
+  ]
+}

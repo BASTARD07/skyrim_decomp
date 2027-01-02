@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x2ac260",
+  "records": [
+    {
+      "category": "control-flow",
+      "tried": [
+        "Read decomp and listing; function uses large float loops over land data"
+      ],
+      "still_differs": "No candidate drafted",
+      "suspected_cause": "Function size and inlined terrain math make a hand reconstruction uncertain",
+      "model": "openrouter/deepseek/deepseek-v4.1-flash-1214",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}
