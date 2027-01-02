@@ -5,13 +5,14 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140370000_f_f5.cpp:220 (BGSLocation::SetKeywordData; GetKeywordDataImpl, which has a plain loop there)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140380000_2_o2.cpp:279 (BGSLocation::LoadGame)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140590000_2_o2.cpp:1467 (BSTArray::ForEach, through the merged bscore/BSTArray_ce0980.h)
-// Adapted bodies: ForEachItem after BSTArray::ForEach in the merged bscore/BSTArray_ce0980.h (CC0-1.0); BGSLocation::GetKeywordDataImpl from the second file above, with a visitor for its loop
+// Adapted bodies: ForEachItem after BSTArray::ForEach in the merged bscore/BSTArray_ce0980.h (CC0-1.0); BGSLocation::GetKeywordDataImpl from the second file above, with a visitor for its loop; GetChangeFlag from f4blk_140380000_2_o2.cpp:202 (CC0-1.0)
 // BGSLocation, LoadGame, Revert, KEYWORD_DATA, keyword, data, keywordData, lastChecked, cleared, everCleared, a_buf: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // kKeywordData, kCleared: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); in BGSLocation::ChangeFlags there
 // SetKeywordData, GetKeywordDataImpl, apKeyword, pResult, afVal: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // ForEachItem, a_array, a_functor, element, last: GUESS(low); BSTArray::ForEach in the merged bscore/BSTArray_ce0980.h, here outside the class, since the array of the included bscore/BSTArray_ce0a20.h has no such method
+// GetChangeFlag: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); BGSLoadFormBuffer::GetChangeFlag there, which takes the number of a flag. LoadGame of the sibling asks it for the keyword data and reads the cleared flag by its mask, as the two functions here do; it stands outside the class, since the included header of the buffer has no such method
 // kKeywordDataBit: GUESS(low); the bit number of kKeywordData
-// KEYWORD_DATA::KEYWORD_DATA, KeywordDataArray, kLocationMemoryContext, HasChange, a_flags, a_bit, takeMatch, a_entry, unk20: GUESS(low)
+// KEYWORD_DATA::KEYWORD_DATA, KeywordDataArray, kLocationMemoryContext, a_flags, a_bit, takeMatch, a_entry, unk20: GUESS(low)
 // BSContainer, ForEachResult, TESForm, BGSKeyword, BGSLoadFormBuffer, BSTArray, AutoMemContext: from the included headers, labelled there
 #pragma once
 
@@ -29,7 +30,7 @@
 constexpr std::uint32_t kLocationMemoryContext = 0x6B;
 
 // Tells whether a set of change flags has the flag with the given number.
-inline bool HasChange(std::uint32_t a_flags, std::uint32_t a_bit)
+inline bool GetChangeFlag(std::uint32_t a_flags, std::uint32_t a_bit)
 {
     return ((a_flags >> a_bit) & 1) != 0;
 }

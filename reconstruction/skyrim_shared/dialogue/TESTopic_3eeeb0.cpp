@@ -35,6 +35,7 @@ std::uint32_t TESTopic::CreateConversation(TESObjectREFR* a_speaker, TESObjectRE
 
             DialogueItem* reply = nullptr;
             bool          allTried = false;
+            // NOTE: original does not check the number of links against the length of this array
             int           used[kMaxLinks] = {};
             int           pick = -1;
             while (!reply && !allTried) {
@@ -66,7 +67,7 @@ std::uint32_t TESTopic::CreateConversation(TESObjectREFR* a_speaker, TESObjectRE
                             allTried = false;
                         }
                     }
-                    // NOTE: original does not test for a missing topic here
+                    // NOTE: original does not test for a missing topic here, and never frees the reply, which only tells whether there is one
                     reply = topic->CreateDialogueItem(a_speaker, a_target, nullptr, previous, a_list);
                 } else {
                     allTried = true;

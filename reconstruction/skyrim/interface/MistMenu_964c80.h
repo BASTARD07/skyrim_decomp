@@ -1,5 +1,6 @@
 // Source exposure: mixed (community declarations; CrashLogger PDB names; the executable's run-time type information; solved units of this project; sibling sources, by way of those units; the pinned image listing; the sources the included headers name).
-// Code origin: declarations as labelled below; NiNode::operator new follows the merged gamebryo/nimain/NiAVObject_150ed00.h, ModelEntry::IsReady the merged skyrim/interface/MistMenu_965e80.h
+// Code origin: declarations as labelled below; two inline bodies are named under Adapted bodies
+// Adapted bodies: NiNode::operator new, from the merged gamebryo/nimain/NiAVObject_150ed00.h; ModelEntry::IsReady, from the merged skyrim/interface/MistMenu_965e80.h
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_14018faf0.cpp:32 resembles NiNode::operator new (not opened; nothing was adapted from it; CC0-1.0)
 // MistMenu, NiObjectNET, NiAVObject, NiNode, BSFadeNode, NiProperty, NiShadeProperty, BSShaderProperty, MoviePlayer: EXE_RTTI STANDIN; partial views, declared again because no merged view has the virtual functions of the node and of the property together with the product of two matrices
@@ -10,8 +11,9 @@
 // animationGraphManager, loadingTask, GetAnimationGraphManagerImpl, SetAnimationGraphManagerImpl, ConstructAnimationGraph, a_out, a_in, BShkbAnimationGraph: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the merged SimpleAnimationGraphManagerHolder_965d00.h leaves out the step in time
 // CreateBackgroundSimpleManager: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); as in the merged SimpleAnimationGraphManagerHolder_965d00.h
 // ToRotation: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); src/f4global/f4g_14019a8e0.cpp:196 declares it
-// BSFixedString, Setting, BSTSmartPointer, IAnimationGraphManagerHolder, UpdateAnimationGraphManager, BSAnimationGraphManager, NiMatrix3, NiObject, NiPoint3, NiPointer, NiTObjectArray, IMenu, MenuEventHandler, InterfaceStrings, MemoryManager, ClassTypeLeaf545380: from the included headers, labelled there
+// BSFixedString, Setting, BSTSmartPointer, IAnimationGraphManagerHolder, UpdateAnimationGraphManager, BSAnimationGraphManager, NiMatrix3, NiObject, NiPoint3, NiPointer, NiTObjectArray, MenuEventHandler, InterfaceStrings, MemoryManager, ClassTypeLeaf545380: from the included headers, labelled there
 // ModelEntry, IsReady, kStateMask, kStateLoaded, kStateFailed, state, data, _entry, loadState, FromEulerAnglesXYZ, Function965e80, Function98ab90, a_scale, a_rotation, a_translation, a_text: GUESS(low); as in the merged skyrim/interface/MistMenu_965e80.h and UI3DSceneManager_98ab90.h
+// IMenu, Accept, PostCreate, Unk_03, ProcessMessage, PostDisplay, PreDisplay, RefreshPlatform, CallbackProcessor, UIMessage, a_processor, a_message: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // kHide: GUESS(low); after the message of that name in UI_MESSAGE_TYPE of CommonLibSSE-NG
 // ar3DForInfo, aePriority, IO_TASK_PRIORITY: GUESS(low); as in the merged SimpleAnimationGraphManagerHolder_965d00.h
 // closeTime, fadeTime, isFadingIn, followsCameraPath, restartsCameraPath, UiMessageType_964c80, SendMenuMessage, playState, kPlaying, every unkNN, every Slot, every other a_ parameter, every global named with its address: GUESS(low); the use of the value or the address
@@ -30,7 +32,7 @@
 #include "gamebryo/nimain/NiPoint3_f23b90.h"
 #include "gamebryo/nimain/NiPointer_194880.h"
 #include "gamebryo/nimain/NiTArray_150ed00.h"
-#include "skyrim/interface/IMenu_965d00.h"
+#include "skyrim/controls/QuickSaveLoadHandler_961dd0.h"
 #include "skyrim/interface/InterfaceStrings_660a60.h"
 #include "unmapped/leaves/ClassTypeLeaf545380.h"
 
@@ -272,11 +274,33 @@ public:
 };
 static_assert(sizeof(SimpleAnimationGraphManagerHolder) == 0x18, "SimpleAnimationGraphManagerHolder size");
 
+class CallbackProcessor;
+class UIMessage;
+
+// A menu. Partial view: its base and its members are left out. Declared again because the merged views either stop before
+// AdvanceMovie or also declare MenuEventHandler.
+class IMenu
+{
+public:
+    virtual ~IMenu();                                                                   // 00
+    virtual void          Accept(CallbackProcessor* a_processor);                       // 01
+    virtual void          PostCreate();                                                 // 02
+    virtual void          Unk_03();                                                     // 03
+    virtual std::uint32_t ProcessMessage(UIMessage& a_message);                         // 04
+    virtual void          AdvanceMovie(float a_interval, std::uint32_t a_currentTime);  // 05
+    virtual void          PostDisplay();                                                // 06
+    virtual void          PreDisplay();                                                 // 07
+    virtual void          RefreshPlatform();                                            // 08
+
+    std::uint64_t unk08[5];  // 08
+};
+static_assert(sizeof(IMenu) == 0x30, "IMenu size");
+
 // The load screen with its fog and its model.
 class MistMenu : public IMenu, public SimpleAnimationGraphManagerHolder, public MenuEventHandler
 {
 public:
-    virtual void AdvanceMovie(float a_interval, std::uint32_t a_currentTime);                              // 05 of IMenu, whose included view stops at the destructor; compared: 0x964c80
+    void AdvanceMovie(float a_interval, std::uint32_t a_currentTime) override;                            // 05; compared: 0x964c80
     bool Function965e80(float a_scale, NiPoint3 a_rotation, NiPoint3 a_translation, const char* a_text);  // callee at 0x965e80; puts the loaded model on the load screen
     void InitLoadScreen3D(const char* a_text);                                                            // callee at 0x966320
 

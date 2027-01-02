@@ -1,9 +1,9 @@
 // Source exposure: mixed (community declarations; CrashLogger PDB names; the executable's run-time type information; solved units of this project; sibling sources, by way of those units; the pinned image listing; the sources the included headers name).
-// Code origin: drafted from the pinned image listing; placing the mist follows the merged skyrim/interface/MistMenu_965d00.cpp; names as labelled in the header
+// Code origin: drafted from the pinned image listing, except for the part named under Adapted bodies; names as labelled in the header
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Recipe: reconstruction/recipes/o2-fpfast-root-includes.json
 // 0x964c80 MistMenu::AdvanceMovie
-// Adapted bodies: none
+// Adapted bodies: in MistMenu::AdvanceMovie the steps that place the mist, from MistMenu::Function965d00 of the merged skyrim/interface/MistMenu_965d00.cpp
 // kDegreesToRadians, kSecondsPerMillisecond, kNotRunning, kAnimationLoadPriority, kUpdateControllers, s_startTime3258468, from, to, fade, rotation, position, updateData, mistUpdate, pathUpdate, cameraOffset: GUESS(low)
 #include "MistMenu_964c80.h"
 
@@ -30,7 +30,8 @@ void MistMenu::AdvanceMovie(float a_interval, std::uint32_t a_currentTime)
         return;
     }
 
-    // The placeholder class gives the empty string: without the name of a model there is nothing to wait for.
+    // Without the name of a model there is nothing to wait for. ClassTypeLeaf545380 is the placeholder name that the
+    // merged functions of this menu (0x964980, 0x965490, 0x965e80) use for the function that hands out the empty name.
     if ((loadScreenDBHandle._entry && loadScreenDBHandle._entry->IsReady()) || g_string3258450.value == ClassTypeLeaf545380::QClassType().value) {
         if (!showLoadScreen && !g_flag3258428) {
             Function965e80(1.0f, g_zeroPoint331c458, g_zeroPoint331c458, nullptr);

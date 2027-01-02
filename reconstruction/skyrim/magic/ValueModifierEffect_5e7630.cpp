@@ -37,6 +37,7 @@ void ValueModifierEffect::ModifyActorValue(Actor* a_actor, float a_value, ActorV
           spell->GetCastingType() == MagicSystem::CastingType::kConstantEffect) ||
          (spell->GetSpellType() == MagicSystem::SpellType::kPotion && !spell->IsPoison() && IsPrimaryValue(a_actorValue)))) {
         // The end of such an effect does not kill: what health would lack is given back first.
+        // NOTE: original quirk: for another value than the effect's own, "before" is zero here, so the whole loss is given back
         if (a_actorValue == ActorValue::kHealth && a_value < 0.0f) {
             const float after = before + a_value;
             if (after <= 0.0f) {

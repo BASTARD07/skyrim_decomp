@@ -132,7 +132,7 @@ static_assert(sizeof(BSPathingAvoidNode) == 0x24, "BSPathingAvoidNode size");
 class BSPathingAvoidNodeArray : public BSTArray<BSPathingAvoidNode>, public BSIntrusiveRefCounted
 {
 public:
-    // Starts empty and without a holder.
+    // Starts empty and without a holder; the counter class sets no start value of its own.
     BSPathingAvoidNodeArray() { _refCount = 0; }
     ~BSPathingAvoidNodeArray();  // callee at 0x46cf60
 

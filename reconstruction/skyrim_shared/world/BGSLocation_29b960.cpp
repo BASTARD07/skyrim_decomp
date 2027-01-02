@@ -28,7 +28,7 @@ void BGSLocation::LoadGame(BGSLoadFormBuffer* a_buf)
             everCleared = cleared;
         }
     }
-    if (HasChange(a_buf->changeFlags, kKeywordDataBit)) {
+    if (GetChangeFlag(a_buf->changeFlags, kKeywordDataBit)) {
         const std::uint32_t count = a_buf->Function637e10();
         keywordData.SetSize(count);
         for (std::uint32_t i = 0; i < count; ++i) {

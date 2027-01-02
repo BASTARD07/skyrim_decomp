@@ -17,7 +17,7 @@ void BGSLocation::Revert(BGSLoadFormBuffer* a_buf)
         cleared = false;
         everCleared = false;
     }
-    if (HasChange(a_buf->oldChangeFlags, kKeywordDataBit)) {
+    if (GetChangeFlag(a_buf->oldChangeFlags, kKeywordDataBit)) {
         keywordData.ReleaseStorage();
     }
 }
