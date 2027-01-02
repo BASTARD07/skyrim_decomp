@@ -2,7 +2,6 @@
 // Code origin: original reconstruction from the pinned image listing
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Recipe: reconstruction/recipes/o2-fpfast-root-includes.json
-// Recipe reason: the smaller distance is picked without a test for unordered values, which only the fast floating-point recipe does.
 // 0x208f60 BGSGrassManager::SetShaderFadeStart
 // Adapted bodies: none
 // fadeStart, fadeEnd, count, i, child, geometry: GUESS(low)

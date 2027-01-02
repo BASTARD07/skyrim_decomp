@@ -23,6 +23,7 @@ std::uint32_t TESObjectLAND::GatherGrassParams(std::int32_t a_quad, std::int32_t
     if (threshold < 0.0f) {
         threshold = 0.0f;
     }
+    // NOTE: original quirk: a share above one becomes 0.9, less than what one itself gives.
     if (threshold > 1.0f) {
         threshold = 0.9f;
     }
@@ -61,8 +62,8 @@ std::uint32_t TESObjectLAND::GatherGrassParams(std::int32_t a_quad, std::int32_t
                 a_params[count].density[6] = GetDefaultTexturePercent(a_quad, a_vertex + kSide - 1) > threshold ? density : 0.0f;
                 a_params[count].density[7] = GetDefaultTexturePercent(a_quad, a_vertex + kSide) > threshold ? density : 0.0f;
                 a_params[count].density[8] = GetDefaultTexturePercent(a_quad, a_vertex + kSide + 1) > threshold ? density : 0.0f;
-                if (GetMeanDensity(a_params, count) < threshold) {
-                    ClearDensity(a_params, count);
+                if (a_params[count].GetMeanDensity() < threshold) {
+                    a_params[count].ClearDensity();
                 }
                 ++count;
             }
@@ -115,8 +116,8 @@ std::uint32_t TESObjectLAND::GatherGrassParams(std::int32_t a_quad, std::int32_t
                     a_params[count].density[8] = loadedData->percents[a_quad][a_vertex + kSide + 1][layer] > leastPercent ? density : 0.0f;
                     a_params[count].density[7] = loadedData->percents[a_quad][a_vertex + kSide][layer] > leastPercent ? density : 0.0f;
                     a_params[count].density[6] = loadedData->percents[a_quad][a_vertex + kSide - 1][layer] > leastPercent ? density : 0.0f;
-                    if (GetMeanDensity(a_params, count) < threshold) {
-                        ClearDensity(a_params, count);
+                    if (a_params[count].GetMeanDensity() < threshold) {
+                        a_params[count].ClearDensity();
                     }
                     ++count;
                 }

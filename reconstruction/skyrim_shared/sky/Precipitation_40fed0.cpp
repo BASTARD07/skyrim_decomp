@@ -4,7 +4,6 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140640000_a_f2_mnipoint3math-nipoint3.cpp:51 (Precipitation::UpdateRainOcclusionData)
 // Adapted bodies: Precipitation::UpdateRainOcclusionData, from momusdigital/f4_decomp@ac7151ed (CC0-1.0)
 // Recipe: reconstruction/recipes/o2-fpfast-root-includes.json
-// Recipe reason: the square root is taken without a test for negative numbers, as the fast float mode allows
 // direction, gravity, length, scale, sky, speed, wind: GUESS(low)
 // 0x40fed0 Precipitation::UpdateRainOcclusionData
 #include "Precipitation_40fed0.h"
@@ -18,7 +17,7 @@ void Precipitation::UpdateRainOcclusionData(const BGSShaderParticleGeometryData*
     float    speed = Sky::GetSingleton()->windSpeed;
     speed *= fPrecipWindMult_209e558.data.f;
     const Sky* const sky = Sky::GetSingleton();
-    const NiPoint3   gravity(0.0f, 0.0f, -a_data->data[BGSShaderParticleGeometryData::kGravityVelocity].f);
+    const NiPoint3   gravity(0.0f, 0.0f, -a_data->data.QItems()[BGSShaderParticleGeometryData::kGravityVelocity].f);
     GetWindVector(speed, sky->windAngle, wind);
 
     NiPoint3 direction = gravity;

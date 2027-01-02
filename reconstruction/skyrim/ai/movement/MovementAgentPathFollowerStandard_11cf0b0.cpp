@@ -17,7 +17,7 @@ bool MovementAgentPathFollowerStandard::GetStoppingPoint(NiPoint3& arRetStopping
     if (spRequest && spRequest->goal.location.GetGoalKind() == BSPathingLocation::GOAL_KIND::kPoint) {
         parameter = static_cast<float>(spPath->currentPathingNodes.QSize() - 1);
     }
-    // The path is asked for only here, although the step above already needs it; the image and the sibling have the same order.
+    // NOTE: original tests the path only here, one step after it was used.
     const bool result = spPath && GetDistanceToParameterImpl(parameter, arfRetDistance) && spPath->ComputeLocationFromParameter(parameter, arRetStoppingPoint);
     return result;
 }

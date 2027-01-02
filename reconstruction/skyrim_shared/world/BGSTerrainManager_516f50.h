@@ -22,8 +22,6 @@
 // A point or a direction on the map.
 struct NiPoint2
 {
-    // Leaves both parts unset.
-    NiPoint2() {}
     NiPoint2(float a_x, float a_y) : x(a_x), y(a_y) {}
 
     NiPoint2 operator+(const NiPoint2& a_rhs) const { return NiPoint2(x + a_rhs.x, y + a_rhs.y); }

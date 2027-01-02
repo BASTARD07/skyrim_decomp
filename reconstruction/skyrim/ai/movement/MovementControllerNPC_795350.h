@@ -9,7 +9,22 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_14011b8c0.cpp:306 resembles BSScrapArray::operator[] (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_1403f0cd0.cpp:295 resembles BSScrapArray::operator[] (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141cd0000_9_f5_mbsscraparray-bstarray-nipoint2-nipoint3copy-nipoint3math-nipoint3ops-nipoint3.cpp:72 resembles BSScrapArray::ConstructItems (not opened while drafting; nothing was adapted from it; CC0-1.0)
-// The classes of the controller and of the actor are in the included MovementControllerNPC_795120.h
+// MovementControllerNPC, MovementControllerAI, IMovementControllerRegisterInterface, IMovementMessageInterface, IMovementMotionDrivenControl, IMovementSelectIdle, IMovementDirectControl, IMovementPlannerDirectControl, IAnimationSetCallbackFunctor, MovementMessage, IMovementState, ActorState, TESObjectREFR: EXE_RTTI STANDIN; partial views, as in the merged MovementControllerNPC_796be0.h
+// Actor, MovementControllerAI::Unk_05, MovementControllerAI::Unk_06, MovementControllerAI::unk010, MovementControllerNPC::unk150, MovementControllerNPC::unk1C0: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// OBJ_REFR, BSAnimationGraphEvent, BSTransformDeltaEvent, LOADED_REF_DATA, TESObjectCELL, bhkCharacterMoveFinishEvent, actorState1, actorState2, angle, location, loadedData, objectReference, parentCell, data: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// MovementControllerNPC::unk170, MovementControllerNPC::unk188, MovementControllerNPC::unk1A0, MovementControllerNPC::unk1A8, MovementControllerNPC::unk1B0: CRASHLOGGER_PDB(59818@2026.10.24); as in the merged MovementControllerNPC_795c60.h
+// MovementControllerNPC::SelectIdle, IMovementSelectIdle::SelectIdle: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
+// IMovementSelectIdle::StopIdle: GUESS(low); as in the merged MovementControllerNPC_795c60.h
+// MovementControllerNPC::pActor: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); as in the merged MovementControllerNPC_796be0.h
+// Actor::currentProcess: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// QMovementControllerNPC: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
+// IMovementControllerRegisterInterface::RegisterInterface, IMovementControllerRegisterInterface::UnregisterInterface, IMovementControllerRegisterInterface::GetInterface: GUESS(low); as in the merged MovementAgentPathFollowerStandard_11d0d60.h
+// g_stateName3350a10, g_selectIdleName3350a30, g_messageInterfaceName3350a40: GUESS(low); as in merged units
+// g_directControlName324f0b8, g_plannerDirectControlName324f0c0, g_motionDrivenControlName324f0b0: GUESS(low); each stands for the base that is registered under it; the merged PlayerCharacter.h calls the last g_movementInterfaceName324f0b0
+// DoGetLocation: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); as in the merged MovementAgentPathFollowerStandard_11d0ee0.h
+// IMovementState::DoGetMovementSpeed: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// Slot01, Slot04, Slot06, Slot07, Slot08, Slot09, Slot0A, Slot0B, Slot0C, Slot0D, Slot0E, Slot0F, Slot10, Slot11, IMovementState::HasMaxSpeeds11d69f0, a_location: GUESS(low)
+// MessageArray, movementMessages, a_movementData, a_filter, a_interface, Slot02, Slot03, Slot04, Slot05, Actor::Function6af250, unk70, unk0E8: GUESS(low)
 // BSScrapArray is declared again because the merged BSScrapArray_bea4f0.h has no constructor that reserves room
 // ISelectIdleFilter, TESIdleForm, AIProcess: EXE_RTTI STANDIN; partial views, only the members used here are named
 // IdleSelectionMovementData, IdleSelectionMovementData::Clear, IdleResultMovementData, DynamicAnimationFilename: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
@@ -25,7 +40,7 @@
 // pClipData, pAnimData, fPlaybackSpeed, fMotionWeight, fCurrentTime: GUESS(low); as in the merged unmapped/support/FreeFunction_547760.h
 // TESIdleManager, g_idleManager21a05f0: GUESS(low); as in the merged TESIdleForm_3b7390.h
 // g_fTweenerAnimDurationOffset20d4740: OBSERVED; a game setting, called by the name it holds
-// BSTArrayBase, NiPoint3, Setting, array_reserve, TESForm, BSFixedString, Actor: from the included headers, labelled there
+// BSFixedString, BSIntrusiveRefCounted, BSSpinLock, BSSpinLockGuard, BSTArray, BSTArrayBase, BSTEventSink, BSTSmartPointer, IAnimationGraphManagerHolder, NiPoint3, IMovementInterface, ActorValueOwner, IPostAnimationChannelUpdateFunctor, MagicTarget, TESForm, TESBoundObject, BSHandleRefObject, Setting, array_reserve: from the included headers, labelled there
 // ScrapFunctor, InitialReserve_ce09f0, kNoRoom, Insert, RemoveLast, allocator, i: GUESS(low)
 // IdleSelectionMovementData::PATH_START, IdleSelectionMovementData::LARGE_DELTA, IdleResultMovementData::unk60, ISelectIdleFilter::kNone, TESIdleForm::unk20, FixedStrings::unk000, FixedStrings::unk5E0, FixedStrings::unk5E8, Function154440, TESIdleManager::CollectIdles3b9c70, TESIdleManager::Function3b91d0, AnimationSystemUtils::Function5481b0, Function3b9a20, GetIdleMovement, AIProcess::Function702ee0, Function7da170, g_zeroPoint331c458, g_animationFileManager31e0b30, g_actor31df300, valid, duration: GUESS(low)
 // a_array, a_allocator, a_count, a_itemSize, a_pos, a_start, a_item, a_idles, a_index, a_actor, a_action, a_target, a_ref, a_clips, a_end, a_endAngles, a_duration, a_startVelocity, a_endVelocity, a_startSpin, a_endSpin, a_event, a_time, a_filename, a_result, a_source, a_name, a_kind, a_priority, a_callback, a_lock, a_wait: GUESS(low)
@@ -35,9 +50,207 @@
 #include <cstdint>
 #include <new>
 
+#include "bscore/BSFixedString.h"
+#include "bscore/BSIntrusiveRefCounted.h"
+#include "bscore/BSSpinLockGuard_199fa0.h"
+#include "bscore/BSTArray_3ac6e0.h"
+#include "bscore/BSTEventSink.h"
+#include "bscore/BSTSmartPointer_194880.h"
 #include "bsmain/Setting_116fda0.h"
-#include "skyrim/ai/movement/MovementControllerNPC_795120.h"
+#include "gamebryo/nianimation/IAnimationGraphManagerHolder_194880.h"
+#include "gamebryo/nimain/NiPoint3_7fe600.h"
+#include "skyrim/ai/movement/IMovementInterface.h"
+#include "skyrim_shared/actors/ActorValueOwner_675110.h"
+#include "skyrim_shared/actors/IPostAnimationChannelUpdateFunctor_73c5c0.h"
+#include "skyrim_shared/actors/MagicTarget_73c5c0.h"
+#include "skyrim_shared/forms/TESForm.h"
+#include "skyrim_shared/refs/BSHandleRefObject.h"
 #include "unmapped/represented/BSTArrayReserve.h"
+
+class AIProcess;
+class MovementControllerNPC;
+class BSTransformDeltaEvent;
+class TESObjectCELL;
+class bhkCharacterMoveFinishEvent;
+struct BSAnimationGraphEvent;
+struct LOADED_REF_DATA;
+struct IdleResultMovementData;
+struct IdleSelectionMovementData;
+struct ISelectIdleFilter;
+
+// What is placed, and where.
+struct OBJ_REFR
+{
+    TESBoundObject* objectReference;  // 00
+    NiPoint3        angle;            // 08
+    NiPoint3        location;         // 14
+};
+static_assert(sizeof(OBJ_REFR) == 0x20, "OBJ_REFR size");
+
+// partial view: a placed object without its own slots
+class TESObjectREFR :
+    public TESForm,                              // 00
+    public BSHandleRefObject,                    // 20
+    public BSTEventSink<BSAnimationGraphEvent>,  // 30
+    public IAnimationGraphManagerHolder          // 38
+{
+public:
+    OBJ_REFR         data;        // 40
+    TESObjectCELL*   parentCell;  // 60
+    LOADED_REF_DATA* loadedData;  // 68
+    std::uint64_t    unk70[6];    // 70
+};
+static_assert(offsetof(TESObjectREFR, data) == 0x40, "TESObjectREFR::data offset");
+static_assert(offsetof(TESObjectREFR, parentCell) == 0x60, "TESObjectREFR::parentCell offset");
+static_assert(sizeof(TESObjectREFR) == 0xA0, "TESObjectREFR size");
+
+// What moves: where it is and how it goes there. Partial view up to slot 11.
+struct IMovementState : public IMovementInterface
+{
+    virtual void  Slot01() const;                             // 01
+    virtual void  Slot02() const;                             // 02
+    virtual void  DoGetLocation(NiPoint3& a_location) const;  // 03
+    virtual void  Slot04() const;                             // 04
+    virtual float DoGetMovementSpeed() const;                 // 05
+    virtual void  Slot06() const;                             // 06
+    virtual void  Slot07() const;                             // 07
+    virtual void  Slot08() const;                             // 08
+    virtual void  Slot09() const;                             // 09
+    virtual void  Slot0A() const;                             // 0A
+    virtual void  Slot0B() const;                             // 0B
+    virtual void  Slot0C() const;                             // 0C
+    virtual void  Slot0D() const;                             // 0D
+    virtual void  Slot0E() const;                             // 0E
+    virtual void  Slot0F() const;                             // 0F
+    virtual void  Slot10() const;                             // 10
+    virtual std::uint32_t Slot11() const;                     // 11
+
+    bool HasMaxSpeeds11d69f0() const;  // callee at 0x11d69f0
+};
+
+// partial view: what an actor is doing, in two words of bits
+class ActorState : public IMovementState
+{
+public:
+    std::uint32_t actorState1;  // 08
+    std::uint32_t actorState2;  // 0C
+};
+static_assert(sizeof(ActorState) == 0x10, "ActorState size");
+
+// partial view: a person or creature up to the part that thinks for it
+class Actor :
+    public TESObjectREFR,                              // 000
+    public MagicTarget,                                // 0A0
+    public ActorValueOwner,                            // 0B8
+    public ActorState,                                 // 0C0
+    public BSTEventSink<BSTransformDeltaEvent>,        // 0D0
+    public BSTEventSink<bhkCharacterMoveFinishEvent>,  // 0D8
+    public IPostAnimationChannelUpdateFunctor          // 0E0
+{
+public:
+    std::int32_t Function6af250();  // callee at 0x6af250
+    const BSTSmartPointer<MovementControllerNPC>& QMovementControllerNPC() const;  // callee at 0x6a51b0
+
+    std::uint64_t unk0E8[2];        // 0E8
+    AIProcess*    currentProcess;  // 0F8
+};
+static_assert(offsetof(Actor, currentProcess) == 0xF8, "Actor::currentProcess offset");
+
+// A message that waits until the controller can act on it; it counts its owners.
+class MovementMessage : public BSIntrusiveRefCounted
+{
+public:
+    virtual ~MovementMessage();  // 00
+};
+
+// The names under which a controller keeps its parts.
+extern const BSFixedString g_stateName3350a10;                   // rva: 0x3350a10
+extern const BSFixedString g_selectIdleName3350a30;              // rva: 0x3350a30
+extern const BSFixedString g_directControlName324f0b8;           // rva: 0x324f0b8
+extern const BSFixedString g_plannerDirectControlName324f0c0;    // rva: 0x324f0c0
+extern const BSFixedString g_motionDrivenControlName324f0b0;     // rva: 0x324f0b0
+extern const BSFixedString g_messageInterfaceName3350a40;        // rva: 0x3350a40
+
+// Where the parts of a movement controller find each other.
+class IMovementControllerRegisterInterface
+{
+public:
+    virtual ~IMovementControllerRegisterInterface();                                              // 00
+    virtual void  RegisterInterface(const BSFixedString& a_name, IMovementInterface* a_interface);  // 01
+    virtual void  UnregisterInterface(const BSFixedString& a_name);                                 // 02
+    virtual void* GetInterface(const BSFixedString& a_name) const;                                  // 03
+    virtual void  Slot04();                                                                         // 04
+};
+
+// partial view: the count and the slots up to the one that sets a controller up; the merged MovementControllerNPC_796be0.h names the arbiters and agents that are kept in the storage below
+class MovementControllerAI :
+    public IMovementControllerRegisterInterface,  // 000
+    public BSIntrusiveRefCounted                  // 008
+{
+public:
+    virtual void Unk_05();  // 05
+    virtual void Unk_06();  // 06; the body at 0x1213170 does nothing
+
+    std::uint64_t unk010[34];  // 010
+};
+static_assert(sizeof(MovementControllerAI) == 0x120, "MovementControllerAI size");
+
+// partial views: the interfaces that the controller of an actor has, without their own functions
+class IMovementMessageInterface : public IMovementInterface
+{};
+class IMovementMotionDrivenControl : public IMovementInterface
+{};
+class IMovementDirectControl : public IMovementInterface
+{};
+class IMovementPlannerDirectControl : public IMovementInterface
+{};
+
+// The part of a movement controller that picks and plays idle animations.
+class IMovementSelectIdle : public IMovementInterface
+{
+public:
+    virtual bool SelectIdle(const IdleSelectionMovementData& a_movementData, ISelectIdleFilter& a_filter, IdleResultMovementData& a_result);  // 01
+    virtual void Slot02();                                                                                                                 // 02
+    virtual void Slot03();                                                                                                                 // 03
+    virtual void StopIdle();                                                                                                               // 04
+    virtual void Slot05();                                                                                                                 // 05
+};
+
+class IAnimationSetCallbackFunctor
+{
+public:
+    virtual ~IAnimationSetCallbackFunctor();  // 00
+};
+
+// Moves a person or creature. Partial view up to the actor.
+class MovementControllerNPC :
+    public MovementControllerAI,           // 000
+    public IMovementMessageInterface,      // 120
+    public IMovementMotionDrivenControl,   // 128
+    public IMovementSelectIdle,            // 130
+    public IMovementDirectControl,         // 138
+    public IMovementPlannerDirectControl,  // 140
+    public IAnimationSetCallbackFunctor    // 148
+{
+public:
+    using MessageArray = BSTArray<BSTSmartPointer<MovementMessage>>;
+
+    void Unk_06() override;  // 06
+    bool SelectIdle(const IdleSelectionMovementData& a_movementData, ISelectIdleFilter& a_filter, IdleResultMovementData& a_result) override;  // 01 of IMovementSelectIdle, compared: 0x795350
+
+    BSSpinLock                                 unk150;            // 150
+    MessageArray                               movementMessages;  // 158
+    std::uint64_t                              unk170[3];         // 170
+    BSTArray<void*>                            unk188;            // 188
+    BSSpinLock                                 unk1A0;            // 1A0
+    void*                                      unk1A8;            // 1A8
+    std::uint64_t                              unk1B0;            // 1B0
+    Actor*                                     pActor;            // 1B8
+    std::uint64_t                              unk1C0[2];         // 1C0
+};
+static_assert(offsetof(MovementControllerNPC, movementMessages) == 0x158, "MovementControllerNPC::movementMessages offset");
+static_assert(offsetof(MovementControllerNPC, pActor) == 0x1B8, "MovementControllerNPC::pActor offset");
+static_assert(sizeof(MovementControllerNPC) == 0x1D0, "MovementControllerNPC size");
 
 extern Setting g_fTweenerAnimDurationOffset20d4740;  // rva: 0x20d4740
 
@@ -94,8 +307,7 @@ public:
     }
 
     // The element at a position.
-    T&       operator[](std::uint32_t a_pos) { return static_cast<T*>(QBuffer())[a_pos]; }
-    const T& operator[](std::uint32_t a_pos) const { return static_cast<const T*>(QBuffer())[a_pos]; }
+    T& operator[](std::uint32_t a_pos) { return static_cast<T*>(QBuffer())[a_pos]; }
 
     // Builds elements in their first state in free storage.
     void ConstructItems(std::uint32_t a_start, std::uint32_t a_count)
@@ -306,7 +518,7 @@ namespace AnimationSystemUtils
     bool Function5481b0(const BSScrapArray<UtilsClipData>& a_clips, const BSFixedString& a_event, float& a_time);  // callee at 0x5481b0
 }
 
-// Gathers the clips that an actor would play for a row of idles.
+// Gathers the clips that an actor would play for a row of idles. What the last argument stands for is not known.
 bool Function3b9a20(Actor* a_actor, const BSScrapArray<TESIdleForm*>& a_idles, BSScrapArray<AnimationSystemUtils::UtilsClipData>& a_clips, std::int32_t a_count);  // callee at 0x3b9a20
 
 // The names that the game's code uses. Partial view: only two.
@@ -355,5 +567,5 @@ extern AnimationFileManagerSingleton* g_animationFileManager31e0b30;  // rva: 0x
 
 extern Actor* g_actor31df300;  // rva: 0x31df300
 
-// Asks for the animation files of a name; the callback hears when they are there.
+// Asks for the animation files of a name; the callback hears when they are there. What the values of a_kind stand for is not known.
 void* Function7da170(const BSFixedString& a_name, Actor* a_actor, std::uint32_t a_kind, std::uint32_t a_priority, IAnimationSetCallbackFunctor& a_callback, BSSpinLock& a_lock, bool a_wait);  // callee at 0x7da170

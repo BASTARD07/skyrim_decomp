@@ -4,7 +4,7 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_14273e140.cpp:724
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-reconstruction.json
 // 0x14b9ee0 BSScript::Internal::VirtualMachine_14b9ee0::SetWaitingForLatent
-// Adapted bodies: SetWaitingForLatent, from that file (CC0-1.0); in the header Lookup, from the merged bsscript/BSTHashMap_14ca280.cpp, and SetAtImpl, HashOf and GetNewEntry, from the merged bscore/BSTScatterTable.h and bscore/BSTScatterTableKernel_12b7770.h
+// Adapted bodies: SetWaitingForLatent, from that file (CC0-1.0); in the header Lookup, from the merged bsscript/BSTHashMap_14ca280.cpp, and SetAtImpl, ConstructEntry, HashOf and GetNewEntry, from the merged bscore/BSTScatterTable.h and bscore/BSTScatterTableKernel_12b7770.h
 #include "VirtualMachine_14b9ee0.h"
 
 namespace BSScript

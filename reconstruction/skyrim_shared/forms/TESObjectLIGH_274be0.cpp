@@ -61,7 +61,7 @@ void TESObjectLIGH::Update(const NiPointer<NiLight>& a_light, TESObjectREFR* a_r
 
         const float movementAmplitude = data.flickerMovementAmplitude;
         float       movement = movementAmplitude * sine0 * sine1 * 0.5f;
-        if (!(movement + movementAmplitude > 0.0f))
+        if (movement + movementAmplitude <= 0.0f)
         {
             movement = 0.0f;
         }

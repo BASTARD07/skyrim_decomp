@@ -3,8 +3,8 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140730000_9_o2.cpp:295 (BSTempEffectWeaponBlood::ClearAllEffects)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140490000_3_o2.cpp:1153 (ForEachImpl)
-// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140cc0000_8_o2.cpp:228 resembles WalkedTable4b5de0::ForEach (found by the origin check; read after the body was written; nothing was adapted from it; CC0-1.0)
-// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140370000_a_f4_mbsscraparray-bstarray.cpp:194 resembles WalkedTable4b5de0::ForEach (found by the origin check; read after the body was written; nothing was adapted from it; CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140cc0000_8_o2.cpp:228 resembles WalkedTable4b5de0::ForEach (nothing was adapted from it; CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140370000_a_f4_mbsscraparray-bstarray.cpp:194 resembles WalkedTable4b5de0::ForEach (nothing was adapted from it; CC0-1.0)
 // Adapted bodies: ForEach and Clear, from the cited sibling files (CC0-1.0)
 // Partial views: only what the function needs is declared.
 // BSTempEffectWeaponBlood, BSTempEffect, NiObject: EXE_RTTI

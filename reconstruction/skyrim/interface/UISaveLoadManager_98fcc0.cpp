@@ -1,12 +1,12 @@
 // Source exposure: mixed (community declarations; sibling sources; CrashLogger PDB names and layouts; solved units of this project; the pinned image listing; the sources the included headers name).
-// Code origin: drafted from the pinned image listing; the order of the steps was then compared with the cited sibling body; names as labelled in the header
+// Code origin: adapted from the cited sibling bodies, corrected to the pinned image listing; names as labelled in the header
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1412b0000_c_f4.cpp:264 (UISaveLoadManager::UpdateSaveLoadListLoading; CC0-1.0)
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
 // 0x98fcc0 UISaveLoadManager::UpdateSaveLoadListLoading
-// Adapted bodies: UISaveLoadManager::UpdateSaveLoadListLoading is treated as adapted from the cited sibling body; GetSaveGame as said below; what a line holds is written from the listing
-// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1412b0000_c_f4.cpp:498 (GetSaveGame; read after drafting; CC0-1.0)
-// GetSaveGame: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); the body follows GetSaveGame990340 in the merged skyrim/interface/UISaveLoadManager_990340.cpp
+// Adapted bodies: UISaveLoadManager::UpdateSaveLoadListLoading and GetSaveGame, from the two cited sibling bodies (CC0-1.0); what a line holds is written from the listing
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1412b0000_c_f4.cpp:498 (GetSaveGame; CC0-1.0)
+// GetSaveGame: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); GetSaveGame990340 in the merged skyrim/interface/UISaveLoadManager_990340.cpp
 // kBatchInterval, now, a_index, count, entry, line, value, saveNumber, text, location, panel, member: GUESS(low)
 #include "UISaveLoadManager_98fcc0.h"
 
@@ -64,7 +64,7 @@ void UISaveLoadManager::UpdateSaveLoadListLoading(const GPtr<GFxMovieView>& a_mo
             location = location && *location ? entry->GetCurrentLocation() : g_textSetting20ac348.data.s;
             // literal: OBSERVED; empty string
             text.Format(g_string17f6b9c, entry->modded ? g_string1985198 : "", location);
-            value.SetString(text.c_str());
+            value.SetString(text.GetText());
             line.SetMember(g_string18eecd4, value);
         }
         ++uiCurrIndex;

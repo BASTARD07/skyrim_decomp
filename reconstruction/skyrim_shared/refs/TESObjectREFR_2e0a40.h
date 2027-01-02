@@ -3,6 +3,7 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_1403ef360.cpp:221
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_14009bfa0.cpp:141 resembles BGSChangeFlags::CheckFlags (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_00420000_o2.cpp:39882 resembles TESObjectREFR::IsDeleted (not opened while drafting; nothing was adapted from it; CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_140148c40.cpp:399 resembles TESObjectREFR::IsDeleted (found by the origin check; not opened; nothing was adapted from it; CC0-1.0)
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // TESForm, BSHandleRefObject, BSTEventSink, BSAnimationGraphEvent, IAnimationGraphManagerHolder: from the included headers, labelled there
 // TESObjectREFR: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); a partial view up to the extra data
@@ -14,7 +15,7 @@
 // iFlags, iChangeFlags, aiFlags: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // BGSSaveLoadGame::flags, BaseExtraList, BaseExtraList::data, BaseExtraList::presence: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // ~BaseExtraList: EXE_RTTI; as in the merged extradata/ExtraDataList_2ff700.h
-// saving, savingGame: GUESS(low)
+// saving, savingGame, kSavingBit, kDeletedBit: GUESS(low)
 // GetSavedAnimation16fe90: GUESS(low); as in the merged skyrim_shared/refs/TESObjectREFR_2e0b10.h
 // g_saveLoadGame3223e18: GUESS(low); as in the merged bsmain/TES_1a30a0.h
 // Slot*, unk*: GUESS(low)
@@ -98,7 +99,9 @@ class BGSSaveLoadGame
 {
 public:
     // Whether a game is being written.
-    bool GetSaveGameInProgress() const { return (flags >> 2) & 1; }
+    bool GetSaveGameInProgress() const { return (flags >> kSavingBit) & 1; }
+
+    static constexpr std::uint32_t kSavingBit = 2;  // set in the flags while a game is being written
 
     std::uint8_t  unk000[0x340];  // 000
     std::uint32_t flags;           // 340
@@ -185,7 +188,9 @@ public:
     InventoryChanges* GetInventoryChanges() const;  // callee at 0x22b2c0
 
     // Whether the game has deleted the reference.
-    bool IsDeleted() const { return (inGameFormFlags >> 7) & 1; }
+    bool IsDeleted() const { return (inGameFormFlags >> kDeletedBit) & 1; }
+
+    static constexpr std::uint32_t kDeletedBit = 7;  // set in the flags of a deleted reference
 
     std::uint64_t unk40[6];   // 40
     ExtraDataList extraList;  // 70

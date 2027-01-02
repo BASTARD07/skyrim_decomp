@@ -1,7 +1,7 @@
 // Source exposure: mixed (a body and names of the public Fallout 4 sibling decompilation; CrashLogger PDB names; the image's run-time type information; the pinned image listing; the sources the included headers name).
 // Code origin: adapted from the cited sibling body and from the merged unmapped/support/BSStringT_117f270 unit, corrected to the pinned image listing
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// Adapted bodies: BSFile::ReadWString from BSFile::ReadString of the cited sibling file (CC0-1.0); GetLength, EndAt, operator+= and Smallerebee50 from the merged unmapped/support/BSStringT_117f270 unit
+// Adapted bodies: BSFile::ReadWString from BSFile::ReadString of the cited sibling file (CC0-1.0); GetLength, EndAt, operator+= and SmallerOf from the merged unmapped/support/BSStringT_117f270 unit
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141b50000_5_o2.cpp:233
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_00bc0000_o2.cpp:31699 is the same function in Fallout 3 (read after drafting; nothing was adapted from it; CC0-1.0)
 // BSFile, NiFile: EXE_RTTI STANDIN; partial views, only the virtual slots up to 0C are declared
@@ -9,7 +9,7 @@
 // arString, auiMaxLength, ptempBuf, ch, uiTotal, uiBytes, uiRead: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // BSStringT, DynamicMemoryManagementPol, Set, GetLength, EndAt, operator+=, pString, sLen, sMaxLen, apString, aiLength: from bscore/BSStringT_10d660.h, labelled there
 // NiBinaryStream, Read: from gamebryo/nimain/NiStream_f06bd0.h; Function10c1d0, Function10c240: from unmapped/support/FreeFunction_10c1d0.h and FreeFunction_10c240.h, labelled there
-// index, BSStringW, Smallerebee50, a_first, a_second, count, length, kPartLength, Unk_01, Unk_02, Unk_03, Unk_04, Unk_05, Unk_06, Unk_07, Unk_08, Unk_09, Unk_0A, Unk_0B: GUESS(low)
+// index, BSStringW, SmallerOf, a_first, a_second, count, length, kPartLength, Unk_01, Unk_02, Unk_03, Unk_04, Unk_05, Unk_06, Unk_07, Unk_08, Unk_09, Unk_0A, Unk_0B: GUESS(low)
 #pragma once
 
 #include <cstdint>
@@ -24,7 +24,7 @@
 using BSStringW = BSStringT<wchar_t, -1, DynamicMemoryManagementPol>;
 
 // Gives the smaller of two values.
-inline const unsigned int& Smallerebee50(const unsigned int& a_first, const unsigned int& a_second)
+inline const unsigned int& SmallerOf(const unsigned int& a_first, const unsigned int& a_second)
 {
     if (a_first >= a_second) {
         return a_second;
@@ -47,7 +47,7 @@ template <>
 inline void BSStringW::EndAt(unsigned int aiLength)
 {
     pString[aiLength] = 0;
-    sLen = static_cast<unsigned short>(Smallerebee50(0xFFFF, aiLength));
+    sLen = static_cast<unsigned short>(SmallerOf(0xFFFF, aiLength));
 }
 
 // Appends a text, first growing the block when the result does not fit in it.
@@ -59,7 +59,7 @@ inline BSStringW& BSStringW::operator+=(const wchar_t* apString)
         unsigned int length = GetLength() + count;
         if (length >= sMaxLen) {
             Set(pString, length);
-            length = Smallerebee50(length, sMaxLen - 1);
+            length = SmallerOf(length, sMaxLen - 1);
             count = length - GetLength();
         }
         if (pString) {
@@ -80,8 +80,17 @@ inline BSStringW& BSStringW::operator+=(const wchar_t* apString)
 class NiFile : public NiBinaryStream
 {
 public:
-    virtual void Unk_01(); virtual void Unk_02(); virtual void Unk_03(); virtual void Unk_04(); virtual void Unk_05(); virtual void Unk_06();
-    virtual void Unk_07(); virtual void Unk_08(); virtual void Unk_09(); virtual void Unk_0A(); virtual void Unk_0B();
+    virtual void Unk_01();  // 01
+    virtual void Unk_02();  // 02
+    virtual void Unk_03();  // 03
+    virtual void Unk_04();  // 04
+    virtual void Unk_05();  // 05
+    virtual void Unk_06();  // 06
+    virtual void Unk_07();  // 07
+    virtual void Unk_08();  // 08
+    virtual void Unk_09();  // 09
+    virtual void Unk_0A();  // 0A
+    virtual void Unk_0B();  // 0B
 };
 
 // A file of the game.

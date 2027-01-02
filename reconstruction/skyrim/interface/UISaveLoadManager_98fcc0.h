@@ -1,16 +1,13 @@
 // Source exposure: mixed (community declarations; sibling sources; CrashLogger PDB names and layouts; solved units of this project; the pinned image listing; the sources the included headers name).
-// Code origin: declarations as labelled below; drafted from the pinned image listing and the merged skyrim/interface/UISaveLoadManager_98fb90.h before the cited sibling body was read
+// Code origin: declarations as labelled below; the body in the source file is adapted from the cited sibling bodies, corrected to the pinned image listing
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1412b0000_c_f4.cpp:264 (UISaveLoadManager::UpdateSaveLoadListLoading)
-// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140810000_d_f4.cpp:55 resembles BSStaticStringT::~BSStaticStringT (not opened; taken by way of the merged bscore/BSStaticStringT_2fc9e0.h; CC0-1.0)
 // UISaveLoadManager::UpdateSaveLoadListLoading, abDoSaveEntryCheck, uiCurrIndex, bLoadingSaves, uiLastBatchUpdateTime: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); the body there has the same steps, in batches
 // UISaveLoadManager, entryList, menuName, batchSize, BGSSaveLoadFileEntry, PopulateFileEntryData, fileName, characterName, characterTitle, currentLocation, playTime, characterRace, saveVersion, saveNumber, characterLevel, currentExperience, requiredExperience, screenshotWidth, screenshotHeight, loaded, modded: CRASHLOGGER_PDB(59818@2026.10.24)
 // GFxMovieView, GFxMovieView::~GFxMovieView, GetVariable, a_val, a_pathToVar, BSFixedString: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views
-// BSStaticStringT: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0) STANDIN; flat partial view; the merged bscore/BSStaticStringT_2fc9e0.h has the whole class but takes the empty text from a global, which changes the code here
-// c_str, _data, _size, _capacity: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// GFxValue, GPtr, BSTArray, Setting: from the included headers, labelled there
+// BSStaticStringT, GFxValue, GPtr, BSTArray, Setting: from the included headers, labelled there
 // GetTickCount: OBSERVED; the image imports it from the system library
-// BGSSaveLoadManager, GetSaveFileEntries, g_saveLoadManager3223e60, Function991670, a_movie, a_flag, a_first, a_second, IsEmptyeb1270, a_text, GetCurrentLocation, Format, a_format, Function6148c0, Function614880, kUnknownNumber, kMaxPath, buffer, every unkNN, every Slot, every global named with its address: GUESS(low)
+// BGSSaveLoadManager, GetSaveFileEntries, g_saveLoadManager3223e60, Function991670, a_movie, a_flag, a_first, a_second, IsEmptyeb1270, a_text, GetCurrentLocation, Function6148c0, Function614880, kUnknownNumber, kMaxPath, every unkNN, every Slot, every global named with its address: GUESS(low)
 #pragma once
 
 #include <cstddef>
@@ -21,40 +18,14 @@
 #include "bsmain/Setting_116fda0.h"
 #include "bsscaleform/GFxValue.h"
 #include "bsscaleform/GPtr_cf3250.h"
+#include "skyrim_shared/forms/TESDataHandler_1c3380.h"
 
 extern "C" __declspec(dllimport) unsigned long __stdcall GetTickCount();
 
 bool IsEmptyeb1270(const BSFixedString& a_text);  // callee at 0xeb1270
 
-// A string that keeps its characters in the object. Partial view.
-template <std::uint32_t N>
-class BSStaticStringT
-{
-public:
-    // Starts empty.
-    BSStaticStringT() : _data(nullptr), _size(0), _capacity(0) {}
-
-    // Lets go of the storage, as the policy of the merged class does. Own body at 0x1c6430.
-    ~BSStaticStringT()
-    {
-        if (_data) {
-            _data = nullptr;
-        }
-    }
-
-    // The text, never null.
-    // literal: OBSERVED; empty string
-    const char* c_str() const { return _data ? _data : ""; }
-
-    void Format(const char* a_format, ...);  // callee at 0x1c9390
-
-    char          buffer[N];  // 000
-    char*         _data;      // 108
-    std::uint16_t _size;      // 110
-    std::uint16_t _capacity;  // 112
-};
+// The room for the text of a line.
 constexpr std::uint32_t kMaxPath = 260;
-static_assert(sizeof(BSStaticStringT<kMaxPath>) == 0x118, "BSStaticStringT size");
 
 // A film of a menu. Partial view up to the one function called.
 class GFxMovieView

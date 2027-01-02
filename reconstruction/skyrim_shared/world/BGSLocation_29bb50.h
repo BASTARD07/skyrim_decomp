@@ -9,7 +9,7 @@
 // BGSLocation, LoadGame, Revert, KEYWORD_DATA, keyword, data, keywordData, lastChecked, cleared, everCleared, a_buf: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // kKeywordData, kCleared: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); in BGSLocation::ChangeFlags there
 // SetKeywordData, GetKeywordDataImpl, apKeyword, pResult, afVal: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
-// ForEachItem, a_array, a_functor, element: GUESS(low); BSTArray::ForEach in the merged bscore/BSTArray_ce0980.h, here outside the class, since the array of the included bscore/BSTArray_ce0a20.h has no such method
+// ForEachItem, a_array, a_functor, element, last: GUESS(low); BSTArray::ForEach in the merged bscore/BSTArray_ce0980.h, here outside the class, since the array of the included bscore/BSTArray_ce0a20.h has no such method
 // kKeywordDataBit: GUESS(low); the bit number of kKeywordData
 // KEYWORD_DATA::KEYWORD_DATA, KeywordDataArray, kLocationMemoryContext, HasChange, a_flags, a_bit, takeMatch, a_entry, unk20: GUESS(low)
 // BSContainer, ForEachResult, TESForm, BGSKeyword, BGSLoadFormBuffer, BSTArray, AutoMemContext: from the included headers, labelled there
@@ -36,10 +36,10 @@ inline bool HasChange(std::uint32_t a_flags, std::uint32_t a_bit)
 
 // Hands every element of an array to the functor until it asks to stop.
 template <class T, class A, class F>
-void ForEachItem(const BSTArray<T, A>& a_array, F& a_functor)
+void ForEachItem(BSTArray<T, A>& a_array, F& a_functor)
 {
-    for (const T& element : a_array) {
-        if (a_functor(element) == BSContainer::ForEachResult::kStop) {
+    for (typename BSTArray<T, A>::Iterator element = a_array.Begin(), last = a_array.End(); element != last; ++element) {
+        if (a_functor(*element) == BSContainer::ForEachResult::kStop) {
             break;
         }
     }
@@ -74,8 +74,8 @@ public:
     // The first entry for a keyword, or null.
     KEYWORD_DATA* GetKeywordDataImpl(const BGSKeyword* apKeyword)
     {
-        const KEYWORD_DATA* pResult = nullptr;
-        const auto takeMatch = [apKeyword, &pResult](const KEYWORD_DATA& a_entry) {
+        KEYWORD_DATA* pResult = nullptr;
+        const auto takeMatch = [apKeyword, &pResult](KEYWORD_DATA& a_entry) {
             if (a_entry.keyword == apKeyword) {
                 pResult = &a_entry;
                 return BSContainer::ForEachResult::kStop;
@@ -83,7 +83,7 @@ public:
             return BSContainer::ForEachResult::kContinue;
         };
         ForEachItem(keywordData, takeMatch);
-        return const_cast<KEYWORD_DATA*>(pResult);
+        return pResult;
     }
 
     std::uint64_t    unk20[22];    // 20

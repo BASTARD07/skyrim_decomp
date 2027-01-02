@@ -4,7 +4,7 @@
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
 // Adapted bodies: none here; the helpers in the header say what they follow
 // 0x3d4830 TESQuest::ClearPartialAliasFill
-// lock, it, handle, ref: GUESS(low)
+// lock, it, aliasID, handle, ref: GUESS(low)
 #include "TESQuest_3d4830.h"
 
 // Takes the temporary references of the quest's aliases out of the world, then forgets all alias references and the start event.
@@ -12,9 +12,10 @@ void TESQuest::ClearPartialAliasFill()
 {
     BSWriteLockGuard lock(aliasAccessLock);
 
-    for (auto it = refAliasMap.BeginImpl(); it != refAliasMap.EndImpl();) {
+    for (auto it = refAliasMap.begin(); it != refAliasMap.end();) {
+        std::uint32_t   aliasID = 0;
         ObjectRefHandle handle;
-        it.GetValue(handle);
+        it.Get(aliasID, handle);
         ++it;
 
         BSPointerHandleSmartPointer<HandleManager> ref(handle);

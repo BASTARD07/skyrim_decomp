@@ -5,6 +5,7 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140490000_7_o2.cpp:192 resembles TESRegion::IsDeleted (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_140e2d300.cpp:140 resembles TESObjectCELL::IsInterior (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_004c0000_o2.cpp:14898 resembles TESObjectCELL::IsInterior (not opened while drafting; nothing was adapted from it; CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_140e7c120.cpp:55 resembles TESObjectCELL::IsInterior (found by the origin check; not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Adapted bodies: TESRegion::IsDeleted, TESRegion::IsBorder, TESObjectCELL::IsInterior from the cited sibling
 // PlayerRegionState: EXE_RTTI; partial view
 // RegionSoundsA, BorderRegions, pLastKnownWeatherRegion, pLastKnownRegionMusic, bPlayerCellFullyBorderContained, bLastTestInBorderRegion: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); the CrashLogger PDB calls them soundData, regions, currentRegion, currentMusicType, inSoundRegion and unk41
@@ -12,7 +13,7 @@
 // ProcessEvent, kContinue: from the included BSTEventSink.h, labelled there; the function fills that virtual slot, the CrashLogger PDB calls it Handle
 // incoming, sender: GUESS(low); the names that BSTEventSink.h uses
 // BGSActorCellEvent, CellFlag, kEnter, kLeave, actor, cellID, BGSActorCellEvent::flags, ActorHandle: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// TESRegion, TESRegionData, TESRegionDataSound, TESObjectCELL, BGSMusicType, BSIMusicType: STANDIN EXE_RTTI; partial views with the members read here
+// TESRegion, TESRegionData, TESRegionDataSound, TESObjectCELL, BGSMusicType, BSIMusicType: STANDIN EXE_RTTI; partial views with the members read here; the merged TESRegionData.h lists the virtual functions in another order and does not name these members
 // DoUpdate, DoPlay, DoPause, DoFinish, DoApplyDuckingAttenuation, DoClearDucking, DoPrepare, a_arg1, a_ducking, BSIMusicType::flags, BSIMusicType::priority, LoadDataHeader, LoadData, GetType, ConstructSelf, CopyFrom, IsLoaded, a_form, a_src, a_copy, Unk_05, TESRegionDataSound::Sound, music, sounds: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // Actor: STANDIN EXE_RTTI; only its base classes
 // BSTransformDeltaEvent, bhkCharacterMoveFinishEvent: EXE_RTTI; only named
@@ -157,13 +158,13 @@ class TESObjectCELL : public TESForm, public TESFullName
 {
 public:
     static constexpr FormType      FORMTYPE = static_cast<FormType>(0x3C);  // the included enumeration has no value for cells
-    static constexpr std::uint16_t kInteriorBit = 1 << 0;
+    static constexpr std::uint32_t kInteriorBit = 0;
 
     void           GetWorldCoordinates(float& a_x, float& a_y) const;  // callee at 0x2bc6d0
     TESRegionList* GetRegionList(bool a_create);                       // callee at 0x2bec60
 
     // Tells whether the cell is a space of its own, outside every world.
-    bool IsInterior() const { return (cellFlags & kInteriorBit) != 0; }
+    bool IsInterior() const { return ((cellFlags >> kInteriorBit) & 1) != 0; }
 
     std::uint8_t   unk30[0x10];  // 30
     std::uint16_t  cellFlags;    // 40
@@ -172,7 +173,7 @@ public:
 };
 static_assert(offsetof(TESObjectCELL, worldSpace) == 0x128, "TESObjectCELL::worldSpace offset");
 
-// An actor. Partial view: only its first base, which holds the members read here.
+// An actor. Partial view: only its base classes; the first one holds the members read here.
 class Actor :
     public TESObjectREFR,                              // 000
     public MagicTarget,                                // 0A0

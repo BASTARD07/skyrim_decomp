@@ -6,7 +6,7 @@
 // UnlockForRunning: CRASHLOGGER_PDB(59818@2026.10.24); a method of Object there, which the merged class does not declare
 // VirtualMachine_14b9ee0: GUESS(low) STANDIN; the merged VirtualMachine with the method it does not declare
 // StackTable14b9ee0, Rehash14cb380, HashOf, GetNewEntry, a_table, a_entries, a_object, a_stackID, kText_1b2a910, kText_1b2a970, kText_1b2a9d0: GUESS(low)
-// hash, found, entry, entries, count, mask, other, unused, owner, ownerHash: GUESS(low); locals of the table bodies
+// hash, found, entry, entries, count, mask, other, unused, owner: GUESS(low); locals of the table bodies
 // lock, stack, waitingStack, context, error, text, previous, object: GUESS(low); locals of SetWaitingForLatent
 // a_stack: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); parameters
 // State, kRunning, kWaitingOnLatentFunction: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); a member of Stack there, which the merged Stack does not declare
@@ -112,9 +112,7 @@ inline __declspec(noinline) bool StackTable14b9ee0::SetAtImpl(const VMStackID& a
                 other = other->next;
             } while (other != _sentinel);
             if (Entry* const unused = GetNewEntry(*this, entries)) {
-                std::uint32_t ownerHash;
-                GetCRC32(ownerHash, entry->key);
-                Entry* owner = &entries[ownerHash & (_capacity - 1)];
+                Entry* owner = &entries[HashOf(entry->key) & (_capacity - 1)];
                 if (entry == owner) {
                     ConstructEntry(unused, entry->next, a_key, a_value);
                     entry->next = unused;

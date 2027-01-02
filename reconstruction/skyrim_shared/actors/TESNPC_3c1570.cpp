@@ -42,45 +42,25 @@ void TESNPC::InitItemImpl()
 
     std::uint32_t headDataID = 0;
     if (headRelatedData) {
-        BGSColorForm*& hairColor = headRelatedData->hairColor;
-        headDataID = StoredFormID(hairColor);
-        if (headDataID) {
-            AddCompileIndex(headDataID, GetFile(-1));
-            hairColor = dynamic_cast<BGSColorForm*>(LookupFormByID(headDataID));
-        }
-        BGSTextureSet*& faceDetails = headRelatedData->faceDetails;
-        headDataID = StoredFormID(faceDetails);
-        if (headDataID) {
-            AddCompileIndex(headDataID, GetFile(-1));
-            faceDetails = dynamic_cast<BGSTextureSet*>(LookupFormByID(headDataID));
-        }
+        ResolveFormPointer(this, headRelatedData->hairColor, headDataID);
+        ResolveFormPointer(this, headRelatedData->faceDetails, headDataID);
     }
 
-    if (IsAutoCalc() && race && npcClass) {
-        // NOTE: original asks this a second time here.
-        if (IsAutoCalc()) {
-            Function3c66f0();
-        }
-        AddChange(0x208);
+    if (IsAutoCalc()) {
+        Function3c28e0();
     }
 
     if (combatStyle) {
         std::uint32_t storedID = StoredFormID(GetCombatStyle());
-        if (storedID) {
-            AddCompileIndex(storedID, GetFile(-1));
-            combatStyle = dynamic_cast<TESCombatStyle*>(LookupFormByID(storedID));
-        }
+        ResolveFormID(this, storedID, combatStyle);
     }
     if (!GetCombatStyle()) {
         SetCombatStyle(GetDefaultCombatStyle269db0());
     }
 
     if (giftFilter) {
-        std::uint32_t storedID = StoredFormID(giftFilter);
-        if (storedID) {
-            AddCompileIndex(storedID, GetFile(-1));
-            giftFilter = dynamic_cast<BGSListForm*>(LookupFormByID(storedID));
-        }
+        std::uint32_t storedID;
+        ResolveFormPointer(this, giftFilter, storedID);
     }
 
     for (std::uint32_t i = 0; i < numHeadParts; ++i) {

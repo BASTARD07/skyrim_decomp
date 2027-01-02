@@ -27,6 +27,7 @@
 #include "bscore/BSTArray_301750.h"
 #include "bsmain/Setting_116fda0.h"
 
+// RULE-EXCEPTION: R1, the merged bscore/BSFixedString.h declares BSFixedString without the move constructor that is needed here.
 // A handle to a text in the game's string pool.
 class BSFixedString
 {

@@ -15,10 +15,11 @@
 // BSPathManager, MovementNavmeshBoundsManager: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0) STANDIN; partial views
 // lock, ResetWeather, flags, a_root, sinks, pendingRegisters, pendingUnregisters, notifying, quitGame, resetGame, fullReset, gameActive, onIdle, reloadContent, parentCell, skills, parent, children, target, attacker, loadWaitSpinner, DetachChild2, InitializeDataComponent, ClearDataComponent, CopyComponent, GetFullNameLength, GetFullName, fullName, a_rhs, Get3D1, Set3D, array, sourceFiles, formFlags, formID, inGameFormFlags, formType, SetCameraRoot, AddEventSink, RemoveEventSink, GetSingleton, Unlock, ProcessEvent, a_event, a_firstPerson, a_object, a_queue3DTasks, a_child, a_sink, a_location: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // ClearResetRequest, GetChangesAllowed, SetChangesBlocked, DetachPlayer3D, RevertAllChanges, ChangeProcessLevelTempList, ProcessInitPackageLocationsQueue, UpdateAutoCalcNPCs, UnloadAll, PurgeBufferedCells, ClearAllCells, CleanupTemporaryParticleCache, ClearData, CancelMasterFileLoads, ResumeMasterFileLoads, CancelCurrentPathsAndPause, Resume, QInstance, LoadQueuedPriority, StopLowHealthIMod, ClearLowHealthIMod, Show1stPerson, InitScripts, FlushQueues, GetCacheEnabled, DisableWaterSystem, RemoveAllPendingOperations, DetachAllChildren, ClearAllObstacles, RemoveReference: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); the names stand at the same place in the body there, some written with other prefixes
-// g_snowLODMaterial31eea88, g_snowLODMaterialHD31eea90, g_ashLODMaterial31eea98, g_ashLODMaterialHD31eeaa0, ClearCollectedGeometry, ResetCellTracking, ClearSlot160, ClearSlots, ClearSlot170, ReleaseDeferredObjects, SetCaching, ReturnToMainMenu, GetProcessUtility, InstalledContent, Objecf2c0, a_tryOnly, a_release, a_hide: GUESS(low); as in the merged units of these functions and globals
+// g_snowLODMaterial31eea88, g_snowLODMaterialHD31eea90, g_ashLODMaterial31eea98, g_ashLODMaterialHD31eeaa0, ClearCollectedGeometry, ResetCellTracking, ClearSlot160, ClearSlots, ClearSlot170, ReleaseDeferredObjects, SetCaching, ReturnToMainMenu, GetProcessUtility, InstalledContent, a_tryOnly, a_release, a_hide: GUESS(low); as in the merged units of these functions and globals
+// Objecf2c0: GUESS(low) STANDIN; an object without known members, only its one call is declared
 // BSTransformDeltaEvent, bhkCharacterMoveFinishEvent: EXE_RTTI; only named
 // BSFixedString, BaseFormComponent, NiObjectNET, AsNode, IAnimationGraphManagerHolder, MagicTarget, ActorValueOwner, ActorState, IPostAnimationChannelUpdateFunctor, BSHandleRefObject, NiPointer: from the included headers, labelled there
-// AutoMemContext: from bscore/AutoMemContext.h; BSTEventSink, BSEventNotifyControl: from bscore/BSTEventSink.h; BSTSingletonSDM, singleton: from bscore/BSTSingletonSDM.h; PathManagerPositionPlayerAdapter, PlayerSleepWaitMovementControllerAdapter, PositionPlayerEvent: from skyrim/ai/PathManagerPositionPlayerAdapter_1796310.h; labelled there
+// AutoMemContext: from bscore/AutoMemContext.h; BSTEventSink, BSEventNotifyControl: from bscore/BSTEventSink.h; BSTSingletonSDM, singleton: from bscore/BSTSingletonSDM.h; PathManagerPositionPlayerAdapter, PlayerSleepWaitMovementControllerAdapter, PositionPlayerEvent, TESSleepStartEvent, TESSleepStopEvent: from skyrim/ai/PathManagerPositionPlayerAdapter_1796310.h; labelled there
 // GetCurrentThreadId, _mm_lfence, _mm_sfence, _mm_mfence, _InterlockedIncrement, _InterlockedDecrement, _InterlockedCompareExchange: OBSERVED
 // signedOut, Clear3D, positionEvents, childCount, threadID, acquired: GUESS(low)
 // changesAllowed, wasOnIdle, camera, node, PointerList, entries, capacity, count, detectSignOut, vats, context, caching, root, skillList, i, a_source, a_reference, a_menu, a_type, a_value, a_open, a_arg1, a_arg3, a_arg4, a_flag, a_flag1, a_flag2, a_force, a_priority, a_milliseconds, a_blocked, a_list: GUESS(low)
@@ -437,11 +438,11 @@ public:
 class InterfaceStrings
 {
 public:
-    std::uint8_t unk000[0x1C8];    // 000
-    const char*  loadWaitSpinner;  // 1C8
+    std::uint8_t  unk000[0x1C8];    // 000
+    BSFixedString loadWaitSpinner;  // 1C8
 };
 
-void Function116ec00(const char* const& a_menu, std::uint32_t a_type, std::uint32_t a_value);  // callee at 0x116ec00
+void Function116ec00(const BSFixedString& a_menu, std::uint32_t a_type, std::uint32_t a_value);  // callee at 0x116ec00
 void ToggleLoadingMenu(bool a_open, BGSLocation* a_location, bool a_arg3, bool a_arg4);      // callee at 0x1a6540
 
 class BGSSaveLoadManager

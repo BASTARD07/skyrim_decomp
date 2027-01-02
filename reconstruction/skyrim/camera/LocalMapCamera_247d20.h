@@ -1,7 +1,7 @@
 // Source exposure: mixed (the executable's run-time type information; community declarations; CrashLogger names; the public Fallout 4 sibling; the pinned image listing).
 // Code origin: LocalMapCamera::LocalMapCamera and DefaultState::DefaultState adapted from the cited sibling body, corrected to the pinned image listing; LocalMapCamera::SetNorthRotation has the steps of the merged unmapped/support/LocalMapCamera_248170.cpp; the rest drafted from the listing
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1401d0000_c_f4.cpp:138
-// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1401d0000_c_o2.cpp:694 resembles LocalMapCamera::SetNorthRotation (read while drafting; nothing was adapted from it; CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1401d0000_c_o2.cpp:694 resembles LocalMapCamera::SetNorthRotation (nothing was adapted from it; CC0-1.0)
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // TESCameraState, TESCamera, camera, id, cameraRoot, currentState, enabled: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // Begin, End, Update, GetRotation, GetTranslation, SaveGame, LoadGame, Revert, SetCameraRoot, a_state: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
@@ -28,6 +28,7 @@ struct NiQuaternion;
 
 extern const NiPoint3 g_zeroPoint331c458;  // data at 0x331c458
 
+// RULE-EXCEPTION: R1, the merged declarations of BSIntrusiveRefCounted and of the camera classes TESCameraState and TESCamera have no constructors or come with another NiPoint3.
 // Counts who holds the object.
 struct BSIntrusiveRefCounted
 {
@@ -40,7 +41,6 @@ struct BSIntrusiveRefCounted
 };
 static_assert(sizeof(BSIntrusiveRefCounted) == 0x4, "BSIntrusiveRefCounted size");
 
-// RULE-EXCEPTION: R1, the merged declarations of the camera classes have no constructors or come with another NiPoint3.
 // What a camera does while it is in one of its modes.
 class TESCameraState : public BSIntrusiveRefCounted
 {

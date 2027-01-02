@@ -27,7 +27,8 @@ void ThirdPersonState::UpdateDelayedParameters()
 
     if (currentYaw != targetYaw) {
         const float step = g_fChaseCameraSpeed20ba6d0.GetFloat() * g_secondsSinceLastFrame3275608;
-        // The shorter way round.
+        // The shorter way round for more than half a turn. NOTE: original quirk: the limit is a quarter turn, so a difference
+        // between a quarter and a half turn takes the longer way.
         if (currentYaw - targetYaw > kHalfPi) {
             targetYaw += kTwoPi;
         } else if (targetYaw - currentYaw > kHalfPi) {

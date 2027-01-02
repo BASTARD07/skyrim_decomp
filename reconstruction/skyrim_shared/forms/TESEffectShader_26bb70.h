@@ -84,7 +84,7 @@ struct NiColorA
 };
 static_assert(sizeof(NiColorA) == 0x10, "NiColorA size");
 
-// The color of a packed number, each part from 0 to 1, with the alpha at zero.
+// The color of a packed number, each part from 0 to 1, with the alpha at zero. The green step has the form of the public Windows macro GetGValue.
 inline NiColorA UnpackColor(std::uint32_t a_color)
 {
     return NiColorA(static_cast<std::uint8_t>(a_color) / 255.0f, static_cast<std::uint8_t>(static_cast<std::uint16_t>(a_color) >> 8) / 255.0f,

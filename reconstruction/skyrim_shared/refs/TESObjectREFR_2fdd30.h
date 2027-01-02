@@ -2,11 +2,11 @@
 // Code origin: drafted from the pinned image listing, except the bodies named under Adapted bodies; names as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1400c0000_c_f4.cpp:616
-// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_14279b4e0.cpp:124 resembles iterator::operator* (named by the origin check after the code was written; not opened; nothing was adapted from it; CC0-1.0)
-// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_14279b4e0.cpp:125 resembles iterator::operator++ (named by the origin check after the code was written; not opened; nothing was adapted from it; CC0-1.0)
-// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1403f0000_f_f4_mbstarray.cpp:433 resembles BSTSmallArray::begin (named by the origin check after the code was written; not opened; nothing was adapted from it; CC0-1.0)
-// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1403f0000_f_f4_mbstarray.cpp:434 resembles BSTSmallArray::end (named by the origin check after the code was written; not opened; nothing was adapted from it; CC0-1.0)
-// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1400a0000_4_o2.cpp:197 resembles BSTSmallArray::Clear (named by the origin check after the code was written; not opened; nothing was adapted from it; CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_14279b4e0.cpp:124 resembles iterator::operator* (not opened while drafting; nothing was adapted from it; CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_14279b4e0.cpp:125 resembles iterator::operator++ (not opened while drafting; nothing was adapted from it; CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1403f0000_f_f4_mbstarray.cpp:433 resembles BSTSmallArray::begin (not opened while drafting; nothing was adapted from it; CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1403f0000_f_f4_mbstarray.cpp:434 resembles BSTSmallArray::end (not opened while drafting; nothing was adapted from it; CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1400a0000_4_o2.cpp:197 resembles BSTSmallArray::Clear (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Adapted bodies: BSTSmallArray::const_iterator, BSTSmallArray::iterator, begin, end, Clear, Remove and Erase, from momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1400c0000_c_f4.cpp:616 (CC0-1.0), by way of the merged bscore/BSTArray_301750.h
 // TESObjectREFR: EXE_RTTI STANDIN; partial view, only the member used here is named
 // BSTArrayBase, BSTSmallArrayHeapAllocator, BSTSmallArray, LOADED_REF_DATA, loadedData, _capacity, _local, _data, BSTSmallArrayHeapAllocator::Data, heap, local, _size, data, size: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views

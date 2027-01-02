@@ -7,7 +7,7 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141af0000_3_f4_mbsscraparray-bstarray.cpp:84 (the counterpart of this function; it makes the voice under the same lock)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_142540000_9_o2_mbstarrayheap-nipoint3.cpp:61 resembles BSTSmallArray::operator[] (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_142731ec0.cpp:21 resembles BSSpinLock::Lock (not opened while drafting; nothing was adapted from it; CC0-1.0)
-// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_14134a690.cpp:11 resembles BSSpinLock::Lock (not opened; nothing was adapted from it; CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_14134a690.cpp:11 resembles BSSpinLock::Lock (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // BSXAudio2Audio, BSAudio: EXE_RTTI; partial views, declared again because the merged bsaudio/BSAudio_cd7470.h has another small array and hands the requests over as numbers
 // QMonitorValid, QMonitorVoice: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // BSTSmallArrayHeapAllocator, BSTSmallArrayHeapAllocator::_capacity, BSTSmallArrayHeapAllocator::_local, BSTSmallArrayHeapAllocator::Data, BSTSmallArrayHeapAllocator::_data, Data::heap, Data::local, BSTArrayBase, BSTArrayBase::_size, BSTSmallArray: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
@@ -47,6 +47,7 @@ inline void BSSpinLock::Lock(std::uint32_t a_pauseAttempts)
         return;
     }
     constexpr std::uint32_t kFastSpinThreshold = 10000;
+    // Counts the sleeps of this wait.
     struct
     {
         std::uint32_t uiCounter;

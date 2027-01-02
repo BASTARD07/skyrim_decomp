@@ -13,6 +13,7 @@ constexpr std::uint32_t kMemoryContext2d8900 = 0x6A;
 void TESObjectCELL::QueueAttachChild(TESObjectREFR* a_ref, NiNode* a_parent)
 {
     AutoMemContext context(kMemoryContext2d8900);
+    // Wanted is the 3D that the reference holds itself, whatever a derived class answers; the same below.
     if (!a_ref || !a_ref->TESObjectREFR::Get3D2()) {
         return;
     }

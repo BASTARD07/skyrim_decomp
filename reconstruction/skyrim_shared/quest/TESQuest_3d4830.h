@@ -3,11 +3,12 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Adapted bodies: KillTable follows BSTScatterTableBase::KillTable_14001dcd0, momusdigital/f4_decomp@ac7151ed src/f4global/f4g_14001dcd0.cpp:119 (CC0-1.0); ReleaseHandle has the steps of the merged bssystem/BSPointerHandleManager_1c7bb0.cpp
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_14001dcd0.cpp:119 (KillTable; adapted)
-// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1405d0000_a_f4.cpp:494 (ClearPartialAliasFill of the later game, whose quest keeps its handles in arrays; read during the review; names taken, no body)
-// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1424a0000_7_o2.cpp:379 resembles KillTable (read during the review; the same clean-up in another table; nothing was adapted from it; CC0-1.0)
-// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_140481c80.cpp:313 resembles KillTable (read during the review; the same clean-up in another table; nothing was adapted from it; CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1405d0000_a_f4.cpp:494 (ClearPartialAliasFill of the later game, whose quest keeps its handles in arrays; only names taken)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1424a0000_7_o2.cpp:379 resembles KillTable (read for comparison; the same clean-up in another table; nothing was adapted from it; CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_140481c80.cpp:313 resembles KillTable (read for comparison; the same clean-up in another table; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1402a0000_b_f4_mbsscraparray.cpp:225 resembles TESQuest::GetAlias (not opened; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1405d0000_9_o2.cpp:353 resembles TESQuest::GetAlias (not opened; nothing was adapted from it; CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1424b0000_7_f4_mbsscraparray-bstarrayheap-bstarray.cpp:419 resembles KillTable (found by the origin check; not opened; nothing was adapted from it; CC0-1.0)
 // KillTable, TESQuest::ClearAliases, TESQuest::ClearPartialAliasFill, TESQuest::ReserveAliasedForms, TESQuest::pAliasedLocMap: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // BSTask, IOTask, QueuedPromoteReferencesTask, BGSStoryManagerTreeForm: EXE_RTTI; partial views
 // BSTask::refCount: CRASHLOGGER_PDB(59818@2026.10.24)
@@ -16,9 +17,9 @@
 // TESQuest, TESQuest::refAliasMap, TESQuest::aliasAccessLock, TESQuest::startEventData, TESQuest::aliases, TESQuest::promoteTask, TESQuest::promotedRefs, BGSStoryEvent, BGSStoryEvent::id, BGSStoryEvent::index, BGSStoryEvent::members, BGSBaseAlias, BGSBaseAlias::QType, BGSBaseAlias::aliasName, BGSBaseAlias::owningQuest, BGSBaseAlias::aliasID, QueuedPromoteQuestTask, TESObjectREFR, TESObjectREFR::data, TESObjectREFR::parentCell, TESObjectREFR::extraList, TESObjectCELL, ExtraDataList: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial views
 // BSExtraData, PresenceBitfield, BGSKeyword, BaseExtraList, BaseExtraList::data, BaseExtraList::presence, ExtraDataList::_lock, a_keyword, a_aliasID: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // ExtraDataList::SetLinkedRef, TESQuest::GetAlias: CRASHLOGGER_PDB(59818@2026.10.24)
-// BGSBaseAlias::Slot01, BGSBaseAlias::Slot02, TESObjectCELL::Function2c01d0, IgnoreEntry, SetNextFree, ReleaseHandle, IsTemporary, kTemporaryBit, kNoFreeIndex, g_handleLock21a4278, g_freeListHead21a426c, g_freeListTail21a4270, HandleManager: GUESS(low)
-// unk0C, unk10, unk24, unk038, unk68, unk90, unk0D8, a_handle, a_key, a_value, a_table, a_functor, a_freeMemory, a_entry, a_next, a_ref, a_form, entry, remaining, lock, number, slot, age, old, a_unk, found, count, alias, i: GUESS(low)
-// OBJ_REFR, BSPointerHandle, ObjectRefHandle, HandleEntry, g_handleTable, BSPointerHandleManagerInterface, BSTHashMap, BSTArray, BSTArrayHeapAllocator, BSTSmartPointer, BSIntrusiveRefCounted, BSFixedString, BSReadWriteLock, BSWriteLockGuard, TESForm, BaseFormComponent, BSHandleRefObject, BSTEventSink, BSAnimationGraphEvent, IAnimationGraphManagerHolder: declared and labelled in the included headers
+// BGSBaseAlias::Slot01, BGSBaseAlias::Slot02, TESObjectCELL::Function2c01d0, IgnoreEntry, OwningHandleEntry, OwningHandleEntry::SetNextFree, OwningHandleEntry::flags, OwningHandleEntry::unk04, OwningHandleEntry::ptr, ReleaseHandle, IsTemporary, kTemporaryBit, kNoFreeIndex, g_handleLock21a4278, g_handleTable21a4280, g_freeListHead21a426c, g_freeListTail21a4270, HandleManager: GUESS(low)
+// unk0C, unk10, unk24, unk038, unk68, unk90, unk0D8, a_handle, a_key, a_value, a_table, a_functor, a_freeMemory, a_next, a_ref, a_form, entry, remaining, lock, number, slot, age, a_unk, found, count, alias, i: GUESS(low)
+// OBJ_REFR, BSPointerHandle, ObjectRefHandle, NiPointer, BSPointerHandleManagerInterface, BSTHashMap, BSTArray, BSTArrayHeapAllocator, BSTSmartPointer, BSIntrusiveRefCounted, BSFixedString, BSReadWriteLock, BSWriteLockGuard, TESForm, BaseFormComponent, BSHandleRefObject, BSTEventSink, BSAnimationGraphEvent, IAnimationGraphManagerHolder: declared and labelled in the included headers
 #pragma once
 
 #include <cstddef>
@@ -27,9 +28,10 @@
 
 #include "../../bscore/BSReadWriteLock.h"
 #include "../../bscore/BSTEventSink.h"
-#include "../../bscore/BSTHashMap_3d5c70.h"
+#include "../../bscore/BSTHashMap_1200650.h"
 #include "../../bscore/BSTSmartPointer.h"
 #include "../../gamebryo/nianimation/IAnimationGraphManagerHolder_194880.h"
+#include "../../gamebryo/nimain/NiPointer.h"
 #include "../../skyrim/ai/BSPointerHandleManagerInterface.h"
 #include "../forms/TESForm.h"
 #include "../refs/BSHandleRefObject.h"
@@ -211,10 +213,26 @@ static_assert(offsetof(TESQuest, promotedRefs) == 0x250, "TESQuest::promotedRefs
 
 using HandleManager = BSPointerHandleManagerInterface<TESObjectREFR>;
 
+// A place of the handle table as its owner sees it: the place counts as one holder of its object.
+struct OwningHandleEntry
+{
+    // Names the place that follows in the list of free places.
+    void SetNextFree(std::uint32_t a_next)
+    {
+        flags = (flags & ~HandleManager::kIndexMask) | (a_next & HandleManager::kIndexMask);
+    }
+
+    std::uint32_t                flags;  // 00
+    std::uint32_t                unk04;  // 04
+    NiPointer<BSHandleRefObject> ptr;    // 08
+};
+static_assert(sizeof(OwningHandleEntry) == 0x10, "OwningHandleEntry size");
+
 constexpr std::uint32_t kTemporaryBit = 14;
 constexpr std::uint32_t kNoFreeIndex = 0xFFFFFFFF;
 
 extern BSReadWriteLock        g_handleLock21a4278;      // rva: 0x21a4278
+extern OwningHandleEntry      g_handleTable21a4280[];   // the table that the lookup in the included header reads as g_handleTable; rva: 0x21a4280
 extern volatile std::uint32_t g_freeListHead21a426c;    // volatile: shared across threads, changed under the lock; rva: 0x21a426c
 extern volatile std::uint32_t g_freeListTail21a4270;    // volatile: shared across threads, changed under the lock; rva: 0x21a4270
 
@@ -226,12 +244,6 @@ void IgnoreEntry(const K& a_key, const V& a_value);  // callee at 0x297b70 for r
 inline bool IsTemporary(const TESForm& a_form)
 {
     return ((a_form.formFlags >> kTemporaryBit) & 1) != 0;
-}
-
-// Names the place that follows in the list of free places.
-inline void SetNextFree(HandleEntry& a_entry, std::uint32_t a_next)
-{
-    a_entry.flags = (a_entry.flags & ~HandleManager::kIndexMask) | (a_next & HandleManager::kIndexMask);
 }
 
 // Frees the place of a handle that is still valid and puts it at the end of the list of free places.
@@ -246,21 +258,18 @@ inline void ReleaseHandle(const ObjectRefHandle& a_handle)
     const std::uint32_t number = a_handle.handle;
     const std::uint32_t slot = number & HandleManager::kIndexMask;
     const std::uint32_t age = number & HandleManager::kAgeMask;
-    HandleEntry&        entry = g_handleTable[slot];
+    OwningHandleEntry&  entry = g_handleTable21a4280[slot];
     if ((entry.flags & HandleManager::kInUseBit) && (entry.flags & HandleManager::kAgeMask) == age) {
         entry.ptr->refCount &= BSHandleRefObject::kRefCountMask;
-        if (BSHandleRefObject* const old = entry.ptr) {
-            entry.ptr = nullptr;
-            old->DecRefCount();
-        }
+        entry.ptr = nullptr;
         entry.flags &= ~HandleManager::kInUseBit;
 
         if (g_freeListTail21a4270 == kNoFreeIndex) {
             g_freeListHead21a426c = slot;
         } else {
-            SetNextFree(g_handleTable[g_freeListTail21a4270], slot);
+            g_handleTable21a4280[g_freeListTail21a4270].SetNextFree(slot);
         }
-        SetNextFree(entry, slot);
+        entry.SetNextFree(slot);
         g_freeListTail21a4270 = slot;
     }
 }
@@ -271,12 +280,13 @@ inline void KillTable(Table& a_table, Functor& a_functor, bool a_freeMemory)
 {
     if (a_table.kStorage.pTable) {
         typename Table::EntryType* entry = a_table.kStorage.pTable;
-        for (std::uint32_t remaining = a_table.uiSize; remaining; ++entry) {
-            --remaining;
+        std::uint32_t              remaining = a_table.uiSize;
+        while (remaining--) {
             if (entry->pNext) {
                 a_functor(entry->Key, entry->Value);
                 entry->pNext = nullptr;
             }
+            ++entry;
         }
         if (a_freeMemory) {
             a_table.kStorage.Free(a_table.kStorage.pTable);

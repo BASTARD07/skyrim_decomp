@@ -100,7 +100,7 @@ public:
         constexpr std::uint32_t kVerticesPerQuad = 4;
         constexpr std::size_t   kVertexSize = 48;
 
-        BSParticleShaderProperty* particleProperty = reinterpret_cast<BSParticleShaderProperty*>(properties[1].object);
+        BSParticleShaderProperty* particleProperty = static_cast<BSParticleShaderProperty*>(properties[1].object);
         const std::uint32_t       quads = Min(particleProperty->Function15336e0(), kMaxQuads);
         vertexCount = static_cast<std::uint16_t>(quads * kVerticesPerQuad);
         if (quads > 0) {

@@ -3,16 +3,16 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Adapted bodies: RemoveAtImpl follows BSTScatterTableBase::RemoveAtImpl, momusdigital/f4_decomp@ac7151ed src/f4global/f4g_14016dd00.cpp:176 (CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_14016dd00.cpp:176 (RemoveAtImpl; adapted)
-// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1405d0000_a_f4.cpp:170 (ClearAliases of the later game, whose quest keeps its handles in arrays; read during the review; names taken, no body)
-// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_142790000_6_f4.cpp:494 resembles RemoveAtImpl (read during the review; the same body as the file above; nothing was adapted from it; CC0-1.0)
-// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141330000_a_f4.cpp:937 resembles RemoveAtImpl (read during the review; the same body as the file above; nothing was adapted from it; CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1405d0000_a_f4.cpp:170 (ClearAliases of the later game, whose quest keeps its handles in arrays; only names taken)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_142790000_6_f4.cpp:494 resembles RemoveAtImpl (read for comparison; the same body as the file above; nothing was adapted from it; CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141330000_a_f4.cpp:937 resembles RemoveAtImpl (read for comparison; the same body as the file above; nothing was adapted from it; CC0-1.0)
 // RemoveAtImpl, BGSRefAlias::RemoveFromRef, IOManager::CancelTask: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); CrashLogger gives the name CancelTask to 0xfc2f60, not to the callee here
 // IOManager, BSTaskManager: EXE_RTTI; partial views; only the first base of BSTaskManager has a table at its start, and it is left out
-// BGSDynamicPersistenceManager::DemoteAll: GUESS(low); the merged unmapped/support/ReferencePromoter_2048d0.h calls it PromoteAll, but the quest calls it where it lets its references go; the merged world/BGSLocation_29a270.h calls it ReleaseArray
+// BGSDynamicPersistenceManager::DemoteAll: GUESS(low); the merged unmapped/support/ReferencePromoter_2048d0.h calls it PromoteAll, but CrashLogger names the callee 0x204ba0, which its merged body runs for each reference, DemoteReference; the merged world/BGSLocation_29a270.h calls it ReleaseArray
 // BGSRefAlias: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial view
 // BGSDynamicPersistenceManager: CRASHLOGGER_PDB(59818@2026.10.24); partial views
 // kQuestRuntimeData: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// ReferenceListLock2057e0, AsRefAlias, NextOccupied, RefAliasMap, g_refAliasTypeName31e0290, g_ioManager331f570, g_persistence219e5b8: GUESS(low)
+// ReferenceListLock2057e0, AsRefAlias, NextOccupied, g_refAliasTypeName31e0290, g_ioManager331f570, g_persistence219e5b8: GUESS(low)
 // a_owner: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the name of such a parameter in the community classes
 // a_handle, a_task, a_arg, a_references, a_alias, a_entry, a_end, a_map, a_place, Map, Entry, table, entry, next, home, found, result: GUESS(low)
 // TESQuest, BGSBaseAlias, BGSStoryEvent, QueuedPromoteQuestTask, TESObjectREFR: declared and labelled in the included skyrim_shared/quest/TESQuest_3d4830.h
@@ -65,8 +65,6 @@ extern const BSFixedString           g_refAliasTypeName31e0290;  // rva: 0x31e02
 extern IOManager*                    g_ioManager331f570;         // rva: 0x331f570
 extern BGSDynamicPersistenceManager* g_persistence219e5b8;       // rva: 0x219e5b8
 
-using RefAliasMap = BSTHashMap<std::uint32_t, ObjectRefHandle>;
-
 // The alias as a reference alias, or null when there is none or it is of another type.
 inline BGSRefAlias* AsRefAlias(BGSBaseAlias* a_alias)
 {
@@ -94,12 +92,12 @@ inline Entry* NextOccupied(Entry* a_entry, const Entry* a_end)
 
 // Takes the entry at a place out of a map and gives the place of the next used entry.
 template <class Map>
-inline typename Map::ConstIterator RemoveAtImpl(Map& a_map, const typename Map::ConstIterator& a_place)
+inline typename Map::Iterator RemoveAtImpl(Map& a_map, const typename Map::Iterator& a_place)
 {
     using Entry = typename Map::EntryType;
 
     auto&  table = a_map.table;
-    Entry* entry = const_cast<Entry*>(a_place.pCurr);
+    Entry* entry = a_place.cur;
     if (entry) {
         Entry* next = entry->pNext;
         if (next) {
@@ -126,7 +124,7 @@ inline typename Map::ConstIterator RemoveAtImpl(Map& a_map, const typename Map::
             next->pNext = nullptr;
             ++table.uiFree;
         }
-        entry = NextOccupied(entry, a_place.pEnd);
+        entry = NextOccupied(entry, a_place.endPtr);
     }
-    return typename Map::ConstIterator(entry, a_place.pEnd);
+    return typename Map::Iterator(entry, a_place.endPtr);
 }

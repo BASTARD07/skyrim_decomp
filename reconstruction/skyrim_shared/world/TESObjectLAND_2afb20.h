@@ -13,7 +13,7 @@
 // a_density, a_minSlope, a_maxSlope, a_unitsFromWater, a_waterState, a_positionRange, a_heightRange, a_colorRange, a_wavePeriod, a_set: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // GRASS_WATER_STATE, kAboveOnlyAtLeast, GRASS_DATA, GRASS_DATA::density, minSlopeDegrees, maxSlopeDegrees, distanceFromWaterLevel, underwater, GRASS_DATA::positionRange, GRASS_DATA::heightRange, GRASS_DATA::colorRange, GRASS_DATA::wavePeriod, flags, Flag, kVertexLighting, kUniformScale, kFitSlope, data: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // LandGrassList, item, next, TESLandTexture::Function2b6f90: GUESS(low); the names that the merged TESLandTexture_2b6f90.h uses
-// GetMeanDensity, kSampleCount, a_params, a_index, a_quad, a_vertex, a_capacity, kQuadCount, kVertexCount, kLayerCount: GUESS(low)
+// GetMeanDensity, kSampleCount, a_params, a_quad, a_vertex, a_capacity, kQuadCount, kVertexCount, kLayerCount: GUESS(low)
 // g_texturePctThreshold207b8a8, g_maxGrassTypesPerTexture207b890, g_waveOffsetRange207ac80: GUESS(low); after the names the setting objects carry
 // GrassParam::density, unk24, unk28: GUESS(low)
 #pragma once
@@ -94,6 +94,24 @@ struct GrassParam
 {
     static constexpr std::int32_t kSampleCount = 9;
 
+    // The mean density over the samples.
+    float GetMeanDensity() const
+    {
+        float sum = 0.0f;
+        for (std::int32_t i = 0; i < kSampleCount; ++i) {
+            sum += density[i];
+        }
+        return sum / static_cast<float>(kSampleCount);
+    }
+
+    // Sets every sample to zero.
+    void ClearDensity()
+    {
+        for (std::int32_t i = 0; i < kSampleCount; ++i) {
+            density[i] = 0.0f;
+        }
+    }
+
     const char*   modelName;              // 00
     std::uint32_t grassFormID;            // 08
     float         positionRange;          // 0C
@@ -159,21 +177,3 @@ static_assert(offsetof(TESObjectLAND, loadedData) == 0x40, "TESObjectLAND::loade
 extern Setting g_texturePctThreshold207b8a8;     // rva: 0x207b8a8
 extern Setting g_maxGrassTypesPerTexture207b890;  // rva: 0x207b890
 extern Setting g_waveOffsetRange207ac80;          // rva: 0x207ac80
-
-// The mean density of one entry over its samples.
-inline float GetMeanDensity(const GrassParam* a_params, std::uint32_t a_index)
-{
-    float sum = 0.0f;
-    for (std::int32_t i = 0; i < GrassParam::kSampleCount; ++i) {
-        sum += a_params[a_index].density[i];
-    }
-    return sum / static_cast<float>(GrassParam::kSampleCount);
-}
-
-// Sets every sample of one entry to zero.
-inline void ClearDensity(GrassParam* a_params, std::uint32_t a_index)
-{
-    for (std::int32_t i = 0; i < GrassParam::kSampleCount; ++i) {
-        a_params[a_index].density[i] = 0.0f;
-    }
-}

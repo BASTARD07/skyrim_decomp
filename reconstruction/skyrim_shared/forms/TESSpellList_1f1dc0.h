@@ -63,7 +63,9 @@ public:
                     } else {
                         actorEffects->spells[i] = actorEffects->spells[actorEffects->numSpells - 1];
                     }
-                    i = actorEffects->numSpells--;
+                    // Only the first hit is taken out: from the old end the search stops.
+                    i = actorEffects->numSpells;
+                    --actorEffects->numSpells;
                 }
             }
         }
@@ -82,7 +84,9 @@ public:
                     } else {
                         actorEffects->levSpells[i] = actorEffects->levSpells[actorEffects->numlevSpells - 1];
                     }
-                    i = actorEffects->numlevSpells--;
+                    // Only the first hit is taken out: from the old end the search stops.
+                    i = actorEffects->numlevSpells;
+                    --actorEffects->numlevSpells;
                 }
             }
         }
@@ -101,7 +105,9 @@ public:
                     } else {
                         actorEffects->shouts[i] = actorEffects->shouts[actorEffects->numShouts - 1];
                     }
-                    i = actorEffects->numShouts--;
+                    // Only the first hit is taken out: from the old end the search stops.
+                    i = actorEffects->numShouts;
+                    --actorEffects->numShouts;
                 }
             }
         }

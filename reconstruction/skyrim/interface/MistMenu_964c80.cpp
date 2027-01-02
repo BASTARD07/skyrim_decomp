@@ -18,7 +18,7 @@ constexpr IO_TASK_PRIORITY kAnimationLoadPriority = static_cast<IO_TASK_PRIORITY
 // guess: the update also moves the controllers on.
 constexpr std::uint32_t kUpdateControllers = 1;
 
-// When the mist, or later the way of the camera, began. Only this file uses it.
+// When the mist, or later the way of the camera, began.
 static std::uint32_t s_startTime3258468;  // data at 0x3258468
 
 // Moves the load screen on: shows the model once it is loaded and fades it, sets the mist up once and animates it,
@@ -30,6 +30,7 @@ void MistMenu::AdvanceMovie(float a_interval, std::uint32_t a_currentTime)
         return;
     }
 
+    // The placeholder class gives the empty string: without the name of a model there is nothing to wait for.
     if ((loadScreenDBHandle._entry && loadScreenDBHandle._entry->IsReady()) || g_string3258450.value == ClassTypeLeaf545380::QClassType().value) {
         if (!showLoadScreen && !g_flag3258428) {
             Function965e80(1.0f, g_zeroPoint331c458, g_zeroPoint331c458, nullptr);

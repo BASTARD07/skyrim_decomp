@@ -16,7 +16,8 @@
 // Actor, ActorHandle, TESObjectREFR, TESBoundObject, TESFullName, TESModel, BGSPreloadable, BGSDestructibleObjectForm, BSPointerHandle, BSPointerHandleManagerInterface, GetSmartPointer, NiPointer, NiRefObject, NiPoint3, Setting: from the included headers, labelled there
 // CombatAimController::magicCaster, CombatAimController::target, CombatAimController::priority1, CombatAimController::priority2, MagicCaster: CRASHLOGGER_PDB(59818@2026.10.24); as in the merged CombatAimController_80a650.h
 // CombatController::state, CombatController::attackerHandle, CombatController::targetHandle, CombatController::cachedAttacker, CombatController::cachedTarget, CombatController::handleCount, BGSProjectile::IsGrenade: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// BGSProjectileData, flags, gravity, BGSProjectile::data: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial view; the flags and the types beside them are read here as one word, as in the merged skyrim/ai/ActorProcess_6ffc40.h
+// BGSProjectileData, gravity, BGSProjectile::data: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial view
+// flagsAndTypes: GUESS(low); two members in the community declaration, read here as one word as in the merged skyrim/ai/ActorProcess_6ffc40.h
 // BSRandom: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); a namespace there
 // AITimer::aiTimer, AITimer::timer, AITimeStamp::timeStamp, CombatState::unk00: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // CombatController::GetAttacker, CombatController::GetTarget, CombatAimController::GetAttacker: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
@@ -76,8 +77,8 @@ enum ACTOR_LOS_LOCATION : std::int32_t
 // How a projectile behaves. Partial view.
 struct BGSProjectileData
 {
-    std::uint32_t flags;    // 00, the projectile type starts at bit 16
-    float         gravity;  // 04
+    std::uint32_t flagsAndTypes;  // 00; the types start at bit 16
+    float         gravity;        // 04
 };
 
 // What is shot or thrown.
@@ -91,7 +92,7 @@ class BGSProjectile :
 public:
     static constexpr std::uint32_t kGrenadeBit = 17;
 
-    bool IsGrenade() const { return ((data.flags >> kGrenadeBit) & 1) != 0; }
+    bool IsGrenade() const { return ((data.flagsAndTypes >> kGrenadeBit) & 1) != 0; }
     // The share of the world's gravity that acts on it; all of it on a grenade.
     float GetGravity() const { return IsGrenade() ? 1.0f : data.gravity; }
 

@@ -21,13 +21,10 @@ void TESQuest::ClearAliases()
         promoteTask.Reset();
     }
 
-    for (auto it = refAliasMap.BeginImpl(); it != refAliasMap.EndImpl();) {
+    for (auto it = refAliasMap.begin(); it != refAliasMap.end();) {
         ObjectRefHandle handle;
         std::uint32_t   aliasID = 0;
-        if (it.pCurr) {
-            aliasID = it.pCurr->Key;
-            handle = it.pCurr->Value;
-        }
+        it.Get(aliasID, handle);
         it = RemoveAtImpl(refAliasMap, it);
 
         if (!(handle == ObjectRefHandle())) {

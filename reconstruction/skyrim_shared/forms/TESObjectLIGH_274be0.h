@@ -3,14 +3,13 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Adapted bodies: TESObjectLIGH::Update, GetAnimOffsets, SetAnimOffsets, NiSinQ, NiSinCosQ, from momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140320000_1_f2_mnipoint3.cpp:106 (CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140320000_1_f2_mnipoint3.cpp:106 (TESObjectLIGH::Update and its helpers)
-// Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_00500000_o2.cpp:29680 resembles Min (found by the origin check after drafting; that file was not opened; nothing was adapted from it; CC0-1.0)
-// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_141af69c0.cpp:188 resembles Min (found by the origin check after drafting; that file was not opened; nothing was adapted from it; CC0-1.0)
-// Sibling source: momusdigital/fnv_decomp@2b07cb3e src/bsmenu/font.cpp:2686 resembles Max (found by the origin check after drafting; that file was not opened; nothing was adapted from it; CC0-1.0)
-// Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_00480000_o2.cpp:7509 resembles Max (found by the origin check after drafting; that file was not opened; nothing was adapted from it; CC0-1.0)
-// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_140769830.cpp:332 resembles Max (found by the origin check after drafting; that file was not opened; nothing was adapted from it; CC0-1.0)
+// Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_00500000_o2.cpp:29680 resembles Min (not opened while drafting; nothing was adapted from it; CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_141af69c0.cpp:188 resembles Min (not opened while drafting; nothing was adapted from it; CC0-1.0)
+// Sibling source: momusdigital/fnv_decomp@2b07cb3e src/bsmenu/font.cpp:2686 resembles Max (not opened while drafting; nothing was adapted from it; CC0-1.0)
+// Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_00480000_o2.cpp:7509 resembles Max (not opened while drafting; nothing was adapted from it; CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_140769830.cpp:332 resembles Max (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // TESObjectLIGH, TESBoundAnimObject, TESObjectREFR, ShadowSceneNode: EXE_RTTI; partial views
-// TESObjectLIGH::Update, NiSinQ, TESObjectREFR::GetFade, GetAnimOffsets, SetAnimOffsets: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); declared in the cited file
-// NiSinCosQ: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0); src/fallout/ai/movement/detailedactorpathhandler.cpp:224 declares it
+// TESObjectLIGH::Update, NiSinQ, NiSinCosQ, TESObjectREFR::GetFade, GetAnimOffsets, SetAnimOffsets: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); declared in the cited file
 // OBJ_LIGH, time, radius, color, flags, fallofExponent, fov, nearDistance, flickerPeriodRecip, flickerIntensityAmplitude, flickerMovementAmplitude, TESObjectLIGH::data, TESObjectLIGH::fade, TES_LIGHT_FLAGS, TES_LIGHT_FLAGS::kFlicker, TES_LIGHT_FLAGS::kPulse, TES_LIGHT_FLAGS::kPulseSlow: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // ShadowSceneNode::TryQueueLightRemove, TaskQueueInterface, TaskQueueInterface::QueueUpdateNiObject, IsTaskPoolRequired: CRASHLOGGER_PDB(59818@2026.10.24)
 // g_shadowSceneNode20d68b0, g_taskQueue3242650, g_secondsSinceLastFrame3275608, g_sineTable331c6f0, g_cosineTable331cef0, g_lightOffLimit1b3d4d8, RandomFloat1d6e40: GUESS(low)

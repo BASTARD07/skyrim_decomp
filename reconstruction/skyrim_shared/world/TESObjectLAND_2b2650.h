@@ -14,8 +14,8 @@
 // BSGeometry: EXE_RTTI STANDIN
 // radiusBits: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0); as in the merged gamebryo/nimain/NiAVObject_675110.h
 // g_zeroPoint331c458: GUESS(low); the name merged units use
-// GeometryVisitor, ChildArray, kDataLoaded, items, a_block, a_bound, a_center, a_context, a_radius, a_visitor, a_time, a_first, a_firstVelocity, a_second, a_secondVelocity, geometry, geometryBound, meshBound, NiAVObject::unk030, ChildArray::unk00, ChildArray::unk10: GUESS(low)
-// NiObjectNET, NiPoint3, TESForm, TESChildCell: from the included headers, labelled there
+// GeometryVisitor, kDataLoaded, a_block, a_bound, a_center, a_context, a_radius, a_visitor, a_time, a_first, a_firstVelocity, a_second, a_secondVelocity, geometry, geometryBound, meshBound, NiAVObject::unk030: GUESS(low)
+// NiTObjectArray, GetAt, NiPointer, NiObjectNET, NiPoint3, TESForm, TESChildCell: from the included headers, labelled there
 #pragma once
 
 #include <cstddef>
@@ -23,6 +23,8 @@
 
 #include "declarations/NiObjectNET.h"
 #include "gamebryo/nimain/NiPoint3_f23b90.h"
+#include "gamebryo/nimain/NiPointer_194880.h"
+#include "gamebryo/nimain/NiTArray_150ed00.h"
 #include "skyrim_shared/forms/TESChildCell.h"
 #include "skyrim_shared/forms/TESForm.h"
 
@@ -64,17 +66,10 @@ class BSGeometry : public NiAVObject
 class NiNode : public NiAVObject
 {
 public:
-    struct ChildArray
-    {
-        void*         unk00;  // 00
-        NiAVObject**  items;  // 08
-        std::uint64_t unk10;  // 10
-    };
-
     // The shape of the land hangs first under the node of its quarter.
-    BSGeometry* GetLandGeometry() const { return static_cast<BSGeometry*>(children.items[0]); }
+    BSGeometry* GetLandGeometry() const { return static_cast<BSGeometry*>(children.GetAt(0).get()); }
 
-    ChildArray children;  // 110
+    NiTObjectArray<NiPointer<NiAVObject>> children;  // 110
 };
 static_assert(sizeof(NiNode) == 0x128, "NiNode size");
 

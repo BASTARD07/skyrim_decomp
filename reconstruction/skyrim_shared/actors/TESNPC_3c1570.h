@@ -3,7 +3,7 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_1405b76b0.cpp:235
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1402c0000_7_o2.cpp:130 resembles ResolveFormPointer (found by the origin check after drafting; not opened; nothing was adapted from it; CC0-1.0)
-// Adapted bodies: TESNPC::InitItemImpl, PlayerCharacter::SetCharGenRace, IsFlagSet, IsFormFlagSet, from f4g_1405b76b0.cpp (CC0-1.0)
+// Adapted bodies: TESNPC::InitItemImpl, PlayerCharacter::SetCharGenRace, IsFlagSet, IsFormFlagSet, from f4g_1405b76b0.cpp (CC0-1.0); TESNPC::Function3c28e0, from the merged TESNPC_3c28e0.cpp
 // TESNPC, TESActorBase, TESActorBaseData, TESSpellList, TESAIForm, BGSSkinForm, BGSAttackDataForm, BGSPerkRankArray, TESRaceForm, BGSOverridePackCollection, TESRace: STANDIN EXE_RTTI; partial views with their full base lists, TESRace with its first base only
 // BGSColorForm, BGSTextureSet, BGSHeadPart, BGSListForm, BGSOutfit, TESClass, TESCombatStyle, TESFaction, TESObjectARMO, PlayerCharacter, MenuOpenCloseEvent: STANDIN EXE_RTTI; partial views with their first bases only; most are empty because only the class is needed for a cast
 // InitItemImpl, GetHasPLSpecTex, GetCombatStyle, SetCombatStyle, a_combatStyle, FormType, Faction, FormList, Outfit, BGSAttackDataMap, PerkRankData, CreatureSounds: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
@@ -11,6 +11,7 @@
 // npcClass, headRelatedData, giftFilter, combatStyle, height, weight, soundCreature, creatureSounds, farSkin, defaultOutfit, sleepOutfit, defaultPackList, crimeFaction, headParts, numHeadParts, tintLayers: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the two sounds are in a union named Sounds there
 // kIsChargenFacePresetBit, kUsesTemplateBit, kInitializedBit: GUESS(low); after the masks of the same names without Bit in the community headers
 // GetFormID: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); a member of TESForm there
+// ChangeFlag, kAIData, kNPCSkills: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // SetCharGenRace: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // PlayerCharacter::charGenRace: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // SetCharGenRace::a_race: GUESS(low)
@@ -26,7 +27,7 @@
 // LookupFormByID, GetBaseTemplateForm, InitItem, VisitPerksWithContext, ReportProblem21fe70, InitDestructibleForm, StoredFormID, GetTintAsset: GUESS(low); as in merged units
 // NiPointer<PlayerCharacter> as the type of g_player3230778: GUESS(low); as in the merged skyrim_shared/saveload/BGSSaveLoadManager_623310.h
 // OBJ_REFR, objectReference, TESObjectREFR::data: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial view
-// g_player3230778, g_chargenFacePresets31e0538, g_badTintPresetFormat185f2b0, GetDefaultCombatStyle269db0, ResolveForms1e01d0, InitKeywordForm1d89d0, Function3b0090, Function3c5850, Function3c66f0, ResolveFormPointer, IsFlagSet, IsFormFlagSet, kPlayerBaseID: GUESS(low)
+// g_player3230778, g_chargenFacePresets31e0538, g_badTintPresetFormat185f2b0, GetDefaultCombatStyle269db0, ResolveForms1e01d0, InitKeywordForm1d89d0, Function3b0090, Function3c5850, Function3c28e0, Function3c66f0, ResolveFormPointer, ResolveFormID, IsFlagSet, IsFormFlagSet, kPlayerBaseID: GUESS(low)
 // a_bit, Function3b0090::a_set, GetTintAsset::a_index, CopyHeadPartsFrom::a_count, T, a_owner, a_context, a_headParts, a_items, a_out, a_outCount, a_formID, a_file, a_format, a_form, a_component, a_pointer, every unk field: GUESS(low)
 // storedID, headDataID, form, i, j, flattened, count, layer, asset, presetID, index: GUESS(low)
 #pragma once
@@ -311,12 +312,30 @@ public:
         std::uint16_t preset;     // 06
     };
 
+    // What a saved game has to note about an actor base.
+    enum ChangeFlag : std::uint32_t
+    {
+        kAIData = 1 << 3,
+        kNPCSkills = 1 << 9
+    };
+
     void InitItemImpl() override;  // 13; compared: 0x3c1570
 
     void GenerateFlattenedHeadPartArray(BSScrapArray<BGSHeadPart*>& a_headParts);  // callee at 0x3c39c0
     void Function3c5850();                                                         // callee at 0x3c5850
     void CopyHeadPartsFrom(BGSHeadPart* const* a_items, std::uint32_t a_count, BGSHeadPart**& a_out, std::uint32_t& a_outCount);  // callee at 0x3c5960
     void Function3c66f0();                                                         // callee at 0x3c66f0
+
+    // guess: brings the values that follow from race and class up to date, and notes the change for the saved game.
+    void Function3c28e0()
+    {
+        if (race && npcClass) {
+            if (IsAutoCalc()) {
+                Function3c66f0();
+            }
+            AddChange(kAIData | kNPCSkills);
+        }
+    }
 
     std::uint64_t    unk190[6];        // 190
     TESClass*        npcClass;         // 1C0
@@ -413,11 +432,10 @@ inline std::uint32_t StoredFormID(T* a_pointer)
     return static_cast<std::uint32_t>(reinterpret_cast<std::uintptr_t>(a_pointer));
 }
 
-// Turns the form ID that a pointer of a record holds into the form; a_formID receives the full ID. False when the ID names no form of that kind, an empty ID is fine.
+// Looks up the form with an ID of the owner's file; a_formID becomes the full ID. False when it names no form of that kind, an empty ID is fine.
 template <class T>
-inline bool ResolveFormPointer(const TESForm* a_owner, T*& a_pointer, std::uint32_t& a_formID)
+inline bool ResolveFormID(const TESForm* a_owner, std::uint32_t& a_formID, T*& a_pointer)
 {
-    a_formID = StoredFormID(a_pointer);
     if (a_formID) {
         AddCompileIndex(a_formID, a_owner->GetFile(-1));
         a_pointer = dynamic_cast<T*>(LookupFormByID(a_formID));
@@ -427,4 +445,12 @@ inline bool ResolveFormPointer(const TESForm* a_owner, T*& a_pointer, std::uint3
         return false;
     }
     return true;
+}
+
+// Turns the form ID that a pointer of a record holds into the form; a_formID receives the full ID.
+template <class T>
+inline bool ResolveFormPointer(const TESForm* a_owner, T*& a_pointer, std::uint32_t& a_formID)
+{
+    a_formID = StoredFormID(a_pointer);
+    return ResolveFormID(a_owner, a_formID, a_pointer);
 }

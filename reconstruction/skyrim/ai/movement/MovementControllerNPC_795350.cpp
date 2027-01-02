@@ -6,8 +6,18 @@
 // Recipe: reconstruction/recipes/msvc-19.16.27054-o2-root-includes.json
 // 0x795350 MovementControllerNPC::SelectIdle
 // found, process, action: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
-// possibleIdles, results, i, result, clips, sequence, playable, stop, start, chosen, guard, noMovement, a_movementData, a_filter, a_result: GUESS(low)
+// possibleIdles, results, i, result, clips, sequence, playable, stop, start, chosen, guard, noMovement, kSequenceRoom, kPlayerPriority, kActorPriority, a_movementData, a_filter, a_result: GUESS(low)
 #include "MovementControllerNPC_795350.h"
+
+namespace
+{
+    // An idle and the one that stops or starts the actor before it.
+    constexpr std::uint32_t kSequenceRoom = 2;
+
+    // How urgent the animation files are.
+    constexpr std::uint32_t kPlayerPriority = 2;
+    constexpr std::uint32_t kActorPriority = 1;
+}
 
 // Finds the idles that fit the coming movement, works out the movement each of them brings and lets the filter choose one.
 bool MovementControllerNPC::SelectIdle(const IdleSelectionMovementData& a_movementData, ISelectIdleFilter& a_filter, IdleResultMovementData& a_result)
@@ -46,7 +56,7 @@ bool MovementControllerNPC::SelectIdle(const IdleSelectionMovementData& a_moveme
                         result.unk60 = false;
 
                         BSScrapArray<UtilsClipData> clips;
-                        BSScrapArray<TESIdleForm*>  sequence(2);
+                        BSScrapArray<TESIdleForm*>  sequence(kSequenceRoom);
                         sequence.Add(possibleIdles[i]);
                         bool playable = Function3b9a20(pActor, sequence, clips, -1);
                         if (a_movementData.type == IdleSelectionMovementData::PATH_END) {
@@ -82,7 +92,7 @@ bool MovementControllerNPC::SelectIdle(const IdleSelectionMovementData& a_moveme
                             const IdleResultMovementData& result = results[static_cast<std::uint32_t>(chosen)];
                             {
                                 BSSpinLockGuard guard(unk1A0);
-                                unk1A8 = Function7da170(result.DynamicAnimationFilename, pActor, 0x2F, pActor == g_actor31df300 ? 2 : 1, *this, unk1A0, true);
+                                unk1A8 = Function7da170(result.DynamicAnimationFilename, pActor, 0x2F, pActor == g_actor31df300 ? kPlayerPriority : kActorPriority, *this, unk1A0, true);
                                 found = unk1A8 != nullptr;
                             }
                             found = !g_animationFileManager31e0b30 || found;

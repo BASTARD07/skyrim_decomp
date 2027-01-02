@@ -10,16 +10,16 @@
 // NiRTTI_bhkNiTriStripsShape, NiRTTI_bhkPackedNiTriStripsShape, NiRTTI_bhkBvTreeShape: EXE_RTTI; the class names the three records are set up with
 // IsKindOf, a_type: GUESS(low); as in the merged bshavok/NiAVObject_1054aa0.h
 // a_object: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); the name of such a parameter in the community classes; the scene object here, or the object under test
-// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1404a0000_3_f4.cpp:43 resembles IsKindOf (read during the review; the same loop as a member; nothing was adapted from it; CC0-1.0)
-// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140050000_3_f5.cpp:47 resembles IsKindOf (read during the review; the same loop as a member; nothing was adapted from it; CC0-1.0)
-// Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_00780000_o2.cpp:55256 resembles ToHavok (read during the review; the same conversion with the scale of the older game; nothing was adapted from it; CC0-1.0)
-// Sibling source: momusdigital/f3_decomp@f5bac1b5 src/havok/animation/animation/rig/hkaskeletonutils.cpp:608 resembles hkVector4::operator= (found by the origin check after drafting; that file was not opened; nothing was adapted from it; CC0-1.0)
-// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141f60000_e_o2.cpp:17 resembles hkVector4::operator= (found by the origin check after drafting; that file was not opened; nothing was adapted from it; CC0-1.0)
-// Sibling source: momusdigital/fnv_decomp@2b07cb3e src/havok/common/base/math/swepttransform/hkswepttransformutil_gs_nogs_variant_rtm_variant.cpp:812 resembles hkVector4::operator() (found by the origin check after drafting; that file was not opened; nothing was adapted from it; CC0-1.0)
-// Sibling source: momusdigital/f3_decomp@f5bac1b5 src/havok/common/base/math/matrix/hkmatrix3.cpp:762 resembles hkVector4::operator() (found by the origin check after drafting; that file was not opened; nothing was adapted from it; CC0-1.0)
-// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140830000_5_f4_mnipoint3.cpp:125 resembles ToHavok (found by the origin check after drafting; that file was not opened; nothing was adapted from it; CC0-1.0)
-// Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_00560000_o2.cpp:19104 resembles IsKindOf (found by the origin check after drafting; the body was not opened; nothing was adapted from it; CC0-1.0)
-// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140d90000_c_o2_mnipoint3copy-nipoint3ops.cpp:59 resembles ToHavok (found by the origin check after drafting; the body was not opened; nothing was adapted from it; CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1404a0000_3_f4.cpp:43 resembles IsKindOf (the same loop as a member; nothing was adapted from it; CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140050000_3_f5.cpp:47 resembles IsKindOf (the same loop as a member; nothing was adapted from it; CC0-1.0)
+// Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_00780000_o2.cpp:55256 resembles ToHavok (the same conversion with the scale of the older game; nothing was adapted from it; CC0-1.0)
+// Sibling source: momusdigital/f3_decomp@f5bac1b5 src/havok/animation/animation/rig/hkaskeletonutils.cpp:608 resembles hkVector4::operator= (not opened while drafting; nothing was adapted from it; CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141f60000_e_o2.cpp:17 resembles hkVector4::operator= (not opened while drafting; nothing was adapted from it; CC0-1.0)
+// Sibling source: momusdigital/fnv_decomp@2b07cb3e src/havok/common/base/math/swepttransform/hkswepttransformutil_gs_nogs_variant_rtm_variant.cpp:812 resembles hkVector4::operator() (not opened while drafting; nothing was adapted from it; CC0-1.0)
+// Sibling source: momusdigital/f3_decomp@f5bac1b5 src/havok/common/base/math/matrix/hkmatrix3.cpp:762 resembles hkVector4::operator() (not opened while drafting; nothing was adapted from it; CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140830000_5_f4_mnipoint3.cpp:125 resembles ToHavok (not opened while drafting; nothing was adapted from it; CC0-1.0)
+// Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_00560000_o2.cpp:19104 resembles IsKindOf (not opened while drafting; nothing was adapted from it; CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140d90000_c_o2_mnipoint3copy-nipoint3ops.cpp:59 resembles ToHavok (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // bhkRigidBody::GetCollidable: GUESS(low); as in the merged bshavok/NiAVObject_1051e40.h
 // TESObjectREFR::ApplyTransformToMeshShapes, hkNiTriStripsShape::ApplyTransform1084250, hkPackedNiTriStripsShape::ApplyTransform1086bf0, bhkBvTreeShape::GetChildShape2fa220, hkTransform::Set, ToHavok, kHavokScale, a_transform, a_point, a_other, unk10, unk18: GUESS(low)
 // hkReferencedObject, TESForm, BSHandleRefObject, BSTEventSink, BSAnimationGraphEvent, IAnimationGraphManagerHolder, NiAVObject, NiNode, NiObject, NiRTTILink, NiUpdateData: from the included headers, labelled there

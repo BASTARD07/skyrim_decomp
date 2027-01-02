@@ -1,8 +1,8 @@
 // Source exposure: mixed (the pinned image listing; community declarations; the Fallout 4 sibling; CrashLogger PDB names; run-time type information; merged headers, labelled there).
 // Code origin: drafted from the pinned image listing and the shared draft of this function; declarations as labelled below.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140610000_a_f4.cpp:511 (the name InitSDM only; read after the match, nothing was adapted from the body; CC0-1.0)
-// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1407d0000_c_f4_mbstarray.cpp:43 resembles BSFixedString::operator new (found by the origin check after drafting; that file was not opened; nothing was adapted from it; CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140610000_a_f4.cpp:511 (the name InitSDM only; nothing was adapted from the body; CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_1407d0000_c_f4_mbstarray.cpp:43 resembles BSFixedString::operator new (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // TESTopic, BSFixedString, Setting, Setting::Data, Setting::data, Setting::name, Data::b, Data::f, Data::i, Data::s, Data::u, SettingCollection, SettingCollectionMap, GameSettingCollection, InsertSetting, a_setting, a_string, c_str: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); TESTopic, Setting and the collections are partial views
 // TESTopic::InitSDM: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); CrashLogger calls the function AllocateTopicSubtypeTexts and gives it no class
 // GameSettingCollection::GetSingleton: CRASHLOGGER_PDB(59818@2026.10.24)

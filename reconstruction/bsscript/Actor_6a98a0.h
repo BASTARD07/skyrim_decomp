@@ -3,7 +3,7 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Adapted bodies: Actor::Function6a98a0 and BSTStaticHashMap::GetAt (f4g_140def220.cpp:145 and :35, CC0-1.0); the search loop has the form of the merged skyrim_shared/forms/FreeFunction_1d00f0.h
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_140def220.cpp:35
-// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141080000_5_f4.cpp:300 resembles BSTStaticHashMap::GetAt (read during the review; the same search in another table; nothing was adapted from it; CC0-1.0)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141080000_5_f4.cpp:300 resembles BSTStaticHashMap::GetAt (the same search in another table; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141080000_5_f4.cpp:1054 resembles BSTStaticHashMap::GetAt (not opened; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140d70000_9_o2_mnipoint3.cpp:189 resembles BSTStaticHashMap::GetAt (not opened; nothing was adapted from it; CC0-1.0)
 // BSTransformDeltaEvent, bhkCharacterMoveFinishEvent: EXE_RTTI; only named

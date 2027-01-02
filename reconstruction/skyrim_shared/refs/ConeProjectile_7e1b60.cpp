@@ -10,13 +10,14 @@
 
 #include <cmath>
 
-// Handles what the cone has hit, if that has not been done. A cone that is still a frame short of its range waits.
+/// Handles what the cone has hit, if that has not been done. A cone with the first flag set and a transparency above zero waits
+// while it is still a frame or more short of its range.
 bool ConeProjectile::ProcessImpacts()
 {
     bool processed = false;
     if (!IsFlagSet(kProcessedImpacts) && !impacts.IsEmpty()) {
         bool waits = false;
-        if (IsFlagSet(kHitScan)) {
+        if (IsFlagSet(kUnk0)) {
             const float maxRange = range;
             const float step = Function7fbfa0() * kFrameTime;
             const float stepLength = std::abs(step);

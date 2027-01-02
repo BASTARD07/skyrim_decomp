@@ -3,7 +3,6 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e src/fallout_shared/tesland_od_variant.cpp:1049 (GetMainTexture; the older game keeps the ground without a layer as the first layer)
 // Adapted bodies: TESObjectLAND::GetMainTexture, from momusdigital/fnv_decomp@2b07cb3e (CC0-1.0)
-// Recipe reason: the larger of two numbers is taken without regard to unordered ones, as the fast float mode allows
 // largest, layer, mainLayer, percent, texture, total: GUESS(low)
 // Recipe: reconstruction/recipes/o2-fpfast-root-includes.json
 // 0x2aabd0 TESObjectLAND::GetMainTexture

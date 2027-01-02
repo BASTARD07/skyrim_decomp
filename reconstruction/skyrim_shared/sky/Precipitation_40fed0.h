@@ -7,12 +7,13 @@
 // Sky, GetSingleton, windSpeed, windAngle: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT); partial view
 // fPrecipWindMult_209e558, g_precipDirection31e0d68, a_data, unk008: GUESS(low); the first after the setting's own name, as the merged bsmain/Main_65ca50.h names its settings
 // GetWindVector, a_speed, a_angle, a_out: GUESS(low); as in the merged skyrim_shared/sky/FreeFunction_2a07b0.h
-// TESForm, Setting, NiPoint3: from the included headers, labelled there
+// TESForm, Setting, NiPoint3, BSTArray, BSTArrayHeapAllocator, QItems: from the included headers, labelled there
 #pragma once
 
 #include <cstddef>
 #include <cstdint>
 
+#include "bscore/BSTArray_ce0a20.h"
 #include "bsmain/SettingT.h"
 #include "gamebryo/nimain/NiPoint3_f23b90.h"
 #include "skyrim_shared/forms/TESForm.h"
@@ -43,7 +44,7 @@ public:
         kGravityVelocity = 0
     };
 
-    Setting::Data* data;  // 20, the values of the record's list
+    BSTArray<Setting::Data, BSTArrayHeapAllocator> data;  // 20
 };
 static_assert(offsetof(BGSShaderParticleGeometryData, data) == 0x20, "BGSShaderParticleGeometryData::data offset");
 

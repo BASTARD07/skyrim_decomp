@@ -13,7 +13,7 @@
 #include "bscore/BSIntrusiveRefCounted.h"
 #include "bscore/BSTSmartPointer_194880.h"
 #include "skyrim/ai/movement/IMovementInterface.h"
-#include "skyrim/ai/movement/MovementControllerNPC_795120.h"
+#include "skyrim/ai/movement/MovementControllerNPC_795350.h"
 
 // What an actor asks of the path search. The members behind the count are left out.
 class BSPathingRequest : public BSIntrusiveRefCounted
