@@ -3,7 +3,7 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Adapted bodies: none
 // BGSGrassManager, BGSGrassManager::grassNode: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// BGSGrassManager::SetShaderFadeStart: GUESS(low); the name the project's inventory has for the function
+// BGSGrassManager::SetShaderFadeStart: GUESS(low); the name that data/progress.json of this project has for the function, a guess there too
 // BSGeometry, BSTriShape, BSInstanceTriShape, BSMultiStreamInstanceTriShape: EXE_RTTI
 // BSGeometry::Type, kMultiStreamInstanceTriShape, type: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // renderDistance: CRASHLOGGER_PDB(59818@2026.10.24); as in the merged bsshader/BSBatchRenderer_155f050.h

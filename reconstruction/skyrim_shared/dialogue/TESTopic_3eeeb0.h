@@ -44,7 +44,7 @@ using DialogueList = BSSimpleList<DialogueItem*>;
 using TopicList = BSSimpleList<TESTopic*>;
 using TopicLinkMap = BSTHashMap<const TESTopicInfo*, TopicList*>;
 
-// The time in seconds, from the C runtime; declared here because units may not include its time header.
+// The time in seconds, from the C runtime; declared here so that the time header is not needed.
 extern "C" __declspec(dllimport) std::int64_t __cdecl _time64(std::int64_t* a_time);
 
 // The topics that can follow an answer, by the answer.

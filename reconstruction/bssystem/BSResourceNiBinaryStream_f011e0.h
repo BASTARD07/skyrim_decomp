@@ -12,7 +12,7 @@
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141c80000_1_f4.cpp:148 resembles StreamBase::DecRef (read after drafting; nothing was adapted from it; CC0-1.0)
 // GetOrCreateStream: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); CrashLogger names it PrepareStreamForStringFile
 // apName, arpStream, abWritable, apLocation: GUESS(low); as in the merged bsmain/BSModelDB_fc86e0.h
-// apFileName, abWrite: GUESS(low); spelled as in the declaration at momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140ca0000_b_f4_mbstarray.cpp:513
+// apFileName, abWrite: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); spelled as in the declaration at momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140ca0000_b_f4_mbstarray.cpp:513
 // SetFlags, Open, kUnk1, kUnk3, a_flags, found, seen, next, unk0C, Functionf01910, Functionf01980: GUESS(low)
 // BSTSmartPointer, BSIntrusiveRefCounted: from the included header, labelled there
 #pragma once

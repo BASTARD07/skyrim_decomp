@@ -8,7 +8,7 @@
 // NiPlane, normal, constant: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // BSTempEffect: from gamebryo/nimain/BSTempEffect_4a98e0.h, labelled there; NiPoint3: from gamebryo/nimain/NiPoint3_331c458.h, labelled there
 // XMFLOAT4, XMVECTOR and the XM functions: Windows API names; they come with DirectXMath, a part of the Windows SDK
-// a_plane, a_count, a_indices, a_vertices, a_normals, a_outIndices, a_outVertices, a_outNormals, unk30, kMaxVertices: GUESS(low); as in the merged BSTempEffectSimpleDecal_4b2960.h; unk30 is one gap for all members of the class
+// a_plane, a_count, a_indices, a_vertices, a_normals, a_outIndices, a_outVertices, a_outNormals, kMaxVertices: GUESS(low); as in the merged BSTempEffectSimpleDecal_4b2960.h
 // outside, plane, zero, one, distance, startDistance, startNormal, endNormal: GUESS(low)
 #pragma once
 
@@ -31,7 +31,7 @@ struct NiPlane
 };
 static_assert(sizeof(NiPlane) == 0x10, "NiPlane size");
 
-// A decal that is cut out of the geometry it hits. Partial view.
+// A decal that is cut out of the geometry it hits. Partial view: its own members are left out, because the static function uses none of them.
 class BSTempEffectSimpleDecal : public BSTempEffect
 {
 public:
@@ -41,7 +41,4 @@ public:
         std::int32_t* a_outIndices, DirectX::XMVECTOR* a_outVertices, DirectX::XMVECTOR* a_outNormals);  // compared: 0x4b3820
 
     static constexpr int kMaxVertices = 12;
-
-    std::uint8_t unk30[0x1B0];  // 030
 };
-static_assert(sizeof(BSTempEffectSimpleDecal) == 0x1E0, "BSTempEffectSimpleDecal size");

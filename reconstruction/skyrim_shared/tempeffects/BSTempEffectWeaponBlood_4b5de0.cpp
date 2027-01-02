@@ -6,7 +6,7 @@
 // Adapted bodies: BSTempEffectWeaponBlood::ClearAllEffects, from momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140730000_9_o2.cpp:295 (CC0-1.0)
 #include "BSTempEffectWeaponBlood_4b5de0.h"
 
-// Lets every weapon blood effect end, then drops them all; the table keeps its storage.
+// Hands every weapon blood effect to the callee at 0x4b6180, which by our guess ends it, then drops them all; the table keeps its storage.
 void BSTempEffectWeaponBlood::ClearAllEffects()
 {
     g_weaponBloodTable20b2f68.ForEach(Function4b6180);
