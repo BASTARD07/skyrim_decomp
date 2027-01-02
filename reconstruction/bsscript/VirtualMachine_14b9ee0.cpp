@@ -1,4 +1,4 @@
-// Source exposure: mixed (the public Fallout 4 sibling decompilation; community declarations; the merged units bsscript/VirtualMachine_14b0e40.h, bsscript/CodeTasklet_14d16e0.h, bsscript/BSTHashMap_14ca280.cpp, bscore/BSTScatterTable.h and unmapped/support/Table14c9f60.cpp, labelled there; the CrashLogger PDB names; the pinned image listing).
+// Source exposure: mixed (the public Fallout 4 sibling decompilation; community declarations; the merged units bsscript/VirtualMachine_14b0e40.h, bsscript/CodeTasklet_14d16e0.h, bsscript/BSTHashMap_14ca280.cpp, bscore/BSTScatterTable.h, bscore/BSTScatterTableKernel_12b7770.h and unmapped/support/Table14c9f60.cpp, labelled there; the CrashLogger PDB names; the pinned image listing).
 // Code origin: SetWaitingForLatent adapted from the cited sibling body, corrected to the pinned image listing; the table bodies follow the merged units named above
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_14273e140.cpp:724

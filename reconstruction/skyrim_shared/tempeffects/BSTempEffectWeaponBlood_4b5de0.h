@@ -1,7 +1,7 @@
 // Source exposure: mixed (sibling sources; community declarations; the image's run-time type information; the pinned image listing).
 // Code origin: adapted from the cited sibling bodies, changed where the pinned image listing differs
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
-// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140730000_9_o2.cpp:295 (BSTempEffectWeaponBlood::ClearAllEffects)
+// Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140730000_9_o2.cpp:295 (BSTempEffectWeaponBlood::ClearAllEffects) and :251 (BSTScatterTableKernel::Clear)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140490000_3_o2.cpp:1153 (ForEachImpl)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140cc0000_8_o2.cpp:228 resembles WalkedTable4b5de0::ForEach (nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140370000_a_f4_mbsscraparray-bstarray.cpp:194 resembles WalkedTable4b5de0::ForEach (nothing was adapted from it; CC0-1.0)
@@ -10,7 +10,7 @@
 // BSTempEffectWeaponBlood, BSTempEffect, NiObject: EXE_RTTI
 // NiAVObject: STANDIN COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
 // BSTempEffectWeaponBlood::ClearAllEffects: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
-// BSTScatterTableBase::ForEach, BSTScatterTableKernel::Clear (WalkedTable4b5de0::ForEach, WalkedTable4b5de0::Clear here): SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
+// BSTScatterTableBase::ForEach, BSTScatterTableKernel::Clear (WalkedTable4b5de0::ForEach, WalkedTable4b5de0::Clear with ClearImpl here): SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
 // BSTempEffectWeaponBlood::Function4b6180: GUESS(low); as in the merged BSTempEffectWeaponBlood_4b6180.h, here with the key and the value the caller hands over
 // WalkedTable4b5de0, WalkedTable4b5de0::ClearImpl, WeaponBloodTable4b5de0, g_weaponBloodTable20b2f68, a_functor, result, it, last, entry, left, size, a_node, a_blood: GUESS(low); the table's name as in the merged WeaponBloodTable_4b5b30.h
 // NiRefObject: from gamebryo/nimain/NiRefObject.h; NiPointer: from gamebryo/nimain/NiPointer_194880.h; BSTScatterTable: from bscore/BSTHashMap_3dad50.h; each labelled there

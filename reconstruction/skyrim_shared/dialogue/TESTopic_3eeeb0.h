@@ -1,4 +1,4 @@
-// Source exposure: mixed (the pinned image listing; the Fallout: New Vegas sibling and its symbol files (sibling symbol map); community declarations; further sources through the included merged headers, which name them).
+// Source exposure: mixed (the pinned image listing; the Fallout: New Vegas sibling and its symbol files (sibling symbol map); the Fallout 3 and Fallout 4 siblings, read during the review; community declarations; further sources through the included merged headers, which name them).
 // Code origin: adapted from the cited sibling body, changed to the steps of the pinned image listing; names as labelled below
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e src/fallout_shared/testopic.cpp:1983 (TESTopic::CreateConversation; adapted)

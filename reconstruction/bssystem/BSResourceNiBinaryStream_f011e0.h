@@ -1,4 +1,4 @@
-// Source exposure: mixed (community declarations; the public Fallout 4 sibling decompilation; this project's own headers; the pinned image listing).
+// Source exposure: mixed (community declarations; the public Fallout 4 sibling decompilation; this project's own headers; one CrashLogger PDB name; the pinned image listing).
 // Code origin: drafted from the pinned image listing; names as labelled below.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Adapted bodies: none from a sibling; StreamBase::IncRef, DecRef, SetFlags and Open follow the merged bssystem/BSResourceNiBinaryStream_f012f0.h
