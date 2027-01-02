@@ -145,16 +145,16 @@ The PR bot refreshes this block and the tracking and task issue bodies during ho
 
 <!-- inventory:start -->
 
-Build `sse-steam-1-7-104`. The published queue lists 18868 of 18868 ready functions. Matched functions come from `data/progress.json`, and functions under 175 open claim issues are counted as claimed.
+Build `sse-steam-1-7-104`. The published queue lists 18868 of 18868 ready functions. Matched functions come from `data/progress.json`, and functions under 174 open claim issues are counted as claimed.
 
 | Workstream | Known | Matched | Matched % | Claimed | Ready | Waiting | Unlisted | Open bytes |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|
 | A: Foundation | 523 | 505 | 96.6% | 6 | 0 | 12 | 0 | 4077 |
 | B: Shaders and materials | 561 | 539 | 96.1% | 6 | 0 | 16 | 0 | 20100 |
 | C: Batching, passes, camera, culling | 380 | 364 | 95.8% | 8 | 0 | 8 | 0 | 5333 |
-| D: Image space, sky, water system | 885 | 856 | 96.7% | 10 | 0 | 19 | 0 | 28502 |
+| D: Image space, sky, water system | 885 | 856 | 96.7% | 11 | 0 | 18 | 0 | 28377 |
 | E: Shadows | 137 | 126 | 92.0% | 9 | 0 | 2 | 0 | 2240 |
-| **Total A-E** | 2486 | 2390 | 96.1% | 39 | 0 | 57 | 0 | 60252 |
+| **Total A-E** | 2486 | 2390 | 96.1% | 40 | 0 | 56 | 0 | 60127 |
 | Adjacent, not assigned | 1402 | 1346 | 96.0% | 31 | 0 | 25 | 0 | 41833 |
 
 Known counts functions named in the CrashLogger tables or `data/progress.json`. Ready counts available functions in the published queue. Waiting covers give-ups, functions of unknown size and functions absent from the portion of the queue with complete coverage. Unlisted marks unknown readiness when the queue has incomplete coverage or is unavailable. Open bytes sum the sizes of the Ready, Waiting and Unlisted functions.
@@ -249,7 +249,7 @@ Scope: image space, sky, weather, fog, water.
 |---|---:|---:|---:|---:|---:|---:|---|---|
 | D2 Image space: manager, effects and image-space shaders | 710 | 702 | 1 | 0 | 7 | 0 | absent from the ready queue (6) | bsshader |
 | D3 Sky, sun, clouds, weather and fog | 122 | 107 | 7 | 0 | 8 | 0 | absent from the ready queue (4) | skyrim_shared |
-| D4 Water system, displacement and reflections | 53 | 47 | 2 | 0 | 4 | 0 | absent from the ready queue (3) | skyrim_shared |
+| D4 Water system, displacement and reflections | 53 | 47 | 3 | 0 | 3 | 0 | give-up record, other (1) | skyrim_shared |
 
 <details><summary>Classes of workstream D with unmatched functions</summary>
 
@@ -268,7 +268,7 @@ Scope: image space, sky, weather, fog, water.
 | Stars | D3 | 5 | 4 | 1 | 0 | 0 | 0 | 0 |
 | TESWaterSystem | D4 | 21 | 18 | 1 | 0 | 2 | 0 | 0 |
 | TESWaterDisplacement | D4 | 5 | 4 | 1 | 0 | 0 | 0 | 0 |
-| TESWaterNormals | D4 | 4 | 3 | 0 | 0 | 1 | 0 | 0 |
+| TESWaterNormals | D4 | 4 | 3 | 1 | 0 | 0 | 0 | 0 |
 | TESWaterReflections | D4 | 4 | 3 | 0 | 0 | 1 | 0 | 0 |
 
 </details>
@@ -303,7 +303,7 @@ Scope: listed for context, owned by the general rounds.
 | X1 Particle systems and emitters | 838 | 824 | 11 | 0 | 3 | 0 | give-up record, layout-unknown (1) | gamebryo |
 | X2 Scaleform UI renderer | 49 | 43 | 3 | 0 | 3 | 0 | absent from the ready queue (3) | thirdparty |
 | X3 Game cameras and camera states | 193 | 179 | 5 | 0 | 9 | 0 | absent from the ready queue (5) | skyrim |
-| X4 Render-related forms, decals, effects, grass and LOD | 322 | 300 | 12 | 0 | 10 | 0 | absent from the ready queue (10) | skyrim_shared |
+| X4 Render-related forms, decals, effects, grass and LOD | 322 | 300 | 12 | 0 | 10 | 0 | absent from the ready queue (9) | skyrim_shared |
 
 <details><summary>Classes of adjacent with unmatched functions</summary>
 
