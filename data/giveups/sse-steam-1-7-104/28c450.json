@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x28c450",
+  "records": [
+    {
+      "category": "other",
+      "tried": [
+        "skeleton only; no draft written"
+      ],
+      "still_differs": "whole function differs (skeleton placeholder body)",
+      "suspected_cause": "not investigated",
+      "model": "openrouter/deepseek/deepseek-v4.1-flash-1214",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

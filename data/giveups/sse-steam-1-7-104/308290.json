@@ -1,0 +1,24 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x308290",
+  "records": [
+    {
+      "category": "control-flow",
+      "tried": [
+        "Wrote full subrecord switch from decomp and bound helpers"
+      ],
+      "still_differs": "2848 vs 2844 bytes, 356/2845 aligned bytes; case layout order differs",
+      "suspected_cause": "Source order/block layout of the large switch differs from the target",
+      "best_similarity": 12.5,
+      "similarity_basis": "aligned matching bytes 356/2845 (unverified)",
+      "model": "openrouter/deepseek/deepseek-v4.1-flash-1214",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "draft",
+        "ref": "drafts/sse-steam-1-7-104/308290.cpp"
+      }
+    }
+  ]
+}

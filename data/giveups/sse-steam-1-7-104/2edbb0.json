@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "build_id": "sse-steam-1-7-104",
+  "rva": "0x2edbb0",
+  "records": [
+    {
+      "category": "control-flow",
+      "tried": [
+        "Read decomp and listing; many inlined transform and 3D object calls"
+      ],
+      "still_differs": "No candidate drafted",
+      "suspected_cause": "Large inlined transform code",
+      "model": "openrouter/deepseek/deepseek-v4.1-flash-1214",
+      "harness": "sr.cmd",
+      "lane": "contributor",
+      "best_code": {
+        "kind": "none"
+      }
+    }
+  ]
+}

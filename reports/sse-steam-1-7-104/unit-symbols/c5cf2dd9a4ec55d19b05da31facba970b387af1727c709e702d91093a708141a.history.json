@@ -1,0 +1,48 @@
+{
+  "schema": 1,
+  "map": "reports/sse-steam-1-7-104/unit-symbols/c5cf2dd9a4ec55d19b05da31facba970b387af1727c709e702d91093a708141a.json",
+  "versions": [
+    {
+      "sha256": "c5cf2dd9a4ec55d19b05da31facba970b387af1727c709e702d91093a708141a",
+      "base": null,
+      "added": [
+        "__CxxFrameHandler3",
+        "__std_terminate",
+        "?Function3e7d10@TESRace@@QEAA_NAEAV?$NiPointer@VBSFaceGenNiNode@@@@PEAVTESNPC@@_N2@Z",
+        "?t_memoryContext_tls_0x768@@3IA",
+        "?g_memoryManagerState@@3IA",
+        "?g_memoryManager@@3VMemoryManager@@A",
+        "?SetUpOnce@MemoryManager@@QEAAXPEAI@Z",
+        "?Allocate@MemoryManager@@QEAAPEAX_KH_N@Z",
+        "??0BSFaceGenAnimationData@@QEAA@XZ",
+        "??0BSFaceGenNiNode@@QEAA@XZ",
+        "?s_BSFaceGenNiNodeSkinned_18beda0@@3QEBDEB",
+        "??0BSFixedString@@QEAA@PEBD@Z",
+        "?SetName@NiAVObject@@QEAAXAEBVBSFixedString@@@Z",
+        "??1BSFixedString@@QEAA@XZ",
+        "??0TESNPC@@QEAA@XZ",
+        "?singleton@TESDataHandler@@2PEAV1@EA",
+        "?Function1ba840@TESDataHandler@@QEBAPEAXEI@Z",
+        "?SetClass@TESNPC@@QEAA_NPEAVTESClass@@@Z",
+        "??0BSTArrayBase@@QEAA@XZ",
+        "??_7?$BSTArrayAllocatorFunctor@VBSScrapArrayAllocator@@@@6B@",
+        "?Functionce0c10@BSTArrayBase@@QEAA_NAEAVIAllocatorFunctor@1@III@Z",
+        "?HasOverlays@TESNPC@@QEAA_NXZ",
+        "?GetBaseOverlays@TESNPC@@QEBAPEAPEAVBGSHeadPart@@XZ",
+        "?GetNumBaseOverlays@TESNPC@@QEBAIXZ",
+        "??_7IAllocatorFunctor@BSTArrayBase@@6B@",
+        "?AddUninitialized@BSTArrayBase@@QEAAIAEBVIAllocatorFunctor@1@II@Z",
+        "?GenerateFlattenedHeadPartArray@TESNPC@@QEAAXAEAV?$BSScrapArray@PEAVBGSHeadPart@@@@@Z",
+        "?g_faceGenContext219e5e0@@3PEAUFaceGenContext219e5e0@@EA",
+        "?Function432b90@@YAXPEAUFaceGenContext219e5e0@@AEAV?$BSScrapArray@PEAVBGSHeadPart@@@@PEAVBSFaceGenNiNode@@PEAVTESNPC@@_N@Z",
+        "?Function433050@@YAXPEAUFaceGenContext219e5e0@@AEAV?$BSScrapArray@PEAVBGSHeadPart@@@@PEAVBSFaceGenNiNode@@PEAVTESNPC@@@Z",
+        "?Deallocate@BSScrapArrayAllocator@@QEAAXXZ",
+        "??1BSTArrayBase@@QEAA@XZ",
+        "??1MemoryContextScope@@QEAA@XZ",
+        "??3@YAXPEAX_K@Z",
+        "??1?$BSScrapArray@PEAVBGSHeadPart@@@@QEAA@XZ",
+        "??1?$BSTArrayAllocatorFunctor@VBSScrapArrayAllocator@@@@UEAA@XZ"
+      ]
+    }
+  ]
+}
