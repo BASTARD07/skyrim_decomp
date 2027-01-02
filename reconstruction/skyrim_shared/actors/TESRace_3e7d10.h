@@ -2,8 +2,11 @@
 // Code origin: original reconstruction from the pinned image listing.
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Base form: shared header declarations/TESForm.h for TESForm.
-// TESRace, TESRace::Function3e7d10: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
-// a_head, a_npc, a_arg3, a_arg4, Function432b90, Function433050, g_faceGenContext219e5e0: GUESS(low)
+// TESRace, TESDataHandler, BSFaceGenAnimationData, BSFaceGenNiNode, TESNPC, TESNPC::HasOverlays, TESNPC::GetBaseOverlays, TESNPC::GetNumBaseOverlays, TESForm, NiObject, NiAVObject, NiPointer, BSScrapArray, BSFixedString, MemoryManager, name, animationData, flags, formID, headParts, numHeadParts, race, a_arg3, BSFaceGenManager::GetSingleton: COMMUNITY(CharmedBaryon/CommonLibSSE-NG@b93280e, MIT)
+// NiAVObject::SetName: COMMUNITY(meh321/AddressLibraryDatabase@0379cb6, permission)
+// TESNPC::GenerateFlattenedHeadPartArray, TESRace::HasFaceGenHead: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
+// TESNPC::SetClass: SIBLING(momusdigital/fnv_decomp@2b07cb3e, CC0-1.0)
+// TESRace::Function3e7d10, a_head, a_npc, a_arg4, Function432b90, Function433050, g_faceGenContext219e5e0, s_BSFaceGenNiNodeSkinned_18beda0, t_memoryContext_tls_0x768, FaceGenContext219e5e0, MemoryContextScope, previous, TESDataHandler::singleton: GUESS(low)
 // Adapted bodies: none known. The origin check reports MemoryContextScope::MemoryContextScope as similar to momusdigital/f4_decomp@ac7151ed src/f4global/f4g_140052e10.cpp:18; that file was not opened while drafting and nothing was adapted from it. The origin check reports MemoryContextScope::~MemoryContextScope as similar to momusdigital/fnv_decomp@2b07cb3e src/fallout_shared/globalfunc_o2_nood_variant.cpp:52 and momusdigital/f4_decomp@ac7151ed src/f4global/f4g_1400828f0.cpp:1005; those files were not opened while drafting and nothing was adapted from them. The origin check reports TESRace::HasFaceGenHead as similar to momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_140680000_a_f4_mbsscraparray-bstarray.cpp:179; that file was not opened while drafting and nothing was adapted from it.
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4global/f4g_140052e10.cpp:18 resembles MemoryContextScope::MemoryContextScope (not opened while drafting; nothing was adapted from it; CC0-1.0)
 // Sibling source: momusdigital/fnv_decomp@2b07cb3e src/fallout_shared/globalfunc_o2_nood_variant.cpp:52 resembles MemoryContextScope::~MemoryContextScope (not opened while drafting; nothing was adapted from it; CC0-1.0)
@@ -41,6 +44,12 @@ public:
 struct FaceGenContext219e5e0;
 extern FaceGenContext219e5e0* g_faceGenContext219e5e0;
 
+class BSFaceGenManager
+{
+public:
+    static FaceGenContext219e5e0* GetSingleton() { return g_faceGenContext219e5e0; }
+};
+
 // The running thread's allocation context.
 extern thread_local std::uint32_t t_memoryContext_tls_0x768;
 
@@ -76,83 +85,8 @@ public:
 
     BSFaceGenAnimationData();
 
-    struct FaceKeyframe {
-        void* vftable;              // 00
-        std::uint8_t unk08[8];      // 08
-    };
-    struct KeyframeMultiple {
-        FaceKeyframe base;          // 00
-        float* values;              // 10
-        std::uint32_t count;        // 18
-        bool isUpdated;             // 1C
-        std::uint8_t unk1D;         // 1D
-        std::uint16_t unk1E;        // 1E
-    };
-    struct SpinLock {
-        std::uint32_t owningThread; // 00
-        std::uint32_t lockCount;    // 04
-    };
-    struct DialogueData;
-
-    BSFixedString name;                                 // 10
-    KeyframeMultiple* transitionTargetKeyFrame;         // 18
-    KeyframeMultiple expressionKeyFrame;                // 20
-    KeyframeMultiple expressionKeyFrame2;               // 40
-    KeyframeMultiple modifierKeyFrame;                  // 60
-    KeyframeMultiple phenomeKeyFrame;                   // 80
-    KeyframeMultiple customKeyFrame;                    // A0
-    KeyframeMultiple expression3;                       // C0
-    KeyframeMultiple modifier1;                         // E0
-    KeyframeMultiple modifier3;                         // 100
-    KeyframeMultiple phoneme1;                          // 120
-    KeyframeMultiple phoneme3;                          // 140
-    KeyframeMultiple custom1;                           // 160
-    KeyframeMultiple custom3;                           // 180
-    float unk1A0;                                       // 1A0
-    float unk1A4;                                       // 1A4
-    float unk1A8;                                       // 1A8
-    std::uint32_t unk1AC;                               // 1AC
-    std::uint32_t unk1B0;                               // 1B0
-    std::uint32_t unk1B4;                               // 1B4
-    std::uint32_t unk1B8;                               // 1B8
-    float eyesHeading;                                  // 1BC
-    float eyesPitch;                                    // 1C0
-    std::uint32_t unk1C4;                               // 1C4
-    std::uint64_t unk1C8;                               // 1C8
-    std::uint8_t unk1D0;                                // 1D0
-    std::uint8_t unk1D1;                                // 1D1
-    std::uint8_t unk1D2;                                // 1D2
-    std::uint8_t unk1D3;                                // 1D3
-    float eyesHeadingBase;                              // 1D4
-    float eyesPitchBase;                                // 1D8
-    std::uint32_t unk1DC;                               // 1DC
-    std::uint32_t unk1E0;                               // 1E0
-    std::uint32_t unk1E4;                               // 1E4
-    std::uint32_t unk1E8;                               // 1E8
-    std::uint32_t unk1EC;                               // 1EC
-    std::uint32_t unk1F0;                               // 1F0
-    std::uint32_t unk1F4;                               // 1F4
-    std::uint32_t unk1F8;                               // 1F8
-    std::uint32_t unk1FC;                               // 1FC
-    std::uint32_t eyesBlinkingStage;                    // 200
-    float eyesBlinkingTimer;                            // 204
-    float eyesOffsetTimer;                              // 208
-    float eyesHeadingOffset;                            // 20C
-    float eyesPitchOffset;                              // 210
-    std::uint8_t unk214;                                // 214
-    std::uint8_t unk215;                                // 215
-    std::uint8_t unk216;                                // 216
-    bool unk217;                                        // 217
-    std::uint8_t unk218;                                // 218
-    std::uint8_t unk219;                                // 219
-    std::uint8_t unk21A;                                // 21A
-    std::uint8_t unk21B;                                // 21B
-    std::uint8_t unk21C;                                // 21C
-    std::uint8_t unk21D;                                // 21D
-    bool exprOverride;                                  // 21E
-    std::uint8_t unk21F;                                // 21F
-    SpinLock lock;                                      // 220
-    DialogueData* dialogueData;                         // 228
+    BSFixedString name;           // 10
+    std::uint8_t  unk18[0x218];   // 18
 };
 static_assert(sizeof(BSFaceGenAnimationData) == 0x230, "BSFaceGenAnimationData size");
 

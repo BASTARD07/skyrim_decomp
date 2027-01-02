@@ -55,9 +55,9 @@ bool TESRace::Function3e7d10(NiPointer<BSFaceGenNiNode>& a_head, TESNPC* a_npc, 
         a_npc->GenerateFlattenedHeadPartArray(headParts);
     }
 
-    Function432b90(g_faceGenContext219e5e0, headParts, a_head.get(), a_npc, a_arg4);
+    Function432b90(BSFaceGenManager::GetSingleton(), headParts, a_head.get(), a_npc, a_arg4);
     if (a_arg3) {
-        Function433050(g_faceGenContext219e5e0, headParts, a_head.get(), a_npc);
+        Function433050(BSFaceGenManager::GetSingleton(), headParts, a_head.get(), a_npc);
     }
     if (a_npc->formID == kPlayerBaseFormID) {
         a_head->flags |= 0x20;

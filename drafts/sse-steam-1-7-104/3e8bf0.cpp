@@ -66,15 +66,15 @@ void TESRace::Function3e8bf0(int a_index)
     }
     *slot = reinterpret_cast<std::uint64_t>(created);
 
-    std::uint32_t local_res10[2] = {1, 0};
-    Function3eac00(g_unkccb0, key, slot, local_res10);
+    std::uint32_t callFlags[2] = {1, 0};
+    Function3eac00(g_unkccb0, key, slot, callFlags);
 
-    std::uint32_t tmp_f8[3] = {0, 0x01010100u, 0};
-    std::uint8_t tmp_ec = 1;
-    std::uint64_t tmp_e8 = 0;
-    std::uint64_t lStack_e0 = 0;
-    std::uint32_t tmp_d8 = 0;
-    std::uint32_t tmp_d0[2] = {};
-    Functionce0970(tmp_d0);
-    Functionce09f0(tmp_d0, tmp_f8, 2);
+    std::uint32_t scratchHeader[3] = {0, 0x01010100u, 0};
+    std::uint8_t scratchByte = 1;
+    std::uint64_t scratchPtr = 0;
+    std::uint64_t scratchBase = 0;
+    std::uint32_t scratchSize = 0;
+    std::uint32_t scratchAllocator[2] = {};
+    Functionce0970(scratchAllocator);
+    Functionce09f0(scratchAllocator, scratchHeader, 2);
 }
