@@ -3,7 +3,7 @@
 // SPDX-License-Identifier: MIT (CommonLibSSE-NG declarations, Copyright (c) 2018 Ryan-rsm-McKenzie; full text: licenses/CommonLibSSE-NG.txt)
 // Adapted bodies: BSFile::ReadWString from BSFile::ReadString of the cited sibling file (CC0-1.0); GetLength, EndAt, operator+= and SmallerOf from the merged unmapped/support/BSStringT_117f270 unit
 // Sibling source: momusdigital/f4_decomp@ac7151ed src/f4staging/f4blk_141b50000_5_o2.cpp:233
-// Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_00bc0000_o2.cpp:31699 is the same function in Fallout 3 (read after drafting; nothing was adapted from it; CC0-1.0)
+// Sibling source: momusdigital/f3_decomp@f5bac1b5 src/f3staging/f3blk_00bc0000_o2.cpp:31699 is the same function in Fallout 3 (nothing was adapted from it; CC0-1.0)
 // BSFile, NiFile: EXE_RTTI STANDIN; partial views, only the virtual slots up to 0C are declared
 // BSFile::ReadWString: CRASHLOGGER_PDB(59818@2026.10.24); CrashLogger gives arString as void*, the callee 0xebfba0 shows the string type
 // arString, auiMaxLength, ptempBuf, ch, uiTotal, uiBytes, uiRead: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0)
@@ -87,16 +87,17 @@ public:
     virtual void Unk_05();  // 05
     virtual void Unk_06();  // 06
     virtual void Unk_07();  // 07
-    virtual void Unk_08();  // 08
-    virtual void Unk_09();  // 09
-    virtual void Unk_0A();  // 0A
-    virtual void Unk_0B();  // 0B
 };
 
 // A file of the game.
 class BSFile : public NiFile
 {
 public:
+    virtual void Unk_08();  // 08
+    virtual void Unk_09();  // 09
+    virtual void Unk_0A();  // 0A
+    virtual void Unk_0B();  // 0B
+
     // Reads a text of wide characters that ends with a zero; auiMaxLength limits the bytes. Returns the number of characters read.
     virtual std::uint32_t ReadWString(BSStringW& arString, std::uint32_t auiMaxLength);  // 0C, compared: 0xebee50
 };

@@ -21,7 +21,7 @@
 // AIDATA_GAME::flags: GUESS(low); as in the merged TESAIForm_1de8d0.h
 // TESObjectREFR, Actor, Character: STANDIN EXE_RTTI; partial views
 // BSTransformDeltaEvent, bhkCharacterMoveFinishEvent: EXE_RTTI; only named
-// ActorValueOwner, ActorValue, ActorState, MagicTarget, IPostAnimationChannelUpdateFunctor, BSTEventSink, BSAnimationGraphEvent, IAnimationGraphManagerHolder, TESBoundAnimObject, TESFullName, TESContainer, BSSimpleList, BSTArray: from the included headers, labelled there
+// ActorValueOwner, ActorValue, ActorState, MagicTarget, IPostAnimationChannelUpdateFunctor, BSTEventSink, BSAnimationGraphEvent, IAnimationGraphManagerHolder, TESBoundAnimObject, TESFullName, TESContainer, BSSimpleList, BSTArray, TESForm::AddChange: from the included headers, labelled there
 // GenerateFlattenedHeadPartArray, CopyHeadPartsFrom: SIBLING(momusdigital/f4_decomp@ac7151ed, CC0-1.0); as in the merged TESNPC_3c39c0.h and TESNPC_3c5960.h
 // AddCompileIndex: CRASHLOGGER_PDB(59818@2026.10.24); a static member of TESForm there
 // LookupFormByID, GetBaseTemplateForm, InitItem, VisitPerksWithContext, ReportProblem21fe70, InitDestructibleForm, StoredFormID, GetTintAsset: GUESS(low); as in merged units
